@@ -1,0 +1,192 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Volume of any prism",
+    "summary": "Work out the volume of a prism with any cross-section."
+  },
+  "questions": [
+    {
+      "ref": "q01-area-times-length",
+      "type": "numeric",
+      "stem_md": "A prism has a cross-section of area $9$ cm$^2$ and a length of $7$ cm. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 63,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Volume $=$ area of cross-section $\\times$ length $= 9 \\times 7 = 63$ cm$^3$. Adding the numbers, $9 + 7 = 16$, does not count the cubes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "prism"]
+    },
+    {
+      "ref": "q08-trapezium-prism",
+      "type": "numeric",
+      "stem_md": "A prism is $10$ cm long. Its cross-section is a trapezium with parallel sides $4$ cm and $6$ cm, which are $3$ cm apart. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 150,
+        "units": ["cm^3"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (4 + 6) \\times 3 = \\frac{1}{2} \\times 10 \\times 3 = 15$ cm$^2$. $V = 15 \\times 10 = 150$ cm$^3$. Forgetting the $\\frac{1}{2}$ gives $300$; multiplying all four numbers gives $720$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "volume", "trapezium"]
+    },
+    {
+      "ref": "q09-length-from-volume",
+      "type": "numeric",
+      "stem_md": "A prism has volume $200$ cm$^3$ and a cross-section of area $25$ cm$^2$. How long is it, in cm?",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "solution_md": "$V = A \\times l$, so $l = V \\div A = 200 \\div 25 = 8$ cm. Check: $25 \\times 8 = 200$. Multiplying instead gives $5000$, which is not a length.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "prism"]
+    },
+    {
+      "ref": "q10-l-shape-prism",
+      "type": "numeric",
+      "stem_md": "A prism is $5$ cm long. Its cross-section is an L-shape made of two rectangles that do not overlap: one $7$ cm by $2$ cm and one $3$ cm by $4$ cm. Find the volume of the prism in cm$^3$.",
+      "answer_key": {
+        "value": 130,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Area of the L-shape: $7 \\times 2 = 14$ and $3 \\times 4 = 12$, so $A = 14 + 12 = 26$ cm$^2$. $V = 26 \\times 5 = 130$ cm$^3$. Multiplying the two areas together, or every number, gives a much larger wrong answer.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "volume", "compound shapes"]
+    },
+    {
+      "ref": "e15-channel-length",
+      "type": "numeric",
+      "stem_md": "A water channel is a prism. Its cross-section is a trapezium with parallel sides $50$ cm and $30$ cm, which are $20$ cm apart. When full, the channel holds $400$ litres. How long is the channel? Give your answer in metres.",
+      "answer_key": {
+        "value": 5,
+        "units": ["m"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (50 + 30) \\times 20 = 800$ cm$^2$. $400$ litres $= 400 \\times 1000 = 400\\,000$ cm$^3$. $l = 400\\,000 \\div 800 = 500$ cm, and $500$ cm $= 5$ m. $500$ is the length in centimetres, not metres.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "litres", "trapezium"]
+    },
+    {
+      "ref": "s03-trapezium-prism",
+      "type": "numeric",
+      "stem_md": "A prism is $7$ cm long. Its cross-section is a trapezium with parallel sides $8$ cm and $12$ cm, which are $5$ cm apart. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 350,
+        "units": ["cm^3"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (8 + 12) \\times 5 = 50$ cm$^2$. $V = 50 \\times 7 = 350$ cm$^3$. Without the $\\frac{1}{2}$ you get $700$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "volume", "trapezium"]
+    },
+    {
+      "ref": "s05-t-shape-prism",
+      "type": "numeric",
+      "stem_md": "A prism is $4$ cm long. Its cross-section is a T-shape: a bar $9$ cm wide and $2$ cm tall resting on a stem $3$ cm wide and $5$ cm tall. Find the volume of the prism in cm$^3$.",
+      "answer_key": {
+        "value": 132,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Area of the T-shape: bar $9 \\times 2 = 18$, stem $3 \\times 5 = 15$, so $A = 18 + 15 = 33$ cm$^2$. $V = 33 \\times 4 = 132$ cm$^3$. Using the outside rectangle $9 \\times 7 = 63$ gives $252$, which counts the empty corners.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "volume", "compound shapes"]
+    },
+    {
+      "ref": "e04-area-times-length-m",
+      "type": "numeric",
+      "stem_md": "A prism has a cross-section of area $2.5$ m$^2$ and a length of $6$ m. Find its volume in m$^3$.",
+      "answer_key": {
+        "value": 15,
+        "units": ["m^3"]
+      },
+      "solution_md": "$V = 2.5 \\times 6 = 15$ m$^3$. Adding gives $8.5$, which is not a volume.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "prism"]
+    },
+    {
+      "ref": "e08-trapezium-prism",
+      "type": "numeric",
+      "stem_md": "A prism is $12$ cm long. Its cross-section is a trapezium with parallel sides $5$ cm and $9$ cm, which are $4$ cm apart. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 336,
+        "units": ["cm^3"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (5 + 9) \\times 4 = \\frac{1}{2} \\times 14 \\times 4 = 28$ cm$^2$. $V = 28 \\times 12 = 336$ cm$^3$. Without the $\\frac{1}{2}$ the answer is $672$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "volume", "trapezium"]
+    },
+    {
+      "ref": "e11-l-shape-prism",
+      "type": "numeric",
+      "stem_md": "A prism is $6$ cm long. Its cross-section is an L-shape: a rectangle $7$ cm wide and $3$ cm tall, with a rectangle $3$ cm wide and $2$ cm tall standing on top of it at one end. Find the volume of the prism in cm$^3$.",
+      "answer_key": {
+        "value": 162,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Area of the L-shape: $7 \\times 3 = 21$ and $3 \\times 2 = 6$, so $A = 21 + 6 = 27$ cm$^2$. $V = 27 \\times 6 = 162$ cm$^3$. Treating the outside as a whole $7 \\times 5$ rectangle gives $35 \\times 6 = 210$, which counts the empty corner.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "volume", "compound shapes"]
+    },
+    {
+      "ref": "e14-shed-compound",
+      "type": "numeric",
+      "stem_md": "A shed is a prism $8$ m long. Its end is a rectangle $5$ m wide and $3$ m tall, with a triangle $2$ m high on top that makes the roof. The triangle has the same $5$ m base as the rectangle. Find the volume of the shed in m$^3$.",
+      "answer_key": {
+        "value": 160,
+        "units": ["m^3"]
+      },
+      "solution_md": "Area of the end: rectangle $5 \\times 3 = 15$ m$^2$, triangle $\\frac{1}{2} \\times 5 \\times 2 = 5$ m$^2$, so $A = 15 + 5 = 20$ m$^2$. $V = 20 \\times 8 = 160$ m$^3$. Using a $5$ by $5$ rectangle for the whole end gives $200$; forgetting the triangle gives $120$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "volume", "compound shapes", "context"]
+    },
+    {
+      "ref": "e18-l-shape-mistake",
+      "type": "numeric",
+      "stem_md": "A prism is $10$ cm long. Its cross-section is an L-shape: a rectangle $9$ cm wide and $6$ cm tall with a rectangle $5$ cm wide and $4$ cm tall cut out of its top right corner. Bassel writes: area $= 9 \\times 6 = 54$ cm$^2$, so volume $= 540$ cm$^3$. Find the correct volume in cm$^3$.",
+      "answer_key": {
+        "value": 340,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Bassel used the whole outside rectangle, but a corner is missing. Area $= 9 \\times 6 - 5 \\times 4 = 54 - 20 = 34$ cm$^2$. Volume $= 34 \\times 10 = 340$ cm$^3$. Check by splitting: $4 \\times 4 + 9 \\times 2 = 16 + 18 = 34$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "compound shape", "volume"]
+    }
+  ],
+  "quiz": {
+    "title": "Volume of any prism: quiz",
+    "questions": [
+      {
+        "ref": "q01-area-times-length"
+      },
+      {
+        "ref": "q08-trapezium-prism"
+      },
+      {
+        "ref": "q09-length-from-volume"
+      },
+      {
+        "ref": "q10-l-shape-prism"
+      },
+      {
+        "ref": "e15-channel-length"
+      },
+      {
+        "ref": "s03-trapezium-prism"
+      },
+      {
+        "ref": "s05-t-shape-prism"
+      }
+    ]
+  }
+}

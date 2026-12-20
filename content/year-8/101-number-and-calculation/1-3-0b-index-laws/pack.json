@@ -1,0 +1,123 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Index laws",
+    "summary": "Use the index laws with positive, zero and negative indices."
+  },
+  "questions": [
+    {
+      "ref": "q10-negative-cube",
+      "type": "numeric",
+      "stem_md": "Work out $(-3)^3$.",
+      "answer_key": {
+        "value": -27
+      },
+      "solution_md": "$(-3)^3 = (-3) \\times (-3) \\times (-3)$. First $(-3) \\times (-3) = 9$, then $9 \\times (-3) = -27$. The index is odd, so the answer is negative.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "negative numbers"]
+    },
+    {
+      "ref": "q29-brackets",
+      "type": "mcq",
+      "stem_md": "Which statement is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-4)^2 = 16$ and $-4^2 = -16$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-4)^2 = 16$ and $-4^2 = 16$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-4)^2 = -16$ and $-4^2 = -16$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-4)^2 = -16$ and $-4^2 = 16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "With brackets, the whole $-4$ is squared: $(-4) \\times (-4) = 16$. Without brackets, the index belongs to the $4$ only, and the minus sign is applied afterwards: $-4^2 = -(4 \\times 4) = -16$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "multi-step", "level-3", "negative numbers", "order of operations"]
+    },
+    {
+      "ref": "q36-negative-square",
+      "type": "numeric",
+      "stem_md": "Work out $(-5)^2$.",
+      "answer_key": {
+        "value": 25
+      },
+      "solution_md": "$(-5)^2 = (-5) \\times (-5)$. Two negatives multiply to a positive, so the answer is **$25$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "negative numbers"]
+    },
+    {
+      "ref": "q38-which-negative",
+      "type": "mcq",
+      "stem_md": "Which of these is negative?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-3)^4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-3)^5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-3)^0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-3)^2 \\times (-3)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A power of a negative number is negative when the index is odd and positive when it is even.\n\n- $(-3)^4 = 81$: even index.\n- $(-3)^5 = -243$: odd index, so negative.\n- $(-3)^0 = 1$: any non-zero number to the power $0$ is $1$.\n- $(-3)^2 \\times (-3)^2 = (-3)^4 = 81$.\n\nThe answer is **$(-3)^5$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "negative numbers"]
+    },
+    {
+      "ref": "q16-minus-one",
+      "type": "numeric",
+      "stem_md": "Work out $(-1)^{99} + (-1)^{100}$.",
+      "answer_key": {
+        "value": 0
+      },
+      "solution_md": "A negative base with an odd index gives a negative answer, so $(-1)^{99} = -1$. With an even index the answer is positive, so $(-1)^{100} = 1$. The sum is $-1 + 1 = 0$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "negative numbers"]
+    }
+  ],
+  "quiz": {
+    "title": "Index laws: quiz",
+    "questions": [
+      {
+        "ref": "q10-negative-cube"
+      },
+      {
+        "ref": "q29-brackets"
+      },
+      {
+        "ref": "q36-negative-square"
+      },
+      {
+        "ref": "q38-which-negative"
+      }
+    ]
+  }
+}

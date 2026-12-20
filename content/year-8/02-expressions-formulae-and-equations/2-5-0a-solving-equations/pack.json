@@ -1,0 +1,213 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Solving equations",
+    "summary": "Solve a two-step equation by doing the same to both sides."
+  },
+  "questions": [
+    {
+      "ref": "eq01-two-step",
+      "type": "exact",
+      "stem_md": "Solve $4x + 9 = 37$.",
+      "answer_key": {
+        "accepted": ["7", "x = 7", "7 = x"]
+      },
+      "solution_md": "Undo the $+ 9$ first: subtract $9$ from both sides to get $4x = 28$. Then divide both sides by $4$: **$x = 7$**.\n\nCheck: $4 \\times 7 + 9 = 37$. Adding $9$ instead ($4x = 46$) breaks the balance.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq05-first-step",
+      "type": "mcq",
+      "stem_md": "What is the best first step to solve $5x + 7 = 42$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide both sides by $7$"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract $7$ from both sides"
+        },
+        {
+          "id": "c",
+          "text_md": "Subtract $5$ from both sides"
+        },
+        {
+          "id": "d",
+          "text_md": "Add $7$ to both sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The $x$ was multiplied by $5$, then $7$ was added. Undo in the opposite order, so undo the $+ 7$ first: **subtract $7$ from both sides**, giving $5x = 35$, then $x = 7$.\n\nAdding $7$ makes the $7$ bigger instead of removing it, and the $5$ multiplies $x$, so it is undone by dividing, not subtracting.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse operations", "equations"]
+    },
+    {
+      "ref": "eq09-number-first",
+      "type": "exact",
+      "stem_md": "Solve $8 + 3x = 29$.",
+      "answer_key": {
+        "accepted": ["7", "x = 7", "7 = x"]
+      },
+      "solution_md": "Subtract $8$ from both sides: $3x = 21$. Divide by $3$: **$x = 7$**.\n\nCheck: $8 + 3 \\times 7 = 29$. Adding $8$ instead gives $3x = 37$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq32-spare-two-step",
+      "type": "exact",
+      "stem_md": "Solve $3x - 8 = 19$.",
+      "answer_key": {
+        "accepted": ["9", "x = 9", "9 = x"]
+      },
+      "solution_md": "Add $8$ to both sides: $3x = 27$. Divide by $3$: **$x = 9$**.\n\nCheck: $3 \\times 9 - 8 = 19$. Subtracting $8$ instead gives $3x = 11$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq37-which-is-equation",
+      "type": "mcq",
+      "stem_md": "Which of these is an equation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$P = 4s$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6t - 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6t - 5 = 31$"
+        },
+        {
+          "id": "d",
+          "text_md": "$A = \\frac{1}{2}bh$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "An equation has an unknown and an equals sign, and it can be solved: $6t - 5 = 31$ gives $t = 6$. $P = 4s$ and $A = \\frac{1}{2}bh$ are formulae: rules that link quantities, true for many values. $6t - 5$ is an expression: it has no equals sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "formula expression equation", "equations"]
+    },
+    {
+      "ref": "eq40-negative-x-term",
+      "type": "exact",
+      "stem_md": "Solve $25 - 4x = 5$.",
+      "answer_key": {
+        "accepted": ["5", "x = 5", "5 = x"]
+      },
+      "solution_md": "Add $4x$ to both sides: $25 = 5 + 4x$. Subtract $5$: $20 = 4x$. Divide by $4$: $x = 5$. Check: $25 - 4 \\times 5 = 5$. The answer $x = -5$ comes from losing the minus sign: $25 - 4 \\times (-5) = 45$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse operations", "equations"]
+    },
+    {
+      "ref": "eq02-subtract-first",
+      "type": "exact",
+      "stem_md": "Solve $6x - 11 = 25$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6", "6 = x"]
+      },
+      "solution_md": "Add $11$ to both sides: $6x = 36$. Divide both sides by $6$: **$x = 6$**.\n\nCheck: $6 \\times 6 - 11 = 25$. Subtracting $11$ instead gives $6x = 14$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two-step", "equations"]
+    },
+    {
+      "ref": "eq08-which-solution",
+      "type": "mcq",
+      "stem_md": "Which value of $x$ is the solution of $7x - 3 = 4x + 12$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$15$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Substitute each value and compare the two sides.\n\n- $x = 3$: $18$ and $24$.\n- $x = 5$: $35 - 3 = 32$ and $20 + 12 = 32$. Equal.\n- $x = 9$: $60$ and $48$.\n- $x = 15$: $102$ and $72$.\n\nOnly **$x = 5$** makes both sides equal. Solving gives the same: $3x = 15$, $x = 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "checking", "substitution", "equations"]
+    },
+    {
+      "ref": "eq42-which-is-formula",
+      "type": "mcq",
+      "stem_md": "Which of these is a formula?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9t + u$"
+        },
+        {
+          "id": "b",
+          "text_md": "$v = u + 9t$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9t + 4 = 31$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5t - 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A formula is a rule that links two or more quantities: $v = u + 9t$ links $v$, $u$ and $t$. $9t + 4 = 31$ is an equation (it has one unknown and gives $t = 3$), and $9t + u$ and $5t - 3$ are expressions (no equals sign).",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "formula expression equation", "equations"]
+    }
+  ],
+  "quiz": {
+    "title": "Solving equations: quiz",
+    "questions": [
+      {
+        "ref": "eq01-two-step"
+      },
+      {
+        "ref": "eq05-first-step"
+      },
+      {
+        "ref": "eq09-number-first"
+      },
+      {
+        "ref": "eq32-spare-two-step"
+      },
+      {
+        "ref": "eq37-which-is-equation"
+      },
+      {
+        "ref": "eq40-negative-x-term"
+      }
+    ]
+  }
+}

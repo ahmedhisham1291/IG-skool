@@ -1,0 +1,567 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Recurring decimals",
+    "summary": "Write a recurring decimal with dot notation."
+  },
+  "questions": [
+    {
+      "ref": "p04-which-recurs",
+      "type": "mcq",
+      "stem_md": "Which of these is a recurring decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.125$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.25$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.252525...$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "In $0.252525...$ the block $25$ repeats for ever, shown by the dots at the end. It is $0.\\dot{2}\\dot{5}$. The other three stop, so they are terminating decimals.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "recurring decimals"]
+    },
+    {
+      "ref": "p05-dot-two-digits",
+      "type": "mcq",
+      "stem_md": "How is $0.636363...$ written in dot notation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.6\\dot{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.\\dot{6}3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{6}\\dot{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.\\dot{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The block $63$ repeats, so a dot goes over its first digit $6$ and its last digit $3$: $0.\\dot{6}\\dot{3}$. The form $0.6\\dot{3}$ means $0.6333...$, and $0.\\dot{6}$ means $0.666...$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "dot notation"]
+    },
+    {
+      "ref": "p06-dot-meaning",
+      "type": "mcq",
+      "stem_md": "What does $0.1\\dot{2}$ mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.121212...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.12222...$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.1212$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.122$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The dot is over the $2$ only, so only the $2$ repeats: $0.1\\dot{2} = 0.12222...$ The number $0.121212...$ would be written $0.\\dot{1}\\dot{2}$, with a dot on both digits.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "dot notation"]
+    },
+    {
+      "ref": "p07-seven-ninths-3dp",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{7}{9}$ as a decimal, rounded to $3$ decimal places.",
+      "answer_key": {
+        "value": 0.7777777777777778,
+        "decimal_places": 3
+      },
+      "solution_md": "$9$ into $70$ goes $7$ times, remainder $7$, and the same step repeats, so $\\frac{7}{9} = 0.7777...$ To $3$ decimal places look at the fourth digit, $7$: it is $5$ or more, so round up. $0.778$. Writing $0.777$ cuts the decimal off instead of rounding it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring decimals", "rounding"]
+    },
+    {
+      "ref": "p10-compare-four-recurring",
+      "type": "mcq",
+      "stem_md": "Which is larger, $0.\\dot{4}$ or $0.45$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.45$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Write both to $3$ decimal places: $0.\\dot{4} = 0.444...$ and $0.45 = 0.450$. In the hundredths, $5$ is more than $4$, so $0.45$ is larger. The dot makes $0.\\dot{4}$ go on for ever, but every digit is only $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ordering", "recurring decimals"]
+    },
+    {
+      "ref": "p13-three-elevenths-2dp",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{3}{11}$ as a decimal, rounded to $2$ decimal places.",
+      "answer_key": {
+        "value": 0.2727272727272727,
+        "decimal_places": 2
+      },
+      "solution_md": "$11$ into $30$ goes $2$ times, remainder $8$; $11$ into $80$ goes $7$ times, remainder $3$; then it repeats. So $\\frac{3}{11} = 0.2727...$ The third digit is $2$, less than $5$, so round down: $0.27$. The answer $0.28$ rounds the wrong way.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring decimals", "rounding"]
+    },
+    {
+      "ref": "s04-eight-ninths-2dp",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{8}{9}$ as a decimal, rounded to $2$ decimal places.",
+      "answer_key": {
+        "value": 0.8888888888888888,
+        "decimal_places": 2
+      },
+      "solution_md": "$9$ into $80$ goes $8$ times, remainder $8$, again and again, so $\\frac{8}{9} = 0.888...$ The third digit is $8$, so round up: $0.89$. Writing $0.88$ cuts the decimal off instead of rounding.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring decimals", "rounding"]
+    },
+    {
+      "ref": "s05-order-list",
+      "type": "mcq",
+      "stem_md": "Which list is in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.58$, $\\frac{4}{7}$, $0.5\\dot{8}$, $0.\\dot{5}\\dot{8}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{4}{7}$, $0.5\\dot{8}$, $0.\\dot{5}\\dot{8}$, $0.58$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{4}{7}$, $0.58$, $0.\\dot{5}\\dot{8}$, $0.5\\dot{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.5\\dot{8}$, $0.\\dot{5}\\dot{8}$, $0.58$, $\\frac{4}{7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Write each to $4$ decimal places: $\\frac{4}{7} = 0.5714...$, $0.58 = 0.5800$, $0.\\dot{5}\\dot{8} = 0.5858...$, $0.5\\dot{8} = 0.5888...$ Comparing from the left gives $\\frac{4}{7}$, $0.58$, $0.\\dot{5}\\dot{8}$, $0.5\\dot{8}$. The last list is the right order but from largest to smallest.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "ordering", "recurring decimals"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "p15-nine-recurring-claim",
+      "type": "mcq",
+      "stem_md": "Menna says $0.\\dot{9} = 1$. Khaled says $0.\\dot{9}$ is a tiny bit less than $1$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Khaled is right: there is always a last $9$ missing, so it never reaches $1$."
+        },
+        {
+          "id": "b",
+          "text_md": "Khaled is right: $0.\\dot{9}$ rounds to $1$, but it is not equal to $1$."
+        },
+        {
+          "id": "c",
+          "text_md": "Menna is right: $\\frac{1}{9} = 0.\\dot{1}$, so $\\frac{9}{9} = 0.\\dot{9}$, and $\\frac{9}{9} = 1$."
+        },
+        {
+          "id": "d",
+          "text_md": "Neither: $0.\\dot{9}$ is the same as $0.9$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Follow the ninths: $\\frac{1}{9} = 0.\\dot{1}$, $\\frac{2}{9} = 0.\\dot{2}$, ..., $\\frac{8}{9} = 0.\\dot{8}$, so $\\frac{9}{9} = 0.\\dot{9}$. But $\\frac{9}{9} = 1$. So $0.\\dot{9} = 1$ exactly. A recurring decimal has no last digit, so nothing is missing, and $0.\\dot{9}$ is $0.999...$, not $0.9$.",
+      "tags": ["level-2", "reasoning", "recurring decimals", "explain"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "p16-calculator-last-digit",
+      "type": "mcq",
+      "stem_md": "A calculator shows $0.4444444444$ for $\\frac{4}{9}$ but $0.5555555556$ for $\\frac{5}{9}$. Why does the second one end in a $6$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{5}{9}$ is a terminating decimal that stops after ten digits."
+        },
+        {
+          "id": "b",
+          "text_md": "The screen is full, so the calculator rounds the last digit it shows: the $5$s really go on for ever."
+        },
+        {
+          "id": "c",
+          "text_md": "The digits of $\\frac{5}{9}$ really go $5, 5, 5, ...$ and then $6$."
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{5}{9}$ is a little more than $0.\\dot{5}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{5}{9} = 5 \\times 0.\\dot{1} = 0.\\dot{5}$, with $5$s for ever. The screen has room for $10$ digits; the next digit is $5$, so the last digit shown rounds up to $6$. For $\\frac{4}{9}$ the next digit is $4$, so it rounds down and stays $4$. $\\frac{5}{9}$ is exactly $0.\\dot{5}$, and it does not terminate, because $9 = 3^2$.",
+      "tags": ["level-2", "reasoning", "recurring decimals", "calculator"]
+    },
+    {
+      "ref": "e03-dot-meaning-two",
+      "type": "mcq",
+      "stem_md": "What does $0.\\dot{5}\\dot{1}$ mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.515151...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.51111...$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.55555...$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.5151$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Dots over the $5$ and the $1$ mean the block $51$ repeats for ever: $0.515151...$ The number $0.51111...$ would be $0.5\\dot{1}$, and $0.5151$ stops.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "dot notation"]
+    },
+    {
+      "ref": "e05-largest-three",
+      "type": "mcq",
+      "stem_md": "Which of these numbers is the largest?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.33$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.\\dot{3}\\dot{0}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Write each to $4$ decimal places: $0.\\dot{3} = 0.3333...$, $0.3 = 0.3000$, $0.33 = 0.3300$, $0.\\dot{3}\\dot{0} = 0.3030...$ Comparing from the left, $0.3333...$ is the largest. $0.33$ stops after two $3$s, so it is smaller.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ordering", "recurring decimals"]
+    },
+    {
+      "ref": "e08-sixth-dot",
+      "type": "mcq",
+      "stem_md": "$\\frac{1}{6} = 0.16666...$ How is this written in dot notation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{1}\\dot{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.1\\dot{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.16$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.\\dot{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Only the $6$ repeats, so only the $6$ gets a dot: $0.1\\dot{6}$. The form $0.\\dot{1}\\dot{6}$ means $0.161616...$, and $0.\\dot{6}$ means $0.666...$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "dot notation"]
+    },
+    {
+      "ref": "e09-not-equal-six",
+      "type": "mcq",
+      "stem_md": "Which of these is **not** equal to $0.\\dot{6}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{6}{9}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.666...$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.67$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$0.\\dot{6} = 0.666...$, which is $\\frac{6}{9} = \\frac{2}{3}$. The number $0.67$ is $0.\\dot{6}$ rounded to $2$ decimal places, so it is close but not equal: $0.670$ is more than $0.666...$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "recurring decimals"]
+    },
+    {
+      "ref": "e10-five-sevenths-3dp",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{5}{7}$ as a decimal, rounded to $3$ decimal places.",
+      "answer_key": {
+        "value": 0.7142857142857143,
+        "decimal_places": 3
+      },
+      "solution_md": "Divide: $7$ into $50$ is $7$ remainder $1$; $7$ into $10$ is $1$ remainder $3$; $7$ into $30$ is $4$ remainder $2$; $7$ into $20$ is $2$ remainder $6$. So $\\frac{5}{7} = 0.7142...$ The fourth digit is $2$, less than $5$, so $0.714$. The answer $1.4$ comes from $7 \\div 5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring decimals", "rounding", "short division"]
+    },
+    {
+      "ref": "e13-eleven-twelfths-2dp",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{13}{15}$ as a decimal, rounded to $2$ decimal places.",
+      "answer_key": {
+        "value": 0.8666666666666667,
+        "decimal_places": 2
+      },
+      "solution_md": "Divide: $15$ into $130$ is $8$ remainder $10$; $15$ into $100$ is $6$ remainder $10$, and the $6$ repeats. So $\\frac{13}{15} = 0.8\\dot{6} = 0.8666...$ The third digit is $6$, so round up: $0.87$. Writing $0.86$ cuts the decimal off instead of rounding.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring decimals", "rounding"]
+    },
+    {
+      "ref": "e16-digit-of-seven-elevenths",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{7}{11}$ as a decimal. What is the $15$th digit after the decimal point?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "Divide: $11$ into $70$ is $6$ remainder $4$; $11$ into $40$ is $3$ remainder $7$; then it repeats. So $\\frac{7}{11} = 0.\\dot{6}\\dot{3} = 0.636363...$ The digits in odd places ($1$st, $3$rd, $5$th, ...) are $6$ and those in even places are $3$. $15$ is odd, so the $15$th digit is $6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring decimals", "multi-step"]
+    },
+    {
+      "ref": "e17-block-of-two-sevenths",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{4}{7}$ as a decimal. How many digits are in the group that repeats?",
+      "answer_key": {
+        "value": 6,
+        "units": ["digits"]
+      },
+      "solution_md": "Divide $4$ by $7$. The remainders go $5$, $1$, $3$, $2$, $6$ and then $4$, where we started, and the digits are $5$, $7$, $1$, $4$, $2$, $8$. So $\\frac{4}{7} = 0.\\dot{5}7142\\dot{8}$: the group $571428$ has $6$ digits. A $10$-digit calculator screen shows $0.5714285714$, which does not show the whole group repeating.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring decimals", "short division"]
+    },
+    {
+      "ref": "e18-order-four",
+      "type": "exact",
+      "stem_md": "Here are four numbers: $A = 0.\\dot{4}\\dot{1}$, $B = 0.4\\dot{1}$, $C = \\frac{5}{12}$, $D = 0.41$. Write the letters in order of size, smallest first, separated by commas (for example P, Q, R, S).",
+      "answer_key": {
+        "accepted": ["D, B, A, C"]
+      },
+      "solution_md": "Write each to $4$ decimal places: $A = 0.4141...$, $B = 0.4111...$, $C = 5 \\div 12 = 0.4166...$, $D = 0.4100$. All start $0.41$. In the thousandths: $D$ has $0$, $B$ has $1$, $A$ has $4$ and $C$ has $6$. So the order is $D$, $B$, $A$, $C$. Ordering by how long the numbers look, or putting the fraction first, gives a wrong order.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "ordering", "recurring decimals"]
+    },
+    {
+      "ref": "e20-find-the-mistake",
+      "type": "mcq",
+      "stem_md": "Khaled works out $\\frac{5}{6}$ on his calculator and sees $0.8333333333$. He writes $\\frac{5}{6} = 0.\\dot{8}\\dot{3}$. What is his mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The decimal stops after ten digits, so it needs no dots."
+        },
+        {
+          "id": "b",
+          "text_md": "Only the $3$ repeats, so he should write $0.8\\dot{3}$."
+        },
+        {
+          "id": "c",
+          "text_md": "He divided the wrong way round: $\\frac{5}{6}$ is $6 \\div 5$."
+        },
+        {
+          "id": "d",
+          "text_md": "The last digit is rounded, so $\\frac{5}{6} = 0.8333333334$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Divide $5$ by $6$: $6$ into $50$ is $8$ remainder $2$, then $6$ into $20$ is $3$ remainder $2$, and the remainder $2$ comes back, so only the $3$ repeats: $0.8333... = 0.8\\dot{3}$. Dots over the $8$ and the $3$ mean $0.838383...$, a different number. The decimal does not stop: the screen just ran out of room.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "find the mistake", "dot notation"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e24-twelfths-build",
+      "type": "mcq",
+      "stem_md": "You know that $\\frac{1}{12} = 0.08\\dot{3}$. Which is $\\frac{5}{12}$ as a decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.41\\dot{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.40\\dot{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.4\\dot{1}\\dot{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.41\\dot{5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$5 \\times 0.08333... = 0.41666...$, because $5 \\times 0.08 = 0.4$ and $5 \\times 0.00333... = 0.01666...$ Only the $6$ repeats, so $\\frac{5}{12} = 0.41\\dot{6}$. The form $0.4\\dot{1}\\dot{6}$ means $0.416161...$, and $0.40\\dot{3}$ multiplies only the $8$.",
+      "tags": ["level-2", "reasoning", "unit fractions", "dot notation"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e25-minutes-recurring",
+      "type": "mcq",
+      "stem_md": "Training warm-up takes $44$ minutes. Which statement about $44$ minutes as a fraction of an hour is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is $\\frac{11}{15}$ of an hour, a recurring decimal: $0.\\dot{7}\\dot{3}$."
+        },
+        {
+          "id": "b",
+          "text_md": "It is $\\frac{11}{15}$ of an hour, a terminating decimal, because $15 = 3 \\times 5$ has a $5$."
+        },
+        {
+          "id": "c",
+          "text_md": "It is $0.44$ of an hour, a terminating decimal."
+        },
+        {
+          "id": "d",
+          "text_md": "It is $\\frac{11}{15}$ of an hour, a recurring decimal: $0.7\\dot{3}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$\\frac{44}{60} = \\frac{11}{15}$ in its simplest form. $15 = 3 \\times 5$ has the prime $3$, so it recurs. Divide: $15$ into $110$ is $7$ remainder $5$; $15$ into $50$ is $3$ remainder $5$, and the $3$ repeats. So it is $0.7333... = 0.7\\dot{3}$. The form $0.\\dot{7}\\dot{3}$ means $0.737373...$, and $0.44$ treats an hour as $100$ minutes.",
+      "tags": ["level-2", "reasoning", "context", "recurring decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Recurring decimals: quiz",
+    "questions": [
+      {
+        "ref": "p04-which-recurs"
+      },
+      {
+        "ref": "p05-dot-two-digits"
+      },
+      {
+        "ref": "p06-dot-meaning"
+      },
+      {
+        "ref": "p07-seven-ninths-3dp"
+      },
+      {
+        "ref": "p10-compare-four-recurring"
+      },
+      {
+        "ref": "p13-three-elevenths-2dp"
+      },
+      {
+        "ref": "s04-eight-ninths-2dp"
+      },
+      {
+        "ref": "s05-order-list"
+      },
+      {
+        "ref": "p15-nine-recurring-claim"
+      },
+      {
+        "ref": "p16-calculator-last-digit"
+      }
+    ]
+  }
+}

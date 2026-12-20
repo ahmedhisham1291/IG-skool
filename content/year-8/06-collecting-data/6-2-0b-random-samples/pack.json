@@ -1,0 +1,237 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Random samples",
+    "summary": "Choose a random sample, for example with random numbers."
+  },
+  "questions": [
+    {
+      "ref": "q04-random-meaning",
+      "type": "mcq",
+      "stem_md": "Which sentence describes a random sample?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The people who are easiest to reach are chosen"
+        },
+        {
+          "id": "b",
+          "text_md": "Only the people who want to take part are chosen"
+        },
+        {
+          "id": "c",
+          "text_md": "Every member of the population has the same chance of being chosen"
+        },
+        {
+          "id": "d",
+          "text_md": "The first people on the list are chosen"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "In a random sample every member has the **same chance** of being chosen, and nobody decides who is in it. The people easiest to reach, volunteers and the first on a list are not chosen by chance.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sampling", "random sample"]
+    },
+    {
+      "ref": "q05-names-in-box",
+      "type": "mcq",
+      "stem_md": "Miss Dina wants to choose $4$ students from her class of $30$ to plant trees. Which method gives a random sample?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Choose the $4$ students who sit nearest the door"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask who would like to go and take the first $4$ hands up"
+        },
+        {
+          "id": "c",
+          "text_md": "Choose the $4$ students with the best marks in science"
+        },
+        {
+          "id": "d",
+          "text_md": "Put each name on the same size of card, mix the cards in a box and draw $4$ without looking"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Drawing names from identical, mixed cards without looking gives every student the same chance. Seats near the door, volunteers and the best marks are all chosen by a person or a habit, so those samples are not random.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sampling", "random sample"]
+    },
+    {
+      "ref": "q06-random-digits",
+      "type": "mcq",
+      "stem_md": "A club has $60$ members, numbered $01$ to $60$. The random numbers are 38 71 05 38 60 92 17. Numbers that are not on the list, and repeats, are skipped. Which $4$ members are chosen?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$38$, $71$, $05$, $38$"
+        },
+        {
+          "id": "b",
+          "text_md": "$38$, $05$, $60$, $17$"
+        },
+        {
+          "id": "c",
+          "text_md": "$38$, $05$, $38$, $60$"
+        },
+        {
+          "id": "d",
+          "text_md": "$38$, $71$, $05$, $60$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$38$ is on the list. $71$ is more than $60$: skip it. $05$ is on the list. $38$ again is a repeat: skip it. $60$ is on the list. $92$ is more than $60$: skip it. $17$ is on the list. So the members are $38$, $05$, $60$ and $17$. Keeping $71$ or the second $38$ is the mistake in the other answers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "sampling", "random numbers"]
+    },
+    {
+      "ref": "s03-random-digits",
+      "type": "mcq",
+      "stem_md": "A team has $50$ players, numbered $01$ to $50$. The random numbers are 23 50 77 09 23 41. Numbers not on the list, and repeats, are skipped. Which $4$ players are chosen?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$23$, $50$, $77$, $09$"
+        },
+        {
+          "id": "b",
+          "text_md": "$23$, $09$, $41$ and one more number is needed"
+        },
+        {
+          "id": "c",
+          "text_md": "$23$, $50$, $09$, $41$"
+        },
+        {
+          "id": "d",
+          "text_md": "$23$, $50$, $09$, $23$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$23$ is on the list. $50$ is on the list, as the list goes up to $50$. $77$ is more than $50$: skip it. $09$ is on the list. $23$ again is a repeat: skip it. $41$ is on the list. So the players are $23$, $50$, $09$ and $41$. Skipping $50$ is a common slip.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "sampling", "random numbers"]
+    },
+    {
+      "ref": "e03-random-method",
+      "type": "mcq",
+      "stem_md": "A school has $500$ students. Which method gives a random sample of $5$ students?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Number the students $001$ to $500$ and use random numbers to choose $5$ different numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask the first $5$ students who arrive at school"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask $5$ students from the chess club"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask $5$ students who offer to help"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Numbering every student and using random numbers gives each of the $500$ the same chance. The first to arrive, a club and volunteers are all groups chosen by habit or choice, so they are not random.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sampling", "random numbers"]
+    },
+    {
+      "ref": "e08-not-random-hat",
+      "type": "mcq",
+      "stem_md": "Names are drawn from a box to choose a sample. Which of these would stop the sample being random?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The box is shaken before each draw"
+        },
+        {
+          "id": "b",
+          "text_md": "Some names are written on bigger cards than others"
+        },
+        {
+          "id": "c",
+          "text_md": "The cards are folded the same way"
+        },
+        {
+          "id": "d",
+          "text_md": "The person drawing does not look into the box"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A bigger card is easier to grab, so those names have a better chance of being drawn: the sample is no longer random. Shaking the box, folding the cards the same way and not looking all help keep it random.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "sampling", "random sample"]
+    },
+    {
+      "ref": "e10-random-digits",
+      "type": "mcq",
+      "stem_md": "A club has $90$ members, numbered $01$ to $90$. The random numbers are 07 93 41 07 88 00 56. Numbers not on the list, and repeats, are skipped. Which $4$ members are chosen?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$07$, $41$, $88$, $56$"
+        },
+        {
+          "id": "b",
+          "text_md": "$07$, $93$, $41$, $07$"
+        },
+        {
+          "id": "c",
+          "text_md": "$07$, $41$, $07$, $88$"
+        },
+        {
+          "id": "d",
+          "text_md": "$07$, $41$, $88$, $00$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$07$ is on the list. $93$ is more than $90$: skip it. $41$ is on the list. $07$ again is a repeat: skip it. $88$ is on the list. $00$ is not a member: skip it. $56$ is on the list. So the members are $07$, $41$, $88$ and $56$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "sampling", "random numbers"]
+    }
+  ],
+  "quiz": {
+    "title": "Random samples: quiz",
+    "questions": [
+      {
+        "ref": "q04-random-meaning"
+      },
+      {
+        "ref": "q05-names-in-box"
+      },
+      {
+        "ref": "q06-random-digits"
+      },
+      {
+        "ref": "s03-random-digits"
+      }
+    ]
+  }
+}

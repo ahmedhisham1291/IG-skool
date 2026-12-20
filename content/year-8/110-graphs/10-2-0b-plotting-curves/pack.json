@@ -1,0 +1,123 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Plotting curves",
+    "summary": "Plot a simple curve from a table of values."
+  },
+  "questions": [
+    {
+      "ref": "pg14-curve-table",
+      "type": "exact",
+      "stem_md": "Complete the table of values for $y = x^2 - 6$ for $x = -2, -1, 0, 1, 2$. Write the five outputs in order, separated by commas.",
+      "answer_key": {
+        "accepted": ["-2, -5, -6, -5, -2"]
+      },
+      "solution_md": "Square, then subtract $6$: $4 - 6 = -2$, $1 - 6 = -5$, $0 - 6 = -6$, $1 - 6 = -5$, $4 - 6 = -2$: **$-2, -5, -6, -5, -2$**.\n\n$-10, -7, -6, -5, -2$ treats $(-2)^2$ as $-4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "curves", "table of values"]
+    },
+    {
+      "ref": "pg15-join-curve",
+      "type": "mcq",
+      "stem_md": "The points of a table for $y = x^2 + 1$ are plotted. How should you join them?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "With one smooth curve drawn by hand"
+        },
+        {
+          "id": "b",
+          "text_md": "With a ruler, point to point"
+        },
+        {
+          "id": "c",
+          "text_md": "With one ruled straight line through the first and last points"
+        },
+        {
+          "id": "d",
+          "text_md": "They should not be joined"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The points of $y = x^2 + 1$ are not in a straight line: they lie on a curve. Join them with **one smooth curve, drawn by hand**.\n\nStraight pieces between the points give sharp corners that are not on the graph.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "curves"]
+    },
+    {
+      "ref": "pg16-lowest-point",
+      "type": "exact",
+      "stem_md": "What are the coordinates of the lowest point of the graph of $y = x^2 + 7$?",
+      "answer_key": {
+        "accepted": ["(0, 7)", "0, 7"]
+      },
+      "solution_md": "$x^2$ is never negative, and it is smallest, $0$, when $x = 0$. Then $y = 7$: the lowest point is **$(0, 7)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "curves"]
+    },
+    {
+      "ref": "pg18-two-x-values",
+      "type": "mcq",
+      "stem_md": "On the graph of $y = x^2 - 7$, which $x$ values give $y = 9$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ and $-4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ only"
+        },
+        {
+          "id": "c",
+          "text_md": "$16$ and $-16$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-4$ only"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$x^2 - 7 = 9$, so $x^2 = 16$. Both $4^2$ and $(-4)^2$ are $16$, so **$x = 4$ and $x = -4$**: the curve is symmetrical.\n\n$16$ is $x^2$, not $x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "curves"]
+    },
+    {
+      "ref": "ex20-curve-value",
+      "type": "exact",
+      "stem_md": "A table of values is made for $y = x^2 + 4$. Find $y$ when $x = -2$.",
+      "answer_key": {
+        "accepted": ["8", "y = 8"]
+      },
+      "solution_md": "Square first: $(-2)^2 = 4$, then add $4$: $y = 4 + 4 =$ **$8$**.\n\n$-4 + 4 = 0$ squares only the $2$ and keeps the minus sign: the square of a negative number is positive.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "curves"]
+    }
+  ],
+  "quiz": {
+    "title": "Plotting curves: quiz",
+    "questions": [
+      {
+        "ref": "pg14-curve-table"
+      },
+      {
+        "ref": "pg15-join-curve"
+      },
+      {
+        "ref": "pg16-lowest-point"
+      },
+      {
+        "ref": "pg18-two-x-values"
+      }
+    ]
+  }
+}

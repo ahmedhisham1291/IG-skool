@@ -1,0 +1,230 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Comparing pie charts",
+    "summary": "Compare two pie charts, knowing they show proportions."
+  },
+  "questions": [
+    {
+      "ref": "rd04-parts-of-whole",
+      "type": "mcq",
+      "stem_md": "A family wants to show how its monthly money is shared between food, rent, transport and savings, so that each part is seen as a fraction of all the money. Which chart fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A frequency diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The question is about **parts of one whole**, so a pie chart fits best: each sector's angle shows that part's share. A time series graph shows change over time, a frequency diagram shows grouped measurements, and a stem-and-leaf diagram lists every value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "pie charts"]
+    },
+    {
+      "ref": "rd05-pie-angle",
+      "type": "numeric",
+      "stem_md": "In a survey, $60$ students chose their favourite sport. $15$ of them chose basketball. In a pie chart of the results, what is the angle of the basketball sector?",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Angle $= \\frac{15}{60} \\times 360^\\circ = \\frac{1}{4} \\times 360^\\circ = 90^\\circ$. A common mistake is to use $15$ as the angle; the angle shows the share of $360^\\circ$, not the number itself.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "pie charts"]
+    },
+    {
+      "ref": "rd10-two-pies",
+      "type": "numeric",
+      "stem_md": "School A has $240$ students and School B has $480$. In each school's pie chart, the sector for walking to school is $90^\\circ$. How many more students walk to school at School B than at School A?",
+      "answer_key": {
+        "value": 60,
+        "units": ["students", "pupils", "people"]
+      },
+      "solution_md": "$90^\\circ$ is $\\frac{90}{360} = \\frac{1}{4}$ of each pie. School A: $\\frac{1}{4} \\times 240 = 60$. School B: $\\frac{1}{4} \\times 480 = 120$. $120 - 60 = 60$ more. The sectors are the same size, but they stand for different numbers, because the schools are different sizes; the answer is not $0$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "representing data", "pie charts", "two sets of data"]
+    },
+    {
+      "ref": "rd37-pie-total",
+      "type": "numeric",
+      "stem_md": "A pie chart has three sectors of $150^\\circ$, $90^\\circ$ and $120^\\circ$. The $90^\\circ$ sector stands for $24$ people. How many people are there in total?",
+      "answer_key": {
+        "value": 96,
+        "units": ["students", "pupils", "people"]
+      },
+      "solution_md": "$90^\\circ$ is $\\frac{90}{360} = \\frac{1}{4}$ of the circle, so $24$ people are a quarter of the total. Total $= 24 \\times 4 = 96$. Check: $150^\\circ$ is $\\frac{150}{360} \\times 96 = 40$ and $120^\\circ$ is $32$, and $40 + 24 + 32 = 96$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "representing data", "pie charts"]
+    },
+    {
+      "ref": "rd51-pie-angle-reading",
+      "type": "numeric",
+      "stem_md": "$72$ people were asked what they read most. $26$ said comics. What is the angle of the comics sector in a pie chart?",
+      "answer_key": {
+        "value": 130,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Each person is $360^\\circ \\div 72 = 5^\\circ$. Comics: $26 \\times 5^\\circ = 130^\\circ$. Using $26^\\circ$ forgets to share out the $360^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "pie charts"]
+    },
+    {
+      "ref": "rd53-two-pies-walk",
+      "type": "numeric",
+      "stem_md": "Club A has $90$ members and Club B has $150$. In Club A's pie chart the sector for members who cycle is $100^\\circ$; in Club B's it is $72^\\circ$. How many more members cycle in Club B than in Club A?",
+      "answer_key": {
+        "value": 5,
+        "units": ["members", "people"]
+      },
+      "solution_md": "Club A: $\\frac{100}{360} \\times 90 = 25$. Club B: $\\frac{72}{360} \\times 150 = \\frac{1}{5} \\times 150 = 30$. $30 - 25 = 5$ more in Club B, even though its sector is smaller.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "representing data", "pie charts", "two sets of data"]
+    },
+    {
+      "ref": "rd23-pie-angle-drama",
+      "type": "numeric",
+      "stem_md": "$36$ students chose an after-school club. $8$ of them chose drama. What is the angle of the drama sector in a pie chart?",
+      "answer_key": {
+        "value": 80,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Each student is $360^\\circ \\div 36 = 10^\\circ$. Drama: $8 \\times 10^\\circ = 80^\\circ$. Using $8^\\circ$ forgets to share out the $360^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "pie charts"]
+    },
+    {
+      "ref": "rd26-sector-to-number",
+      "type": "numeric",
+      "stem_md": "A pie chart shows how $180$ people travel to work. The bus sector is $120^\\circ$. How many people travel by bus?",
+      "answer_key": {
+        "value": 60,
+        "units": ["students", "pupils", "people"]
+      },
+      "solution_md": "$120^\\circ$ is $\\frac{120}{360} = \\frac{1}{3}$ of the circle. $\\frac{1}{3} \\times 180 = 60$ people. The answer is not $120$: that is the angle, not the number of people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "pie charts"]
+    },
+    {
+      "ref": "rd32-two-pies-difference",
+      "type": "numeric",
+      "stem_md": "School A has $300$ students and School B has $500$. In School A's pie chart the sector for the choir is $72^\\circ$; in School B's it is $54^\\circ$. How many more students sing in the choir at School B than at School A?",
+      "answer_key": {
+        "value": 15,
+        "units": ["students", "pupils", "people"]
+      },
+      "solution_md": "School A: $\\frac{72}{360} \\times 300 = \\frac{1}{5} \\times 300 = 60$. School B: $\\frac{54}{360} \\times 500 = \\frac{3}{20} \\times 500 = 75$. $75 - 60 = 15$ more at School B, even though its sector is smaller. A smaller sector of a bigger pie can stand for more people.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "representing data", "pie charts", "two sets of data"]
+    },
+    {
+      "ref": "rd36-proportion-walk",
+      "type": "numeric",
+      "stem_md": "In class 8C, $15$ of the $25$ students walk to school. In class 8D, $18$ of the $40$ students walk. Which class has the bigger proportion of walkers? Give that class's percentage.",
+      "answer_key": {
+        "value": 60,
+        "units": ["%", "percent", "per cent"]
+      },
+      "solution_md": "8C: $\\frac{15}{25} = 0.6 = 60\\%$. 8D: $\\frac{18}{40} = 0.45 = 45\\%$. 8D has more walkers ($18$), but 8C has the bigger proportion: $60\\%$. Answering $45$ gives 8D's percentage, the smaller one.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "representing data", "two sets of data", "proportion"]
+    },
+    {
+      "ref": "rd41-pies-claim",
+      "type": "mcq",
+      "stem_md": "School P has $120$ Year 8 students and School Q has $360$. In P's pie chart the football sector is $120^\\circ$; in Q's it is $60^\\circ$. Karim says: \"More students like football at School P, because its sector is bigger.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Karim is right: $120^\\circ$ is twice $60^\\circ$, so P has twice as many."
+        },
+        {
+          "id": "b",
+          "text_md": "Karim is wrong: P has $40$ and Q has $60$, so Q has more, though a smaller fraction."
+        },
+        {
+          "id": "c",
+          "text_md": "Karim is wrong: both schools have $60$ students who like football."
+        },
+        {
+          "id": "d",
+          "text_md": "Nobody can tell without the angles of the other sectors."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "P: $\\frac{120}{360} \\times 120 = 40$. Q: $\\frac{60}{360} \\times 360 = 60$. So Q has more football fans, while P has the bigger **fraction** ($\\frac{1}{3}$ against $\\frac{1}{6}$). The angles and totals are enough; the other sectors are not needed.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "find the mistake",
+        "multi-step",
+        "representing data",
+        "pie charts",
+        "two sets of data"
+      ]
+    },
+    {
+      "ref": "rd44-sector-difference",
+      "type": "numeric",
+      "stem_md": "A pie chart shows how $240$ people travel to work. The bus sector is $30^\\circ$ bigger than the car sector. How many more people travel by bus than by car?",
+      "answer_key": {
+        "value": 20,
+        "units": ["students", "pupils", "people", "more", "more people"]
+      },
+      "solution_md": "The difference between the sectors is $30^\\circ$, and $30^\\circ$ is $\\frac{30}{360} = \\frac{1}{12}$ of the circle. So the difference in people is $\\frac{1}{12} \\times 240 = 20$. You do not need the size of either sector. The answer is not $30$: that is the difference in degrees, not in people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "pie charts"]
+    }
+  ],
+  "quiz": {
+    "title": "Comparing pie charts: quiz",
+    "questions": [
+      {
+        "ref": "rd04-parts-of-whole"
+      },
+      {
+        "ref": "rd05-pie-angle"
+      },
+      {
+        "ref": "rd10-two-pies"
+      },
+      {
+        "ref": "rd37-pie-total"
+      },
+      {
+        "ref": "rd51-pie-angle-reading"
+      },
+      {
+        "ref": "rd53-two-pies-walk"
+      }
+    ]
+  }
+}

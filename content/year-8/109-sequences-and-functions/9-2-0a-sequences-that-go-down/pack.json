@@ -1,0 +1,268 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Sequences that go down",
+    "summary": "Find the nth term of a decreasing or fractional linear sequence."
+  },
+  "questions": [
+    {
+      "ref": "q08-decreasing-term",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $30 - 4n$. Find the $5$th term.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "Put $n = 5$: $30 - 4 \\times 5 = 30 - 20 = 10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency", "decreasing"]
+    },
+    {
+      "ref": "q09-decreasing-nth-term",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $25$, $22$, $19$, $16$, ... Write it in its simplest form, such as $5n + 1$.",
+      "answer_key": {
+        "accepted": ["28 - 3n", "term = 28 - 3n", "T = 28 - 3n", "nth term = 28 - 3n"]
+      },
+      "solution_md": "The terms go down by $3$, so the difference is $-3$: compare with $-3n$, which gives $-3$, $-6$, $-9$, $-12$. Each term is $28$ more ($25 - (-3) = 28$), so the $n$th term is $28 - 3n$. Check: $28 - 3 \\times 4 = 16$. $3n + 22$ loses the minus sign and goes up instead.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "decreasing"]
+    },
+    {
+      "ref": "s03-which-term-down",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $61 - 4n$. Which term is $13$? Give its position $n$.",
+      "answer_key": {
+        "value": 12,
+        "kind": "position"
+      },
+      "solution_md": "Solve $61 - 4n = 13$: take $13$ from $61$ to get $4n = 48$, so $n = 12$. Check: $61 - 48 = 13$. It is the $12$th term.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "decreasing"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q14-quarter-n-term",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $\\frac{1}{4}n + 5$. Find the $6$th term.",
+      "answer_key": {
+        "value": 6.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Substitute $n = 6$: $\\frac{1}{4} \\times 6 + 5 = 1\\frac{1}{2} + 5 = 6\\frac{1}{2}$. You may write it as $6.5$ or $\\frac{13}{2}$. A common slip is $\\frac{1}{4} \\times (6 + 5) = 2\\frac{3}{4}$: do the multiplication first, then add.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "fractions"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q15-decimal-nth-term",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $2.4$, $3$, $3.6$, $4.2$, ... Write it in its simplest form, such as $5n + 1$.",
+      "answer_key": {
+        "accepted": ["0.6n + 1.8", "term = 0.6n + 1.8", "T = 0.6n + 1.8", "nth term = 0.6n + 1.8"]
+      },
+      "solution_md": "The difference is $0.6$, so compare with $0.6n$: $0.6$, $1.2$, $1.8$, $2.4$. Each term is $1.8$ more: $2.4 - 0.6 = 1.8$. The $n$th term is $0.6n + 1.8$. Check: $0.6 \\times 4 + 1.8 = 4.2$. Writing $0.6n + 2.4$ uses the first term as the adjustment, which gives $3$ first.",
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "decimals"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q16-which-goes-down",
+      "type": "mcq",
+      "stem_md": "Which $n$th term gives a sequence whose terms go down?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3n - 20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2}n + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$15 - 2n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n - 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Look at the number in front of $n$. In $15 - 2n$ it is $-2$, so the terms go down by $2$: $13$, $11$, $9$, ... In $3n - 20$, $\\frac{1}{2}n + 4$ and $n - 1$ it is positive ($3$, $\\frac{1}{2}$ and $1$), so those go up, even though $3n - 20$ starts below zero.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "decreasing"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "s07-half-down",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $7$, $6\\frac{1}{2}$, $6$, $5\\frac{1}{2}$, ... Write it in its simplest form, such as $5n + 1$.",
+      "answer_key": {
+        "accepted": [
+          "7 1/2 - 1/2n",
+          "term = 7 1/2 - 1/2n",
+          "T = 7 1/2 - 1/2n",
+          "nth term = 7 1/2 - 1/2n",
+          "7.5 - 0.5n",
+          "term = 7.5 - 0.5n",
+          "T = 7.5 - 0.5n",
+          "nth term = 7.5 - 0.5n",
+          "15/2 - 1/2n",
+          "7.5 - n/2",
+          "7 1/2 - n/2",
+          "7.5 - 1/2n"
+        ]
+      },
+      "solution_md": "The difference is $-\\frac{1}{2}$, so compare with $-\\frac{1}{2}n$: $-\\frac{1}{2}$, $-1$, $-1\\frac{1}{2}$, $-2$. Each term is $7\\frac{1}{2}$ more: $7 - (-\\frac{1}{2}) = 7\\frac{1}{2}$. The $n$th term is $7\\frac{1}{2} - \\frac{1}{2}n$. Check: $7\\frac{1}{2} - 2 = 5\\frac{1}{2}$. $7 - \\frac{1}{2}n$ starts at $6\\frac{1}{2}$, so it is wrong.",
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "fractions", "decreasing"]
+    },
+    {
+      "ref": "e03-negative-difference",
+      "type": "numeric",
+      "stem_md": "Find the common difference of $41$, $34$, $27$, $20$, ...",
+      "answer_key": {
+        "value": -7
+      },
+      "solution_md": "Each term is $7$ less than the one before: $34 - 41 = -7$. The terms go down, so the difference is negative: $-7$, not $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency", "decreasing"]
+    },
+    {
+      "ref": "e07-decreasing-third",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $50 - 6n$. Find the $3$rd term.",
+      "answer_key": {
+        "value": 32
+      },
+      "solution_md": "Put $n = 3$: $50 - 6 \\times 3 = 50 - 18 = 32$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency", "decreasing"]
+    },
+    {
+      "ref": "e11-nth-term-down",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $47$, $42$, $37$, $32$, ... Write it in its simplest form, such as $5n + 1$.",
+      "answer_key": {
+        "accepted": ["52 - 5n", "term = 52 - 5n", "T = 52 - 5n", "nth term = 52 - 5n"]
+      },
+      "solution_md": "The difference is $-5$, so compare with $-5n$: $-5$, $-10$, $-15$, $-20$. Each term is $52$ more ($47 - (-5) = 52$), so the $n$th term is $52 - 5n$. Check: $52 - 5 \\times 4 = 32$. $5n + 42$ loses the minus sign, and $47 - 5n$ uses the first term as the adjustment.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "decreasing"]
+    },
+    {
+      "ref": "e20-hany-mistake",
+      "type": "numeric",
+      "stem_md": "Hany writes the $n$th term of $11$, $8$, $5$, $2$, ... as $3n + 8$. His rule is wrong. Find the correct $10$th term of the sequence.",
+      "answer_key": {
+        "value": -16
+      },
+      "solution_md": "The terms go down by $3$, so the difference is $-3$, not $3$: compare with $-3n$, which gives $-3$, $-6$, $-9$, $-12$. Each term is $14$ more ($11 - (-3) = 14$), so the $n$th term is $14 - 3n$. Check: $14 - 3 \\times 4 = 2$.\n\nThe $10$th term is $14 - 3 \\times 10 = 14 - 30 = -16$. Hany's rule gives $3 \\times 10 + 8 = 38$, and it goes up instead of down.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-3", "find the mistake", "decreasing"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e21-decimal-term",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $0.4n + 2.6$. Find the $7$th term.",
+      "answer_key": {
+        "value": 5.4
+      },
+      "solution_md": "Substitute $n = 7$: $0.4 \\times 7 + 2.6 = 2.8 + 2.6 = 5.4$. Adding first, $0.4 \\times (7 + 2.6)$, gives $3.84$, which is wrong.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "decimals"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "e22-fraction-nth-term",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $1\\frac{1}{4}$, $2$, $2\\frac{3}{4}$, $3\\frac{1}{2}$, ... Write it in its simplest form, such as $5n + 1$.",
+      "answer_key": {
+        "accepted": [
+          "3/4n + 1/2",
+          "term = 3/4n + 1/2",
+          "T = 3/4n + 1/2",
+          "nth term = 3/4n + 1/2",
+          "0.75n + 0.5",
+          "term = 0.75n + 0.5",
+          "T = 0.75n + 0.5",
+          "nth term = 0.75n + 0.5",
+          "3n/4 + 1/2",
+          "(3/4)n + 1/2",
+          "0.75n + 1/2",
+          "3/4n + 0.5"
+        ]
+      },
+      "solution_md": "The difference is $\\frac{3}{4}$, so compare with $\\frac{3}{4}n$: $\\frac{3}{4}$, $1\\frac{1}{2}$, $2\\frac{1}{4}$, $3$. Each term is $\\frac{1}{2}$ more: $1\\frac{1}{4} - \\frac{3}{4} = \\frac{1}{2}$. The $n$th term is $\\frac{3}{4}n + \\frac{1}{2}$ (or $0.75n + 0.5$). Check: $\\frac{3}{4} \\times 4 + \\frac{1}{2} = 3\\frac{1}{2}$. Writing $\\frac{3}{4}n + 1\\frac{1}{4}$ uses the first term as the adjustment.",
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "fractions"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e23-why-not",
+      "type": "mcq",
+      "stem_md": "Selim says the $n$th term of $30$, $26$, $22$, $18$, ... is $4n + 26$. Which reason shows at once that he is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The terms go down, so the number in front of $n$ must be negative"
+        },
+        {
+          "id": "b",
+          "text_md": "The number added must be the first term, $30$"
+        },
+        {
+          "id": "c",
+          "text_md": "The difference is $4$, so the $n$th term must be $n + 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "An $n$th term cannot have a number bigger than $20$ in it"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$4n + 26$ does give $30$ first, but then $34$, $38$, ...: it goes up by $4$. The terms go down, so the number in front of $n$ must be negative. The correct $n$th term is $34 - 4n$. Option b is the first-term mistake, c puts the difference in the wrong place, and d is not a rule at all.",
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "explain", "decreasing"]
+    }
+  ],
+  "quiz": {
+    "title": "Sequences that go down: quiz",
+    "questions": [
+      {
+        "ref": "q08-decreasing-term"
+      },
+      {
+        "ref": "q09-decreasing-nth-term"
+      },
+      {
+        "ref": "s03-which-term-down"
+      },
+      {
+        "ref": "q14-quarter-n-term"
+      },
+      {
+        "ref": "q15-decimal-nth-term"
+      },
+      {
+        "ref": "q16-which-goes-down"
+      },
+      {
+        "ref": "s07-half-down"
+      }
+    ]
+  }
+}

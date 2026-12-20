@@ -20,13 +20,14 @@ const VOICE = {
 test('lesson folders are found in course order with their keys', () => {
   const lessons = discover(content).filter((l) => l.year === 8);
   assert.ok(lessons.length >= 4);
-  assert.equal(lessons[0].key, 'year-8/01-integers/1-1-factors-multiples-primes');
+  assert.equal(lessons[0].key.split('/')[1], '01-integers');
   assert.deepEqual(lessons[0].unit, { position: 1, title: 'Integers' });
   assert.deepEqual(
     lessons.slice(0, 4).map((l) => l.position),
     [0, 1, 2, 3],
   );
-  assert.ok(lessons[0].hasLab && lessons[0].hasVideo);
+  const recap = lessons.find((l) => l.key === 'year-8/01-integers/1-1-factors-multiples-primes');
+  assert.ok(recap.hasLab && recap.hasVideo);
   assert.deepEqual(unitOf('12-ratio-and-proportion'), {
     position: 12,
     title: 'Ratio and proportion',

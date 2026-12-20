@@ -1,0 +1,252 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Terminating or recurring",
+    "summary": "Tell from the denominator whether a fraction terminates or recurs."
+  },
+  "questions": [
+    {
+      "ref": "p08-which-terminates",
+      "type": "mcq",
+      "stem_md": "Which fraction gives a terminating decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{7}{16}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{2}{9}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "All four are in simplest form. $16 = 2^4$ has only the prime $2$, so $\\frac{7}{16}$ terminates: $0.4375$. The others have a prime other than $2$ and $5$ in the denominator: $6 = 2 \\times 3$, $7$, and $9 = 3^2$, so they recur.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "terminating decimals", "prime factors"]
+    },
+    {
+      "ref": "p09-claim-three-fifteenths",
+      "type": "mcq",
+      "stem_md": "Khaled says: \"$\\frac{3}{15}$ gives a recurring decimal, because $15 = 3 \\times 5$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Khaled is right: $15$ has the prime factor $3$."
+        },
+        {
+          "id": "b",
+          "text_md": "Khaled is wrong: $\\frac{3}{15} = \\frac{1}{5} = 0.2$, which terminates."
+        },
+        {
+          "id": "c",
+          "text_md": "Khaled is wrong: a fraction with $5$ in its denominator always terminates."
+        },
+        {
+          "id": "d",
+          "text_md": "Khaled is right: $3 \\div 15$ never ends."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Simplify first. $\\frac{3}{15} = \\frac{1}{5}$, and $5$ has no prime factor other than $5$, so it terminates: $\\frac{1}{5} = 0.2$. Khaled tested the denominator before simplifying. A $5$ in the denominator is not enough on its own: $\\frac{1}{15} = 0.0\\dot{6}$ recurs.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "terminating decimals", "explain"]
+    },
+    {
+      "ref": "s02-which-terminates",
+      "type": "mcq",
+      "stem_md": "Which fraction gives a terminating decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{15}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{11}{32}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{18}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{3}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "All are in simplest form. $32 = 2^5$ has only the prime $2$, so $\\frac{11}{32}$ terminates: $0.34375$. The others recur: $15 = 3 \\times 5$, $18 = 2 \\times 3^2$ and $3$ all contain the prime $3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "terminating decimals", "prime factors"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "p17-minutes-fraction",
+      "type": "mcq",
+      "stem_md": "A microbus ride takes $48$ minutes. Which statement about $48$ minutes as a fraction of an hour is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is $\\frac{4}{5}$ of an hour, a recurring decimal, because $60$ has the prime factor $3$."
+        },
+        {
+          "id": "b",
+          "text_md": "It is $0.48$ of an hour, a terminating decimal."
+        },
+        {
+          "id": "c",
+          "text_md": "It is $\\frac{4}{5}$ of an hour, a recurring decimal, because $48 = 2^4 \\times 3$."
+        },
+        {
+          "id": "d",
+          "text_md": "It is $\\frac{4}{5}$ of an hour, which is $0.8$: a terminating decimal."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "An hour has $60$ minutes, so $48$ minutes is $\\frac{48}{60} = \\frac{4}{5}$ of an hour. In its simplest form the denominator is $5$, so it terminates: $\\frac{4}{5} = 0.8$. The $3$ in $60$ cancels when you simplify. $0.48$ treats an hour as $100$ minutes.",
+      "tags": ["level-2", "reasoning", "context", "terminating decimals"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "s07-thirty-seconds",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{3}{32}$ as a decimal.",
+      "answer_key": {
+        "value": 0.09375
+      },
+      "solution_md": "$32 = 2^5$, so it terminates. Short division of $3.00000$ by $32$: $30$ is $0$ remainder $30$; $300$ is $9$ remainder $12$; $120$ is $3$ remainder $24$; $240$ is $7$ remainder $16$; $160$ is $5$ remainder $0$. So $\\frac{3}{32} = 0.09375$. Or: $\\frac{1}{32}$ is half of $\\frac{1}{16} = 0.0625$, so $0.03125$, and $3 \\times 0.03125 = 0.09375$.",
+      "tags": ["level-2", "reasoning", "fractions to decimals", "terminating decimals"]
+    },
+    {
+      "ref": "e04-which-recurs",
+      "type": "mcq",
+      "stem_md": "Which fraction gives a recurring decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{9}{25}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{40}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{12}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{8}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "All are in simplest form. $12 = 2^2 \\times 3$ has the prime $3$, so $\\frac{5}{12}$ recurs: $0.41\\dot{6}$. The others have only $2$s and $5$s: $25 = 5^2$, $40 = 2^3 \\times 5$, $8 = 2^3$, so they terminate.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "terminating decimals", "prime factors"]
+    },
+    {
+      "ref": "e12-claim-21-28",
+      "type": "mcq",
+      "stem_md": "Which statement about $\\frac{21}{28}$ is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It recurs, because $28 = 2^2 \\times 7$ has the prime $7$."
+        },
+        {
+          "id": "b",
+          "text_md": "It terminates, because $28$ is an even number."
+        },
+        {
+          "id": "c",
+          "text_md": "It terminates, because $\\frac{21}{28} = \\frac{3}{4}$ and $4 = 2^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "It recurs, because $21$ is a multiple of $3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Simplify first: $21$ and $28$ share the factor $7$, so $\\frac{21}{28} = \\frac{3}{4}$. Then $4 = 2^2$ has only the prime $2$, so it terminates: $0.75$. Testing $28$ before simplifying gives the wrong answer, and being even is not enough: $\\frac{1}{6}$ recurs.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "terminating decimals", "explain"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e22-sevens-statement",
+      "type": "mcq",
+      "stem_md": "Menna says: \"A fraction with a denominator that is a multiple of $7$ is always a recurring decimal.\" Khaled shows her $\\frac{7}{14} = \\frac{1}{2} = 0.5$. Which words, added to her statement, make it true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "\"... when its numerator is odd.\""
+        },
+        {
+          "id": "b",
+          "text_md": "\"... when the fraction is in its simplest form.\""
+        },
+        {
+          "id": "c",
+          "text_md": "\"... when its denominator is bigger than $7$.\""
+        },
+        {
+          "id": "d",
+          "text_md": "\"... when its denominator is even.\""
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "In its simplest form, a denominator that is a multiple of $7$ keeps the prime $7$, which is not $2$ or $5$, so the decimal recurs. Khaled's $\\frac{7}{14}$ breaks the other three: its numerator $7$ is odd, its denominator $14$ is bigger than $7$ and even, yet $\\frac{7}{14} = \\frac{1}{2} = 0.5$ terminates.",
+      "tags": ["level-3", "problem solving", "explain", "terminating decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Terminating or recurring: quiz",
+    "questions": [
+      {
+        "ref": "p08-which-terminates"
+      },
+      {
+        "ref": "p09-claim-three-fifteenths"
+      },
+      {
+        "ref": "s02-which-terminates"
+      },
+      {
+        "ref": "p17-minutes-fraction"
+      },
+      {
+        "ref": "s07-thirty-seconds"
+      }
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Multiplying powers",
+    "summary": "Multiply powers of the same number by adding the indices."
+  },
+  "questions": [
+    {
+      "ref": "q05-multiply-numbers",
+      "type": "exact",
+      "stem_md": "Simplify $5^3 \\times 5^4$. Give your answer as a single power of $5$.",
+      "answer_key": {
+        "accepted": ["5^7"]
+      },
+      "solution_md": "The bases are the same, so add the indices: $3 + 4 = 7$. $5^3 \\times 5^4 = 5^7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "multiplying powers"]
+    },
+    {
+      "ref": "q12-missing-index-mult",
+      "type": "numeric",
+      "stem_md": "Find the value of $n$ when $3^n \\times 3^4 = 3^{11}$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Multiplying adds the indices, so $n + 4 = 11$. That gives $n = 11 - 4 = 7$. Check: $3^7 \\times 3^4 = 3^{11}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "multiplying powers"]
+    },
+    {
+      "ref": "q23-find-mistake-bases",
+      "type": "mcq",
+      "stem_md": "Tamim wrote $5^3 \\times 5^2 = 25^5$. What is his mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He multiplied the bases. The base should stay $5$, so the answer is $5^5$."
+        },
+        {
+          "id": "b",
+          "text_md": "He added the indices. He should multiply them, so the answer is $5^6$."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no mistake. $25^5$ is correct."
+        },
+        {
+          "id": "d",
+          "text_md": "He should have added the bases, so the answer is $10^5$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "When the bases are the same, the base does not change and the indices are added: $5^3 \\times 5^2 = 5^{3+2} = 5^5$. Tamim multiplied $5 \\times 5$ to get $25$. Check the sizes: $5^5 = 3125$ but $25^5 = 9\\,765\\,625$, so they are not equal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "multi-step", "level-3", "find the mistake", "multiplying powers"]
+    },
+    {
+      "ref": "q41-power-of-power-letter",
+      "type": "exact",
+      "stem_md": "Simplify $(y^4)^3$.",
+      "answer_key": {
+        "accepted": ["y^12", "y^{12}"]
+      },
+      "solution_md": "Three lots of $y^4$: $y^4 \\times y^4 \\times y^4 = y^{4+4+4}$.\n\nMultiply the indices: $4 \\times 3 = 12$, so $y^{12}$. $y^7$ adds the indices instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "level-1", "fluency", "power of a power"]
+    },
+    {
+      "ref": "q35-multiply-fours",
+      "type": "exact",
+      "stem_md": "Simplify $4^6 \\times 4^5$. Give your answer as a single power of $4$.",
+      "answer_key": {
+        "accepted": ["4^11"]
+      },
+      "solution_md": "The bases are the same, so add the indices: $6 + 5 = 11$.\n\n$4^6 \\times 4^5 =$ **$4^{11}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "multiplying powers"]
+    },
+    {
+      "ref": "q40-power-of-power",
+      "type": "exact",
+      "stem_md": "Write $(7^3)^4$ as a single power of $7$.",
+      "answer_key": {
+        "accepted": ["7^12", "7^{12}"]
+      },
+      "solution_md": "$(7^3)^4$ is four lots of $7^3$ multiplied together: $7^3 \\times 7^3 \\times 7^3 \\times 7^3$.\n\nThat is $3 + 3 + 3 + 3 = 12$ sevens, so multiply the indices: $3 \\times 4 = 12$.\n\nThe answer is $7^{12}$. $7^7$ comes from adding the indices instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "level-1", "fluency", "power of a power"]
+    },
+    {
+      "ref": "q42-swap-indices",
+      "type": "mcq",
+      "stem_md": "Which statement about $(2^4)^3$ and $(2^3)^4$ is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2^4)^3$ is greater, because $4 > 3$."
+        },
+        {
+          "id": "b",
+          "text_md": "They are equal: both are $2^{12}$."
+        },
+        {
+          "id": "c",
+          "text_md": "$(2^3)^4$ is greater, because its outside index is larger."
+        },
+        {
+          "id": "d",
+          "text_md": "They are equal: both are $2^7$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Multiply the indices: $(2^4)^3 = 2^{12}$ and $(2^3)^4 = 2^{12}$.\n\n$4 \\times 3 = 3 \\times 4$, so they are equal. Both are $4096$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "level-2", "reasoning", "power of a power"]
+    }
+  ],
+  "quiz": {
+    "title": "Multiplying powers: quiz",
+    "questions": [
+      {
+        "ref": "q05-multiply-numbers"
+      },
+      {
+        "ref": "q12-missing-index-mult"
+      },
+      {
+        "ref": "q23-find-mistake-bases"
+      },
+      {
+        "ref": "q41-power-of-power-letter"
+      }
+    ]
+  }
+}

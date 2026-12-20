@@ -1,0 +1,155 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Sequences with squares",
+    "summary": "Make a sequence from a rule with squares, forwards or backwards."
+  },
+  "questions": [
+    {
+      "ref": "gs-07-square-eighth",
+      "type": "numeric",
+      "stem_md": "The square numbers are $1, 4, 9, 16, \\dots$ What is the 8th square number?",
+      "answer_key": {
+        "value": 64
+      },
+      "solution_md": "The 8th square number is $8 \\times 8 = 64$. $16$ is $8 \\times 2$, which doubles instead of squaring.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "square numbers"]
+    },
+    {
+      "ref": "gs-17-square-list",
+      "type": "mcq",
+      "stem_md": "Which list shows the first four square numbers?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1, 4, 9, 16$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2, 4, 6, 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1, 3, 6, 10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1, 4, 8, 16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Square numbers are $1 \\times 1 = 1$, $2 \\times 2 = 4$, $3 \\times 3 = 9$, $4 \\times 4 = 16$. The list $1, 3, 6, 10$ is the triangular numbers, and $2, 4, 6, 8$ doubles instead of squaring.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "square numbers"]
+    },
+    {
+      "ref": "gs-38-square-gap",
+      "type": "numeric",
+      "stem_md": "Pattern $n$ is an $n$ by $n$ square of dots. How many more dots does pattern 9 have than pattern 8?",
+      "answer_key": {
+        "value": 17,
+        "units": ["dots", "dot"]
+      },
+      "solution_md": "Pattern 9 has $9 \\times 9 = 81$ dots and pattern 8 has $8 \\times 8 = 64$. $81 - 64 = 17$. The differences of square numbers are the odd numbers $3, 5, 7, \\dots$, and $17$ is the 8th of them. $1$ treats the pattern as linear.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-3", "problem solving", "square numbers", "reasoning"]
+    },
+    {
+      "ref": "gs-43-square-rule",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $3$ and the rule \\\"square, then subtract $7$\\\". What is its 3rd term?",
+      "answer_key": {
+        "value": -3
+      },
+      "solution_md": "2nd term: $3^2 - 7 = 9 - 7 = 2$. 3rd term: $2^2 - 7 = 4 - 7 = -3$. Doubling instead of squaring gives $3 \\times 2 - 7 = -1$ and then $-9$: squaring means multiplying a number by itself.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "generating terms", "squares"]
+    },
+    {
+      "ref": "gs-45-backwards-one",
+      "type": "numeric",
+      "stem_md": "A sequence has the rule \\\"add $5$, then multiply by $2$\\\". Its 4th term is $66$. What is its 3rd term?",
+      "answer_key": {
+        "value": 28
+      },
+      "solution_md": "Undo the last step first. Undo multiply by $2$: $66 \\div 2 = 33$. Undo add $5$: $33 - 5 = 28$. Check: $(28 + 5) \\times 2 = 66$. Undoing in the wrong order gives $(66 - 5) \\div 2 = 30.5$, and $30.5$ does not give $66$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "working backwards", "inverse operations"]
+    },
+    {
+      "ref": "gs-53-same-every-time",
+      "type": "numeric",
+      "stem_md": "A sequence has the rule \\\"square, then subtract $20$\\\". Every term is the same as the first term, and the first term is positive. What is the first term?",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "The rule must give the first term back: first term squared, minus $20$, equals the first term. Try values: $4^2 - 20 = -4$, $5^2 - 20 = 5$. So the first term is $5$ and the sequence is $5, 5, 5, \\dots$",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-3", "problem solving", "squares", "reasoning"]
+    },
+    {
+      "ref": "gs-46-cube-rule",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $3$ and the rule \\\"subtract $1$, then cube\\\". What is its 3rd term?",
+      "answer_key": {
+        "value": 343
+      },
+      "solution_md": "2nd term: $(3 - 1)^3 = 2^3 = 8$. 3rd term: $(8 - 1)^3 = 7^3 = 343$. Cubing first gives $3^3 - 1 = 26$, which is the other order. $21$ multiplies $7$ by $3$ instead of cubing it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "multi-step", "generating terms", "cubes"]
+    },
+    {
+      "ref": "gs-47-backwards-two-steps",
+      "type": "numeric",
+      "stem_md": "A sequence has the rule \\\"multiply by $2$, then add $3$\\\". Its 5th term is $77$. What is its 2nd term?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Undo the last step first: subtract $3$, then divide by $2$. 4th term: $(77 - 3) \\div 2 = 37$. 3rd term: $(37 - 3) \\div 2 = 17$. 2nd term: $(17 - 3) \\div 2 = 7$. Check forwards: $7 \\times 2 + 3 = 17$, $17 \\times 2 + 3 = 37$, $37 \\times 2 + 3 = 77$. Dividing first gives $77 \\div 2 - 3 = 35.5$ and so on, which does not check.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "sequences",
+        "level-3",
+        "problem solving",
+        "working backwards",
+        "inverse operations",
+        "multi-step"
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Sequences with squares: quiz",
+    "questions": [
+      {
+        "ref": "gs-07-square-eighth"
+      },
+      {
+        "ref": "gs-17-square-list"
+      },
+      {
+        "ref": "gs-38-square-gap"
+      },
+      {
+        "ref": "gs-43-square-rule"
+      },
+      {
+        "ref": "gs-45-backwards-one"
+      },
+      {
+        "ref": "gs-53-same-every-time"
+      }
+    ]
+  }
+}

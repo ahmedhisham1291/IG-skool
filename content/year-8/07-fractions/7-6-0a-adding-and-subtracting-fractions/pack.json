@@ -1,0 +1,326 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Adding and subtracting fractions mentally",
+    "summary": "Add or subtract fractions quickly with a common denominator."
+  },
+  "questions": [
+    {
+      "ref": "fe-q08-best-estimate",
+      "type": "mcq",
+      "stem_md": "Which is the best estimate of $3\\frac{7}{8} \\times 2\\frac{1}{10}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$12$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Round each number to the nearest whole number: $3\\frac{7}{8}$ is about $4$ and $2\\frac{1}{10}$ is about $2$, so $4 \\times 2 = 8$. The estimate $6$ rounds $3\\frac{7}{8}$ down to $3$, which is further away.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "estimate"]
+    },
+    {
+      "ref": "fe-q11-mixed-product",
+      "type": "mcq",
+      "stem_md": "Marwan works out $3\\frac{1}{2} \\times 2\\frac{2}{3}$ and gets $6\\frac{1}{3}$. Estimate first, then choose the correct answer.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6\\frac{1}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9\\frac{1}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8\\frac{1}{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6\\frac{1}{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Estimate: $3\\frac{1}{2}$ is between $3$ and $4$, and $2\\frac{2}{3}$ is about $3$, so the answer is about $9$ to $12$: $6\\frac{1}{3}$ is far too small. Exactly: $\\frac{7}{2} \\times \\frac{8}{3} = \\frac{56}{6} = \\frac{28}{3} = 9\\frac{1}{3}$. Marwan multiplied only the whole parts, $3 \\times 2 = 6$, and the fraction parts, $\\frac{1}{2} \\times \\frac{2}{3} = \\frac{1}{3}$. He missed the other two parts, $3 \\times \\frac{2}{3} = 2$ and $\\frac{1}{2} \\times 2 = 1$: $6 + 2 + 1 + \\frac{1}{3} = 9\\frac{1}{3}$. $8\\frac{1}{3}$ misses one of those parts, and $6\\frac{1}{6}$ is the sum, not the product.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "fraction strategies", "estimate", "mixed numbers"]
+    },
+    {
+      "ref": "fe-e02-which-law",
+      "type": "mcq",
+      "stem_md": "Which line shows the commutative law?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{2}{3} \\times 6 = 6 \\times \\frac{2}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\left(\\frac{1}{2} + \\frac{1}{4}\\right) + \\frac{3}{4} = \\frac{1}{2} + \\left(\\frac{1}{4} + \\frac{3}{4}\\right)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{2}{3} \\times (6 + 3) = \\frac{2}{3} \\times 6 + \\frac{2}{3} \\times 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{2}{3} - \\frac{1}{3} = \\frac{1}{3} - \\frac{2}{3}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The commutative law swaps the order of two numbers that are multiplied (or added): $\\frac{2}{3} \\times 6 = 6 \\times \\frac{2}{3}$. Line b regroups (associative law) and line c takes out a common factor (distributive law). Line d is false: subtraction cannot be swapped.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "laws"]
+    },
+    {
+      "ref": "fe-e06-best-estimate",
+      "type": "mcq",
+      "stem_md": "Which is the best estimate of $4\\frac{1}{8} \\times 5\\frac{6}{7}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$24$"
+        },
+        {
+          "id": "c",
+          "text_md": "$30$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$4\\frac{1}{8}$ is about $4$ and $5\\frac{6}{7}$ is about $6$, so $4 \\times 6 = 24$. The estimate $20$ rounds $5\\frac{6}{7}$ down, and $10$ adds the numbers instead of multiplying.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "estimate"]
+    },
+    {
+      "ref": "fe-s05-best-estimate",
+      "type": "mcq",
+      "stem_md": "Which is the best estimate of $5\\frac{9}{10} \\times 3\\frac{1}{12}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$18$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15$"
+        },
+        {
+          "id": "c",
+          "text_md": "$24$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$5\\frac{9}{10}$ is about $6$ and $3\\frac{1}{12}$ is about $3$, so $6 \\times 3 = 18$. $15$ rounds $5\\frac{9}{10}$ down to $5$, and $9$ adds the rounded numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "fraction strategies", "estimate"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "fe-q13-related-subtract",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{7}{9} - \\frac{1}{3}$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["4/9"]
+      },
+      "solution_md": "$9$ is a multiple of $3$, so change $\\frac{1}{3}$ to $\\frac{3}{9}$: $\\frac{7}{9} - \\frac{3}{9} = \\frac{4}{9}$. The answer $\\frac{6}{6} = 1$ subtracts the tops and the bottoms, which is not how fractions work.",
+      "tags": ["level-1", "fluency", "fraction strategies", "adding and subtracting"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "fe-q14-cross-add",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{3}{7} + \\frac{1}{4}$. Give your answer as a fraction.",
+      "answer_key": {
+        "accepted": ["19/28"]
+      },
+      "solution_md": "Multiply across: the top is $3 \\times 4 + 1 \\times 7 = 12 + 7 = 19$, and the bottom is $7 \\times 4 = 28$. So $\\frac{19}{28}$, which cannot be simplified. Adding the tops and the bottoms gives $\\frac{4}{11}$, which is wrong.",
+      "tags": ["level-1", "fluency", "fraction strategies", "adding and subtracting"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "fe-q16-brackets-first",
+      "type": "mcq",
+      "stem_md": "Work out $\\frac{2}{3} \\times \\left(\\frac{1}{4} + \\frac{1}{2}\\right)$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{4}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Brackets first: $\\frac{1}{4} + \\frac{1}{2} = \\frac{1}{4} + \\frac{2}{4} = \\frac{3}{4}$. Then $\\frac{2}{3} \\times \\frac{3}{4} = \\frac{6}{12} = \\frac{1}{2}$. Multiplying before adding gives $\\frac{1}{6} + \\frac{1}{2} = \\frac{2}{3}$, which ignores the brackets. The answer $\\frac{3}{4}$ is only the bracket, and $\\frac{1}{6}$ multiplies $\\frac{2}{3}$ by $\\frac{1}{4}$ only.",
+      "tags": ["level-2", "reasoning", "fraction strategies", "order of operations"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "fe-e18-related-add",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{3}{5} + \\frac{7}{10}$. Give your answer as a mixed number.",
+      "answer_key": {
+        "value": 1.3,
+        "allow_fraction": true,
+        "tolerance": {
+          "abs": 0.0001
+        }
+      },
+      "solution_md": "$10$ is a multiple of $5$, so $\\frac{3}{5} = \\frac{6}{10}$. Then $\\frac{6}{10} + \\frac{7}{10} = \\frac{13}{10} = 1\\frac{3}{10}$. The answer $\\frac{10}{15}$ adds the tops and the bottoms.",
+      "tags": ["level-1", "fluency", "fraction strategies", "adding and subtracting"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "fe-e19-cross-subtract",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{5}{6} - \\frac{3}{5}$. Give your answer as a fraction.",
+      "answer_key": {
+        "accepted": ["7/30"]
+      },
+      "solution_md": "Multiply across: the top is $5 \\times 5 - 3 \\times 6 = 25 - 18 = 7$, and the bottom is $6 \\times 5 = 30$. So $\\frac{7}{30}$. Subtracting the tops and the bottoms gives $\\frac{2}{1}$, which is far too big.",
+      "tags": ["level-1", "fluency", "fraction strategies", "adding and subtracting"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "fe-e21-brackets",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{5}{8} \\times \\left(\\frac{1}{2} + \\frac{3}{10}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Brackets first: $\\frac{1}{2} + \\frac{3}{10} = \\frac{5}{10} + \\frac{3}{10} = \\frac{8}{10} = \\frac{4}{5}$. Then $\\frac{5}{8} \\times \\frac{4}{5} = \\frac{20}{40} = \\frac{1}{2}$. Without the brackets, $\\frac{5}{16} + \\frac{3}{10} = \\frac{49}{80}$.",
+      "tags": ["level-2", "multi-step", "fraction strategies", "order of operations"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "fe-e22-rest-of-box",
+      "type": "exact",
+      "stem_md": "In a box of fruit, $\\frac{2}{5}$ of the fruit are mangoes, $\\frac{1}{3}$ are guavas and the rest are oranges. What fraction of the fruit are oranges? Give your answer as a fraction.",
+      "answer_key": {
+        "accepted": ["4/15"]
+      },
+      "solution_md": "Add the mangoes and the guavas: $\\frac{2}{5} + \\frac{1}{3} = \\frac{2 \\times 3 + 1 \\times 5}{15} = \\frac{11}{15}$. The rest is $1 - \\frac{11}{15} = \\frac{4}{15}$. The answer $\\frac{11}{15}$ stops before taking it from the whole box.",
+      "tags": ["level-3", "problem solving", "context", "fraction strategies"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "fe-e24-brackets-mistake",
+      "type": "mcq",
+      "stem_md": "Marwan works out $\\frac{3}{4} \\times \\left(\\frac{2}{3} - \\frac{1}{6}\\right)$. He writes $\\frac{3}{4} \\times \\frac{2}{3} = \\frac{1}{2}$, then $\\frac{1}{2} - \\frac{1}{6} = \\frac{1}{3}$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Marwan is right: the answer is $\\frac{1}{3}$."
+        },
+        {
+          "id": "b",
+          "text_md": "Marwan is wrong: the answer is $\\frac{1}{2}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Marwan is wrong: he should work out the bracket first, and the answer is $\\frac{3}{8}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Marwan is wrong: he should multiply $\\frac{3}{4}$ by $\\frac{1}{6}$ first, and the answer is $\\frac{1}{8}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Brackets come first: $\\frac{2}{3} - \\frac{1}{6} = \\frac{4}{6} - \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}$. Then $\\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{8}$. Marwan multiplied before working out the bracket.",
+      "tags": ["level-3", "find the mistake", "fraction strategies", "order of operations"]
+    }
+  ],
+  "quiz": {
+    "title": "Adding and subtracting fractions mentally: quiz",
+    "questions": [
+      {
+        "ref": "fe-q08-best-estimate"
+      },
+      {
+        "ref": "fe-q11-mixed-product"
+      },
+      {
+        "ref": "fe-e02-which-law"
+      },
+      {
+        "ref": "fe-e06-best-estimate"
+      },
+      {
+        "ref": "fe-s05-best-estimate"
+      },
+      {
+        "ref": "fe-q13-related-subtract"
+      },
+      {
+        "ref": "fe-q14-cross-add"
+      },
+      {
+        "ref": "fe-q16-brackets-first"
+      }
+    ]
+  }
+}

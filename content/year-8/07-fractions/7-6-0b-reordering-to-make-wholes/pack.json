@@ -1,0 +1,290 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Reordering to make wholes",
+    "summary": "Reorder a calculation so that fractions make whole numbers."
+  },
+  "questions": [
+    {
+      "ref": "fe-q01-make-wholes",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{2}{9} + \\frac{4}{5} + \\frac{7}{9} + \\frac{1}{5}$ by adding the fractions that make whole numbers first.",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "Reorder: $\\left(\\frac{2}{9} + \\frac{7}{9}\\right) + \\left(\\frac{4}{5} + \\frac{1}{5}\\right) = 1 + 1 = 2$. Adding all the numerators and all the denominators, $\\frac{14}{28}$, is wrong: fractions are added only over a common denominator.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "reorder"]
+    },
+    {
+      "ref": "fe-q02-which-pair",
+      "type": "mcq",
+      "stem_md": "To work out $\\frac{3}{10} + \\frac{5}{6} + \\frac{7}{10}$ quickly, which two fractions should you add first?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{3}{10}$ and $\\frac{5}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{10}$ and $\\frac{7}{10}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{6}$ and $\\frac{7}{10}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{3}{10} + \\frac{7}{10} = \\frac{10}{10} = 1$, a whole number. Then $1 + \\frac{5}{6} = 1\\frac{5}{6}$. The other pairs need a common denominator and do not make a whole number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "reorder"]
+    },
+    {
+      "ref": "fe-q03-reorder-product",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{3}{7} \\times 15 \\times 7$.",
+      "answer_key": {
+        "value": 45
+      },
+      "solution_md": "Reorder: $\\frac{3}{7} \\times 7 = 3$, then $3 \\times 15 = 45$. Working left to right gives $\\frac{45}{7} \\times 7$, which is also $45$ but is harder. $\\frac{45}{49}$ multiplies the $7$ into the denominator by mistake.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "reorder"]
+    },
+    {
+      "ref": "fe-q07-cancel",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{9}{10} \\times \\frac{5}{12}$. Cancel first and give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["3/8"]
+      },
+      "solution_md": "Divide $9$ and $12$ by $3$ to get $3$ and $4$. Divide $5$ and $10$ by $5$ to get $1$ and $2$. Then $\\frac{3}{2} \\times \\frac{1}{4} = \\frac{3}{8}$. Without cancelling you get $\\frac{45}{120}$, which is right in value but not in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "cancelling"]
+    },
+    {
+      "ref": "fe-q10-cancel-three",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{6}{35} \\times \\frac{14}{15} \\times \\frac{25}{8}$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/2"]
+      },
+      "solution_md": "Cancel: $14$ and $35$ by $7$ give $2$ and $5$; $25$ and $5$ by $5$ give $5$ and $1$; $6$ and $15$ by $3$ give $2$ and $5$; $5$ and $5$ give $1$ and $1$. What is left is $\\frac{2 \\times 2 \\times 1}{1 \\times 1 \\times 8} = \\frac{4}{8} = \\frac{1}{2}$. Multiplying first gives $\\frac{2100}{4200}$, which is hard to simplify.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fraction strategies", "cancelling"]
+    },
+    {
+      "ref": "fe-q12-keep-the-sign",
+      "type": "mcq",
+      "stem_md": "Reem works out $\\frac{7}{10} - \\frac{1}{4} + \\frac{3}{10}$ as $\\frac{7}{10} - \\left(\\frac{1}{4} + \\frac{3}{10}\\right)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Reem is right, because numbers can be grouped in any way."
+        },
+        {
+          "id": "b",
+          "text_md": "Reem is wrong: each number keeps its own sign, and the answer is $\\frac{3}{4}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Reem is wrong: the answer is $1\\frac{1}{4}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Reem is wrong: the answer is $\\frac{3}{20}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The $\\frac{3}{10}$ is added, so it must stay added when you move it: $\\frac{7}{10} + \\frac{3}{10} - \\frac{1}{4} = 1 - \\frac{1}{4} = \\frac{3}{4}$. Reem put the $\\frac{3}{10}$ inside a bracket after a minus, so she took it away: her working gives $\\frac{7}{10} - \\frac{11}{20} = \\frac{3}{20}$. The answer $1\\frac{1}{4}$ adds the $\\frac{1}{4}$ instead of taking it away.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "fraction strategies", "reorder"]
+    },
+    {
+      "ref": "fe-e10-cancel-bigger",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{21}{40} \\times \\frac{16}{35}$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["6/25"]
+      },
+      "solution_md": "Divide $21$ and $35$ by $7$ to get $3$ and $5$. Divide $16$ and $40$ by $8$ to get $2$ and $5$. Then $\\frac{3}{5} \\times \\frac{2}{5} = \\frac{6}{25}$. Multiplying first gives $\\frac{336}{1400}$, which is the same value but hard to simplify.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fraction strategies", "cancelling"]
+    },
+    {
+      "ref": "fe-e12-mixed-product",
+      "type": "numeric",
+      "stem_md": "Work out the exact value of $2\\frac{2}{5} \\times 1\\frac{7}{8}$. Give your answer as a mixed number or a fraction.",
+      "answer_key": {
+        "value": 4.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Use improper fractions: $2\\frac{2}{5} = \\frac{12}{5}$ and $1\\frac{7}{8} = \\frac{15}{8}$. Cancel $12$ and $8$ by $4$ to get $3$ and $2$, and $15$ and $5$ by $5$ to get $3$ and $1$: $\\frac{3}{1} \\times \\frac{3}{2} = \\frac{9}{2} = 4\\frac{1}{2}$. Check with an estimate: $2 \\times 2 = 4$. Multiplying only the whole parts and the fraction parts gives $2 + \\frac{14}{40} = 2\\frac{7}{20}$, which is too small.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fraction strategies", "mixed numbers", "cancelling"]
+    },
+    {
+      "ref": "fe-e14-divide-cancel",
+      "type": "numeric",
+      "stem_md": "Work out $4\\frac{1}{2} \\div \\frac{3}{8}$.",
+      "answer_key": {
+        "value": 12,
+        "allow_fraction": true
+      },
+      "solution_md": "$4\\frac{1}{2} = \\frac{9}{2}$. Dividing by $\\frac{3}{8}$ is multiplying by $\\frac{8}{3}$: $\\frac{9}{2} \\times \\frac{8}{3}$. Cancel $9$ and $3$ to $3$ and $1$, and $8$ and $2$ to $4$ and $1$: $3 \\times 4 = 12$. The answer $\\frac{27}{16}$ multiplies by $\\frac{3}{8}$ instead of dividing.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fraction strategies", "cancelling", "mixed numbers"]
+    },
+    {
+      "ref": "fe-s01-make-wholes",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{7}{12} + \\frac{2}{9} + \\frac{5}{12} + \\frac{7}{9}$.",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "$\\left(\\frac{7}{12} + \\frac{5}{12}\\right) + \\left(\\frac{2}{9} + \\frac{7}{9}\\right) = 1 + 1 = 2$. Adding tops and bottoms, $\\frac{21}{42}$, is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "reorder"]
+    },
+    {
+      "ref": "fe-s03-cancel",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{15}{28} \\times \\frac{14}{25}$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["3/10"]
+      },
+      "solution_md": "Divide $15$ and $25$ by $5$ to get $3$ and $5$. Divide $14$ and $28$ by $14$ to get $1$ and $2$. Then $\\frac{3}{2} \\times \\frac{1}{5} = \\frac{3}{10}$. Multiplying first gives $\\frac{210}{700}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fraction strategies", "cancelling"]
+    },
+    {
+      "ref": "fe-s06-divide-chain",
+      "type": "numeric",
+      "stem_md": "Work out $2\\frac{3}{4} \\div \\frac{5}{8} \\times \\frac{10}{11}$.",
+      "answer_key": {
+        "value": 4,
+        "allow_fraction": true
+      },
+      "solution_md": "Write $\\frac{11}{4} \\times \\frac{8}{5} \\times \\frac{10}{11}$. Cancel $11$ with $11$, $8$ with $4$ to give $2$ and $1$, and $10$ with $5$ to give $2$ and $1$. What is left is $2 \\times 2 = 4$. The answer $\\frac{25}{16}$ multiplies by $\\frac{5}{8}$ instead of dividing.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "fraction strategies", "cancelling", "mixed numbers"]
+    },
+    {
+      "ref": "fe-e01-make-wholes",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{5}{11} + \\frac{2}{3} + \\frac{6}{11} + \\frac{1}{3}$.",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "Pair the elevenths and the thirds: $\\left(\\frac{5}{11} + \\frac{6}{11}\\right) + \\left(\\frac{2}{3} + \\frac{1}{3}\\right) = 1 + 1 = 2$. Adding tops and bottoms, $\\frac{14}{28}$, is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "reorder"]
+    },
+    {
+      "ref": "fe-e03-reorder-product",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{4}{9} \\times 25 \\times 9$.",
+      "answer_key": {
+        "value": 100
+      },
+      "solution_md": "Reorder: $\\frac{4}{9} \\times 9 = 4$, then $4 \\times 25 = 100$. The answer $\\frac{100}{81}$ puts the $9$ in the denominator by mistake.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "reorder"]
+    },
+    {
+      "ref": "fe-e05-cancel",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{8}{21} \\times \\frac{7}{12}$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["2/9"]
+      },
+      "solution_md": "Divide $8$ and $12$ by $4$ to get $2$ and $3$. Divide $7$ and $21$ by $7$ to get $1$ and $3$. Then $\\frac{2}{3} \\times \\frac{1}{3} = \\frac{2}{9}$. Without cancelling you get $\\frac{56}{252}$, which is not in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "cancelling"]
+    },
+    {
+      "ref": "fe-e07-pair-up",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{3}{4} \\times 8 \\times \\frac{5}{6} \\times 6$.",
+      "answer_key": {
+        "value": 30
+      },
+      "solution_md": "Pair each fraction with the whole number that cancels its denominator: $\\left(\\frac{3}{4} \\times 8\\right) \\times \\left(\\frac{5}{6} \\times 6\\right) = 6 \\times 5 = 30$. The answer $\\frac{15}{24}$ multiplies only the fractions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "reorder"]
+    },
+    {
+      "ref": "fe-e13-mixed-reorder",
+      "type": "numeric",
+      "stem_md": "Work out $3\\frac{2}{9} + 1\\frac{3}{5} - \\frac{2}{9} + \\frac{2}{5}$.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "Reorder, keeping each sign with its number: $\\left(3\\frac{2}{9} - \\frac{2}{9}\\right) + \\left(1\\frac{3}{5} + \\frac{2}{5}\\right) = 3 + 2 = 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "fraction strategies", "reorder", "mixed numbers"]
+    }
+  ],
+  "quiz": {
+    "title": "Reordering to make wholes: quiz",
+    "questions": [
+      {
+        "ref": "fe-q01-make-wholes"
+      },
+      {
+        "ref": "fe-q02-which-pair"
+      },
+      {
+        "ref": "fe-q03-reorder-product"
+      },
+      {
+        "ref": "fe-q07-cancel"
+      },
+      {
+        "ref": "fe-q10-cancel-three"
+      },
+      {
+        "ref": "fe-q12-keep-the-sign"
+      },
+      {
+        "ref": "fe-e10-cancel-bigger"
+      },
+      {
+        "ref": "fe-e12-mixed-product"
+      },
+      {
+        "ref": "fe-e14-divide-cancel"
+      },
+      {
+        "ref": "fe-s01-make-wholes"
+      },
+      {
+        "ref": "fe-s03-cancel"
+      },
+      {
+        "ref": "fe-s06-divide-chain"
+      }
+    ]
+  }
+}

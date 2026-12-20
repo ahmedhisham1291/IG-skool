@@ -1,0 +1,327 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Describing an enlargement",
+    "summary": "Find the centre and scale factor of an enlargement."
+  },
+  "questions": [
+    {
+      "ref": "q07-half-length",
+      "type": "numeric",
+      "stem_md": "A side of $10$ cm is enlarged with scale factor $\\frac{1}{2}$. How long is its image?",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Multiply by the scale factor: $10 \\times \\frac{1}{2} = 5$ cm. A scale factor less than $1$ makes the image smaller, so $20$ cm is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "enlargement"]
+    },
+    {
+      "ref": "q08-third-origin",
+      "type": "exact",
+      "stem_md": "The point $B(6, 9)$ is enlarged with scale factor $\\frac{1}{3}$, centre $(0, 0)$. Write the coordinates of $B^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(2,3)", "2,3", "B'(2,3)", "B′(2,3)", "B'=(2,3)", "B′=(2,3)"]
+      },
+      "solution_md": "From $(0, 0)$ to $B$ is $6$ right and $9$ up. A third of that is $2$ right and $3$ up, so $B^{\\prime}$ is $(2, 3)$. Multiplying by $3$ gives $(18, 27)$, which is wrong: the scale factor is $\\frac{1}{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "q09-half-meaning",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $\\frac{1}{2}$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every length is halved, and so is the area"
+        },
+        {
+          "id": "b",
+          "text_md": "Every length is halved"
+        },
+        {
+          "id": "c",
+          "text_md": "Every length is $\\frac{1}{2}$ cm shorter"
+        },
+        {
+          "id": "d",
+          "text_md": "Every length and every angle is halved"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Lengths are multiplied by $\\frac{1}{2}$, so each is halved. Nothing is subtracted, the angles stay the same, and the area is multiplied by $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$, not by $\\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "enlargement"]
+    },
+    {
+      "ref": "q12-describe",
+      "type": "mcq",
+      "stem_md": "Triangle $T$ has vertices $(2, 2)$, $(3, 2)$ and $(2, 3)$. Its image has vertices $(4, 4)$, $(7, 4)$ and $(4, 7)$. Which describes the enlargement fully?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "An enlargement with scale factor $3$, centre $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "An enlargement with scale factor $3$, centre $(1, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "An enlargement with scale factor $\\frac{1}{3}$, centre $(1, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement with scale factor $2$, centre $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The side from $(2, 2)$ to $(3, 2)$ is $1$ long and its image from $(4, 4)$ to $(7, 4)$ is $3$ long, so the scale factor is $3$. Lines through corresponding vertices meet at $(1, 1)$. Check: $(2, 2)$ is $1$ right and $1$ up from $(1, 1)$; times $3$ is $3$ right and $3$ up, which reaches $(4, 4)$. Centre $(0, 0)$ would send $(2, 2)$ to $(6, 6)$, and $\\frac{1}{3}$ would make the image smaller. Scale factor $2$ comes from the coordinates $4 \\div 2$, not from a length, and sends $(3, 2)$ to $(6, 4)$, not $(7, 4)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "describe", "enlargement"]
+    },
+    {
+      "ref": "q14-find-centre",
+      "type": "exact",
+      "stem_md": "An enlargement with scale factor $2$ maps $P(3, 4)$ to $P^{\\prime}(4, 6)$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(2,2)", "2,2"]
+      },
+      "solution_md": "The image is twice as far from the centre as the object, on the same ray, so the move from $P$ to $P^{\\prime}$ equals the move from the centre to $P$. From $P$ to $P^{\\prime}$ is $1$ right and $2$ up, so the centre is $1$ left and $2$ down from $P$: $(2, 2)$. Check: $(2, 2)$ to $P$ is $1$ right, $2$ up; times $2$ is $2$ right, $4$ up, which reaches $(4, 6)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "s02-k-third",
+      "type": "exact",
+      "stem_md": "A side of $12$ cm becomes $4$ cm in an enlargement. What is the scale factor? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/3", "k = 1/3", "SF = 1/3"]
+      },
+      "solution_md": "Scale factor $=$ image length $\\div$ object length $= 4 \\div 12 = \\frac{1}{3}$. The image is smaller, so the scale factor is less than $1$; $3$ is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "scale factor", "enlargement"]
+    },
+    {
+      "ref": "s04-which-centre",
+      "type": "mcq",
+      "stem_md": "An enlargement with scale factor $3$ maps $P(3, 3)$ to $P^{\\prime}(5, 7)$. Which point is the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(1, 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(2, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(4, 5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Test each point: from $(2, 1)$ to $P$ is $1$ right and $2$ up; times $3$ is $3$ right and $6$ up, which reaches $(5, 7)$. From $(0, 0)$, times $3$ reaches $(9, 9)$; from $(1, 2)$ it reaches $(7, 5)$; and $(4, 5)$, halfway between $P$ and $P^{\\prime}$, sends $P$ to $(1, -1)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "enlargement"]
+    },
+    {
+      "ref": "e04-third-length",
+      "type": "numeric",
+      "stem_md": "A side of $18$ cm is enlarged with scale factor $\\frac{1}{3}$. How long is its image?",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$18 \\times \\frac{1}{3} = 18 \\div 3 = 6$ cm. A scale factor less than $1$ makes the image smaller, so $54$ cm is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractional scale factor", "enlargement"]
+    },
+    {
+      "ref": "e06-full-description",
+      "type": "mcq",
+      "stem_md": "To describe an enlargement fully, what must you give?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The direction and the distance of the move"
+        },
+        {
+          "id": "b",
+          "text_md": "The angle of turn and the centre of turn"
+        },
+        {
+          "id": "c",
+          "text_md": "The scale factor and the centre of enlargement"
+        },
+        {
+          "id": "d",
+          "text_md": "The side lengths of the object and of the image"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A full description of an enlargement gives the **scale factor** and the **centre of enlargement**. A direction of a move belongs to a translation and an angle of turn to a rotation; side lengths alone do not say where the image is.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "describe", "enlargement"]
+    },
+    {
+      "ref": "e10-find-centre",
+      "type": "exact",
+      "stem_md": "An enlargement with scale factor $2$ maps $P(4, 3)$ to $P^{\\prime}(6, 4)$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(2,2)", "2,2"]
+      },
+      "solution_md": "With scale factor $2$ the move from the centre to $P$ is repeated from $P$ to reach $P^{\\prime}$. From $P$ to $P^{\\prime}$ is $2$ right and $1$ up, so the centre is $2$ left and $1$ down from $P$: $(2, 2)$. Check: from $(2, 2)$ to $P$ is $2$ right, $1$ up; doubled is $4$ right, $2$ up, which reaches $(6, 4)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e13-half-centre-2-0",
+      "type": "exact",
+      "stem_md": "The point $(8, 6)$ is enlarged with scale factor $\\frac{1}{2}$, centre $(2, 0)$. Write the coordinates of its image.",
+      "answer_key": {
+        "accepted": ["(5,3)", "5,3"]
+      },
+      "solution_md": "From $(2, 0)$ to $(8, 6)$ is $6$ right and $6$ up. Half of that is $3$ right and $3$ up. From the centre: $(2 + 3, 0 + 3) = (5, 3)$. Halving the coordinates gives $(4, 3)$, which ignores the centre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "fractional scale factor",
+        "coordinates",
+        "multi-step",
+        "enlargement"
+      ]
+    },
+    {
+      "ref": "e14-centre-on-vertex",
+      "type": "mcq",
+      "stem_md": "Triangle $ABC$ has vertices $A(1, 1)$, $B(2, 1)$ and $C(1, 3)$. Its image has vertices $A^{\\prime}(1, 1)$, $B^{\\prime}(3, 1)$ and $C^{\\prime}(1, 5)$. Which describes the enlargement fully?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "An enlargement with scale factor $2$, centre $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "An enlargement with scale factor $2$, centre $(1, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "An enlargement with scale factor $3$, centre $(1, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement with scale factor $\\frac{1}{2}$, centre $(1, 1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$AC$ is $2$ long and $A^{\\prime}C^{\\prime}$ is $4$ long, so the scale factor is $2$. $A$ has not moved, so the centre is on the shape, at $A(1, 1)$: a point on the centre stays where it is. Check: $B$ is $1$ right of $(1, 1)$; doubled it is $2$ right, $(3, 1)$. Centre $(0, 0)$ would move $A$ to $(2, 2)$, scale factor $3$ would send $B$ to $(4, 1)$, and $\\frac{1}{2}$ would make the image smaller.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "describe", "centre on the shape", "enlargement"]
+    },
+    {
+      "ref": "e18-find-mistake",
+      "type": "exact",
+      "stem_md": "A rectangle has vertices $(1, 1)$, $(9, 1)$, $(9, 5)$ and $(1, 5)$. It is enlarged with scale factor $\\frac{1}{2}$, centre $(5, 3)$. Manar halves the coordinates and says the image of $(1, 5)$ is $(0.5, 2.5)$. Find the correct image of $(1, 5)$.",
+      "answer_key": {
+        "accepted": ["(3,4)", "3,4"]
+      },
+      "solution_md": "Manar treated the centre as $(0, 0)$. From $(5, 3)$ to $(1, 5)$ is $4$ left and $2$ up. Half of that is $2$ left and $1$ up. From the centre: $(5 - 2, 3 + 1) = (3, 4)$. The centre is inside the rectangle, so the smaller image sits around it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "find the mistake",
+        "centre inside",
+        "fractional scale factor",
+        "enlargement"
+      ]
+    },
+    {
+      "ref": "e21-origin-shortcut",
+      "type": "mcq",
+      "stem_md": "Mai enlarges the triangle $(1, 2)$, $(3, 2)$, $(1, 4)$ with scale factor $2$, centre $(1, 1)$. She doubles every coordinate and gets $(2, 4)$, $(6, 4)$, $(2, 8)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mai is right: an enlargement with scale factor $2$ doubles the coordinates."
+        },
+        {
+          "id": "b",
+          "text_md": "Mai is wrong: she should add $2$ to every coordinate, giving $(3, 4)$, $(5, 4)$, $(3, 6)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Mai is wrong: she should double only the $x$-coordinates."
+        },
+        {
+          "id": "d",
+          "text_md": "Mai is wrong: doubling the coordinates works only from the centre $(0, 0)$; the image is $(1, 3)$, $(5, 3)$, $(1, 7)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Double the moves from the centre $(1, 1)$, not the coordinates. $(1, 2)$ is $0$ right and $1$ up, so its image is $0$ right and $2$ up: $(1, 3)$. $(3, 2)$ is $2$ right and $1$ up, so $(1, 1) + (4, 2) = (5, 3)$. $(1, 4)$ is $3$ up, so $(1, 7)$. Mai's shortcut works only when the centre is $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "centre of enlargement"]
+    }
+  ],
+  "quiz": {
+    "title": "Describing an enlargement: quiz",
+    "questions": [
+      {
+        "ref": "q07-half-length"
+      },
+      {
+        "ref": "q08-third-origin"
+      },
+      {
+        "ref": "q09-half-meaning"
+      },
+      {
+        "ref": "q12-describe"
+      },
+      {
+        "ref": "q14-find-centre"
+      },
+      {
+        "ref": "s02-k-third"
+      },
+      {
+        "ref": "s04-which-centre"
+      }
+    ]
+  }
+}

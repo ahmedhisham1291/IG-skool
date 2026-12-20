@@ -1,0 +1,147 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "The unknown on both sides",
+    "summary": "Solve an equation with the unknown on both sides."
+  },
+  "questions": [
+    {
+      "ref": "eq06-x-both-sides",
+      "type": "exact",
+      "stem_md": "Solve $9x = 4x + 40$.",
+      "answer_key": {
+        "accepted": ["8", "x = 8", "8 = x"]
+      },
+      "solution_md": "Subtract $4x$ from both sides: $5x = 40$. Divide by $5$: **$x = 8$**.\n\nCheck: $9 \\times 8 = 72$ and $4 \\times 8 + 40 = 72$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq15-smaller-x-term",
+      "type": "exact",
+      "stem_md": "Solve $2x + 13 = 6x - 11$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6", "6 = x"]
+      },
+      "solution_md": "The smaller $x$ term is $2x$. Subtract $2x$ from both sides: $13 = 4x - 11$. Add $11$: $24 = 4x$. Divide by $4$: **$x = 6$**.\n\nCheck: $2 \\times 6 + 13 = 25$ and $6 \\times 6 - 11 = 25$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq25-phone-plans",
+      "type": "numeric",
+      "stem_md": "Plan A costs $50$ pounds plus $3$ pounds for each gigabyte. Plan B costs $20$ pounds plus $5$ pounds for each gigabyte. For how many gigabytes do the two plans cost the same?",
+      "answer_key": {
+        "value": 15,
+        "units": ["GB", "gigabytes", "gigabyte"]
+      },
+      "solution_md": "Let $g$ be the number of gigabytes. Plan A costs $50 + 3g$ and plan B costs $20 + 5g$. They are equal: $50 + 3g = 20 + 5g$.\n\nSubtract $3g$: $50 = 20 + 2g$. Subtract $20$: $30 = 2g$, so **$g = 15$**.\n\nCheck: plan A costs $50 + 45 = 95$ pounds and plan B costs $20 + 75 = 95$ pounds.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "constructing",
+        "money",
+        "unknown on both sides",
+        "context",
+        "equations"
+      ]
+    },
+    {
+      "ref": "eq26-two-fractions",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{x - 4}{3} = \\frac{x + 2}{5}$.",
+      "answer_key": {
+        "accepted": ["13", "x = 13", "13 = x"]
+      },
+      "solution_md": "Multiply both sides by $3$ and by $5$: $5(x - 4) = 3(x + 2)$. Expand: $5x - 20 = 3x + 6$. Subtract $3x$: $2x - 20 = 6$. Add $20$: $2x = 26$, so **$x = 13$**.\n\nCheck: $\\frac{13 - 4}{3} = 3$ and $\\frac{13 + 2}{5} = 3$. Forgetting to multiply the $4$ and the $2$ ($5x - 4 = 3x + 2$) gives the wrong answer $3$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "fractions", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq38-isosceles-sides",
+      "type": "exact",
+      "stem_md": "An isosceles triangle has two equal sides of $(4x - 3)$ cm and $(2x + 9)$ cm. Find $x$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6", "6 = x"]
+      },
+      "solution_md": "The two sides are equal, so $4x - 3 = 2x + 9$. Take $2x$ off both sides: $2x - 3 = 9$. Add $3$: $2x = 12$, so $x = 6$. Check: $4 \\times 6 - 3 = 21$ and $2 \\times 6 + 9 = 21$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "constructing", "unknown on both sides", "context", "equations"]
+    },
+    {
+      "ref": "eq30-both-sides-subtract",
+      "type": "exact",
+      "stem_md": "Solve $7x - 4 = 3x + 20$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6", "6 = x"]
+      },
+      "solution_md": "Subtract $3x$ from both sides: $4x - 4 = 20$. Add $4$ to both sides: $4x = 24$. Divide by $4$: **$x = 6$**.\n\nCheck: $7 \\times 6 - 4 = 38$ and $3 \\times 6 + 20 = 38$. Subtracting $4$ instead of adding it gives $4x = 16$ and the wrong answer $4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq24-negative-answer",
+      "type": "exact",
+      "stem_md": "Solve $3x + 20 = 8 - x$.",
+      "answer_key": {
+        "accepted": ["-3", "x = -3", "-3 = x"]
+      },
+      "solution_md": "Add $x$ to both sides: $4x + 20 = 8$. Subtract $20$: $4x = -12$. Divide by $4$: **$x = -3$**.\n\nCheck: $3 \\times (-3) + 20 = 11$ and $8 - (-3) = 11$. A solution can be negative; $x = 3$ gives $29$ and $5$, which are not equal.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "unknown on both sides", "negative numbers", "equations"]
+    },
+    {
+      "ref": "eq14-bracket-both-sides",
+      "type": "exact",
+      "stem_md": "Solve $3(2x - 5) = 4x + 7$.",
+      "answer_key": {
+        "accepted": ["11", "x = 11", "11 = x"]
+      },
+      "solution_md": "Expand the bracket: $6x - 15 = 4x + 7$. Subtract $4x$ from both sides: $2x - 15 = 7$. Add $15$: $2x = 22$. Divide by $2$: **$x = 11$**.\n\nCheck: $3 \\times (22 - 5) = 51$ and $4 \\times 11 + 7 = 51$. Writing $6x - 5$ for the bracket multiplies only the first term.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "brackets", "unknown on both sides", "equations"]
+    },
+    {
+      "ref": "eq17-fraction-both-sides",
+      "type": "exact",
+      "stem_md": "Solve $\\frac{x + 7}{2} = x - 1$.",
+      "answer_key": {
+        "accepted": ["9", "x = 9", "9 = x"]
+      },
+      "solution_md": "Multiply both sides by $2$: $x + 7 = 2(x - 1) = 2x - 2$. Subtract $x$ from both sides: $7 = x - 2$. Add $2$: **$x = 9$**.\n\nCheck: $\\frac{9 + 7}{2} = 8$ and $9 - 1 = 8$. Multiplying only the $x$ on the right ($2x - 1$) gives the wrong answer $8$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fractions", "unknown on both sides", "equations"]
+    }
+  ],
+  "quiz": {
+    "title": "The unknown on both sides: quiz",
+    "questions": [
+      {
+        "ref": "eq06-x-both-sides"
+      },
+      {
+        "ref": "eq15-smaller-x-term"
+      },
+      {
+        "ref": "eq25-phone-plans"
+      },
+      {
+        "ref": "eq26-two-fractions"
+      },
+      {
+        "ref": "eq38-isosceles-sides"
+      }
+    ]
+  }
+}

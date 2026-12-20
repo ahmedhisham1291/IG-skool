@@ -1,0 +1,90 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Equations with brackets",
+    "summary": "Solve an equation with a bracket, expanding first or dividing first."
+  },
+  "questions": [
+    {
+      "ref": "eq03-bracket",
+      "type": "exact",
+      "stem_md": "Solve $2(x + 4) = 26$.",
+      "answer_key": {
+        "accepted": ["9", "x = 9", "9 = x"]
+      },
+      "solution_md": "Divide both sides by $2$: $x + 4 = 13$. Subtract $4$: **$x = 9$**.\n\nOr expand first: $2x + 8 = 26$, $2x = 18$, $x = 9$. Writing $2x + 4 = 26$ multiplies only the $x$ and gives the wrong answer $11$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "brackets", "equations"]
+    },
+    {
+      "ref": "eq22-bracket-mistake",
+      "type": "mcq",
+      "stem_md": "Laila solves $3(x + 4) = 27$. She writes $3x + 4 = 27$, so $3x = 23$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake: $x = \\frac{23}{3}$."
+        },
+        {
+          "id": "b",
+          "text_md": "She should subtract $3$ first: $x + 4 = 24$, so $x = 20$."
+        },
+        {
+          "id": "c",
+          "text_md": "She multiplied only the $x$ by $3$. It should be $3x + 12 = 27$, so $x = 5$."
+        },
+        {
+          "id": "d",
+          "text_md": "She should add $4$: $3x = 31$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The $3$ multiplies everything in the bracket: $3(x + 4) = 3x + 12$. Then $3x + 12 = 27$, $3x = 15$, **$x = 5$**.\n\nCheck: $3 \\times (5 + 4) = 27$. With Laila's value, $3 \\times (\\frac{23}{3} + 4) = 35$, not $27$. The $3$ is a multiplier, so it is undone by dividing, not subtracting.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "brackets", "explain", "equations"]
+    },
+    {
+      "ref": "eq44-two-brackets",
+      "type": "exact",
+      "stem_md": "Solve $3(x + 2) + 2(x - 4) = 23$.",
+      "answer_key": {
+        "accepted": ["5", "x = 5", "5 = x"]
+      },
+      "solution_md": "Multiply out both brackets: $3x + 6 + 2x - 8 = 23$. Collect like terms: $5x - 2 = 23$. Add $2$: $5x = 25$, so $x = 5$. Check: $3 \\times 7 + 2 \\times 1 = 23$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "brackets", "multi-step", "equations"]
+    },
+    {
+      "ref": "eq07-bracket-subtract",
+      "type": "exact",
+      "stem_md": "Solve $5(x - 3) = 30$.",
+      "answer_key": {
+        "accepted": ["9", "x = 9", "9 = x"]
+      },
+      "solution_md": "Divide both sides by $5$: $x - 3 = 6$. Add $3$: **$x = 9$**.\n\nOr expand: $5x - 15 = 30$, $5x = 45$, $x = 9$. Writing $5x - 3 = 30$ multiplies only the $x$ and gives $x = 6.6$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "brackets", "equations"]
+    }
+  ],
+  "quiz": {
+    "title": "Equations with brackets: quiz",
+    "questions": [
+      {
+        "ref": "eq03-bracket"
+      },
+      {
+        "ref": "eq22-bracket-mistake"
+      },
+      {
+        "ref": "eq44-two-brackets"
+      }
+    ]
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Functions with indices",
+    "summary": "Work out outputs and inputs of a function machine with a power."
+  },
+  "questions": [
+    {
+      "ref": "fn11-square-negative",
+      "type": "numeric",
+      "stem_md": "Find the output of $y = x^2$ when $x = -6$.",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "$(-6)^2 = (-6) \\times (-6) = 36$. A negative times a negative is positive. The output is **$36$**.\n\n$-36$ forgets the sign rule, and $-12$ doubles instead of squaring.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "squares", "functions"]
+    },
+    {
+      "ref": "fn14-square-table",
+      "type": "mcq",
+      "stem_md": "A table of values for $y = x^2 + 3$ has the inputs $-2$, $0$, $1$, $3$. Which list gives the outputs?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1$, $3$, $4$, $12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$, $9$, $16$, $36$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7$, $3$, $4$, $12$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$, $3$, $5$, $9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Square first, then add $3$: $(-2)^2 + 3 = 7$, $0^2 + 3 = 3$, $1^2 + 3 = 4$, $3^2 + 3 = 12$. So the outputs are **$7$, $3$, $4$, $12$**.\n\n$-1$ for the first input comes from $-4 + 3$, but $(-2)^2 = 4$, not $-4$. $1$, $9$, $16$, $36$ add $3$ first and then square.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "powers", "table of values", "functions"]
+    },
+    {
+      "ref": "fn15-square-backwards",
+      "type": "numeric",
+      "stem_md": "For $y = x^2 - 3$ the inputs are positive. Which input gives the output $61$?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "Undo the last step first: $61 + 3 = 64$. Then undo the square: the positive square root of $64$ is **$8$**.\n\nCheck: $8^2 - 3 = 61$. $-8$ also gives $61$, but the inputs are positive. $\\sqrt{58}$ subtracts $3$ instead of adding it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "powers", "inverse", "functions"]
+    },
+    {
+      "ref": "fn66-cube-backwards",
+      "type": "numeric",
+      "stem_md": "For $y = x^3 + 1$, which input gives the output $28$?",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "Undo the last step first: $28 - 1 = 27$. Then take the cube root: $3^3 = 27$, so the input is **$3$**. A cube has only one cube root, so there is one input.\n\n$\\sqrt[3]{28} + 1$ undoes the steps in the wrong order.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "powers", "inverse", "functions"]
+    },
+    {
+      "ref": "fn67-square-plus-or-minus",
+      "type": "exact",
+      "stem_md": "For $y = (x - 1)^2$, which inputs give the output $16$? Give both.",
+      "answer_key": {
+        "accepted": [
+          "5, -3",
+          "-3, 5",
+          "5 and -3",
+          "-3 and 5",
+          "x = 5, x = -3",
+          "x = -3, x = 5",
+          "x = 5 and x = -3",
+          "x = -3 and x = 5",
+          "5 or -3",
+          "-3 or 5",
+          "x = 5 or x = -3",
+          "x = -3 or x = 5"
+        ]
+      },
+      "solution_md": "Undo the square first: $x - 1 = 4$ or $x - 1 = -4$. Then add $1$: **$x = 5$ or $x = -3$**.\n\nCheck: $(5 - 1)^2 = 16$ and $(-3 - 1)^2 = 16$. $5$ and $-5$ add $1$ to only one of the square roots.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "powers", "inverse", "functions"]
+    },
+    {
+      "ref": "fn24-square-inputs",
+      "type": "exact",
+      "stem_md": "For the function $y = x^2$, which inputs give the output $64$? Give both.",
+      "answer_key": {
+        "accepted": [
+          "8, -8",
+          "-8, 8",
+          "±8",
+          "8 and -8",
+          "-8 and 8",
+          "x = 8, x = -8",
+          "x = -8, x = 8",
+          "x = ±8",
+          "x = 8 and x = -8",
+          "x = -8 and x = 8"
+        ]
+      },
+      "solution_md": "$8^2 = 64$ and $(-8)^2 = 64$, so the inputs are **$8$ and $-8$**.\n\nGiving only $8$ misses the negative input. $32$ halves instead of finding the square root.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "squares", "functions"]
+    },
+    {
+      "ref": "fn60-cube-negative",
+      "type": "numeric",
+      "stem_md": "Find the output of $y = x^3 - 2$ when $x = -2$.",
+      "answer_key": {
+        "value": -10
+      },
+      "solution_md": "Cube first: $(-2)^3 = -2 \\times (-2) \\times (-2) = -8$. Then subtract $2$: $-8 - 2 = -10$. The output is **$-10$**.\n\n$6$ comes from taking $(-2)^3$ as $8$; $-8$ forgets to subtract $2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "powers", "negative numbers", "functions"]
+    },
+    {
+      "ref": "fn61-multiply-then-square",
+      "type": "mcq",
+      "stem_md": "A function machine multiplies by $3$, then squares. Which equation shows the function?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = (3x)^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3x^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^2 + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3 + x^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Follow $x$: $\\times 3$ gives $3x$, then the whole of $3x$ is squared: **$y = (3x)^2$**.\n\n$y = 3x^2$ squares first and then multiplies by $3$: for $x = 2$ it gives $12$, while the machine gives $6^2 = 36$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "powers", "writing functions", "functions"]
+    },
+    {
+      "ref": "fn62-double-square-backwards",
+      "type": "numeric",
+      "stem_md": "For $y = 2x^2$ the inputs are positive. Which input gives the output $72$?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "The machine is square, then $\\times 2$. Undo the last step first: $72 \\div 2 = 36$. Then take the positive square root: $\\sqrt{36} = 6$. The input is **$6$**.\n\nCheck: $2 \\times 6^2 = 72$. Taking the square root first gives $\\sqrt{72} \\div 2$, which is not $6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "powers", "inverse", "functions"]
+    },
+    {
+      "ref": "fn63-square-reverse-equation",
+      "type": "mcq",
+      "stem_md": "Which is the reverse equation of $y = x^2 + 5$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = \\pm\\sqrt{y} - 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = \\pm\\sqrt{y + 5}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = (y - 5)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = \\pm\\sqrt{y - 5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The machine is square, then $+ 5$. Undo the last step first: $- 5$, then the square root, which has two values. So **$x = \\pm\\sqrt{y - 5}$**.\n\nCheck: $x = 2$ gives $y = 9$, and $\\pm\\sqrt{9 - 5} = \\pm 2$. $x = \\pm\\sqrt{y} - 5$ undoes the steps in the wrong order: it takes $9$ to $-2$ or $-8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "powers", "inverse", "functions"]
+    },
+    {
+      "ref": "fn65-negative-output",
+      "type": "mcq",
+      "stem_md": "Which of these functions can give a negative output?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 5x^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 2x^3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^4 + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = (x - 3)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A square or a fourth power is never negative, so $5x^2$, $x^4 + 1$ and $(x - 3)^2$ are never below $0$. A cube keeps the sign: for $x = -1$, $2x^3 = 2 \\times (-1) = -2$. So **$y = 2x^3$** can give a negative output.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "explain", "powers", "functions"]
+    }
+  ],
+  "quiz": {
+    "title": "Functions with indices: quiz",
+    "questions": [
+      {
+        "ref": "fn11-square-negative"
+      },
+      {
+        "ref": "fn14-square-table"
+      },
+      {
+        "ref": "fn15-square-backwards"
+      },
+      {
+        "ref": "fn66-cube-backwards"
+      },
+      {
+        "ref": "fn67-square-plus-or-minus"
+      }
+    ]
+  }
+}

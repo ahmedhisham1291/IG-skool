@@ -1,0 +1,254 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Choosing a chart",
+    "summary": "Choose the best diagram for a set of data."
+  },
+  "questions": [
+    {
+      "ref": "rd01-type-time",
+      "type": "mcq",
+      "stem_md": "The time each student takes to run $100$ m is recorded. What kind of data is this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Time is **measured**, so it can take any value in a range, such as $14.37$ seconds. That makes it continuous. It is not discrete: discrete data are counted, like goals. It is not categorical: the answers are numbers, not names.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "types of data"]
+    },
+    {
+      "ref": "rd02-type-siblings",
+      "type": "mcq",
+      "stem_md": "Each student in a class says how many brothers and sisters they have. What kind of data is this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The number of brothers and sisters is **counted**: $0$, $1$, $2$, and so on. A value such as $1.5$ is not possible, so the data are discrete, not continuous. They are numbers, so they are not categorical.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "types of data"]
+    },
+    {
+      "ref": "rd03-chart-over-time",
+      "type": "mcq",
+      "stem_md": "Farida records the temperature in her garden at noon every day for two weeks. She wants to show how it changes from day to day. Which chart fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The question is how a value **changes over time**, so a time series graph fits best: its slope shows each rise and fall. A pie chart shows parts of a whole, and the days are not parts of anything. A stem-and-leaf diagram keeps the values but loses their order in time. A compound bar chart splits totals into parts.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "rd09-line-for-categories",
+      "type": "mcq",
+      "stem_md": "Nadia draws a line graph of her class's favourite colours, with red, blue, green and yellow along the bottom. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The line graph is right, because the highest point shows the most popular colour."
+        },
+        {
+          "id": "b",
+          "text_md": "The colours have no order, so the lines between the points mean nothing; a bar chart is better."
+        },
+        {
+          "id": "c",
+          "text_md": "The line graph is right if she joins the points with straight lines."
+        },
+        {
+          "id": "d",
+          "text_md": "She should draw a frequency diagram with the bars touching."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Colours are categorical: there is nothing halfway between red and blue, so a line joining them shows nothing. A bar chart, or a pie chart, fits categorical data. A frequency diagram is for grouped continuous data, so (d) is wrong too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "reasoning", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "rd50-type-car-colour",
+      "type": "mcq",
+      "stem_md": "A class records the colour of each car that passes the school gate. What kind of data is this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Colours are names, not numbers, so the data are categorical. Discrete and continuous data are both numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "types of data"]
+    },
+    {
+      "ref": "rd20-type-goals",
+      "type": "mcq",
+      "stem_md": "The number of goals scored in each match of a school tournament is recorded. What kind of data is this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Goals are **counted**, so only whole numbers are possible: discrete data. They are not continuous, because $2.5$ goals cannot happen, and not categorical, because they are numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "types of data"]
+    },
+    {
+      "ref": "rd21-only-continuous",
+      "type": "mcq",
+      "stem_md": "Which list holds only continuous data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Height, mass, time"
+        },
+        {
+          "id": "b",
+          "text_md": "Number of pets, height, mass"
+        },
+        {
+          "id": "c",
+          "text_md": "Favourite colour, time, mass"
+        },
+        {
+          "id": "d",
+          "text_md": "Number of pets, favourite colour, height"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Height, mass and time are all measured, so all three are continuous. The number of pets is counted (discrete) and a favourite colour is a name (categorical), so every other list holds one of those.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "types of data"]
+    },
+    {
+      "ref": "rd22-chart-museum",
+      "type": "mcq",
+      "stem_md": "A museum counts its visitors each month for a year. The manager wants to see how the number changed through the year. Which chart fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Change over time calls for a time series graph: the months are in order, and the slope shows each rise and fall. A pie chart would treat the months as parts of a whole, and a stem-and-leaf diagram loses the order of the months.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    }
+  ],
+  "quiz": {
+    "title": "Choosing a chart: quiz",
+    "questions": [
+      {
+        "ref": "rd01-type-time"
+      },
+      {
+        "ref": "rd02-type-siblings"
+      },
+      {
+        "ref": "rd03-chart-over-time"
+      },
+      {
+        "ref": "rd09-line-for-categories"
+      },
+      {
+        "ref": "rd50-type-car-colour"
+      }
+    ]
+  }
+}

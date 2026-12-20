@@ -1,0 +1,105 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Writing a function",
+    "summary": "Write a function for a situation in words."
+  },
+  "questions": [
+    {
+      "ref": "fn58-swimming-cost",
+      "type": "numeric",
+      "stem_md": "A swimming club charges $30$ pounds to join and then $20$ pounds for each month. Find the cost, in pounds, of joining and swimming for $5$ months.",
+      "answer_key": {
+        "value": 130,
+        "units": ["pounds", "pound", "LE", "EGP", "L.E."]
+      },
+      "solution_md": "$5$ months cost $20 \\times 5 = 100$ pounds, and the joining fee is paid once: $100 + 30 =$ **$130$ pounds**.\n\n$50 \\times 5 = 250$ pays the joining fee every month.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "writing functions", "context"]
+    },
+    {
+      "ref": "fn59-write-the-function",
+      "type": "exact",
+      "stem_md": "A swimming club charges $30$ pounds to join and then $20$ pounds for each month. Write a function for the cost $c$ pounds of $m$ months. Start with $c =$.",
+      "answer_key": {
+        "accepted": ["c = 20m + 30", "20m + 30"]
+      },
+      "solution_md": "Each month adds $20$, so $m$ months cost $20m$; the joining fee $30$ is added once: **$c = 20m + 30$**.\n\n$c = 30m + 20$ swaps the numbers: check it with $m = 1$, which must give $50$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "writing functions", "context"]
+    },
+    {
+      "ref": "fn64-perimeter-function",
+      "type": "numeric",
+      "stem_md": "A rectangle is $L$ cm long and $4$ cm wide. Its perimeter is $p$ cm, where $p = 2L + 8$. Find $L$ when the perimeter is $30$ cm.",
+      "answer_key": {
+        "value": 11,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$2L + 8 = 30$, so $2L = 22$ and $L =$ **$11$ cm**.\n\nCheck: $11 + 4 + 11 + 4 = 30$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "writing functions", "shape"]
+    },
+    {
+      "ref": "fn47-gym-function",
+      "type": "mcq",
+      "stem_md": "A gym charges a joining fee of $60$ pounds plus $25$ pounds for each month. The cost of $m$ months is $c$ pounds. Which function shows this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 25m + 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 60m + 25$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 85m$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 25(m + 60)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The $25$ is paid for **each** month, so it multiplies $m$; the $60$ is paid once, so it is added: **$c = 25m + 60$**.\n\n$c = 60m + 25$ swaps the two numbers, $c = 85m$ pays the joining fee every month, and $25(m + 60)$ multiplies the fee by $25$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "writing functions", "context"]
+    },
+    {
+      "ref": "fn52-age-function",
+      "type": "numeric",
+      "stem_md": "Sherine is $3$ years more than half her uncle's age. Her age is $s$ years and her uncle's is $u$ years, so $s = \\frac{u}{2} + 3$. Her uncle is $46$. How old is Sherine?",
+      "answer_key": {
+        "value": 26,
+        "units": ["years", "year", "years old"]
+      },
+      "solution_md": "Substitute $u = 46$: $s = \\frac{46}{2} + 3 = 23 + 3 =$ **$26$ years**.\n\n$\\frac{46 + 3}{2} = 24.5$ adds the $3$ before halving: half the age comes first.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "writing functions", "context"]
+    }
+  ],
+  "quiz": {
+    "title": "Writing a function: quiz",
+    "questions": [
+      {
+        "ref": "fn58-swimming-cost"
+      },
+      {
+        "ref": "fn59-write-the-function"
+      },
+      {
+        "ref": "fn64-perimeter-function"
+      }
+    ]
+  }
+}

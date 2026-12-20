@@ -1,0 +1,225 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Dividing integers",
+    "summary": "Divide integers as the inverse of multiplying."
+  },
+  "questions": [
+    {
+      "ref": "div-neg-pos",
+      "type": "numeric",
+      "stem_md": "Work out $-96 \\div 8$.",
+      "answer_key": {
+        "value": -12
+      },
+      "solution_md": "The size is $96 \\div 8 = 12$. The signs are different, so the quotient is negative.\n\nCheck: $(-12) \\times 8 = -96$.\n\n$-96 \\div 8 = -12$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency"]
+    },
+    {
+      "ref": "missing-dividend",
+      "type": "numeric",
+      "stem_md": "Find the value of $x$: $x \\div (-5) = -9$.",
+      "answer_key": {
+        "value": 45
+      },
+      "solution_md": "Use the inverse: $x = (-9) \\times (-5) = 45$.\n\nCheck: $45 \\div (-5) = -9$.\n\n$-45$ is wrong: $-45 \\div (-5) = 9$.\n\nSo $x = 45$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "reasoning", "missing number"]
+    },
+    {
+      "ref": "divide-to-fraction",
+      "type": "exact",
+      "stem_md": "Work out $(-10) \\div 15$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["-2/3"]
+      },
+      "solution_md": "$10 \\div 15 = \\frac{10}{15} = \\frac{2}{3}$ (divide the top and the bottom by $5$). The signs are different, so the answer is negative.\n\n$(-10) \\div 15 = -\\frac{2}{3}$\n\nThis is a rational number that is not an integer: dividing two integers does not always give an integer.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "reasoning", "number sets"]
+    },
+    {
+      "ref": "inverse-two-divisions",
+      "type": "mcq",
+      "stem_md": "$(-9) \\times 7 = -63$. Which pair of divisions says the same thing?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-63 \\div 7 = -9$ and $-63 \\div (-9) = 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-63 \\div 7 = 9$ and $-63 \\div (-9) = -7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7 \\div (-9) = -63$ and $(-9) \\div 7 = -63$"
+        },
+        {
+          "id": "d",
+          "text_md": "$63 \\div 7 = -9$ and $63 \\div (-9) = 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Division is the inverse of multiplication: divide the product by one factor to get the other.\n\n$-63 \\div 7 = -9$ (different signs: negative) and $-63 \\div (-9) = 7$ (same signs: positive).\n\nIn the other pairs the signs are wrong, or the product and a factor have swapped places.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "reasoning", "inverse"]
+    },
+    {
+      "ref": "div-neg-neg",
+      "type": "numeric",
+      "stem_md": "Work out $(-63) \\div (-9)$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "The size is $63 \\div 9 = 7$. The signs are the same, so the quotient is positive.\n\nCheck: $7 \\times (-9) = -63$.\n\n$(-63) \\div (-9) = 7$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency"]
+    },
+    {
+      "ref": "mixed-left-right",
+      "type": "numeric",
+      "stem_md": "Work out $(-15) \\times (-4) \\div (-3)$.",
+      "answer_key": {
+        "value": -20
+      },
+      "solution_md": "Multiplication and division have the same priority, so work from left to right.\n\n$(-15) \\times (-4) = 60$, then $60 \\div (-3) = -20$.\n\nThe answer is $-20$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency"]
+    },
+    {
+      "ref": "missing-divisor",
+      "type": "numeric",
+      "stem_md": "Find the value of $x$: $-84 \\div x = 12$.",
+      "answer_key": {
+        "value": -7
+      },
+      "solution_md": "If $-84 \\div x = 12$, then $x = -84 \\div 12 = -7$.\n\nCheck: $-84 \\div (-7) = 12$.\n\n$7$ is wrong: $-84 \\div 7 = -12$.\n\nSo $x = -7$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "reasoning", "missing number"]
+    },
+    {
+      "ref": "bodmas-two-parts",
+      "type": "numeric",
+      "stem_md": "Work out $(-48) \\div (2 - 8) - 3 \\times (-4)$.",
+      "answer_key": {
+        "value": 20
+      },
+      "solution_md": "Brackets: $2 - 8 = -6$.\n\nDivide and multiply: $(-48) \\div (-6) = 8$ and $3 \\times (-4) = -12$.\n\nSubtract: $8 - (-12) = 8 + 12 = 20$.\n\nThe answer is $20$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-3", "multi-step"]
+    },
+    {
+      "ref": "mistake-left-right",
+      "type": "mcq",
+      "stem_md": "Seif works out $-36 \\div 6 \\times (-3)$ like this:\n\n$-36 \\div 6 \\times (-3) = -36 \\div (-18) = 2$\n\nWhat is wrong, and what is the correct answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing is wrong: the answer is $2$."
+        },
+        {
+          "id": "b",
+          "text_md": "He should work from left to right: the answer is $18$."
+        },
+        {
+          "id": "c",
+          "text_md": "He should work from left to right: the answer is $-18$."
+        },
+        {
+          "id": "d",
+          "text_md": "The sign is wrong: the answer is $-2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Division and multiplication have the same priority, so work from left to right: $-36 \\div 6 = -6$, then $(-6) \\times (-3) = 18$.\n\nSeif multiplied first, which is not the order of operations. The correct answer is $18$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-3", "find the mistake", "critiquing"]
+    },
+    {
+      "ref": "div-pos-neg",
+      "type": "numeric",
+      "stem_md": "Work out $72 \\div (-6)$.",
+      "answer_key": {
+        "value": -12
+      },
+      "solution_md": "$72 \\div 6 = 12$. The signs are different, so the answer is negative: $72 \\div (-6) =$ **$-12$**.\n\nCheck: $(-12) \\times (-6) = 72$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "fluency", "level-1"]
+    },
+    {
+      "ref": "bracket-then-left-right",
+      "type": "numeric",
+      "stem_md": "Work out $-5 \\times (3 - 7) \\div 2$.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "Brackets first: $3 - 7 = -4$.\n\nThen multiply and divide from left to right: $-5 \\times (-4) = 20$, and $20 \\div 2 = 10$.\n\nThe answer is **$10$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "multi-step", "level-2"]
+    },
+    {
+      "ref": "conjecture-divide",
+      "type": "mcq",
+      "stem_md": "Look at these divisions.\n\n$35 \\div (-7) = -5$\n\n$(-35) \\div (-7) = 5$\n\n$(-35) \\div 7 = -5$\n\nWhich conjecture fits all three?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Dividing by a negative integer always gives a negative answer."
+        },
+        {
+          "id": "b",
+          "text_md": "When the two signs are the same the answer is positive, and when they are different it is negative."
+        },
+        {
+          "id": "c",
+          "text_md": "Dividing by a negative integer never gives an integer answer."
+        },
+        {
+          "id": "d",
+          "text_md": "The answer always has the same sign as the first number."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Check each conjecture against all three lines.\n\nDividing by a negative does not always give a negative: $(-35) \\div (-7) = 5$.\n\nThe answer does not take the sign of the first number: $35 \\div (-7) = -5$.\n\nEvery line has an integer answer.\n\nSame signs give a positive answer and different signs a negative one: this fits all three.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "reasoning", "generalising"]
+    }
+  ],
+  "quiz": {
+    "title": "Dividing integers: quiz",
+    "questions": [
+      {
+        "ref": "div-neg-pos"
+      },
+      {
+        "ref": "missing-dividend"
+      },
+      {
+        "ref": "divide-to-fraction"
+      },
+      {
+        "ref": "inverse-two-divisions"
+      }
+    ]
+  }
+}

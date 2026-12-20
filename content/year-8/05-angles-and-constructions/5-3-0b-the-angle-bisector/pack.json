@@ -1,0 +1,244 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "The angle bisector",
+    "summary": "Construct the bisector of an angle with compasses."
+  },
+  "questions": [
+    {
+      "ref": "c03-bisect-84",
+      "type": "numeric",
+      "stem_md": "Angle $ABC = 84^\\circ$. You construct its bisector. What size is each of the two new angles, in degrees?",
+      "answer_key": {
+        "value": 42,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "A bisector cuts the angle into two equal angles: $84 \\div 2 = 42$. So each is $42^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c06-first-step-angle",
+      "type": "mcq",
+      "stem_md": "What is the **first** step when you construct the bisector of angle $AOB$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw an arc centred at $O$ that crosses both arms"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw arcs centred at $A$ and $B$ inside the angle"
+        },
+        {
+          "id": "c",
+          "text_md": "Join $O$ to the point where two arcs cross"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure angle $AOB$ with a protractor and halve it"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "First an arc centred at the vertex $O$ cuts both arms at two points that are the same distance from $O$. Then equal arcs are drawn from those two points, and last the vertex is joined to their crossing point. Measuring with a protractor is not a construction.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c12-kite-or-rhombus",
+      "type": "mcq",
+      "stem_md": "When you bisect angle $AOB$, the first arc gives $OX = OY = 5$ cm and the next two arcs give $XC = YC = 4$ cm. What shape is $OXCY$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A kite"
+        },
+        {
+          "id": "b",
+          "text_md": "A rhombus"
+        },
+        {
+          "id": "c",
+          "text_md": "A rectangle"
+        },
+        {
+          "id": "d",
+          "text_md": "A trapezium"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$OX = OY$ and $XC = YC$: two pairs of equal sides next to each other, with $5 \\neq 4$. That is a kite. It would be a rhombus only if all four sides were equal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "why it works", "level-2", "reasoning"]
+    },
+    {
+      "ref": "s01-bisect-47",
+      "type": "numeric",
+      "stem_md": "Angle $LMN = 47^\\circ$. You construct its bisector. What size is each new angle, in degrees? Give your answer as a decimal.",
+      "answer_key": {
+        "value": 23.5,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$47 \\div 2 = 23.5$, so each angle is $23.5^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "s02-same-from-arms",
+      "type": "mcq",
+      "stem_md": "Which construction gives the points that are the same distance from both arms of an angle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The perpendicular bisector"
+        },
+        {
+          "id": "b",
+          "text_md": "The angle bisector"
+        },
+        {
+          "id": "c",
+          "text_md": "The perpendicular from a point"
+        },
+        {
+          "id": "d",
+          "text_md": "A triangle from three sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every point on the angle bisector is the same distance from both arms. The perpendicular bisector gives points the same distance from two **points**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "s03-vertical-segment",
+      "type": "numeric",
+      "stem_md": "$OC$ is the bisector of angle $AOB$. Then $OD$ is the bisector of angle $AOC$. Angle $AOD = 17^\\circ$. What is angle $AOB$, in degrees?",
+      "answer_key": {
+        "value": 68,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$OD$ cuts angle $AOC$ in half, so angle $AOC = 2 \\times 17 = 34^\\circ$. $OC$ cuts angle $AOB$ in half, so angle $AOB = 2 \\times 34 = 68^\\circ$. The answer $34^\\circ$ doubles only once.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e02-bisect-130",
+      "type": "numeric",
+      "stem_md": "Angle $XYZ = 130^\\circ$. You construct its bisector. What size is each new angle, in degrees?",
+      "answer_key": {
+        "value": 65,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The bisector makes two equal angles: $130 \\div 2 = 65$, so each is $65^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e09-whole-angle",
+      "type": "numeric",
+      "stem_md": "A bisector cuts an angle into two angles of $29^\\circ$. How big was the whole angle, in degrees?",
+      "answer_key": {
+        "value": 58,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The two halves are equal, so the whole angle is $29 \\times 2 = 58$. So $58^\\circ$. $14.5^\\circ$ halves the half again.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e12-coordinate-bisector",
+      "type": "numeric",
+      "stem_md": "$AOD$ is a straight line and $B$ is a point above it. $OC$ is the bisector of angle $AOB$, and angle $AOC = 38^\\circ$. What is angle $BOD$, in degrees?",
+      "answer_key": {
+        "value": 104,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$OC$ cuts angle $AOB$ into two equal angles, so angle $AOB = 2 \\times 38 = 76^\\circ$. Angles on a straight line add up to $180^\\circ$, so angle $BOD = 180 - 76 = 104^\\circ$. The answer $142^\\circ$ uses $38^\\circ$ as the whole of angle $AOB$, and $76^\\circ$ stops before the last step.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e17-two-bisectors",
+      "type": "numeric",
+      "stem_md": "A ray from a point $O$ on a straight line splits the straight angle into $70^\\circ$ and $110^\\circ$. You bisect both angles. What is the angle between the two bisectors, in degrees?",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The bisectors make $70 \\div 2 = 35^\\circ$ and $110 \\div 2 = 55^\\circ$ with the ray, on its two sides. So the angle between them is $35 + 55 = 90$, which is $90^\\circ$. This works for any split, because it is half of $180^\\circ$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "level-3", "problem solving", "multi-step"]
+    },
+    {
+      "ref": "s07-changed-width",
+      "type": "mcq",
+      "stem_md": "Lina bisects an angle. After the arc from $O$, she draws an arc from $X$ with width $5$ cm and then an arc from $Y$ with width $7$ cm. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Her line is still the bisector, because any arcs that cross work"
+        },
+        {
+          "id": "b",
+          "text_md": "Her line is not the bisector in general: $XC$ and $YC$ must be equal so that $OXCY$ is a kite"
+        },
+        {
+          "id": "c",
+          "text_md": "Her line is the bisector because $OX = OY$"
+        },
+        {
+          "id": "d",
+          "text_md": "Her line is the bisector if the angle is acute"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The method needs $XC = YC$ as well as $OX = OY$. Then $OXCY$ is a kite and $OC$ is its line of symmetry. With $XC = 5$ cm and $YC = 7$ cm the shape is not a kite, so $C$ is off the bisector.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "angle bisector", "why it works", "level-3", "find the mistake"]
+    }
+  ],
+  "quiz": {
+    "title": "The angle bisector: quiz",
+    "questions": [
+      {
+        "ref": "c03-bisect-84"
+      },
+      {
+        "ref": "c06-first-step-angle"
+      },
+      {
+        "ref": "c12-kite-or-rhombus"
+      },
+      {
+        "ref": "s01-bisect-47"
+      },
+      {
+        "ref": "s02-same-from-arms"
+      },
+      {
+        "ref": "s03-vertical-segment"
+      }
+    ]
+  }
+}

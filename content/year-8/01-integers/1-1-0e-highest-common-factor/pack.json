@@ -1,0 +1,144 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Highest common factor",
+    "summary": "Find the HCF of two numbers from their prime factors."
+  },
+  "questions": [
+    {
+      "ref": "fmp-08-hcf-48-180",
+      "type": "numeric",
+      "stem_md": "Find the highest common factor of $48$ and $180$.",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "$48 = 2^4 \\times 3$ and $180 = 2^2 \\times 3^2 \\times 5$.\n\nShared primes with the lower powers: $2^2$ and $3$.\n\nHCF $= 4 \\times 3 =$ **$12$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-14-gift-bags",
+      "type": "numeric",
+      "stem_md": "Nour has $72$ chocolates and $96$ biscuits. She puts them into identical gift bags with none left over. What is the greatest number of bags she can make?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "The number of bags must divide both $72$ and $96$, and we want the largest, so find the HCF.\n\n$72 = 2^3 \\times 3^2$ and $96 = 2^5 \\times 3$. HCF $= 2^3 \\times 3 =$ **$24$**.\n\nEach bag has $72 \\div 24 = 3$ chocolates and $96 \\div 24 = 4$ biscuits.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "problem solving", "reasoning", "level-2"]
+    },
+    {
+      "ref": "fmp-26-which-method",
+      "type": "mcq",
+      "stem_md": "Which of these problems is solved by finding an LCM?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The largest number of identical teams that $36$ girls and $48$ boys can be split into."
+        },
+        {
+          "id": "b",
+          "text_md": "The largest square tile that fits a $90$ cm by $120$ cm wall exactly."
+        },
+        {
+          "id": "c",
+          "text_md": "When two alarms, ringing every $6$ and every $9$ minutes, next ring together."
+        },
+        {
+          "id": "d",
+          "text_md": "The greatest number of identical boxes that $40$ mangoes and $56$ guavas fill exactly."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "**a**, **b** and **d** split amounts into equal parts, so each needs a common **factor** (the HCF).\n\n**c** is about events repeating until they meet again, which needs a common **multiple**: the LCM of $6$ and $9$ is $18$, so $18$ minutes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "lcm", "reasoning", "level-1"]
+    },
+    {
+      "ref": "fmp-06-hcf-index",
+      "type": "numeric",
+      "stem_md": "Find the HCF of $2^3 \\times 3 \\times 5^2$ and $2^2 \\times 3^2 \\times 5$. Give your answer as an ordinary number.",
+      "answer_key": {
+        "value": 60
+      },
+      "solution_md": "Take the primes they share, each with the **lower** power: $2^2$, $3^1$ and $5^1$.\n\nHCF $= 2^2 \\times 3 \\times 5 = 4 \\times 3 \\times 5 =$ **$60$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "fluency", "level-2"]
+    },
+    {
+      "ref": "fmp-15-tiles",
+      "type": "numeric",
+      "stem_md": "A rectangular floor is $84$ cm by $60$ cm. It is covered with identical square tiles, as large as possible, with no tiles cut. How many tiles are needed?",
+      "answer_key": {
+        "value": 35
+      },
+      "solution_md": "The side of a tile must divide both $84$ and $60$. The largest such side is the HCF.\n\n$84 = 2^2 \\times 3 \\times 7$ and $60 = 2^2 \\times 3 \\times 5$, so HCF $= 2^2 \\times 3 = 12$ cm.\n\nAlong the length: $84 \\div 12 = 7$ tiles. Along the width: $60 \\div 12 = 5$ tiles.\n\nNumber of tiles $= 7 \\times 5 =$ **$35$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "problem solving", "multi-step", "level-3"]
+    },
+    {
+      "ref": "fmp-19-missing-number",
+      "type": "numeric",
+      "stem_md": "The HCF of two numbers is $6$ and their LCM is $72$. One of the numbers is $18$. What is the other number?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "For two numbers, HCF $\\times$ LCM $=$ the product of the numbers.\n\n$6 \\times 72 = 432$, so the other number is $432 \\div 18 =$ **$24$**.\n\nCheck: $18 = 2 \\times 3^2$ and $24 = 2^3 \\times 3$. HCF $= 2 \\times 3 = 6$ and LCM $= 2^3 \\times 3^2 = 72$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "lcm", "multi-step", "level-3"]
+    },
+    {
+      "ref": "fmp-25-mistake-hcf",
+      "type": "mcq",
+      "stem_md": "Salma finds the HCF of $3^3 \\times 5$ and $3 \\times 5^2$. She writes: \"HCF $= 3^3 \\times 5^2 = 675$.\" Which is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right: the HCF is $675$."
+        },
+        {
+          "id": "b",
+          "text_md": "She used the higher powers, which gives the LCM. The HCF is $3 \\times 5 = 15$."
+        },
+        {
+          "id": "c",
+          "text_md": "She should add the powers: the HCF is $3^4 \\times 5^3$."
+        },
+        {
+          "id": "d",
+          "text_md": "The HCF is $3^3 \\times 5 = 135$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The numbers are $3^3 \\times 5 = 135$ and $3 \\times 5^2 = 75$. $675$ is bigger than $75$, so it cannot be a factor of $75$, and it cannot be the HCF.\n\nFor the HCF take the **lower** power of each shared prime: $3^1 \\times 5^1 = 15$. Salma's $675$ is the LCM. **d** is the first number, $135$, which is not a factor of $75$. The answer is **b**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "hcf", "multi-step", "find the mistake", "level-2"]
+    }
+  ],
+  "quiz": {
+    "title": "Highest common factor: quiz",
+    "questions": [
+      {
+        "ref": "fmp-08-hcf-48-180"
+      },
+      {
+        "ref": "fmp-14-gift-bags"
+      },
+      {
+        "ref": "fmp-26-which-method"
+      }
+    ]
+  }
+}

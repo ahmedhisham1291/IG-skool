@@ -1,0 +1,302 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "The area of a circle",
+    "summary": "Work out the area of a circle with A = πr²."
+  },
+  "questions": [
+    {
+      "ref": "q03-which-formula",
+      "type": "mcq",
+      "stem_md": "Which formula gives the area $A$ of a circle with radius $r$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$A = 2\\pi r$"
+        },
+        {
+          "id": "b",
+          "text_md": "$A = \\pi r^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$A = \\pi d$"
+        },
+        {
+          "id": "d",
+          "text_md": "$A = 2\\pi r^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The slices of a circle make a rectangle $\\pi r$ wide and $r$ tall, so $A = \\pi r \\times r = \\pi r^2$. $2\\pi r$ is the circumference, a length. $\\pi d$ is also the circumference. $2\\pi r^2$ is twice the area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "formula"]
+    },
+    {
+      "ref": "q05-area-decimal-radius",
+      "type": "numeric",
+      "stem_md": "A round rug has radius $4.5$ m. Work out its area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 63.6,
+        "decimal_places": 1,
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "$A = \\pi \\times 4.5^2 = \\pi \\times 20.25 = 63.617...$ m$^2$, so $63.6$ m$^2$. Squaring first matters: $(\\pi \\times 4.5)^2$ gives about $199.9$, which is far too big.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "area"]
+    },
+    {
+      "ref": "q06-area-from-diameter",
+      "type": "numeric",
+      "stem_md": "A round table top has diameter $22$ cm. Work out its area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 380.1,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Halve the diameter: $r = 11$ cm. $A = \\pi \\times 11^2 = 121\\pi = 380.132...$ cm$^2$, so $380.1$ cm$^2$. Using $22$ as the radius gives $1520.5$, four times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "area", "diameter"]
+    },
+    {
+      "ref": "q07-slices-width",
+      "type": "mcq",
+      "stem_md": "A circle of radius $r$ is cut into many thin slices. The slices are laid in a row, pointing up and down in turn, to make a shape close to a rectangle of height $r$. How wide is the rectangle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$r$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2r$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\pi r$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2\\pi r$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Half the slices point up and half point down, so each long side of the rectangle uses half of the curved edge. Half of $2\\pi r$ is $\\pi r$. The whole circumference $2\\pi r$ is shared between the top and the bottom, so it is twice too wide.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "area", "derivation"]
+    },
+    {
+      "ref": "q11-area-with-units",
+      "type": "mcq",
+      "stem_md": "A circle has radius $3$ cm. Which is its area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6\\pi$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9\\pi$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9\\pi$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$36\\pi$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 3^2 = 9\\pi$, and an area is in square units: $9\\pi$ cm$^2$. $6\\pi$ cm$^2$ is $2\\pi r$, the circumference with the wrong unit. $9\\pi$ cm has the wrong unit. $36\\pi$ cm$^2$ uses the diameter $6$ as the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "units"]
+    },
+    {
+      "ref": "e15-double-radius",
+      "type": "numeric",
+      "stem_md": "Circle A has radius $3$ cm. Circle B has radius $6$ cm. How many times bigger is the area of circle B than the area of circle A?",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      },
+      "solution_md": "Area of A: $\\pi \\times 3^2 = 9\\pi$. Area of B: $\\pi \\times 6^2 = 36\\pi$. $36\\pi \\div 9\\pi = 4$. Doubling the radius doubles the circumference, but the area is multiplied by $2^2 = 4$, so $2$ is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area"]
+    },
+    {
+      "ref": "q14-area-22-7",
+      "type": "numeric",
+      "stem_md": "A circle has radius $14$ cm. Use $\\pi = \\frac{22}{7}$ to find its area.",
+      "answer_key": {
+        "value": 616,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$A = \\pi r^2 = \\frac{22}{7} \\times 14^2 = \\frac{22}{7} \\times 196 = 22 \\times 28 = 616$ cm$^2$. Using $2 \\times 14$ in place of $14^2$ gives $88$, which is the circumference, not the area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area"]
+    },
+    {
+      "ref": "q15-mistake-squared-pi",
+      "type": "mcq",
+      "stem_md": "Hazem works out the area of a circle with radius $4$ cm. He writes $(\\pi \\times 4)^2 = 157.9$ cm$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He squared $\\pi$ as well. The area is $16\\pi$, about $50.3$ cm$^2$."
+        },
+        {
+          "id": "b",
+          "text_md": "He should double the radius. The area is $8\\pi$, about $25.1$ cm$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no mistake. The area is $157.9$ cm$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "He should square the diameter. The area is $64\\pi$, about $201.1$ cm$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "In $\\pi r^2$ only the radius is squared: $\\pi \\times 4^2 = 16\\pi = 50.265...$, so $50.3$ cm$^2$. Hazem squared $\\pi \\times 4$, which squares $\\pi$ too. An estimate shows it: $3 \\times 16 = 48$, far from $157.9$. Doubling the radius gives the circumference, and squaring the diameter gives four times the area.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "find the mistake", "area"]
+    },
+    {
+      "ref": "s07-percentage-difference",
+      "type": "numeric",
+      "stem_md": "A circle has radius $20$ cm. Its accurate area, with the $\\pi$ key, is $1256.637...$ cm$^2$. Work out its area with $\\pi = 3.14$, then the percentage difference between the two answers. Give the percentage difference correct to $2$ decimal places.",
+      "answer_key": {
+        "value": 0.05069573828972976,
+        "decimal_places": 2,
+        "units": ["%", "percent"]
+      },
+      "solution_md": "With $3.14$: $3.14 \\times 20^2 = 3.14 \\times 400 = 1256$ cm$^2$. The difference is $1256.637... - 1256 = 0.637...$ Percentage difference $= 0.637... \\div 1256.637... \\times 100 = 0.0507...$, so $0.05\\%$. Dividing by $1256$ in place of the accurate answer gives the same to $2$ decimal places here, but the rule divides by the accurate answer.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "multi-step", "area", "pi"]
+    },
+    {
+      "ref": "e03-area-decimal",
+      "type": "numeric",
+      "stem_md": "A circle has radius $3.2$ cm. Work out its area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 32.2,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$A = \\pi \\times 3.2^2 = \\pi \\times 10.24 = 32.169...$ cm$^2$, so $32.2$ cm$^2$. $20.1$ is $2\\pi \\times 3.2$, the circumference.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "area"]
+    },
+    {
+      "ref": "e04-plate-area",
+      "type": "numeric",
+      "stem_md": "A round plate has diameter $26$ cm. Work out its area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 530.9,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$r = 26 \\div 2 = 13$ cm. $A = \\pi \\times 13^2 = 169\\pi = 530.929...$ cm$^2$, so $530.9$ cm$^2$. Using $26$ as the radius gives $2123.7$, four times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "area", "diameter", "context"]
+    },
+    {
+      "ref": "e13-mistake-diameter",
+      "type": "mcq",
+      "stem_md": "Hazem works out the area of a circle with diameter $10$ cm. He writes $\\pi \\times 10^2 = 100\\pi$ cm$^2$. What is the correct area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$25\\pi$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$50\\pi$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10\\pi$ cm$^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$100\\pi$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Hazem used the diameter as the radius. The radius is $10 \\div 2 = 5$ cm, so $A = \\pi \\times 5^2 = 25\\pi$ cm$^2$. His answer is four times too big. $10\\pi$ is the circumference, and $50\\pi$ halves $100\\pi$ instead of halving the diameter first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "area", "diameter"]
+    },
+    {
+      "ref": "e17-pizza-compare",
+      "type": "numeric",
+      "stem_md": "A pizza shop in Giza sells one large round pizza of diameter $30$ cm, or two small round pizzas of diameter $20$ cm each. How many cm$^2$ more pizza is there in the large one than in the two small ones together? Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 78.5,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Large: $r = 15$, area $= 225\\pi$. Small: $r = 10$, area $= 100\\pi$ each, so $200\\pi$ for two. Difference: $225\\pi - 200\\pi = 25\\pi = 78.539...$, so $78.5$ cm$^2$. Comparing one small pizza gives $392.7$, which answers a different question.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "problem solving", "area", "multi-step", "context"]
+    }
+  ],
+  "quiz": {
+    "title": "The area of a circle: quiz",
+    "questions": [
+      {
+        "ref": "q03-which-formula"
+      },
+      {
+        "ref": "q05-area-decimal-radius"
+      },
+      {
+        "ref": "q06-area-from-diameter"
+      },
+      {
+        "ref": "q07-slices-width"
+      },
+      {
+        "ref": "q11-area-with-units"
+      },
+      {
+        "ref": "e15-double-radius"
+      },
+      {
+        "ref": "q14-area-22-7"
+      },
+      {
+        "ref": "q15-mistake-squared-pi"
+      },
+      {
+        "ref": "s07-percentage-difference"
+      }
+    ]
+  }
+}

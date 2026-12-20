@@ -1,0 +1,166 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Order of operations in expressions",
+    "summary": "Use brackets and the order of operations correctly in an expression."
+  },
+  "questions": [
+    {
+      "ref": "q09-brackets-choice",
+      "type": "mcq",
+      "stem_md": "Mostafa thinks of a number $n$. He adds $2$, then multiplies the result by $5$. Which expression gives his answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5n + 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2(n + 5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5(n + 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n + 10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The adding comes first, so it goes in brackets: $5(n + 2)$. $5n + 2$ multiplies first. $2(n + 5)$ swaps the two numbers. $n + 10$ adds $2 \\times 5$ instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "brackets", "expressions"]
+    },
+    {
+      "ref": "q10-order-value",
+      "type": "numeric",
+      "stem_md": "Work out the value of $3(p + 4)$ when $p = 6$.",
+      "answer_key": {
+        "value": 30
+      },
+      "solution_md": "Brackets first: $6 + 4 = 10$. Then multiply: $3 \\times 10 = 30$. Working out $3 \\times 6 + 4 = 22$ ignores the brackets.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "order of operations", "expressions"]
+    },
+    {
+      "ref": "e06-order-value",
+      "type": "numeric",
+      "stem_md": "Work out the value of $5 + 2k$ when $k = 8$.",
+      "answer_key": {
+        "value": 21
+      },
+      "solution_md": "Multiply first: $2k = 2 \\times 8 = 16$. Then add: $5 + 16 = 21$. Adding first gives $7 \\times 8 = 56$, which breaks the order of operations.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "order of operations", "expressions"]
+    },
+    {
+      "ref": "q14-fraction-of-number",
+      "type": "exact",
+      "stem_md": "Write an expression for: one quarter of $y$, then subtract $3$.",
+      "answer_key": {
+        "accepted": ["y/4-3", "(1/4)y-3", "1/4y-3", "0.25y-3"]
+      },
+      "solution_md": "One quarter of $y$ is $\\frac{y}{4}$, also written $\\frac{1}{4}y$. Then subtract $3$: $\\frac{y}{4} - 3$. Writing $\\frac{y - 3}{4}$ subtracts first and then divides, which is a different order.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "e09-subtract-then-multiply",
+      "type": "exact",
+      "stem_md": "Think of a number $n$. Subtract $3$, then multiply the result by $4$. Write an expression for the answer.",
+      "answer_key": {
+        "accepted": ["4(n-3)", "4n-12"]
+      },
+      "solution_md": "The subtracting is done first, so it goes in brackets: $4(n - 3)$. Without brackets, $4n - 3$ would multiply first. ($4(n - 3)$ is the same as $4n - 12$, which is also right.)",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "brackets", "expressions"]
+    },
+    {
+      "ref": "e15-ages",
+      "type": "exact",
+      "stem_md": "Rawan is $h$ years old. Her brother is $3$ years older than Rawan. Their mother is three times as old as Rawan's brother. Write an expression for the mother's age in years.",
+      "answer_key": {
+        "accepted": ["3(h+3)", "3h+9"],
+        "units": ["years", "years old"]
+      },
+      "solution_md": "The brother is $h + 3$ years old. The mother is three times that, so the whole of $h + 3$ is multiplied: $3(h + 3)$, which is the same as $3h + 9$. Writing $3h + 3$ multiplies only Rawan's age.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "brackets", "multi-step", "expressions"]
+    },
+    {
+      "ref": "e19-fraction-then-add",
+      "type": "exact",
+      "stem_md": "Write an expression for: two thirds of $w$, then add $5$.",
+      "answer_key": {
+        "accepted": ["2w/3+5", "(2/3)w+5", "2/3w+5"]
+      },
+      "solution_md": "Two thirds of $w$ is $\\frac{2w}{3}$, also written $\\frac{2}{3}w$. Then add $5$: $\\frac{2w}{3} + 5$. $\\frac{2w + 5}{3}$ adds before dividing, which is a different order.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "e22-equivalent-order",
+      "type": "mcq",
+      "stem_md": "Which expression is equivalent to $x \\div 2 \\times 5$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{5x}{2}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{x}{10}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{2x}{5}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{x}{2} + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Divide and multiply are worked from left to right: $x \\div 2 = \\frac{x}{2}$, then times $5$ gives $\\frac{5x}{2}$. Check with $x = 4$: $4 \\div 2 \\times 5 = 10$ and $\\frac{20}{2} = 10$. The others give $0.4$, $1.6$ and $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "equivalent expressions",
+        "order of operations",
+        "expressions"
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Order of operations in expressions: quiz",
+    "questions": [
+      {
+        "ref": "q09-brackets-choice"
+      },
+      {
+        "ref": "q10-order-value"
+      },
+      {
+        "ref": "e06-order-value"
+      },
+      {
+        "ref": "q14-fraction-of-number"
+      }
+    ]
+  }
+}

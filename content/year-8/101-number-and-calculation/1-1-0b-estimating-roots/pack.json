@@ -1,0 +1,144 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Estimating roots",
+    "summary": "Estimate a square or cube root between two whole numbers."
+  },
+  "questions": [
+    {
+      "ref": "between-50",
+      "type": "mcq",
+      "stem_md": "Between which two consecutive whole numbers does $\\sqrt{50}$ lie?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$ and $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ and $7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7$ and $8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$25$ and $26$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$49 = 7^2$ and $64 = 8^2$. Since $49 < 50 < 64$, $7 < \\sqrt{50} < 8$. ($25$ is half of $50$, not its square root: $25^2 = 625$.)",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "estimation", "level-1"]
+    },
+    {
+      "ref": "between-90",
+      "type": "exact",
+      "stem_md": "Between which two consecutive whole numbers does $\\sqrt{90}$ lie? Write the smaller number first, like *3 and 4*.",
+      "answer_key": {
+        "accepted": ["9 and 10", "9, 10", "9,10"]
+      },
+      "solution_md": "$81 = 9^2$ and $100 = 10^2$. Since $81 < 90 < 100$, $9 < \\sqrt{90} < 10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "estimation", "level-2"]
+    },
+    {
+      "ref": "nearer-40",
+      "type": "mcq",
+      "stem_md": "$\\sqrt{40}$ lies between $6$ and $7$. Which is the best estimate?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6.0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6.3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6.5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6.9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$36 < 40 < 49$. $40$ is $4$ above $36$ and $9$ below $49$, so $\\sqrt{40}$ is nearer $6$ than $7$. Check: $6.3^2 = 39.69$ and $6.5^2 = 42.25$, so $6.3$ is the best estimate.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "estimation", "level-2"]
+    },
+    {
+      "ref": "between-cbrt-100",
+      "type": "exact",
+      "stem_md": "Between which two consecutive whole numbers does $\\sqrt[3]{100}$ lie? Write the smaller number first, like *3 and 4*.",
+      "answer_key": {
+        "accepted": ["4 and 5", "4, 5", "4,5"]
+      },
+      "solution_md": "$4^3 = 64$ and $5^3 = 125$. Since $64 < 100 < 125$, $4 < \\sqrt[3]{100} < 5$.\n\nSo $\\sqrt[3]{100}$ lies between **$4$ and $5$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "estimation", "level-2"]
+    },
+    {
+      "ref": "largest-root",
+      "type": "mcq",
+      "stem_md": "Which of these has the greatest value?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{60}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt[3]{-1000}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{85}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt[3]{729}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Estimate each one.\n\n- $49 < 60 < 64$, so $\\sqrt{60}$ is between $7$ and $8$.\n- $\\sqrt[3]{-1000} = -10$, because $(-10)^3 = -1000$.\n- $81 < 85 < 100$, so $\\sqrt{85}$ is between $9$ and $10$.\n- $\\sqrt[3]{729} = 9$, because $9^3 = 729$.\n\n$\\sqrt{85}$ is more than $9$, so **$\\sqrt{85}$** has the greatest value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "estimation", "level-2"]
+    }
+  ],
+  "quiz": {
+    "title": "Estimating roots: quiz",
+    "questions": [
+      {
+        "ref": "between-50"
+      },
+      {
+        "ref": "between-90"
+      },
+      {
+        "ref": "nearer-40"
+      },
+      {
+        "ref": "between-cbrt-100"
+      },
+      {
+        "ref": "largest-root"
+      }
+    ]
+  }
+}

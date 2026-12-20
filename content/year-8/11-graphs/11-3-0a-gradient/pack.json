@@ -1,0 +1,368 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Gradient",
+    "summary": "Find the gradient of a line, positive or negative."
+  },
+  "questions": [
+    {
+      "ref": "gi01-rise-run",
+      "type": "numeric",
+      "stem_md": "A straight line passes through $(1, 2)$ and $(3, 8)$. Work out its gradient.",
+      "answer_key": {
+        "value": 3,
+        "allow_fraction": true
+      },
+      "solution_md": "The run is $3 - 1 = 2$ and the rise is $8 - 2 = 6$. Gradient $= \\frac{6}{2} = 3$. The answer $\\frac{1}{3}$ divides the run by the rise: it is upside down.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi02-downhill-sign",
+      "type": "mcq",
+      "stem_md": "A straight line goes down from left to right. What can you say about its gradient?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is positive."
+        },
+        {
+          "id": "b",
+          "text_md": "It is negative."
+        },
+        {
+          "id": "c",
+          "text_md": "It is zero."
+        },
+        {
+          "id": "d",
+          "text_md": "It is more than $1$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Going across from left to right, the line goes down, so the rise is negative and the gradient is negative. A gradient of zero is a flat line, and a positive gradient goes up.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi07-negative-gradient",
+      "type": "numeric",
+      "stem_md": "A straight line passes through $(0, 6)$ and $(3, 0)$. Work out its gradient.",
+      "answer_key": {
+        "value": -2,
+        "allow_fraction": true
+      },
+      "solution_md": "Go from $(0, 6)$ to $(3, 0)$: the run is $3 - 0 = 3$ and the rise is $0 - 6 = -6$. Gradient $= \\frac{-6}{3} = -2$. The line goes down, so $2$ (without the sign) is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi08-fraction-gradient",
+      "type": "numeric",
+      "stem_md": "A straight line passes through $(0, 1)$ and $(4, 3)$. Work out its gradient. Give your answer as a fraction or a decimal.",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      },
+      "solution_md": "The run is $4$ and the rise is $3 - 1 = 2$. Gradient $= \\frac{2}{4} = \\frac{1}{2} = 0.5$. The answer $2$ is the run over the rise.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi12-rate-meaning",
+      "type": "mcq",
+      "stem_md": "A print shop charges $C$ pounds to print $n$ photos, where $C = 2n + 15$. What does the gradient $2$ tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Each photo adds $2$ pounds to the cost."
+        },
+        {
+          "id": "b",
+          "text_md": "There is a fixed charge of $2$ pounds."
+        },
+        {
+          "id": "c",
+          "text_md": "Two photos cost $15$ pounds."
+        },
+        {
+          "id": "d",
+          "text_md": "The cost doubles with each photo."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The gradient is the rate of change: the cost goes up $2$ pounds for each $1$ photo. The fixed charge is the intercept, $15$ pounds. Two photos cost $2 \\times 2 + 15 = 19$ pounds, and the cost goes up by the same amount each time, so it does not double.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "context", "rate of change", "gradient"]
+    },
+    {
+      "ref": "gi24-negative-from-points",
+      "type": "numeric",
+      "stem_md": "A straight line passes through $(-1, 7)$ and $(2, -2)$. Work out its gradient.",
+      "answer_key": {
+        "value": -3,
+        "allow_fraction": true
+      },
+      "solution_md": "The run is $2 - (-1) = 3$. The rise is $-2 - 7 = -9$. Gradient $= \\frac{-9}{3} = -3$. The line goes down from left to right, so the gradient is negative; $3$ loses the sign, and a run of $1$ comes from forgetting that $2 - (-1) = 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi37-rise-from-gradient",
+      "type": "numeric",
+      "stem_md": "A straight line has gradient $\\frac{3}{4}$. From a point on the line you go $8$ units to the right. How many units up must you go to get back onto the line?",
+      "answer_key": {
+        "value": 6,
+        "units": ["units", "unit", "squares", "square"]
+      },
+      "solution_md": "A gradient of $\\frac{3}{4}$ means $3$ up for every $4$ across. $8$ across is $2 \\times 4$ across, so you go $2 \\times 3 = 6$ units up. Check: $\\frac{6}{8} = \\frac{3}{4}$. The answer $\\frac{32}{3}$ divides $8$ by $\\frac{3}{4}$, the wrong way round, and $2$ is only the number of steps of $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "gradient"]
+    },
+    {
+      "ref": "gi38-find-k-from-gradient",
+      "type": "numeric",
+      "stem_md": "The straight line through $(1, 5)$ and $(k, 17)$ has gradient $4$. Find $k$.",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "The rise is $17 - 5 = 12$. Gradient $= \\frac{\\text{rise}}{\\text{run}}$, so $4 = \\frac{12}{\\text{run}}$ and the run is $12 \\div 4 = 3$. Go $3$ across from $x = 1$: $k = 1 + 3 = 4$. Check: $\\frac{17 - 5}{4 - 1} = \\frac{12}{3} = 4$. The answer $3$ is the run, not $k$, and $48$ multiplies the rise by the gradient.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "gradient"]
+    },
+    {
+      "ref": "gi40-spare-gradient",
+      "type": "numeric",
+      "stem_md": "A straight line passes through $(-3, -1)$ and $(1, 7)$. Work out its gradient.",
+      "answer_key": {
+        "value": 2,
+        "allow_fraction": true
+      },
+      "solution_md": "The run is $1 - (-3) = 4$ and the rise is $7 - (-1) = 8$. Gradient $= \\frac{8}{4} = 2$. The answer $\\frac{1}{2}$ is the run over the rise.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi45-spare-fuel",
+      "type": "numeric",
+      "stem_md": "A minibus starts a trip with $45$ litres of fuel. The graph of the fuel against the distance is a straight line, and after $150$ km there are $33$ litres left. At the same rate, after how many kilometres will $9$ litres be left?",
+      "answer_key": {
+        "value": 450,
+        "units": ["km", "kilometres", "kilometers"]
+      },
+      "solution_md": "The gradient is $\\frac{33 - 45}{150 - 0} = \\frac{-12}{150} = -0.08$ litres per km. So $F = -0.08d + 45$. For $9$ litres: $-0.08d + 45 = 9$, so $0.08d = 36$ and $d = 450$ km. The answer $112.5$ divides $9$ by $0.08$ and forgets the $45$ litres at the start.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "context", "rate of change", "problem solving"]
+    },
+    {
+      "ref": "gi20-gradient-points",
+      "type": "numeric",
+      "stem_md": "A straight line passes through $(2, 1)$ and $(6, 9)$. Work out its gradient.",
+      "answer_key": {
+        "value": 2,
+        "allow_fraction": true
+      },
+      "solution_md": "The run is $6 - 2 = 4$ and the rise is $9 - 1 = 8$. Gradient $= \\frac{8}{4} = 2$. The answer $\\frac{1}{2}$ is the run over the rise.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi25-fraction-simplest",
+      "type": "exact",
+      "stem_md": "A straight line passes through $(0, -2)$ and $(6, 2)$. Work out its gradient. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["2/3"]
+      },
+      "solution_md": "The run is $6 - 0 = 6$. The rise is $2 - (-2) = 4$. Gradient $= \\frac{4}{6} = \\frac{2}{3}$. A rise of $0$ comes from $2 - 2$ instead of $2 - (-2)$, and $\\frac{3}{2}$ is the run over the rise.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi26-zero-gradient",
+      "type": "mcq",
+      "stem_md": "Which line has a gradient of $0$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 4x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x + 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -4x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$y = 4$ is $y = 0x + 4$: a flat line, $4$ above the $x$-axis, with gradient $0$. The other lines have gradients $4$, $1$ and $-4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi32-rate-tank",
+      "type": "numeric",
+      "stem_md": "A water tank holds $120$ litres. It is drained, and the graph of the water against time is a straight line that reaches $60$ litres after $15$ minutes. Work out the gradient of the graph, in litres per minute.",
+      "answer_key": {
+        "value": -4,
+        "units": [
+          "litres per minute",
+          "litres/min",
+          "l/min",
+          "L per min",
+          "litre per minute",
+          "liters per minute"
+        ]
+      },
+      "solution_md": "The gradient is $\\frac{60 - 120}{15 - 0} = \\frac{-60}{15} = -4$ litres per minute. The water goes down, so the gradient is negative. The answer $4$ loses the sign, and $-0.25$ divides the minutes by the litres.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "rate of change", "gradient"]
+    },
+    {
+      "ref": "gi33-find-mistake",
+      "type": "mcq",
+      "stem_md": "Bassel finds the gradient of the line through $(2, 9)$ and $(5, 3)$. He writes: rise $= 9 - 3 = 6$, run $= 5 - 2 = 3$, gradient $= 2$. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He subtracted the $y$ values in the other order; the gradient is $-2$."
+        },
+        {
+          "id": "b",
+          "text_md": "He should divide the run by the rise; the gradient is $\\frac{1}{2}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Nothing is wrong; the gradient is $2$."
+        },
+        {
+          "id": "d",
+          "text_md": "He should add the values; the gradient is $\\frac{12}{7}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Going from $(2, 9)$ to $(5, 3)$, the run is $5 - 2 = 3$ and the rise is $3 - 9 = -6$. Bassel worked out $9 - 3$, the other way round, so he lost the sign. The line goes down, and the gradient is $\\frac{-6}{3} = -2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "gradient"]
+    },
+    {
+      "ref": "gi35-rate-battery",
+      "type": "numeric",
+      "stem_md": "A phone charges along a straight-line graph. At $0$ minutes the battery shows $10\\%$, and at $20$ minutes it shows $50\\%$. At the same rate, after how many minutes will it show $90\\%$?",
+      "answer_key": {
+        "value": 40,
+        "units": ["minutes", "min", "mins"]
+      },
+      "solution_md": "The gradient is $\\frac{50 - 10}{20 - 0} = \\frac{40}{20} = 2$ percent per minute, and the battery starts at $10\\%$, so $B = 2t + 10$. For $90\\%$: $2t + 10 = 90$, so $2t = 80$ and $t = 40$ minutes. The answer $45$ divides $90$ by $2$ and forgets the $10\\%$ at the start.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "context", "rate of change", "problem solving"]
+    },
+    {
+      "ref": "gi49-change-per-one",
+      "type": "numeric",
+      "stem_md": "For the line $y = 7x + 4$, by how much does $y$ go up when $x$ goes up by $1$? Type the number.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "The gradient is the coefficient of $x$, $7$: each time $x$ goes up by $1$, $y$ goes up by **$7$**.\n\n$4$ is the $y$-intercept, not the change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "gradient"]
+    },
+    {
+      "ref": "gi50-meaning-in-context",
+      "type": "mcq",
+      "stem_md": "A plumber charges $c$ pounds for a job of $h$ hours, where $c = 30h + 50$. What does the gradient show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30$ pounds for each hour"
+        },
+        {
+          "id": "b",
+          "text_md": "A fixed charge of $50$ pounds"
+        },
+        {
+          "id": "c",
+          "text_md": "$80$ pounds for the first hour only"
+        },
+        {
+          "id": "d",
+          "text_md": "The job takes $30$ hours"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The gradient is the coefficient of $h$, $30$: the cost goes up by **$30$ pounds for each hour**.\n\nThe $y$-intercept, $50$, is the fixed charge.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "gradient as a rate", "context"]
+    }
+  ],
+  "quiz": {
+    "title": "Gradient: quiz",
+    "questions": [
+      {
+        "ref": "gi01-rise-run"
+      },
+      {
+        "ref": "gi02-downhill-sign"
+      },
+      {
+        "ref": "gi07-negative-gradient"
+      },
+      {
+        "ref": "gi08-fraction-gradient"
+      },
+      {
+        "ref": "gi12-rate-meaning"
+      },
+      {
+        "ref": "gi24-negative-from-points"
+      },
+      {
+        "ref": "gi37-rise-from-gradient"
+      },
+      {
+        "ref": "gi38-find-k-from-gradient"
+      },
+      {
+        "ref": "gi40-spare-gradient"
+      },
+      {
+        "ref": "gi45-spare-fuel"
+      }
+    ]
+  }
+}

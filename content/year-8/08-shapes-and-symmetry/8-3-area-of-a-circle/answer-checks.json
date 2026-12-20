@@ -1,174 +1,18 @@
 {
-  "q01-circumference-radius": {
-    "right": ["37.7", "37.7 cm", "37.7cm"],
-    "wrong": ["113.1", "37.6", "18.8", "37.70"]
-  },
-  "q02-circumference-in-pi": {
-    "right": ["15π", "15 pi", "15π cm", "\\pi 15"],
-    "wrong": ["30pi", "7.5pi", "225pi", "47.1"]
-  },
-  "q03-which-formula": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "q04-area-in-pi": {
-    "right": ["81π", "81 pi cm^2", "81π cm²", "pi*81"],
-    "wrong": ["18pi", "9pi", "81", "162pi"]
-  },
-  "q05-area-decimal-radius": {
-    "right": ["63.6", "63.6 m²", "63.6m^2"],
-    "wrong": ["199.9", "28.3", "63.62", "64"]
-  },
-  "q06-area-from-diameter": {
-    "right": ["380.1", "380.1 cm²", "380.1 cm2"],
-    "wrong": ["1520.5", "69.1", "380.13", "380"]
-  },
-  "q07-slices-width": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
-  "q08-semicircle-area-in-pi": {
-    "right": ["18π", "18 pi cm²", "18pi cm^2"],
-    "wrong": ["36pi", "9pi", "6pi", "72pi"]
-  },
-  "q09-quarter-area": {
-    "right": ["78.5", "78.5 cm²", "78.5cm^2"],
-    "wrong": ["157.1", "314.2", "15.7", "78.54"]
-  },
-  "q10-radius-from-circumference": {
-    "right": ["7.2", "7.2 cm", "7.2cm"],
-    "wrong": ["14.3", "7.16", "3.8", "7"]
-  },
-  "q11-area-with-units": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "q12-semicircle-perimeter": {
-    "right": ["51.4", "51.4 cm"],
-    "wrong": ["31.4", "41.4", "82.8", "51.42"]
-  },
-  "q13-area-diameter-in-pi": {
-    "right": ["64π", "64 pi m²", "64π m^2"],
-    "wrong": ["256pi", "16pi", "32pi", "8pi"]
-  },
-  "e01-wheel-circumference": {
-    "right": ["201", "201 cm", "201cm"],
-    "wrong": ["402", "201.1", "3217", "200"]
-  },
-  "e02-area-mm-in-pi": {
-    "right": ["121π", "121 pi mm²", "121π mm^2"],
-    "wrong": ["22pi", "11pi", "121", "60.5pi"]
-  },
-  "e03-area-decimal": {
-    "right": ["32.2", "32.2 cm²", "32.2 cm2"],
-    "wrong": ["20.1", "32.17", "10.2", "32"]
-  },
-  "e04-plate-area": {
-    "right": ["530.9", "530.9 cm²", "530.9cm^2"],
-    "wrong": ["2123.7", "81.7", "530.93", "531"]
-  },
-  "e05-quarter-in-pi": {
-    "right": ["36π", "36 pi cm²", "36π cm^2"],
-    "wrong": ["72pi", "144pi", "3pi", "6pi"]
-  },
-  "e06-radius-from-area-pi": {
-    "right": ["7", "7 cm", "7cm"],
-    "wrong": ["49", "24.5", "14", "3.5"]
-  },
-  "e07-circumference-in-pi": {
-    "right": ["26π", "26 pi cm", "26π cm"],
-    "wrong": ["169pi", "13pi", "52pi", "81.7"]
-  },
-  "e08-semicircle-perimeter-formula": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
-  "e09-rug-radius": {
-    "right": ["1.26", "1.26 m", "1.26m"],
-    "wrong": ["1.59", "1.3", "1.262", "0.80"]
-  },
-  "e10-table-area-from-circumference": {
-    "right": ["0.87", "0.87 m²", "0.87 m^2", ".87"],
-    "wrong": ["0.88", "0.9", "3.47", "0.867"]
-  },
-  "e11-semicircle-perimeter-radius": {
-    "right": ["46.3", "46.3 cm"],
-    "wrong": ["37.3", "28.3", "74.5", "46.27"]
-  },
-  "e12-quarter-perimeter": {
-    "right": ["53.6", "53.6 cm"],
-    "wrong": ["23.6", "38.6", "53.56", "54"]
-  },
-  "e13-mistake-diameter": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
   "e14-card-left-over": {
     "right": ["21.5", "21.5 cm²", "21.5cm^2"],
     "wrong": ["178.5", "78.5", "21.46", "68.6"]
-  },
-  "e15-double-radius": {
-    "right": ["4", "4x", "×4"],
-    "wrong": ["2", "27", "8"]
   },
   "e16-window-area": {
     "right": ["13981", "13 981", "13,981", "13981 cm²"],
     "wrong": ["17162", "13980", "13980.9", "10800"]
   },
-  "e17-pizza-compare": {
-    "right": ["78.5", "78.5 cm²", "78.5 cm^2"],
-    "wrong": ["392.7", "25", "78.54", "314.2"]
-  },
   "e18-track-perimeter": {
     "right": ["317.1", "317.1 m", "317.1m"],
     "wrong": ["417.1", "238.5", "317.08", "317"]
   },
-  "s01-area-quarter-units": {
-    "right": ["6.25π", "6.25 pi m²", "25π/4", "\\frac{25}{4}\\pi"],
-    "wrong": ["5pi", "6.25", "19.6", "12.5pi"]
-  },
-  "s02-circumference-metres": {
-    "right": ["5.03", "5.03 m", "5.03m"],
-    "wrong": ["2.01", "5.0", "2.51", "5.027"]
-  },
-  "s03-radius-from-circumference": {
-    "right": ["15.9", "15.9 cm"],
-    "wrong": ["31.8", "15.92", "5.6", "16"]
-  },
-  "s04-semicircle-area": {
-    "right": ["19.2", "19.2 cm²", "19.2cm^2"],
-    "wrong": ["77.0", "38.5", "19.24", "11.0"]
-  },
-  "s05-diameter-from-area": {
-    "right": ["19.5", "19.5 cm", "19.5cm"],
-    "wrong": ["9.8", "95.5", "19.54", "191.0"]
-  },
   "s06-square-minus-quarter": {
     "right": ["30.9", "30.9 cm²", "30.9 cm^2"],
     "wrong": ["113.1", "-308.4", "30.90", "257.1"]
-  },
-  "q14-area-22-7": {
-    "right": ["616", "616 cm²", "616 cm^2"],
-    "wrong": ["88", "308", "1232"]
-  },
-  "q15-mistake-squared-pi": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
-  "e19-circumference-from-area": {
-    "right": ["19.4", "19.4 m"],
-    "wrong": ["9.7", "19.5", "60.0", "38.8"]
-  },
-  "e20-semi-vs-quarter-area": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
-  "s07-percentage-difference": {
-    "right": ["0.05", "0.05%", "0.05 %"],
-    "wrong": ["0.637", "0.5", "0.06", "5"]
-  },
-  "s08-semicircle-show": {
-    "right": ["50π", "50pi m²", "50 pi"],
-    "wrong": ["100pi", "200pi", "25pi"]
   }
 }

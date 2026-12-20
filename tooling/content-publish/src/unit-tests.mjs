@@ -25,7 +25,16 @@ export function unitsOf(lessons) {
     const dir = path.dirname(l.dir);
     const key = l.key.split('/').slice(0, 2).join('/');
     if (units.has(key) || !existsSync(path.join(dir, UNIT_TEST_FILE))) continue;
-    units.set(key, { key, dir, year: l.year, unit: l.unit, course: l.course, book: l.unitBook });
+    units.set(key, {
+      key,
+      dir,
+      year: l.year,
+      unit: l.unit,
+      course: l.course,
+      book: l.unitBook,
+      section: l.unitSection,
+      main: l.mainBook,
+    });
   }
   return [...units.values()];
 }
@@ -64,13 +73,15 @@ export async function readUnitTest(unit, config, { publish }) {
     unit_key: unit.key,
     school_year: unit.year,
     subject: subjectOf(unit, config),
-    section: unit.book
-      ? { title: unit.unit.title, position: unit.unit.position, book: unit.book }
-      : { title: unit.unit.title, position: unit.unit.position },
+    section: unit.section
+      ? { ...unit.section }
+      : unit.book
+        ? { title: unit.unit.title, position: unit.unit.position, book: unit.book }
+        : { title: unit.unit.title, position: unit.unit.position },
     test_text: JSON.stringify(JSON.parse(text)),
   };
   request.test_hash = hashOf({ v: 1, ...request, test_text: sha256(request.test_text) });
-  request.section = signed(request.section, unit.book);
+  request.section = signed(request.section, unit.main);
   return { ...request, publish: Boolean(publish) };
 }
 

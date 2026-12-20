@@ -1,0 +1,440 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "The circumference formula",
+    "summary": "Work out a circumference with C = πd."
+  },
+  "questions": [
+    {
+      "ref": "c05-c-from-d-314",
+      "type": "numeric",
+      "stem_md": "A circle has diameter $20$ cm. Use $\\pi = 3.14$ to find its circumference.",
+      "answer_key": {
+        "value": 62.8,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = 3.14 \\times 20 = 62.8$ cm. Multiplying by $2$ as well gives $125.6$: that is the mistake of using $2\\pi$ with the diameter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference"]
+    },
+    {
+      "ref": "c06-c-exact-d",
+      "type": "exact",
+      "stem_md": "A circle has diameter $7$ cm. Find its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["7pi"],
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = \\pi \\times 7 = 7\\pi$ cm. In terms of $\\pi$ means we keep $\\pi$ as a letter and do not work out a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference", "exact answers"]
+    },
+    {
+      "ref": "c07-c-exact-r",
+      "type": "exact",
+      "stem_md": "A circle has radius $5$ m. Find its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["10pi"],
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$C = 2\\pi r = 2 \\times \\pi \\times 5 = 10\\pi$ m. Writing $5\\pi$ uses the radius as if it were the diameter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference", "exact answers"]
+    },
+    {
+      "ref": "c08-c-from-r-1dp",
+      "type": "numeric",
+      "stem_md": "A circle has radius $3.7$ cm. Find its circumference. Give your answer to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 23.24778563656447,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "First the diameter: $d = 2 \\times 3.7 = 7.4$ cm. Then $C = \\pi \\times 7.4 = 23.247...$ cm. To $1$ decimal place the second decimal is $4$, so round down: $C = 23.2$ cm. Putting the radius into $C = \\pi d$ gives $11.6$ cm, half the right answer.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference", "rounding"]
+    },
+    {
+      "ref": "c12-mistake-radius",
+      "type": "mcq",
+      "stem_md": "Marwan wants the circumference of a circle with radius $6$ cm. He writes $C = \\pi \\times 6 = 18.8$ cm. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He used the radius in $C = \\pi d$. The answer is $12\\pi$, about $37.7$ cm."
+        },
+        {
+          "id": "b",
+          "text_md": "He should have halved $6$ first. The answer is $3\\pi$, about $9.4$ cm."
+        },
+        {
+          "id": "c",
+          "text_md": "He should have used $\\pi = 3$. The answer is $18$ cm."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake. The answer is $18.8$ cm."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$C = \\pi d$ needs the diameter. The diameter is $2 \\times 6 = 12$ cm, so $C = 12\\pi = 37.699...$, which is $37.7$ cm. Marwan's answer is only half the circumference. Using $\\pi = 3$ would make his answer less accurate, not right.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-3", "find the mistake", "circumference"]
+    },
+    {
+      "ref": "e17-radius-from-exact",
+      "type": "numeric",
+      "stem_md": "A circle has circumference $18\\pi$ cm. What is its radius?",
+      "answer_key": {
+        "value": 9,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d$, so $\\pi d = 18\\pi$ and the diameter is $d = 18$ cm. The radius is half the diameter: $r = 18 \\div 2 = 9$ cm. Giving $18$ stops at the diameter. No calculator is needed: $\\pi$ appears on both sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "circles", "circumference"]
+    },
+    {
+      "ref": "s02-exact-21",
+      "type": "exact",
+      "stem_md": "A circle has diameter $21$ m. Find its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["21pi"],
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$C = \\pi d = 21\\pi$ m. Halving first would give $10.5\\pi$, which uses the radius in a formula that needs the diameter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference", "exact answers"]
+    },
+    {
+      "ref": "s03-c-1dp-r11",
+      "type": "numeric",
+      "stem_md": "A circle has radius $11$ cm. Find its circumference. Give your answer to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 69.11503837897544,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = 2\\pi r = 2 \\times \\pi \\times 11 = 22\\pi = 69.115...$ cm. To $1$ decimal place: $69.1$ cm. Using $\\pi \\times 11$ gives $34.6$, half the right answer.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference", "rounding"]
+    },
+    {
+      "ref": "s06-two-small-circles",
+      "type": "mcq",
+      "stem_md": "A large circle has diameter $18$ cm. Two equal small circles fit side by side across this diameter, so each small circle has diameter $9$ cm. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two small circumferences together are half of the large one."
+        },
+        {
+          "id": "b",
+          "text_md": "The two small circumferences together are equal to the large one."
+        },
+        {
+          "id": "c",
+          "text_md": "The two small circumferences together are twice the large one."
+        },
+        {
+          "id": "d",
+          "text_md": "The two small circumferences together are a quarter of the large one."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Large circle: $C = 18\\pi$ cm. Each small circle: $C = 9\\pi$ cm, so the two together make $9\\pi + 9\\pi = 18\\pi$ cm. The totals are the same. The circumference grows in step with the diameter: half the diameter gives half the circumference.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "explain", "circumference"]
+    },
+    {
+      "ref": "s07-wheel-turns",
+      "type": "numeric",
+      "stem_md": "A wheel has radius $35$ cm. It rolls in a straight line for $11$ m. How many full turns does it make? Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 5,
+        "units": ["turns"]
+      },
+      "solution_md": "Circumference: $C = 2 \\times \\pi \\times 35 = 70\\pi = 219.9...$ cm. The distance is $11$ m $= 1100$ cm. Turns $= 1100 \\div 219.9... = 5.002...$, so the wheel makes $5$ full turns. Dividing $1100$ by the radius or the diameter alone gives far too many turns.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "problem solving", "multi-step", "context", "circumference"]
+    },
+    {
+      "ref": "c13-c-3142",
+      "type": "numeric",
+      "stem_md": "A circle has radius $3.5$ cm. Use $\\pi = 3.142$ to find its circumference. Give your answer to $2$ decimal places.",
+      "answer_key": {
+        "value": 21.994,
+        "decimal_places": 2,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The diameter is $2 \\times 3.5 = 7$ cm. $C = \\pi d = 3.142 \\times 7 = 21.994$, which is $21.99$ cm to $2$ decimal places. Using $3.5$ in place of the diameter gives $11.00$ cm, only half the circumference.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference"]
+    },
+    {
+      "ref": "q01-circumference-radius",
+      "type": "numeric",
+      "stem_md": "A circle has radius $6$ cm. Work out its circumference. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 37.7,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = 2\\pi r = 2 \\times \\pi \\times 6 = 12\\pi = 37.699...$ cm, so $37.7$ cm. If you got $113.1$, you worked out the area $\\pi r^2$ instead of the circumference.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference"]
+    },
+    {
+      "ref": "s02-circumference-metres",
+      "type": "numeric",
+      "stem_md": "A round pond has radius $0.8$ m. Work out its circumference. Give your answer correct to $2$ decimal places. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 5.03,
+        "decimal_places": 2,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$C = 2\\pi r = 2 \\times \\pi \\times 0.8 = 1.6\\pi = 5.026...$ m, so $5.03$ m. $2.01$ is $\\pi r^2$, the area.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference", "context"]
+    },
+    {
+      "ref": "e03-exact-from-d",
+      "type": "exact",
+      "stem_md": "A circle has diameter $13$ cm. Find its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["13pi"],
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = 13\\pi$ cm. Using $2\\pi$ with the diameter would give $26\\pi$, which is twice too big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference", "exact answers"]
+    },
+    {
+      "ref": "e04-exact-from-r",
+      "type": "exact",
+      "stem_md": "A circle has radius $8$ cm. Find its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["16pi"],
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = 2\\pi r = 2 \\times \\pi \\times 8 = 16\\pi$ cm. Writing $8\\pi$ forgets to double the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference", "exact answers"]
+    },
+    {
+      "ref": "e05-c-314",
+      "type": "numeric",
+      "stem_md": "A round tray has diameter $50$ cm. Use $\\pi = 3.14$ to find its circumference.",
+      "answer_key": {
+        "value": 157,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = 3.14 \\times 50 = 157$ cm. A quick check: $3 \\times 50 = 150$, and the answer is a little more.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference"]
+    },
+    {
+      "ref": "e06-c-1dp-d",
+      "type": "numeric",
+      "stem_md": "A circle has diameter $9$ cm. Find its circumference. Give your answer to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 28.274333882308138,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = \\pi \\times 9 = 28.274...$ cm. The second decimal is $7$, so the first rounds up: $28.3$ cm.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference", "rounding"]
+    },
+    {
+      "ref": "e07-c-1dp-r",
+      "type": "numeric",
+      "stem_md": "A circle has radius $6.5$ cm. Find its circumference. Give your answer to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 40.840704496667314,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$d = 2 \\times 6.5 = 13$ cm, so $C = 13\\pi = 40.840...$ cm. To $1$ decimal place, $C = 40.8$ cm. Using the radius alone gives $20.4$, half the right answer.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference", "rounding"]
+    },
+    {
+      "ref": "e10-wheel-distance",
+      "type": "numeric",
+      "stem_md": "Sherif's bicycle wheel has diameter $58$ cm. The wheel turns $50$ times. How far does the bicycle move? Give your answer in metres, to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 91.10618695410399,
+        "decimal_places": 1,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "One turn moves the bicycle one circumference: $C = \\pi \\times 58 = 182.212...$ cm. For $50$ turns: $182.212... \\times 50 = 9110.6...$ cm. Divide by $100$ to change to metres: $91.106...$ m, so $91.1$ m. Leaving the answer in centimetres gives $9110.6$, and using $58$ as the radius gives $182.2$ m, twice too far.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "context", "circumference"]
+    },
+    {
+      "ref": "e13-compare-square",
+      "type": "mcq",
+      "stem_md": "Which is longer: the circumference of a circle with radius $5$ cm, or the perimeter of a square with sides of $8$ cm? By about how much?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The circle, by about $0.6$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "The square, by about $0.6$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "The square, by about $16.3$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "They are exactly the same length"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Circle: $C = 2 \\times \\pi \\times 5 = 10\\pi = 31.4$ cm. Square: $4 \\times 8 = 32$ cm. The square's perimeter is longer by $32 - 31.4 = 0.6$ cm. Using $C = \\pi \\times 5$ would wrongly make the circle about $15.7$ cm.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "reasoning", "circumference", "comparing"]
+    },
+    {
+      "ref": "e14-table-guests",
+      "type": "numeric",
+      "stem_md": "A round table in a restaurant in Alexandria has radius $0.8$ m. Each guest needs $60$ cm of the edge of the table. What is the greatest number of guests who can sit at the table? Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 8,
+        "units": ["guests", "people"]
+      },
+      "solution_md": "Work in metres: $60$ cm $= 0.6$ m. $C = 2 \\times \\pi \\times 0.8 = 1.6\\pi = 5.026...$ m. Then $5.026... \\div 0.6 = 8.37...$ Only whole guests can sit, and $9$ guests would need $5.4$ m, which is more than the edge. So round down: $8$ guests.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "problem solving", "multi-step", "context", "circumference"]
+    },
+    {
+      "ref": "e18-three-times",
+      "type": "numeric",
+      "stem_md": "Circle $B$ has radius $4$ cm. The circumference of circle $A$ is $3$ times the circumference of circle $B$. What is the diameter of circle $A$?",
+      "answer_key": {
+        "value": 24,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The circumference is $\\pi$ times the diameter, so $3$ times the circumference needs $3$ times the diameter. Circle $B$ has diameter $2 \\times 4 = 8$ cm, so circle $A$ has diameter $3 \\times 8 = 24$ cm. Check: $C_A = 24\\pi$ and $C_B = 8\\pi$, and $24\\pi = 3 \\times 8\\pi$. The answer $12$ is the radius of circle $A$, not its diameter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "circles", "circumference"]
+    },
+    {
+      "ref": "e21-c-22-7",
+      "type": "numeric",
+      "stem_md": "A round tray has diameter $35$ cm. Use $\\pi = \\frac{22}{7}$ to find its circumference.",
+      "answer_key": {
+        "value": 110,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = \\frac{22}{7} \\times 35 = 22 \\times 5 = 110$ cm. Dividing $35$ by $7$ first makes it easy without a calculator.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "circumference"]
+    },
+    {
+      "ref": "e01-wheel-circumference",
+      "type": "numeric",
+      "stem_md": "A bicycle wheel has diameter $64$ cm. Work out its circumference. Give your answer correct to the nearest centimetre. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 201,
+        "decimal_places": 0,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = \\pi \\times 64 = 201.06...$ cm, so $201$ cm. Using $2\\pi \\times 64$ gives $402$ cm: $2\\pi$ goes with the radius.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "circumference", "context"]
+    },
+    {
+      "ref": "e19-circumference-from-area",
+      "type": "numeric",
+      "stem_md": "A round pond has an area of $30$ m$^2$. Work out its circumference. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 19.41625912555699,
+        "decimal_places": 1,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "First the radius: $r = \\sqrt{30 \\div \\pi} = 3.0901...$ m. Then $C = 2\\pi r = 2 \\times \\pi \\times 3.0901... = 19.416...$, so $19.4$ m. Using the diameter $3.09$ in $2\\pi r$ would double it; forgetting the square root gives $r = 9.549...$ and a far too big answer.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "problem solving", "multi-step", "area", "circumference"]
+    }
+  ],
+  "quiz": {
+    "title": "The circumference formula: quiz",
+    "questions": [
+      {
+        "ref": "c05-c-from-d-314"
+      },
+      {
+        "ref": "c06-c-exact-d"
+      },
+      {
+        "ref": "c07-c-exact-r"
+      },
+      {
+        "ref": "c08-c-from-r-1dp"
+      },
+      {
+        "ref": "c12-mistake-radius"
+      },
+      {
+        "ref": "e17-radius-from-exact"
+      },
+      {
+        "ref": "s02-exact-21"
+      },
+      {
+        "ref": "s03-c-1dp-r11"
+      },
+      {
+        "ref": "s06-two-small-circles"
+      },
+      {
+        "ref": "s07-wheel-turns"
+      },
+      {
+        "ref": "c13-c-3142"
+      },
+      {
+        "ref": "q01-circumference-radius"
+      },
+      {
+        "ref": "s02-circumference-metres"
+      }
+    ]
+  }
+}

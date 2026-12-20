@@ -178,18 +178,10 @@ export function build() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const map = build();
-  const text = `${JSON.stringify(map, null, 1)}\n`;
-  if (process.argv.includes('--check')) {
-    if (!fs.existsSync(outFile) || fs.readFileSync(outFile, 'utf8') !== text) {
-      console.error('lesson-map.out_of_date run node tooling/lesson-map/build.mjs');
-      process.exit(1);
-    }
-    console.log('lesson-map.ok');
-  } else {
-    fs.writeFileSync(outFile, text);
-    console.log(`lesson-map.written ${path.relative(root, outFile)}`);
-  }
+  // Applied to content/ on 20 Dec 2026 (apply.mjs): the old packs no longer hold the questions it
+  // read, so the map is not built again. `--md <file>` still writes the owner's map from the file.
+  const map = JSON.parse(fs.readFileSync(outFile, 'utf8'));
   const md = process.argv.indexOf('--md');
   if (md > 0) fs.writeFileSync(process.argv[md + 1], toMarkdown(map));
+  else console.log('lesson-map.frozen');
 }

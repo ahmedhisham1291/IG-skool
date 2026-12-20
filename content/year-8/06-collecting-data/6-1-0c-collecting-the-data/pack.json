@@ -1,0 +1,539 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Collecting the data",
+    "summary": "Choose a method and design a data collection sheet or a fair question."
+  },
+  "questions": [
+    {
+      "ref": "q06-read-tally",
+      "type": "numeric",
+      "stem_md": "In a tally chart, the row for \"bicycle\" shows two groups of five marks and three single marks. What is the frequency for bicycle?",
+      "answer_key": {
+        "value": 13,
+        "units": ["pupils", "people", "children", "students"]
+      },
+      "solution_md": "Each group of five is $5$ marks: $5 + 5 = 10$. Then add the $3$ single marks: $10 + 3 = 13$. Counting each group as $4$ marks gives $11$, which is wrong: the crossing mark is the fifth.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "tally charts"]
+    },
+    {
+      "ref": "q07-total",
+      "type": "numeric",
+      "stem_md": "A data collection sheet for favourite fruit shows these frequencies: mango $7$, banana $9$, orange $5$, guava $3$. How many people were asked?",
+      "answer_key": {
+        "value": 24,
+        "units": ["pupils", "people", "children", "students"]
+      },
+      "solution_md": "Every person gives one answer, so add the frequencies: $7 + 9 + 5 + 3 = 24$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "tally charts"]
+    },
+    {
+      "ref": "q08-leading",
+      "type": "mcq",
+      "stem_md": "Which question is a leading question?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many hours did you sleep last night?"
+        },
+        {
+          "id": "b",
+          "text_md": "Which month is your birthday in?"
+        },
+        {
+          "id": "c",
+          "text_md": "Everyone agrees that homework is useful. Do you agree?"
+        },
+        {
+          "id": "d",
+          "text_md": "Which of these drinks do you like best: tea, juice or water?"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Option c tells people what \"everyone\" thinks, which pushes them to agree: it is **leading**. The other questions are fair: they do not suggest an answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "questionnaires"]
+    },
+    {
+      "ref": "q09-overlap",
+      "type": "mcq",
+      "stem_md": "A question asks \"How many minutes do you spend reading each day?\" with the answer boxes $0$ to $15$, $15$ to $30$, $30$ to $45$, $45$ or more. What is the main problem?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The boxes overlap: an answer of $15$ or $30$ fits two boxes"
+        },
+        {
+          "id": "b",
+          "text_md": "There is a gap between the boxes"
+        },
+        {
+          "id": "c",
+          "text_md": "There is no box for more than $45$ minutes"
+        },
+        {
+          "id": "d",
+          "text_md": "The boxes are all the same width"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The first box ends at $15$ and the next starts at $15$, so $15$ minutes fits both; so do $30$ and $45$. There is no gap, and \"$45$ or more\" covers long times. Equal widths are fine. Better boxes: less than $15$; $15$ or more but less than $30$; and so on.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "questionnaires"]
+    },
+    {
+      "ref": "q12-method",
+      "type": "mcq",
+      "stem_md": "Habiba wants to know how many cars pass her school gate between 7 and 8 in the morning. Which method is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A questionnaire asking pupils how many cars they think pass"
+        },
+        {
+          "id": "b",
+          "text_md": "Observation: stand at the gate and tally each car that passes"
+        },
+        {
+          "id": "c",
+          "text_md": "Measure the length of the road"
+        },
+        {
+          "id": "d",
+          "text_md": "Look up the number of cars in Egypt on a website"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "To count cars at one place and time, watch and tally them: **observation**. Pupils' guesses are not reliable, the road's length does not count cars, and a figure for all of Egypt does not answer a question about one gate.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "context"]
+    },
+    {
+      "ref": "s03-tally-total",
+      "type": "numeric",
+      "stem_md": "A tally chart has three rows. Row one shows three groups of five and one mark. Row two shows one group of five and four marks. Row three shows two groups of five. How many answers are recorded altogether?",
+      "answer_key": {
+        "value": 35,
+        "units": ["answers", "pupils", "people"]
+      },
+      "solution_md": "Row one: $15 + 1 = 16$. Row two: $5 + 4 = 9$. Row three: $10$. Total: $16 + 9 + 10 = 35$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "tally charts", "multi-step"]
+    },
+    {
+      "ref": "s04-improve-question",
+      "type": "mcq",
+      "stem_md": "Which is the best way to improve the question \"Do you watch a lot of television?\"",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "\"You watch too much television, don't you?\""
+        },
+        {
+          "id": "b",
+          "text_md": "\"How many hours of television did you watch yesterday?\" with the boxes: less than $1$; $1$ or more but less than $2$; $2$ or more"
+        },
+        {
+          "id": "c",
+          "text_md": "\"How many hours of television did you watch yesterday?\" with the boxes: $0$ to $1$, $1$ to $2$, $2$ to $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "\"Do you watch television?\""
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The original is vague. Option b asks about a clear amount with boxes that do not overlap and cover every answer. Option a is leading, option c's boxes overlap at $1$ and $2$ and miss more than $3$ hours, and option d gives almost no information.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "questionnaires"]
+    },
+    {
+      "ref": "s06-will-it-answer",
+      "type": "mcq",
+      "stem_md": "Lina wants to know whether pupils in her school who play a sport sleep longer than pupils who do not. She asks $30$ pupils one question: \"Do you sleep well?\" (yes or no). Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Her data will answer the question, because $30$ pupils is enough"
+        },
+        {
+          "id": "b",
+          "text_md": "Her data cannot answer the question: she does not ask about sport, and \"sleep well\" does not give how long they sleep"
+        },
+        {
+          "id": "c",
+          "text_md": "Her data cannot answer the question, because yes or no answers are numerical"
+        },
+        {
+          "id": "d",
+          "text_md": "Her data will answer the question, because it is primary data"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "To compare the two groups she needs to know who plays a sport and how long each pupil sleeps. Her question gives neither: \"sleep well\" is vague. Asking more pupils or using primary data does not fix a question that collects the wrong data.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "methods", "explain"]
+    },
+    {
+      "ref": "q15-trial-purpose",
+      "type": "mcq",
+      "stem_md": "Before the real survey, Hazem tries his questionnaire on four pupils. Why is this a good idea?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "To find problems with his questions and improve them before he collects the real data"
+        },
+        {
+          "id": "b",
+          "text_md": "So that four answers are all he needs"
+        },
+        {
+          "id": "c",
+          "text_md": "To make his sample bigger"
+        },
+        {
+          "id": "d",
+          "text_md": "Because a trial gives secondary data"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A small **trial** shows problems early, such as a question people read in different ways or answer boxes that overlap, so he can fix them before the real collection. Four pupils are far too few for the real results, a trial does not enlarge the sample, and data he collects himself are primary, not secondary.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "trial", "planning"]
+    },
+    {
+      "ref": "q16-interview",
+      "type": "mcq",
+      "stem_md": "Which of these describes an **interview**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "People read the questions and answer them by themselves"
+        },
+        {
+          "id": "b",
+          "text_md": "You ask each person the questions and write down the answers"
+        },
+        {
+          "id": "c",
+          "text_md": "You watch and count, without asking anyone"
+        },
+        {
+          "id": "d",
+          "text_md": "You use data that someone else has collected"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "In an interview **you** ask and write the answers. Option a is a questionnaire, c is an observation, and d is secondary data.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "e05-read-tally",
+      "type": "numeric",
+      "stem_md": "A tally in a data collection sheet shows four groups of five marks and two single marks. What is the frequency?",
+      "answer_key": {
+        "value": 22,
+        "units": ["pupils", "people", "children", "students"]
+      },
+      "solution_md": "Four groups of five: $4 \\times 5 = 20$. Add the $2$ single marks: $20 + 2 = 22$. Reading each group as $4$ marks gives $18$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "tally charts"]
+    },
+    {
+      "ref": "e06-vague",
+      "type": "mcq",
+      "stem_md": "Which question is too vague to give useful answers?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many books did you read last month?"
+        },
+        {
+          "id": "b",
+          "text_md": "Do you read a lot?"
+        },
+        {
+          "id": "c",
+          "text_md": "Which of these do you read most: books, comics or news?"
+        },
+        {
+          "id": "d",
+          "text_md": "Did you visit the library last week?"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "\"A lot\" means different things to different people, so the answers cannot be compared: the question is **vague**. The other questions ask about a clear amount or a clear choice.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "questionnaires"]
+    },
+    {
+      "ref": "e08-count-tea",
+      "type": "numeric",
+      "stem_md": "Sixteen pupils were asked for their favourite drink. Their answers were: tea, juice, water, tea, tea, water, juice, tea, milk, water, tea, juice, tea, water, tea, milk. What is the frequency for tea?",
+      "answer_key": {
+        "value": 7,
+        "units": ["pupils", "people", "children", "students"]
+      },
+      "solution_md": "Tally each answer in order: tea gets a group of five and two more, so $7$. Check the total: tea $7$, juice $3$, water $4$, milk $2$, and $7 + 3 + 4 + 2 = 16$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "tally charts"]
+    },
+    {
+      "ref": "e11-tally-compare",
+      "type": "numeric",
+      "stem_md": "A data collection sheet shows how pupils come to school. Walk: two groups of five and one mark. Bus: one group of five and three marks. Car: one group of five. Metro: three marks. How many more pupils walk than come by car?",
+      "answer_key": {
+        "value": 6,
+        "units": ["pupils", "people", "children", "students"]
+      },
+      "solution_md": "Walk: $5 + 5 + 1 = 11$. Car: $5$. Difference: $11 - 5 = 6$. Bus ($8$) and metro ($3$) are not needed.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "tally charts", "multi-step"]
+    },
+    {
+      "ref": "e12-good-boxes",
+      "type": "mcq",
+      "stem_md": "Which set of answer boxes is best for the question \"How many hours did you sleep last night?\"",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$ to $6$, $6$ to $8$, $8$ to $10$"
+        },
+        {
+          "id": "b",
+          "text_md": "less than $6$, $7$ to $8$, $9$ to $10$, more than $10$"
+        },
+        {
+          "id": "c",
+          "text_md": "less than $6$; $6$ or more but less than $8$; $8$ or more but less than $10$; $10$ or more"
+        },
+        {
+          "id": "d",
+          "text_md": "less than $6$; $6$ or more but less than $8$; $8$ or more but less than $10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "In c every amount of sleep fits exactly one box. Option a overlaps at $6$ and $8$ and has no box above $10$. Option b leaves gaps, such as $6.5$ hours. Option d has no box for $10$ hours or more.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "questionnaires"]
+    },
+    {
+      "ref": "e14-leading-day",
+      "type": "mcq",
+      "stem_md": "Rahma writes: \"You agree that the school day is too long, don't you?\" What is wrong with this question?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is leading: it pushes people to say yes"
+        },
+        {
+          "id": "b",
+          "text_md": "It has overlapping answer boxes"
+        },
+        {
+          "id": "c",
+          "text_md": "It asks for secondary data"
+        },
+        {
+          "id": "d",
+          "text_md": "It asks for continuous data"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "\"You agree..., don't you?\" tells people which answer is expected, so the question is **leading**. A fair version: \"Is the school day too long, too short or about right?\" It has no answer boxes, and opinions are not secondary or continuous data.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "questionnaires"]
+    },
+    {
+      "ref": "e15-method-sleep",
+      "type": "mcq",
+      "stem_md": "Shahd wants to find out whether Year 8 pupils at her school eat breakfast before school. Which plan will best answer her question?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask her five best friends whether they like breakfast"
+        },
+        {
+          "id": "b",
+          "text_md": "Give a short questionnaire to pupils from every Year 8 class, asking what they ate before school last Monday"
+        },
+        {
+          "id": "c",
+          "text_md": "Use a website about what adults eat for breakfast"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask Year 12 pupils what they ate before school last Monday"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Plan b asks the right people (a mix of Year 8 pupils from every class), about a normal school day (Monday), for a clear fact (what they ate). Five friends are too few and do not stand for the year group, and \"whether they like breakfast\" is not whether they eat it. Data about adults or about Year 12 do not answer a question about Year 8.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "context"]
+    },
+    {
+      "ref": "e17-missing-frequency",
+      "type": "numeric",
+      "stem_md": "Twenty-five pupils chose a club. The frequencies were: chess $6$, art $9$, football unknown, music $4$. What is the frequency for football?",
+      "answer_key": {
+        "value": 6,
+        "units": ["pupils", "people", "children", "students"]
+      },
+      "solution_md": "The frequencies add up to the number of pupils, $25$. The known ones add to $6 + 9 + 4 = 19$. So football is $25 - 19 = 6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "tally charts", "multi-step"]
+    },
+    {
+      "ref": "e22-two-boxes",
+      "type": "numeric",
+      "stem_md": "A questionnaire asks \"How many hours did you spend on games yesterday?\" with the boxes $0$ to $1$, $1$ to $2$, $2$ to $3$, $3$ or more. Ten pupils answered: $0.5$, $1$, $1.5$, $2$, $2$, $2.5$, $3$, $4$, $1$, $0$ hours. How many of these answers could be ticked in two different boxes?",
+      "answer_key": {
+        "value": 5,
+        "units": ["answers", "pupils"]
+      },
+      "solution_md": "An answer fits two boxes when it is where two boxes meet: $1$, $2$ or $3$. In the list: $1$, $2$, $2$, $3$, $1$. That is $5$ answers. $0$ fits only $0$ to $1$, and $4$ fits only $3$ or more. Better boxes would be: less than $1$; $1$ or more but less than $2$; and so on.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "questionnaires", "multi-step"]
+    },
+    {
+      "ref": "e23-gym",
+      "type": "mcq",
+      "stem_md": "Sherif wants to know how often adults in his town exercise. He asks $40$ people at a gym, and $38$ say they exercise every week. He says: \"So almost every adult in my town exercises every week.\" What is the main problem with his method?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He asked too many people"
+        },
+        {
+          "id": "b",
+          "text_md": "People at a gym are likely to exercise, so they do not stand for all adults in the town"
+        },
+        {
+          "id": "c",
+          "text_md": "He should have used secondary data, because primary data are always wrong"
+        },
+        {
+          "id": "d",
+          "text_md": "The data are continuous, so he cannot count them"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "His data come only from people at a gym, who are more likely than others to exercise. The people asked must fit the question: adults across the town. $40$ people is not too many, primary data are not always wrong, and \"how often\" here is counted, not continuous.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "methods", "find the mistake"]
+    },
+    {
+      "ref": "e25-missing-column",
+      "type": "mcq",
+      "stem_md": "Dina predicts: \"Girls spend more time on homework than boys.\" Her data collection sheet has two columns: \"Year group\" and \"Minutes of homework last night\". What must she add so that her data can test the prediction?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A column for each pupil's name"
+        },
+        {
+          "id": "b",
+          "text_md": "A column for boy or girl"
+        },
+        {
+          "id": "c",
+          "text_md": "A column for each pupil's favourite subject"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the sheet can already test the prediction"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The prediction compares **girls and boys**, so each row must say whether the pupil is a boy or a girl. Without it she cannot split the minutes into the two groups. Names are not needed, favourite subject is not in the prediction, and as it is the sheet cannot compare boys and girls.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "planning"]
+    }
+  ],
+  "quiz": {
+    "title": "Collecting the data: quiz",
+    "questions": [
+      {
+        "ref": "q06-read-tally"
+      },
+      {
+        "ref": "q07-total"
+      },
+      {
+        "ref": "q08-leading"
+      },
+      {
+        "ref": "q09-overlap"
+      },
+      {
+        "ref": "q12-method"
+      },
+      {
+        "ref": "s03-tally-total"
+      },
+      {
+        "ref": "s04-improve-question"
+      },
+      {
+        "ref": "s06-will-it-answer"
+      },
+      {
+        "ref": "q15-trial-purpose"
+      },
+      {
+        "ref": "q16-interview"
+      }
+    ]
+  }
+}

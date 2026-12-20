@@ -1,0 +1,204 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Biased questions",
+    "summary": "Spot and fix a biased question."
+  },
+  "questions": [
+    {
+      "ref": "b-q03-leading",
+      "type": "mcq",
+      "stem_md": "Which question is **leading**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many hours do you sleep on a school night?"
+        },
+        {
+          "id": "b",
+          "text_md": "Don't you agree that school should start later?"
+        },
+        {
+          "id": "c",
+          "text_md": "Which month is your birthday in?"
+        },
+        {
+          "id": "d",
+          "text_md": "How do you usually travel to school?"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "\"Don't you agree...?\" pushes people towards saying yes, so it is leading. The other questions ask for a fact without suggesting an answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "biased questions"]
+    },
+    {
+      "ref": "b-q04-personal",
+      "type": "mcq",
+      "stem_md": "A survey asks: \"Are you lazy about doing chores at home?\" Why may it give biased results?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is too short"
+        },
+        {
+          "id": "b",
+          "text_md": "It is personal and judging, so many people will not answer honestly"
+        },
+        {
+          "id": "c",
+          "text_md": "It asks about numbers"
+        },
+        {
+          "id": "d",
+          "text_md": "It can only be asked online"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A personal question that judges people (\"lazy\") makes many people give the answer that sounds better, so the results are biased. Its length, its topic and where it is asked are not the problem.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "biased questions"]
+    },
+    {
+      "ref": "b-q10-taste",
+      "type": "mcq",
+      "stem_md": "A company wants to know if people like its new biscuit more than the old one. Which test is fair?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Give only the new biscuit and ask \"Do you like the new biscuit?\""
+        },
+        {
+          "id": "b",
+          "text_md": "Give both biscuits without labels, in a random order, and ask \"Which do you prefer?\""
+        },
+        {
+          "id": "c",
+          "text_md": "Tell people which biscuit is new before they taste"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask only people who work for the company"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Giving both without labels, in a random order, lets people compare without being pushed. Tasting only the new one gives nothing to compare, labels can sway people, and employees may want the new one to win.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "biased questions", "fair test"]
+    },
+    {
+      "ref": "b-e03-fix-question",
+      "type": "mcq",
+      "stem_md": "Which is the best way to rewrite \"You agree that the canteen is too expensive, don't you?\"",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "\"The canteen is too expensive, isn't it?\""
+        },
+        {
+          "id": "b",
+          "text_md": "\"How do you rate the canteen prices: too low, about right or too high?\""
+        },
+        {
+          "id": "c",
+          "text_md": "\"Why is the canteen so expensive?\""
+        },
+        {
+          "id": "d",
+          "text_md": "\"Do you hate the canteen prices?\""
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Option b gives a fair set of choices and does not push one answer. Options a, c and d all suggest that the prices are too high.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "biased questions"]
+    },
+    {
+      "ref": "b-e08-personal",
+      "type": "mcq",
+      "stem_md": "Which question is most likely to get dishonest answers because it is too personal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "What is your favourite sport?"
+        },
+        {
+          "id": "b",
+          "text_md": "How much do you weigh?"
+        },
+        {
+          "id": "c",
+          "text_md": "How many brothers do you have?"
+        },
+        {
+          "id": "d",
+          "text_md": "Which bus do you take?"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Many people do not like to give their weight, so they may not answer or may not answer honestly. The other questions are not personal in the same way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "biased questions"]
+    },
+    {
+      "ref": "b-e14-new-recipe",
+      "type": "mcq",
+      "stem_md": "A café gives customers its new cake and asks: \"Do you prefer the new recipe?\" $85\\%$ say yes. Why might this be biased?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$85\\%$ is too high to be true"
+        },
+        {
+          "id": "b",
+          "text_md": "Customers tasted only the new cake, so they had nothing to compare, and the question invites a yes"
+        },
+        {
+          "id": "c",
+          "text_md": "The café asked too many customers"
+        },
+        {
+          "id": "d",
+          "text_md": "Cakes cannot be surveyed"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Without tasting both, \"prefer\" has no meaning, and the question pushes towards yes. A fair test gives both cakes without labels and asks which one they prefer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "biased questions", "fair test"]
+    }
+  ],
+  "quiz": {
+    "title": "Biased questions: quiz",
+    "questions": [
+      {
+        "ref": "b-q03-leading"
+      },
+      {
+        "ref": "b-q04-personal"
+      },
+      {
+        "ref": "b-q10-taste"
+      }
+    ]
+  }
+}

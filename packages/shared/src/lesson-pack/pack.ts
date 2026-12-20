@@ -52,7 +52,6 @@ export const packExamSchema = z.strictObject({
 /** Each question is its `ref` plus an authored question; issues keep their place in the file. */
 export const packQuestionsSchema = z
   .array(z.unknown())
-  .min(1)
   .max(PACK_QUESTIONS_MAX)
   .transform((items, ctx) => {
     const out: PackQuestion[] = [];
@@ -106,6 +105,14 @@ export const lessonPackSchema = z
     exam: packExamSchema.optional(),
   })
   .superRefine((pack, ctx) => {
+    // A one-topic lesson has questions; a recap item may have none left (docs/adr/0112).
+    if (pack.lesson.kind !== 'recap' && pack.questions.length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['questions'],
+        message: 'A lesson needs at least one question',
+      });
+    }
     if (pack.lesson.covers && pack.lesson.kind !== 'recap') {
       ctx.addIssue({
         code: 'custom',

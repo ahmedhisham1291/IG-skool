@@ -1,0 +1,174 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Recurring decimals to fractions",
+    "summary": "Write a recurring decimal as a fraction."
+  },
+  "questions": [
+    {
+      "ref": "p11-four-recurring-fraction",
+      "type": "exact",
+      "stem_md": "Write $0.\\dot{4}$ as a fraction.",
+      "answer_key": {
+        "accepted": ["4/9", "x = 4/9"]
+      },
+      "solution_md": "Use the ninths: $\\frac{1}{9} = 0.\\dot{1}$, so $\\frac{4}{9} = 4 \\times 0.\\dot{1} = 0.\\dot{4}$. So $0.\\dot{4} = \\frac{4}{9}$. The fraction $\\frac{4}{10}$ is $0.4$ exactly, which stops, so it is too small.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "recurring to fraction"]
+    },
+    {
+      "ref": "p12-fifty-four-recurring",
+      "type": "exact",
+      "stem_md": "You know that $\\frac{1}{11} = 0.\\dot{0}\\dot{9}$. Use this to write $0.\\dot{5}\\dot{4}$ as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["6/11", "x = 6/11"]
+      },
+      "solution_md": "Each repeating group of $\\frac{1}{11}$ is $09$. Which multiple of $09$ is $54$? $6 \\times 9 = 54$, so $6 \\times 0.\\dot{0}\\dot{9} = 0.\\dot{5}\\dot{4}$ and $0.\\dot{5}\\dot{4} = \\frac{6}{11}$. Check by dividing: $6 \\div 11 = 0.5454...$ The answer $\\frac{54}{100}$ is $0.54$ exactly, which stops.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring to fraction", "simplifying"]
+    },
+    {
+      "ref": "e11-forty-two-recurring",
+      "type": "exact",
+      "stem_md": "You know that $\\frac{1}{33} = 0.\\dot{0}\\dot{3}$. Use this to write $0.\\dot{4}\\dot{2}$ as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["14/33", "x = 14/33"]
+      },
+      "solution_md": "Each repeating group of $\\frac{1}{33}$ is $03$, and $14 \\times 3 = 42$. So $0.\\dot{4}\\dot{2} = 14 \\times 0.\\dot{0}\\dot{3} = \\frac{14}{33}$. It is in its simplest form, because $14 = 2 \\times 7$ and $33 = 3 \\times 11$ share no factor. The answer $\\frac{42}{100}$ is $0.42$ exactly, which stops.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring to fraction", "simplifying"]
+    },
+    {
+      "ref": "e14-one-point-five-recurring",
+      "type": "exact",
+      "stem_md": "Write $1.\\dot{5}$ as a fraction. Give your answer as an improper fraction.",
+      "answer_key": {
+        "accepted": ["14/9", "x = 14/9"]
+      },
+      "solution_md": "Split off the whole number: $1.\\dot{5} = 1 + 0.\\dot{5}$. Using the ninths, $0.\\dot{5} = 5 \\times 0.\\dot{1} = \\frac{5}{9}$. So $1.\\dot{5} = 1\\frac{5}{9} = \\frac{9}{9} + \\frac{5}{9} = \\frac{14}{9}$. The answer $\\frac{15}{9}$ reads the digits $1$ and $5$ as one number.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring to fraction"]
+    },
+    {
+      "ref": "e15-which-fraction-twelve",
+      "type": "mcq",
+      "stem_md": "Which fraction is equal to $0.\\dot{1}\\dot{2}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{3}{25}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{4}{33}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{12}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{2}{15}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Divide each option. $\\frac{4}{33}$: $\\frac{1}{33} = 0.\\dot{0}\\dot{3}$, so $\\frac{4}{33} = 4 \\times 0.\\dot{0}\\dot{3} = 0.\\dot{1}\\dot{2}$. The fraction $\\frac{3}{25} = 0.12$ stops, $\\frac{1}{12} = 0.08\\dot{3}$ and $\\frac{2}{15} = 0.1\\dot{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring to fraction"]
+    },
+    {
+      "ref": "s03-eighty-one-recurring",
+      "type": "exact",
+      "stem_md": "You know that $\\frac{1}{11} = 0.\\dot{0}\\dot{9}$. Use this to write $0.\\dot{8}\\dot{1}$ as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["9/11", "x = 9/11"]
+      },
+      "solution_md": "Each repeating group of $\\frac{1}{11}$ is $09$, and $9 \\times 9 = 81$. So $0.\\dot{8}\\dot{1} = 9 \\times 0.\\dot{0}\\dot{9} = \\frac{9}{11}$. The answer $\\frac{81}{100}$ is $0.81$ exactly, which stops.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "recurring to fraction", "simplifying"]
+    },
+    {
+      "ref": "s06-three-point-27-recurring",
+      "type": "exact",
+      "stem_md": "You know that $\\frac{1}{11} = 0.\\dot{0}\\dot{9}$. Write $3.\\dot{2}\\dot{7}$ as an improper fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["36/11", "x = 36/11"]
+      },
+      "solution_md": "Split off the whole number: $3.\\dot{2}\\dot{7} = 3 + 0.\\dot{2}\\dot{7}$, and $0.\\dot{2}\\dot{7} = 3 \\times 0.\\dot{0}\\dot{9} = \\frac{3}{11}$. Then $3\\frac{3}{11} = \\frac{33}{11} + \\frac{3}{11} = \\frac{36}{11}$. The answer $\\frac{3}{11}$ leaves out the whole number $3$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "recurring to fraction", "multi-step"]
+    },
+    {
+      "ref": "e06-seven-recurring-fraction",
+      "type": "exact",
+      "stem_md": "Write $0.\\dot{7}$ as a fraction.",
+      "answer_key": {
+        "accepted": ["7/9", "x = 7/9"]
+      },
+      "solution_md": "Use the ninths: $\\frac{1}{9} = 0.\\dot{1}$, so $\\frac{7}{9} = 7 \\times 0.\\dot{1} = 0.\\dot{7}$. So $0.\\dot{7} = \\frac{7}{9}$. The answer $\\frac{7}{10}$ is $0.7$ exactly, which stops.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "recurring to fraction"]
+    },
+    {
+      "ref": "e19-two-point-36-recurring",
+      "type": "exact",
+      "stem_md": "You know that $\\frac{1}{11} = 0.\\dot{0}\\dot{9}$. Write $2.\\dot{3}\\dot{6}$ as an improper fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["26/11", "x = 26/11"]
+      },
+      "solution_md": "Split off the whole number: $2.\\dot{3}\\dot{6} = 2 + 0.\\dot{3}\\dot{6}$. Each repeating group of $\\frac{1}{11}$ is $09$, and $4 \\times 9 = 36$, so $0.\\dot{3}\\dot{6} = 4 \\times 0.\\dot{0}\\dot{9} = \\frac{4}{11}$. Then $2\\frac{4}{11} = \\frac{22}{11} + \\frac{4}{11} = \\frac{26}{11}$. The answer $\\frac{4}{11}$ leaves out the whole number $2$, and $\\frac{24}{11}$ adds $2$ to the top only.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "recurring to fraction", "multi-step"]
+    },
+    {
+      "ref": "e21-add-recurring",
+      "type": "exact",
+      "stem_md": "You know that $\\frac{1}{3} = 0.\\dot{3}$ and $\\frac{1}{11} = 0.\\dot{0}\\dot{9}$. Work out $0.\\dot{3} + 0.\\dot{2}\\dot{7}$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["20/33", "x = 20/33"]
+      },
+      "solution_md": "Write each decimal as a fraction: $0.\\dot{3} = \\frac{1}{3}$ and $0.\\dot{2}\\dot{7} = 3 \\times 0.\\dot{0}\\dot{9} = \\frac{3}{11}$. Then $\\frac{1}{3} + \\frac{3}{11} = \\frac{11}{33} + \\frac{9}{33} = \\frac{20}{33}$. Check with decimals: $0.3333... + 0.2727... = 0.6060...$, and $20 \\div 33 = 0.6060...$ Adding the tops and the bottoms, $\\frac{4}{14}$, is not how fractions add, and $0.6$ treats the decimals as if they stopped.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "recurring to fraction", "multi-step"]
+    }
+  ],
+  "quiz": {
+    "title": "Recurring decimals to fractions: quiz",
+    "questions": [
+      {
+        "ref": "p11-four-recurring-fraction"
+      },
+      {
+        "ref": "p12-fifty-four-recurring"
+      },
+      {
+        "ref": "e11-forty-two-recurring"
+      },
+      {
+        "ref": "e14-one-point-five-recurring"
+      },
+      {
+        "ref": "e15-which-fraction-twelve"
+      },
+      {
+        "ref": "s03-eighty-one-recurring"
+      },
+      {
+        "ref": "s06-three-point-27-recurring"
+      }
+    ]
+  }
+}

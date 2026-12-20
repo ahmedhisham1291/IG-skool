@@ -1,0 +1,401 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Joining inequalities",
+    "summary": "Write two inequalities as one, or as an equivalent one."
+  },
+  "questions": [
+    {
+      "ref": "iq16-in-words",
+      "type": "mcq",
+      "stem_md": "Which sentence means $-4 \\le y < 7$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y$ is greater than $-4$ and less than or equal to $7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y$ is greater than or equal to $-4$ and less than $7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y$ is greater than $-4$ and less than $7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y$ is less than or equal to $-4$ and greater than $7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Read it from the letter. $-4 \\le y$ says $y$ is greater than or equal to $-4$, and $y < 7$ says $y$ is less than $7$. Option a swaps which end is included, option c includes neither end, and option d reads the signs the wrong way: no number is at most $-4$ and above $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "words"]
+    },
+    {
+      "ref": "iq17-write-inequality",
+      "type": "exact",
+      "stem_md": "$t$ is greater than $-6$ and less than or equal to $1$. Write it as one inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "-6<t<=1",
+          "1>=t>-6",
+          "-6<t≤1",
+          "1≥t>-6",
+          "-6<t\\le1",
+          "1\\get>-6",
+          "-6<t\\leq1",
+          "1\\geqt>-6",
+          "-6<t=<1",
+          "1=>t>-6",
+          "-6<t⩽1",
+          "1⩾t>-6",
+          "−6<t<=1",
+          "1>=t>−6",
+          "−6<t≤1",
+          "1≥t>−6",
+          "−6<t\\le1",
+          "1\\get>−6",
+          "−6<t\\leq1",
+          "1\\geqt>−6",
+          "−6<t=<1",
+          "1=>t>−6",
+          "−6<t⩽1",
+          "1⩾t>−6"
+        ]
+      },
+      "solution_md": "\"Greater than $-6$\" leaves $-6$ out: $-6 < t$. \"Less than or equal to $1$\" includes $1$: $t \\le 1$. Together: $-6 < t \\le 1$. Writing $-6 \\le t$ would include $-6$, which the words do not allow.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "words"]
+    },
+    {
+      "ref": "iq20-equivalent-multiply",
+      "type": "numeric",
+      "stem_md": "$x < 6$ is equivalent to $4x < k$. What is the number $k$?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "Multiply both sides of $x < 6$ by $4$, a positive number: $4x < 24$, so $k = 24$. Adding $4$ instead would give $10$, but the left side is $4x$, so both sides were multiplied by $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "equivalent"]
+    },
+    {
+      "ref": "iq23-join",
+      "type": "exact",
+      "stem_md": "Join $k \\ge -5$ and $k < 0$ into one inequality. (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "-5<=k<0",
+          "0>k>=-5",
+          "-5≤k<0",
+          "0>k≥-5",
+          "-5\\lek<0",
+          "0>k\\ge-5",
+          "-5\\leqk<0",
+          "0>k\\geq-5",
+          "-5=<k<0",
+          "0>k=>-5",
+          "-5⩽k<0",
+          "0>k⩾-5",
+          "−5<=k<0",
+          "0>k>=−5",
+          "−5≤k<0",
+          "0>k≥−5",
+          "−5\\lek<0",
+          "0>k\\ge−5",
+          "−5\\leqk<0",
+          "0>k\\geq−5",
+          "−5=<k<0",
+          "0>k=>−5",
+          "−5⩽k<0",
+          "0>k⩾−5"
+        ]
+      },
+      "solution_md": "Write $k \\ge -5$ the other way round: $-5 \\le k$. Then put the two pieces together: $-5 \\le k < 0$. On a number line it is a closed circle at $-5$, an open circle at $0$ and the line between them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inequalities", "combining"]
+    },
+    {
+      "ref": "is07-at-least",
+      "type": "exact",
+      "stem_md": "$a$ is at least $-2$ and less than $5$. Write it as one inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "-2<=a<5",
+          "5>a>=-2",
+          "-2≤a<5",
+          "5>a≥-2",
+          "-2\\lea<5",
+          "5>a\\ge-2",
+          "-2\\leqa<5",
+          "5>a\\geq-2",
+          "-2=<a<5",
+          "5>a=>-2",
+          "-2⩽a<5",
+          "5>a⩾-2",
+          "−2<=a<5",
+          "5>a>=−2",
+          "−2≤a<5",
+          "5>a≥−2",
+          "−2\\lea<5",
+          "5>a\\ge−2",
+          "−2\\leqa<5",
+          "5>a\\geq−2",
+          "−2=<a<5",
+          "5>a=>−2",
+          "−2⩽a<5",
+          "5>a⩾−2"
+        ]
+      },
+      "solution_md": "\"At least $-2$\" means $-2$ or more, so $-2$ is included: $-2 \\le a$. \"Less than $5$\" leaves $5$ out. So $-2 \\le a < 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "words"]
+    },
+    {
+      "ref": "is09-equivalent-half",
+      "type": "numeric",
+      "stem_md": "$x \\ge 1.5$ is equivalent to $2x \\ge k$. What is the number $k$?",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "Multiply both sides by $2$, a positive number: $2 \\times 1.5 = 3$, so $2x \\ge 3$ and $k = 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "equivalent"]
+    },
+    {
+      "ref": "is10-join-negative",
+      "type": "exact",
+      "stem_md": "Join $n > -7$ and $n < -2$ into one inequality. (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": ["-7<n<-2", "-2>n>-7", "−7<n<−2", "−2>n>−7"]
+      },
+      "solution_md": "$n > -7$ is the same as $-7 < n$, so the two join as $-7 < n < -2$. Neither end is included, so this is an open interval.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inequalities", "combining"]
+    },
+    {
+      "ref": "ie18-write-closed",
+      "type": "exact",
+      "stem_md": "$y$ is greater than or equal to $-8$ and less than or equal to $-2$. Write it as one inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "-8<=y<=-2",
+          "-2>=y>=-8",
+          "-8≤y≤-2",
+          "-2≥y≥-8",
+          "-8\\ley\\le-2",
+          "-2\\gey\\ge-8",
+          "-8\\leqy\\leq-2",
+          "-2\\geqy\\geq-8",
+          "-8=<y=<-2",
+          "-2=>y=>-8",
+          "-8⩽y⩽-2",
+          "-2⩾y⩾-8",
+          "−8<=y<=−2",
+          "−2>=y>=−8",
+          "−8≤y≤−2",
+          "−2≥y≥−8",
+          "−8\\ley\\le−2",
+          "−2\\gey\\ge−8",
+          "−8\\leqy\\leq−2",
+          "−2\\geqy\\geq−8",
+          "−8=<y=<−2",
+          "−2=>y=>−8",
+          "−8⩽y⩽−2",
+          "−2⩾y⩾−8"
+        ]
+      },
+      "solution_md": "Both ends are included, so both signs are $\\le$: $-8 \\le y \\le -2$. Check the order: $-8$ is smaller than $-2$, so it goes on the left.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "words"]
+    },
+    {
+      "ref": "ie21-equivalent-add",
+      "type": "numeric",
+      "stem_md": "$y > 9$ is equivalent to $y + 5 > k$. What is the number $k$?",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "Add $5$ to both sides of $y > 9$: $y + 5 > 14$, so $k = 14$. Taking $5$ away instead gives $4$, which belongs to $y - 5 > 4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "equivalent"]
+    },
+    {
+      "ref": "ie27-join",
+      "type": "exact",
+      "stem_md": "Join $w < 4.5$ and $w \\ge -3$ into one inequality. (type `<=` for $\\le$ and `>=` for $\\ge$).",
+      "answer_key": {
+        "accepted": [
+          "-3<=w<4.5",
+          "4.5>w>=-3",
+          "-3≤w<4.5",
+          "4.5>w≥-3",
+          "-3\\lew<4.5",
+          "4.5>w\\ge-3",
+          "-3\\leqw<4.5",
+          "4.5>w\\geq-3",
+          "-3=<w<4.5",
+          "4.5>w=>-3",
+          "-3⩽w<4.5",
+          "4.5>w⩾-3",
+          "−3<=w<4.5",
+          "4.5>w>=−3",
+          "−3≤w<4.5",
+          "4.5>w≥−3",
+          "−3\\lew<4.5",
+          "4.5>w\\ge−3",
+          "−3\\leqw<4.5",
+          "4.5>w\\geq−3",
+          "−3=<w<4.5",
+          "4.5>w=>−3",
+          "−3⩽w<4.5",
+          "4.5>w⩾−3"
+        ]
+      },
+      "solution_md": "Put the smaller end first. $w \\ge -3$ is the same as $-3 \\le w$, and then $w < 4.5$ follows: $-3 \\le w < 4.5$. The values that fit both are where the two arrows overlap on a number line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inequalities", "combining"]
+    },
+    {
+      "ref": "ie28-not-equivalent",
+      "type": "mcq",
+      "stem_md": "Which inequality is **not** equivalent to $x \\ge 3$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2x \\ge 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x + 4 \\ge 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5x \\ge 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x - 1 \\ge 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Do the same to both sides of $x \\ge 3$. Multiplying by $2$ gives $2x \\ge 6$, adding $4$ gives $x + 4 \\ge 7$, and taking away $1$ gives $x - 1 \\ge 2$. Multiplying by $5$ gives $5x \\ge 15$, not $5x \\ge 8$: someone added $5$ to the right side only. For example, $x = 2$ fits $5x \\ge 8$ but not $x \\ge 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inequalities", "equivalent"]
+    },
+    {
+      "ref": "ie29-count-joined",
+      "type": "numeric",
+      "stem_md": "$p$ is an integer. $p > -2.5$ and $p \\le 1$. How many values can $p$ take?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "Joined: $-2.5 < p \\le 1$. The smallest integer is $-2$ and the largest is $1$, so $p$ can be $-2, -1, 0, 1$: $4$ values. Starting at $-3$ gives $5$, but $-3$ is to the left of $-2.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "combining", "integer solutions"]
+    },
+    {
+      "ref": "ie32-cannot-join",
+      "type": "mcq",
+      "stem_md": "Which pair of inequalities **cannot** be joined into one inequality?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x > 2$ and $x < 9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x < -1$ and $x > 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x \\ge -3$ and $x \\le 0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x \\le 6$ and $x > 5.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Two inequalities join into one only when some numbers fit both. No number is less than $-1$ and greater than $4$ at the same time: on a number line the two arrows point away from each other. The others join: $2 < x < 9$, $-3 \\le x \\le 0$ and $5.5 < x \\le 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "inequalities", "combining"]
+    },
+    {
+      "ref": "ie34-claim",
+      "type": "mcq",
+      "stem_md": "Zainab says that $y > 7$ is equivalent to $y + 3 \\ge 10$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right: she added $3$ to both sides."
+        },
+        {
+          "id": "b",
+          "text_md": "She is wrong: it should be $y + 3 > 7$."
+        },
+        {
+          "id": "c",
+          "text_md": "She is wrong: it should be $3y > 10$."
+        },
+        {
+          "id": "d",
+          "text_md": "She is wrong: $y = 7$ fits $y + 3 \\ge 10$ but not $y > 7$, so it should be $y + 3 > 10$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Adding $3$ to both sides keeps the sign: $y + 3 > 10$. The sign $\\ge$ lets in $y = 7$ ($7 + 3 = 10$, and $10 \\ge 10$ is true), but $7 > 7$ is false. Option b adds $3$ to one side only, and option c multiplies one side and adds to the other.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "explain", "inequalities", "equivalent"]
+    }
+  ],
+  "quiz": {
+    "title": "Joining inequalities: quiz",
+    "questions": [
+      {
+        "ref": "iq16-in-words"
+      },
+      {
+        "ref": "iq17-write-inequality"
+      },
+      {
+        "ref": "iq20-equivalent-multiply"
+      },
+      {
+        "ref": "iq23-join"
+      },
+      {
+        "ref": "is07-at-least"
+      },
+      {
+        "ref": "is09-equivalent-half"
+      },
+      {
+        "ref": "is10-join-negative"
+      }
+    ]
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Cubes and cube roots",
+    "summary": "Cube an integer and find a cube root, positive or negative."
+  },
+  "questions": [
+    {
+      "ref": "cube-neg-4",
+      "type": "numeric",
+      "stem_md": "Work out $(-4)^3$.",
+      "answer_key": {
+        "value": -64
+      },
+      "solution_md": "$(-4)^3 = (-4) \\times (-4) \\times (-4)$. First $(-4) \\times (-4) = 16$, then $16 \\times (-4) = -64$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["cubes", "level-1"]
+    },
+    {
+      "ref": "cbrt-1000",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{1000}$.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "$10 \\times 10 \\times 10 = 1000$, so $\\sqrt[3]{1000} = 10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "level-1"]
+    },
+    {
+      "ref": "cube-neg-1",
+      "type": "numeric",
+      "stem_md": "Work out $(-1)^3 + 1^3$.",
+      "answer_key": {
+        "value": 0
+      },
+      "solution_md": "$(-1)^3 = (-1) \\times (-1) \\times (-1) = -1$ and $1^3 = 1$. So $-1 + 1 = 0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["cubes", "level-1"]
+    },
+    {
+      "ref": "cbrt-27",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{27} - \\sqrt{25}$.",
+      "answer_key": {
+        "value": -2
+      },
+      "solution_md": "$\\sqrt[3]{27} = 3$ and $\\sqrt{25} = 5$. So $3 - 5 = -2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "level-1"]
+    },
+    {
+      "ref": "two-cbrt-plus",
+      "type": "numeric",
+      "stem_md": "Work out $2 \\times \\sqrt[3]{-8} + 5$.",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "$\\sqrt[3]{-8} = -2$. Then $2 \\times (-2) = -4$, and $-4 + 5 = 1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "cubes", "order of operations", "level-2"]
+    },
+    {
+      "ref": "cbrt-plus-sqrt",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{-64} + \\sqrt{81}$.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "$\\sqrt[3]{-64} = -4$, because $(-4)^3 = -64$. $\\sqrt{81} = 9$, the positive root.\n\nSo $-4 + 9 = 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "order of operations", "level-2"]
+    },
+    {
+      "ref": "cube-box-face",
+      "type": "numeric",
+      "stem_md": "A cube-shaped box has a volume of $1331$ cm$^3$. What is the area of one of its faces, in cm$^2$?",
+      "answer_key": {
+        "value": 121,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Edge $= \\sqrt[3]{1331} = 11$ cm, because $11 \\times 11 = 121$ and $121 \\times 11 = 1331$. One face is a square: $11^2 = 121$ cm$^2$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["roots", "cubes", "real life", "level-3"]
+    },
+    {
+      "ref": "multi-step-roots",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{6^2 + 8^2} - \\sqrt[3]{-27}$.",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "Under the square root: $36 + 64 = 100$, so $\\sqrt{100} = 10$. $\\sqrt[3]{-27} = -3$. Then $10 - (-3) = 10 + 3 = 13$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["roots", "order of operations", "level-3"]
+    },
+    {
+      "ref": "pattern-negative-x",
+      "type": "numeric",
+      "stem_md": "Work out $x^3 - 1$ when $x = -3$.",
+      "answer_key": {
+        "value": -28
+      },
+      "solution_md": "$(-3)^3 = -27$, then $-27 - 1 = -28$.\n\n$26$ comes from $27 - 1$ (losing the sign of the cube).",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "level-2", "fluency", "cubes"]
+    },
+    {
+      "ref": "cbrt-neg-125",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{-512}$.",
+      "answer_key": {
+        "value": -8
+      },
+      "solution_md": "$8^3 = 512$, so $(-8)^3 = -512$. The cube root of a negative number is negative: $\\sqrt[3]{-512} = -8$.\n\n$8$ is wrong: $8^3 = 512$, not $-512$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "level-1"]
+    },
+    {
+      "ref": "sq-plus-cube",
+      "type": "numeric",
+      "stem_md": "Work out $(-3)^2 + (-2)^3$.",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "$(-3)^2 = 9$ and $(-2)^3 = -8$. So $9 + (-8) = 1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["squares", "cubes", "level-1"]
+    },
+    {
+      "ref": "cbrt-then-square",
+      "type": "numeric",
+      "stem_md": "Work out $\\left(\\sqrt[3]{-64}\\right)^2$.",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "Inside the bracket first: $\\sqrt[3]{-64} = -4$. Then $(-4)^2 = 16$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "cubes", "order of operations", "level-2"]
+    },
+    {
+      "ref": "solve-cube",
+      "type": "exact",
+      "stem_md": "Solve $x^3 + 1331 = 0$.",
+      "answer_key": {
+        "accepted": ["-11", "x = -11"]
+      },
+      "solution_md": "Take $1331$ from both sides: $x^3 = -1331$.\n\n$11^3 = 1331$, so $(-11)^3 = -1331$ and $x = \\sqrt[3]{-1331} = -11$.\n\nCubing keeps the sign, so there is only one solution: $\\pm 11$ is wrong, because $11^3 = 1331$, not $-1331$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["cubes", "roots", "level-2"]
+    },
+    {
+      "ref": "claim-cbrt-neg",
+      "type": "mcq",
+      "stem_md": "Farah says: \"A negative number has no cube root, just as it has no square root.\" Is she right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes: $\\sqrt[3]{-27}$ does not exist."
+        },
+        {
+          "id": "b",
+          "text_md": "No: $(-3)^3 = -27$, so $\\sqrt[3]{-27} = -3$."
+        },
+        {
+          "id": "c",
+          "text_md": "No: $\\sqrt[3]{-27} = 3$."
+        },
+        {
+          "id": "d",
+          "text_md": "No: $\\sqrt[3]{-27} = \\pm 3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Three negatives multiply to a negative: $(-3) \\times (-3) \\times (-3) = -27$. So every negative number has one cube root, and it is negative.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "level-3", "explain"]
+    },
+    {
+      "ref": "cube-6",
+      "type": "numeric",
+      "stem_md": "Work out $6^3$.",
+      "answer_key": {
+        "value": 216
+      },
+      "solution_md": "$6^3 = 6 \\times 6 \\times 6 = 36 \\times 6 =$ **$216$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["cubes", "level-1"]
+    },
+    {
+      "ref": "cbrt-343",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{343}$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Look for the number whose cube is $343$: $7 \\times 7 \\times 7 = 49 \\times 7 = 343$.\n\nSo $\\sqrt[3]{343} =$ **$7$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "cubes", "level-1"]
+    },
+    {
+      "ref": "cube-minus-square",
+      "type": "numeric",
+      "stem_md": "Work out $5^3 - 11^2$.",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "$5^3 = 5 \\times 5 \\times 5 = 125$ and $11^2 = 11 \\times 11 = 121$.\n\n$125 - 121 =$ **$4$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["squares", "cubes", "level-1"]
+    },
+    {
+      "ref": "root-times-cbrt",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{49} \\times \\sqrt[3]{-8}$.",
+      "answer_key": {
+        "value": -14
+      },
+      "solution_md": "$\\sqrt{49} = 7$, because $7^2 = 49$.\n\n$\\sqrt[3]{-8} = -2$, because $(-2)^3 = -8$.\n\n$7 \\times (-2) =$ **$-14$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "cubes", "order of operations", "level-2"]
+    },
+    {
+      "ref": "cube-root-of-cubes",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt[3]{5^3} - \\sqrt[3]{(-5)^3}$.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "$\\sqrt[3]{5^3} = 5$, and $(-5)^3 = -125$, so $\\sqrt[3]{(-5)^3} = \\sqrt[3]{-125} = -5$.\n\n$5 - (-5) = 5 + 5 = 10$.\n\n$0$ comes from thinking both cube roots are $5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "level-2", "multi-step", "cube roots"]
+    },
+    {
+      "ref": "square-to-cube",
+      "type": "exact",
+      "stem_md": "The square of an integer is $49$. What are the two possible values of its cube? Write both, with a comma between them.",
+      "answer_key": {
+        "accepted": ["343, -343", "-343, 343", "±343"]
+      },
+      "solution_md": "The integer is $7$ or $-7$, because both square to $49$.\n\n$7^3 = 343$ and $(-7)^3 = -343$.\n\nSo the cube is $343$ or $-343$. Giving only $343$ forgets the negative square root.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "level-3", "reasoning", "multi-step"]
+    }
+  ],
+  "quiz": {
+    "title": "Cubes and cube roots: quiz",
+    "questions": [
+      {
+        "ref": "cube-neg-4"
+      },
+      {
+        "ref": "cbrt-1000"
+      },
+      {
+        "ref": "cube-neg-1"
+      },
+      {
+        "ref": "cbrt-27"
+      },
+      {
+        "ref": "two-cbrt-plus"
+      },
+      {
+        "ref": "cbrt-plus-sqrt"
+      },
+      {
+        "ref": "cube-box-face"
+      },
+      {
+        "ref": "multi-step-roots"
+      },
+      {
+        "ref": "pattern-negative-x"
+      }
+    ]
+  }
+}

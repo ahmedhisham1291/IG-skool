@@ -1,0 +1,137 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Rearranging to y = mx + c",
+    "summary": "Rearrange an equation to read its gradient and intercept."
+  },
+  "questions": [
+    {
+      "ref": "gi11-rearrange-simple",
+      "type": "numeric",
+      "stem_md": "The line $3x + y = 8$ is rearranged into the form $y = mx + c$. What is its gradient?",
+      "answer_key": {
+        "value": -3
+      },
+      "solution_md": "Subtract $3x$ from both sides: $y = -3x + 8$. The gradient is $-3$. The answer $3$ forgets that $3x$ changes sign when it moves to the other side.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "rearranging", "gradient"]
+    },
+    {
+      "ref": "gi30-parallel-rearranged",
+      "type": "mcq",
+      "stem_md": "Which line is parallel to $2y = 6x + 5$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 6x + 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3x - 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x + 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -3x + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Divide every term by $2$: $y = 3x + \\frac{5}{2}$, so the gradient is $3$. The parallel line also has gradient $3$: $y = 3x - 4$. The line $y = 6x + 1$ uses the $6$ before dividing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "rearranging", "parallel lines", "gradient"]
+    },
+    {
+      "ref": "gi44-spare-rearrange",
+      "type": "numeric",
+      "stem_md": "Find the gradient of the line $x - 4y = 8$. Give your answer as a fraction or a decimal.",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true
+      },
+      "solution_md": "Subtract $x$ from both sides: $-4y = -x + 8$. Divide every term by $-4$: $y = \\frac{1}{4}x - 2$. The gradient is $\\frac{1}{4} = 0.25$. The answer $1$ reads the number in front of $x$ before rearranging, and $-\\frac{1}{4}$ loses track of the signs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "rearranging", "multi-step", "gradient"]
+    },
+    {
+      "ref": "gi46-spare-parallel-claim",
+      "type": "mcq",
+      "stem_md": "Ayten says the lines $y = 2x + 3$ and $2y = x + 3$ are parallel, because both have a $2$ and an $x$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Salma is right: both gradients are $2$."
+        },
+        {
+          "id": "b",
+          "text_md": "Salma is wrong: the second line is $y = \\frac{1}{2}x + \\frac{3}{2}$, with gradient $\\frac{1}{2}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Salma is wrong: the second line has gradient $1$."
+        },
+        {
+          "id": "d",
+          "text_md": "Salma is right: both lines cross the $y$-axis at $3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Divide every term of $2y = x + 3$ by $2$: $y = \\frac{1}{2}x + \\frac{3}{2}$. Its gradient is $\\frac{1}{2}$, and the first line has gradient $2$, so they are not parallel: they meet. The second line crosses the $y$-axis at $\\frac{3}{2}$, not $3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "parallel lines", "rearranging"]
+    },
+    {
+      "ref": "gi29-rearrange-gradient",
+      "type": "numeric",
+      "stem_md": "Find the gradient of the line $3x + 2y = 12$. Give your answer as a fraction or a decimal.",
+      "answer_key": {
+        "value": -1.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Subtract $3x$ from both sides: $2y = -3x + 12$. Divide every term by $2$: $y = -\\frac{3}{2}x + 6$. The gradient is $-\\frac{3}{2} = -1.5$. The answer $3$ reads the number before rearranging, and $-3$ forgets to divide by $2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "rearranging", "multi-step", "gradient"]
+    },
+    {
+      "ref": "gi34-rearrange-full",
+      "type": "exact",
+      "stem_md": "Write the line $6x - 3y = 9$ in the form $y = mx + c$.",
+      "answer_key": {
+        "accepted": ["y = 2x - 3"]
+      },
+      "solution_md": "Subtract $6x$ from both sides: $-3y = -6x + 9$. Divide every term by $-3$: $y = 2x - 3$. Check with $x = 0$: $6 \\times 0 - 3y = 9$ gives $y = -3$. Dividing $9$ by $3$ instead of $-3$ gives $y = 2x + 3$, which is wrong.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "rearranging", "multi-step"]
+    }
+  ],
+  "quiz": {
+    "title": "Rearranging to y = mx + c: quiz",
+    "questions": [
+      {
+        "ref": "gi11-rearrange-simple"
+      },
+      {
+        "ref": "gi30-parallel-rearranged"
+      },
+      {
+        "ref": "gi44-spare-rearrange"
+      },
+      {
+        "ref": "gi46-spare-parallel-claim"
+      }
+    ]
+  }
+}

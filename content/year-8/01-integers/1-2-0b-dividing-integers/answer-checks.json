@@ -1,0 +1,46 @@
+{
+  "div-neg-pos": {
+    "right": ["-12", "−12"],
+    "wrong": ["12", "-88"]
+  },
+  "missing-dividend": {
+    "right": ["45", "x = 45", "x=45"],
+    "wrong": ["-45", "-14", "-4"]
+  },
+  "divide-to-fraction": {
+    "right": ["−2/3", "-\\frac{2}{3}", "(-2)/3", "-(2/3)", "2/-3"],
+    "wrong": ["2/3", "-10/15", "-0.67", "-3/2", "3/2"]
+  },
+  "inverse-two-divisions": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "div-neg-neg": {
+    "right": ["7", "+7"],
+    "wrong": ["-7"]
+  },
+  "mixed-left-right": {
+    "right": ["-20"],
+    "wrong": ["20", "-5", "5"]
+  },
+  "missing-divisor": {
+    "right": ["-7", "x = -7", "x=−7"],
+    "wrong": ["7", "-1008"]
+  },
+  "bodmas-two-parts": {
+    "right": ["20"],
+    "wrong": ["-4", "4", "-20"]
+  },
+  "div-pos-neg": {
+    "right": ["-12", "−12"],
+    "wrong": ["12", "-66", "-78"]
+  },
+  "bracket-then-left-right": {
+    "right": ["10"],
+    "wrong": ["-10", "-40", "40"]
+  },
+  "conjecture-divide": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  }
+}

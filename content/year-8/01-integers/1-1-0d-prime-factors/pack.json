@@ -1,0 +1,225 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Prime factors",
+    "summary": "Write a number as a product of primes, in index form."
+  },
+  "questions": [
+    {
+      "ref": "fmp-03-pf-60",
+      "type": "exact",
+      "stem_md": "Write $60$ as a product of prime factors. Use index notation.",
+      "answer_key": {
+        "accepted": ["2^2*3*5", "60=2^2*3*5"]
+      },
+      "solution_md": "$60 = 6 \\times 10 = (2 \\times 3) \\times (2 \\times 5) = 2 \\times 2 \\times 3 \\times 5$.\n\nIn index form: $60 = 2^2 \\times 3 \\times 5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "index notation",
+        "fluency",
+        "level-1"
+      ]
+    },
+    {
+      "ref": "fmp-10-pf-126",
+      "type": "mcq",
+      "stem_md": "Which of these is $126$ written as a product of prime factors?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 \\times 3^2 \\times 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2 \\times 63$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2^2 \\times 3 \\times 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\times 3 \\times 21$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$126 = 2 \\times 63 = 2 \\times 9 \\times 7 = 2 \\times 3^2 \\times 7$, which is **a**.\n\n**b** and **d** include $63$ and $21$, which are not prime. **c** equals $4 \\times 3 \\times 7 = 84$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "prime factorisation", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-21-find-powers",
+      "type": "numeric",
+      "stem_md": "$72 = 2^a \\times 3^b$. Find the value of $a + b$.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "$72 = 8 \\times 9 = 2^3 \\times 3^2$, so $a = 3$ and $b = 2$.\n\n$a + b =$ **$5$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "index notation",
+        "reasoning",
+        "level-2"
+      ]
+    },
+    {
+      "ref": "fmp-23-make-square",
+      "type": "numeric",
+      "stem_md": "What is the smallest whole number that $180$ must be multiplied by to give a square number?",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "$180 = 2^2 \\times 3^2 \\times 5$.\n\nIn a square number every prime has an even power. $2^2$ and $3^2$ are fine, but $5$ has power $1$.\n\nMultiply by **$5$**: $180 \\times 5 = 900 = 2^2 \\times 3^2 \\times 5^2 = 30^2$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "prime factorisation", "multi-step", "level-3"]
+    },
+    {
+      "ref": "fmp-24-mistake-tree",
+      "type": "mcq",
+      "stem_md": "Omar writes: \"$84 = 2 \\times 42 = 2 \\times 6 \\times 7$, so $84$ as a product of prime factors is $2 \\times 6 \\times 7$.\" What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing is wrong."
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ is not prime. He should split it: $84 = 2^2 \\times 3 \\times 7$."
+        },
+        {
+          "id": "c",
+          "text_md": "$7$ is not prime. He should write $84 = 2 \\times 6 \\times 7^1$."
+        },
+        {
+          "id": "d",
+          "text_md": "He should have started with $4 \\times 21$, so his answer is wrong."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$2 \\times 6 \\times 7 = 84$ is true, but $6 = 2 \\times 3$ is composite, so the factor tree is not finished.\n\nCorrect: $84 = 2 \\times 2 \\times 3 \\times 7 = 2^2 \\times 3 \\times 7$ (**b**). Any starting pair gives the same primes, so **d** is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "multi-step",
+        "find the mistake",
+        "level-2"
+      ]
+    },
+    {
+      "ref": "fmp-29-count-factors-index",
+      "type": "numeric",
+      "stem_md": "How many factors does $2^3 \\times 3^2$ have?",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "A factor is $2^p \\times 3^q$ with $p = 0, 1, 2$ or $3$ (four choices) and $q = 0, 1$ or $2$ (three choices).\n\nNumber of factors $= 4 \\times 3 =$ **$12$**.\n\nCheck: $2^3 \\times 3^2 = 72$, with factors $1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["factors multiples primes", "factors", "index notation", "reasoning", "level-3"]
+    },
+    {
+      "ref": "fmp-31-pf-1000",
+      "type": "exact",
+      "stem_md": "Write $1000$ as a product of prime factors. Use index notation.",
+      "answer_key": {
+        "accepted": ["2^3*5^3", "1000=2^3*5^3"]
+      },
+      "solution_md": "$1000 = 10 \\times 10 \\times 10 = (2 \\times 5)^3$.\n\nSo $1000 = 2^3 \\times 5^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "index notation",
+        "fluency",
+        "level-1"
+      ]
+    },
+    {
+      "ref": "fmp-32-distinct-primes-210",
+      "type": "exact",
+      "stem_md": "List the different prime factors of $210$, smallest first, separated by commas.",
+      "answer_key": {
+        "accepted": ["2, 3, 5, 7", "2, 3, 5 and 7"]
+      },
+      "solution_md": "$210 = 2 \\times 105 = 2 \\times 3 \\times 35 = 2 \\times 3 \\times 5 \\times 7$.\n\nThe prime factors are $2, 3, 5, 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "prime factorisation", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-11-pf-495",
+      "type": "exact",
+      "stem_md": "Write $495$ as a product of prime factors. Use index notation.",
+      "answer_key": {
+        "accepted": ["3^2*5*11", "495=3^2*5*11"]
+      },
+      "solution_md": "$495$ ends in $5$: $495 = 5 \\times 99$.\n\n$99 = 9 \\times 11 = 3 \\times 3 \\times 11$.\n\nSo $495 = 3^2 \\times 5 \\times 11$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "factors multiples primes",
+        "prime factorisation",
+        "index notation",
+        "fluency",
+        "level-2"
+      ]
+    },
+    {
+      "ref": "fmp-34-largest-prime-factor",
+      "type": "numeric",
+      "stem_md": "Find the largest prime factor of $91$.",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "$91$ is odd, its digits add up to $10$ and it does not end in $0$ or $5$, so $2$, $3$ and $5$ do not divide it.\n\nTry $7$: $91 = 7 \\times 13$, and both $7$ and $13$ are prime.\n\nSo $91$ is not prime, and its largest prime factor is **$13$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "prime factorisation", "fluency", "level-1"]
+    }
+  ],
+  "quiz": {
+    "title": "Prime factors: quiz",
+    "questions": [
+      {
+        "ref": "fmp-03-pf-60"
+      },
+      {
+        "ref": "fmp-10-pf-126"
+      },
+      {
+        "ref": "fmp-21-find-powers"
+      },
+      {
+        "ref": "fmp-23-make-square"
+      },
+      {
+        "ref": "fmp-24-mistake-tree"
+      },
+      {
+        "ref": "fmp-29-count-factors-index"
+      },
+      {
+        "ref": "fmp-31-pf-1000"
+      },
+      {
+        "ref": "fmp-32-distinct-primes-210"
+      }
+    ]
+  }
+}

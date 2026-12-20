@@ -1,0 +1,270 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Symmetry of regular polygons",
+    "summary": "Find the lines and order of rotational symmetry of a regular polygon."
+  },
+  "questions": [
+    {
+      "ref": "q04-square-lines",
+      "type": "numeric",
+      "stem_md": "How many lines of symmetry does a square have?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "A square has $4$ lines of symmetry: the two diagonals, and the two lines through the middles of opposite sides. Counting only the diagonals gives $2$, which misses two lines.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "q05-parallelogram-order",
+      "type": "numeric",
+      "stem_md": "A parallelogram has no right angles and its sides are not all equal. What is its order of rotational symmetry?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "Turn the parallelogram about its centre. After half a turn it fits onto itself, and again at the end of the full turn. That is $2$ times, so the order is $2$. It has no lines of symmetry, but that does not make the order $0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "q09-octagon-order",
+      "type": "numeric",
+      "stem_md": "What is the order of rotational symmetry of a regular octagon?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "A regular polygon with $n$ sides has rotational symmetry of order $n$. An octagon has $8$ sides, so the order is $8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "polygons"]
+    },
+    {
+      "ref": "q13-hexagon-lines",
+      "type": "numeric",
+      "stem_md": "How many lines of symmetry does a regular hexagon have?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry. A hexagon has $6$ sides, so $6$ lines: $3$ join opposite vertices and $3$ join the middles of opposite sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "polygons"]
+    },
+    {
+      "ref": "e20-coords-order",
+      "type": "numeric",
+      "stem_md": "$P(0, 0)$, $Q(4, 0)$, $R(6, 3)$ and $S(2, 3)$ are joined in order. What is the order of rotational symmetry of $PQRS$?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "$PQ$ and $SR$ both move $4$ right, and $PS$ and $QR$ both move $2$ right and $3$ up. Both pairs of opposite sides are parallel and equal, so $PQRS$ is a parallelogram. $PQ$ is flat and $PS$ is slanted, so it has no right angle. A parallelogram fits onto itself twice in a full turn (after a half turn and after the full turn), so the order is $2$. It has no lines of symmetry, but the order is still $2$, not $0$ or $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "coordinates", "reasoning", "symmetry"]
+    },
+    {
+      "ref": "s02-rhombus-lines",
+      "type": "numeric",
+      "stem_md": "A rhombus has no right angles. How many lines of symmetry does it have?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "A rhombus folds onto itself along each of its two diagonals, so it has $2$ lines of symmetry. The lines through the middles of opposite sides do not work unless it is a square.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "s05-twelve-lines",
+      "type": "numeric",
+      "stem_md": "A regular polygon has $12$ lines of symmetry. What is its order of rotational symmetry?",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and order $n$. $12$ lines means $12$ sides, so the order is $12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "symmetry", "polygons"]
+    },
+    {
+      "ref": "s06-parallelogram-claim",
+      "type": "mcq",
+      "stem_md": "Rana says: \"A parallelogram has two lines of symmetry: its two diagonals.\" The parallelogram has no right angles and its sides are not all equal. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rana is right"
+        },
+        {
+          "id": "b",
+          "text_md": "Rana is wrong: it has no lines of symmetry"
+        },
+        {
+          "id": "c",
+          "text_md": "Rana is wrong: it has exactly one line of symmetry"
+        },
+        {
+          "id": "d",
+          "text_md": "Rana is wrong: it has four lines of symmetry"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Fold a parallelogram along a diagonal and the two halves do not match: one half lands twisted. It has no lines of symmetry. It does have rotational symmetry of order $2$. Only a rhombus folds along its diagonals.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the mistake", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "s07-trapezium-vertex",
+      "type": "exact",
+      "stem_md": "$A(0, 0)$, $B(8, 0)$ and $C(6, 4)$ are three vertices of an isosceles trapezium $ABCD$, with $AB$ parallel to $DC$. Find the coordinates of $D$. Write them like $(2, 3)$.",
+      "answer_key": {
+        "accepted": ["(2,4)", "2,4", "D(2,4)", "D=(2,4)"]
+      },
+      "solution_md": "The line of symmetry is the upright line through the middle of $AB$, $x = 4$. $C$ is $2$ to the right of it, so $D$ is $2$ to the left at the same height: $D(2, 4)$. Check: $BC$ moves $2$ left $4$ up and $AD$ moves $2$ right $4$ up, so they are equal. $(0, 4)$ would make $AD$ upright and the trapezium not isosceles.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "coordinates", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "e03-rectangle-lines",
+      "type": "numeric",
+      "stem_md": "A rectangle is $8$ cm long and $3$ cm wide. How many lines of symmetry does it have?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "Fold the rectangle across its middle, either way: both folds match. Its diagonals are not lines of symmetry, because the halves do not fit when you fold along one. So it has $2$ lines. Only a square has $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "e04-kite-order",
+      "type": "numeric",
+      "stem_md": "A kite has sides of $5$ cm, $5$ cm, $9$ cm and $9$ cm. What is its order of rotational symmetry?",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "Turn the kite about its centre: it fits onto itself only at the end of the full turn. So the order is $1$, which means no rotational symmetry. The lowest order is $1$, not $0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "e07-nonagon-lines",
+      "type": "numeric",
+      "stem_md": "How many lines of symmetry does a regular nonagon have?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry. A nonagon has $9$ sides, so $9$ lines, each from a vertex to the middle of the opposite side.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "polygons"]
+    },
+    {
+      "ref": "e14-regular-sum",
+      "type": "numeric",
+      "stem_md": "A regular polygon's number of lines of symmetry and its order of rotational symmetry add up to $14$. How many sides does it have?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines and order $n$. So $n + n = 14$, and $n = 7$: a regular heptagon. $14$ counts both numbers together.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "symmetry", "polygons"]
+    },
+    {
+      "ref": "e15-order-two-count",
+      "type": "numeric",
+      "stem_md": "Look at these six shapes: a square, a rectangle that is not a square, a rhombus that is not a square, a parallelogram with no right angles and unequal sides, a kite that is not a rhombus, and a trapezium. How many of them have rotational symmetry of order exactly $2$?",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "Square: order $4$. Rectangle: $2$. Rhombus: $2$. Parallelogram: $2$. Kite: $1$. Trapezium: $1$. So $3$ shapes have order exactly $2$. The square fits $4$ times, so it does not count.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "symmetry", "quadrilaterals"]
+    },
+    {
+      "ref": "e19-one-line-equal-diagonals",
+      "type": "mcq",
+      "stem_md": "A quadrilateral has exactly one pair of parallel sides, and its diagonals are equal. Choose the most exact name.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Kite"
+        },
+        {
+          "id": "b",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "c",
+          "text_md": "Trapezium"
+        },
+        {
+          "id": "d",
+          "text_md": "Isosceles trapezium"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Exactly one pair of parallel sides makes a trapezium. A kite has no pair of parallel sides (unless it is a rhombus, which has two pairs), and a rectangle has two pairs, so neither fits. A trapezium whose diagonals are equal is an **isosceles trapezium**: its two sides that are not parallel are equal, and it has one line of symmetry. \"Trapezium\" is true, but less exact.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "symmetry", "diagonals", "quadrilaterals"]
+    },
+    {
+      "ref": "e22-hendecagon-order",
+      "type": "numeric",
+      "stem_md": "A regular hendecagon has $11$ sides. What is its order of rotational symmetry?",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "A regular polygon with $n$ sides has rotational symmetry of order $n$. A hendecagon has $11$ sides, so its order is $11$. It also has $11$ lines of symmetry.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "symmetry", "polygons"]
+    }
+  ],
+  "quiz": {
+    "title": "Symmetry of regular polygons: quiz",
+    "questions": [
+      {
+        "ref": "q04-square-lines"
+      },
+      {
+        "ref": "q05-parallelogram-order"
+      },
+      {
+        "ref": "q09-octagon-order"
+      },
+      {
+        "ref": "q13-hexagon-lines"
+      },
+      {
+        "ref": "e20-coords-order"
+      },
+      {
+        "ref": "s02-rhombus-lines"
+      },
+      {
+        "ref": "s05-twelve-lines"
+      },
+      {
+        "ref": "s06-parallelogram-claim"
+      },
+      {
+        "ref": "s07-trapezium-vertex"
+      }
+    ]
+  }
+}

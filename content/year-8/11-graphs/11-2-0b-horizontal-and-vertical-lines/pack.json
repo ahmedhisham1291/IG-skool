@@ -1,0 +1,274 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Horizontal and vertical lines",
+    "summary": "Draw and name horizontal and vertical lines, such as x = 3."
+  },
+  "questions": [
+    {
+      "ref": "pg03-horizontal-line",
+      "type": "mcq",
+      "stem_md": "Which describes the graph of $y = -2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A horizontal line through $(0, -2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A vertical line through $(-2, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A horizontal line through $(-2, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A line through $(0, 0)$ that goes down from left to right"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Every point of $y = -2$ has the $y$-coordinate $-2$, whatever $x$ is, so the line goes straight across and crosses the $y$-axis at $(0, -2)$. A vertical line through $(-2, 0)$ is $x = -2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "pg04-vertical-equation",
+      "type": "exact",
+      "stem_md": "A vertical line goes through the point $(5, -1)$. Write its equation.",
+      "answer_key": {
+        "accepted": ["x=5"]
+      },
+      "solution_md": "Every point on a vertical line has the same $x$-coordinate. This one goes through $(5, -1)$, so every point has $x = 5$. The answer $y = -1$ is the horizontal line through that point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "pg08-lines-meet",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the point where the lines $x = -3$ and $y = 4$ meet.",
+      "answer_key": {
+        "accepted": ["(-3,4)", "-3,4", "(−3,4)", "−3,4"]
+      },
+      "solution_md": "The meeting point lies on both lines, so its $x$-coordinate is $-3$ and its $y$-coordinate is $4$: $(-3, 4)$. Writing $(4, -3)$ swaps the coordinates; the $x$-coordinate always comes first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "pg13-who-is-right",
+      "type": "mcq",
+      "stem_md": "Nermeen says: \\\"The graph of $x = 2$ is a horizontal line, because it has a $2$ in it, like $y = 2$.\\\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Tamer is right: $x = 2$ and $y = 2$ are the same line."
+        },
+        {
+          "id": "b",
+          "text_md": "Tamer is wrong: every point of $x = 2$ has $x$-coordinate $2$, so the line is vertical."
+        },
+        {
+          "id": "c",
+          "text_md": "Tamer is wrong: $x = 2$ goes through $(0, 0)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Tamer is wrong: $x = 2$ is the same line as $y = 2x$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Points on $x = 2$ include $(2, -1)$, $(2, 0)$ and $(2, 5)$: the $x$-coordinate is always $2$ and $y$ can be anything, so the points stack straight up. The line is vertical, and it crosses the $x$-axis at $(2, 0)$. $y = 2$ is the horizontal one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex08-lines-meet",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the point where the lines $x = 5$ and $y = -2$ meet.",
+      "answer_key": {
+        "accepted": ["(5,-2)", "5,-2", "(5,−2)", "5,−2"]
+      },
+      "solution_md": "The meeting point is on both lines: $x = 5$ and $y = -2$, so it is $(5, -2)$. Writing $(-2, 5)$ puts the $y$-coordinate first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "sp02-x-axis-equation",
+      "type": "exact",
+      "stem_md": "Write the equation of the $x$-axis.",
+      "answer_key": {
+        "accepted": ["y=0"]
+      },
+      "solution_md": "Every point on the $x$-axis, such as $(-3, 0)$ or $(5, 0)$, has the $y$-coordinate $0$. So the $x$-axis is the line $y = 0$. The line $x = 0$ is the $y$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "sp03-which-horizontal",
+      "type": "mcq",
+      "stem_md": "Which line is horizontal and goes through $(-2, 3)$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A horizontal line keeps the same $y$-coordinate. Through $(-2, 3)$ that is $3$, so the line is $y = 3$. The line $x = -2$ also goes through the point, but it is vertical.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "sp07-do-they-meet",
+      "type": "mcq",
+      "stem_md": "Moaz says: \\\"The lines $x = 7$ and $y = 7$ never meet, because one is vertical and the other is horizontal.\\\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar is wrong: they meet at $(0, 0)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Omar is wrong: they meet at $(7, 7)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Omar is wrong: they meet at $(7, 0)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A vertical line and a horizontal line always cross. The point on both has $x = 7$ and $y = 7$, so they meet at $(7, 7)$. Lines that never meet are parallel, such as $x = 7$ and $x = 2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex03-which-vertical",
+      "type": "mcq",
+      "stem_md": "Which of these lines is vertical?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = -4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = -4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 4x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x - 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A vertical line has the same $x$-coordinate at every point, so its equation is $x = k$: here $x = -4$. The line $y = -4$ is horizontal, and $y = 4x$ and $y = x - 4$ are sloping lines.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex04-horizontal-equation",
+      "type": "exact",
+      "stem_md": "A horizontal line goes through the point $(3, -6)$. Write its equation.",
+      "answer_key": {
+        "accepted": ["y=-6"]
+      },
+      "solution_md": "Every point on a horizontal line has the same $y$-coordinate. This one goes through $(3, -6)$, so its equation is $y = -6$. The answer $x = 3$ is the vertical line through the point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex10-point-on-line",
+      "type": "numeric",
+      "stem_md": "The vertical line through $(3, -4)$ meets the line $y = 2x - 1$. Find the $y$-coordinate of the point where they meet.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "Every point of the vertical line through $(3, -4)$ has $x = 3$: it is the line $x = 3$. Where it meets $y = 2x - 1$, $x = 3$, so $y = 2 \\times 3 - 1 = 5$. The meeting point is $(3, 5)$. The answer $-4$ is the $y$-coordinate of the given point, which is not on the sloping line, and $-9$ comes from putting $x = -4$ into $y = 2x - 1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "ex15-rectangle-area",
+      "type": "numeric",
+      "stem_md": "The lines $x = -2$, $x = 4$, $y = -1$ and $y = 3$ are drawn on one grid. They enclose a rectangle. Find its area, in square units.",
+      "answer_key": {
+        "value": 24,
+        "units": ["square units", "units^2", "units²", "units squared"]
+      },
+      "solution_md": "The two vertical lines are $4 - (-2) = 6$ units apart and the two horizontal lines are $3 - (-1) = 4$ units apart. The area is $6 \\times 4 = 24$ square units. The answer $4$ comes from $(4 - 2) \\times (3 - 1)$, which ignores the signs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "horizontal and vertical lines"]
+    }
+  ],
+  "quiz": {
+    "title": "Horizontal and vertical lines: quiz",
+    "questions": [
+      {
+        "ref": "pg03-horizontal-line"
+      },
+      {
+        "ref": "pg04-vertical-equation"
+      },
+      {
+        "ref": "pg08-lines-meet"
+      },
+      {
+        "ref": "pg13-who-is-right"
+      },
+      {
+        "ref": "ex08-lines-meet"
+      },
+      {
+        "ref": "sp02-x-axis-equation"
+      },
+      {
+        "ref": "sp03-which-horizontal"
+      },
+      {
+        "ref": "sp07-do-they-meet"
+      }
+    ]
+  }
+}

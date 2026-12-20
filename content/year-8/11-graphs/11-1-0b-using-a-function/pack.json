@@ -1,0 +1,946 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Using a function",
+    "summary": "Use a function forwards and backwards to answer a question."
+  },
+  "questions": [
+    {
+      "ref": "fn01-output",
+      "type": "exact",
+      "stem_md": "A function is $y = 4x + 3$. Find $y$ when $x = 5$.",
+      "answer_key": {
+        "accepted": ["23", "y = 23"]
+      },
+      "solution_md": "Substitute $x = 5$: $y = 4 \\times 5 + 3 = 20 + 3 =$ **$23$**.\n\nAdding before multiplying ($4 \\times 8 = 32$) is the common mistake: multiply first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn02-negative-input",
+      "type": "exact",
+      "stem_md": "In a table of values for $y = 2x - 5$, find the output for the input $x = -1$.",
+      "answer_key": {
+        "accepted": ["-7", "y = -7", "−7", "y = −7"]
+      },
+      "solution_md": "Use brackets: $y = 2 \\times (-1) - 5 = -2 - 5 =$ **$-7$**.\n\nLosing the sign gives $2 - 5 = -3$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values"]
+    },
+    {
+      "ref": "fn03-which-table",
+      "type": "mcq",
+      "stem_md": "Which list gives the outputs of $y = 6 - 2x$ for the inputs $x = 0, 1, 2, 3$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-6, -4, -2, 0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6, 4, 2, 0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6, 5, 4, 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4, 2, 0, -2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "For each input multiply by $2$, then take the result away from $6$: $6 - 2 \\times 0 = 6$, $6 - 2 \\times 1 = 4$, $6 - 2 \\times 2 = 2$, $6 - 2 \\times 3 = 0$. The answer is **$6, 4, 2, 0$**.\n\n$-6, -4, -2, 0$ works out $2x - 6$, the wrong way round; $6, 5, 4, 3$ forgets to multiply by $2$; $4, 2, 0, -2$ starts from $x = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values"]
+    },
+    {
+      "ref": "fn04-coordinates",
+      "type": "exact",
+      "stem_md": "A table of values for $y = 5 - x$ has the input $x = 3$. Write the point for this column as coordinates $(x, y)$.",
+      "answer_key": {
+        "accepted": ["(3, 2)", "(3,2)", "3, 2", "3,2"]
+      },
+      "solution_md": "The output is $y = 5 - 3 = 2$. The input comes first: **$(3, 2)$**.\n\n$(2, 3)$ swaps the coordinates.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates"]
+    },
+    {
+      "ref": "fn05-input-from-output",
+      "type": "exact",
+      "stem_md": "For the function $y = 2x + 6$, which input $x$ gives the output $y = 20$?",
+      "answer_key": {
+        "accepted": ["7", "x = 7"]
+      },
+      "solution_md": "Solve $2x + 6 = 20$: subtract $6$ to get $2x = 14$, then divide by $2$: **$x = 7$**.\n\nCheck: $2 \\times 7 + 6 = 20$. The answer $46$ is the output for $x = 20$, not the input.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn06-read-up-across",
+      "type": "exact",
+      "stem_md": "Use the rule $y = 2x - 1$ (or its graph, if you draw it). On the graph you go up from $x = 4$ to the line, then across to the $y$-axis. What value do you read there?",
+      "answer_key": {
+        "accepted": ["7", "y = 7"]
+      },
+      "solution_md": "The point on the line above $x = 4$ has $y = 2 \\times 4 - 1 =$ **$7$**, so you read $7$ on the $y$-axis.\n\n$9$ adds the $1$ instead of subtracting it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading graphs"]
+    },
+    {
+      "ref": "fn07-out-of-line",
+      "type": "mcq",
+      "stem_md": "Shady plots five points from his table for $y = 3x - 2$. Four lie on a straight line and one does not. What does this tell him?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The graph of $y = 3x - 2$ bends at that point."
+        },
+        {
+          "id": "b",
+          "text_md": "He should join the points with a curve."
+        },
+        {
+          "id": "c",
+          "text_md": "One output in his table is wrong."
+        },
+        {
+          "id": "d",
+          "text_md": "That input has two different outputs."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The points of a linear function always lie on one straight line, so **one output in his table is wrong**. He should work out that value again.\n\nThe graph never bends, so a curve is wrong, and a function gives exactly one output for each input.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "straight-line graphs"]
+    },
+    {
+      "ref": "fn08-rearrange-sum",
+      "type": "exact",
+      "stem_md": "Rearrange $x + y = 9$ to make $y$ the subject.",
+      "answer_key": {
+        "accepted": ["y = 9 - x", "y = -x + 9", "9 - x", "-x + 9"]
+      },
+      "solution_md": "Subtract $x$ from both sides: **$y = 9 - x$**.\n\n$y = x - 9$ is wrong: check with $x = 0$, where $y$ must be $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rearranging"]
+    },
+    {
+      "ref": "fn09-point-on-line",
+      "type": "mcq",
+      "stem_md": "Which point lies on the line $y = 2x + 3$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(5, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(1, 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(3, 6)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Substitute each $x$: for $x = 1$, $y = 2 \\times 1 + 3 = 5$, so **$(1, 5)$** lies on the line.\n\n$(2, 5)$: $2 \\times 2 + 3 = 7$, not $5$. $(5, 1)$ swaps the coordinates of $(1, 5)$. $(3, 6)$ forgets the $+ 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "points on a line"]
+    },
+    {
+      "ref": "fn10-half-form",
+      "type": "exact",
+      "stem_md": "For the function $2y = x + 6$, find $y$ when $x = 4$.",
+      "answer_key": {
+        "accepted": ["5", "y = 5"]
+      },
+      "solution_md": "Substitute: $2y = 4 + 6 = 10$. Divide both sides by $2$: **$y = 5$**.\n\n$10$ is $2y$, not $y$: remember the last step.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rearranging"]
+    },
+    {
+      "ref": "fn11-fix-the-table",
+      "type": "exact",
+      "stem_md": "A table for $y = 4x - 3$ has the inputs $-1, 0, 1, 2, 3$ and the outputs $-7, -3, 1, 6, 9$. One output is wrong. What should it be?",
+      "answer_key": {
+        "accepted": ["5", "y = 5"]
+      },
+      "solution_md": "Check each output: $4 \\times (-1) - 3 = -7$, $4 \\times 0 - 3 = -3$, $4 \\times 1 - 3 = 1$, $4 \\times 2 - 3 = 5$, $4 \\times 3 - 3 = 9$. The output for $x = 2$ should be **$5$**, not $6$.\n\nOn a graph, the point $(2, 6)$ would sit out of line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "table of values"]
+    },
+    {
+      "ref": "fn12-solve-with-graph",
+      "type": "exact",
+      "stem_md": "Use the rule $y = 3x + 2$ (or its graph, if you draw it) to solve $3x + 2 = 14$: find the $x$ value where the output is $14$.",
+      "answer_key": {
+        "accepted": ["4", "x = 4"]
+      },
+      "solution_md": "The line reaches $y = 14$ where $3x + 2 = 14$, so $3x = 12$ and **$x = 4$**.\n\nCheck: $3 \\times 4 + 2 = 14$. The answer $44$ is the output for $x = 14$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "solving with graphs"]
+    },
+    {
+      "ref": "fn13-who-is-right",
+      "type": "mcq",
+      "stem_md": "Does the point $(4, 1)$ lie on the line $2y = x - 2$? Amr says: \"$2 \\times 1 = 2$ and $4 - 2 = 2$, so yes.\" Mona says: \"$y = x - 2 = 2$, which is not $1$, so no.\" Who is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Amr"
+        },
+        {
+          "id": "b",
+          "text_md": "Mona"
+        },
+        {
+          "id": "c",
+          "text_md": "Both of them"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither of them"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Substitute into the equation as it is written: the left side is $2 \\times 1 = 2$ and the right side is $4 - 2 = 2$. They are equal, so **Amr** is right and the point is on the line.\n\nMona used $y = x - 2$, but $2y = x - 2$ rearranges to $y = \\frac{x - 2}{2}$, which gives $y = 1$ for $x = 4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "points on a line"]
+    },
+    {
+      "ref": "fn21-complete-table",
+      "type": "exact",
+      "stem_md": "Complete the table of values for $y = 2x - 4$ for the inputs $x = 0, 1, 2, 3$. Write the four outputs in order, separated by commas.",
+      "answer_key": {
+        "accepted": ["-4, -2, 0, 2"]
+      },
+      "solution_md": "Multiply each input by $2$, then subtract $4$: $0 - 4 = -4$, $2 - 4 = -2$, $4 - 4 = 0$, $6 - 4 = 2$. The outputs are **$-4, -2, 0, 2$**.\n\n$4, 2, 0, -2$ subtracts the wrong way round.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values"]
+    },
+    {
+      "ref": "fn22-point-from-rule",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the point on the graph of $y = 7 - 2x$ that has $x = 2$.",
+      "answer_key": {
+        "accepted": ["(2, 3)", "(2,3)", "2, 3", "2,3"]
+      },
+      "solution_md": "$y = 7 - 2 \\times 2 = 7 - 4 = 3$, so the point is **$(2, 3)$**.\n\n$(3, 2)$ swaps the coordinates; $(2, 10)$ works out $(7 - 2) \\times 2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates"]
+    },
+    {
+      "ref": "fn24-read-half",
+      "type": "exact",
+      "stem_md": "Use the rule $y = 3x - 1$ (or its graph for $x$ from $0$ to $4$, if you draw it) to find the output when the input is $x = 2.5$.",
+      "answer_key": {
+        "accepted": ["6.5", "y = 6.5", "13/2", "y = 13/2", "6 1/2", "y = 6 1/2"]
+      },
+      "solution_md": "Up from $x = 2.5$ to the line, then across: $y = 3 \\times 2.5 - 1 = 7.5 - 1 =$ **$6.5$**.\n\nA graph gives outputs between the plotted points too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading graphs"]
+    },
+    {
+      "ref": "fn26-which-point",
+      "type": "mcq",
+      "stem_md": "Which point lies on the line $y = 4x - 2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 8)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(10, 3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(3, 10)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "For $x = 3$: $4 \\times 3 - 2 = 10$, so **$(3, 10)$** lies on the line.\n\n$(2, 8)$ forgets the $- 2$; $(10, 3)$ swaps the coordinates; $(0, 2)$ has the wrong sign: the output for $x = 0$ is $-2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "points on a line"]
+    },
+    {
+      "ref": "fn30-find-c",
+      "type": "exact",
+      "stem_md": "The function $y = 3x + c$ has a graph through the point $(2, 11)$. Find $c$.",
+      "answer_key": {
+        "accepted": ["5", "c = 5"]
+      },
+      "solution_md": "The point fits the rule: $11 = 3 \\times 2 + c = 6 + c$, so **$c = 5$**.\n\nCheck another point: for $x = 0$, $y = 5$. The answer $17$ adds $6$ instead of subtracting it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "points on a line"]
+    },
+    {
+      "ref": "fn31-out-of-line",
+      "type": "mcq",
+      "stem_md": "Leila makes a table for $y = 10 - 3x$ with the inputs $0, 1, 2, 3, 4$. Her outputs are $10, 7, 5, 1, -2$. When she plots the points, one is out of line. Which point?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(0, 10)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(2, 5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(3, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(4, -2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Check each output: $10 - 0 = 10$, $10 - 3 = 7$, $10 - 6 = 4$, $10 - 9 = 1$, $10 - 12 = -2$. The output for $x = 2$ should be $4$, so **$(2, 5)$** is out of line.\n\nThe other three points fit the rule, so they lie on the straight line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "straight-line graphs"]
+    },
+    {
+      "ref": "fn32-solve-half",
+      "type": "exact",
+      "stem_md": "Use the rule $y = 2x + 1$ (or its graph for $x$ from $-2$ to $4$, if you draw it) to solve $2x + 1 = 6$.",
+      "answer_key": {
+        "accepted": ["2.5", "x = 2.5", "5/2", "x = 5/2", "2 1/2", "x = 2 1/2"]
+      },
+      "solution_md": "Go across from $y = 6$ to the line, then down: $x = 2.5$. By the rule, $2x = 5$, so **$x = 2.5$**.\n\nCheck: $2 \\times 2.5 + 1 = 6$. The answer $13$ is the output for $x = 6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "solving with graphs"]
+    },
+    {
+      "ref": "fn33-sum-line-input",
+      "type": "exact",
+      "stem_md": "The graph of $x + y = 6$ is drawn. Find the input $x$ where the output is $y = -2$.",
+      "answer_key": {
+        "accepted": ["8", "x = 8"]
+      },
+      "solution_md": "Substitute $y = -2$: $x + (-2) = 6$, so **$x = 8$**.\n\nCheck: $8 + (-2) = 6$. The answer $4$ comes from $6 - 2$, which loses the sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rearranging"]
+    },
+    {
+      "ref": "fn34-point-other-form",
+      "type": "mcq",
+      "stem_md": "Which point lies on the line $3x + y = 12$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(6, 2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(2, 6)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(2, 10)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(5, -2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Substitute each point: $3 \\times 2 + 6 = 12$, so **$(2, 6)$** lies on the line.\n\n$(6, 2)$: $18 + 2 = 20$. $(2, 10)$: $6 + 10 = 16$. $(5, -2)$: $15 + (-2) = 13$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "points on a line"]
+    },
+    {
+      "ref": "fn37-two-lines",
+      "type": "mcq",
+      "stem_md": "Hany says the point $(-2, 7)$ lies on the line $x + y = 5$ and on the line $y = 3 - 2x$. Which is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It lies on both lines."
+        },
+        {
+          "id": "b",
+          "text_md": "It lies only on $x + y = 5$."
+        },
+        {
+          "id": "c",
+          "text_md": "It lies only on $y = 3 - 2x$."
+        },
+        {
+          "id": "d",
+          "text_md": "It lies on neither line."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "First line: $-2 + 7 = 5$, so yes. Second line: $3 - 2 \\times (-2) = 3 + 4 = 7$, so yes. **It lies on both lines.**\n\nA common slip is $3 - 4 = -1$, which forgets that subtracting $-4$ adds $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "points on a line"]
+    },
+    {
+      "ref": "fn38-find-k",
+      "type": "exact",
+      "stem_md": "The point $(k, 4)$ lies on the line $2y = x + 3$. Find $k$.",
+      "answer_key": {
+        "accepted": ["5", "k = 5"]
+      },
+      "solution_md": "Substitute $y = 4$: $2 \\times 4 = k + 3$, so $8 = k + 3$ and **$k = 5$**.\n\nCheck: $2 \\times 4 = 8$ and $5 + 3 = 8$. The answer $1$ forgets to double the $4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "points on a line"]
+    },
+    {
+      "ref": "fn40-output-negative",
+      "type": "exact",
+      "stem_md": "A function is $y = 6 - x$. Find $y$ when $x = -4$.",
+      "answer_key": {
+        "accepted": ["10", "y = 10"]
+      },
+      "solution_md": "$y = 6 - (-4) = 6 + 4 =$ **$10$**.\n\n$2$ comes from $6 - 4$, which loses the sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn41-coordinates-negative",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the point on the graph of $y = 3x + 5$ that has $x = -2$.",
+      "answer_key": {
+        "accepted": ["(-2, -1)", "(−2, −1)", "-2, -1", "-2,-1", "−2, −1"]
+      },
+      "solution_md": "$y = 3 \\times (-2) + 5 = -6 + 5 = -1$, so the point is **$(-2, -1)$**.\n\n$(-1, -2)$ swaps the coordinates; $(-2, 11)$ loses the sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates"]
+    },
+    {
+      "ref": "fn42-rearrange-three",
+      "type": "exact",
+      "stem_md": "Rearrange $3y = 6x + 9$ to make $y$ the subject.",
+      "answer_key": {
+        "accepted": ["y = 2x + 3", "y = 3 + 2x", "2x + 3", "3 + 2x"]
+      },
+      "solution_md": "Divide every term by $3$: **$y = 2x + 3$**.\n\n$y = 2x + 9$ divides only the $x$ term.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rearranging"]
+    },
+    {
+      "ref": "fn43-solve-negative",
+      "type": "exact",
+      "stem_md": "Use the rule $y = 5 - x$ (or its graph, if you draw it) to solve $5 - x = 8$.",
+      "answer_key": {
+        "accepted": ["-3", "x = -3", "−3", "x = −3"]
+      },
+      "solution_md": "Go across from $y = 8$ to the line, then down to the $x$-axis: $x = -3$. By the rule, $5 - (-3) = 8$, so **$x = -3$**.\n\nThe answer $3$ gives $5 - 3 = 2$, not $8$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "solving with graphs"]
+    },
+    {
+      "ref": "fn44-which-input-wrong",
+      "type": "exact",
+      "stem_md": "A table for $x + y = 4$ has the inputs $-1, 0, 1, 2, 3$ and the outputs $5, 4, 3, 6, 1$. For which input is the output wrong?",
+      "answer_key": {
+        "accepted": ["2", "x = 2"]
+      },
+      "solution_md": "Rearrange: $y = 4 - x$. The outputs should be $5, 4, 3, 2, 1$. For the input **$2$** the output should be $2$, not $6$.\n\nThe answer $6$ is the wrong output, not its input.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "table of values"]
+    },
+    {
+      "ref": "fn45-two-steps",
+      "type": "exact",
+      "stem_md": "The point $(3, p)$ lies on the line $y = 2x - 1$, and the point $(q, p)$ lies on the line $x + y = 9$. Find $q$.",
+      "answer_key": {
+        "accepted": ["4", "q = 4"]
+      },
+      "solution_md": "First line: $p = 2 \\times 3 - 1 = 5$. Second line: $q + 5 = 9$, so **$q = 4$**.\n\nThe answer $6$ uses $x = 3$ in the second line instead of finding $q$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "points on a line"]
+    },
+    {
+      "ref": "fn61-what-25-shows",
+      "type": "mcq",
+      "stem_md": "A printing shop charges $c$ pounds for $n$ posters, where $c = 25n + 100$. What does the $25$ show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The cost of each poster"
+        },
+        {
+          "id": "b",
+          "text_md": "A fixed charge, paid once"
+        },
+        {
+          "id": "c",
+          "text_md": "The cost of $100$ posters"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of posters"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The $25$ multiplies $n$, so it is added once for every poster: **the cost of each poster**.\n\nThe $100$ is the fixed charge.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "interpreting functions", "context"]
+    },
+    {
+      "ref": "fn62-which-could-fit",
+      "type": "mcq",
+      "stem_md": "When $x = 4$, $y = 18$. Which of these functions could be correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 4x + 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5x - 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 2x + 12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Substitute $x = 4$ into each. $4 \\times 4 + 2 = 18$, so **$y = 4x + 2$** fits.\n\n$3 \\times 4 + 5 = 17$, $5 \\times 4 - 3 = 17$ and $2 \\times 4 + 12 = 20$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "interpreting functions"]
+    },
+    {
+      "ref": "fn20-negative-output",
+      "type": "exact",
+      "stem_md": "A function is $y = 5x + 2$. Find $y$ when $x = -3$.",
+      "answer_key": {
+        "accepted": ["-13", "y = -13", "−13", "y = −13"]
+      },
+      "solution_md": "$y = 5 \\times (-3) + 2 = -15 + 2 =$ **$-13$**.\n\n$17$ comes from losing the sign of $-3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn23-which-function",
+      "type": "mcq",
+      "stem_md": "A table of values has the inputs $0, 1, 2, 3$ and the outputs $5, 7, 9, 11$. Which function made it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x + 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x + 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 2x + 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Test each rule on the table. $y = 2x + 5$ gives $5, 7, 9, 11$, so the answer is **$y = 2x + 5$**.\n\n$y = x + 5$ gives $5, 6, 7, 8$; $y = 5x + 2$ gives $2, 7, 12, 17$; $y = 2x + 7$ gives $7, 9, 11, 13$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "table of values"]
+    },
+    {
+      "ref": "fn25-rearrange",
+      "type": "exact",
+      "stem_md": "Rearrange $x + y = 12$ to make $y$ the subject.",
+      "answer_key": {
+        "accepted": ["y = 12 - x", "y = -x + 12", "12 - x", "-x + 12"]
+      },
+      "solution_md": "Subtract $x$ from both sides: **$y = 12 - x$**.\n\n$y = x - 12$ is wrong: with $x = 0$, $y$ must be $12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rearranging"]
+    },
+    {
+      "ref": "fn27-input",
+      "type": "exact",
+      "stem_md": "For the function $y = 3x + 4$, which input gives the output $19$?",
+      "answer_key": {
+        "accepted": ["5", "x = 5"]
+      },
+      "solution_md": "$3x + 4 = 19$, so $3x = 15$ and **$x = 5$**.\n\nCheck: $3 \\times 5 + 4 = 19$. $61$ is the output for the input $19$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "functions"]
+    },
+    {
+      "ref": "fn28-rearrange-half",
+      "type": "exact",
+      "stem_md": "Rearrange $2y = x + 8$ to make $y$ the subject.",
+      "answer_key": {
+        "accepted": [
+          "y = x/2 + 4",
+          "y = 0.5x + 4",
+          "y = (x + 8)/2",
+          "y = 4 + x/2",
+          "y = 1/2 x + 4",
+          "y = 4 + 0.5x",
+          "y = (1/2)x + 4",
+          "y = 0.5(x + 8)",
+          "y = 1/2(x + 8)",
+          "x/2 + 4",
+          "0.5x + 4",
+          "(x + 8)/2",
+          "1/2 x + 4",
+          "0.5(x + 8)"
+        ]
+      },
+      "solution_md": "Divide **every** term by $2$: $y = \\frac{x}{2} + 4$, which is **$y = \\frac{1}{2}x + 4$**.\n\n$y = \\frac{x}{2} + 8$ divides only the $x$, and $y = x + 4$ divides only the $8$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rearranging"]
+    },
+    {
+      "ref": "fn29-table-other-form",
+      "type": "exact",
+      "stem_md": "Make $y$ the subject of $x + 2y = 10$, then find the outputs for the inputs $x = 0, 2, 4, 6$. Write the four outputs in order, separated by commas.",
+      "answer_key": {
+        "accepted": ["5, 4, 3, 2"]
+      },
+      "solution_md": "Subtract $x$, then divide by $2$: $y = \\frac{10 - x}{2}$. The outputs are $\\frac{10}{2} = 5$, $\\frac{8}{2} = 4$, $\\frac{6}{2} = 3$, $\\frac{4}{2} = 2$: **$5, 4, 3, 2$**.\n\n$10, 8, 6, 4$ forgets to divide by $2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rearranging", "table of values"]
+    },
+    {
+      "ref": "fn35-find-the-mistake",
+      "type": "mcq",
+      "stem_md": "Sami wants to draw the graph of $2y = x + 6$. His table has the inputs $0, 2, 4$ and the outputs $6, 8, 10$. What is his mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He should have used the inputs $1, 2, 3$."
+        },
+        {
+          "id": "b",
+          "text_md": "He worked out $2y$, not $y$: each output should be halved."
+        },
+        {
+          "id": "c",
+          "text_md": "He found the inputs instead of the outputs."
+        },
+        {
+          "id": "d",
+          "text_md": "He should have added $6$ and then multiplied by $2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "His outputs are $x + 6$, which is $2y$. Dividing by $2$ gives $y = \\frac{x}{2} + 3$, so the outputs should be $3, 4, 5$. The mistake is that **he worked out $2y$, not $y$**.\n\nAny inputs can be used, so the choice of $0, 2, 4$ is fine.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "rearranging"]
+    },
+    {
+      "ref": "fn36-taxi",
+      "type": "numeric",
+      "stem_md": "A taxi in Alexandria charges $y$ pounds for a trip of $x$ km, where $y = 4x + 15$. Sherine pays $47$ pounds. How far did she travel?",
+      "answer_key": {
+        "value": 8,
+        "units": ["km", "kilometres", "kilometers"]
+      },
+      "solution_md": "The output is $47$: $4x + 15 = 47$, so $4x = 32$ and $x = 8$. She travelled **$8$ km**.\n\nCheck: $4 \\times 8 + 15 = 47$. The answer $203$ is the cost of a $47$ km trip.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "context", "functions"]
+    },
+    {
+      "ref": "fn39-input-negative-rule",
+      "type": "exact",
+      "stem_md": "For the function $y = 7 - 3x$, which input $x$ gives the output $y = -8$?",
+      "answer_key": {
+        "accepted": ["5", "x = 5"]
+      },
+      "solution_md": "Solve $7 - 3x = -8$. Subtract $7$ from both sides: $-3x = -15$. Divide both sides by $-3$: **$x = 5$**.\n\nCheck: $7 - 3 \\times 5 = 7 - 15 = -8$. The answer $-5$ loses a sign: $7 - 3 \\times (-5) = 22$. The answer $31$ is the output for the input $-8$, not the input.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "functions"]
+    },
+    {
+      "ref": "fn46-fix-the-rearrangement",
+      "type": "exact",
+      "stem_md": "Dina rearranges $3y = 6 - x$ and writes $y = 2 - x$. Her rule is wrong. Make $y$ the subject correctly, then find $y$ when $x = 9$.",
+      "answer_key": {
+        "accepted": ["-1", "y = -1", "−1", "y = −1"]
+      },
+      "solution_md": "Divide **every** term by $3$: $y = \\frac{6 - x}{3}$, which is $y = 2 - \\frac{x}{3}$. Dina divided only the $6$.\n\nFor $x = 9$: $y = \\frac{6 - 9}{3} = \\frac{-3}{3} =$ **$-1$**.\n\nCheck in the first equation: $3 \\times (-1) = -3$ and $6 - 9 = -3$. Dina's rule gives $2 - 9 = -7$, but $3 \\times (-7) = -21$, not $-3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "rearranging"]
+    },
+    {
+      "ref": "fn48-bike-hire",
+      "type": "numeric",
+      "stem_md": "Bike hire on the Corniche costs $c$ pounds for $h$ hours, where $c = 15h + 20$. Find the cost of $2.5$ hours, in pounds.",
+      "answer_key": {
+        "value": 57.5,
+        "units": ["pounds", "pound", "LE", "EGP"]
+      },
+      "solution_md": "Substitute $h = 2.5$: $c = 15 \\times 2.5 + 20 = 37.5 + 20 =$ **$57.5$ pounds** ($57$ pounds $50$ piastres).\n\n$15 \\times 2.5$ is $37.5$; adding before multiplying gives $15 \\times 22.5$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "using functions", "context"]
+    },
+    {
+      "ref": "fn50-meaning-of-numbers",
+      "type": "mcq",
+      "stem_md": "A party room costs $c$ pounds for $n$ people, where $c = 12n + 30$. What does the $30$ show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A fixed charge, paid once"
+        },
+        {
+          "id": "b",
+          "text_md": "The cost for each person"
+        },
+        {
+          "id": "c",
+          "text_md": "The cost for $12$ people"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of people"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The $30$ is added once, whatever the value of $n$: it is **a fixed charge**.\n\nThe $12$, which multiplies $n$, is the cost for each person.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "interpreting functions", "context"]
+    },
+    {
+      "ref": "fn53-boat-doubling",
+      "type": "numeric",
+      "stem_md": "A felucca trip costs a fixed $40$ pounds plus $70$ pounds for each hour, so $c = 70h + 40$. A $3$-hour trip costs $250$ pounds. How much does a $6$-hour trip cost, in pounds?",
+      "answer_key": {
+        "value": 460,
+        "units": ["pounds", "pound", "LE", "EGP", "L.E."]
+      },
+      "solution_md": "Use the function: $c = 70 \\times 6 + 40 = 420 + 40 =$ **$460$ pounds**.\n\n$2 \\times 250 = 500$ pays the fixed $40$ pounds twice. Doubling the hours does not double the cost when there is a fixed charge.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "interpreting functions", "context"]
+    },
+    {
+      "ref": "fn54-battery-empty",
+      "type": "numeric",
+      "stem_md": "A tablet battery shows $90$ percent and drops $6$ percent every hour while a film plays. After $t$ hours it shows $b$ percent, where $b = 90 - 6t$. After how many hours is the battery at $0$ percent?",
+      "answer_key": {
+        "value": 15,
+        "units": ["hours", "hour", "h", "hrs"]
+      },
+      "solution_md": "Set $b = 0$: $90 - 6t = 0$, so $6t = 90$ and $t =$ **$15$ hours**.\n\nCheck: $90 - 6 \\times 15 = 0$. For $t$ bigger than $15$ the function gives a negative battery, which makes no sense.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "using functions", "context"]
+    },
+    {
+      "ref": "fn57-sensible-values",
+      "type": "mcq",
+      "stem_md": "A water tank on a school roof holds $w$ litres after $t$ minutes of filling the bottles of a sports team, where $w = 24 - 4t$. Which values of $t$ make sense?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$t$ from $0$ to $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$t$ from $0$ to $24$"
+        },
+        {
+          "id": "c",
+          "text_md": "any $t$ of $0$ or more"
+        },
+        {
+          "id": "d",
+          "text_md": "any $t$ up to $6$, including negative values"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The tank is empty when $24 - 4t = 0$, so at $t = 6$. Before filling starts $t = 0$, and after $6$ minutes the function gives a negative amount of water. So **$t$ from $0$ to $6$**.\n\nTime cannot be negative here, and $24$ is the starting amount, not a time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "interpreting functions", "context"]
+    }
+  ],
+  "quiz": {
+    "title": "Using a function: quiz",
+    "questions": [
+      {
+        "ref": "fn01-output"
+      },
+      {
+        "ref": "fn02-negative-input"
+      },
+      {
+        "ref": "fn03-which-table"
+      },
+      {
+        "ref": "fn04-coordinates"
+      },
+      {
+        "ref": "fn05-input-from-output"
+      },
+      {
+        "ref": "fn06-read-up-across"
+      },
+      {
+        "ref": "fn07-out-of-line"
+      },
+      {
+        "ref": "fn08-rearrange-sum"
+      },
+      {
+        "ref": "fn09-point-on-line"
+      },
+      {
+        "ref": "fn10-half-form"
+      },
+      {
+        "ref": "fn11-fix-the-table"
+      },
+      {
+        "ref": "fn12-solve-with-graph"
+      },
+      {
+        "ref": "fn13-who-is-right"
+      },
+      {
+        "ref": "fn21-complete-table"
+      },
+      {
+        "ref": "fn22-point-from-rule"
+      },
+      {
+        "ref": "fn24-read-half"
+      },
+      {
+        "ref": "fn26-which-point"
+      },
+      {
+        "ref": "fn30-find-c"
+      },
+      {
+        "ref": "fn31-out-of-line"
+      },
+      {
+        "ref": "fn32-solve-half"
+      },
+      {
+        "ref": "fn33-sum-line-input"
+      },
+      {
+        "ref": "fn34-point-other-form"
+      },
+      {
+        "ref": "fn37-two-lines"
+      },
+      {
+        "ref": "fn38-find-k"
+      },
+      {
+        "ref": "fn40-output-negative"
+      },
+      {
+        "ref": "fn41-coordinates-negative"
+      },
+      {
+        "ref": "fn42-rearrange-three"
+      },
+      {
+        "ref": "fn43-solve-negative"
+      },
+      {
+        "ref": "fn44-which-input-wrong"
+      },
+      {
+        "ref": "fn45-two-steps"
+      },
+      {
+        "ref": "fn61-what-25-shows"
+      },
+      {
+        "ref": "fn62-which-could-fit"
+      }
+    ]
+  }
+}

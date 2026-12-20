@@ -1,0 +1,167 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Graphs from real life",
+    "summary": "Plot and read a real-life graph such as a conversion graph."
+  },
+  "questions": [
+    {
+      "ref": "pg10-cost-rule",
+      "type": "numeric",
+      "stem_md": "Bike hire in Ismailia costs $C = 15h + 20$ pounds for $h$ hours. Find the cost of $3$ hours.",
+      "answer_key": {
+        "value": 65,
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "£", "egyptian pounds"]
+      },
+      "solution_md": "$C = 15 \\times 3 + 20 = 45 + 20 = 65$ pounds. The answer $45$ leaves out the $20$ pounds charged at the start.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "context", "real-life graphs"]
+    },
+    {
+      "ref": "pg11-conversion",
+      "type": "numeric",
+      "stem_md": "A conversion graph from miles to kilometres is a straight line through $(0, 0)$ and $(50, 80)$. Use it to change $20$ miles into kilometres.",
+      "answer_key": {
+        "value": 32,
+        "units": ["km", "kilometres", "kilometers"]
+      },
+      "solution_md": "$50$ miles is $80$ km, so $10$ miles is $16$ km and $20$ miles is $2 \\times 16 = 32$ km. Reading $12.5$ goes the wrong way: that changes $20$ km into miles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "context", "conversion graphs"]
+    },
+    {
+      "ref": "pg12-sensible-range",
+      "type": "mcq",
+      "stem_md": "A plumber's cost is $C = 50h + 80$ pounds for $h$ hours, and a job lasts at most $8$ hours. Which range of $h$ should the graph show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$h$ from $-4$ to $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$h$ from $0$ to $8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$h$ from $0$ to $80$"
+        },
+        {
+          "id": "d",
+          "text_md": "$h$ from $-8$ to $8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Time cannot be negative, so the range starts at $0$, and a job lasts at most $8$ hours, so it stops at $8$. A range from $-4$ or $-8$ shows times that cannot happen, and $0$ to $80$ squeezes the useful part of the line into one corner.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "real-life graphs"]
+    },
+    {
+      "ref": "ex13-km-to-miles",
+      "type": "numeric",
+      "stem_md": "A conversion graph from kilometres to miles is a straight line through $(0, 0)$ and $(80, 50)$. Use it to change $56$ km into miles.",
+      "answer_key": {
+        "value": 35,
+        "units": ["miles", "mile"]
+      },
+      "solution_md": "$80$ km is $50$ miles, so $8$ km is $5$ miles. $56$ km is $7 \\times 8$ km, so it is $7 \\times 5 = 35$ miles. The answer $89.6$ changes miles into km, the wrong way.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "conversion graphs"]
+    },
+    {
+      "ref": "ex18-off-the-graph",
+      "type": "numeric",
+      "stem_md": "A conversion graph from miles to kilometres only goes up to $50$ miles, where it shows $80$ km. Use it to change $200$ miles into kilometres.",
+      "answer_key": {
+        "value": 320,
+        "units": ["km", "kilometres", "kilometers"]
+      },
+      "solution_md": "$200$ miles is $4 \\times 50$ miles, so it is $4 \\times 80 = 320$ km. The answer $125$ uses the graph the wrong way: it changes $200$ km into miles.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "conversion graphs"]
+    },
+    {
+      "ref": "sp05-hire-backwards",
+      "type": "numeric",
+      "stem_md": "Kayak hire in Aswan costs $C = 12h + 18$ pounds for $h$ hours. For how many hours does the hire cost $78$ pounds?",
+      "answer_key": {
+        "value": 5,
+        "units": ["hours", "hour", "h"]
+      },
+      "solution_md": "Solve $12h + 18 = 78$: $12h = 60$, so $h = 5$ hours. Check: $12 \\times 5 + 18 = 78$. The answer $6.5$ is $78 \\div 12$, which forgets the $18$ pounds.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "real-life graphs"]
+    },
+    {
+      "ref": "ex12-cost-backwards",
+      "type": "numeric",
+      "stem_md": "A print shop in Assiut charges $C = 2n + 30$ pounds for $n$ pages. Jomana draws its cost graph for $n$ from $0$ to $50$. Her cost axis starts at $0$ and goes up in steps of $20$ pounds: $0, 20, 40, \\ldots$ What is the smallest number at the top of her cost axis that lets the whole line fit?",
+      "answer_key": {
+        "value": 140,
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "£", "egyptian pounds"]
+      },
+      "solution_md": "The largest cost is at the end of the range, $n = 50$: $C = 2 \\times 50 + 30 = 130$ pounds. The axis is numbered in steps of $20$, so the top number must be a multiple of $20$ that is at least $130$. $120$ is too small, so the top is $140$ pounds. The answer $130$ is not on her scale, and $100$ forgets the $30$ pounds set-up charge.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scales and axes", "real-life graphs"]
+    },
+    {
+      "ref": "ex16-two-plans",
+      "type": "numeric",
+      "stem_md": "Felucca company A charges $C = 50h + 100$ pounds for $h$ hours, and company B charges $C = 75h$ pounds. Both lines are drawn on one cost graph. For how many hours do the two companies cost the same?",
+      "answer_key": {
+        "value": 4,
+        "units": ["hours", "hour", "h"]
+      },
+      "solution_md": "The plans cost the same where the lines cross, where $50h + 100 = 75h$. Take $50h$ from both sides: $100 = 25h$, so $h = 4$ hours. Check: $50 \\times 4 + 100 = 300$ and $75 \\times 4 = 300$. The answer $300$ is the cost at that point, not the time.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "real-life graphs", "multi-step"]
+    },
+    {
+      "ref": "ex22-fixed-charge-axis",
+      "type": "numeric",
+      "stem_md": "A bike hire costs $c$ pounds for $n$ hours, where $c = 20n + 35$. Its graph has $n$ across and $c$ up. At what value does the line meet the $c$-axis? Type the number.",
+      "answer_key": {
+        "value": 35,
+        "units": ["pounds", "pound", "LE", "EGP"]
+      },
+      "solution_md": "On the $c$-axis, $n = 0$: $c = 20 \\times 0 + 35 =$ **$35$**. This is the fixed charge, paid even before the first hour.\n\n$20$ is the cost for each hour, not a point on the axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "real-life graphs"]
+    }
+  ],
+  "quiz": {
+    "title": "Graphs from real life: quiz",
+    "questions": [
+      {
+        "ref": "pg10-cost-rule"
+      },
+      {
+        "ref": "pg11-conversion"
+      },
+      {
+        "ref": "pg12-sensible-range"
+      },
+      {
+        "ref": "ex13-km-to-miles"
+      },
+      {
+        "ref": "ex18-off-the-graph"
+      },
+      {
+        "ref": "sp05-hire-backwards"
+      }
+    ]
+  }
+}

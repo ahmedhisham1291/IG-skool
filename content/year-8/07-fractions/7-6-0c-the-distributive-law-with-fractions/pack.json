@@ -1,0 +1,248 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "The distributive law with fractions",
+    "summary": "Take out a common factor to make a fraction calculation easier."
+  },
+  "questions": [
+    {
+      "ref": "fe-q04-name-the-law",
+      "type": "mcq",
+      "stem_md": "Reem writes $\\frac{3}{5} \\times 13 + \\frac{3}{5} \\times 7 = \\frac{3}{5} \\times (13 + 7)$. Which law did she use?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The commutative law"
+        },
+        {
+          "id": "b",
+          "text_md": "The associative law"
+        },
+        {
+          "id": "c",
+          "text_md": "The distributive law"
+        },
+        {
+          "id": "d",
+          "text_md": "No law: a fraction cannot be taken out of a sum"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Taking a common factor out of a sum, $a \\times b + a \\times c = a \\times (b + c)$, is the distributive law. The commutative law swaps the order of two numbers, and the associative law changes which pair is worked out first. A fraction can be taken out just like a whole number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "distributive law"]
+    },
+    {
+      "ref": "fe-q05-common-factor",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{2}{5} \\times 13 + \\frac{2}{5} \\times 7$.",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "Take out $\\frac{2}{5}$: $\\frac{2}{5} \\times (13 + 7) = \\frac{2}{5} \\times 20 = 2 \\times 4 = 8$. The answer $\\frac{4}{5}$ adds only the two fractions and forgets the $13$ and $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "distributive law"]
+    },
+    {
+      "ref": "fe-q06-common-factor-minus",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{5}{6} \\times 19 - \\frac{5}{6} \\times 7$.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "Take out $\\frac{5}{6}$: $\\frac{5}{6} \\times (19 - 7) = \\frac{5}{6} \\times 12 = 5 \\times 2 = 10$. Adding $19 + 7$ instead gives $\\frac{5}{6} \\times 26$, which is not a whole number: the minus must stay.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "distributive law"]
+    },
+    {
+      "ref": "fe-q09-split-mixed",
+      "type": "numeric",
+      "stem_md": "Work out $16 \\times 3\\frac{3}{4}$ by splitting the mixed number.",
+      "answer_key": {
+        "value": 60
+      },
+      "solution_md": "$16 \\times 3\\frac{3}{4} = 16 \\times 3 + 16 \\times \\frac{3}{4} = 48 + 12 = 60$. The answer $48\\frac{3}{4}$ multiplies only the whole part by $16$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fraction strategies", "distributive law", "mixed numbers"]
+    },
+    {
+      "ref": "fe-e15-common-mixed",
+      "type": "numeric",
+      "stem_md": "Work out $3\\frac{2}{7} \\times 2\\frac{1}{3} - \\frac{2}{7} \\times 2\\frac{1}{3}$.",
+      "answer_key": {
+        "value": 7,
+        "allow_fraction": true
+      },
+      "solution_md": "Both parts are multiplied by $2\\frac{1}{3}$, so take it out: $\\left(3\\frac{2}{7} - \\frac{2}{7}\\right) \\times 2\\frac{1}{3} = 3 \\times \\frac{7}{3} = 7$. Working out each product first, $\\frac{23}{7} \\times \\frac{7}{3} = \\frac{23}{3}$ and $\\frac{2}{7} \\times \\frac{7}{3} = \\frac{2}{3}$, also gives $\\frac{21}{3} = 7$, but with more steps. The answer $6$ multiplies $3$ by the whole part $2$ only.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "fraction strategies",
+        "distributive law",
+        "mixed numbers"
+      ]
+    },
+    {
+      "ref": "fe-s02-common-factor",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{4}{7} \\times 9 + \\frac{4}{7} \\times 5$.",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "$\\frac{4}{7} \\times (9 + 5) = \\frac{4}{7} \\times 14 = 4 \\times 2 = 8$. The answer $14$ forgets the $\\frac{4}{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "distributive law"]
+    },
+    {
+      "ref": "fe-s04-split-mixed",
+      "type": "numeric",
+      "stem_md": "Work out $18 \\times 2\\frac{5}{6}$.",
+      "answer_key": {
+        "value": 51
+      },
+      "solution_md": "$18 \\times 2 + 18 \\times \\frac{5}{6} = 36 + 15 = 51$. The answer $36\\frac{5}{6}$ multiplies only the whole part.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fraction strategies", "distributive law", "mixed numbers"]
+    },
+    {
+      "ref": "fe-s07-common-factor-mixed",
+      "type": "numeric",
+      "stem_md": "Work out $7\\frac{1}{2} \\times \\frac{2}{3} - 1\\frac{1}{2} \\times \\frac{2}{3}$.",
+      "answer_key": {
+        "value": 4,
+        "allow_fraction": true
+      },
+      "solution_md": "Take out $\\frac{2}{3}$: $\\left(7\\frac{1}{2} - 1\\frac{1}{2}\\right) \\times \\frac{2}{3} = 6 \\times \\frac{2}{3} = 4$. The answer $6$ forgets the $\\frac{2}{3}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "fraction strategies",
+        "distributive law",
+        "mixed numbers"
+      ]
+    },
+    {
+      "ref": "fe-e04-common-factor",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{7}{8} \\times 13 + \\frac{7}{8} \\times 11$.",
+      "answer_key": {
+        "value": 21
+      },
+      "solution_md": "Take out $\\frac{7}{8}$: $\\frac{7}{8} \\times (13 + 11) = \\frac{7}{8} \\times 24 = 7 \\times 3 = 21$. The answer $24$ forgets to multiply by $\\frac{7}{8}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fraction strategies", "distributive law"]
+    },
+    {
+      "ref": "fe-e08-common-factor-minus",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{9}{10} \\times 47 - \\frac{9}{10} \\times 27$.",
+      "answer_key": {
+        "value": 18
+      },
+      "solution_md": "Take out $\\frac{9}{10}$: $\\frac{9}{10} \\times (47 - 27) = \\frac{9}{10} \\times 20 = 9 \\times 2 = 18$. Adding $47 + 27$ gives $\\frac{9}{10} \\times 74 = 66.6$, which forgets the minus.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fraction strategies", "distributive law"]
+    },
+    {
+      "ref": "fe-e09-split-mixed",
+      "type": "numeric",
+      "stem_md": "Work out $15 \\times 4\\frac{2}{5}$.",
+      "answer_key": {
+        "value": 66
+      },
+      "solution_md": "Split the mixed number: $15 \\times 4 + 15 \\times \\frac{2}{5} = 60 + 6 = 66$. The answer $60\\frac{2}{5}$ multiplies only the whole part.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fraction strategies", "distributive law", "mixed numbers"]
+    },
+    {
+      "ref": "fe-e11-sugar",
+      "type": "numeric",
+      "stem_md": "A bakery in Alexandria uses $\\frac{3}{5}$ kg of sugar for each tray of basbousa. It bakes $13$ trays on Monday and $7$ trays on Tuesday. How many kilograms of sugar does it use in total?",
+      "answer_key": {
+        "value": 12,
+        "units": ["kg", "kilograms", "kilogram"]
+      },
+      "solution_md": "Total $= \\frac{3}{5} \\times 13 + \\frac{3}{5} \\times 7 = \\frac{3}{5} \\times 20 = 12$ kg. The answer $20$ counts the trays but forgets the $\\frac{3}{5}$ kg on each.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "fraction strategies", "distributive law"]
+    },
+    {
+      "ref": "fe-e16-split-division",
+      "type": "numeric",
+      "stem_md": "Marwan works out $18 \\div \\left(\\frac{1}{3} + \\frac{1}{6}\\right)$ as $18 \\div \\frac{1}{3} + 18 \\div \\frac{1}{6} = 54 + 108 = 162$. Work out the correct value.",
+      "answer_key": {
+        "value": 36,
+        "allow_fraction": true
+      },
+      "solution_md": "A number divided by a sum cannot be split into two divisions, so Marwan is wrong. Work out the bracket first: $\\frac{1}{3} + \\frac{1}{6} = \\frac{2}{6} + \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}$. Then $18 \\div \\frac{1}{2} = 18 \\times 2 = 36$. A sum divided by a number can be split, but this is the other way round. The answer $9$ is $18 \\times \\frac{1}{2}$, which multiplies instead of dividing.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "fraction strategies", "distributive law"]
+    },
+    {
+      "ref": "fe-e17-choose-strategy",
+      "type": "numeric",
+      "stem_md": "Work out $1\\frac{1}{5} \\times 4\\frac{2}{3} + 1\\frac{1}{5} \\times 5\\frac{1}{3}$ without a calculator.",
+      "answer_key": {
+        "value": 12,
+        "allow_fraction": true
+      },
+      "solution_md": "$1\\frac{1}{5}$ multiplies both parts, so take it out: $1\\frac{1}{5} \\times \\left(4\\frac{2}{3} + 5\\frac{1}{3}\\right) = 1\\frac{1}{5} \\times 10 = 10 + 2 = 12$. Multiplying each part first gives $\\frac{6}{5} \\times \\frac{14}{3} = \\frac{28}{5}$ and $\\frac{6}{5} \\times \\frac{16}{3} = \\frac{32}{5}$, then $\\frac{60}{5} = 12$: right, but longer. $10$ forgets the $1\\frac{1}{5}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "fraction strategies",
+        "distributive law",
+        "mixed numbers"
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "The distributive law with fractions: quiz",
+    "questions": [
+      {
+        "ref": "fe-q04-name-the-law"
+      },
+      {
+        "ref": "fe-q05-common-factor"
+      },
+      {
+        "ref": "fe-q06-common-factor-minus"
+      },
+      {
+        "ref": "fe-q09-split-mixed"
+      },
+      {
+        "ref": "fe-e15-common-mixed"
+      },
+      {
+        "ref": "fe-s02-common-factor"
+      },
+      {
+        "ref": "fe-s04-split-mixed"
+      },
+      {
+        "ref": "fe-s07-common-factor-mixed"
+      }
+    ]
+  }
+}

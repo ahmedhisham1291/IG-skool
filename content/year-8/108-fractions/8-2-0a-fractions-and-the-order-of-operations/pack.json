@@ -1,0 +1,143 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Fractions and the order of operations",
+    "summary": "Work out a calculation with fractions, brackets and indices in order."
+  },
+  "questions": [
+    {
+      "marks": 2,
+      "calculator": false,
+      "ref": "fd-q05-brackets-square",
+      "type": "numeric",
+      "stem_md": "Work out $\\left(\\frac{1}{2} + 2.5\\right)^2 - 4$.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "Brackets first: $\\frac{1}{2} = 0.5$, and $0.5 + 2.5 = 3$. Indices next: $3^2 = 9$. Then $9 - 4 = 5$. Squaring each part, $0.25 + 6.25 - 4 = 2.5$, is wrong.",
+      "tags": ["level-2", "multi-step", "order of operations", "decimals and fractions"]
+    },
+    {
+      "marks": 1,
+      "calculator": false,
+      "ref": "fd-q06-index-first",
+      "type": "numeric",
+      "stem_md": "Work out $0.48 \\times 5^2$.",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "Indices first: $5^2 = 25$. Then $0.48 = \\frac{48}{100}$, and $\\frac{48}{100} \\times 25 = \\frac{48}{4} = 12$. The answer $5.76$ is $(0.48 \\times 5)^2$.",
+      "tags": ["level-2", "order of operations", "decimals and fractions"]
+    },
+    {
+      "marks": 2,
+      "calculator": false,
+      "ref": "fd-s02-index",
+      "type": "numeric",
+      "stem_md": "Work out $0.12 \\times 5^2$.",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "Indices first: $25$. Then $\\frac{12}{100} \\times 25 = \\frac{12}{4} = 3$.",
+      "tags": ["level-2", "order of operations", "decimals and fractions"]
+    },
+    {
+      "marks": 2,
+      "calculator": false,
+      "ref": "fd-s03-brackets",
+      "type": "numeric",
+      "stem_md": "Work out $\\left(0.25 + \\frac{3}{4}\\right)^2 + 1.5$.",
+      "answer_key": {
+        "value": 2.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Brackets: $0.25 + 0.75 = 1$. Indices: $1^2 = 1$. Then $1 + 1.5 = 2.5$.",
+      "tags": ["level-2", "order of operations", "decimals and fractions"]
+    },
+    {
+      "marks": 2,
+      "calculator": false,
+      "ref": "fd-e04-index",
+      "type": "numeric",
+      "stem_md": "Work out $0.64 \\times 5^2$.",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "Indices first: $5^2 = 25$. Then $\\frac{64}{100} \\times 25 = \\frac{64}{4} = 16$. The answer $10.24$ is $(0.64 \\times 5)^2$.",
+      "tags": ["level-1", "order of operations", "decimals and fractions"]
+    },
+    {
+      "marks": 1,
+      "calculator": false,
+      "ref": "fd-e06-first-step",
+      "type": "mcq",
+      "stem_md": "In $\\left(1.5 + \\frac{1}{2}\\right)^2 \\times 3$, what do you work out first?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1.5 + \\frac{1}{2}$, the brackets"
+        },
+        {
+          "id": "b",
+          "text_md": "the square of $\\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2} \\times 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1.5^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Brackets come first: $1.5 + 0.5 = 2$. Then the index, $2^2 = 4$, and last $4 \\times 3 = 12$.",
+      "tags": ["level-1", "order of operations", "decimals and fractions"]
+    },
+    {
+      "marks": 2,
+      "calculator": false,
+      "ref": "fd-e09-cube",
+      "type": "numeric",
+      "stem_md": "Work out $\\left(1.5 + \\frac{1}{2}\\right)^3 - 5$.",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "Brackets first: $1.5 + 0.5 = 2$. Indices: $2^3 = 8$. Then $8 - 5 = 3$. The answer $1$ squares instead of cubing.",
+      "tags": ["level-2", "order of operations", "multi-step", "decimals and fractions"]
+    },
+    {
+      "marks": 2,
+      "calculator": false,
+      "ref": "fd-e15-formula",
+      "type": "numeric",
+      "stem_md": "Use $K = \\frac{1}{2}mv^2$ to work out $K$ when $m = 3.2$ and $v = 1\\frac{1}{4}$.",
+      "answer_key": {
+        "value": 2.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Indices first: $\\left(1\\frac{1}{4}\\right)^2 = \\left(\\frac{5}{4}\\right)^2 = \\frac{25}{16}$. Then $\\frac{1}{2} \\times 3.2 = 1.6$, and $1.6 \\times \\frac{25}{16} = \\frac{16}{10} \\times \\frac{25}{16} = \\frac{25}{10} = 2.5$. The answer $2$ squares $v$ last, after multiplying.",
+      "tags": ["level-2", "formulas", "order of operations", "decimals and fractions"]
+    }
+  ],
+  "quiz": {
+    "title": "Fractions and the order of operations: quiz",
+    "questions": [
+      {
+        "ref": "fd-q05-brackets-square"
+      },
+      {
+        "ref": "fd-q06-index-first"
+      },
+      {
+        "ref": "fd-s02-index"
+      },
+      {
+        "ref": "fd-s03-brackets"
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Index laws in algebra",
+    "summary": "Use the index laws with letters."
+  },
+  "questions": [
+    {
+      "ref": "q07-multiply-letters",
+      "type": "exact",
+      "stem_md": "Simplify $a^4 \\times a^5$.",
+      "answer_key": {
+        "accepted": ["a^9"]
+      },
+      "solution_md": "Add the indices: $4 + 5 = 9$, so $a^4 \\times a^5 = a^9$. Written out, that is four $a$s and five more $a$s: nine in all.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "multiplying powers", "algebra"]
+    },
+    {
+      "ref": "q14-coefficients-mult",
+      "type": "exact",
+      "stem_md": "Simplify $3y^4 \\times 6y^5$.",
+      "answer_key": {
+        "accepted": ["18y^9"]
+      },
+      "solution_md": "Multiply the numbers: $3 \\times 6 = 18$. Add the indices of $y$: $4 + 5 = 9$. So $3y^4 \\times 6y^5 = 18y^9$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "multiplying powers", "algebra"]
+    },
+    {
+      "ref": "q15-coefficients-div",
+      "type": "exact",
+      "stem_md": "Simplify $18p^9 \\div 6p^4$.",
+      "answer_key": {
+        "accepted": ["3p^5"]
+      },
+      "solution_md": "Divide the numbers: $18 \\div 6 = 3$. Subtract the indices of $p$: $9 - 4 = 5$. So $18p^9 \\div 6p^4 = 3p^5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "dividing powers", "algebra"]
+    },
+    {
+      "ref": "q27-three-steps",
+      "type": "exact",
+      "stem_md": "Simplify $\\dfrac{6x^7 \\times 2x^3}{4x^5}$.",
+      "answer_key": {
+        "accepted": ["3x^5"]
+      },
+      "solution_md": "Top: $6 \\times 2 = 12$ and $x^{7+3} = x^{10}$, so the top is $12x^{10}$. Then divide: $12 \\div 4 = 3$ and $x^{10-5} = x^5$. The answer is $3x^5$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "indices",
+        "multi-step",
+        "level-3",
+        "multiplying powers",
+        "dividing powers",
+        "algebra"
+      ]
+    },
+    {
+      "ref": "q31-your-turn",
+      "type": "exact",
+      "stem_md": "Simplify $(2x^5 \\times 3x^2) \\div x^4$.",
+      "answer_key": {
+        "accepted": ["6x^3"]
+      },
+      "solution_md": "Inside the bracket: $2 \\times 3 = 6$ and $x^{5+2} = x^7$, so the bracket is $6x^7$. Then divide: $x^{7-4} = x^3$. The answer is $6x^3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "indices",
+        "multi-step",
+        "level-3",
+        "multiplying powers",
+        "dividing powers",
+        "algebra"
+      ]
+    },
+    {
+      "ref": "q08-divide-letters",
+      "type": "exact",
+      "stem_md": "Simplify $m^{12} \\div m^7$.",
+      "answer_key": {
+        "accepted": ["m^5"]
+      },
+      "solution_md": "Subtract the indices: $12 - 7 = 5$, so $m^{12} \\div m^7 = m^5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "dividing powers", "algebra"]
+    },
+    {
+      "ref": "q11-hidden-one",
+      "type": "exact",
+      "stem_md": "Simplify $x \\times x^6$.",
+      "answer_key": {
+        "accepted": ["x^7"]
+      },
+      "solution_md": "$x$ on its own is $x^1$. Add the indices: $1 + 6 = 7$, so $x \\times x^6 = x^7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "multiplying powers", "algebra"]
+    },
+    {
+      "ref": "q30-two-letters",
+      "type": "exact",
+      "stem_md": "Simplify $a^5b^3 \\times a^2b$.",
+      "answer_key": {
+        "accepted": ["a^7b^4", "a^7 b^4"]
+      },
+      "solution_md": "Deal with each letter on its own. For $a$: $5 + 2 = 7$. For $b$: $b$ is $b^1$, so $3 + 1 = 4$. The answer is $a^7b^4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "multiplying powers", "algebra"]
+    },
+    {
+      "ref": "q32-letter-index-form",
+      "type": "exact",
+      "stem_md": "Write $y \\times y \\times y \\times y \\times y \\times y \\times y$ in index form.",
+      "answer_key": {
+        "accepted": ["y^7"]
+      },
+      "solution_md": "There are $7$ factors of $y$, so the base is $y$ and the index is $7$: **$y^7$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "index notation", "algebra"]
+    },
+    {
+      "ref": "q37-missing-index-both",
+      "type": "numeric",
+      "stem_md": "Find the value of $n$ when $x^n \\times x^3 = x^{12} \\div x^2$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Right side: dividing subtracts the indices, so $x^{12} \\div x^2 = x^{10}$.\n\nLeft side: multiplying adds the indices, so $n + 3 = 10$, which gives $n =$ **$7$**.\n\nCheck: $x^7 \\times x^3 = x^{10}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "indices",
+        "reasoning",
+        "level-2",
+        "multiplying powers",
+        "dividing powers",
+        "algebra"
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Index laws in algebra: quiz",
+    "questions": [
+      {
+        "ref": "q07-multiply-letters"
+      },
+      {
+        "ref": "q14-coefficients-mult"
+      },
+      {
+        "ref": "q15-coefficients-div"
+      },
+      {
+        "ref": "q27-three-steps"
+      },
+      {
+        "ref": "q31-your-turn"
+      }
+    ]
+  }
+}

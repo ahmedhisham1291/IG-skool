@@ -1,0 +1,309 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Powers and the zero index",
+    "summary": "Write a number as a power and know that a number to the power zero is 1."
+  },
+  "questions": [
+    {
+      "ref": "q01-index-form",
+      "type": "exact",
+      "stem_md": "Write $6 \\times 6 \\times 6 \\times 6 \\times 6$ in index form.",
+      "answer_key": {
+        "accepted": ["6^5"]
+      },
+      "solution_md": "There are five sixes multiplied together, so the base is $6$ and the index is $5$: $6^5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "index notation"]
+    },
+    {
+      "ref": "q02-two-to-six",
+      "type": "numeric",
+      "stem_md": "Work out $2^6$.",
+      "answer_key": {
+        "value": 64
+      },
+      "solution_md": "$2^6 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2$. Build it up: $2, 4, 8, 16, 32, 64$. So $2^6 = 64$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "index notation"]
+    },
+    {
+      "ref": "q03-which-index",
+      "type": "mcq",
+      "stem_md": "In the power $9^5$, which number is the index?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$45$"
+        },
+        {
+          "id": "d",
+          "text_md": "$59\\,049$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The index is the small raised number, $5$. It counts the factors: $9^5 = 9 \\times 9 \\times 9 \\times 9 \\times 9$. The base is $9$, and $59\\,049$ is the value of the power.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "index notation"]
+    },
+    {
+      "ref": "q09-zero-index",
+      "type": "numeric",
+      "stem_md": "Work out $17^0$.",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "Any number except zero to the power $0$ is $1$. For example $17^3 \\div 17^3 = 1$, and the division law gives $17^{3-3} = 17^0$. So $17^0 = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "zero index"]
+    },
+    {
+      "ref": "q19-greatest",
+      "type": "mcq",
+      "stem_md": "Which of these has the greatest value?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2^5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Work out each one: $2^5 = 32$, $5^2 = 25$, $3^3 = 27$ and $4^2 = 16$. The greatest is $2^5 = 32$. Notice that $2^5$ and $5^2$ are not equal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "index notation", "comparing"]
+    },
+    {
+      "ref": "q22-sum-of-powers",
+      "type": "numeric",
+      "stem_md": "Work out $7^0 + 7^1 + 7^2$.",
+      "answer_key": {
+        "value": 57
+      },
+      "solution_md": "$7^0 = 1$, $7^1 = 7$ and $7^2 = 49$. The sum is $1 + 7 + 49 = 57$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "zero index"]
+    },
+    {
+      "ref": "q26-different-bases",
+      "type": "mcq",
+      "stem_md": "Nada wants to write $2^3 \\times 5^2$ as a single power. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It equals $10^5$."
+        },
+        {
+          "id": "b",
+          "text_md": "It equals $7^5$."
+        },
+        {
+          "id": "c",
+          "text_md": "The index laws do not apply because the bases are different. Its value is $8 \\times 25 = 200$."
+        },
+        {
+          "id": "d",
+          "text_md": "It equals $10^6$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The index laws only work for powers of the same base. Work out each power: $2^3 = 8$ and $5^2 = 25$, so the product is $200$. Check the wrong options: $10^5 = 100\\,000$, $7^5 = 16\\,807$ and $10^6 = 1\\,000\\,000$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "multi-step", "level-3", "find the mistake", "explain"]
+    },
+    {
+      "ref": "q44-trillion",
+      "type": "exact",
+      "stem_md": "A million is $10^6$. A trillion is a million million. Write a trillion as a power of $10$.",
+      "answer_key": {
+        "accepted": ["10^12", "10^{12}"]
+      },
+      "solution_md": "A million million is $10^6 \\times 10^6$.\n\nAdd the indices: $6 + 6 = 12$, so a trillion is $10^{12}$.\n\n$10^{36}$ multiplies the indices, and $100^6$ multiplies the bases.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "level-2", "reasoning", "powers of ten"]
+    },
+    {
+      "ref": "q04-three-to-four",
+      "type": "numeric",
+      "stem_md": "Work out $3^5$.",
+      "answer_key": {
+        "value": 243
+      },
+      "solution_md": "$3^5 = 3 \\times 3 \\times 3 \\times 3 \\times 3$. Build it up: $3, 9, 27, 81, 243$. So $3^5 = 243$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "index notation"]
+    },
+    {
+      "ref": "q24-zero-reason",
+      "type": "mcq",
+      "stem_md": "Yara says $a^0 = 0$ because there are no $a$s. Which statement correctly explains the value of $a^0$, where $a$ is not zero?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a^3 \\div a^3 = 1$, and the law gives $a^{3-3} = a^0$, so $a^0 = 1$."
+        },
+        {
+          "id": "b",
+          "text_md": "Mona is right: no factors means the answer is $0$."
+        },
+        {
+          "id": "c",
+          "text_md": "$a^0 = a$, because the base does not change."
+        },
+        {
+          "id": "d",
+          "text_md": "$a^0$ has no value at all."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Divide a power by itself in two ways. Any number divided by itself is $1$, so $a^3 \\div a^3 = 1$. The division law gives $a^{3-3} = a^0$. Both are the same calculation, so $a^0 = 1$. The pattern $a^3, a^2, a^1, a^0$ (dividing by $a$ each time) also ends at $a \\div a = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "multi-step", "level-3", "find the mistake", "zero index", "explain"]
+    },
+    {
+      "ref": "q33-two-to-seven",
+      "type": "numeric",
+      "stem_md": "Work out $2^7$.",
+      "answer_key": {
+        "value": 128
+      },
+      "solution_md": "Double $7$ times: $2, 4, 8, 16, 32, 64, 128$. So $2^7 =$ **$128$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "index notation"]
+    },
+    {
+      "ref": "q34-zero-times",
+      "type": "numeric",
+      "stem_md": "Work out $5 \\times 9^0$.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "Any non-zero number to the power $0$ is $1$, so $9^0 = 1$.\n\n$5 \\times 1 =$ **$5$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "zero index"]
+    },
+    {
+      "ref": "q43-use-fact",
+      "type": "numeric",
+      "stem_md": "$4^7 = 16\\,384$. Use this fact to work out $4^8$.",
+      "answer_key": {
+        "value": 65536
+      },
+      "solution_md": "$4^8 = 4^7 \\times 4$, one more factor of $4$.\n\n$16\\,384 \\times 4 = 65\\,536$.\n\n$16\\,388$ adds $4$ instead of multiplying by $4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "level-2", "multi-step", "using a fact"]
+    },
+    {
+      "ref": "q45-swap-claim",
+      "type": "mcq",
+      "stem_md": "Tamim says: \"$2^4 = 4^2$, so $2^5 = 5^2$ as well.\" Which reply is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He is right: you can always swap the base and the index."
+        },
+        {
+          "id": "b",
+          "text_md": "He is right, because both are equal to $10$."
+        },
+        {
+          "id": "c",
+          "text_md": "He is wrong: $2^5 = 32$ but $5^2 = 25$."
+        },
+        {
+          "id": "d",
+          "text_md": "He is wrong: $2^5 = 10$ but $5^2 = 25$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Work both out: $2^5 = 32$ and $5^2 = 25$. They are different, so Tamim is wrong.\n\n$2^4 = 4^2 = 16$ is a special case: swapping the base and the index usually changes the value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "level-3", "reasoning", "find the mistake"]
+    },
+    {
+      "ref": "q46-prime-powers",
+      "type": "exact",
+      "stem_md": "$21 = 3 \\times 7$. Write $21^4$ as a product of prime factors in index form.",
+      "answer_key": {
+        "accepted": ["3^4*7^4", "7^4*3^4"]
+      },
+      "solution_md": "$21^4 = (3 \\times 7)^4 = (3 \\times 7) \\times (3 \\times 7) \\times (3 \\times 7) \\times (3 \\times 7)$.\n\nThere are four $3$s and four $7$s, so $21^4 = 3^4 \\times 7^4$.\n\n$3 \\times 7^4$ gives the power to the $7$ only.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "level-3", "prime factors", "problem solving"]
+    }
+  ],
+  "quiz": {
+    "title": "Powers and the zero index: quiz",
+    "questions": [
+      {
+        "ref": "q01-index-form"
+      },
+      {
+        "ref": "q02-two-to-six"
+      },
+      {
+        "ref": "q03-which-index"
+      },
+      {
+        "ref": "q09-zero-index"
+      },
+      {
+        "ref": "q19-greatest"
+      },
+      {
+        "ref": "q22-sum-of-powers"
+      },
+      {
+        "ref": "q26-different-bases"
+      },
+      {
+        "ref": "q44-trillion"
+      }
+    ]
+  }
+}

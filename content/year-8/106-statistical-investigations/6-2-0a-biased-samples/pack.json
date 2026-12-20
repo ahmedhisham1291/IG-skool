@@ -1,0 +1,511 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Biased samples",
+    "summary": "Spot a sample that is biased by place, time or who answers."
+  },
+  "questions": [
+    {
+      "ref": "b-q01-biased-meaning",
+      "type": "mcq",
+      "stem_md": "Which sentence describes a **biased** sample?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A sample that does not represent the population, because of the way it was chosen"
+        },
+        {
+          "id": "b",
+          "text_md": "A sample with more than $100$ people in it"
+        },
+        {
+          "id": "c",
+          "text_md": "A sample chosen at random from a full list"
+        },
+        {
+          "id": "d",
+          "text_md": "A sample in which every group has its fair share"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A biased sample does not represent the population because of **how it was chosen**. Size alone does not make a sample biased or unbiased; a random sample from a full list and a sample in proportion are ways to **avoid** bias.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bias"]
+    },
+    {
+      "ref": "b-q02-response-rate",
+      "type": "numeric",
+      "stem_md": "A school sends a form to $400$ parents and $100$ send it back. What is the response rate, as a percentage?",
+      "answer_key": {
+        "value": 25,
+        "units": ["%", "percent"]
+      },
+      "solution_md": "Response rate $= \\frac{100}{400} \\times 100 = 25\\%$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "response rate"]
+    },
+    {
+      "ref": "b-q05-place",
+      "type": "mcq",
+      "stem_md": "To find out how people in a city travel to work, Ziad asks people at a metro station. Why is his sample biased?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The metro station is too far away"
+        },
+        {
+          "id": "b",
+          "text_md": "People at a metro station are much more likely to travel by metro, so other travellers are left out"
+        },
+        {
+          "id": "c",
+          "text_md": "He should have asked more questions"
+        },
+        {
+          "id": "d",
+          "text_md": "A station is too noisy for a survey"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The place makes metro users more likely to be asked, so people who drive, walk or take a bus are under-represented. That is a source of bias. Distance, noise and the number of questions do not explain the bias.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "bias", "place and time"]
+    },
+    {
+      "ref": "b-q08-advert",
+      "type": "mcq",
+      "stem_md": "An advert says: \"$9$ out of $10$ dentists recommend our toothpaste.\" Which is the best question to ask first?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "What colour is the toothpaste?"
+        },
+        {
+          "id": "b",
+          "text_md": "How many dentists were asked, how were they chosen, and who paid for the survey?"
+        },
+        {
+          "id": "c",
+          "text_md": "Is $9$ out of $10$ more than half?"
+        },
+        {
+          "id": "d",
+          "text_md": "How much does the toothpaste cost?"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A company selling a product wants a good result, so check the sample size, how it was chosen and who ran the survey. Colour and price do not tell you whether the claim is reliable, and $9$ out of $10$ is clearly more than half.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "bias", "survey checks"]
+    },
+    {
+      "ref": "b-q09-social-media",
+      "type": "mcq",
+      "stem_md": "Which is a **disadvantage** of running a survey on social media?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It reaches many people quickly"
+        },
+        {
+          "id": "b",
+          "text_md": "It is cheap"
+        },
+        {
+          "id": "c",
+          "text_md": "Only people who use that app and choose to reply are in the sample"
+        },
+        {
+          "id": "d",
+          "text_md": "Answers arrive fast"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Quick, cheap and fast are advantages. The disadvantage is that the sample includes only app users who decide to answer, so it may be biased.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "bias", "social media"]
+    },
+    {
+      "ref": "b-q11-response-low",
+      "type": "numeric",
+      "stem_md": "A gym asks $500$ members to fill in an online form, and $45$ reply. What is the response rate, as a percentage?",
+      "answer_key": {
+        "value": 9,
+        "units": ["%", "percent"]
+      },
+      "solution_md": "$\\frac{45}{500} \\times 100 = 9\\%$. A response rate this low means the replies may not represent all members.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "response rate"]
+    },
+    {
+      "ref": "b-s01-supermarket",
+      "type": "mcq",
+      "stem_md": "A survey about a new sports hall is done in a supermarket on a Wednesday morning. Which is a sensible improvement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask only on Wednesday mornings, but more people"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask in several places, on different days and at different times"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask only people carrying sports bags"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask only people who already use a sports hall"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Spreading the survey over places, days and times reaches people with different routines. More people at the same time and place is still biased, and choosing by sports bags or current users picks one kind of person.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "bias", "planning"]
+    },
+    {
+      "ref": "b-s03-response",
+      "type": "numeric",
+      "stem_md": "$640$ forms are sent and $96$ returned. What is the response rate, as a percentage?",
+      "answer_key": {
+        "value": 15,
+        "units": ["%", "percent"]
+      },
+      "solution_md": "$\\frac{96}{640} \\times 100 = 15\\%$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "response rate"]
+    },
+    {
+      "ref": "b-e01-library",
+      "type": "mcq",
+      "stem_md": "Mona asks $60$ students in the school library whether the library should open on Saturdays. Why may her sample be biased?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$60$ students is too many"
+        },
+        {
+          "id": "b",
+          "text_md": "Students in the library are more likely to use it, so they may want it open more"
+        },
+        {
+          "id": "c",
+          "text_md": "She should have used a calculator"
+        },
+        {
+          "id": "d",
+          "text_md": "Saturday is a school day"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The place makes library users more likely to be asked, and they are likely to want longer opening. $60$ is not too many, and the other options have nothing to do with bias.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "bias", "place and time"]
+    },
+    {
+      "ref": "b-e02-response",
+      "type": "numeric",
+      "stem_md": "A company sends $500$ questionnaires and gets $90$ back. What is the response rate, as a percentage?",
+      "answer_key": {
+        "value": 18,
+        "units": ["%", "percent"]
+      },
+      "solution_md": "$\\frac{90}{500} \\times 100 = 18\\%$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "response rate"]
+    },
+    {
+      "ref": "b-e06-who-ran",
+      "type": "mcq",
+      "stem_md": "A juice company says: \"Most people prefer our juice\", from a survey it ran at its own stand. Which is the main source of bias?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The survey was about juice"
+        },
+        {
+          "id": "b",
+          "text_md": "The company ran it, at its own stand, where people already like its juice"
+        },
+        {
+          "id": "c",
+          "text_md": "The answers were counted"
+        },
+        {
+          "id": "d",
+          "text_md": "The survey used a question"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Who ran the survey and where it was run push the result one way. Being about juice, counting answers and asking a question are not sources of bias by themselves.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "bias", "survey checks"]
+    },
+    {
+      "ref": "b-e07-time",
+      "type": "mcq",
+      "stem_md": "A survey about a new evening bus is done at a bus stop from $9$ to $11$ in the morning. Which group is most likely to be left out?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "People who travel in the evening"
+        },
+        {
+          "id": "b",
+          "text_md": "People who travel in the morning"
+        },
+        {
+          "id": "c",
+          "text_md": "People who use that bus stop"
+        },
+        {
+          "id": "d",
+          "text_md": "Nobody is left out"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The question is about an **evening** bus, but people who travel in the evening are not at the stop in the morning. The time of the survey leaves them out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "bias", "place and time"]
+    },
+    {
+      "ref": "b-e09-social",
+      "type": "mcq",
+      "stem_md": "Which is an **advantage** of a survey on social media?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only people who use the app are asked"
+        },
+        {
+          "id": "b",
+          "text_md": "It can reach many people quickly and cheaply"
+        },
+        {
+          "id": "c",
+          "text_md": "People choose whether to reply"
+        },
+        {
+          "id": "d",
+          "text_md": "Older people may not use the app"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Reaching many people quickly and cheaply is the advantage. The other three are reasons the sample may be biased.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "social media"]
+    },
+    {
+      "ref": "e16-volunteers",
+      "type": "mcq",
+      "stem_md": "A gym puts a form on its website and asks members to fill it in if they want to give their views on opening hours. What is the main problem?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only members with strong views are likely to answer, so the sample may not represent all members"
+        },
+        {
+          "id": "b",
+          "text_md": "A form on a website always gives a random sample of the members"
+        },
+        {
+          "id": "c",
+          "text_md": "The sample will have too many answers for the gym to read"
+        },
+        {
+          "id": "d",
+          "text_md": "Gym members cannot be given numbers, so no sample is possible"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A sample of volunteers is often biased: people who feel strongly are more likely to answer. Website forms are not random, and members can easily be numbered.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "sampling", "bias"]
+    },
+    {
+      "ref": "e17-arrive-first",
+      "type": "mcq",
+      "stem_md": "Hadi chooses his sample by asking the first $20$ students who arrive at school in the morning. Which students are most likely to be left out of his sample?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Students who arrive early"
+        },
+        {
+          "id": "b",
+          "text_md": "Students who live close to school and come early"
+        },
+        {
+          "id": "c",
+          "text_md": "Students who arrive later"
+        },
+        {
+          "id": "d",
+          "text_md": "No group is left out, because the sample is random"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The first $20$ to arrive are the early students, so students who arrive later have no chance of being chosen. The sample is not random and may be biased.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "sampling", "bias"]
+    },
+    {
+      "ref": "b-e12-low-response",
+      "type": "mcq",
+      "stem_md": "A town sends $1000$ forms about a new road and $80$ are returned. Most replies are against the road. Which statement is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The town must cancel the road"
+        },
+        {
+          "id": "b",
+          "text_md": "With an $8\\%$ response rate, the replies may come mainly from people with strong views, so they may not represent the town"
+        },
+        {
+          "id": "c",
+          "text_md": "$80$ replies is a census"
+        },
+        {
+          "id": "d",
+          "text_md": "The forms were too long"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{80}{1000} \\times 100 = 8\\%$ is a low response rate. People who feel strongly are more likely to reply, so the result may be biased. It is not a census, and nothing says the forms were long.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "response rate", "bias"]
+    },
+    {
+      "ref": "b-e18-best-plan",
+      "type": "mcq",
+      "stem_md": "A library wants its members' views on new opening hours. Which plan is least likely to be biased?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask members who come in on Saturday morning"
+        },
+        {
+          "id": "b",
+          "text_md": "Put a form on the website for anyone who wants to reply"
+        },
+        {
+          "id": "c",
+          "text_md": "Choose $100$ members at random from the full list and phone them at different times"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask the $20$ members who visit most often"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A random choice from the full list gives every member the same chance, and phoning at different times reaches people with different routines. Saturday visitors, volunteers and the most frequent visitors are each one kind of member.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "bias", "planning"]
+    },
+    {
+      "ref": "b-e21-two-surveys",
+      "type": "mcq",
+      "stem_md": "Two students ask about longer breaks. Dalia asks $40$ students on the playground at break; $36$ want longer breaks. Hazem asks $40$ students chosen at random from the school list; $22$ want them. Which is the best reason the results differ?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hazem counted wrong"
+        },
+        {
+          "id": "b",
+          "text_md": "Dalia's sample was taken where students enjoy the break most, so it is likely to be biased towards yes"
+        },
+        {
+          "id": "c",
+          "text_md": "$40$ is too few for both, so the numbers mean nothing"
+        },
+        {
+          "id": "d",
+          "text_md": "Playgrounds are always noisy"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Students on the playground at break are likely to enjoy breaks, so Dalia's place pushes the answer towards yes. Hazem's random sample from the list is less likely to be biased. Both samples have the same size, so size is not the reason.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "bias", "explain"]
+    }
+  ],
+  "quiz": {
+    "title": "Biased samples: quiz",
+    "questions": [
+      {
+        "ref": "b-q01-biased-meaning"
+      },
+      {
+        "ref": "b-q02-response-rate"
+      },
+      {
+        "ref": "b-q05-place"
+      },
+      {
+        "ref": "b-q08-advert"
+      },
+      {
+        "ref": "b-q09-social-media"
+      },
+      {
+        "ref": "b-q11-response-low"
+      },
+      {
+        "ref": "b-s01-supermarket"
+      },
+      {
+        "ref": "b-s03-response"
+      }
+    ]
+  }
+}

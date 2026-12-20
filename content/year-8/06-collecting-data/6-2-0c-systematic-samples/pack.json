@@ -1,0 +1,210 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Systematic samples",
+    "summary": "Choose a systematic sample by taking every kth member."
+  },
+  "questions": [
+    {
+      "ref": "q09-find-k",
+      "type": "numeric",
+      "stem_md": "Hoda wants a systematic sample of $40$ from a list of $800$ names. She will take every $k$th name. What is $k$?",
+      "answer_key": {
+        "value": 20
+      },
+      "solution_md": "$k = \\text{population size} \\div \\text{sample size} = 800 \\div 40 = 20$. So she takes every $20$th name. Working out $40 \\div 800$ gives $0.05$, the wrong way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "q10-fifth-item",
+      "type": "numeric",
+      "stem_md": "A systematic sample starts at item $4$ and takes every $15$th item after it. What is the number of the fifth item chosen?",
+      "answer_key": {
+        "value": 64
+      },
+      "solution_md": "Add $15$ each time: $4$, $19$, $34$, $49$, $64$. The fifth item is $4 + 4 \\times 15 = 64$. Doing $4 + 5 \\times 15 = 79$ counts one step too many: the first item is the start itself.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "q12-random-start",
+      "type": "mcq",
+      "stem_md": "Ms Amal has an alphabetical list of $30$ students and wants a systematic sample of $10$. Amir says: \"Take every $3$rd name, starting at name $1$.\" Rahma says: \"Choose a random start from $1$ to $3$, then take every $3$rd name.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Amir is right: starting at name $1$ is fine because $1$ is a number like any other"
+        },
+        {
+          "id": "b",
+          "text_md": "Rahma is right: a random start gives every student the same chance of being chosen"
+        },
+        {
+          "id": "c",
+          "text_md": "Neither: a systematic sample can never be fair"
+        },
+        {
+          "id": "d",
+          "text_md": "Amir is right, because he chooses more students than Rahma"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "With Amir's plan, name $1$ is always chosen and names $2$ and $3$ never are, so the students do not have the same chance. Rahma's random start from $1$ to $3$ fixes this. Both plans choose $10$ students, so (d) is wrong too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "explain", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "s02-find-k",
+      "type": "numeric",
+      "stem_md": "Find $k$ for a systematic sample of $30$ from a list of $1200$ names.",
+      "answer_key": {
+        "value": 40
+      },
+      "solution_md": "$k = 1200 \\div 30 = 40$: take every $40$th name after a random start from $1$ to $40$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "s06-find-start",
+      "type": "numeric",
+      "stem_md": "A systematic sample takes every $20$th item. The tenth item chosen is item $193$. What was the start?",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "The tenth item is the start plus $9$ steps: start $+ \\, 9 \\times 20 = 193$. So the start is $193 - 180 = 13$. Using $10$ steps gives $193 - 200$, which is less than $1$ and cannot be a start.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "e05-find-k",
+      "type": "numeric",
+      "stem_md": "A systematic sample of $25$ cards is taken from a box of $1000$ cards. Every $k$th card is taken. Find $k$.",
+      "answer_key": {
+        "value": 40
+      },
+      "solution_md": "$k = 1000 \\div 25 = 40$. So every $40$th card is taken. Dividing the other way, $25 \\div 1000$, gives $0.025$, which cannot be a step.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "e07-third-item",
+      "type": "numeric",
+      "stem_md": "A systematic sample starts at $6$ and takes every $10$th item after it. What is the number of the third item chosen?",
+      "answer_key": {
+        "value": 26
+      },
+      "solution_md": "The items are $6$, $16$, $26$, ... so the third is $6 + 2 \\times 10 = 26$. Counting $6 + 3 \\times 10 = 36$ adds one step too many.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "e12-last-phone",
+      "type": "numeric",
+      "stem_md": "A factory makes $480$ phones in a day. A systematic sample of $24$ phones is taken, with a random start at phone $13$. What is the number of the last phone in the sample?",
+      "answer_key": {
+        "value": 473
+      },
+      "solution_md": "First $k = 480 \\div 24 = 20$. The phones are $13$, $33$, $53$, ... The $24$th is $13 + 23 \\times 20 = 13 + 460 = 473$. Using $24 \\times 20$ gives $493$, which is past phone $480$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "e15-fourth-student",
+      "type": "numeric",
+      "stem_md": "A school list has $650$ students. Sara wants a systematic sample of $50$ students and her random start is student $8$. What is the number of the fourth student chosen?",
+      "answer_key": {
+        "value": 47
+      },
+      "solution_md": "First $k = 650 \\div 50 = 13$. Then $8$, $21$, $34$, $47$: the fourth student is $8 + 3 \\times 13 = 47$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "e19-find-mistake-k",
+      "type": "mcq",
+      "stem_md": "Hazem wants a systematic sample of $30$ tickets from $450$ tickets. He writes: \"$k = 30 \\div 450$, so I take every $0.07$th ticket.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hazem is right: the step is $0.07$"
+        },
+        {
+          "id": "b",
+          "text_md": "The step should be $450 \\div 30 = 15$"
+        },
+        {
+          "id": "c",
+          "text_md": "The step should be $450 - 30 = 420$"
+        },
+        {
+          "id": "d",
+          "text_md": "The step should be $450 \\div 15 = 30$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Hazem divided the wrong way. The step is population size divided by sample size: $450 \\div 30 = 15$, so he takes every $15$th ticket after a random start from $1$ to $15$. That gives $450 \\div 15 = 30$ tickets. Every $30$th ticket would give only $15$ tickets, and a step of $0.07$ or $420$ makes no sense.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "e22-percent-step",
+      "type": "numeric",
+      "stem_md": "A school has $760$ students. The head teacher wants a systematic sample of $5\\%$ of the students. What step $k$ should she use?",
+      "answer_key": {
+        "value": 20
+      },
+      "solution_md": "First find the sample size: $5\\%$ of $760$ is $760 \\div 100 \\times 5 = 38$ students. Then $k = \\text{population size} \\div \\text{sample size} = 760 \\div 38 = 20$. So she takes every $20$th student after a random start from $1$ to $20$. The answer $38$ is the sample size, not the step, and $760 \\div 5 = 152$ divides by the percentage instead of finding the sample size first.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "sampling", "systematic sampling"]
+    },
+    {
+      "ref": "e23-last-from-second",
+      "type": "numeric",
+      "stem_md": "A list has $500$ items, numbered $1$ to $500$. A systematic sample takes every $25$th item after a random start. The second item chosen is item $31$. What is the number of the last item chosen?",
+      "answer_key": {
+        "value": 481
+      },
+      "solution_md": "The start is one step before the second item: $31 - 25 = 6$. The sample size is $500 \\div 25 = 20$ items. The last item is the $20$th, which is the start plus $19$ steps: $6 + 19 \\times 25 = 6 + 475 = 481$. Check: one more step gives $506$, which is past item $500$. Adding $20$ steps to the start, or $19$ steps to item $31$, both give $506$: not on the list.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "sampling", "systematic sampling"]
+    }
+  ],
+  "quiz": {
+    "title": "Systematic samples: quiz",
+    "questions": [
+      {
+        "ref": "q09-find-k"
+      },
+      {
+        "ref": "q10-fifth-item"
+      },
+      {
+        "ref": "q12-random-start"
+      },
+      {
+        "ref": "s02-find-k"
+      },
+      {
+        "ref": "s06-find-start"
+      }
+    ]
+  }
+}

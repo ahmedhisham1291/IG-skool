@@ -1,0 +1,34 @@
+{
+  "iq10-divide-negative": {
+    "right": ["x < -3", "x<−3", "-3 > x"],
+    "wrong": ["x > -3", "x < 3", "x > 3", "x <= -3", "x < -108"]
+  },
+  "iq13-your-turn": {
+    "right": ["x >= -4", "x ≥ −4", "x \\geq -4", "-4 <= x", "−4 ≤ x", "x => -4", "x ⩾ −4"],
+    "wrong": ["x <= -4", "x >= 4", "x > -4", "x <= -7", "x = -4"]
+  },
+  "iq14-find-mistake": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "is06-both-sides-negative": {
+    "right": ["x <= 5", "x ≤ 5", "5 >= x", "5 ≥ x", "x \\leq 5"],
+    "wrong": ["x >= 5", "x < 5", "x <= -5", "x <= 25", "x = 5"]
+  },
+  "is15-number-on-left": {
+    "right": ["x > 7", "7 < x", "x>7"],
+    "wrong": ["x < 7", "x > -7", "x < -7", "7 > x"]
+  },
+  "is16-two-methods": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ie09-reverse": {
+    "right": ["x >= -4", "x ≥ −4", "-4 <= x", "−4 ≤ x"],
+    "wrong": ["x <= -4", "x >= 4", "x <= 4", "x > -4", "x = -4"]
+  },
+  "ie15-brackets-negative": {
+    "right": ["x < -7", "x < −7", "-7 > x", "−7 > x"],
+    "wrong": ["x > -7", "x < 7", "x > 7", "x < -5", "x <= -7"]
+  }
+}

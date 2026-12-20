@@ -242,6 +242,20 @@ describe('kinds, covers and common mistakes (docs/adr/0112)', () => {
     ).toEqual(['lesson.mistakes']);
   });
 
+  it('lets a recap item keep no questions, but not a lesson', () => {
+    const recap = withChange(
+      [['lesson', 'kind'], 'recap'],
+      [['lesson', 'title'], 'Recap: Factors'],
+      [['questions'], []],
+      [['quiz'], REMOVE],
+      [['exam'], REMOVE],
+    );
+    expect(issuePaths(recap)).toEqual([]);
+    expect(
+      issuePaths(withChange([['questions'], []], [['quiz'], REMOVE], [['exam'], REMOVE])),
+    ).toEqual(['questions']);
+  });
+
   it('refuses a recap item whose title does not start with "Recap: "', () => {
     expect(
       issuePaths(withChange([['lesson', 'kind'], 'recap'], [['lesson', 'title'], 'Factors'])),

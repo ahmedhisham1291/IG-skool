@@ -1,0 +1,225 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Back bearings",
+    "summary": "Work out the bearing of A from B from the bearing of B from A."
+  },
+  "questions": [
+    {
+      "ref": "q07-back-bearing-040",
+      "type": "numeric",
+      "stem_md": "The bearing of $B$ from $A$ is $040^\\circ$. Find the bearing of $A$ from $B$, in degrees.",
+      "answer_key": {
+        "value": 220,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Coming back you face the opposite way, half a turn. $40^\\circ$ is less than $180^\\circ$, so add: $40^\\circ + 180^\\circ = 220^\\circ$. $320^\\circ$ is wrong: that is $360^\\circ - 40^\\circ$, which does not point back to $A$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing"]
+    },
+    {
+      "ref": "q08-back-bearing-250",
+      "type": "numeric",
+      "stem_md": "The bearing of $D$ from $C$ is $250^\\circ$. Find the bearing of $C$ from $D$, in degrees.",
+      "answer_key": {
+        "value": 70,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$250^\\circ$ is more than $180^\\circ$, so subtract: $250^\\circ - 180^\\circ = 70^\\circ$, written $070^\\circ$. Adding gives $430^\\circ$, more than a full turn, so it is not a bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing"]
+    },
+    {
+      "ref": "q12-two-legs",
+      "type": "numeric",
+      "stem_md": "Nesma walks from $S$ on a bearing of $070^\\circ$ to $T$. Then she walks on a bearing of $200^\\circ$ to $U$. Find the angle $STU$, in degrees.",
+      "answer_key": {
+        "value": 50,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "At $T$, the bearing back to $S$ is $70^\\circ + 180^\\circ = 250^\\circ$. The bearing of $U$ from $T$ is $200^\\circ$. The angle $STU$ is the difference: $250^\\circ - 200^\\circ = 50^\\circ$. The answer $130^\\circ$ is $200^\\circ - 70^\\circ$, the turn Nesma makes at $T$, not the angle between the two legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "back bearing"]
+    },
+    {
+      "ref": "q13-mona-back-bearing",
+      "type": "mcq",
+      "stem_md": "The bearing of $B$ from $A$ is $310^\\circ$. Lamia says: \"The bearing of $A$ from $B$ is $130^\\circ$, because $310 - 180 = 130$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Lamia is right: the bearing is $130^\\circ$."
+        },
+        {
+          "id": "b",
+          "text_md": "Lamia is wrong: you always add $180^\\circ$, so it is $490^\\circ$."
+        },
+        {
+          "id": "c",
+          "text_md": "Lamia is wrong: it is $360^\\circ - 310^\\circ = 050^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "Lamia is wrong: the bearing back is the same, $310^\\circ$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$310^\\circ$ is more than $180^\\circ$, so subtracting $180^\\circ$ is right: $130^\\circ$. $490^\\circ$ is more than a full turn, so it is not a bearing. $050^\\circ$ comes from $360^\\circ - 310^\\circ$, which does not point back. The way back is the opposite direction, so it cannot be the same bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "back bearing"]
+    },
+    {
+      "ref": "e09-lighthouse-back",
+      "type": "numeric",
+      "stem_md": "A lighthouse is on a bearing of $090^\\circ$ from a boat. What is the bearing of the boat from the lighthouse, in degrees?",
+      "answer_key": {
+        "value": 270,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The lighthouse is due east of the boat, so the boat is due west of the lighthouse: $90^\\circ + 180^\\circ = 270^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing"]
+    },
+    {
+      "ref": "s02-back-168",
+      "type": "numeric",
+      "stem_md": "The bearing of $T$ from $S$ is $168^\\circ$. Find the bearing of $S$ from $T$, in degrees.",
+      "answer_key": {
+        "value": 348,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$168^\\circ$ is less than $180^\\circ$, so add: $168^\\circ + 180^\\circ = 348^\\circ$. Subtracting gives a negative angle, which is not a bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing"]
+    },
+    {
+      "ref": "s05-two-legs-60",
+      "type": "numeric",
+      "stem_md": "A drone flies from $A$ on a bearing of $080^\\circ$ to $B$. Then it flies on a bearing of $200^\\circ$ to $C$. Find the angle $ABC$, in degrees.",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "At $B$, the bearing back to $A$ is $80^\\circ + 180^\\circ = 260^\\circ$. The bearing of $C$ from $B$ is $200^\\circ$. Angle $ABC = 260^\\circ - 200^\\circ = 60^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "back bearing"]
+    },
+    {
+      "ref": "s08-two-lighthouses",
+      "type": "numeric",
+      "stem_md": "Lighthouse $P$ is due north of lighthouse $Q$. A ship $S$ is on a bearing of $135^\\circ$ from $P$ and on a bearing of $045^\\circ$ from $Q$. Find the angle $PSQ$, in degrees.",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      },
+      "solution_md": "At $S$, the bearing of $P$ is $135^\\circ + 180^\\circ = 315^\\circ$ and the bearing of $Q$ is $045^\\circ + 180^\\circ = 225^\\circ$. The angle between them is $315^\\circ - 225^\\circ = 90^\\circ$. Check in triangle $PQS$: the angle at $P$ is $180^\\circ - 135^\\circ = 45^\\circ$, the angle at $Q$ is $45^\\circ$, so the angle at $S$ is $90^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "back bearings"]
+    },
+    {
+      "ref": "e06-back-115",
+      "type": "numeric",
+      "stem_md": "The bearing of $Y$ from $X$ is $115^\\circ$. Find the bearing of $X$ from $Y$, in degrees.",
+      "answer_key": {
+        "value": 295,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$115^\\circ$ is less than $180^\\circ$, so add: $115^\\circ + 180^\\circ = 295^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing"]
+    },
+    {
+      "ref": "e07-back-312",
+      "type": "numeric",
+      "stem_md": "The bearing of $N$ from $M$ is $312^\\circ$. Find the bearing of $M$ from $N$, in degrees.",
+      "answer_key": {
+        "value": 132,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$312^\\circ$ is more than $180^\\circ$, so subtract: $312^\\circ - 180^\\circ = 132^\\circ$. Adding gives $492^\\circ$, which is not a bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing"]
+    },
+    {
+      "ref": "e12-two-legs-050-120",
+      "type": "numeric",
+      "stem_md": "A cyclist rides from $A$ on a bearing of $050^\\circ$ to $B$, then on a bearing of $120^\\circ$ to $C$. Find the angle $ABC$, in degrees.",
+      "answer_key": {
+        "value": 110,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "At $B$, the bearing back to $A$ is $50^\\circ + 180^\\circ = 230^\\circ$. The bearing of $C$ from $B$ is $120^\\circ$. Angle $ABC = 230^\\circ - 120^\\circ = 110^\\circ$. The answer $70^\\circ$ is $120^\\circ - 50^\\circ$, the turn the cyclist makes, not the angle at $B$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "back bearing"]
+    },
+    {
+      "ref": "e17-two-legs-reflex",
+      "type": "numeric",
+      "stem_md": "A hiker walks from a car park $C$ on a bearing of $110^\\circ$ to a waterfall $W$. Then she walks on a bearing of $050^\\circ$ to a hut $H$. Find the angle $CWH$, in degrees.",
+      "answer_key": {
+        "value": 120,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "At $W$, the bearing back to $C$ is $110^\\circ + 180^\\circ = 290^\\circ$. The bearing of $H$ from $W$ is $050^\\circ$. The difference is $290^\\circ - 50^\\circ = 240^\\circ$, more than $180^\\circ$, so the angle $CWH = 360^\\circ - 240^\\circ = 120^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "back bearing"]
+    },
+    {
+      "ref": "e22-back-is-four-times",
+      "type": "numeric",
+      "stem_md": "The bearing of $A$ from $B$ is four times the bearing of $B$ from $A$. Both bearings are less than $360^\\circ$. Find the bearing of $B$ from $A$, in degrees.",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Call the bearing of $B$ from $A$ $x$. If $x$ is less than $180^\\circ$, the back bearing is $x + 180$, so $x + 180 = 4x$, $3x = 180$ and $x = 60$. Check: $60^\\circ + 180^\\circ = 240^\\circ = 4 \\times 60^\\circ$. If $x$ were $180^\\circ$ or more, $4x$ would be $720^\\circ$ or more, which is not a bearing.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "back bearing", "equations"]
+    }
+  ],
+  "quiz": {
+    "title": "Back bearings: quiz",
+    "questions": [
+      {
+        "ref": "q07-back-bearing-040"
+      },
+      {
+        "ref": "q08-back-bearing-250"
+      },
+      {
+        "ref": "q12-two-legs"
+      },
+      {
+        "ref": "q13-mona-back-bearing"
+      },
+      {
+        "ref": "e09-lighthouse-back"
+      },
+      {
+        "ref": "s02-back-168"
+      },
+      {
+        "ref": "s05-two-legs-60"
+      },
+      {
+        "ref": "s08-two-lighthouses"
+      }
+    ]
+  }
+}

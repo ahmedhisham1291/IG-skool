@@ -1,0 +1,189 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Regular polygons in a circle",
+    "summary": "Draw a regular polygon inside a circle."
+  },
+  "questions": [
+    {
+      "ref": "k25-square-diagonal",
+      "type": "numeric",
+      "stem_md": "A square is inscribed in a circle of radius $5$ cm using two perpendicular diameters. How long is each diagonal of the square, in cm?",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The diagonals of the square are the two diameters. A diameter is twice the radius: $2 \\times 5 = 10$ cm. $5$ cm is only the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "polygons", "constructions"]
+    },
+    {
+      "ref": "k26-hexagon-centre",
+      "type": "numeric",
+      "stem_md": "A regular hexagon is inscribed in a circle. What is the angle at the centre between two corners next to each other, in degrees?",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Six equal angles fill the full turn at the centre: $360 \\div 6 = 60^\\circ$. $120^\\circ$ is the interior angle of the hexagon, not the angle at the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "polygons", "constructions"]
+    },
+    {
+      "ref": "k27-octagon-points",
+      "type": "numeric",
+      "stem_md": "You inscribe a square in a circle, then bisect the four right angles at the centre. How many points on the circle do you have now?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "The two diameters give $4$ points. Bisecting the four right angles adds a diameter at $45^\\circ$ each way, giving $4$ more points: $8$, the corners of a regular octagon.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "polygons", "constructions"]
+    },
+    {
+      "ref": "k28-why-six",
+      "type": "mcq",
+      "stem_md": "Why does the radius step round a circle exactly six times?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Because a circle always has six equal parts"
+        },
+        {
+          "id": "b",
+          "text_md": "Because each step and two radii make an equilateral triangle with $60^\\circ$ at the centre, and $6 \\times 60^\\circ = 360^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "Because the radius is one sixth of the diameter"
+        },
+        {
+          "id": "d",
+          "text_md": "It only works when the radius is $6$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each step is a chord equal to the radius, so with two radii it makes an equilateral triangle, with $60^\\circ$ at the centre. Six of them fill $360^\\circ$. It has nothing to do with how big the circle is.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "explain", "polygons", "constructions"]
+    },
+    {
+      "ref": "k05-square-shape",
+      "type": "mcq",
+      "stem_md": "You draw two perpendicular diameters in a circle and join the four points where they meet the circle. What shape do you get?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A square"
+        },
+        {
+          "id": "b",
+          "text_md": "A rectangle that is not a square"
+        },
+        {
+          "id": "c",
+          "text_md": "A kite that is not a rhombus"
+        },
+        {
+          "id": "d",
+          "text_md": "A trapezium"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The four points are the same distance from the centre, and the diagonals (the diameters) are equal, cut each other in half and cross at $90^\\circ$. So the shape is a square.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "polygons", "constructions"]
+    },
+    {
+      "ref": "k06-steps",
+      "type": "numeric",
+      "stem_md": "You keep the compasses at the radius of a circle and step round the circle. How many steps fit exactly round it?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "Each step makes an equilateral triangle with the centre, with $60^\\circ$ at the centre: $360 \\div 60 = 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "polygons", "constructions"]
+    },
+    {
+      "ref": "k09-octagon-centre",
+      "type": "numeric",
+      "stem_md": "A regular octagon is inscribed in a circle. What is the angle at the centre between two corners next to each other, in degrees?",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Eight equal angles fill the full turn: $360 \\div 8 = 45^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "polygons", "constructions"]
+    },
+    {
+      "ref": "k10-octagon-interior",
+      "type": "numeric",
+      "stem_md": "What is each interior angle of a regular octagon, in degrees?",
+      "answer_key": {
+        "value": 135,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The angle at the centre is $360 \\div 8 = 45^\\circ$. Each triangle from the centre is isosceles, so its other two angles are $(180 - 45) \\div 2 = 67.5^\\circ$. An interior angle is two of these: $135^\\circ$. $45^\\circ$ is the angle at the centre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "polygons", "constructions"]
+    },
+    {
+      "ref": "k11-hexagon-perimeter",
+      "type": "numeric",
+      "stem_md": "A regular hexagon is inscribed in a circle of radius $7$ cm by stepping the radius round the circle. What is the perimeter of the hexagon, in cm?",
+      "answer_key": {
+        "value": 42,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Each side equals the radius, $7$ cm. Six sides: $6 \\times 7 = 42$ cm. $84$ cm uses the diameter for each side.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "polygons", "constructions"]
+    },
+    {
+      "ref": "k14-dodecagon",
+      "type": "numeric",
+      "stem_md": "A regular dodecagon (12 sides) is inscribed in a circle by bisecting the angles at the centre of a regular hexagon. What is each interior angle of the dodecagon, in degrees?",
+      "answer_key": {
+        "value": 150,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The angle at the centre is $360 \\div 12 = 30^\\circ$. Each triangle from the centre is isosceles, with two angles of $(180 - 30) \\div 2 = 75^\\circ$. An interior angle is two of these: $150^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "polygons", "constructions"]
+    }
+  ],
+  "quiz": {
+    "title": "Regular polygons in a circle: quiz",
+    "questions": [
+      {
+        "ref": "k25-square-diagonal"
+      },
+      {
+        "ref": "k26-hexagon-centre"
+      },
+      {
+        "ref": "k27-octagon-points"
+      },
+      {
+        "ref": "k28-why-six"
+      }
+    ]
+  }
+}

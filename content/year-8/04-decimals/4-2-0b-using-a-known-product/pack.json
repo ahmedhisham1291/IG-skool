@@ -1,0 +1,279 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Using a known product",
+    "summary": "Use one product to work out related products."
+  },
+  "questions": [
+    {
+      "ref": "md-q05-place-the-point",
+      "type": "mcq",
+      "stem_md": "You know that $36 \\times 14 = 504$. What is $3.6 \\times 1.4$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$504$"
+        },
+        {
+          "id": "b",
+          "text_md": "$50.4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5.04$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.504$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$3.6$ and $1.4$ have one decimal place each, so the answer has $2$: $5.04$. Estimate: $4 \\times 1 = 4$, so $5.04$ fits and $50.4$ does not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "related products", "multiplying decimals"]
+    },
+    {
+      "ref": "md-q09-which-smaller",
+      "type": "mcq",
+      "stem_md": "Which product is smaller than $12$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12 \\times 1.05$"
+        },
+        {
+          "id": "b",
+          "text_md": "$12 \\times 0.98$"
+        },
+        {
+          "id": "c",
+          "text_md": "$12 \\times 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12 \\times 2.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$12$ is positive, so multiplying it by a number between $0$ and $1$ makes it smaller. Only $0.98$ is less than $1$, so $12 \\times 0.98$ is smaller than $12$ (it is $11.76$). $12 \\times 1 = 12$ is equal, not smaller.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "between 0 and 1", "multiplying decimals"]
+    },
+    {
+      "ref": "md-q10-related",
+      "type": "numeric",
+      "stem_md": "You know that $23 \\times 47 = 1081$. Work out $2.3 \\times 0.47$.",
+      "answer_key": {
+        "value": 1.081
+      },
+      "solution_md": "$2.3$ has one decimal place and $0.47$ has two: $3$ in total. So the answer is $1.081$. Check: $2 \\times 0.5 = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "related products", "multiplying decimals"]
+    },
+    {
+      "ref": "md-s05-related",
+      "type": "numeric",
+      "stem_md": "You know that $45 \\times 62 = 2790$. Work out $4.5 \\times 0.062$.",
+      "answer_key": {
+        "value": 0.279
+      },
+      "solution_md": "$4.5$ has one decimal place and $0.062$ has three: $4$ in total. So $0.2790$, which is $0.279$. Check: $4.5 \\times 0.06$ is about $0.27$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "related products", "multiplying decimals"]
+    },
+    {
+      "ref": "md-s07-related-five-places",
+      "type": "numeric",
+      "stem_md": "You know that $125 \\times 32 = 4000$. Work out $1.25 \\times 0.032$.",
+      "answer_key": {
+        "value": 0.04
+      },
+      "solution_md": "$1.25$ has two decimal places and $0.032$ has three: $5$ in total. So $0.04000$, which is $0.04$. Dropping the zeros of $4000$ first would give $0.00004$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "related products", "reasoning", "multiplying decimals"]
+    },
+    {
+      "ref": "md-q17-same-answer",
+      "type": "mcq",
+      "stem_md": "Which calculation has the same answer as $0.4 \\times 0.06$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.4 \\times 0.6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$40 \\times 0.06$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4 \\times 0.006$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.04 \\times 0.06$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$0.4 \\times 0.06$: $4 \\times 6 = 24$ with three digits after the points, so $0.024$. $4 \\times 0.006$ also has three digits after the point: $0.024$. The others give $0.24$ (two digits), $2.4$ and $0.0024$ (four digits).",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "equivalent calculation", "multiplying decimals"]
+    },
+    {
+      "ref": "md-e05-place-the-point",
+      "type": "mcq",
+      "stem_md": "You know that $52 \\times 17 = 884$. What is $5.2 \\times 1.7$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.884$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8.84$"
+        },
+        {
+          "id": "c",
+          "text_md": "$88.4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$884$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "One decimal place in each number: $2$ in total, so $8.84$. Estimate: $5 \\times 2 = 10$, close to $8.84$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "related products", "multiplying decimals"]
+    },
+    {
+      "ref": "md-e07-which-bigger",
+      "type": "mcq",
+      "stem_md": "Which product is greater than $45$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$45 \\times 0.99$"
+        },
+        {
+          "id": "b",
+          "text_md": "$45 \\times 1.01$"
+        },
+        {
+          "id": "c",
+          "text_md": "$45 \\times 0.5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$45 \\times 0.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Only multiplying by a number greater than $1$ makes $45$ bigger. $1.01$ is the only factor above $1$. The others are between $0$ and $1$, so they make $45$ smaller.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "between 0 and 1", "multiplying decimals"]
+    },
+    {
+      "ref": "md-e12-related",
+      "type": "numeric",
+      "stem_md": "You know that $64 \\times 38 = 2432$. Work out $0.64 \\times 3.8$.",
+      "answer_key": {
+        "value": 2.432
+      },
+      "solution_md": "$0.64$ has two decimal places and $3.8$ has one: $3$ in total. So the answer is $2.432$. Check: $0.6 \\times 4 = 2.4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "related products", "multiplying decimals"]
+    },
+    {
+      "ref": "md-e16-two-related",
+      "type": "numeric",
+      "stem_md": "You know that $74 \\times 26 = 1924$. Work out $0.74 \\times 2.6 + 7.4 \\times 0.26$.",
+      "answer_key": {
+        "value": 3.848
+      },
+      "solution_md": "Both products have $3$ decimal places in total, so each one is $1.924$. Then $1.924 + 1.924 = 3.848$. Check: $0.7 \\times 3 = 2.1$ and $7 \\times 0.3 = 2.1$, so about $4$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "related products",
+        "multi-step",
+        "problem solving",
+        "multiplying decimals"
+      ]
+    },
+    {
+      "ref": "md-e18-between-0-and-1",
+      "type": "mcq",
+      "stem_md": "The number $n$ is between $0$ and $1$. Which statement about $8 \\times n$ is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 \\times n$ is more than $8$."
+        },
+        {
+          "id": "b",
+          "text_md": "$8 \\times n$ is between $0$ and $8$."
+        },
+        {
+          "id": "c",
+          "text_md": "$8 \\times n$ is equal to $8$."
+        },
+        {
+          "id": "d",
+          "text_md": "$8 \\times n$ is less than $0$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Multiplying by a number between $0$ and $1$ makes $8$ smaller, but the answer stays positive. For example $8 \\times 0.5 = 4$ and $8 \\times 0.9 = 7.2$. So $8 \\times n$ is between $0$ and $8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "explain", "between 0 and 1", "multiplying decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Using a known product: quiz",
+    "questions": [
+      {
+        "ref": "md-q05-place-the-point"
+      },
+      {
+        "ref": "md-q09-which-smaller"
+      },
+      {
+        "ref": "md-q10-related"
+      },
+      {
+        "ref": "md-s05-related"
+      },
+      {
+        "ref": "md-s07-related-five-places"
+      },
+      {
+        "ref": "md-q17-same-answer"
+      }
+    ]
+  }
+}

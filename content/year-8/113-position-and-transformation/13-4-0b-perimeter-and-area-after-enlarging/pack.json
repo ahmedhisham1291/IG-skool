@@ -1,0 +1,183 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Perimeter and area after enlarging",
+    "summary": "Say how perimeter and area change when a shape is enlarged."
+  },
+  "questions": [
+    {
+      "ref": "q10-perimeter-k3",
+      "type": "numeric",
+      "stem_md": "A shape has a perimeter of $14$ cm. It is enlarged with scale factor $3$. Find the perimeter of the image.",
+      "answer_key": {
+        "value": 42,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every side is multiplied by $3$, so the perimeter is multiplied by $3$: $14 \\times 3 = 42$ cm. Multiplying by $3^2 = 9$ is the rule for area, not perimeter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "enlargement"]
+    },
+    {
+      "ref": "q11-area-k2",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $5$ cm$^2$. It is enlarged with scale factor $2$. Find the area of the image.",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Area is multiplied by $k^2 = 2^2 = 4$: $5 \\times 4 = 20$ cm$^2$. Multiplying by $2$ gives $10$ cm$^2$, which forgets that the length **and** the width are doubled.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "enlargement"]
+    },
+    {
+      "ref": "s05-original-area",
+      "type": "numeric",
+      "stem_md": "A shape is enlarged with scale factor $\\frac{1}{2}$. The image has an area of $7$ cm$^2$. Find the area of the original shape.",
+      "answer_key": {
+        "value": 28,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Area is multiplied by $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$, so the original area is $4$ times the image: $7 \\times 4 = 28$ cm$^2$. Doubling gives $14$ cm$^2$, which forgets to square.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "area", "fractional scale factor", "enlargement"]
+    },
+    {
+      "ref": "s06-karim-claim",
+      "type": "mcq",
+      "stem_md": "Hussein says: \"An enlargement with scale factor $2$ doubles the area of a shape.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hussein is right: the area is multiplied by $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "Hussein is wrong: the area is multiplied by $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Hussein is wrong: the area is multiplied by $8$"
+        },
+        {
+          "id": "d",
+          "text_md": "Hussein is right for squares, but not for other shapes"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Length and width are both doubled, so the area is multiplied by $2 \\times 2 = 2^2 = 4$, for every shape. A $1$ by $1$ square becomes $2$ by $2$, area $4$. Hussein is wrong, and it is the same for every shape, not only squares; multiplying by $2^3 = 8$ is the rule for volume, not area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "area", "explain", "enlargement"]
+    },
+    {
+      "ref": "s07-area-ratio",
+      "type": "exact",
+      "stem_md": "Square $A$ is enlarged with scale factor $3$ to give square $B$. Write the ratio of the area of $A$ to the area of $B$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["1:9", "1 : 9"]
+      },
+      "solution_md": "Lengths are multiplied by $3$, so areas are multiplied by $3^2 = 9$. The ratio of the areas is $1 : 9$. The ratio of the lengths, and of the perimeters, is $1 : 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "area"]
+    },
+    {
+      "ref": "e07-perimeter-k2",
+      "type": "numeric",
+      "stem_md": "A shape has a perimeter of $15$ cm. It is enlarged with scale factor $2$. Find the perimeter of the image.",
+      "answer_key": {
+        "value": 30,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The perimeter is multiplied by the scale factor: $15 \\times 2 = 30$ cm. Multiplying by $2^2 = 4$ is the rule for area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "perimeter", "enlargement"]
+    },
+    {
+      "ref": "e12-area-k3",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $7$ cm$^2$. It is enlarged with scale factor $3$. Find the area of the image.",
+      "answer_key": {
+        "value": 63,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Area is multiplied by $k^2 = 3^2 = 9$: $7 \\times 9 = 63$ cm$^2$. Multiplying by $3$ gives $21$ cm$^2$, which forgets that both the length and the width are tripled.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e16-triangle-area-third",
+      "type": "numeric",
+      "stem_md": "A triangle has a base of $9$ cm and a height of $6$ cm. It is enlarged with scale factor $\\frac{1}{3}$. Find the area of the image.",
+      "answer_key": {
+        "value": 3,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "The object has area $\\frac{1}{2} \\times 9 \\times 6 = 27$ cm$^2$. Area is multiplied by $\\left(\\frac{1}{3}\\right)^2 = \\frac{1}{9}$, so the image has area $27 \\div 9 = 3$ cm$^2$. Check: the image has base $3$ cm and height $2$ cm, and $\\frac{1}{2} \\times 3 \\times 2 = 3$. Dividing by $3$ gives $9$ cm$^2$, which forgets to square the scale factor.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "area",
+        "fractional scale factor",
+        "multi-step",
+        "enlargement"
+      ]
+    },
+    {
+      "ref": "e17-k-from-area",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $4$ cm$^2$. After an enlargement its image has an area of $100$ cm$^2$. What is the scale factor?",
+      "answer_key": {
+        "value": 5,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area is multiplied by $100 \\div 4 = 25$. Area is multiplied by $k^2$, so $k^2 = 25$ and $k = 5$. The answer $25$ forgets that $25$ is the square of the scale factor.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "area", "scale factor", "enlargement"]
+    },
+    {
+      "ref": "e20-perimeter-half",
+      "type": "numeric",
+      "stem_md": "A triangle has a perimeter of $26$ cm. It is enlarged with scale factor $\\frac{1}{2}$. Find the perimeter of the image.",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every side is multiplied by $\\frac{1}{2}$, so the perimeter is multiplied by $\\frac{1}{2}$ too: $26 \\times \\frac{1}{2} = 13$ cm. Multiplying by $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ gives $6.5$, which is the rule for area, and doubling to $52$ cm forgets that a scale factor less than $1$ makes the image smaller.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "perimeter", "fractional scale factor", "enlargement"]
+    }
+  ],
+  "quiz": {
+    "title": "Perimeter and area after enlarging: quiz",
+    "questions": [
+      {
+        "ref": "q10-perimeter-k3"
+      },
+      {
+        "ref": "q11-area-k2"
+      },
+      {
+        "ref": "s05-original-area"
+      },
+      {
+        "ref": "s06-karim-claim"
+      },
+      {
+        "ref": "s07-area-ratio"
+      }
+    ]
+  }
+}
