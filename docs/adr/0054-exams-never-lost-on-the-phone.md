@@ -34,3 +34,26 @@ This replaces three rules of [0031](0031-submissions-under-load-and-video-covera
 ## Consequences
 
 A kid who signs out with an undelivered exam gets it delivered at their next sign-in on that phone. A late delivery can still be stored as `expired`, but it can be reviewed, as before. A queued entry may stay in the keychain until any kid signs in on that phone again (up to 50 entries, as before). A kid may now wait up to about 60 seconds, not 150, before seeing Retry. Revisit the budget together with `EXAM_GRACE_S` and `AUTO_SUBMIT_SPREAD_MS`.
+
+## Addendum (review of 20 December, night): a queued exam waits for its own kid
+
+The drop on `not_found` kept a queued exam from showing to another kid, but cost its owner the
+attempt (D-29): kid A hands in offline, signs out with the last try failing, kid B signs in on the
+same tablet before A's deadline, B's session sends A's entry, the server answers `not_found`, and
+the entry and A's saved answers are deleted. A's attempt then runs out empty.
+
+- A queued submission is now version 2 and carries the kid's id (`kid_id`, the signed-in user when
+  it was queued). The outbox sends, and may drop as final, only the entries of the kid who is
+  signed in. Another kid's entry is neither sent, removed nor shown; it waits for its owner's next
+  sign-in, like unsent video progress (docs/adr/0071).
+- A version 1 entry, written by an older build, is treated as before: sent with whoever signs in.
+- A waiting entry leaves, with its saved answers, once it was queued more than a week ago
+  (`EXAM_KEEP_MS`). That is the same bound as the prune of saved answers (docs/adr/0095), now one
+  constant in `model/submit.ts`. A day would also be far past the longest attempt, but the queue
+  time is the phone's clock, so the week leaves room for a clock that was wrong, and the entry and
+  its answers then leave on the same rule.
+- The keys and the index are unchanged, so the first-run check of a new install
+  (`src/lib/firstRun.ts`) still finds and removes every entry.
+
+An older build that reads a version 2 entry (only after a rollback of an update) treats it as
+damaged and drops it from the index, as it does any entry it cannot read.

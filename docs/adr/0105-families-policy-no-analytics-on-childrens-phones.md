@@ -17,3 +17,27 @@ The owner wants every school child to be able to download the app, so Google Pla
 ## Consequences
 
 The soft launch has no crash or performance data from phones unless a test build is made with `APP_OBSERVE=on` (for adult testers only), and no error reports from kids' phones; kids' problems come from the server's own logs and from parents. Turning either back on needs the privacy policy and the store answers changed first.
+
+## Addendum (review of 20 December, night): Observe follows the role, even in a build with it on
+
+A build made with `APP_OBSERVE=on` granted consent through the config plugin at the first launch,
+before any JavaScript ran, and `startObserve()` turned dispatching on from the build flag alone, so
+such a build would have measured a kid's session (D-23). Now, with expo-observe 58.1.0:
+
+- The plugin's consent is always `not-granted`, whatever `APP_OBSERVE` says: nothing is collected
+  before the role is known.
+- `startObserve()` always configures `dispatchingEnabled: false`. Dispatching is saved on the
+  device and runs only when the app goes to the background, so a grant saved by an adult's earlier
+  launch sends nothing before the role is known.
+- `observeForRole(role)` in `src/lib/observe.ts`, called from an effect in `useSessionGate` once
+  the role or the signed-out state is known: for an adult in a build with the flag and an EAS
+  project id it grants consent and then turns dispatching on; for a kid, or a signed-out phone, it
+  turns dispatching off and then revokes consent, which deletes what the phone collected. A repeat
+  of the same answer makes no call.
+- The adult roles are written once, in `src/lib/roles.ts`, for Sentry, Observe and the auth routes.
+
+Known limit: Observe starts collection at most once per launch. After a kid's session (or a
+signed-out start) has revoked consent, a parent who signs in during the same launch is measured
+only from the next launch. A launch that starts with a saved adult grant collects its start-up
+metrics before the role is known; when the role turns out to be a kid's, the revoke deletes them
+before anything is dispatched.

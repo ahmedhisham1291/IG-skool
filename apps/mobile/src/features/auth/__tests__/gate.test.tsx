@@ -21,6 +21,8 @@ jest.mock('../api/mfa', () => ({ fetchSecondStep: () => mockSecondStep() }));
 jest.mock('../api/kidSignIn', () => ({ isRegisteredKidSession: () => mockKidSession() }));
 const mockSignOut = jest.fn<Promise<void>, []>();
 jest.mock('../api/auth', () => ({ signOut: () => mockSignOut() }));
+const mockObserveForRole = jest.fn<void, [string | null]>();
+jest.mock('@/lib/observe', () => ({ observeForRole: (r: string | null) => mockObserveForRole(r) }));
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({
@@ -45,6 +47,21 @@ describe('useSessionGate', () => {
     expect(result.current.gate.status).toBe('loading');
     useSessionStore.getState().set(null);
     await waitFor(() => expect(result.current.gate.status).toBe('signedOut'));
+  });
+
+  it('tells Observe the role only once it is known (docs/adr/0105)', async () => {
+    useSessionStore.setState({ ready: false, session: null });
+    const { result } = await renderHook(() => useSessionGate(), { wrapper });
+    expect(mockObserveForRole).not.toHaveBeenCalled();
+    useSessionStore.getState().set(null);
+    await waitFor(() => expect(result.current.gate.status).toBe('signedOut'));
+    expect(mockObserveForRole).toHaveBeenLastCalledWith(null);
+    mockObserveForRole.mockClear();
+    mockProfile.mockResolvedValue(profile('kid'));
+    mockKidSession.mockResolvedValue(true);
+    useSessionStore.setState({ session: { userId: 'u1' } });
+    await waitFor(() => expect(mockObserveForRole).toHaveBeenCalledWith('kid'));
+    expect(mockObserveForRole).not.toHaveBeenCalledWith(null);
   });
 
   it('lets a registered kid session in, with no adult second step', async () => {

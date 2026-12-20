@@ -5,7 +5,7 @@
 import { isAppError, toAppError, type AppError } from '@ig-skool/shared';
 import { logger } from '@/lib/logger';
 import { withRetry, type RetryPolicy } from '@/lib/retry';
-import { isFinal, isRetryable, type QueuedSubmit } from '../model/submit';
+import { isFinal, isOwnedBy, isRetryable, isStale, type QueuedSubmit } from '../model/submit';
 import type { AttemptSummary } from '../model/types';
 import { submitAttempt } from './attempts';
 import { forgetSavedExam } from './savedExam';
@@ -66,10 +66,22 @@ export async function deliverSubmit(
   }
 }
 
-/** Sends every queued submission, oldest first; the ids the server confirmed. */
-export async function deliverQueued(options: DeliverOptions): Promise<string[]> {
+/**
+ * Sends the signed-in kid's queued submissions, oldest first; the ids the server confirmed.
+ * Another kid's entry waits for its owner's sign-in and is never sent with this session, so a
+ * `not_found` cannot drop it; it leaves, with its saved answers, only once it is stale (adr 0054).
+ */
+export async function deliverQueued(
+  options: DeliverOptions,
+  kidId: string | null,
+  now = Date.now(),
+): Promise<string[]> {
   const done: string[] = [];
   for (const queued of await queuedSubmits()) {
+    if (!isOwnedBy(queued, kidId)) {
+      if (isStale(queued, now)) await settle(queued.attempt_id);
+      continue;
+    }
     const result = await deliverSubmit(queued, options);
     if (result.status === 'done') done.push(queued.attempt_id);
   }

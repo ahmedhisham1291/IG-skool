@@ -8,8 +8,7 @@
 import { keptKeys, readSavedIndex, SAVED_INDEX_MAX, type SavedIndexEntry } from '@/lib/keptKeys';
 import { secureStorage } from '@/lib/secureStorage';
 import { readSaved, type SavedExam } from '../model/exam';
-
-export const SAVED_EXAM_KEEP_MS = 7 * 24 * 60 * 60 * 1000;
+import { EXAM_KEEP_MS } from '../model/submit';
 
 const keyFor = keptKeys.examAnswers;
 
@@ -82,7 +81,7 @@ export async function forgetSavedExam(attemptId: string): Promise<void> {
 
 /** Whether an entry's attempt is long closed: deadline and first save a week past `now`. */
 function longClosed(entry: SavedIndexEntry, now: number): boolean {
-  const past = (iso: string) => now - Date.parse(iso) > SAVED_EXAM_KEEP_MS;
+  const past = (iso: string) => now - Date.parse(iso) > EXAM_KEEP_MS;
   return past(entry.at) && (entry.deadline === null || past(entry.deadline));
 }
 

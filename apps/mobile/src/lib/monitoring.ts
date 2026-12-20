@@ -11,13 +11,11 @@ import { randomUUID } from 'expo-crypto';
 
 import { env } from './env';
 import { logger, type LogFields } from './logger';
+import { isAdultRole } from './roles';
 
 type FetchFn = typeof fetch;
 
 let role: string | null = null;
-
-/** The roles whose errors are reported: adults only, never a kid or a signed-out phone. */
-const REPORTED_ROLES: readonly string[] = ['parent', 'teacher', 'editor', 'admin'];
 
 /** The signed-in role, the only thing about a person an event carries. Null when signed out. */
 export function setMonitoringRole(next: string | null): void {
@@ -28,7 +26,8 @@ export function setMonitoringRole(next: string | null): void {
 export function sentrySink(dsn: SentryDsn, fetchFn: FetchFn = fetch) {
   const release = Constants.expoConfig?.version;
   return (message: string, context: LogFields) => {
-    if (role === null || !REPORTED_ROLES.includes(role)) return;
+    // Adults only, never a kid or a signed-out phone.
+    if (role === null || !isAdultRole(role)) return;
     const request = buildSentryRequest(dsn, {
       message,
       context,

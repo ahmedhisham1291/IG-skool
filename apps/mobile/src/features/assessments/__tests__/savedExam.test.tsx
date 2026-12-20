@@ -9,13 +9,8 @@ import { keptKeys, readSavedIndex, SAVED_INDEX_MAX } from '@/lib/keptKeys';
 import { secureStorage } from '@/lib/secureStorage';
 import { submitAttempt } from '../api/attempts';
 import { deliverSubmit } from '../api/deliverSubmit';
-import {
-  forgetSavedExam,
-  loadSavedExam,
-  pruneSavedExams,
-  SAVED_EXAM_KEEP_MS,
-  saveExam,
-} from '../api/savedExam';
+import { forgetSavedExam, loadSavedExam, pruneSavedExams, saveExam } from '../api/savedExam';
+import { EXAM_KEEP_MS } from '../model/submit';
 import { clearSubmit, queuedSubmits, queueSubmit } from '../api/submitOutbox';
 import { useSubmitOutbox } from '../hooks/useSubmitOutbox';
 import type { SavedExam } from '../model/exam';
@@ -87,9 +82,9 @@ describe('saved exam answers', () => {
 
   it('are pruned a week after the deadline, and kept before that', async () => {
     await saveExam(A, saved, DEADLINE);
-    await pruneSavedExams(Date.parse(DEADLINE) + SAVED_EXAM_KEEP_MS - 60_000);
+    await pruneSavedExams(Date.parse(DEADLINE) + EXAM_KEEP_MS - 60_000);
     expect(await loadSavedExam(A)).toEqual(saved);
-    await pruneSavedExams(Date.parse(DEADLINE) + SAVED_EXAM_KEEP_MS + 60_000);
+    await pruneSavedExams(Date.parse(DEADLINE) + EXAM_KEEP_MS + 60_000);
     expect(await loadSavedExam(A)).toBeNull();
     expect(await indexIds()).toEqual([]);
   });

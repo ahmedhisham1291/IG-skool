@@ -112,8 +112,9 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
       'expo-web-browser',
       ['expo-video', { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
       'expo-notifications',
-      // Off unless APP_OBSERVE=on: with consent not granted nothing is collected on the phone.
-      ['expo-observe', { consent: observe ? 'granted' : 'not-granted' }],
+      // Never granted at the first launch: nothing is collected before the role is known. The app
+      // grants it at run time for an adult's session, and only with APP_OBSERVE=on (lib/observe.ts).
+      ['expo-observe', { consent: 'not-granted' }],
       [
         'expo-splash-screen',
         { image: './assets/images/splash-icon.png', imageWidth: 160, backgroundColor: INK },

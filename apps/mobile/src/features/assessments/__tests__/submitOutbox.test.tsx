@@ -3,15 +3,19 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
+import { useSessionStore } from '@/lib/session';
 import { submitAttempt } from '../api/attempts';
-import { deliverSubmit } from '../api/deliverSubmit';
+import { deliverQueued, deliverSubmit } from '../api/deliverSubmit';
+import { loadSavedExam, saveExam } from '../api/savedExam';
 import { clearSubmit, queuedSubmit, queuedSubmits, queueSubmit } from '../api/submitOutbox';
 import { lastTryBeforeSignOut, useSubmitOutbox } from '../hooks/useSubmitOutbox';
 import {
   autoSubmitDelayMs,
   AUTO_SUBMIT_SPREAD_MS,
+  EXAM_KEEP_MS,
   isFinal,
   isRetryable,
+  queuedOf,
   readIndex,
   readQueued,
   SUBMIT_RETRY,
@@ -59,6 +63,11 @@ describe('the submit rules', () => {
   it('reads back only well-formed entries', () => {
     expect(readQueued(JSON.stringify(queued(A)))).toEqual(queued(A));
     expect(readQueued('{"v":2}')).toBeNull();
+    const ofKid = queuedOf(A, B, queued(A).answers, new Date(queued(A).queued_at));
+    expect(ofKid).toEqual({ ...queued(A), v: 2, kid_id: B });
+    expect(readQueued(JSON.stringify(ofKid))).toEqual(ofKid);
+    expect(readQueued(JSON.stringify({ ...ofKid, kid_id: 'x' }))).toBeNull();
+    expect(queuedOf(A, null, queued(A).answers, new Date(queued(A).queued_at))).toEqual(queued(A));
     expect(readQueued('not json')).toBeNull();
     expect(readIndex(JSON.stringify([A, 'x']))).toEqual([]);
     expect(readIndex(JSON.stringify([A]))).toEqual([A]);
@@ -135,6 +144,81 @@ describe('after an app restart', () => {
     expect(submit).toHaveBeenCalledTimes(4);
     // Delivered (A) and refused for good (D) leave the queue; the rest waits for the next sign-in.
     expect((await queuedSubmits()).map((q) => q.attempt_id)).toEqual([B, C]);
+  });
+});
+
+describe('a phone shared by two kids (docs/adr/0054, addendum)', () => {
+  const KID_A = '7a000000-0000-4000-8000-00000000000a';
+  const KID_B = '7b000000-0000-4000-8000-00000000000b';
+  // Queued a minute ago: well inside the time an entry may wait.
+  const queuedAt = new Date(Date.now() - 60_000).toISOString();
+  const ofKid = (attempt_id: string, kid_id: string) => ({
+    ...queued(attempt_id),
+    v: 2 as const,
+    kid_id,
+    queued_at: queuedAt,
+  });
+  const saved = { v: 1 as const, index: 0, answers: { [Q]: { text: '4' } }, flagged: [] };
+  const signIn = (kid: string | null) =>
+    useSessionStore.setState({ ready: true, session: kid ? { userId: kid } : null });
+  function wrapper({ children }: { children: ReactNode }) {
+    return <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>;
+  }
+  async function openKidArea() {
+    const hook = await renderHook(() => useSubmitOutbox(), { wrapper });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    hook.unmount();
+  }
+
+  afterEach(() => signIn(null));
+
+  it("neither sends nor removes kid A's entry while kid B is signed in", async () => {
+    await queueSubmit(ofKid(A, KID_A));
+    await saveExam(A, saved, '2026-12-13T10:45:00.000Z');
+    submit.mockRejectedValue(new AppError('not_found'));
+    signIn(KID_B);
+    await openKidArea();
+    await lastTryBeforeSignOut();
+    expect(submit).not.toHaveBeenCalled();
+    expect(await queuedSubmit(A)).toEqual(ofKid(A, KID_A));
+    expect(await loadSavedExam(A)).toEqual(saved);
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('sends it when kid A signs in again', async () => {
+    await queueSubmit(ofKid(A, KID_A));
+    await queueSubmit(ofKid(B, KID_B));
+    submit.mockResolvedValue(null as never);
+    signIn(KID_A);
+    await openKidArea();
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(submit).toHaveBeenCalledWith(A, queued(A).answers, undefined);
+    expect(router.push).toHaveBeenCalledWith(`/kid/results/${A}`);
+    expect((await queuedSubmits()).map((q) => q.attempt_id)).toEqual([B]);
+  });
+
+  it('treats an entry written by an older build (version 1) as before', async () => {
+    await queueSubmit(queued(A));
+    await saveExam(A, saved, '2026-12-13T10:45:00.000Z');
+    submit.mockRejectedValueOnce(new AppError('not_found'));
+    signIn(KID_B);
+    await lastTryBeforeSignOut();
+    expect(submit).toHaveBeenCalledWith(A, queued(A).answers, undefined);
+    expect(await queuedSubmit(A)).toBeNull();
+    expect(await loadSavedExam(A)).toBeNull();
+  });
+
+  it("drops another kid's entry, with its saved answers, once it can no longer count", async () => {
+    await queueSubmit(ofKid(A, KID_A));
+    await saveExam(A, saved, '2026-12-13T10:45:00.000Z');
+    await deliverQueued(now, KID_B, Date.parse(queuedAt) + EXAM_KEEP_MS - 60_000);
+    expect(await queuedSubmit(A)).not.toBeNull();
+    await deliverQueued(now, KID_B, Date.parse(queuedAt) + EXAM_KEEP_MS + 60_000);
+    expect(submit).not.toHaveBeenCalled();
+    expect(await queuedSubmit(A)).toBeNull();
+    expect(await loadSavedExam(A)).toBeNull();
   });
 });
 

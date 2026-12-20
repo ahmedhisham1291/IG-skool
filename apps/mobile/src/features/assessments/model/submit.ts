@@ -54,13 +54,56 @@ export function isFinal(error: unknown): boolean {
   );
 }
 
-export const queuedSubmitSchema = z.strictObject({
-  v: z.literal(1),
+/**
+ * How long the phone keeps an exam's answers and its queued submission once they may be stale: a
+ * week. An attempt is open for its time limit (at most 4 hours) and the grace (EXAM_GRACE_S), so a
+ * week past is far beyond any attempt that could still count, with room for a wrong phone clock.
+ * The one bound for the saved answers (docs/adr/0095) and another kid's waiting entry (adr 0054).
+ */
+export const EXAM_KEEP_MS = 7 * 24 * 60 * 60 * 1000;
+
+const queuedFields = {
   attempt_id: z.uuid(),
   answers: z.array(submittedAnswer).max(100),
   queued_at: z.string().max(40),
-});
+};
+
+/**
+ * A queued submission. Version 2 carries the kid's id, so it is sent only in that kid's session
+ * (docs/adr/0054, addendum); version 1, written by older builds, goes to whoever signs in.
+ */
+export const queuedSubmitSchema = z.discriminatedUnion('v', [
+  z.strictObject({ v: z.literal(1), ...queuedFields }),
+  z.strictObject({ v: z.literal(2), kid_id: z.uuid(), ...queuedFields }),
+]);
 export type QueuedSubmit = z.infer<typeof queuedSubmitSchema>;
+
+/**
+ * The submission the exam screen queues, before its first send, marked with the signed-in kid.
+ * Without a session (never on the exam screen) it is a version 1 entry, as before.
+ */
+export function queuedOf(
+  attemptId: string,
+  kidId: string | null,
+  answers: QueuedSubmit['answers'],
+  now = new Date(),
+): QueuedSubmit {
+  const fields = { attempt_id: attemptId, answers, queued_at: now.toISOString() };
+  return kidId ? { v: 2, kid_id: kidId, ...fields } : { v: 1, ...fields };
+}
+
+/**
+ * Whether the signed-in kid may send this entry (and drop it when the server refuses it for
+ * good). Another kid's entry is neither sent nor removed: it waits for its owner's sign-in.
+ */
+export function isOwnedBy(queued: QueuedSubmit, kidId: string | null): boolean {
+  return queued.v === 1 || queued.kid_id === kidId;
+}
+
+/** Whether a waiting entry can no longer count: queued more than EXAM_KEEP_MS ago. */
+export function isStale(queued: QueuedSubmit, now: number): boolean {
+  return now - Date.parse(queued.queued_at) > EXAM_KEEP_MS;
+}
 
 /** A queued submission read back, or null when it is missing or not in the expected shape. */
 export function readQueued(text: string | null): QueuedSubmit | null {

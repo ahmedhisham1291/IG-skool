@@ -2,6 +2,7 @@
 // Pure, so every case is covered by tests. The server enforces the same rules (strong_session()).
 
 import type { Role } from '@ig-skool/shared';
+import { isAdultRole } from '@/lib/roles';
 import type { Gate, RoleGroup } from './types';
 import { whatsappOffered } from './whatsapp';
 
@@ -37,10 +38,8 @@ export function canOpenSecurity(gate: Gate): boolean {
   return routeFor(gate) === HOME[gate.role];
 }
 
-const ADULT_ROLES: readonly Role[] = ['parent', 'teacher', 'editor', 'admin'];
-
 export function isAdult(role: Role): boolean {
-  return ADULT_ROLES.includes(role);
+  return isAdultRole(role);
 }
 
 /** The phone app's home group for a role; editors and admins work in the web panel. */

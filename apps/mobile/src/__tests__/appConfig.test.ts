@@ -85,12 +85,13 @@ describe('app config', () => {
     );
   });
 
-  it('keeps Expo Observe off unless APP_OBSERVE is on', () => {
+  it('never grants Observe consent in the build, even with APP_OBSERVE on', () => {
     const plugin = (vars: Parameters<typeof buildConfig>[0]) =>
       buildConfig(vars).plugins?.find((p) => Array.isArray(p) && p[0] === 'expo-observe');
     expect(plugin({})).toEqual(['expo-observe', { consent: 'not-granted' }]);
     expect(plugin({ APP_OBSERVE: 'yes' })).toEqual(['expo-observe', { consent: 'not-granted' }]);
-    expect(plugin({ APP_OBSERVE: 'on' })).toEqual(['expo-observe', { consent: 'granted' }]);
+    // The app grants it at run time, for an adult's session only (lib/observe.ts).
+    expect(plugin({ APP_OBSERVE: 'on' })).toEqual(['expo-observe', { consent: 'not-granted' }]);
     expect(buildConfig({ APP_OBSERVE: 'on' }).extra).toEqual({ observe: true });
   });
 });

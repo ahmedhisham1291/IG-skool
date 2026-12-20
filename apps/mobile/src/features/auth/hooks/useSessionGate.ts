@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { setMonitoringRole } from '@/lib/monitoring';
+import { observeForRole } from '@/lib/observe';
 import { authKeys } from '../api/keys';
 import { isRegisteredKidSession } from '../api/kidSignIn';
 import { fetchSecondStep } from '../api/mfa';
@@ -40,6 +42,12 @@ export function useSessionGate(): GateResult {
   const role = profile.data?.role;
   // Monitoring events carry the role and nothing else about the person.
   setMonitoringRole(signedIn ? (role ?? null) : null);
+  // Expo Observe measures only an adult's session: decided once the role, or signed out, is known.
+  const observedRole = signedIn ? (role ?? null) : null;
+  const roleKnown = ready && (session === null || role !== undefined);
+  useEffect(() => {
+    if (roleKnown) observeForRole(observedRole);
+  }, [roleKnown, observedRole]);
   const adult = role !== undefined && isAdult(role);
   const kid = role === 'kid';
 
