@@ -100,3 +100,10 @@ test('a chapter exam is built only when its pool fills a size', () => {
       if (e.status === 'build') assert.ok(e.pool_marks >= e.marks);
     }
 });
+
+test('a table cell escapes a backslash and a pipe', async () => {
+  const { esc } = await import('./markdown.mjs');
+  assert.equal(esc('a|b'), 'a\\|b');
+  assert.equal(esc('\\frac{1}{2}'), '\\\\frac{1}{2}');
+  assert.equal(esc('x\\|y'), 'x\\\\\\|y');
+});

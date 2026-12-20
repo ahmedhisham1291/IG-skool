@@ -1,6 +1,7 @@
 // The plain-language lesson map for the owner, written from lesson-map.json (docs/adr/0112).
 
-const esc = (x) => String(x).replace(/\|/g, '\\|');
+/** A table cell: a backslash first, then a pipe, so neither breaks the Markdown table. */
+export const esc = (x) => String(x).replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
 const mmss = (s) => `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`;
 const CLASS = { a: 'a: usable as it is', b: 'b: usable cut short', c: 'c: needs a new video' };
 
