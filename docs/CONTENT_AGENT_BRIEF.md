@@ -454,6 +454,40 @@ pnpm --filter @ig-skool/web labs    # Playwright: needs Google Chrome
 `apps/web/e2e/labs.spec.ts` expects exactly 4 labs today and walks each lab's main path. A new
 lab must add its own path test there and raise that count; otherwise CI fails.
 
+### A lab for one one-topic lesson (the lab standard, approved by the owner)
+
+The 31 older labs stay as they are, on their recap items (docs/adr/0112). Every new lesson lab is
+written to this standard with the lab kit (docs/adr/0113). The four approved pilots (Solving
+equations, Multiplying decimals, Area of a circle, Perimeter) are the examples; until their lesson
+folders exist they are on branch `w190-lab-standard-pilot` in `pilots/labs/`.
+
+- **One idea**, the same as the lesson's video and its one book topic. Each tab names the one topic
+  it practises in the lab's README table.
+- **The same shell**: write `lab.src.html` with `<!-- lab-kit: css -->` in the head and
+  `<!-- lab-kit: js -->` before the lab's script, run `node tooling/labs/kit.mjs`, then
+  `node tooling/labs/labs.mjs`, and commit `lab.src.html`, `lab.html` and the generated files.
+  Tabs: 2 to 4 guided steps, "Try it: Practice" with 4 to 6 challenges, and optionally "Your turn:
+  Free play"; tab names of one or two words so they fit one line at 390 points.
+- **Hands on**: the kid does the maths by dragging or tapping pieces of the scene (`Kit.pieces`),
+  and sees the result at once, computed from the real model. Buttons are for choices only.
+  Discovery comes before the rule.
+- **Goal and feedback**: one goal sentence per step; harder challenges as they go (guided, a
+  mistake to fix, no help, free play); a kind reason for a wrong move, a Hint, and after success
+  the check (substitution, estimate, units) and a "why it works" line. The working goes line by
+  line in `#work`.
+- **Fun and world**: the characters and places of the lesson's video (Omar, Teta, the ginger cat,
+  Egyptian places) speak in the bubble above the scene (`Kit.say`), which stays in view; humour in
+  the reactions, never in the way; short sentences, no exclamation marks, no emoji.
+- **Exact maths**: all numbers in one `<script type="application/json" id="lab-data">`, every
+  answer computed, `Kit.check` at start, and a `lab.test.mjs` next to the lab that recomputes every
+  answer and compares it with the video and book facts (CI runs `content/**/lab.test.mjs`). Prove
+  it once by changing a number: the test must fail.
+- **Screens**: walked by touch at 360, 390, 430 and 820 points with no sideways scroll, targets of
+  44 points, reduced motion respected; a path test in `apps/web/e2e/` that plays every challenge,
+  with the touch helpers of `lab-helpers.ts`; screenshots looked at.
+- **Not**: sliders with nothing to find, a quiz in disguise, a wall of text, two topics, timers,
+  lives or confetti.
+
 ## 9. Videos
 
 Sources: `video/script.md` and `video/scenes.js`. Renderer: `tooling/lesson-video` (README there).

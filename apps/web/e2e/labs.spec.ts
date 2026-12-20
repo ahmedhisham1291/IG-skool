@@ -1,76 +1,11 @@
 // The lesson labs at phone and tablet size (W47): each page runs under the lab policy with the
 // bundled fonts, loads nothing from the network, logs no error, keeps tap targets at 44 points,
 // fits the screen at twice the text size, and its main paths give the right answers.
-import { expect, test, type Page } from '@playwright/test';
-import { LAB_SLUGS, withLabFonts } from '@ig-skool/shared';
+import { expect, test } from '@playwright/test';
+import { LAB_SLUGS } from '@ig-skool/shared';
 
-import { LAB_FONT_CSS, LAB_PAGES } from '../src/features/labs/model/pages.generated';
-import { LAB_CSP } from '../src/lib/security-headers';
-
-const URL = 'https://lab.test/';
-
-interface Lab {
-  problems: string[];
-  messages: () => Promise<string[]>;
-}
-
-async function openLab(page: Page, slug: string): Promise<Lab> {
-  const problems: string[] = [];
-  page.on('console', (m) => {
-    if (m.type() === 'error' || m.type() === 'warning') problems.push(`console: ${m.text()}`);
-  });
-  page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
-  await page.route('**/*', async (route) => {
-    if (route.request().url() !== URL) {
-      problems.push(`request: ${route.request().url()}`);
-      return route.abort();
-    }
-    return route.fulfill({
-      contentType: 'text/html; charset=utf-8',
-      headers: { 'Content-Security-Policy': LAB_CSP },
-      body: withLabFonts(LAB_PAGES[slug] ?? '', LAB_FONT_CSS),
-    });
-  });
-  // The phone app's bridge: the lab reports its progress through it.
-  await page.addInitScript(() => {
-    const sent: string[] = [];
-    Object.assign(window, {
-      __sent: sent,
-      ReactNativeWebView: { postMessage: (m: string) => sent.push(m) },
-    });
-  });
-  await page.goto(URL);
-  return {
-    problems,
-    messages: () => page.evaluate(() => (window as unknown as { __sent: string[] }).__sent),
-  };
-}
-
-/** Visible controls smaller than 44 by 44 CSS pixels. */
-function smallTargets(page: Page) {
-  return page.evaluate(() =>
-    [...document.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')]
-      .map((e) => ({ e, r: e.getBoundingClientRect() }))
-      .filter(({ r }) => r.width > 0 && (r.width < 43.5 || r.height < 43.5))
-      .map(({ e }) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 40)),
-  );
-}
-
-/** Drags a slider with one finger, from one fraction of its width to another. */
-async function touchDrag(page: Page, selector: string, from: number, to: number) {
-  const target = page.locator(selector);
-  await target.scrollIntoViewIfNeeded();
-  const box = await target.boundingBox();
-  if (!box) throw new Error(`no ${selector}`);
-  const cdp = await page.context().newCDPSession(page);
-  const at = (f: number) => [{ x: box.x + box.width * f, y: box.y + box.height / 2 }];
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(from) });
-  for (let i = 1; i <= 10; i += 1) {
-    const f = from + ((to - from) * i) / 10;
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(f) });
-  }
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-}
+import { LAB_PAGES } from '../src/features/labs/model/pages.generated';
+import { openLab, smallTargets, touchDrag } from './lab-helpers';
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
