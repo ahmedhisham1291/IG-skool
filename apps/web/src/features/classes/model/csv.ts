@@ -19,11 +19,7 @@ export function classCsv(grid: ClassGrid): string {
     t.completed,
     t.grade,
     t.lastActivity,
-    ...grid.lessons.flatMap((l) => [
-      t.lessonStatus(l.title),
-      t.lessonQuiz(l.title),
-      t.lessonExam(l.title),
-    ]),
+    ...grid.lessons.flatMap((l) => [t.lessonStatus(l.title), t.lessonQuiz(l.title)]),
   ];
   const kids = grid.kids.map((kid) => [
     kid.name,
@@ -33,9 +29,7 @@ export function classCsv(grid: ClassGrid): string {
     kid.lastActivityAt,
     ...grid.lessons.flatMap((l) => {
       const cell = kid.cells[l.id];
-      return cell
-        ? [strings.classes.status[cell.status], cell.bestQuizPct, cell.bestExamPct]
-        : [null, null, null];
+      return cell ? [strings.classes.status[cell.status], cell.bestQuizPct] : [null, null];
     }),
   ]);
   const averages = [
@@ -46,7 +40,7 @@ export function classCsv(grid: ClassGrid): string {
     null,
     ...grid.lessons.flatMap((l) => {
       const a = grid.averages.lessons[l.id];
-      return [tenth(a?.completedPct ?? null), null, tenth(a?.examPct ?? null)];
+      return [tenth(a?.completedPct ?? null), tenth(a?.quizPct ?? null)];
     }),
   ];
   return toCsv([header, ...kids, averages]);

@@ -40,7 +40,7 @@ function lesson(
   section: string,
   position: number,
   status: LessonProgressRow['status'],
-  exam: number | null,
+  quiz: number | null,
 ): LessonProgressRow {
   return {
     kid_id: kid,
@@ -53,11 +53,12 @@ function lesson(
     lesson_position: position,
     watched_pct: status === 'not_started' ? 0 : 95,
     last_position_s: 0,
-    quiz_attempts_submitted: 0,
-    best_quiz_pct: null,
-    exam_attempts_used: exam === null ? 0 : 1,
-    exam_max_attempts: 2,
-    best_exam_pct: exam,
+    quiz_attempts_submitted: quiz === null ? 0 : 1,
+    best_quiz_pct: quiz,
+    // A one-topic lesson has no exam (docs/adr/0112): the grade of a lesson is its best quiz.
+    exam_attempts_used: 0,
+    exam_max_attempts: null,
+    best_exam_pct: null,
     completed_at: status === 'completed' ? '2026-12-01T10:00:00Z' : null,
     last_activity_at: null,
     status,
@@ -92,16 +93,20 @@ describe('class grid', () => {
   it('orders lessons by section and position and fills each kid’s cells', () => {
     expect(grid.lessons.map((l) => l.id)).toEqual([L1, L2]);
     expect(grid.kids.map((k) => k.name)).toEqual(['Omar', 'Laila', '=cmd']);
-    expect(grid.kids[0]?.cells[L1]).toMatchObject({ status: 'completed', bestExamPct: 90 });
+    expect(grid.kids[0]?.cells[L1]).toEqual({
+      status: 'completed',
+      watchedPct: 95,
+      bestQuizPct: 90,
+    });
   });
 
   it('averages across kids, ignoring grades that do not exist yet', () => {
     expect(grid.averages.completedPct).toBe(50);
     expect(grid.averages.gradePct).toBe(70);
     expect(grid.averages.lessons[L1]?.completedPct).toBeCloseTo(200 / 3, 10);
-    expect(grid.averages.lessons[L1]?.examPct).toBe(75);
+    expect(grid.averages.lessons[L1]?.quizPct).toBe(75);
     expect(grid.averages.lessons[L2]?.completedPct).toBeCloseTo(100 / 3, 10);
-    expect(grid.averages.lessons[L2]?.examPct).toBe(70);
+    expect(grid.averages.lessons[L2]?.quizPct).toBe(70);
     expect(average([null, null])).toBeNull();
   });
 
@@ -154,10 +159,14 @@ describe('csv', () => {
   it('writes one row per kid and the class averages', () => {
     const lines = classCsv(buildClassGrid(progress)).replace('﻿', '').trimEnd().split('\r\n');
     expect(lines).toHaveLength(5);
-    expect(lines[0]).toContain('Area of a circle: best exam (%)');
-    expect(lines[1]).toBe('Omar,omar_h,100,80,,Completed,,90,Completed,,70');
+    expect(lines[0]).toBe(
+      'Student,Username,Lessons completed (%),Average unit test grade (%),Last active (UTC),' +
+        'Area of a circle: status,Area of a circle: best quiz (%),' +
+        'Simultaneous equations: status,Simultaneous equations: best quiz (%)',
+    );
+    expect(lines[1]).toBe('Omar,omar_h,100,80,,Completed,90,Completed,70');
     expect(lines[3]?.startsWith("'=cmd,'=cmd,0,,")).toBe(true);
-    expect(lines[4]).toBe('Class average,,50,70,,66.7,,75,33.3,,70');
+    expect(lines[4]).toBe('Class average,,50,70,,66.7,75,33.3,70');
   });
 
   it('names the file from the class with safe characters only', () => {

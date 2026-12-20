@@ -111,7 +111,7 @@ describe('the class grid reads every row', () => {
     for (const kid of grid.kids) expect(Object.keys(kid.cells)).toHaveLength(40);
     // Every kid finished every lesson: no lesson average is pulled down by missing kids.
     for (const lesson of grid.lessons) {
-      expect(grid.averages.lessons[lesson.id]).toEqual({ completedPct: 100, examPct: 90 });
+      expect(grid.averages.lessons[lesson.id]).toEqual({ completedPct: 100, quizPct: 80 });
     }
     // The export writes a status for every cell: no empty lesson column in any kid's line.
     const lines = classCsv(grid).trim().split(/\r?\n/);

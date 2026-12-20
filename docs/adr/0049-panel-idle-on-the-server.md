@@ -28,3 +28,26 @@ CLAUDE.md asks the web panel to sign out after 30 idle minutes. The route guard 
 
 - Every panel request writes at most once a minute; every adult request elsewhere costs one more primary-key probe in a table holding one row per open panel session.
 - An old panel build calling `my_access()` keeps working (it stays), but sets no row, so the migration ships before or with the web build that calls `panel_access()`.
+
+## Addendum (review of 20 December, night): the proxy runs on every path but the named static ones
+
+The proxy's matcher also skipped any path ending in an image or font extension. `apps/web` has no
+`public/` folder, so that clause served no file; it only let a route whose last segment ends in
+`.png` or the like (`/admin/content/x.png` fills `[subjectId]`) render without the proxy: no
+Content-Security-Policy and no `panel_access()` call, while Next still ran the page's server
+actions there.
+
+- The matcher now skips exactly what Next serves by name without a page: `/_next/static/…`,
+  `/_next/image`, `/favicon.ico` (the one file-based metadata route), `/robots.txt` (no route today;
+  it answers 404 with the static headers, and a crawler should not meet a sign-in redirect) and
+  `/api/health`. Every other path runs the proxy, whatever its extension. `src/proxy.test.ts` pins
+  this with Next's own matcher (`unstable_doesMiddlewareMatch`).
+- A future static file (a `public/` folder, a new metadata route) is added to the matcher by name,
+  never by extension.
+- No second check in the actions: the idle rule already holds there. `session_strength()` answers
+  null for a panel session idle past the limit, so `strong_session()` is false, `getCurrentStaff()`
+  answers null and `staffClient()` refuses with `unauthenticated` (and RLS returns nothing), as
+  `supabase/tests/184_panel_idle.test.sql` proves. Calling `panel_access()` from the actions too
+  would add a round trip to every action for no new refusal. What the matcher change adds is that a
+  page at such a path gets its policy header and that the proxy, not a later check, signs the idle
+  session out.

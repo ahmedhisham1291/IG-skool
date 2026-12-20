@@ -12,8 +12,8 @@ import { CLASS_ROUTES } from '../model/routes';
 
 // Kids by lessons (docs/DESIGN.md, "Layout": hairline rows 44 high, a sticky header). The
 // student column stays in place while the lessons scroll sideways. Each lesson cell shows the
-// lesson's progress as a small arc and the best exam grade; the last row holds the class
-// averages.
+// lesson's progress as a small arc and the best quiz grade (a lesson has no exam, docs/adr/0112);
+// the last row holds the class averages.
 
 const t = strings.classes.grid;
 
@@ -106,7 +106,7 @@ function ProgressGrid({ grid, classId, sort, onSort }: ProgressGridProps) {
               {grid.lessons.map((lesson) => {
                 const cell = kid.cells[lesson.id];
                 const status = strings.classes.status[cell?.status ?? 'not_started'];
-                const grade = cell?.bestExamPct ?? null;
+                const grade = cell?.bestQuizPct ?? null;
                 return (
                   <td
                     key={lesson.id}
@@ -114,7 +114,7 @@ function ProgressGrid({ grid, classId, sort, onSort }: ProgressGridProps) {
                     aria-label={t.cellLabel(
                       lesson.title,
                       status,
-                      grade === null ? t.noExam : formatPct(grade),
+                      grade === null ? t.noQuiz : formatPct(grade),
                     )}
                   >
                     <span className="flex items-center gap-2.5">
@@ -161,7 +161,7 @@ function ProgressGrid({ grid, classId, sort, onSort }: ProgressGridProps) {
                 >
                   <span className="flex items-center gap-2.5">
                     <Arc value={(avg?.completedPct ?? 0) / 100} size={20} decorative />
-                    {formatPct(avg?.examPct ?? null)}
+                    {formatPct(avg?.quizPct ?? null)}
                   </span>
                 </td>
               );

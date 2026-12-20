@@ -55,7 +55,7 @@ describe('class pages never show full marks before they are reached', () => {
         avg_best_exam_pct: ALMOST,
       })),
       lessons: mockClassProgress.lessons.map((row) =>
-        row.best_exam_pct === null ? row : { ...row, best_exam_pct: ALMOST },
+        row.best_quiz_pct === null ? row : { ...row, best_quiz_pct: ALMOST },
       ),
     };
     render(<ClassScreen progress={progress} attachmentsOn={false} />);
