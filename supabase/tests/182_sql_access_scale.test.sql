@@ -76,8 +76,8 @@ set local enable_seqscan = on;
 create function pg_temp.may_read(p_user text, p_lesson uuid) returns boolean language sql as $$
   select public.attachment_may_read(tests.uid(p_user), p_lesson, null, null, tests.uid('editor'))
 $$;
-select is(pg_temp.may_read('kid1', '30000000-0000-4000-8000-000000000183'), false,
-  'a Year 7 kid gets no link to a Year 8 lesson''s attachment');
+select is(pg_temp.may_read('kid1', '30000000-0000-4000-8000-000000000183'), true,
+  'W191: a Year 7 kid gets a link to a Year 8 lesson''s attachment');
 select is(pg_temp.may_read('kid1', tests.uid('lesson1')), true,
   'a Year 7 kid still gets their own year''s lesson attachment');
 select is(
@@ -90,7 +90,7 @@ select is(
 update public.profiles set school_year = 8 where id = tests.uid('kid1');
 select is(
   array[pg_temp.may_read('kid1', '30000000-0000-4000-8000-000000000183'), pg_temp.may_read('kid1', tests.uid('lesson1'))],
-  array[true, false], 'after a move to Year 8 the kid gets Year 8 attachments and not Year 7 ones'
+  array[true, true], 'W191: after a move to Year 8 the kid gets Year 8 and Year 7 attachments'
 );
 update public.profiles set school_year = 7 where id = tests.uid('kid1');
 
@@ -115,11 +115,12 @@ select is(
     public.year_allows_lesson(tests.uid('kid1'), tests.uid('lesson1')),
     public.year_allows_lesson(tests.uid('kid1'), '30000000-0000-4000-8000-000000000183')
   ],
-  array[true, false], 'a kid asking about themselves gets their own year''s answer'
+  array[true, true], 'W191: a kid asking about themselves gets true for every year'
 );
 select is(
   (select array_agg(id order by id) from public.subjects where id in (tests.uid('subject'), '30000000-0000-4000-8000-000000000181')),
-  array[tests.uid('subject')], 'a kid still reads their own year''s subject and not another year''s'
+  (select array_agg(id order by id) from (values (tests.uid('subject')), ('30000000-0000-4000-8000-000000000181'::uuid)) v(id)),
+  'W191: a kid reads their own year''s subject and another year''s'
 );
 select tests.clear_authentication();
 -- The service role has no usage on schema tests: kid1 and lesson1 are written out.
@@ -130,7 +131,7 @@ select is(
     public.year_allows_lesson('10000000-0000-4000-8000-000000000007', '30000000-0000-4000-8000-000000000183'),
     public.can_access_lesson('10000000-0000-4000-8000-000000000007', '30000000-0000-4000-8000-000000000183')
   ],
-  array[true, false, false], 'the service role still gets the true answer for any user'
+  array[true, true, true], 'the service role still gets the true answer for any user (W191: every year)'
 );
 reset role;
 
