@@ -9,6 +9,7 @@ import { advance, call, setup, type TestEnv } from '../_shared/testing/fakes.ts'
 import { LEARN } from '../_shared/testing/fake_learning.ts';
 import {
   answer,
+  finishQuiz,
   KID1,
   KID3,
   registerKid3,
@@ -112,7 +113,7 @@ Deno.test(
     for (let i = 0; i < 3; i++) {
       const data = await startPool(env, LEARN.quiz1);
       tries.push(data.questions.map((q) => q.question_id).sort());
-      assert.equal((await submit(env, data.attempt.id)).status, 200);
+      await finishQuiz(env, data, (id) => rightAnswer(id).answer);
       advance(env, 60_000);
     }
     assert.deepEqual(tries[2], tries[0]);

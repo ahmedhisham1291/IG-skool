@@ -5,6 +5,7 @@ import { advance, IDS, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
 import {
   answer,
+  finishQuiz,
   KID1,
   KID3,
   registerKid3,
@@ -139,34 +140,84 @@ Deno.test('submit-attempt: two submissions at once store one result', async () =
   assert.equal(env.learning.answers.length, 3);
 });
 
-Deno.test('submit-attempt: a submitted quiz completes a watched lesson (adr 0112)', async () => {
+function completedAt(env: TestEnv): string | null | undefined {
+  return env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at;
+}
+
+function statusOf(env: TestEnv, id: string): string | undefined {
+  return env.learning.attempts.find((a) => a.id === id)?.status;
+}
+
+Deno.test(
+  'submit-attempt: an empty quiz hand-in is refused and completes nothing (S-2)',
+  async () => {
+    const env = setup();
+    watched(env, 92);
+    const { attempt } = await start(env, LEARN.quiz1);
+    for (const answers of [undefined, []]) {
+      const res = await submit(env, attempt.id, answers);
+      assert.equal(res.body.error?.code, 'bad_request', JSON.stringify(res.body));
+    }
+    assert.equal(statusOf(env, attempt.id), 'in_progress');
+    assert.equal(completedAt(env), null, 'the lesson is not completed');
+  },
+);
+
+Deno.test('submit-attempt: a quiz with a question left unanswered stays open', async () => {
   const env = setup();
   watched(env, 92);
   const { attempt } = await start(env, LEARN.quiz1);
-  await submit(env, attempt.id, []);
-  assert.equal(
-    env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at,
-    env.world.clock.toISOString(),
-  );
+  await answer(env, attempt.id, LEARN.qNum, { text: '0.4' });
+  const res = await submit(env, attempt.id);
+  assert.equal(res.body.error?.code, 'bad_request');
+  assert.equal(statusOf(env, attempt.id), 'in_progress');
+  assert.equal(completedAt(env), null);
+  // The kid can still finish it by answering.
+  const last = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+  assert.equal((last.body.data as { attempt: { status: string } }).attempt.status, 'submitted');
 });
 
-Deno.test('submit-attempt: an unwatched lesson is not completed', async () => {
+Deno.test(
+  'submit-attempt: closes a quiz whose only unanswered question was removed, and completes',
+  async () => {
+    const env = setup();
+    watched(env, 92);
+    const { attempt } = await start(env, LEARN.quiz1);
+    await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+    // An editor removes the drawn question the kid has not answered yet.
+    env.learning.links.set(
+      LEARN.quiz1,
+      (env.learning.links.get(LEARN.quiz1) ?? []).filter((l) => l.question_id !== LEARN.qNum),
+    );
+    const s = summary(await submit(env, attempt.id));
+    assert.equal(s.status, 'submitted');
+    assert.equal(s.score, 1);
+    assert.equal(s.max_score, 1);
+    assert.equal(completedAt(env), env.world.clock.toISOString());
+    const withAnswers = await submit(env, attempt.id, ALL_RIGHT.slice(0, 1));
+    assert.equal(withAnswers.body.error?.code, 'bad_request');
+  },
+);
+
+Deno.test('submit-attempt: a closed quiz handed in again returns its stored result', async () => {
+  const env = setup();
+  const started = await start(env, LEARN.quiz1);
+  const last = await finishQuiz(env, started);
+  const closed = (last.body.data as { attempt: unknown }).attempt;
+  advance(env, 60_000);
+  const again = await submit(env, started.attempt.id);
+  assert.equal(again.status, 200, JSON.stringify(again.body));
+  assert.deepEqual(summary(again), closed);
+  assert.equal(env.learning.answers.length, 2);
+});
+
+Deno.test('submit-attempt: an unwatched lesson is not completed by its quiz', async () => {
   const env = setup();
   watched(env, 50);
-  const { attempt } = await start(env, LEARN.quiz1);
-  await submit(env, attempt.id, []);
-  assert.equal(env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`)?.completed_at, null);
-});
-
-Deno.test('submit-attempt: closes a quiz with the answers it has', async () => {
-  const env = setup();
-  const { attempt } = await start(env, LEARN.quiz1);
-  await answer(env, attempt.id, LEARN.qNum, { text: '0.4' });
-  const s = summary(await submit(env, attempt.id));
-  assert.equal(s.status, 'submitted');
-  assert.equal(s.score, 2);
-  const withAnswers = await submit(env, attempt.id, ALL_RIGHT.slice(0, 1));
-  assert.equal(withAnswers.body.error?.code, 'bad_request');
+  const started = await start(env, LEARN.quiz1);
+  await finishQuiz(env, started);
+  assert.equal(statusOf(env, started.attempt.id), 'submitted');
+  assert.equal(completedAt(env), null);
 });
 
 Deno.test('submit-attempt: refuses duplicates and too many answers', async () => {

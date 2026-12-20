@@ -1,18 +1,21 @@
 // answer-question: a kid answers one question of their open quiz attempt. The answer is marked,
 // stored and returned with the worked solution. The first answer to a question stands: sending
 // it again returns the same result, a different one is refused. The answer to the last question
-// closes the attempt as submitted. An answer that arrives after the attempt was closed is refused,
-// and so is one for a lesson the kid can no longer reach, with the code start-attempt gives.
+// closes the attempt as submitted and may complete the lesson (adr 0112). An answer that arrives
+// after the attempt was closed is refused, and so is one for a lesson the kid can no longer reach
+// or a quiz an editor has hidden since, with start-attempt's forbidden code (adr 0050, addendum
+// of 20 December).
 import type { z } from 'zod';
 import { type AnswerInput, AppError } from '@ig-skool/shared';
 import {
+  completeByQuiz,
   markOne,
   newAnswer,
   requireKidAttempt,
   toMarkedAnswer,
   toSummary,
 } from '../_shared/attempts.ts';
-import { attemptQuestions } from '../_shared/attempt_questions.ts';
+import { attemptQuestions, everyAnswered } from '../_shared/attempt_questions.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
 
@@ -34,11 +37,12 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     const { attempt, assessment } = await requireKidAttempt(learning, caller.id, body.attempt_id);
     if (assessment.kind !== 'quiz')
       throw new AppError('bad_request', 'Exam answers are sent with submit-attempt.');
-    // A quiz has no deadline: each answer asks again whether the kid may still reach its lesson
-    // (another year, a hidden lesson, access ended), beside the read of the questions.
+    // A quiz has no deadline: each answer asks again whether the quiz is still published and the
+    // kid may still reach its lesson (another year, a hidden lesson, access ended), beside the
+    // read of the questions.
     const [questions, open] = await Promise.all([
       attemptQuestions(learning, attempt),
-      assessment.lesson_id
+      assessment.published && assessment.lesson_id
         ? learning.canAccessLesson(caller.id, assessment.lesson_id)
         : Promise.resolve(false),
     ]);
@@ -60,13 +64,13 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
         null,
       );
       stored = await learning.listAnswers(attempt.id);
-      const done = questions.every((q) => stored.some((a) => a.question_id === q.question_id));
-      if (done)
+      if (everyAnswered(questions, stored))
         current = await learning.scoreAttempt(attempt.id, {
           status: 'submitted',
           at: now.toISOString(),
         });
     }
+    await completeByQuiz(learning, current, assessment, now);
     const mine = stored.find((a) => a.question_id === question.question_id);
     if (!mine) throw new AppError('conflict', 'This attempt is closed.');
     if (!sameAnswer(mine.answer, body.answer))

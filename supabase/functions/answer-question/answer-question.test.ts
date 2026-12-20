@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { answerQuestionResponse, MAX_ANSWER_LENGTH } from '@ig-skool/shared';
 import { abuseTests } from '../_shared/testing/abuse.ts';
-import { setup } from '../_shared/testing/fakes.ts';
+import { IDS, setup } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
 import {
   answer,
@@ -112,10 +112,13 @@ Deno.test('answer-question: refuses exams, closed attempts and other questions',
   const quiz = await start(env, LEARN.quiz1);
   const other = await answer(env, quiz.attempt.id, LEARN.qExact, { text: '25pi' });
   assert.equal(other.body.error?.code, 'not_found');
-  await submit(env, quiz.attempt.id);
+  // Closed by its last answer; the overdue settle or a removed question close a quiz too.
+  await answer(env, quiz.attempt.id, LEARN.qNum, { text: '0.4' });
+  const stored = env.learning.attempts.find((a) => a.id === quiz.attempt.id)!;
+  stored.status = 'submitted';
   const closed = await answer(env, quiz.attempt.id, LEARN.qMcq, { choice: 'b' });
   assert.equal(closed.body.error?.code, 'conflict');
-  assert.equal(env.learning.answers.length, 0);
+  assert.equal(env.learning.answers.length, 1);
 });
 
 Deno.test("answer-question: another kid's attempt and unknown ids answer not_found", async () => {
@@ -154,11 +157,19 @@ Deno.test(
   async () => {
     const env = setup();
     const { attempt } = await start(env, LEARN.quiz1);
-    // The answer is read against the open quiz; the quiz is handed in before it is stored.
-    env.learning.beforeStore = () => submit(env, attempt.id);
+    await answer(env, attempt.id, LEARN.qNum, { text: '0.4' });
+    // The answer is read against the open quiz; an editor removes it from the quiz and the quiz
+    // is handed in before the answer is stored.
+    env.learning.beforeStore = () => {
+      env.learning.links.set(
+        LEARN.quiz1,
+        (env.learning.links.get(LEARN.quiz1) ?? []).filter((l) => l.question_id !== LEARN.qMcq),
+      );
+      return submit(env, attempt.id);
+    };
     const res = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
     assert.equal(res.status, 409);
-    assert.equal(env.learning.answers.length, 0, 'no answer is stored after the quiz was closed');
+    assert.equal(env.learning.answers.length, 1, 'no answer is stored after the quiz was closed');
     assert.equal(env.learning.attempts[0]?.status, 'submitted');
   },
 );
@@ -192,4 +203,42 @@ Deno.test('answer-question: an answer given before access ended is not sent agai
   const again = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
   assert.equal(again.body.error?.code, 'forbidden');
   assert.equal(again.body.data, undefined);
+});
+
+Deno.test('answer-question: a quiz hidden while it is open takes no more answers', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.quiz1);
+  await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+  // An editor hides the quiz alone; the lesson stays live.
+  env.learning.assessments.get(LEARN.quiz1)!.published = false;
+  for (const [question, value] of [
+    [LEARN.qNum, { text: '0.4' }],
+    [LEARN.qMcq, { choice: 'b' }],
+  ] as const) {
+    const res = await answer(env, attempt.id, question, value);
+    assert.equal(res.status, 403);
+    assert.equal(res.body.error?.code, 'forbidden', 'the code the quiz shows as no longer open');
+    assert.equal(res.body.data, undefined, 'no worked solution is revealed');
+  }
+  assert.equal(env.learning.answers.length, 1, 'nothing more is stored');
+  assert.equal(env.learning.attempts[0]?.status, 'in_progress');
+});
+
+Deno.test('answer-question: the last answer completes a watched lesson (adr 0112)', async () => {
+  const env = setup();
+  env.learning.progress.set(`${IDS.kid1}:${LEARN.lesson1}`, {
+    kid_id: IDS.kid1,
+    lesson_id: LEARN.lesson1,
+    watched_s: 552,
+    watched_pct: 92,
+    last_position_s: 0,
+    completed_at: null,
+    updated_at: env.world.clock.toISOString(),
+  });
+  const started = await start(env, LEARN.quiz1);
+  await answer(env, started.attempt.id, LEARN.qMcq, { choice: 'a' });
+  const progress = () => env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`);
+  assert.equal(progress()?.completed_at, null, 'not before the quiz is closed');
+  await answer(env, started.attempt.id, LEARN.qNum, { text: '0.4' });
+  assert.equal(progress()?.completed_at, env.world.clock.toISOString());
 });

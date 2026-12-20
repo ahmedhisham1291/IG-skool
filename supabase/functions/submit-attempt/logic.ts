@@ -1,8 +1,10 @@
 // submit-attempt: a kid hands in an attempt. For an exam every answer comes in this call and is
 // marked here; it counts as submitted until EXAM_GRACE_S after the deadline, and later it is
-// stored as expired (marked, but it counts for neither grade nor completion). A quiz is closed
-// with the answers it already has. A closed attempt answers with its stored result, so a
-// repeated call changes nothing. An answer to a question that is no longer in the exam is left
+// stored as expired (marked, but it counts for neither grade nor completion). A quiz closes by
+// its answers in answer-question; here it is closed only when every question of its draw that
+// still exists has an answer (the way out when an editor removed the last unanswered one), and
+// otherwise refused (adr 0050, addendum of 20 December). A closed attempt answers with its stored
+// result, so a repeated call changes nothing. An answer to a question that is no longer in the exam is left
 // out, and so is one whose key cannot be marked: score_attempt() counts neither in the score or
 // in max_score (adr 0047), and the unmarkable question is logged for staff to repair.
 import type { z } from 'zod';
@@ -13,35 +15,18 @@ import {
   SUBMIT_ATTEMPT_MAX_BODY_BYTES,
 } from '@ig-skool/shared';
 import {
-  completeIfDone,
+  completeByQuiz,
   markOne,
   newAnswer,
   requireKidAttempt,
   toSummary,
   withinTime,
 } from '../_shared/attempts.ts';
-import { attemptQuestions } from '../_shared/attempt_questions.ts';
+import { attemptQuestions, everyAnswered } from '../_shared/attempt_questions.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
-import type {
-  Assessment,
-  AssessmentQuestion,
-  Attempt,
-  LearningStore,
-  StoredAnswer,
-} from '../_shared/learning_ports.ts';
+import type { AssessmentQuestion, StoredAnswer } from '../_shared/learning_ports.ts';
 import { input, type output } from './schema.ts';
-
-/** A submitted quiz may complete its lesson (adr 0112). Run again on a repeated call, in case it was cut short. */
-async function completeLesson(
-  learning: LearningStore,
-  attempt: Attempt,
-  assessment: Assessment,
-  now: Date,
-): Promise<void> {
-  if (attempt.status === 'submitted' && assessment.kind === 'quiz' && assessment.lesson_id)
-    await completeIfDone(learning, attempt.kid_id, assessment.lesson_id, now);
-}
 
 /** Marks the answers; a question whose key the engine refuses is returned in `unmarkable`. */
 async function markAll(
@@ -89,12 +74,17 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     if (assessment.kind === 'quiz' && answers.length > 0)
       throw new AppError('bad_request', 'Quiz answers are sent with answer-question.');
     if (attempt.status !== 'in_progress') {
-      await completeLesson(ctx.learning, attempt, assessment, now);
+      await completeByQuiz(learning, attempt, assessment, now);
       return { attempt: toSummary(attempt, assessment) };
     }
 
     // Only the questions drawn for this attempt count (adr 0115); any other answer is left out.
     const questions = await attemptQuestions(learning, attempt);
+    if (
+      assessment.kind === 'quiz' &&
+      !everyAnswered(questions, await learning.listAnswers(attempt.id))
+    )
+      throw new AppError('bad_request', 'A quiz is closed by answering every question.');
     const byId = new Map(questions.map((q) => [q.question_id, q]));
     // An editor may remove a question while the exam is open: its answer is left out, so the
     // kid's other answers still count and the attempt is never lost to a refused submission.
@@ -110,7 +100,7 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       { status, at: now.toISOString() },
       unmarkable,
     );
-    await completeLesson(learning, closed, assessment, now);
+    await completeByQuiz(learning, closed, assessment, now);
     return { attempt: toSummary(closed, assessment) };
   },
 };

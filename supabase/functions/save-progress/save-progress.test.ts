@@ -3,7 +3,7 @@ import { HEARTBEAT_SLACK_S, saveProgressResponse } from '@ig-skool/shared';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { advance, call, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
-import { KID1, start, submit } from '../_shared/testing/learning_calls.ts';
+import { finishQuiz, KID1, start } from '../_shared/testing/learning_calls.ts';
 import { spec } from './logic.ts';
 
 abuseTests({
@@ -110,9 +110,9 @@ Deno.test(
     assert.equal(watched.watched_pct, 90.83);
     assert.equal(watched.completed_at, null, 'the quiz is not submitted yet');
 
-    const { attempt } = await start(env, LEARN.quiz1);
+    const started = await start(env, LEARN.quiz1);
     advance(env, 60_000);
-    await submit(env, attempt.id, []);
+    await finishQuiz(env, started);
     const doneAt = env.world.clock.toISOString();
     advance(env, 10_000);
     assert.equal((await save(env, 550)).completed_at, doneAt);
@@ -121,8 +121,7 @@ Deno.test(
 
 Deno.test('save-progress: a submitted quiz then 90% watched completes the lesson', async () => {
   const env = setup();
-  const { attempt } = await start(env, LEARN.quiz1);
-  await submit(env, attempt.id, []);
+  await finishQuiz(env, await start(env, LEARN.quiz1));
   await save(env, 10);
   advance(env, 600_000);
   assert.equal((await save(env, 400)).completed_at, null);

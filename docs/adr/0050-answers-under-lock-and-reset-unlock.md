@@ -20,3 +20,25 @@
 - Locking per client address: the password hook has no address.
 - Dropping the hard lock and relying on Turnstile and Auth's limits: weaker against a slow guess at one account.
 - A trigger on the recovery itself (`recovery_sent_at`, or the one-time token being used): a used code without a new password proves the mailbox too, but our apps always set a new password in the same flow, and a password write is the one signal that every path shares.
+
+## Addendum, 20 December 2026: how a quiz closes (review S-2)
+
+- **A quiz closes by its answers.** Since adr 0112 a submitted quiz completes its lesson, and a
+  completed chapter opens its exam. `submit-attempt` closed an open quiz "with the answers it
+  has", even none: two calls per lesson (`start-attempt`, then `submit-attempt` with no answers)
+  completed every lesson and opened every chapter exam. Now `submit-attempt` closes an open quiz
+  only when every question of its draw (adr 0115) that still exists has a stored answer, the way
+  out when an editor removed the last unanswered one; otherwise it refuses with `bad_request` and
+  changes nothing. A closed attempt still answers with its stored result. The one rule, "every
+  drawn question is answered", is `everyAnswered()` in `functions/_shared/attempt_questions.ts`,
+  used by both functions.
+- **The answer that closes a quiz completes the lesson.** `answer-question` closed the quiz but
+  never ran the completion rule, so on the phone (which never hands a quiz in) a lesson completed
+  only through a later `save-progress` call, and a lesson without a video never did. It now runs
+  `completeByQuiz()` (`_shared/attempts.ts`, moved from `submit-attempt`) whenever it sees the quiz
+  submitted, a repeated call too.
+- **A hidden quiz takes no more answers.** `answer-question` refuses an answer when the quiz is no
+  longer published, with the `forbidden` code it gives for a lesson the kid can no longer reach;
+  nothing is stored and no worked solution is sent. An open exam can still be handed in.
+- Considered: refusing every quiz hand-in in `submit-attempt`. Kept the narrow way out so that a
+  quiz whose unanswered question was removed after the draw can still be closed.
