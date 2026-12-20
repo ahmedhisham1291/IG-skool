@@ -3813,6 +3813,7 @@ ALTER FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") OW
 COMMENT ON FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") IS 'create-kid, before it deletes a kid it could not finish: gives the kid''s free week back to the family (adr 0085). Service role only.';
 
 
+
 CREATE OR REPLACE FUNCTION "public"."revoke_sessions"("p_user" "uuid", "p_keep" "uuid" DEFAULT NULL::"uuid") RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
