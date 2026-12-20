@@ -3274,6 +3274,15 @@ export type Database = {
           lessons: Json;
         }[];
       };
+      completable: {
+        Args: {
+          l: Omit<
+            Database['public']['Tables']['lessons']['Row'],
+            Database['public']['Tables']['lessons']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       complete_kid_sign_in: {
         Args: { p_code: string; p_device: string; p_kid: string; p_session: string };
         Returns: boolean;
@@ -3506,10 +3515,6 @@ export type Database = {
         }[];
       };
       lesson_completable: { Args: { p_lesson: string }; Returns: boolean };
-      completable: {
-        Args: { l: Database['public']['Tables']['lessons']['Row'] };
-        Returns: boolean;
-      };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };
       lesson_mistakes_ok: { Args: { p: Json }; Returns: boolean };
       lesson_progress_of_kids: {
