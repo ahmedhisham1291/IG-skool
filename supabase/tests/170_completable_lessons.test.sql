@@ -7,13 +7,13 @@ select plan(9);
 
 select tests.make_world();
 
--- A live notes-only lesson next to lesson1 (kid1 completed lesson1), and a draft exam on it.
+-- A live notes-only lesson next to lesson1 (kid1 completed lesson1), and a draft quiz on it (W192).
 insert into public.lessons (id, section_id, title, status, position) values
   ('23500000-0000-4000-8000-000000000001', tests.uid('section'), 'Notes only', 'published', 2);
 insert into public.lesson_videos (lesson_id, status) values
   ('23500000-0000-4000-8000-000000000001', 'uploading');
 insert into public.assessments (id, kind, lesson_id, title, published) values
-  ('23500000-0000-4000-8000-000000000002', 'exam', '23500000-0000-4000-8000-000000000001', 'Draft exam', false);
+  ('23500000-0000-4000-8000-000000000002', 'quiz', '23500000-0000-4000-8000-000000000001', 'Draft quiz', false);
 
 select tests.authenticate_as(tests.uid('admin'));
 
@@ -40,7 +40,7 @@ select results_eq(
   'summary: the same rule'
 );
 
--- Once the lesson gets a published exam, it can complete and counts again.
+-- Once the lesson gets a published quiz, it can complete and counts again (W192: the quiz, not an exam).
 select tests.clear_authentication();
 update public.assessments set published = true where id = '23500000-0000-4000-8000-000000000002';
 select tests.authenticate_as(tests.uid('admin'));
@@ -48,7 +48,7 @@ select results_eq(
   $$ select lessons_total, lessons_completed, completed_pct
      from public.kid_section_progress(tests.uid('kid1'), p_subject => tests.uid('subject')) $$,
   $$ values (2::bigint, 1::bigint, 50.00::numeric) $$,
-  'a published exam makes the lesson count'
+  'a published quiz makes the lesson count'
 );
 
 -- A ready video alone does too.

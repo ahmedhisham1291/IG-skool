@@ -31,14 +31,14 @@ import type {
 } from '../_shared/learning_ports.ts';
 import { input, type output } from './schema.ts';
 
-/** A submitted exam may complete its lesson. Run again on a repeated call, in case it was cut short. */
+/** A submitted quiz may complete its lesson (adr 0112). Run again on a repeated call, in case it was cut short. */
 async function completeLesson(
   learning: LearningStore,
   attempt: Attempt,
   assessment: Assessment,
   now: Date,
 ): Promise<void> {
-  if (attempt.status === 'submitted' && assessment.kind === 'exam' && assessment.lesson_id)
+  if (attempt.status === 'submitted' && assessment.kind === 'quiz' && assessment.lesson_id)
     await completeIfDone(learning, attempt.kid_id, assessment.lesson_id, now);
 }
 

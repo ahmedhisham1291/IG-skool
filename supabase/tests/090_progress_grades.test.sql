@@ -49,8 +49,8 @@ select results_eq(
 select results_eq(
   $$ select lessons_total, lessons_completed, completed_pct, avg_best_exam_pct, subject_id, section_title
      from public.kid_section_progress(tests.uid('kid1'), p_subject => tests.uid('subject')) $$,
-  $$ values (2::bigint, 1::bigint, 50.00::numeric, 80.00::numeric, tests.uid('subject'), 'Test section') $$,
-  'kid1 section: 1 of 2 live lessons, average best exam 80%'
+  $$ values (2::bigint, 1::bigint, 50.00::numeric, null::numeric, tests.uid('subject'), 'Test section') $$,
+  'kid1 section: 1 of 2 live lessons; no chapter exam taken, so no exam grade (W192)'
 );
 select results_eq(
   $$ select lessons_total, lessons_completed, completed_pct, avg_best_exam_pct from public.kid_section_progress(tests.uid('kid2'), p_subject => tests.uid('subject')) $$,
@@ -60,8 +60,8 @@ select results_eq(
 select results_eq(
   $$ select subject_id, subject_title, lessons_total, lessons_completed, completed_pct, avg_best_exam_pct
      from public.kid_subject_progress(tests.uid('kid1')) where subject_id = tests.uid('subject') $$,
-  $$ values (tests.uid('subject'), 'Test subject', 2::bigint, 1::bigint, 50.00::numeric, 80.00::numeric) $$,
-  'kid1 subject: 1 of 2, average best exam 80%'
+  $$ values (tests.uid('subject'), 'Test subject', 2::bigint, 1::bigint, 50.00::numeric, null::numeric) $$,
+  'kid1 subject: 1 of 2; no chapter exam taken, so no exam grade (W192)'
 );
 select is(
   (select last_activity_at from public.kid_subject_progress(tests.uid('kid1')) where subject_id = tests.uid('subject')),

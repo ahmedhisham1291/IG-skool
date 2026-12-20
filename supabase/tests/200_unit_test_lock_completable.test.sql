@@ -16,7 +16,7 @@ insert into public.lessons (id, section_id, title, status, position) values
 insert into public.lesson_videos (lesson_id, status) values
   ('30000000-0000-4000-8000-000000000782', 'uploading');
 insert into public.assessments (id, kind, lesson_id, title, published) values
-  ('30000000-0000-4000-8000-000000000783', 'exam', '30000000-0000-4000-8000-000000000782', 'Draft exam', false);
+  ('30000000-0000-4000-8000-000000000783', 'quiz', '30000000-0000-4000-8000-000000000782', 'Draft quiz', false);
 
 -- A lesson that can never complete does not lock the test ---------------------------------------
 select tests.authenticate_kid(tests.uid('kid1'));
@@ -37,7 +37,7 @@ select results_eq(
   format($$ select lessons_done, lessons_total, locked from public.v_unit_test_progress
      where kid_id = %L and assessment_id = '30000000-0000-4000-8000-000000000781' $$, tests.uid('kid1')),
   $$ values (1, 2, true) $$,
-  'once the lesson has a published exam it can complete, counts, and locks the test until done');
+  'once the lesson has a published quiz (W192) it can complete, counts, and locks the test until done');
 
 -- One published unit test per section -----------------------------------------------------------
 select throws_ok(

@@ -231,8 +231,9 @@ export async function settleOverdue(
 }
 
 /**
- * Sets completion by the rule in CLAUDE.md: at least 90% of the video watched and the exam
- * submitted once. A lesson without a ready video or without a published exam skips that part.
+ * Sets completion by the rule of adr 0112: a one-topic lesson's own video, when it has a ready
+ * one, watched to 90%, and its quiz, when it has a published one, submitted once. A lesson with
+ * neither cannot complete, and a recap item never does (lesson_completable() in SQL agrees).
  */
 export async function completeIfDone(
   learning: LearningStore,
@@ -242,12 +243,13 @@ export async function completeIfDone(
 ): Promise<void> {
   const progress = await learning.getProgress(kidId, lessonId);
   if (progress?.completed_at) return;
+  if (await learning.isRecap(lessonId)) return;
   const video = await learning.getVideo(lessonId);
   const hasVideo = video?.status === 'ready' && (video.duration_s ?? 0) > 0;
   if (hasVideo && (progress?.watched_pct ?? 0) < COMPLETION_WATCHED_PCT) return;
-  const exam = await learning.getLessonExam(lessonId);
-  if (exam && !(await learning.hasSubmittedAttempt(exam.id, kidId))) return;
-  if (!hasVideo && !exam) return;
+  const quiz = await learning.getLessonQuiz(lessonId);
+  if (quiz && !(await learning.hasSubmittedAttempt(quiz.id, kidId))) return;
+  if (!hasVideo && !quiz) return;
   await learning.recordProgress({
     kid_id: kidId,
     lesson_id: lessonId,

@@ -45,6 +45,7 @@ select set_eq(
     'family_billing SELECT',
     'kid_sessions SELECT',
     'lesson_placements SELECT', 'lesson_placements INSERT', 'lesson_placements UPDATE', 'lesson_placements DELETE',
+    'lesson_recap_covers SELECT', 'lesson_recap_covers INSERT', 'lesson_recap_covers UPDATE', 'lesson_recap_covers DELETE',
     'lesson_progress SELECT',
     'lesson_videos SELECT',
     'lessons SELECT', 'lessons INSERT', 'lessons UPDATE', 'lessons DELETE',
