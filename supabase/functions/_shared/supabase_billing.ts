@@ -23,6 +23,11 @@ export class SupabaseBillingStore implements BillingStore {
     return typeof until === 'string' ? until : null;
   }
 
+  async revokeFreeWeek(parentId: string, kidId: string): Promise<boolean> {
+    const res = await this.db.rpc('revoke_free_week', { p_parent: parentId, p_kid: kidId });
+    return check(res, 'revoke_free_week') === true;
+  }
+
   async recomputeFamily(parentId: string): Promise<number> {
     const res = await this.db.rpc('recompute_family_access', { parent: parentId });
     return Number(check(res, 'recompute_family_access') ?? 0);

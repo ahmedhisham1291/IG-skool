@@ -2,6 +2,7 @@
 // refusal, which never happens while the free period is on.
 import assert from 'node:assert/strict';
 import { call, IDS, setup, TEST_TRIAL_MEMORY_KEY_B64 } from '../_shared/testing/fakes.ts';
+import { FakeBilling } from '../_shared/testing/fake_billing.ts';
 import { importTrialMemoryKey, memoryHashes } from '../_shared/trial_memory.ts';
 import { MAX_KIDS, spec } from './logic.ts';
 
@@ -158,3 +159,65 @@ Deno.test('create-kid: a new kid of a paying family gets its paid place at once'
   const facts = await env.billing.familyFacts(IDS.parent2);
   assert.equal(facts?.kids.find((k) => k.id === id)?.access, 'pro');
 });
+
+// A-33: a grant that committed and then lost its answer (a timeout, a dropped connection). The
+// kid is undone, and its free week goes back to the family before the kid is deleted.
+function grantThenLoseAnswer(env: ReturnType<typeof setup>): void {
+  const grant = env.billing.grantFreeWeek.bind(env.billing);
+  env.billing.grantFreeWeek = async (parentId, kidId, memory) => {
+    await grant(parentId, kidId, memory);
+    throw new Error('grant_free_week: connection lost');
+  };
+}
+
+Deno.test('create-kid: a grant whose answer was lost leaves the family its free week', async () => {
+  const env = setup();
+  env.billing.trialsUsed.set(IDS.parent2, 2);
+  grantThenLoseAnswer(env);
+  const res = await add(env, 'parent2:aal2', 'sara_a');
+  assert.equal(res.status, 500);
+  assert.equal(
+    [...env.world.profiles.values()].some((p) => p.username === 'sara_a'),
+    false,
+  );
+  assert.equal(env.billing.trialsUsed.get(IDS.parent2), 2);
+  assert.equal(
+    env.billing.entitlements.some((e) => e.kind === 'trial'),
+    false,
+  );
+  env.billing.grantFreeWeek = FakeBilling.prototype.grantFreeWeek.bind(env.billing);
+  const again = await add(env, 'parent2:aal2', 'sara_b');
+  assert.equal(again.status, 200);
+  assert.equal(env.world.auditLog.at(-1)?.data?.free_week, true);
+  assert.equal(env.billing.trialsUsed.get(IDS.parent2), 3);
+});
+
+Deno.test('create-kid: a failure before the grant gives nothing back', async () => {
+  const env = setup();
+  env.billing.trialsUsed.set(IDS.parent2, 1);
+  env.world.insertConsent = () => Promise.reject(new Error('db down'));
+  assert.equal((await add(env, 'parent2:aal2', 'sara_a')).status, 500);
+  assert.equal(env.billing.trialsUsed.get(IDS.parent2), 1);
+  assert.equal(
+    env.errors.some((e) => e.event === 'create-kid.free_week_revoke_failed'),
+    false,
+  );
+});
+
+Deno.test(
+  'create-kid: when the give-back fails, the kid is still removed and it is logged',
+  async () => {
+    const env = setup();
+    grantThenLoseAnswer(env);
+    env.billing.revokeFreeWeek = () =>
+      Promise.reject(new Error('revoke_free_week: secret detail sara_a'));
+    const res = await add(env, 'parent2:aal2', 'sara_a');
+    assert.equal(res.status, 500);
+    assert.equal(
+      [...env.world.profiles.values()].some((p) => p.username === 'sara_a'),
+      false,
+    );
+    const logged = env.errors.find((e) => e.event === 'create-kid.free_week_revoke_failed');
+    assert.deepEqual(logged?.data, { name: 'Error', where: 'revoke_free_week' });
+  },
+);

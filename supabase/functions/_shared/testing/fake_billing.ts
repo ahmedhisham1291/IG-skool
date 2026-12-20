@@ -1,6 +1,6 @@
 // The BillingStore in memory for the Deno tests, with the rules of the SQL functions
-// family_billing_state(), grant_free_week(), recompute_family_access() and remember_family_trials()
-// (adr 0085).
+// family_billing_state(), grant_free_week(), revoke_free_week(),
+// recompute_family_access() and remember_family_trials() (adr 0085).
 import {
   FREE_WEEK_DAYS,
   FREE_WEEKS_PER_FAMILY,
@@ -104,6 +104,17 @@ export class FakeBilling implements BillingStore {
       this.entitlements.push({ kidId, kind: 'trial', startsAt: now.toISOString(), endsAt: until });
     }
     return this.recomputeFamily(parentId).then(() => until);
+  }
+
+  revokeFreeWeek(parentId: string, kidId: string): Promise<boolean> {
+    if (this.world.profiles.get(kidId)?.parent_id !== parentId) {
+      return Promise.reject(new Error('not a kid of this parent'));
+    }
+    const before = this.entitlements.length;
+    this.entitlements = this.entitlements.filter((e) => e.kidId !== kidId || e.kind !== 'trial');
+    if (this.entitlements.length === before) return Promise.resolve(false);
+    this.trialsUsed.set(parentId, Math.max(0, (this.trialsUsed.get(parentId) ?? 0) - 1));
+    return Promise.resolve(true);
   }
 
   /** The family's first `level` kids (creation order) get a `pro` row to the period end. */
