@@ -55,6 +55,8 @@ const left: Record<string, string> = {
   [`${SESSION_KEY}-code-verifier`]: 'sample verifier value',
   [keptKeys.examSubmitIndex]: JSON.stringify([ATTEMPT]),
   [keptKeys.examSubmit(ATTEMPT)]: '{"v":1}',
+  // The kid who queued it, by the name phones hold (docs/adr/0054, addendum).
+  ['exam-submit.owners']: JSON.stringify({ [ATTEMPT]: KID }),
   [keptKeys.examAnswersIndex]: JSON.stringify([
     { id: ATTEMPT, at: '2026-12-14T08:00:00.000Z', deadline: '2026-12-14T08:30:00.000Z' },
   ]),

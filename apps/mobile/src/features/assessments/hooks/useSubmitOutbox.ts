@@ -30,9 +30,11 @@ export function useSubmitOutbox() {
       running = true;
       try {
         await pruneSavedExams().catch(() => undefined);
-        const done = await deliverQueued(RESEND_RETRY, currentUserId());
+        const kid = currentUserId();
+        const done = await deliverQueued(RESEND_RETRY, kid);
         const last = done[done.length - 1];
-        if (last) {
+        // Only the kid the sends started with sees the results, never one who signed in since.
+        if (last && currentUserId() === kid) {
           await refreshAfterSubmit(queryClient);
           router.push(assessmentRoutes.results(last));
         }

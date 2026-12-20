@@ -94,8 +94,8 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
     begin(
       byTimer,
       async () => {
-        const queued = queuedOf(attemptId, currentUserId(), submissionOf(questions, state));
-        await queueSubmit(queued).catch(() =>
+        const queued = queuedOf(attemptId, submissionOf(questions, state));
+        await queueSubmit(queued, currentUserId()).catch(() =>
           logger.error('Exam submission not queued', { where: 'queueSubmit' }),
         );
         return queued;

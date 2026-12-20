@@ -22,6 +22,8 @@ export const keptKeys = {
   /** Exam submissions waiting for the server (docs/adr/0031), and their index. */
   examSubmitIndex: 'exam-submit.index',
   examSubmit: (attemptId: string) => `exam-submit.${attemptId}`,
+  /** The kid who queued each of them, by attempt id (docs/adr/0054, addendum). */
+  examSubmitOwners: 'exam-submit.owners',
   /** A kid's answers of an open exam, kept so that it resumes, and their index. */
   examAnswersIndex: 'exam-answers.index',
   examAnswers: (attemptId: string) => `exam-answers.${attemptId}`,
@@ -62,6 +64,17 @@ export function readIndex(text: string | null): string[] {
     return parsed.success ? parsed.data : [];
   } catch {
     return [];
+  }
+}
+
+/** The owners of the exam outbox's entries (attempt id to kid id); anything unexpected is dropped. */
+export function readOwners(text: string | null): Record<string, string> {
+  if (!text) return {};
+  try {
+    const parsed = z.record(z.uuid(), z.uuid()).safeParse(JSON.parse(text));
+    return parsed.success ? Object.fromEntries(Object.entries(parsed.data).slice(-50)) : {};
+  } catch {
+    return {};
   }
 }
 

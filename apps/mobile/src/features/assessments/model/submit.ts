@@ -62,42 +62,34 @@ export function isFinal(error: unknown): boolean {
  */
 export const EXAM_KEEP_MS = 7 * 24 * 60 * 60 * 1000;
 
-const queuedFields = {
+/**
+ * A queued submission as it is stored: the shape every build reads, so an older build after a
+ * rollback still sends it. Its owner, the kid who queued it, is kept beside it (submitOutbox.ts).
+ */
+export const queuedSubmitSchema = z.strictObject({
+  v: z.literal(1),
   attempt_id: z.uuid(),
   answers: z.array(submittedAnswer).max(100),
   queued_at: z.string().max(40),
-};
-
-/**
- * A queued submission. Version 2 carries the kid's id, so it is sent only in that kid's session
- * (docs/adr/0054, addendum); version 1, written by older builds, goes to whoever signs in.
- */
-export const queuedSubmitSchema = z.discriminatedUnion('v', [
-  z.strictObject({ v: z.literal(1), ...queuedFields }),
-  z.strictObject({ v: z.literal(2), kid_id: z.uuid(), ...queuedFields }),
-]);
+});
 export type QueuedSubmit = z.infer<typeof queuedSubmitSchema>;
 
-/**
- * The submission the exam screen queues, before its first send, marked with the signed-in kid.
- * Without a session (never on the exam screen) it is a version 1 entry, as before.
- */
+/** The submission the exam screen queues, before its first send. */
 export function queuedOf(
   attemptId: string,
-  kidId: string | null,
   answers: QueuedSubmit['answers'],
   now = new Date(),
 ): QueuedSubmit {
-  const fields = { attempt_id: attemptId, answers, queued_at: now.toISOString() };
-  return kidId ? { v: 2, kid_id: kidId, ...fields } : { v: 1, ...fields };
+  return { v: 1, attempt_id: attemptId, answers, queued_at: now.toISOString() };
 }
 
 /**
- * Whether the signed-in kid may send this entry (and drop it when the server refuses it for
- * good). Another kid's entry is neither sent nor removed: it waits for its owner's sign-in.
+ * Whether the signed-in kid may send an entry (and drop it when the server refuses it for good).
+ * An entry with no owner, queued by an older build, goes to whoever is signed in, as before.
+ * Another kid's entry is neither sent nor removed: it waits for its owner's sign-in (adr 0054).
  */
-export function isOwnedBy(queued: QueuedSubmit, kidId: string | null): boolean {
-  return queued.v === 1 || queued.kid_id === kidId;
+export function isOwnedBy(owner: string | null, kidId: string | null): boolean {
+  return owner === null || owner === kidId;
 }
 
 /** Whether a waiting entry can no longer count: queued more than EXAM_KEEP_MS ago. */

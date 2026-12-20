@@ -42,18 +42,29 @@ attempt (D-29): kid A hands in offline, signs out with the last try failing, kid
 same tablet before A's deadline, B's session sends A's entry, the server answers `not_found`, and
 the entry and A's saved answers are deleted. A's attempt then runs out empty.
 
-- A queued submission is now version 2 and carries the kid's id (`kid_id`, the signed-in user when
-  it was queued). The outbox sends, and may drop as final, only the entries of the kid who is
-  signed in. Another kid's entry is neither sent, removed nor shown; it waits for its owner's next
-  sign-in, like unsent video progress (docs/adr/0071).
-- A version 1 entry, written by an older build, is treated as before: sent with whoever signs in.
-- A waiting entry leaves, with its saved answers, once it was queued more than a week ago
-  (`EXAM_KEEP_MS`). That is the same bound as the prune of saved answers (docs/adr/0095), now one
-  constant in `model/submit.ts`. A day would also be far past the longest attempt, but the queue
-  time is the phone's clock, so the week leaves room for a clock that was wrong, and the entry and
-  its answers then leave on the same rule.
-- The keys and the index are unchanged, so the first-run check of a new install
-  (`src/lib/firstRun.ts`) still finds and removes every entry.
-
-An older build that reads a version 2 entry (only after a rollback of an update) treats it as
-damaged and drops it from the index, as it does any entry it cannot read.
+- The phone keeps the kid who queued each submission (the signed-in user at that moment) in one
+  more keychain entry, `exam-submit.owners` (attempt id to kid id, `keptKeys.examSubmitOwners`),
+  written before the submission and removed with it. The outbox sends, and may drop as final, only
+  the entries of the kid who is signed in. Another kid's entry is neither sent, removed nor shown;
+  it waits for its owner's next sign-in, like unsent video progress (docs/adr/0071).
+- The owner is checked again before every try, not only when an entry is picked: a kid can sign
+  out and a sibling sign in while the tries of one delivery run. A try whose owner is no longer
+  signed in is not sent (it stops as `unauthenticated`, neither retried nor final), an entry is
+  dropped as final only while its owner is still signed in, and the outbox opens the results only
+  when the kid it started with is still the one signed in.
+- An entry with no owner (queued by an older build) is treated as before: sent with whoever signs in.
+- A waiting entry leaves, with its saved answers and its owner, once it was queued more than a week
+  ago (`EXAM_KEEP_MS`). That is the same bound as the prune of saved answers (docs/adr/0095), now
+  one constant in `model/submit.ts`. A day would also be far past the longest attempt, but the
+  queue time is the phone's clock, so the week leaves room for a clock that was wrong, and the
+  entry and its answers then leave on the same rule.
+- **A rollback of the app update.** The submission itself keeps the exact shape older builds read
+  (`v: 1`), so a build rolled back to before this change still sends it as it always did (and, while it runs, its old rule applies again: a sibling's
+  sign-in can drop it). Such a
+  build does not know the owners entry and leaves it when it removes a submission; the next build
+  that knows it drops the owners of submissions that are no longer in the index. One entry for all
+  owners, not one per attempt, so that nothing an older build leaves behind is out of reach: the
+  first-run check of a new install (`src/lib/firstRun.ts`) removes it by its fixed name. A
+  version 2 submission carrying the owner inside it was refused: an older build reads it as damaged,
+  takes its id out of the index and leaves the entry in the keychain, never sent and out of reach
+  of the first-run check.
