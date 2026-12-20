@@ -11,9 +11,9 @@ var Kit = (function () {
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
 
-  /** The lab's numbers: one JSON block, so the answers are computed and the tests read the same. */
-  function data(id) {
-    return JSON.parse($(id || 'lab-data').textContent);
+  /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+  function data(value) {
+    return value;
   }
   /** Stops the lab, loudly, when a challenge's numbers do not check. */
   function check(name, results) {
@@ -40,11 +40,51 @@ var Kit = (function () {
     b.addEventListener('click', fn);
     return b;
   }
-  /** Lab-authored markup only (fixed strings and computed numbers); never text from outside. */
+  /** The feedback line: text only, rendered by show (no markup is ever parsed). */
   function feedback(text, kind) {
     var f = $('feedback');
     f.className = 'feedback' + (kind ? ' ' + kind : '');
-    f.innerHTML = text || '';
+    show(f, text || '');
+  }
+  /**
+   * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+   * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+   */
+  function show(target, content) {
+    target.textContent = '';
+    (Array.isArray(content) ? content : [content]).forEach(function (part) {
+      if (part === null || part === undefined || part === '') return;
+      if (typeof part === 'object') {
+        var span = document.createElement('span');
+        if (part.cls) span.className = part.cls;
+        show(span, part.t);
+        target.appendChild(span);
+        return;
+      }
+      String(part)
+        .split(/(\*[a-z]\*)/)
+        .forEach(function (bit) {
+          if (!bit) return;
+          var m = /^\*([a-z])\*$/.exec(bit);
+          if (m) {
+            var it = document.createElement('i');
+            it.textContent = m[1];
+            target.appendChild(it);
+          } else target.appendChild(document.createTextNode(bit));
+        });
+    });
+  }
+  /** An element with properties and children (strings become text). */
+  function make(tag, props, children) {
+    var e = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) {
+      if (k === 'cls') e.className = props[k];
+      else e.setAttribute(k, props[k]);
+    });
+    (children || []).forEach(function (c) {
+      e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return e;
   }
   function el(tag, attrs, html) {
     var e = document.createElementNS(NS, tag);
@@ -155,8 +195,16 @@ var Kit = (function () {
   }
   /** One line from a character, in the bubble above the scene (it stays in view after a move). */
   function say(who, mood, text) {
-    $('say').innerHTML =
-      face(who, mood) + '<p class="bubble"><b>' + NAMES[who] + ':</b> ' + text + '</p>';
+    var box = $('say');
+    var name = make('b', {}, [NAMES[who] + ':']);
+    var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+    var words = make('span');
+    show(words, text);
+    bubble.appendChild(words);
+    box.textContent = '';
+    // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+    box.insertAdjacentHTML('afterbegin', face(who, mood));
+    box.appendChild(bubble);
   }
   /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
   function catBody(x, yb) {
@@ -208,33 +256,26 @@ var Kit = (function () {
 
   /* ---- The working: one line per step, the move written under both sides ---- */
   function work(lines, check) {
-    var html = '';
+    var box = $('work');
+    box.textContent = '';
+    var add = function (cls, content) {
+      var span = make('span', cls ? { cls: cls } : {});
+      show(span, content);
+      box.appendChild(span);
+    };
     lines.forEach(function (ln, i) {
       var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
-      if (ln.row !== undefined) {
-        html += '<span class="row' + ans + '">' + ln.row + '</span>';
-        return;
+      if (ln.row !== undefined) return add('row' + ans, ln.row);
+      if (ln.mv) {
+        add('l mv', ln.mv);
+        add('m mv', '');
+        add('mv', ln.mvR || ln.mv);
       }
-      if (ln.mv)
-        html +=
-          '<span class="l mv">' +
-          ln.mv +
-          '</span><span class="m mv"></span><span class="mv">' +
-          (ln.mvR || ln.mv) +
-          '</span>';
-      html +=
-        '<span class="l' +
-        ans +
-        '">' +
-        ln.l +
-        '</span><span class="m">=</span><span class="' +
-        ans +
-        '">' +
-        ln.r +
-        '</span>';
+      add('l' + ans, ln.l);
+      add('m', '=');
+      add(ans.trim(), ln.r);
     });
-    if (check) html += '<span class="ck">' + check + '</span>';
-    $('work').innerHTML = html;
+    if (check) add('ck', check);
   }
 
   /* ---- Touch, mouse and keys ---- */
@@ -335,7 +376,7 @@ var Kit = (function () {
 
   return {
     $: $,
-    X: '<i>x</i>',
+    X: '*x*',
     MINUS: '−',
     reduced: reduced,
     data: data,
@@ -343,6 +384,8 @@ var Kit = (function () {
     progress: progress,
     button: button,
     feedback: feedback,
+    show: show,
+    make: make,
     el: el,
     esc: esc,
     face: face,

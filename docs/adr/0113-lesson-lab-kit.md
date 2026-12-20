@@ -22,10 +22,19 @@ lines, the same self-check and the same progress message. A lab must still be on
   writes `lab.html` next to it (formatted by Prettier), and `labs.mjs` bundles that file as
   before. CI runs `kit.mjs --check`, so a `lab.html` that is not what its source and the kit build
   to fails, like the generated registries.
-- Each lab keeps its numbers in one JSON block (`<script type="application/json" id="lab-data">`),
+- Each lab keeps its numbers in one object literal given to `Kit.data` in its own script (never read
+  from the page, so no page text can reach markup),
   checks them when it starts (`Kit.check`, a console error fails `pnpm labs`) and has a
   `lab.test.mjs` next to it that recomputes every answer from the same block.
 - The 31 older labs are not changed and do not use the kit.
+
+- Text is rendered as DOM nodes: `Kit.show` (strings, with `*x*` set as an italic letter, and
+  `{ t, cls }` parts), `Kit.say`, `Kit.feedback` and `Kit.work` use `textContent` and
+  `createElement`, never `innerHTML`. Scenes are SVG markup from the lab's own templates, and the
+  values put in them are numbers or go through `Kit.esc`. Nothing read from the page reaches
+  markup (code scan of #287).
+- A lab sends the app nothing but `lab-progress` (`Kit.progress`); the phone's parser drops
+  anything else (ADR 0034).
 
 ## Consequences
 
