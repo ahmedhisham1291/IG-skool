@@ -88,3 +88,17 @@ because `chromium.json` is part of the renderer hash: a change there renders eve
 again. A new Chrome version needs its checksum in `chromium-sha256.json` too; the step "Install
 the Chrome of the rich videos" prints it (`rich chrome <version> sha256 <hex>`) before it refuses
 the download, so the first run after a version bump shows the value to pin.
+
+## Addendum, 21 December 2026: no symbolic links where pages are served
+
+The renderer's `fileFor()` keeps a request inside the served folders by the text of its path, and
+the file is then read with a call that follows symbolic links, so a committed link under
+`content/` (for example to `/proc/self/environ`, the publishing step's environment) would be
+served to the page. `tooling/content-check/links.mjs` now refuses any symbolic link under
+`content/` or `tooling/rich-video/cast/`, walking the checked-out tree: CI runs it on every push
+and pull request, and the first step of the publish action runs it before anything reads content.
+The renderer itself was not changed, because every file `richRendererHash` covers draws every rich
+video again. The next time the renderer changes for another reason, it also gets its own
+hardening: `fileFor()` resolves the real path and refuses a link or anything outside the served
+folders, Chrome starts with a minimal environment (no publishing or narration keys), and a page
+error is logged as a code only, never as its text (`rich_page_error`).

@@ -50,6 +50,11 @@ inputs:
 runs:
   using: composite
   steps:
+    # Nothing is published from a checkout with a symbolic link where the rich renderer serves
+    # files (content/, the shared cast): such a link could reach a file outside the repository.
+    - name: Refuse symbolic links in served content
+      shell: bash
+      run: node tooling/content-check/links.mjs
     - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
       with:
         version: 3.5.0

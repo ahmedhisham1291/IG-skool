@@ -95,6 +95,12 @@ jobs:
           node apps/mobile/scripts/pdf-viewer.mjs --check
       # Lesson texts (W47): every formula and Markdown text of every pack goes through the apps'
       # own renderers (KaTeX strict, markdown-it, the phone's reader) with no error or leftover.
+      # No symbolic link under content/ or the rich cast (review O-1, docs/adr/0116): the
+      # publishing job refuses one too, before it reads any content.
+      - name: No symbolic links where lessons are served
+        run: |
+          node --test tooling/content-check/links.test.mjs
+          node tooling/content-check/links.mjs
       - name: Lesson texts render on the web and the phone
         run: |
           node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tooling/content-check/check.test.mjs
