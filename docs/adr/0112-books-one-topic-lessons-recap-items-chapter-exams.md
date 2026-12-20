@@ -38,8 +38,8 @@ kid sees only their school year (`year_allows_subject()` and the progress views)
 `content/year-8/lesson-map.json`, built by `tooling/lesson-map/build.mjs` from the books' section
 lists (`books.mjs`, facts only) and topic rules for the 1,599 existing questions (`rules.mjs`). CI
 checks that the file is current, that every question lands in exactly one lesson, and that an old
-exam question never lands in a quiz. The owner's copy is `IG Skool lesson map.md`. Result: 123
-one-topic lessons in Learner 8 and 83 in Learner 9, 36 recap items, and for each lesson its quiz
+exam question never lands in a quiz. The owner's copy is `IG Skool lesson map.md`. Result: 72
+one-topic lessons in Learner 7, 123 in Learner 8 and 83 in Learner 9, 36 recap items, and for each lesson its quiz
 questions (the old quiz and spare questions of its topic) and its share of the chapter exam pool
 (the old exam questions of its topic). Lesson ids read `L8-1.1a`: book, book section, letter.
 
@@ -53,8 +53,11 @@ subject, unit and lesson. `profiles.school_year` stays: the parent still sets it
 and reports show it. Every other rule is unchanged and tested again: published flags,
 `strong_session()`, the one kid device, `can_access_lesson()` with the free period and
 `content_open_for()`, and who may read whose progress and attempts. A subject with no live lesson
-is left out of a kid's outline, so Learner 7 (three drafts in the Year 7 subject) stays hidden
-until it has a published lesson. The books are the headings the app already draws from
+is left out of a kid's outline, and a unit with no shown lesson is not drawn, so a book shows only
+its chapters with something in them. Learner 7 becomes a book of its own (the owner, 20 Dec): its
+72 one-topic lessons are in the map, and the first one shown is Perimeter, which the Learner 7 book
+uses in 2.2, unit 8 and unit 15 without a numbered section; it opens chapter 15 "Shapes, area and
+volume" as section 15.0. The books are the headings the app already draws from
 `sections.book` (adr 0108); a Year 7 unit takes `book = 'Learner 7'` the same way.
 
 ### Lessons and recap items (W192, W193)
@@ -176,7 +179,12 @@ recording. The pull request gives the counts before and after.
 
 ### Screens (W194)
 
-- Phone, Learn: book headings, then chapters; a chapter lists its lessons in book order with each
+- Phone, Learn: books, then chapters, each collapsible (a chevron, a 44-point target, its state
+  in the accessibility label, motion that respects reduced motion). The book and chapter the kid
+  last worked in start open, the rest closed (a new kid: the first book with content and its first
+  chapter); the open state is kept per kid on the device only, and only open parts are drawn. A
+  closed chapter still shows its title, lesson count and arc; a closed book its name and overall
+  progress. Within a chapter: a chapter lists its lessons in book order with each
   recap item below its group (marked as a recap, with its length), then the chapter lab, then the
   chapter exam row (locked, open or done, as today). A lesson shows its video, or a card saying the video is coming
   with a link to its recap, then the tabs above. A recap screen shows the recap video, the lessons
@@ -216,4 +224,3 @@ recording. The pull request gives the counts before and after.
 - Learner 8 chapters whose only old video is mixed show lessons without a recap until the owner
   decides on the a/b/c list. 86 Learner 8 and 36 Learner 9 lessons have no video yet, and all but 3
   await their rich video.
-- The Perimeter pilot matches no section of either book; it is listed apart for the owner.
