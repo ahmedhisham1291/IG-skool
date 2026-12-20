@@ -47,7 +47,9 @@ const OPTIONS = [
   { id: 'b', text_md: '$4$' },
 ];
 
-const QUESTIONS: Record<string, Omit<AssessmentQuestion, 'position' | 'marks'>> = {
+type FakeQuestion = Omit<AssessmentQuestion, 'position' | 'marks' | 'slot'>;
+
+const QUESTIONS: Record<string, FakeQuestion> = {
   [LEARN.qMcq]: {
     question_id: LEARN.qMcq,
     type: 'mcq',
@@ -118,7 +120,12 @@ export class FakeLearning implements LearningStore {
       assessment(LEARN.closedUnitTest, 'exam', null, { section_id: LEARN.section2 }),
     ],
   ]);
-  links = new Map<string, { question_id: string; position: number; marks: number }[]>([
+  /** Questions a test adds to the three above, such as the alternatives of a pool (adr 0115). */
+  extraQuestions = new Map<string, FakeQuestion>();
+  links = new Map<
+    string,
+    { question_id: string; position: number; marks: number; slot?: number | null }[]
+  >([
     [
       LEARN.quiz1,
       [
@@ -147,9 +154,8 @@ export class FakeLearning implements LearningStore {
   teaching = new Set<string>([`${IDS.teacher}:${IDS.kid1}`]);
   /** Unit tests still locked (W81), as `<kid>:<assessment>`: a lesson of the unit is not done. */
   lockedUnitTests = new Set<string>();
+  /** Attempts pushed by a test without question_ids follow the rule from before adr 0047. */
   attempts: Attempt[] = [];
-  /** attempts.question_ids by attempt id; attempts pushed by a test have none (the old rule). */
-  startSets = new Map<string, string[]>();
   answers: StoredAnswer[] = [];
   /** Runs once, just before answers are stored: lets a test land another call in that gap. */
   beforeStore: (() => Promise<unknown>) | null = null;
@@ -191,7 +197,13 @@ export class FakeLearning implements LearningStore {
   }
   listQuestions(assessmentId: string) {
     const rows = [...(this.links.get(assessmentId) ?? [])].sort((a, b) => a.position - b.position);
-    return Promise.resolve(rows.map((r) => ({ ...QUESTIONS[r.question_id]!, ...r })));
+    return Promise.resolve(
+      rows.map((r) => ({
+        ...(QUESTIONS[r.question_id] ?? this.extraQuestions.get(r.question_id)!),
+        ...r,
+        slot: r.slot ?? null,
+      })),
+    );
   }
   listSharingExams(questionIds: string[], exceptId: string) {
     const wanted = new Set(questionIds);
@@ -250,7 +262,7 @@ export class FakeLearning implements LearningStore {
       ),
     );
   }
-  insertAttempt({ question_ids, ...row }: NewAttempt) {
+  insertAttempt(row: NewAttempt) {
     // Like the one-open-attempt index: checked and inserted in one step.
     const open = this.attempts.some(
       (x) =>
@@ -267,7 +279,6 @@ export class FakeLearning implements LearningStore {
       score: null,
     };
     this.attempts.push(a);
-    this.startSets.set(a.id, question_ids);
     return Promise.resolve({ ...a });
   }
   listAnswers(attemptId: string) {
@@ -305,7 +316,7 @@ export class FakeLearning implements LearningStore {
     if (!a) return Promise.reject(new Error('score_attempt: no such attempt'));
     if (a.status === 'in_progress') {
       const mine = this.answers.filter((x) => x.attempt_id === id);
-      const startSet = this.startSets.get(id);
+      const startSet = a.question_ids;
       let counted = mine;
       if (startSet) {
         const voided = new Set(unmarkable);

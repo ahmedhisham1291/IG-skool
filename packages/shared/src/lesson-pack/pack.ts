@@ -5,6 +5,7 @@
 import { z } from 'zod';
 
 import { labSlugSchema } from '../labs/index.ts';
+import { POOL_SLOT_MAX, unevenSlots } from '../pools/index.ts';
 import { lessonMistakesSchema } from './mistakes.ts';
 import { authoredQuestionSchema } from './question.ts';
 
@@ -32,6 +33,11 @@ const itemSchema = z.strictObject({
   ref: refSchema,
   /** The mark in this quiz or exam; the question's own marks when left out. */
   marks: z.number().int().min(1).max(100).optional(),
+  /**
+   * The slot the question fills (docs/adr/0115): questions with the same slot are alternatives of
+   * equal marks on one skill, and each attempt shows one of them. Left out: a slot of its own.
+   */
+  slot: z.number().int().min(1).max(POOL_SLOT_MAX).optional(),
 });
 
 const itemsSchema = z.array(itemSchema).min(1).max(ASSESSMENT_QUESTIONS_MAX);
@@ -156,6 +162,22 @@ export const lessonPackSchema = z
         }
         seen.add(item.ref);
       });
+    }
+    // Every alternative of a slot carries the same marks, so every attempt totals the same.
+    const marksOf = new Map(pack.questions.map((q) => [q.ref, q.marks]));
+    for (const kind of ['quiz', 'exam'] as const) {
+      const items = (pack[kind]?.questions ?? []).map((item, position) => ({
+        id: item.ref,
+        position,
+        marks: item.marks ?? marksOf.get(item.ref) ?? 1,
+        slot: item.slot ?? null,
+      }));
+      for (const slot of unevenSlots(items))
+        ctx.addIssue({
+          code: 'custom',
+          path: [kind, 'questions'],
+          message: `Slot ${slot} holds questions of different marks; its alternatives carry the same marks`,
+        });
     }
     // The quiz shows each solution after a try: a question in both would give the exam away.
     const inQuiz = new Set(pack.quiz?.questions.map((item) => item.ref) ?? []);

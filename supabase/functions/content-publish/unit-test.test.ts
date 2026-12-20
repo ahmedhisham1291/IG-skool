@@ -92,7 +92,10 @@ Deno.test(
     );
     const exam = w.unitTests.exams.get(data.assessment_id)!;
     assert.equal(exam.title, 'Fixture unit test');
-    assert.deepEqual(exam.items, [{ question_id: Q(1) }, { own_ref: 'own1' }]);
+    assert.deepEqual(exam.items, [
+      { question_id: Q(1), slot: null },
+      { own_ref: 'own1', slot: null },
+    ]);
     assert.ok(
       w.content.sections.has(`${w.content.subjects.get('mathematics-year-8')!.id}/Fixture unit`),
     );
@@ -122,8 +125,8 @@ Deno.test(
     assert.equal(changed.assessment_id, first.assessment_id, 'same exam: attempts stay');
     assert.equal(changed.created, false);
     assert.deepEqual(w.unitTests.exams.get(first.assessment_id)!.items, [
-      { question_id: Q(2), marks: 3 },
-      { own_ref: 'own1' },
+      { question_id: Q(2), marks: 3, slot: null },
+      { own_ref: 'own1', slot: null },
     ]);
     assert.equal(w.unitTests.exams.size, 1);
   },
@@ -188,4 +191,15 @@ Deno.test('unit_test: refused before anything is written', async () => {
   assert.notEqual(noKey.status, 200);
   assert.equal(w.unitTests.exams.size, 0);
   assert.equal(w.audits.length, 0);
+});
+
+Deno.test('unit_test: a slot of the file reaches the exam with its item (adr 0115)', async () => {
+  const w = await world();
+  const { data } = await w.send(
+    body({ test_text: testText([{ lesson: '1-1-alpha', ref: 'spare2', slot: 4 }]) }),
+  );
+  assert.deepEqual(w.unitTests.exams.get(data.assessment_id)!.items[0], {
+    question_id: Q(2),
+    slot: 4,
+  });
 });

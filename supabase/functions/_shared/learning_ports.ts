@@ -25,6 +25,8 @@ export interface AssessmentQuestion {
   options: unknown;
   calculator: boolean;
   image_path: string | null;
+  /** assessment_questions.slot: alternatives share a slot; null is a slot of its own (adr 0115). */
+  slot: number | null;
 }
 
 export interface QuestionKey {
@@ -43,6 +45,11 @@ export interface Attempt {
   submitted_at: string | null;
   score: number | null;
   max_score: number | null;
+  /**
+   * The questions drawn for the attempt, in the order shown (attempts.question_ids, adr 0047 and
+   * 0115). Null or absent: an attempt from before adr 0047, which shows every question.
+   */
+  question_ids?: string[] | null;
 }
 
 /** A new attempt, with the questions it starts with (attempts.question_ids, adr 0047). */
@@ -105,7 +112,7 @@ export interface LearningStore {
   getLessonQuiz(lessonId: string): Promise<Assessment | null>;
   /** Whether the lesson is a recap item, which never completes (adr 0112). */
   isRecap(lessonId: string): Promise<boolean>;
-  /** Questions in order of position. */
+  /** Every question of the assessment (the whole pool), in order of position. */
   listQuestions(assessmentId: string): Promise<AssessmentQuestion[]>;
   getKeys(questionIds: string[]): Promise<Map<string, QuestionKey>>;
   /** Published exams other than `exceptId` that hold any of the questions, by question. */

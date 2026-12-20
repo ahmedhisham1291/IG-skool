@@ -26,7 +26,8 @@ export interface ExportAssessment {
   time_limit_s: number | null;
   max_attempts: number | null;
   /** In order. */
-  items: Array<{ question: ExportQuestion; marks: number }>;
+  /** `slot`: alternatives of one slot (docs/adr/0115); null or absent, a slot of its own. */
+  items: Array<{ question: ExportQuestion; marks: number; slot?: number | null }>;
 }
 
 export interface ExportLesson {
@@ -70,9 +71,10 @@ export function buildLessonPack(lesson: ExportLesson): LessonPackInput {
   }
 
   const items = (a: ExportAssessment) =>
-    a.items.map(({ question, marks }) => ({
+    a.items.map(({ question, marks, slot }) => ({
       ref: refs.get(question.id) ?? '',
       ...(marks !== question.marks ? { marks } : {}),
+      ...(slot != null ? { slot } : {}),
     }));
   const quiz = byKind('quiz');
   const exam = byKind('exam');

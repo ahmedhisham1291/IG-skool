@@ -16,6 +16,7 @@ import {
   toSummary,
   withImageLinks,
 } from '../_shared/attempts.ts';
+import { attemptQuestions } from '../_shared/attempt_questions.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import type { Assessment, Attempt } from '../_shared/learning_ports.ts';
 import { input, type output } from './schema.ts';
@@ -79,7 +80,8 @@ export const spec: FunctionSpec<typeof input, Output> = {
       throw new AppError('conflict', 'The attempt is still in progress.');
 
     const solutions = await solutionsFor(ctx, attempt, assessment);
-    const questions = await learning.listQuestions(assessment.id);
+    // The questions this attempt was given (adr 0115), not the whole pool.
+    const questions = await attemptQuestions(learning, attempt);
     const ids = questions.map((q) => q.question_id);
     const keys = await learning.getKeys(ids);
     const hidden = solutions.open

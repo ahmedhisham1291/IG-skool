@@ -1313,7 +1313,7 @@ CREATE TABLE IF NOT EXISTS "public"."attempts" (
 ALTER TABLE "public"."attempts" OWNER TO "postgres";
 
 
-COMMENT ON COLUMN "public"."attempts"."question_ids" IS 'The questions of the assessment when the attempt started (start-attempt); null for attempts started before adr 0047.';
+COMMENT ON COLUMN "public"."attempts"."question_ids" IS 'The questions drawn for the attempt by start-attempt, in the order shown (adr 0047, adr 0115); null for attempts started before adr 0047.';
 
 
 
@@ -3011,7 +3011,8 @@ CREATE OR REPLACE FUNCTION "public"."pack_assessment_items"("p_pack" "jsonb", "p
       (item ->> 'marks')::integer,
       (select (q ->> 'marks')::integer from jsonb_array_elements(p_pack -> 'questions') q
        where q ->> 'ref' = item ->> 'ref' limit 1)
-    )
+    ),
+    'slot', item -> 'slot'
   ) order by ord), '[]'::jsonb)
   from jsonb_array_elements(coalesce(p_pack -> p_kind -> 'questions', '[]'::jsonb))
     with ordinality as t(item, ord);
@@ -3845,12 +3846,25 @@ begin
       select (item ->> 'question_id')::uuid from jsonb_array_elements(p_questions) item
     );
 
-  insert into public.assessment_questions (assessment_id, question_id, position, marks)
-  select v_id, (item ->> 'question_id')::uuid, (ord - 1)::integer, (item ->> 'marks')::integer
+  insert into public.assessment_questions (assessment_id, question_id, position, marks, slot)
+  select v_id, (t.item ->> 'question_id')::uuid, (t.ord - 1)::integer, (t.item ->> 'marks')::integer,
+    case when t.item ? 'slot' then (t.item ->> 'slot')::integer else kept.slot end
   from jsonb_array_elements(p_questions) with ordinality as t(item, ord)
+  left join public.assessment_questions kept
+    on kept.assessment_id = v_id and kept.question_id = (t.item ->> 'question_id')::uuid
   on conflict (assessment_id, question_id) do update set
     position = excluded.position,
-    marks = excluded.marks;
+    marks = excluded.marks,
+    slot = excluded.slot;
+
+  if exists (
+    select 1 from public.assessment_questions aq
+    where aq.assessment_id = v_id and aq.slot is not null
+    group by aq.slot
+    having count(distinct aq.marks) > 1
+  ) then
+    raise exception 'the alternatives of a slot carry different marks' using errcode = '23514';
+  end if;
 
   return jsonb_build_object('id', v_id, 'updated_at', v_version);
 end;
@@ -4525,7 +4539,8 @@ begin
 
   select coalesce(jsonb_agg(jsonb_build_object(
     'question_id', t.qid,
-    'marks', coalesce((t.item ->> 'marks')::integer, (select q.marks from public.questions q where q.id = t.qid))
+    'marks', coalesce((t.item ->> 'marks')::integer, (select q.marks from public.questions q where q.id = t.qid)),
+    'slot', t.item -> 'slot'
   ) order by t.ord), '[]'::jsonb)
   into v_items
   from (
@@ -5152,11 +5167,17 @@ CREATE TABLE IF NOT EXISTS "public"."assessment_questions" (
     "question_id" "uuid" NOT NULL,
     "position" integer DEFAULT 0 NOT NULL,
     "marks" integer NOT NULL,
-    CONSTRAINT "assessment_questions_marks_check" CHECK (("marks" > 0))
+    "slot" integer,
+    CONSTRAINT "assessment_questions_marks_check" CHECK (("marks" > 0)),
+    CONSTRAINT "assessment_questions_slot_check" CHECK ((("slot" >= 1) AND ("slot" <= 100)))
 );
 
 
 ALTER TABLE "public"."assessment_questions" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."assessment_questions"."slot" IS 'Questions of an assessment with the same slot are alternatives of equal marks; each attempt shows one of them (adr 0115). Null: a slot of its own.';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."attachments" (

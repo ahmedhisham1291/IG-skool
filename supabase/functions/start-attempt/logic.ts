@@ -6,6 +6,10 @@
 // press Start, so a resume that comes too late cannot use up an attempt (docs/adr/0054).
 // A unit test stays locked until the kid has completed every published lesson of its section
 // (W81, docs/adr/0070): only a new attempt is refused, so an attempt already open may finish.
+// Each new attempt draws its own questions from the assessment's pool, one per slot, preferring
+// those the kid has not seen in earlier attempts (docs/adr/0115). The draw is stored with the
+// attempt in the same insert, so two calls at once make one attempt and one draw, and a resumed
+// attempt shows exactly the questions it was given.
 import type { z } from 'zod';
 import { AppError, canStartAttempt } from '@ig-skool/shared';
 import {
@@ -15,6 +19,7 @@ import {
   toSummary,
   withImageLinks,
 } from '../_shared/attempts.ts';
+import { cryptoRandom, drawFor, questionsOf } from '../_shared/attempt_questions.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import type {
   Assessment,
@@ -30,7 +35,7 @@ async function openOrNew(
   learning: LearningStore,
   assessment: Assessment,
   kidId: string,
-  questions: AssessmentQuestion[],
+  pool: AssessmentQuestion[],
   now: Date,
   resumeOnly: boolean,
 ): Promise<{ attempt: Attempt; resumed: boolean }> {
@@ -52,13 +57,15 @@ async function openOrNew(
     assessment.kind === 'exam'
       ? new Date(now.getTime() + (assessment.time_limit_s ?? 0) * 1000).toISOString()
       : null;
+  const earlier = await learning.listAttempts(assessment.id, kidId);
+  const drawn = drawFor(pool, earlier, cryptoRandom);
   const created = await learning.insertAttempt({
     assessment_id: assessment.id,
     kid_id: kidId,
     started_at: now.toISOString(),
     deadline_at: deadline,
-    max_score: questions.reduce((sum, q) => sum + q.marks, 0),
-    question_ids: questions.map((q) => q.question_id),
+    max_score: drawn.reduce((sum, q) => sum + q.marks, 0),
+    question_ids: drawn.map((q) => q.question_id),
   });
   if (created) return { attempt: created, resumed: false };
   // A call at the same moment opened one first: return that one.
@@ -88,17 +95,18 @@ export const spec: FunctionSpec<typeof input, Output> = {
         : null;
     if (open === null) throw new AppError('not_found');
     if (!open) throw new AppError('forbidden', 'No access to this lesson.');
-    const questions = await learning.listQuestions(assessment.id);
-    if (questions.length === 0) throw new AppError('not_found', 'The assessment has no questions.');
+    const pool = await learning.listQuestions(assessment.id);
+    if (pool.length === 0) throw new AppError('not_found', 'The assessment has no questions.');
 
     const { attempt, resumed } = await openOrNew(
       learning,
       assessment,
       caller.id,
-      questions,
+      pool,
       now,
       body.resume_only === true,
     );
+    const questions = questionsOf(pool, attempt.question_ids);
 
     let answered: Output['answered'] = [];
     if (assessment.kind === 'quiz' && resumed) {

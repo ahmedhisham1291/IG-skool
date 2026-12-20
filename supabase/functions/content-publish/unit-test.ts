@@ -34,11 +34,13 @@ async function resolveItems(
   );
   return items.map((item) => {
     const marks = item.marks === undefined ? {} : { marks: item.marks };
-    if (!isLessonItem(item)) return { own_ref: item.ref, ...marks };
+    // Always sent, null for none, so a slot taken out of the file is taken out of the exam.
+    const slot = { slot: item.slot ?? null };
+    if (!isLessonItem(item)) return { own_ref: item.ref, ...marks, ...slot };
     const id = sources.get(`${unitKey}/${item.lesson}`)?.question_refs[item.ref];
     if (!id)
       throw new AppError('conflict', 'A lesson question of the unit test is not imported yet.');
-    return { question_id: id, ...marks };
+    return { question_id: id, ...marks, ...slot };
   });
 }
 

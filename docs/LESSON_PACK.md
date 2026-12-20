@@ -28,7 +28,7 @@ Writing lessons? Start with docs/CONTENT_AGENT_BRIEF.md: every rule for content 
 | `lesson.covers`   | list of lesson keys         | A recap item only: 1 to 20 keys `year-<n>/<unit folder>/<lesson folder>` of the lessons it covers. A key not published yet is added by a later run. |
 | `lesson.mistakes` | list                        | A one-topic lesson's common mistakes, 0 to 4 items `{ "wrong_md", "why_md", "right_md" }` (Markdown with `$...$`, each 1 to 2 000 characters). The app's Common mistakes tab shows them; empty hides it. |
 | `questions`       | list                        | 1 to 200 questions (below).                                                                                          |
-| `quiz`            | object                      | Optional: `title` and `questions`, a list of `{ "ref", "marks"? }`.                                                  |
+| `quiz`            | object                      | Optional: `title` and `questions`, a list of `{ "ref", "marks"?, "slot"? }` (slots: see "Fresh questions on each try"). |
 | `exam`            | object                      | Optional: `title`, `time_limit_s` (60 to 14 400) and `max_attempts` (1 to 10), each left out to use the admin's default from the settings (30 minutes and 2 attempts until changed), and `questions`. |
 
 Unknown fields are refused everywhere, so a typing mistake is reported instead of ignored.
@@ -303,6 +303,8 @@ An item is either
 - `{ "ref": "<ref in questions>" }`: one of the test's own questions.
 
 Both take an optional `"marks"` (1 to 100); left out, the question's own marks.
+Both also take an optional `"slot"` (1 to 100): items with the same slot are alternatives, and
+each attempt shows one of them (see "Fresh questions on each try").
 
 **Which lesson questions may be used.** Only the spare questions of a pack: those in neither the
 lesson's quiz nor its exam, because the kid has seen the others (the quiz shows the worked
@@ -355,6 +357,41 @@ holds a spare question `circumference-spare`.
   ]
 }
 ```
+
+## Fresh questions on each try
+
+The owner's rule (docs/adr/0115): a kid who opens the same quiz or exam again finds different
+questions. A quiz or exam item may name a `"slot"` (1 to 100). Items with the same slot are
+**alternatives**: questions on the same skill, of the same difficulty and **the same marks**. Each
+attempt shows one question per slot, the ones this kid has not seen first, then the least recently
+seen, in a shuffled order. So every attempt has the same number of questions, the same marks and
+the same balance of topics, and grades compare. An item without a slot is a slot of its own and is
+shown in every attempt; a quiz or exam without slots shows all its questions in their order, as
+before.
+
+```json
+"quiz": {
+  "title": "Area of a circle: practice",
+  "questions": [
+    { "ref": "area-r3", "slot": 1 },
+    { "ref": "area-r5", "slot": 1 },
+    { "ref": "area-r7", "slot": 1 },
+    { "ref": "area-d10", "slot": 2 },
+    { "ref": "area-d14", "slot": 2 }
+  ]
+}
+```
+
+Sizes for content under `content/` (`packages/shared/src/pools/rules.ts`, checked by the content
+check once a quiz or exam uses slots):
+
+| | Shown per try | Alternatives per slot |
+| --- | --- | --- |
+| Lesson quiz | 8 slots | at least 2, 3 preferred |
+| Chapter exam (`unit-test.json`) | 40 marks, 45 minutes, 2 attempts | at least 2, so both attempts are fully different |
+
+The alternatives of a slot must carry the same marks (the pack schema, the content check and the
+database refuse otherwise). The quiz's size for the course rules is its number of slots.
 
 ## Complete example
 
