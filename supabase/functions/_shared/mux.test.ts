@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 import { parseEnv } from './env.ts';
-import { MuxApiError, MuxRestClient } from './mux.ts';
+import { MuxApiError, MuxRestClient, UPLOAD_NOT_FOUND } from './mux.ts';
 import { hmacSha256Hex, MuxSigner, verifyMuxSignature, WEBHOOK_TOLERANCE_S } from './mux_crypto.ts';
 import { verifyJwt } from './testing/jwt.ts';
 
@@ -108,6 +108,31 @@ Deno.test('Mux REST client: request shapes, signed policy only, and errors', asy
   status = 500;
   await assert.rejects(client.cancelUpload('u1'), MuxApiError);
 });
+
+Deno.test(
+  'Mux REST client: an upload Mux does not know is not found; other failures throw',
+  async () => {
+    let status = 200;
+    const fakeFetch: typeof fetch = () =>
+      Promise.resolve(
+        new Response(JSON.stringify({ data: { status: 'asset_created', asset_id: 'a1' } }), {
+          status,
+        }),
+      );
+    const client = new MuxRestClient({ tokenId: 'id1', tokenSecret: 'sec1' }, fakeFetch);
+    assert.deepEqual(await client.uploadState('u1'), { status: 'asset_created', assetId: 'a1' });
+    status = 404;
+    assert.deepEqual(await client.uploadState('gone'), { status: UPLOAD_NOT_FOUND, assetId: null });
+    for (status of [401, 429, 500, 503])
+      await assert.rejects(client.uploadState('u1'), (e) => e instanceof MuxApiError);
+    const hangs: typeof fetch = (_input, init) =>
+      new Promise((_resolve, reject) =>
+        init?.signal?.addEventListener('abort', () => reject(new TypeError('aborted'))),
+      );
+    const slow = new MuxRestClient({ tokenId: 'id1', tokenSecret: 'sec1' }, hangs, 5);
+    await assert.rejects(slow.uploadState('u1'), TypeError);
+  },
+);
 
 Deno.test('env: Mux is on only with all five variables; the upload origin defaults to *', () => {
   const base = {

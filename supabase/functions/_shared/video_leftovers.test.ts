@@ -3,13 +3,14 @@
 // and the current video stays as it was; a second run changes nothing.
 import assert from 'node:assert/strict';
 import { handleEvent } from '../mux-webhook/events.ts';
-import { MockMuxClient, type UploadState } from './mux.ts';
+import { MockMuxClient, MuxApiError, UPLOAD_NOT_FOUND, type UploadState } from './mux.ts';
 import type { AuditEntry } from './ports.ts';
 import { LEARN } from './testing/fake_learning.ts';
 import { NEW_LESSON, setupVideo, type VideoEnv } from './testing/fake_video.ts';
 import {
   settleWaitingUploads,
   UPLOAD_ABANDONED,
+  UPLOAD_SWEEP_BUDGET_MS,
   VIDEO_UPLOAD_SWEEP_AFTER_S,
 } from './video_leftovers.ts';
 import { lessonPassthrough, type VideoRecord } from './video_ports.ts';
@@ -20,6 +21,7 @@ const MIN = 60_000;
 
 interface World {
   video: VideoEnv;
+  now: () => number;
   ctx: UploadCtx;
   audits: AuditEntry[];
   errors: string[];
@@ -44,6 +46,7 @@ function world(mux?: MockMuxClient): World {
   return {
     video,
     ctx,
+    now: () => now,
     audits,
     errors,
     at: (ms) => (now = T0.getTime() + ms),
@@ -243,4 +246,156 @@ Deno.test('while Mux is down nothing changes, and without Mux nothing is asked',
     cleared: 0,
   });
   assert.deepEqual(w.row(), before);
+});
+
+Deno.test('an upload Mux does not know is settled as dead: a replacement is cleared', async () => {
+  const w = world();
+  const upload = await replacement(w);
+  w.video.mux.forgottenUploads.add(upload);
+  late(w);
+  const before = w.row();
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: 1 });
+  const after = w.row();
+  assert.equal(after.next_upload_id, null);
+  assert.equal(after.next_status, null);
+  assert.deepEqual(current(after), current(before));
+  assert.deepEqual(w.errors, []);
+  assert.deepEqual(w.audits.at(-1)?.data, {
+    upload_id: upload,
+    mux_status: UPLOAD_NOT_FOUND,
+    replacing: true,
+  });
+  const asked = w.video.mux.askedUploads.length;
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: 0 });
+  assert.equal(w.video.mux.askedUploads.length, asked, 'a second run asks nothing more');
+});
+
+Deno.test('an upload Mux does not know is settled as dead: a first upload fails', async () => {
+  const w = world();
+  const first = await startUpload(w.ctx, w.video.deps, NEW_LESSON);
+  w.video.mux.forgottenUploads.add(first.upload_id);
+  late(w);
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: 1 });
+  assert.equal(w.row(NEW_LESSON).status, 'errored');
+  assert.equal(w.row(NEW_LESSON).error_message, UPLOAD_ABANDONED);
+  assert.equal(w.audits.at(-1)?.data?.mux_status, UPLOAD_NOT_FOUND);
+  assert.equal(w.audits.at(-1)?.data?.replacing, false);
+  const asked = w.video.mux.askedUploads.length;
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: 0 });
+  assert.equal(w.video.mux.askedUploads.length, asked, 'a second run asks nothing more');
+});
+
+/** Mux answers a server error for every upload. */
+class ServerError extends MockMuxClient {
+  override uploadState(): Promise<UploadState> {
+    return Promise.reject(new MuxApiError(502, 'get upload'));
+  }
+}
+
+Deno.test('a server error from Mux keeps the row for the next run', async () => {
+  const w = world(new ServerError());
+  await replacement(w);
+  late(w);
+  const before = w.row();
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: 0 });
+  assert.deepEqual(w.row(), before);
+  assert.deepEqual(w.errors, ['storage-cleanup.upload_settle_failed']);
+});
+
+/** The editor starts a new upload on the same row while the sweep still holds the old one. */
+function editorStartsAgain(w: World, lessonId: string): () => string {
+  let fresh = '';
+  w.video.store.beforeUpdate = async () => {
+    fresh = (await startUpload(w.ctx, w.video.deps, lessonId)).upload_id;
+  };
+  return () => fresh;
+}
+
+const newUpload = (r: VideoRecord) => [
+  r.mux_upload_id,
+  r.mux_asset_id,
+  r.status,
+  r.error_message,
+  r.next_upload_id,
+  r.next_asset_id,
+  r.next_status,
+  r.upload_started_at,
+];
+
+Deno.test('a second replacement started during the sweep is left alone', async () => {
+  const w = world();
+  const upload = await replacement(w);
+  w.video.mux.uploadStates.set(upload, { status: 'timed_out', assetId: null });
+  late(w);
+  const fresh = editorStartsAgain(w, LEARN.lesson1);
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: 0 });
+  const after = w.row();
+  assert.notEqual(fresh(), upload);
+  assert.equal(after.next_upload_id, fresh());
+  assert.equal(after.next_status, 'uploading');
+  assert.equal(after.next_asset_id, null);
+  assert.equal(after.upload_started_at, new Date(w.now()).toISOString());
+  assert.deepEqual(
+    w.audits.map((a) => a.action),
+    ['video.upload_created', 'video.upload_created'],
+    'nothing is settled or audited for the new upload',
+  );
+  const settled = newUpload(after);
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: 0 });
+  assert.deepEqual(newUpload(w.row()), settled);
+});
+
+Deno.test('a first upload started over during the sweep is left alone', async () => {
+  const w = world();
+  const first = await startUpload(w.ctx, w.video.deps, NEW_LESSON);
+  w.video.mux.uploadStates.set(first.upload_id, { status: 'timed_out', assetId: null });
+  late(w);
+  const fresh = editorStartsAgain(w, NEW_LESSON);
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: 0 });
+  const after = w.row(NEW_LESSON);
+  assert.notEqual(fresh(), first.upload_id);
+  assert.equal(after.mux_upload_id, fresh());
+  assert.equal(after.status, 'uploading');
+  assert.equal(after.error_message, null);
+  assert.equal(after.mux_asset_id, null);
+  assert.equal(after.upload_started_at, new Date(w.now()).toISOString());
+  assert.deepEqual(
+    w.audits.map((a) => a.action),
+    ['video.upload_created', 'video.upload_created'],
+    'nothing is settled or audited for the new upload',
+  );
+});
+
+/** Each question to Mux takes 20 seconds. */
+class Slow extends MockMuxClient {
+  tick: () => void = () => {};
+  override uploadState(uploadId: string): Promise<UploadState> {
+    this.tick();
+    return super.uploadState(uploadId);
+  }
+}
+
+Deno.test('a run stops taking rows once its time budget is used; the rest wait', async () => {
+  const mux = new Slow();
+  const w = world(mux);
+  for (let i = 0; i < 4; i++) {
+    const lesson_id = `lesson-slow-${i}`;
+    w.video.store.rows.set(lesson_id, {
+      ...w.row(),
+      lesson_id,
+      next_upload_id: `gone${i}`,
+      next_asset_id: null,
+      next_status: 'uploading',
+      upload_started_at: new Date(T0.getTime() + i).toISOString(),
+    });
+  }
+  late(w);
+  const start = w.now();
+  mux.tick = () => w.at(w.now() - T0.getTime() + 20_000);
+  const perRun = Math.ceil(UPLOAD_SWEEP_BUDGET_MS / 20_000);
+  assert.ok(perRun < 4);
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: perRun });
+  assert.ok(w.now() - start < UPLOAD_SWEEP_BUDGET_MS + 30_000);
+  assert.deepEqual(await w.sweep(), { adopted: 0, cleared: 4 - perRun });
+  assert.equal(w.video.mux.askedUploads.length, 4, 'each upload asked once');
 });

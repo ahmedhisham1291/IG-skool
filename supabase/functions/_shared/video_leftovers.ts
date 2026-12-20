@@ -6,13 +6,16 @@
 //   event, which Mux retries for a day, then swaps it in. An upload that arrived is never dropped.
 // - still `waiting`: cancelled first (Mux then creates no asset even if the file lands later) and
 //   asked again, so a file that landed meanwhile is adopted on the next run instead.
-// - `timed_out`, `errored` or `cancelled` without an asset: a replacement is cleared (the current
+// - `timed_out`, `errored` or `cancelled` without an asset, or an upload Mux does not know (404,
+//   as after a change of its environment or tokens, audited as `not_found`): a replacement is cleared (the current
 //   video keeps playing and its captions go on); a first upload is recorded as failed, as the
 //   webhook records a failed upload.
-// Every write is conditional on the row still holding that upload and no asset for it.
+// Every write is conditional on the row still holding that upload and no asset for it. A run stops
+// taking rows once its time budget is used, well inside the 150 s the scheduled call waits; the
+// rest wait for the next run.
 import { UPLOAD_URL_TTL_S } from '@ig-skool/shared';
 import { safeFailure } from './log_safe.ts';
-import type { MuxClient, UploadState } from './mux.ts';
+import { type MuxClient, UPLOAD_NOT_FOUND, type UploadState } from './mux.ts';
 import type { VideoDeps, VideoMatch, VideoPatch, VideoRecord } from './video_ports.ts';
 import type { UploadCtx } from './video_uploads.ts';
 
@@ -20,9 +23,11 @@ import type { UploadCtx } from './video_uploads.ts';
 export const VIDEO_UPLOAD_SWEEP_AFTER_S = UPLOAD_URL_TTL_S + 15 * 60;
 /** Uploads asked of Mux in one run. */
 export const UPLOAD_SWEEP_BATCH = 20;
+/** No new row is taken once a run has spent this long (a row takes at most 3 calls of 10 s). */
+export const UPLOAD_SWEEP_BUDGET_MS = 45_000;
 export const UPLOAD_ABANDONED = 'The upload did not finish. Upload the video again.';
 
-const DEAD = new Set(['timed_out', 'errored', 'cancelled']);
+const DEAD = new Set(['timed_out', 'errored', 'cancelled', UPLOAD_NOT_FOUND]);
 
 export interface SettledUploads {
   adopted: number;
@@ -97,8 +102,10 @@ export async function settleWaitingUploads(
   const settled: SettledUploads = { adopted: 0, cleared: 0 };
   const { mux } = video;
   if (!mux) return settled;
-  const before = new Date(ctx.now().getTime() - VIDEO_UPLOAD_SWEEP_AFTER_S * 1000).toISOString();
+  const start = ctx.now().getTime();
+  const before = new Date(start - VIDEO_UPLOAD_SWEEP_AFTER_S * 1000).toISOString();
   for (const row of await video.videos.waitingUploads(before, UPLOAD_SWEEP_BATCH)) {
+    if (ctx.now().getTime() - start >= UPLOAD_SWEEP_BUDGET_MS) break;
     try {
       const outcome = await settleOne(ctx, video, mux, row);
       if (outcome !== 'kept') settled[outcome] += 1;
