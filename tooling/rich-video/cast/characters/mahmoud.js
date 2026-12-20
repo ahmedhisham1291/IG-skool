@@ -1,0 +1,70 @@
+/* Mahmoud: an invented pupil of about 14 in the IG Skool cast (drawn from no photo). The tallest and broadest, short neat hair with a side parting, white school polo with navy collar, navy trousers. */
+/* global Cast */
+Cast.define({
+  id: 'mahmoud',
+  name: 'Mahmoud',
+  kind: 'boy',
+  age: 14,
+  height: 276,
+  build: 1.1,
+  skin: '#B57A4E',
+  blush: true,
+  head: {
+    rx: 40,
+    ry: 44,
+  },
+  eyes: {
+    rx: 8.6,
+    ry: 9.8,
+    iris: 6.6,
+    color: '#3A2416',
+  },
+  brows: {
+    color: '#15121A',
+    w: 7.5,
+  },
+  hair: {
+    style: 'short',
+    color: '#15121A',
+    volume: 5,
+    puff: 3,
+    line: 0.52,
+    quiff: 0.8,
+    part: 0.5,
+  },
+  face: {
+    jaw: 0.6,
+    eyeShape: 'almond',
+    eyeSpread: 31,
+    eyeY: -0.02,
+    browArch: 2,
+    browY: 2,
+    nose: { style: 'long', w: 6, size: 1.1 },
+    mouthW: 0.58,
+    mouthY: 0.54,
+    chinLine: true,
+    blush: 0.7,
+  },
+  beard: null,
+  glasses: null,
+  outfit: {
+    top: {
+      kind: 'polo',
+      color: '#FFFFFF',
+      trim: '#0F2542',
+    },
+    bottom: {
+      kind: 'trousers',
+      color: '#0F2542',
+    },
+    socks: '#0F2542',
+    shoes: {
+      color: '#2B2B33',
+      sole: '#8C99AB',
+    },
+  },
+  signature: '#0F2542',
+  colour: 'white and navy',
+  personality: 'The calm, careful one: estimates first, checks units last.',
+  look: 'The tallest and broadest, short neat hair with a side parting, white school polo with navy collar, navy trousers.',
+});

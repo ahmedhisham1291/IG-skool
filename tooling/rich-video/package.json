@@ -1,0 +1,17 @@
+{
+  "name": "@ig-skool/rich-video",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Renders the rich 2D lesson videos from a lesson's video-rich/ folder and its kept voice take (docs/adr/0116). A tool only: no app imports it.",
+  "scripts": {
+    "render": "node render.mjs",
+    "test": "node --test",
+    "test:coverage": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.0",
+    "playwright": "^1.65.2"
+  }
+}

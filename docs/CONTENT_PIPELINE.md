@@ -12,7 +12,7 @@ Writing lessons? Start with docs/CONTENT_AGENT_BRIEF.md: every rule for content 
 
 ## What happens when a lesson is merged
 
-A push to `main` that changes `content/**`, `tooling/lesson-video/**` or the publishing tool starts
+A push to `main` that changes `content/**`, `tooling/lesson-video/**`, `tooling/rich-video/**` or the publishing tool starts
 "Publish lessons" (`.github/workflows/publish-lessons.yml`). It runs on `main` only.
 
 1. **Open.** `scripts/content/publish-run.sh open` first checks that the test server already runs
@@ -168,6 +168,32 @@ is handed over. A lesson with no recording yet gets a video without a voice, wit
 
 `node tooling/content-publish/render-provided.mjs <lesson-dir> <recording.mp3>` does the same render
 on a computer, with nothing uploaded.
+
+## Rich videos (docs/adr/0116)
+
+A lesson folder may hold `video-rich/` instead of `video/`: a page in the rich 2D look
+(`index.html`, `lib/`, `scenes/`), `captions.vtt` and `script.md` for reading, and `voice.json`,
+the slice list of the lesson's one voice take. `tooling/rich-video` renders it: the track from
+the take with ffmpeg (each slice copied untouched, the approved gain and encoding), the picture
+from the page in Chrome for Testing (the version in `tooling/rich-video/chromium.json`), with the
+shared cast (`tooling/rich-video/cast`, classic or natural motion as the page chooses). Before
+the upload it checks 1080p, the lengths of picture, voice and audio (within one frame) and six
+frames against the page. The run log says `voice=take_handed_over` or `voice=take_kept` and
+`quality={...frame_psnr_db...}`.
+
+- **The take** is handed over like a recording (above), with `narration_hash` = the sha256 of the
+  lesson's `video-rich/voice.json` (`sha256sum video-rich/voice.json`) and `edits` = `[]` (edits
+  are refused). The run refuses a take whose sha256, or decoded samples, differ from
+  `voice.json`. It keeps every handed-over take before the first render, so the address only has
+  to last until the run reaches the video step: start "Publish lessons" for that lesson (Lesson
+  folders) right after the row is written.
+- **No take, no video**: a rich lesson without its take renders and uploads nothing
+  (`video=waiting_for_voice`) and waits as a draft; when `voice.json` changes, the live video
+  stays until the new take arrives (`video=kept(voice_missing)`).
+- Only a lesson whose `video-rich/` files or voice changed is rendered and uploaded again (or
+  every rich lesson, when `tooling/rich-video` changes). Classic videos are not affected.
+- On a computer: `node tooling/rich-video/render.mjs <lesson-dir> --take <take.mp3> --out
+  <video.mp4>` (or `--stills 12.5,40 --out <folder>`), nothing uploaded.
 
 ## Lessons the pipeline did not make
 

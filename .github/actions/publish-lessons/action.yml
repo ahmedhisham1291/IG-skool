@@ -59,6 +59,21 @@ runs:
       run: |
         command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
         ffmpeg -version | head -n 1
+    # Rich videos (docs/adr/0116) are drawn by the Chrome for Testing build the approved videos
+    # were drawn with (tooling/rich-video/chromium.json), downloaded only when a lesson has one.
+    - name: Install the Chrome of the rich videos
+      shell: bash
+      run: |
+        compgen -G 'content/year-*/*/*/video-rich/voice.json' >/dev/null || exit 0
+        version=$(node -p "require('./tooling/rich-video/chromium.json').version")
+        [[ "$version" =~ ^[0-9]+(\.[0-9]+){3}$ ]] || { echo "::error::chromium.json: not a version"; exit 1; }
+        dir="$RUNNER_TEMP/rich-chrome"
+        mkdir -p "$dir"
+        curl -fsSL --retry 3 -o "$dir/chrome.zip" "https://storage.googleapis.com/chrome-for-testing-public/$version/linux64/chrome-linux64.zip"
+        echo "rich chrome $version sha256 $(sha256sum "$dir/chrome.zip" | cut -d' ' -f1)"
+        unzip -q "$dir/chrome.zip" -d "$dir"
+        "$dir/chrome-linux64/chrome" --version
+        echo "RICH_CHROMIUM_PATH=$dir/chrome-linux64/chrome" >> "$GITHUB_ENV"
     # Narration clips and renders, by content hash: an unchanged scene is never synthesised (or
     # charged) twice, an unchanged video never rendered twice, on either project.
     - name: Restore the narration and render cache
