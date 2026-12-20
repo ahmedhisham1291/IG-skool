@@ -201,6 +201,7 @@ export const sampleComingLesson: LessonDetail = {
 export const sampleCardLesson: LessonDetail = {
   ...sampleLesson,
   title: 'The area of a circle',
+  summary: 'Find the area of a circle from its radius.',
   notesMd: [
     '## Remember',
     'The area of a circle is pi times the radius squared.',
