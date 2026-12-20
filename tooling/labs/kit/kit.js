@@ -40,6 +40,7 @@ var Kit = (function () {
     b.addEventListener('click', fn);
     return b;
   }
+  /** Lab-authored markup only (fixed strings and computed numbers); never text from outside. */
   function feedback(text, kind) {
     var f = $('feedback');
     f.className = 'feedback' + (kind ? ' ' + kind : '');
@@ -51,8 +52,12 @@ var Kit = (function () {
     if (html) e.innerHTML = html;
     return e;
   }
-  function plain(html) {
-    return html.replace(/<[^>]+>/g, '');
+  /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+  var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return ESC[c];
+    });
   }
 
   /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
@@ -301,9 +306,9 @@ var Kit = (function () {
       ' class="drag" role="button" tabindex="0" data-' +
       name +
       '="' +
-      id +
+      esc(id) +
       '" aria-label="' +
-      label +
+      esc(label) +
       '"'
     );
   }
@@ -339,7 +344,7 @@ var Kit = (function () {
     button: button,
     feedback: feedback,
     el: el,
-    plain: plain,
+    esc: esc,
     face: face,
     say: say,
     catBody: catBody,

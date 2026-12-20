@@ -24,3 +24,24 @@ test('a source without both markers, or with one twice, is refused', () => {
 test('a replacement pattern in the kit is inserted as written', () => {
   assert.match(buildLab(src, '', "s.replace(/a/, '$&$1')"), /'\$&\$1'/);
 });
+
+test('the kit escapes text: a tag inside a label stays text', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { runInNewContext } = await import('node:vm');
+  const src = readFileSync(new URL('./kit/kit.js', import.meta.url), 'utf8');
+  const sandbox = { window: {}, document: { getElementById: () => null } };
+  runInNewContext(`${src}\nthis.Kit = Kit;`, sandbox);
+  const nasty = '<scr<script>ipt>alert(1)</script> and <img src=x onerror="go()">';
+  const out = sandbox.Kit.esc(nasty);
+  assert.doesNotMatch(out, /[<>"]/);
+  assert.equal(
+    out.replace(
+      /&lt;|&gt;|&quot;|&#39;|&amp;/g,
+      (m) => ({ '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&amp;': '&' })[m],
+    ),
+    nasty,
+  );
+  const attrs = sandbox.Kit.piece('block', '1" onclick="x', nasty);
+  assert.doesNotMatch(attrs, /<|onclick="x/);
+  assert.match(attrs, /aria-label="&lt;scr&lt;script&gt;ipt&gt;/);
+});
