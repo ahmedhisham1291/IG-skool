@@ -1,0 +1,108 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Diameter from circumference",
+    "summary": "Work backwards from a circumference to the diameter or radius."
+  },
+  "questions": [
+    {
+      "ref": "c10-backwards-d-314",
+      "type": "numeric",
+      "stem_md": "A circle has circumference $31.4$ cm. Use $\\pi = 3.14$ to find its diameter.",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Work backwards: $C = \\pi d$, so $d = C \\div \\pi = 31.4 \\div 3.14 = 10$ cm. Halving to get $5$ would give the radius, which was not asked for.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "circumference", "working backwards"]
+    },
+    {
+      "ref": "e08-backwards-d",
+      "type": "numeric",
+      "stem_md": "The circumference of a round wall clock is $94.2$ cm. Use $\\pi = 3.14$ to find the diameter of the clock.",
+      "answer_key": {
+        "value": 30,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d$, so $d = C \\div \\pi = 94.2 \\div 3.14 = 30$ cm. Check: $3.14 \\times 30 = 94.2$. Multiplying by $3.14$ instead of dividing gives about $296$, far too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "reasoning", "circumference", "working backwards"]
+    },
+    {
+      "ref": "s04-backwards-radius-314",
+      "type": "numeric",
+      "stem_md": "A round rug has a circumference of $7.85$ m. Use $\\pi = 3.14$ to find its radius.",
+      "answer_key": {
+        "value": 1.25,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$d = C \\div \\pi = 7.85 \\div 3.14 = 2.5$ m. The radius is half of that: $r = 2.5 \\div 2 = 1.25$ m. Stopping at $2.5$ m gives the diameter.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "reasoning", "circumference", "working backwards"]
+    },
+    {
+      "ref": "s08-ring-mm",
+      "type": "numeric",
+      "stem_md": "A ring has a circumference of $6.9$ cm. Find its radius in millimetres, to the nearest millimetre. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 10.981691073340778,
+        "decimal_places": 0,
+        "units": ["mm", "millimetres", "millimeters"]
+      },
+      "solution_md": "Change to millimetres first: $6.9$ cm $= 69$ mm. Then $r = C \\div 2\\pi = 69 \\div (2 \\times \\pi) = 10.98...$, which is $11$ mm to the nearest millimetre. Dividing by $\\pi$ only gives the diameter, $22$ mm.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "working backwards", "units", "circumference"]
+    },
+    {
+      "ref": "e09-backwards-r",
+      "type": "numeric",
+      "stem_md": "A round pond in a garden in Giza has a circumference of $55$ m. Find its radius. Give your answer to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 8.753521870054243,
+        "decimal_places": 1,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "First the diameter: $d = 55 \\div \\pi = 17.507...$ m. Then halve it: $r = 8.753...$ m, which is $8.8$ m to $1$ decimal place. Stopping at $17.5$ gives the diameter, not the radius.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "reasoning", "circumference", "working backwards"]
+    },
+    {
+      "ref": "e19-diameter-3sf",
+      "type": "numeric",
+      "stem_md": "The circumference of a round mat is $52$ cm. Find its diameter. Give your answer to $3$ significant figures. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 16.552114081557114,
+        "sig_figs": 3,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Work backwards: $d = C \\div \\pi = 52 \\div \\pi = 16.552...$ To $3$ significant figures this is $16.6$ cm. Dividing by $2\\pi$ gives the radius, $8.28$ cm, not the diameter.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "working backwards", "circumference"]
+    }
+  ],
+  "quiz": {
+    "title": "Diameter from circumference: quiz",
+    "questions": [
+      {
+        "ref": "c10-backwards-d-314"
+      },
+      {
+        "ref": "e08-backwards-d"
+      },
+      {
+        "ref": "s04-backwards-radius-314"
+      },
+      {
+        "ref": "s08-ring-mm"
+      }
+    ]
+  }
+}

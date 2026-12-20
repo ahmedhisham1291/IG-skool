@@ -1,0 +1,307 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Inequalities on a number line",
+    "summary": "Read and draw an inequality with open and closed circles."
+  },
+  "questions": [
+    {
+      "ref": "iq01-true-statement",
+      "type": "mcq",
+      "stem_md": "Which statement is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-6 > -2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2 > -6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2 < -6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6 < -2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$-2$ is to the right of $-6$ on the number line, so $-2$ is bigger: $-2 > -6$. Option a says $-6$ is bigger, which mixes up the order of negative numbers: $6$ is bigger than $2$, but $-6$ is smaller than $-2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "signs"]
+    },
+    {
+      "ref": "iq02-closed-left",
+      "type": "mcq",
+      "stem_md": "A number line has a closed circle at $3$ and an arrow to the left. Which inequality does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x \\ge 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x > 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x \\le 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x < 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A closed circle means $3$ is included, so the sign has an \"or equal to\" part. The arrow to the left covers the numbers smaller than $3$. So it shows $x \\le 3$. $x < 3$ would need an open circle, and $x \\ge 3$ would need the arrow to the right.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "number line"]
+    },
+    {
+      "ref": "iq07-not-a-solution",
+      "type": "mcq",
+      "stem_md": "Which number is **not** a solution of $x \\ge -2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$x \\ge -2$ means $x$ is $-2$ or bigger. $-2$ is included, and $0$ and $1.5$ are bigger. $-3$ is to the left of $-2$, so it is smaller and is not a solution.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "signs"]
+    },
+    {
+      "ref": "iq18-read-number-line",
+      "type": "mcq",
+      "stem_md": "A number line shows an open circle at $-3$, a closed circle at $2$, and a line joining them. Which inequality does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-3 \\le x < 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-3 < x < 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-3 \\le x \\le 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-3 < x \\le 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The open circle means $-3$ is not included, so that end has $<$. The closed circle means $2$ is included, so that end has $\\le$. The line between them gives $-3 < x \\le 2$. Option a has the circles the other way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "number line"]
+    },
+    {
+      "ref": "is01-which-solution",
+      "type": "mcq",
+      "stem_md": "Which number is a solution of $x < -4$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$x < -4$ means numbers to the left of $-4$. $-5$ is to the left of $-4$, so it is a solution. $-4$ itself is not included (the sign is $<$), and $-3$ and $0$ are bigger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "signs"]
+    },
+    {
+      "ref": "ie01-at-most",
+      "type": "mcq",
+      "stem_md": "\"$x$ is at most $6$.\" Which inequality says this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x > 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x < 6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x \\ge 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x \\le 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "\"At most $6$\" means $6$ or less, so $6$ is included: $x \\le 6$. $x < 6$ leaves out $6$ itself, and $x \\ge 6$ means \"at least $6$\".",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "signs"]
+    },
+    {
+      "ref": "ie02-open-right",
+      "type": "mcq",
+      "stem_md": "A number line has an open circle at $-1$ and an arrow to the right. Which inequality does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x > -1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x \\ge -1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x < -1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x \\le -1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "An open circle means $-1$ is not included, so the sign is $<$ or $>$. The arrow to the right covers the bigger numbers, so it shows $x > -1$. A closed circle would mean $x \\ge -1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "number line"]
+    },
+    {
+      "ref": "ie22-which-line",
+      "type": "mcq",
+      "stem_md": "Which number line shows $x < -1$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A closed circle at $-1$ and an arrow to the left"
+        },
+        {
+          "id": "b",
+          "text_md": "An open circle at $-1$ and an arrow to the left"
+        },
+        {
+          "id": "c",
+          "text_md": "An open circle at $-1$ and an arrow to the right"
+        },
+        {
+          "id": "d",
+          "text_md": "A closed circle at $-1$ and an arrow to the right"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$-1$ is not included (the sign is $<$), so the circle is open. \"Less than\" means the smaller numbers, which are to the left. A closed circle would show $x \\le -1$, and an arrow to the right would show numbers greater than $-1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "number line"]
+    },
+    {
+      "ref": "ie30-read-two-ends",
+      "type": "exact",
+      "stem_md": "A number line shows a closed circle at $-5$, an open circle at $0$ and a line joining them. Write the inequality it shows, using $x$ (type `<=` for $\\le$).",
+      "answer_key": {
+        "accepted": [
+          "-5<=x<0",
+          "0>x>=-5",
+          "-5≤x<0",
+          "0>x≥-5",
+          "-5\\lex<0",
+          "0>x\\ge-5",
+          "-5\\leqx<0",
+          "0>x\\geq-5",
+          "-5=<x<0",
+          "0>x=>-5",
+          "-5⩽x<0",
+          "0>x⩾-5",
+          "−5<=x<0",
+          "0>x>=−5",
+          "−5≤x<0",
+          "0>x≥−5",
+          "−5\\lex<0",
+          "0>x\\ge−5",
+          "−5\\leqx<0",
+          "0>x\\geq−5",
+          "−5=<x<0",
+          "0>x=>−5",
+          "−5⩽x<0",
+          "0>x⩾−5"
+        ]
+      },
+      "solution_md": "The closed circle means $-5$ is included ($\\le$), and the open circle means $0$ is not ($<$). So $-5 \\le x < 0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "inequalities", "number line"]
+    }
+  ],
+  "quiz": {
+    "title": "Inequalities on a number line: quiz",
+    "questions": [
+      {
+        "ref": "iq01-true-statement"
+      },
+      {
+        "ref": "iq02-closed-left"
+      },
+      {
+        "ref": "iq07-not-a-solution"
+      },
+      {
+        "ref": "iq18-read-number-line"
+      },
+      {
+        "ref": "is01-which-solution"
+      }
+    ]
+  }
+}

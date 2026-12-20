@@ -1,0 +1,243 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "The perpendicular bisector",
+    "summary": "Construct the perpendicular bisector of a line with compasses."
+  },
+  "questions": [
+    {
+      "ref": "c01-name-the-line",
+      "type": "mcq",
+      "stem_md": "Which construction gives a line that passes through the midpoint of a segment $AB$ at $90^\\circ$ to it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angle bisector"
+        },
+        {
+          "id": "b",
+          "text_md": "The perpendicular bisector of $AB$"
+        },
+        {
+          "id": "c",
+          "text_md": "A triangle from three sides"
+        },
+        {
+          "id": "d",
+          "text_md": "The perpendicular at the point $A$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A line through the midpoint at $90^\\circ$ cuts $AB$ in half (bisects it) and is perpendicular to it: the **perpendicular bisector**. The perpendicular at $A$ is at $90^\\circ$ but passes through $A$, not the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c02-half-of-twelve",
+      "type": "numeric",
+      "stem_md": "The perpendicular bisector of $AB$ meets $AB$ at $M$. $AB = 12$ cm. How long is $AM$, in cm?",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The perpendicular bisector cuts $AB$ into two equal parts, so $AM = 12 \\div 2 = 6$ cm. $12$ is the whole segment, not the part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c04-angle-with-segment",
+      "type": "numeric",
+      "stem_md": "The perpendicular bisector of $CD$ crosses $CD$ at $M$. What is the angle between the bisector and $CD$, in degrees?",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Perpendicular means at right angles, so the angle is $90^\\circ$. Each of the four angles at $M$ is $90^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c05-compass-width",
+      "type": "mcq",
+      "stem_md": "You construct the perpendicular bisector of a segment $AB = 10$ cm. Which compass width works?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$2.5$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The width must be **more than** half of $AB$. Half of $10$ cm is $5$ cm, so only $6$ cm works. At exactly $5$ cm the arcs only touch at the midpoint, so there are no two points to join; at $4$ cm and $2.5$ cm they do not meet at all.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "c07-equal-distance",
+      "type": "numeric",
+      "stem_md": "$P$ is a point on the perpendicular bisector of $AB$. $PA = 7.5$ cm. How long is $PB$, in cm?",
+      "answer_key": {
+        "value": 7.5,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every point on the perpendicular bisector of $AB$ is the same distance from $A$ and from $B$. So $PB = PA = 7.5$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e01-half-fifteen",
+      "type": "numeric",
+      "stem_md": "The perpendicular bisector of $AB$ meets $AB$ at $M$. $AB = 15$ cm. How long is $AM$, in cm?",
+      "answer_key": {
+        "value": 7.5,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$M$ is the midpoint, so $AM = 15 \\div 2 = 7.5$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e03-width-nine",
+      "type": "mcq",
+      "stem_md": "You construct the perpendicular bisector of a segment $9$ cm long. Which compass width works?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$4.5$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$5$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The width must be more than half of $9$ cm, which is $4.5$ cm. Only $5$ cm is more. At $4.5$ cm the arcs only touch at the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e05-equidistant",
+      "type": "numeric",
+      "stem_md": "$Q$ lies on the perpendicular bisector of $CD$. $QC = 11$ cm. How long is $QD$, in cm?",
+      "answer_key": {
+        "value": 11,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every point on the perpendicular bisector of $CD$ is the same distance from $C$ and $D$, so $QD = 11$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-1", "fluency"]
+    },
+    {
+      "ref": "e10-rhombus-perimeter",
+      "type": "numeric",
+      "stem_md": "You construct the perpendicular bisector of $AB$ with the compasses set to $6$ cm. The arcs cross at $P$ and $Q$. What is the perimeter of $APBQ$, in cm?",
+      "answer_key": {
+        "value": 24,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$AP$, $PB$, $BQ$ and $QA$ are each one compass width, $6$ cm, so $APBQ$ is a rhombus. Perimeter $= 4 \\times 6 = 24$ cm.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "why it works", "level-2", "reasoning"]
+    },
+    {
+      "ref": "e11-isosceles-apex",
+      "type": "numeric",
+      "stem_md": "$P$ lies on the perpendicular bisector of $AB$. Angle $PAB = 52^\\circ$. What is angle $APB$, in degrees?",
+      "answer_key": {
+        "value": 76,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$PA = PB$, so triangle $PAB$ is isosceles and angle $PBA = 52^\\circ$ too. Then angle $APB = 180 - 52 - 52 = 76$, so $76^\\circ$. $128^\\circ$ forgets the second base angle.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular bisector", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e19-find-b",
+      "type": "numeric",
+      "stem_md": "Seif wants to construct the perpendicular bisector of a segment $AB$. His compasses are set to $4$ cm, and he must not change the width. $AB$ is a whole number of centimetres. What is the longest that $AB$ can be, so that the arcs from $A$ and $B$ cross at two points?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The compass width must be **more than** half of $AB$. So half of $AB$ is less than $4$ cm, and $AB$ is less than $8$ cm. The longest whole number below $8$ is $7$, so $AB = 7$ cm. At $AB = 8$ cm the width is exactly half, and the arcs only touch at the midpoint, so there is no line to draw.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "constructions",
+        "perpendicular bisector",
+        "level-3",
+        "problem solving",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "e24-meeting-point",
+      "type": "numeric",
+      "stem_md": "Malak's house is at $A$ and Seif's house is at $B$, $8$ km apart. They meet at $P$, which is on the perpendicular bisector of $AB$ and $5$ km from $A$. What is the perimeter of triangle $PAB$, in km?",
+      "answer_key": {
+        "value": 18,
+        "units": ["km", "kilometres", "kilometers"]
+      },
+      "solution_md": "$P$ is on the perpendicular bisector of $AB$, so $PB = PA = 5$ km. The perimeter is $5 + 5 + 8 = 18$ km. $13$ km leaves out $PB$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "reasoning", "constructions"]
+    }
+  ],
+  "quiz": {
+    "title": "The perpendicular bisector: quiz",
+    "questions": [
+      {
+        "ref": "c01-name-the-line"
+      },
+      {
+        "ref": "c02-half-of-twelve"
+      },
+      {
+        "ref": "c04-angle-with-segment"
+      },
+      {
+        "ref": "c05-compass-width"
+      },
+      {
+        "ref": "c07-equal-distance"
+      }
+    ]
+  }
+}

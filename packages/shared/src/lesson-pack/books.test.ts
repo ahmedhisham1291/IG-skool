@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { parseYearBooks, placeLessons, type FolderLesson } from './books.ts';
+import { foldersOfBooks, parseYearBooks, placeLessons, type FolderLesson } from './books.ts';
 
 const YEAR_8 = new URL('../../../../content/year-8/', import.meta.url);
 
@@ -88,20 +88,51 @@ describe('books.json (W181)', () => {
     expect(() => placeLessons(parsed.books, [])).toThrow(/no lesson folder eq/);
   });
 
-  it('places every Year 8 lesson under content/: 10 Learner 8, 6 Learner 9, 20 in both', () => {
+  it('places every Year 8 folder under content/ in one book, the Learner 9 folders under Learner 9', () => {
     const parsed = parseYearBooks(readFileSync(new URL('books.json', YEAR_8), 'utf8'));
     if (!parsed.ok) throw new Error(parsed.issues.join('; '));
     const lessons = year8Lessons();
-    expect(lessons).toHaveLength(36);
-    const places = [...placeLessons(parsed.books, lessons).values()];
-    const both = places.filter((p) => p.also.length > 0);
-    const learner9 = places.filter((p) => p.section.book === 'Learner 9');
-    expect([places.length - both.length - learner9.length, learner9.length, both.length]).toEqual([
-      10, 6, 20,
-    ]);
-    for (const p of both) {
-      expect(p.section.book).toBe('Learner 8');
-      expect(p.also.map((a) => a.section.book)).toEqual(['Learner 9']);
+    const places = placeLessons(parsed.books, lessons);
+    // docs/adr/0112: one home per lesson, no lesson in two books (mixed videos are Learner 9 recaps).
+    expect([...places.values()].filter((p) => p.also.length > 0)).toEqual([]);
+    for (const [folder, place] of places) {
+      const unit = lessons.find((l) => l.folder === folder)?.unit.position ?? 0;
+      if (unit > 100) expect(place.section.book).toBe('Learner 9');
     }
+  });
+});
+
+describe('a unit folder of another book (docs/adr/0112)', () => {
+  it('names the book unit of a whole folder, for its unit test', () => {
+    const parsed = parseYearBooks(
+      JSON.stringify({
+        format: 'ig-skool/year-books',
+        version: 1,
+        main: { title: 'Learner 8' },
+        books: [
+          {
+            title: 'Learner 9',
+            position: 100,
+            units: [
+              {
+                number: 7,
+                title: 'Shapes and measurements',
+                folder: '107-shapes-and-measurements',
+                lessons: [{ lesson: 'a' }],
+              },
+              { number: 8, title: 'Fractions', lessons: [{ lesson: 'b' }] },
+            ],
+          },
+        ],
+      }),
+    );
+    expect(parsed.ok).toBe(true);
+    const folders = parsed.ok ? foldersOfBooks(parsed.books) : new Map();
+    expect([...folders.entries()]).toEqual([
+      [
+        '107-shapes-and-measurements',
+        { title: 'Shapes and measurements', position: 107, book: 'Learner 9' },
+      ],
+    ]);
   });
 });

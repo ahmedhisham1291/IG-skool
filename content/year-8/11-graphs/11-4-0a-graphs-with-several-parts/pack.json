@@ -1,0 +1,135 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Graphs with several parts",
+    "summary": "Read a graph made of several parts."
+  },
+  "questions": [
+    {
+      "ref": "ig01-stop-length",
+      "type": "numeric",
+      "stem_md": "Nadia's walk to school is shown on a distance-time graph made of straight parts joining $(0, 0)$, $(10, 800)$, $(14, 800)$ and $(20, 1400)$, with time in minutes and distance from home in metres. For how many minutes did Nadia stop?",
+      "answer_key": {
+        "value": 4,
+        "units": ["minutes", "min", "mins", "minute"]
+      },
+      "solution_md": "The flat part runs from $(10, 800)$ to $(14, 800)$: the distance stays $800$ m. The stop lasts $14 - 10 = 4$ minutes. $14$ is the time the stop ends, not its length.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "distance-time graphs"]
+    },
+    {
+      "ref": "ig02-flat-part",
+      "type": "mcq",
+      "stem_md": "What does a horizontal (flat) part of a distance-time graph show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Moving at a high speed"
+        },
+        {
+          "id": "b",
+          "text_md": "Not moving: a stop"
+        },
+        {
+          "id": "c",
+          "text_md": "Going back towards the start"
+        },
+        {
+          "id": "d",
+          "text_md": "Going up a hill"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "On a flat part the time goes on but the distance from the start does not change, so the person is not moving. Going back would make the line go down, and moving fast would make it steep.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "distance-time graphs"]
+    },
+    {
+      "ref": "ig40-stop-spare",
+      "type": "numeric",
+      "stem_md": "A distance-time graph is made of straight parts joining $(0, 0)$, $(12, 3)$, $(20, 3)$ and $(35, 0)$, with time in minutes and distance in km. For how many minutes was the person stationary?",
+      "answer_key": {
+        "value": 8,
+        "units": ["minutes", "min", "mins", "minute"]
+      },
+      "solution_md": "The flat part runs from $12$ to $20$ minutes at $3$ km: $20 - 12 = 8$ minutes. $12$ is when the stop starts.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "distance-time graphs"]
+    },
+    {
+      "ref": "ig20-read-distance",
+      "type": "numeric",
+      "stem_md": "Heba's distance-time graph is made of straight parts joining $(0, 0)$, $(25, 2000)$, $(40, 2000)$ and $(55, 3500)$, with time in minutes and distance from home in metres. How far from home was Heba after $40$ minutes, in metres?",
+      "answer_key": {
+        "value": 2000,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "From $25$ to $40$ minutes the graph is flat at $2000$ m, so at $40$ minutes she is $2000$ m from home. $3500$ m is her distance at $55$ minutes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "distance-time graphs"]
+    },
+    {
+      "ref": "ig21-falling-line",
+      "type": "mcq",
+      "stem_md": "On a graph of distance from home against time, a part of the line slopes down to the time axis. What does that part show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Going down a hill"
+        },
+        {
+          "id": "b",
+          "text_md": "Slowing down to a stop"
+        },
+        {
+          "id": "c",
+          "text_md": "Coming back home"
+        },
+        {
+          "id": "d",
+          "text_md": "Standing still"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The distance from home gets smaller until it is $0$: the person is coming back home. The graph shows distance, not height, so it says nothing about hills.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "distance-time graphs"]
+    },
+    {
+      "ref": "ig55-clock-time",
+      "type": "exact",
+      "stem_md": "Yomna's distance-time graph uses the 24-hour clock. The line goes up from 08:30 to 08:50, is flat from 08:50 to 09:15, then goes down to $0$ km at 09:40. At what time did she start her journey back? Write the time on the 24-hour clock, like 10:05.",
+      "answer_key": {
+        "accepted": ["09:15", "9:15", "0915", "09.15", "9.15", "09:15 am", "9:15 am"]
+      },
+      "solution_md": "The journey back is the part going down. It starts where the flat part ends: 09:15. 08:50 is when she stopped, and 09:40 is when she got back.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "distance-time graphs", "24-hour clock"]
+    }
+  ],
+  "quiz": {
+    "title": "Graphs with several parts: quiz",
+    "questions": [
+      {
+        "ref": "ig01-stop-length"
+      },
+      {
+        "ref": "ig02-flat-part"
+      },
+      {
+        "ref": "ig40-stop-spare"
+      }
+    ]
+  }
+}

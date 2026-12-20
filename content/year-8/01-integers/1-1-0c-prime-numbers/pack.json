@@ -1,0 +1,126 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Prime numbers",
+    "summary": "Tell whether a number is prime: it has exactly two factors."
+  },
+  "questions": [
+    {
+      "ref": "fmp-01-which-prime",
+      "type": "mcq",
+      "stem_md": "Which of these numbers is prime?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$21$"
+        },
+        {
+          "id": "b",
+          "text_md": "$27$"
+        },
+        {
+          "id": "c",
+          "text_md": "$29$"
+        },
+        {
+          "id": "d",
+          "text_md": "$33$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$21 = 3 \\times 7$, $27 = 3 \\times 9$ and $33 = 3 \\times 11$, so each has more than two factors.\n\n$29$ is not divisible by $2$, $3$ or $5$ (and $7^2 > 29$), so its only factors are $1$ and $29$. **$29$** is prime.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-27-why-one",
+      "type": "mcq",
+      "stem_md": "Why is $1$ **not** a prime number?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Because $1$ is odd."
+        },
+        {
+          "id": "b",
+          "text_md": "Because a prime has exactly two different factors, and $1$ has only one factor."
+        },
+        {
+          "id": "c",
+          "text_md": "Because $1$ is a factor of every number."
+        },
+        {
+          "id": "d",
+          "text_md": "Because $1$ is too small to be prime."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A prime has exactly two different factors: $1$ and itself. For $1$ these are the same number, so it has only **one** factor (**b**).\n\n**a** is not a reason: $3, 5, 7$ are odd and prime. **c** is true but is not the reason. **d** is not a rule.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "multi-step", "explain", "level-1"]
+    },
+    {
+      "ref": "fmp-30-counterexample",
+      "type": "mcq",
+      "stem_md": "Kareem says: \"Every odd number greater than $1$ is prime.\" Which number shows he is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$13$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A counterexample must be odd **and** not prime. $9 = 3 \\times 3$ is odd and composite, so **$9$** shows he is wrong.\n\n$3$ and $13$ are odd and prime, so they agree with him. $2$ is not odd.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "fluency", "level-1"]
+    },
+    {
+      "ref": "fmp-04-sum-primes-20-40",
+      "type": "numeric",
+      "stem_md": "Find the sum of all the prime numbers between $20$ and $40$.",
+      "answer_key": {
+        "value": 120
+      },
+      "solution_md": "Check each odd number from $21$ to $39$:\n\n$21 = 3 \\times 7$, $25 = 5^2$, $27 = 3^3$, $33 = 3 \\times 11$, $35 = 5 \\times 7$ and $39 = 3 \\times 13$ are composite.\n\nThe primes are $23, 29, 31, 37$. Sum: $23 + 29 + 31 + 37 =$ **$120$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["factors multiples primes", "primes", "fluency", "level-2"]
+    }
+  ],
+  "quiz": {
+    "title": "Prime numbers: quiz",
+    "questions": [
+      {
+        "ref": "fmp-01-which-prime"
+      },
+      {
+        "ref": "fmp-27-why-one"
+      },
+      {
+        "ref": "fmp-30-counterexample"
+      }
+    ]
+  }
+}

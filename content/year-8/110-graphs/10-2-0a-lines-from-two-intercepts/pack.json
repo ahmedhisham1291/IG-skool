@@ -1,0 +1,154 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Lines from two intercepts",
+    "summary": "Plot a line such as 2x + 3y = 12 from where it crosses the axes."
+  },
+  "questions": [
+    {
+      "ref": "pg06-y-intercept",
+      "type": "exact",
+      "stem_md": "The line $2x + 3y = 18$ crosses the $y$-axis. Write the coordinates of that point.",
+      "answer_key": {
+        "accepted": ["(0,6)", "0,6"]
+      },
+      "solution_md": "On the $y$-axis $x = 0$, so $3y = 18$ and $y = 6$. The point is $(0, 6)$. The point $(9, 0)$ is where the line crosses the $x$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "intercepts"]
+    },
+    {
+      "ref": "pg07-x-intercept",
+      "type": "exact",
+      "stem_md": "The line $5x + 2y = 20$ crosses the $x$-axis. Write the coordinates of that point.",
+      "answer_key": {
+        "accepted": ["(4,0)", "4,0"]
+      },
+      "solution_md": "On the $x$-axis $y = 0$, so $5x = 20$ and $x = 4$. The point is $(4, 0)$. Writing $(0, 4)$ puts the numbers the wrong way round; $(0, 10)$ is where the line crosses the $y$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "intercepts"]
+    },
+    {
+      "ref": "sp04-both-intercepts",
+      "type": "exact",
+      "stem_md": "Find where the line $6x + 4y = 24$ crosses each axis. Write the point on the $x$-axis first, then the point on the $y$-axis, with a comma between them.",
+      "answer_key": {
+        "accepted": ["(4,0),(0,6)"]
+      },
+      "solution_md": "With $y = 0$: $6x = 24$, so $x = 4$ and the point is $(4, 0)$. With $x = 0$: $4y = 24$, so $y = 6$ and the point is $(0, 6)$. Writing $(6, 0), (0, 4)$ divides by the wrong number.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "intercepts"]
+    },
+    {
+      "ref": "sp06-triangle-area",
+      "type": "numeric",
+      "stem_md": "The line $x + 2y = 8$ and the two axes enclose a triangle. Find its area, in square units.",
+      "answer_key": {
+        "value": 16,
+        "units": ["square units", "units^2", "units²", "units squared"]
+      },
+      "solution_md": "The intercepts are $(8, 0)$ and $(0, 4)$, so the triangle has a right angle at the origin, a base of $8$ and a height of $4$. Its area is $\\frac{1}{2} \\times 8 \\times 4 = 16$ square units. The answer $32$ forgets the half.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "intercepts", "multi-step"]
+    },
+    {
+      "ref": "ex07-y-intercept",
+      "type": "exact",
+      "stem_md": "The line $3x + 7y = 21$ crosses the $y$-axis. Write the coordinates of that point.",
+      "answer_key": {
+        "accepted": ["(0,3)", "0,3"]
+      },
+      "solution_md": "On the $y$-axis $x = 0$, so $7y = 21$ and $y = 3$. The point is $(0, 3)$. The point $(7, 0)$ is where the line crosses the $x$-axis, and $(3, 0)$ swaps the coordinates.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "intercepts"]
+    },
+    {
+      "ref": "ex09-both-intercepts",
+      "type": "exact",
+      "stem_md": "Find where the line $3x + 5y = 15$ crosses each axis. Write the point on the $x$-axis first, then the point on the $y$-axis, with a comma between them.",
+      "answer_key": {
+        "accepted": ["(5,0),(0,3)"]
+      },
+      "solution_md": "On the $x$-axis $y = 0$: $3x = 15$, so $x = 5$ and the point is $(5, 0)$. On the $y$-axis $x = 0$: $5y = 15$, so $y = 3$ and the point is $(0, 3)$. Writing $(3, 0), (0, 5)$ divides by the wrong number.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "intercepts", "rearranging"]
+    },
+    {
+      "ref": "ex11-rearrange-table",
+      "type": "exact",
+      "stem_md": "Nermeen draws the line $4x + 6y = 24$ with the two-intercept method. Then he checks it with a third point that has $x = 3$. Write the coordinates of his check point.",
+      "answer_key": {
+        "accepted": ["(3,2)", "3,2"]
+      },
+      "solution_md": "Put $x = 3$ into the equation: $4 \\times 3 + 6y = 24$, so $12 + 6y = 24$, $6y = 12$ and $y = 2$. The check point is $(3, 2)$. It lies between the intercepts $(6, 0)$ and $(0, 4)$. The answer $(3, 4)$ divides $24$ by $6$ without taking the $12$ away first, and $(2, 3)$ swaps the coordinates.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "intercepts"]
+    },
+    {
+      "ref": "ex17-negative-intercept",
+      "type": "exact",
+      "stem_md": "Find where the line $5x - 2y = 10$ crosses each axis. Write the point on the $x$-axis first, then the point on the $y$-axis, with a comma between them.",
+      "answer_key": {
+        "accepted": ["(2,0),(0,-5)", "(2,0),(0,−5)"]
+      },
+      "solution_md": "On the $x$-axis $y = 0$: $5x = 10$, so $x = 2$ and the point is $(2, 0)$. On the $y$-axis $x = 0$: $-2y = 10$, so $y = -5$ and the point is $(0, -5)$. Check with $(4, 5)$: $20 - 10 = 10$. Losing the minus sign gives $(0, 5)$, which is not on the line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "intercepts"]
+    },
+    {
+      "ref": "ex19-swapped-intercepts",
+      "type": "mcq",
+      "stem_md": "Nermeen draws $2x + 5y = 20$ with the two-intercept method. She plots $(0, 10)$ and $(4, 0)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both points are right."
+        },
+        {
+          "id": "b",
+          "text_md": "Both points are wrong: they should be $(0, 4)$ and $(10, 0)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Only $(0, 10)$ is wrong: it should be $(0, 4)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Only $(4, 0)$ is wrong: it should be $(10, 0)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "With $x = 0$, $5y = 20$, so $y = 4$: the point is $(0, 4)$. With $y = 0$, $2x = 20$, so $x = 10$: the point is $(10, 0)$. Nermeen divided each side by the wrong number, so both of her points are wrong. Check: $2 \\times 0 + 5 \\times 10 = 50$, not $20$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "intercepts"]
+    }
+  ],
+  "quiz": {
+    "title": "Lines from two intercepts: quiz",
+    "questions": [
+      {
+        "ref": "pg06-y-intercept"
+      },
+      {
+        "ref": "pg07-x-intercept"
+      },
+      {
+        "ref": "sp04-both-intercepts"
+      },
+      {
+        "ref": "sp06-triangle-area"
+      }
+    ]
+  }
+}

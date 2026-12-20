@@ -1,0 +1,165 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Perimeter of part of a circle",
+    "summary": "Work out the perimeter of a semicircle or a quarter circle."
+  },
+  "questions": [
+    {
+      "ref": "c11-semicircle-314",
+      "type": "numeric",
+      "stem_md": "A semicircle has diameter $12$ cm. Use $\\pi = 3.14$ to find its perimeter.",
+      "answer_key": {
+        "value": 30.84,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Arc $= \\frac{1}{2} \\times 3.14 \\times 12 = 18.84$ cm. The straight edge is the diameter, $12$ cm. Perimeter $= 18.84 + 12 = 30.84$ cm. Giving $18.84$ forgets the straight edge.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "perimeter", "semicircle"]
+    },
+    {
+      "ref": "s05-quarter-exact",
+      "type": "exact",
+      "stem_md": "A quarter circle has radius $12$ cm. Find its perimeter in centimetres, in terms of $\\pi$. Type only the expression, without the unit.",
+      "answer_key": {
+        "accepted": ["6pi+24"],
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Arc $= \\frac{1}{4} \\times 2 \\times \\pi \\times 12 = 6\\pi$ cm. The two straight edges are radii: $12 + 12 = 24$ cm. Perimeter $= (6\\pi + 24)$ cm. Adding only one radius gives $6\\pi + 12$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "perimeter", "quarter circle", "exact answers"]
+    },
+    {
+      "ref": "s09-compound-shape",
+      "type": "numeric",
+      "stem_md": "A shape is made of a rectangle, $12$ cm by $5$ cm, with a semicircle of diameter $5$ cm joined onto one of the $5$ cm sides. Find the perimeter of the whole shape, to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 36.853981633974485,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Go round the outside. Straight edges: $12 + 12 + 5 = 29$ cm (the side where the semicircle is joined is inside the shape, so it is not counted). Arc: $\\frac{1}{2} \\times \\pi \\times 5 = 7.853...$ cm. Perimeter $= 29 + 7.853... = 36.853...$, so $36.9$ cm. Counting the hidden $5$ cm side as well gives $41.9$ cm.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "problem solving", "multi-step", "perimeter", "semicircle"]
+    },
+    {
+      "ref": "e11-semicircle-exact",
+      "type": "exact",
+      "stem_md": "A semicircle has diameter $8$ cm. Find its perimeter in centimetres, in terms of $\\pi$. Type only the expression, without the unit.",
+      "answer_key": {
+        "accepted": ["4pi+8"],
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Arc $= \\frac{1}{2} \\times \\pi \\times 8 = 4\\pi$ cm. Add the straight edge, the diameter $8$ cm. Perimeter $= (4\\pi + 8)$ cm. The answer $4\\pi$ alone forgets the straight edge.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "perimeter", "semicircle", "exact answers"]
+    },
+    {
+      "ref": "e12-quarter-1dp",
+      "type": "numeric",
+      "stem_md": "A quarter circle has radius $10$ cm. Find its perimeter. Give your answer to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 35.70796326794897,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Arc $= \\frac{1}{4} \\times 2 \\times \\pi \\times 10 = 5\\pi = 15.707...$ cm. The two straight edges are radii: $10 + 10 = 20$ cm. Perimeter $= 15.707... + 20 = 35.707...$, so $35.7$ cm. Adding only one radius gives $25.7$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "perimeter", "quarter circle"]
+    },
+    {
+      "ref": "e15-mistake-semicircle",
+      "type": "mcq",
+      "stem_md": "Dina finds the perimeter of a semicircle with diameter $20$ cm. She writes: $\\pi \\times 20 \\div 2 = 31.4$ cm. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She should not divide by $2$. The perimeter is $62.8$ cm."
+        },
+        {
+          "id": "b",
+          "text_md": "She should use $2\\pi r$ with $r = 20$. The perimeter is $125.7$ cm."
+        },
+        {
+          "id": "c",
+          "text_md": "She forgot the straight edge. The perimeter is $51.4$ cm."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake. The perimeter is $31.4$ cm."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Dina found the curved arc correctly: half of $\\pi \\times 20$ is $31.4$ cm. But the perimeter goes all the way round the shape, so she must add the straight edge, the diameter $20$ cm: $31.4 + 20 = 51.4$ cm.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-3", "find the mistake", "perimeter", "semicircle"]
+    },
+    {
+      "ref": "e16-running-track",
+      "type": "numeric",
+      "stem_md": "A school running track has two straight sides, each $100$ m long, and a semicircle at each end. Each semicircle has diameter $60$ m. How far is it once round the track? Give your answer to the nearest metre. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 388.4955592153876,
+        "decimal_places": 0,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "The two semicircles make one whole circle with diameter $60$ m: $60\\pi = 188.49...$ m. The straight sides add $2 \\times 100 = 200$ m. Total $= 188.49... + 200 = 388.49...$, so $388$ m to the nearest metre. Counting two whole circles gives $577$ m, which is too much.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "problem solving", "multi-step", "context", "perimeter"]
+    },
+    {
+      "ref": "e20-semi-vs-quarter",
+      "type": "mcq",
+      "stem_md": "A semicircle has diameter $12$ m. A quarter circle has radius $9$ m. Which shape has the greater perimeter, and by how much? Use the $\\pi$ key on your calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The semicircle, by about $1.3$ m"
+        },
+        {
+          "id": "b",
+          "text_md": "The quarter circle, by about $1.3$ m"
+        },
+        {
+          "id": "c",
+          "text_md": "The semicircle, by about $4.7$ m"
+        },
+        {
+          "id": "d",
+          "text_md": "The quarter circle, by about $6.0$ m"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Semicircle: arc $= \\frac{1}{2} \\times \\pi \\times 12 = 6\\pi = 18.85$ m, plus the diameter $12$ m: $30.85$ m. Quarter circle: arc $= \\frac{1}{4} \\times 2 \\times \\pi \\times 9 = 4.5\\pi = 14.14$ m, plus two radii $18$ m: $32.14$ m. The quarter circle is longer by $32.14 - 30.85 = 1.29$, about $1.3$ m. Comparing only the arcs gives c, and only the straight edges gives d.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "reasoning", "perimeter", "semicircle"]
+    }
+  ],
+  "quiz": {
+    "title": "Perimeter of part of a circle: quiz",
+    "questions": [
+      {
+        "ref": "c11-semicircle-314"
+      },
+      {
+        "ref": "s05-quarter-exact"
+      },
+      {
+        "ref": "s09-compound-shape"
+      }
+    ]
+  }
+}

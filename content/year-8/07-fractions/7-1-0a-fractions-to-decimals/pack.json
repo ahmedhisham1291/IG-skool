@@ -1,0 +1,156 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Fractions to decimals",
+    "summary": "Change a fraction to a decimal by dividing."
+  },
+  "questions": [
+    {
+      "ref": "p01-fraction-is-division",
+      "type": "mcq",
+      "stem_md": "Which calculation turns $\\frac{3}{5}$ into a decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5 \\div 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3 \\div 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3 \\times 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 - 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The fraction line means divide: $\\frac{3}{5} = 3 \\div 5 = 0.6$. Working out $5 \\div 3$ divides the wrong way round and gives a number bigger than $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions to decimals"]
+    },
+    {
+      "ref": "p02-nine-twentieths",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{9}{20}$ as a decimal.",
+      "answer_key": {
+        "value": 0.45
+      },
+      "solution_md": "Work out $9 \\div 20$. Writing $9$ as $9.00$: $20$ into $90$ goes $4$ times, remainder $10$; $20$ into $100$ goes $5$ times exactly. So $\\frac{9}{20} = 0.45$. Another way: $\\frac{9}{20} = \\frac{45}{100} = 0.45$. The answer $2.2$ comes from dividing the wrong way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions to decimals"]
+    },
+    {
+      "ref": "p03-five-eighths",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{7}{16}$ as a decimal.",
+      "answer_key": {
+        "value": 0.4375
+      },
+      "solution_md": "Short division of $7.0000$ by $16$: $16$ into $70$ is $4$ remainder $6$; $16$ into $60$ is $3$ remainder $12$; $16$ into $120$ is $7$ remainder $8$; $16$ into $80$ is $5$ remainder $0$. So $\\frac{7}{16} = 0.4375$, a terminating decimal. The answer $2.2857...$ comes from $16 \\div 7$, the wrong way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions to decimals", "short division"]
+    },
+    {
+      "ref": "s01-seventeen-twentieths",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{17}{20}$ as a decimal.",
+      "answer_key": {
+        "value": 0.85
+      },
+      "solution_md": "$\\frac{17}{20} = \\frac{85}{100} = 0.85$, multiplying the top and bottom by $5$. The answer $1.18$ comes from $20 \\div 17$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions to decimals"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "p14-build-from-sixteenth",
+      "type": "numeric",
+      "stem_md": "You know that $\\frac{1}{16} = 0.0625$. Use this to write $\\frac{5}{16}$ as a decimal.",
+      "answer_key": {
+        "value": 0.3125
+      },
+      "solution_md": "$\\frac{5}{16}$ is $5$ times $\\frac{1}{16}$, so $5 \\times 0.0625 = 0.3125$. It terminates, because $\\frac{1}{16}$ terminates. The answer $0.03125$ has the decimal point one place too far left.",
+      "tags": ["level-1", "fluency", "unit fractions", "fractions to decimals"]
+    },
+    {
+      "ref": "e01-eleven-twentieths",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{11}{20}$ as a decimal.",
+      "answer_key": {
+        "value": 0.55
+      },
+      "solution_md": "$\\frac{11}{20} = \\frac{55}{100} = 0.55$. Or divide: $11.00 \\div 20 = 0.55$. The answer $1.82$ comes from $20 \\div 11$, the wrong way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions to decimals"]
+    },
+    {
+      "ref": "e02-seven-fortieths",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{7}{40}$ as a decimal.",
+      "answer_key": {
+        "value": 0.175
+      },
+      "solution_md": "Divide $7.000$ by $40$: $40$ into $70$ goes $1$ time, remainder $30$; $40$ into $300$ goes $7$ times, remainder $20$; $40$ into $200$ goes $5$ times exactly. So $\\frac{7}{40} = 0.175$. Check: $40 \\times 0.175 = 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions to decimals", "short division"]
+    },
+    {
+      "ref": "e07-thirteen-25ths",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{17}{25}$ as a decimal.",
+      "answer_key": {
+        "value": 0.68
+      },
+      "solution_md": "$\\frac{17}{25} = \\frac{68}{100} = 0.68$, multiplying the top and bottom by $4$. The answer $0.17$ forgets to divide by $25$ and just copies the numerator.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "fractions to decimals"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "e23-improper-eighths",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{19}{8}$ as a decimal.",
+      "answer_key": {
+        "value": 2.375
+      },
+      "solution_md": "Change it to a mixed number first: $19 \\div 8 = 2$ remainder $3$, so $\\frac{19}{8} = 2\\frac{3}{8}$. Then $\\frac{3}{8} = 3 \\times 0.125 = 0.375$. So $\\frac{19}{8} = 2.375$. The answer $0.421...$ is $8 \\div 19$, the wrong way round.",
+      "tags": ["level-2", "reasoning", "mixed numbers", "fractions to decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Fractions to decimals: quiz",
+    "questions": [
+      {
+        "ref": "p01-fraction-is-division"
+      },
+      {
+        "ref": "p02-nine-twentieths"
+      },
+      {
+        "ref": "p03-five-eighths"
+      },
+      {
+        "ref": "s01-seventeen-twentieths"
+      },
+      {
+        "ref": "p14-build-from-sixteenth"
+      }
+    ]
+  }
+}

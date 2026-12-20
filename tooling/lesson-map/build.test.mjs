@@ -1,108 +1,115 @@
-// The lesson map (docs/adr/0112): every question of every old pack lands in exactly one
-// one-topic lesson, an old exam question never lands in a quiz, and every old video is placed.
+// The lesson map as applied to content/ (docs/adr/0112, W197): every question of the old lessons
+// is in exactly one pack, every one-topic lesson of the map that was made has its quiz, every old
+// lesson is a recap item titled "Recap: ...", and every chapter exam fits its size.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build, CHAPTER_EXAM_SIZES } from './build.mjs';
+import { examItems } from './apply.mjs';
+import { CHAPTER_EXAM_SIZES, LESSON_MIN_QUIZ } from './build.mjs';
+import { esc } from './markdown.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const map = build();
+const yearDir = path.join(root, 'content/year-8');
+const map = JSON.parse(fs.readFileSync(path.join(yearDir, 'lesson-map.json'), 'utf8'));
 const lessons = map.books.flatMap((b) =>
   b.units.flatMap((u) => u.items.filter((i) => i.kind === 'lesson')),
 );
 
-function oldPacks() {
-  const dir = path.join(root, 'content/year-8');
-  const out = [];
-  for (const unit of fs.readdirSync(dir)) {
-    if (!fs.statSync(path.join(dir, unit)).isDirectory()) continue;
-    for (const lesson of fs.readdirSync(path.join(dir, unit))) {
-      const file = path.join(dir, unit, lesson, 'pack.json');
+function packs() {
+  const out = new Map();
+  for (const unit of fs.readdirSync(yearDir)) {
+    const unitDir = path.join(yearDir, unit);
+    if (!fs.statSync(unitDir).isDirectory()) continue;
+    for (const lesson of fs.readdirSync(unitDir)) {
+      const file = path.join(unitDir, lesson, 'pack.json');
       if (fs.existsSync(file))
-        out.push([`year-8/${unit}/${lesson}`, JSON.parse(fs.readFileSync(file, 'utf8'))]);
+        out.set(`year-8/${unit}/${lesson}`, JSON.parse(fs.readFileSync(file, 'utf8')));
     }
   }
   return out;
 }
 
-test('every question of every old pack is in exactly one lesson', () => {
-  const seen = new Map();
-  for (const l of lessons)
-    for (const q of [...l.quiz, ...l.chapter_exam_pool]) {
-      const key = `${q.source}#${q.ref}`;
-      assert.equal(seen.has(key), false, `${key} is in ${seen.get(key)} and ${l.id}`);
-      seen.set(key, l.id);
-    }
-  const packs = oldPacks();
-  assert.equal(packs.length, 36);
-  for (const [source, pack] of packs)
-    for (const q of pack.questions)
-      assert.ok(seen.has(`${source}#${q.ref}`), `${source}#${q.ref} has no lesson`);
-  assert.equal(
-    seen.size,
-    packs.reduce((a, [, p]) => a + p.questions.length, 0),
-  );
+test('every old question is in exactly one pack, none lost', () => {
+  const all = [...packs().values()].flatMap((p) => p.questions);
+  const expected = lessons.reduce((n, l) => n + l.quiz.length + l.chapter_exam_pool.length, 0);
+  assert.equal(all.length, expected);
+  assert.equal(new Set(all.map((q) => `${q.ref}\n${q.stem_md}`)).size, all.length);
 });
 
-test('an old exam question goes to a chapter exam, an old quiz question never does', () => {
-  const packs = new Map(oldPacks());
-  for (const l of lessons) {
-    for (const q of l.chapter_exam_pool)
-      assert.ok(
-        packs.get(q.source).exam.questions.some((x) => x.ref === q.ref),
-        `${q.ref} was not an exam question`,
-      );
-    for (const q of l.quiz)
-      assert.ok(
-        !(packs.get(q.source).exam?.questions ?? []).some((x) => x.ref === q.ref),
-        `${q.ref} was an exam question`,
-      );
-  }
-});
-
-test('lesson ids are unique and every old video is one recap item in one book', () => {
-  assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length);
-  assert.equal(map.recaps.length, 36);
-  const items = map.books.flatMap((b) =>
-    b.units.flatMap((u) =>
-      u.items.filter((i) => i.kind === 'recap').map((i) => [b.title, i.source]),
-    ),
-  );
-  assert.equal(items.length, 36);
-  for (const r of map.recaps) {
-    const placed = items.filter(([, s]) => s === r.source);
+test('every lesson that was made has its quiz of at least the minimum, and no exam', () => {
+  const p = packs();
+  const made = Object.entries(map.applied);
+  assert.ok(made.length > 100);
+  for (const [id, key] of made) {
+    const lesson = lessons.find((l) => l.id === id);
+    const pack = p.get(key);
+    assert.ok(pack, `${id} has no folder`);
+    assert.equal(pack.lesson.title, lesson.title);
+    assert.ok(pack.quiz.questions.length >= LESSON_MIN_QUIZ, id);
     assert.deepEqual(
-      placed.map(([b]) => b),
-      [r.book],
-      r.source,
+      pack.quiz.questions.map((q) => q.ref),
+      lesson.quiz.map((q) => q.ref),
     );
+    assert.equal(pack.exam, undefined);
+  }
+  for (const l of lessons)
+    if (l.quiz.length >= LESSON_MIN_QUIZ) assert.ok(map.applied[l.id], `${l.id} was not made`);
+});
+
+test('every old lesson is a recap item titled "Recap: ..." with no quiz or exam', () => {
+  const p = packs();
+  for (const r of map.recaps) {
+    const pack = p.get(r.source);
+    assert.equal(pack.lesson.kind, 'recap', r.source);
+    assert.ok(pack.lesson.title.startsWith('Recap: '), r.source);
+    assert.equal(pack.quiz, undefined);
+    assert.equal(pack.exam, undefined);
+    for (const key of pack.lesson.covers ?? []) assert.ok(p.has(key), `${r.source} covers ${key}`);
   }
 });
 
-test('a mixed video is a Learner 9 recap and carries a Learner 8 classification', () => {
-  for (const r of map.recaps.filter((x) => x.taught === 'mixed')) {
-    assert.equal(r.book, 'Learner 9');
-    assert.match(r.learner_8.class, /^[abc]$/);
-    if (r.learner_8.class === 'b')
-      assert.ok(r.learner_8.cut_after_scene >= 1 && r.learner_8.seconds > 0);
+test('a chapter exam totals one of the sizes, from bank questions of its unit', () => {
+  const sizes = CHAPTER_EXAM_SIZES.map((s) => s.marks);
+  for (const unit of fs.readdirSync(yearDir)) {
+    const file = path.join(yearDir, unit, 'unit-test.json');
+    if (!fs.existsSync(file)) continue;
+    const t = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const total = t.items.reduce((n, i) => {
+      const pack = JSON.parse(
+        fs.readFileSync(path.join(yearDir, unit, i.lesson, 'pack.json'), 'utf8'),
+      );
+      const q = pack.questions.find((x) => x.ref === i.ref);
+      assert.ok(q, `${unit}: ${i.lesson}#${i.ref}`);
+      assert.ok(!(pack.quiz?.questions ?? []).some((x) => x.ref === i.ref), 'a quiz question');
+      return n + (i.marks ?? q.marks ?? 1);
+    }, 0);
+    assert.ok(sizes.includes(total), `${unit} totals ${total}`);
+    assert.match(t.title, /^Chapter \d+: /);
   }
-  assert.equal(map.recaps.filter((x) => x.taught === 'mixed').length, 20);
 });
 
-test('a chapter exam is built only when its pool fills a size', () => {
-  const smallest = Math.min(...CHAPTER_EXAM_SIZES.map((s) => s.marks));
-  for (const b of map.books)
-    for (const u of b.units) {
-      const e = u.chapter_exam;
-      assert.equal(e.status === 'build', e.pool_marks >= smallest, `${b.title} ${u.number}`);
-      if (e.status === 'build') assert.ok(e.pool_marks >= e.marks);
-    }
+test('exam items reach the size exactly, round the lessons, or are refused', () => {
+  const pools = [
+    [
+      { lesson: 'a', ref: 'a1', marks: 3 },
+      { lesson: 'a', ref: 'a2', marks: 2 },
+    ],
+    [{ lesson: 'b', ref: 'b1', marks: 2 }],
+  ];
+  assert.deepEqual(
+    examItems(pools, 6).map((i) => [i.ref, i.marks]),
+    [
+      ['a1', 3],
+      ['b1', 2],
+      ['a2', 1],
+    ],
+  );
+  assert.equal(examItems(pools, 30), null);
 });
 
-test('a table cell escapes a backslash and a pipe', async () => {
-  const { esc } = await import('./markdown.mjs');
+test('a table cell escapes a backslash and a pipe', () => {
   assert.equal(esc('a|b'), 'a\\|b');
   assert.equal(esc('\\frac{1}{2}'), '\\\\frac{1}{2}');
   assert.equal(esc('x\\|y'), 'x\\\\\\|y');

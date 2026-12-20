@@ -1,0 +1,289 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Second differences",
+    "summary": "Use second differences to find an nth term with n²."
+  },
+  "questions": [
+    {
+      "ref": "q11-n-squared-plus-one",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 1$. Find the $6$th term.",
+      "answer_key": {
+        "value": 37
+      },
+      "solution_md": "Square the position, then add $1$: $6^2 + 1 = 36 + 1 = 37$. $6 \\times 2 + 1 = 13$ doubles instead of squaring.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency", "quadratic"]
+    },
+    {
+      "ref": "q12-two-n-squared",
+      "type": "mcq",
+      "stem_md": "Which sequence has $n$th term $2n^2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$, $4$, $6$, $8$, ..."
+        },
+        {
+          "id": "b",
+          "text_md": "$4$, $16$, $36$, $64$, ..."
+        },
+        {
+          "id": "c",
+          "text_md": "$2$, $8$, $18$, $32$, ..."
+        },
+        {
+          "id": "d",
+          "text_md": "$1$, $4$, $9$, $16$, ..."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Square first, then double: $2 \\times 1 = 2$, $2 \\times 4 = 8$, $2 \\times 9 = 18$, $2 \\times 16 = 32$. $4$, $16$, $36$, $64$ is $(2n)^2$, and $2$, $4$, $6$, $8$ is $2n$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency", "quadratic"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q21-first-differences",
+      "type": "exact",
+      "stem_md": "Write the first differences of $4$, $9$, $16$, $25$, $36$. Separate them with commas.",
+      "answer_key": {
+        "accepted": ["5, 7, 9, 11", "+5, +7, +9, +11"]
+      },
+      "solution_md": "Subtract each term from the next: $9 - 4 = 5$, $16 - 9 = 7$, $25 - 16 = 9$, $36 - 25 = 11$. The first differences are $5$, $7$, $9$, $11$. Their differences, $2$, are the second differences.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "differences"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q22-second-difference",
+      "type": "numeric",
+      "stem_md": "The sequence $3$, $7$, $13$, $21$, $31$, ... has second differences that are all the same. What are they?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "First differences: $4$, $6$, $8$, $10$. Second differences: $6 - 4 = 2$, $8 - 6 = 2$, $10 - 8 = 2$. So they are all $2$ (the sequence is quadratic). $4$ is only the first of the first differences.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "differences"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q25-which-quadratic",
+      "type": "mcq",
+      "stem_md": "Which sequence is quadratic?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$, $8$, $11$, $14$, ..."
+        },
+        {
+          "id": "b",
+          "text_md": "$1$, $3$, $9$, $27$, ..."
+        },
+        {
+          "id": "c",
+          "text_md": "$4$, $6$, $10$, $16$, ..."
+        },
+        {
+          "id": "d",
+          "text_md": "$2$, $4$, $8$, $16$, ..."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$4$, $6$, $10$, $16$ has first differences $2$, $4$, $6$ and second differences $2$, $2$: quadratic. $5$, $8$, $11$, $14$ is linear (first differences all $3$). $1$, $3$, $9$, $27$ (first differences $2$, $6$, $18$) and $2$, $4$, $8$, $16$ (first differences $2$, $4$, $8$) have second differences that change, so they are neither.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "quadratic"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q26-find-square-plus",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $12$, $15$, $20$, $27$, $36$, ... Write it in its simplest form, such as $n^2 + 1$.",
+      "answer_key": {
+        "accepted": [
+          "n^2 + 11",
+          "term = n^2 + 11",
+          "T = n^2 + 11",
+          "nth term = n^2 + 11",
+          "n*n + 11"
+        ]
+      },
+      "solution_md": "The second differences are all $2$, so compare with $1$, $4$, $9$, $16$, $25$. Each term is $11$ more, so the $n$th term is $n^2 + 11$. Check: $4^2 + 11 = 27$. $n^2 + 12$ uses the first term and gives $13$ first.",
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "quadratic"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q28-cannot-be",
+      "type": "mcq",
+      "stem_md": "Why can the $n$th term of $3$, $6$, $11$, $18$, ... not be $n^2 + 4$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Its first term would be $5$, not $3$"
+        },
+        {
+          "id": "b",
+          "text_md": "The sequence is linear"
+        },
+        {
+          "id": "c",
+          "text_md": "$n^2 + 4$ gives terms that go down"
+        },
+        {
+          "id": "d",
+          "text_md": "The second differences are not all the same"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Put $n = 1$: $1^2 + 4 = 5$, but the first term is $3$. (The second differences are all $2$, so the sequence is quadratic; comparing with $1$, $4$, $9$, $16$ gives $n^2 + 2$.)",
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "explain", "quadratic"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e30-square-minus-six",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $n^2 - 6$. Find the $7$th term.",
+      "answer_key": {
+        "value": 43
+      },
+      "solution_md": "$7^2 - 6 = 49 - 6 = 43$. $7 \\times 2 - 6 = 8$ doubles instead of squaring.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "quadratic"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e33-second-difference",
+      "type": "numeric",
+      "stem_md": "What are the second differences of $1$, $5$, $11$, $19$, $29$, ...?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "First differences: $4$, $6$, $8$, $10$. Second differences: all $2$, so the sequence is quadratic.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "differences"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "e37-find-square-minus",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $-4$, $-1$, $4$, $11$, $20$, ... Write it in its simplest form, such as $n^2 + 1$.",
+      "answer_key": {
+        "accepted": [
+          "n^2 - 5",
+          "term = n^2 - 5",
+          "T = n^2 - 5",
+          "nth term = n^2 - 5",
+          "n*n - 5",
+          "-5 + n^2"
+        ]
+      },
+      "solution_md": "First differences $3$, $5$, $7$, $9$; second differences all $2$. Compare with $1$, $4$, $9$, $16$, $25$: each term is $5$ less, so the $n$th term is $n^2 - 5$. Check: $5^2 - 5 = 20$. $n^2 - 4$ uses the first term and gives $-3$ first.",
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "quadratic"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e38-which-neither",
+      "type": "mcq",
+      "stem_md": "Which sequence is neither linear nor quadratic?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$40$, $34$, $28$, $22$, ..."
+        },
+        {
+          "id": "b",
+          "text_md": "$1$, $4$, $10$, $19$, ..."
+        },
+        {
+          "id": "c",
+          "text_md": "$2$, $5$, $12$, $23$, ..."
+        },
+        {
+          "id": "d",
+          "text_md": "$1$, $2$, $4$, $8$, ..."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$1$, $2$, $4$, $8$ doubles: first differences $1$, $2$, $4$, second differences $1$, $2$, so neither. $40$, $34$, $28$, $22$ is linear (all $-6$). $1$, $4$, $10$, $19$ has second differences $3$, $3$ and $2$, $5$, $12$, $23$ has $4$, $4$: both quadratic.",
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "quadratic"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "e42-mostafa-mistake",
+      "type": "numeric",
+      "stem_md": "Mostafa says the $n$th term of $10$, $13$, $18$, $25$, ... is $n^2 + 10$. His rule is wrong. Find the correct $20$th term of the sequence.",
+      "answer_key": {
+        "value": 409
+      },
+      "solution_md": "Compare with $1$, $4$, $9$, $16$: each term is $9$ more, so the $n$th term is $n^2 + 9$ (Mostafa used the first term). The $20$th term is $400 + 9 = 409$. His rule gives $410$.",
+      "tags": ["sequences", "nth term", "level-3", "find the mistake", "quadratic"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e45-first-three",
+      "type": "exact",
+      "stem_md": "Write the first three terms of the sequence with $n$th term $n^2 - 2$. Separate them with commas.",
+      "answer_key": {
+        "accepted": ["-1, 2, 7", "-1, 2, 7, ...", "-1, 2, 7, …"]
+      },
+      "solution_md": "$1 - 2 = -1$, $4 - 2 = 2$, $9 - 2 = 7$. Writing $1 - 2$ as $1$ loses the sign.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "quadratic"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e48-next-term",
+      "type": "numeric",
+      "stem_md": "A quadratic sequence begins $5$, $11$, $23$, ... and its second differences are all $6$. Find the next term.",
+      "answer_key": {
+        "value": 41
+      },
+      "solution_md": "First differences: $6$, $12$. The next first difference is $12 + 6 = 18$, so the next term is $23 + 18 = 41$. $35$ adds $12$ again, as if the sequence were linear.",
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "differences"]
+    }
+  ],
+  "quiz": {
+    "title": "Second differences: quiz",
+    "questions": [
+      {
+        "ref": "q11-n-squared-plus-one"
+      },
+      {
+        "ref": "q12-two-n-squared"
+      },
+      {
+        "ref": "q21-first-differences"
+      },
+      {
+        "ref": "q22-second-difference"
+      },
+      {
+        "ref": "q25-which-quadratic"
+      },
+      {
+        "ref": "q26-find-square-plus"
+      },
+      {
+        "ref": "q28-cannot-be"
+      }
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "A fixed charge and a rate",
+    "summary": "Read a fixed charge and a rate from a cost graph."
+  },
+  "questions": [
+    {
+      "ref": "ig05-c-to-f",
+      "type": "numeric",
+      "stem_md": "A conversion graph is a straight line through $(0, 32)$ and $(100, 212)$, with °C across and °F up. Use it to change $50$ °C into °F.",
+      "answer_key": {
+        "value": 122,
+        "units": ["°F", "F", "degrees F", "degrees Fahrenheit", "fahrenheit"]
+      },
+      "solution_md": "$50$ °C is halfway from $0$ to $100$, so the reading is halfway from $32$ to $212$: $32 + \\frac{180}{2} = 32 + 90 = 122$ °F. The answer $100$ doubles $50$, but this line does not start at $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "conversion graphs"]
+    },
+    {
+      "ref": "ig06-kg-to-lb",
+      "type": "numeric",
+      "stem_md": "A conversion graph uses $1$ kg $\\approx 2.2$ lb, so its line goes through $(0, 0)$ and $(10, 22)$, with kg across and lb up. About how many lb is $5$ kg?",
+      "answer_key": {
+        "value": 11,
+        "units": ["lb", "lbs", "pounds"]
+      },
+      "solution_md": "$5$ kg is half of $10$ kg, so it is about half of $22$ lb: about $11$ lb. It is approximate because $2.2$ is a rounded factor. The answer $2.5$ divides instead of multiplying.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "conversion graphs"]
+    },
+    {
+      "ref": "ig25-inch-cm",
+      "type": "numeric",
+      "stem_md": "A conversion graph from inches to centimetres uses $1$ inch $\\approx 2.5$ cm. A screen is $40$ inches across. About how many cm is that?",
+      "answer_key": {
+        "value": 100,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$40 \\times 2.5 = 100$, so the screen is about $100$ cm across. It is approximate because $2.5$ is a rounded factor. Dividing, $40 \\div 2.5 = 16$, goes the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "conversion graphs"]
+    },
+    {
+      "ref": "ig41-not-through-zero",
+      "type": "mcq",
+      "stem_md": "Which of these conversion graphs does not pass through (0, 0)?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Kilograms to lb"
+        },
+        {
+          "id": "b",
+          "text_md": "°C to °F"
+        },
+        {
+          "id": "c",
+          "text_md": "Centimetres to inches"
+        },
+        {
+          "id": "d",
+          "text_md": "Litres to millilitres"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$0$ kg is $0$ lb, $0$ cm is $0$ inches and $0$ litres is $0$ millilitres, so those lines start at $(0, 0)$. But $0$ °C is $32$ °F, so that line starts at $(0, 32)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "conversion graphs"]
+    },
+    {
+      "ref": "ig46-fixed-charge-read",
+      "type": "numeric",
+      "stem_md": "A plumber's cost graph is a straight line through $(0, 15)$ and $(4, 75)$, with the time in hours across and the cost in pounds up. What is the plumber's fixed charge, in pounds?",
+      "answer_key": {
+        "value": 15,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The fixed charge is what you pay for $0$ hours: the $y$-intercept. The line passes through $(0, 15)$, so the fixed charge is $15$ pounds. $75$ is the cost of $4$ hours, and $60$ is only the part paid for the hours.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "cost graphs", "y-intercept"]
+    },
+    {
+      "ref": "ig47-charge-per-km",
+      "type": "numeric",
+      "stem_md": "A tuk-tuk fare graph is a straight line through $(0, 5)$ and $(3, 17)$, with the distance in km across and the fare in pounds up. What is the charge for each km, in pounds?",
+      "answer_key": {
+        "value": 4,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The charge per km is the gradient: $\\dfrac{17 - 5}{3 - 0} = \\dfrac{12}{3} = 4$ pounds per km. Dividing $17$ by $3$ forgets the fixed charge of $5$ pounds.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "cost graphs", "gradient as a rate"]
+    },
+    {
+      "ref": "ig49-equation-origin",
+      "type": "exact",
+      "stem_md": "A cyclist's distance-time graph is a straight line through $(0, 0)$ and $(40, 260)$, with time $t$ in seconds across and distance $d$ in metres up. Write the equation of the line in the form $d = \\ldots$",
+      "answer_key": {
+        "accepted": [
+          "d = 6.5t",
+          "d = 6.5 \\times t",
+          "6.5t",
+          "d = 13t/2",
+          "d = (13/2)t",
+          "d = 13/2 t",
+          "13t/2",
+          "(13/2)t",
+          "13/2 t"
+        ]
+      },
+      "solution_md": "The line goes through the origin, so it is $d = mt$ with $m$ the gradient, the speed: $m = 260 \\div 40 = 6.5$ m/s. So $d = 6.5t$. Check: $t = 40$ gives $d = 260$. $d = 40t$ or $d = 260t$ uses a coordinate in place of the gradient.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "equation of a line", "distance-time graphs"]
+    },
+    {
+      "ref": "ig57-exchange-rate",
+      "type": "numeric",
+      "stem_md": "A currency conversion graph is a straight line through $(0, 0)$ and $(30, 1500)$, with euros across and Egyptian pounds up. How many pounds do you get for $72$ euros?",
+      "answer_key": {
+        "value": 3600,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The gradient is the exchange rate: $1500 \\div 30 = 50$ pounds per euro. So $72$ euros give $72 \\times 50 = 3600$ pounds. ($y = 50x$.)",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "conversion graphs", "gradient as a rate"]
+    },
+    {
+      "ref": "ig23-f-to-c",
+      "type": "numeric",
+      "stem_md": "A conversion graph is a straight line through $(0, 32)$ and $(100, 212)$, with °C across and °F up. Use it to change $86$ °F into °C.",
+      "answer_key": {
+        "value": 30,
+        "units": ["°C", "C", "degrees C", "degrees Celsius", "celsius"]
+      },
+      "solution_md": "The line rises $1.8$ °F for each $1$ °C, from $32$ °F. $86$ °F is $86 - 32 = 54$ above $32$, and $54 \\div 1.8 = 30$ °C. Check: $32 + 1.8 \\times 30 = 86$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "conversion graphs"]
+    },
+    {
+      "ref": "ig28-not-double",
+      "type": "numeric",
+      "stem_md": "Ali knows that $15$ °C is $59$ °F, so he says $45$ °C is $177$ °F. The conversion graph is a straight line through $(0, 32)$ and $(100, 212)$, with °C across and °F up. What is $45$ °C in °F?",
+      "answer_key": {
+        "value": 113,
+        "units": ["°F", "F", "degrees F", "degrees Fahrenheit", "fahrenheit"]
+      },
+      "solution_md": "The line rises $1.8$ °F for each $1$ °C, from $32$ °F: $32 + 1.8 \\times 45 = 32 + 81 = 113$ °F. Ali multiplied $59$ by $3$, but multiplying only works for a line through $(0, 0)$; this one starts at $32$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "conversion graphs"]
+    },
+    {
+      "ref": "ig54-cooler-equation",
+      "type": "exact",
+      "stem_md": "A school water cooler holds $20$ litres when it is full. Water is drawn from it at a steady rate, and after $3$ hours $12.5$ litres are left. Write an equation for $w$, the number of litres left after $t$ hours.",
+      "answer_key": {
+        "accepted": [
+          "w = 20 - 2.5t",
+          "w = -2.5t + 20",
+          "20 - 2.5t",
+          "-2.5t + 20",
+          "w = 20 - 5t/2",
+          "w = 20 - (5/2)t",
+          "w = 20 - 5/2 t",
+          "20 - 5t/2",
+          "20 - (5/2)t",
+          "20 - 5/2 t"
+        ]
+      },
+      "solution_md": "It loses $20 - 12.5 = 7.5$ litres in $3$ hours: $7.5 \\div 3 = 2.5$ litres an hour, so the gradient is $-2.5$. It starts at $20$, the $y$-intercept. So $w = 20 - 2.5t$. Check: $t = 3$ gives $20 - 7.5 = 12.5$. $w = 20 + 2.5t$ would mean the water goes up.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "equation of a line", "rate of change"]
+    }
+  ],
+  "quiz": {
+    "title": "A fixed charge and a rate: quiz",
+    "questions": [
+      {
+        "ref": "ig05-c-to-f"
+      },
+      {
+        "ref": "ig06-kg-to-lb"
+      },
+      {
+        "ref": "ig25-inch-cm"
+      },
+      {
+        "ref": "ig41-not-through-zero"
+      },
+      {
+        "ref": "ig46-fixed-charge-read"
+      },
+      {
+        "ref": "ig47-charge-per-km"
+      },
+      {
+        "ref": "ig49-equation-origin"
+      },
+      {
+        "ref": "ig57-exchange-rate"
+      }
+    ]
+  }
+}

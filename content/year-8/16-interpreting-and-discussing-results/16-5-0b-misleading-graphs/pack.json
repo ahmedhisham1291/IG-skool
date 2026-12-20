@@ -1,0 +1,189 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Misleading graphs",
+    "summary": "Spot what makes a graph misleading."
+  },
+  "questions": [
+    {
+      "ref": "rd08-truncated-looks",
+      "type": "numeric",
+      "stem_md": "A bar chart shows the cups of tea sold at two stalls: $64$ and $72$. Its vertical axis starts at $60$. How many times as tall as the shorter bar does the taller bar look?",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      },
+      "solution_md": "On the chart each bar starts at $60$. The taller bar shows $72 - 60 = 12$ units and the shorter bar $64 - 60 = 4$ units. $12 \\div 4 = 3$, so it looks $3$ times as tall. Really, $72 \\div 64$ is only about $1.1$: that is why an axis that does not start at zero misleads.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "rd12-picture-area",
+      "type": "numeric",
+      "stem_md": "A poster shows a bag of rice for each year's sales. Sales doubled, so the designer drew the second bag twice as tall and twice as wide as the first. How many times as big is the area of the second bag?",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area grows by both factors: $2 \\times 2 = 4$. So the second bag looks $4$ times as big, although sales only doubled. To be fair, the designer should keep the width the same and double only the height, or use two bags of the same size.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "rd52-truncated-boxes",
+      "type": "numeric",
+      "stem_md": "A bar chart shows the boxes of dates sold on two days: $35$ and $45$. Its vertical axis starts at $30$. How many times as tall as the shorter bar does the taller bar look?",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      },
+      "solution_md": "Above $30$, the bars show $35 - 30 = 5$ and $45 - 30 = 15$ units. $15 \\div 5 = 3$, so it looks $3$ times as tall. Really $45 \\div 35$ is only about $1.3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "rd55-find-axis-start-two",
+      "type": "numeric",
+      "stem_md": "A bar chart shows $60$ and $75$. Its vertical axis does not start at zero, and the bar for $75$ looks exactly $4$ times as tall as the bar for $60$. At what number does the axis start?",
+      "answer_key": {
+        "value": 55
+      },
+      "solution_md": "Call the start $k$. Then $75 - k = 4(60 - k)$, so $75 - k = 240 - 4k$, $3k = 165$ and $k = 55$. Check: $75 - 55 = 20$ and $60 - 55 = 5$, and $20 = 4 \\times 5$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "rd25-missing-numbers",
+      "type": "mcq",
+      "stem_md": "A bar chart has a title and a label under each bar, but no numbers on its vertical axis. What can a reader **not** tell from it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Which bar is the tallest"
+        },
+        {
+          "id": "b",
+          "text_md": "What each bar stands for"
+        },
+        {
+          "id": "c",
+          "text_md": "How many each bar stands for"
+        },
+        {
+          "id": "d",
+          "text_md": "What the chart is about"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Without numbers on the axis, the reader cannot read any frequency. The tallest bar can still be seen, the labels say what each bar is, and the title says what the chart is about.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "rd30-truncated-tickets",
+      "type": "numeric",
+      "stem_md": "A bar chart shows the tickets sold for a school trip: $55$ on Monday and $70$ on Tuesday. Its vertical axis starts at $50$. How many times as tall as the Monday bar does the Tuesday bar look?",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      },
+      "solution_md": "Above the axis start, Monday shows $55 - 50 = 5$ units and Tuesday $70 - 50 = 20$ units. $20 \\div 5 = 4$, so Tuesday looks $4$ times as tall. Really $70 \\div 55$ is only about $1.3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "rd31-uneven-scale",
+      "type": "mcq",
+      "stem_md": "The vertical axis of a bar chart is marked $0, 10, 20, 50, 100$, with equal gaps between the marks. What is wrong with it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: the marks go up in order."
+        },
+        {
+          "id": "b",
+          "text_md": "It should start at $10$."
+        },
+        {
+          "id": "c",
+          "text_md": "Equal gaps stand for unequal steps, so bars above $20$ look too short."
+        },
+        {
+          "id": "d",
+          "text_md": "The marks should go down from $100$ to $0$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Equal gaps on an axis must stand for equal steps. Here the steps are $10$, $10$, $30$ and $50$. So a bar for $100$ is drawn only $4$ gaps tall, just $4$ times the height of a bar for $10$ instead of $10$ times: the bigger values are squashed and look too small.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "rd34-picture-three",
+      "type": "numeric",
+      "stem_md": "A poster shows a water bottle for each year. Sales went from $1000$ bottles to $3000$ bottles, so the second bottle is drawn $3$ times as tall and $3$ times as wide. How many times as big is the area of the second picture?",
+      "answer_key": {
+        "value": 9,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area grows by both scale factors: $3 \\times 3 = 9$. So the picture looks $9$ times as big, while sales only grew $3$ times. That is why pictures and 3D shapes can mislead.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "rd40-find-axis-start",
+      "type": "numeric",
+      "stem_md": "An advert shows a bar chart of juices sold: Stall A sold $420$ and Stall B sold $480$. The vertical axis does not start at zero. On the chart, Stall B's bar looks exactly $3$ times as tall as Stall A's. At what number does the axis start?",
+      "answer_key": {
+        "value": 390
+      },
+      "solution_md": "Call the start $k$. The bars show $480 - k$ and $420 - k$ above it, so $480 - k = 3(420 - k)$. Then $480 - k = 1260 - 3k$, so $2k = 780$ and $k = 390$. Check: $480 - 390 = 90$ and $420 - 390 = 30$, and $90 = 3 \\times 30$. Really Stall B sold only about $1.14$ times as many.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "rd43-fair-picture",
+      "type": "numeric",
+      "stem_md": "Sales of a school calendar went up from $2500$ to $10\\,000$. A designer wants the area of the new picture to show the increase truly, and keeps the same shape. How many times as tall as the old picture should the new picture be?",
+      "answer_key": {
+        "value": 2,
+        "kind": "multiplier"
+      },
+      "solution_md": "Sales grew $10\\,000 \\div 2500 = 4$ times, so the area must grow $4$ times. Making the picture $2$ times as tall and $2$ times as wide gives $2 \\times 2 = 4$ times the area. Making it $4$ times as tall (and so $4$ times as wide) would give $16$ times the area.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "representing data", "misleading graphs"]
+    }
+  ],
+  "quiz": {
+    "title": "Misleading graphs: quiz",
+    "questions": [
+      {
+        "ref": "rd08-truncated-looks"
+      },
+      {
+        "ref": "rd12-picture-area"
+      },
+      {
+        "ref": "rd52-truncated-boxes"
+      },
+      {
+        "ref": "rd55-find-axis-start-two"
+      }
+    ]
+  }
+}

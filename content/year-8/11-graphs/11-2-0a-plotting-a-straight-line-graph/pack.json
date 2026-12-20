@@ -1,0 +1,327 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Plotting a straight-line graph",
+    "summary": "Make a table of values and plot the line."
+  },
+  "questions": [
+    {
+      "ref": "pg01-half-negative",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -10$ for the line $y = \\frac{1}{2}x - 3$.",
+      "answer_key": {
+        "value": -8
+      },
+      "solution_md": "Half of $-10$ is $-5$, so $y = \\frac{1}{2} \\times (-10) - 3 = -5 - 3 = -8$. The answer $2$ comes from using $+10$ instead of $-10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "fractions"]
+    },
+    {
+      "ref": "pg02-negative-coefficient",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -2$ for the line $y = 5 - 3x$.",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "Put the input in brackets: $5 - 3 \\times (-2) = 5 + 6 = 11$. Writing $5 - 6 = -1$ loses the sign of $-2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "negative numbers"]
+    },
+    {
+      "ref": "pg05-even-scale",
+      "type": "mcq",
+      "stem_md": "Four pupils numbered the $y$-axis of a grid, one number on each grid line from the bottom. Which axis has a correct scale?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0, 2, 4, 6, 10, 12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0, 1, 2, 4, 8, 16$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4, -2, 0, 2, 4, 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-4, -3, -1, 0, 1, 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A scale needs equal steps. $-4, -2, 0, 2, 4, 6$ goes up by $2$ every time. The others change step: $6$ to $10$ jumps $4$, $2$ to $4$ jumps $2$ after steps of $1$, and $-3$ to $-1$ jumps $2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scales and axes"]
+    },
+    {
+      "ref": "pg09-read-scale",
+      "type": "numeric",
+      "stem_md": "On a graph, the $y$-axis goes up $2$ units for each square. A point is $7$ squares above the $x$-axis. What is its $y$-coordinate?",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "Each square is $2$ units, so $7$ squares is $7 \\times 2 = 14$. The answer $7$ counts squares and forgets the scale.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scales and axes", "reading graphs"]
+    },
+    {
+      "ref": "ex14-uneven-axis",
+      "type": "mcq",
+      "stem_md": "Kareem numbers the $x$-axis of his graph $0, 1, 2, 3, 4, 6, 8, 10$, one number on each grid line. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The step changes from $1$ to $2$ after $4$, so the scale is not even."
+        },
+        {
+          "id": "b",
+          "text_md": "The axis must start at a negative number."
+        },
+        {
+          "id": "c",
+          "text_md": "The numbers should go in the spaces between the grid lines."
+        },
+        {
+          "id": "d",
+          "text_md": "An axis must have exactly $10$ numbers."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The steps must be equal. Kareem goes up by $1$ to $4$, then by $2$, so the squares after $4$ stand for more and a straight line would bend there. Starting at $0$ is fine, the numbers do go on the lines, and an axis can have any number of squares.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scales and axes"]
+    },
+    {
+      "ref": "sp01-third",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -9$ for the line $y = \\frac{1}{3}x - 1$.",
+      "answer_key": {
+        "value": -4
+      },
+      "solution_md": "A third of $-9$ is $-3$, so $y = -3 - 1 = -4$. The answer $2$ comes from $3 - 1$, losing the sign of the input.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "fractions"]
+    },
+    {
+      "ref": "pg17-check-point",
+      "type": "mcq",
+      "stem_md": "The graph of $y = 4x - 3$ is drawn for $x$ from $0$ to $5$. If the line is carried on, is $(12, 45)$ on it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes: $4 \\times 12 - 3 = 45$"
+        },
+        {
+          "id": "b",
+          "text_md": "No: $4 \\times 12 - 3 = 48$"
+        },
+        {
+          "id": "c",
+          "text_md": "No: the point is past the end of the drawn part"
+        },
+        {
+          "id": "d",
+          "text_md": "No: $45$ is not $4 \\times 12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Use the function: $4 \\times 12 - 3 = 48 - 3 = 45$, which is the point's $y$ value. So **yes**.\n\nA line carries on past the points you plotted, and the $-3$ must not be forgotten.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "points on a line"]
+    },
+    {
+      "ref": "sp08-family-describe",
+      "type": "mcq",
+      "stem_md": "How are the graphs of $x + 2y = 4$, $x + 2y = 8$ and $x + 2y = 12$ related?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They are parallel straight lines"
+        },
+        {
+          "id": "b",
+          "text_md": "They all pass through $(0, 4)$"
+        },
+        {
+          "id": "c",
+          "text_md": "They all pass through the origin"
+        },
+        {
+          "id": "d",
+          "text_md": "They meet at one point"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Each crosses the axes where $x = 0$ and $y = 0$: $(0, 2)$ and $(4, 0)$, $(0, 4)$ and $(8, 0)$, $(0, 6)$ and $(12, 0)$. They have the same steepness, so they are **parallel straight lines**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "families of lines"]
+    },
+    {
+      "ref": "ex01-quarter",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -8$ for the line $y = \\frac{1}{4}x - 2$.",
+      "answer_key": {
+        "value": -4
+      },
+      "solution_md": "A quarter of $-8$ is $-2$, so $y = -2 - 2 = -4$. The answer $0$ comes from $2 - 2$, losing the sign of the input.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "fractions"]
+    },
+    {
+      "ref": "ex02-negative-input",
+      "type": "numeric",
+      "stem_md": "Find $y$ when $x = -6$ for the line $y = 2 - \\frac{1}{3}x$.",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "A third of $-6$ is $-2$. Put it in brackets: $y = 2 - (-2) = 2 + 2 = 4$. The answer $0$ comes from $2 - 2$, which loses the sign of the input, and $8$ forgets to take a third.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "fractions", "negative numbers"]
+    },
+    {
+      "ref": "ex05-fraction-table",
+      "type": "exact",
+      "stem_md": "Complete the table of values for $y = \\frac{1}{2}x + 1$ for the inputs $x = -4, -2, 0, 2, 4$. Write the five outputs in order, with commas between them.",
+      "answer_key": {
+        "accepted": ["-1,0,1,2,3"]
+      },
+      "solution_md": "Half of each input, then add $1$: $-2 + 1 = -1$, $-1 + 1 = 0$, $0 + 1 = 1$, $1 + 1 = 2$, $2 + 1 = 3$. The outputs are $-1, 0, 1, 2, 3$. Forgetting to halve gives $-3, -1, 1, 3, 5$, which is the table of $y = x + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "plotting graphs", "fractions"]
+    },
+    {
+      "ref": "ex06-scale-per-square",
+      "type": "numeric",
+      "stem_md": "A $y$-axis goes from $-12$ at the bottom to $12$ at the top, with $12$ equal squares. How many units does each square stand for?",
+      "answer_key": {
+        "value": 2
+      },
+      "solution_md": "From $-12$ to $12$ is $24$ units. Shared over $12$ squares, that is $24 \\div 12 = 2$ units a square. The answer $1$ forgets the negative half of the axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scales and axes"]
+    },
+    {
+      "ref": "ex21-parallel-family",
+      "type": "mcq",
+      "stem_md": "Which line is parallel to $x + y = 5$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x + y = 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x - y = 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x + 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2x + y = 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Every line $x + y = c$ slopes down with the same steepness, so **$x + y = 2$** is parallel to $x + y = 5$.\n\n$x - y = 5$ and $y = x + 5$ slope up; $2x + y = 5$ is steeper (it crosses the $x$-axis at $2.5$, not $5$).",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "families of lines"]
+    },
+    {
+      "ref": "ex23-match-graph",
+      "type": "mcq",
+      "stem_md": "A straight line goes through $(0, 8)$ and $(2, 0)$. Which equation is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4x + y = 8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x + 4y = 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 4x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2x + y = 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Test both points. $4x + y = 8$: $0 + 8 = 8$ and $8 + 0 = 8$. So the answer is **$4x + y = 8$**.\n\n$x + 4y = 8$ crosses the axes at $(0, 2)$ and $(8, 0)$; $y = 4x$ goes through the origin; $2x + y = 8$ crosses the $x$-axis at $(4, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "families of lines"]
+    },
+    {
+      "ref": "ex24-common-point",
+      "type": "exact",
+      "stem_md": "The lines $x + y = 9$, $3x + y = 9$ and $4x + y = 9$ all pass through one point. Write its coordinates.",
+      "answer_key": {
+        "accepted": ["(0, 9)", "0, 9"]
+      },
+      "solution_md": "Put $x = 0$ in each: $y = 9$ every time, whatever the number in front of $x$. So all three pass through **$(0, 9)$**.\n\n$(9, 0)$ is on $x + y = 9$ only: $3 \\times 9 + 0 = 27$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "families of lines"]
+    }
+  ],
+  "quiz": {
+    "title": "Plotting a straight-line graph: quiz",
+    "questions": [
+      {
+        "ref": "pg01-half-negative"
+      },
+      {
+        "ref": "pg02-negative-coefficient"
+      },
+      {
+        "ref": "pg05-even-scale"
+      },
+      {
+        "ref": "pg09-read-scale"
+      },
+      {
+        "ref": "ex14-uneven-axis"
+      },
+      {
+        "ref": "sp01-third"
+      },
+      {
+        "ref": "pg17-check-point"
+      },
+      {
+        "ref": "sp08-family-describe"
+      }
+    ]
+  }
+}

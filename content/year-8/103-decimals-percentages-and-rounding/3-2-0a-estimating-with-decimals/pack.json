@@ -1,0 +1,263 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Estimating with decimals",
+    "summary": "Estimate a product or quotient of decimals to check an answer."
+  },
+  "questions": [
+    {
+      "ref": "md-q06-best-estimate",
+      "type": "mcq",
+      "stem_md": "Which is the best estimate for $4.9 \\times 3.1$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Round each number to the nearest whole number: $5 \\times 3 = 15$. The answer $20$ comes from $5 \\times 4$: it rounds $3.1$ up to $4$, but $3.1$ is nearer to $3$. The answer $12$ comes from $4 \\times 3$, rounding $4.9$ down, and $1.5$ puts the point in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "estimate", "multiplying decimals"]
+    },
+    {
+      "ref": "md-e15-estimate-check",
+      "type": "mcq",
+      "stem_md": "Salma works out $3.9 \\times 2.1$. She knows that $39 \\times 21 = 819$. Use an estimate to choose the correct answer.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.819$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8.19$"
+        },
+        {
+          "id": "c",
+          "text_md": "$81.9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$819$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Estimate: $4 \\times 2 = 8$. Only $8.19$ is close to $8$. The rule agrees: two decimal places in total.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "estimate", "reasoning", "multiplying decimals"]
+    },
+    {
+      "ref": "md-s04-estimate",
+      "type": "mcq",
+      "stem_md": "Which is the best estimate for $0.48 \\times 21.3$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$100$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Round: $0.48 \\approx 0.5$ and $21.3 \\approx 20$. Then $0.5 \\times 20 = 10$. Multiplying by about a half halves $20$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "estimate", "multiplying decimals"]
+    },
+    {
+      "ref": "md-q16-written",
+      "type": "numeric",
+      "stem_md": "Work out $2.7 \\times 0.46$. Check with an estimate.",
+      "answer_key": {
+        "value": 1.242
+      },
+      "solution_md": "Estimate: $3 \\times 0.5 = 1.5$. Written method: $27 \\times 6 = 162$ and $27 \\times 40 = 1080$, so $27 \\times 46 = 1242$. There are $1 + 2 = 3$ digits after the points: $1.242$, close to $1.5$. $12.42$ counts only two digits and is far from the estimate.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "written method", "estimation", "multiplying decimals"]
+    },
+    {
+      "ref": "dd07-estimate",
+      "type": "mcq",
+      "stem_md": "Which is the best estimate of $6.17 \\div 0.29$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$200$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Round to friendly numbers: $6 \\div 0.3 = 60 \\div 3 = 20$. The exact answer is about $21.3$, close to $20$. The answer $2$ comes from forgetting to multiply the $6$ by $10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "dividing decimals", "estimation"]
+    },
+    {
+      "ref": "dd45-round",
+      "type": "numeric",
+      "stem_md": "Work out $4.6 \\div 0.3$. Give your answer to $1$ decimal place.",
+      "answer_key": {
+        "value": 15.3,
+        "decimal_places": 1
+      },
+      "solution_md": "Multiply both by $10$: $46 \\div 3 = 15.33\\ldots$ Work to two decimal places, then round: $15.3$. The answer $15.4$ rounds the wrong way; $15$ is not given to one decimal place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "rounding", "dividing decimals"]
+    },
+    {
+      "ref": "md-e04-best-estimate",
+      "type": "mcq",
+      "stem_md": "Which is the best estimate for $6.2 \\times 2.9$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$18$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1.8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Round to whole numbers: $6 \\times 3 = 18$. The answer $12$ rounds $2.9$ down to $2$, and $9$ adds the numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "estimate", "multiplying decimals"]
+    },
+    {
+      "ref": "md-e22-written",
+      "type": "numeric",
+      "stem_md": "Work out $3.6 \\times 0.58$.",
+      "answer_key": {
+        "value": 2.088
+      },
+      "solution_md": "Estimate: $4 \\times 0.6 = 2.4$. Written method: $36 \\times 8 = 288$ and $36 \\times 50 = 1800$, so $36 \\times 58 = 2088$. There are $1 + 2 = 3$ digits after the points: $2.088$, close to $2.4$. $20.88$ counts only two digits.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "written method", "estimation", "multiplying decimals"]
+    },
+    {
+      "ref": "dd19-estimate",
+      "type": "mcq",
+      "stem_md": "Which is the best estimate of $39.6 \\div 0.81$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$32$"
+        },
+        {
+          "id": "c",
+          "text_md": "$50$"
+        },
+        {
+          "id": "d",
+          "text_md": "$500$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Round to friendly numbers: $40 \\div 0.8 = 400 \\div 8 = 50$. The exact answer is about $48.9$. The estimate $32$ is $40 \\times 0.8$, a multiplication. The estimates $5$ and $500$ have the point in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "dividing decimals", "estimation"]
+    },
+    {
+      "ref": "dd49-round",
+      "type": "numeric",
+      "stem_md": "Work out $7.4 \\div 0.6$. Give your answer to $1$ decimal place.",
+      "answer_key": {
+        "value": 12.3,
+        "decimal_places": 1
+      },
+      "solution_md": "Multiply both by $10$: $74 \\div 6 = 12.33\\ldots$ Work to two decimal places, then round: $12.3$. Stopping at \"$12$ remainder $2$\" or answering $1.23$ (dividing by $10$ at the end) are wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "rounding", "short division", "dividing decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Estimating with decimals: quiz",
+    "questions": [
+      {
+        "ref": "md-q06-best-estimate"
+      },
+      {
+        "ref": "md-e15-estimate-check"
+      },
+      {
+        "ref": "md-s04-estimate"
+      },
+      {
+        "ref": "md-q16-written"
+      },
+      {
+        "ref": "dd07-estimate"
+      },
+      {
+        "ref": "dd45-round"
+      }
+    ]
+  }
+}

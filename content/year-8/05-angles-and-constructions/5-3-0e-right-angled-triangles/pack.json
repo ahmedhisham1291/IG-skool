@@ -1,0 +1,368 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Right-angled triangles",
+    "summary": "Construct a right-angled triangle from its hypotenuse and one side."
+  },
+  "questions": [
+    {
+      "ref": "c10-shortest-distance",
+      "type": "mcq",
+      "stem_md": "Which construction shows the shortest distance from a point $P$ to a straight line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angle bisector at $P$"
+        },
+        {
+          "id": "b",
+          "text_md": "The perpendicular from $P$ to the line"
+        },
+        {
+          "id": "c",
+          "text_md": "An arc centred at $P$"
+        },
+        {
+          "id": "d",
+          "text_md": "A triangle from three sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The shortest path from a point to a line meets the line at $90^\\circ$: the perpendicular from $P$ to the line. An arc from $P$ only finds points that are all the same distance from $P$, not the nearest one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular from a point", "level-1", "fluency"]
+    },
+    {
+      "ref": "c11-at-point-ab",
+      "type": "numeric",
+      "stem_md": "$P$ is a point on a line. To construct the perpendicular at $P$, you draw arcs centred at $P$ with radius $4$ cm. They cut the line at $A$ and $B$. How long is $AB$, in cm?",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$A$ and $B$ are on opposite sides of $P$, each $4$ cm away. So $AB = 4 + 4 = 8$ cm. $4$ cm is only $PA$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "level-2", "reasoning"]
+    },
+    {
+      "ref": "c13-isosceles-angle",
+      "type": "numeric",
+      "stem_md": "You construct the perpendicular at $P$ on a line. Arcs from $A$ and $B$ cross at $Q$, so $QA = QB$. Angle $AQB = 70^\\circ$. What is angle $QAB$, in degrees?",
+      "answer_key": {
+        "value": 55,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$QA = QB$, so triangle $QAB$ is isosceles and its base angles are equal. $180 - 70 = 110$, and $110 \\div 2 = 55$. So angle $QAB = 55^\\circ$. $35^\\circ$ is half of angle $AQB$, which is angle $AQP$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "why it works", "level-2", "multi-step"]
+    },
+    {
+      "ref": "s06-shortest",
+      "type": "mcq",
+      "stem_md": "The perpendicular from $P$ meets a line at $F$, with $PF = 6$ cm. $A$ is another point on the line. Which could be the length $PA$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$PF$ is the shortest distance from $P$ to the line, and $A$ is not $F$, so $PA$ is more than $6$ cm. Only $8$ cm is possible.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular from a point", "level-3", "reasoning"]
+    },
+    {
+      "ref": "k21-hypotenuse-length",
+      "type": "numeric",
+      "stem_md": "A right-angled triangle has sides of $5$ cm, $12$ cm and $13$ cm. How long is its hypotenuse, in cm?",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The hypotenuse is opposite the right angle and is always the longest side, so it is $13$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "hypotenuse", "constructions"]
+    },
+    {
+      "ref": "e04-which-perpendicular",
+      "type": "mcq",
+      "stem_md": "Malak marks a point $P$ on a straight wall line and needs a line through $P$ at $90^\\circ$ to the wall. Which construction does she use?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The perpendicular at a point on a line"
+        },
+        {
+          "id": "b",
+          "text_md": "The perpendicular from a point to a line"
+        },
+        {
+          "id": "c",
+          "text_md": "The angle bisector"
+        },
+        {
+          "id": "d",
+          "text_md": "A triangle from three sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$P$ is **on** the line, so she needs the perpendicular at a point on a line. The perpendicular from a point is for a point that is not on the line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "level-1", "fluency"]
+    },
+    {
+      "ref": "e08-first-step-from-point",
+      "type": "mcq",
+      "stem_md": "What is the **first** step when you construct the perpendicular from a point $P$ to a line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw an arc centred at $P$ that cuts the line twice"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw arcs centred at two points on the line"
+        },
+        {
+          "id": "c",
+          "text_md": "Join $P$ to the nearest point of the line by eye"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw a circle centred at the midpoint of the line"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "First an arc centred at $P$ cuts the line at two points $A$ and $B$ with $PA = PB$. Then equal arcs from $A$ and $B$ cross on the other side, and $P$ is joined to that crossing point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular from a point", "level-1", "fluency"]
+    },
+    {
+      "ref": "e13-foot-coordinate",
+      "type": "numeric",
+      "stem_md": "You construct the perpendicular from $P$ to a line. The arc centred at $P$ has radius $6$ cm and cuts the line at $A$ and $B$. The perpendicular meets the line at $F$, and $AF = 3.5$ cm. What is the perimeter of triangle $PAB$, in cm?",
+      "answer_key": {
+        "value": 19,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$PA$ and $PB$ are radii of the same arc, so $PA = PB = 6$ cm. $F$ is the midpoint of $AB$, so $AB = 2 \\times 3.5 = 7$ cm. Perimeter $= 6 + 6 + 7 = 19$ cm. The answer $15.5$ cm uses $AF$ for the whole of $AB$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular from a point", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e14-triangle-qab",
+      "type": "numeric",
+      "stem_md": "You construct the perpendicular at $P$ on a line. The first arcs have radius $3$ cm and cut the line at $A$ and $B$. The arcs from $A$ and $B$ have radius $5$ cm and cross at $Q$. What is the perimeter of triangle $QAB$, in cm?",
+      "answer_key": {
+        "value": 16,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$PA = PB = 3$ cm, so $AB = 6$ cm. $QA = QB = 5$ cm. Perimeter $= 5 + 5 + 6 = 16$ cm. $13$ cm uses $AB = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e16-why-at-point",
+      "type": "mcq",
+      "stem_md": "Why does the perpendicular at a point $P$ on a line work?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$PA = PB$ and $QA = QB$, so $P$ and $Q$ both lie on the perpendicular bisector of $AB$"
+        },
+        {
+          "id": "b",
+          "text_md": "$PQ$ is the same length as $AB$"
+        },
+        {
+          "id": "c",
+          "text_md": "$QA = QB$, so angle $AQB$ is $90^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "The arcs from $A$ and $B$ have the same radius as the arcs from $P$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$P$ and $Q$ are each the same distance from $A$ and $B$, and the points that are the same distance from $A$ and $B$ form the perpendicular bisector of $AB$. So $PQ$ is that line, at $90^\\circ$ to $AB$. Angle $AQB$ is not $90^\\circ$ in general, and the second width is usually larger than the first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "perpendicular at a point", "why it works", "level-2", "explain"]
+    },
+    {
+      "ref": "e18-kite-angle",
+      "type": "numeric",
+      "stem_md": "You construct the perpendicular from $P$ to a line. The arc from $P$ cuts the line at $A$ and $B$, and $PQ$ meets the line at $F$. Angle $APB = 100^\\circ$. What is angle $PAF$, in degrees?",
+      "answer_key": {
+        "value": 40,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$PAQB$ is a kite, symmetrical about $PQ$, so $PF$ cuts angle $APB$ in half: angle $APF = 50^\\circ$. Angle $PFA = 90^\\circ$. In triangle $PAF$: $180 - 90 - 50 = 40$. So angle $PAF = 40^\\circ$. $50^\\circ$ is angle $APF$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "constructions",
+        "perpendicular from a point",
+        "why it works",
+        "level-3",
+        "problem solving",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "k01-which-hypotenuse",
+      "type": "mcq",
+      "stem_md": "In triangle $ABC$, angle $B = 90^\\circ$. Which side is the hypotenuse?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$AB$"
+        },
+        {
+          "id": "b",
+          "text_md": "$BC$"
+        },
+        {
+          "id": "c",
+          "text_md": "$AC$"
+        },
+        {
+          "id": "d",
+          "text_md": "It depends on the lengths"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The hypotenuse is the side opposite the right angle. The right angle is at $B$, so the hypotenuse is $AC$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "hypotenuse", "constructions"]
+    },
+    {
+      "ref": "k07-rhs-arc",
+      "type": "mcq",
+      "stem_md": "You construct a triangle from a right angle at $A$, the side $AB$ and the hypotenuse. After drawing $AB$ and the right angle at $A$, which length do you set the compasses to, with the point on $B$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$AB$"
+        },
+        {
+          "id": "b",
+          "text_md": "The hypotenuse"
+        },
+        {
+          "id": "c",
+          "text_md": "Half of $AB$"
+        },
+        {
+          "id": "d",
+          "text_md": "Any width more than half of $AB$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The arc from $B$ must reach the third corner $C$, and $BC$ is the hypotenuse. So the compasses are set to the hypotenuse.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "hypotenuse", "constructions"]
+    },
+    {
+      "ref": "k12-thirty-sixty-ninety",
+      "type": "numeric",
+      "stem_md": "A triangle has angles of $30^\\circ$, $60^\\circ$ and $90^\\circ$. Its shortest side is $4$ cm. Its longest side is twice its shortest side. How long is the hypotenuse, in cm?",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The hypotenuse is the longest side: $2 \\times 4 = 8$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "hypotenuse", "constructions"]
+    },
+    {
+      "ref": "k15-two-answers",
+      "type": "mcq",
+      "stem_md": "A right-angled triangle has two sides of $6$ cm and $8$ cm. Seif says the third side must be $10$ cm. Malak says it could also be shorter than $8$ cm. Who is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Seif: the third side is always $10$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither: the third side must be $14$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "Malak: $8$ cm could be the hypotenuse, so there are two possible triangles"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither: two sides never fix a right-angled triangle"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "If $6$ cm and $8$ cm are the sides next to the right angle, the hypotenuse is $10$ cm. But $8$ cm could be the hypotenuse; then the third side is shorter than $8$ cm (about $5.3$ cm). Both triangles can be constructed, so Malak is right that there are two possibilities.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "hypotenuse", "constructions"]
+    }
+  ],
+  "quiz": {
+    "title": "Right-angled triangles: quiz",
+    "questions": [
+      {
+        "ref": "c10-shortest-distance"
+      },
+      {
+        "ref": "c11-at-point-ab"
+      },
+      {
+        "ref": "c13-isosceles-angle"
+      },
+      {
+        "ref": "s06-shortest"
+      },
+      {
+        "ref": "k21-hypotenuse-length"
+      }
+    ]
+  }
+}

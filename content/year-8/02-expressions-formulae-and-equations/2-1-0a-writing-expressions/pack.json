@@ -1,0 +1,464 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Writing expressions",
+    "summary": "Write an expression from words, with a letter for the unknown."
+  },
+  "questions": [
+    {
+      "ref": "q01-more-than",
+      "type": "exact",
+      "stem_md": "Write an expression for $8$ more than $k$.",
+      "answer_key": {
+        "accepted": ["k+8"]
+      },
+      "solution_md": "Start with $k$ and add $8$: $k + 8$. Writing $8k$ would mean $8$ times $k$, which is a different expression.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "q02-less-than",
+      "type": "exact",
+      "stem_md": "Write an expression for $5$ less than $t$.",
+      "answer_key": {
+        "accepted": ["t-5"]
+      },
+      "solution_md": "Start with $t$ and take $5$ away: $t - 5$. The order matters: $5 - t$ means $t$ taken away from $5$, which is a different number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "q03-times-short",
+      "type": "exact",
+      "stem_md": "Write $w$ multiplied by $7$ as a short expression, with no $\\times$ sign.",
+      "answer_key": {
+        "accepted": ["7w"]
+      },
+      "solution_md": "$w \\times 7$ is written $7w$: we leave out the $\\times$ sign and put the number first. $w + 7$ adds instead of multiplying.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "q04-divided-by",
+      "type": "mcq",
+      "stem_md": "Which expression means $h$ divided by $3$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{h}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{h}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3h$"
+        },
+        {
+          "id": "d",
+          "text_md": "$h - 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Dividing $h$ by $3$ puts $h$ on top: $\\frac{h}{3}$. $\\frac{3}{h}$ is $3$ divided by $h$, the other way round. $3h$ multiplies and $h - 3$ subtracts.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "q05-coefficient",
+      "type": "mcq",
+      "stem_md": "In the expression $4m + 7n - 9$, what is the coefficient of $n$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The coefficient is the number in front of the letter. In the term $7n$ it is $7$. The $4$ belongs to $m$, and $-9$ is the constant.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "terms", "expressions"]
+    },
+    {
+      "ref": "q06-collect-one-letter",
+      "type": "exact",
+      "stem_md": "Simplify $6a + 4a$.",
+      "answer_key": {
+        "accepted": ["10a"]
+      },
+      "solution_md": "Six $a$'s and four more $a$'s make ten $a$'s: $6a + 4a = 10a$. The letter stays the same; it does not become $a^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "like terms", "expressions"]
+    },
+    {
+      "ref": "q07-collect-subtract",
+      "type": "exact",
+      "stem_md": "Simplify $9b - 3b + 2b$.",
+      "answer_key": {
+        "accepted": ["8b"]
+      },
+      "solution_md": "Work from left to right: $9b - 3b = 6b$, then $6b + 2b = 8b$. The minus sign belongs only to $3b$, so $4b$ is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "like terms", "expressions"]
+    },
+    {
+      "ref": "q08-collect-two-letters",
+      "type": "exact",
+      "stem_md": "Simplify $3x + 5y + 2x + y$.",
+      "answer_key": {
+        "accepted": ["5x+6y"]
+      },
+      "solution_md": "Collect the $x$ terms: $3x + 2x = 5x$. Collect the $y$ terms: $5y + y = 6y$ (a lone $y$ is $1y$). So the answer is $5x + 6y$. It is not $11xy$: unlike terms stay apart.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "like terms", "expressions"]
+    },
+    {
+      "ref": "q11-rectangle-perimeter",
+      "type": "exact",
+      "stem_md": "A rectangle is $x$ cm long and $4$ cm wide. Write an expression for its perimeter in cm. Simplify your answer.",
+      "answer_key": {
+        "accepted": ["2x+8", "2(x+4)"],
+        "units": ["cm"]
+      },
+      "solution_md": "Add the four sides: $x + 4 + x + 4$. Collect the $x$ terms: $2x$. Add the numbers: $8$. The perimeter is $2x + 8$ cm, which can also be written $2(x + 4)$. $4x$ is the area, not the perimeter.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "perimeter", "expressions"]
+    },
+    {
+      "ref": "e03-like-pair",
+      "type": "mcq",
+      "stem_md": "Which pair are like terms?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4c$ and $4d$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4c$ and $-c$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c^2$ and $c$"
+        },
+        {
+          "id": "d",
+          "text_md": "$cd$ and $c$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Like terms have exactly the same letters and powers. $4c$ and $-c$ both have just $c$. $c^2$ and $c$ have different powers, $4c$ and $4d$ have different letters, and $cd$ has an extra letter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "like terms", "expressions"]
+    },
+    {
+      "ref": "e04-collect-with-number",
+      "type": "exact",
+      "stem_md": "Simplify $7m + 2 - 3m$.",
+      "answer_key": {
+        "accepted": ["4m+2"]
+      },
+      "solution_md": "Collect the $m$ terms: $7m - 3m = 4m$. The $2$ has no like term, so it stays: $4m + 2$. It cannot be written as $6m$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "like terms", "expressions"]
+    },
+    {
+      "ref": "s01-product-plus",
+      "type": "exact",
+      "stem_md": "Write an expression for: the product of $a$ and $b$, add $4$.",
+      "answer_key": {
+        "accepted": ["ab+4"]
+      },
+      "solution_md": "The product of $a$ and $b$ means $a$ multiplied by $b$, written $ab$. Then add $4$: $ab + 4$. $a + b + 4$ adds instead of multiplying.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "s02-collect-y",
+      "type": "exact",
+      "stem_md": "Simplify $8y - 5y + y$.",
+      "answer_key": {
+        "accepted": ["4y"]
+      },
+      "solution_md": "$8y - 5y = 3y$, and $3y + y = 4y$ (a lone $y$ is $1y$). Getting $2y$ means the last term was taken away instead of added.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "like terms", "expressions"]
+    },
+    {
+      "ref": "s03-rectangle-perimeter",
+      "type": "exact",
+      "stem_md": "A rectangle is $(3n + 2)$ cm long and $n$ cm wide. Write an expression for its perimeter in cm. Simplify your answer.",
+      "answer_key": {
+        "accepted": ["8n+4", "4(2n+1)", "2(4n+2)"],
+        "units": ["cm"]
+      },
+      "solution_md": "Add the four sides: $(3n + 2) + n + (3n + 2) + n$. The $n$ terms: $3n + n + 3n + n = 8n$. The numbers: $2 + 2 = 4$. Perimeter: $8n + 4$ cm, which can also be written $4(2n + 1)$. $4n + 2$ is only half the way round.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "perimeter", "expressions"]
+    },
+    {
+      "ref": "q16-words-for-expression",
+      "type": "mcq",
+      "stem_md": "Which description matches $\\frac{m + 4}{3}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide $m$ by $3$, then add $4$."
+        },
+        {
+          "id": "b",
+          "text_md": "Add $4$ to $m$, then multiply by $3$."
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply $m$ by $3$, then add $4$."
+        },
+        {
+          "id": "d",
+          "text_md": "Add $4$ to $m$, then divide by $3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The fraction line acts like a bracket, so $m + 4$ is worked out first and then divided by $3$. \"Divide $m$ by $3$, then add $4$\" would be $\\frac{m}{3} + 4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "expressions to words", "expressions"]
+    },
+    {
+      "ref": "q17-equivalent",
+      "type": "mcq",
+      "stem_md": "Which expression is equivalent to $\\frac{3n}{4}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{3}n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{4}n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{4n}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3n - 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{3n}{4}$ means $3$ times $n$, divided by $4$, which is $\\frac{3}{4}$ of $n$: $\\frac{3}{4}n$. Check with $n = 4$: $\\frac{12}{4} = 3$ and $\\frac{3}{4} \\times 4 = 3$. The others give $\\frac{16}{3}$, $\\frac{3}{16}$ and $8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "equivalent expressions", "expressions"]
+    },
+    {
+      "ref": "e01-twice-plus",
+      "type": "exact",
+      "stem_md": "Write an expression for: twice $r$, then add $9$.",
+      "answer_key": {
+        "accepted": ["2r+9"]
+      },
+      "solution_md": "Twice $r$ is $2r$. Then add $9$: $2r + 9$. Writing $2(r + 9)$ would add first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "e02-divide-then-subtract",
+      "type": "exact",
+      "stem_md": "Write an expression for: $m$ divided by $6$, then subtract $2$.",
+      "answer_key": {
+        "accepted": ["m/6-2", "(m-12)/6"]
+      },
+      "solution_md": "First divide: $\\frac{m}{6}$. Then subtract $2$: $\\frac{m}{6} - 2$, which can also be written $\\frac{m - 12}{6}$. Writing $\\frac{m - 2}{6}$ subtracts first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "e07-collect-two-and-number",
+      "type": "exact",
+      "stem_md": "Simplify $4p + 3q - p + 5q - 2$.",
+      "answer_key": {
+        "accepted": ["3p+8q-2"]
+      },
+      "solution_md": "The $p$ terms: $4p - p = 3p$. The $q$ terms: $3q + 5q = 8q$. The constant $-2$ stays. Answer: $3p + 8q - 2$. A common slip is $5p$, which adds the $p$ instead of taking it away.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "like terms", "expressions"]
+    },
+    {
+      "ref": "e08-square-perimeter",
+      "type": "mcq",
+      "stem_md": "A square has sides of length $s$ cm. Which expression gives its perimeter in cm?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$s^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$s^4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$s + 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4s$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The perimeter adds the four sides: $s + s + s + s = 4s$. $s^2$ is the area, $s^4$ multiplies four $s$'s, and $s + 4$ adds $4$ only once.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "perimeter", "expressions"]
+    },
+    {
+      "ref": "e10-taxi",
+      "type": "exact",
+      "stem_md": "A taxi in Giza charges $12$ pounds to start, plus $5$ pounds for each kilometre. Write an expression for the cost, in pounds, of a ride of $d$ kilometres.",
+      "answer_key": {
+        "accepted": ["5d+12"],
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Each kilometre costs $5$ pounds, so $d$ kilometres cost $5d$ pounds. Add the starting charge: $5d + 12$. $17d$ wrongly adds the starting charge for every kilometre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "words to expressions", "expressions"]
+    },
+    {
+      "ref": "e12-rectangle-perimeter",
+      "type": "exact",
+      "stem_md": "A rectangle is $3x$ cm long and $(x + 5)$ cm wide. Write an expression for its perimeter in cm. Simplify your answer.",
+      "answer_key": {
+        "accepted": ["8x+10", "2(4x+5)"],
+        "units": ["cm"]
+      },
+      "solution_md": "Add the four sides: $3x + (x + 5) + 3x + (x + 5)$. The $x$ terms: $3x + x + 3x + x = 8x$. The numbers: $5 + 5 = 10$. Perimeter: $8x + 10$ cm. $4x + 5$ is only half of the way round.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "perimeter", "expressions"]
+    },
+    {
+      "ref": "e16-cut-corner-perimeter",
+      "type": "exact",
+      "stem_md": "A rectangle is $5x$ cm long and $3x$ cm wide. A square of side $x$ cm is cut from one corner, leaving an L-shape. Write an expression for the perimeter of the L-shape in cm. Simplify your answer.",
+      "answer_key": {
+        "accepted": ["16x"],
+        "units": ["cm"]
+      },
+      "solution_md": "Go round the L-shape. The bottom is $5x$ and the left side is $3x$. Along the top: $5x - x = 4x$. Down the cut: $x$. Across the cut: $x$. Down the right side: $3x - x = 2x$. Add: $5x + 3x + 4x + x + x + 2x = 16x$. The two short sides of the cut replace the parts that were removed, so the perimeter stays the same as the rectangle's. $14x$ forgets those two sides.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "perimeter", "multi-step", "expressions"]
+    },
+    {
+      "ref": "e24-valid-value",
+      "type": "numeric",
+      "stem_md": "A rectangle has sides of $(3a - 7)$ cm and $(a + 2)$ cm, where $a$ is a whole number. What is the smallest value of $a$ that gives both sides a positive length?",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "Try values. With $a = 2$ the first side is $3 \\times 2 - 7 = -1$ cm: impossible. With $a = 3$ it is $2$ cm and the other side is $5$ cm: both positive. So $a = 3$. ($a + 2$ is positive for every whole number $a$ from $0$ up, so only $3a - 7$ matters.)",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "substitution", "perimeter and area", "expressions"]
+    }
+  ],
+  "quiz": {
+    "title": "Writing expressions: quiz",
+    "questions": [
+      {
+        "ref": "q01-more-than"
+      },
+      {
+        "ref": "q02-less-than"
+      },
+      {
+        "ref": "q03-times-short"
+      },
+      {
+        "ref": "q04-divided-by"
+      },
+      {
+        "ref": "q05-coefficient"
+      },
+      {
+        "ref": "q06-collect-one-letter"
+      },
+      {
+        "ref": "q07-collect-subtract"
+      },
+      {
+        "ref": "q08-collect-two-letters"
+      },
+      {
+        "ref": "q11-rectangle-perimeter"
+      },
+      {
+        "ref": "e03-like-pair"
+      },
+      {
+        "ref": "e04-collect-with-number"
+      },
+      {
+        "ref": "s01-product-plus"
+      },
+      {
+        "ref": "s02-collect-y"
+      },
+      {
+        "ref": "s03-rectangle-perimeter"
+      },
+      {
+        "ref": "q16-words-for-expression"
+      },
+      {
+        "ref": "q17-equivalent"
+      }
+    ]
+  }
+}

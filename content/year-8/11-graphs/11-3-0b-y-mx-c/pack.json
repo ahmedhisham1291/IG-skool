@@ -1,0 +1,379 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "y = mx + c",
+    "summary": "Read the gradient and the y-intercept from y = mx + c."
+  },
+  "questions": [
+    {
+      "ref": "gi03-read-m",
+      "type": "numeric",
+      "stem_md": "What is the gradient of the line $y = 5x - 3$?",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "The equation is in the form $y = mx + c$ with $m = 5$ and $c = -3$. The gradient is the number in front of $x$: $5$. The $-3$ is the $y$-intercept, not the gradient.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading m and c", "gradient"]
+    },
+    {
+      "ref": "gi04-read-c",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the point where the line $y = 4x + 9$ crosses the $y$-axis.",
+      "answer_key": {
+        "accepted": ["(0, 9)", "0, 9"]
+      },
+      "solution_md": "The line crosses the $y$-axis where $x = 0$: $y = 4 \\times 0 + 9 = 9$. The point is $(0, 9)$, and the $y$-intercept is $9$. Writing $(9, 0)$ puts the numbers the wrong way round: that point is on the $x$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "y-intercept"]
+    },
+    {
+      "ref": "gi05-m-c-reversed",
+      "type": "numeric",
+      "stem_md": "What is the gradient of the line $y = 7 - 2x$?",
+      "answer_key": {
+        "value": -2
+      },
+      "solution_md": "Write it as $y = -2x + 7$. The number in front of $x$ is $-2$, so the gradient is $-2$. The $7$ is the $y$-intercept, and $2$ loses the minus sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading m and c", "gradient"]
+    },
+    {
+      "ref": "gi06-parallel-pick",
+      "type": "mcq",
+      "stem_md": "Which line is parallel to $y = 3x + 1$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x + 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3x - 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -3x + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = \\frac{1}{3}x + 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Parallel lines have the same gradient. $y = 3x + 1$ has gradient $3$, and so does $y = 3x - 4$. The other lines have gradients $1$, $-3$ and $\\frac{1}{3}$; sharing the intercept $1$ does not make lines parallel.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "parallel lines", "gradient"]
+    },
+    {
+      "ref": "gi09-sketch-step",
+      "type": "mcq",
+      "stem_md": "To sketch $y = 2x - 3$, Huda marks the point where the line crosses the $y$-axis and then goes $1$ across and $2$ up. Which point does she reach?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(1, -1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(1, -5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(2, -2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(1, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The $y$-intercept is $-3$, so the line crosses the $y$-axis at $(0, -3)$. One across and two up gives $(0 + 1, -3 + 2) = (1, -1)$. Check: $2 \\times 1 - 3 = -1$. The point $(1, -5)$ goes down instead of up, $(2, -2)$ swaps across and up, and $(1, 2)$ starts from the origin.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "sketching", "gradient"]
+    },
+    {
+      "ref": "gi10-equation-from-m-c",
+      "type": "exact",
+      "stem_md": "A straight line has gradient $4$ and $y$-intercept $-1$. Write its equation in the form $y = mx + c$.",
+      "answer_key": {
+        "accepted": ["y = 4x - 1"]
+      },
+      "solution_md": "Put $m = 4$ and $c = -1$ into $y = mx + c$: $y = 4x - 1$. Writing $y = -x + 4$ swaps the gradient and the intercept.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading m and c"]
+    },
+    {
+      "ref": "gi13-two-points-simple",
+      "type": "exact",
+      "stem_md": "Find the equation of the straight line through $(0, 3)$ and $(2, 11)$. Write it in the form $y = mx + c$.",
+      "answer_key": {
+        "accepted": ["y = 4x + 3"]
+      },
+      "solution_md": "The gradient is $\\frac{11 - 3}{2 - 0} = \\frac{8}{2} = 4$. The line passes through $(0, 3)$, so the $y$-intercept gives $c = 3$. The equation is $y = 4x + 3$. Check: $4 \\times 2 + 3 = 11$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "equation of a line"]
+    },
+    {
+      "ref": "gi36-gradient-fraction-first",
+      "type": "numeric",
+      "stem_md": "What is the gradient of the line $y = 4 - \\frac{2}{5}x$? Give your answer as a fraction or a decimal.",
+      "answer_key": {
+        "value": -0.4,
+        "allow_fraction": true
+      },
+      "solution_md": "Write it as $y = -\\frac{2}{5}x + 4$. The gradient is the number in front of $x$, with its sign: $m = -\\frac{2}{5} = -0.4$. The $4$ is the $y$-intercept, and $\\frac{2}{5}$ loses the minus sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading m and c", "gradient"]
+    },
+    {
+      "ref": "gi41-spare-read-c",
+      "type": "numeric",
+      "stem_md": "In the line $y = \\frac{3}{4}x - 5$, what is the value of $c$?",
+      "answer_key": {
+        "value": -5
+      },
+      "solution_md": "In $y = mx + c$ the number added at the end is $c$. Here $c = -5$, with its sign. The gradient is $\\frac{3}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "y-intercept"]
+    },
+    {
+      "ref": "gi42-spare-parallel-point",
+      "type": "numeric",
+      "stem_md": "Line $L$ is parallel to $y = -3x + 8$ and crosses the $y$-axis at $(0, 5)$. Find $y$ on line $L$ when $x = 2$.",
+      "answer_key": {
+        "value": -1
+      },
+      "solution_md": "Parallel lines have the same gradient, so $L$ is $y = -3x + 5$. When $x = 2$: $y = -3 \\times 2 + 5 = -1$. Using $y = -3x + 8$ gives $2$, which is the other line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "parallel lines"]
+    },
+    {
+      "ref": "gi43-spare-two-points",
+      "type": "exact",
+      "stem_md": "Find the equation of the straight line through $(-2, 9)$ and $(4, -3)$. Write it in the form $y = mx + c$.",
+      "answer_key": {
+        "accepted": ["y = -2x + 5"]
+      },
+      "solution_md": "The gradient is $\\frac{-3 - 9}{4 - (-2)} = \\frac{-12}{6} = -2$. Put $(4, -3)$ into $y = -2x + c$: $-3 = -8 + c$, so $c = 5$. The equation is $y = -2x + 5$. Check with $(-2, 9)$: $-2 \\times (-2) + 5 = 9$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "equation of a line"]
+    },
+    {
+      "ref": "gi21-read-m-c",
+      "type": "mcq",
+      "stem_md": "Which is true for the line $y = 6 - 4x$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$m = 6$ and $c = -4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$m = -4$ and $c = 6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$m = 4$ and $c = 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$m = 6$ and $c = 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Write it as $y = -4x + 6$. The gradient is the number in front of $x$, with its sign: $m = -4$. The $y$-intercept is $c = 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading m and c", "gradient"]
+    },
+    {
+      "ref": "gi22-intercept-coords",
+      "type": "exact",
+      "stem_md": "Where does the line $y = 3x - 8$ cross the $y$-axis? Write the coordinates.",
+      "answer_key": {
+        "accepted": ["(0, -8)", "(0, −8)", "0, -8", "0, −8"]
+      },
+      "solution_md": "On the $y$-axis $x = 0$, so $y = 3 \\times 0 - 8 = -8$. The point is $(0, -8)$. The point $(-8, 0)$ is on the $x$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "y-intercept"]
+    },
+    {
+      "ref": "gi23-parallel-equation",
+      "type": "exact",
+      "stem_md": "Write the equation of the line that is parallel to $y = 5x + 2$ and crosses the $y$-axis at $(0, -3)$.",
+      "answer_key": {
+        "accepted": ["y = 5x - 3"]
+      },
+      "solution_md": "Parallel lines have the same gradient, so $m = 5$. The intercept gives $c = -3$. The line is $y = 5x - 3$. The line $y = -3x + 5$ swaps the two numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "parallel lines"]
+    },
+    {
+      "ref": "gi27-point-on-sketch",
+      "type": "mcq",
+      "stem_md": "Which of these points lies on the line $y = -\\frac{1}{2}x + 3$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(2, 4)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-2, 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(4, 5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Start where the line crosses the $y$-axis, at $(0, 3)$. The gradient $-\\frac{1}{2}$ means $2$ across and $1$ down, which reaches $(2, 2)$. Check: $-\\frac{1}{2} \\times 2 + 3 = 2$. For $(2, 4)$ the step went up; at $x = -2$ the line is at $4$, and at $x = 4$ it is at $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "sketching", "gradient"]
+    },
+    {
+      "ref": "gi28-equation-from-graph",
+      "type": "exact",
+      "stem_md": "A straight line crosses the $y$-axis at $(0, 4)$ and passes through $(3, -2)$. Write its equation in the form $y = mx + c$.",
+      "answer_key": {
+        "accepted": ["y = -2x + 4"]
+      },
+      "solution_md": "The gradient is $\\frac{-2 - 4}{3 - 0} = \\frac{-6}{3} = -2$. The $y$-intercept gives $c = 4$. The equation is $y = -2x + 4$. Check: $-2 \\times 3 + 4 = -2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "equation of a line"]
+    },
+    {
+      "ref": "gi31-two-points-equation",
+      "type": "exact",
+      "stem_md": "Find the equation of the straight line through $(1, 4)$ and $(3, 10)$. Write it in the form $y = mx + c$.",
+      "answer_key": {
+        "accepted": ["y = 3x + 1"]
+      },
+      "solution_md": "The gradient is $\\frac{10 - 4}{3 - 1} = \\frac{6}{2} = 3$. Put $(1, 4)$ into $y = 3x + c$: $4 = 3 + c$, so $c = 1$. The equation is $y = 3x + 1$. Check with $(3, 10)$: $3 \\times 3 + 1 = 10$. Using $c = 4$ forgets that $(1, 4)$ is not on the $y$-axis.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "equation of a line"]
+    },
+    {
+      "ref": "gi47-x-intercept",
+      "type": "exact",
+      "stem_md": "Where does the line $y = 3x - 12$ cross the $x$-axis? Write the coordinates of the point.",
+      "answer_key": {
+        "accepted": ["(4, 0)", "4, 0"]
+      },
+      "solution_md": "On the $x$-axis $y = 0$: $3x - 12 = 0$, so $3x = 12$ and $x = 4$. The point is **$(4, 0)$**.\n\n$(0, -12)$ is where the line crosses the $y$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "intercepts"]
+    },
+    {
+      "ref": "gi48-same-intercept",
+      "type": "mcq",
+      "stem_md": "Which line has the same $y$-intercept as $y = 5x - 2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -3x - 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x + 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x - 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 5x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The $y$-intercept is $c$, the number added on: $-2$. **$y = -3x - 2$** also has $c = -2$, so both cross the $y$-axis at $(0, -2)$.\n\n$y = 5x + 2$ and $y = 5x$ have the same gradient, not the same $y$-intercept.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "y-intercept"]
+    },
+    {
+      "ref": "gi51-x-intercept-pattern",
+      "type": "numeric",
+      "stem_md": "The lines $y = 4x + 12$ and $y = 3x + 12$ cross the $x$-axis at $-3$ and $-4$. Where does the line $y = 6x + 12$ cross the $x$-axis? Type the $x$ value.",
+      "answer_key": {
+        "value": -2
+      },
+      "solution_md": "On the $x$-axis $y = 0$: $6x + 12 = 0$, so $6x = -12$ and $x =$ **$-2$**. The bigger the gradient, the closer to the origin the line meets the $x$-axis ($x = -\\frac{12}{m}$).\n\n$2$ forgets the sign; $-6$ divides $12$ by $2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "intercepts"]
+    }
+  ],
+  "quiz": {
+    "title": "y = mx + c: quiz",
+    "questions": [
+      {
+        "ref": "gi03-read-m"
+      },
+      {
+        "ref": "gi04-read-c"
+      },
+      {
+        "ref": "gi05-m-c-reversed"
+      },
+      {
+        "ref": "gi06-parallel-pick"
+      },
+      {
+        "ref": "gi09-sketch-step"
+      },
+      {
+        "ref": "gi10-equation-from-m-c"
+      },
+      {
+        "ref": "gi13-two-points-simple"
+      },
+      {
+        "ref": "gi36-gradient-fraction-first"
+      },
+      {
+        "ref": "gi41-spare-read-c"
+      },
+      {
+        "ref": "gi42-spare-parallel-point"
+      },
+      {
+        "ref": "gi43-spare-two-points"
+      }
+    ]
+  }
+}

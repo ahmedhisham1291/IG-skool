@@ -1,0 +1,38 @@
+{
+  "pg10-cost-rule": {
+    "right": ["65", "65 pounds", "65 LE"],
+    "wrong": ["45", "35", "105"]
+  },
+  "pg11-conversion": {
+    "right": ["32", "32 km", "32km"],
+    "wrong": ["12.5", "40", "16"]
+  },
+  "pg12-sensible-range": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ex13-km-to-miles": {
+    "right": ["35", "35 miles"],
+    "wrong": ["89.6", "56", "30"]
+  },
+  "ex18-off-the-graph": {
+    "right": ["320", "320 km"],
+    "wrong": ["125", "280", "230"]
+  },
+  "sp05-hire-backwards": {
+    "right": ["5", "5 hours"],
+    "wrong": ["6.5", "8", "60"]
+  },
+  "ex12-cost-backwards": {
+    "right": ["140", "140 pounds"],
+    "wrong": ["130", "120", "100"]
+  },
+  "ex16-two-plans": {
+    "right": ["4", "4 hours"],
+    "wrong": ["300", "2", "8"]
+  },
+  "ex22-fixed-charge-axis": {
+    "right": ["35", "35 pounds", "c = 35"],
+    "wrong": ["20", "55", "0"]
+  }
+}

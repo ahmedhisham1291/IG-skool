@@ -1,0 +1,128 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Dividing powers",
+    "summary": "Divide powers of the same number by subtracting the indices."
+  },
+  "questions": [
+    {
+      "ref": "q21-mixed-numbers",
+      "type": "exact",
+      "stem_md": "Simplify $2^3 \\times 2^4 \\div 2^5$. Give your answer as a single power of $2$.",
+      "answer_key": {
+        "accepted": ["2^2"]
+      },
+      "solution_md": "Work from left to right. $2^3 \\times 2^4 = 2^{3+4} = 2^7$. Then $2^7 \\div 2^5 = 2^{7-5} = 2^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "multiplying powers", "dividing powers"]
+    },
+    {
+      "ref": "q18-divide-then-evaluate",
+      "type": "numeric",
+      "stem_md": "Work out the value of $5^9 \\div 5^7$.",
+      "answer_key": {
+        "value": 25
+      },
+      "solution_md": "Do not work out $5^9$. Subtract the indices first: $5^9 \\div 5^7 = 5^{9-7} = 5^2 = 25$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "dividing powers"]
+    },
+    {
+      "ref": "q28-fraction-value",
+      "type": "numeric",
+      "stem_md": "Work out the value of $\\dfrac{3^5 \\times 3^4}{3^6}$.",
+      "answer_key": {
+        "value": 27
+      },
+      "solution_md": "Top: $3^5 \\times 3^4 = 3^9$. Divide: $3^9 \\div 3^6 = 3^3$. Then $3^3 = 3 \\times 3 \\times 3 = 27$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["indices", "multi-step", "level-3", "multiplying powers", "dividing powers"]
+    },
+    {
+      "ref": "q06-divide-numbers",
+      "type": "exact",
+      "stem_md": "Simplify $8^9 \\div 8^2$. Give your answer as a single power of $8$.",
+      "answer_key": {
+        "accepted": ["8^7"]
+      },
+      "solution_md": "The bases are the same, so subtract the indices: $9 - 2 = 7$. $8^9 \\div 8^2 = 8^7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["indices", "fluency", "level-1", "dividing powers"]
+    },
+    {
+      "ref": "q13-missing-index-div",
+      "type": "numeric",
+      "stem_md": "Find the value of $n$ when $2^{10} \\div 2^n = 2^3$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Dividing subtracts the indices, so $10 - n = 3$. That gives $n = 7$. Check: $2^{10} \\div 2^7 = 2^3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "dividing powers"]
+    },
+    {
+      "ref": "q20-paper-packs",
+      "type": "numeric",
+      "stem_md": "A school printing room in Giza has $10^6$ sheets of paper. The sheets come in packs of $10^2$ sheets. How many packs are there? Give your answer as an ordinary number.",
+      "answer_key": {
+        "value": 10000,
+        "units": ["packs"]
+      },
+      "solution_md": "Number of packs $= 10^6 \\div 10^2 = 10^{6-2} = 10^4$. $10^4 = 10\\,000$, so there are $10\\,000$ packs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "reasoning", "level-2", "dividing powers", "context"]
+    },
+    {
+      "ref": "q39-two-unknowns",
+      "type": "numeric",
+      "stem_md": "$3^a \\times 3^b = 3^{10}$ and $3^a \\div 3^b = 3^4$. Find the value of $a$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Multiplying adds the indices, so $a + b = 10$.\n\nDividing subtracts them, so $a - b = 4$.\n\nAdd the two facts: $2a = 14$, so $a =$ **$7$** (and $b = 3$).\n\nCheck: $3^7 \\times 3^3 = 3^{10}$ and $3^7 \\div 3^3 = 3^4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "indices",
+        "problem solving",
+        "multi-step",
+        "level-3",
+        "multiplying powers",
+        "dividing powers"
+      ]
+    },
+    {
+      "ref": "q47-power-then-divide",
+      "type": "exact",
+      "stem_md": "Write $(2^3)^4 \\div 2^5$ as a single power of $2$.",
+      "answer_key": {
+        "accepted": ["2^7"]
+      },
+      "solution_md": "Power of a power first: $(2^3)^4 = 2^{3 \\times 4} = 2^{12}$.\n\nThen divide: $2^{12} \\div 2^5 = 2^{12-5} = 2^7$.\n\n$2^2$ comes from adding $3 + 4$ instead of multiplying.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["indices", "level-3", "multi-step", "power of a power"]
+    }
+  ],
+  "quiz": {
+    "title": "Dividing powers: quiz",
+    "questions": [
+      {
+        "ref": "q21-mixed-numbers"
+      },
+      {
+        "ref": "q18-divide-then-evaluate"
+      },
+      {
+        "ref": "q28-fraction-value"
+      }
+    ]
+  }
+}

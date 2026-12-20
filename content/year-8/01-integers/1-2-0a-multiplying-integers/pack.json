@@ -1,0 +1,615 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Multiplying integers",
+    "summary": "Multiply two integers, including two negatives, with the sign rules."
+  },
+  "questions": [
+    {
+      "ref": "mul-neg-pos",
+      "type": "numeric",
+      "stem_md": "Work out $(-7) \\times 6$.",
+      "answer_key": {
+        "value": -42
+      },
+      "solution_md": "The size is $7 \\times 6 = 42$. The signs are different, so the product is negative.\n\n$(-7) \\times 6 = -42$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency"]
+    },
+    {
+      "ref": "which-positive",
+      "type": "mcq",
+      "stem_md": "Which of these products is positive?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-4) \\times 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 \\times (-5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-4) \\times (-5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-(4 \\times 5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Same signs give a positive product: $(-4) \\times (-5) = 20$.\n\n$(-4) \\times 5 = -20$, $4 \\times (-5) = -20$ and $-(4 \\times 5) = -20$ are all negative.\n\nThe answer is $(-4) \\times (-5)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency"]
+    },
+    {
+      "ref": "three-negatives",
+      "type": "numeric",
+      "stem_md": "Work out $(-2) \\times (-3) \\times (-5)$.",
+      "answer_key": {
+        "value": -30
+      },
+      "solution_md": "There are three negative factors, an odd number, so the product is negative.\n\nThe size is $2 \\times 3 \\times 5 = 30$.\n\n$(-2) \\times (-3) \\times (-5) = -30$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "several factors"]
+    },
+    {
+      "ref": "your-turn-five-factors",
+      "type": "numeric",
+      "stem_md": "Work out $(-3) \\times 2 \\times (-1) \\times (-2) \\times (-1)$.",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "Count the negative factors: $-3$, $-1$, $-2$ and $-1$. That is four, an even number, so the product is positive.\n\nThe size is $3 \\times 2 \\times 1 \\times 2 \\times 1 = 12$.\n\nThe answer is $12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "several factors"]
+    },
+    {
+      "ref": "missing-factor",
+      "type": "numeric",
+      "stem_md": "Find the missing number: $\\square \\times (-7) = 56$.",
+      "answer_key": {
+        "value": -8
+      },
+      "solution_md": "Use the inverse: $\\square = 56 \\div (-7) = -8$.\n\nCheck: $(-8) \\times (-7) = 56$.\n\nThe missing number is $-8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "missing number"]
+    },
+    {
+      "ref": "bodmas-basic",
+      "type": "numeric",
+      "stem_md": "Work out $-4 + 6 \\times (-3)$.",
+      "answer_key": {
+        "value": -22
+      },
+      "solution_md": "Multiply before you add: $6 \\times (-3) = -18$.\n\nThen $-4 + (-18) = -22$.\n\nThe answer is $-22$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency"]
+    },
+    {
+      "ref": "pattern-continue",
+      "type": "mcq",
+      "stem_md": "Look at this pattern.\n\n$2 \\times (-3) = -6$\n\n$1 \\times (-3) = -3$\n\n$0 \\times (-3) = 0$\n\n$(-1) \\times (-3) = \\ ?$\n\nWhich answer keeps the pattern going, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-3$, because the answer is always negative when there is a negative number."
+        },
+        {
+          "id": "b",
+          "text_md": "$3$, because the answers go up by $3$ each line."
+        },
+        {
+          "id": "c",
+          "text_md": "$-4$, because $-1 + (-3) = -4$."
+        },
+        {
+          "id": "d",
+          "text_md": "$0$, because the pattern stops at zero."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The first number goes down by $1$ each line and the answer goes up by $3$ each line: $-6, -3, 0, \\ldots$\n\nThe next answer is $0 + 3 = 3$, so $(-1) \\times (-3) = 3$. This is why a negative times a negative is positive.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "pattern",
+        "generalising"
+      ]
+    },
+    {
+      "ref": "sets-true-statement",
+      "type": "mcq",
+      "stem_md": "Which statement is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every integer is a natural number."
+        },
+        {
+          "id": "b",
+          "text_md": "Every natural number is an integer."
+        },
+        {
+          "id": "c",
+          "text_md": "Every rational number is an integer."
+        },
+        {
+          "id": "d",
+          "text_md": "$-\\frac{3}{4}$ is an integer."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every natural number ($0, 1, 2, 3, \\ldots$) is a whole number, so it is an integer.\n\nNot every integer is natural ($-4$ is not), not every rational number is an integer ($\\frac{1}{2}$ is not), and $-\\frac{3}{4}$ is not a whole number.\n\nThe true statement is *every natural number is an integer*.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "reasoning", "number sets"]
+    },
+    {
+      "ref": "integer-not-natural",
+      "type": "mcq",
+      "stem_md": "Which number is an integer but **not** a natural number?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-0.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$7$ is natural. $\\frac{1}{2}$ and $-0.5$ are not whole numbers, so they are not integers.\n\n$-7$ is a whole number, so it is an integer, but it is negative, so it is not natural.\n\nThe answer is $-7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "reasoning", "number sets"]
+    },
+    {
+      "ref": "bodmas-brackets",
+      "type": "numeric",
+      "stem_md": "Work out $(-2 - 6) \\times (-3) + 10$.",
+      "answer_key": {
+        "value": 34
+      },
+      "solution_md": "Brackets first: $-2 - 6 = -8$.\n\nThen multiply: $(-8) \\times (-3) = 24$.\n\nThen add: $24 + 10 = 34$.\n\nThe answer is $34$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "fluency"]
+    },
+    {
+      "ref": "mistake-two-negatives",
+      "type": "mcq",
+      "stem_md": "Rawan says: \"$(-1) \\times (-5) \\times (-2)$ is positive, because two negatives make a positive.\" Which reply is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right: the answer is $10$."
+        },
+        {
+          "id": "b",
+          "text_md": "She is wrong: there are three negative factors, so the answer is $-10$."
+        },
+        {
+          "id": "c",
+          "text_md": "She is wrong: the answer is $-8$."
+        },
+        {
+          "id": "d",
+          "text_md": "She is right, but the answer is $8$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Count the negative factors: there are three, an odd number. After the first two the product is $(-1) \\times (-5) = 5$, and the third negative factor flips it back: $5 \\times (-2) = -10$.\n\n$-8$ and $8$ come from adding the numbers, not multiplying them.\n\nSo Rawan is wrong; the product is $-10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "find the mistake",
+        "several factors",
+        "critiquing"
+      ]
+    },
+    {
+      "ref": "car-park-lift",
+      "type": "numeric",
+      "stem_md": "In a building in New Cairo, floors below the ground floor are numbered $-1, -2, -3, \\ldots$ (the ground floor is floor $0$). A lift starts at floor $6$. It goes down $3$ floors, stops, and does this $4$ times in total. Which floor does it end on?",
+      "answer_key": {
+        "value": -6
+      },
+      "solution_md": "Each trip changes the floor by $-3$. Four trips change it by $4 \\times (-3) = -12$.\n\n$6 + (-12) = -6$\n\nThe lift ends on floor $-6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-3", "multi-step", "context"]
+    },
+    {
+      "ref": "third-factor",
+      "type": "numeric",
+      "stem_md": "Three integers multiply to make $-30$. Two of them are $-2$ and $-3$. What is the third integer?",
+      "answer_key": {
+        "value": -5
+      },
+      "solution_md": "$(-2) \\times (-3) = 6$, so $6 \\times \\square = -30$.\n\n$\\square = -30 \\div 6 = -5$.\n\nCheck: $(-2) \\times (-3) \\times (-5) = -30$.\n\nThe third integer is $-5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-3", "multi-step", "missing number"]
+    },
+    {
+      "ref": "always-positive",
+      "type": "mcq",
+      "stem_md": "$n$ is a negative integer. Which expression is **always** positive?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\times n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\times n \\times n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n - 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A negative times a negative is positive, so $n \\times n$ is always positive.\n\n$3n$ is negative, $n \\times n \\times n$ has three negative factors so it is negative, and $n - 5$ is negative.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-3", "reasoning", "generalising"]
+    },
+    {
+      "ref": "product-and-sum",
+      "type": "exact",
+      "stem_md": "Find two integers whose product is $-12$ and whose sum is $-1$. Write the smaller one first, with a comma between them, like this: $-2, 5$.",
+      "answer_key": {
+        "accepted": ["-4, 3", "3, -4"]
+      },
+      "solution_md": "The pair must have different signs, because the product is negative. Pairs with product $-12$: $(-1, 12)$, $(-2, 6)$, $(-3, 4)$, $(-4, 3)$, $(-6, 2)$, $(-12, 1)$.\n\nTheir sums are $11, 4, 1, -1, -4, -11$. Only $-4$ and $3$ add up to $-1$.\n\nThe answer is $-4, 3$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-3", "multi-step", "problem solving"]
+    },
+    {
+      "ref": "subtract-negative",
+      "type": "numeric",
+      "stem_md": "Work out $4 - (-9)$.",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "Subtracting a negative number is the same as adding the positive number: $4 - (-9) = 4 + 9 = 13$.\n\nA sequence shows it: $4 - 1 = 3$, $4 - 0 = 4$, $4 - (-1) = 5$: each time we subtract $1$ less, the answer goes up by $1$. $-5$ comes from working out $4 - 9$ instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-1",
+        "fluency",
+        "adding and subtracting"
+      ]
+    },
+    {
+      "ref": "grid-heading",
+      "type": "numeric",
+      "stem_md": "In a multiplication grid, the row heading $-6$ and one column heading meet at the cell $30$. What is that column heading?",
+      "answer_key": {
+        "value": -5
+      },
+      "solution_md": "The cell is the row heading times the column heading: $(-6) \\times \\square = 30$.\n\nUse the inverse: $\\square = 30 \\div (-6) = -5$. Check: $(-6) \\times (-5) = 30$.\n\n$5$ is wrong: $(-6) \\times 5 = -30$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "missing number"]
+    },
+    {
+      "ref": "pyramid-top",
+      "type": "numeric",
+      "stem_md": "In a multiplication pyramid, each block is the product of the two blocks below it. The bottom row is $3$, $-2$, $-4$. What number is in the top block?",
+      "answer_key": {
+        "value": -48
+      },
+      "solution_md": "Middle row: $3 \\times (-2) = -6$ and $(-2) \\times (-4) = 8$.\n\nTop: $(-6) \\times 8 = -48$.\n\n$48$ comes from a sign slip in the middle row; $24$ comes from multiplying only the three bottom numbers.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "multi-step", "pyramid"]
+    },
+    {
+      "ref": "mul-neg-neg",
+      "type": "numeric",
+      "stem_md": "Work out $(-9) \\times (-8)$.",
+      "answer_key": {
+        "value": 72
+      },
+      "solution_md": "The size is $9 \\times 8 = 72$. The signs are the same, so the product is positive.\n\n$(-9) \\times (-8) = 72$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency"]
+    },
+    {
+      "ref": "four-negatives",
+      "type": "numeric",
+      "stem_md": "Work out $(-2) \\times (-1) \\times (-3) \\times (-2)$.",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "There are four negative factors, an even number, so the product is positive.\n\nThe size is $2 \\times 1 \\times 3 \\times 2 = 12$.\n\n$(-2) \\times (-1) \\times (-3) \\times (-2) = 12$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "several factors"]
+    },
+    {
+      "ref": "sign-seven-negatives",
+      "type": "mcq",
+      "stem_md": "Ten non-zero integers are multiplied together. Seven of them are negative and three are positive. Which statement about the product is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is positive."
+        },
+        {
+          "id": "b",
+          "text_md": "It is negative."
+        },
+        {
+          "id": "c",
+          "text_md": "It is zero."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without the numbers."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each negative factor flips the sign. Seven is an odd number, so the sign flips an odd number of times and the product is negative. The positive factors do not change the sign.\n\nThe product is negative.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "reasoning",
+        "several factors",
+        "generalising"
+      ]
+    },
+    {
+      "ref": "monthly-change",
+      "type": "numeric",
+      "stem_md": "A small bakery in Alexandria records a loss as a negative number. Over $8$ months its total change in money is $-2400$ Egyptian pounds, the same change every month. What is the change each month, in pounds?",
+      "answer_key": {
+        "value": -300,
+        "units": ["pounds", "LE", "EGP", "E£", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Share the total change equally over $8$ months: $-2400 \\div 8 = -300$.\n\nCheck: $8 \\times (-300) = -2400$.\n\nThe change each month is $-300$ pounds (a loss of $300$ pounds).",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "problem solving", "context"]
+    },
+    {
+      "ref": "mul-neg-thirteen",
+      "type": "numeric",
+      "stem_md": "Work out $(-13) \\times 7$.",
+      "answer_key": {
+        "value": -91
+      },
+      "solution_md": "$13 \\times 7 = 91$. The signs are different, so the answer is negative: $(-13) \\times 7 =$ **$-91$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "fluency", "level-1"]
+    },
+    {
+      "ref": "which-negative",
+      "type": "mcq",
+      "stem_md": "Which of these has a **negative** answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-4) \\times (-6)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-24) \\div (-3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-2) \\times 3 \\times (-5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 \\times (-2) \\times (-3) \\times (-1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Count the negative numbers in each.\n\n- $(-4) \\times (-6) = 24$: two negatives, positive.\n- $(-24) \\div (-3) = 8$: two negatives, positive.\n- $(-2) \\times 3 \\times (-5) = 30$: two negatives, positive.\n- $5 \\times (-2) \\times (-3) \\times (-1) = -30$: three negatives, an odd number, so negative.\n\nThe answer is **$5 \\times (-2) \\times (-3) \\times (-1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "several factors", "fluency", "level-1"]
+    },
+    {
+      "ref": "same-answer-group",
+      "type": "mcq",
+      "stem_md": "Which product has the same answer as $(-3) \\times 8$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-3) \\times (-8)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6 \\times (-4)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-6) \\times (-4)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4 \\times 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$(-3) \\times 8 = -24$ (different signs give a negative answer).\n\n$6 \\times (-4) = -24$, the same. The other three are all $+24$: $(-3) \\times (-8)$ and $(-6) \\times (-4)$ have the same signs, and so has $4 \\times 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-1", "fluency", "reasoning"]
+    },
+    {
+      "ref": "pyramid-down",
+      "type": "numeric",
+      "stem_md": "In a multiplication pyramid, each block is the product of the two blocks below it. The bottom row is $-5$, $3$ and a missing number. The top block is $90$. Find the missing number.",
+      "answer_key": {
+        "value": -2
+      },
+      "solution_md": "Work up, then down.\n\nMiddle left: $(-5) \\times 3 = -15$.\n\nMiddle right: $(-15) \\times \\square = 90$, so $\\square = 90 \\div (-15) = -6$.\n\nBottom right: $3 \\times \\square = -6$, so $\\square = -6 \\div 3 = -2$.\n\nCheck: $(-5) \\times 3 = -15$, $3 \\times (-2) = -6$, $(-15) \\times (-6) = 90$. $2$ comes from a sign slip; $-6$ stops one step too early.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "multi-step",
+        "problem solving",
+        "pyramid"
+      ]
+    },
+    {
+      "ref": "pyramid-order-claim",
+      "type": "mcq",
+      "stem_md": "Rawan says: \"In a multiplication pyramid with three blocks in the bottom row, if you change the order of the bottom row, the top block stays the same.\" Which reply is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right, because you can multiply numbers in any order."
+        },
+        {
+          "id": "b",
+          "text_md": "She is wrong: $2, -1, -5$ gives a top of $-10$, but $-1, 2, -5$ gives a top of $20$."
+        },
+        {
+          "id": "c",
+          "text_md": "She is wrong: $2, -1, -5$ gives a top of $-10$, but $-1, 2, -5$ gives a top of $10$."
+        },
+        {
+          "id": "d",
+          "text_md": "She is right only when every number in the bottom row is negative."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Test the claim. Bottom row $2, -1, -5$: middle row $-2$ and $5$, top $-10$.\n\nBottom row $-1, 2, -5$: middle row $-2$ and $-10$, top $20$.\n\nThe tops are different, so Rawan is wrong. The middle number of the bottom row is used twice (in both middle blocks), so changing which number is in the middle can change the top. Multiplication can be done in any order, but the pyramid does not multiply the three numbers once each.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-3",
+        "reasoning",
+        "find the mistake",
+        "pyramid"
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Multiplying integers: quiz",
+    "questions": [
+      {
+        "ref": "mul-neg-pos"
+      },
+      {
+        "ref": "which-positive"
+      },
+      {
+        "ref": "three-negatives"
+      },
+      {
+        "ref": "your-turn-five-factors"
+      },
+      {
+        "ref": "missing-factor"
+      },
+      {
+        "ref": "bodmas-basic"
+      },
+      {
+        "ref": "pattern-continue"
+      },
+      {
+        "ref": "sets-true-statement"
+      },
+      {
+        "ref": "integer-not-natural"
+      },
+      {
+        "ref": "bodmas-brackets"
+      },
+      {
+        "ref": "mistake-two-negatives"
+      },
+      {
+        "ref": "car-park-lift"
+      },
+      {
+        "ref": "third-factor"
+      },
+      {
+        "ref": "always-positive"
+      },
+      {
+        "ref": "product-and-sum"
+      },
+      {
+        "ref": "subtract-negative"
+      },
+      {
+        "ref": "grid-heading"
+      },
+      {
+        "ref": "pyramid-top"
+      }
+    ]
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Two-sided inequalities",
+    "summary": "List the integers that satisfy a two-sided inequality."
+  },
+  "questions": [
+    {
+      "ref": "iq03-list-integers",
+      "type": "exact",
+      "stem_md": "List the integers $n$ such that $-3 \\le n < 1$. Write them from smallest to largest, separated by commas.",
+      "answer_key": {
+        "accepted": ["-3,-2,-1,0", "−3,−2,−1,0"]
+      },
+      "solution_md": "$-3$ is included because of the $\\le$ sign. $1$ is not included because of the $<$ sign, so stop at $0$. The integers are $-3, -2, -1, 0$. Do not leave out $0$: it is an integer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "integer solutions"]
+    },
+    {
+      "ref": "iq19-largest-integer",
+      "type": "numeric",
+      "stem_md": "$x$ is an integer and $-7 \\le x < -2$. What is the largest value $x$ can be?",
+      "answer_key": {
+        "value": -3
+      },
+      "solution_md": "$-2$ is not included (the sign is $<$), so the largest integer is the one just below it: $-3$. Remember that $-3$ is less than $-2$. $-7$ is the smallest value, not the largest.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "integer solutions"]
+    },
+    {
+      "ref": "iq09-which-two-sided",
+      "type": "mcq",
+      "stem_md": "The integers $-1$, $0$, $1$ and $2$ fit an inequality, and no other integers do. Which inequality is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1 < x < 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-1 \\le x \\le 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2 \\le x < 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-1 < x \\le 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Both ends must be included, so both signs are $\\le$: $-1 \\le x \\le 2$. Option a leaves out $-1$ and $2$. Option c lets in $-2$ and leaves out $2$. Option d leaves out $-1$ and lets in $3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inequalities", "integer solutions"]
+    },
+    {
+      "ref": "iq21-decimal-ends",
+      "type": "exact",
+      "stem_md": "List the integers $x$ such that $-2.4 < x < 1.7$. Write them from smallest to largest, separated by commas.",
+      "answer_key": {
+        "accepted": ["-2,-1,0,1", "−2,−1,0,1"]
+      },
+      "solution_md": "The smallest integer to the right of $-2.4$ is $-2$ (not $-3$: $-3$ is to the left of $-2.4$). The largest integer below $1.7$ is $1$. So the integers are $-2, -1, 0, 1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "integer solutions", "decimals"]
+    },
+    {
+      "ref": "iq22-same-meaning",
+      "type": "mcq",
+      "stem_md": "Which inequality means the same as $8 > m \\ge -1$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1 \\le m < 8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-1 < m \\le 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8 < m \\le -1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-1 \\ge m > 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Read $8 > m \\ge -1$ from the letter: $m$ is less than $8$ and greater than or equal to $-1$. Written from the smaller end: $-1 \\le m < 8$. Option b moves the \"or equal to\" to the wrong end. Options c and d turn the order round without turning the signs, and no number fits them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inequalities", "two-sided"]
+    },
+    {
+      "ref": "iq24-find-the-mistake",
+      "type": "mcq",
+      "stem_md": "Dalia says the integers that satisfy $1.5 \\le w < 6$ are $1, 2, 3, 4, 5, 6$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right."
+        },
+        {
+          "id": "b",
+          "text_md": "She should leave out $6$ only."
+        },
+        {
+          "id": "c",
+          "text_md": "She should leave out $1$ and $6$: the integers are $2, 3, 4, 5$."
+        },
+        {
+          "id": "d",
+          "text_md": "She should leave out $1$ only."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$1$ is less than $1.5$, so it is outside the interval: the smallest integer is $2$. $6$ is not included because the sign is $<$. So the integers are $2, 3, 4, 5$. Dalia made two mistakes, one at each end.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "inequalities", "integer solutions", "decimals"]
+    },
+    {
+      "ref": "is08-largest-negative",
+      "type": "numeric",
+      "stem_md": "$x$ is an integer and $-10.5 < x \\le -3.5$. What is the largest value $x$ can be?",
+      "answer_key": {
+        "value": -4
+      },
+      "solution_md": "$-3.5$ is not an integer. The integers to the left of it are $-4, -5, \\ldots$, so the largest is $-4$. $-3$ is to the right of $-3.5$, so it is outside the interval.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "integer solutions", "decimals"]
+    },
+    {
+      "ref": "is11-turned-round",
+      "type": "mcq",
+      "stem_md": "Yara rewrites $6 > k > -1$ as $-1 > k > 6$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is wrong: it should be $-1 < k < 6$."
+        },
+        {
+          "id": "b",
+          "text_md": "She is right: she wrote it from the other end."
+        },
+        {
+          "id": "c",
+          "text_md": "She is wrong: it should be $6 < k < -1$."
+        },
+        {
+          "id": "d",
+          "text_md": "She is wrong: it should be $-1 \\le k \\le 6$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Writing an inequality from the other end means turning both signs round as well: $6 > k$ becomes $k < 6$, and $k > -1$ becomes $-1 < k$. So $-1 < k < 6$. Yara's $-1 > k > 6$ asks for a number below $-1$ and above $6$, and no number fits.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "inequalities", "two-sided"]
+    },
+    {
+      "ref": "ie03-list-integers",
+      "type": "exact",
+      "stem_md": "List the integers $n$ such that $-2 \\le n < 3$. Write them from smallest to largest, separated by commas.",
+      "answer_key": {
+        "accepted": ["-2,-1,0,1,2", "−2,−1,0,1,2"]
+      },
+      "solution_md": "$-2$ is included ($\\le$) and $3$ is not ($<$), so the list goes from $-2$ up to $2$: $-2, -1, 0, 1, 2$. Writing $3$ at the end is a common mistake: the $<$ sign leaves it out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "integer solutions"]
+    },
+    {
+      "ref": "ie06-count-integers",
+      "type": "numeric",
+      "stem_md": "How many integers $x$ satisfy $4 < x < 9$?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "Neither end is included, so the integers are $5, 6, 7, 8$: there are $4$. The answer $5$ or $6$ comes from counting $4$ or $9$ as well.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "integer solutions"]
+    },
+    {
+      "ref": "ie19-smallest-integer",
+      "type": "numeric",
+      "stem_md": "$x$ is an integer and $2.6 < x \\le 9$. What is the smallest value $x$ can be?",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "$2.6$ is not an integer, and the integers above it start at $3$. So the smallest value is $3$. $2$ is less than $2.6$, so it is outside the interval.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "integer solutions", "decimals"]
+    },
+    {
+      "ref": "ie20-closed-interval",
+      "type": "mcq",
+      "stem_md": "Which of these is a closed interval?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0 < x \\le 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0 \\le x < 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0 < x < 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0 \\le x \\le 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A closed interval includes both of its ends, so both signs are $\\le$: $0 \\le x \\le 5$. $0 < x < 5$ includes neither end, so it is an open interval. Options a and b include only one end, so they are neither open nor closed.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inequalities", "intervals"]
+    },
+    {
+      "ref": "ie23-decimal-list",
+      "type": "exact",
+      "stem_md": "List the integers $x$ such that $-3.2 \\le x < 2.5$. Write them from smallest to largest, separated by commas.",
+      "answer_key": {
+        "accepted": ["-3,-2,-1,0,1,2", "−3,−2,−1,0,1,2"]
+      },
+      "solution_md": "$-3.2$ is included, but it is not an integer. The first integer to its right is $-3$ ($-4$ is to the left of $-3.2$). The largest integer below $2.5$ is $2$. So the integers are $-3, -2, -1, 0, 1, 2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "integer solutions", "decimals"]
+    },
+    {
+      "ref": "ie24-negative-count",
+      "type": "numeric",
+      "stem_md": "How many integers $x$ satisfy $-6.5 < x < -0.8$?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "The smallest integer to the right of $-6.5$ is $-6$. The largest integer to the left of $-0.8$ is $-1$ ($0$ is to the right of $-0.8$). The integers are $-6, -5, -4, -3, -2, -1$: there are $6$. Counting $-7$ or $0$ as well gives $7$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "integer solutions", "decimals"]
+    },
+    {
+      "ref": "ie25-fraction-ends",
+      "type": "exact",
+      "stem_md": "List the integers $m$ such that $1\\frac{3}{4} \\le m < 6\\frac{1}{3}$. Write them from smallest to largest, separated by commas.",
+      "answer_key": {
+        "accepted": ["2,3,4,5,6"]
+      },
+      "solution_md": "$1\\frac{3}{4}$ is between $1$ and $2$, so the smallest integer is $2$. $6\\frac{1}{3}$ is between $6$ and $7$, and $6$ is less than $6\\frac{1}{3}$, so $6$ is included. The integers are $2, 3, 4, 5, 6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "inequalities", "integer solutions", "fractions"]
+    },
+    {
+      "ref": "ie26-same-meaning",
+      "type": "mcq",
+      "stem_md": "Which inequality means the same as $-2 < q \\le 9$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9 > q \\ge -2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2 > q \\ge 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9 \\ge q > -2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9 \\le q < -2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Write it from the other end and turn both signs round: $q \\le 9$ becomes $9 \\ge q$, and $-2 < q$ becomes $q > -2$. So $9 \\ge q > -2$. Option a moves the \"or equal to\" to the wrong end. Options b and d change the order without turning the signs, and no number fits them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inequalities", "two-sided"]
+    },
+    {
+      "ref": "ie31-correct-the-list",
+      "type": "exact",
+      "stem_md": "Ramy lists the integers that satisfy $-1.5 < x \\le 4$. He writes: smallest $-2$, largest $4$, so $-2, -1, 0, 1, 2, 3, 4$. Write the correct list. Write them from smallest to largest, separated by commas.",
+      "answer_key": {
+        "accepted": ["-1,0,1,2,3,4", "−1,0,1,2,3,4"]
+      },
+      "solution_md": "Ramy's mistake is at the lower end: $-2$ is to the left of $-1.5$, so it is outside the interval. The smallest integer is $-1$. $4$ is included, because the sign is $\\le$. The correct list is $-1, 0, 1, 2, 3, 4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "inequalities", "integer solutions", "decimals"]
+    },
+    {
+      "ref": "ie33-find-the-end",
+      "type": "numeric",
+      "stem_md": "The integers that satisfy $k < x \\le 6$ are exactly $2, 3, 4, 5, 6$. $k$ is an integer. What is $k$?",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "$2$ is the smallest integer that fits, so $1$ must not fit. With $k = 1$ the inequality is $1 < x \\le 6$: $1$ is left out (open end) and $2$ is in. With $k = 0$, the integer $1$ would fit too, and with $k = 2$, the integer $2$ would be left out.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "inequalities", "integer solutions"]
+    },
+    {
+      "ref": "ie35-six-integers",
+      "type": "numeric",
+      "stem_md": "The interval $-2.5 < x < c$ holds exactly six integers. $c$ is an integer. What is $c$?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "The smallest integer in the interval is $-2$. Six integers from $-2$ are $-2, -1, 0, 1, 2, 3$. $3$ must be in and $4$ must be out, and the end $c$ is not included, so $c = 4$. With $c = 3$ the integer $3$ would be left out, and with $c = 5$ the integer $4$ would fit too.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "inequalities", "integer solutions", "decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Two-sided inequalities: quiz",
+    "questions": [
+      {
+        "ref": "iq03-list-integers"
+      },
+      {
+        "ref": "iq19-largest-integer"
+      },
+      {
+        "ref": "iq09-which-two-sided"
+      },
+      {
+        "ref": "iq21-decimal-ends"
+      },
+      {
+        "ref": "iq22-same-meaning"
+      },
+      {
+        "ref": "iq24-find-the-mistake"
+      },
+      {
+        "ref": "is08-largest-negative"
+      },
+      {
+        "ref": "is11-turned-round"
+      }
+    ]
+  }
+}

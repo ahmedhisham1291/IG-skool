@@ -83,12 +83,10 @@ jobs:
           node --test tooling/labs/kit.test.mjs
           node tooling/labs/kit.mjs --check
           node --test "content/**/lab.test.mjs"
-      # The lesson map (docs/adr/0112): every old question goes to exactly one one-topic lesson,
-      # and the committed map is what the rules build.
-      - name: The lesson map matches the books and the packs
-        run: |
-          node --test tooling/lesson-map/build.test.mjs
-          node tooling/lesson-map/build.mjs --check
+      # The lesson map as applied to content/ (docs/adr/0112): no question lost or doubled, every
+      # one-topic lesson with its quiz, every old lesson a recap item, every chapter exam sized.
+      - name: The lesson map is applied to the packs
+        run: node --test tooling/lesson-map/build.test.mjs
       # The phone's bundled pdf.js page (docs/adr/0084) is what the script builds from the
       # installed pdfjs-dist, compared value by value.
       - name: The bundled PDF page matches pdfjs-dist

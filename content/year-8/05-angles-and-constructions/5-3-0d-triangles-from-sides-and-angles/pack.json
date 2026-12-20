@@ -1,0 +1,302 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Triangles from sides and angles",
+    "summary": "Construct a triangle from two sides and an angle, or two angles and a side."
+  },
+  "questions": [
+    {
+      "ref": "c08-which-triangle",
+      "type": "mcq",
+      "stem_md": "Which three lengths can be the sides of a triangle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ cm, $4$ cm, $8$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$ cm, $5$ cm, $7$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$ cm, $5$ cm, $6$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$ cm, $2$ cm, $4$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The two shorter sides must add up to **more than** the longest. $4 + 5 = 9$, more than $6$: a triangle. $3 + 4 = 7 < 8$ and $1 + 2 = 3 < 4$: the arcs never meet. $2 + 5 = 7$ is equal to $7$, not more, so the arcs only touch on the line and the triangle is flat.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-1", "fluency"]
+    },
+    {
+      "ref": "c09-arc-radius",
+      "type": "numeric",
+      "stem_md": "You construct triangle $PQR$ with $PQ = 8$ cm, $QR = 5$ cm and $PR = 6$ cm. You draw $PQ$ first. What radius, in cm, do you set for the arc centred at $Q$?",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The arc centred at $Q$ gives every point $5$ cm from $Q$, and $R$ must be $QR = 5$ cm from $Q$. The arc centred at $P$ has radius $PR = 6$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-1", "fluency"]
+    },
+    {
+      "ref": "c14-arcs-miss",
+      "type": "mcq",
+      "stem_md": "Seif tries to construct a triangle with sides $7$ cm, $4$ cm and $2$ cm. His arcs do not meet. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He set the compasses wrongly"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 + 2$ is less than $7$, so no triangle has these sides"
+        },
+        {
+          "id": "c",
+          "text_md": "He should have drawn the $2$ cm side first"
+        },
+        {
+          "id": "d",
+          "text_md": "The arcs must be drawn with the same radius"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$4 + 2 = 6$, which is less than $7$. Arcs of $4$ cm and $2$ cm from the ends of a $7$ cm side cannot reach each other, whichever side is drawn first. No triangle has these sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-2", "reasoning", "find the mistake"]
+    },
+    {
+      "ref": "s04-isosceles-arcs",
+      "type": "numeric",
+      "stem_md": "Rana constructs an isosceles triangle with base $AB = 10$ cm and perimeter $24$ cm. The two other sides are equal. What radius, in cm, does she use for both arcs?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The two equal sides together are $24 - 10 = 14$ cm, so each is $14 \\div 2 = 7$ cm. Arcs of radius $7$ cm from $A$ and from $B$ cross at the third corner.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-2", "multi-step", "context"]
+    },
+    {
+      "ref": "s05-how-many",
+      "type": "numeric",
+      "stem_md": "Nadia constructs triangles with two sides $6$ cm and $8$ cm. The third side is a whole number of centimetres. How many different lengths can the third side have?",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "The third side must be less than $6 + 8 = 14$ cm. Also $6$ plus the third side must be more than $8$, so it must be more than $2$ cm. The whole numbers from $3$ to $13$ are $13 - 3 + 1 = 11$ lengths.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-3", "problem solving"]
+    },
+    {
+      "ref": "c15-asa-third-angle",
+      "type": "numeric",
+      "stem_md": "You construct triangle $ABC$ from $AB = 6$ cm, angle $A = 35^\\circ$ and angle $B = 80^\\circ$. What size is angle $C$, in degrees?",
+      "answer_key": {
+        "value": 65,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The angles of a triangle add up to $180^\\circ$: $180 - 35 - 80 = 65$. So angle $C = 65^\\circ$. $115^\\circ$ is the sum of the two given angles, not the third angle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "triangles", "constructions"]
+    },
+    {
+      "ref": "c16-sas-equal-sides",
+      "type": "numeric",
+      "stem_md": "You construct triangle $ABC$ with $AB = 7$ cm, angle $A = 60^\\circ$ and $AC = 7$ cm. What size is angle $B$, in degrees?",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "$AB = AC$, so the triangle is isosceles and angles $B$ and $C$ are equal. They share $180 - 60 = 120$, so each is $60^\\circ$. (All three angles are $60^\\circ$: the triangle is equilateral.) $120^\\circ$ forgets to share the angle between $B$ and $C$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "triangles", "constructions"]
+    },
+    {
+      "ref": "e06-cannot-build",
+      "type": "mcq",
+      "stem_md": "Which three lengths can **not** be the sides of a triangle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$ cm, $6$ cm, $10$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ cm, $4$ cm, $7$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$ cm, $6$ cm, $10$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$ cm, $6$ cm, $6$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Add the two shorter sides and compare with the longest. $3 + 6 = 9$, which is less than $10$, so the arcs never meet. The others work: $5 + 6 = 11 > 10$, $4 + 4 = 8 > 7$, $6 + 6 = 12 > 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-1", "fluency"]
+    },
+    {
+      "ref": "e07-arc-from-x",
+      "type": "numeric",
+      "stem_md": "You construct triangle $XYZ$ with $XY = 10$ cm, $XZ = 7$ cm and $YZ = 9$ cm. You draw $XY$ first. What radius, in cm, do you set for the arc centred at $X$?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$Z$ must be $XZ = 7$ cm from $X$, so the arc centred at $X$ has radius $7$ cm. The arc centred at $Y$ has radius $9$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-1", "fluency"]
+    },
+    {
+      "ref": "e15-largest-side",
+      "type": "numeric",
+      "stem_md": "A triangle has sides $5$ cm and $9$ cm. The third side is a whole number of centimetres. What is the longest it can be, in cm?",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The third side must be less than $5 + 9 = 14$ cm, or the arcs from its ends cannot meet. The longest whole number below $14$ is $13$ cm. $14$ cm gives a flat shape.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["constructions", "triangles", "level-2", "reasoning"]
+    },
+    {
+      "ref": "e20-which-case",
+      "type": "mcq",
+      "stem_md": "You know two sides of a triangle and the angle between them. Which construction is this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "SSS"
+        },
+        {
+          "id": "b",
+          "text_md": "SAS"
+        },
+        {
+          "id": "c",
+          "text_md": "ASA"
+        },
+        {
+          "id": "d",
+          "text_md": "None: two sides and an angle never fix a triangle"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Two sides and the angle between them is side, angle, side: SAS. SSS uses three sides and ASA uses two angles and the side between them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "triangles", "constructions"]
+    },
+    {
+      "ref": "e21-asa-angle",
+      "type": "numeric",
+      "stem_md": "You construct triangle $PQR$ with $PQ = 7$ cm, angle $P = 48^\\circ$ and angle $Q = 63^\\circ$. What size is angle $R$, in degrees?",
+      "answer_key": {
+        "value": 69,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The angles add up to $180^\\circ$: $180 - 48 - 63 = 69$. So angle $R = 69^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "triangles", "constructions"]
+    },
+    {
+      "ref": "e22-sas-isosceles",
+      "type": "numeric",
+      "stem_md": "Salma constructs a triangle with two sides of $6$ cm and an angle of $40^\\circ$ between them. What size is each of the other two angles, in degrees?",
+      "answer_key": {
+        "value": 70,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The two equal sides make an isosceles triangle, so the other two angles are equal. They share $180 - 40 = 140$, so each is $140 \\div 2 = 70^\\circ$. $140^\\circ$ forgets to halve.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "triangles", "constructions"]
+    },
+    {
+      "ref": "e23-not-fixed",
+      "type": "mcq",
+      "stem_md": "Which of these facts does **not** fix one triangle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sides $5$ cm, $6$ cm and $7$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "Sides $5$ cm and $7$ cm with an angle of $40^\\circ$ between them"
+        },
+        {
+          "id": "c",
+          "text_md": "Angles $40^\\circ$ and $60^\\circ$ with a side of $7$ cm between them"
+        },
+        {
+          "id": "d",
+          "text_md": "Sides $5$ cm and $7$ cm with an angle of $40^\\circ$ opposite the $5$ cm side"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "SSS (a), SAS (b) and ASA (c) each fix one triangle. In (d) the $40^\\circ$ angle is not between the two given sides: the arc of the $5$ cm side can cross the arm in two places, so two different triangles fit.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "triangles", "constructions"]
+    }
+  ],
+  "quiz": {
+    "title": "Triangles from sides and angles: quiz",
+    "questions": [
+      {
+        "ref": "c08-which-triangle"
+      },
+      {
+        "ref": "c09-arc-radius"
+      },
+      {
+        "ref": "c14-arcs-miss"
+      },
+      {
+        "ref": "s04-isosceles-arcs"
+      },
+      {
+        "ref": "s05-how-many"
+      },
+      {
+        "ref": "c15-asa-third-angle"
+      },
+      {
+        "ref": "c16-sas-equal-sides"
+      }
+    ]
+  }
+}

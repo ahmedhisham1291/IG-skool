@@ -1,0 +1,461 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Squares and square roots",
+    "summary": "Square an integer and find both square roots of a number."
+  },
+  "questions": [
+    {
+      "ref": "sq-neg-6",
+      "type": "numeric",
+      "stem_md": "Work out $(-6)^2$.",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "$(-6)^2 = (-6) \\times (-6) = 36$. Negative times negative is positive.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["squares", "level-1"]
+    },
+    {
+      "ref": "sqrt-144",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{144}$.",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "$12 \\times 12 = 144$, and $\\sqrt{\\ }$ means the positive root, so $\\sqrt{144} = 12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-1"]
+    },
+    {
+      "ref": "roots-of-169",
+      "type": "exact",
+      "stem_md": "Write down both square roots of $169$.",
+      "answer_key": {
+        "accepted": [
+          "±13",
+          "13, -13",
+          "-13, 13",
+          "13 and -13",
+          "-13 and 13",
+          "13 or -13",
+          "-13 or 13",
+          "x = ±13",
+          "+-13",
+          "+/-13",
+          "x = +-13",
+          "x = +/-13"
+        ]
+      },
+      "solution_md": "$13^2 = 169$ and $(-13)^2 = 169$, so the square roots are $13$ and $-13$, written $\\pm 13$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-1"]
+    },
+    {
+      "ref": "no-real-root",
+      "type": "mcq",
+      "stem_md": "Which of these numbers has **no** real square root?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-36$"
+        },
+        {
+          "id": "d",
+          "text_md": "$36$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Any real number squared is $0$ or positive, so no real number squares to $-36$. $\\sqrt{0} = 0$, $\\sqrt{1} = 1$ and $\\sqrt{36} = 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-1"]
+    },
+    {
+      "ref": "minus-7-sq",
+      "type": "numeric",
+      "stem_md": "Work out $-7^2$.",
+      "answer_key": {
+        "value": -49
+      },
+      "solution_md": "There is no bracket, so only the $7$ is squared: $-7^2 = -(7 \\times 7) = -49$. Compare $(-7)^2 = 49$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["squares", "order of operations", "level-2"]
+    },
+    {
+      "ref": "root-of-sum",
+      "type": "mcq",
+      "stem_md": "What is the value of $\\sqrt{36 + 64}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$14$"
+        },
+        {
+          "id": "c",
+          "text_md": "$70$"
+        },
+        {
+          "id": "d",
+          "text_md": "$100$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Work out under the root first: $36 + 64 = 100$, then $\\sqrt{100} = 10$. $14$ comes from $\\sqrt{36} + \\sqrt{64} = 6 + 8$, which is a different calculation. $70$ is $\\sqrt{36} + 64$, and $100$ forgets the root.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "order of operations", "level-2"]
+    },
+    {
+      "ref": "solve-square",
+      "type": "exact",
+      "stem_md": "Solve $x^2 = 81$. Give every solution.",
+      "answer_key": {
+        "accepted": [
+          "±9",
+          "9, -9",
+          "-9, 9",
+          "9 and -9",
+          "-9 and 9",
+          "9 or -9",
+          "-9 or 9",
+          "x = ±9",
+          "+-9",
+          "+/-9",
+          "x = +-9",
+          "x = +/-9",
+          "x = 9, x = -9",
+          "x = -9, x = 9",
+          "x = 9 or x = -9",
+          "x = -9 or x = 9"
+        ]
+      },
+      "solution_md": "$9^2 = 81$ and $(-9)^2 = 81$, so $x = 9$ or $x = -9$, written $x = \\pm 9$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["squares", "roots", "level-2"]
+    },
+    {
+      "ref": "sqrt-of-square",
+      "type": "mcq",
+      "stem_md": "What is the value of $\\sqrt{(-5)^2}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\pm 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "It has no real value."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Work inside first: $(-5)^2 = 25$. Then $\\sqrt{25} = 5$, the positive root.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "order of operations", "level-2"]
+    },
+    {
+      "ref": "mistake-sqrt-neg",
+      "type": "mcq",
+      "stem_md": "Selim writes $\\sqrt{-49} = -7$. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: $\\sqrt{-49} = -7$."
+        },
+        {
+          "id": "b",
+          "text_md": "It should be $\\sqrt{-49} = 7$."
+        },
+        {
+          "id": "c",
+          "text_md": "$(-7)^2 = 49$, not $-49$, so $-49$ has no real square root."
+        },
+        {
+          "id": "d",
+          "text_md": "It should be $\\sqrt{-49} = \\pm 7$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Check by squaring: $(-7)^2 = 49$ and $7^2 = 49$. No real number squares to a negative, so $\\sqrt{-49}$ has no real value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-3", "find the mistake"]
+    },
+    {
+      "ref": "courtyard-tiles",
+      "type": "numeric",
+      "stem_md": "A square courtyard is covered with $400$ square tiles, with no gaps. Each tile is $50$ cm by $50$ cm. How long is one side of the courtyard, in metres?",
+      "answer_key": {
+        "value": 10,
+        "units": ["m"]
+      },
+      "solution_md": "The courtyard is a square of tiles, so each side has $\\sqrt{400} = 20$ tiles. $20 \\times 50 = 1000$ cm, which is $10$ m.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["roots", "squares", "real life", "level-3"]
+    },
+    {
+      "ref": "sq-17",
+      "type": "numeric",
+      "stem_md": "Work out $17^2$.",
+      "answer_key": {
+        "value": 289
+      },
+      "solution_md": "$17^2 = 17 \\times 17$. Work it out as $17 \\times 10 + 17 \\times 7 = 170 + 119 =$ **$289$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["squares", "level-1"]
+    },
+    {
+      "ref": "true-statement-squares",
+      "type": "mcq",
+      "stem_md": "Which statement is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-6)^2 + (-8)^2 = (-10)^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-6)^2 + 8^2 = -10^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-6^2 + (-8)^2 = 10^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6^2 - 8^2 = (-10)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "(a) $36 + 64 = 100$ and $(-10)^2 = 100$: true.\n\n(b) $(-6)^2 + 8^2 = 100$, but $-10^2 = -100$: false.\n\n(c) $-6^2 + (-8)^2 = -36 + 64 = 28$, not $100$: false.\n\n(d) $6^2 - 8^2 = 36 - 64 = -28$, not $100$: false.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "level-2", "reasoning", "brackets"]
+    },
+    {
+      "ref": "two-solutions-quadratic",
+      "type": "exact",
+      "stem_md": "Find both integer solutions of $x^2 + x = 42$. Write them with a comma between them.",
+      "answer_key": {
+        "accepted": [
+          "6, -7",
+          "-7, 6",
+          "x = 6, x = -7",
+          "x = -7, x = 6",
+          "x = 6 or x = -7",
+          "x = -7 or x = 6",
+          "6 or -7",
+          "-7 or 6"
+        ]
+      },
+      "solution_md": "Try positive integers: $x = 6$ gives $36 + 6 = 42$.\n\nNow try negative integers: $x = -7$ gives $49 + (-7) = 42$.\n\nSo $x = 6$ or $x = -7$. Stopping at $6$ misses the negative solution.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "level-3", "equations", "problem solving"]
+    },
+    {
+      "ref": "sqrt-196",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{196}$.",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "$14^2 = 196$ (because $14 \\times 14 = 140 + 56 = 196$), so $\\sqrt{196} = 14$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "squares", "level-1"]
+    },
+    {
+      "ref": "root-then-add",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{36} + 64$.",
+      "answer_key": {
+        "value": 70
+      },
+      "solution_md": "The root covers only the $36$: $\\sqrt{36} = 6$, then $6 + 64 = 70$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "order of operations", "level-2"]
+    },
+    {
+      "ref": "root-of-diff",
+      "type": "numeric",
+      "stem_md": "Work out $\\sqrt{169 - 144}$.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "Under the root first: $169 - 144 = 25$. Then $\\sqrt{25} = 5$. (Working out $\\sqrt{169} - \\sqrt{144} = 13 - 12 = 1$ is a different calculation.)",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "order of operations", "level-2"]
+    },
+    {
+      "ref": "plot-fence",
+      "type": "numeric",
+      "stem_md": "A square plot of land near Alexandria has an area of $225$ m$^2$. Fencing costs $120$ pounds a metre. How many pounds does it cost to fence all four sides?",
+      "answer_key": {
+        "value": 7200,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Side $= \\sqrt{225} = 15$ m. Perimeter $= 4 \\times 15 = 60$ m. Cost $= 60 \\times 120 = 7200$ pounds.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["roots", "real life", "level-3"]
+    },
+    {
+      "ref": "solve-no-solution",
+      "type": "mcq",
+      "stem_md": "Which equation has **no** solution?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x^2 = 0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x^3 + 8 = 0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x^2 + 49 = 0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x^2 - 49 = 0$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$x^2 + 49 = 0$ means $x^2 = -49$. A square is never negative, so it has no solution.\n\n$x^2 = 0$ has the solution $x = 0$; $x^3 + 8 = 0$ has $x = -2$; $x^2 - 49 = 0$ has $x = 7$ or $x = -7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "level-2", "equations", "reasoning"]
+    },
+    {
+      "ref": "minus-cube-compare",
+      "type": "mcq",
+      "stem_md": "Which statement is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-2^3 = 8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-2)^3 = 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2^3 = (-2)^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-2)^2 = -4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$-2^3$ means $-(2^3) = -8$, and $(-2)^3 = (-2) \\times (-2) \\times (-2) = -8$. They are equal.\n\n$-2^3 = 8$ and $(-2)^3 = 8$ are false (both are $-8$), and $(-2)^2 = 4$, not $-4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["roots", "level-2", "reasoning", "brackets"]
+    },
+    {
+      "ref": "root-from-primes",
+      "type": "numeric",
+      "stem_md": "$2025 = 3^4 \\times 5^2$. Use this to find $\\sqrt{2025}$.",
+      "answer_key": {
+        "value": 45
+      },
+      "solution_md": "Split the primes into two equal halves: $3^4 \\times 5^2 = (3^2 \\times 5) \\times (3^2 \\times 5)$.\n\nSo $2025 = 45^2$ and $\\sqrt{2025} = 3^2 \\times 5 = 45$.\n\n$15$ comes from halving only the power of $3$; $225$ from halving only the power of $5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["roots", "level-3", "prime factors", "problem solving"]
+    }
+  ],
+  "quiz": {
+    "title": "Squares and square roots: quiz",
+    "questions": [
+      {
+        "ref": "sq-neg-6"
+      },
+      {
+        "ref": "sqrt-144"
+      },
+      {
+        "ref": "roots-of-169"
+      },
+      {
+        "ref": "no-real-root"
+      },
+      {
+        "ref": "minus-7-sq"
+      },
+      {
+        "ref": "root-of-sum"
+      },
+      {
+        "ref": "solve-square"
+      },
+      {
+        "ref": "sqrt-of-square"
+      },
+      {
+        "ref": "mistake-sqrt-neg"
+      },
+      {
+        "ref": "courtyard-tiles"
+      },
+      {
+        "ref": "sq-17"
+      },
+      {
+        "ref": "true-statement-squares"
+      },
+      {
+        "ref": "two-solutions-quadratic"
+      }
+    ]
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Other nth terms",
+    "summary": "Use nth terms with n² and n³, and test whether a number is a term."
+  },
+  "questions": [
+    {
+      "ref": "s05-two-n-squared-gap",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $2n^2$. How much bigger is the $6$th term than the $5$th term?",
+      "answer_key": {
+        "value": 22
+      },
+      "solution_md": "The $5$th term is $2 \\times 5^2 = 2 \\times 25 = 50$ and the $6$th is $2 \\times 6^2 = 2 \\times 36 = 72$. The difference is $72 - 50 = 22$. Using $(2n)^2$ gives $144 - 100 = 44$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "non-linear"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q23-cube-term",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $n^3$. Find the $5$th term.",
+      "answer_key": {
+        "value": 125
+      },
+      "solution_md": "$5^3 = 5 \\times 5 \\times 5 = 125$. $15$ is $5 \\times 3$ and $25$ is $5^2$: neither is $5$ cubed.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "cubes"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q24-n-over-six",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $\\dfrac{n}{6}$. Find the $9$th term. Give it as a fraction, a mixed number or a decimal.",
+      "answer_key": {
+        "value": 1.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Substitute $n = 9$: $\\frac{9}{6} = \\frac{3}{2} = 1\\frac{1}{2}$, or $1.5$. $\\frac{6}{9}$ divides the wrong way round.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "fractions"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q27-is-77-a-term",
+      "type": "mcq",
+      "stem_md": "The $n$th term of a sequence is $n^2 - 4$. Is $77$ a term of the sequence?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, it is the $9$th term"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, it is the $81$st term"
+        },
+        {
+          "id": "c",
+          "text_md": "No, because $\\sqrt{77}$ is not a whole number"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because $77$ is odd"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Solve $n^2 - 4 = 77$: $n^2 = 81$, so $n = 9$, a positive whole number. So $77$ is the $9$th term: $9^2 - 4 = 77$. $81$ is $n^2$, not $n$, and $\\sqrt{77}$ forgets to add $4$ first.",
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "is it a term"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q29-compare-cards",
+      "type": "mcq",
+      "stem_md": "Card A is the $7$th term of $n^2 - 10$. Card B is the $15$th term of $2n + 8$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A is greater, by $1$"
+        },
+        {
+          "id": "b",
+          "text_md": "B is greater, by $1$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "B is greater, by $34$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A: $7^2 - 10 = 49 - 10 = 39$. B: $2 \\times 15 + 8 = 38$. So A is greater, by $1$. Reading $7^2$ as $7 \\times 2 = 14$ gives $4$ for A, and B would look greater by $34$.",
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "compare"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "s10-is-300-a-term",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 11$. Which term is $300$? Give its position.",
+      "answer_key": {
+        "value": 17,
+        "kind": "position"
+      },
+      "solution_md": "Solve $n^2 + 11 = 300$: $n^2 = 289$, so $n = 17$. $289$ is $n^2$, not the position.",
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "is it a term"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "s11-n-over-three",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $\\dfrac{n}{3}$. Which term is $7$? Give its position.",
+      "answer_key": {
+        "value": 21,
+        "kind": "position"
+      },
+      "solution_md": "Solve $\\frac{n}{3} = 7$: $n = 21$. Check: $\\frac{21}{3} = 7$. $\\frac{7}{3}$ is the $7$th term, not the position of $7$.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "fractions"]
+    },
+    {
+      "ref": "e05-square-plus-five",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 5$. Find the $4$th term.",
+      "answer_key": {
+        "value": 21
+      },
+      "solution_md": "Square the position, then add $5$: $4^2 + 5 = 16 + 5 = 21$. $4 \\times 2 + 5 = 13$ doubles instead of squaring.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency", "non-linear"]
+    },
+    {
+      "ref": "e15-recognise-square",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $7$, $10$, $15$, $22$, $31$, ... Write it in its simplest form, such as $n^2 + 1$.",
+      "answer_key": {
+        "accepted": [
+          "n^2 + 6",
+          "term = n^2 + 6",
+          "T = n^2 + 6",
+          "nth term = n^2 + 6",
+          "n*n + 6",
+          "term = n*n + 6",
+          "T = n*n + 6",
+          "nth term = n*n + 6"
+        ]
+      },
+      "solution_md": "First differences $3$, $5$, $7$, $9$; second differences all $2$, so compare with the square numbers $1$, $4$, $9$, $16$, $25$. Each term is $6$ more, so the $n$th term is $n^2 + 6$. Check: $5^2 + 6 = 31$. $n^2 + 7$ uses the first term and gives $8$ first.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "non-linear"]
+    },
+    {
+      "ref": "e16-not-linear",
+      "type": "mcq",
+      "stem_md": "Which of these sequences is not linear?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$, $8$, $13$, $18$, ..."
+        },
+        {
+          "id": "b",
+          "text_md": "$20$, $17$, $14$, $11$, ..."
+        },
+        {
+          "id": "c",
+          "text_md": "$1$, $4$, $9$, $16$, ..."
+        },
+        {
+          "id": "d",
+          "text_md": "$0.5$, $1$, $1.5$, $2$, ..."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A linear sequence goes up or down by the same amount each time. $1$, $4$, $9$, $16$ goes up by $3$, $5$, $7$: not the same, so it is not linear (it is $n^2$). The others go up by $5$, down by $3$, and up by $0.5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "non-linear"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e31-n-over-eight",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $\\dfrac{n}{8}$. Find the $20$th term. Give it as a fraction, a mixed number or a decimal.",
+      "answer_key": {
+        "value": 2.5,
+        "allow_fraction": true
+      },
+      "solution_md": "$\\frac{20}{8} = \\frac{5}{2} = 2\\frac{1}{2}$, or $2.5$. $\\frac{8}{20} = 0.4$ divides the wrong way round.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "fractions"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e32-which-cube",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $n^3$. Which term is $343$? Give its position.",
+      "answer_key": {
+        "value": 7,
+        "kind": "position"
+      },
+      "solution_md": "$7^3 = 7 \\times 7 \\times 7 = 343$, so $343$ is the $7$th term. $114.33...$ comes from dividing by $3$, which is not the inverse of cubing.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "cubes"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e34-which-nth-term",
+      "type": "mcq",
+      "stem_md": "Which $n$th term gives the sequence $\\frac{1}{3}$, $\\frac{2}{3}$, $1$, $\\frac{4}{3}$, ...?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\dfrac{n}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n + \\frac{1}{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n^3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$\\frac{1}{3}$, $\\frac{2}{3}$, $\\frac{3}{3} = 1$, $\\frac{4}{3}$: each term is the position divided by $3$, so the $n$th term is $\\frac{n}{3}$. $3n$ gives $3$, $6$, $9$; $n + \\frac{1}{3}$ starts at $1\\frac{1}{3}$; $n^3$ gives $1$, $8$, $27$.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "fractions"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "e35-which-term",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 7$. Which term is $151$? Give its position.",
+      "answer_key": {
+        "value": 12,
+        "kind": "position"
+      },
+      "solution_md": "Solve $n^2 + 7 = 151$: $n^2 = 144$, so $n = 12$. Check: $12^2 + 7 = 151$. $144$ is $n^2$, not the position.",
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "is it a term"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e36-is-100-a-term",
+      "type": "mcq",
+      "stem_md": "The $n$th term of a sequence is $n^2 - 20$. Is $100$ a term of the sequence?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because $n^2 = 120$ and $120$ is not a square number"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, it is the $10$th term"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, it is the $120$th term"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because the terms are all negative"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Solve $n^2 - 20 = 100$: $n^2 = 120$. $10^2 = 100$ and $11^2 = 121$, so $n$ is not a whole number and $100$ is not a term. The $10$th term is $100 - 20 = 80$, and only the first four terms are negative.",
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "is it a term"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "e39-compare-terms",
+      "type": "numeric",
+      "stem_md": "Card A is the $9$th term of the sequence with $n$th term $n^2 - 30$. Card B is the $12$th term of the sequence with $n$th term $4n + 2$. How much greater is A than B?",
+      "answer_key": {
+        "value": 1
+      },
+      "solution_md": "A: $9^2 - 30 = 81 - 30 = 51$. B: $4 \\times 12 + 2 = 50$. A is greater by $51 - 50 = 1$.",
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "compare"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e40-order-fractions",
+      "type": "mcq",
+      "stem_md": "A is the $12$th term of $\\dfrac{n}{5}$, B is the $10$th term of $\\dfrac{n}{4}$ and C is the $14$th term of $\\dfrac{n}{6}$. Which list puts them in order, smallest first?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "C, A, B"
+        },
+        {
+          "id": "b",
+          "text_md": "A, B, C"
+        },
+        {
+          "id": "c",
+          "text_md": "B, A, C"
+        },
+        {
+          "id": "d",
+          "text_md": "A, C, B"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A $= \\frac{12}{5} = 2.4$, B $= \\frac{10}{4} = 2.5$, C $= \\frac{14}{6} = 2.33...$ Smallest first: C, A, B.",
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "fractions", "compare"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "e41-first-over-200",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 3$. What is the first term that is greater than $200$?",
+      "answer_key": {
+        "value": 228
+      },
+      "solution_md": "$14^2 + 3 = 199$, which is not greater than $200$. $15^2 + 3 = 228$. So the first term greater than $200$ is $228$, the $15$th term. $199$ is the last term below $200$, and $15$ is the position, not the term.",
+      "tags": ["sequences", "nth term", "level-3", "problem solving", "multi-step"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "e43-mosaic-pattern",
+      "type": "numeric",
+      "stem_md": "Pattern $n$ of a mosaic is an $n$ by $n$ square of tiles with $12$ extra tiles around it, so it uses $n^2 + 12$ tiles. Which pattern uses exactly $268$ tiles?",
+      "answer_key": {
+        "value": 16,
+        "kind": "position"
+      },
+      "solution_md": "Solve $n^2 + 12 = 268$: $n^2 = 256$, so $n = 16$. Pattern $16$. Check: $16^2 + 12 = 268$. $256$ is the number of tiles in the square, not the pattern number.",
+      "tags": ["sequences", "nth term", "level-3", "problem solving", "context", "is it a term"]
+    },
+    {
+      "calculator": false,
+      "marks": 2,
+      "ref": "e44-cube-minus",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $n^3 - 12$. Which term is $500$? Give its position.",
+      "answer_key": {
+        "value": 8,
+        "kind": "position"
+      },
+      "solution_md": "Solve $n^3 - 12 = 500$: $n^3 = 512$. $8^3 = 512$, so $n = 8$: $500$ is the $8$th term. $512$ is $n^3$, not $n$.",
+      "tags": ["sequences", "nth term", "level-3", "problem solving", "cubes", "is it a term"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e46-cube-numbers",
+      "type": "mcq",
+      "stem_md": "Which $n$th term gives the cube numbers $1$, $8$, $27$, $64$, ...?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n + 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$1^3 = 1$, $2^3 = 8$, $3^3 = 27$, $4^3 = 64$: the $n$th term is $n^3$. $3n$ gives $3$, $6$, $9$; $n^2$ gives the square numbers; $n + 3$ gives $4$, $5$, $6$.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "cubes"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "e47-n-over-ten",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $\\dfrac{n}{10}$. Find the $15$th term.",
+      "answer_key": {
+        "value": 1.5,
+        "allow_fraction": true
+      },
+      "solution_md": "$\\frac{15}{10} = 1.5$, or $1\\frac{1}{2}$. $\\frac{10}{15}$ divides the wrong way round.",
+      "tags": ["sequences", "nth term", "level-1", "fluency", "fractions"]
+    }
+  ],
+  "quiz": {
+    "title": "Other nth terms: quiz",
+    "questions": [
+      {
+        "ref": "s05-two-n-squared-gap"
+      },
+      {
+        "ref": "q23-cube-term"
+      },
+      {
+        "ref": "q24-n-over-six"
+      },
+      {
+        "ref": "q27-is-77-a-term"
+      },
+      {
+        "ref": "q29-compare-cards"
+      },
+      {
+        "ref": "s10-is-300-a-term"
+      },
+      {
+        "ref": "s11-n-over-three"
+      }
+    ]
+  }
+}

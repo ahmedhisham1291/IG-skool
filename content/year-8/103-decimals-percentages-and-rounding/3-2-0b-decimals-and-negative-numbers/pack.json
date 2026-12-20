@@ -1,0 +1,153 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Decimals and negative numbers",
+    "summary": "Multiply and divide decimals when a number is negative."
+  },
+  "questions": [
+    {
+      "ref": "md-q14-negative-mental",
+      "type": "numeric",
+      "stem_md": "Work out $5 \\times (-0.4)$.",
+      "answer_key": {
+        "value": -2
+      },
+      "solution_md": "$5 \\times 4 = 20$, one digit after the point: $2.0 = 2$. A positive times a negative is negative, so the answer is $-2$. The answer $2$ forgets the sign, and $-20$ forgets the decimal point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "negative numbers", "multiplying decimals"]
+    },
+    {
+      "ref": "md-q15-negative-times-negative",
+      "type": "numeric",
+      "stem_md": "Work out $(-0.3) \\times (-0.6)$.",
+      "answer_key": {
+        "value": 0.18
+      },
+      "solution_md": "$3 \\times 6 = 18$, two digits after the points: $0.18$. A negative times a negative is positive, so the answer is $0.18$, not $-0.18$. $1.8$ has only one digit after the point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "negative numbers", "multiplying decimals"]
+    },
+    {
+      "ref": "dd41-negative-dividend",
+      "type": "numeric",
+      "stem_md": "Work out $-6.4 \\div 0.8$.",
+      "answer_key": {
+        "value": -8
+      },
+      "solution_md": "Multiply both by $10$: $-64 \\div 8 = -8$. Different signs give a negative answer. Check: $(-8) \\times 0.8 = -6.4$. The answer $8$ loses the sign, and $-0.8$ divides by $10$ at the end.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "negative numbers", "dividing decimals"]
+    },
+    {
+      "ref": "dd42-negative-divisor",
+      "type": "numeric",
+      "stem_md": "Work out $0.42 \\div (-0.06)$.",
+      "answer_key": {
+        "value": -7
+      },
+      "solution_md": "The divisor has two decimal places, so multiply both by $100$: $42 \\div (-6) = -7$. Different signs give a negative answer. Check: $(-7) \\times (-0.06) = 0.42$. $-0.7$ multiplies the two numbers by different powers of $10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "negative numbers", "dividing decimals"]
+    },
+    {
+      "ref": "md-e20-negative",
+      "type": "numeric",
+      "stem_md": "Work out $(-7) \\times 0.08$.",
+      "answer_key": {
+        "value": -0.56
+      },
+      "solution_md": "$7 \\times 8 = 56$, two digits after the point: $0.56$. A negative times a positive is negative: $-0.56$. $0.56$ forgets the sign; $-5.6$ has only one digit after the point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "negative numbers", "multiplying decimals"]
+    },
+    {
+      "ref": "md-e21-order",
+      "type": "mcq",
+      "stem_md": "$A = 0.3 \\times (-5)$, $B = (-0.2) \\times (-4)$ and $C = 6 \\times (-0.05)$. Which list is in order of size, smallest first?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$C$, $A$, $B$"
+        },
+        {
+          "id": "b",
+          "text_md": "$A$, $B$, $C$"
+        },
+        {
+          "id": "c",
+          "text_md": "$B$, $C$, $A$"
+        },
+        {
+          "id": "d",
+          "text_md": "$A$, $C$, $B$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$A = -1.5$, $B = 0.8$ (negative times negative is positive) and $C = -0.3$. On a number line $-1.5$ is left of $-0.3$, which is left of $0.8$. So the order is $A$, $C$, $B$. Putting $C$ first treats $-0.3$ as smaller than $-1.5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "negative numbers", "ordering", "multiplying decimals"]
+    },
+    {
+      "ref": "md-e24-three-factors",
+      "type": "numeric",
+      "stem_md": "Work out $(-5) \\times (-0.6) \\times 0.3$.",
+      "answer_key": {
+        "value": 0.9
+      },
+      "solution_md": "Two at a time: $(-5) \\times (-0.6) = 3$, because a negative times a negative is positive. Then $3 \\times 0.3 = 0.9$. The answer $-0.9$ gets the sign of the first product wrong; $0.09$ has one digit after the point too many.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "negative numbers", "multi-step", "multiplying decimals"]
+    },
+    {
+      "ref": "dd46-negative",
+      "type": "numeric",
+      "stem_md": "Work out $-7.2 \\div 0.08$.",
+      "answer_key": {
+        "value": -90
+      },
+      "solution_md": "The divisor has two decimal places, so multiply both by $100$: $-720 \\div 8 = -90$. Different signs give a negative answer. $-9$ multiplies $7.2$ by only $10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "negative numbers", "dividing decimals"]
+    },
+    {
+      "ref": "dd47-both-negative",
+      "type": "numeric",
+      "stem_md": "Work out $(-1.26) \\div (-0.3)$.",
+      "answer_key": {
+        "value": 4.2
+      },
+      "solution_md": "Multiply both by $10$: $(-12.6) \\div (-3) = 4.2$. The same signs give a positive answer. Check: $4.2 \\times (-0.3) = -1.26$. The answer $-4.2$ gets the sign wrong; $0.42$ divides by $10$ at the end.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "negative numbers", "multi-step", "dividing decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Decimals and negative numbers: quiz",
+    "questions": [
+      {
+        "ref": "md-q14-negative-mental"
+      },
+      {
+        "ref": "md-q15-negative-times-negative"
+      },
+      {
+        "ref": "dd41-negative-dividend"
+      },
+      {
+        "ref": "dd42-negative-divisor"
+      }
+    ]
+  }
+}

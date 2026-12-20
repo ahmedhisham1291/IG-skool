@@ -177,13 +177,23 @@ export class SupabaseContentStore implements ContentStore {
   }
 
   async sectionHasTitle(sectionId: string, title: string): Promise<boolean> {
+    // Only a lesson no folder owns counts: one the pipeline made may share the title (a one-topic
+    // lesson beside the recap item it came from, docs/adr/0112).
     const res = await this.db
       .from('lessons')
       .select('id')
       .eq('section_id', sectionId)
       .eq('title', title)
-      .limit(1);
-    return (check(res, 'lessons.select') ?? []).length > 0;
+      .limit(20);
+    const ids = ((check(res, 'lessons.select') ?? []) as { id: string }[]).map((r) => r.id);
+    if (ids.length === 0) return false;
+    const owned = await this.db.from('content_sources').select('lesson_id').in('lesson_id', ids);
+    const known = new Set(
+      ((check(owned, 'content_sources.select') ?? []) as { lesson_id: string }[]).map(
+        (r) => r.lesson_id,
+      ),
+    );
+    return ids.some((id) => !known.has(id));
   }
 
   async importPack(sectionId: string, pack: Json) {

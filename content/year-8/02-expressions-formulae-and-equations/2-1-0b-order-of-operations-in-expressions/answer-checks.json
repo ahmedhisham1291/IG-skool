@@ -1,0 +1,30 @@
+{
+  "q10-order-value": {
+    "right": ["30"],
+    "wrong": ["22", "34", "13"]
+  },
+  "e06-order-value": {
+    "right": ["21"],
+    "wrong": ["56", "15", "58"]
+  },
+  "q14-fraction-of-number": {
+    "right": ["y/4 - 3", "\\frac{y}{4}-3", "-3+y/4", "(1/4)y - 3", "0.25y-3"],
+    "wrong": ["(y-3)/4", "4y-3", "y/4+3", "y-3/4"]
+  },
+  "e09-subtract-then-multiply": {
+    "right": ["4(n - 3)", "(n-3)×4", "(n-3)4", "4n - 12"],
+    "wrong": ["4n-3", "n-12", "3(n-4)", "4(n+3)"]
+  },
+  "e15-ages": {
+    "right": ["3(h + 3)", "(h+3)×3", "3h + 9", "9+3h", "3h+9 years", "3(h+3) years old"],
+    "wrong": ["3h+3", "h+9", "3h", "h+6"]
+  },
+  "e19-fraction-then-add": {
+    "right": ["2w/3+5", "(2/3)w + 5", "\\frac{2w}{3}+5", "5+2w/3", "2/3w+5"],
+    "wrong": ["(2w+5)/3", "2w+5/3", "3w/2+5", "2/3+5w"]
+  },
+  "e22-equivalent-order": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  }
+}

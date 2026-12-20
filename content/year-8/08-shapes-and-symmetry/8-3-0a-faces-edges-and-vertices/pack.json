@@ -1,0 +1,682 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Faces, edges and vertices",
+    "summary": "Count faces, edges and vertices and use F + V − E = 2."
+  },
+  "questions": [
+    {
+      "ref": "q01-tri-prism-faces",
+      "type": "numeric",
+      "stem_md": "How many faces does a triangular prism have?",
+      "answer_key": {
+        "value": 5,
+        "units": ["faces", "face"]
+      },
+      "solution_md": "A triangular prism has $2$ triangle ends and $3$ rectangles joining them: $2 + 3 = 5$. With the rule for a prism, $n = 3$ and the faces are $n + 2 = 5$. The answer $6$ comes from thinking of a cube; a triangle has only $3$ sides, so there are only $3$ rectangles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "q02-cube-edges",
+      "type": "numeric",
+      "stem_md": "How many edges does a cube have?",
+      "answer_key": {
+        "value": 12,
+        "units": ["edges", "edge"]
+      },
+      "solution_md": "Count in groups: $4$ edges round the top, $4$ round the bottom and $4$ going up. $4 + 4 + 4 = 12$. The answer $8$ is the number of vertices, the corners.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "cubes"]
+    },
+    {
+      "ref": "q03-tri-prism-vertices",
+      "type": "numeric",
+      "stem_md": "How many vertices does a triangular prism have?",
+      "answer_key": {
+        "value": 6,
+        "units": ["vertices", "vertex"]
+      },
+      "solution_md": "Each triangle end has $3$ corners, and there are $2$ ends: $3 + 3 = 6$. With the rule for a prism, $2n = 2 \\times 3 = 6$. The answer $9$ is the number of edges.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "q04-one-flat-face",
+      "type": "mcq",
+      "stem_md": "Which solid has exactly one flat face and one curved surface?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A cylinder"
+        },
+        {
+          "id": "b",
+          "text_md": "A cone"
+        },
+        {
+          "id": "c",
+          "text_md": "A sphere"
+        },
+        {
+          "id": "d",
+          "text_md": "A triangular pyramid"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A cone has one flat circle at its base and one curved surface that rises to the apex. A cylinder has two flat circles, a sphere has no flat faces, and a triangular pyramid has four flat faces and no curved surface.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "curved solids"]
+    },
+    {
+      "ref": "q05-net-tri-prism",
+      "type": "mcq",
+      "stem_md": "Which set of shapes makes a net of a triangular prism?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$ triangles and $3$ rectangles"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ triangles and $2$ rectangles"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$ triangles and $2$ rectangles"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$ triangle and $3$ rectangles"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A triangular prism has $2$ triangle ends. Each triangle has $3$ sides, and each side is joined to the other end by a rectangle, so there are $3$ rectangles. That is $5$ faces in all, and a net has one shape for each face.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "nets", "prisms"]
+    },
+    {
+      "ref": "q07-sq-pyramid-faces",
+      "type": "numeric",
+      "stem_md": "How many faces does a square-based pyramid have?",
+      "answer_key": {
+        "value": 5,
+        "units": ["faces", "face"]
+      },
+      "solution_md": "There is $1$ square base and $4$ triangles, one on each side of the square: $1 + 4 = 5$. With the rule for a pyramid, $n = 4$ and the faces are $n + 1 = 5$. The answer $4$ forgets the base.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "pyramids"]
+    },
+    {
+      "ref": "q08-cuboid-vertices",
+      "type": "numeric",
+      "stem_md": "How many vertices does a cuboid have?",
+      "answer_key": {
+        "value": 8,
+        "units": ["vertices", "vertex"]
+      },
+      "solution_md": "A cuboid has $4$ corners on the top and $4$ on the bottom: $4 + 4 = 8$. The answer $12$ is the number of edges, and $6$ is the number of faces.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "cuboids"]
+    },
+    {
+      "ref": "q09-hex-pyramid-edges",
+      "type": "numeric",
+      "stem_md": "How many edges does a hexagonal pyramid have?",
+      "answer_key": {
+        "value": 12,
+        "units": ["edges", "edge"]
+      },
+      "solution_md": "The hexagon base has $6$ edges. From each of its $6$ corners an edge goes up to the apex, so there are $6$ more. $6 + 6 = 12$, which is the rule $2n$ with $n = 6$. The answer $18$ is the edges of a hexagonal prism.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "pyramids"]
+    },
+    {
+      "ref": "q10-euler-faces",
+      "type": "numeric",
+      "stem_md": "A solid with flat faces and no holes has $12$ edges and $6$ vertices. Use $F + V - E = 2$ to find how many faces it has.",
+      "answer_key": {
+        "value": 8,
+        "units": ["faces", "face"]
+      },
+      "solution_md": "Put in the numbers: $F + 6 - 12 = 2$. That is $F - 6 = 2$, so $F = 8$. Check: $8 + 6 - 12 = 2$. The answer $4$ comes from subtracting the $6$ instead of adding it back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "euler formula"]
+    },
+    {
+      "ref": "q11-which-nets",
+      "type": "mcq",
+      "stem_md": "Each shape below is made of $6$ squares.\n\nShape P:\n\n$$\\begin{array}{cccc}  & \\boxed{\\phantom{0}} &  &  \\\\ \\boxed{\\phantom{0}} & \\boxed{\\phantom{0}} & \\boxed{\\phantom{0}} & \\boxed{\\phantom{0}} \\\\  &  & \\boxed{\\phantom{0}} &  \\end{array}$$\n\nShape Q:\n\n$$\\begin{array}{cccc} \\boxed{\\phantom{0}} &  & \\boxed{\\phantom{0}} &  \\\\ \\boxed{\\phantom{0}} & \\boxed{\\phantom{0}} & \\boxed{\\phantom{0}} & \\boxed{\\phantom{0}} \\end{array}$$\n\nWhich of them fold into a cube?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "P only"
+        },
+        {
+          "id": "b",
+          "text_md": "Q only"
+        },
+        {
+          "id": "c",
+          "text_md": "Both P and Q"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither P nor Q"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Both shapes have a row of $4$ squares, which folds round into a loop of $4$ faces. The other $2$ squares must close the top and the bottom, so they must be on opposite sides of the row.\n\n- In P, one square is above the row and one is below it: it folds into a cube.\n- In Q, both squares are above the row. The first and third squares of the row become opposite faces, so the two squares above them both fold onto the same face, and one face is left open.\n\nSo only P is a net of a cube.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "nets"]
+    },
+    {
+      "ref": "e02-sq-pyramid-vertices",
+      "type": "numeric",
+      "stem_md": "How many vertices does a square-based pyramid have?",
+      "answer_key": {
+        "value": 5,
+        "units": ["vertices", "vertex"]
+      },
+      "solution_md": "The square base has $4$ corners, and the apex is $1$ more: $4 + 1 = 5$. The answer $4$ forgets the apex, and $8$ is the number of edges.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "pyramids"]
+    },
+    {
+      "ref": "e07-tri-pyramid-edges",
+      "type": "numeric",
+      "stem_md": "How many edges does a triangular pyramid have?",
+      "answer_key": {
+        "value": 6,
+        "units": ["edges", "edge"]
+      },
+      "solution_md": "The triangle base has $3$ edges, and $3$ more go up to the apex: $3 + 3 = 6$. With the rule for a pyramid, $2n = 2 \\times 3 = 6$. The answer $4$ is the number of faces, and also of vertices.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "pyramids"]
+    },
+    {
+      "ref": "e11-pent-prism-edges",
+      "type": "numeric",
+      "stem_md": "How many edges does a pentagonal prism have?",
+      "answer_key": {
+        "value": 15,
+        "units": ["edges", "edge"]
+      },
+      "solution_md": "Each pentagon end has $5$ edges, so the two ends have $10$. Another $5$ edges join the ends. $10 + 5 = 15$, which is the rule $3n$ with $n = 5$. The answer $10$ forgets the edges that join the ends.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "e13-net-opposite",
+      "type": "numeric",
+      "stem_md": "This net folds into a cube. Which number is on the face opposite face $2$?\n\n$$\\begin{array}{cccc}  & \\boxed{1} &  &  \\\\ \\boxed{2} & \\boxed{3} & \\boxed{4} & \\boxed{5} \\\\  & \\boxed{6} &  &  \\end{array}$$",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "The row $2, 3, 4, 5$ folds round into a loop. In a straight line, squares with one square between them are opposite, so $2$ is opposite $4$ (and $3$ is opposite $5$). Faces $1$ and $6$ close the top and the bottom, so they are opposite each other. Face $3$ is next to face $2$, not opposite it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "nets"]
+    },
+    {
+      "ref": "e18-mistake-prism",
+      "type": "mcq",
+      "stem_md": "Wael counts the parts of a triangular prism and writes: $6$ faces, $9$ edges and $6$ vertices. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Wael is right."
+        },
+        {
+          "id": "b",
+          "text_md": "$6 + 6 - 9 = 3$, not $2$, so one count is wrong: the prism has $5$ faces."
+        },
+        {
+          "id": "c",
+          "text_md": "$6 + 6 - 9 = 3$, not $2$, so one count is wrong: the prism has $10$ edges."
+        },
+        {
+          "id": "d",
+          "text_md": "$6 + 6 - 9 = 3$, not $2$, so one count is wrong: the prism has $5$ vertices."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Check with $F + V - E = 2$: $6 + 6 - 9 = 3$, so something is wrong. Count again: $2$ triangle ends and $3$ rectangles make $5$ faces; $3 + 3 + 3 = 9$ edges; $3 + 3 = 6$ vertices. With $5$ faces, $5 + 6 - 9 = 2$. Only the faces were wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "3d shapes", "euler formula", "prisms"]
+    },
+    {
+      "ref": "e20-faces-equal-vertices",
+      "type": "numeric",
+      "stem_md": "A solid with flat faces and no holes has the same number of faces as vertices, and it has $14$ edges. Use $F + V - E = 2$ to find how many faces it has.",
+      "answer_key": {
+        "value": 8,
+        "units": ["faces", "face"]
+      },
+      "solution_md": "The faces and the vertices are the same number, so call each of them $F$. Then $F + F - 14 = 2$, so $2F = 16$ and $F = 8$. The solid has $8$ faces and $8$ vertices: it is a pyramid whose base has $7$ sides ($7$ triangles and $1$ base, $7 + 1$ corners, $7 + 7 = 14$ edges). Check: $8 + 8 - 14 = 2$. The answer $16$ forgets to halve $2F$, and $6$ subtracts the $2$ instead of adding it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "reasoning", "3d shapes", "euler formula"]
+    },
+    {
+      "ref": "s1-no-flat-faces",
+      "type": "mcq",
+      "stem_md": "Which solid has no flat faces?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A sphere"
+        },
+        {
+          "id": "b",
+          "text_md": "A cone"
+        },
+        {
+          "id": "c",
+          "text_md": "A cylinder"
+        },
+        {
+          "id": "d",
+          "text_md": "A cube"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A sphere has one curved surface and nothing else. A cone has $1$ flat face, a cylinder has $2$ and a cube has $6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "curved solids"]
+    },
+    {
+      "ref": "s2-pent-pyramid-faces",
+      "type": "numeric",
+      "stem_md": "How many faces does a pentagonal pyramid have?",
+      "answer_key": {
+        "value": 6,
+        "units": ["faces", "face"]
+      },
+      "solution_md": "There is $1$ pentagon base and $5$ triangles, one on each side of the base: $n + 1 = 5 + 1 = 6$. The answer $5$ forgets the base.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "pyramids"]
+    },
+    {
+      "ref": "s3-seven-sided-prism",
+      "type": "numeric",
+      "stem_md": "The ends of a prism have $7$ sides. How many edges does the prism have?",
+      "answer_key": {
+        "value": 21,
+        "units": ["edges", "edge"]
+      },
+      "solution_md": "Each end has $7$ edges, so the two ends have $14$. Another $7$ edges join the ends: $14 + 7 = 21$, which is $3n$ with $n = 7$. The answer $14$ forgets the edges that join the ends.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "s5-possible-solid",
+      "type": "mcq",
+      "stem_md": "Nadia says she has made a solid with flat faces and no holes that has $7$ faces, $10$ vertices and $16$ edges. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is possible: it is a pentagonal prism."
+        },
+        {
+          "id": "b",
+          "text_md": "It is not possible, because $7 + 10 - 16 = 1$, not $2$."
+        },
+        {
+          "id": "c",
+          "text_md": "It is possible, because $7 + 10 + 16$ is an odd number."
+        },
+        {
+          "id": "d",
+          "text_md": "It is not possible, because a solid cannot have more edges than vertices."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every solid with flat faces and no holes has $F + V - E = 2$. Here $7 + 10 - 16 = 1$, so no such solid exists. A pentagonal prism has $7$ faces and $10$ vertices, but $15$ edges, not $16$. And a cube has $12$ edges and only $8$ vertices, so more edges than vertices is normal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "3d shapes", "euler formula"]
+    },
+    {
+      "ref": "s6-prism-24-edges",
+      "type": "numeric",
+      "stem_md": "A prism has $24$ edges. How many faces does it have?",
+      "answer_key": {
+        "value": 10,
+        "units": ["faces", "face"]
+      },
+      "solution_md": "A prism whose end has $n$ sides has $3n$ edges, so $3n = 24$ and $n = 8$. It has $n + 2 = 8 + 2 = 10$ faces. Check: it has $2n = 16$ vertices, and $10 + 16 - 24 = 2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "q17-cylinder-faces",
+      "type": "mcq",
+      "stem_md": "Ismail says a tin shaped like a cylinder has $3$ faces: the two circles and the curved side. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ismail is right: a cylinder has $3$ faces."
+        },
+        {
+          "id": "b",
+          "text_md": "A cylinder has $2$ faces. Its curved side is a curved surface, and a curved surface is not a face."
+        },
+        {
+          "id": "c",
+          "text_md": "A cylinder has $1$ face, because the two circles are the same."
+        },
+        {
+          "id": "d",
+          "text_md": "A cylinder has no faces, because it has no vertices."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A face is a **flat** surface. The two circle ends are flat, so they are faces. The side is curved: it is a curved surface, not a face. So a cylinder has $2$ faces and $1$ curved surface.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "curved solids", "find the mistake"]
+    },
+    {
+      "ref": "e01-hex-prism-faces",
+      "type": "numeric",
+      "stem_md": "How many faces does a hexagonal prism have?",
+      "answer_key": {
+        "value": 8,
+        "units": ["faces", "face"]
+      },
+      "solution_md": "A hexagon has $6$ sides, so $n = 6$. There are $6$ rectangles and $2$ hexagon ends: $n + 2 = 8$. The answer $6$ forgets the two ends.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "e03-four-triangles",
+      "type": "mcq",
+      "stem_md": "A solid has $4$ faces, and every face is a triangle. Which solid is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A triangular prism"
+        },
+        {
+          "id": "b",
+          "text_md": "A triangular pyramid"
+        },
+        {
+          "id": "c",
+          "text_md": "A square-based pyramid"
+        },
+        {
+          "id": "d",
+          "text_md": "A cube"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A triangular pyramid has a triangle base and $3$ triangles that meet at the apex: $4$ triangles. A triangular prism has $2$ triangles and $3$ rectangles, a square-based pyramid has a square base, and a cube has squares only.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "pyramids"]
+    },
+    {
+      "ref": "e04-cylinder-flat-faces",
+      "type": "numeric",
+      "stem_md": "How many flat faces does a cylinder have?",
+      "answer_key": {
+        "value": 2,
+        "units": ["faces", "face"]
+      },
+      "solution_md": "A cylinder has a flat circle at each end: $2$ flat faces. The side is a curved surface, so it is not a flat face. The answer $3$ counts the curved surface as well.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "curved solids"]
+    },
+    {
+      "ref": "e05-net-sq-pyramid",
+      "type": "mcq",
+      "stem_md": "Which set of shapes makes a net of a square-based pyramid?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ square and $4$ triangles"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ squares and $1$ triangle"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$ square and $5$ triangles"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$ squares and $4$ triangles"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The pyramid has $1$ square base. Each of its $4$ sides has a triangle that rises to the apex. A net has one shape for each face: $1$ square and $4$ triangles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "nets", "pyramids"]
+    },
+    {
+      "ref": "e08-oct-prism-vertices",
+      "type": "numeric",
+      "stem_md": "The ends of a prism are octagons ($8$ sides). How many vertices does the prism have?",
+      "answer_key": {
+        "value": 16,
+        "units": ["vertices", "vertex"]
+      },
+      "solution_md": "Each octagon end has $8$ corners, and there are $2$ ends: $2n = 2 \\times 8 = 16$. The answer $24$ is the number of edges, and $10$ is the number of faces.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "e09-prism-side-faces",
+      "type": "mcq",
+      "stem_md": "A hexagonal prism has $2$ hexagon faces. What shape are its other faces?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rectangles"
+        },
+        {
+          "id": "b",
+          "text_md": "Triangles"
+        },
+        {
+          "id": "c",
+          "text_md": "Pentagons"
+        },
+        {
+          "id": "d",
+          "text_md": "Circles"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "In a prism the two ends are joined by rectangles, one for each side of the end. So a hexagonal prism has $6$ rectangles. Triangles meeting at a point belong to a pyramid.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "e12-euler-edges",
+      "type": "numeric",
+      "stem_md": "A solid with flat faces and no holes has $8$ faces and $12$ vertices. Use $F + V - E = 2$ to find how many edges it has.",
+      "answer_key": {
+        "value": 18,
+        "units": ["edges", "edge"]
+      },
+      "solution_md": "Put in the numbers: $8 + 12 - E = 2$, so $20 - E = 2$ and $E = 18$. Check: $8 + 12 - 18 = 2$. (It is a hexagonal prism.) The answer $22$ comes from adding $2$ instead of subtracting.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "euler formula"]
+    },
+    {
+      "ref": "e17-pyramid-sum",
+      "type": "numeric",
+      "stem_md": "For a pyramid, the number of faces plus the number of vertices plus the number of edges is $26$. How many sides does its base have?",
+      "answer_key": {
+        "value": 6,
+        "units": ["sides"]
+      },
+      "solution_md": "Call the number of sides of the base $n$. A pyramid has $n + 1$ faces, $n + 1$ vertices and $2n$ edges. The total is $(n + 1) + (n + 1) + 2n = 4n + 2$. So $4n + 2 = 26$, $4n = 24$ and $n = 6$. Check with a hexagonal pyramid: $7 + 7 + 12 = 26$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "3d shapes", "pyramids"]
+    },
+    {
+      "ref": "e19-prism-30-edges",
+      "type": "numeric",
+      "stem_md": "A prism has $30$ edges. How many faces and vertices does it have altogether?",
+      "answer_key": {
+        "value": 32
+      },
+      "solution_md": "A prism whose end has $n$ sides has $3n$ edges, so $3n = 30$ and $n = 10$. It has $n + 2 = 12$ faces and $2n = 20$ vertices. Altogether $12 + 20 = 32$. Check: $12 + 20 - 30 = 2$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "3d shapes", "prisms"]
+    },
+    {
+      "ref": "e26-formula-cone",
+      "type": "mcq",
+      "stem_md": "Nesma counts the parts of a cone: $1$ face, $1$ vertex (the apex) and $1$ edge. She works out $1 + 1 - 1 = 1$ and says that $F + V - E = 2$ is wrong. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The formula is only for solids whose faces are all flat (with no holes). A cone has a curved surface, so the formula does not apply to it."
+        },
+        {
+          "id": "b",
+          "text_md": "She must count the curved surface as a second face. Then $2 + 1 - 1 = 2$ and the formula works."
+        },
+        {
+          "id": "c",
+          "text_md": "A cone has $2$ edges, so $1 + 1 - 2 = 0$."
+        },
+        {
+          "id": "d",
+          "text_md": "The formula only works for prisms, not for pyramids or cones."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Nesma counted correctly: a cone has $1$ flat face, $1$ curved edge and $1$ apex, plus a curved surface. A curved surface is not a face, so counting it as one is wrong. Euler's formula is for solids with flat faces and no holes; it is not meant for a cone, a cylinder or a sphere. It works for pyramids too (a square-based pyramid: $5 + 5 - 8 = 2$).",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "3d shapes", "euler formula", "curved solids"]
+    }
+  ],
+  "quiz": {
+    "title": "Faces, edges and vertices: quiz",
+    "questions": [
+      {
+        "ref": "q01-tri-prism-faces"
+      },
+      {
+        "ref": "q02-cube-edges"
+      },
+      {
+        "ref": "q03-tri-prism-vertices"
+      },
+      {
+        "ref": "q04-one-flat-face"
+      },
+      {
+        "ref": "q05-net-tri-prism"
+      },
+      {
+        "ref": "q07-sq-pyramid-faces"
+      },
+      {
+        "ref": "q08-cuboid-vertices"
+      },
+      {
+        "ref": "q09-hex-pyramid-edges"
+      },
+      {
+        "ref": "q10-euler-faces"
+      },
+      {
+        "ref": "q11-which-nets"
+      },
+      {
+        "ref": "e02-sq-pyramid-vertices"
+      },
+      {
+        "ref": "e07-tri-pyramid-edges"
+      },
+      {
+        "ref": "e11-pent-prism-edges"
+      },
+      {
+        "ref": "e13-net-opposite"
+      },
+      {
+        "ref": "e18-mistake-prism"
+      },
+      {
+        "ref": "e20-faces-equal-vertices"
+      },
+      {
+        "ref": "s1-no-flat-faces"
+      },
+      {
+        "ref": "s2-pent-pyramid-faces"
+      },
+      {
+        "ref": "s3-seven-sided-prism"
+      },
+      {
+        "ref": "s5-possible-solid"
+      },
+      {
+        "ref": "s6-prism-24-edges"
+      },
+      {
+        "ref": "q17-cylinder-faces"
+      }
+    ]
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "The shape of a graph",
+    "summary": "Match the shape of a graph to a story, such as filling a container."
+  },
+  "questions": [
+    {
+      "ref": "ig07-cylinder",
+      "type": "mcq",
+      "stem_md": "Water runs from a steady tap into a tall glass shaped like a cylinder. Which describes the graph of the depth of the water against time?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A straight line going up from $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A curve that gets steeper"
+        },
+        {
+          "id": "c",
+          "text_md": "A curve that gets less steep"
+        },
+        {
+          "id": "d",
+          "text_md": "A horizontal line"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The glass has the same width all the way up, so each second adds the same depth. The depth rises at a steady rate: a straight line from $(0, 0)$. Curves come from containers whose width changes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "filling containers"]
+    },
+    {
+      "ref": "ig08-vase",
+      "type": "mcq",
+      "stem_md": "A vase is narrow at the bottom and wider and wider towards the top, with straight sloping sides. It is filled from a steady tap. Which describes the graph of depth against time?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A straight line"
+        },
+        {
+          "id": "b",
+          "text_md": "Steep at first, then less and less steep"
+        },
+        {
+          "id": "c",
+          "text_md": "Gentle at first, then steeper and steeper"
+        },
+        {
+          "id": "d",
+          "text_md": "It rises, then falls"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Near the bottom the vase is narrow, so the depth rises fast: steep. Higher up it is wider, so the same water raises the depth less: the graph gets less steep. Gentle then steeper would be a vase that gets narrower towards the top.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "filling containers"]
+    },
+    {
+      "ref": "ig10-which-straight",
+      "type": "mcq",
+      "stem_md": "Which of these gives a straight-line graph?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A taxi fare of $10$ pounds plus $5$ pounds per km, against the km"
+        },
+        {
+          "id": "b",
+          "text_md": "The temperature of a cooling cup of tea, against time"
+        },
+        {
+          "id": "c",
+          "text_md": "The height of a ball thrown into the air, against time"
+        },
+        {
+          "id": "d",
+          "text_md": "The area of a square, against its side length"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The taxi fare goes up by the same $5$ pounds for every km, a steady rate, so its graph is a straight line. Cooling tea slows down, a thrown ball goes up then down, and the area of a square grows faster and faster: all curves.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "linear and non-linear"]
+    },
+    {
+      "ref": "ig12-axis-start",
+      "type": "mcq",
+      "stem_md": "A graph of a shop's weekly sales has its vertical axis starting at 900 pounds. The line rises from 920 pounds to 960 pounds. Noha says the sales tripled. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Noha is right: the line ends three times as high."
+        },
+        {
+          "id": "b",
+          "text_md": "Noha is wrong: sales rose by $40$ pounds, a small rise; the axis does not start at $0$."
+        },
+        {
+          "id": "c",
+          "text_md": "Noha is wrong: the sales fell."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing can be read from a graph whose axis does not start at $0$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Above the cut-off at $900$ the heights are $20$ and $60$, which look like three times. The real sales went from $920$ to $960$ pounds, up $40$ pounds, about $4\\%$. Starting the axis at $900$ makes a small rise look large.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "misleading graphs"]
+    },
+    {
+      "ref": "ig13-story-point",
+      "type": "exact",
+      "stem_md": "Wael walks $2$ km from home in $30$ minutes, then rests for $15$ minutes. On his distance-time graph (time in minutes across, distance in km up), what are the coordinates of the point where the rest ends?",
+      "answer_key": {
+        "accepted": ["(45, 2)", "(45,2)", "45, 2"]
+      },
+      "solution_md": "The walk ends at $(30, 2)$. During the rest the time grows by $15$ minutes but the distance stays $2$ km: $(30 + 15, 2) = (45, 2)$. $(30, 2)$ is where the rest starts, and $(2, 45)$ has the coordinates the wrong way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "graph from a story"]
+    },
+    {
+      "ref": "ig24-wide-narrow",
+      "type": "mcq",
+      "stem_md": "A container is a wide cylinder with a narrow cylinder on top of it. It is filled from a steady tap. Which describes the graph of depth against time?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One straight line"
+        },
+        {
+          "id": "b",
+          "text_md": "Two straight parts, the second steeper"
+        },
+        {
+          "id": "c",
+          "text_md": "Two straight parts, the second less steep"
+        },
+        {
+          "id": "d",
+          "text_md": "A smooth curve"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "In the wide part the depth rises slowly: a gentle straight part. In the narrow part the same water raises the depth faster: a steeper straight part. Each part has a steady width, so each part is straight, not curved.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "filling containers"]
+    },
+    {
+      "ref": "ig29-round-flask",
+      "type": "mcq",
+      "stem_md": "A round flask is narrow at the bottom, widest in the middle and narrow again at the top. It is filled from a steady tap. Which describes the graph of depth against time?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Gentle, then steeper"
+        },
+        {
+          "id": "b",
+          "text_md": "Steep, then less steep, then steep again"
+        },
+        {
+          "id": "c",
+          "text_md": "A straight line"
+        },
+        {
+          "id": "d",
+          "text_md": "Gentle, then steep, then gentle again"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Narrow parts fill fast (steep) and wide parts fill slowly (gentle). Going up the flask: narrow, wide, narrow. So the graph is steep, then less steep, then steep again.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "filling containers"]
+    },
+    {
+      "ref": "ig32-squares-scale",
+      "type": "mcq",
+      "stem_md": "On a distance-time graph, one square up is 500 m and one square across is 5 minutes. A straight part rises 4 squares over 2 squares across. What is the speed on that part?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$ m per minute"
+        },
+        {
+          "id": "b",
+          "text_md": "$200$ m per minute"
+        },
+        {
+          "id": "c",
+          "text_md": "$400$ m per minute"
+        },
+        {
+          "id": "d",
+          "text_md": "$50$ m per minute"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Rise $= 4 \\times 500 = 2000$ m. Run $= 2 \\times 5 = 10$ minutes. Speed $= 2000 \\div 10 = 200$ m per minute. Counting squares only gives $2$, which ignores the scales.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "misleading graphs", "speed"]
+    },
+    {
+      "ref": "ig38-tank-story",
+      "type": "numeric",
+      "stem_md": "A water tank holds $100$ litres at the start. A pump fills it at $40$ litres per minute for $10$ minutes, then stops for $5$ minutes. Then water is used at $25$ litres per minute. Draw the graph of litres against time in your head or on paper. After how many minutes from the start is the tank back to $100$ litres?",
+      "answer_key": {
+        "value": 31,
+        "units": ["minutes", "min", "mins", "minute"]
+      },
+      "solution_md": "After $10$ minutes: $100 + 40 \\times 10 = 500$ litres, the point $(10, 500)$. The stop gives $(15, 500)$. Using $500 - 100 = 400$ litres at $25$ litres per minute takes $400 \\div 25 = 16$ minutes, so $(31, 100)$. The answer $16$ forgets the first $15$ minutes; $35$ uses all $500$ litres.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "graph from a story", "rates"]
+    },
+    {
+      "ref": "ig42-kettle-rate",
+      "type": "numeric",
+      "stem_md": "A graph of a café's daily takings has its vertical axis starting at $500$ pounds, not at $0$. The takings rise from $520$ pounds to $580$ pounds. On the graph, how many times as high as the first point does the second point look?",
+      "answer_key": {
+        "value": 4,
+        "units": ["times"],
+        "kind": "multiplier"
+      },
+      "solution_md": "Above the cut-off at $500$, the first point is $520 - 500 = 20$ pounds high and the second is $580 - 500 = 80$ pounds high. So the second point looks $80 \\div 20 = 4$ times as high. The real takings only rose from $520$ to $580$ pounds, about $1.1$ times. The answer $1.1$ is the real change, not how the graph looks, and $60$ is the rise in pounds.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "misleading graphs"]
+    },
+    {
+      "ref": "ig44-data-plan",
+      "type": "numeric",
+      "stem_md": "A tank has two parts with straight sides, one on top of the other. The bottom part is $30$ cm deep. Each centimetre of depth in the top part holds twice as much water as in the bottom part. A steady tap raises the water in the bottom part by $2$ cm per minute. How many minutes does it take to fill the tank to a depth of $50$ cm?",
+      "answer_key": {
+        "value": 35,
+        "units": ["minutes", "min", "mins", "minute"]
+      },
+      "solution_md": "Bottom part: $30 \\div 2 = 15$ minutes. The top part needs twice as much water for each centimetre, so the same tap raises the water there by only $1$ cm per minute. The top $50 - 30 = 20$ cm take $20 \\div 1 = 20$ minutes. In all: $15 + 20 = 35$ minutes. On the graph of depth against time this is a straight part, then a less steep straight part. The answer $25$ uses $2$ cm per minute all the way up.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "filling containers"]
+    },
+    {
+      "ref": "ig45-units-mistake",
+      "type": "mcq",
+      "stem_md": "Sameh's distance-time graph shows $3$ km in $20$ minutes at a steady speed. He works out $3 \\div 20 = 0.15$ and says his speed is $0.15$ km/h. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sameh is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Sameh is wrong: his speed is $9$ km/h."
+        },
+        {
+          "id": "c",
+          "text_md": "Sameh is wrong: his speed is $60$ km/h."
+        },
+        {
+          "id": "d",
+          "text_md": "Sameh is wrong: his speed is $6.67$ km/h."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$3 \\div 20 = 0.15$ is in km per **minute**, because the time was in minutes. $0.15 \\times 60 = 9$ km/h. Sameh gave the right number with the wrong units.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "misleading graphs", "speed"]
+    },
+    {
+      "ref": "ig31-story-home",
+      "type": "numeric",
+      "stem_md": "Ramy runs $3$ km from home in $15$ minutes, rests for $5$ minutes, then walks back home at $4$ km/h. Drawn as a distance-time graph, at how many minutes after the start does the line reach $0$ km?",
+      "answer_key": {
+        "value": 65,
+        "units": ["minutes", "min", "mins", "minute"]
+      },
+      "solution_md": "The run ends at $(15, 3)$ and the rest at $(20, 3)$. Walking $3$ km at $4$ km/h takes $\\frac{3}{4}$ of an hour, $45$ minutes. He is home at $20 + 45 = 65$ minutes. $45$ is only the walk.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "graph from a story"]
+    },
+    {
+      "ref": "ig33-fixed-charge",
+      "type": "mcq",
+      "stem_md": "An electricity bill is a fixed 20 pounds a month plus 1.5 pounds for each unit used. Which describes the graph of the monthly cost against the units used?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A straight line through $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A straight line that crosses the cost axis at $20$"
+        },
+        {
+          "id": "c",
+          "text_md": "A curve that gets steeper"
+        },
+        {
+          "id": "d",
+          "text_md": "A curve that gets less steep"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each unit adds the same $1.5$ pounds, a steady rate, so the graph is a straight line. With $0$ units the cost is still $20$ pounds, so it crosses the cost axis at $20$, not at $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "linear and non-linear"]
+    },
+    {
+      "ref": "ig35-tea-curve",
+      "type": "mcq",
+      "stem_md": "The graph of the temperature of a cup of tea against time is a curve going down that gets less and less steep. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The tea cools faster and faster."
+        },
+        {
+          "id": "b",
+          "text_md": "The tea cools more and more slowly."
+        },
+        {
+          "id": "c",
+          "text_md": "The tea is warming up."
+        },
+        {
+          "id": "d",
+          "text_md": "The tea cools at a steady rate."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The gradient is the rate of cooling. Less and less steep means the temperature drops by less in each minute: the tea cools more and more slowly. A steady rate would give a straight line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "linear and non-linear"]
+    },
+    {
+      "ref": "ig37-higher-not-faster",
+      "type": "mcq",
+      "stem_md": "On one distance-time graph, the straight line for Sami goes from $(0, 0)$ to $(30, 6)$ and the one for Dalia from $(0, 0)$ to $(20, 5)$, with time in minutes and distance in km. Adel says, \"Sami was faster, because his line ends higher.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Adel is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Adel is wrong: Dalia's speed, $15$ km/h, is more than Sami's $12$ km/h."
+        },
+        {
+          "id": "c",
+          "text_md": "Adel is wrong: they have the same speed."
+        },
+        {
+          "id": "d",
+          "text_md": "Adel is wrong: Sami's speed is $5$ km/h."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Ending higher means going further, not faster. Speeds: Sami $6 \\div 30 \\times 60 = 12$ km/h; Dalia $5 \\div 20 \\times 60 = 15$ km/h. Dalia's line is steeper, so she was faster.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "misleading graphs", "speed"]
+    }
+  ],
+  "quiz": {
+    "title": "The shape of a graph: quiz",
+    "questions": [
+      {
+        "ref": "ig07-cylinder"
+      },
+      {
+        "ref": "ig08-vase"
+      },
+      {
+        "ref": "ig10-which-straight"
+      },
+      {
+        "ref": "ig12-axis-start"
+      },
+      {
+        "ref": "ig13-story-point"
+      },
+      {
+        "ref": "ig24-wide-narrow"
+      },
+      {
+        "ref": "ig29-round-flask"
+      },
+      {
+        "ref": "ig32-squares-scale"
+      },
+      {
+        "ref": "ig38-tank-story"
+      },
+      {
+        "ref": "ig42-kettle-rate"
+      },
+      {
+        "ref": "ig44-data-plan"
+      },
+      {
+        "ref": "ig45-units-mistake"
+      }
+    ]
+  }
+}

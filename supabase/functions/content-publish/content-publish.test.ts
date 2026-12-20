@@ -708,3 +708,17 @@ Deno.test(
     assert.equal(w.content.covers.size, 0);
   },
 );
+
+Deno.test(
+  'content-publish: a lesson a folder owns may share a title with a new one (adr 0112)',
+  async () => {
+    const w = await world();
+    await imported(w);
+    const beside = await imported(
+      w,
+      importBody({ source_key: 'year-8/01-integers/1-1-0a-factors', pack_hash: 'd4'.repeat(32) }),
+    );
+    assert.equal(beside.created, true);
+    assert.equal(w.content.lessons.size, 2);
+  },
+);

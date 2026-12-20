@@ -1,0 +1,456 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Volume of a triangular prism",
+    "summary": "Work out a volume as area of cross-section times length."
+  },
+  "questions": [
+    {
+      "ref": "q02-right-triangle-prism",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $10$ cm long. Its cross-section is a right-angled triangle whose two shorter sides are $3$ cm and $4$ cm. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 60,
+        "units": ["cm^3"]
+      },
+      "solution_md": "The two shorter sides meet at the right angle, so they are the base and the height. $A = \\frac{1}{2} \\times 3 \\times 4 = 6$ cm$^2$, and $V = 6 \\times 10 = 60$ cm$^3$. Without the $\\frac{1}{2}$ you get $120$, the volume of a cuboid twice as big.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+    },
+    {
+      "ref": "q03-which-formula",
+      "type": "mcq",
+      "stem_md": "A triangular prism has a triangle end with base $b$ and perpendicular height $h$, and its length is $l$. Which expression gives its volume?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$b \\times h \\times l$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2} \\times b \\times h \\times l$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2} \\times b \\times h + l$"
+        },
+        {
+          "id": "d",
+          "text_md": "$b + h + l$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The cross-section is a triangle, with area $\\frac{1}{2} \\times b \\times h$. Multiply the area by the length: $V = \\frac{1}{2} \\times b \\times h \\times l$. Option a forgets the $\\frac{1}{2}$, option c adds the length instead of multiplying, and option d adds all three.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+    },
+    {
+      "ref": "q04-cm3-to-litres",
+      "type": "numeric",
+      "stem_md": "Change $2000$ cm$^3$ to litres.",
+      "answer_key": {
+        "value": 2,
+        "units": ["litres"]
+      },
+      "solution_md": "$1000$ cm$^3$ is $1$ litre, so divide by $1000$: $2000 \\div 1000 = 2$ litres. Multiplying by $1000$ gives $2\\,000\\,000$, far too many: a litre is bigger than a cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "litres", "units"]
+    },
+    {
+      "ref": "q05-litres-to-cm3",
+      "type": "numeric",
+      "stem_md": "Change $7.5$ litres to cm$^3$.",
+      "answer_key": {
+        "value": 7500,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Each litre is $1000$ cm$^3$, so multiply by $1000$: $7.5 \\times 1000 = 7500$ cm$^3$. Dividing gives $0.0075$, which is smaller than one cube.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "litres", "units"]
+    },
+    {
+      "ref": "q06-ramp",
+      "type": "numeric",
+      "stem_md": "A concrete ramp is a triangular prism. Its cross-section is a right-angled triangle with base $5$ m and height $2$ m, and the ramp is $3$ m wide from one triangle end to the other. Find its volume in m$^3$.",
+      "answer_key": {
+        "value": 15,
+        "units": ["m^3"]
+      },
+      "solution_md": "The prism's length is the distance between its two triangle ends: $3$ m. $A = \\frac{1}{2} \\times 5 \\times 2 = 5$ m$^2$, and $V = 5 \\times 3 = 15$ m$^3$. Without the $\\frac{1}{2}$ you get $30$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "triangular prism", "context"]
+    },
+    {
+      "ref": "q07-which-unit",
+      "type": "mcq",
+      "stem_md": "Hana works out the volume of a prism. All the lengths were in centimetres, and her answer is $96$. Which unit should she write after $96$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "cm"
+        },
+        {
+          "id": "b",
+          "text_md": "cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "cm$^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "litres"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Area times length is centimetres $\\times$ centimetres $\\times$ centimetres, so the unit is cm$^3$. cm is a length and cm$^2$ an area. $96$ cm$^3$ is only $0.096$ litres, so $96$ litres is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "units", "volume"]
+    },
+    {
+      "ref": "q11-trough-litres",
+      "type": "numeric",
+      "stem_md": "A trough is a triangular prism $50$ cm long. Its cross-section is a triangle $20$ cm across the top and $10$ cm deep. How many litres of water does it hold when full?",
+      "answer_key": {
+        "value": 5,
+        "units": ["litres"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times 20 \\times 10 = 100$ cm$^2$. $V = 100 \\times 50 = 5000$ cm$^3$. $5000 \\div 1000 = 5$ litres. Without the $\\frac{1}{2}$ you get $10$ litres; $5000$ is the volume in cm$^3$, not in litres.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "litres", "triangular prism", "context"]
+    },
+    {
+      "ref": "q12-slant-side",
+      "type": "mcq",
+      "stem_md": "A triangular prism is $12$ cm long. Its triangle end has a base of $8$ cm, two sloping sides of $5$ cm and a perpendicular height of $3$ cm. Karim writes: volume $= \\frac{1}{2} \\times 8 \\times 5 \\times 12 = 240$ cm$^3$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Karim is right: the volume is $240$ cm$^3$."
+        },
+        {
+          "id": "b",
+          "text_md": "He should use the height $3$ cm: the volume is $144$ cm$^3$."
+        },
+        {
+          "id": "c",
+          "text_md": "He should not halve: the volume is $480$ cm$^3$."
+        },
+        {
+          "id": "d",
+          "text_md": "He should use every length: the volume is $1440$ cm$^3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The area of a triangle uses the height at right angles to the base, which is $3$ cm, not the sloping side. $A = \\frac{1}{2} \\times 8 \\times 3 = 12$ cm$^2$ and $V = 12 \\times 12 = 144$ cm$^3$. Karim's $\\frac{1}{2}$ was right, so c is wrong, and d multiplies every number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "volume", "triangular prism"]
+    },
+    {
+      "ref": "s01-triangle-prism",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $5$ cm long. Its triangle end has base $7$ cm and perpendicular height $4$ cm. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 70,
+        "units": ["cm^3"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times 7 \\times 4 = 14$ cm$^2$. $V = 14 \\times 5 = 70$ cm$^3$. Without the $\\frac{1}{2}$ you get $140$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+    },
+    {
+      "ref": "s02-litres-to-cm3",
+      "type": "numeric",
+      "stem_md": "Change $6.2$ litres to cm$^3$.",
+      "answer_key": {
+        "value": 6200,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Multiply by $1000$: $6.2 \\times 1000 = 6200$ cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "litres", "units"]
+    },
+    {
+      "ref": "q14-half-cuboid",
+      "type": "numeric",
+      "stem_md": "Two identical triangular prisms fit together exactly to make a cuboid $8$ cm by $5$ cm by $9$ cm. What is the volume of one of the prisms, in cm$^3$?",
+      "answer_key": {
+        "value": 180,
+        "units": ["cm^3"]
+      },
+      "solution_md": "The cuboid holds $8 \\times 5 \\times 9 = 360$ cm$^3$. It is made of two identical prisms, so one prism is half of it: $360 \\div 2 = 180$ cm$^3$. The answer $360$ forgets to halve.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "volume", "triangular prism"]
+    },
+    {
+      "ref": "q16-mixed-units-mm",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $50$ mm long. Its triangle end has base $4$ cm and perpendicular height $3$ cm. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 30,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Change the length to centimetres first: $50$ mm $= 5$ cm. $A = \\frac{1}{2} \\times 4 \\times 3 = 6$ cm$^2$ and $V = 6 \\times 5 = 30$ cm$^3$. Using $50$ as if it were centimetres gives $300$, ten times too big.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "units", "triangular prism"]
+    },
+    {
+      "ref": "q17-same-volume",
+      "type": "mcq",
+      "stem_md": "A triangular prism has a triangle end with base $10$ cm and perpendicular height $4$ cm, and it is $6$ cm long. Which of these triangular prisms has the same volume?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "base $10$ cm, height $4$ cm, length $3$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "base $5$ cm, height $2$ cm, length $6$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "base $5$ cm, height $4$ cm, length $12$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "base $20$ cm, height $8$ cm, length $12$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The prism has volume $\\frac{1}{2} \\times 10 \\times 4 \\times 6 = 120$ cm$^3$. Option c: $\\frac{1}{2} \\times 5 \\times 4 \\times 12 = 120$ cm$^3$, the same: halving the base and doubling the length keeps the volume. Option a gives $60$, b gives $30$ and d gives $960$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "volume", "triangular prism"]
+    },
+    {
+      "ref": "e01-right-triangle-prism",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $7$ cm long. Its cross-section is a right-angled triangle whose two shorter sides are $4$ cm and $9$ cm. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 126,
+        "units": ["cm^3"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times 4 \\times 9 = 18$ cm$^2$. $V = 18 \\times 7 = 126$ cm$^3$. Without the $\\frac{1}{2}$ the answer would be $252$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+    },
+    {
+      "ref": "e02-cm3-to-litres",
+      "type": "numeric",
+      "stem_md": "Change $4500$ cm$^3$ to litres.",
+      "answer_key": {
+        "value": 4.5,
+        "units": ["litres"],
+        "allow_fraction": true
+      },
+      "solution_md": "Divide by $1000$: $4500 \\div 1000 = 4.5$ litres. Multiplying by $1000$ makes the number bigger, but a litre is bigger than a cm$^3$, so there are fewer litres.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "litres", "units"]
+    },
+    {
+      "ref": "e03-pick-volume",
+      "type": "mcq",
+      "stem_md": "A prism has a cross-section of area $14$ cm$^2$ and a length of $9$ cm. What is its volume?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$23$ cm$^3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$63$ cm$^3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$126$ cm$^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$126$ cm$^3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$V = A \\times l = 14 \\times 9 = 126$ cm$^3$. A volume is in cubic units, so $126$ cm$^2$ is wrong. $23$ adds the numbers, and $63$ halves the answer, but the $\\frac{1}{2}$ belongs only inside the area of a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "units"]
+    },
+    {
+      "ref": "e05-litres-to-cm3",
+      "type": "numeric",
+      "stem_md": "Change $0.6$ litres to cm$^3$.",
+      "answer_key": {
+        "value": 600,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Multiply by $1000$: $0.6 \\times 1000 = 600$ cm$^3$. Moving the point only two places gives $60$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "litres", "units"]
+    },
+    {
+      "ref": "e06-triangle-prism-metres",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $4$ m long. Its triangle end has base $2$ m and perpendicular height $1.5$ m. Find its volume in m$^3$.",
+      "answer_key": {
+        "value": 6,
+        "units": ["m^3"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times 2 \\times 1.5 = 1.5$ m$^2$. $V = 1.5 \\times 4 = 6$ m$^3$. Without the $\\frac{1}{2}$ you get $12$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+    },
+    {
+      "ref": "e07-m3-to-litres",
+      "type": "numeric",
+      "stem_md": "A water tank holds $2$ m$^3$ of water. How many litres is that?",
+      "answer_key": {
+        "value": 2000,
+        "units": ["litres"]
+      },
+      "solution_md": "$1$ m$^3$ is $100 \\times 100 \\times 100 = 1\\,000\\,000$ cm$^3$, which is $1000$ litres. So $2$ m$^3$ is $2 \\times 1000 = 2000$ litres.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "litres", "units"]
+    },
+    {
+      "ref": "e10-trough-litres",
+      "type": "numeric",
+      "stem_md": "A water trough is a triangular prism $200$ cm long. Its cross-section is a triangle $60$ cm across the top and $40$ cm deep. How many litres does the trough hold when full?",
+      "answer_key": {
+        "value": 240,
+        "units": ["litres"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times 60 \\times 40 = 1200$ cm$^2$. $V = 1200 \\times 200 = 240\\,000$ cm$^3$. Divide by $1000$: $240$ litres. Without the $\\frac{1}{2}$ you get $480$; $240\\,000$ is the volume in cm$^3$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "litres", "triangular prism", "context"]
+    },
+    {
+      "ref": "e12-forgot-half",
+      "type": "mcq",
+      "stem_md": "Omar finds the volume of a triangular prism. Its triangle end has base $8$ cm and perpendicular height $3$ cm, and the prism is $10$ cm long. He writes $8 \\times 3 \\times 10 = 240$ cm$^3$. What is the correct volume?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$240$ cm$^3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$120$ cm$^3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$480$ cm$^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$21$ cm$^3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The cross-section is a triangle, half of an $8$ by $3$ rectangle: $A = \\frac{1}{2} \\times 8 \\times 3 = 12$ cm$^2$. $V = 12 \\times 10 = 120$ cm$^3$. Omar found the volume of a cuboid, twice the prism.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "volume", "triangular prism"]
+    },
+    {
+      "ref": "e13-mixed-units",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $2$ m long. Its triangle end has base $30$ cm and perpendicular height $20$ cm. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 60000,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Use one unit: $2$ m $= 200$ cm. $A = \\frac{1}{2} \\times 30 \\times 20 = 300$ cm$^2$. $V = 300 \\times 200 = 60\\,000$ cm$^3$. Multiplying by $2$ without changing the units gives $600$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "units", "triangular prism"]
+    },
+    {
+      "ref": "e17-melt-cubes",
+      "type": "numeric",
+      "stem_md": "A triangular prism of modelling clay has a triangle end with base $10$ cm and perpendicular height $9$ cm, and it is $16$ cm long. Tasneem squashes it and makes it into cubes with edges of $4$ cm. How many whole cubes can she make?",
+      "answer_key": {
+        "value": 11,
+        "units": ["cubes"]
+      },
+      "solution_md": "The clay: $\\frac{1}{2} \\times 10 \\times 9 = 45$ cm$^2$, and $45 \\times 16 = 720$ cm$^3$. One cube: $4 \\times 4 \\times 4 = 64$ cm$^3$. $720 \\div 64 = 11.25$, so she can make $11$ whole cubes (the clay left over is not enough for a $12$th). Forgetting the $\\frac{1}{2}$ gives $22$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "context", "triangular prism"]
+    }
+  ],
+  "quiz": {
+    "title": "Volume of a triangular prism: quiz",
+    "questions": [
+      {
+        "ref": "q02-right-triangle-prism"
+      },
+      {
+        "ref": "q03-which-formula"
+      },
+      {
+        "ref": "q04-cm3-to-litres"
+      },
+      {
+        "ref": "q05-litres-to-cm3"
+      },
+      {
+        "ref": "q06-ramp"
+      },
+      {
+        "ref": "q07-which-unit"
+      },
+      {
+        "ref": "q11-trough-litres"
+      },
+      {
+        "ref": "q12-slant-side"
+      },
+      {
+        "ref": "s01-triangle-prism"
+      },
+      {
+        "ref": "s02-litres-to-cm3"
+      },
+      {
+        "ref": "q14-half-cuboid"
+      },
+      {
+        "ref": "q16-mixed-units-mm"
+      },
+      {
+        "ref": "q17-same-volume"
+      }
+    ]
+  }
+}

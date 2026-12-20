@@ -1,0 +1,230 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Speed from a distance-time graph",
+    "summary": "Find a speed as the gradient of a distance-time graph."
+  },
+  "questions": [
+    {
+      "ref": "ig03-speed-kmh",
+      "type": "numeric",
+      "stem_md": "Adam cycles at a steady speed. His distance-time graph is a straight line from $(0, 0)$ to $(30, 9)$, with time in minutes and distance in km. What is his speed in km/h?",
+      "answer_key": {
+        "value": 18,
+        "units": [
+          "km/h",
+          "km per hour",
+          "kmh",
+          "kph",
+          "km/hr",
+          "km an hour",
+          "kilometres per hour",
+          "km per hr"
+        ]
+      },
+      "solution_md": "He goes $9$ km in $30$ minutes, which is half an hour. Speed $= 9 \\div \\frac{1}{2} = 18$ km/h. Or $9 \\div 30 \\times 60 = 18$. The answer $0.3$ is in km per minute, not km/h.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "distance-time graphs", "speed"]
+    },
+    {
+      "ref": "ig04-steeper-faster",
+      "type": "mcq",
+      "stem_md": "Two runners start together from the same place. On their distance-time graph, for the first 10 minutes, line A is steeper than line B. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Runner A is faster in those 10 minutes."
+        },
+        {
+          "id": "b",
+          "text_md": "Runner B is faster in those 10 minutes."
+        },
+        {
+          "id": "c",
+          "text_md": "Runner A is running uphill."
+        },
+        {
+          "id": "d",
+          "text_md": "Runner B has stopped."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "On a distance-time graph the gradient is the speed, so the steeper line is the faster runner. Steepness has nothing to do with hills, and a stop would be a flat line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "distance-time graphs", "speed"]
+    },
+    {
+      "ref": "ig09-return-speed",
+      "type": "numeric",
+      "stem_md": "On a distance-time graph, the distance from home falls in a straight line from $12$ km at $40$ minutes to $0$ km at $70$ minutes. What is the speed on the way home, in km/h?",
+      "answer_key": {
+        "value": 24,
+        "units": [
+          "km/h",
+          "km per hour",
+          "kmh",
+          "kph",
+          "km/hr",
+          "km an hour",
+          "kilometres per hour",
+          "km per hr"
+        ]
+      },
+      "solution_md": "The time taken is $70 - 40 = 30$ minutes, half an hour, for $12$ km. Speed $= 12 \\div \\frac{1}{2} = 24$ km/h. A speed is not negative: the line goes down only because the distance from home gets smaller. $0.4$ is in km per minute.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "distance-time graphs", "speed"]
+    },
+    {
+      "ref": "ig11-price-per-pen",
+      "type": "numeric",
+      "stem_md": "A cost graph for pens is a straight line through $(0, 0)$ and $(12, 54)$, with the number of pens across and the cost in pounds up. What is the cost of one pen?",
+      "answer_key": {
+        "value": 4.5,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds", "pound"],
+        "allow_fraction": true
+      },
+      "solution_md": "The gradient is the rate: $\\frac{54}{12} = 4.5$ pounds per pen. Dividing the other way, $12 \\div 54$, gives pens per pound, not pounds per pen.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "rates"]
+    },
+    {
+      "ref": "ig27-return-kmh",
+      "type": "numeric",
+      "stem_md": "Mostafa's distance from home falls in a straight line from $7.5$ km at $50$ minutes to $0$ km at $80$ minutes. What is his speed on the way home in km/h?",
+      "answer_key": {
+        "value": 15,
+        "units": [
+          "km/h",
+          "km per hour",
+          "kmh",
+          "kph",
+          "km/hr",
+          "km an hour",
+          "kilometres per hour",
+          "km per hr"
+        ]
+      },
+      "solution_md": "He goes $7.5$ km in $80 - 50 = 30$ minutes, half an hour. $7.5 \\div \\frac{1}{2} = 15$ km/h. A falling line means coming home; the speed itself is not negative. $0.25$ is in km per minute.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "distance-time graphs", "speed"]
+    },
+    {
+      "ref": "ig43-speed-spare",
+      "type": "numeric",
+      "stem_md": "A cyclist's distance-time graph is a straight line from $(0, 0)$ to $(18, 4.5)$, with time in minutes and distance in km. What is the speed in km/h?",
+      "answer_key": {
+        "value": 15,
+        "units": [
+          "km/h",
+          "km per hour",
+          "kmh",
+          "kph",
+          "km/hr",
+          "km an hour",
+          "kilometres per hour",
+          "km per hr"
+        ]
+      },
+      "solution_md": "$4.5 \\div 18 = 0.25$ km per minute, and $0.25 \\times 60 = 15$ km/h. $0.25$ is the speed per minute, not per hour.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "distance-time graphs", "speed"]
+    },
+    {
+      "ref": "ig53-candle-rate",
+      "type": "numeric",
+      "stem_md": "A candle is $24$ cm tall when it is lit. It burns down at a steady rate, and after $5$ hours it is $14$ cm tall. By how many centimetres does it get shorter each hour?",
+      "answer_key": {
+        "value": 2,
+        "units": ["cm", "centimetres"]
+      },
+      "solution_md": "The height falls $24 - 14 = 10$ cm in $5$ hours: $10 \\div 5 = 2$ cm each hour. On a graph of height against time the line falls, and its gradient is $-2$. $14 \\div 5 = 2.8$ uses the height left, not the change.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rate of change", "context"]
+    },
+    {
+      "ref": "ig22-train-speed",
+      "type": "numeric",
+      "stem_md": "A train's distance-time graph is a straight line from $(0, 0)$ to $(20, 40)$, with time in minutes and distance in km. What is the train's speed in km/h?",
+      "answer_key": {
+        "value": 120,
+        "units": [
+          "km/h",
+          "km per hour",
+          "kmh",
+          "kph",
+          "km/hr",
+          "km an hour",
+          "kilometres per hour",
+          "km per hr"
+        ]
+      },
+      "solution_md": "$40$ km in $20$ minutes is $2$ km per minute. There are $60$ minutes in an hour: $2 \\times 60 = 120$ km/h. The answer $2$ is the speed in km per minute.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "distance-time graphs", "speed"]
+    },
+    {
+      "ref": "ig30-copies-rate",
+      "type": "numeric",
+      "stem_md": "A print shop's cost graph is made of two straight parts: from $(0, 0)$ to $(100, 150)$, then from $(100, 150)$ to $(300, 250)$, with the number of copies across and the cost in pounds up. What does each copy after the first $100$ cost, in pounds?",
+      "answer_key": {
+        "value": 0.5,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds", "pound"],
+        "allow_fraction": true
+      },
+      "solution_md": "On the second part the cost rises $250 - 150 = 100$ pounds over $300 - 100 = 200$ copies. Rate $= \\frac{100}{200} = 0.5$ pounds per copy. $1.5$ pounds is the rate of the first part.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "rates"]
+    },
+    {
+      "ref": "ig50-diesel-empty",
+      "type": "numeric",
+      "stem_md": "A generator's tank holds $40$ litres of diesel. It uses diesel at a steady rate, and after $90$ minutes $34$ litres are left. How many hours after the start is the tank empty?",
+      "answer_key": {
+        "value": 10,
+        "units": ["hours", "h"]
+      },
+      "solution_md": "It uses $40 - 34 = 6$ litres in $90$ minutes, which is $1.5$ hours: $6 \\div 1.5 = 4$ litres an hour. The line $v = 40 - 4t$ reaches $0$ when $4t = 40$, so $t = 10$ hours. $34 \\div 4 = 8.5$ starts from the wrong amount, and $40 \\div 6 = 6.67$ forgets that $6$ litres took $1.5$ hours.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "rate of change"]
+    }
+  ],
+  "quiz": {
+    "title": "Speed from a distance-time graph: quiz",
+    "questions": [
+      {
+        "ref": "ig03-speed-kmh"
+      },
+      {
+        "ref": "ig04-steeper-faster"
+      },
+      {
+        "ref": "ig09-return-speed"
+      },
+      {
+        "ref": "ig11-price-per-pen"
+      },
+      {
+        "ref": "ig27-return-kmh"
+      },
+      {
+        "ref": "ig43-speed-spare"
+      },
+      {
+        "ref": "ig53-candle-rate"
+      }
+    ]
+  }
+}

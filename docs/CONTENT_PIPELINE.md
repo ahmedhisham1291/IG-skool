@@ -83,6 +83,14 @@ ones, never deletes them) and names its lessons in `lesson.covers`. A run sends 
 the lessons, and a recap's hash includes which of its lessons are on the project, so a lesson
 published later sends its recap again and `set_recap_covers()` adds it. A one-topic lesson needs a
 quiz of at least 3 questions (`LESSON_MIN_QUIZ`); notes may be a short revision card or empty.
+Common mistakes come from the pack only for now; an editor for them in the web panel comes after
+the first four rich lessons.
+
+The map was applied on 20 December 2026 by `tooling/lesson-map/apply.mjs` (W197): one folder per
+one-topic lesson with at least 3 quiz questions (`<section>-0<letter>-<title>`, in the Learner 8
+unit folders, or in `1NN-<chapter>` folders for Learner 9, which `books.json` names with `folder`
+so that their `unit-test.json` is that chapter's exam), the 36 old folders as recap items, and a
+chapter exam where the pool allowed. A question no new lesson took stays in its old pack.
 
 ## Several courses in one year
 

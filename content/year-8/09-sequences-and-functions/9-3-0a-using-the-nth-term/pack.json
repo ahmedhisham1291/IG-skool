@@ -1,0 +1,435 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Using the nth term",
+    "summary": "Work out any term from the nth term rule."
+  },
+  "questions": [
+    {
+      "ref": "q01-first-term",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $4n + 3$. Find the first term.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "The first term has position $n = 1$: $4 \\times 1 + 3 = 7$. $4$ is the difference, not the first term.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "q02-tenth-term",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $6n - 5$. Find the $10$th term.",
+      "answer_key": {
+        "value": 55
+      },
+      "solution_md": "Put $n = 10$: $6 \\times 10 - 5 = 60 - 5 = 55$. Adding $5$ instead of taking it away gives $65$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "q03-first-three",
+      "type": "exact",
+      "stem_md": "Write the first three terms of the sequence with $n$th term $2n + 9$. Separate them with commas.",
+      "answer_key": {
+        "accepted": ["11, 13, 15", "11, 13, 15, ...", "11, 13, 15, …", "11, 13, 15..."]
+      },
+      "solution_md": "Put $n = 1$, $2$ and $3$: $2 \\times 1 + 9 = 11$, $2 \\times 2 + 9 = 13$, $2 \\times 3 + 9 = 15$. The terms go up by $2$, the number in front of $n$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "q04-difference",
+      "type": "numeric",
+      "stem_md": "Find the common difference of the sequence $5$, $14$, $23$, $32$, ...",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "Each term is $9$ more than the one before: $14 - 5 = 9$, $23 - 14 = 9$, $32 - 23 = 9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "q05-which-nth-term",
+      "type": "mcq",
+      "stem_md": "Which is the $n$th term of $4$, $7$, $10$, $13$, ...?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n + 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3n + 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3n + 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4n + 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The difference is $3$, so compare with $3n$: $3$, $6$, $9$, $12$. Each term is $1$ more, so the $n$th term is $3n + 1$. $n + 3$ uses the term-to-term rule (it gives $4$, $5$, $6$), and $3n + 4$ uses the first term as the adjustment (it gives $7$ first).",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "q06-find-nth-term",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $9$, $11$, $13$, $15$, ... Write it in its simplest form, such as $5n + 1$.",
+      "answer_key": {
+        "accepted": ["2n + 7", "term = 2n + 7", "T = 2n + 7", "nth term = 2n + 7"]
+      },
+      "solution_md": "The difference is $2$, so compare with $2n$: $2$, $4$, $6$, $8$. Each term is $7$ more ($9 - 2 = 7$), so the $n$th term is $2n + 7$. Check: $2 \\times 4 + 7 = 15$. $2n + 9$ uses the first term as the adjustment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "q10-sticks",
+      "type": "numeric",
+      "stem_md": "Pattern $n$ of a design uses $5n + 1$ sticks. How many sticks does pattern $8$ use?",
+      "answer_key": {
+        "value": 41,
+        "units": ["sticks", "matchsticks"]
+      },
+      "solution_md": "Put $n = 8$: $5 \\times 8 + 1 = 41$ sticks.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency", "patterns"]
+    },
+    {
+      "ref": "q13-same-position",
+      "type": "numeric",
+      "stem_md": "Sequence A has $n$th term $3n + 5$ and sequence B has $n$th term $7n - 15$. In which position do the two sequences have the same term?",
+      "answer_key": {
+        "value": 5,
+        "kind": "position"
+      },
+      "solution_md": "Set them equal: $3n + 5 = 7n - 15$. Take $3n$ from both sides: $5 = 4n - 15$. Add $15$: $20 = 4n$, so $n = 5$. Check: $3 \\times 5 + 5 = 20$ and $7 \\times 5 - 15 = 20$. The question asks for the position, $5$, not the term, $20$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-3", "problem solving"]
+    },
+    {
+      "ref": "s01-twelfth",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $4n - 7$. Find the $12$th term.",
+      "answer_key": {
+        "value": 41
+      },
+      "solution_md": "Put $n = 12$: $4 \\times 12 - 7 = 48 - 7 = 41$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "s02-nth-term",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $10$, $13$, $16$, $19$, ... Write it in its simplest form, such as $5n + 1$.",
+      "answer_key": {
+        "accepted": ["3n + 7", "term = 3n + 7", "T = 3n + 7", "nth term = 3n + 7"]
+      },
+      "solution_md": "The difference is $3$, so compare with $3n$: $3$, $6$, $9$, $12$. Each term is $7$ more ($10 - 3 = 7$), so the $n$th term is $3n + 7$. Check: $3 \\times 4 + 7 = 19$. $3n + 10$ uses the first term as the adjustment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "s06-two-terms",
+      "type": "numeric",
+      "stem_md": "A linear sequence has $3$rd term $17$ and $7$th term $37$. Find its $20$th term.",
+      "answer_key": {
+        "value": 102
+      },
+      "solution_md": "From the $3$rd to the $7$th term is $4$ steps, and the terms go up by $37 - 17 = 20$, so the difference is $20 \\div 4 = 5$. The first term is $17 - 2 \\times 5 = 7$, so the adjustment is $7 - 5 = 2$ and the $n$th term is $5n + 2$. The $20$th term is $5 \\times 20 + 2 = 102$. Taking $20$ as the difference forgets the four steps.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-3", "problem solving", "multi-step"]
+    },
+    {
+      "calculator": false,
+      "marks": 1,
+      "ref": "q17-compare-cards",
+      "type": "mcq",
+      "stem_md": "Card A is the $10$th term of the sequence with $n$th term $5n + 2$. Card B is the $6$th term of the sequence with $n$th term $8n + 3$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A is greater, by $1$"
+        },
+        {
+          "id": "b",
+          "text_md": "B is greater, by $1$"
+        },
+        {
+          "id": "c",
+          "text_md": "A and B are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "A is greater, by $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A: $5 \\times 10 + 2 = 52$. B: $8 \\times 6 + 3 = 51$. So A is greater, by $1$. Leaving out the $+ 2$ and $+ 3$ gives $50$ and $48$, a difference of $2$, which is wrong: every part of the $n$th term counts.",
+      "tags": ["sequences", "nth term", "level-2", "reasoning", "compare"]
+    },
+    {
+      "ref": "e01-first-term",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $8n - 3$. Find the first term.",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "The first term has $n = 1$: $8 \\times 1 - 3 = 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "e02-twentieth",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $3n + 11$. Find the $20$th term.",
+      "answer_key": {
+        "value": 71
+      },
+      "solution_md": "Put $n = 20$: $3 \\times 20 + 11 = 60 + 11 = 71$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "e04-which-nth-term",
+      "type": "mcq",
+      "stem_md": "Which is the $n$th term of $6$, $11$, $16$, $21$, ...?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5n + 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5n + 6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n + 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6n + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The difference is $5$, so compare with $5n$: $5$, $10$, $15$, $20$. Each term is $1$ more, so the $n$th term is $5n + 1$. $5n + 6$ uses the first term as the adjustment, and $n + 5$ uses the term-to-term rule.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "e06-position-to-term",
+      "type": "mcq",
+      "stem_md": "Which of these is a position-to-term rule?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add $4$ each time"
+        },
+        {
+          "id": "b",
+          "text_md": "Start at $3$ and add $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4n - 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3$, $7$, $11$, $15$, ..."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A position-to-term rule works on the position $n$: $4n - 1$ gives the term at any position at once. \"Add $4$ each time\" and \"start at $3$ and add $4$\" are term-to-term rules, and $3$, $7$, $11$, $15$ is the sequence itself.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "e08-pattern-ten",
+      "type": "numeric",
+      "stem_md": "Pattern $n$ of a tile design uses $4n + 2$ tiles. How many tiles does pattern $10$ use?",
+      "answer_key": {
+        "value": 42,
+        "units": ["tiles"]
+      },
+      "solution_md": "Put $n = 10$: $4 \\times 10 + 2 = 42$ tiles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency", "patterns"]
+    },
+    {
+      "ref": "e09-which-term",
+      "type": "numeric",
+      "stem_md": "Which term of the sequence with $n$th term $2n + 1$ is $45$? Give its position $n$.",
+      "answer_key": {
+        "value": 22,
+        "kind": "position"
+      },
+      "solution_md": "Solve $2n + 1 = 45$: $2n = 44$, so $n = 22$. It is the $22$nd term. $91$ is the $45$th term, which answers a different question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-1", "fluency"]
+    },
+    {
+      "ref": "e10-nth-term-eight",
+      "type": "exact",
+      "stem_md": "Find the $n$th term of $7$, $15$, $23$, $31$, ... Write it in its simplest form, such as $5n + 1$.",
+      "answer_key": {
+        "accepted": ["8n - 1", "term = 8n - 1", "T = 8n - 1", "nth term = 8n - 1"]
+      },
+      "solution_md": "The difference is $8$, so compare with $8n$: $8$, $16$, $24$, $32$. Each term is $1$ less ($7 - 8 = -1$), so the $n$th term is $8n - 1$. Check: $8 \\times 4 - 1 = 31$. $8n + 7$ uses the first term as the adjustment.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e13-which-pattern",
+      "type": "numeric",
+      "stem_md": "Pattern $n$ is a row of $n$ white tiles with a border of tiles all round, as in the lesson. It uses $2n + 6$ border tiles. Which pattern uses $48$ border tiles?",
+      "answer_key": {
+        "value": 21,
+        "kind": "position"
+      },
+      "solution_md": "Solve $2n + 6 = 48$: $2n = 42$, so $n = 21$. Pattern $21$. Dividing $48$ by $2$ without taking away $6$ gives $24$, which is wrong: pattern $24$ uses $54$ border tiles.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-2", "multi-step", "patterns"]
+    },
+    {
+      "ref": "e14-first-over-100",
+      "type": "numeric",
+      "stem_md": "The $n$th term of a sequence is $9n + 4$. What is the first term that is greater than $100$?",
+      "answer_key": {
+        "value": 103
+      },
+      "solution_md": "Solve $9n + 4 > 100$: $9n > 96$, so $n > 10.67$. The first whole position is $n = 11$, and the term is $9 \\times 11 + 4 = 103$. The $10$th term is $94$, which is less than $100$. The answer is the term $103$, not its position $11$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-2", "multi-step"]
+    },
+    {
+      "ref": "e17-omar",
+      "type": "mcq",
+      "stem_md": "Fares says: \"The $n$th term of $5$, $9$, $13$, $17$, ... is $n + 4$, because you add $4$ each time.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Fares is right"
+        },
+        {
+          "id": "b",
+          "text_md": "Fares is wrong: $n + 4$ gives $5$, $6$, $7$, ... The $n$th term is $4n + 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "Fares is wrong: the $n$th term is $4n + 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "Fares is wrong: the $n$th term is $5n + 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Test Fares's rule: $n + 4$ gives $5$, $6$, $7$, which goes up by $1$, not $4$. The difference $4$ goes in front of $n$: compare with $4n$ ($4$, $8$, $12$, $16$); each term is $1$ more, so the $n$th term is $4n + 1$. $4n + 5$ gives $9$ first, and $5n + 4$ goes up by $5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-3", "find the mistake", "explain"]
+    },
+    {
+      "ref": "e18-same-term",
+      "type": "numeric",
+      "stem_md": "Sequence A has $n$th term $5n + 3$. Sequence B has $n$th term $47 - 6n$. At one position the two sequences have the same term. What is that term?",
+      "answer_key": {
+        "value": 23
+      },
+      "solution_md": "Set them equal: $5n + 3 = 47 - 6n$. Add $6n$ to both sides: $11n + 3 = 47$. Take $3$: $11n = 44$, so $n = 4$. The term is $5 \\times 4 + 3 = 23$; check $47 - 6 \\times 4 = 23$. The question asks for the term, $23$, not the position, $4$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-3", "problem solving", "multi-step"]
+    },
+    {
+      "ref": "e19-laila-sticks",
+      "type": "numeric",
+      "stem_md": "Pattern $1$ of a design uses $9$ sticks, pattern $2$ uses $14$ sticks and pattern $3$ uses $19$ sticks. Zeina has $200$ sticks. What is the largest pattern number she can make?",
+      "answer_key": {
+        "value": 39,
+        "kind": "position"
+      },
+      "solution_md": "The difference is $5$ and $9 - 5 = 4$, so pattern $n$ uses $5n + 4$ sticks. She needs $5n + 4 \\le 200$, so $5n \\le 196$ and $n \\le 39.2$. The largest whole $n$ is $39$: it uses $5 \\times 39 + 4 = 199$ sticks. Pattern $40$ needs $204$, too many. $40$ comes from $200 \\div 5$ without the $4$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["sequences", "nth term", "level-3", "problem solving", "patterns", "context"]
+    }
+  ],
+  "quiz": {
+    "title": "Using the nth term: quiz",
+    "questions": [
+      {
+        "ref": "q01-first-term"
+      },
+      {
+        "ref": "q02-tenth-term"
+      },
+      {
+        "ref": "q03-first-three"
+      },
+      {
+        "ref": "q04-difference"
+      },
+      {
+        "ref": "q05-which-nth-term"
+      },
+      {
+        "ref": "q06-find-nth-term"
+      },
+      {
+        "ref": "q10-sticks"
+      },
+      {
+        "ref": "q13-same-position"
+      },
+      {
+        "ref": "s01-twelfth"
+      },
+      {
+        "ref": "s02-nth-term"
+      },
+      {
+        "ref": "s06-two-terms"
+      },
+      {
+        "ref": "q17-compare-cards"
+      }
+    ]
+  }
+}

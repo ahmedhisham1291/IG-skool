@@ -1,0 +1,249 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Plans and elevations",
+    "summary": "Draw the top, front and side views of a 3D shape."
+  },
+  "questions": [
+    {
+      "ref": "q06-pyramid-front",
+      "type": "mcq",
+      "stem_md": "A square-based pyramid stands on its base, with its apex directly above the centre of the base. What shape is its front elevation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A square"
+        },
+        {
+          "id": "b",
+          "text_md": "A triangle"
+        },
+        {
+          "id": "c",
+          "text_md": "A rectangle"
+        },
+        {
+          "id": "d",
+          "text_md": "A circle"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "From the front you see the bottom edge of the base and two sloping edges that meet at the apex: a triangle. The square is what you see from above, as part of the plan.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "plans and elevations", "pyramids"]
+    },
+    {
+      "ref": "q13-name-from-views",
+      "type": "mcq",
+      "stem_md": "The plan of a solid is a triangle. Its front elevation and its side elevation are both rectangles. Which solid could it be?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A triangular prism standing on one of its triangle ends"
+        },
+        {
+          "id": "b",
+          "text_md": "A triangular pyramid"
+        },
+        {
+          "id": "c",
+          "text_md": "A triangular prism lying on one of its rectangle faces"
+        },
+        {
+          "id": "d",
+          "text_md": "A cuboid"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A triangle seen from above means the top of the solid is a triangle. A prism standing on its triangle end has a triangle on top, and from the front and the side you see its upright rectangles. A triangular pyramid would have triangles as its elevations. A prism lying on a rectangle face has a rectangle as its plan. A cuboid has no triangles at all.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "3d shapes", "plans and elevations"]
+    },
+    {
+      "ref": "e14-front-area",
+      "type": "numeric",
+      "stem_md": "A box is $6$ cm long, $4$ cm wide and $3$ cm high. It stands on a table with its long side facing you. Work out the area of its front elevation.",
+      "answer_key": {
+        "value": 18,
+        "units": ["cm^2", "square cm", "sq cm"]
+      },
+      "solution_md": "From the front you see the length and the height: a rectangle $6$ cm by $3$ cm. Its area is $6 \\times 3 = 18$ cm$^2$. The answer $24$ cm$^2$ is the plan ($6$ by $4$), and $12$ cm$^2$ is the side elevation ($4$ by $3$).",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "plans and elevations", "context"]
+    },
+    {
+      "ref": "s4-cubes-plan",
+      "type": "numeric",
+      "stem_md": "Mona builds a solid from $5$ cubes. Three cubes stand in a row from left to right. A fourth cube stands behind the middle cube. The fifth cube sits on top of the left cube. How many squares does the plan show?",
+      "answer_key": {
+        "value": 4,
+        "units": ["squares"]
+      },
+      "solution_md": "From above, each cube on the table shows one square: the row of $3$ and the cube behind the middle one, $4$ squares. The top cube sits on the left cube, so from above it covers the same square. The plan shows $4$ squares, not $5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "plans and elevations"]
+    },
+    {
+      "ref": "q16-top-view-name",
+      "type": "mcq",
+      "stem_md": "The plan of a solid has another name. Which is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The top view"
+        },
+        {
+          "id": "b",
+          "text_md": "The front view"
+        },
+        {
+          "id": "c",
+          "text_md": "The side elevation"
+        },
+        {
+          "id": "d",
+          "text_md": "The net"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The plan is the view from directly above, so it is also called the **top view** (or plan view). The front view is the front elevation, the side elevation is the side view, and a net is the flat shape that folds into the solid.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "plans and elevations"]
+    },
+    {
+      "ref": "e06-cylinder-front",
+      "type": "mcq",
+      "stem_md": "A tin of ful stands upright on a table. The tin is taller than it is wide. What shape is its front elevation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rectangle"
+        },
+        {
+          "id": "b",
+          "text_md": "A circle"
+        },
+        {
+          "id": "c",
+          "text_md": "A triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "An oval"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "From the front you see the height of the tin and its width, with straight sides: a rectangle. The circle is the plan, the view from above.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "plans and elevations", "curved solids"]
+    },
+    {
+      "ref": "e10-cylinder-plan",
+      "type": "mcq",
+      "stem_md": "A cylinder stands on one of its flat ends. What shape is its plan?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A circle"
+        },
+        {
+          "id": "b",
+          "text_md": "A rectangle"
+        },
+        {
+          "id": "c",
+          "text_md": "A triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "A circle with a dot at its centre"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "From directly above you see the flat circle on top: the plan is a circle. A circle with a dot at its centre is the plan of a cone, where the dot is the apex. The rectangle is the front elevation.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "3d shapes", "plans and elevations", "curved solids"]
+    },
+    {
+      "ref": "e16-cubes-front",
+      "type": "numeric",
+      "stem_md": "Ali builds a solid from cubes. The bottom layer is $4$ cubes in a row, from left to right. The top layer is $2$ cubes, on top of the two cubes on the left. How many squares does the front elevation show?",
+      "answer_key": {
+        "value": 6,
+        "units": ["squares"]
+      },
+      "solution_md": "From the front you see the $4$ cubes of the bottom row and the $2$ cubes on top of them, each as one square: $4 + 2 = 6$ squares. The answer $4$ is the plan, where each top cube hides the cube below it.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "3d shapes", "plans and elevations"]
+    },
+    {
+      "ref": "e27-same-plan",
+      "type": "mcq",
+      "stem_md": "Two solids are each made of cubes. From above, each one looks like $3$ squares in a row. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both solids must be made of exactly $3$ cubes."
+        },
+        {
+          "id": "b",
+          "text_md": "The two solids can be made of different numbers of cubes."
+        },
+        {
+          "id": "c",
+          "text_md": "The two solids must have the same front elevation."
+        },
+        {
+          "id": "d",
+          "text_md": "The two solids must have the same side elevation."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A cube stacked on top of another cube does not change the plan, because from above it hides the cube under it. So one solid could be $3$ cubes in a row, and another could have extra cubes on top: different numbers of cubes, and different front and side elevations, but the same plan. One view is not enough to know a solid.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "3d shapes", "plans and elevations"]
+    }
+  ],
+  "quiz": {
+    "title": "Plans and elevations: quiz",
+    "questions": [
+      {
+        "ref": "q06-pyramid-front"
+      },
+      {
+        "ref": "q13-name-from-views"
+      },
+      {
+        "ref": "e14-front-area"
+      },
+      {
+        "ref": "s4-cubes-plan"
+      },
+      {
+        "ref": "q16-top-view-name"
+      }
+    ]
+  }
+}

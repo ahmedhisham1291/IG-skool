@@ -1,0 +1,208 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Grouping data",
+    "summary": "Group data in classes with clear boundaries."
+  },
+  "questions": [
+    {
+      "ref": "q10-boundary",
+      "type": "mcq",
+      "stem_md": "Heights are grouped in the classes $150 \\le h \\lt 160$ and $160 \\le h \\lt 170$. Which class does a height of $160$ cm go in?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$150 \\le h \\lt 160$"
+        },
+        {
+          "id": "b",
+          "text_md": "$160 \\le h \\lt 170$"
+        },
+        {
+          "id": "c",
+          "text_md": "Both classes"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither class"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$h \\lt 160$ means less than $160$, so $160$ is **not** in the first class. $160 \\le h$ means $160$ or more, so $160$ is in $160 \\le h \\lt 170$. Each value fits in exactly one class.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "grouped data", "class boundaries"]
+    },
+    {
+      "ref": "q11-class-count",
+      "type": "numeric",
+      "stem_md": "Ten pupils run $100$ m. Their times in seconds are $15.2$, $13.8$, $16.0$, $14.9$, $17.3$, $14.0$, $15.9$, $18.1$, $16.4$, $15.0$. How many of the times are in the class $14 \\le t \\lt 16$?",
+      "answer_key": {
+        "value": 5,
+        "units": ["times", "pupils"]
+      },
+      "solution_md": "The class holds times of $14$ s or more but less than $16$ s: $15.2$, $14.9$, $14.0$, $15.9$, $15.0$. That is $5$ times. $14.0$ is in the class, but $16.0$ is not: it goes in $16 \\le t \\lt 18$. Leaving out $14.0$ gives $4$, and adding $16.0$ gives $6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "grouped data", "class boundaries"]
+    },
+    {
+      "ref": "e24-correct-classes",
+      "type": "mcq",
+      "stem_md": "Laila records the times, in seconds, that $30$ pupils take to answer a puzzle. All the times are less than $60$ s. Which classes should she use?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0 \\le t \\le 15$, $15 \\le t \\le 30$, $30 \\le t \\le 45$, $45 \\le t \\le 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0 \\le t \\lt 15$, $15 \\le t \\lt 30$, $30 \\le t \\lt 45$, $45 \\le t \\lt 60$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0 \\le t \\lt 15$, $16 \\le t \\lt 30$, $31 \\le t \\lt 45$, $46 \\le t \\lt 60$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0 \\le t \\lt 15$, $15 \\le t \\lt 30$, $30 \\le t \\lt 45$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "In b each time fits exactly one class and every time below $60$ s is covered. In a, $15$, $30$ and $45$ fit two classes. In c there are gaps: $15.5$ s fits no class. In d there is no class for times from $45$ s to $60$ s.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "grouped data", "class boundaries"]
+    },
+    {
+      "ref": "s05-baby-masses",
+      "type": "numeric",
+      "stem_md": "The masses of $12$ babies born in a Cairo hospital, in kg, are $2.4$, $3.1$, $2.9$, $3.5$, $3.0$, $2.6$, $3.8$, $3.3$, $2.5$, $3.0$, $4.0$, $3.6$. How many masses are in the class $3.0 \\le m \\lt 3.5$?",
+      "answer_key": {
+        "value": 4,
+        "units": ["babies", "masses"]
+      },
+      "solution_md": "Masses of $3.0$ kg or more but less than $3.5$ kg: $3.1$, $3.0$, $3.3$, $3.0$. That is $4$. Both $3.0$ values are included; $3.5$ is not, it goes in the next class. Leaving out the $3.0$ values gives $2$, and adding $3.5$ gives $5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "grouped data", "class boundaries"]
+    },
+    {
+      "ref": "e07-boundary-time",
+      "type": "mcq",
+      "stem_md": "Times are grouped in the classes $10 \\le t \\lt 15$, $15 \\le t \\lt 20$ and $20 \\le t \\lt 25$. Which class does a time of $15$ seconds go in?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10 \\le t \\lt 15$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15 \\le t \\lt 20$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20 \\le t \\lt 25$"
+        },
+        {
+          "id": "d",
+          "text_md": "Both of the first two classes"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$t \\lt 15$ leaves $15$ out of the first class. $15 \\le t$ includes $15$, so it goes in $15 \\le t \\lt 20$. A value fits in one class only.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "grouped data", "class boundaries"]
+    },
+    {
+      "ref": "e09-class-count",
+      "type": "numeric",
+      "stem_md": "The heights of ten pupils in cm are $152.0$, $147.3$, $163.2$, $158.6$, $150.0$, $141.8$, $155.5$, $168.4$, $157.1$, $145.9$. How many heights are in the class $150 \\le h \\lt 160$?",
+      "answer_key": {
+        "value": 5,
+        "units": ["heights", "pupils"]
+      },
+      "solution_md": "The class holds heights from $150$ cm up to but not including $160$ cm: $152.0$, $158.6$, $150.0$, $155.5$, $157.1$. That is $5$. $150.0$ is included because of the sign $\\le$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "grouped data"]
+    },
+    {
+      "ref": "e13-class-boundaries",
+      "type": "numeric",
+      "stem_md": "Sixteen pupils do a puzzle. Their times in minutes are $21.4$, $19.8$, $25.0$, $22.7$, $20.0$, $18.3$, $24.9$, $23.5$, $26.1$, $20.6$, $17.2$, $25.3$, $22.0$, $19.5$, $24.1$, $21.9$. The times are grouped in classes of width $5$ minutes, $15 \\le t \\lt 20$, $20 \\le t \\lt 25$ and $25 \\le t \\lt 30$. What is the frequency of the class $20 \\le t \\lt 25$?",
+      "answer_key": {
+        "value": 9,
+        "units": ["times", "pupils"]
+      },
+      "solution_md": "Times of $20$ or more but less than $25$: $21.4$, $22.7$, $20.0$, $24.9$, $23.5$, $20.6$, $22.0$, $24.1$, $21.9$. That is $9$. $20.0$ is in this class; $25.0$ is not, it goes in $25 \\le t \\lt 30$. Check: $15 \\le t \\lt 20$ has $4$, $25 \\le t \\lt 30$ has $3$, and $4 + 9 + 3 = 16$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "grouped data", "class boundaries"]
+    },
+    {
+      "ref": "e18-number-of-classes",
+      "type": "numeric",
+      "stem_md": "Heights are grouped in classes of width $5$ cm, starting with $130 \\le h \\lt 135$. The last class is $155 \\le h \\lt 160$. How many classes are there?",
+      "answer_key": {
+        "value": 6,
+        "units": ["classes"]
+      },
+      "solution_md": "The classes start at $130$, $135$, $140$, $145$, $150$ and $155$: that is $6$ classes. Working out $(160 - 130) \\div 5 = 6$ gives the same. Counting the boundaries gives $7$, which is one too many.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "grouped data"]
+    },
+    {
+      "ref": "e20-two-classes",
+      "type": "numeric",
+      "stem_md": "The masses of $20$ apples in grams are $118$, $135$, $152$, $120$, $147$, $160$, $128$, $139$, $165$, $141$, $112$, $156$, $133$, $149$, $171$, $126$, $140$, $159$, $137$, $104$. They are grouped in the classes $100 \\le m \\lt 120$, $120 \\le m \\lt 140$, $140 \\le m \\lt 160$ and $160 \\le m \\lt 180$. How many apples have a mass of at least $120$ g but less than $160$ g?",
+      "answer_key": {
+        "value": 14,
+        "units": ["apples"]
+      },
+      "solution_md": "These apples are in two classes. $120 \\le m \\lt 140$: $135$, $120$, $128$, $139$, $133$, $126$, $137$, so $7$. $140 \\le m \\lt 160$: $152$, $147$, $141$, $156$, $149$, $140$, $159$, so $7$. Total $7 + 7 = 14$. The apple of $160$ g is not included: it is in $160 \\le m \\lt 180$. Counting it gives $15$, and leaving out $120$ and $140$ gives $12$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "grouped data", "class boundaries", "multi-step"]
+    },
+    {
+      "ref": "e21-new-heights",
+      "type": "numeric",
+      "stem_md": "A frequency table of pupils' heights shows: $140 \\le h \\lt 150$: $4$, $150 \\le h \\lt 160$: $9$, $160 \\le h \\lt 170$: $6$, $170 \\le h \\lt 180$: $1$. Two more pupils are measured: $150.0$ cm and $170.0$ cm. After adding them, how many pupils are at least $160$ cm tall?",
+      "answer_key": {
+        "value": 8,
+        "units": ["pupils", "people", "children", "students"]
+      },
+      "solution_md": "$150.0$ goes in $150 \\le h \\lt 160$, so it is not at least $160$. $170.0$ goes in $170 \\le h \\lt 180$, which now has $2$. Pupils at least $160$ cm: $6 + 2 = 8$. Counting both new pupils gives $9$, but $150.0$ cm is less than $160$ cm. Leaving out the pupil of $170.0$ cm gives $7$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "grouped data", "class boundaries", "multi-step"]
+    }
+  ],
+  "quiz": {
+    "title": "Grouping data: quiz",
+    "questions": [
+      {
+        "ref": "q10-boundary"
+      },
+      {
+        "ref": "q11-class-count"
+      },
+      {
+        "ref": "e24-correct-classes"
+      },
+      {
+        "ref": "s05-baby-masses"
+      }
+    ]
+  }
+}

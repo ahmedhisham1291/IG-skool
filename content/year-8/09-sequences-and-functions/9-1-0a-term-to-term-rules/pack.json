@@ -1,0 +1,484 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Term-to-term rules",
+    "summary": "Make a sequence from its first term and a term-to-term rule."
+  },
+  "questions": [
+    {
+      "ref": "gs-01-next-add",
+      "type": "numeric",
+      "stem_md": "Write the next term of the sequence $4, 11, 18, 25, \\dots$",
+      "answer_key": {
+        "value": 32
+      },
+      "solution_md": "The terms go up by $7$ each time: $11 - 4 = 7$. So the next term is $25 + 7 = 32$. Check: $32 - 25 = 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-02-rule-subtract",
+      "type": "mcq",
+      "stem_md": "What is the term-to-term rule of $61, 55, 49, 43, \\dots$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "add $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "subtract $6$"
+        },
+        {
+          "id": "c",
+          "text_md": "subtract $5$"
+        },
+        {
+          "id": "d",
+          "text_md": "subtract $12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each term is $6$ less than the one before: $61 - 55 = 6$, $55 - 49 = 6$. So the rule is subtract $6$. The terms go down, so it cannot be add $6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-03-generate-multiply",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $5$ and the rule \\\"multiply by $2$\\\". What is its 4th term?",
+      "answer_key": {
+        "value": 40
+      },
+      "solution_md": "$5$, then $5 \\times 2 = 10$, $10 \\times 2 = 20$, $20 \\times 2 = 40$. The 4th term is $40$. $80$ is the 5th term: count the first term as term $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "generating terms"]
+    },
+    {
+      "ref": "gs-06-missing-one",
+      "type": "numeric",
+      "stem_md": "Find the missing term of the linear sequence $12, \\square, 30, 39$.",
+      "answer_key": {
+        "value": 21
+      },
+      "solution_md": "The difference is $39 - 30 = 9$. So the missing term is $12 + 9 = 21$. Check: $21 + 9 = 30$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "missing terms"]
+    },
+    {
+      "ref": "gs-09-position-rule",
+      "type": "numeric",
+      "stem_md": "A sequence has the position-to-term rule term $= 2n + 7$. What is its 5th term?",
+      "answer_key": {
+        "value": 17
+      },
+      "solution_md": "Put $n = 5$: $2 \\times 5 + 7 = 10 + 7 = 17$. $24$ comes from $2 \\times (5 + 7)$: do the multiplication first, then add $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-10-below-zero",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $8$ and the rule \\\"subtract $5$\\\". What is its 4th term?",
+      "answer_key": {
+        "value": -7
+      },
+      "solution_md": "$8 - 5 = 3$, $3 - 5 = -2$, $-2 - 5 = -7$. The 4th term is $-7$. The sequence keeps going below zero; $7$ has lost its minus sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "generating terms", "negative numbers"]
+    },
+    {
+      "ref": "gs-12-find-mistake-multiply",
+      "type": "mcq",
+      "stem_md": "Rawan says the next term of $2, 6, 18, \\dots$ is $30$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rawan is right: the rule is add $12$."
+        },
+        {
+          "id": "b",
+          "text_md": "Rawan is wrong: the rule is multiply by $3$, so the next term is $54$."
+        },
+        {
+          "id": "c",
+          "text_md": "Rawan is wrong: the rule is add $4$, so the next term is $22$."
+        },
+        {
+          "id": "d",
+          "text_md": "Rawan is wrong: the rule is multiply by $2$, so the next term is $36$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$6 = 2 \\times 3$ and $18 = 6 \\times 3$, so the rule is multiply by $3$ and the next term is $18 \\times 3 = 54$. Rawan added $12$, the last difference, but the differences $4$ and $12$ are not equal, so the rule does not add.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "find the mistake", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-13-position-subtract",
+      "type": "numeric",
+      "stem_md": "A sequence has the position-to-term rule term $= 20 - 2n$. What is its 3rd term?",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "Put $n = 3$: $20 - 2 \\times 3 = 20 - 6 = 14$. $54$ comes from $(20 - 2) \\times 3$: multiply first, then subtract.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-27-bike-hire",
+      "type": "numeric",
+      "stem_md": "A bike hire shop in Port Said charges $15$ pounds plus $5$ pounds for each hour. The cost for $n$ hours is $5n + 15$ pounds. How much do $8$ hours cost, in pounds?",
+      "answer_key": {
+        "value": 55,
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "£", "egyptian pounds"]
+      },
+      "solution_md": "Put $n = 8$: $5 \\times 8 + 15 = 40 + 15 = 55$ pounds. $115$ comes from $5 \\times (8 + 15)$: multiply first, then add $15$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "context", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-32-generate-add",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $9$ and the rule \\\"add $8$\\\". What is its 4th term?",
+      "answer_key": {
+        "value": 33
+      },
+      "solution_md": "$9, 17, 25, 33$. The 4th term is $33$. $41$ is the 5th term.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "generating terms"]
+    },
+    {
+      "ref": "gs-33-position-seventh",
+      "type": "numeric",
+      "stem_md": "A sequence has the position-to-term rule term $= 4n - 1$. What is its 7th term?",
+      "answer_key": {
+        "value": 27
+      },
+      "solution_md": "Put $n = 7$: $4 \\times 7 - 1 = 28 - 1 = 27$. $46$ reads $4n$ as $47$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-34-two-gaps-down",
+      "type": "numeric",
+      "stem_md": "The linear sequence $50, \\square, \\square, 29$ has two missing terms. What is its 2nd term?",
+      "answer_key": {
+        "value": 43
+      },
+      "solution_md": "From $50$ to $29$ there are $3$ jumps. $50 - 29 = 21$ and $21 \\div 3 = 7$, so the rule is subtract $7$. The terms are $50, 43, 36, 29$. The 2nd term is $43$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "missing terms", "multi-step"]
+    },
+    {
+      "ref": "gs-37-over-hundred",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $5$ and the rule \\\"multiply by $2$, then subtract $4$\\\". What is the first term that is bigger than $100$?",
+      "answer_key": {
+        "value": 132
+      },
+      "solution_md": "$5 \\times 2 - 4 = 6$, $6 \\times 2 - 4 = 8$, $8 \\times 2 - 4 = 12$, then $20$, $36$, $68$, $132$. The first term bigger than $100$ is $132$. $136$ forgets to subtract $4$ at the last step.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-3", "problem solving", "generating terms", "multi-step"]
+    },
+    {
+      "ref": "gs-40-fraction-step",
+      "type": "numeric",
+      "stem_md": "Write the next term of the linear sequence $1\\frac{1}{2}, 2\\frac{1}{4}, 3, 3\\frac{3}{4}, \\dots$",
+      "answer_key": {
+        "value": 4.5,
+        "allow_fraction": true
+      },
+      "solution_md": "The difference is $2\\frac{1}{4} - 1\\frac{1}{2} = \\frac{3}{4}$, and it is the same for every pair. So the rule is add $\\frac{3}{4}$: $3\\frac{3}{4} + \\frac{3}{4} = 4\\frac{2}{4} = 4\\frac{1}{2}$. $4\\frac{1}{4}$ adds only $\\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule", "fractions"]
+    },
+    {
+      "ref": "gs-41-decimal-rule",
+      "type": "mcq",
+      "stem_md": "What is the term-to-term rule of $7.3, 6.9, 6.5, 6.1, \\dots$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "subtract $0.4$"
+        },
+        {
+          "id": "b",
+          "text_md": "subtract $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "add $0.4$"
+        },
+        {
+          "id": "d",
+          "text_md": "subtract $0.04$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$7.3 - 6.9 = 0.4$, $6.9 - 6.5 = 0.4$ and $6.5 - 6.1 = 0.4$. The terms go down, so the rule is subtract $0.4$. Subtract $4$ would give $3.3$ after $7.3$, and add $0.4$ would make the terms go up.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule", "decimals"]
+    },
+    {
+      "ref": "gs-54-fraction-down",
+      "type": "numeric",
+      "stem_md": "Write the next term of the linear sequence $10, 9\\frac{1}{3}, 8\\frac{2}{3}, 8, \\dots$ as a mixed number.",
+      "answer_key": {
+        "value": 7.3333,
+        "allow_fraction": true,
+        "tolerance": {
+          "abs": 0.001
+        }
+      },
+      "solution_md": "Each term is $\\frac{2}{3}$ less than the one before, so the rule is subtract $\\frac{2}{3}$: $8 - \\frac{2}{3} = 7\\frac{1}{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule", "fractions"]
+    },
+    {
+      "ref": "gs-14-sixth-term",
+      "type": "numeric",
+      "stem_md": "The sequence $17, 23, 29, 35, \\dots$ continues with the same rule. What is its 6th term?",
+      "answer_key": {
+        "value": 47
+      },
+      "solution_md": "The rule is add $6$. The 5th term is $35 + 6 = 41$ and the 6th term is $41 + 6 = 47$. $41$ is the 5th term.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-15-rule-multiply",
+      "type": "mcq",
+      "stem_md": "What is the term-to-term rule of $4, 12, 36, 108, \\dots$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "add $8$"
+        },
+        {
+          "id": "b",
+          "text_md": "multiply by $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "multiply by $4$"
+        },
+        {
+          "id": "d",
+          "text_md": "add $24$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$4 \\times 3 = 12$, $12 \\times 3 = 36$, $36 \\times 3 = 108$. The rule is multiply by $3$. Add $8$ works only for the first step: $12 + 8 = 20$, not $36$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-16-generate-subtract",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $40$ and the rule \\\"subtract $6$\\\". What is its 5th term?",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "$40, 34, 28, 22, 16$. The 5th term is $16$. $10$ is the 6th term: the first term counts as term $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "generating terms"]
+    },
+    {
+      "ref": "gs-18-position-third",
+      "type": "numeric",
+      "stem_md": "A sequence has the position-to-term rule term $= 5n - 2$. What is its 3rd term?",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "Put $n = 3$: $5 \\times 3 - 2 = 15 - 2 = 13$. Reading $5n$ as the digits $5$ and $3$ gives $53 - 2 = 51$: $5n$ means $5 \\times n$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "position-to-term rule"]
+    },
+    {
+      "ref": "gs-19-missing-down",
+      "type": "numeric",
+      "stem_md": "Find the missing term of the linear sequence $45, 38, \\square, 24$.",
+      "answer_key": {
+        "value": 31
+      },
+      "solution_md": "The rule is subtract $7$: $45 - 38 = 7$. So the missing term is $38 - 7 = 31$. Check: $31 - 7 = 24$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "missing terms"]
+    },
+    {
+      "ref": "gs-22-two-gaps",
+      "type": "numeric",
+      "stem_md": "The linear sequence $6, \\square, \\square, 33$ has two missing terms. What is its 3rd term?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "From $6$ to $33$ there are $3$ jumps. $33 - 6 = 27$ and $27 \\div 3 = 9$. The terms are $6, 15, 24, 33$, so the 3rd term is $24$. Dividing by $2$ gives jumps of $13.5$, which miss $33$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "missing terms", "multi-step"]
+    },
+    {
+      "ref": "gs-23-two-step-rule",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $3$ and the rule \\\"multiply by $2$, then subtract $1$\\\". What is its 4th term?",
+      "answer_key": {
+        "value": 17
+      },
+      "solution_md": "$3 \\times 2 - 1 = 5$, $5 \\times 2 - 1 = 9$, $9 \\times 2 - 1 = 17$. The 4th term is $17$. $24$ multiplies three times and forgets to subtract $1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "multi-step", "generating terms"]
+    },
+    {
+      "ref": "gs-29-overtake",
+      "type": "numeric",
+      "stem_md": "Sequence A has first term $1$ and the rule \\\"multiply by $2$\\\". Sequence B has first term $20$ and the rule \\\"add $10$\\\". At which position is the term of A first bigger than the term of B? Write the position as a number.",
+      "answer_key": {
+        "value": 8,
+        "kind": "position"
+      },
+      "solution_md": "List both. A: $1, 2, 4, 8, 16, 32, 64, 128$. B: $20, 30, 40, 50, 60, 70, 80, 90$. At position 7, $64$ is still less than $80$. At position 8, $128$ is bigger than $90$. So the answer is position 8.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["sequences", "level-3", "problem solving", "generating terms", "multi-step"]
+    },
+    {
+      "ref": "gs-39-next-below-zero",
+      "type": "numeric",
+      "stem_md": "Write the next term of the sequence $3, 1, -1, -3, \\dots$",
+      "answer_key": {
+        "value": -5
+      },
+      "solution_md": "The terms go down by $2$ each time: $1 - 3 = -2$. So the next term is $-3 - 2 = -5$. Check: $-5$ is $2$ less than $-3$. The answer $-1$ adds $2$ to $-3$, and $5$ has lost its minus sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "term-to-term rule", "negative numbers"]
+    },
+    {
+      "ref": "gs-48-doubling-mistake",
+      "type": "mcq",
+      "stem_md": "The 3rd term of a sequence is $20$ and the rule is \\\"multiply by $2$\\\". Yehia says the 6th term is $40$, because $6$ is double $3$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yehia is right: the position doubled, so the term doubles."
+        },
+        {
+          "id": "b",
+          "text_md": "Yehia is wrong: there are $3$ steps, so the 6th term is $20 \\times 2 \\times 2 \\times 2 = 160$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yehia is wrong: the 6th term is $20 + 3 \\times 2 = 26$."
+        },
+        {
+          "id": "d",
+          "text_md": "Yehia is wrong: the 6th term is $20 \\times 6 = 120$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "From the 3rd term to the 6th term the rule is used $3$ times: $40$, $80$, $160$. So the 6th term is $160$. Doubling the position does not double the term. Option c adds instead of multiplying, and option d multiplies by the position.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "find the mistake", "term-to-term rule"]
+    },
+    {
+      "ref": "gs-52-missing-decimal",
+      "type": "numeric",
+      "stem_md": "Find the missing term of the linear sequence $2.4, 3.1, \\square, 4.5$.",
+      "answer_key": {
+        "value": 3.8
+      },
+      "solution_md": "The difference is $3.1 - 2.4 = 0.7$. So the missing term is $3.1 + 0.7 = 3.8$. Check: $3.8 + 0.7 = 4.5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "missing terms", "decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Term-to-term rules: quiz",
+    "questions": [
+      {
+        "ref": "gs-01-next-add"
+      },
+      {
+        "ref": "gs-02-rule-subtract"
+      },
+      {
+        "ref": "gs-03-generate-multiply"
+      },
+      {
+        "ref": "gs-06-missing-one"
+      },
+      {
+        "ref": "gs-09-position-rule"
+      },
+      {
+        "ref": "gs-10-below-zero"
+      },
+      {
+        "ref": "gs-12-find-mistake-multiply"
+      },
+      {
+        "ref": "gs-13-position-subtract"
+      },
+      {
+        "ref": "gs-27-bike-hire"
+      },
+      {
+        "ref": "gs-32-generate-add"
+      },
+      {
+        "ref": "gs-33-position-seventh"
+      },
+      {
+        "ref": "gs-34-two-gaps-down"
+      },
+      {
+        "ref": "gs-37-over-hundred"
+      },
+      {
+        "ref": "gs-40-fraction-step"
+      },
+      {
+        "ref": "gs-41-decimal-rule"
+      },
+      {
+        "ref": "gs-54-fraction-down"
+      }
+    ]
+  }
+}

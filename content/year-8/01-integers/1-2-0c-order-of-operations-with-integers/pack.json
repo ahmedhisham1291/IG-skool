@@ -1,0 +1,137 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Order of operations with integers",
+    "summary": "Work out a calculation with negatives, brackets and indices in the right order."
+  },
+  "questions": [
+    {
+      "ref": "estimate-product",
+      "type": "mcq",
+      "stem_md": "Round each number to the nearest $10$. Which is the best estimate of $(-61) \\times 19$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1200$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1200$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-120$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-12\\,000$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Round each number to the nearest $10$: $-61 \\approx -60$ and $19 \\approx 20$.\n\n$(-60) \\times 20 = -1200$. The signs are different, so the answer is negative.\n\n(The exact answer is $-1159$.)",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "reasoning", "estimation"]
+    },
+    {
+      "ref": "siwa-temperature",
+      "type": "numeric",
+      "stem_md": "At 22:00 the temperature in a desert camp near Siwa is $2\\,^\\circ$C. It falls by $3\\,^\\circ$C every hour. What is the temperature at 02:00 the next morning?",
+      "answer_key": {
+        "value": -10,
+        "units": ["°C", "degrees", "degrees c", "C", "ºC"]
+      },
+      "solution_md": "From 22:00 to 02:00 is $4$ hours.\n\nThe change is $4 \\times (-3) = -12\\,^\\circ$C.\n\nThe temperature is $2 + (-12) = -10\\,^\\circ$C.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "problem solving", "context"]
+    },
+    {
+      "ref": "bodmas-bracket-place",
+      "type": "exact",
+      "stem_md": "Put **one** pair of brackets into $-2 \\times 5 - 8 \\div 2$ so that the answer is $3$. Write the whole calculation with your brackets.",
+      "answer_key": {
+        "accepted": ["-2*(5-8)/2", "(-2)*(5-8)/2", "-2*(5-8)/2=3"]
+      },
+      "solution_md": "Without brackets: $-10 - 4 = -14$.\n\nBrackets round $5 - 8$: $-2 \\times (5 - 8) \\div 2 = -2 \\times (-3) \\div 2 = 6 \\div 2 = 3$. This works.\n\nCheck the other places: $(-2 \\times 5 - 8) \\div 2 = -18 \\div 2 = -9$, and $-2 \\times (5 - 8 \\div 2) = -2 \\times 1 = -2$.\n\nThe answer is $-2 \\times (5 - 8) \\div 2$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-3", "multi-step", "reasoning"]
+    },
+    {
+      "ref": "estimate-square-negative",
+      "type": "numeric",
+      "stem_md": "Estimate $(-5.9)^2$ by first rounding $-5.9$ to the nearest whole number.",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "$-5.9$ rounds to $-6$.\n\n$(-6)^2 = (-6) \\times (-6) = 36$: a negative times a negative is positive.\n\n$-36$ forgets that the bracket is squared, so the sign is squared too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "estimation", "indices"]
+    },
+    {
+      "ref": "estimate-quotient",
+      "type": "numeric",
+      "stem_md": "Estimate the value of $(-397) \\div 19$ by first rounding each number to the nearest $10$.",
+      "answer_key": {
+        "value": -20
+      },
+      "solution_md": "Round each number: $-397$ is about $-400$, and $19$ is about $20$.\n\n$-400 \\div 20 = -20$, because $400 \\div 20 = 20$ and the signs are different.\n\nThe estimate is **$-20$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "estimation", "level-2"]
+    },
+    {
+      "ref": "index-order",
+      "type": "numeric",
+      "stem_md": "Work out $(-4)^2 - 3 \\times (-2)$.",
+      "answer_key": {
+        "value": 22
+      },
+      "solution_md": "Index first: $(-4)^2 = 16$.\n\nThen multiply: $3 \\times (-2) = -6$.\n\nThen subtract: $16 - (-6) = 16 + 6 = 22$.\n\n$10$ comes from $16 - 6$ (the sign of $-6$ was dropped); $-10$ comes from $-16 + 6$ (squaring $-4$ to $-16$).",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "integers",
+        "multiplying and dividing",
+        "level-2",
+        "multi-step",
+        "order of operations",
+        "indices"
+      ]
+    },
+    {
+      "ref": "estimate-nearest-ten",
+      "type": "numeric",
+      "stem_md": "Round each number to the nearest $10$ to estimate $(-48) \\times (-31)$.",
+      "answer_key": {
+        "value": 1500
+      },
+      "solution_md": "$-48$ rounds to $-50$ and $-31$ rounds to $-30$.\n\n$(-50) \\times (-30) = 1500$: the signs are the same, so the answer is positive.\n\n$-1500$ has the wrong sign; $1488$ is the exact answer, not the estimate.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["integers", "multiplying and dividing", "level-2", "estimation"]
+    }
+  ],
+  "quiz": {
+    "title": "Order of operations with integers: quiz",
+    "questions": [
+      {
+        "ref": "estimate-product"
+      },
+      {
+        "ref": "siwa-temperature"
+      },
+      {
+        "ref": "bodmas-bracket-place"
+      },
+      {
+        "ref": "estimate-square-negative"
+      }
+    ]
+  }
+}

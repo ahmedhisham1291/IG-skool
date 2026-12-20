@@ -10,6 +10,7 @@ import {
   parseYearCourses,
   placeLessons,
   YEAR_BOOKS_FILE,
+  foldersOfBooks,
   YEAR_COURSES_FILE,
 } from '@ig-skool/shared';
 
@@ -66,10 +67,15 @@ export function booksOf(yearDir) {
 /** Sets `place` on the lessons of one year when the year has books (null otherwise). */
 function placeYear(yearLessons, books) {
   const places = books ? placeLessons(books, yearLessons) : new Map();
+  const folders = books ? foldersOfBooks(books) : new Map();
   for (const l of yearLessons) {
     l.place = places.get(l.folder) ?? null;
+    /** The book unit a unit folder belongs to wholly (docs/adr/0112), for its unit test. */
+    l.unitSection = folders.get(l.key.split('/')[1]) ?? null;
     /** The book of the lesson's unit folder, for the unit's end-of-unit test. */
-    l.unitBook = books ? books.main.title : null;
+    l.unitBook = l.unitSection?.book ?? (books ? books.main.title : null);
+    /** The year's main book: only its units may take over a unit without a book (A-27). */
+    l.mainBook = books ? books.main.title : null;
   }
 }
 

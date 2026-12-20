@@ -1,0 +1,189 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Linear and non-linear sequences",
+    "summary": "Tell a linear sequence from a non-linear one."
+  },
+  "questions": [
+    {
+      "ref": "gs-04-which-linear",
+      "type": "mcq",
+      "stem_md": "Which sequence is linear?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2, 4, 8, 16, \\dots$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3, 7, 11, 15, \\dots$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1, 4, 9, 16, \\dots$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1, 2, 4, 7, \\dots$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A linear sequence has the same difference every time. $3, 7, 11, 15$ adds $4$ each time. The others have differences that change: $2, 4, 8$ and $3, 5, 7$ and $1, 2, 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "linear sequences"]
+    },
+    {
+      "ref": "gs-11-changing-differences",
+      "type": "numeric",
+      "stem_md": "Find the next term of the sequence $3, 5, 9, 15, 23, \\dots$",
+      "answer_key": {
+        "value": 33
+      },
+      "solution_md": "The differences are $2, 4, 6, 8$. They go up by $2$, so the next difference is $10$. $23 + 10 = 33$. $31$ keeps adding $8$, but the differences grow.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "non-linear sequences"]
+    },
+    {
+      "ref": "gs-28-linear-claim",
+      "type": "mcq",
+      "stem_md": "Yehia says $1, 3, 6, 10, \\dots$ is a linear sequence because the terms go up every time. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yehia is right: a sequence that goes up is linear."
+        },
+        {
+          "id": "b",
+          "text_md": "Yehia is wrong: the differences $2, 3, 4$ change, so it is not linear."
+        },
+        {
+          "id": "c",
+          "text_md": "Yehia is wrong: a linear sequence must start at $0$."
+        },
+        {
+          "id": "d",
+          "text_md": "Yehia is wrong: it has odd and even terms, so it is not linear."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A linear sequence has the same difference every time. Here the differences are $2, 3, 4$, which change. So the sequence is not linear, even though it goes up. These are the triangular numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "explain", "linear sequences"]
+    },
+    {
+      "ref": "gs-36-differences-one-up",
+      "type": "numeric",
+      "stem_md": "Find the next term of the sequence $1, 2, 4, 7, 11, \\dots$",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "The differences are $1, 2, 3, 4$, so the next difference is $5$. $11 + 5 = 16$. $15$ keeps adding $4$, but the differences grow by $1$ each time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "non-linear sequences"]
+    },
+    {
+      "ref": "gs-21-difference",
+      "type": "numeric",
+      "stem_md": "The sequence $2, 9, 16, 23, \\dots$ is linear. What is its difference?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "$9 - 2 = 7$, $16 - 9 = 7$ and $23 - 16 = 7$. The difference is $7$ every time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-1", "fluency", "linear sequences"]
+    },
+    {
+      "ref": "gs-26-differences-grow",
+      "type": "numeric",
+      "stem_md": "Find the 7th term of the sequence $5, 6, 9, 14, 21, \\dots$",
+      "answer_key": {
+        "value": 41
+      },
+      "solution_md": "The differences are $1, 3, 5, 7$. They go up by $2$, so the next two are $9$ and $11$. The 6th term is $21 + 9 = 30$ and the 7th term is $30 + 11 = 41$. $35$ keeps adding $7$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "non-linear sequences", "multi-step"]
+    },
+    {
+      "ref": "gs-31-growing-differences",
+      "type": "numeric",
+      "stem_md": "In a sequence the differences go up by $2$ each time. The first three terms are $4, 7, 12$. What is the 6th term?",
+      "answer_key": {
+        "value": 39
+      },
+      "solution_md": "The differences are $3$ and $5$, so the next are $7, 9, 11$. The terms are $4, 7, 12, 19, 28, 39$. The 6th term is $39$. $27$ keeps adding $5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-3", "problem solving", "non-linear sequences"]
+    },
+    {
+      "ref": "gs-50-is-it-a-term",
+      "type": "mcq",
+      "stem_md": "The linear sequence $4.5, 6, 7.5, 9, \\dots$ goes on with the same rule. Is $40$ a term of this sequence?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes: it is the 24th term."
+        },
+        {
+          "id": "b",
+          "text_md": "No: $40 - 4.5 = 35.5$, and $35.5$ is not a whole number of steps of $1.5$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yes: the terms keep going up, so every number above $4.5$ is a term."
+        },
+        {
+          "id": "d",
+          "text_md": "No: every term of this sequence is a decimal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The rule is add $1.5$, so every term is $4.5$ plus a whole number of steps of $1.5$. $40 - 4.5 = 35.5$ and $35.5 \\div 1.5 = 23.66\\dots$, not a whole number, so $40$ is not a term. The terms near it are $39$ (the 24th) and $40.5$. Option d is false: $6$ and $9$ are terms.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "linear sequences", "decimals"]
+    },
+    {
+      "ref": "gs-51-first-over-ten",
+      "type": "numeric",
+      "stem_md": "A sequence has first term $0.6$ and the rule \\\"add $0.8$\\\". What is the first term that is greater than $10$?",
+      "answer_key": {
+        "value": 10.2
+      },
+      "solution_md": "After $k$ steps the term is $0.6 + 0.8k$. For more than $10$ you need $0.8k > 9.4$, so $k > 11.75$ and $k = 12$. The term is $0.6 + 0.8 \\times 12 = 0.6 + 9.6 = 10.2$. The term before it is $9.4$, which is less than $10$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["sequences", "level-2", "reasoning", "linear sequences", "decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Linear and non-linear sequences: quiz",
+    "questions": [
+      {
+        "ref": "gs-04-which-linear"
+      },
+      {
+        "ref": "gs-11-changing-differences"
+      },
+      {
+        "ref": "gs-28-linear-claim"
+      },
+      {
+        "ref": "gs-36-differences-one-up"
+      }
+    ]
+  }
+}

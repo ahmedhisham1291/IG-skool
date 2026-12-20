@@ -92,7 +92,7 @@ test('only the main book carries the take-over sign, and the sign is not in the 
     ],
   );
   // The sign flipped (as if the other book were the main one): the same pack hash.
-  const flipped = await readLesson({ ...lesson, unitBook: 'Learner 9' }, config);
+  const flipped = await readLesson({ ...lesson, mainBook: 'Learner 9' }, config);
   assert.deepEqual(
     signs(flipped).map((s) => s.adopt),
     [false, true],

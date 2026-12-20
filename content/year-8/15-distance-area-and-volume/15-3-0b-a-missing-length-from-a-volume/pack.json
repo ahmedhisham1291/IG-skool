@@ -1,0 +1,126 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "A missing length from a volume",
+    "summary": "Work backwards from a volume to a missing length."
+  },
+  "questions": [
+    {
+      "ref": "q13-missing-height",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $189$ cm$^3$ and length $9$ cm. The base of its triangle end is $7$ cm. Find the perpendicular height of the triangle in cm.",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"]
+      },
+      "solution_md": "First the area of the cross-section: $A = V \\div l = 189 \\div 9 = 21$ cm$^2$. Then $\\frac{1}{2} \\times 7 \\times h = 21$, so $h = 2 \\times 21 \\div 7 = 6$ cm. Forgetting the $\\frac{1}{2}$ gives $3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "e16-missing-height",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $216$ cm$^3$ and length $9$ cm. The base of its triangle end is $8$ cm. Find the perpendicular height of the triangle in cm.",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"]
+      },
+      "solution_md": "$A = V \\div l = 216 \\div 9 = 24$ cm$^2$. Then $\\frac{1}{2} \\times 8 \\times h = 24$, so $4h = 24$ and $h = 6$ cm. Forgetting the $\\frac{1}{2}$ gives $3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "s04-missing-length",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $150$ cm$^3$. Its triangle end has base $5$ cm and perpendicular height $6$ cm. How long is the prism, in cm?",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times 5 \\times 6 = 15$ cm$^2$. $l = 150 \\div 15 = 10$ cm. Without the $\\frac{1}{2}$ you get $5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "s06-trough-length",
+      "type": "numeric",
+      "stem_md": "A trough is a triangular prism. Its cross-section is a triangle $60$ cm across the top and $25$ cm deep. When full it holds $45$ litres. How long is the trough, in cm?",
+      "answer_key": {
+        "value": 60,
+        "units": ["cm"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times 60 \\times 25 = 750$ cm$^2$. $45$ litres $= 45\\,000$ cm$^3$. $l = 45\\,000 \\div 750 = 60$ cm. Without the $\\frac{1}{2}$ you get $30$, and forgetting to change litres to cm$^3$ gives $0.06$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "litres"]
+    },
+    {
+      "ref": "q15-area-from-volume",
+      "type": "numeric",
+      "stem_md": "A prism has volume $150$ cm$^3$ and length $12$ cm. Find the area of its cross-section in cm$^2$.",
+      "answer_key": {
+        "value": 12.5,
+        "units": ["cm^2"],
+        "allow_fraction": true
+      },
+      "solution_md": "$V = A \\times l$, so $A = V \\div l = 150 \\div 12 = 12.5$ cm$^2$. Multiplying gives $1800$, which is far too big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "volume"]
+    },
+    {
+      "ref": "s07-length-one-dp",
+      "type": "numeric",
+      "stem_md": "A prism has volume $250$ cm$^3$ and a cross-section of area $13.6$ cm$^2$. Find its length, correct to one decimal place.",
+      "answer_key": {
+        "value": 18.4,
+        "units": ["cm"],
+        "decimal_places": 1
+      },
+      "solution_md": "$l = V \\div A = 250 \\div 13.6 = 18.38...$, which is $18.4$ cm to one decimal place. Multiplying gives $3400$, which is not a length.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "fluency", "missing length", "rounding"]
+    },
+    {
+      "ref": "e09-missing-length",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $360$ cm$^3$. Its triangle end has base $10$ cm and perpendicular height $8$ cm. How long is the prism, in cm?",
+      "answer_key": {
+        "value": 9,
+        "units": ["cm"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times 10 \\times 8 = 40$ cm$^2$. $l = V \\div A = 360 \\div 40 = 9$ cm. Check: $40 \\times 9 = 360$. Forgetting the $\\frac{1}{2}$ gives $4.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
+    }
+  ],
+  "quiz": {
+    "title": "A missing length from a volume: quiz",
+    "questions": [
+      {
+        "ref": "q13-missing-height"
+      },
+      {
+        "ref": "e16-missing-height"
+      },
+      {
+        "ref": "s04-missing-length"
+      },
+      {
+        "ref": "s06-trough-length"
+      },
+      {
+        "ref": "q15-area-from-volume"
+      },
+      {
+        "ref": "s07-length-one-dp"
+      }
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Surface area of a triangular prism",
+    "summary": "Add the areas of the faces of a triangular prism from its net."
+  },
+  "questions": [
+    {
+      "ref": "q01-prism-net-faces",
+      "type": "mcq",
+      "stem_md": "The ends of a prism are hexagons. To find its surface area, which faces do you add?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ hexagon and $6$ triangles"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$ hexagons and $4$ rectangles"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$ hexagons and $6$ rectangles"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$ hexagons and $2$ rectangles"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A prism has $2$ equal ends, here $2$ hexagons, and one rectangle for each side of the end: a hexagon has $6$ sides, so $6$ rectangles. That is $8$ faces. $1$ hexagon and $6$ triangles is a hexagon-based pyramid, and $4$ rectangles is too few for a $6$-sided end.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "prisms"]
+    },
+    {
+      "ref": "q02-prism-one-rectangle",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $9$ cm long. One side of its triangle end is $4$ cm. Work out the area of the rectangular face on that side.",
+      "answer_key": {
+        "value": 36,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The rectangle is the side of the triangle times the length of the prism: $4 \\times 9 = 36$ cm$^2$. Adding, $4 + 9 = 13$, is not an area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "prisms"]
+    },
+    {
+      "ref": "q03-prism-two-ends",
+      "type": "numeric",
+      "stem_md": "The ends of a triangular prism are triangles with base $6$ cm and height $7$ cm. Work out the total area of the two ends.",
+      "answer_key": {
+        "value": 42,
+        "units": ["cm^2"]
+      },
+      "solution_md": "One triangle: $\\frac{1}{2} \\times 6 \\times 7 = 21$ cm$^2$. Two ends: $2 \\times 21 = 42$ cm$^2$. The answer $84$ forgets the half; $21$ counts only one end.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "prisms"]
+    },
+    {
+      "ref": "q11-prism-total",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $4$ cm long. Its ends are right-angled triangles with sides $5$ cm, $12$ cm and $13$ cm. Work out its surface area.",
+      "answer_key": {
+        "value": 180,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The right angle is between the two shorter sides, so each end is $\\frac{1}{2} \\times 5 \\times 12 = 30$ cm$^2$; two ends: $60$ cm$^2$. The rectangles: perimeter $5 + 12 + 13 = 30$, times the length: $30 \\times 4 = 120$ cm$^2$. Total: $60 + 120 = 180$ cm$^2$. The answer $150$ counts only one end; $240$ forgets the half.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "surface area", "prisms"]
+    },
+    {
+      "ref": "s03-isosceles-prism",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $20$ cm long. Each end is an isosceles triangle with base $10$ cm, height $12$ cm and two sloping sides of $13$ cm. Work out its surface area.",
+      "answer_key": {
+        "value": 840,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Two ends: $2 \\times \\frac{1}{2} \\times 10 \\times 12 = 120$ cm$^2$. Rectangles: perimeter $10 + 13 + 13 = 36$, and $36 \\times 20 = 720$ cm$^2$. Total: $120 + 720 = 840$ cm$^2$. The answer $580$ uses only one sloping side; $960$ forgets the half.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "surface area", "prisms"]
+    },
+    {
+      "ref": "s05-tent-no-floor",
+      "type": "numeric",
+      "stem_md": "A tent is a triangular prism $6$ m long with no floor. Each end is a triangle with base $8$ m, height $3$ m and two sloping sides of $5$ m. Work out the area of fabric in the tent.",
+      "answer_key": {
+        "value": 84,
+        "units": ["m^2"]
+      },
+      "solution_md": "Two ends: $2 \\times \\frac{1}{2} \\times 8 \\times 3 = 24$ m$^2$. Two sloping sides: $2 \\times 5 \\times 6 = 60$ m$^2$. No floor, so total: $24 + 60 = 84$ m$^2$. Adding a floor of $8 \\times 6 = 48$ gives $132$, but the tent has no floor.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "context", "surface area", "prisms"]
+    },
+    {
+      "ref": "q14-cube-or-prism",
+      "type": "numeric",
+      "stem_md": "A cube has edges of $5$ cm. A triangular prism is $8$ cm long, and its ends are right-angled triangles with sides $6$ cm, $8$ cm and $10$ cm. How many cm$^2$ greater is the surface area of the prism than the surface area of the cube?",
+      "answer_key": {
+        "value": 42,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Cube: $6 \\times 5 \\times 5 = 150$ cm$^2$. Prism: two triangles $2 \\times \\frac{1}{2} \\times 6 \\times 8 = 48$ cm$^2$ and rectangles $(6 + 8 + 10) \\times 8 = 192$ cm$^2$, so $240$ cm$^2$. Difference: $240 - 150 = 42$ cm$^2$. Forgetting that a cube has $6$ faces, or counting one triangle only, gives a different answer.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compare", "surface area"]
+    },
+    {
+      "ref": "e02-prism-rectangle",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $15$ cm long. One side of its triangle end is $7$ cm. Work out the area of the rectangular face on that side.",
+      "answer_key": {
+        "value": 105,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The rectangle is $7$ cm by $15$ cm: $7 \\times 15 = 105$ cm$^2$. Half of it, $52.5$, would be the area of a triangle, but this face is a rectangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "prisms"]
+    },
+    {
+      "ref": "e03-prism-ends",
+      "type": "numeric",
+      "stem_md": "The ends of a triangular prism are triangles with base $8$ cm and height $5$ cm. Work out the total area of the two ends.",
+      "answer_key": {
+        "value": 40,
+        "units": ["cm^2"]
+      },
+      "solution_md": "One end: $\\frac{1}{2} \\times 8 \\times 5 = 20$ cm$^2$. Two ends: $40$ cm$^2$. The answer $80$ forgets the half.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "prisms"]
+    },
+    {
+      "ref": "e10-prism-total",
+      "type": "numeric",
+      "stem_md": "A triangular prism is $10$ cm long. Its ends are right-angled triangles with sides $9$ cm, $12$ cm and $15$ cm. Work out its surface area.",
+      "answer_key": {
+        "value": 468,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The right angle is between $9$ cm and $12$ cm, so each end is $\\frac{1}{2} \\times 9 \\times 12 = 54$ cm$^2$; two ends: $108$ cm$^2$. Rectangles: perimeter $9 + 12 + 15 = 36$, and $36 \\times 10 = 360$ cm$^2$. Total: $108 + 360 = 468$ cm$^2$. The answer $414$ counts one end only; $576$ forgets the half; $495$ uses $\\frac{1}{2} \\times 9 \\times 15$, but $15$ cm is the sloping side, not a height.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "surface area", "prisms"]
+    }
+  ],
+  "quiz": {
+    "title": "Surface area of a triangular prism: quiz",
+    "questions": [
+      {
+        "ref": "q01-prism-net-faces"
+      },
+      {
+        "ref": "q02-prism-one-rectangle"
+      },
+      {
+        "ref": "q03-prism-two-ends"
+      },
+      {
+        "ref": "q11-prism-total"
+      },
+      {
+        "ref": "s03-isosceles-prism"
+      },
+      {
+        "ref": "s05-tent-no-floor"
+      },
+      {
+        "ref": "q14-cube-or-prism"
+      }
+    ]
+  }
+}

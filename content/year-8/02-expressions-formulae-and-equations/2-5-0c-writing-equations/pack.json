@@ -1,0 +1,149 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Writing equations",
+    "summary": "Write an equation from a problem or a shape and solve it."
+  },
+  "questions": [
+    {
+      "ref": "eq04-think-of-a-number",
+      "type": "mcq",
+      "stem_md": "Dina thinks of a number $n$. She multiplies it by $3$ and then subtracts $4$. Her answer is $20$. Which equation shows this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3n + 4 = 20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3(n - 4) = 20$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3n - 4 = 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4 - 3n = 20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "First she multiplies $n$ by $3$, giving $3n$. Then she subtracts $4$, giving $3n - 4$. This equals $20$: **$3n - 4 = 20$**.\n\n$3(n - 4)$ would subtract $4$ first, and $4 - 3n$ takes $3n$ away from $4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "constructing", "equations"]
+    },
+    {
+      "ref": "eq28-square-perimeter",
+      "type": "exact",
+      "stem_md": "A square has sides of length $(x + 3)$ cm. Its perimeter is $36$ cm. Find $x$.",
+      "answer_key": {
+        "accepted": ["6", "x = 6", "6 = x"]
+      },
+      "solution_md": "A square has $4$ equal sides, so $4(x + 3) = 36$. Divide both sides by $4$: $x + 3 = 9$. Subtract $3$: **$x = 6$**.\n\nCheck: each side is $9$ cm and $4 \\times 9 = 36$. Using $x + 3 = 36$ forgets that the perimeter is four sides.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "constructing", "perimeter", "context", "equations"]
+    },
+    {
+      "ref": "eq29-straight-line",
+      "type": "exact",
+      "stem_md": "Two angles on a straight line are $(3x + 15)^\\circ$ and $(2x + 15)^\\circ$. Find $x$.",
+      "answer_key": {
+        "accepted": ["30", "x = 30", "30 = x"]
+      },
+      "solution_md": "Angles on a straight line add up to $180^\\circ$: $3x + 15 + 2x + 15 = 180$. Collect like terms: $5x + 30 = 180$. Subtract $30$: $5x = 150$. Divide by $5$: **$x = 30$**.\n\nCheck: the angles are $105^\\circ$ and $75^\\circ$, which add up to $180^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "constructing", "angles", "context", "equations"]
+    },
+    {
+      "ref": "eq19-rectangle-length",
+      "type": "numeric",
+      "stem_md": "A rectangle is $x$ cm wide and $(2x + 3)$ cm long. Its perimeter is $54$ cm. How long is the rectangle, in cm?",
+      "answer_key": {
+        "value": 19,
+        "units": ["cm"]
+      },
+      "solution_md": "Perimeter $= 2x + 2(2x + 3) = 6x + 6$, so $6x + 6 = 54$. Subtract $6$: $6x = 48$. Divide by $6$: $x = 8$.\n\nThe length is $2 \\times 8 + 3 =$ **$19$ cm**. Check: $2 \\times 8 + 2 \\times 19 = 54$. The answer $8$ is the width, not the length; and adding only one width and one length gives $3x + 3 = 54$, which is half the perimeter.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "constructing", "perimeter", "context", "equations"]
+    },
+    {
+      "ref": "eq35-spare-quadrilateral",
+      "type": "numeric",
+      "stem_md": "The angles of a quadrilateral are $x^\\circ$, $2x^\\circ$, $3x^\\circ$ and $90^\\circ$. Find the size of the largest angle, in degrees.",
+      "answer_key": {
+        "value": 135,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "The angles of a quadrilateral add up to $360^\\circ$: $x + 2x + 3x + 90 = 360$. So $6x + 90 = 360$, $6x = 270$ and $x = 45$.\n\nThe angles are $45^\\circ$, $90^\\circ$, $135^\\circ$ and $90^\\circ$. The largest is **$135^\\circ$**. Check: $45 + 90 + 135 + 90 = 360$. The answer $45$ is $x$, not the largest angle.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "constructing", "angles", "context", "equations"]
+    },
+    {
+      "ref": "eq18-pens-money",
+      "type": "numeric",
+      "stem_md": "Yasmin buys $5$ pens that cost the same and a folder that costs $12$ pounds. She pays $47$ pounds in all. How much does one pen cost, in pounds?",
+      "answer_key": {
+        "value": 7,
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "egyptian pounds", "£"]
+      },
+      "solution_md": "Let one pen cost $p$ pounds. Then $5p + 12 = 47$. Subtract $12$ from both sides: $5p = 35$. Divide by $5$: $p = 7$.\n\nOne pen costs **$7$ pounds**. Check: $5 \\times 7 + 12 = 47$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "constructing", "money", "equations"]
+    },
+    {
+      "ref": "eq20-triangle-largest",
+      "type": "numeric",
+      "stem_md": "The angles of a triangle are $x^\\circ$, $(x + 25)^\\circ$ and $(2x - 5)^\\circ$. Find the size of the largest angle, in degrees.",
+      "answer_key": {
+        "value": 75,
+        "units": ["°", "degrees", "deg"]
+      },
+      "solution_md": "The angles add up to $180^\\circ$: $x + x + 25 + 2x - 5 = 180$. Collect like terms: $4x + 20 = 180$, so $4x = 160$ and $x = 40$.\n\nThe angles are $40^\\circ$, $65^\\circ$ and $2 \\times 40 - 5 = 75^\\circ$. The largest is **$75^\\circ$**. Check: $40 + 65 + 75 = 180$. The answer $40$ is $x$, not the largest angle.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "constructing", "angles", "context", "equations"]
+    },
+    {
+      "ref": "eq21-ages",
+      "type": "numeric",
+      "stem_md": "Kenzy is $4$ times as old as her cousin Ziad. In $6$ years, Kenzy will be twice as old as Ziad. How old is Kenzy now, in years?",
+      "answer_key": {
+        "value": 12,
+        "units": ["years", "years old"]
+      },
+      "solution_md": "Let Ziad be $z$ years old, so Kenzy is $4z$. In $6$ years they will be $z + 6$ and $4z + 6$. Kenzy will be twice Ziad's age: $4z + 6 = 2(z + 6)$.\n\nExpand: $4z + 6 = 2z + 12$. Subtract $2z$: $2z + 6 = 12$, so $2z = 6$ and $z = 3$. Kenzy is $4 \\times 3 =$ **$12$ years old**.\n\nCheck: in $6$ years they are $18$ and $9$, and $18$ is twice $9$. The answer $3$ is Ziad's age, not Kenzy's.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "constructing", "ages", "context", "equations"]
+    }
+  ],
+  "quiz": {
+    "title": "Writing equations: quiz",
+    "questions": [
+      {
+        "ref": "eq04-think-of-a-number"
+      },
+      {
+        "ref": "eq28-square-perimeter"
+      },
+      {
+        "ref": "eq29-straight-line"
+      },
+      {
+        "ref": "eq19-rectangle-length"
+      },
+      {
+        "ref": "eq35-spare-quadrilateral"
+      }
+    ]
+  }
+}

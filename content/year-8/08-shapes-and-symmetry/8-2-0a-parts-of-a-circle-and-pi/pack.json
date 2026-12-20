@@ -1,0 +1,258 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Parts of a circle and pi",
+    "summary": "Name the parts of a circle and know pi as circumference over diameter."
+  },
+  "questions": [
+    {
+      "ref": "c01-name-radius",
+      "type": "mcq",
+      "stem_md": "What is the name of a straight line from the centre of a circle to a point on the circle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Diameter"
+        },
+        {
+          "id": "b",
+          "text_md": "Chord"
+        },
+        {
+          "id": "c",
+          "text_md": "Radius"
+        },
+        {
+          "id": "d",
+          "text_md": "Arc"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A line from the centre to the edge is a **radius**. A diameter goes right across through the centre, a chord joins two points on the circle, and an arc is curved.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "parts of a circle"]
+    },
+    {
+      "ref": "c02-diameter-from-radius",
+      "type": "numeric",
+      "stem_md": "A circle has radius $9$ cm. What is its diameter?",
+      "answer_key": {
+        "value": 18,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "A diameter is two radii in a straight line: $d = 2r = 2 \\times 9 = 18$ cm. Halving gives $4.5$, which is wrong: that would be half the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "parts of a circle"]
+    },
+    {
+      "ref": "c03-radius-from-diameter",
+      "type": "numeric",
+      "stem_md": "A circle has diameter $15$ cm. What is its radius?",
+      "answer_key": {
+        "value": 7.5,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The radius is half the diameter: $r = d \\div 2 = 15 \\div 2 = 7.5$ cm. Doubling to $30$ is the common slip.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "parts of a circle"]
+    },
+    {
+      "ref": "c04-name-arc",
+      "type": "mcq",
+      "stem_md": "Which part of a circle is a curved piece of the circumference?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A chord"
+        },
+        {
+          "id": "b",
+          "text_md": "An arc"
+        },
+        {
+          "id": "c",
+          "text_md": "A radius"
+        },
+        {
+          "id": "d",
+          "text_md": "A diameter"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A curved piece of the circumference is an **arc**. A chord is straight: it joins the two ends of an arc. The radius and the diameter are straight lines too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "parts of a circle"]
+    },
+    {
+      "ref": "c09-ratio",
+      "type": "mcq",
+      "stem_md": "Hoda measures many round objects. For each one she divides the circumference by the diameter. What does she find?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The answer is bigger for bigger objects."
+        },
+        {
+          "id": "b",
+          "text_md": "The answer is always exactly $3$."
+        },
+        {
+          "id": "c",
+          "text_md": "The answer is always about $2$."
+        },
+        {
+          "id": "d",
+          "text_md": "The answer is always about $3.14$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "For every circle, $C \\div d$ is the same number, $\\pi \\approx 3.14$. It does not change with size, and it is a little more than $3$, not exactly $3$. Measured values come out close to $3.14$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "pi"]
+    },
+    {
+      "ref": "e02-diameter-decimal",
+      "type": "numeric",
+      "stem_md": "A circle has radius $2.4$ m. What is its diameter?",
+      "answer_key": {
+        "value": 4.8,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$d = 2r = 2 \\times 2.4 = 4.8$ m. Halving gives $1.2$ m, which is wrong: the diameter is longer than the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "parts of a circle"]
+    },
+    {
+      "ref": "s01-name-circumference",
+      "type": "mcq",
+      "stem_md": "What is the name of the distance all the way round a circle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The diameter"
+        },
+        {
+          "id": "b",
+          "text_md": "The radius"
+        },
+        {
+          "id": "c",
+          "text_md": "An arc"
+        },
+        {
+          "id": "d",
+          "text_md": "The circumference"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The distance round a circle is its **circumference**, the perimeter of the circle. The diameter and the radius are straight lines inside the circle, and an arc is only part of the way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "parts of a circle"]
+    },
+    {
+      "ref": "c15-closest-value",
+      "type": "mcq",
+      "stem_md": "Which of these approximate values of $\\pi$ is closest to the value of the $\\pi$ key on a calculator?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.14$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3.142$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{22}{7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The $\\pi$ key gives $3.14159...$ Compare: $3.142$ is about $0.0004$ away; $\\frac{22}{7} = 3.142857...$ is about $0.0013$ away; $3.14$ is about $0.0016$ away; $3.1$ is about $0.04$ away. So $3.142$ is the closest.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "reasoning", "pi"]
+    },
+    {
+      "ref": "e01-name-diameter",
+      "type": "mcq",
+      "stem_md": "What is the name of a chord that passes through the centre of a circle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A diameter"
+        },
+        {
+          "id": "b",
+          "text_md": "A radius"
+        },
+        {
+          "id": "c",
+          "text_md": "An arc"
+        },
+        {
+          "id": "d",
+          "text_md": "A circumference"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A chord through the centre goes right across the circle: it is a **diameter**, the longest chord. A radius stops at the centre, and an arc is curved.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "parts of a circle"]
+    }
+  ],
+  "quiz": {
+    "title": "Parts of a circle and pi: quiz",
+    "questions": [
+      {
+        "ref": "c01-name-radius"
+      },
+      {
+        "ref": "c02-diameter-from-radius"
+      },
+      {
+        "ref": "c03-radius-from-diameter"
+      },
+      {
+        "ref": "c04-name-arc"
+      },
+      {
+        "ref": "c09-ratio"
+      },
+      {
+        "ref": "e02-diameter-decimal"
+      },
+      {
+        "ref": "s01-name-circumference"
+      },
+      {
+        "ref": "c15-closest-value"
+      }
+    ]
+  }
+}

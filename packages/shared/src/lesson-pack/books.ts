@@ -20,6 +20,11 @@ const bookUnitSchema = z.strictObject({
   /** The unit's number in its book; its place among the book's units. */
   number: z.number().int().min(1).max(99),
   title: z.string().trim().min(1).max(120),
+  /**
+   * A unit folder of this year that belongs wholly to this book's unit (docs/adr/0112): its
+   * end-of-unit test is this unit's. Its lessons are listed below like any other.
+   */
+  folder: slug.optional(),
   /** Lesson folders of this year, in the book's section order. */
   lessons: z
     .array(z.strictObject({ lesson: slug, also: z.boolean().default(false) }))
@@ -86,6 +91,20 @@ export function parseYearBooks(text: string): YearBooksParse {
       .slice(0, 10)
       .map((issue) => `${formatPath(issue.path) || '(file)'}: ${issue.message}`),
   };
+}
+
+/** The book unit a unit folder belongs to wholly (`folder`), by folder name. */
+export function foldersOfBooks(books: YearBooks): Map<string, BookSection> {
+  const out = new Map<string, BookSection>();
+  for (const book of books.books)
+    for (const unit of book.units)
+      if (unit.folder)
+        out.set(unit.folder, {
+          title: unit.title,
+          position: book.position + unit.number,
+          book: book.title,
+        });
+  return out;
 }
 
 export interface BookSection {

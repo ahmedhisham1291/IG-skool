@@ -127,8 +127,11 @@ export class FakeContentStore implements ContentStore {
     return out;
   }
   sectionHasTitle(sectionId: string, title: string) {
+    const owned = new Set([...this.rows.values()].map((r) => r.lesson_id));
     return Promise.resolve(
-      [...this.lessons.values()].some((l) => l.sectionId === sectionId && l.title === title),
+      [...this.lessons.entries()].some(
+        ([id, l]) => l.sectionId === sectionId && l.title === title && !owned.has(id),
+      ),
     );
   }
   importPack(sectionId: string, pack: Json) {

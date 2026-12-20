@@ -1,0 +1,201 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Inverse functions",
+    "summary": "Run a function backwards to find the input."
+  },
+  "questions": [
+    {
+      "ref": "fn03-input-from-output",
+      "type": "numeric",
+      "stem_md": "A function machine multiplies by $4$, then adds $3$. The output is $31$. What was the input?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Undo the last step first: $31 - 3 = 28$. Then undo $\\times 4$: $28 \\div 4 = 7$. The input was **$7$**.\n\nCheck: $7 \\times 4 + 3 = 31$. Dividing first gives $31 \\div 4 - 3 = 4.75$, which does not check.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse", "functions"]
+    },
+    {
+      "ref": "fn13-inverse-choice",
+      "type": "mcq",
+      "stem_md": "Which is the reverse equation of the function $y = 2x + 6$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = \\frac{y}{2} - 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = \\frac{y + 6}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = \\frac{y - 6}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 2y - 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The machine is $\\times 2$ then $+ 6$. The inverse undoes the last step first: $- 6$, then $\\div 2$. Starting with $y$: **$x = \\frac{y - 6}{2}$**.\n\nCheck: $x = 5$ gives $y = 16$, and $\\frac{16 - 6}{2} = 5$. The option $x = \\frac{y}{2} - 6$ undoes the steps in the same order and takes $16$ to $2$, not $5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "functions"]
+    },
+    {
+      "ref": "fn53-bracket-backwards",
+      "type": "numeric",
+      "stem_md": "The function $y = 3(x + 2)$ gives the output $36$. What was the input?",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "Undo the last step first: $36 \\div 3 = 12$, then $12 - 2 = 10$. The input was **$10$**.\n\nCheck: $3 \\times (10 + 2) = 36$. Subtracting first gives $34 \\div 3$, which is not a whole number.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "brackets", "functions"]
+    },
+    {
+      "ref": "fn54-inverse-fraction",
+      "type": "exact",
+      "stem_md": "Find the reverse equation of the function $y = \\frac{x}{4} + 3$. Write it in the form $x = \\ldots$",
+      "answer_key": {
+        "accepted": [
+          "x = 4(y - 3)",
+          "4(y - 3)",
+          "x = 4y - 12",
+          "4y - 12",
+          "x = (y - 3) × 4",
+          "(y - 3) × 4"
+        ]
+      },
+      "solution_md": "The machine is $\\div 4$ then $+ 3$. Undo the last step first: $- 3$, then $\\times 4$. Starting with $y$: **$x = 4(y - 3)$**, which is also $x = 4y - 12$.\n\nCheck: $x = 8$ gives $y = 5$, and $4(5 - 3) = 8$. $x = 4y - 3$ undoes the steps in the same order and takes $5$ to $17$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "inverse", "functions"]
+    },
+    {
+      "ref": "fn21-input-one-step",
+      "type": "numeric",
+      "stem_md": "A function machine divides by $4$. The output is $9$. What was the input?",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "The inverse of $\\div 4$ is $\\times 4$: $9 \\times 4 = 36$. The input was **$36$**.\n\nCheck: $36 \\div 4 = 9$. Dividing again gives $2.25$, which runs the machine forwards.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse", "functions"]
+    },
+    {
+      "ref": "fn27-input-two-step",
+      "type": "numeric",
+      "stem_md": "A function machine multiplies by $3$, then subtracts $7$. The output is $26$. What was the input?",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "Undo the last step first: $26 + 7 = 33$. Then $33 \\div 3 = 11$. The input was **$11$**.\n\nCheck: $11 \\times 3 - 7 = 26$. Subtracting $7$ instead gives $19 \\div 3$, which is not a whole number.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "inverse", "functions"]
+    },
+    {
+      "ref": "fn33-bracket-backwards",
+      "type": "numeric",
+      "stem_md": "The function $y = 2(x + 3)$ gives the output $26$. What was the input?",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "The machine is $+ 3$ then $\\times 2$. Undo the last step first: $26 \\div 2 = 13$, then $13 - 3 = 10$. The input was **$10$**.\n\nCheck: $2 \\times (10 + 3) = 26$. Subtracting $3$ first gives $23 \\div 2 = 11.5$, the wrong order.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "brackets", "functions"]
+    },
+    {
+      "ref": "fn34-write-inverse",
+      "type": "exact",
+      "stem_md": "Find the reverse equation of the function $y = 5x - 4$. Write it in the form $x = \\ldots$",
+      "answer_key": {
+        "accepted": [
+          "x = (y + 4)/5",
+          "(y + 4)/5",
+          "x = y/5 + 4/5",
+          "y/5 + 4/5",
+          "x = y/5 + 0.8",
+          "y/5 + 0.8",
+          "x = 0.2y + 0.8",
+          "0.2y + 0.8",
+          "x = (y + 4) ÷ 5",
+          "(y + 4) ÷ 5"
+        ]
+      },
+      "solution_md": "The machine is $\\times 5$ then $- 4$. The inverse undoes the last step first: $+ 4$, then $\\div 5$. Starting with $y$: **$x = \\frac{y + 4}{5}$**.\n\nCheck: $x = 3$ gives $y = 5 \\times 3 - 4 = 11$, and $\\frac{11 + 4}{5} = 3$. $x = \\frac{y}{5} + 4$ undoes the steps in the same order and takes $11$ to $6.2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "functions"]
+    },
+    {
+      "ref": "fn40-find-the-mistake",
+      "type": "mcq",
+      "stem_md": "Hana says: \"The reverse equation of $y = 3x - 4$ is $x = \\frac{y}{3} + 4$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana undid the steps in the wrong order. The reverse equation is $x = \\frac{y + 4}{3}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana used the wrong operations. The reverse equation is $x = \\frac{y - 4}{3}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Hana should not have divided. The reverse equation is $x = 3y + 4$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The machine is $\\times 3$ then $- 4$, so the inverse must undo $- 4$ first: $+ 4$, then $\\div 3$. That gives $x = \\frac{y + 4}{3}$, so **Hana undid the steps in the wrong order**.\n\nCheck: $x = 2$ gives $y = 2$, and $\\frac{2 + 4}{3} = 2$, while Hana's equation gives $\\frac{2}{3} + 4$. Her operations ($+ 4$ and $\\div 3$) were the right ones, so the third statement is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "inverse", "functions"]
+    },
+    {
+      "ref": "fn42-twice-through",
+      "type": "numeric",
+      "stem_md": "Karim's function is $y = \\frac{x}{2} - 5$. He puts a number in, then puts the output back in again. The final output is $1$. What number did he put in first?",
+      "answer_key": {
+        "value": 34
+      },
+      "solution_md": "Run the inverse twice. The inverse undoes $- 5$ first, then $\\div 2$: add $5$, then multiply by $2$.\n\nFrom $1$: $(1 + 5) \\times 2 = 12$. From $12$: $(12 + 5) \\times 2 = 34$. He first put in **$34$**.\n\nCheck: $34 \\div 2 - 5 = 12$, and $12 \\div 2 - 5 = 1$. Running the inverse only once gives $12$, which is the middle number, not the first.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "inverse", "functions"]
+    }
+  ],
+  "quiz": {
+    "title": "Inverse functions: quiz",
+    "questions": [
+      {
+        "ref": "fn03-input-from-output"
+      },
+      {
+        "ref": "fn13-inverse-choice"
+      },
+      {
+        "ref": "fn53-bracket-backwards"
+      },
+      {
+        "ref": "fn54-inverse-fraction"
+      }
+    ]
+  }
+}

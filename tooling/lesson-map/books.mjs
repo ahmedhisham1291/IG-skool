@@ -1431,7 +1431,7 @@ export const BOOKS = [
               L(
                 'b',
                 'Horizontal and vertical lines',
-                'Draw and name lines such as x = 3 and y = −2.',
+                'Draw and name horizontal and vertical lines, such as x = 3.',
                 { from: G2 },
               ),
               L(
