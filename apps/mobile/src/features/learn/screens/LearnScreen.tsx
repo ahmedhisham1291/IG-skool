@@ -20,7 +20,7 @@ import {
   Arc,
   radius,
   Disclosure,
-} from "@/ui";
+} from '@/ui';
 import { ContinueCard } from '../components/ContinueCard';
 import { ChapterList } from '../components/ChapterList';
 import { useOpenParts } from '@/lib/openPartsStore';
