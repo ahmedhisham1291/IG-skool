@@ -40,3 +40,17 @@ over weighting two windows: it is simpler, it is the rule as written, and a subj
 than `p_max` rows. A subject's tries wait for each other (an advisory lock on the key), so two wrong
 tries at once both count. Keys, the lock row and the reset on a right try are unchanged. A daily cap
 on wrong codes is a new rule and waits for the owner.
+
+## Addendum (review of 20 December, morning): a password change from a weak session
+
+The decision above ends its list of security screens with "Supabase refuses every one of these
+without an aal2 session". That stopped being true when Supabase's own MFA was switched off
+(ADR 0026): our second step is recorded in `verified_sessions`, which Auth does not read. With
+`secure_password_change` on, Auth asks for a fresh sign-in only when the session is older than 24
+hours (Supabase's documentation, "Password security"), so someone who has an adult's password and
+has not passed the second step can change that password through Auth itself and end the adult's
+other sessions. It is a lock-out and not a way in: the second step still stands, so such a session
+reads nothing but its own profile row, and the adult gets the account back with a password reset
+by email, which ends the other person's session too. No setting of Auth closes it. Whether to
+accept it, and whether Auth should send its "password changed" notice, waits for the owner
+(docs/REVIEW_LOG.md, O-30). Read in the code and in the documentation; not run against Auth.

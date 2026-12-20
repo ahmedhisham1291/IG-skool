@@ -141,3 +141,14 @@ analytics, advertising or tracking package is present. `pnpm audit --audit-level
     deploys remove; updates are not code-signed. Choices: protect the channel on expo.dev
     (`eas channel:protect production`), a separate production token kept as a secret of the
     environment `production` only, code signing of updates.
+11. Decide what to do about the public repository (docs/REVIEW_LOG.md, C-9 and O-28). `content/`
+    holds every question of every quiz and exam with its answer key and worked solution, and
+    anyone can read it on GitHub with no account; the server's care for answer keys (F-03, F-21)
+    does not reach that far. Choices: make the repository private (look first at what the plan
+    gives a private repository: workflow minutes and the code scan), move `content/` to a private
+    repository the publishing workflow checks out, or accept it. The history keeps today's keys.
+12. Decide about a password change from a session that has not passed the second step
+    (docs/REVIEW_LOG.md, C-10 and O-30; docs/adr/0021, addendum): accept it, and consider Auth's
+    "password changed" email notice.
+13. Decide whether wrong second-step codes get a daily limit with an email to the adult
+    (docs/REVIEW_LOG.md, C-11 and O-31): four wrong codes in every 10 minutes never lock.
