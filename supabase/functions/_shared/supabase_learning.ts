@@ -19,7 +19,7 @@ import type {
 const ASSESSMENT_COLUMNS =
   'id, kind, lesson_id, section_id, title, time_limit_s, max_attempts, published';
 const ATTEMPT_COLUMNS =
-  'id, assessment_id, kid_id, status, started_at, deadline_at, submitted_at, score, max_score';
+  'id, assessment_id, kid_id, status, started_at, deadline_at, submitted_at, score, max_score, question_ids';
 const ANSWER_COLUMNS =
   'attempt_id, question_id, answer, is_correct, marks_awarded, feedback, answered_at';
 const PROGRESS_COLUMNS =
@@ -56,7 +56,8 @@ interface QuestionJoin {
   question_id: string;
   position: number;
   marks: number;
-  questions: Omit<AssessmentQuestion, 'question_id' | 'position' | 'marks'> | null;
+  slot: number | null;
+  questions: Omit<AssessmentQuestion, 'question_id' | 'position' | 'marks' | 'slot'> | null;
 }
 
 export class SupabaseLearningStore implements LearningStore {
@@ -112,7 +113,7 @@ export class SupabaseLearningStore implements LearningStore {
     const res = await this.db
       .from('assessment_questions')
       .select(
-        'question_id, position, marks, questions (type, stem_md, options, calculator, image_path)',
+        'question_id, position, marks, slot, questions (type, stem_md, options, calculator, image_path)',
       )
       .eq('assessment_id', assessmentId)
       .order('position', { ascending: true })
@@ -120,7 +121,15 @@ export class SupabaseLearningStore implements LearningStore {
     const rows = (check(res, 'assessment_questions.select') ?? []) as unknown as QuestionJoin[];
     return rows.flatMap((r) =>
       r.questions
-        ? [{ question_id: r.question_id, position: r.position, marks: r.marks, ...r.questions }]
+        ? [
+            {
+              question_id: r.question_id,
+              position: r.position,
+              marks: r.marks,
+              slot: r.slot,
+              ...r.questions,
+            },
+          ]
         : [],
     );
   }

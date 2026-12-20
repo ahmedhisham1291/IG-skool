@@ -262,3 +262,36 @@ describe('kinds, covers and common mistakes (docs/adr/0112)', () => {
     ).toEqual(['lesson.title']);
   });
 });
+
+describe('slots (docs/adr/0115)', () => {
+  it('takes alternatives of equal marks in one slot', () => {
+    const text = withChange([
+      ['exam', 'questions'],
+      [
+        { ref: 'area-in-pi', slot: 1 },
+        { ref: 'area-3sf', slot: 1 },
+        { ref: 'radius-from-area', marks: 4 },
+      ],
+    ]);
+    const result = parseLessonPack(text);
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.pack.exam?.questions[0]?.slot).toBe(1);
+  });
+
+  it('refuses a slot whose alternatives carry different marks, and a slot out of range', () => {
+    expect(
+      issuePaths(
+        withChange([
+          ['exam', 'questions'],
+          [
+            { ref: 'area-in-pi', slot: 1 },
+            { ref: 'radius-from-area', slot: 1 },
+          ],
+        ]),
+      ),
+    ).toEqual(['exam.questions']);
+    expect(issuePaths(withChange([['quiz', 'questions', 0, 'slot'], 0]))).toEqual([
+      'quiz.questions[0].slot',
+    ]);
+  });
+});

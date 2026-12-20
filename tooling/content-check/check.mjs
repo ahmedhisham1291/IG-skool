@@ -18,7 +18,7 @@
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 
 import { parseMarkdown } from '../../apps/mobile/src/ui/math/markdown.ts';
 import { renderMathMarkdown } from '../../apps/web/src/ui/math-markdown-render.ts';
@@ -32,6 +32,7 @@ import {
   LESSON_EXAM_MARKS,
   LESSON_MIN_QUIZ,
 } from '../../packages/shared/src/lesson-pack/course-rules.ts';
+import { groupSlots, poolReport } from '../../packages/shared/src/pools/index.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const katex = createRequire(join(ROOT, 'apps/mobile/package.json'))('katex');
@@ -234,11 +235,14 @@ export function assessmentProblems(pack) {
       if (pack[kind]) problems.push(`a recap item has no ${kind}; its questions go to its lessons`);
     return problems;
   }
-  const quiz = pack.quiz?.questions?.length ?? 0;
+  const marksOf = new Map((pack.questions ?? []).map((q) => [q.ref, q.marks ?? 1]));
+  // A quiz shows one question per slot (docs/adr/0115): its size is its number of slots.
+  const quizItems = poolItems(pack.quiz?.questions, marksOf);
+  const quiz = groupSlots(quizItems).length;
   if (quiz < LESSON_MIN_QUIZ)
     problems.push(`the quiz has ${quiz} questions; a lesson needs at least ${LESSON_MIN_QUIZ}`);
+  problems.push(...poolReport(quizItems, 'quiz').problems.map((p) => `quiz: ${p}`));
   if (!pack.exam) return problems;
-  const marksOf = new Map((pack.questions ?? []).map((q) => [q.ref, q.marks ?? 1]));
   const count = pack.exam.questions?.length ?? 0;
   if (count < LESSON_ASSESSMENT_MIN_QUESTIONS)
     problems.push(
@@ -251,6 +255,37 @@ export function assessmentProblems(pack) {
   if (total !== LESSON_EXAM_MARKS)
     problems.push(`the exam totals ${total} marks; a lesson exam totals ${LESSON_EXAM_MARKS}`);
   return problems;
+}
+
+/** Quiz or exam items as the pool rules read them: ref, position, marks and slot. */
+export function poolItems(items, marksOf) {
+  return (items ?? []).map((item, position) => ({
+    id: item.lesson ? `${item.lesson}/${item.ref}` : item.ref,
+    position,
+    marks: item.marks ?? marksOf.get(item.ref) ?? 1,
+    slot: item.slot ?? null,
+  }));
+}
+
+/**
+ * The pool of a chapter exam (unit-test.json, docs/adr/0115): its items with their marks from the
+ * unit's lesson packs (`packOf(folder)`) or its own questions. A slot needs equal marks and, once
+ * the test uses slots, at least two alternatives so that both attempts can be fully different.
+ */
+export function unitTestPool(test, packOf) {
+  const own = new Map((test.questions ?? []).map((q) => [q.ref, q.marks ?? 1]));
+  const items = (test.items ?? []).map((item, position) => {
+    const lessonMarks = item.lesson
+      ? packOf(item.lesson)?.questions?.find((q) => q.ref === item.ref)?.marks
+      : own.get(item.ref);
+    return {
+      id: item.lesson ? `${item.lesson}/${item.ref}` : item.ref,
+      position,
+      marks: item.marks ?? lessonMarks ?? 1,
+      slot: item.slot ?? null,
+    };
+  });
+  return poolReport(items, 'chapterExam');
 }
 
 // A plain letter outside maths, optionally in brackets or with a dot: `a`, `(b)`, `C.`. Point
@@ -376,6 +411,16 @@ function main() {
     const parsed = JSON.parse(readFileSync(file, 'utf8'));
     if (textsOf === packTexts)
       for (const p of assessmentProblems(parsed)) failures.push(`${where}: ${p}`);
+    if (textsOf === unitTestTexts) {
+      const report = unitTestPool(parsed, (folder) => {
+        const path = join(dirname(file), folder, 'pack.json');
+        return statSync(path, { throwIfNoEntry: false })
+          ? JSON.parse(readFileSync(path, 'utf8'))
+          : null;
+      });
+      for (const p of report.problems) failures.push(`${where}: ${p}`);
+      for (const w of report.warnings) warnings.push(`${where} ${w}`);
+    }
     for (const p of questionProblems(parsed.questions)) failures.push(`${where} ${p}`);
     for (const w of questionWarnings(parsed)) warnings.push(`${where} ${w}`);
     const { plain, md } = textsOf(parsed);

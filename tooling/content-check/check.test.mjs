@@ -12,6 +12,7 @@ import {
   questionProblems,
   questionWarnings,
   textStyle,
+  unitTestPool,
   unitTestTexts,
 } from './check.mjs';
 
@@ -207,4 +208,46 @@ test('htmlText drops tags and maths by a scan and decodes entities once', () => 
   assert.equal(htmlText('&amp;lt;script&amp;gt;', ''), '&lt;script&gt;');
   assert.equal(htmlText('<scr<script>ipt>', ''), 'ipt>');
   assert.equal(htmlText('2 < 3', ''), '2 < 3');
+});
+
+// Fresh questions on each try (docs/adr/0115).
+const q = (ref, marks = 1) => ({ ref, type: 'numeric', stem_md: ref, marks });
+
+test('a quiz with slots counts its slots and needs two alternatives each', () => {
+  const questions = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2', 'd1'].map((r) => q(r));
+  const slots = { a: 1, b: 2, c: 3, d: 4 };
+  const quiz = { questions: questions.map(({ ref }) => ({ ref, slot: slots[ref[0]] })) };
+  const problems = assessmentProblems({ lesson: {}, questions, quiz });
+  assert.deepEqual(problems, ['quiz: slot 4 has 1 question(s); a quiz slot needs at least 2']);
+  const three = { questions: quiz.questions.slice(0, 6) };
+  assert.deepEqual(assessmentProblems({ lesson: {}, questions, quiz: three }), []);
+  const two = { questions: quiz.questions.slice(0, 4) };
+  assert.deepEqual(assessmentProblems({ lesson: {}, questions, quiz: two }), [
+    'the quiz has 2 questions; a lesson needs at least 3',
+  ]);
+});
+
+test('a chapter exam pool reads marks from the lesson packs and checks its slots', () => {
+  const packs = { l1: { questions: [q('x', 2), q('y', 2), q('z', 3)] } };
+  const test1 = {
+    items: [
+      { lesson: 'l1', ref: 'x', slot: 1 },
+      { lesson: 'l1', ref: 'y', slot: 1 },
+      { lesson: 'l1', ref: 'z', slot: 2 },
+    ],
+  };
+  const report = unitTestPool(test1, (f) => packs[f]);
+  assert.equal(report.marks, 5);
+  assert.deepEqual(report.problems, [
+    'slot 2 has 1 question(s); a chapter exam slot needs at least 2',
+  ]);
+  const uneven = { items: [...test1.items.slice(0, 1), { lesson: 'l1', ref: 'z', slot: 1 }] };
+  assert.match(unitTestPool(uneven, (f) => packs[f]).problems[0], /different marks/);
+  const old = {
+    items: [
+      { lesson: 'l1', ref: 'x' },
+      { lesson: 'l1', ref: 'z' },
+    ],
+  };
+  assert.deepEqual(unitTestPool(old, (f) => packs[f]).problems, []);
 });

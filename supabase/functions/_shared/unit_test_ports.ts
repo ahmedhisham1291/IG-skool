@@ -11,8 +11,11 @@ export interface UnitTestRow {
 }
 
 /** One item of a unit test as sync_unit_test takes it. */
-export type UnitTestSyncItem =
-  { question_id: string; marks?: number } | { own_ref: string; marks?: number };
+export type UnitTestSyncItem = ({ question_id: string } | { own_ref: string }) & {
+  marks?: number;
+  /** The item's slot (adr 0115); null: a slot of its own. */
+  slot?: number | null;
+};
 
 export interface UnitTestStore {
   unitTests(keys: string[]): Promise<UnitTestRow[]>;

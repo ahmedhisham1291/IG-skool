@@ -5,6 +5,7 @@
 // refused (the database never puts a quiz question in an exam); one of the lesson's exam needs
 // `"reuse": true`, and its publish fails once a kid has finished that exam (adr 0074).
 import { z } from 'zod';
+import { POOL_SLOT_MAX } from '../pools/index.ts';
 import type { LessonPack } from './pack.ts';
 import {
   ASSESSMENT_QUESTIONS_MAX,
@@ -26,12 +27,15 @@ const folder = z
   .max(80)
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { message: 'A lesson folder of this unit' });
 const marks = z.number().int().min(1).max(100).optional();
+/** Questions with the same slot are alternatives; each attempt shows one (docs/adr/0115). */
+const slot = z.number().int().min(1).max(POOL_SLOT_MAX).optional();
 
 /** A question of a lesson pack of the unit, by its folder and ref. */
 export const unitTestLessonItemSchema = z.strictObject({
   lesson: folder,
   ref: refSchema,
   marks,
+  slot,
   /**
    * Allows a question of the lesson's exam. The publish is refused once a kid has finished that
    * exam (its answers may have been shown); never allows a quiz question.
@@ -39,7 +43,7 @@ export const unitTestLessonItemSchema = z.strictObject({
   reuse: z.literal(true).optional(),
 });
 /** A question of the unit test's own `questions`, by ref. */
-export const unitTestOwnItemSchema = z.strictObject({ ref: refSchema, marks });
+export const unitTestOwnItemSchema = z.strictObject({ ref: refSchema, marks, slot });
 
 export const unitTestSchema = z
   .strictObject({

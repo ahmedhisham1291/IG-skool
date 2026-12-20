@@ -40,13 +40,20 @@ Deno.test(
   },
 );
 
-Deno.test('submit-attempt: a question added during the attempt and answered counts', async () => {
-  const env = setup();
-  const id = await startThenAdd(env);
-  const s = summary(await submit(env, id, [MCQ, NUM, EXACT]));
-  assert.equal(s.score, 6);
-  assert.equal(s.max_score, 6);
-});
+// Each attempt keeps the questions it was given (adr 0115): a question added later is not one of
+// them, so an answer to it is left out like an answer to any question outside the attempt.
+Deno.test(
+  'submit-attempt: a question added during the attempt is not part of it, even when answered',
+  async () => {
+    const env = setup();
+    const id = await startThenAdd(env);
+    const s = summary(await submit(env, id, [MCQ, NUM, EXACT]));
+    assert.equal(s.score, 3);
+    assert.equal(s.max_score, 3);
+    const stored = env.learning.answers.filter((a) => a.attempt_id === id);
+    assert.deepEqual(stored.map((a) => a.question_id).sort(), [LEARN.qMcq, LEARN.qNum].sort());
+  },
+);
 
 Deno.test(
   'submit-attempt: a removed question that was answered right still does not count',

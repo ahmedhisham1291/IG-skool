@@ -12,6 +12,7 @@ import {
   toMarkedAnswer,
   toSummary,
 } from '../_shared/attempts.ts';
+import { attemptQuestions } from '../_shared/attempt_questions.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
 
@@ -36,7 +37,7 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     // A quiz has no deadline: each answer asks again whether the kid may still reach its lesson
     // (another year, a hidden lesson, access ended), beside the read of the questions.
     const [questions, open] = await Promise.all([
-      learning.listQuestions(assessment.id),
+      attemptQuestions(learning, attempt),
       assessment.lesson_id
         ? learning.canAccessLesson(caller.id, assessment.lesson_id)
         : Promise.resolve(false),

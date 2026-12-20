@@ -18,7 +18,7 @@ export async function exportLessonPack(
     .select(
       `title, summary, notes_md, lab_slug,
        assessments(kind, title, time_limit_s, max_attempts,
-         assessment_questions(position, marks,
+         assessment_questions(position, marks, slot,
            questions(id, type, stem_md, options, marks, calculator, tags,
              question_keys(answer_key, solution_md))))`,
     )
@@ -39,6 +39,7 @@ export async function exportLessonPack(
           ? [
               {
                 marks: aq.marks,
+                slot: aq.slot,
                 question: {
                   id: aq.questions.id,
                   type: aq.questions.type as QuestionType,

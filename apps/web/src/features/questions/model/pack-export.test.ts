@@ -68,6 +68,33 @@ describe('buildLessonPack', () => {
     expect(pack.exam).toMatchObject({ time_limit_s: 900, max_attempts: 1 });
   });
 
+  it('keeps the slots of a pool (docs/adr/0115)', () => {
+    const pooled = buildLessonPack({
+      title: 'Circles',
+      summary: '',
+      notes_md: '',
+      lab_slug: null,
+      assessments: [
+        {
+          kind: 'quiz',
+          title: 'Quiz',
+          time_limit_s: null,
+          max_attempts: null,
+          items: [
+            { question: q('x'), marks: 2, slot: 1 },
+            { question: q('y'), marks: 2, slot: 1 },
+            { question: q('z'), marks: 2, slot: null },
+          ],
+        },
+      ],
+    });
+    expect(pooled.quiz?.questions).toEqual([
+      { ref: 'q1', slot: 1 },
+      { ref: 'q2', slot: 1 },
+      { ref: 'q3' },
+    ]);
+  });
+
   it('leaves out empty assessments and a missing lab', () => {
     const empty = buildLessonPack({
       title: 'L',

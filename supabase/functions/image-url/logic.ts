@@ -14,6 +14,7 @@ import {
   noteImageNames,
 } from '@ig-skool/shared';
 import { maySeeAttempt, questionImageLinks } from '../_shared/attempts.ts';
+import { attemptQuestions } from '../_shared/attempt_questions.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
 
@@ -24,7 +25,7 @@ type Images = Output['images'];
 async function attemptImages(ctx: Ctx, body: Extract<Input, { kind: 'attempt' }>): Promise<Images> {
   const attempt = await ctx.learning.getAttempt(body.attempt_id);
   if (!attempt || !(await maySeeAttempt(ctx, attempt))) throw new AppError('not_found');
-  const questions = await ctx.learning.listQuestions(attempt.assessment_id);
+  const questions = await attemptQuestions(ctx.learning, attempt);
   const byId = new Map(questions.map((q) => [q.question_id, q]));
   const wanted = body.question_ids ? [...new Set(body.question_ids)] : [...byId.keys()];
   const picked = wanted.map((id) => {

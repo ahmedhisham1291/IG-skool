@@ -20,6 +20,7 @@ import {
   toSummary,
   withinTime,
 } from '../_shared/attempts.ts';
+import { attemptQuestions } from '../_shared/attempt_questions.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
 import type {
@@ -92,7 +93,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       return { attempt: toSummary(attempt, assessment) };
     }
 
-    const questions = await learning.listQuestions(assessment.id);
+    // Only the questions drawn for this attempt count (adr 0115); any other answer is left out.
+    const questions = await attemptQuestions(learning, attempt);
     const byId = new Map(questions.map((q) => [q.question_id, q]));
     // An editor may remove a question while the exam is open: its answer is left out, so the
     // kid's other answers still count and the attempt is never lost to a refused submission.

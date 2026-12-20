@@ -31,6 +31,7 @@ export type Database = {
           marks: number;
           position: number;
           question_id: string;
+          slot: number | null;
         };
         ComputedFields: never;
         Insert: {
@@ -38,12 +39,14 @@ export type Database = {
           marks: number;
           position?: number;
           question_id: string;
+          slot?: number | null;
         };
         Update: {
           assessment_id?: string;
           marks?: number;
           position?: number;
           question_id?: string;
+          slot?: number | null;
         };
         Relationships: [
           {

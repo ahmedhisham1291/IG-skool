@@ -180,6 +180,12 @@ A question:
   neither is a spare question (section "End-of-unit tests"; the four lessons have 6, 5, 7 and 6). Enforced: schema
   and database.
 - `marks` on a quiz or exam item overrides the question's own `marks` there.
+- `slot` on a quiz or exam item (and on a `unit-test.json` item) makes it an alternative: each
+  try shows one question per slot, so a kid who tries again finds different questions (the owner,
+  21 Dec; docs/adr/0115 and docs/LESSON_PACK.md, "Fresh questions on each try"). Alternatives of a
+  slot test the same skill at the same difficulty and carry the same marks. A lesson quiz shows 8
+  slots with at least 2 alternatives each (3 preferred, so 16 to 24 quiz questions); a chapter
+  exam totals 40 marks a try with at least 2 alternatives a slot (80 marks of exam questions).
 - Titles: `"<Lesson title>: practice"` and `"<Lesson title>: exam"` (the four lessons).
 - Question images: a pack cannot carry them. Put pictures in the notes, or describe the figure in
   the stem.
