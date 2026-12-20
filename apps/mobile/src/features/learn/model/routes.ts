@@ -6,4 +6,6 @@ export const learnRoutes = {
   home: '/kid' as Href,
   section: (sectionId: string) => `/kid/section/${encodeURIComponent(sectionId)}` as Href,
   lesson: (lessonId: string) => `/kid/lesson/${encodeURIComponent(lessonId)}` as Href,
+  /** A chapter's lesson labs in one place (docs/adr/0112). */
+  chapterLab: (sectionId: string) => `/kid/chapter-lab/${encodeURIComponent(sectionId)}` as Href,
 };

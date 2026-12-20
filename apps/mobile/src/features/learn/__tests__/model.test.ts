@@ -1,7 +1,7 @@
 import { COMPLETION_WATCHED_PCT, MAX_VIDEO_SECONDS, PLAYBACK_SPEEDS } from '@ig-skool/shared';
 import { strings } from '@/strings';
 import { lessonLine } from '../components/OutlineRows';
-import { completionSteps, examStanding } from '../model/lesson';
+import { completionSteps, lessonTabs } from '../model/lesson';
 import { buildOutline, findLesson, findSection, pickNext } from '../model/outline';
 import {
   TOKEN_REFRESH_MARGIN_MS,
@@ -19,6 +19,7 @@ import {
   sampleLesson,
   sampleLessonRows,
   sampleOutline,
+  sampleRecapLesson,
   sampleSectionRows,
   sampleSubjectRows,
 } from '../model/samples';
@@ -94,7 +95,7 @@ describe('lesson rows', () => {
   it('says where each lesson stands', () => {
     const outline = sampleOutline();
     const line = (n: number) => lessonLine(findLesson(outline, sampleId(n))!.lesson);
-    expect(line(100)).toBe(strings.learn.lesson.doneWithGrade('92%'));
+    expect(line(100)).toBe(strings.learn.lesson.doneWithGrade('97%'));
     expect(line(103)).toBe(strings.learn.lesson.resumeAt('3:12'));
     expect(line(104)).toBe(strings.learn.lesson.notStarted);
     const locked = findLesson(sampleOutline(false), sampleId(100))!.lesson;
@@ -234,35 +235,35 @@ describe('watched coverage', () => {
   });
 });
 
-describe('completion and exam', () => {
-  it('lists the steps left and skips parts the lesson does not have', () => {
-    expect(completionSteps(sampleLesson, { bestExamPct: null })).toEqual({
+describe('completion and tabs (docs/adr/0112)', () => {
+  it('lists the steps left, video and quiz, and skips parts the lesson does not have', () => {
+    expect(completionSteps(sampleLesson, { quizAttemptsSubmitted: 0 })).toEqual({
       completed: false,
       video: { done: false, watchedPct: 40 },
-      exam: { done: false },
+      quiz: { done: false },
     });
     const watched = { ...sampleLesson, watchedPct: COMPLETION_WATCHED_PCT };
-    expect(completionSteps(watched, { bestExamPct: 70 })).toMatchObject({
+    expect(completionSteps(watched, { quizAttemptsSubmitted: 1 })).toMatchObject({
       video: { done: true },
-      exam: { done: true },
+      quiz: { done: true },
     });
-    const bare = { ...sampleLesson, video: null, exam: null, completedAt: '2026-12-01T00:00:00Z' };
-    expect(completionSteps(bare, null)).toEqual({ completed: true, video: null, exam: null });
+    const bare = { ...sampleLesson, video: null, quiz: null, completedAt: '2026-12-01T00:00:00Z' };
+    expect(completionSteps(bare, null)).toEqual({ completed: true, video: null, quiz: null });
   });
 
-  it('counts the exam attempts left', () => {
-    const exam = sampleLesson.exam!;
-    expect(examStanding(exam, { examAttemptsUsed: 1 })).toEqual({
-      left: 1,
-      max: 2,
-      canStart: true,
-    });
-    expect(examStanding(exam, { examAttemptsUsed: 2 }).canStart).toBe(false);
-    expect(examStanding({ ...exam, maxAttempts: null }, null)).toEqual({
-      left: null,
-      max: null,
-      canStart: true,
-    });
+  it("shows a lesson's tabs in order, each only with something to show, and no exam", () => {
+    expect(lessonTabs(sampleLesson, { lab: true, files: true })).toEqual([
+      'notes',
+      'mistakes',
+      'quiz',
+      'lab',
+      'files',
+    ]);
+    expect(lessonTabs({ ...sampleLesson, mistakes: [] }, { lab: false, files: false })).toEqual([
+      'notes',
+      'quiz',
+    ]);
+    expect(lessonTabs(sampleRecapLesson, { lab: true, files: true })).toEqual(['notes', 'lab']);
   });
 });
 

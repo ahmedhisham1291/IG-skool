@@ -1,5 +1,5 @@
-// One section: its lessons in order, each with its state (done, started, new or locked), then
-// its end-of-unit test when it has one (W66c).
+// One chapter (a book unit): "Chapter 1: Integers" with its progress, then its lessons and recap
+// items in order, the chapter lab and the chapter exam (docs/adr/0112).
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { assessmentRoutes } from '@/features/assessments';
 import { BookOpen, SearchX } from 'lucide-react-native';
@@ -13,10 +13,8 @@ import {
   SkeletonGroup,
   SkeletonRow,
   SkeletonText,
-  Text,
 } from '@/ui';
-import { LessonRow } from '../components/OutlineRows';
-import { UnitTestRow } from '../components/UnitTestRow';
+import { ChapterList } from '../components/ChapterList';
 import { useOutline } from '../hooks/useLearn';
 import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
@@ -30,25 +28,8 @@ export interface SectionViewProps {
   onRetry: () => void;
   onOpenLesson: (lessonId: string) => void;
   onOpenUnitTest: (assessmentId: string) => void;
-}
-
-function UnitTest({
-  section,
-  onOpen,
-}: {
-  section: OutlineSection;
-  onOpen: (assessmentId: string) => void;
-}) {
-  const test = section.unitTest;
-  if (!test) return null;
-  const words = strings.learn.unitTest;
-  return (
-    <View>
-      <Text variant="heading">{words.heading}</Text>
-      {test.state === 'lessons_left' ? <Notice message={words.lessonsFirst} /> : null}
-      <UnitTestRow test={test} onOpen={onOpen} />
-    </View>
-  );
+  /** The chapter lab; left out, its row does nothing (the gallery). */
+  onOpenChapterLab?: (sectionId: string) => void;
 }
 
 export function SectionView({
@@ -57,13 +38,14 @@ export function SectionView({
   onRetry,
   onOpenLesson,
   onOpenUnitTest,
+  onOpenChapterLab,
 }: SectionViewProps) {
   const words = strings.learn;
   const section = state.status === 'ready' ? state.data : null;
   return (
     <Screen
       onBack={onBack}
-      title={section?.title}
+      title={section?.book ? words.chapter(section.number, section.title) : section?.title}
       subtitle={
         section ? words.sectionSubtitle(section.lessonsCompleted, section.lessonsTotal) : undefined
       }
@@ -105,20 +87,14 @@ export function SectionView({
           body={words.sectionEmpty.body}
         />
       ) : null}
-      {section && section.lessons.length > 0 ? (
-        <View>
-          {section.lessons.map((lesson, i) => (
-            <LessonRow
-              key={lesson.id}
-              lesson={lesson}
-              index={i}
-              onOpen={onOpenLesson}
-              last={i === section.lessons.length - 1}
-            />
-          ))}
-        </View>
+      {section && (section.lessons.length > 0 || section.unitTest) ? (
+        <ChapterList
+          section={section}
+          onOpenLesson={onOpenLesson}
+          onOpenChapterLab={onOpenChapterLab ?? (() => undefined)}
+          onOpenUnitTest={onOpenUnitTest}
+        />
       ) : null}
-      {section ? <UnitTest section={section} onOpen={onOpenUnitTest} /> : null}
     </Screen>
   );
 }
@@ -141,6 +117,7 @@ export function SectionScreen() {
       onRetry={() => void outline.refetch()}
       onOpenLesson={(id) => router.push(learnRoutes.lesson(id))}
       onOpenUnitTest={(id) => router.push(assessmentRoutes.exam(id))}
+      onOpenChapterLab={(id) => router.push(learnRoutes.chapterLab(id))}
     />
   );
 }

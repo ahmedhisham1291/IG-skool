@@ -15,11 +15,13 @@ jest.mock('@/lib/db', () => ({
   ...jest.requireActual('@/lib/db'),
   db: () => ({
     from: () => ({
-      select: () => ({
-        eq: () => ({
-          maybeSingle: () => Promise.resolve({ data: { value: mockFreePeriod }, error: null }),
+      // The lesson kinds and recap covers are read whole (a thenable); app_settings by key.
+      select: () =>
+        Object.assign(Promise.resolve({ data: [], error: null }), {
+          eq: () => ({
+            maybeSingle: () => Promise.resolve({ data: { value: mockFreePeriod }, error: null }),
+          }),
         }),
-      }),
     }),
     rpc: () => Promise.resolve({ data: [], error: null }),
   }),

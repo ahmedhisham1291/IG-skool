@@ -96,7 +96,7 @@ function Page({ ground, placement = SMALL }: { ground: string; placement?: MiniP
       onBack={noop}
       onRetry={noop}
       onStartQuiz={noop}
-      onStartExam={noop}
+      onOpenLesson={noop}
       floating={{
         scrollY,
         scrollRef,

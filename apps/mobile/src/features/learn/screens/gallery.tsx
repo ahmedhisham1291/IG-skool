@@ -8,7 +8,9 @@ import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { Slot, samplePictureUri, type GalleryEntry, type SlotSample } from '@/ui';
 import { PlayerToolbar } from '../components/PlayerToolbar';
+import { VideoComing } from '../components/VideoComing';
 import { VideoFrame, VideoLoading, VideoMessage, VideoStill } from '../components/VideoFrame';
+import { bookKey, chapterKey, type OpenState } from '../model/collapse';
 import type { LessonDetail, LessonTab } from '../model/lesson';
 import { findLesson, findSection, type OutlineLesson } from '../model/outline';
 import {
@@ -18,7 +20,11 @@ import {
   sampleBooksOutline,
   sampleOutline,
   sampleUnitTestRow,
+  sampleChapterOutline,
+  sampleComingLesson,
+  sampleRecapLesson,
 } from '../model/samples';
+import { ChapterLabView } from './ChapterLabScreen';
 import { LearnView } from './LearnScreen';
 import { LessonView } from './LessonScreen';
 import { miniPlayerGallery } from './miniPlayerGallery';
@@ -95,7 +101,7 @@ function lesson(
       onBack={noop}
       onRetry={noop}
       onStartQuiz={noop}
-      onStartExam={noop}
+      onOpenLesson={noop}
       files={options.files ?? files('ready')}
       notePictures={options.notePictures}
       lab={options.lab}
@@ -116,8 +122,18 @@ const completed: LessonDetail = {
   completedAt: '2026-12-01T17:10:00Z',
 };
 
-const learn = (state: Parameters<typeof LearnView>[0]['state']) => (
-  <LearnView title={title} state={state} onRetry={noop} onOpenLesson={noop} onOpenSection={noop} />
+const learn = (state: Parameters<typeof LearnView>[0]['state'], openParts: OpenState = {}) => (
+  <LearnView
+    title={title}
+    state={state}
+    onRetry={noop}
+    onOpenLesson={noop}
+    onOpenSection={noop}
+    onOpenChapterLab={noop}
+    onOpenUnitTest={noop}
+    openParts={openParts}
+    onToggle={noop}
+  />
 );
 
 const doneOutline = (() => {
@@ -190,6 +206,7 @@ export const learnGallery: GalleryEntry[] = [
         onRetry={noop}
         onOpenLesson={noop}
         onOpenUnitTest={noop}
+        onOpenChapterLab={noop}
       />
     ),
   },
@@ -204,6 +221,7 @@ export const learnGallery: GalleryEntry[] = [
         onRetry={noop}
         onOpenLesson={noop}
         onOpenUnitTest={noop}
+        onOpenChapterLab={noop}
       />
     ),
   },
@@ -226,6 +244,7 @@ export const learnGallery: GalleryEntry[] = [
         onRetry={noop}
         onOpenLesson={noop}
         onOpenUnitTest={noop}
+        onOpenChapterLab={noop}
       />
     ),
   },
@@ -248,6 +267,7 @@ export const learnGallery: GalleryEntry[] = [
         onRetry={noop}
         onOpenLesson={noop}
         onOpenUnitTest={noop}
+        onOpenChapterLab={noop}
       />
     ),
   },
@@ -262,6 +282,7 @@ export const learnGallery: GalleryEntry[] = [
         onRetry={noop}
         onOpenLesson={noop}
         onOpenUnitTest={noop}
+        onOpenChapterLab={noop}
       />
     ),
   },
@@ -276,6 +297,7 @@ export const learnGallery: GalleryEntry[] = [
         onRetry={noop}
         onOpenLesson={noop}
         onOpenUnitTest={noop}
+        onOpenChapterLab={noop}
       />
     ),
   },
@@ -295,11 +317,66 @@ export const learnGallery: GalleryEntry[] = [
   },
   { id: 'lesson-quiz', title: 'Lesson, quiz', group: g, render: () => lesson('quiz') },
   {
-    id: 'lesson-exam',
-    title: 'Lesson, exam with a grade',
+    id: 'lesson-mistakes',
+    title: 'Lesson, common mistakes',
+    group: g,
+    render: () => lesson('mistakes'),
+  },
+  {
+    id: 'lesson-video-coming',
+    title: 'Lesson, its video coming, with the recap below it',
     group: g,
     render: () =>
-      lesson('exam', { state: { status: 'ready', data: completed }, stats: stats(101) }),
+      lesson('notes', {
+        state: { status: 'ready', data: sampleComingLesson },
+        video: <VideoComing recap={sampleComingLesson.recap} onOpenRecap={noop} />,
+      }),
+  },
+  {
+    id: 'lesson-recap',
+    title: 'Recap item, the lessons it covers',
+    group: g,
+    render: () =>
+      lesson('notes', { state: { status: 'ready', data: sampleRecapLesson }, stats: null }),
+  },
+  {
+    id: 'learn-books-collapsed',
+    title: 'Learn, books collapsed',
+    group: g,
+    render: () => learn({ status: 'ready', data: sampleChapterOutline() }),
+  },
+  {
+    id: 'learn-book-open',
+    title: 'Learn, one book open, its chapters collapsed',
+    group: g,
+    render: () =>
+      learn(
+        { status: 'ready', data: sampleChapterOutline() },
+        { [bookKey(sampleId(1), 'Learner 8')]: true },
+      ),
+  },
+  {
+    id: 'learn-chapter-open',
+    title: 'Learn, one chapter open: lessons, recap, chapter lab and exam',
+    group: g,
+    render: () =>
+      learn(
+        { status: 'ready', data: sampleChapterOutline() },
+        { [bookKey(sampleId(1), 'Learner 8')]: true, [chapterKey(sampleId(10))]: true },
+      ),
+  },
+  {
+    id: 'chapter-lab',
+    title: 'Chapter lab, its lesson labs',
+    group: g,
+    render: () => (
+      <ChapterLabView
+        state={{ status: 'ready', data: findSection(sampleChapterOutline(), sampleId(10)) }}
+        onBack={noop}
+        onRetry={noop}
+        carries={() => true}
+      />
+    ),
   },
   { id: 'lesson-files', title: 'Lesson, files', group: g, render: () => lesson('files') },
   {
@@ -362,7 +439,7 @@ export const learnGallery: GalleryEntry[] = [
       lesson('quiz', {
         state: {
           status: 'ready',
-          data: { ...sampleLesson, video: null, exam: null, notesMd: '' },
+          data: { ...sampleLesson, video: null, quiz: null, notesMd: '' },
         },
         stats: stats(104),
         video: (

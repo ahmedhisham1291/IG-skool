@@ -10,7 +10,7 @@ import type { CompletionSteps } from '../model/lesson';
 
 export interface CompletionCardProps {
   steps: CompletionSteps;
-  /** The lesson grade, best exam. */
+  /** The lesson grade: the best quiz score (docs/adr/0112). */
   gradePct: number | null;
   /** Completed just now: draw the arc closing. */
   celebrate?: boolean;
@@ -46,7 +46,7 @@ export function CompletionCard({ steps, gradePct, celebrate = false }: Completio
       </Card>
     );
   }
-  if (!steps.video && !steps.exam) return null;
+  if (!steps.video && !steps.quiz) return null;
   return (
     <Card testID="completion-steps">
       <Text variant="label" tone="textMuted">
@@ -65,8 +65,8 @@ export function CompletionCard({ steps, gradePct, celebrate = false }: Completio
           }
         />
       ) : null}
-      {steps.exam ? (
-        <Step done={steps.exam.done} label={steps.exam.done ? words.examDone : words.exam} />
+      {steps.quiz ? (
+        <Step done={steps.quiz.done} label={steps.quiz.done ? words.quizDone : words.quiz} />
       ) : null}
     </Card>
   );

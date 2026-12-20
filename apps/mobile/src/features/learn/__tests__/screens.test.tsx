@@ -4,7 +4,14 @@ import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
 import { LessonRow } from '../components/OutlineRows';
 import { findLesson, findSection } from '../model/outline';
-import { sampleId, sampleLesson, sampleOutline, sampleUnitTestRow } from '../model/samples';
+import {
+  sampleId,
+  sampleLesson,
+  sampleOutline,
+  sampleRecapLesson,
+  sampleUnitTestRow,
+} from '../model/samples';
+import { bookKey } from '../model/collapse';
 import { LearnView } from '../screens/LearnScreen';
 import { LessonView, type LessonViewProps } from '../screens/LessonScreen';
 import { SectionView } from '../screens/SectionScreen';
@@ -22,13 +29,14 @@ describe('LearnView', () => {
         onRetry={jest.fn()}
         onOpenLesson={onOpenLesson}
         onOpenSection={onOpenSection}
+        openParts={{ [bookKey(sampleId(1), null)]: true }}
       />,
     );
     expect(screen.getByText('Ratio and proportion')).toBeTruthy();
     expect(screen.getByText(words.continue.resumeAt('3:12'))).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: words.continue.resume }));
     expect(onOpenLesson).toHaveBeenCalledWith(sampleId(103));
-    await fireEvent.press(screen.getByRole('button', { name: /^Algebra/ }));
+    await fireEvent.press(screen.getByRole('button', { name: words.outline.enter('Algebra') }));
     expect(onOpenSection).toHaveBeenCalledWith(sampleId(11));
   });
 
@@ -201,7 +209,7 @@ function lessonProps(overrides: Partial<LessonViewProps> = {}): LessonViewProps 
     onBack: jest.fn(),
     onRetry: jest.fn(),
     onStartQuiz: jest.fn(),
-    onStartExam: jest.fn(),
+    onOpenLesson: jest.fn(),
     ...overrides,
   };
 }
@@ -212,28 +220,43 @@ describe('LessonView', () => {
     await render(<LessonView {...props} />);
     expect(screen.getByTestId('lesson-notes')).toBeTruthy();
     expect(screen.getByText(words.completion.video('40%', '90%'))).toBeTruthy();
-    expect(screen.getByText(words.completion.exam)).toBeTruthy();
-    await fireEvent.press(screen.getByRole('tab', { name: words.tabs.exam }));
-    expect(props.onTab).toHaveBeenCalledWith('exam');
+    expect(screen.getByText(words.completion.quiz)).toBeTruthy();
+    expect(screen.queryByRole('tab', { name: 'Exam' })).toBeNull();
+    await fireEvent.press(screen.getByRole('tab', { name: words.tabs.mistakes }));
+    expect(props.onTab).toHaveBeenCalledWith('mistakes');
   });
 
-  it('starts the quiz and the exam through their ids', async () => {
+  it('starts the quiz through its id', async () => {
     const props = lessonProps({ tab: 'quiz' });
-    const view = await render(<LessonView {...props} />);
+    await render(<LessonView {...props} />);
     await fireEvent.press(screen.getByRole('button', { name: words.quiz.start }));
     expect(props.onStartQuiz).toHaveBeenCalledWith(sampleLesson.quiz?.id);
-    await view.rerender(<LessonView {...props} tab="exam" />);
-    expect(screen.getByText(words.exam.attemptsValue(2, 2))).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: words.exam.start }));
-    expect(props.onStartExam).toHaveBeenCalledWith(sampleLesson.exam?.id);
   });
 
-  it('refuses a new exam attempt when all are used', async () => {
-    const stats = findSection(sampleOutline(), sampleId(10))?.lessons[0];
-    const used = stats ? { ...stats, examAttemptsUsed: 2 } : null;
-    await render(<LessonView {...lessonProps({ tab: 'exam', stats: used })} />);
-    expect(screen.getByText(words.exam.usedAll)).toBeTruthy();
-    expect(screen.queryByRole('button', { name: words.exam.start })).toBeNull();
+  it('shows each common mistake as wrong, why and right', async () => {
+    await render(<LessonView {...lessonProps({ tab: 'mistakes' })} />);
+    expect(screen.getByTestId('lesson-mistakes')).toBeTruthy();
+    expect(screen.getByText(words.mistakes.item(1))).toBeTruthy();
+    expect(screen.getByText(words.mistakes.wrong)).toBeTruthy();
+    expect(screen.getByText(words.mistakes.right)).toBeTruthy();
+  });
+
+  it('hides the Common mistakes tab while a lesson has none', async () => {
+    await render(
+      <LessonView
+        {...lessonProps({ state: { status: 'ready', data: { ...sampleLesson, mistakes: [] } } })}
+      />,
+    );
+    expect(screen.queryByRole('tab', { name: words.tabs.mistakes })).toBeNull();
+  });
+
+  it('shows a recap item with the lessons it covers, and opens one', async () => {
+    const props = lessonProps({ state: { status: 'ready', data: sampleRecapLesson }, stats: null });
+    await render(<LessonView {...props} />);
+    expect(screen.getByText(words.recap.optional)).toBeTruthy();
+    expect(screen.queryByText(words.completion.todoTitle)).toBeNull();
+    await fireEvent.press(screen.getByText(sampleRecapLesson.covers[0]!.title));
+    expect(props.onOpenLesson).toHaveBeenCalledWith(sampleRecapLesson.covers[0]!.id);
   });
 
   it('shows the grade once complete, and the Files tab only with its content', async () => {
@@ -243,7 +266,7 @@ describe('LessonView', () => {
       <LessonView {...lessonProps({ state: { status: 'ready', data: done }, stats })} />,
     );
     expect(screen.getByText(words.completion.doneTitle)).toBeTruthy();
-    expect(screen.getByText(words.completion.doneBody('92%'))).toBeTruthy();
+    expect(screen.getByText(words.completion.doneBody('97%'))).toBeTruthy();
     expect(screen.queryByText(words.tabs.files)).toBeNull();
     await view.rerender(
       <LessonView {...lessonProps({ tab: 'files', files: <Text>{words.files.title}</Text> })} />,
