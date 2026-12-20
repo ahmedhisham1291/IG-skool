@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Area of a circle lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .slice {
+        transition: transform 480ms ease-out;
+        transform-box: view-box;
+      }
+      .dragging .slice {
+        transition: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Area of a circle<small>Year 9, Unit 7</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Teta's feteer and the fountain</h1>
+      <p class="intro">
+        Cut a circle into thin slices and lay them in a row: it is almost a rectangle, πr wide and r
+        tall. So the area of a circle is A = πr². Use the radius, square it, then multiply by π.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="slices" aria-selected="true">
+          <span class="n">Step 1</span>Slices
+        </button>
+        <button class="tab" role="tab" data-tab="fountain" aria-selected="false">
+          <span class="n">Step 2</span>Fountain
+        </button>
+        <button class="tab" role="tab" data-tab="feteer" aria-selected="false">
+          <span class="n">Step 3</span>Across
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free play
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A circle to measure and cut"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="slices">
+            <h2>Why A = πr²</h2>
+          </div>
+          <div data-panel="fountain" hidden>
+            <h2>The club fountain</h2>
+          </div>
+          <div data-panel="feteer" hidden>
+            <h2>Given the diameter</h2>
+          </div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden>
+            <h2>Any circle</h2>
+            <p>Drag the radius to any length. The area follows.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Radius</b><span class="f">From the centre to the edge: r</span></li>
+          <li><b>Diameter</b><span class="f">Right across: d = 2r, so r = d ÷ 2</span></li>
+          <li><b>Area of a circle</b><span class="f">A = πr², π times r times r</span></li>
+          <li><b>Squared</b><span class="f">Times itself: 6² = 6 × 6 = 36, not 6 × 2</span></li>
+          <li><b>In terms of π</b><span class="f">Leave π in: 36π m²</span></li>
+          <li><b>Units</b><span class="f">Area is in square units: cm², m²</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="application/json" id="lab-data">
+      {
+        "slices": [8, 16, 32],
+        "steps": {
+          "fountain": { "r": 3, "unit": "m", "grid": 1, "look": "fountain" },
+          "feteer": { "d": 30, "unit": "cm", "grid": 5, "look": "feteer", "omar": true }
+        },
+        "practice": [
+          { "r": 6, "unit": "m", "grid": 1, "look": "grass", "cat": true },
+          { "d": 7, "unit": "m", "grid": 1, "look": "fountain" },
+          { "r": 4, "unit": "cm", "grid": 1, "look": "plate" },
+          { "d": 10, "unit": "cm", "grid": 1, "look": "feteer" }
+        ],
+        "free": { "unit": "m", "grid": 1, "max": 7 }
+      }
+    </script>
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data();
+        var PI = 'π';
+
+        /* ---- The maths: radius from the data, r squared exactly, the area to 1 d.p. ---- */
+        function num(v) {
+          return String(Math.round(v * 100) / 100);
+        }
+        function radius(c) {
+          return c.r !== undefined ? c.r : c.d / 2;
+        }
+        function solve(c) {
+          var r = radius(c);
+          var sq = Math.round(r * r * 100) / 100;
+          return {
+            r: r,
+            sq: sq,
+            area: (Math.round(Math.PI * sq * 10) / 10).toFixed(1),
+            twice: (Math.round(Math.PI * r * 2 * 10) / 10).toFixed(1),
+            dia: (Math.round(Math.PI * 4 * sq * 10) / 10).toFixed(1),
+          };
+        }
+        function sound(c) {
+          var s = solve(c);
+          var halves = Math.round(s.r * 2) === s.r * 2;
+          return s.r > 0 && halves && Math.abs(Number(s.area) - Math.PI * s.r * s.r) <= 0.05;
+        }
+        var ALL = [DATA.steps.fountain, DATA.steps.feteer].concat(DATA.practice);
+        if (!Kit.check('Area of a circle lab', ALL.map(sound))) return;
+
+        var TOTAL = 3 + DATA.practice.length;
+        var S;
+        function fresh() {
+          return { tab: 'slices', pi: 0, cur: null, done: {}, freeR: 2.5 };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function markDone() {
+          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
+          if (S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(doneCount(), TOTAL);
+        }
+
+        var svg = $('scene');
+        var STROKE = ' stroke="#0f2542" stroke-width="1.5"';
+
+        /* ================= Step 1: cut the feteer, lay the slices in a row ================= */
+        var FR = 70;
+        var CENTRE = { x: 180, y: 92 };
+        function slicePlaces(n) {
+          var th = (2 * Math.PI) / n;
+          var chord = 2 * FR * Math.sin(th / 2);
+          var height = FR * Math.cos(th / 2);
+          var width = (n / 2) * chord + chord / 2;
+          var x0 = 180 - width / 2 + chord / 2;
+          var top = 188;
+          var out = [];
+          for (var i = 0; i < n; i += 1) {
+            var up = i % 2 === 0;
+            var a0 = (i * 360) / n;
+            var a1 = up ? 0 : 180;
+            while (a1 - a0 > 180) a1 -= 360;
+            while (a0 - a1 > 180) a1 += 360;
+            out.push({
+              from: { x: CENTRE.x, y: CENTRE.y, a: a0 },
+              to: {
+                x: up ? x0 + (i / 2) * chord : x0 + ((i - 1) / 2) * chord + chord / 2,
+                y: up ? top : top + height,
+                a: a1,
+              },
+            });
+          }
+          return {
+            list: out,
+            th: th,
+            chord: chord,
+            height: height,
+            width: width,
+            top: top,
+            x0: x0,
+          };
+        }
+        function sliceMarkup(c) {
+          var p = slicePlaces(c.n);
+          var half = p.th / 2;
+          var ax = FR * Math.sin(half);
+          var ay = FR * Math.cos(half);
+          var body =
+            'M0 0 L' + -ax + ' ' + ay + ' A' + FR + ' ' + FR + ' 0 0 0 ' + ax + ' ' + ay + ' Z';
+          var crust = 'M' + -ax + ' ' + ay + ' A' + FR + ' ' + FR + ' 0 0 0 ' + ax + ' ' + ay;
+          var h = '';
+          p.list.forEach(function (s, i) {
+            var t = c.t;
+            var x = s.from.x + (s.to.x - s.from.x) * t;
+            var y = s.from.y + (s.to.y - s.from.y) * t;
+            var a = s.from.a + (s.to.a - s.from.a) * t;
+            h +=
+              '<g class="slice" style="transform: translate(' +
+              x +
+              'px,' +
+              y +
+              'px) rotate(' +
+              a +
+              'deg)"><path d="' +
+              body +
+              '" fill="#e9c27a" stroke="#8a6a24" stroke-width="0.8"/><path d="' +
+              crust +
+              '" fill="none" stroke="' +
+              (i % 2 === 0 ? '#a0761f' : '#1c6fb7') +
+              '" stroke-width="5"/></g>';
+          });
+          return { markup: h, p: p };
+        }
+        function drawSlices(c) {
+          var sm = sliceMarkup(c);
+          var p = sm.p;
+          var h =
+            '<rect width="360" height="300" fill="#f3e8d6"/><rect x="40" y="168" width="280" height="122" rx="14" fill="#efe1c9" aria-hidden="true"/>';
+          if (c.t > 0)
+            h +=
+              '<circle cx="' +
+              CENTRE.x +
+              '" cy="' +
+              CENTRE.y +
+              '" r="' +
+              FR +
+              '" fill="none" stroke="#c9a35b" stroke-width="1.5" stroke-dasharray="4 4" aria-hidden="true"/>';
+          h +=
+            '<g' +
+            Kit.piece(
+              'feteer',
+              'all',
+              c.t > 0.5
+                ? 'The slices lie in a row. Tap to put them back into a circle.'
+                : 'Teta’s feteer in ' +
+                    c.n +
+                    ' slices. Drag it down, or tap, to lay the slices in a row.',
+            ) +
+            '><rect x="40" y="10" width="280" height="280" fill="transparent"/>' +
+            sm.markup +
+            '</g>';
+          if (c.t === 1 && c.answered) {
+            var x1 = p.x0 - p.chord / 2;
+            var x2 = x1 + p.width;
+            var yb = p.top + p.height + 14;
+            h +=
+              '<path d="M' +
+              x1 +
+              ' ' +
+              yb +
+              ' H' +
+              x2 +
+              '" stroke="#8a6a24" stroke-width="2"/><text x="180" y="' +
+              (yb + 18) +
+              '" text-anchor="middle" font-family="Jost" font-size="16" fill="#8a6a24">width πr: half the crust</text><path d="M' +
+              (x2 + 10) +
+              ' ' +
+              p.top +
+              ' V' +
+              (p.top + p.height) +
+              '" stroke="#1c6fb7" stroke-width="2"/><text x="' +
+              (x2 + 16) +
+              '" y="' +
+              (p.top + p.height / 2 + 6) +
+              '" font-family="Inter" font-style="italic" font-size="18" fill="#1c6fb7">r</text>';
+          }
+          svg.innerHTML = h;
+          $('eq').innerHTML = c.answered ? 'A = πr × r = πr²' : 'A = ?';
+          $('hintline').textContent =
+            c.t < 1
+              ? 'Drag the feteer down, or tap it, to lay the slices in a row.'
+              : 'Gold crust along the bottom, blue crust along the top.';
+        }
+        function slicesActions(c, act) {
+          var cut = document.createElement('div');
+          cut.className = 'chips';
+          cut.setAttribute('role', 'group');
+          cut.setAttribute('aria-label', 'Number of slices');
+          DATA.slices.forEach(function (n) {
+            var b = button(n + ' slices', n === c.n ? 'chosen' : '', function () {
+              c.n = n;
+              say(
+                'teta',
+                'calm',
+                n === 32
+                  ? 'Thirty-two thin slices. Lay them out: nearly a perfect rectangle.'
+                  : 'Thinner slices make it closer to a rectangle.',
+              );
+              draw();
+            });
+            b.setAttribute('aria-pressed', n === c.n ? 'true' : 'false');
+            cut.appendChild(b);
+          });
+          act.appendChild(cut);
+          if (c.t === 1 && !c.answered) {
+            var q = document.createElement('p');
+            q.textContent = 'How wide is the row?';
+            act.appendChild(q);
+            var opts = document.createElement('div');
+            opts.className = 'chips';
+            [
+              ['r', 'r'],
+              ['πr', 'pi r'],
+              ['2πr', '2 pi r'],
+            ].forEach(function (o) {
+              opts.appendChild(
+                button(
+                  o[0],
+                  '',
+                  function () {
+                    widthAnswer(o[0]);
+                  },
+                  'The row is ' + o[1] + ' wide',
+                ),
+              );
+            });
+            act.appendChild(opts);
+          }
+          if (c.answered)
+            act.appendChild(
+              button('Next: the fountain', 'primary wide', showTab.bind(null, 'fountain')),
+            );
+        }
+        function widthAnswer(w) {
+          var c = S.cur;
+          if (w === 'πr') {
+            c.answered = true;
+            markDone();
+            say(
+              'teta',
+              'happy',
+              'Yes. The whole crust is 2πr, and half of it is along the bottom: πr. The row is r tall.',
+            );
+            feedback(
+              'Why it works: the slices keep their area when you move them. The row is nearly a rectangle, πr wide and r tall, so A = πr × r = πr².',
+              'good',
+            );
+          } else if (w === 'r') {
+            say(
+              'omar',
+              'think',
+              'r is how tall the row is: one slice long. Look along the bottom.',
+            );
+          } else {
+            say('omar', 'think', '2πr is the whole crust. Only the gold half is along the bottom.');
+          }
+          draw();
+        }
+
+        /* ================= Steps 2, 3, practice and free play: measure and build A = πr² ================= */
+        var MID = { x: 180, y: 140 };
+        var RPX = 96;
+        function newCircle(c, free) {
+          return {
+            kind: 'circle',
+            c: c,
+            free: free,
+            s: solve(c),
+            hand: 0,
+            angle: -30,
+            phase: free ? 'free' : 'measure',
+            checked: false,
+          };
+        }
+        function px(c) {
+          return RPX / (c.free ? DATA.free.max / 1.4 : c.s.r);
+        }
+        var LOOKS = {
+          fountain: ['#bfe0f2', '#1c6fb7'],
+          feteer: ['#e9c27a', '#8a6a24'],
+          grass: ['#cfe8c4', '#0e7a5b'],
+          plate: ['#ffffff', '#51607a'],
+        };
+        function drawCircle(c) {
+          var u = px(c);
+          var g = c.c.grid * u;
+          var h = '<rect width="360" height="300" fill="#f7f1e6"/>';
+          for (var x = MID.x % g; x < 360; x += g)
+            h += '<path d="M' + x + ' 0 V300" stroke="#e6dccb" stroke-width="1"/>';
+          for (var y = MID.y % g; y < 300; y += g)
+            h += '<path d="M0 ' + y + ' H360" stroke="#e6dccb" stroke-width="1"/>';
+          var r = c.free ? S.freeR : c.s.r;
+          var look = LOOKS[c.c.look || 'fountain'];
+          h +=
+            '<circle cx="' +
+            MID.x +
+            '" cy="' +
+            MID.y +
+            '" r="' +
+            r * u +
+            '" fill="' +
+            look[0] +
+            '" stroke="' +
+            look[1] +
+            '" stroke-width="4"/>';
+          if (c.c.omar && c.phase !== 'done')
+            h +=
+              '<circle cx="' +
+              MID.x +
+              '" cy="' +
+              MID.y +
+              '" r="' +
+              2 * r * u +
+              '" fill="none" stroke="#c23b3b" stroke-width="2" stroke-dasharray="6 5"/><text x="350" y="292" text-anchor="end" font-family="Inter" font-size="12" fill="#c23b3b">Omar’s feteer, radius ' +
+              c.c.d +
+              ' ' +
+              c.c.unit +
+              '</text>';
+          if (c.c.d !== undefined) {
+            h +=
+              '<path d="M' +
+              (MID.x - r * u) +
+              ' ' +
+              (MID.y + r * u + 16) +
+              ' H' +
+              (MID.x + r * u) +
+              '" stroke="#0f2542" stroke-width="1.5"/><text x="' +
+              MID.x +
+              '" y="' +
+              (MID.y + r * u + 32) +
+              '" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
+              c.c.d +
+              ' ' +
+              c.c.unit +
+              ' across</text>';
+          }
+          var len = c.free ? S.freeR : c.hand;
+          var rad = (c.angle * Math.PI) / 180;
+          var hx = MID.x + len * u * Math.cos(rad);
+          var hy = MID.y + len * u * Math.sin(rad);
+          var locked = c.phase !== 'measure';
+          h +=
+            '<circle cx="' +
+            MID.x +
+            '" cy="' +
+            MID.y +
+            '" r="4" fill="#0f2542"/><path d="M' +
+            MID.x +
+            ' ' +
+            MID.y +
+            ' L' +
+            hx +
+            ' ' +
+            hy +
+            '" stroke="' +
+            (locked ? '#0e7a5b' : '#1c6fb7') +
+            '" stroke-width="3"/>';
+          if (len > 0)
+            h +=
+              '<text x="' +
+              (MID.x + (len * u * Math.cos(rad)) / 2) +
+              '" y="' +
+              (MID.y + (len * u * Math.sin(rad)) / 2 - 10) +
+              '" text-anchor="middle" font-family="Jost" font-size="16" fill="' +
+              (locked ? '#0e7a5b' : '#1c6fb7') +
+              '">r = ' +
+              num(len) +
+              ' ' +
+              c.c.unit +
+              '</text>';
+          if (c.cat && c.phase === 'done')
+            h += '<g aria-hidden="true">' + Kit.catBody(MID.x - 40, MID.y + 50) + '</g>';
+          var live = c.phase === 'measure' || c.phase === 'free';
+          h +=
+            '<g' +
+            (live
+              ? Kit.piece(
+                  'radius',
+                  'end',
+                  'The end of the radius, ' +
+                    num(len) +
+                    ' ' +
+                    c.c.unit +
+                    ' from the centre. Drag it to the edge, or tap to make it longer.',
+                )
+              : ' aria-hidden="true"') +
+            '><circle cx="' +
+            hx +
+            '" cy="' +
+            hy +
+            '" r="28" fill="transparent"/><circle class="ring" cx="' +
+            hx +
+            '" cy="' +
+            hy +
+            '" r="10" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          svg.innerHTML = h;
+          var s = c.free ? solve({ r: S.freeR }) : c.s;
+          $('eq').innerHTML =
+            c.phase === 'measure'
+              ? 'A = πr²'
+              : c.phase === 'square'
+                ? 'A = π × ' + num(s.r) + '²'
+                : c.phase === 'round'
+                  ? 'A = ' + num(s.sq) + 'π ' + c.c.unit + '²'
+                  : 'A = ' + num(s.sq) + 'π ≈ ' + s.area + ' ' + c.c.unit + '²';
+          $('hintline').textContent =
+            c.phase === 'measure'
+              ? 'Drag the gold point from the centre to the edge to measure the radius.'
+              : c.free
+                ? 'Drag the gold point. The area follows.'
+                : 'r = ' + num(c.s.r) + ' ' + c.c.unit;
+        }
+
+        function snapStep(c) {
+          return c.c.grid / 2;
+        }
+        function setHand(c, p) {
+          var dx = p.x - MID.x;
+          var dy = p.y - MID.y;
+          var u = px(c);
+          var len = Math.sqrt(dx * dx + dy * dy) / u;
+          var step = snapStep(c);
+          var max = c.free ? DATA.free.max : c.s.r * 1.4;
+          len = Math.max(step, Math.min(max, Math.round(len / step) * step));
+          c.angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+          if (c.free) S.freeR = len;
+          else c.hand = len;
+        }
+        function measured(c) {
+          if (c.free) {
+            say('omar', 'calm', freeLine());
+            return;
+          }
+          if (c.hand === c.s.r) {
+            c.phase = 'square';
+            say(
+              c.c.look === 'feteer' ? 'teta' : 'omar',
+              'happy',
+              'The radius is ' +
+                num(c.s.r) +
+                ' ' +
+                c.c.unit +
+                (c.c.d !== undefined ? ': half of ' + c.c.d + ', the distance across.' : '.') +
+                ' Now square it.',
+            );
+            feedback('', '');
+          } else
+            say(
+              'omar',
+              'think',
+              c.hand > c.s.r
+                ? 'Past the edge: ' + num(c.hand) + ' ' + c.c.unit + ' is too long.'
+                : 'Not at the edge yet: ' + num(c.hand) + ' ' + c.c.unit + '.',
+            );
+        }
+        function freeLine() {
+          var s = solve({ r: S.freeR });
+          return (
+            'r = ' +
+            num(s.r) +
+            ' m, so A = π × ' +
+            num(s.r) +
+            '² = ' +
+            num(s.sq) +
+            'π, about ' +
+            s.area +
+            ' m².'
+          );
+        }
+
+        function circleLines(c) {
+          if (c.free) return [];
+          var s = c.s;
+          var u = c.c.unit;
+          var out = [];
+          if (c.c.d !== undefined)
+            out.push({ row: 'r = d ÷ 2 = ' + c.c.d + ' ÷ 2 = ' + num(s.r) + ' ' + u });
+          out.push({ row: 'A = πr²' });
+          if (c.phase !== 'measure') out.push({ row: '= π × ' + num(s.r) + '²' });
+          if (c.phase === 'round' || c.phase === 'done')
+            out.push({ row: '= π × ' + num(s.sq) + ' = ' + num(s.sq) + 'π ' + u + '²' });
+          if (c.phase === 'done')
+            out.push({ row: '≈ ' + s.area + ' ' + u + '² (1 d.p.)', ans: true });
+          return out;
+        }
+        function circleActions(c, act) {
+          var s = c.s;
+          var u = c.c.unit;
+          if (c.phase === 'square') {
+            var q = document.createElement('p');
+            q.textContent = 'What is ' + num(s.r) + '²?';
+            act.appendChild(q);
+            var opts = document.createElement('div');
+            opts.className = 'chips';
+            [
+              [num(s.r) + ' × ' + num(s.r) + ' = ' + num(s.sq), true],
+              [num(s.r) + ' × 2 = ' + num(s.r * 2), false],
+            ].forEach(function (o, i) {
+              opts.appendChild(button(o[0], '', square.bind(null, o[1])));
+            });
+            act.appendChild(opts);
+          } else if (c.phase === 'round') {
+            var q2 = document.createElement('p');
+            q2.textContent =
+              num(s.sq) + ' × π = ' + (Math.PI * s.sq).toFixed(5) + '... Round to 1 decimal place:';
+            act.appendChild(q2);
+            var choices = document.createElement('div');
+            choices.className = 'chips';
+            var list = [
+              s.area + ' ' + u + '²',
+              s.area + ' ' + u,
+              (Math.floor(Math.PI * s.sq * 10) / 10 === Number(s.area)
+                ? (Number(s.area) + 0.1).toFixed(1)
+                : (Number(s.area) - 0.1).toFixed(1)) +
+                ' ' +
+                u +
+                '²',
+            ];
+            [list[1], list[0], list[2]].forEach(function (t) {
+              choices.appendChild(button(t, '', roundAnswer.bind(null, t, list[0])));
+            });
+            act.appendChild(choices);
+          } else if (c.phase === 'done') {
+            var next = nextStep();
+            act.appendChild(button(next[0], 'primary wide', next[1]));
+          }
+        }
+        function square(ok) {
+          var c = S.cur;
+          if (!ok) {
+            say(
+              'omar',
+              'wow',
+              'Squared does not mean times two. ' +
+                num(c.s.r) +
+                '² means ' +
+                num(c.s.r) +
+                ' × ' +
+                num(c.s.r) +
+                '.',
+            );
+            feedback(
+              'With times two you get π × ' +
+                num(c.s.r) +
+                ' × 2 ≈ ' +
+                c.s.twice +
+                ': far too small.',
+              'bad',
+            );
+            return;
+          }
+          c.phase = 'round';
+          feedback('', '');
+          say(
+            'omar',
+            'happy',
+            'A = ' + num(c.s.sq) + 'π ' + c.c.unit + '². That is the answer in terms of π.',
+          );
+          draw();
+        }
+        function roundAnswer(t, right) {
+          var c = S.cur;
+          if (t !== right) {
+            say(
+              'omar',
+              'think',
+              t.indexOf('²') < 0
+                ? 'Area needs square units: ' + c.c.unit + '².'
+                : 'Look at the second decimal place to round.',
+            );
+            return;
+          }
+          c.phase = 'done';
+          c.checked = true;
+          markDone();
+          feedback(
+            'Why it works: the circle is π lots of the square on the radius. Here r² = ' +
+              num(c.s.sq) +
+              ' ' +
+              c.c.unit +
+              '², and π × ' +
+              num(c.s.sq) +
+              ' is about ' +
+              c.s.area +
+              ' ' +
+              c.c.unit +
+              '².',
+            'good',
+          );
+          say(c.c.look === 'feteer' ? 'teta' : 'omar', 'happy', doneLine(c));
+          if (c.c.cat) {
+            c.cat = true;
+            setTimeout(
+              function () {
+                if (S.cur === c) say('cat', 'look', 'Meow. I am inside the circle, and I am wet.');
+              },
+              Kit.reduced ? 0 : 1200,
+            );
+          }
+          draw();
+        }
+        function doneLine(c) {
+          if (S.tab === 'fountain')
+            return 'The workers need about ' + c.s.area + ' m² of blue tiles.';
+          if (S.tab === 'feteer')
+            return (
+              'About ' +
+              c.s.area +
+              ' cm² of feteer. Omar’s 900π was four times too big: a feteer for the whole street.'
+            );
+          return 'About ' + c.s.area + ' ' + c.c.unit + '².';
+        }
+
+        /* ---- Steps, practice and free play ---- */
+        var GOALS = {
+          slices:
+            'Teta’s feteer has radius r. Cut it into slices and lay them in a row, one up, one down. How wide is the row?',
+          fountain:
+            'The fountain at the club is a circle. Measure its radius, then work out the area of tiles in terms of π and to 1 decimal place.',
+          feteer:
+            'Teta’s feteer is 30 cm across. Omar used 30 as the radius. Measure the real radius and find the area.',
+          free: 'Drag the radius to any length from 0.5 m to 7 m and watch the area.',
+        };
+        function goal(c) {
+          if (GOALS[S.tab]) return GOALS[S.tab];
+          var p = DATA.practice[S.pi];
+          var what = {
+            grass: 'The sprinkler waters grass',
+            fountain: 'A pond',
+            plate: 'A coaster',
+            feteer: 'A small feteer',
+          }[p.look];
+          return (
+            what +
+            (p.r !== undefined ? ' with radius ' + p.r : ' ' + p.d + ' ' + p.unit + ' across') +
+            (p.r !== undefined ? ' ' + p.unit : '') +
+            '. Find its area to 1 decimal place.'
+          );
+        }
+        function open() {
+          if (S.tab === 'slices') {
+            S.cur = { kind: 'slices', n: 16, t: 0, answered: false };
+            say('teta', 'calm', 'My feteer, in sixteen slices. Pull them down into a row.');
+          } else if (S.tab === 'free') {
+            S.cur = newCircle(DATA.free, true);
+            say('omar', 'calm', freeLine());
+          } else {
+            var c = S.tab === 'practice' ? DATA.practice[S.pi] : DATA.steps[S.tab];
+            S.cur = newCircle(c, false);
+            if (S.tab === 'feteer')
+              say(
+                'omar',
+                'wow',
+                'I used 30 as the radius: π × 30² = 900π. Teta says that is not her feteer.',
+              );
+            else if (S.tab === 'fountain')
+              say(
+                'omar',
+                'calm',
+                'The workers are draining the fountain. Measure the radius first.',
+              );
+            else
+              say(
+                'omar',
+                'calm',
+                [
+                  'The sprinkler reaches 6 m every way.',
+                  'Across, not the radius. Careful.',
+                  'A small one.',
+                  'Last one: across again.',
+                ][S.pi],
+              );
+          }
+          feedback('', '');
+          draw();
+        }
+        function draw() {
+          var c = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (c.kind === 'slices') {
+            drawSlices(c);
+            Kit.work(
+              c.answered
+                ? [
+                    { row: 'width = half of 2πr = πr' },
+                    { row: 'height = r' },
+                    { row: 'A = πr × r = πr²', ans: true },
+                  ]
+                : [],
+              '',
+            );
+            slicesActions(c, act);
+          } else {
+            drawCircle(c);
+            Kit.work(circleLines(c), '');
+            circleActions(c, act);
+          }
+          $('goal').innerHTML = goal(c);
+          $('hint').hidden = !!c.checked || !!c.answered;
+          if (S.tab === 'practice') renderPick();
+        }
+        function nextStep() {
+          if (S.tab === 'practice')
+            return S.pi < DATA.practice.length - 1
+              ? [
+                  'Next challenge',
+                  function () {
+                    S.pi += 1;
+                    open();
+                  },
+                ]
+              : ['Go to free play', showTab.bind(null, 'free')];
+          return S.tab === 'fountain'
+            ? ['Next: across', showTab.bind(null, 'feteer')]
+            : ['Next: practice', showTab.bind(null, 'practice')];
+        }
+        function renderPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, n) {
+            var isDone = S.done['p' + n];
+            var b = button(
+              (isDone ? '✓ ' : '') + (n + 1),
+              n === S.pi ? 'chosen' : '',
+              function () {
+                S.pi = n;
+                open();
+              },
+              'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', n === S.pi ? 'true' : 'false');
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          var c = S.cur;
+          var t;
+          if (c.kind === 'slices')
+            t =
+              c.t < 1
+                ? 'Drag the feteer down.'
+                : 'The gold crust is along the bottom. The whole crust is 2πr.';
+          else if (c.phase === 'measure')
+            t =
+              c.c.d !== undefined
+                ? 'The radius is half the distance across: ' + c.c.d + ' ÷ 2.'
+                : 'Drag the gold point until it sits on the edge of the circle.';
+          else if (c.phase === 'square') t = 'Squared means times itself.';
+          else
+            t =
+              'Look at the second decimal place: 5 or more rounds up. And area is in square units.';
+          feedback(t, '');
+        });
+        $('again').addEventListener('click', function () {
+          open();
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        var t0 = null;
+        Kit.pieces(svg, 'feteer', {
+          tap: function () {
+            var c = S.cur;
+            c.t = c.t > 0.5 ? 0 : 1;
+            arrived(c);
+          },
+          move: function (p, id, start) {
+            var c = S.cur;
+            if (t0 === null) {
+              t0 = c.t;
+              svg.classList.add('dragging');
+            }
+            c.t = Math.max(0, Math.min(1, t0 + (p.y - start.y) / 100));
+            drawSlices(c);
+          },
+          drop: function () {
+            var c = S.cur;
+            svg.classList.remove('dragging');
+            c.t = c.t > 0.5 ? 1 : 0;
+            t0 = null;
+            arrived(c);
+          },
+          cancel: function () {
+            svg.classList.remove('dragging');
+            t0 = null;
+            draw();
+          },
+        });
+        function arrived(c) {
+          if (c.t === 1 && !c.answered)
+            say('teta', 'think', 'Look. Almost a rectangle. How tall is it? How wide?');
+          draw();
+        }
+        Kit.pieces(svg, 'radius', {
+          tap: function () {
+            var c = S.cur;
+            var step = snapStep(c);
+            var max = c.free ? DATA.free.max : c.s.r * 1.4;
+            var len = (c.free ? S.freeR : c.hand) + step;
+            if (len > max) len = step;
+            if (c.free) S.freeR = len;
+            else c.hand = len;
+            measured(c);
+            draw();
+          },
+          move: function (p) {
+            setHand(S.cur, p);
+            draw();
+          },
+          drop: function (p) {
+            var c = S.cur;
+            setHand(c, p);
+            measured(c);
+            draw();
+          },
+          cancel: draw,
+        });
+
+        showTab('slices');
+      })();
+    </script>
+  </body>
+</html>
