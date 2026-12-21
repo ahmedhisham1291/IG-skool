@@ -2,7 +2,7 @@
 // test (an exam of a section, W66c) of a section they can access. An open attempt is
 // returned again (resumed), so the call is safe to repeat; an exam past its deadline and grace is
 // closed as expired first, and a quiz with every question answered is handed in (its close was cut
-// short) and a new one opened. Exams get a server deadline and count against max_attempts. With
+// short) and a new one opened; a quiz with no drawn question left is closed as expired (no try). Exams get a server deadline and count against max_attempts. With
 // `resume_only` the call never starts an attempt: the phone sends it whenever the kid did not
 // press Start, so a resume that comes too late cannot use up an attempt (docs/adr/0054).
 // A unit test stays locked until the kid has completed every published lesson of its section
@@ -47,7 +47,9 @@ async function openOrNew(
   if (open) {
     const settled = await settleOverdue(learning, open, now);
     // A quiz whose every question is answered is handed in, not resumed: its close was cut short
-    // after the last answer (adr 0050, addendum of 21 December). A new attempt follows.
+    // after the last answer (adr 0050, addendum of 21 December). One with no drawn question left
+    // closes as expired and counts for nothing (addendum of 21 December, night). A new attempt
+    // follows.
     const answers =
       assessment.kind === 'quiz' && settled.status === 'in_progress'
         ? await learning.listAnswers(settled.id)

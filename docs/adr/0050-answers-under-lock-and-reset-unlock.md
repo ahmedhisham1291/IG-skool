@@ -74,3 +74,23 @@
   It would close the gap at its source, but needs a migration and moves the rule
   "every drawn question that still exists" into SQL beside its copy in TypeScript; closing on
   every meeting keeps the rule in one place and also mends attempts already stuck.
+
+## Addendum, 21 December 2026 (night): a quiz with nothing left in it
+
+- **The gap.** `everyAnswered()` is true for an empty list. Publishing a pack again removes quiz
+  rows whose question is not in the new pack (`save_pack_assessments()`), so when every drawn
+  question of a kid's open quiz is replaced, `closeAnsweredQuiz()` closed it as `submitted` with no
+  answer that counts: a 0% try the kid never took, which `completeByQuiz()` then let complete the
+  lesson (and count towards opening the chapter exam).
+- **The rule.** An open quiz of whose draw no question exists any more closes as `expired`, still
+  through `score_attempt()` (which takes `expired` for any attempt and stores a 0 of 0 here). A
+  draw with at least one question left keeps the rule above. `start-attempt` then opens a new
+  attempt with a fresh draw in the same call.
+- **Why expired.** It is the status that counts for nothing: `v_lesson_grades` and the grade and
+  try columns of `v_lesson_progress` (`quiz_attempts_submitted`, `best_quiz_pct`) read `submitted`
+  attempts only, `v_attempt_history.counts_for_grade` is false for it, and `completeByQuiz()`
+  completes only on `submitted`. It still appears in the attempt history with its number, and it
+  sets `last_activity_at` to the close time. `supabase/tests/250_quiz_with_no_draw_left.test.sql`
+  pins this. No migration was needed.
+- Not covered here: `submit-attempt` applies `everyAnswered()` on its own and would still close
+  such a quiz as `submitted` when the phone sends it; the phone sends it for exams only.

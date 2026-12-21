@@ -278,6 +278,10 @@ export async function completeByQuiz(
  * last answer is stored, and a cut between the two must not leave the quiz open for good (adr
  * 0050, addendum of 21 December). score_attempt() takes the attempt's lock and returns a closed
  * attempt unchanged, so two calls at once, or a second run, close it once with one score.
+ *
+ * A quiz of whose draw no question exists any more (a publish replaced them all) was never
+ * taken: it closes as expired, which counts as no try, no grade and no completion (adr 0050,
+ * addendum of 21 December, night).
  */
 export async function closeAnsweredQuiz(
   learning: LearningStore,
@@ -289,5 +293,6 @@ export async function closeAnsweredQuiz(
 ): Promise<Attempt> {
   if (assessment.kind !== 'quiz' || attempt.status !== 'in_progress') return attempt;
   if (!everyAnswered(questions, stored)) return attempt;
-  return await learning.scoreAttempt(attempt.id, { status: 'submitted', at: now.toISOString() });
+  const status = questions.length === 0 ? 'expired' : 'submitted';
+  return await learning.scoreAttempt(attempt.id, { status, at: now.toISOString() });
 }
