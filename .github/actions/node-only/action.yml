@@ -1,0 +1,11 @@
+name: Set up Node only
+description: Installs Node from .nvmrc with no package manager and no cache, for jobs that run dependency-free node scripts.
+runs:
+  using: composite
+  steps:
+    # setup-node v5 turns on caching from package.json's packageManager (pnpm) by default, and
+    # that fails where pnpm is not installed ("Unable to locate executable file: pnpm").
+    - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+      with:
+        node-version-file: .nvmrc
+        package-manager-cache: false
