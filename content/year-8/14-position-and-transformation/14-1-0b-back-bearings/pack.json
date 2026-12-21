@@ -209,34 +209,389 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "back bearing", "equations"]
+    },
+    {
+      "ref": "bb01-back-205",
+      "type": "numeric",
+      "stem_md": "The bearing of $F$ from $E$ is $205^\\circ$. Find the bearing of $E$ from $F$, in degrees.",
+      "answer_key": {
+        "value": 25,
+        "units": ["°"]
+      },
+      "solution_md": "Coming back you face the opposite way: half a turn. $205^\\circ$ is more than $180^\\circ$, so subtract: $205^\\circ - 180^\\circ = 25^\\circ$. The bearing is **$025^\\circ$**.\n\nAdding gives $385^\\circ$, more than a full turn, so it is not a bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "bb02-farm-village",
+      "type": "numeric",
+      "stem_md": "A village is on a bearing of $270^\\circ$ from a farm. What is the bearing of the farm from the village, in degrees?",
+      "answer_key": {
+        "value": 90,
+        "units": ["°"]
+      },
+      "solution_md": "Coming back you face the opposite way: half a turn. $270^\\circ$ is more than $180^\\circ$, so subtract: $270^\\circ - 180^\\circ = 90^\\circ$. The bearing is **$090^\\circ$**.\n\nAdding gives $450^\\circ$, more than a full turn, so it is not a bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "bb03-tent-well",
+      "type": "numeric",
+      "stem_md": "A well is on a bearing of $225^\\circ$ from a tent. What is the bearing of the tent from the well, in degrees?",
+      "answer_key": {
+        "value": 45,
+        "units": ["°"]
+      },
+      "solution_md": "Coming back you face the opposite way: half a turn. $225^\\circ$ is more than $180^\\circ$, so subtract: $225^\\circ - 180^\\circ = 45^\\circ$. The bearing is **$045^\\circ$**.\n\nAdding gives $405^\\circ$, more than a full turn, so it is not a bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "bb04-mistake-tamer",
+      "type": "mcq",
+      "stem_md": "The bearing of $B$ from $A$ is $065^\\circ$. Tamer says: \"The bearing of $A$ from $B$ is $295^\\circ$, because $360 - 65 = 295$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Tamer is wrong: the bearing is $245^\\circ$."
+        },
+        {
+          "id": "b",
+          "text_md": "Tamer is right."
+        },
+        {
+          "id": "c",
+          "text_md": "Tamer is wrong: the bearing is $115^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "Tamer is wrong: the bearing back is the same, $065^\\circ$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The north lines at $A$ and $B$ are parallel, so the way back differs by $180^\\circ$. $65^\\circ$ is less than $180^\\circ$, so add: $65^\\circ + 180^\\circ = 245^\\circ$.\n\nThe bearing of $A$ from $B$ is **$245^\\circ$**, so Tamer is wrong. $295^\\circ$ does not point back to $A$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "find the mistake",
+        "back bearing",
+        "bearings",
+        "back bearing"
+      ]
+    },
+    {
+      "ref": "bb05-mistake-salma",
+      "type": "mcq",
+      "stem_md": "The bearing of $B$ from $A$ is $290^\\circ$. Salma says: \"The bearing of $A$ from $B$ is $470^\\circ$, because $290 + 180 = 470$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Salma is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Salma is wrong: the bearing is $070^\\circ$."
+        },
+        {
+          "id": "c",
+          "text_md": "Salma is wrong: the bearing is $110^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "Salma is wrong: the bearing back is the same, $290^\\circ$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The north lines at $A$ and $B$ are parallel, so the way back differs by $180^\\circ$. $290^\\circ$ is more than $180^\\circ$, so subtract: $290^\\circ - 180^\\circ = 110^\\circ$.\n\nThe bearing of $A$ from $B$ is **$110^\\circ$**, so Salma is wrong. $470^\\circ$ does not point back to $A$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "find the mistake",
+        "back bearing",
+        "bearings",
+        "back bearing"
+      ]
+    },
+    {
+      "ref": "bb06-legs-reflex-a",
+      "type": "numeric",
+      "stem_md": "A runner goes from $R$ on a bearing of $140^\\circ$ to $S$. Then the runner goes on a bearing of $030^\\circ$ to $T$. Find the angle $RST$, in degrees.",
+      "answer_key": {
+        "value": 70,
+        "units": ["°"]
+      },
+      "solution_md": "Draw a new north line at $S$. The bearing back to $R$ is $140^\\circ + 180^\\circ = 320^\\circ$. The bearing of $T$ from $S$ is $030^\\circ$.\n\nThe angle between them: $320^\\circ - 30^\\circ = 290^\\circ$, more than $180^\\circ$, so the angle inside the path is $360^\\circ - 290^\\circ = 70^\\circ$.\n\nAngle $RST$ is **$70^\\circ$**. The difference of the two bearings, $110^\\circ$, is the turn at $S$, not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "bb07-legs-reflex-b",
+      "type": "numeric",
+      "stem_md": "A boat goes from $D$ on a bearing of $120^\\circ$ to $E$. Then the boat goes on a bearing of $020^\\circ$ to $F$. Find the angle $DEF$, in degrees.",
+      "answer_key": {
+        "value": 80,
+        "units": ["°"]
+      },
+      "solution_md": "Draw a new north line at $E$. The bearing back to $D$ is $120^\\circ + 180^\\circ = 300^\\circ$. The bearing of $F$ from $E$ is $020^\\circ$.\n\nThe angle between them: $300^\\circ - 20^\\circ = 280^\\circ$, more than $180^\\circ$, so the angle inside the path is $360^\\circ - 280^\\circ = 80^\\circ$.\n\nAngle $DEF$ is **$80^\\circ$**. The difference of the two bearings, $100^\\circ$, is the turn at $E$, not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "bb08-two-lighthouses-b",
+      "type": "numeric",
+      "stem_md": "Lighthouse $P$ is due north of lighthouse $Q$. A ship $S$ is on a bearing of $120^\\circ$ from $P$ and on a bearing of $070^\\circ$ from $Q$. Find the angle $PSQ$, in degrees.",
+      "answer_key": {
+        "value": 50,
+        "units": ["°"]
+      },
+      "solution_md": "At $S$, the bearing of $P$ is the back bearing of $120^\\circ$: $300^\\circ$. The bearing of $Q$ is the back bearing of $070^\\circ$: $250^\\circ$.\n\nThe angle between them is $300^\\circ - 250^\\circ = 50^\\circ$, so **$50^\\circ$**.\n\nCheck in triangle $PQS$: the angle at $P$ is $60^\\circ$, at $Q$ it is $70^\\circ$, and $180^\\circ - 60^\\circ - 70^\\circ = 50^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "bb09-two-ports",
+      "type": "numeric",
+      "stem_md": "Port $A$ is due east of port $B$. A ship $S$ is on a bearing of $200^\\circ$ from $A$ and on a bearing of $140^\\circ$ from $B$. Find the angle $ASB$, in degrees.",
+      "answer_key": {
+        "value": 60,
+        "units": ["°"]
+      },
+      "solution_md": "At $S$, the bearing of $A$ is the back bearing of $200^\\circ$: $020^\\circ$. The bearing of $B$ is the back bearing of $140^\\circ$: $320^\\circ$.\n\nThe angle between them is $320^\\circ - 20^\\circ = 300^\\circ$; the angle less than $180^\\circ$ is $360^\\circ - 300^\\circ = 60^\\circ$, so **$60^\\circ$**.\n\nCheck in triangle $ABS$: the angle at $A$ is $70^\\circ$, at $B$ it is $50^\\circ$, and $180^\\circ - 70^\\circ - 50^\\circ = 60^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "bb10-back-seven-times",
+      "type": "numeric",
+      "stem_md": "The bearing of $A$ from $B$ is $7$ times the bearing of $B$ from $A$. Find the bearing of $B$ from $A$, in degrees.",
+      "answer_key": {
+        "value": 30,
+        "units": ["°"]
+      },
+      "solution_md": "Call the bearing of $B$ from $A$ $x$. If $x$ is less than $180^\\circ$, the back bearing is $x + 180$, so $x + 180 = 7x$, $6x = 180$ and $x = 30$.\n\nCheck: $30^\\circ + 180^\\circ = 210^\\circ = 7 \\times 30^\\circ$. So the bearing is **$030^\\circ$**. If $x$ were $180^\\circ$ or more, the back bearing $x - 180$ would be smaller than $x$, not $7$ times as big.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "back bearing",
+        "equations",
+        "bearings",
+        "back bearing"
+      ]
+    },
+    {
+      "ref": "bb11-back-ten-times",
+      "type": "numeric",
+      "stem_md": "The bearing of $A$ from $B$ is $10$ times the bearing of $B$ from $A$. Find the bearing of $B$ from $A$, in degrees.",
+      "answer_key": {
+        "value": 20,
+        "units": ["°"]
+      },
+      "solution_md": "Call the bearing of $B$ from $A$ $x$. If $x$ is less than $180^\\circ$, the back bearing is $x + 180$, so $x + 180 = 10x$, $9x = 180$ and $x = 20$.\n\nCheck: $20^\\circ + 180^\\circ = 200^\\circ = 10 \\times 20^\\circ$. So the bearing is **$020^\\circ$**. If $x$ were $180^\\circ$ or more, the back bearing $x - 180$ would be smaller than $x$, not $10$ times as big.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "back bearing",
+        "equations",
+        "bearings",
+        "back bearing"
+      ]
+    },
+    {
+      "ref": "x14-bb-back-a",
+      "type": "numeric",
+      "stem_md": "The bearing of $K$ from $J$ is $157^\\circ$. Find the bearing of $J$ from $K$, in degrees.",
+      "answer_key": {
+        "value": 337,
+        "units": ["°"]
+      },
+      "solution_md": "Coming back you face the opposite way: half a turn. $157^\\circ$ is less than $180^\\circ$, so add: $157^\\circ + 180^\\circ = 337^\\circ$. The bearing is **$337^\\circ$**.\n\n$360^\\circ - 157^\\circ = 203^\\circ$ is wrong: it does not point back.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "x14-bb-back-b",
+      "type": "numeric",
+      "stem_md": "The bearing of $N$ from $M$ is $284^\\circ$. Find the bearing of $M$ from $N$, in degrees.",
+      "answer_key": {
+        "value": 104,
+        "units": ["°"]
+      },
+      "solution_md": "Coming back you face the opposite way: half a turn. $284^\\circ$ is more than $180^\\circ$, so subtract: $284^\\circ - 180^\\circ = 104^\\circ$. The bearing is **$104^\\circ$**.\n\nAdding gives $464^\\circ$, more than a full turn, so it is not a bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "x14-bb-legs-a",
+      "type": "numeric",
+      "stem_md": "A cyclist goes from $G$ on a bearing of $030^\\circ$ to $H$. Then the cyclist goes on a bearing of $160^\\circ$ to $J$. Find the angle $GHJ$, in degrees.",
+      "answer_key": {
+        "value": 50,
+        "units": ["°"]
+      },
+      "solution_md": "Draw a new north line at $H$. The bearing back to $G$ is $30^\\circ + 180^\\circ = 210^\\circ$. The bearing of $J$ from $H$ is $160^\\circ$.\n\nThe angle between them: $210^\\circ - 160^\\circ = 50^\\circ$.\n\nAngle $GHJ$ is **$50^\\circ$**. The difference of the two bearings, $130^\\circ$, is the turn at $H$, not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "x14-bb-legs-b",
+      "type": "numeric",
+      "stem_md": "A walker goes from $U$ on a bearing of $075^\\circ$ to $V$. Then the walker goes on a bearing of $210^\\circ$ to $W$. Find the angle $UVW$, in degrees.",
+      "answer_key": {
+        "value": 45,
+        "units": ["°"]
+      },
+      "solution_md": "Draw a new north line at $V$. The bearing back to $U$ is $75^\\circ + 180^\\circ = 255^\\circ$. The bearing of $W$ from $V$ is $210^\\circ$.\n\nThe angle between them: $255^\\circ - 210^\\circ = 45^\\circ$.\n\nAngle $UVW$ is **$45^\\circ$**. The difference of the two bearings, $135^\\circ$, is the turn at $V$, not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "x14-bb-two-points-a",
+      "type": "numeric",
+      "stem_md": "Lighthouse $P$ is due north of lighthouse $Q$. A ship $S$ is on a bearing of $110^\\circ$ from $P$ and on a bearing of $040^\\circ$ from $Q$. Find the angle $PSQ$, in degrees.",
+      "answer_key": {
+        "value": 70,
+        "units": ["°"]
+      },
+      "solution_md": "At $S$, the bearing of $P$ is the back bearing of $110^\\circ$: $290^\\circ$. The bearing of $Q$ is the back bearing of $040^\\circ$: $220^\\circ$.\n\nThe angle between them is $290^\\circ - 220^\\circ = 70^\\circ$, so **$70^\\circ$**.\n\nCheck in triangle $PQS$: the angle at $P$ is $70^\\circ$, at $Q$ it is $40^\\circ$, and $180^\\circ - 70^\\circ - 40^\\circ = 70^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "x14-bb-two-points-b",
+      "type": "numeric",
+      "stem_md": "Port $A$ is due east of port $B$. A ship $S$ is on a bearing of $230^\\circ$ from $A$ and on a bearing of $120^\\circ$ from $B$. Find the angle $ASB$, in degrees.",
+      "answer_key": {
+        "value": 110,
+        "units": ["°"]
+      },
+      "solution_md": "At $S$, the bearing of $A$ is the back bearing of $230^\\circ$: $050^\\circ$. The bearing of $B$ is the back bearing of $120^\\circ$: $300^\\circ$.\n\nThe angle between them is $300^\\circ - 50^\\circ = 250^\\circ$; the angle less than $180^\\circ$ is $360^\\circ - 250^\\circ = 110^\\circ$, so **$110^\\circ$**.\n\nCheck in triangle $ABS$: the angle at $A$ is $40^\\circ$, at $B$ it is $30^\\circ$, and $180^\\circ - 40^\\circ - 30^\\circ = 110^\\circ$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "back bearing", "bearings", "back bearing"]
     }
   ],
   "quiz": {
     "title": "Back bearings: quiz",
     "questions": [
       {
-        "ref": "q07-back-bearing-040"
+        "ref": "q07-back-bearing-040",
+        "slot": 1
       },
       {
-        "ref": "q08-back-bearing-250"
+        "ref": "s02-back-168",
+        "slot": 1
       },
       {
-        "ref": "q12-two-legs"
+        "ref": "e06-back-115",
+        "slot": 1
       },
       {
-        "ref": "q13-mona-back-bearing"
+        "ref": "q08-back-bearing-250",
+        "slot": 2
       },
       {
-        "ref": "e09-lighthouse-back"
+        "ref": "e07-back-312",
+        "slot": 2
       },
       {
-        "ref": "s02-back-168"
+        "ref": "bb01-back-205",
+        "slot": 2
       },
       {
-        "ref": "s05-two-legs-60"
+        "ref": "e09-lighthouse-back",
+        "slot": 3
       },
       {
-        "ref": "s08-two-lighthouses"
+        "ref": "bb02-farm-village",
+        "slot": 3
+      },
+      {
+        "ref": "bb03-tent-well",
+        "slot": 3
+      },
+      {
+        "ref": "q13-mona-back-bearing",
+        "slot": 4
+      },
+      {
+        "ref": "bb04-mistake-tamer",
+        "slot": 4
+      },
+      {
+        "ref": "bb05-mistake-salma",
+        "slot": 4
+      },
+      {
+        "ref": "q12-two-legs",
+        "slot": 5
+      },
+      {
+        "ref": "s05-two-legs-60",
+        "slot": 5
+      },
+      {
+        "ref": "e12-two-legs-050-120",
+        "slot": 5
+      },
+      {
+        "ref": "e17-two-legs-reflex",
+        "slot": 6
+      },
+      {
+        "ref": "bb06-legs-reflex-a",
+        "slot": 6
+      },
+      {
+        "ref": "bb07-legs-reflex-b",
+        "slot": 6
+      },
+      {
+        "ref": "s08-two-lighthouses",
+        "slot": 7
+      },
+      {
+        "ref": "bb08-two-lighthouses-b",
+        "slot": 7
+      },
+      {
+        "ref": "bb09-two-ports",
+        "slot": 7
+      },
+      {
+        "ref": "e22-back-is-four-times",
+        "slot": 8
+      },
+      {
+        "ref": "bb10-back-seven-times",
+        "slot": 8
+      },
+      {
+        "ref": "bb11-back-ten-times",
+        "slot": 8
       }
     ]
   }

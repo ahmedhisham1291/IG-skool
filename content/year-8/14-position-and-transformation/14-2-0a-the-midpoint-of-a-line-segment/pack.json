@@ -4,7 +4,688 @@
   "lesson": {
     "title": "The midpoint of a line segment",
     "summary": "Find the midpoint of a line segment from its end points.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nThe **midpoint** of a line segment is halfway between its end points: add the coordinates and halve.\n\n$$\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$$\n\n## Key points\n\n- Work out the $x$-coordinate and the $y$-coordinate separately.\n- Each one is the mean of the two end coordinates.\n- Take care with the signs of negative coordinates.\n- A midpoint may have halves, such as $(6\\tfrac{1}{2}, 6)$.\n- The other end: repeat the move from one end to the midpoint.\n\n## Example\n\n$(9, 5)$ and $(-3, -1)$: ${\\frac{9 + (-3)}{2} = 3}$ and ${\\frac{5 + (-1)}{2} = 2}$, so the midpoint is $(3, 2)$.\n\n## Watch out\n\nHalving the differences gives the move to the midpoint, not the midpoint itself.",
+    "mistakes": [
+      {
+        "wrong_md": "$(1, 2)$ and $(7, 10)$: the midpoint is $(3, 4)$.",
+        "why_md": "That is half of each difference: only the move from $(1, 2)$.",
+        "right_md": "Add and halve: ${(1 + 7) \\div 2 = 4}$ and ${(2 + 10) \\div 2 = 6}$, so $(4, 6)$."
+      },
+      {
+        "wrong_md": "$(-6, 3)$ and $(2, 9)$: ${-6 + 2 = -8}$, so ${x = -4}$.",
+        "why_md": "${-6 + 2}$ is $-4$, not $-8$.",
+        "right_md": "${(-6 + 2) \\div 2 = -2}$, so the midpoint is $(-2, 6)$."
+      },
+      {
+        "wrong_md": "Midpoint $(5, 2)$ and one end $(1, 4)$: the other end is $(3, 3)$.",
+        "why_md": "That is the midpoint of the end and the midpoint.",
+        "right_md": "From $(1, 4)$ to $(5, 2)$ is $4$ right and $2$ down. Again from $(5, 2)$: $(9, 0)$."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "mp01-level-a",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the midpoint of the line segment joining $A(3, 4)$ and $B(11, 4)$.",
+      "answer_key": {
+        "accepted": ["(7,4)", "7,4"]
+      },
+      "solution_md": "Both points have the same y-coordinate, $4$, so the midpoint has it too.\n\nFor the x-coordinate: $11 - 3 = 8$, half of that is $4$, and $3 + 4 = 7$.\n\nThe midpoint is **$(7, 4)$**. Check with the mean: $\\frac{3 + 11}{2} = 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp02-level-c",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the midpoint of the line segment joining $C(2, 3)$ and $D(2, 11)$.",
+      "answer_key": {
+        "accepted": ["(2,7)", "2,7"]
+      },
+      "solution_md": "Both points have the same x-coordinate, $2$, so the midpoint has it too.\n\nFor the y-coordinate: $11 - 3 = 8$, half of that is $4$, and $3 + 4 = 7$.\n\nThe midpoint is **$(2, 7)$**. Check with the mean: $\\frac{3 + 11}{2} = 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "vertical", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp03-level-e",
+      "type": "exact",
+      "stem_md": "Write the coordinates of the midpoint of the line segment joining $E(-5, 6)$ and $F(9, 6)$.",
+      "answer_key": {
+        "accepted": ["(2,6)", "2,6"]
+      },
+      "solution_md": "Both points have the same y-coordinate, $6$, so the midpoint has it too.\n\nFor the x-coordinate: $9 - (-5) = 14$, half of that is $7$, and $-5 + 7 = 2$.\n\nThe midpoint is **$(2, 6)$**. Check with the mean: $\\frac{-5 + 9}{2} = 2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "horizontal", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp04-means-a",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(4, 1)$ and $(10, 9)$.",
+      "answer_key": {
+        "accepted": ["(7,5)", "7,5"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{4 + 10}{2} = \\frac{14}{2} = 7$ and $\\frac{1 + 9}{2} = \\frac{10}{2} = 5$.\n\nThe midpoint is **$(7, 5)$**. Halving the differences gives $(3, 4)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp05-means-b",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(1, 8)$ and $(7, 2)$.",
+      "answer_key": {
+        "accepted": ["(4,5)", "4,5"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{1 + 7}{2} = \\frac{8}{2} = 4$ and $\\frac{8 + 2}{2} = \\frac{10}{2} = 5$.\n\nThe midpoint is **$(4, 5)$**. Halving the differences gives $(3, -3)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp06-means-c",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(6, 3)$ and $(12, 11)$.",
+      "answer_key": {
+        "accepted": ["(9,7)", "9,7"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{6 + 12}{2} = \\frac{18}{2} = 9$ and $\\frac{3 + 11}{2} = \\frac{14}{2} = 7$.\n\nThe midpoint is **$(9, 7)$**. Halving the differences gives $(3, 4)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp07-halves-a",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(5, 2)$ and $(8, 10)$. Give halves as decimals or fractions.",
+      "answer_key": {
+        "accepted": ["(6.5,6)", "6.5,6", "(6 1/2,6)", "6 1/2,6", "(13/2,6)", "13/2,6"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{5 + 8}{2} = \\frac{13}{2} = 6.5$ and $\\frac{2 + 10}{2} = \\frac{12}{2} = 6$.\n\nThe midpoint is **$(6.5, 6)$**. Halving the differences gives $(1.5, 4)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "halves", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp08-halves-b",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(3, 7)$ and $(4, 1)$. Give halves as decimals or fractions.",
+      "answer_key": {
+        "accepted": ["(3.5,4)", "3.5,4", "(3 1/2,4)", "3 1/2,4", "(7/2,4)", "7/2,4"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{3 + 4}{2} = \\frac{7}{2} = 3.5$ and $\\frac{7 + 1}{2} = \\frac{8}{2} = 4$.\n\nThe midpoint is **$(3.5, 4)$**. Halving the differences gives $(0.5, -3)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "halves", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp09-halves-c",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(0, 5)$ and $(9, 2)$. Give halves as decimals or fractions.",
+      "answer_key": {
+        "accepted": [
+          "(4.5,3.5)",
+          "4.5,3.5",
+          "(4.5,3 1/2)",
+          "4.5,3 1/2",
+          "(4.5,7/2)",
+          "4.5,7/2",
+          "(4 1/2,3.5)",
+          "4 1/2,3.5",
+          "(4 1/2,3 1/2)",
+          "4 1/2,3 1/2",
+          "(4 1/2,7/2)",
+          "4 1/2,7/2",
+          "(9/2,3.5)",
+          "9/2,3.5",
+          "(9/2,3 1/2)",
+          "9/2,3 1/2",
+          "(9/2,7/2)",
+          "9/2,7/2"
+        ]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{0 + 9}{2} = \\frac{9}{2} = 4.5$ and $\\frac{5 + 2}{2} = \\frac{7}{2} = 3.5$.\n\nThe midpoint is **$(4.5, 3.5)$**. Halving the differences gives $(4.5, -1.5)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "halves", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp10-negative-a",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(8, -2)$ and $(-4, 6)$.",
+      "answer_key": {
+        "accepted": ["(2,2)", "2,2"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{8 + (-4)}{2} = \\frac{4}{2} = 2$ and $\\frac{-2 + 6}{2} = \\frac{4}{2} = 2$.\n\nThe midpoint is **$(2, 2)$**. Halving the differences gives $(-6, 4)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "negative numbers", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp11-negative-b",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(-7, 3)$ and $(1, -9)$.",
+      "answer_key": {
+        "accepted": ["(-3,-3)", "-3,-3"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{-7 + 1}{2} = \\frac{-6}{2} = -3$ and $\\frac{3 + (-9)}{2} = \\frac{-6}{2} = -3$.\n\nThe midpoint is **$(-3, -3)$**. Halving the differences gives $(4, -6)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "negative numbers", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp12-negative-c",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(5, -8)$ and $(-3, -2)$.",
+      "answer_key": {
+        "accepted": ["(1,-5)", "1,-5"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{5 + (-3)}{2} = \\frac{2}{2} = 1$ and $\\frac{-8 + (-2)}{2} = \\frac{-10}{2} = -5$.\n\nThe midpoint is **$(1, -5)$**. Halving the differences gives $(-4, 3)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "negative numbers", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp13-mistake-a",
+      "type": "mcq",
+      "stem_md": "Rania finds the midpoint of the line segment joining $(2, 3)$ and $(8, 9)$. Rania subtracts the coordinates and halves them: $\\frac{8 - 2}{2} = 3$ and $\\frac{9 - 3}{2} = 3$, so the midpoint is $(3, 3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rania is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Rania is wrong: the midpoint is $(5, 6)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Rania is wrong: the midpoint is $(10, 12)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Rania is wrong: the midpoint is $(6, 5)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Halving the differences gives the move from $(2, 3)$ to the midpoint, not the midpoint itself. Add the coordinates instead: $\\frac{2 + 8}{2} = \\frac{10}{2} = 5$ and $\\frac{3 + 9}{2} = \\frac{12}{2} = 6$.\n\nSo Rania is wrong and the midpoint is **$(5, 6)$**. Check: from $(2, 3)$, $3$ right and $3$ up reaches $(5, 6)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp14-mistake-b",
+      "type": "mcq",
+      "stem_md": "Adam finds the midpoint of the line segment joining $(1, 6)$ and $(9, 2)$. Adam subtracts the coordinates and halves them: $\\frac{9 - 1}{2} = 4$ and $\\frac{2 - 6}{2} = -2$, so the midpoint is $(4, -2)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Adam is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Adam is wrong: the midpoint is $(10, 8)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Adam is wrong: the midpoint is $(5, 4)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Adam is wrong: the midpoint is $(4, 5)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Halving the differences gives the move from $(1, 6)$ to the midpoint, not the midpoint itself. Add the coordinates instead: $\\frac{1 + 9}{2} = \\frac{10}{2} = 5$ and $\\frac{6 + 2}{2} = \\frac{8}{2} = 4$.\n\nSo Adam is wrong and the midpoint is **$(5, 4)$**. Check: from $(1, 6)$, $4$ right and $2$ down reaches $(5, 4)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp15-mistake-c",
+      "type": "mcq",
+      "stem_md": "Laila finds the midpoint of the line segment joining $(-4, 1)$ and $(6, 5)$. Laila subtracts the coordinates and halves them: $\\frac{6 - (-4)}{2} = 5$ and $\\frac{5 - 1}{2} = 2$, so the midpoint is $(5, 2)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Laila is wrong: the midpoint is $(1, 3)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Laila is right."
+        },
+        {
+          "id": "c",
+          "text_md": "Laila is wrong: the midpoint is $(2, 6)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Laila is wrong: the midpoint is $(3, 1)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Halving the differences gives the move from $(-4, 1)$ to the midpoint, not the midpoint itself. Add the coordinates instead: $\\frac{-4 + 6}{2} = \\frac{2}{2} = 1$ and $\\frac{1 + 5}{2} = \\frac{6}{2} = 3$.\n\nSo Laila is wrong and the midpoint is **$(1, 3)$**. Check: from $(-4, 1)$, $5$ right and $2$ up reaches $(1, 3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp16-other-end-a",
+      "type": "exact",
+      "stem_md": "The midpoint of the line segment $AB$ is $M(5, 3)$. One end is $A(2, 1)$. Work out the coordinates of $B$.",
+      "answer_key": {
+        "accepted": ["(8,5)", "8,5", "B(8,5)", "B=(8,5)"]
+      },
+      "solution_md": "From $A$ to $M$: $5 - 2 = 3$ across and $3 - 1 = 2$ up. $B$ is the same move again from $M$: $5 + 3 = 8$ and $3 + 2 = 5$.\n\nSo $B$ is **$(8, 5)$**. Check: the midpoint of $(2, 1)$ and $(8, 5)$ is $(5, 3)$. Finding the midpoint of $A$ and $M$, $(3.5, 2)$, is a common mistake: $M$ is already the middle.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "other end", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp17-other-end-b",
+      "type": "exact",
+      "stem_md": "The midpoint of the line segment $AB$ is $M(1, 4)$. One end is $A(-3, 6)$. Work out the coordinates of $B$.",
+      "answer_key": {
+        "accepted": ["(5,2)", "5,2", "B(5,2)", "B=(5,2)"]
+      },
+      "solution_md": "From $A$ to $M$: $1 - (-3) = 4$ across and $4 - 6 = -2$ up. $B$ is the same move again from $M$: $1 + 4 = 5$ and $4 + (-2) = 2$.\n\nSo $B$ is **$(5, 2)$**. Check: the midpoint of $(-3, 6)$ and $(5, 2)$ is $(1, 4)$. Finding the midpoint of $A$ and $M$, $(-1, 5)$, is a common mistake: $M$ is already the middle.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "other end", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp18-other-end-c",
+      "type": "exact",
+      "stem_md": "The midpoint of the line segment $AB$ is $M(-2, 0)$. One end is $A(3, -4)$. Work out the coordinates of $B$.",
+      "answer_key": {
+        "accepted": ["(-7,4)", "-7,4", "B(-7,4)", "B=(-7,4)"]
+      },
+      "solution_md": "From $A$ to $M$: $-2 - 3 = -5$ across and $0 - (-4) = 4$ up. $B$ is the same move again from $M$: $-2 + (-5) = -7$ and $0 + 4 = 4$.\n\nSo $B$ is **$(-7, 4)$**. Check: the midpoint of $(3, -4)$ and $(-7, 4)$ is $(-2, 0)$. Finding the midpoint of $A$ and $M$, $(0.5, -2)$, is a common mistake: $M$ is already the middle.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "other end", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp19-diagonals-a",
+      "type": "mcq",
+      "stem_md": "A parallelogram has vertices $P(2, 6)$, $Q(-2, 2)$, $R(4, 0)$ and $S(8, 4)$. Its diagonals are $PR$ and $QS$. Do the diagonals have the same midpoint?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No: $PR$ has midpoint $(3, 3)$ and $QS$ has midpoint $(5, 1)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Yes: both diagonals have midpoint $(6, 6)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yes: both diagonals have midpoint $(3, 3)$."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without drawing the shape."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Midpoint of $PR$: $\\frac{2 + 4}{2} = \\frac{6}{2} = 3$ and $\\frac{6 + 0}{2} = \\frac{6}{2} = 3$, so $(3, 3)$.\n\nMidpoint of $QS$: $\\frac{-2 + 8}{2} = \\frac{6}{2} = 3$ and $\\frac{2 + 4}{2} = \\frac{6}{2} = 3$, so $(3, 3)$.\n\nThey are the same point, so **yes**: the diagonals of a parallelogram cross at their midpoints.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "diagonals", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp20-diagonals-b",
+      "type": "mcq",
+      "stem_md": "A quadrilateral has vertices $P(-1, 2)$, $Q(1, 5)$, $R(7, 4)$ and $S(3, -3)$. Its diagonals are $PR$ and $QS$. Do the diagonals have the same midpoint?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No: $PR$ has midpoint $(3, 3)$ and $QS$ has midpoint $(2, 1)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Yes: both diagonals have midpoint $(3, 3)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yes: both diagonals have midpoint $(2, 1)$."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without drawing the shape."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Midpoint of $PR$: $\\frac{-1 + 7}{2} = \\frac{6}{2} = 3$ and $\\frac{2 + 4}{2} = \\frac{6}{2} = 3$, so $(3, 3)$.\n\nMidpoint of $QS$: $\\frac{1 + 3}{2} = \\frac{4}{2} = 2$ and $\\frac{5 + (-3)}{2} = \\frac{2}{2} = 1$, so $(2, 1)$.\n\n**No**: the two points are different, so the diagonals do not cross at their midpoints.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "diagonals", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp21-diagonals-c",
+      "type": "mcq",
+      "stem_md": "A parallelogram has vertices $P(0, 3)$, $Q(4, 5)$, $R(6, 1)$ and $S(2, -1)$. Its diagonals are $PR$ and $QS$. Do the diagonals have the same midpoint?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No: $PR$ has midpoint $(3, 2)$ and $QS$ has midpoint $(-1, -3)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Yes: both diagonals have midpoint $(3, 2)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yes: both diagonals have midpoint $(6, 4)$."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without drawing the shape."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Midpoint of $PR$: $\\frac{0 + 6}{2} = \\frac{6}{2} = 3$ and $\\frac{3 + 1}{2} = \\frac{4}{2} = 2$, so $(3, 2)$.\n\nMidpoint of $QS$: $\\frac{4 + 2}{2} = \\frac{6}{2} = 3$ and $\\frac{5 + (-1)}{2} = \\frac{4}{2} = 2$, so $(3, 2)$.\n\nThey are the same point, so **yes**: the diagonals of a parallelogram cross at their midpoints.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "diagonals", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp22-quarter-a",
+      "type": "exact",
+      "stem_md": "$A(2, 1)$ and $B(10, 7)$ are the ends of a line segment. $M$ is the midpoint of $AB$, and $N$ is the midpoint of $AM$. Work out the coordinates of $N$. Give halves as decimals or fractions.",
+      "answer_key": {
+        "accepted": [
+          "(4,2.5)",
+          "4,2.5",
+          "N(4,2.5)",
+          "N=(4,2.5)",
+          "(4,2 1/2)",
+          "4,2 1/2",
+          "N(4,2 1/2)",
+          "N=(4,2 1/2)",
+          "(4,5/2)",
+          "4,5/2",
+          "N(4,5/2)",
+          "N=(4,5/2)"
+        ]
+      },
+      "solution_md": "First $M$: $\\frac{2 + 10}{2} = \\frac{12}{2} = 6$ and $\\frac{1 + 7}{2} = \\frac{8}{2} = 4$, so $M$ is $(6, 4)$.\n\nThen $N$, halfway from $A$ to $M$: $\\frac{2 + 6}{2} = \\frac{8}{2} = 4$ and $\\frac{1 + 4}{2} = \\frac{5}{2} = 2.5$.\n\n$N$ is **$(4, 2.5)$**, a quarter of the way from $A$ to $B$. $(6, 4)$ is $M$, only the first step.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp23-quarter-b",
+      "type": "exact",
+      "stem_md": "$A(1, 9)$ and $B(5, 1)$ are the ends of a line segment. $M$ is the midpoint of $AB$, and $N$ is the midpoint of $AM$. Work out the coordinates of $N$. Give halves as decimals or fractions.",
+      "answer_key": {
+        "accepted": ["(2,7)", "2,7", "N(2,7)", "N=(2,7)"]
+      },
+      "solution_md": "First $M$: $\\frac{1 + 5}{2} = \\frac{6}{2} = 3$ and $\\frac{9 + 1}{2} = \\frac{10}{2} = 5$, so $M$ is $(3, 5)$.\n\nThen $N$, halfway from $A$ to $M$: $\\frac{1 + 3}{2} = \\frac{4}{2} = 2$ and $\\frac{9 + 5}{2} = \\frac{14}{2} = 7$.\n\n$N$ is **$(2, 7)$**, a quarter of the way from $A$ to $B$. $(3, 5)$ is $M$, only the first step.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "mp24-quarter-c",
+      "type": "exact",
+      "stem_md": "$A(-3, 2)$ and $B(5, 6)$ are the ends of a line segment. $M$ is the midpoint of $AB$, and $N$ is the midpoint of $AM$. Work out the coordinates of $N$. Give halves as decimals or fractions.",
+      "answer_key": {
+        "accepted": ["(-1,3)", "-1,3", "N(-1,3)", "N=(-1,3)"]
+      },
+      "solution_md": "First $M$: $\\frac{-3 + 5}{2} = \\frac{2}{2} = 1$ and $\\frac{2 + 6}{2} = \\frac{8}{2} = 4$, so $M$ is $(1, 4)$.\n\nThen $N$, halfway from $A$ to $M$: $\\frac{-3 + 1}{2} = \\frac{-2}{2} = -1$ and $\\frac{2 + 4}{2} = \\frac{6}{2} = 3$.\n\n$N$ is **$(-1, 3)$**, a quarter of the way from $A$ to $B$. $(1, 4)$ is $M$, only the first step.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "x14-mp-means-a",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(3, 9)$ and $(7, 1)$.",
+      "answer_key": {
+        "accepted": ["(5,5)", "5,5"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{3 + 7}{2} = \\frac{10}{2} = 5$ and $\\frac{9 + 1}{2} = \\frac{10}{2} = 5$.\n\nThe midpoint is **$(5, 5)$**. Halving the differences gives $(2, -4)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "x14-mp-means-b",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(2, 6)$ and $(10, 0)$.",
+      "answer_key": {
+        "accepted": ["(6,3)", "6,3"]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{2 + 10}{2} = \\frac{12}{2} = 6$ and $\\frac{6 + 0}{2} = \\frac{6}{2} = 3$.\n\nThe midpoint is **$(6, 3)$**. Halving the differences gives $(4, -3)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "x14-mp-negative-a",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(-3, 4)$ and $(2, -1)$. Give halves as decimals or fractions.",
+      "answer_key": {
+        "accepted": [
+          "(-0.5,1.5)",
+          "-0.5,1.5",
+          "(-0.5,1 1/2)",
+          "-0.5,1 1/2",
+          "(-0.5,3/2)",
+          "-0.5,3/2",
+          "(-1/2,1.5)",
+          "-1/2,1.5",
+          "(-1/2,1 1/2)",
+          "-1/2,1 1/2",
+          "(-1/2,3/2)",
+          "-1/2,3/2",
+          "(-(1/2),1.5)",
+          "-(1/2),1.5",
+          "(-(1/2),1 1/2)",
+          "-(1/2),1 1/2",
+          "(-(1/2),3/2)",
+          "-(1/2),3/2"
+        ]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{-3 + 2}{2} = \\frac{-1}{2} = -0.5$ and $\\frac{4 + (-1)}{2} = \\frac{3}{2} = 1.5$.\n\nThe midpoint is **$(-0.5, 1.5)$**. Halving the differences gives $(2.5, -2.5)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "negative numbers", "halves", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "x14-mp-negative-b",
+      "type": "exact",
+      "stem_md": "Work out the coordinates of the midpoint of the line segment joining $(6, -3)$ and $(-1, 4)$. Give halves as decimals or fractions.",
+      "answer_key": {
+        "accepted": [
+          "(2.5,0.5)",
+          "2.5,0.5",
+          "(2.5,1/2)",
+          "2.5,1/2",
+          "(2.5,(1/2))",
+          "2.5,(1/2)",
+          "(2 1/2,0.5)",
+          "2 1/2,0.5",
+          "(2 1/2,1/2)",
+          "2 1/2,1/2",
+          "(2 1/2,(1/2))",
+          "2 1/2,(1/2)",
+          "(5/2,0.5)",
+          "5/2,0.5",
+          "(5/2,1/2)",
+          "5/2,1/2",
+          "(5/2,(1/2))",
+          "5/2,(1/2)"
+        ]
+      },
+      "solution_md": "The midpoint is the mean of the coordinates: add and divide by $2$.\n\n$\\frac{6 + (-1)}{2} = \\frac{5}{2} = 2.5$ and $\\frac{-3 + 4}{2} = \\frac{1}{2} = 0.5$.\n\nThe midpoint is **$(2.5, 0.5)$**. Halving the differences gives $(-3.5, 3.5)$, which is only half the move from one end to the other, not a point on the segment.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "negative numbers", "halves", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "x14-mp-other-end-a",
+      "type": "exact",
+      "stem_md": "The midpoint of the line segment $AB$ is $M(3, -1)$. One end is $A(7, 2)$. Work out the coordinates of $B$.",
+      "answer_key": {
+        "accepted": ["(-1,-4)", "-1,-4", "B(-1,-4)", "B=(-1,-4)"]
+      },
+      "solution_md": "From $A$ to $M$: $3 - 7 = -4$ across and $-1 - 2 = -3$ up. $B$ is the same move again from $M$: $3 + (-4) = -1$ and $-1 + (-3) = -4$.\n\nSo $B$ is **$(-1, -4)$**. Check: the midpoint of $(7, 2)$ and $(-1, -4)$ is $(3, -1)$. Finding the midpoint of $A$ and $M$, $(5, 0.5)$, is a common mistake: $M$ is already the middle.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "other end", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "x14-mp-other-end-b",
+      "type": "exact",
+      "stem_md": "The midpoint of the line segment $AB$ is $M(-4, 2)$. One end is $A(-1, 5)$. Work out the coordinates of $B$.",
+      "answer_key": {
+        "accepted": ["(-7,-1)", "-7,-1", "B(-7,-1)", "B=(-7,-1)"]
+      },
+      "solution_md": "From $A$ to $M$: $-4 - (-1) = -3$ across and $2 - 5 = -3$ up. $B$ is the same move again from $M$: $-4 + (-3) = -7$ and $2 + (-3) = -1$.\n\nSo $B$ is **$(-7, -1)$**. Check: the midpoint of $(-1, 5)$ and $(-7, -1)$ is $(-4, 2)$. Finding the midpoint of $A$ and $M$, $(-2.5, 3.5)$, is a common mistake: $M$ is already the middle.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "other end", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "x14-mp-fourth-a",
+      "type": "exact",
+      "stem_md": "$PQRS$ is a parallelogram with $P(1, 1)$, $Q(5, 2)$ and $R(6, 5)$. The diagonals of a parallelogram have the same midpoint. Work out the coordinates of $S$.",
+      "answer_key": {
+        "accepted": ["(2,4)", "2,4", "S(2,4)", "S=(2,4)"]
+      },
+      "solution_md": "The midpoint of the diagonal $PR$: $\\frac{1 + 6}{2} = \\frac{7}{2} = 3.5$ and $\\frac{1 + 5}{2} = \\frac{6}{2} = 3$, so $(3.5, 3)$.\n\nThis is also the midpoint of $QS$. From $Q$ to the midpoint is $3.5 - 5 = -1.5$ across and $3 - 2 = 1$ up; the same move again reaches **$(2, 4)$**.\n\nCheck: the midpoint of $(5, 2)$ and $(2, 4)$ is $(3.5, 3)$. The point $(3.5, 3)$ is only the middle of the parallelogram.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "diagonals", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "x14-mp-fourth-b",
+      "type": "exact",
+      "stem_md": "$PQRS$ is a parallelogram with $P(-2, 0)$, $Q(2, -1)$ and $R(4, 3)$. The diagonals of a parallelogram have the same midpoint. Work out the coordinates of $S$.",
+      "answer_key": {
+        "accepted": ["(0,4)", "0,4", "S(0,4)", "S=(0,4)"]
+      },
+      "solution_md": "The midpoint of the diagonal $PR$: $\\frac{-2 + 4}{2} = \\frac{2}{2} = 1$ and $\\frac{0 + 3}{2} = \\frac{3}{2} = 1.5$, so $(1, 1.5)$.\n\nThis is also the midpoint of $QS$. From $Q$ to the midpoint is $1 - 2 = -1$ across and $1.5 - (-1) = 2.5$ up; the same move again reaches **$(0, 4)$**.\n\nCheck: the midpoint of $(2, -1)$ and $(0, 4)$ is $(1, 1.5)$. The point $(1, 1.5)$ is only the middle of the parallelogram.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "diagonals", "midpoint", "coordinates"]
+    }
+  ],
+  "quiz": {
+    "title": "The midpoint of a line segment: quiz",
+    "questions": [
+      {
+        "ref": "mp01-level-a",
+        "slot": 1
+      },
+      {
+        "ref": "mp02-level-c",
+        "slot": 1
+      },
+      {
+        "ref": "mp03-level-e",
+        "slot": 1
+      },
+      {
+        "ref": "mp04-means-a",
+        "slot": 2
+      },
+      {
+        "ref": "mp05-means-b",
+        "slot": 2
+      },
+      {
+        "ref": "mp06-means-c",
+        "slot": 2
+      },
+      {
+        "ref": "mp07-halves-a",
+        "slot": 3
+      },
+      {
+        "ref": "mp08-halves-b",
+        "slot": 3
+      },
+      {
+        "ref": "mp09-halves-c",
+        "slot": 3
+      },
+      {
+        "ref": "mp10-negative-a",
+        "slot": 4
+      },
+      {
+        "ref": "mp11-negative-b",
+        "slot": 4
+      },
+      {
+        "ref": "mp12-negative-c",
+        "slot": 4
+      },
+      {
+        "ref": "mp13-mistake-a",
+        "slot": 5
+      },
+      {
+        "ref": "mp14-mistake-b",
+        "slot": 5
+      },
+      {
+        "ref": "mp15-mistake-c",
+        "slot": 5
+      },
+      {
+        "ref": "mp16-other-end-a",
+        "slot": 6
+      },
+      {
+        "ref": "mp17-other-end-b",
+        "slot": 6
+      },
+      {
+        "ref": "mp18-other-end-c",
+        "slot": 6
+      },
+      {
+        "ref": "mp19-diagonals-a",
+        "slot": 7
+      },
+      {
+        "ref": "mp20-diagonals-b",
+        "slot": 7
+      },
+      {
+        "ref": "mp21-diagonals-c",
+        "slot": 7
+      },
+      {
+        "ref": "mp22-quarter-a",
+        "slot": 8
+      },
+      {
+        "ref": "mp23-quarter-b",
+        "slot": 8
+      },
+      {
+        "ref": "mp24-quarter-c",
+        "slot": 8
+      }
+    ]
+  }
 }
