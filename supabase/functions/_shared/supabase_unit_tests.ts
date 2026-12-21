@@ -1,12 +1,14 @@
 // The real UnitTestStore on supabase-js with the service role (content-publish, W66c).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Json } from '@ig-skool/shared';
+import { contentRuleError } from './content_rules.ts';
 import type { UnitTestRow, UnitTestStore, UnitTestSyncItem } from './unit_test_ports.ts';
 
-type Result<T> = { data: T; error: { message: string } | null };
+type Result<T> = { data: T; error: { message: string; code?: string } | null };
 
 function check<T>(result: Result<T>, what: string): T {
-  if (result.error) throw new Error(`${what}: ${result.error.message}`);
+  if (result.error)
+    throw contentRuleError(result.error) ?? new Error(`${what}: ${result.error.message}`);
   return result.data;
 }
 
