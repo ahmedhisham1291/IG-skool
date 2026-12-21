@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Exact answers and working backwards",
-    "summary": "Give a circle answer in terms of π, or find the radius from the area."
+    "summary": "Give a circle answer in terms of π, or find the radius from the area.",
+    "notes_md": "## Remember\n\n\"In terms of $\\pi$\" means **keep $\\pi$** as a letter, such as ${81\\pi\\text{ cm}^2}$. To work backwards, undo the formula.\n\n## Key points\n\n- ${C = \\pi d}$ with ${d = 15}$: ${15\\pi\\text{ cm}}$.\n- ${A = \\pi r^2}$ with ${r = 9}$: ${81\\pi\\text{ cm}^2}$.\n- Radius from a circumference: ${r = C \\div (2\\pi)}$.\n- Radius from an area: ${r = \\sqrt{A \\div \\pi}}$.\n- Use the $\\pi$ key and round only at the end.\n\n## Example\n\n${C = 45\\text{ cm}}$: ${r = 45 \\div (2 \\times \\pi) = 7.16\\ldots}$\n\nSo ${r = 7.2\\text{ cm}}$ (1 d.p.).\n\n## Watch out\n\n${\\pi \\times 9^2 = 81\\pi}$, not ${18\\pi}$: square the radius, do not double it.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Radius $9$: ${A = 18\\pi\\text{ cm}^2}$.",
+        "why_md": "The radius was doubled, not squared.",
+        "right_md": "${\\pi \\times 9^2 = 81\\pi\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Diameter $15$: ${C = 2\\pi \\times 15 = 30\\pi}$.",
+        "why_md": "${2\\pi}$ goes with the radius, not the diameter.",
+        "right_md": "${C = 15\\pi\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "${C = 45}$: ${r = 45 \\div \\pi = 14.3\\text{ cm}}$.",
+        "why_md": "${C \\div \\pi}$ gives the diameter.",
+        "right_md": "${r = 45 \\div (2\\pi) = 7.2\\text{ cm}}$"
+      }
+    ]
   },
   "questions": [
     {

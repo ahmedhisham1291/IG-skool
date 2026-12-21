@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Fractions and the order of operations",
-    "summary": "Work out a calculation with fractions, brackets and indices in order."
+    "summary": "Work out a calculation with fractions, brackets and indices in order.",
+    "notes_md": "## Remember\n\nWith fractions and decimals, keep the order: **brackets**, then **indices**, then $\\times$ and $\\div$, then $+$ and $-$.\n\n## Key points\n\n- Square after the bracket, not each part inside it.\n- Work out a power before you multiply by it.\n- Change a decimal to a fraction when it cancels: ${0.48 = \\frac{48}{100}}$.\n- Substitute into a formula, then follow the order.\n\n## Example\n\n${0.48 \\times 5^2}$: indices first, ${5^2 = 25}$.\n\n${\\frac{48}{100} \\times 25 = \\frac{48}{4} = 12}$\n\n## Watch out\n\n${\\left(\\frac{1}{2} + 2.5\\right)^2 = 3^2 = 9}$. Do not square each part inside the bracket.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${0.48 \\times 5^2 = (0.48 \\times 5)^2 = 5.76}$",
+        "why_md": "Indices come before multiplying.",
+        "right_md": "${0.48 \\times 25 = 12}$"
+      },
+      {
+        "wrong_md": "${\\left(\\frac{1}{2} + 2.5\\right)^2 - 4 = 0.25 + 6.25 - 4}$",
+        "why_md": "Each part was squared on its own.",
+        "right_md": "${3^2 - 4 = 5}$"
+      },
+      {
+        "wrong_md": "${(0.75 + 1.25)^2 = 0.75^2 + 1.25^2}$",
+        "why_md": "Add inside the bracket first.",
+        "right_md": "${2^2 = 4}$"
+      }
+    ]
   },
   "questions": [
     {

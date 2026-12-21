@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Regular polygons in a circle",
-    "summary": "Draw a regular polygon inside a circle."
+    "summary": "Draw a regular polygon inside a circle.",
+    "notes_md": "## Remember\n\nTo draw a regular polygon inside a circle, split the **${360^\\circ}$ at the centre** into equal angles.\n\n## Key points\n\n- Square: two perpendicular diameters, joined at the circle.\n- Octagon: bisect the four right angles at the centre.\n- Hexagon: step the radius round the circle six times.\n- Keep the compass width fixed at the radius.\n\n## Example\n\nRegular hexagon: ${360^\\circ \\div 6 = 60^\\circ}$ at the centre.\n\nEach side equals the radius.\n\n## Watch out\n\n${120^\\circ}$ is the angle inside the hexagon; the angle at the centre is ${60^\\circ}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The angle at the centre of a hexagon is ${120^\\circ}$.",
+        "why_md": "${120^\\circ}$ is the interior angle at a corner.",
+        "right_md": "${360^\\circ \\div 6 = 60^\\circ}$"
+      },
+      {
+        "wrong_md": "The diagonal of the square in a circle of radius ${5\\text{ cm}}$ is ${5\\text{ cm}}$.",
+        "why_md": "Each diagonal is a diameter.",
+        "right_md": "${2 \\times 5 = 10\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "Change the compass width while stepping the radius.",
+        "why_md": "Then the six steps do not close up.",
+        "right_md": "Keep the width at the radius all the way round."
+      }
+    ]
   },
   "questions": [
     {

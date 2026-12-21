@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Biased samples",
-    "summary": "Spot a sample that is biased by place, time or who answers."
+    "summary": "Spot a sample that is biased by place, time or who answers.",
+    "notes_md": "## Remember\n\nA **biased** sample does not represent the population because of **how it was chosen**. Its results are not reliable, however big it is.\n\n## Key points\n\n- Sources of bias: one place, one time, only volunteers, a low response rate.\n- A random sample from a full list helps avoid bias.\n- A representative sample gives each group its fair share.\n- Response rate ${= \\frac{\\text{replies}}{\\text{number asked}} \\times 100\\%}$.\n\n## Example\n\nA form goes to $400$ parents and $100$ reply.\n\nResponse rate ${= \\frac{100}{400} \\times 100 = 25\\%}$.\n\n## Watch out\n\nSize does not fix bias: asking more people at a metro station still leaves out drivers and walkers.\n",
+    "mistakes": [
+      {
+        "wrong_md": "A big sample cannot be biased.",
+        "why_md": "Bias comes from how the sample is chosen, not its size.",
+        "right_md": "Choose the people at random from the whole population."
+      },
+      {
+        "wrong_md": "Ask people at a metro station how the city travels to work.",
+        "why_md": "Metro users are more likely to be asked.",
+        "right_md": "Choose people from all over the city, at random."
+      },
+      {
+        "wrong_md": "Split a sample equally between groups of different sizes.",
+        "why_md": "Each group should get its fair share.",
+        "right_md": "Fraction of the population times the sample size."
+      }
+    ]
   },
   "questions": [
     {

@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Estimating with decimals",
-    "summary": "Estimate a product or quotient of decimals to check an answer."
+    "summary": "Estimate a product or quotient of decimals to check an answer.",
+    "notes_md": "## Remember\n\nRound each number to **$1$ significant figure**, work out the estimate, and check that your answer is **close** to it.\n\n## Key points\n\n- Round to the nearer value: ${3.1 \\approx 3}$, not $4$.\n- ${0.48 \\approx 0.5}$ and ${21.3 \\approx 20}$.\n- Multiplying by about ${0.5}$ is about halving.\n- Use the estimate to place the decimal point.\n\n## Example\n\n${3.9 \\times 2.1}$, and ${39 \\times 21 = 819}$.\n\nEstimate ${4 \\times 2 = 8}$, so the answer is ${8.19}$.\n\n## Watch out\n\nRound each number to its nearer value: ${4.9 \\times 3.1 \\approx 5 \\times 3 = 15}$, not ${5 \\times 4 = 20}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${4.9 \\times 3.1 \\approx 5 \\times 4 = 20}$",
+        "why_md": "${3.1}$ is nearer $3$ than $4$.",
+        "right_md": "${5 \\times 3 = 15}$"
+      },
+      {
+        "wrong_md": "${3.9 \\times 2.1 = 81.9}$",
+        "why_md": "The estimate ${4 \\times 2 = 8}$ shows the answer is about $8$.",
+        "right_md": "${8.19}$"
+      },
+      {
+        "wrong_md": "${0.48 \\times 21.3 \\approx 0 \\times 20 = 0}$",
+        "why_md": "${0.48}$ was rounded to $0$ instead of to $1$ significant figure.",
+        "right_md": "${0.5 \\times 20 = 10}$"
+      }
+    ]
   },
   "questions": [
     {
