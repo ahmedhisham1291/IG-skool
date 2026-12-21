@@ -12,3 +12,9 @@ export const LESSON_ASSESSMENT_MIN_QUESTIONS = 10;
  * for 8. A lesson coming soon (`coming_soon`, docs/adr/0117) has no quiz until it reaches this.
  */
 export const LESSON_MIN_QUIZ = 3;
+/**
+ * The units a child types for a money answer (docs/CONTENT_AGENT_BRIEF.md): a key under content/
+ * that lists any of them lists them all, so "3000 pounds", "£3000" and "3000 LE" are each marked
+ * right. The content check (tooling/content-check/keys.mjs) enforces it.
+ */
+export const MONEY_UNITS = ['pounds', 'EGP', 'LE', '£', 'L.E.', 'L.E', 'egyptian pounds'] as const;
