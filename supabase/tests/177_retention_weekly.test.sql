@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(15);
+select plan(16);
 
 select tests.make_world();
 
@@ -27,11 +27,20 @@ insert into public.push_tickets (ticket_id, user_id, token, created_at) values
 insert into public.audit_log (action, entity, created_at) values
   ('test.old', 'test', now() - interval '800 days'),
   ('test.kept', 'test', now() - interval '400 days');
+-- The free-week memory of a deleted family: one row past its 12 months, one still kept.
+insert into public.trial_memory (hash, used, expires_at) values
+  (repeat('a', 64), 2, now() - interval '1 day'),
+  (repeat('d', 64), 1, now() + interval '30 days');
 
 select is(
   public.prune_old_rows(),
-  '{"notifications": 1, "notification_events": 1, "push_tickets": 1, "audit_log": 1, "device_codes": 0, "auth_audit_log": 0}'::jsonb,
+  '{"notifications": 1, "notification_events": 1, "push_tickets": 1, "audit_log": 1, "device_codes": 0, "auth_audit_log": 0, "trial_memory": 1}'::jsonb,
   'one row past its retention goes from each table'
+);
+select results_eq(
+  $$ select hash from public.trial_memory where hash in (repeat('a', 64), repeat('d', 64)) $$,
+  $$ values (repeat('d', 64)) $$,
+  'an expired free-week memory is gone, a live one stays'
 );
 select ok(
   exists (select 1 from public.notifications where kind = 'test_new')

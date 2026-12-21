@@ -37,6 +37,7 @@ A daily job (`prune-old-rows`, 02:41 UTC, W36) deletes rows past the period in a
 | `notification_events` (processed only) | `retention.notification_events_days` | 90 | 7 |
 | `push_tickets` | `retention.push_tickets_days` | 2 | 1 |
 | `audit_log` | `retention.audit_log_days` | 730 | 365 |
+| `trial_memory` (free-week memory of deleted families) | none: its own `expires_at`, 12 months after the deletion | | |
 
 `rate_limits` windows older than two days go every 10 minutes with housekeeping. `audit_log` keeps at least a year so that second-step resets, deletions and role changes stay traceable; nothing in the functions reads it back. A value that is not a whole number falls back to the default.
 

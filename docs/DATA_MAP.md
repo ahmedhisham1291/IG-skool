@@ -60,7 +60,7 @@ Answer keys and solutions are in `question_keys`, readable by editors and admins
 | Payment intents: parent, plan, provider, amount, times | `billing_intents` | Binding a purchase to the family | Until the parent is deleted (cascade) | Functions only (service role) |
 | Payments: parent, plan, provider transaction reference, amount, currency, times | `billing_payments` | The family's payment record | Until the parent is deleted (cascade) | The parent, admin; written by functions only |
 | Provider events seen: provider, event id, kind, time (no person) | `billing_events` | A webhook is applied once | No retention yet | Functions only (service role) |
-| Keyed hashes of a deleted parent's sign-in identities, with the free weeks used | `trial_memory` | Old record; nothing writes or reads it any more (adr 0127) | 12 months after the deletion | Functions only (service role) |
+| Keyed hashes of a deleted parent's sign-in identities, with the free weeks used | `trial_memory` | Old record; nothing writes it or uses it any more (adr 0127) | 12 months after the deletion: the daily `prune_old_rows()` removes an expired row | Functions only (service role) |
 
 ## Audit log
 
