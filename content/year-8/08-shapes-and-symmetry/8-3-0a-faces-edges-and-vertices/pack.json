@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Faces, edges and vertices",
-    "summary": "Count faces, edges and vertices and use F + V − E = 2."
+    "summary": "Count faces, edges and vertices and use F + V − E = 2.",
+    "notes_md": "## Remember\n\n**Faces** are flat surfaces, **edges** are lines where faces meet, **vertices** are corners. For a solid with flat faces:\n\n$$F + V - E = 2$$\n\n## Key points\n\n- A prism with an $n$-sided end: ${n + 2}$ faces, $3n$ edges, $2n$ vertices.\n- A pyramid with an $n$-sided base: ${n + 1}$ faces, $2n$ edges, ${n + 1}$ vertices.\n- A curved surface is not a face.\n- Count the faces you cannot see too.\n\n## Example\n\nTriangular prism: ${n = 3}$, so ${F = 5}$, ${E = 9}$, ${V = 6}$.\n\nCheck: ${5 + 6 - 9 = 2}$ ✓\n\n## Watch out\n\nA cube has $12$ edges and $8$ vertices, not $8$ edges and $12$ vertices.\n",
+    "mistakes": [
+      {
+        "wrong_md": "A cube has $8$ edges and $12$ vertices.",
+        "why_md": "Edges and vertices were swapped.",
+        "right_md": "$12$ edges (lines) and $8$ vertices (corners)."
+      },
+      {
+        "wrong_md": "A cube has $3$ faces.",
+        "why_md": "A drawing shows only $3$ faces; the others are hidden.",
+        "right_md": "A cube has $6$ faces."
+      },
+      {
+        "wrong_md": "A cylinder has $3$ faces.",
+        "why_md": "Its curved surface is not a face.",
+        "right_md": "$2$ faces and a curved surface. Do not use ${F + V - E = 2}$ for it."
+      }
+    ]
   },
   "questions": [
     {

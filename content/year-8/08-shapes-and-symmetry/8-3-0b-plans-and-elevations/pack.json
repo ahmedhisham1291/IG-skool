@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Plans and elevations",
-    "summary": "Draw the top, front and side views of a 3D shape."
+    "summary": "Draw the top, front and side views of a 3D shape.",
+    "notes_md": "## Remember\n\nThe **plan** is the view from above. The **front** and **side elevations** are the views from the front and the side.\n\n## Key points\n\n- Draw each view as a flat 2D shape.\n- Front elevation of a box: its length by its height.\n- Plan of a box: its length by its width.\n- A pyramid seen from above shows its sloping edges too.\n\n## Example\n\nA box ${6\\text{ cm}}$ long, ${4\\text{ cm}}$ wide and ${3\\text{ cm}}$ high.\n\nFront elevation: ${6 \\times 3 = 18\\text{ cm}^2}$. Plan: ${6 \\times 4 = 24\\text{ cm}^2}$.\n\n## Watch out\n\nThe plan of a square-based pyramid is a square with its diagonals, not a plain square.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The front elevation of a square-based pyramid is a square.",
+        "why_md": "From the front you see the base edge and two sloping edges.",
+        "right_md": "It is a triangle. The square is in the plan."
+      },
+      {
+        "wrong_md": "The plan of a square-based pyramid is a plain square.",
+        "why_md": "From above you also see the $4$ sloping edges.",
+        "right_md": "A square with its two diagonals."
+      },
+      {
+        "wrong_md": "Front elevation of a ${6 \\times 4 \\times 3}$ box: ${24\\text{ cm}^2}$.",
+        "why_md": "${6 \\times 4}$ is the plan, the view from above.",
+        "right_md": "From the front: ${6 \\times 3 = 18\\text{ cm}^2}$."
+      }
+    ]
   },
   "questions": [
     {

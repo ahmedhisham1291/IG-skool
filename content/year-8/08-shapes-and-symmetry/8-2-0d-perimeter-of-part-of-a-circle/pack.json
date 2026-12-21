@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Perimeter of part of a circle",
-    "summary": "Work out the perimeter of a semicircle or a quarter circle."
+    "summary": "Work out the perimeter of a semicircle or a quarter circle.",
+    "notes_md": "## Remember\n\nThe perimeter of part of a circle is the **arc** plus the **straight edges**.\n\n## Key points\n\n- Semicircle: half the circumference plus the diameter.\n- Quarter circle: a quarter of the circumference plus **two** radii.\n- For a shape made of parts, go round the outside only.\n- Keep the full value of the arc until the end.\n\n## Example\n\nSemicircle, diameter ${12\\text{ cm}}$, ${\\pi = 3.14}$.\n\nArc ${= \\frac{1}{2} \\times 3.14 \\times 12 = 18.84}$. Perimeter ${= 18.84 + 12 = 30.84\\text{ cm}}$.\n\n## Watch out\n\nDo not forget the straight edges: ${18.84\\text{ cm}}$ is only the arc of the semicircle.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Perimeter of a semicircle of diameter ${12\\text{ cm}}$: ${18.84\\text{ cm}}$.",
+        "why_md": "That is the arc only. The diameter is a straight edge too.",
+        "right_md": "${18.84 + 12 = 30.84\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "Quarter circle of radius $12$: ${6\\pi + 12}$.",
+        "why_md": "A quarter circle has two straight edges, both radii.",
+        "right_md": "${6\\pi + 24\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "A rectangle with a semicircle on one end: count all four sides of the rectangle.",
+        "why_md": "The side joined to the semicircle is inside the shape.",
+        "right_md": "Count only the outside edges, plus the arc."
+      }
+    ]
   },
   "questions": [
     {

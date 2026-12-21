@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Sequences from patterns",
-    "summary": "Find the rule of a sequence of patterns."
+    "summary": "Find the rule of a sequence of patterns.",
+    "notes_md": "## Remember\n\nCount the shapes in each pattern, then find **how the count changes** from one pattern to the next.\n\n## Key points\n\n- Shapes that share a side add fewer pieces.\n- Square numbers: $1$, $4$, $9$, $16$, …\n- Triangular numbers: $1$, $3$, $6$, $10$, $15$, …: the differences go up by $1$.\n- To reach pattern $7$ from pattern $1$, there are $6$ steps.\n\n## Example\n\nA cross of $5$ dots adds $4$ dots each time.\n\nPattern 7: ${5 + 6 \\times 4 = 29}$ dots.\n\n## Watch out\n\nCount the steps from pattern $1$: pattern $7$ is $6$ steps on, not $7$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Pattern 7 of the cross: ${5 + 7 \\times 4 = 33}$ dots.",
+        "why_md": "Pattern 1 already has its $5$ dots, so there are only $6$ steps.",
+        "right_md": "${5 + 6 \\times 4 = 29}$"
+      },
+      {
+        "wrong_md": "Matchstick triangles in a row: pattern 5 has ${5 \\times 3 = 15}$.",
+        "why_md": "The triangles share sides, so each new one adds only $2$.",
+        "right_md": "$3$, $5$, $7$, $9$, $11$: pattern 5 has $11$."
+      },
+      {
+        "wrong_md": "The 6th triangular number is ${15 + 5 = 20}$.",
+        "why_md": "The differences grow by one each time: $2$, $3$, $4$, $5$, then $6$.",
+        "right_md": "${15 + 6 = 21}$"
+      }
+    ]
   },
   "questions": [
     {

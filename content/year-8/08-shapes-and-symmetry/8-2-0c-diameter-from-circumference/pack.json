@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Diameter from circumference",
-    "summary": "Work backwards from a circumference to the diameter or radius."
+    "summary": "Work backwards from a circumference to the diameter or radius.",
+    "notes_md": "## Remember\n\nWork backwards: **divide** the circumference by $\\pi$ to get the diameter. Halve it for the radius.\n\n$$d = C \\div \\pi$$\n\n## Key points\n\n- Divide, do not multiply: the diameter is smaller than the circumference.\n- Halve only if the question asks for the radius.\n- Check: multiply your diameter by $\\pi$ to get $C$ back.\n\n## Example\n\nA clock has ${C = 94.2\\text{ cm}}$, ${\\pi = 3.14}$.\n\n${d = 94.2 \\div 3.14 = 30\\text{ cm}}$. Check: ${3.14 \\times 30 = 94.2}$ ✓\n\n## Watch out\n\n${C \\div \\pi}$ gives the diameter. For the radius, halve it: ${7.85 \\div 3.14 = 2.5}$, so ${r = 1.25\\text{ m}}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${C = 94.2}$, so ${d = 94.2 \\times 3.14 = 296}$.",
+        "why_md": "Working backwards needs the inverse: divide by $\\pi$.",
+        "right_md": "${d = 94.2 \\div 3.14 = 30\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "${C = 31.4\\text{ cm}}$, ${d = 31.4 \\div 3.14 = 10}$, so the diameter is ${5\\text{ cm}}$.",
+        "why_md": "${C \\div \\pi}$ is already the diameter. Halving gives the radius.",
+        "right_md": "${d = 10\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "Radius from ${C = 7.85\\text{ m}}$: ${7.85 \\div 3.14 = 2.5\\text{ m}}$.",
+        "why_md": "$2.5$ is the diameter. The question asks for the radius.",
+        "right_md": "${r = 2.5 \\div 2 = 1.25\\text{ m}}$"
+      }
+    ]
   },
   "questions": [
     {

@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Symmetry of regular polygons",
-    "summary": "Find the lines and order of rotational symmetry of a regular polygon."
+    "summary": "Find the lines and order of rotational symmetry of a regular polygon.",
+    "notes_md": "## Remember\n\nA regular polygon with $n$ sides has **$n$ lines of symmetry** and rotational symmetry of **order $n$**.\n\n## Key points\n\n- A line of symmetry folds the shape onto itself.\n- The order counts how many times a shape fits onto itself in one full turn.\n- The lowest order is $1$, never $0$.\n- A square has $4$ lines: the two diagonals and two through the middles of opposite sides.\n\n## Example\n\nA regular octagon has $8$ sides.\n\nSo it has $8$ lines of symmetry and order $8$.\n\n## Watch out\n\nA parallelogram that is not a rectangle or a rhombus has no lines of symmetry. But its order is $2$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "A parallelogram with no right angles and unequal sides has two lines of symmetry, its diagonals.",
+        "why_md": "Fold it along a diagonal and the halves do not match.",
+        "right_md": "No lines of symmetry, rotational symmetry of order $2$."
+      },
+      {
+        "wrong_md": "A shape with no rotational symmetry has order $0$.",
+        "why_md": "Every shape fits onto itself at the end of a full turn.",
+        "right_md": "The lowest order is $1$."
+      },
+      {
+        "wrong_md": "A square has $2$ lines of symmetry.",
+        "why_md": "Counting only the diagonals misses the two lines through the middles of the sides.",
+        "right_md": "A square has $4$ lines of symmetry."
+      }
+    ]
   },
   "questions": [
     {
