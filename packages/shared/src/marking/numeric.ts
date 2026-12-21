@@ -10,23 +10,26 @@ import {
 import type { ParsedNumber } from './numbers.ts';
 import { toAsciiDigits } from '../digits.ts';
 import { hasThreeFigures, readNumberText } from './labels.ts';
-import { splitComparative } from './comparative.ts';
+import { isOpposite, splitComparative } from './comparative.ts';
 import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
 import { cleanMathText, dropFinalFullStop, splitLeadingUnit, splitTrailingUnit } from './text.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
 
 export function markNumeric(key: NumericKey, text: string): Verdict {
-  const plain = markPlain(key, text);
+  const plain = markNumericAsTyped(key, text);
   // A key that lists the stem's comparative words (adr 0119) also reads "4 more" and "4 more
-  // players"; the answer is first marked as typed, so nothing else changes.
+  // players"; the answer is first marked as typed, so nothing that is right as typed changes.
   if (!key.comparatives || plain.correct) return plain;
   if (plain.feedback !== 'wrong_unit' && plain.feedback !== 'invalid') return plain;
-  const split = splitComparative(dropFinalFullStop(text.trim(), true));
-  // One word only, and no sign before the number: "-5 more" says neither 5 nor -5 clearly.
-  if (!split || splitComparative(split.rest) || /^[^\d]*[-−]/.test(split.rest)) return plain;
-  const again = markPlain(key, split.rest);
-  if (!key.comparatives.includes(split.word)) {
-    // The opposite word ("4 fewer" where the stem asks how many more) is a wrong statement.
+  const split = splitComparative(toAsciiDigits(dropFinalFullStop(text.trim(), true)));
+  // No sign before the number: "-5 more" says neither 5 nor -5 clearly.
+  if (!split || /^[^\d]*[-−]/.test(split.head)) return plain;
+  const listed = key.comparatives.includes(split.word);
+  if (!listed && !isOpposite(split.word, key.comparatives)) return plain;
+  const again = markWithoutWord(key, split.head, split.tail);
+  if (!again) return plain;
+  // The opposite word ("4 fewer" where the stem asks how many more) is a wrong statement.
+  if (!listed) {
     return again.correct
       ? { correct: false, feedback: 'incorrect', normalised: again.normalised }
       : plain;
@@ -34,7 +37,19 @@ export function markNumeric(key: NumericKey, text: string): Verdict {
   return again.correct || again.feedback !== 'invalid' ? again : plain;
 }
 
-function markPlain(key: NumericKey, text: string): Verdict {
+/**
+ * The answer marked without its comparative word, or null when what follows the word could change
+ * the number: then the number before the word must already be right on its own, so no form of a
+ * number after it ("4 more 500", "1 more ×10^3", "37 more ½") is ever joined to it.
+ */
+function markWithoutWord(key: NumericKey, head: string, tail: string): Verdict | null {
+  if (tail === '') return markNumericAsTyped(key, head);
+  if (!markNumericAsTyped({ ...key, unit_required: false }, head).correct) return null;
+  return markNumericAsTyped(key, `${head} ${tail}`);
+}
+
+/** The engine before adr 0119: the answer as typed, with no comparative word read. */
+export function markNumericAsTyped(key: NumericKey, text: string): Verdict {
   if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
   if (text.trim().length > MAX_ANSWER_LENGTH) return TOO_LONG;
   // Arabic-Indic and Persian digits become 0-9 before the readers of a key's `kind` see them.

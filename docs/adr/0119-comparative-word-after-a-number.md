@@ -22,39 +22,72 @@ and applied to stems with no comparison at all.
   higher, lower, heavier, lighter, older, younger, greater, bigger, smaller, further, farther,
   faster, slower, cheaper, dearer, earlier, later, wider, narrower, deeper. Without the field the
   engine is exactly as before.
-- **As typed first.** The answer is marked as typed. Only when that verdict is `wrong_unit` or
-  `invalid` is one word looked for (`splitComparative`): either last (after the number, or after the
-  number and one unit: `4 more`, `2.5 minutes longer`, `20% more`, `EGP 3 cheaper`), or between the
-  number and a unit that does not start with a digit, a sign, a point, a comma or a slash
-  (`4 more players`; never `4 more 500` or `37 more 1/2`). A final full stop is dropped first.
-- **Then:** with a word the key lists, the rest is marked; its verdict is used unless it is
-  `invalid`, in which case the first verdict stands. With another word from the list (`4 fewer`
-  where the key lists `more`), a rest that would be correct is `incorrect`: a wrong statement is
-  never right. The rest may not hold another comparative word (`4 more more`), and may not have a
-  sign before its number (`-5 more` is not accepted for 5 or for -5).
+- **As typed first.** The answer is marked as typed (`markNumericAsTyped`, the engine before this
+  record). Only when that verdict is `wrong_unit` or `invalid` is a word looked for
+  (`splitComparative`), on the answer with its final full stop dropped and its Arabic-Indic and
+  Persian digits read as 0-9 first, so every script meets the same rules (`٤ more` is `4 more`).
+- **One word, set off by spaces, not first.** The answer must hold exactly one of the 26 words as a
+  whole word (no letter of any script touching it), anywhere: a second one before or after the
+  number (`more 4 less`, `4 more goals more`) leaves the verdict as typed. `4more`, `4 more!` and
+  `more 4` are not read. A word the `i` flag matches but that is not one of the 26 in plain
+  letters (`faſter`) is not read either.
+- **Nothing after the word is joined to the number.** The word may be last, after anything
+  (`4 more`, `2.5 minutes longer`, `20% more`, `EGP 3 cheaper`, `x = 4 more`): the part before it is
+  then marked on its own, by the usual rules. When something follows the word (`4 more players`),
+  the part before the word must already be right on its own (marked with `unit_required` off);
+  only then is it marked together with what follows. So no form of a number after the word is
+  ever joined to the one before it: not `4 more 500`, `1 more ٠٠٠`, `1 more ×10^3`,
+  `4 more x 10^5`, `37 more ½`, `37 more 1/2` or `4 more ,000`. No sign before the number
+  (`-5 more` is not accepted for 5 or for -5).
+- **Which word.** With a word the key lists, the answer without it is marked and its verdict is
+  used, unless it is `invalid` (then the verdict as typed stands). With an **opposite** of a listed
+  word (more/fewer, more/less, greater/less, greater/smaller, bigger/smaller, longer/shorter,
+  taller/shorter, higher/lower, heavier/lighter, older/younger, faster/slower, cheaper/dearer,
+  earlier/later, wider/narrower) an answer that would be right is `incorrect`: a wrong statement
+  is never right. Any other word (`4 greater` or `4 larger` for `["more"]`, `6 km farther` for
+  `["further"]`) keeps the verdict as typed, exactly as before this record: a right number is
+  never told it is wrong because of a synonym.
 - The value, the unit, `unit_required` (`4 longer` is `missing_unit` when a unit is required),
   precision and forms are checked as before. `exact` and `mcq` keys are unchanged. The helper caps
-  its own input at 200 characters and uses no locale APIs, so it runs the same in Node, Deno and
-  React Native.
+  its own input at 200 characters, uses one linear whole-word search (no nested quantifiers) and
+  no locale APIs, so it runs the same in Node, Deno and React Native.
 - **Content.** A separate content change fills `comparatives` from each stem and adds a content
   check: a stem that asks "how many/much … <word>" (not "<word> than") needs the field with that
-  word, and the field may list only words its stem contains.
+  word, and the field may list only words its stem contains (or a synonym of one: further and
+  farther).
+- **Deploy order.** `numericKeySchema` is strict, so an engine older than this record refuses a
+  key that carries `comparatives`. The functions that carry this engine must reach a project
+  before any content with the field. Lesson publishing already enforces this (docs/adr/0075:
+  "Publish lessons to production" stops until "Production environment" holds the commit's
+  `packages/shared/src`; on test the publish run waits for the server deploy). The panel's pack
+  import follows `main` through Vercel ahead of the production server (adr 0075, Consequences):
+  do not import a pack whose keys carry the field on production before "Production environment"
+  has run.
 
 ## Evidence
 
-Differential of main's engine against this one (`w207tools/harness/diff-optin.mts`), on all 1,010
-numeric keys of `content/`, 2,697,976 typed answers (values right, negated, ×10, +1; the key's
-units and foreign units before and after; all 26 words plus two non-words in 14 positions; split
-numbers around a word):
+Proven by tests in CI (`packages/shared/src/marking`):
 
-- keys as they are (no field): 0 verdicts changed;
-- with `comparatives` filled from the stems (38 keys today): 7,141 verdicts changed, 193 fair
-  acceptances, 0 unfair acceptances, 0 answers accepted on main now refused.
+- `properties.test.ts` (fast-check, generated keys, values split anywhere, ASCII, Arabic-Indic and
+  Persian digits, words before and after the number, tails `½`, `1/2`, `×10^3`, `x 10^2`, `/2`,
+  `.5`, `,000`, `500`, `e3`, units): a key without the field marks exactly as
+  `markNumericAsTyped`; with the field, an answer right as typed keeps its verdict, a verdict other
+  than `wrong_unit`/`invalid` is kept, and a new acceptance has one listed word, set off as a
+  token, no sign, and a number before it that `markNumericAsTyped` accepts on its own. Run against
+  the version first reviewed, this property finds its leaks (`1 taller ٠٠٠` for 1000,
+  `٤.٥ more players longer`) within its 2,000 runs.
+- `comparative.test.ts`: the cases of both reviews.
+
+Differential (not in CI): the second review's harness, run against this engine on all numeric keys
+of `content/` (with the Learner 9 chapter 14 packs), every key without the field, with
+`["more","longer"]`, with `["less"]` and with its stem's own words; the counts are in the pull
+request. An earlier version of this record claimed "0 unfair acceptances" from a harness that had
+no non-ASCII tails and no word before the number; the second review found 1,153 there.
 
 ## Risks
 
 - A stem the content check does not recognise ("What is the difference…?") gets no field and no
   leniency; the stem then names the form, as today.
-- The panel's question editor does not show the field; editing such a question there keeps or drops
-  it as the editor keeps other key fields (to check when the editor is next changed).
+- The panel's question editor does not show the field; it keeps it on save, like every key field it
+  does not show (`keptKey`, W134; `question-form.test.ts`). Changing the question's type drops it.
 - Rounded forms are not part of this rule: stems say the form.

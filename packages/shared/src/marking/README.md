@@ -63,8 +63,9 @@ Key fields, all optional except `value`:
   `wrong_unit` (`cm` or `cm^3` for `cm^2`). Currency signs may come first (`$12.50`). With
   `unit_required: true` an answer without a unit is `missing_unit`.
   A key may list `comparatives` (the stem's words, `["more"]`): then `4 more` and `4 more players`
-  are read as `4` and `4 players` when the answer as typed is `wrong_unit` or `invalid`, and
-  another listed word (`4 fewer`) is `incorrect` (`comparative.ts`, docs/adr/0119); numeric only.
+  are read as `4` and `4 players` when the answer as typed is `wrong_unit` or `invalid`; one word
+  only, and the number before it must be right on its own. An opposite word (`4 fewer`) is
+  `incorrect`; any other word keeps the verdict as typed (`comparative.ts`, docs/adr/0119).
 - A name and `=` before the number is read (`x = 4`, `θ = 60`, `gradient = 2`, `SF = 3`; one to three
   words of letters, optional subscript), never checked against the question (docs/adr/0081).
   `2x = 4`, `x² = 4` and `x = y = 4` are not read.

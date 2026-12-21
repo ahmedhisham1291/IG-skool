@@ -76,7 +76,7 @@ const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
  *   With `unit_required` an answer without a unit is wrong; otherwise the unit may be left out.
  * - `allow_fraction`: accept `2/5` for 0.4. Off by default, so "write as a decimal" means a decimal.
  * - `comparatives`: the comparative words of the stem (`["more"]` for "how many more…?"). With it,
- *   `4 more` and `4 more players` are read as `4` and `4 players`; another listed word, such as
+ *   `4 more` and `4 more players` are read as `4` and `4 players`; an opposite word, such as
  *   `4 fewer`, is `incorrect` (docs/adr/0119). Without it a word after the number is not read.
  * - `kind`: `position` also reads `8th`, `position 8`, `22nd term`; `multiplier` also reads `×3`,
  *   `x3`, `scale factor 3`, `3 times` (labels.ts). A name and `=` (`x = 4`) is always read.
