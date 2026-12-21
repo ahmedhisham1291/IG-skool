@@ -97,20 +97,15 @@
         a += ink(t, tMd, X, 620, `Median:  the middle value = ${Hd.median}`, J(48));
         a += ink(t, tMo, X, 700, `Mode:  ${Hd.modes[0]}  (${Hd.modeCount} times)`, J(48));
         a += ink(t, tR, X, 780, `Range:  ${Hd.max} − ${Hd.min} = ${Hd.range}`, J(52, W.BRASS_D));
-        a += SD.dotplot(t, vals, 1120, 640, 700, 0, 25, {
+        a += SD.dotplot(t, vals, 1100, 700, 720, 10, 16, {
           a: seq[0],
           show: (i) => seq[i],
           col: Ch.COL[1],
           rangeAt: tR + 0.4,
           rangeText: `range ${Hd.range}`,
-          tick: 5,
-          z: 2,
+          tick: 1,
+          z: 2.6,
         }).svg;
-        a += ink(t, seq[0], 1470, 860, 'points in a game', {
-          anchor: 'middle',
-          size: 36,
-          fill: W.INK2,
-        });
         s += `<g opacity="${k2.toFixed(3)}">${a}</g>`;
       }
       // one small kid at a time
@@ -120,7 +115,7 @@
         out: tMode,
       });
       s += Board.kid(t, 'hadeer', P('handsOnHips', 'determined', -25), {
-        x: 1810,
+        x: 990,
         a: tHere,
         out: tM2,
       });

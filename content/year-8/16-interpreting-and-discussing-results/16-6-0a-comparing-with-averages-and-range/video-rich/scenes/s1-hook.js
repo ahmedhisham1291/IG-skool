@@ -42,18 +42,24 @@
           cy: 560,
         });
         const R = Pl.court(C, t, { ballX: 3.2, ballZ: 1.4 });
+        // Eslam spins the ball in his hand; Hadeer waves when she is named; Aya reads her
+        // clipboard, then looks up from it to decide.
+        const spin = {
+          svg: `<g transform="rotate(${((t * 260) % 360).toFixed(1)})">${Kids.PROPS.ball}</g>`,
+        };
         const poses = {
           hadeer: by(t, [
             [0, P('stand', 'listening', 15)],
-            [tTwo, P('handsOnHips', 'determined', 15)],
+            [tHadN, P('wave', 'happy', 15)],
+            [tEsN + 0.6, P('handsOnHips', 'determined', 15)],
           ]),
           eslam: by(t, [
-            [0, H('ball', 'happy', 10)],
-            [tTwo, H('ball', 'determined', 10)],
+            [0, { ...H('ball', 'happy', 10), props: spin }],
+            [tEsN, { ...H('ball', 'smug', 10), props: spin }],
           ]),
           aya: by(t, [
-            [0, H('clipboard', 'listening', -20)],
-            [tAya, H('clipboard', 'determined', -20)],
+            [0, H('clipboard', 'thinking', -20, { headTilt: 10 })],
+            [tAya, H('clipboard', 'determined', -35)],
           ]),
         };
         const kids = Kids.ids.map((id) => Kids.at(C, id, SPOT[id][0], SPOT[id][1], t, poses[id]));
