@@ -51,6 +51,9 @@ jobs:
         if: steps.gate.outputs.on == 'true'
         with:
           node-version-file: .nvmrc
+          # Plain Node only: setup-node v5 turns on pnpm caching from package.json's
+          # packageManager and fails before pnpm exists (first production run).
+          package-manager-cache: false
       # At once when the server already holds the commit. Otherwise it waits (up to 80 minutes)
       # for CI of the commit, since no deploy starts before CI has passed, then (up to 45
       # minutes) while "Production follows CI" or a "Production environment" run on main is

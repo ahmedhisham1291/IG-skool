@@ -1,7 +1,7 @@
 // Production follows main by itself once CI passed (docs/adr/0083, 0091): the shape of the
 // workflows that do it, read as text like the other workflow checks here. Run by CI (the checks job).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { DEPLOY_PATHS } from './production-follows-ci.mjs';
@@ -149,5 +149,23 @@ test('no expression is written into shell text', () => {
       assert.doesNotMatch(block[1], /\$\{\{/);
     }
     assert.doesNotMatch(yml, /run: [^|\n]*\$\{\{/);
+  }
+});
+
+test('no workflow asks setup-node for pnpm before pnpm is installed', () => {
+  // setup-node v5 caches the package manager of package.json's packageManager by default and
+  // fails when pnpm is not on the runner yet ("Unable to locate executable file: pnpm"). A step
+  // either follows pnpm/action-setup in the shared setup action or turns that caching off.
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.yml'))) {
+    const steps = read(file).split(/\n(?= +- )/);
+    steps.forEach((step, i) => {
+      if (!/uses: actions\/setup-node@/.test(step)) return;
+      const pnpmFirst = steps.slice(0, i).some((s) => /uses: pnpm\/action-setup@/.test(s));
+      assert.ok(
+        /\n +package-manager-cache: false\n/.test(`${step}\n`) || pnpmFirst,
+        `${file}: setup-node without package-manager-cache: false`,
+      );
+    });
   }
 });
