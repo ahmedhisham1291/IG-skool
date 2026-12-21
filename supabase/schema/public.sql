@@ -4021,7 +4021,10 @@ begin
           then coalesce(v_assessment -> 'time_limit_s', to_jsonb(v_existing.time_limit_s)) end,
         'max_attempts', case when v_kind = 'exam'
           then coalesce(v_assessment -> 'max_attempts', to_jsonb(v_existing.max_attempts)) end,
-        'published', coalesce(v_existing.published, false)
+        -- An existing quiz or exam keeps its flag (staff may have hidden it). A new one is live
+        -- when its lesson already is: a coming-soon lesson filled later (adr 0117) shows it.
+        'published', case when v_existing.id is not null then v_existing.published
+          else coalesce((select l.status = 'published' from public.lessons l where l.id = p_lesson), false) end
       ),
       public.pack_assessment_items(p_pack, v_kind, p_refs),
       v_existing.id
