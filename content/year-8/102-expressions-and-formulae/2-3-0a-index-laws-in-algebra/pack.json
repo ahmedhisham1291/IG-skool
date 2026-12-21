@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Index laws in algebra",
-    "summary": "Use the index laws with letters."
+    "summary": "Use the index laws with letters.",
+    "notes_md": "## Remember\n\nDeal with the numbers first, then use the index laws on the letters.\n\n## Key points\n\n- Multiplying: multiply the numbers, **add** the indices.\n- Dividing: divide the numbers, **subtract** the indices.\n- ${a^4 \\times a^5 = a^9}$\n- The laws work only for the same letter.\n- In a fraction, simplify the top first, then divide by the bottom.\n\n## Example\n\n${\\frac{6x^7 \\times 2x^3}{4x^5}}$: top ${12x^{10}}$.\n\nThen ${12 \\div 4 = 3}$ and ${10 - 5 = 5}$, so ${3x^5}$.\n\n## Watch out\n\nMultiply the numbers but add the indices: ${3y^4 \\times 6y^5 = 18y^9}$, not ${9y^9}$ or ${18y^{20}}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${3y^4 \\times 6y^5 = 9y^9}$",
+        "why_md": "The numbers in front were added. They are multiplied.",
+        "right_md": "${3 \\times 6 = 18}$, so ${18y^9}$."
+      },
+      {
+        "wrong_md": "${a^3 \\times a^4 = a^{12}}$",
+        "why_md": "The indices were multiplied. When you multiply, add them.",
+        "right_md": "${a^7}$"
+      },
+      {
+        "wrong_md": "${18p^9 \\div 6p^4 = 3p^{\\frac{9}{4}}}$",
+        "why_md": "The indices were divided. When you divide, subtract them.",
+        "right_md": "${3p^5}$"
+      }
+    ]
   },
   "questions": [
     {

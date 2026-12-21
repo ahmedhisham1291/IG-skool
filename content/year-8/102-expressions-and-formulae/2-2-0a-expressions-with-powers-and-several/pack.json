@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Expressions with powers and several letters",
-    "summary": "Write an expression with powers or several unknowns, and say whether it is linear."
+    "summary": "Write an expression with powers or several unknowns, and say whether it is linear.",
+    "notes_md": "## Remember\n\nGive each unknown its own letter. ${x^2 = x \\times x}$ and ${x^3 = x \\times x \\times x}$: these are not $2x$ and $3x$.\n\n## Key points\n\n- Only **like terms** collect: same letters, same powers.\n- $y^2$ and $y$ are unlike terms: ${3y^2 + 4y}$ stays as it is.\n- Area of a rectangle: ${4y \\times y = 4y^2}$.\n- An expression is **linear** when each letter is only multiplied by numbers, so no $x^2$.\n\n## Example\n\n${5y^2 + 3y - 2y^2 + y}$\n\n${= 3y^2 + 4y}$\n\n## Watch out\n\n${x + x = 2x}$, not $x^2$. Only multiplying gives ${x \\times x = x^2}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${5y^2 + 3y - 2y^2 + y = 7y^3}$",
+        "why_md": "$y^2$ and $y$ are unlike terms, so they cannot be joined.",
+        "right_md": "${3y^2 + 4y}$"
+      },
+      {
+        "wrong_md": "${(3x)^2 = 3x^2}$",
+        "why_md": "The whole of $3x$ is squared, the $3$ too.",
+        "right_md": "${(3x)^2 = 9x^2}$"
+      },
+      {
+        "wrong_md": "${3a + 2b = 5ab}$",
+        "why_md": "$3a$ and $2b$ have different letters, so they are unlike terms.",
+        "right_md": "${3a + 2b}$ cannot be simplified."
+      }
+    ]
   },
   "questions": [
     {

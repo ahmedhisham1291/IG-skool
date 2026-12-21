@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Equations with brackets",
-    "summary": "Solve an equation with a bracket, expanding first or dividing first."
+    "summary": "Solve an equation with a bracket, expanding first or dividing first.",
+    "notes_md": "## Remember\n\nWith a bracket, **multiply out first**, or **divide both sides first**. Both give the same answer.\n\n## Key points\n\n- The number outside multiplies **everything** in the bracket.\n- ${3(x + 4) = 3x + 12}$, not ${3x + 4}$.\n- If the right side divides exactly, divide first: it is quicker.\n- With two brackets, multiply out both, then collect like terms.\n- Check: put your answer back into the bracket.\n\n## Example\n\n${2(x + 4) = 26}$. Divide both sides by $2$: ${x + 4 = 13}$.\n\nSubtract $4$: ${x = 9}$. Check: ${2 \\times 13 = 26}$ ✓\n\n## Watch out\n\n${5(x - 3) = 30}$ is ${5x - 15 = 30}$, not ${5x - 3 = 30}$. Multiply both terms.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${3(x + 4) = 27}$, so ${3x + 4 = 27}$.",
+        "why_md": "The $3$ multiplies only the $x$ here. It must multiply the $4$ too.",
+        "right_md": "${3x + 12 = 27}$, ${3x = 15}$, ${x = 5}$. Check: ${3 \\times 9 = 27}$ ✓"
+      },
+      {
+        "wrong_md": "${2(x + 4) = 26}$, so ${x + 4 = 24}$.",
+        "why_md": "The $2$ is a multiplier, so it is undone by dividing, not by subtracting.",
+        "right_md": "${x + 4 = 13}$, so ${x = 9}$."
+      },
+      {
+        "wrong_md": "${3(x + 2) + 2(x - 4) = 23}$ gives ${3x + 6 + 2x + 8 = 23}$.",
+        "why_md": "${2(x - 4)}$ is ${2x - 8}$: the minus sign stays.",
+        "right_md": "${5x - 2 = 23}$, so ${x = 5}$."
+      }
+    ]
   },
   "questions": [
     {
