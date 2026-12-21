@@ -3,7 +3,7 @@
 Paste into App Store Connect (App Review Information, Notes, 4000 bytes at most) and Google Play (App access, instructions), after filling in the values in angle brackets. If the web panel moves to another address, change the privacy policy line. The account is the review parent on the production backend, with the review account switch on (docs/RELEASE.md, step 7). Never put these values in the repository.
 
 ```
-IG Skoool is a maths learning app for school Years 7 to 12. Today it has Year 8 maths: units of lessons, each lesson with a video, notes, a quiz and an exam, and end-of-unit tests that open when the unit's lessons are completed. A parent creates the family account and the accounts of their children (ages about 11 to 18), each with a school year that decides the lessons they see. Adults sign in with two steps. Children have no password: they sign in with a one-time code from their parent's app.
+IG Skoool is a maths learning app for school Years 7 to 12. Today it has Year 8 maths: chapters of lessons, each lesson with a video, notes and a quiz, and, in the chapters that have one, a timed chapter exam that opens when the chapter's lessons are completed. A parent creates the family account and the accounts of their children (ages about 11 to 18), each with a school year; every child can open every published lesson. Adults sign in with two steps. Children have no password: they sign in with a one-time code from their parent's app.
 
 PARENT ACCOUNT
 Email: <review parent email>
@@ -18,7 +18,7 @@ Shortcut for steps 2 and 3: tap "Use on this phone" under the code; after one co
 To switch back, sign out and sign in as the parent again. A new code is needed for each student sign-in.
 
 WHAT TO TRY
-- Student: Learn tab > Continue or the Integers section > a lesson: video (captions are part of the picture), notes, Lab (an interactive page; it does not count towards the grade), quiz (feedback and a worked solution after each answer) and exam (timed, marked on submit).
+- Student: Learn tab > Continue, or a book > "Chapter 1: Integers" > a lesson: video (captions are part of the picture), notes, Lab (an interactive page; it does not count towards the grade) and quiz (feedback and a worked solution after each answer). Once the chapter's lessons are completed, its chapter exam opens (timed, marked on submit).
 - Parent: Family tab > the child: progress, grades and exam answers.
 
 ACCOUNT DELETION

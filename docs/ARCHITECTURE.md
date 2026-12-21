@@ -10,18 +10,23 @@ apps/
     app/                     routes (Expo Router): compose screens, nothing else
     src/features/<name>/     one folder per feature (see below)
     src/ui/                  the UI kit: components and design tokens (theme.ts)
-    src/lib/                 env.ts, logger.ts, errors.ts; later the Supabase and query clients
+    src/lib/                 env.ts, logger.ts, errors.ts, the Supabase and query clients
     src/strings.ts           all user-facing text, error messages by code
   web/                       Next.js web panel
     src/app/                 routes (App Router): pages, layouts, route handlers
     src/features/<name>/     one folder per feature
     src/ui/                  the UI kit: shadcn/ui components (components.json points here)
-    src/lib/                 env.ts, logger.ts, errors.ts, utils.ts; later the Supabase clients
+    src/lib/                 env.ts, logger.ts, errors.ts, utils.ts, the Supabase clients
     src/strings.ts           all user-facing text, error messages by code
 packages/shared/             pure TypeScript for apps and functions: AppError, feature switches,
-                             env helpers, roles; later database types, schemas, marking engine
+                             env helpers, roles, database types, schemas, the marking engine,
+                             the question pools, the lesson pack schema and course rules
 supabase/                    migrations, seed.sql, pgTAP tests, Edge Functions (functions/_shared)
 tooling/eslint-plugin/       the ESLint rules that enforce the layers below, with tests and fixtures
+tooling/<name>/              the other checks and generators that CI and the workflows run:
+                             content-check, content-publish, lesson-video, rich-video, labs,
+                             diagrams, lesson-map, brand-guard, migration-order and more
+content/                     lesson folders by year (docs/LESSON_PACK.md, docs/CONTENT_PIPELINE.md)
 docs/                        work items, status, setup, design, this page, ADRs
 ```
 

@@ -4,7 +4,7 @@ Every field App Store Connect asks for before "Submit for review", in the order 
 
 Apple's rules were checked on Apple's own pages on **14 December 2026** (list at the end). Apple changes these pages; if a field below no longer matches what you see, follow the page and tell the team.
 
-Launch configuration this checklist is written for: no WhatsApp codes (the Twilio variables are not set), so parents use an authenticator app as their second step; the privacy policy and terms at `/privacy` and `/terms` are the launch texts; published lessons are Year 8 only (Year 8 units, each lesson with a video, notes, a quiz and an exam; end-of-unit tests open when a unit's lessons are completed; more lessons are published as they are finished).
+Launch configuration this checklist is written for: no WhatsApp codes (the Twilio variables are not set), so parents use an authenticator app as their second step; the privacy policy and terms at `/privacy` and `/terms` are the launch texts; published lessons are Year 8 only (Year 8 units, each lesson with a video, notes and a quiz; a chapter's exam opens when its lessons are completed; more lessons are published as they are finished).
 
 ## Needs the owner
 
@@ -55,7 +55,7 @@ App Information, Age Rating, Edit. Answer the app as it is:
 
 | Step | Question | Answer |
 | --- | --- | --- |
-| In-app controls | Parental controls | **Yes**: the parent creates and manages each child's account, chooses the school year (which decides the lessons the child sees), sees progress and can sign the child's phone out. |
+| In-app controls | Parental controls | **Yes**: the parent creates and manages each child's account, chooses the school year, sees progress and can sign the child's phone out. |
 | | Age assurance | No |
 | Capabilities | Unrestricted web access | No. The app opens only its own privacy and terms pages, files in a viewer, and links a teacher adds for a class (these open in Safari, outside the app). |
 | | User-generated content | No. Students and parents publish nothing that others see; only teachers the admin invites add files or links for their own classes. (Answering Yes would keep the rating at 4+ but brings Apple's rules for reporting and blocking content.) |

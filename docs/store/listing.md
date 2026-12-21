@@ -4,7 +4,7 @@ Texts for the App Store and Google Play. Plain and honest: every line describes 
 
 Publisher: vehiclecoders, Giza, Egypt, info@vehiclecoders.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
 
-What is published: Year 8 units, and more Year 8 lessons are added as they are finished ("Publish lessons to production" publishes everything under `content/`). Each lesson has a video with captions in the picture, notes, a quiz and an exam, and most have an interactive lab; a unit may end with an end-of-unit test that opens when the unit's lessons are completed. The app can hold Years 7 to 12, but the texts below promise only what is published; update the "Lessons today" line and the name when other years are published. Adults' second step at launch is an authenticator app (no WhatsApp codes until Twilio is set up).
+What is published: Year 8 units, and more Year 8 lessons are added as they are finished ("Publish lessons to production" publishes everything under `content/`). Each lesson has a video with captions in the picture, notes and a quiz, and most have an interactive lab; the exam belongs to the chapter: a chapter may end with a timed chapter exam that opens when the chapter's lessons are completed. The app can hold Years 7 to 12, but the texts below promise only what is published; update the "Lessons today" line and the name when other years are published. Adults' second step at launch is an authenticator app (no WhatsApp codes until Twilio is set up).
 
 No exam board, curriculum body or syllabus is named anywhere in the listing, the keywords, the screenshots or the review notes (owner's decision, W40): the text describes what the app does, and the "independent study aid" line says it is not affiliated with anyone. Do not add words such as "official" or "approved".
 
@@ -32,7 +32,7 @@ Countries: **Egypt only** on both stores at launch.
 ## Full description (App Store and Google Play, 4000 at most)
 
 ```
-IG Skoool helps students learn maths, one lesson at a time. Each child sees the lessons of their own school year.
+IG Skoool helps students learn maths, one lesson at a time. Every child can open every published lesson, whatever their school year.
 
 Lessons today: Year 8 maths, unit by unit, with more lessons added as they are ready.
 
@@ -41,12 +41,11 @@ Each lesson has:
 - notes with the maths set clearly
 - in most lessons, an interactive lab to try the ideas step by step
 - a quiz you can try as often as you like, with feedback and a worked solution after every answer
-- a timed exam, marked as soon as you submit, with the solutions afterwards
 
-At the end of a unit, an end-of-unit test opens once all of the unit's lessons are completed.
+A chapter can end with a timed chapter exam, which opens once all of the chapter's lessons are completed. It is marked as soon as you submit, with the solutions afterwards.
 
 Progress you can see
-Every lesson and section shows how far you have come. A lesson is complete when you have watched its video and sat its exam. Your best exam result is your grade for the lesson.
+Every lesson and section shows how far you have come. A lesson is complete when you have watched its video and handed in its quiz. Your best quiz result is your grade for the lesson, and your best chapter exam result is your grade for the chapter.
 
 For parents
 A parent creates the family account and adds each child with a username, a first name and their school year; children need no email, phone number or password. A child signs in with a one-time code from the parent's app, on one phone at a time. In the parent's area you see each child's progress, grades and exam answers. Adults sign in with two steps, using an authenticator app.

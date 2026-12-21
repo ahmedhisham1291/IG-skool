@@ -394,6 +394,7 @@ check once a quiz or exam uses slots):
 | --- | --- | --- |
 | Lesson quiz | 8 slots | at least 2, 3 preferred |
 | Chapter exam (`unit-test.json`) | 40 marks, 45 minutes, 2 attempts | at least 2, so both attempts are fully different |
+| Chapter exam of a smaller chapter | 30 marks, 35 minutes (`2100`), 2 attempts; never below 30 marks (the owner's rule; the pool check warns on other than 40) | at least 2 |
 
 The alternatives of a slot must carry the same marks (the pack schema, the content check and the
 database refuse otherwise). The quiz's size for the course rules is its number of slots.

@@ -39,7 +39,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 | **Resend** (email) | **A parent cannot finish signing up with an email and password.** Sign-up asks for the 6-digit code sent to the email address, and without your own email sender Supabase's built-in email delivers only to the members of your Supabase organisation (a few an hour). No password reset either, no teacher invitation (it is an email), no weekly report, no "your second step was reset" email. A parent **can** sign up with Apple or Google (once those are set up in Supabase, see step 15) because those addresses are already confirmed. So Resend is the first thing to set up. |
 | **Twilio** (WhatsApp) | Nothing is lost at launch. WhatsApp is not offered; right after sign-up the app asks the parent to add an **authenticator app** (Google Authenticator, Microsoft Authenticator, 1Password...): scan a QR code, type the 6-digit code, done. Every later sign-in asks for a code from that app. This needs `SECOND_STEP_KEY`, which the workflow makes by itself. A parent who loses the phone with the authenticator asks you; an admin resets it in the panel after checking who they are. Children never need WhatsApp: they sign in with the 8-digit code from the parent's app. |
 | **Turnstile** | Everything works, without a robot check on sign-up, sign-in and code requests. Abuse is limited only by the per-address limits. Set it up before launch. |
-| **Mux** | Notes, quizzes and exams work, but no video plays, no lesson reaches "complete" (it needs 90% of the video), and "Publish lessons to production" keeps the lessons as drafts: production never publishes a lesson without its video. |
+| **Mux** | Notes, quizzes and chapter exams work, but no video plays, and "Publish lessons to production" keeps the lessons as drafts: production never publishes a lesson without its video. |
 | **Sentry** | Everything works; errors are only in the Supabase logs and Expo's crash reports. |
 | **Expo push** (`EXPO_ACCESS_TOKEN`) | Everything works; notifications stay in the in-app inbox, nothing pops up on the phone. |
 
@@ -301,6 +301,9 @@ Everything the test project relaxes is strict in production:
 - [ ] Mux on; each Year 8 lesson plays in the production app.
 - [ ] Review switch off: no `REVIEW_ACCOUNT_EMAIL` / `REVIEW_ACCOUNT_CODE` in Edge Functions,
       Secrets, once the stores approved.
+- [ ] No `TRIAL_MEMORY_KEY` in Edge Functions, Secrets, unless the published privacy policy names
+      the 12-month hashes of a deleted family that it makes `delete-family` keep (SETUP.md, step 3a
+      of "Edge Function secrets of the second step").
 - [ ] Legal pages final at https://ig-skool.vercel.app/privacy and `/terms` (no draft notice), and
       the guardian consent text published in the panel, Settings.
 - [ ] Uptime checks on `https://ig-skool.vercel.app/api/health` and

@@ -29,7 +29,7 @@ on:
         options: [update, rollback, check]
         default: update
       target:
-        description: test (the IG Skoool Test build) or production (real families, needs your approval)
+        description: test (the IG Skoool Test build) or production (real families; waits for approval only while the environment production has a required reviewer)
         required: true
         type: choice
         options: [test, production]

@@ -33,6 +33,7 @@ What exists today and constrains the design:
 2. **The free week is ours, not Apple's.** `create-kid` grants it while `family_billing.trials_used < 3`; the counter survives `delete-kid`.
    - On Pro with no free week left and too low a level, `create-kid` answers `billing.upgrade_required`.
    - After a family is deleted, a keyed hash of the email (and the Apple or Google subject, and a verified WhatsApp number) keeps the count for 12 months.
+   - This memory runs whenever `TRIAL_MEMORY_KEY` is set, whatever `free_period` says (`delete-family`, `_shared/trial_memory.ts`). The key is set on production only after a privacy policy version that names these hashes is published (docs/SETUP.md, step 3a of the second step's secrets).
    - No Apple introductory offers are configured.
 3. **On Apple, one subscription group "IG Skool Pro" with six products** (Pro 3, Pro 2, Pro 1 at levels 1–3, each monthly and yearly).
    - Upgrades are immediate with Apple's prorated refund; downgrades and monthly↔yearly changes apply at renewal.

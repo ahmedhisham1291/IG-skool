@@ -135,3 +135,4 @@ The kids' sign-in was rebuilt in W27, the adults' second step in W28 (ADR 0026),
 | A changed GitHub Action | Actions pinned to commit SHAs, least permissions | CI `supply-chain` |
 | A committed secret | gitleaks on every commit | CI `secrets` |
 | Vulnerable code patterns | CodeQL on every pull request | CodeQL check |
+| A committed lesson page or a changed Chrome download reads the publishing job's secrets (the narration key and the publishing key), which a rich video's page runs beside | Chrome for Testing pinned by version and sha256 (`tooling/rich-video/chromium.json`, `chromium-sha256.json`), refused before it is unzipped; no symbolic link under `content/` or the shared cast, refused by the job before it reads content and by CI on every push (#309, #311). The renderer's own hardening is open (C-13, docs/adr/0116) | `tooling/rich-video/test/chrome-checksum.test.mjs`; `tooling/content-check/links.test.mjs`, CI `checks` |

@@ -9,7 +9,7 @@ How to keep IG Skoool running: what is watched, how data is backed up and restor
 | The web panel is up | An uptime monitor calls `GET https://<web panel>/api/health` every minute. | The monitor's dashboard |
 | The functions and the database answer | The same monitor calls `GET https://<project>.supabase.co/functions/v1/health` every minute. | The monitor's dashboard |
 | Errors in the phone app, the web server and the functions | Sentry, as a sink of each logger, when `SENTRY_DSN` (and `EXPO_PUBLIC_SENTRY_DSN` for the phone) is set. | Sentry, by event name, app and role |
-| Crashes and start-up time of the phone app | Expo Observe, from release builds linked to EAS. | expo.dev, project, Observe |
+| Crashes and start-up time of the phone app | Expo Observe, off at launch: only in a release build made with `APP_OBSERVE=on` and linked to EAS, and then only while an adult is signed in (docs/adr/0105). | expo.dev, project, Observe |
 | Database load, auth and function logs | Supabase. | Supabase dashboard: Reports, Logs, Edge Functions |
 
 ### Health endpoints
@@ -123,6 +123,7 @@ Rotate on a schedule (every 12 months), when someone with access leaves, and at 
 | Expo access token | expo.dev, account settings. | `supabase secrets set EXPO_ACCESS_TOKEN=...` | Revoke the old token. |
 | Auth forwarding key | Supabase, Project Settings, API Keys: create a new secret key. | `supabase secrets set AUTH_FORWARDING_KEY=...` | Try a kid sign-in, then delete the old secret key. |
 | Cron secret | Make a long random value. | `supabase secrets set CRON_SECRET=...` and the scheduled jobs that send it. | Run `weekly-report` once by hand to check. |
+| Free-week memory key (`TRIAL_MEMORY_KEY`, only where it is set) | `openssl rand -base64 32`. | `supabase secrets set TRIAL_MEMORY_KEY=...`, and only on a project where it may be set: on production only once the published privacy policy names the 12-month hashes it makes `delete-family` keep (SETUP.md, step 3a of "Edge Function secrets of the second step"). | A new key forgets every remembered family: the hashes made with the old key no longer match, and they stop counting 12 months after they were kept. |
 | Sentry DSN | Sentry, project settings, Client Keys: new key, then disable the old one. | `SENTRY_DSN` on the functions and the web host, `EXPO_PUBLIC_SENTRY_DSN` in EAS. | A DSN is not secret, but rotating it stops events from an old build. |
 
 After a rotation, check the health endpoints and sign in once as an admin and as a parent.
@@ -152,7 +153,7 @@ To run the live flows on a computer with Docker: `supabase start`, then build th
 
 ### Phone app (Maestro, by the owner)
 
-Maestro needs a simulator or a device, so it does not run in CI. The flows are in `apps/mobile/.maestro/`: the kid signs in, watches the first lesson, takes its quiz, then its exam.
+Maestro needs a simulator or a device, so it does not run in CI. The flows are in `apps/mobile/.maestro/`: the kid signs in, watches the first lesson and takes its quiz. `kid-exam.yaml` still opens an "Exam" tab in the first lesson, which the app no longer shows (a lesson's tabs are notes, common mistakes, quiz, lab and files; the exam belongs to the chapter, `apps/mobile/src/features/learn/model/lesson.ts`), so expect it to stop there until it is moved to the chapter's exam.
 
 1. Install Maestro (`curl -fsSL "https://get.maestro.mobile.dev" | bash`) and Java 17.
 2. Start the local stack with the seed and the functions: `supabase start`, `supabase db reset`, `supabase functions serve`.
