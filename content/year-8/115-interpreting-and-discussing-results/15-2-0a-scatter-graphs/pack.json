@@ -121,7 +121,7 @@
       "options": [
         {
           "id": "a",
-          "text_md": "Positive correlation, because both are numbers that are measured or counted."
+          "text_md": "You cannot tell without the data."
         },
         {
           "id": "b",
@@ -139,7 +139,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "As the temperature goes up, the number of cups tends to go down, so the points go down from left to right: negative correlation. Positive would mean both tend to rise together, and no correlation would mean no pattern at all.",
+      "solution_md": "As the temperature goes up, the number of cups tends to go down, so the points go down from left to right: negative correlation. Positive would mean both tend to rise together, and no correlation would mean no pattern at all. The description already tells you the pattern, so you do not need the data.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "scatter graph", "correlation", "reasoning"]
@@ -229,7 +229,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Plot one point for each pair. As the temperature increases, the drinks sold tends to increase too: the points go up from left to right.\n\nSo **positive correlation**.",
+      "solution_md": "Plot one point for each pair. Larger values of \"Temperature\" tend to go with larger values of \"Drinks sold\": the points go up from left to right.\n\nSo **positive correlation**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
@@ -259,7 +259,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Plot one point for each pair. As the age increases, the price tends to decrease: the points go down from left to right.\n\nSo **negative correlation**.",
+      "solution_md": "Plot one point for each pair. Larger values of \"Age\" tend to go with smaller values of \"Price\": the points go down from left to right.\n\nSo **negative correlation**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
@@ -387,9 +387,10 @@
     {
       "ref": "sg11-est-revision",
       "type": "numeric",
-      "stem_md": "A scatter graph shows hours of revision (across) and test mark out of $50$ (up) for a class. The line of best fit passes through $(2, 18)$ and $(10, 42)$. Use the line to estimate the mark when the number of hours is $6$. Give the number only.",
+      "stem_md": "A scatter graph shows hours of revision (across) and test mark out of $50$ (up) for a class. The line of best fit passes through $(2, 18)$ and $(10, 42)$. Use the line to estimate the mark when the number of hours is $6$.",
       "answer_key": {
-        "value": 30
+        "value": 30,
+        "units": ["marks"]
       },
       "solution_md": "Along the line, each step of $1$ across changes the value by $(42 - 18) \\div (10 - 2) = 3$.\n\nFrom $2$ to $6$ is $4$ steps: $18 + 4 \\times 3 = 30$.\n\nThe estimate is **$30$** marks. It is an estimate: the real values are scattered about the line.",
       "marks": 1,
@@ -399,9 +400,10 @@
     {
       "ref": "sg12-est-temp",
       "type": "numeric",
-      "stem_md": "A scatter graph shows the noon temperature in °C (across) and the bottles of water a kiosk sells (up). The line of best fit passes through $(20, 30)$ and $(36, 78)$. Use the line to estimate the number of bottles when the temperature is $28$. Give the number only.",
+      "stem_md": "A scatter graph shows the noon temperature in °C (across) and the bottles of water a kiosk sells (up). The line of best fit passes through $(20, 30)$ and $(36, 78)$. Use the line to estimate the number of bottles when the temperature is $28$.",
       "answer_key": {
-        "value": 54
+        "value": 54,
+        "units": ["bottles"]
       },
       "solution_md": "Along the line, each step of $1$ across changes the value by $(78 - 30) \\div (36 - 20) = 3$.\n\nFrom $20$ to $28$ is $8$ steps: $30 + 8 \\times 3 = 54$.\n\nThe estimate is **$54$** bottles. It is an estimate: the real values are scattered about the line.",
       "marks": 1,
@@ -411,7 +413,7 @@
     {
       "ref": "sg13-est-scooter",
       "type": "numeric",
-      "stem_md": "A scatter graph shows the age in years (across) and the price in thousand EGP (up) of used scooters. The line of best fit passes through $(1, 50)$ and $(9, 18)$. Use the line to estimate the price in thousand EGP when the age is $5$. Give the number only.",
+      "stem_md": "A scatter graph shows the age in years (across) and the price in thousand EGP (up) of used scooters. The line of best fit passes through $(1, 50)$ and $(9, 18)$. Use the line to estimate the price in thousand EGP when the age is $5$. Give the number of thousands only.",
       "answer_key": {
         "value": 34
       },
@@ -451,61 +453,61 @@
       "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
     },
     {
-      "ref": "sg15-line-when",
+      "ref": "sg15-line-first-last",
       "type": "mcq",
-      "stem_md": "When can you draw a line of best fit on a scatter graph?",
+      "stem_md": "Hamza draws a line of best fit by joining the first point to the last point. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Only when there is positive or negative correlation"
+          "text_md": "He is right: a line of best fit joins the first and last points."
         },
         {
           "id": "b",
-          "text_md": "Only when there is no correlation"
+          "text_md": "He is wrong: it must go through the origin."
         },
         {
           "id": "c",
-          "text_md": "For any scatter graph"
+          "text_md": "He is wrong: it must pass through every point."
         },
         {
           "id": "d",
-          "text_md": "Only when every point lies on a straight line"
+          "text_md": "He is wrong: it goes approximately through the middle of all the points, following their trend."
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       },
-      "solution_md": "A line of best fit shows the relationship between the two sets of data, so it is drawn **when there is positive or negative correlation**. With no correlation there is no relationship to show.",
+      "solution_md": "The first and last points may be far from the trend. A line of best fit is drawn **approximately through the middle of all the points**, with about as many on each side. It need not pass through the origin or through any particular point.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
     },
     {
-      "ref": "sg16-line-use",
+      "ref": "sg16-line-sides",
       "type": "mcq",
-      "stem_md": "What is a line of best fit used for?",
+      "stem_md": "A scatter graph has $14$ points with positive correlation. Which line of best fit is drawn well?",
       "options": [
         {
           "id": "a",
-          "text_md": "To find the exact value of every point"
+          "text_md": "A line through the two highest points"
         },
         {
           "id": "b",
-          "text_md": "To estimate a value of one set of data from a value of the other"
+          "text_md": "A line following the trend with $7$ points above it and $7$ below"
         },
         {
           "id": "c",
-          "text_md": "To count the points"
+          "text_md": "A line from the origin with $12$ points above it"
         },
         {
           "id": "d",
-          "text_md": "To find the mode"
+          "text_md": "A line through the first point with every other point below it"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "You read from the line to **estimate** one value from the other, for example a test mark from hours of revision. It gives estimates, not exact values.",
+      "solution_md": "A line of best fit follows the trend **through the middle of the points**, with about as many on each side: **$7$ above and $7$ below** fits. A line with most points on one side does not follow the middle of the data.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
@@ -715,7 +717,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Plot one point for each pair. As the hours gaming increases, the quiz score tends to decrease: the points go down from left to right.\n\nSo **negative correlation**.",
+      "solution_md": "Plot one point for each pair. Larger values of \"Hours gaming\" tend to go with smaller values of \"Quiz score\": the points go down from left to right.\n\nSo **negative correlation**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
@@ -745,7 +747,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Plot one point for each pair. As the visitors increases, the sales tends to increase too: the points go up from left to right.\n\nSo **positive correlation**.",
+      "solution_md": "Plot one point for each pair. Larger values of \"Visitors\" tend to go with larger values of \"Sales\": the points go up from left to right.\n\nSo **positive correlation**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
@@ -753,9 +755,10 @@
     {
       "ref": "x15-sg-est-run",
       "type": "numeric",
-      "stem_md": "A scatter graph shows the age in years (across) and the time in minutes to run $5$ km (up) of some adult runners. The line of best fit passes through $(20, 22)$ and $(60, 34)$. Use the line to estimate the time in minutes when the age is $45$. Give the number only.",
+      "stem_md": "A scatter graph shows the age in years (across) and the time in minutes to run $5$ km (up) of some adult runners. The line of best fit passes through $(20, 22)$ and $(60, 34)$. Use the line to estimate the time in minutes when the age is $45$.",
       "answer_key": {
         "value": 29.5,
+        "units": ["minutes"],
         "allow_fraction": true
       },
       "solution_md": "Along the line, each step of $1$ across changes the value by $(34 - 22) \\div (60 - 20) = 0.3$.\n\nFrom $20$ to $45$ is $25$ steps: $22 + 25 \\times 0.3 = 29.5$.\n\nThe estimate is **$29.5$** minutes. It is an estimate: the real values are scattered about the line.",
@@ -766,7 +769,7 @@
     {
       "ref": "x15-sg-est-phone",
       "type": "numeric",
-      "stem_md": "A scatter graph shows the screen size in cm (across) and the price in thousand EGP (up) of some phones. The line of best fit passes through $(12, 8)$ and $(18, 20)$. Use the line to estimate the price in thousand EGP when the screen size is $16$. Give the number only.",
+      "stem_md": "A scatter graph shows the screen size in cm (across) and the price in thousand EGP (up) of some phones. The line of best fit passes through $(12, 8)$ and $(18, 20)$. Use the line to estimate the price in thousand EGP when the screen size is $16$. Give the number of thousands only.",
       "answer_key": {
         "value": 16
       },
@@ -898,7 +901,7 @@
     {
       "ref": "x15-sg-strength-a",
       "type": "mcq",
-      "stem_md": "A scatter graph shows that as one value increases the other tends to increase, and the points lie close to the line of best fit. Which describes it?",
+      "stem_md": "On a scatter graph of $12$ students, the points rise from the bottom left to the top right. $11$ of them are within one small square of the line of best fit. Which describes the correlation?",
       "options": [
         {
           "id": "a",
@@ -920,7 +923,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Both tend to increase together: **positive**. The points are close to the line: **strong**.",
+      "solution_md": "The points rise from left to right: **positive**. Almost all of them are close to the line: **strong**. So **strong positive correlation**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
@@ -928,7 +931,7 @@
     {
       "ref": "x15-sg-strength-b",
       "type": "mcq",
-      "stem_md": "A scatter graph shows that as one value increases the other tends to decrease, and many points are far from the line of best fit. Which describes it?",
+      "stem_md": "On a scatter graph of $15$ used cars, the points fall from the top left to the bottom right, but they are spread widely: only $3$ of them are close to the line of best fit. Which describes the correlation?",
       "options": [
         {
           "id": "a",
@@ -950,7 +953,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "One increases as the other decreases: **negative**. Many points are far from the line: **weak**.",
+      "solution_md": "The points fall from left to right: **negative**. Most of them are far from the line: **weak**. So **weak negative correlation**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
@@ -1144,11 +1147,11 @@
         "slot": 6
       },
       {
-        "ref": "sg15-line-when",
+        "ref": "sg15-line-first-last",
         "slot": 6
       },
       {
-        "ref": "sg16-line-use",
+        "ref": "sg16-line-sides",
         "slot": 6
       },
       {
