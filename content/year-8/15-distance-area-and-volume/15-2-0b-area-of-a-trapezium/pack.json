@@ -4,7 +4,672 @@
   "lesson": {
     "title": "Area of a trapezium",
     "summary": "Work out the area of a trapezium with its formula.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nAdd the parallel sides, multiply by the perpendicular height, then halve.\n\n$$A = \\tfrac{1}{2} \\times (a + b) \\times h$$\n\n## Key points\n\n- $a$ and $b$ are the two parallel sides.\n- $h$ is the perpendicular height between them, not a sloping side.\n- Two identical trapezia make a parallelogram with base ${a + b}$.\n- You may halve at any step of the working.\n\n## Example\n\n${a = 4\\text{ cm}}$, ${b = 10\\text{ cm}}$, ${h = 5\\text{ cm}}$: ${\\frac{1}{2} \\times 14 \\times 5 = 35\\text{ cm}^2}$.\n\n## Watch out\n\nAdd $a$ and $b$ first: never multiply them together.",
+    "mistakes": [
+      {
+        "wrong_md": "${(4 + 10) \\times 5 = 70\\text{ cm}^2}$",
+        "why_md": "The half was forgotten.",
+        "right_md": "${\\frac{1}{2} \\times 14 \\times 5 = 35\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "${\\frac{1}{2} \\times 4 \\times 10 \\times 5 = 100\\text{ cm}^2}$",
+        "why_md": "The parallel sides must be added, not multiplied.",
+        "right_md": "${\\frac{1}{2} \\times (4 + 10) \\times 5 = 35\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Use the sloping side as $h$.",
+        "why_md": "The height must be at right angles to the parallel sides.",
+        "right_md": "Use the perpendicular height."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "tz01-formula",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides $a$ and $b$ and perpendicular height $h$. Which expression gives its area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(a + b) \\times h$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2} \\times a \\times b \\times h$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2} \\times (a + b) \\times h$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{2} \\times (a + h) \\times b$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Add the parallel sides, multiply by the perpendicular height, and halve: **$\\frac{1}{2} \\times (a + b) \\times h$**. Without the half you get the area of a parallelogram made of two such trapezia.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "trapezium"]
+    },
+    {
+      "ref": "tz02-which-calc",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $6$ cm and $10$ cm, and a perpendicular height of $4$ cm. Which calculation gives its area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{2} \\times (6 + 10) \\times 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(6 + 10) \\times 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2} \\times 6 \\times 10 \\times 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{2} \\times (6 + 4) \\times 10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The parallel sides are $6$ and $10$, and the height is $4$: **$\\frac{1}{2} \\times (6 + 10) \\times 4$**. The parallel sides are added, not multiplied, and the height is not one of the sides that are added.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "trapezium"]
+    },
+    {
+      "ref": "tz03-not-a-method",
+      "type": "mcq",
+      "stem_md": "Which method does not give the area of a trapezium with parallel sides $a$ and $b$ and perpendicular height $h$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add $a$ and $b$, halve, then multiply by $h$."
+        },
+        {
+          "id": "b",
+          "text_md": "Halve $h$, then multiply by $a + b$."
+        },
+        {
+          "id": "c",
+          "text_md": "Add $a$ and $b$, multiply by $h$, then halve."
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $a$ by $b$, multiply by $h$, then halve."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The first three all work out $\\frac{1}{2} \\times (a + b) \\times h$: you can halve at any point. **Multiplying $a$ by $b$** is wrong: the parallel sides must be added.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "trapezium"]
+    },
+    {
+      "ref": "tz04-area",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $5$ cm and $9$ cm, and a perpendicular height of $4$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 28,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (5 + 9) \\times 4 = \\frac{1}{2} \\times 14 \\times 4 = 28$\n\nThe area is **$28$** cm$^2$. Forgetting the half gives $56$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "trapezium"]
+    },
+    {
+      "ref": "tz05-area-m",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $7$ m and $11$ m, and a perpendicular height of $6$ m. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 54,
+        "units": ["m^2"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (7 + 11) \\times 6 = \\frac{1}{2} \\times 18 \\times 6 = 54$\n\nThe area is **$54$** m$^2$. Forgetting the half gives $108$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "trapezium"]
+    },
+    {
+      "ref": "tz06-area-mm",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $3$ mm and $13$ mm, and a perpendicular height of $8$ mm. Work out its area in mm$^2$.",
+      "answer_key": {
+        "value": 64,
+        "units": ["mm^2"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (3 + 13) \\times 8 = \\frac{1}{2} \\times 16 \\times 8 = 64$\n\nThe area is **$64$** mm$^2$. Forgetting the half gives $128$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "trapezium"]
+    },
+    {
+      "ref": "tz07-half",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $5$ cm and $8$ cm, and a perpendicular height of $3$ cm. Work out its area in cm$^2$. Give your answer as a decimal or a mixed number.",
+      "answer_key": {
+        "value": 19.5,
+        "units": ["cm^2"],
+        "allow_fraction": true
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (5 + 8) \\times 3 = \\frac{1}{2} \\times 13 \\times 3 = 19.5$\n\nThe area is **$19.5$** cm$^2$. Forgetting the half gives $39$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "trapezium"]
+    },
+    {
+      "ref": "tz08-half-m",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $4$ m and $7$ m, and a perpendicular height of $5$ m. Work out its area in m$^2$. Give your answer as a decimal or a mixed number.",
+      "answer_key": {
+        "value": 27.5,
+        "units": ["m^2"],
+        "allow_fraction": true
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (4 + 7) \\times 5 = \\frac{1}{2} \\times 11 \\times 5 = 27.5$\n\nThe area is **$27.5$** m$^2$. Forgetting the half gives $55$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "trapezium"]
+    },
+    {
+      "ref": "tz09-half-cm",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $9$ cm and $6$ cm, and a perpendicular height of $7$ cm. Work out its area in cm$^2$. Give your answer as a decimal or a mixed number.",
+      "answer_key": {
+        "value": 52.5,
+        "units": ["cm^2"],
+        "allow_fraction": true
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (9 + 6) \\times 7 = \\frac{1}{2} \\times 15 \\times 7 = 52.5$\n\nThe area is **$52.5$** cm$^2$. Forgetting the half gives $105$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "trapezium"]
+    },
+    {
+      "ref": "tz10-slant",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $6$ cm and $12$ cm. Its two sloping sides are each $5$ cm, and its perpendicular height is $4$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 36,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Use the parallel sides and the **perpendicular height**; the sloping sides are not needed.\n\n$\\frac{1}{2} \\times (6 + 12) \\times 4 = \\frac{1}{2} \\times 18 \\times 4 = 36$\n\nThe area is **$36$** cm$^2$. Using the sloping side as the height gives $45$, which is too big.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "trapezium"]
+    },
+    {
+      "ref": "tz11-slant-big",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $10$ cm and $26$ cm. Its two sloping sides are each $17$ cm, and its perpendicular height is $15$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 270,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Use the parallel sides and the **perpendicular height**; the sloping sides are not needed.\n\n$\\frac{1}{2} \\times (10 + 26) \\times 15 = \\frac{1}{2} \\times 36 \\times 15 = 270$\n\nThe area is **$270$** cm$^2$. Using the sloping side as the height gives $306$, which is too big.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "trapezium"]
+    },
+    {
+      "ref": "tz12-slant-m",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $5$ m and $11$ m. Its two sloping sides are each $5$ m, and its perpendicular height is $4$ m. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 32,
+        "units": ["m^2"]
+      },
+      "solution_md": "Use the parallel sides and the **perpendicular height**; the sloping sides are not needed.\n\n$\\frac{1}{2} \\times (5 + 11) \\times 4 = \\frac{1}{2} \\times 16 \\times 4 = 32$\n\nThe area is **$32$** m$^2$. Using the sloping side as the height gives $40$, which is too big.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "trapezium"]
+    },
+    {
+      "ref": "tz13-height",
+      "type": "numeric",
+      "stem_md": "A trapezium has an area of $60$ cm$^2$. Its parallel sides are $7$ cm and $13$ cm. Work out its perpendicular height, in cm.",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"]
+      },
+      "solution_md": "$\\frac{1}{2} \\times (7 + 13) \\times h = 60$, so $10 \\times h = 60$.\n\n$h = 60 \\div 10 = 6$, so the height is **$6$** cm. Check: $\\frac{1}{2} \\times (7 + 13) \\times 6 = \\frac{1}{2} \\times 20 \\times 6 = 60$. Forgetting the half gives $3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "trapezium"]
+    },
+    {
+      "ref": "tz14-height-two",
+      "type": "numeric",
+      "stem_md": "A trapezium has an area of $84$ cm$^2$. Its parallel sides are $5$ cm and $9$ cm. Work out its perpendicular height, in cm.",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"]
+      },
+      "solution_md": "$\\frac{1}{2} \\times (5 + 9) \\times h = 84$, so $7 \\times h = 84$.\n\n$h = 84 \\div 7 = 12$, so the height is **$12$** cm. Check: $\\frac{1}{2} \\times (5 + 9) \\times 12 = \\frac{1}{2} \\times 14 \\times 12 = 84$. Forgetting the half gives $6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "trapezium"]
+    },
+    {
+      "ref": "tz15-height-m",
+      "type": "numeric",
+      "stem_md": "A trapezium has an area of $35$ m$^2$. Its parallel sides are $3$ m and $7$ m. Work out its perpendicular height, in m.",
+      "answer_key": {
+        "value": 7,
+        "units": ["m"]
+      },
+      "solution_md": "$\\frac{1}{2} \\times (3 + 7) \\times h = 35$, so $5 \\times h = 35$.\n\n$h = 35 \\div 5 = 7$, so the height is **$7$** m. Check: $\\frac{1}{2} \\times (3 + 7) \\times 7 = \\frac{1}{2} \\times 10 \\times 7 = 35$. Forgetting the half gives $3.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "trapezium"]
+    },
+    {
+      "ref": "tz16-mistake",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $6$ cm and $10$ cm, and a perpendicular height of $4$ cm. Omar writes: area $= (6 + 10) \\times 4 = 64$ cm$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar is wrong: the area is $\\frac{1}{2} \\times (6 + 10) \\times 4 = 32$ cm$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Omar is wrong: the area is $6 \\times 4 = 24$ cm$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Omar is wrong: the area is $10 \\times 4 = 40$ cm$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Omar forgot to halve. The area of a trapezium is $\\frac{1}{2} \\times (a + b) \\times h$.\n\n$\\frac{1}{2} \\times (6 + 10) \\times 4 = \\frac{1}{2} \\times 16 \\times 4 = 32$, so the area is **$32$** cm$^2$. Using one parallel side only gives the area of a parallelogram, not of this trapezium.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "area", "trapezium"]
+    },
+    {
+      "ref": "tz17-mistake-product",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $4$ cm and $8$ cm, and a perpendicular height of $5$ cm. Rana writes: area $= \\frac{1}{2} \\times 4 \\times 8 \\times 5 = 80$ cm$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rana is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Rana is wrong: the area is $4 \\times 5 = 20$ cm$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Rana is wrong: the area is $8 \\times 5 = 40$ cm$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Rana is wrong: the area is $\\frac{1}{2} \\times (4 + 8) \\times 5 = 30$ cm$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Rana multiplied the parallel sides; they must be **added**. The area of a trapezium is $\\frac{1}{2} \\times (a + b) \\times h$.\n\n$\\frac{1}{2} \\times (4 + 8) \\times 5 = \\frac{1}{2} \\times 12 \\times 5 = 30$, so the area is **$30$** cm$^2$. Using one parallel side only gives the area of a parallelogram, not of this trapezium.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "area", "trapezium"]
+    },
+    {
+      "ref": "tz18-mistake-m",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $3$ m and $9$ m, and a perpendicular height of $6$ m. Ziad writes: area $= (3 + 9) \\times 6 = 72$ m$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ziad is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Ziad is wrong: the area is $3 \\times 6 = 18$ m$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Ziad is wrong: the area is $9 \\times 6 = 54$ m$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Ziad is wrong: the area is $\\frac{1}{2} \\times (3 + 9) \\times 6 = 36$ m$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Ziad forgot to halve. The area of a trapezium is $\\frac{1}{2} \\times (a + b) \\times h$.\n\n$\\frac{1}{2} \\times (3 + 9) \\times 6 = \\frac{1}{2} \\times 12 \\times 6 = 36$, so the area is **$36$** m$^2$. Using one parallel side only gives the area of a parallelogram, not of this trapezium.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "area", "trapezium"]
+    },
+    {
+      "ref": "tz19-cost-lawn",
+      "type": "numeric",
+      "stem_md": "A lawn is a trapezium. It has parallel sides of $8$ m and $12$ m, and a perpendicular height of $5$ m. Grass costs $60$ EGP per m$^2$. Work out the total cost, in Egyptian pounds (EGP).",
+      "answer_key": {
+        "value": 3000,
+        "units": ["EGP", "LE", "egyptian pounds"]
+      },
+      "solution_md": "Area: $\\frac{1}{2} \\times (8 + 12) \\times 5 = \\frac{1}{2} \\times 20 \\times 5 = 50$ m$^2$.\n\nCost: $50 \\times 60 = 3000$, so the total cost is **$3000$ EGP**. Forgetting the half in the area doubles the cost to $6000$ EGP.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "context", "area", "trapezium"]
+    },
+    {
+      "ref": "tz20-cost-patio",
+      "type": "numeric",
+      "stem_md": "A patio is a trapezium. It has parallel sides of $3$ m and $5$ m, and a perpendicular height of $2$ m. Tiling costs $150$ EGP per m$^2$. Work out the total cost, in Egyptian pounds (EGP).",
+      "answer_key": {
+        "value": 1200,
+        "units": ["EGP", "LE", "egyptian pounds"]
+      },
+      "solution_md": "Area: $\\frac{1}{2} \\times (3 + 5) \\times 2 = \\frac{1}{2} \\times 8 \\times 2 = 8$ m$^2$.\n\nCost: $8 \\times 150 = 1200$, so the total cost is **$1200$ EGP**. Forgetting the half in the area doubles the cost to $2400$ EGP.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "context", "area", "trapezium"]
+    },
+    {
+      "ref": "tz21-cost-wall",
+      "type": "numeric",
+      "stem_md": "A wall to be painted is a trapezium. It has parallel sides of $4$ m and $6$ m, and a perpendicular height of $3$ m. Painting costs $40$ EGP per m$^2$. Work out the total cost, in Egyptian pounds (EGP).",
+      "answer_key": {
+        "value": 600,
+        "units": ["EGP", "LE", "egyptian pounds"]
+      },
+      "solution_md": "Area: $\\frac{1}{2} \\times (4 + 6) \\times 3 = \\frac{1}{2} \\times 10 \\times 3 = 15$ m$^2$.\n\nCost: $15 \\times 40 = 600$, so the total cost is **$600$ EGP**. Forgetting the half in the area doubles the cost to $1200$ EGP.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "context", "area", "trapezium"]
+    },
+    {
+      "ref": "tz22-two-make",
+      "type": "mcq",
+      "stem_md": "Two identical trapezia, each with parallel sides $a$ and $b$ and perpendicular height $h$, fit together to make a parallelogram. What is the base of the parallelogram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a \\times b$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2a$"
+        },
+        {
+          "id": "c",
+          "text_md": "$a + b$"
+        },
+        {
+          "id": "d",
+          "text_md": "$b - a$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Turn the second trapezium upside down and put it next to the first: its long side meets the short side. The base of the parallelogram is **$a + b$**, its height is $h$, so its area is $(a + b) \\times h$ and one trapezium is half of it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "trapezium"]
+    },
+    {
+      "ref": "tz23-base-numbers",
+      "type": "mcq",
+      "stem_md": "Two identical trapezia, each with parallel sides $4$ cm and $11$ cm, fit together to make a parallelogram. What is the base of the parallelogram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$44$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Turned upside down, the second trapezium puts its $11$ cm side next to the first one's $4$ cm side, so the base is $4 + 11 =$ **$15$ cm**. That is why the formula adds the parallel sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "trapezium"]
+    },
+    {
+      "ref": "tz24-base-m",
+      "type": "mcq",
+      "stem_md": "Two identical trapezia, each with parallel sides $2$ m and $9$ m, fit together to make a parallelogram. What is the base of the parallelogram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$18$ m"
+        },
+        {
+          "id": "b",
+          "text_md": "$7$ m"
+        },
+        {
+          "id": "c",
+          "text_md": "$11$ m"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ m"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Turned upside down, the second trapezium puts its $9$ m side next to the first one's $2$ m side, so the base is $2 + 9 =$ **$11$ m**. That is why the formula adds the parallel sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "trapezium"]
+    },
+    {
+      "ref": "x15-tz-area-a",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $6$ cm and $12$ cm, and a perpendicular height of $5$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 45,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (6 + 12) \\times 5 = \\frac{1}{2} \\times 18 \\times 5 = 45$\n\nThe area is **$45$** cm$^2$. Forgetting the half gives $90$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "trapezium"]
+    },
+    {
+      "ref": "x15-tz-area-b",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $8$ m and $14$ m, and a perpendicular height of $3$ m. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 33,
+        "units": ["m^2"]
+      },
+      "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (8 + 14) \\times 3 = \\frac{1}{2} \\times 22 \\times 3 = 33$\n\nThe area is **$33$** m$^2$. Forgetting the half gives $66$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "trapezium"]
+    },
+    {
+      "ref": "x15-tz-height-a",
+      "type": "numeric",
+      "stem_md": "A trapezium has an area of $77$ cm$^2$. Its parallel sides are $5$ cm and $9$ cm. Work out its perpendicular height, in cm.",
+      "answer_key": {
+        "value": 11,
+        "units": ["cm"]
+      },
+      "solution_md": "$\\frac{1}{2} \\times (5 + 9) \\times h = 77$, so $7 \\times h = 77$.\n\n$h = 77 \\div 7 = 11$, so the height is **$11$** cm. Check: $\\frac{1}{2} \\times (5 + 9) \\times 11 = \\frac{1}{2} \\times 14 \\times 11 = 77$. Forgetting the half gives $5.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "trapezium"]
+    },
+    {
+      "ref": "x15-tz-height-b",
+      "type": "numeric",
+      "stem_md": "A trapezium has an area of $52$ m$^2$. Its parallel sides are $6$ m and $7$ m. Work out its perpendicular height, in m.",
+      "answer_key": {
+        "value": 8,
+        "units": ["m"]
+      },
+      "solution_md": "$\\frac{1}{2} \\times (6 + 7) \\times h = 52$, so $6.5 \\times h = 52$.\n\n$h = 52 \\div 6.5 = 8$, so the height is **$8$** m. Check: $\\frac{1}{2} \\times (6 + 7) \\times 8 = \\frac{1}{2} \\times 13 \\times 8 = 52$. Forgetting the half gives $4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "trapezium"]
+    },
+    {
+      "ref": "x15-tz-cost-a",
+      "type": "numeric",
+      "stem_md": "A garden is a trapezium. It has parallel sides of $10$ m and $14$ m, and a perpendicular height of $6$ m. Turf costs $25$ EGP per m$^2$. Work out the total cost, in Egyptian pounds (EGP).",
+      "answer_key": {
+        "value": 1800,
+        "units": ["EGP", "LE", "egyptian pounds"]
+      },
+      "solution_md": "Area: $\\frac{1}{2} \\times (10 + 14) \\times 6 = \\frac{1}{2} \\times 24 \\times 6 = 72$ m$^2$.\n\nCost: $72 \\times 25 = 1800$, so the total cost is **$1800$ EGP**. Forgetting the half in the area doubles the cost to $3600$ EGP.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "context", "area", "trapezium"]
+    },
+    {
+      "ref": "x15-tz-cost-b",
+      "type": "numeric",
+      "stem_md": "A shop floor is a trapezium. It has parallel sides of $7$ m and $9$ m, and a perpendicular height of $5$ m. Cleaning costs $35$ EGP per m$^2$. Work out the total cost, in Egyptian pounds (EGP).",
+      "answer_key": {
+        "value": 1400,
+        "units": ["EGP", "LE", "egyptian pounds"]
+      },
+      "solution_md": "Area: $\\frac{1}{2} \\times (7 + 9) \\times 5 = \\frac{1}{2} \\times 16 \\times 5 = 40$ m$^2$.\n\nCost: $40 \\times 35 = 1400$, so the total cost is **$1400$ EGP**. Forgetting the half in the area doubles the cost to $2800$ EGP.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "context", "area", "trapezium"]
+    }
+  ],
+  "quiz": {
+    "title": "Area of a trapezium: quiz",
+    "questions": [
+      {
+        "ref": "tz01-formula",
+        "slot": 1
+      },
+      {
+        "ref": "tz02-which-calc",
+        "slot": 1
+      },
+      {
+        "ref": "tz03-not-a-method",
+        "slot": 1
+      },
+      {
+        "ref": "tz04-area",
+        "slot": 2
+      },
+      {
+        "ref": "tz05-area-m",
+        "slot": 2
+      },
+      {
+        "ref": "tz06-area-mm",
+        "slot": 2
+      },
+      {
+        "ref": "tz07-half",
+        "slot": 3
+      },
+      {
+        "ref": "tz08-half-m",
+        "slot": 3
+      },
+      {
+        "ref": "tz09-half-cm",
+        "slot": 3
+      },
+      {
+        "ref": "tz10-slant",
+        "slot": 4
+      },
+      {
+        "ref": "tz11-slant-big",
+        "slot": 4
+      },
+      {
+        "ref": "tz12-slant-m",
+        "slot": 4
+      },
+      {
+        "ref": "tz13-height",
+        "slot": 5
+      },
+      {
+        "ref": "tz14-height-two",
+        "slot": 5
+      },
+      {
+        "ref": "tz15-height-m",
+        "slot": 5
+      },
+      {
+        "ref": "tz16-mistake",
+        "slot": 6
+      },
+      {
+        "ref": "tz17-mistake-product",
+        "slot": 6
+      },
+      {
+        "ref": "tz18-mistake-m",
+        "slot": 6
+      },
+      {
+        "ref": "tz19-cost-lawn",
+        "slot": 7
+      },
+      {
+        "ref": "tz20-cost-patio",
+        "slot": 7
+      },
+      {
+        "ref": "tz21-cost-wall",
+        "slot": 7
+      },
+      {
+        "ref": "tz22-two-make",
+        "slot": 8
+      },
+      {
+        "ref": "tz23-base-numbers",
+        "slot": 8
+      },
+      {
+        "ref": "tz24-base-m",
+        "slot": 8
+      }
+    ]
+  }
 }

@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Surface area of a pyramid",
     "summary": "Add the areas of the faces of a pyramid from its net.",
-    "notes_md": "## Remember\n\nThe surface area of a pyramid is the **base** plus the **triangles**. Use the **perpendicular height of each sloping face**.\n\n## Key points\n\n- A square-based pyramid has $5$ faces: $1$ square and $4$ triangles.\n- A triangle-based pyramid has $4$ faces.\n- Each triangle is ${\\frac{1}{2} \\times \\text{side} \\times \\text{slant height}}$.\n- Do not forget the base.\n\n## Example\n\nSquare base ${4\\text{ cm}}$; each face has height ${6\\text{ cm}}$.\n\nBase $16$, triangles ${4 \\times 12 = 48}$. Total ${= 64\\text{ cm}^2}$.\n\n## Watch out\n\nUse the height of the sloping face, not the height of the pyramid straight up.\n",
+    "notes_md": "## Remember\n\nThe surface area of a pyramid is the **base** plus the **triangles**. Use the **perpendicular height of each sloping face**.\n\n## Key points\n\n- A square-based pyramid has $5$ faces: $1$ square and $4$ triangles.\n- A triangular-based pyramid has $4$ faces.\n- Each triangle is ${\\frac{1}{2} \\times \\text{side} \\times \\text{height of face}}$.\n- Do not forget the base.\n\n## Example\n\nSquare base ${4\\text{ cm}}$; each face has height ${6\\text{ cm}}$.\n\nBase $16$, triangles ${4 \\times 12 = 48}$. Total ${= 64\\text{ cm}^2}$.\n\n## Watch out\n\nUse the height of the sloping face, not the height of the pyramid straight up.\n",
     "mistakes": [
       {
         "wrong_md": "Square base $4$, faces of height $6$: ${4 \\times \\frac{1}{2} \\times 4 \\times 6 = 48\\text{ cm}^2}$.",
@@ -19,7 +19,7 @@
       {
         "wrong_md": "Use the vertical height of the pyramid for a sloping face.",
         "why_md": "A triangle's height is at right angles to its own base.",
-        "right_md": "Use the slant height, up the middle of the face."
+        "right_md": "Use the perpendicular height of the face, up its middle."
       }
     ]
   },
@@ -83,7 +83,7 @@
     {
       "ref": "q12-tetra-equal-faces",
       "type": "numeric",
-      "stem_md": "A triangle-based pyramid has $4$ identical triangle faces. Each face has base $10$ cm and perpendicular height $8.7$ cm. Work out its surface area.",
+      "stem_md": "A triangular-based pyramid has $4$ identical triangle faces. Each face has base $10$ cm and perpendicular height $8.7$ cm. Work out its surface area.",
       "answer_key": {
         "value": 174,
         "units": ["cm^2"]
@@ -127,7 +127,7 @@
         "value": 6,
         "units": ["cm"]
       },
-      "solution_md": "Base: $5 \\times 5 = 25$ cm$^2$, so the four triangles are $85 - 25 = 60$ cm$^2$. Each triangle is $60 \\div 4 = 15$ cm$^2$. Then $\\frac{1}{2} \\times 5 \\times l = 15$, so $2.5h = 15$ and $h = 6$ cm. The answer $3$ forgets the half; $8.5$ forgets the base.",
+      "solution_md": "Base: $5 \\times 5 = 25$ cm$^2$, so the four triangles are $85 - 25 = 60$ cm$^2$. Each triangle is $60 \\div 4 = 15$ cm$^2$. Then $\\frac{1}{2} \\times 5 \\times h = 15$, so $2.5h = 15$ and $h = 6$ cm. The answer $3$ forgets the half; $8.5$ forgets the base.",
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "problem solving", "multi-step", "surface area", "pyramids"]
@@ -174,43 +174,463 @@
     {
       "ref": "e12-triangle-pyramid",
       "type": "numeric",
-      "stem_md": "A triangle-based pyramid has a base that is an equilateral triangle with side $10$ cm and height $8.7$ cm. Each of the $3$ sloping faces has base $10$ cm and a perpendicular height of $14$ cm. Work out its surface area.",
+      "stem_md": "A triangular-based pyramid has a base that is an equilateral triangle with side $10$ cm and height $8.7$ cm. Each of the $3$ sloping faces has base $10$ cm and a perpendicular height of $14$ cm. Work out its surface area.",
       "answer_key": {
         "value": 253.5,
-        "units": ["cm^2"]
+        "units": ["cm^2"],
+        "allow_fraction": true
       },
       "solution_md": "Base: $\\frac{1}{2} \\times 10 \\times 8.7 = 43.5$ cm$^2$. Each sloping face: $\\frac{1}{2} \\times 10 \\times 14 = 70$ cm$^2$; three: $210$ cm$^2$. Total: $43.5 + 210 = 253.5$ cm$^2$. Using $14$ cm for the base as well, $4 \\times 70 = 280$, is wrong: the base has its own height.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py01-face",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $8$ cm. The perpendicular height of each triangular face is $7$ cm. Work out the area of one triangular face, in cm$^2$.",
+      "answer_key": {
+        "value": 28,
+        "units": ["cm^2"]
+      },
+      "solution_md": "A face is a triangle with base $8$ cm and height $7$ cm: $\\frac{1}{2} \\times 8 \\times 7 = 28$.\n\nThe area is **$28$** cm$^2$. Without the half you get $56$, the area of a rectangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py02-total",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $6$ cm, and each triangular face has a perpendicular height of $5$ cm. Work out its surface area, in cm$^2$.",
+      "answer_key": {
+        "value": 96,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $6 \\times 6 = 36$ cm$^2$. Each triangle: $\\frac{1}{2} \\times 6 \\times 5 = 15$ cm$^2$; four of them: $60$ cm$^2$.\n\nTotal: $36 + 60 = 96$, so **$96$** cm$^2$. Leaving out the base gives $60$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py03-total-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $10$ cm, and each triangular face has a perpendicular height of $12$ cm. Work out its surface area, in cm$^2$.",
+      "answer_key": {
+        "value": 340,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $10 \\times 10 = 100$ cm$^2$. Each triangle: $\\frac{1}{2} \\times 10 \\times 12 = 60$ cm$^2$; four of them: $240$ cm$^2$.\n\nTotal: $100 + 240 = 340$, so **$340$** cm$^2$. Leaving out the base gives $240$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py04-which-height",
+      "type": "mcq",
+      "stem_md": "A square-based pyramid has base side $6$ cm and vertical height $4$ cm. The perpendicular height of each triangular face is $5$ cm. Which length is the height of the triangle when you work out the area of one face?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "the vertical height of the pyramid, $4$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "the side of the base, $6$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "the perpendicular height of the triangular face, $5$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "half the side of the base, $3$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The height of a triangle is measured at right angles to its own base, up the middle of the face: **the perpendicular height of the face, $5$ cm**. The vertical height, $4$ cm, is inside the pyramid, not on the face.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py05-which-height-two",
+      "type": "mcq",
+      "stem_md": "A square-based pyramid has base side $16$ cm and vertical height $6$ cm. The perpendicular height of each triangular face is $10$ cm. Which length is the height of the triangle when you work out the area of one face?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "the vertical height of the pyramid, $6$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "the side of the base, $16$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "the perpendicular height of the triangular face, $10$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "half the side of the base, $8$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The height of a triangle is measured at right angles to its own base, up the middle of the face: **the perpendicular height of the face, $10$ cm**. The vertical height, $6$ cm, is inside the pyramid, not on the face.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py06-tetra",
+      "type": "numeric",
+      "stem_md": "A triangular-based pyramid has $4$ identical triangle faces. Each face has base $6$ cm and perpendicular height $5.2$ cm. Work out its surface area, in cm$^2$.",
+      "answer_key": {
+        "value": 62.400000000000006,
+        "units": ["cm^2"],
+        "allow_fraction": true
+      },
+      "solution_md": "One face: $\\frac{1}{2} \\times 6 \\times 5.2 = 15.600000000000001$ cm$^2$. Four faces: $4 \\times 15.600000000000001 = 62.400000000000006$ cm$^2$.\n\nThe surface area is **$62.400000000000006$** cm$^2$. Counting only the $3$ sloping faces gives $46.800000000000004$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py07-tetra-two",
+      "type": "numeric",
+      "stem_md": "A triangular-based pyramid has $4$ identical triangle faces. Each face has base $12$ cm and perpendicular height $10.4$ cm. Work out its surface area, in cm$^2$.",
+      "answer_key": {
+        "value": 249.60000000000002,
+        "units": ["cm^2"],
+        "allow_fraction": true
+      },
+      "solution_md": "One face: $\\frac{1}{2} \\times 12 \\times 10.4 = 62.400000000000006$ cm$^2$. Four faces: $4 \\times 62.400000000000006 = 249.60000000000002$ cm$^2$.\n\nThe surface area is **$249.60000000000002$** cm$^2$. Counting only the $3$ sloping faces gives $187.20000000000002$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py08-mistake",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $12$ cm. Each triangular face has a perpendicular height of $10$ cm, and the vertical height of the pyramid is $8$ cm. Ali works out its surface area like this: $144 + 4 \\times \\frac{1}{2} \\times 12 \\times 8 = 336$ cm$^2$. Find the mistake and work out the correct surface area, in cm$^2$.",
+      "answer_key": {
+        "value": 384,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Ali used the vertical height, $8$ cm, which is inside the pyramid. Each face needs its own perpendicular height, $10$ cm.\n\nBase $144$ cm$^2$; four triangles $4 \\times \\frac{1}{2} \\times 12 \\times 10 = 240$ cm$^2$. Total: **$384$** cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py09-mistake-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $10$ cm. Each triangular face has a perpendicular height of $13$ cm, and the vertical height of the pyramid is $12$ cm. Reem works out its surface area like this: $100 + 4 \\times \\frac{1}{2} \\times 10 \\times 12 = 340$ cm$^2$. Find the mistake and work out the correct surface area, in cm$^2$.",
+      "answer_key": {
+        "value": 360,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Reem used the vertical height, $12$ cm, which is inside the pyramid. Each face needs its own perpendicular height, $13$ cm.\n\nBase $100$ cm$^2$; four triangles $4 \\times \\frac{1}{2} \\times 10 \\times 13 = 260$ cm$^2$. Total: **$360$** cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py10-find-height",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $6$ cm. Its surface area is $120$ cm$^2$. Work out the perpendicular height of each triangular face, in cm.",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "solution_md": "Base: $6 \\times 6 = 36$ cm$^2$, so the four triangles are $120 - 36 = 84$ cm$^2$; each is $84 \\div 4 = 21$ cm$^2$.\n\n$\\frac{1}{2} \\times 6 \\times h = 21$, so $h = 2 \\times 21 \\div 6 = 7$. The height is **$7$** cm. Forgetting the half gives $3.5$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py11-find-height-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $8$ cm. Its surface area is $224$ cm$^2$. Work out the perpendicular height of each triangular face, in cm.",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"]
+      },
+      "solution_md": "Base: $8 \\times 8 = 64$ cm$^2$, so the four triangles are $224 - 64 = 160$ cm$^2$; each is $160 \\div 4 = 40$ cm$^2$.\n\n$\\frac{1}{2} \\times 8 \\times h = 40$, so $h = 2 \\times 40 \\div 8 = 10$. The height is **$10$** cm. Forgetting the half gives $5$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py12-letters",
+      "type": "exact",
+      "stem_md": "A square-based pyramid has base side $x$ cm. Each triangular face has a perpendicular height of $2x$ cm. Write its surface area in terms of $x$, in its simplest form.",
+      "answer_key": {
+        "accepted": ["5x^2"],
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $x^2$. Each face: $\\frac{1}{2} \\times x \\times 2x = x^2$. Four faces: $4x^2$.\n\nTotal: $x^2 + 4x^2 = 5x^2$ cm$^2$, so **$5x^2$**. Forgetting the half gives $9x^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "formula", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py13-letters-two",
+      "type": "exact",
+      "stem_md": "A square-based pyramid has base side $x$ cm. Each triangular face has a perpendicular height of $4x$ cm. Write its surface area in terms of $x$, in its simplest form.",
+      "answer_key": {
+        "accepted": ["9x^2"],
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $x^2$. Each face: $\\frac{1}{2} \\times x \\times 4x = 2x^2$. Four faces: $8x^2$.\n\nTotal: $x^2 + 8x^2 = 9x^2$ cm$^2$, so **$9x^2$**. Forgetting the half gives $17x^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "formula", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py14-net-square",
+      "type": "mcq",
+      "stem_md": "Which faces make up the net of a square-based pyramid?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ square and $4$ triangles"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$ squares and $4$ triangles"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$ square and $3$ triangles"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ squares and $1$ triangle"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A square-based pyramid has **$1$ square base** and **$4$ triangles**, one on each side of the square: $5$ faces.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py15-net-triangle",
+      "type": "mcq",
+      "stem_md": "How many faces does a triangular-based pyramid have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A triangle base and one triangle on each of its $3$ sides: **$4$ faces**, all triangles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "pyramids"]
+    },
+    {
+      "ref": "py16-net-pentagon",
+      "type": "mcq",
+      "stem_md": "A pyramid has a pentagon for its base. How many faces does it have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "One pentagon base and one triangle on each of its $5$ sides: $1 + 5 =$ **$6$ faces**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "pyramids"]
+    },
+    {
+      "ref": "x15-py-four-triangles",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $4$ cm, and each triangular face has a perpendicular height of $9$ cm. Work out the total area of its four triangular faces, in cm$^2$.",
+      "answer_key": {
+        "value": 72,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Each triangle: $\\frac{1}{2} \\times 4 \\times 9 = 18$ cm$^2$. Four of them: $4 \\times 18 = 72$ cm$^2$.\n\nThe answer is **$72$** cm$^2$; the question asks for the triangles only, so the base is not added.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "pyramids"]
+    },
+    {
+      "ref": "x15-py-total",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $8$ cm, and each triangular face has a perpendicular height of $11$ cm. Work out its surface area, in cm$^2$.",
+      "answer_key": {
+        "value": 240,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $8 \\times 8 = 64$ cm$^2$. Each triangle: $\\frac{1}{2} \\times 8 \\times 11 = 44$ cm$^2$; four of them: $176$ cm$^2$.\n\nTotal: $64 + 176 = 240$, so **$240$** cm$^2$. Leaving out the base gives $176$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+    },
+    {
+      "ref": "x15-py-face-a",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $14$ cm. The perpendicular height of each triangular face is $10$ cm. Work out the area of one triangular face, in cm$^2$.",
+      "answer_key": {
+        "value": 70,
+        "units": ["cm^2"]
+      },
+      "solution_md": "A face is a triangle with base $14$ cm and height $10$ cm: $\\frac{1}{2} \\times 14 \\times 10 = 70$.\n\nThe area is **$70$** cm$^2$. Without the half you get $140$, the area of a rectangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "pyramids"]
+    },
+    {
+      "ref": "x15-py-face-b",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has base side $9$ cm. The perpendicular height of each triangular face is $8$ cm. Work out the area of one triangular face, in cm$^2$.",
+      "answer_key": {
+        "value": 36,
+        "units": ["cm^2"]
+      },
+      "solution_md": "A face is a triangle with base $9$ cm and height $8$ cm: $\\frac{1}{2} \\times 9 \\times 8 = 36$.\n\nThe area is **$36$** cm$^2$. Without the half you get $72$, the area of a rectangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "pyramids"]
     }
   ],
   "quiz": {
     "title": "Surface area of a pyramid: quiz",
     "questions": [
       {
-        "ref": "q04-pyramid-one-face"
+        "ref": "q04-pyramid-one-face",
+        "slot": 1
       },
       {
-        "ref": "q05-pyramid-total"
+        "ref": "s01-pyramid-face",
+        "slot": 1
       },
       {
-        "ref": "q06-slant-height"
+        "ref": "py01-face",
+        "slot": 1
       },
       {
-        "ref": "q12-tetra-equal-faces"
+        "ref": "q05-pyramid-total",
+        "slot": 2
       },
       {
-        "ref": "e15-find-the-mistake"
+        "ref": "py02-total",
+        "slot": 2
       },
       {
-        "ref": "s01-pyramid-face"
+        "ref": "py03-total-two",
+        "slot": 2
       },
       {
-        "ref": "s06-find-slant"
+        "ref": "q06-slant-height",
+        "slot": 3
       },
       {
-        "ref": "s07-pyramid-letters"
+        "ref": "py04-which-height",
+        "slot": 3
+      },
+      {
+        "ref": "py05-which-height-two",
+        "slot": 3
+      },
+      {
+        "ref": "q12-tetra-equal-faces",
+        "slot": 4
+      },
+      {
+        "ref": "py06-tetra",
+        "slot": 4
+      },
+      {
+        "ref": "py07-tetra-two",
+        "slot": 4
+      },
+      {
+        "ref": "e15-find-the-mistake",
+        "slot": 5
+      },
+      {
+        "ref": "py08-mistake",
+        "slot": 5
+      },
+      {
+        "ref": "py09-mistake-two",
+        "slot": 5
+      },
+      {
+        "ref": "s06-find-slant",
+        "slot": 6
+      },
+      {
+        "ref": "py10-find-height",
+        "slot": 6
+      },
+      {
+        "ref": "py11-find-height-two",
+        "slot": 6
+      },
+      {
+        "ref": "s07-pyramid-letters",
+        "slot": 7
+      },
+      {
+        "ref": "py12-letters",
+        "slot": 7
+      },
+      {
+        "ref": "py13-letters-two",
+        "slot": 7
+      },
+      {
+        "ref": "py14-net-square",
+        "slot": 8
+      },
+      {
+        "ref": "py15-net-triangle",
+        "slot": 8
+      },
+      {
+        "ref": "py16-net-pentagon",
+        "slot": 8
       }
     ]
   }

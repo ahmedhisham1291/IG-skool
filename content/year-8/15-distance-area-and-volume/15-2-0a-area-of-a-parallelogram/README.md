@@ -1,5 +1,10 @@
 # Area of a parallelogram
 
-One-topic lesson L8-15.2a (docs/adr/0112), shown as coming soon (docs/adr/0117): Work out the area of a parallelogram as base times height.
+One-topic lesson L8-15.2a (docs/adr/0112): Work out the area of a parallelogram as base times height.
 
-Its quiz, notes, common mistakes, video and lab come later. With a quiz of at least 3 questions, remove `coming_soon` from pack.json.
+- Notes: a revision card, and 3 common mistakes.
+- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 24 written for it.
+- Chapter exam: 8 bank questions of this lesson in 4 slots of the chapter's `unit-test.json` (8 written for it).
+- No video or lab yet: they come in a later work item.
+
+All questions, solutions and texts are our own work, written from the topic and standard facts.
