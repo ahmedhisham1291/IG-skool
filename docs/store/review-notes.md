@@ -3,7 +3,7 @@
 Paste into App Store Connect (App Review Information, Notes, 4000 bytes at most) and Google Play (App access, instructions), after filling in the values in angle brackets. If the web panel moves to another address, change the privacy policy line. The account is the review parent on the production backend, with the review account switch on (docs/RELEASE.md, step 7). Never put these values in the repository.
 
 ```
-IG Skoool is a maths learning app for school Years 7 to 12. Today it has Year 8 maths: chapters of lessons, each lesson with a video, notes and a quiz, and timed chapter exams that open when the chapter's lessons are completed. A parent creates the family account and the accounts of their children (ages about 11 to 18), each with a school year; every child can open every published lesson. Adults sign in with two steps. Children have no password: they sign in with a one-time code from their parent's app.
+IG Skoool is a maths learning app for school Years 7 to 12. Today it has Year 8 maths: chapters of lessons, each lesson with a video, notes and a quiz, and, in the chapters that have one, a timed chapter exam that opens when the chapter's lessons are completed. A parent creates the family account and the accounts of their children (ages about 11 to 18), each with a school year; every child can open every published lesson. Adults sign in with two steps. Children have no password: they sign in with a one-time code from their parent's app.
 
 PARENT ACCOUNT
 Email: <review parent email>

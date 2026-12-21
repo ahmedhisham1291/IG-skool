@@ -42,7 +42,7 @@ Each lesson has:
 - in most lessons, an interactive lab to try the ideas step by step
 - a quiz you can try as often as you like, with feedback and a worked solution after every answer
 
-At the end of a chapter, a timed chapter exam opens once all of the chapter's lessons are completed. It is marked as soon as you submit, with the solutions afterwards.
+A chapter can end with a timed chapter exam, which opens once all of the chapter's lessons are completed. It is marked as soon as you submit, with the solutions afterwards.
 
 Progress you can see
 Every lesson and section shows how far you have come. A lesson is complete when you have watched its video and handed in its quiz. Your best quiz result is your grade for the lesson, and your best chapter exam result is your grade for the chapter.
