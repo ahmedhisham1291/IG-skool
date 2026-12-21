@@ -247,25 +247,826 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch01-time-battery",
+      "type": "mcq",
+      "stem_md": "Youssef records his phone's battery level every hour on a school day. He wants to show how it changes through the day. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A dual bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **time series graph** shows how data changes over time. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **stem-and-leaf diagram** shows the data grouped, but you still see the actual values. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch02-time-followers",
+      "type": "mcq",
+      "stem_md": "A student council records its page's followers at the end of each week for a term. It wants to see how the number changed over the term. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A time series graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **time series graph** shows how data changes over time. That is what this question needs.\n\nA **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. A **pie chart** compares the proportion of each sector with the whole amount. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "rd04-parts-of-whole",
+      "type": "mcq",
+      "stem_md": "A family wants to show how its monthly money is shared between food, rent, transport and savings, so that each part is seen as a fraction of all the money. Which chart fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A frequency diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The question is about **parts of one whole**, so a pie chart fits best: each sector's angle shows that part's share. A time series graph shows change over time, a frequency diagram shows grouped measurements, and a stem-and-leaf diagram lists every value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "pie charts"]
+    },
+    {
+      "ref": "ch03-pie-storage",
+      "type": "mcq",
+      "stem_md": "Mona wants to show how the used storage on her phone is shared between photos, apps, videos and music, as parts of the whole. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A **pie chart** compares the proportion of each sector with the whole amount. That is what this question needs.\n\nA **time series graph** shows how data changes over time. A **scatter graph** compares two sets of data about the same people or things, one point each. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch04-pie-votes",
+      "type": "mcq",
+      "stem_md": "A class wants to show what share of all the votes each of four candidates for class captain got. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A frequency diagram"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A **pie chart** compares the proportion of each sector with the whole amount. That is what this question needs.\n\nA **frequency diagram** compares continuous data in equal classes, with the bars touching. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch05-dual-matches",
+      "type": "mcq",
+      "stem_md": "Two five-a-side teams played the same five opponents. A coach wants to compare the goals each team scored against each opponent. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **dual bar chart** compares two sets of discrete data, side by side for each category. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch06-dual-years",
+      "type": "mcq",
+      "stem_md": "A school wants to compare the number of boys and the number of girls in each of Years 7, 8 and 9. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A frequency diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A dual bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **dual bar chart** compares two sets of discrete data, side by side for each category. That is what this question needs.\n\nA **scatter graph** compares two sets of data about the same people or things, one point each. A **pie chart** compares the proportion of each sector with the whole amount. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch07-dual-sports",
+      "type": "mcq",
+      "stem_md": "Two classes each chose their favourite sport from football, padel, basketball and swimming. A teacher wants to compare the two classes' choices sport by sport. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A **dual bar chart** compares two sets of discrete data, side by side for each category. That is what this question needs.\n\nA **time series graph** shows how data changes over time. A **scatter graph** compares two sets of data about the same people or things, one point each. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch08-compound-cafe",
+      "type": "mcq",
+      "stem_md": "A café wants to show, for each day of the week, how many hot drinks and how many cold drinks it sold, and its total for each day. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **scatter graph** compares two sets of data about the same people or things, one point each. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch09-compound-data",
+      "type": "mcq",
+      "stem_md": "Each month, Ziad's phone data is used for video, games and messages. He wants to see the amount for each use and his total for each month. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A frequency diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. That is what this question needs.\n\nA **scatter graph** compares two sets of data about the same people or things, one point each. A **stem-and-leaf diagram** shows the data grouped, but you still see the actual values. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch10-compound-points",
+      "type": "mcq",
+      "stem_md": "A team wants to show, for each of three tournaments, its points from wins and its points from draws, and its total points. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. That is what this question needs.\n\nA **time series graph** shows how data changes over time. A **pie chart** compares the proportion of each sector with the whole amount. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch11-scatter-sleep",
+      "type": "mcq",
+      "stem_md": "A teacher records the hours of sleep and the test score of each of $25$ students. She wants to see whether the two are linked. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch12-scatter-armspan",
+      "type": "mcq",
+      "stem_md": "A basketball coach measures the height and the arm span of each of $30$ players and wants to compare the two measurements. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A time series graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. That is what this question needs.\n\nA **dual bar chart** compares two sets of discrete data, side by side for each category. A **pie chart** compares the proportion of each sector with the whole amount. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch13-scatter-phones",
+      "type": "mcq",
+      "stem_md": "A website lists the price and the storage of $20$ phones. Amira wants to see whether phones with more storage cost more. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. That is what this question needs.\n\nA **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. A **stem-and-leaf diagram** shows the data grouped, but you still see the actual values. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch14-group-race",
+      "type": "mcq",
+      "stem_md": "The times of $50$ runners in a $5$ km race are grouped into equal classes of $5$ minutes. A club wants to compare how many runners are in each class. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A frequency diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **frequency diagram** compares continuous data in equal classes, with the bars touching. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch15-group-scores",
+      "type": "mcq",
+      "stem_md": "A teacher has the scores out of $50$ of $28$ students. She wants to see them grouped, but still see every score. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **stem-and-leaf diagram** shows the data grouped, but you still see the actual values. That is what this question needs.\n\nA **time series graph** shows how data changes over time. A **pie chart** compares the proportion of each sector with the whole amount. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch16-group-bags",
+      "type": "mcq",
+      "stem_md": "The masses of $40$ school bags are put into equal classes: $2$ to $4$ kg, $4$ to $6$ kg and so on. A survey team wants to compare how many bags are in each class. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A frequency diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **frequency diagram** compares continuous data in equal classes, with the bars touching. That is what this question needs.\n\nA **scatter graph** compares two sets of data about the same people or things, one point each. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch17-mistake-pie-time",
+      "type": "mcq",
+      "stem_md": "Ali draws a pie chart to show how the members of his gaming club changed each year from 2019 to 2024. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The pie chart is right, because each year gets its own sector."
+        },
+        {
+          "id": "b",
+          "text_md": "The years are not parts of one whole; a time series graph shows the change over time."
+        },
+        {
+          "id": "c",
+          "text_md": "The pie chart is right if the angles add up to $360^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "He should use a stem-and-leaf diagram, because the data is grouped."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **time series graph** shows how data changes over time. The members in different years are not parts of one whole, so a pie chart does not fit, even if its angles add up to $360^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "reasoning", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "ch18-mistake-bar-link",
+      "type": "mcq",
+      "stem_md": "Malak has the height and the mass of each of $30$ students. She wants to see whether taller students tend to be heavier, so she draws a bar chart of the heights. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The bar chart is right, because heights are numbers."
+        },
+        {
+          "id": "b",
+          "text_md": "She should draw a pie chart of the masses."
+        },
+        {
+          "id": "c",
+          "text_md": "A bar chart of heights shows nothing about mass; a scatter graph of height against mass does."
+        },
+        {
+          "id": "d",
+          "text_md": "She should draw a time series graph, with the students in order of height."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. Her question links two measurements of the same student, so she needs both on one graph. A bar chart of heights leaves the masses out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "reasoning", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "x16-ch-time-tomatoes",
+      "type": "mcq",
+      "stem_md": "A market stall records the price of $1$ kg of tomatoes every Friday for three months. It wants to show how the price changed. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A **time series graph** shows how data changes over time. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **stem-and-leaf diagram** shows the data grouped, but you still see the actual values. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "x16-ch-dual-trips",
+      "type": "mcq",
+      "stem_md": "A school asks boys and girls to vote for one of four trips. It wants to compare the votes of the boys and of the girls for each trip. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A pie chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **dual bar chart** compares two sets of discrete data, side by side for each category. That is what this question needs.\n\nA **scatter graph** compares two sets of data about the same people or things, one point each. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "x16-ch-compound-books",
+      "type": "mcq",
+      "stem_md": "A library wants to show, for each class, how many fiction and how many non-fiction books were borrowed, and the total for each class. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A pie chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. That is what this question needs.\n\nA **scatter graph** compares two sets of data about the same people or things, one point each. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "x16-ch-scatter-cars",
+      "type": "mcq",
+      "stem_md": "A dealer has the age and the price of $15$ used cars. He wants to see whether older cars tend to cost less. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "x16-ch-pie-houses",
+      "type": "mcq",
+      "stem_md": "A school wants to show what proportion of all its students are in each of its four houses. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **pie chart** compares the proportion of each sector with the whole amount. That is what this question needs.\n\nA **scatter graph** compares two sets of data about the same people or things, one point each. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
     }
   ],
   "quiz": {
     "title": "Choosing a chart: quiz",
     "questions": [
       {
-        "ref": "rd01-type-time"
+        "ref": "rd01-type-time",
+        "slot": 1
       },
       {
-        "ref": "rd02-type-siblings"
+        "ref": "rd02-type-siblings",
+        "slot": 1
       },
       {
-        "ref": "rd03-chart-over-time"
+        "ref": "rd50-type-car-colour",
+        "slot": 1
       },
       {
-        "ref": "rd09-line-for-categories"
+        "ref": "rd03-chart-over-time",
+        "slot": 2
       },
       {
-        "ref": "rd50-type-car-colour"
+        "ref": "ch01-time-battery",
+        "slot": 2
+      },
+      {
+        "ref": "ch02-time-followers",
+        "slot": 2
+      },
+      {
+        "ref": "rd04-parts-of-whole",
+        "slot": 3
+      },
+      {
+        "ref": "ch03-pie-storage",
+        "slot": 3
+      },
+      {
+        "ref": "ch04-pie-votes",
+        "slot": 3
+      },
+      {
+        "ref": "ch05-dual-matches",
+        "slot": 4
+      },
+      {
+        "ref": "ch06-dual-years",
+        "slot": 4
+      },
+      {
+        "ref": "ch07-dual-sports",
+        "slot": 4
+      },
+      {
+        "ref": "ch08-compound-cafe",
+        "slot": 5
+      },
+      {
+        "ref": "ch09-compound-data",
+        "slot": 5
+      },
+      {
+        "ref": "ch10-compound-points",
+        "slot": 5
+      },
+      {
+        "ref": "ch11-scatter-sleep",
+        "slot": 6
+      },
+      {
+        "ref": "ch12-scatter-armspan",
+        "slot": 6
+      },
+      {
+        "ref": "ch13-scatter-phones",
+        "slot": 6
+      },
+      {
+        "ref": "ch14-group-race",
+        "slot": 7
+      },
+      {
+        "ref": "ch15-group-scores",
+        "slot": 7
+      },
+      {
+        "ref": "ch16-group-bags",
+        "slot": 7
+      },
+      {
+        "ref": "rd09-line-for-categories",
+        "slot": 8
+      },
+      {
+        "ref": "ch17-mistake-pie-time",
+        "slot": 8
+      },
+      {
+        "ref": "ch18-mistake-bar-link",
+        "slot": 8
       }
     ]
   }

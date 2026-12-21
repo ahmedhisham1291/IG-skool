@@ -185,22 +185,606 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "multi-step", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg01-looks-padel",
+      "type": "numeric",
+      "stem_md": "A bar chart shows the padel courts booked at two clubs: $48$ and $60$. Its vertical axis starts at $44$. How many times as tall as the shorter bar does the taller bar look?",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      },
+      "solution_md": "With the axis starting at $44$, each bar shows only the part above $44$.\n\nShorter bar: $48 - 44 = 4$. Taller bar: $60 - 44 = 16$.\n\n$16 \\div 4 = 4$, so the taller bar looks **$4$** times as tall. Really, $60 \\div 48$ is only about $1.3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg02-picture-four",
+      "type": "numeric",
+      "stem_md": "An advert shows a phone for each year's sales. Sales went up $4$ times, so the designer drew the second phone $4$ times as tall and $4$ times as wide. How many times as big is the area of the second phone?",
+      "answer_key": {
+        "value": 16,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area of a picture is its height times its width. Making it $4$ times as tall and $4$ times as wide multiplies the area by $4 \\times 4 = 16$.\n\nSo it looks **$16$** times as big, not $4$ times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg03-picture-two-three",
+      "type": "numeric",
+      "stem_md": "A poster shows a trophy for each season. The designer drew the second trophy twice as tall and $3$ times as wide as the first. How many times as big is the area of the second trophy?",
+      "answer_key": {
+        "value": 6,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area of a picture is its height times its width. Making it $2$ times as tall and $3$ times as wide multiplies the area by $2 \\times 3 = 6$.\n\nSo it looks **$6$** times as big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg04-start-tickets",
+      "type": "numeric",
+      "stem_md": "A bar chart shows $30$ and $42$. Its vertical axis does not start at zero, and the bar for $42$ looks exactly $3$ times as tall as the bar for $30$. At what number does the axis start?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "Let the axis start at $s$. The bars show $30 - s$ and $42 - s$, and the taller looks $3$ times as tall:\n\n$42 - s = 3(30 - s)$\n\n$42 - s = 90 - 3s$, so $2s = 48$ and $s = 24$.\n\nCheck: $42 - 24 = 18$ and $30 - 24 = 6$; $18 \\div 6 = 3$. The axis starts at **$24$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg05-start-likes",
+      "type": "numeric",
+      "stem_md": "A bar chart shows the likes on two posts: $85$ and $100$. Its vertical axis does not start at zero, and the bar for $100$ looks exactly $4$ times as tall as the bar for $85$. At what number does the axis start?",
+      "answer_key": {
+        "value": 80
+      },
+      "solution_md": "Let the axis start at $s$. The bars show $85 - s$ and $100 - s$, and the taller looks $4$ times as tall:\n\n$100 - s = 4(85 - s)$\n\n$100 - s = 340 - 4s$, so $3s = 240$ and $s = 80$.\n\nCheck: $100 - 80 = 20$ and $85 - 80 = 5$; $20 \\div 5 = 4$. The axis starts at **$80$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg06-uneven-scale",
+      "type": "mcq",
+      "stem_md": "The vertical axis of a bar chart is marked $0$, $5$, $10$, $20$, $40$, with equal gaps between the marks. What is wrong with it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: the marks go up in order."
+        },
+        {
+          "id": "b",
+          "text_md": "Equal gaps stand for unequal steps, so the bars are not in proportion to their values."
+        },
+        {
+          "id": "c",
+          "text_md": "It should start at $5$."
+        },
+        {
+          "id": "d",
+          "text_md": "The marks should be written from the top down."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The steps are $5$, $5$, $10$, $20$, but the gaps are equal. A bar for $40$ reaches $4$ gaps up and a bar for $10$ reaches $2$ gaps, so $40$ looks only twice $10$ when it is really $4$ times as much.\n\n**Equal gaps must stand for equal steps**, such as $0$, $10$, $20$, $30$, $40$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg07-even-axis",
+      "type": "mcq",
+      "stem_md": "Which vertical axis is drawn correctly for a bar chart, with equal gaps between the marks?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$, $10$, $20$, $40$, $80$"
+        },
+        {
+          "id": "b",
+          "text_md": "$10$, $20$, $30$, $40$, $50$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0$, $10$, $20$, $30$, $40$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0$, $5$, $10$, $20$, $30$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A bar chart's axis starts at **zero** and goes up in **equal steps**: $0$, $10$, $20$, $30$, $40$.\n\n**a** and **d** have unequal steps; **b** does not start at zero, so every bar is cut short.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg08-which-uneven",
+      "type": "mcq",
+      "stem_md": "Four bar charts have these marks on their vertical axes, with equal gaps between the marks. Which axis has an uneven scale?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$, $25$, $50$, $75$, $100$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0$, $2$, $4$, $6$, $8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0$, $100$, $200$, $500$, $1000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0$, $50$, $100$, $150$, $200$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "In **c** the steps are $100$, $100$, $300$, $500$, but the gaps are equal, so the bars are not in proportion. The other axes go up in equal steps.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg09-no-bar-labels",
+      "type": "mcq",
+      "stem_md": "A bar chart has a title and numbers on its vertical axis, but no labels under the bars. What can a reader **not** tell from it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Which bar is the tallest"
+        },
+        {
+          "id": "b",
+          "text_md": "What each bar stands for"
+        },
+        {
+          "id": "c",
+          "text_md": "How many each bar stands for"
+        },
+        {
+          "id": "d",
+          "text_md": "What the chart is about"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The axis numbers give each bar's value and the title says what the chart is about, but **without labels under the bars the reader cannot tell what each bar stands for**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg10-no-title-axes",
+      "type": "mcq",
+      "stem_md": "A graph shows a line going up from left to right. It has numbers on both axes but no title and no axis labels. What can a reader **not** tell?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Whether the line goes up or down"
+        },
+        {
+          "id": "b",
+          "text_md": "What is being measured, and against what"
+        },
+        {
+          "id": "c",
+          "text_md": "Which point is the highest"
+        },
+        {
+          "id": "d",
+          "text_md": "How many points are plotted"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The shape and the points can be seen, but **with no title and no axis labels the reader cannot tell what is measured or what the horizontal axis shows**. Every graph needs a title and labelled axes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg11-no-units",
+      "type": "mcq",
+      "stem_md": "A bar chart of a shop's sales has a title, labels under the bars and the numbers $0$ to $50$ on its vertical axis, but no units. What can a reader **not** tell?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Which day had the most sales"
+        },
+        {
+          "id": "b",
+          "text_md": "Whether the numbers are pounds, thousands of pounds or items sold"
+        },
+        {
+          "id": "c",
+          "text_md": "What each bar stands for"
+        },
+        {
+          "id": "d",
+          "text_md": "What the chart is about"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The bars can be compared, but **without units** a sale of $40$ could be $40$ pounds, $40$ thousand pounds or $40$ items. Always label the axis with its units.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg12-why-zero",
+      "type": "mcq",
+      "stem_md": "Why must the vertical axis of a bar chart start at zero?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Because the length of each bar shows its value, so a bar cut short gives a wrong picture"
+        },
+        {
+          "id": "b",
+          "text_md": "Because every graph must start at zero"
+        },
+        {
+          "id": "c",
+          "text_md": "Because it makes the chart look neater"
+        },
+        {
+          "id": "d",
+          "text_md": "Because the numbers would be wrong otherwise"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "**The length of a bar shows its value.** If the axis starts above zero, every bar loses the same piece, so the bars are no longer in proportion and differences look bigger than they are. The numbers on the axis are still true; the picture is what misleads.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg13-axis-ninety",
+      "type": "mcq",
+      "stem_md": "The vertical axis of a bar chart starts at $90$. Which is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The bars show the values fairly."
+        },
+        {
+          "id": "b",
+          "text_md": "The differences between the bars look bigger than they really are."
+        },
+        {
+          "id": "c",
+          "text_md": "The differences between the bars look smaller than they really are."
+        },
+        {
+          "id": "d",
+          "text_md": "The numbers on the axis must be wrong."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every bar loses the part below $90$, so the bars show only what is above $90$. A small difference then fills most of a short bar, so **differences look bigger than they are**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg14-fair-chart",
+      "type": "mcq",
+      "stem_md": "Two bar charts show the same sales. Chart P's vertical axis starts at $0$; Chart Q's starts at $50$. Which gives a fair picture of the sales?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Chart P"
+        },
+        {
+          "id": "b",
+          "text_md": "Chart Q"
+        },
+        {
+          "id": "c",
+          "text_md": "Both"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "On **Chart P** each bar's length is its value, so the bars are in proportion. Chart Q cuts $50$ off every bar, which makes the differences look bigger than they are.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg15-cut-forty",
+      "type": "numeric",
+      "stem_md": "A bar chart's vertical axis starts at $40$ instead of $0$. How many units of the axis tall is the bar that shows $55$?",
+      "answer_key": {
+        "value": 15,
+        "units": ["units"]
+      },
+      "solution_md": "The bar starts at the bottom of the axis, $40$, and stops at $55$.\n\n$55 - 40 = 15$, so it is **$15$** units tall, not $55$. That is why a cut axis makes small differences look big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg16-cut-two-hundred",
+      "type": "numeric",
+      "stem_md": "A bar chart's vertical axis starts at $200$ instead of $0$. How many units of the axis tall is the bar that shows $260$?",
+      "answer_key": {
+        "value": 60,
+        "units": ["units"]
+      },
+      "solution_md": "The bar starts at the bottom of the axis, $200$, and stops at $260$.\n\n$260 - 200 = 60$, so it is **$60$** units tall, not $260$. That is why a cut axis makes small differences look big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg17-cut-seventy-five",
+      "type": "numeric",
+      "stem_md": "A bar chart's vertical axis starts at $75$ instead of $0$. How many units of the axis tall is the bar that shows $82$?",
+      "answer_key": {
+        "value": 7,
+        "units": ["units"]
+      },
+      "solution_md": "The bar starts at the bottom of the axis, $75$, and stops at $82$.\n\n$82 - 75 = 7$, so it is **$7$** units tall, not $82$. That is why a cut axis makes small differences look big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg18-claim-sales",
+      "type": "mcq",
+      "stem_md": "A bar chart shows the cups of juice a stall sold in one week: $64$ last year and $72$ this year. Its vertical axis starts at $60$, and the bar for this year looks $3$ times as tall. Hany says: \"It went up $3$ times.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hany is right: the bar is $3$ times as tall."
+        },
+        {
+          "id": "b",
+          "text_md": "Hany is wrong: it went up by $8$, from $64$ to $72$, which is only about $1.1$ times."
+        },
+        {
+          "id": "c",
+          "text_md": "Hany is wrong: it went up $12$ times."
+        },
+        {
+          "id": "d",
+          "text_md": "Hany is wrong: it went down."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The axis starts at $60$, so the bars show only $4$ and $12$: that is why one looks $3$ times the other.\n\nRead the numbers: $72 \\div 64 \\approx 1.1$ ($1.13$ to two decimal places). It went up by $8$, not $3$ times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg19-claim-members",
+      "type": "mcq",
+      "stem_md": "A bar chart shows the members of a chess club: $35$ last year and $45$ this year. Its vertical axis starts at $30$, and the bar for this year looks $3$ times as tall. Reem says: \"It went up $3$ times.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Reem is right: the bar is $3$ times as tall."
+        },
+        {
+          "id": "b",
+          "text_md": "Reem is wrong: it went up by $10$, from $35$ to $45$, which is only about $1.3$ times."
+        },
+        {
+          "id": "c",
+          "text_md": "Reem is wrong: it went up $15$ times."
+        },
+        {
+          "id": "d",
+          "text_md": "Reem is wrong: it went down."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The axis starts at $30$, so the bars show only $5$ and $15$: that is why one looks $3$ times the other.\n\nRead the numbers: $45 \\div 35 \\approx 1.3$ ($1.29$ to two decimal places). It went up by $10$, not $3$ times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "mg20-claim-views",
+      "type": "mcq",
+      "stem_md": "A bar chart shows the views of a school video: $120$ last year and $150$ this year. Its vertical axis starts at $100$, and the bar for this year looks $2.5$ times as tall. Ziad says: \"It went up $2.5$ times.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ziad is right: the bar is $2.5$ times as tall."
+        },
+        {
+          "id": "b",
+          "text_md": "Ziad is wrong: it went up by $30$, from $120$ to $150$, which is only $1.25$ times."
+        },
+        {
+          "id": "c",
+          "text_md": "Ziad is wrong: it went up $50$ times."
+        },
+        {
+          "id": "d",
+          "text_md": "Ziad is wrong: it went down."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The axis starts at $100$, so the bars show only $20$ and $50$: that is why one looks $2.5$ times the other.\n\nRead the numbers: $150 \\div 120 = 1.25$. It went up by $30$, not $2.5$ times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "x16-mg-looks-goals",
+      "type": "numeric",
+      "stem_md": "A bar chart shows the goals two strikers scored in a season: $24$ and $32$. Its vertical axis starts at $20$. How many times as tall as the shorter bar does the taller bar look?",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      },
+      "solution_md": "With the axis starting at $20$, each bar shows only the part above $20$.\n\nShorter bar: $24 - 20 = 4$. Taller bar: $32 - 20 = 12$.\n\n$12 \\div 4 = 3$, so the taller bar looks **$3$** times as tall. Really, $32 \\div 24$ is only about $1.3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "x16-mg-picture-four",
+      "type": "numeric",
+      "stem_md": "A poster shows a box of trainers for each year. Sales went from $500$ pairs to $2000$ pairs, so the second box is drawn $4$ times as tall and $4$ times as wide. How many times as big is the area of the second picture?",
+      "answer_key": {
+        "value": 16,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area of a picture is its height times its width. Making it $4$ times as tall and $4$ times as wide multiplies the area by $4 \\times 4 = 16$.\n\nSo it looks **$16$** times as big, not $4$ times.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
+    },
+    {
+      "ref": "x16-mg-start-orders",
+      "type": "numeric",
+      "stem_md": "An advert shows a bar chart of the orders two restaurants took: $150$ and $180$. The vertical axis does not start at zero. On the chart, the bar for $180$ looks exactly $4$ times as tall as the bar for $150$. At what number does the axis start?",
+      "answer_key": {
+        "value": 140
+      },
+      "solution_md": "Let the axis start at $s$. The bars show $150 - s$ and $180 - s$, and the taller looks $4$ times as tall:\n\n$180 - s = 4(150 - s)$\n\n$180 - s = 600 - 4s$, so $3s = 420$ and $s = 140$.\n\nCheck: $180 - 140 = 40$ and $150 - 140 = 10$; $40 \\div 10 = 4$. The axis starts at **$140$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "representing data", "misleading graphs"]
     }
   ],
   "quiz": {
     "title": "Misleading graphs: quiz",
     "questions": [
       {
-        "ref": "rd08-truncated-looks"
+        "ref": "rd08-truncated-looks",
+        "slot": 1
       },
       {
-        "ref": "rd12-picture-area"
+        "ref": "rd52-truncated-boxes",
+        "slot": 1
       },
       {
-        "ref": "rd52-truncated-boxes"
+        "ref": "mg01-looks-padel",
+        "slot": 1
       },
       {
-        "ref": "rd55-find-axis-start-two"
+        "ref": "rd12-picture-area",
+        "slot": 2
+      },
+      {
+        "ref": "mg02-picture-four",
+        "slot": 2
+      },
+      {
+        "ref": "mg03-picture-two-three",
+        "slot": 2
+      },
+      {
+        "ref": "rd55-find-axis-start-two",
+        "slot": 3
+      },
+      {
+        "ref": "mg04-start-tickets",
+        "slot": 3
+      },
+      {
+        "ref": "mg05-start-likes",
+        "slot": 3
+      },
+      {
+        "ref": "mg06-uneven-scale",
+        "slot": 4
+      },
+      {
+        "ref": "mg07-even-axis",
+        "slot": 4
+      },
+      {
+        "ref": "mg08-which-uneven",
+        "slot": 4
+      },
+      {
+        "ref": "mg09-no-bar-labels",
+        "slot": 5
+      },
+      {
+        "ref": "mg10-no-title-axes",
+        "slot": 5
+      },
+      {
+        "ref": "mg11-no-units",
+        "slot": 5
+      },
+      {
+        "ref": "mg12-why-zero",
+        "slot": 6
+      },
+      {
+        "ref": "mg13-axis-ninety",
+        "slot": 6
+      },
+      {
+        "ref": "mg14-fair-chart",
+        "slot": 6
+      },
+      {
+        "ref": "mg15-cut-forty",
+        "slot": 7
+      },
+      {
+        "ref": "mg16-cut-two-hundred",
+        "slot": 7
+      },
+      {
+        "ref": "mg17-cut-seventy-five",
+        "slot": 7
+      },
+      {
+        "ref": "mg18-claim-sales",
+        "slot": 8
+      },
+      {
+        "ref": "mg19-claim-members",
+        "slot": 8
+      },
+      {
+        "ref": "mg20-claim-views",
+        "slot": 8
       }
     ]
   }

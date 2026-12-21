@@ -1,5 +1,10 @@
 # Frequency diagrams
 
-One-topic lesson L8-16.1a (docs/adr/0112), shown as coming soon (docs/adr/0117): Draw and read a frequency diagram.
+One-topic lesson L8-16.1a (docs/adr/0112): Draw and read a frequency diagram.
 
-Its quiz, notes, common mistakes, video and lab come later. With a quiz of at least 3 questions, remove `coming_soon` from pack.json.
+- Notes: a revision card, and 3 common mistakes.
+- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 22 written for it; moved in: `rd28-bars-touch` (moved from `16-9-representing-data`), `rd07-frequency-diagram` (moved from `16-9-representing-data`).
+- Chapter exam: 6 bank questions of this lesson in 3 slots of the chapter's `unit-test.json` (6 written for it).
+- No video or lab yet: they come in a later work item.
+
+All questions, solutions and texts are our own work, written from the topic and standard facts.

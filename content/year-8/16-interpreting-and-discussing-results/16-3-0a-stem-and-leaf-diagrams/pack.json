@@ -4,7 +4,652 @@
   "lesson": {
     "title": "Stem-and-leaf diagrams",
     "summary": "Draw and read an ordered stem-and-leaf diagram.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nA **stem-and-leaf diagram** shows every value in order of size. The **key** says how to read it: ${2 \\mid 3}$ means $23$.\n\n## Key points\n\n- Write the leaves from smallest to largest.\n- Keep the leaves lined up in columns.\n- Always write a key.\n- Read the mode, median and range from the ordered diagram.\n\n## Example\n\n${1 \\mid 4\\ 6\\ 6}$ and ${2 \\mid 0\\ 5}$, with key ${1 \\mid 4}$ means $14$.\n\nValues: $14$, $16$, $16$, $20$, $25$. Median $16$; range ${25 - 14 = 11}$.\n\n## Watch out\n\nA leaf is only the last digit: with the key, ${3 \\mid 8}$ is $38$, not $8$.",
+    "mistakes": [
+      {
+        "wrong_md": "${3 \\mid 4\\ 1\\ 1}$ in an ordered diagram.",
+        "why_md": "The leaves are not in order of size.",
+        "right_md": "${3 \\mid 1\\ 1\\ 4}$"
+      },
+      {
+        "wrong_md": "The mode is $5$, the leaf seen most often.",
+        "why_md": "A leaf alone is not a value.",
+        "right_md": "Read it with its stem and the key: ${2 \\mid 5}$ is $25$."
+      },
+      {
+        "wrong_md": "The median of $12$ values is the 6th value.",
+        "why_md": "With an even number of values there are two middle values.",
+        "right_md": "Take half way between the 6th and the 7th values."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "rd15-stem-key",
+      "type": "numeric",
+      "stem_md": "In a stem-and-leaf diagram of the masses of some puppies, the key says $4 \\mid 6$ means $4.6$ kg. What mass does $3 \\mid 8$ show, in kg?",
+      "answer_key": {
+        "value": 3.8,
+        "units": ["kg"]
+      },
+      "solution_md": "The key shows the stem is the whole kilograms and the leaf the tenths, so $3 \\mid 8$ means $3.8$ kg. Reading it as $38$ ignores the key.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "stem-and-leaf", "key"]
+    },
+    {
+      "ref": "sl01-key-jump",
+      "type": "numeric",
+      "stem_md": "In a stem-and-leaf diagram of long-jump distances, the key says $15 \\mid 3$ means $153$ cm. What distance does $17 \\mid 0$ show, in cm?",
+      "answer_key": {
+        "value": 170,
+        "units": ["cm"]
+      },
+      "solution_md": "The key shows the stem holds the hundreds and tens, and the leaf the units: $15 \\mid 3$ is $153$.\n\nSo $17 \\mid 0$ is **$170$** cm, not $17$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "key", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl02-key-minutes",
+      "type": "numeric",
+      "stem_md": "In a stem-and-leaf diagram of journey times, the key says $2 \\mid 4$ means $24$ minutes. What time does $1 \\mid 0$ show, in minutes?",
+      "answer_key": {
+        "value": 10,
+        "units": ["minutes"]
+      },
+      "solution_md": "The key shows the stem is the tens digit and the leaf the units digit: $2 \\mid 4$ is $24$.\n\nSo $1 \\mid 0$ is **$10$** minutes, not $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "key", "stem-and-leaf"]
+    },
+    {
+      "ref": "rd11-stem-leaf-why",
+      "type": "mcq",
+      "stem_md": "A teacher has the marks of $25$ students in a test. She wants a diagram that shows the shape of the marks and still keeps every mark. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A stem-and-leaf diagram keeps every value, and its rows of leaves show the shape like a bar chart turned on its side. A pie chart and a compound bar chart lose the single values, and a time series graph is for change over time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl03-needs-key",
+      "type": "mcq",
+      "stem_md": "Amr draws a stem-and-leaf diagram of the masses of some parcels. One row is $2 \\mid 3\\ 5\\ 8$. What must he add so that a reader knows whether $2 \\mid 3$ means $23$ kg, $2.3$ kg or $230$ kg?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A title"
+        },
+        {
+          "id": "b",
+          "text_md": "A key"
+        },
+        {
+          "id": "c",
+          "text_md": "More rows"
+        },
+        {
+          "id": "d",
+          "text_md": "A tally column"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **key** such as \"$2 \\mid 3$ means $2.3$ kg\" tells the reader how to read every stem and leaf. A title says what the data is, but not where the decimal point goes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "key", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl04-why-in-line",
+      "type": "mcq",
+      "stem_md": "Why should the leaves of a stem-and-leaf diagram be kept in line, in columns, with the same space for each leaf?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "So that the length of each row shows how many values it holds, and the shape of the data can be seen"
+        },
+        {
+          "id": "b",
+          "text_md": "So that the diagram has a key"
+        },
+        {
+          "id": "c",
+          "text_md": "So that the stems add up to the total"
+        },
+        {
+          "id": "d",
+          "text_md": "So that every row has the same number of leaves"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Lined-up leaves make each row work like a bar: a longer row holds **more values**, so the shape of the data shows at a glance. Rows do not need the same number of leaves.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl05-count-a",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the minutes some students spent on homework one evening.\n\n- $1 \\mid 8$\n- $2 \\mid 2\\ 5\\ 5\\ 5\\ 7$\n- $3 \\mid 1\\ 3\\ 6\\ 8\\ 9$\n- $4 \\mid 1\\ 4\\ 7$\n- $5 \\mid 2$\n- Key: $2 \\mid 5$ means $25$ minutes\n\nHow many values does the diagram show?",
+      "answer_key": {
+        "value": 15,
+        "units": ["values"]
+      },
+      "solution_md": "Each leaf is one value. Count the leaves row by row and add: $1 + 5 + 5 + 3 + 1 = 15$.\n\nThere are **$15$** values. Counting the stems ($5$) counts rows, not values.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl06-count-b",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the points a basketball player scored in some games.\n\n- $0 \\mid 8$\n- $1 \\mid 2\\ 4\\ 4\\ 9$\n- $2 \\mid 1\\ 3\\ 6\\ 6\\ 6$\n- $3 \\mid 0\\ 3$\n- Key: $1 \\mid 4$ means $14$ points\n\nHow many values does the diagram show?",
+      "answer_key": {
+        "value": 12,
+        "units": ["values"]
+      },
+      "solution_md": "Each leaf is one value. Count the leaves row by row and add: $1 + 4 + 5 + 2 = 12$.\n\nThere are **$12$** values. Counting the stems ($4$) counts rows, not values.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl07-count-c",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the marks out of $60$ of some students in a test.\n\n- $2 \\mid 1\\ 8$\n- $3 \\mid 3\\ 5\\ 8\\ 8$\n- $4 \\mid 2\\ 4\\ 7\\ 9\\ 9\\ 9$\n- $5 \\mid 1\\ 4\\ 6\\ 8$\n- Key: $4 \\mid 2$ means $42$ marks\n\nHow many values does the diagram show?",
+      "answer_key": {
+        "value": 16,
+        "units": ["values"]
+      },
+      "solution_md": "Each leaf is one value. Count the leaves row by row and add: $2 + 4 + 6 + 4 = 16$.\n\nThere are **$16$** values. Counting the stems ($4$) counts rows, not values.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl08-mode-a",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the minutes $15$ students spent on homework one evening.\n\n- $1 \\mid 8$\n- $2 \\mid 2\\ 5\\ 5\\ 5\\ 7$\n- $3 \\mid 1\\ 3\\ 6\\ 8\\ 9$\n- $4 \\mid 1\\ 4\\ 7$\n- $5 \\mid 2$\n- Key: $2 \\mid 5$ means $25$ minutes\n\nWhat is the mode?",
+      "answer_key": {
+        "value": 25,
+        "units": ["minutes"]
+      },
+      "solution_md": "The mode is the value that appears most often. In an ordered diagram equal values sit side by side: the leaf $5$ appears $3$ times in the row with stem $2$.\n\nUsing the key, the mode is **$25$** minutes. The leaf $5$ on its own is not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl09-mode-b",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the points a basketball player scored in $12$ games.\n\n- $0 \\mid 8$\n- $1 \\mid 2\\ 4\\ 4\\ 9$\n- $2 \\mid 1\\ 3\\ 6\\ 6\\ 6$\n- $3 \\mid 0\\ 3$\n- Key: $1 \\mid 4$ means $14$ points\n\nWhat is the mode?",
+      "answer_key": {
+        "value": 26,
+        "units": ["points"]
+      },
+      "solution_md": "The mode is the value that appears most often. In an ordered diagram equal values sit side by side: the leaf $6$ appears $3$ times in the row with stem $2$.\n\nUsing the key, the mode is **$26$** points. The leaf $6$ on its own is not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl10-mode-c",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the marks out of $60$ of $16$ students in a test.\n\n- $2 \\mid 1\\ 8$\n- $3 \\mid 3\\ 5\\ 8\\ 8$\n- $4 \\mid 2\\ 4\\ 7\\ 9\\ 9\\ 9$\n- $5 \\mid 1\\ 4\\ 6\\ 8$\n- Key: $4 \\mid 2$ means $42$ marks\n\nWhat is the mode?",
+      "answer_key": {
+        "value": 49,
+        "units": ["marks"]
+      },
+      "solution_md": "The mode is the value that appears most often. In an ordered diagram equal values sit side by side: the leaf $9$ appears $3$ times in the row with stem $4$.\n\nUsing the key, the mode is **$49$** marks. The leaf $9$ on its own is not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl11-median-a",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the minutes $15$ students spent on homework one evening.\n\n- $1 \\mid 8$\n- $2 \\mid 2\\ 5\\ 5\\ 5\\ 7$\n- $3 \\mid 1\\ 3\\ 6\\ 8\\ 9$\n- $4 \\mid 1\\ 4\\ 7$\n- $5 \\mid 2$\n- Key: $2 \\mid 5$ means $25$ minutes\n\nFind the median.",
+      "answer_key": {
+        "value": 33,
+        "units": ["minutes"]
+      },
+      "solution_md": "There are $15$ values, already in order. The median is the $8$th value.\n\nCounting from the smallest, the $8$th value is $33$.\n\nThe median is **$33$** minutes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl12-median-b",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the points a basketball player scored in $12$ games.\n\n- $0 \\mid 8$\n- $1 \\mid 2\\ 4\\ 4\\ 9$\n- $2 \\mid 1\\ 3\\ 6\\ 6\\ 6$\n- $3 \\mid 0\\ 3$\n- Key: $1 \\mid 4$ means $14$ points\n\nFind the median.",
+      "answer_key": {
+        "value": 22,
+        "units": ["points"]
+      },
+      "solution_md": "There are $12$ values, already in order. The median is half way between the $6$th and $7$th values.\n\nThey are $21$ and $23$, so the median is $(21 + 23) \\div 2 = 22$.\n\nThe median is **$22$** points.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl13-median-c",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the marks out of $60$ of $16$ students in a test.\n\n- $2 \\mid 1\\ 8$\n- $3 \\mid 3\\ 5\\ 8\\ 8$\n- $4 \\mid 2\\ 4\\ 7\\ 9\\ 9\\ 9$\n- $5 \\mid 1\\ 4\\ 6\\ 8$\n- Key: $4 \\mid 2$ means $42$ marks\n\nFind the median.",
+      "answer_key": {
+        "value": 45.5,
+        "units": ["marks"]
+      },
+      "solution_md": "There are $16$ values, already in order. The median is half way between the $8$th and $9$th values.\n\nThey are $44$ and $47$, so the median is $(44 + 47) \\div 2 = 45.5$.\n\nThe median is **$45.5$** marks.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl14-range-a",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the minutes $15$ students spent on homework one evening.\n\n- $1 \\mid 8$\n- $2 \\mid 2\\ 5\\ 5\\ 5\\ 7$\n- $3 \\mid 1\\ 3\\ 6\\ 8\\ 9$\n- $4 \\mid 1\\ 4\\ 7$\n- $5 \\mid 2$\n- Key: $2 \\mid 5$ means $25$ minutes\n\nWork out the range.",
+      "answer_key": {
+        "value": 34,
+        "units": ["minutes"]
+      },
+      "solution_md": "The smallest value is the first leaf of the first row, $18$. The largest is the last leaf of the last row, $52$.\n\nRange $= 52 - 18 = 34$, so **$34$** minutes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "range", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl15-range-b",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the points a basketball player scored in $12$ games.\n\n- $0 \\mid 8$\n- $1 \\mid 2\\ 4\\ 4\\ 9$\n- $2 \\mid 1\\ 3\\ 6\\ 6\\ 6$\n- $3 \\mid 0\\ 3$\n- Key: $1 \\mid 4$ means $14$ points\n\nWork out the range.",
+      "answer_key": {
+        "value": 25,
+        "units": ["points"]
+      },
+      "solution_md": "The smallest value is the first leaf of the first row, $8$. The largest is the last leaf of the last row, $33$.\n\nRange $= 33 - 8 = 25$, so **$25$** points.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "range", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl16-range-c",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the marks out of $60$ of $16$ students in a test.\n\n- $2 \\mid 1\\ 8$\n- $3 \\mid 3\\ 5\\ 8\\ 8$\n- $4 \\mid 2\\ 4\\ 7\\ 9\\ 9\\ 9$\n- $5 \\mid 1\\ 4\\ 6\\ 8$\n- Key: $4 \\mid 2$ means $42$ marks\n\nWork out the range.",
+      "answer_key": {
+        "value": 37,
+        "units": ["marks"]
+      },
+      "solution_md": "The smallest value is the first leaf of the first row, $21$. The largest is the last leaf of the last row, $58$.\n\nRange $= 58 - 21 = 37$, so **$37$** marks.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "range", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl17-over-a",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the minutes $15$ students spent on homework one evening.\n\n- $1 \\mid 8$\n- $2 \\mid 2\\ 5\\ 5\\ 5\\ 7$\n- $3 \\mid 1\\ 3\\ 6\\ 8\\ 9$\n- $4 \\mid 1\\ 4\\ 7$\n- $5 \\mid 2$\n- Key: $2 \\mid 5$ means $25$ minutes\n\nHow many values are more than $40$?",
+      "answer_key": {
+        "value": 4,
+        "units": ["values"]
+      },
+      "solution_md": "Use the key and count the values above $40$: $41$, $44$, $47$, $52$.\n\nThere are **$4$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl18-over-b",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the points a basketball player scored in $12$ games.\n\n- $0 \\mid 8$\n- $1 \\mid 2\\ 4\\ 4\\ 9$\n- $2 \\mid 1\\ 3\\ 6\\ 6\\ 6$\n- $3 \\mid 0\\ 3$\n- Key: $1 \\mid 4$ means $14$ points\n\nHow many values are more than $20$?",
+      "answer_key": {
+        "value": 7,
+        "units": ["values"]
+      },
+      "solution_md": "Use the key and count the values above $20$: $21$, $23$, $26$, $26$, $26$, $30$, $33$.\n\nThere are **$7$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl19-over-c",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the marks out of $60$ of $16$ students in a test.\n\n- $2 \\mid 1\\ 8$\n- $3 \\mid 3\\ 5\\ 8\\ 8$\n- $4 \\mid 2\\ 4\\ 7\\ 9\\ 9\\ 9$\n- $5 \\mid 1\\ 4\\ 6\\ 8$\n- Key: $4 \\mid 2$ means $42$ marks\n\nHow many values are more than $50$?",
+      "answer_key": {
+        "value": 4,
+        "units": ["values"]
+      },
+      "solution_md": "Use the key and count the values above $50$: $51$, $54$, $56$, $58$.\n\nThere are **$4$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl20-order-3",
+      "type": "mcq",
+      "stem_md": "In an unordered stem-and-leaf diagram, one row is $3 \\mid 8\\ 1\\ 6\\ 1\\ 4$. What is this row in the ordered diagram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3 \\mid 1\\ 4\\ 6\\ 8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3 \\mid 1\\ 1\\ 4\\ 6\\ 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3 \\mid 1\\ 6\\ 1\\ 4\\ 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3 \\mid 8\\ 6\\ 4\\ 1\\ 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "\"Ordered\" means the leaves go from the **smallest to the largest**, and every leaf stays: a value that appears twice keeps both leaves.\n\nSo the row is $3 \\mid 1\\ 1\\ 4\\ 6\\ 8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl21-order-5",
+      "type": "mcq",
+      "stem_md": "In an unordered stem-and-leaf diagram, one row is $5 \\mid 9\\ 0\\ 3\\ 7\\ 3$. What is this row in the ordered diagram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5 \\mid 0\\ 3\\ 7\\ 3\\ 9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 \\mid 9\\ 7\\ 3\\ 3\\ 0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5 \\mid 0\\ 3\\ 7\\ 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 \\mid 0\\ 3\\ 3\\ 7\\ 9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "\"Ordered\" means the leaves go from the **smallest to the largest**, and every leaf stays: a value that appears twice keeps both leaves.\n\nSo the row is $5 \\mid 0\\ 3\\ 3\\ 7\\ 9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl22-order-2",
+      "type": "mcq",
+      "stem_md": "In an unordered stem-and-leaf diagram, one row is $2 \\mid 6\\ 2\\ 9\\ 0\\ 5\\ 2$. What is this row in the ordered diagram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 \\mid 9\\ 6\\ 5\\ 2\\ 2\\ 0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2 \\mid 0\\ 2\\ 5\\ 6\\ 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2 \\mid 0\\ 2\\ 2\\ 5\\ 6\\ 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\mid 2\\ 9\\ 0\\ 5\\ 2\\ 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "\"Ordered\" means the leaves go from the **smallest to the largest**, and every leaf stays: a value that appears twice keeps both leaves.\n\nSo the row is $2 \\mid 0\\ 2\\ 2\\ 5\\ 6\\ 9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "rd27-choose-stem-leaf",
+      "type": "mcq",
+      "stem_md": "A coach has the long-jump distances of $18$ students, in centimetres. He wants to see every distance and the shape of the data in one diagram. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Only the stem-and-leaf diagram keeps every value and also shows the shape. The others lose the single values, and a time series graph is for change over time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
+    },
+    {
+      "ref": "x16-sl-choose",
+      "type": "mcq",
+      "stem_md": "A swimming coach has the times, in seconds, of $22$ swimmers. She wants one diagram that keeps every time and still shows how the times are spread. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A dual bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **stem-and-leaf diagram** groups the times by their stems, so the spread shows, and keeps every single time as a leaf. A pie chart shows parts of a whole, and a time series graph shows change over time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "stem-and-leaf"]
+    },
+    {
+      "ref": "rd46-stem-leaf-median",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the minutes $11$ students spent reading one evening.\n\n- $1 \\mid 5\\ 8$\n- $2 \\mid 0\\ 3\\ 3\\ 7$\n- $3 \\mid 1\\ 4\\ 6$\n- $4 \\mid 2\\ 2$\n- Key: $2 \\mid 5$ means $25$ minutes\n\nFind the median time in minutes.",
+      "answer_key": {
+        "value": 27,
+        "units": ["minutes"]
+      },
+      "solution_md": "In order the times are $15, 18, 20, 23, 23, 27, 31, 34, 36, 42, 42$. There are $11$ values, so the median is the $6$th: $27$ minutes. The mode is $23$ or $42$ (each twice), which is not what is asked.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "stem-and-leaf", "median"]
+    },
+    {
+      "ref": "x16-sl-median-padel",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the minutes $14$ players spent on a padel court one afternoon.\n\n- $3 \\mid 4\\ 8$\n- $4 \\mid 1\\ 5\\ 5\\ 7$\n- $5 \\mid 2\\ 6\\ 8$\n- $6 \\mid 0\\ 3\\ 3\\ 3$\n- $7 \\mid 1$\n- Key: $4 \\mid 5$ means $45$ minutes\n\nFind the median.",
+      "answer_key": {
+        "value": 54,
+        "units": ["minutes"]
+      },
+      "solution_md": "There are $14$ values, already in order. The median is half way between the $7$th and $8$th values.\n\nThey are $52$ and $56$, so the median is $(52 + 56) \\div 2 = 54$.\n\nThe median is **$54$** minutes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "x16-sl-mean-pushups",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the number of push-ups $10$ students did in one minute.\n\n- $1 \\mid 4\\ 8\\ 9$\n- $2 \\mid 2\\ 4\\ 4\\ 7$\n- $3 \\mid 1\\ 5\\ 6$\n- Key: $2 \\mid 4$ means $24$ push-ups\n\nWork out the mean.",
+      "answer_key": {
+        "value": 25,
+        "units": ["push-ups"]
+      },
+      "solution_md": "Read every value from the diagram using the key, then add them: the total is $250$.\n\nThere are $10$ values, so the mean is $250 \\div 10 = 25$, **$25$** push-ups. Working out a mean for each row and averaging those means gives a wrong answer when the rows hold different numbers of values.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "x16-sl-mean-game",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the goals scored by each of the $8$ teams in a school football league.\n\n- $2 \\mid 3\\ 7$\n- $3 \\mid 1\\ 4\\ 4\\ 8$\n- $4 \\mid 2\\ 7$\n- Key: $3 \\mid 4$ means $34$ goals\n\nWork out the mean.",
+      "answer_key": {
+        "value": 34.5,
+        "units": ["goals"]
+      },
+      "solution_md": "Read every value from the diagram using the key, then add them: the total is $276$.\n\nThere are $8$ values, so the mean is $276 \\div 8 = 34.5$, **$34.5$** goals. Working out a mean for each row and averaging those means gives a wrong answer when the rows hold different numbers of values.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    }
+  ],
+  "quiz": {
+    "title": "Stem-and-leaf diagrams: quiz",
+    "questions": [
+      {
+        "ref": "rd15-stem-key",
+        "slot": 1
+      },
+      {
+        "ref": "sl01-key-jump",
+        "slot": 1
+      },
+      {
+        "ref": "sl02-key-minutes",
+        "slot": 1
+      },
+      {
+        "ref": "rd11-stem-leaf-why",
+        "slot": 2
+      },
+      {
+        "ref": "sl03-needs-key",
+        "slot": 2
+      },
+      {
+        "ref": "sl04-why-in-line",
+        "slot": 2
+      },
+      {
+        "ref": "sl05-count-a",
+        "slot": 3
+      },
+      {
+        "ref": "sl06-count-b",
+        "slot": 3
+      },
+      {
+        "ref": "sl07-count-c",
+        "slot": 3
+      },
+      {
+        "ref": "sl08-mode-a",
+        "slot": 4
+      },
+      {
+        "ref": "sl09-mode-b",
+        "slot": 4
+      },
+      {
+        "ref": "sl10-mode-c",
+        "slot": 4
+      },
+      {
+        "ref": "sl11-median-a",
+        "slot": 5
+      },
+      {
+        "ref": "sl12-median-b",
+        "slot": 5
+      },
+      {
+        "ref": "sl13-median-c",
+        "slot": 5
+      },
+      {
+        "ref": "sl14-range-a",
+        "slot": 6
+      },
+      {
+        "ref": "sl15-range-b",
+        "slot": 6
+      },
+      {
+        "ref": "sl16-range-c",
+        "slot": 6
+      },
+      {
+        "ref": "sl17-over-a",
+        "slot": 7
+      },
+      {
+        "ref": "sl18-over-b",
+        "slot": 7
+      },
+      {
+        "ref": "sl19-over-c",
+        "slot": 7
+      },
+      {
+        "ref": "sl20-order-3",
+        "slot": 8
+      },
+      {
+        "ref": "sl21-order-5",
+        "slot": 8
+      },
+      {
+        "ref": "sl22-order-2",
+        "slot": 8
+      }
+    ]
+  }
 }

@@ -114,22 +114,32 @@ test('every old lesson is a recap item titled "Recap: ..." with no quiz or exam'
   }
 });
 
-test('a chapter exam totals one of the sizes, from bank questions of its unit', () => {
+// A slot's alternatives (docs/adr/0115) carry equal marks and each try draws one of them, so a
+// try totals one alternative per slot; an item with no slot is shown on every try.
+test('a chapter exam totals one of the sizes a try, from bank questions of its unit', () => {
   const sizes = CHAPTER_EXAM_SIZES.map((s) => s.marks);
   for (const unit of fs.readdirSync(yearDir)) {
     const file = path.join(yearDir, unit, 'unit-test.json');
     if (!fs.existsSync(file)) continue;
     const t = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const total = t.items.reduce((n, i) => {
+    const slots = new Map();
+    t.items.forEach((i, n) => {
       const pack = JSON.parse(
         fs.readFileSync(path.join(yearDir, unit, i.lesson, 'pack.json'), 'utf8'),
       );
       const q = pack.questions.find((x) => x.ref === i.ref);
       assert.ok(q, `${unit}: ${i.lesson}#${i.ref}`);
       assert.ok(!(pack.quiz?.questions ?? []).some((x) => x.ref === i.ref), 'a quiz question');
-      return n + (i.marks ?? q.marks ?? 1);
-    }, 0);
-    assert.ok(sizes.includes(total), `${unit} totals ${total}`);
+      const key = i.slot ?? `item ${n}`;
+      slots.set(key, [...(slots.get(key) ?? []), i.marks ?? q.marks ?? 1]);
+    });
+    const pooled = t.items.some((i) => i.slot != null);
+    for (const [key, marks] of slots) {
+      assert.equal(new Set(marks).size, 1, `${unit} slot ${key}: equal marks`);
+      if (pooled) assert.ok(marks.length >= 2, `${unit} slot ${key}: two alternatives at least`);
+    }
+    const total = [...slots.values()].reduce((n, marks) => n + marks[0], 0);
+    assert.ok(sizes.includes(total), `${unit} totals ${total} a try`);
     assert.match(t.title, /^Chapter \d+: /);
   }
 });
@@ -157,4 +167,40 @@ test('a table cell escapes a backslash and a pipe', () => {
   assert.equal(esc('a|b'), 'a\\|b');
   assert.equal(esc('\\frac{1}{2}'), '\\\\frac{1}{2}');
   assert.equal(esc('x\\|y'), 'x\\\\\\|y');
+});
+
+test('every lesson that was made says in its summary what the map says it is', () => {
+  const p = packs();
+  for (const [id, key] of Object.entries(map.applied))
+    assert.equal(p.get(key).lesson.summary, lessons.find((l) => l.id === id).idea, id);
+});
+
+// W207 map fixes. L9-1.3b's questions are powers of negative numbers, not negative indices.
+test('L9-1.3b promises what its quiz asks: powers of negative numbers', () => {
+  const pack = packs().get(map.applied['L9-1.3b']);
+  assert.doesNotMatch(pack.lesson.summary, /negative ind/i);
+  assert.match(pack.lesson.summary, /powers of negative numbers/);
+  for (const { ref } of pack.quiz.questions) {
+    const q = pack.questions.find((x) => x.ref === ref);
+    const text = [q.stem_md, ...(q.options ?? []).map((o) => o.text_md)].join(' ');
+    assert.match(text, /\(-\d+\)\^/, `${ref} raises a negative number to a power`);
+  }
+});
+
+// L8-7.6a keeps its adding and subtracting questions; the commutative law went to 7.6b
+// (reordering) and the estimates of mixed-number products to 7.4a's bank.
+test('L8-7.6a quiz holds its own topic; moved questions live in their lessons', () => {
+  const p = packs();
+  const quizRefs = (id) => p.get(map.applied[id]).quiz.questions.map((q) => q.ref);
+  assert.deepEqual(quizRefs('L8-7.6a'), [
+    'fe-q13-related-subtract',
+    'fe-q14-cross-add',
+    'fe-q16-brackets-first',
+  ]);
+  assert.ok(quizRefs('L8-7.6b').includes('fe-e02-which-law'));
+  const l74a = p.get('year-8/07-fractions/7-4-0a-multiplying-by-a-mixed-number');
+  const bank = l74a.questions.map((q) => q.ref);
+  for (const ref of ['fe-q08-best-estimate', 'fe-e06-best-estimate', 'fe-s05-best-estimate'])
+    assert.ok(bank.includes(ref), ref);
+  assert.ok(bank.includes('fe-q11-mixed-product'));
 });

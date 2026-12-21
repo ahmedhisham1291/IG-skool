@@ -4,7 +4,754 @@
   "lesson": {
     "title": "Frequency diagrams",
     "summary": "Draw and read a frequency diagram.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nA **frequency diagram** shows how often values occur. The height of each bar is the **frequency** of its class.\n\n## Key points\n\n- Use equal class intervals, with every value in exactly one class.\n- Discrete data (counted): bars the same width, with equal gaps.\n- Continuous data (measured): no gaps, so the bars touch.\n- Give a title, label both axes and use sensible scales.\n\n## Example\n\nSpeeds ${60 < s \\le 70}$: $3$ cars; ${70 < s \\le 80}$: $6$ cars.\n\nA car at $70$ km/h goes in ${60 < s \\le 70}$. Total: ${3 + 6 = 9}$ cars.\n\n## Watch out\n\n\"At least $25$\" means $25$ or more, so a class that starts at $25$ with ${\\le}$ counts.",
+    "mistakes": [
+      {
+        "wrong_md": "Gaps between the bars of grouped times.",
+        "why_md": "Time is continuous: one class ends where the next begins.",
+        "right_md": "Draw the bars touching, with no gaps."
+      },
+      {
+        "wrong_md": "$80$ km/h goes in the class ${80 < s \\le 90}$.",
+        "why_md": "The ${<}$ at the start means the class starts just above $80$.",
+        "right_md": "$80$ goes in ${70 < s \\le 80}$."
+      },
+      {
+        "wrong_md": "The fastest runner took $12$ seconds, because the first class is ${12 \\le t < 13}$.",
+        "why_md": "A grouped diagram does not show exact values.",
+        "right_md": "The fastest time is from $12$ up to just under $13$ seconds."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "rd28-bars-touch",
+      "type": "mcq",
+      "stem_md": "In which chart should the bars touch, with no gaps between them?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A bar chart of favourite colours"
+        },
+        {
+          "id": "b",
+          "text_md": "A dual bar chart of goals scored by two teams"
+        },
+        {
+          "id": "c",
+          "text_md": "A frequency diagram of grouped heights"
+        },
+        {
+          "id": "d",
+          "text_md": "A bar chart of the number of pets"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Heights are continuous, and the groups meet with no gaps, so the bars of a frequency diagram touch. Colours are categorical and goals and pets are discrete, so those bar charts have gaps.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "frequency diagrams"]
+    },
+    {
+      "ref": "rd07-frequency-diagram",
+      "type": "mcq",
+      "stem_md": "A farmer weighs $40$ watermelons and groups the masses as $2 \\le m < 4$, $4 \\le m < 6$, $6 \\le m < 8$ and $8 \\le m < 10$ kg. Which chart fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A bar chart with gaps between the bars"
+        },
+        {
+          "id": "b",
+          "text_md": "A frequency diagram with the bars touching"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A pie chart with one sector for each watermelon"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Mass is continuous and the groups meet: $4$ kg ends one group and begins the next. So the bars of a frequency diagram touch, with no gaps. Gaps would suggest that some masses are impossible. A time series graph is for change over time, and $40$ sectors would make a pie chart unreadable.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "frequency diagrams"]
+    },
+    {
+      "ref": "fd01-gaps-messages",
+      "type": "mcq",
+      "stem_md": "Laila counts the messages she sends each day for a month and groups them in the classes $0$ to $9$, $10$ to $19$, $20$ to $29$ and $30$ to $39$. How should she draw the bars of her frequency diagram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "All the same width, touching, because the classes meet"
+        },
+        {
+          "id": "b",
+          "text_md": "All the same width, with equal gaps, because the data is discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Wider bars for the classes with more messages"
+        },
+        {
+          "id": "d",
+          "text_md": "With gaps of any size, as long as each bar is labelled"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Messages are **counted**, so the data is discrete: a day has $9$ or $10$ messages, never anything in between. For discrete data the bars are the same width with **equal gaps** between them, and each bar is labelled with its class.\n\nTouching bars are for continuous data, such as times or masses, where one class ends exactly where the next begins.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd02-more-goals",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows how many goals each player in a five-a-side league scored this season. The bars show:\n\n- $0$ to $4$: $3$ players\n- $5$ to $9$: $6$ players\n- $10$ to $14$: $4$ players\n- $15$ to $19$: $2$ players\n\nHow many more players scored $5$ to $9$ goals than scored $15$ to $19$ goals?",
+      "answer_key": {
+        "value": 4,
+        "units": ["players"]
+      },
+      "solution_md": "Read the two bars: $5$ to $9$ has $6$ and $15$ to $19$ has $2$.\n\n$6 - 2 = 4$, so **$4$** more. Adding the two ($8$) answers a different question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd03-more-screen",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows the hours, $t$, that Year 8 students spent on their phones last Saturday. The bars show:\n\n- $0 < t \\le 1$: $5$ students\n- $1 < t \\le 2$: $11$ students\n- $2 < t \\le 3$: $8$ students\n- $3 < t \\le 4$: $3$ students\n\nHow many more students are in the class $1 < t \\le 2$ than in the class $3 < t \\le 4$?",
+      "answer_key": {
+        "value": 8,
+        "units": ["students"]
+      },
+      "solution_md": "Read the two bars: $1 < t \\le 2$ has $11$ and $3 < t \\le 4$ has $3$.\n\n$11 - 3 = 8$, so **$8$** more. Adding the two ($14$) answers a different question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd04-more-bus",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows the minutes, $t$, students spend on the bus to school. The bars show:\n\n- $10 \\le t < 20$: $7$ students\n- $20 \\le t < 30$: $12$ students\n- $30 \\le t < 40$: $9$ students\n- $40 \\le t < 50$: $2$ students\n\nHow many more students are in the class $20 \\le t < 30$ than in the class $10 \\le t < 20$?",
+      "answer_key": {
+        "value": 5,
+        "units": ["students"]
+      },
+      "solution_md": "Read the two bars: $20 \\le t < 30$ has $12$ and $10 \\le t < 20$ has $7$.\n\n$12 - 7 = 5$, so **$5$** more. Adding the two ($19$) answers a different question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd05-total-padel",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows the ages, $a$ years, of the members of a padel club. The bars show:\n\n- $10 \\le a < 15$: $9$ members\n- $15 \\le a < 20$: $14$ members\n- $20 \\le a < 25$: $6$ members\n- $25 \\le a < 30$: $3$ members\n\nHow many members does the club have?",
+      "answer_key": {
+        "value": 32,
+        "units": ["members"]
+      },
+      "solution_md": "Each bar's height is the frequency of its class. Add every frequency: $9 + 14 + 6 + 3 = 32$.\n\nThere are **$32$** members. The number of bars ($4$) is not the number of members.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd06-total-level",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows the minutes, $t$, that players took to finish the first level of a new game. The bars show:\n\n- $0 < t \\le 5$: $4$ players\n- $5 < t \\le 10$: $13$ players\n- $10 < t \\le 15$: $10$ players\n- $15 < t \\le 20$: $7$ players\n\nHow many players are shown in the diagram?",
+      "answer_key": {
+        "value": 34,
+        "units": ["players"]
+      },
+      "solution_md": "Each bar's height is the frequency of its class. Add every frequency: $4 + 13 + 10 + 7 = 34$.\n\nThere are **$34$** players. The number of bars ($4$) is not the number of players.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd07-total-photos",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows how many photos each student in a class took on a school trip. The bars show:\n\n- $0$ to $19$: $5$ students\n- $20$ to $39$: $9$ students\n- $40$ to $59$: $12$ students\n- $60$ to $79$: $4$ students\n\nHow many students are in the class?",
+      "answer_key": {
+        "value": 30,
+        "units": ["students"]
+      },
+      "solution_md": "Each bar's height is the frequency of its class. Add every frequency: $5 + 9 + 12 + 4 = 30$.\n\nThere are **$30$** students. The number of bars ($4$) is not the number of students.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd08-class-speed",
+      "type": "mcq",
+      "stem_md": "A speed camera on a ring road records the speeds, $s$ km/h, of cars. The classes are $50 < s \\le 60$, $60 < s \\le 70$, $70 < s \\le 80$, $80 < s \\le 90$, $90 < s \\le 100$. In which class does $70$ km/h go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$50 < s \\le 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$60 < s \\le 70$"
+        },
+        {
+          "id": "c",
+          "text_md": "$70 < s \\le 80$"
+        },
+        {
+          "id": "d",
+          "text_md": "$80 < s \\le 90$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$<$ at the start means the class starts just above its first value; $\\le$ at the end means it includes its last.\n\n$70$ fits $60 < s \\le 70$ only, so it goes in **$60 < s \\le 70$**. It cannot go in a class whose sign leaves $70$ out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "class intervals", "frequency diagrams"]
+    },
+    {
+      "ref": "fd09-class-age",
+      "type": "mcq",
+      "stem_md": "A football academy groups its coaches by age, $a$ years. The classes are $20 \\le a < 30$, $30 \\le a < 40$, $40 \\le a < 50$, $50 \\le a < 60$. In which class does $30$ years go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20 \\le a < 30$"
+        },
+        {
+          "id": "b",
+          "text_md": "$30 \\le a < 40$"
+        },
+        {
+          "id": "c",
+          "text_md": "$40 \\le a < 50$"
+        },
+        {
+          "id": "d",
+          "text_md": "$50 \\le a < 60$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\le$ at the start of a class means the class includes its first value; $<$ at the end means it stops just below its last.\n\n$30$ fits $30 \\le a < 40$ only, so it goes in **$30 \\le a < 40$**. It cannot go in a class whose sign leaves $30$ out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "class intervals", "frequency diagrams"]
+    },
+    {
+      "ref": "fd10-class-height",
+      "type": "mcq",
+      "stem_md": "A basketball coach groups the heights, $h$ cm, of the players at a trial. The classes are $150 \\le h < 155$, $155 \\le h < 160$, $160 \\le h < 165$, $165 \\le h < 170$. In which class does $160$ cm go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$150 \\le h < 155$"
+        },
+        {
+          "id": "b",
+          "text_md": "$155 \\le h < 160$"
+        },
+        {
+          "id": "c",
+          "text_md": "$160 \\le h < 165$"
+        },
+        {
+          "id": "d",
+          "text_md": "$165 \\le h < 170$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$\\le$ at the start of a class means the class includes its first value; $<$ at the end means it stops just below its last.\n\n$160$ fits $160 \\le h < 165$ only, so it goes in **$160 \\le h < 165$**. It cannot go in a class whose sign leaves $160$ out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "class intervals", "frequency diagrams"]
+    },
+    {
+      "ref": "fd11-over-limit",
+      "type": "numeric",
+      "stem_md": "A speed camera records the speeds, $s$ km/h, of the cars passing it in one hour:\n\n- $50 < s \\le 60$: $3$ cars\n- $60 < s \\le 70$: $8$ cars\n- $70 < s \\le 80$: $11$ cars\n- $80 < s \\le 90$: $6$ cars\n- $90 < s \\le 100$: $2$ cars\n\nThe speed limit is $80$ km/h. How many cars were going over the speed limit?",
+      "answer_key": {
+        "value": 8,
+        "units": ["cars"]
+      },
+      "solution_md": "\"Over $80$\" means more than $80$. A car at exactly $80$ km/h is in $70 < s \\le 80$, which is not over the limit.\n\nThe classes that count are $80 < s \\le 90$, $90 < s \\le 100$.\n\n$6 + 2 = 8$, so **$8$** cars.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd12-at-least-height",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows the heights, $h$ cm, of the players at a volleyball trial:\n\n- $140 \\le h < 150$: $4$ players\n- $150 \\le h < 160$: $10$ players\n- $160 \\le h < 170$: $9$ players\n- $170 \\le h < 180$: $5$ players\n\nHow many players are at least $160$ cm tall?",
+      "answer_key": {
+        "value": 14,
+        "units": ["players"]
+      },
+      "solution_md": "\"At least $160$ cm\" means $160$ cm or more. $160 \\le h < 170$ starts at $160$ and includes it.\n\nThe classes that count are $160 \\le h < 170$, $170 \\le h < 180$.\n\n$9 + 5 = 14$, so **$14$** players.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd13-under-sprint",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows the times, $t$ seconds, of the runners in a $100$ m race at sports day:\n\n- $12 \\le t < 13$: $2$ runners\n- $13 \\le t < 14$: $7$ runners\n- $14 \\le t < 15$: $12$ runners\n- $15 \\le t < 16$: $9$ runners\n- $16 \\le t < 17$: $4$ runners\n\nHow many runners took less than $15$ seconds?",
+      "answer_key": {
+        "value": 21,
+        "units": ["runners"]
+      },
+      "solution_md": "\"Less than $15$ seconds\" means every class that ends below $15$. $15 \\le t < 16$ starts at $15$, so it does not count.\n\nThe classes that count are $12 \\le t < 13$, $13 \\le t < 14$, $14 \\le t < 15$.\n\n$2 + 7 + 12 = 21$, so **$21$** runners.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "fd14-tally-pushups",
+      "type": "numeric",
+      "stem_md": "The number of push-ups $15$ students did in one minute:\n\n$23$, $31$, $18$, $27$, $35$, $22$, $29$, $40$, $26$, $33$, $21$, $38$, $25$, $30$, $28$\n\nThey are grouped in the classes $15$ to $19$, $20$ to $24$, $25$ to $29$, $30$ to $34$, $35$ to $39$, $40$ to $44$. What is the frequency of the class $25$ to $29$?",
+      "answer_key": {
+        "value": 5,
+        "units": ["students"]
+      },
+      "solution_md": "Go through the list and pick the values in $25$ to $29$: $27$, $29$, $26$, $25$, $28$. Watch the edges of the class: $29$ is in this class; $25$ is in this class.\n\nThe frequency is **$5$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "frequency tables", "frequency diagrams"]
+    },
+    {
+      "ref": "fd15-tally-bus",
+      "type": "numeric",
+      "stem_md": "The minutes, $t$, that $16$ students took to get to school:\n\n$12.5$, $18$, $21.5$, $15$, $9.5$, $19.5$, $25$, $14$, $20$, $17.5$, $11$, $15.5$, $22$, $16$, $13.5$, $20.5$\n\nThey are grouped in the classes $5 \\le t < 10$, $10 \\le t < 15$, $15 \\le t < 20$, $20 \\le t < 25$, $25 \\le t < 30$. What is the frequency of the class $15 \\le t < 20$?",
+      "answer_key": {
+        "value": 6,
+        "units": ["students"]
+      },
+      "solution_md": "Go through the list and pick the values in $15 \\le t < 20$: $18$, $15$, $19.5$, $17.5$, $15.5$, $16$. Watch the edges of the class: $15$ is in this class; $20$ is not in this class.\n\nThe frequency is **$6$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "frequency tables", "frequency diagrams"]
+    },
+    {
+      "ref": "fd16-tally-bags",
+      "type": "numeric",
+      "stem_md": "The masses, $m$ kg, of $14$ school bags:\n\n$4.2$, $6.8$, $5.5$, $3.9$, $7.1$, $5$, $6.2$, $4.8$, $5.9$, $6$, $3.5$, $7.4$, $5.3$, $4$\n\nThey are grouped in the classes $3 < m \\le 4$, $4 < m \\le 5$, $5 < m \\le 6$, $6 < m \\le 7$, $7 < m \\le 8$. What is the frequency of the class $5 < m \\le 6$?",
+      "answer_key": {
+        "value": 4,
+        "units": ["bags"]
+      },
+      "solution_md": "Go through the list and pick the values in $5 < m \\le 6$: $5.5$, $5.9$, $6$, $5.3$. Watch the edges of the class: $5$ is not in this class; $6$ is in this class.\n\nThe frequency is **$4$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "frequency tables", "frequency diagrams"]
+    },
+    {
+      "ref": "fd17-classes-discrete",
+      "type": "mcq",
+      "stem_md": "Ziad counts the goals scored in each match of a season, from $0$ to $29$. Which set of classes is right for a frequency diagram, with every value in exactly one class and equal class intervals?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$ to $10$, $10$ to $20$, $20$ to $30$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0$ to $9$, $10$ to $19$, $20$ to $29$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0$ to $9$, $10$ to $24$, $25$ to $29$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0$ to $9$, $20$ to $29$, $30$ to $39$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each class of **b** holds $10$ values and the classes do not overlap, so every number of goals has exactly one class.\n\nIn **a**, $10$ and $20$ are in two classes. In **c**, the classes are not equal. In **d**, $10$ to $19$ is missing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "class intervals", "frequency diagrams"]
+    },
+    {
+      "ref": "fd18-classes-continuous",
+      "type": "mcq",
+      "stem_md": "Nadeen records how many minutes, $t$, her friends spend gaming in an evening, from $0$ up to $30$ minutes. Which set of classes is right for a frequency diagram, with every value in exactly one class and equal class intervals?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0 \\le t \\le 10$, $10 \\le t \\le 20$, $20 \\le t \\le 30$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0 < t < 10$, $10 < t < 20$, $20 < t < 30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0 \\le t < 10$, $10 \\le t < 20$, $20 \\le t < 30$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0 \\le t < 10$, $10 \\le t < 25$, $25 \\le t < 30$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "In **c** each class starts with $\\le$ and ends with $<$, so a time of exactly $10$ or $20$ minutes goes in one class only, and every class is $10$ minutes wide.\n\nIn **a**, $10$ and $20$ are in two classes. In **b**, $10$ and $20$ are in no class. In **d**, the classes are not equal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "class intervals", "frequency diagrams"]
+    },
+    {
+      "ref": "fd19-classes-mass",
+      "type": "mcq",
+      "stem_md": "A gym records the masses, $m$ kg, of its members, from just over $40$ kg up to $70$ kg. Which set of classes is right for a frequency diagram, with every value in exactly one class and equal class intervals?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$40 < m \\le 50$, $50 < m \\le 55$, $55 < m \\le 70$"
+        },
+        {
+          "id": "b",
+          "text_md": "$40 \\le m \\le 50$, $50 \\le m \\le 60$, $60 \\le m \\le 70$"
+        },
+        {
+          "id": "c",
+          "text_md": "$40 < m < 50$, $50 < m < 60$, $60 < m < 70$"
+        },
+        {
+          "id": "d",
+          "text_md": "$40 < m \\le 50$, $50 < m \\le 60$, $60 < m \\le 70$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "In **d** each class starts with $<$ and ends with $\\le$, so $50$ kg is only in $40 < m \\le 50$ and $60$ kg only in $50 < m \\le 60$. Every class is $10$ kg wide.\n\nIn **a**, the classes are not equal. In **b**, $50$ and $60$ are in two classes. In **c**, $50$, $60$ and $70$ are in no class.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "class intervals", "frequency diagrams"]
+    },
+    {
+      "ref": "fd20-mistake-slowest",
+      "type": "mcq",
+      "stem_md": "A frequency diagram shows the speeds, $s$ km/h, of cars, in the classes $50 < s \\le 60$, $60 < s \\le 70$, $70 < s \\le 80$, $80 < s \\le 90$, $90 < s \\le 100$. The first class has $3$ cars. Youssef says: \"The slowest car was going at $50$ km/h.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef is right: the first class starts at $50$."
+        },
+        {
+          "id": "b",
+          "text_md": "Youssef is wrong: the slowest car was going at $60$ km/h."
+        },
+        {
+          "id": "c",
+          "text_md": "Youssef is wrong: the slowest car was going faster than $50$ km/h, and the diagram does not show its exact speed."
+        },
+        {
+          "id": "d",
+          "text_md": "Youssef is wrong: the slowest car was going at $55$ km/h, the middle of the class."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The class $50 < s \\le 60$ holds speeds **above** $50$ km/h, up to and including $60$ km/h. A grouped diagram shows how many cars are in each class, not their exact speeds.\n\nSo the slowest car was faster than $50$ km/h, but we cannot tell its exact speed.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "frequency diagrams"]
+    },
+    {
+      "ref": "fd21-mistake-most",
+      "type": "mcq",
+      "stem_md": "A frequency diagram shows the number of messages Mariam sent each day for a month, in the classes $0$ to $9$, $10$ to $19$, $20$ to $29$ and $30$ to $39$. The last bar has a height of $4$. Mariam says: \"The most messages I sent in one day was $39$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mariam is right: the last class ends at $39$."
+        },
+        {
+          "id": "b",
+          "text_md": "Mariam is wrong: the diagram shows she sent between $30$ and $39$ on her busiest days, not the exact number."
+        },
+        {
+          "id": "c",
+          "text_md": "Mariam is wrong: the most was $4$, the height of the last bar."
+        },
+        {
+          "id": "d",
+          "text_md": "Mariam is wrong: the most was $30$, the start of the last class."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The last bar says $4$ days had from $30$ to $39$ messages. It does not say whether any day had exactly $39$.\n\nThe height $4$ is a number of **days**, not of messages.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "frequency diagrams"]
+    },
+    {
+      "ref": "fd22-mistake-fastest",
+      "type": "mcq",
+      "stem_md": "A frequency diagram shows the times, $t$ seconds, of runners in a race, in the classes $12 \\le t < 13$, $13 \\le t < 14$, $14 \\le t < 15$, $15 \\le t < 16$, $16 \\le t < 17$. The first class has $2$ runners. Omar says: \"The fastest runner took exactly $12$ seconds.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar is right: the first class starts at $12$."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar is wrong: the fastest runner took $13$ seconds."
+        },
+        {
+          "id": "c",
+          "text_md": "Omar is wrong: the fastest runner took $2$ seconds."
+        },
+        {
+          "id": "d",
+          "text_md": "Omar is wrong: the fastest time is somewhere from $12$ up to just under $13$ seconds; the diagram does not show it exactly."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The class $12 \\le t < 13$ holds times from $12$ seconds up to, but not including, $13$ seconds. The diagram shows only that $2$ runners are in it.\n\nSo the fastest time is in that class, but its exact value is not shown. $2$ is the number of runners, not a time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "frequency diagrams"]
+    },
+    {
+      "ref": "x16-fd-class-cycle",
+      "type": "mcq",
+      "stem_md": "A cycling club groups the distances, $d$ km, its members rode on Friday. The classes are $0 \\le d < 5$, $5 \\le d < 10$, $10 \\le d < 15$, $15 \\le d < 20$. In which class does $10$ km go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0 \\le d < 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 \\le d < 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10 \\le d < 15$"
+        },
+        {
+          "id": "d",
+          "text_md": "$15 \\le d < 20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$\\le$ at the start of a class means the class includes its first value; $<$ at the end means it stops just below its last.\n\n$10$ fits $10 \\le d < 15$ only, so it goes in **$10 \\le d < 15$**. It cannot go in a class whose sign leaves $10$ out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "class intervals", "frequency diagrams"]
+    },
+    {
+      "ref": "x16-fd-class-parcel",
+      "type": "mcq",
+      "stem_md": "A courier groups the masses, $m$ kg, of the parcels it delivers. The classes are $10 < m \\le 20$, $20 < m \\le 30$, $30 < m \\le 40$, $40 < m \\le 50$. In which class does $30$ kg go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10 < m \\le 20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20 < m \\le 30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$30 < m \\le 40$"
+        },
+        {
+          "id": "d",
+          "text_md": "$40 < m \\le 50$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$<$ at the start means the class starts just above its first value; $\\le$ at the end means it includes its last.\n\n$30$ fits $20 < m \\le 30$ only, so it goes in **$20 < m \\le 30$**. It cannot go in a class whose sign leaves $30$ out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "class intervals", "frequency diagrams"]
+    },
+    {
+      "ref": "x16-fd-battery",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows how many hours, $h$, the phones of $32$ students lasted on one charge:\n\n- $0 < h \\le 4$: $3$ phones\n- $4 < h \\le 8$: $9$ phones\n- $8 < h \\le 12$: $14$ phones\n- $12 < h \\le 16$: $6$ phones\n\nHow many phones lasted more than $8$ hours?",
+      "answer_key": {
+        "value": 20,
+        "units": ["phones"]
+      },
+      "solution_md": "\"More than $8$ hours\" means above $8$. The class $4 < h \\le 8$ ends at $8$, so it does not count.\n\nThe classes that count are $8 < h \\le 12$, $12 < h \\le 16$.\n\n$14 + 6 = 20$, so **$20$** phones.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "x16-fd-padel-ages",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows the ages, $a$ years, of the players in a padel tournament:\n\n- $12 \\le a < 16$: $6$ players\n- $16 \\le a < 20$: $9$ players\n- $20 \\le a < 24$: $7$ players\n- $24 \\le a < 28$: $5$ players\n\nHow many players are at least $20$ years old?",
+      "answer_key": {
+        "value": 12,
+        "units": ["players"]
+      },
+      "solution_md": "\"At least $20$\" means $20$ or older. The class $20 \\le a < 24$ includes $20$.\n\nThe classes that count are $20 \\le a < 24$, $24 \\le a < 28$.\n\n$7 + 5 = 12$, so **$12$** players.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "x16-fd-riders",
+      "type": "numeric",
+      "stem_md": "The distances, in km, that $20$ delivery riders rode on Friday:\n\n$34$, $47$, $22$, $58$, $41$, $39$, $45$, $27$, $52$, $44$, $36$, $49$, $31$, $43$, $55$, $40$, $48$, $29$, $46$, $38$\n\nGroup the data in the classes $20 \\le d < 30$, $30 \\le d < 40$, $40 \\le d < 50$, $50 \\le d < 60$. What is the frequency of the class with the most riders?",
+      "answer_key": {
+        "value": 9,
+        "units": ["riders"]
+      },
+      "solution_md": "Tally each value into its class:\n\n- $20 \\le d < 30$: $3$ riders\n- $30 \\le d < 40$: $5$ riders\n- $40 \\le d < 50$: $9$ riders\n- $50 \\le d < 60$: $3$ riders\n\nCheck: $3 + 5 + 9 + 3 = 20$, the number of values.\n\nThe class with the most is $40 \\le d < 50$, with **$9$** riders.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "frequency tables", "frequency diagrams"]
+    },
+    {
+      "ref": "x16-fd-puzzle",
+      "type": "numeric",
+      "stem_md": "The minutes, $t$, that $20$ players took to solve a puzzle in a game:\n\n$12.5$, $7$, $18$, $9.5$, $15$, $21$, $11$, $13.5$, $16$, $8$, $14$, $19.5$, $10$, $12$, $17.5$, $13$, $6.5$, $15.5$, $11.5$, $22$\n\nGroup the data in the classes $5 < t \\le 10$, $10 < t \\le 15$, $15 < t \\le 20$, $20 < t \\le 25$. What is the frequency of the class with the most players?",
+      "answer_key": {
+        "value": 8,
+        "units": ["players"]
+      },
+      "solution_md": "Tally each value into its class:\n\n- $5 < t \\le 10$: $5$ players\n- $10 < t \\le 15$: $8$ players\n- $15 < t \\le 20$: $5$ players\n- $20 < t \\le 25$: $2$ players\n\nCheck: $5 + 8 + 5 + 2 = 20$, the number of values.\n\nThe class with the most is $10 < t \\le 15$, with **$8$** players.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "frequency tables", "frequency diagrams"]
+    }
+  ],
+  "quiz": {
+    "title": "Frequency diagrams: quiz",
+    "questions": [
+      {
+        "ref": "rd28-bars-touch",
+        "slot": 1
+      },
+      {
+        "ref": "rd07-frequency-diagram",
+        "slot": 1
+      },
+      {
+        "ref": "fd01-gaps-messages",
+        "slot": 1
+      },
+      {
+        "ref": "fd02-more-goals",
+        "slot": 2
+      },
+      {
+        "ref": "fd03-more-screen",
+        "slot": 2
+      },
+      {
+        "ref": "fd04-more-bus",
+        "slot": 2
+      },
+      {
+        "ref": "fd05-total-padel",
+        "slot": 3
+      },
+      {
+        "ref": "fd06-total-level",
+        "slot": 3
+      },
+      {
+        "ref": "fd07-total-photos",
+        "slot": 3
+      },
+      {
+        "ref": "fd08-class-speed",
+        "slot": 4
+      },
+      {
+        "ref": "fd09-class-age",
+        "slot": 4
+      },
+      {
+        "ref": "fd10-class-height",
+        "slot": 4
+      },
+      {
+        "ref": "fd11-over-limit",
+        "slot": 5
+      },
+      {
+        "ref": "fd12-at-least-height",
+        "slot": 5
+      },
+      {
+        "ref": "fd13-under-sprint",
+        "slot": 5
+      },
+      {
+        "ref": "fd14-tally-pushups",
+        "slot": 6
+      },
+      {
+        "ref": "fd15-tally-bus",
+        "slot": 6
+      },
+      {
+        "ref": "fd16-tally-bags",
+        "slot": 6
+      },
+      {
+        "ref": "fd17-classes-discrete",
+        "slot": 7
+      },
+      {
+        "ref": "fd18-classes-continuous",
+        "slot": 7
+      },
+      {
+        "ref": "fd19-classes-mass",
+        "slot": 7
+      },
+      {
+        "ref": "fd20-mistake-slowest",
+        "slot": 8
+      },
+      {
+        "ref": "fd21-mistake-most",
+        "slot": 8
+      },
+      {
+        "ref": "fd22-mistake-fastest",
+        "slot": 8
+      }
+    ]
+  }
 }
