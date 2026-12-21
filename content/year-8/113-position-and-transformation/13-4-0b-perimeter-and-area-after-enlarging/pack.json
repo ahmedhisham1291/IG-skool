@@ -4,22 +4,22 @@
   "lesson": {
     "title": "Perimeter and area after enlarging",
     "summary": "Say how perimeter and area change when a shape is enlarged.",
-    "notes_md": "## Remember\n\nWith scale factor $k$, lengths and **perimeter** are multiplied by $k$; **area** is multiplied by **${k^2}$**.\n\n## Key points\n\n- Perimeter: ${\\times k}$.\n- Area: ${\\times k^2}$, because the length and the width both grow.\n- Angles stay the same.\n- From the image back to the object: divide.\n\n## Example\n\nArea ${5\\text{ cm}^2}$, scale factor $2$.\n\nImage area ${= 5 \\times 2^2 = 20\\text{ cm}^2}$.\n\n## Watch out\n\nSquare the scale factor for area: with scale factor $3$, the area is $9$ times as big, not $3$.\n",
+    "notes_md": "## Remember\n\nWith scale factor $k$, lengths and **perimeter** are multiplied by $k$; **area** is multiplied by **${k^2}$**.\n\n## Key points\n\n- Perimeter: ${\\times k}$.\n- Area: ${\\times k^2}$, because the length and the width both grow.\n- Angles stay the same.\n- From the image back to the object: divide.\n\n## Example\n\nArea ${8\\text{ cm}^2}$, scale factor $3$.\n\nImage area ${= 8 \\times 3^2 = 72\\text{ cm}^2}$.\n\n## Watch out\n\nSquare the scale factor for area: with scale factor $10$, the area is $100$ times as big, not $10$.\n",
     "mistakes": [
       {
-        "wrong_md": "Area $5$, scale factor $2$: image area ${10\\text{ cm}^2}$.",
+        "wrong_md": "Area $9$, scale factor $2$: image area ${18\\text{ cm}^2}$.",
         "why_md": "Both the length and the width are doubled.",
-        "right_md": "${5 \\times 4 = 20\\text{ cm}^2}$"
+        "right_md": "${9 \\times 4 = 36\\text{ cm}^2}$"
       },
       {
-        "wrong_md": "Perimeter $14$, scale factor $3$: ${14 \\times 9 = 126\\text{ cm}}$.",
+        "wrong_md": "Perimeter $10$, scale factor $3$: ${10 \\times 9 = 90\\text{ cm}}$.",
         "why_md": "${k^2}$ is the rule for area, not perimeter.",
-        "right_md": "${14 \\times 3 = 42\\text{ cm}}$"
+        "right_md": "${10 \\times 3 = 30\\text{ cm}}$"
       },
       {
-        "wrong_md": "Image area $7$ after scale factor ${\\frac{1}{2}}$: the original is $14$.",
-        "why_md": "The area was multiplied by ${\\frac{1}{4}}$, so multiply back by $4$.",
-        "right_md": "${7 \\times 4 = 28\\text{ cm}^2}$"
+        "wrong_md": "The image has area $27$ cm$^2$ after scale factor $3$, so the original area is $9$ cm$^2$.",
+        "why_md": "The area was multiplied by $3^2 = 9$, not by $3$.",
+        "right_md": "${27 \\div 9 = 3}$ cm$^2$"
       }
     ]
   },
@@ -27,12 +27,12 @@
     {
       "ref": "q10-perimeter-k3",
       "type": "numeric",
-      "stem_md": "A shape has a perimeter of $14$ cm. It is enlarged with scale factor $3$. Find the perimeter of the image.",
+      "stem_md": "A shape has a perimeter of $16$ cm. It is enlarged with scale factor $3$. Find the perimeter of the image.",
       "answer_key": {
-        "value": 42,
+        "value": 48,
         "units": ["cm", "centimetres", "centimeters"]
       },
-      "solution_md": "Every side is multiplied by $3$, so the perimeter is multiplied by $3$: $14 \\times 3 = 42$ cm. Multiplying by $3^2 = 9$ is the rule for area, not perimeter.",
+      "solution_md": "Every side is multiplied by $3$, so the perimeter is multiplied by $3$: $16 \\times 3 = 48$ cm. Multiplying by $3^2 = 9$ is the rule for area, not perimeter.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "perimeter", "enlargement"]
@@ -176,25 +176,595 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "perimeter", "fractional scale factor", "enlargement"]
+    },
+    {
+      "ref": "pa01-perimeter-a",
+      "type": "numeric",
+      "stem_md": "A triangle has a perimeter of $11$ cm. It is enlarged with scale factor $4$. Find the perimeter of the image, in cm.",
+      "answer_key": {
+        "value": 44,
+        "units": ["cm"]
+      },
+      "solution_md": "Every side is multiplied by $4$, so the perimeter is multiplied by $4$: $11 \\times 4 = 44$.\n\nThe perimeter is **$44$ cm**. Multiplying by $4^2 = 16$ is the rule for area, not perimeter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa02-perimeter-b",
+      "type": "numeric",
+      "stem_md": "A square has a perimeter of $22$ cm. It is enlarged with scale factor $2$. Find the perimeter of the image, in cm.",
+      "answer_key": {
+        "value": 44,
+        "units": ["cm"]
+      },
+      "solution_md": "Every side is multiplied by $2$, so the perimeter is multiplied by $2$: $22 \\times 2 = 44$.\n\nThe perimeter is **$44$ cm**. Multiplying by $2^2 = 4$ is the rule for area, not perimeter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa03-area-a",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $6$ cm$^2$. It is enlarged with scale factor $3$. Find the area of the image, in cm$^2$.",
+      "answer_key": {
+        "value": 54,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Area is multiplied by $k^2 = 3^2 = 9$, because the length **and** the width are multiplied by $3$: $6 \\times 9 = 54$.\n\nThe area is **$54$ cm$^2$**. Multiplying by $3$ only gives $18$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa04-area-b",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $3$ cm$^2$. It is enlarged with scale factor $4$. Find the area of the image, in cm$^2$.",
+      "answer_key": {
+        "value": 48,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Area is multiplied by $k^2 = 4^2 = 16$, because the length **and** the width are multiplied by $4$: $3 \\times 16 = 48$.\n\nThe area is **$48$ cm$^2$**. Multiplying by $4$ only gives $12$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa05-area-ratio-a",
+      "type": "exact",
+      "stem_md": "Square $A$ is enlarged with scale factor $4$ to give square $B$. Write the ratio of the area of $A$ to the area of $B$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["1:16"]
+      },
+      "solution_md": "Lengths are multiplied by $4$, so areas are multiplied by $4^2 = 16$. The ratio of the areas is **$1 : 16$**.\n\n$1 : 4$ is the ratio of the lengths, and of the perimeters.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "area", "ratio", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa06-area-ratio-b",
+      "type": "exact",
+      "stem_md": "Square $A$ is enlarged with scale factor $5$ to give square $B$. Write the ratio of the area of $A$ to the area of $B$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["1:25"]
+      },
+      "solution_md": "Lengths are multiplied by $5$, so areas are multiplied by $5^2 = 25$. The ratio of the areas is **$1 : 25$**.\n\n$1 : 5$ is the ratio of the lengths, and of the perimeters.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "area", "ratio", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa07-claim-perimeter",
+      "type": "mcq",
+      "stem_md": "Lina says: \"An enlargement with scale factor $3$ multiplies the perimeter by $9$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Lina is right: the perimeter is multiplied by $3^2$."
+        },
+        {
+          "id": "b",
+          "text_md": "Lina is wrong: the perimeter is multiplied by $6$."
+        },
+        {
+          "id": "c",
+          "text_md": "Lina is wrong: the perimeter is multiplied by $3$."
+        },
+        {
+          "id": "d",
+          "text_md": "Lina is right only for squares."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Every side is multiplied by $3$, so the perimeter, which is the sum of the sides, is multiplied by **$3$**. Multiplying by $3^2 = 9$ is the rule for area. This is true for every shape.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "find the mistake",
+        "area",
+        "perimeter",
+        "enlargement",
+        "perimeter",
+        "area"
+      ]
+    },
+    {
+      "ref": "pa08-claim-area",
+      "type": "mcq",
+      "stem_md": "Yassin says: \"A square enlarged with scale factor $4$ has $8$ times the area.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassin is right: $4 \\times 2 = 8$."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassin is wrong: the area is $16$ times as big."
+        },
+        {
+          "id": "c",
+          "text_md": "Yassin is wrong: the area is $4$ times as big."
+        },
+        {
+          "id": "d",
+          "text_md": "Yassin is wrong: the area does not change."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The side of the square is multiplied by $4$, so the area is multiplied by $4 \\times 4 = 4^2 = 16$: it is **$16$ times** as big. A $1$ cm square becomes a $4$ cm square, with area $16$ cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "find the mistake",
+        "area",
+        "perimeter",
+        "enlargement",
+        "perimeter",
+        "area"
+      ]
+    },
+    {
+      "ref": "pa09-k-from-area-a",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $2$ cm$^2$. After an enlargement, its image has an area of $32$ cm$^2$. What is the scale factor?",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area is multiplied by $32 \\div 2 = 16$. Area is multiplied by $k^2$, so $k^2 = 16$ and $k = 4$.\n\nThe scale factor is **$4$**. The answer $16$ forgets that $16$ is the square of the scale factor.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "area",
+        "scale factor",
+        "enlargement",
+        "perimeter",
+        "area"
+      ]
+    },
+    {
+      "ref": "pa10-k-from-area-b",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $5$ cm$^2$. After an enlargement, its image has an area of $45$ cm$^2$. What is the scale factor?",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area is multiplied by $45 \\div 5 = 9$. Area is multiplied by $k^2$, so $k^2 = 9$ and $k = 3$.\n\nThe scale factor is **$3$**. The answer $9$ forgets that $9$ is the square of the scale factor.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "area",
+        "scale factor",
+        "enlargement",
+        "perimeter",
+        "area"
+      ]
+    },
+    {
+      "ref": "pa11-rectangle-a",
+      "type": "numeric",
+      "stem_md": "A rectangle is $3$ cm long and $5$ cm wide. It is enlarged with scale factor $2$. Find the area of the image, in cm$^2$.",
+      "answer_key": {
+        "value": 60,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The image is $3 \\times 2 = 6$ cm long and $5 \\times 2 = 10$ cm wide, so its area is $6 \\times 10 = 60$ cm$^2$.\n\nCheck: the area of the rectangle is $3 \\times 5 = 15$, and $15 \\times 2^2 = 60$. So **$60$ cm$^2$**. Multiplying the area by $2$ only gives $30$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "rectangle", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa12-rectangle-b",
+      "type": "numeric",
+      "stem_md": "A rectangle is $4$ cm long and $3$ cm wide. It is enlarged with scale factor $3$. Find the area of the image, in cm$^2$.",
+      "answer_key": {
+        "value": 108,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The image is $4 \\times 3 = 12$ cm long and $3 \\times 3 = 9$ cm wide, so its area is $12 \\times 9 = 108$ cm$^2$.\n\nCheck: the area of the rectangle is $4 \\times 3 = 12$, and $12 \\times 3^2 = 108$. So **$108$ cm$^2$**. Multiplying the area by $3$ only gives $36$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "rectangle", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa13-rectangle-c",
+      "type": "numeric",
+      "stem_md": "A rectangle is $6$ cm long and $1$ cm wide. It is enlarged with scale factor $4$. Find the area of the image, in cm$^2$.",
+      "answer_key": {
+        "value": 96,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The image is $6 \\times 4 = 24$ cm long and $1 \\times 4 = 4$ cm wide, so its area is $24 \\times 4 = 96$ cm$^2$.\n\nCheck: the area of the rectangle is $6 \\times 1 = 6$, and $6 \\times 4^2 = 96$. So **$96$ cm$^2$**. Multiplying the area by $4$ only gives $24$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "rectangle", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa14-back-a",
+      "type": "numeric",
+      "stem_md": "A triangle is enlarged with scale factor $3$. The image has a perimeter of $39$ cm. What is the perimeter of the original triangle, in cm?",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm"]
+      },
+      "solution_md": "From the object to the image the perimeter was multiplied by $3$, so from the image back to the object divide: $39 \\div 3 = 13$.\n\nThe original perimeter is **$13$ cm**. Multiplying, $39 \\times 3$, goes the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa15-back-b",
+      "type": "numeric",
+      "stem_md": "A triangle is enlarged with scale factor $4$. The image has a perimeter of $36$ cm. What is the perimeter of the original triangle, in cm?",
+      "answer_key": {
+        "value": 9,
+        "units": ["cm"]
+      },
+      "solution_md": "From the object to the image the perimeter was multiplied by $4$, so from the image back to the object divide: $36 \\div 4 = 9$.\n\nThe original perimeter is **$9$ cm**. Multiplying, $36 \\times 4$, goes the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa16-back-c",
+      "type": "numeric",
+      "stem_md": "A triangle is enlarged with scale factor $2$. The image has a perimeter of $42$ cm. What is the perimeter of the original triangle, in cm?",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm"]
+      },
+      "solution_md": "From the object to the image the perimeter was multiplied by $2$, so from the image back to the object divide: $42 \\div 2 = 21$.\n\nThe original perimeter is **$21$ cm**. Multiplying, $42 \\times 2$, goes the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa17-perimeter-ratio-a",
+      "type": "exact",
+      "stem_md": "Rectangle $A$ is enlarged with scale factor $4$ to give rectangle $B$. Write the ratio of the perimeter of $A$ to the perimeter of $B$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["1:4"]
+      },
+      "solution_md": "Every side of $B$ is $4$ times as long as the side of $A$, so the perimeter of $B$ is $4$ times as long too. The ratio is **$1 : 4$**.\n\n$1 : 16$ is the ratio of the areas.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "ratio", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa18-perimeter-ratio-b",
+      "type": "exact",
+      "stem_md": "Rectangle $A$ is enlarged with scale factor $5$ to give rectangle $B$. Write the ratio of the perimeter of $A$ to the perimeter of $B$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["1:5"]
+      },
+      "solution_md": "Every side of $B$ is $5$ times as long as the side of $A$, so the perimeter of $B$ is $5$ times as long too. The ratio is **$1 : 5$**.\n\n$1 : 25$ is the ratio of the areas.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "ratio", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "pa19-perimeter-ratio-c",
+      "type": "exact",
+      "stem_md": "Rectangle $A$ is enlarged with scale factor $2$ to give rectangle $B$. Write the ratio of the perimeter of $A$ to the perimeter of $B$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["1:2"]
+      },
+      "solution_md": "Every side of $B$ is $2$ times as long as the side of $A$, so the perimeter of $B$ is $2$ times as long too. The ratio is **$1 : 2$**.\n\n$1 : 4$ is the ratio of the areas.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "perimeter", "ratio", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "x13-pa-perimeter",
+      "type": "numeric",
+      "stem_md": "A pentagon has a perimeter of $17$ cm. It is enlarged with scale factor $3$. Find the perimeter of the image, in cm.",
+      "answer_key": {
+        "value": 51,
+        "units": ["cm"]
+      },
+      "solution_md": "Every side is multiplied by $3$, so the perimeter is multiplied by $3$: $17 \\times 3 = 51$.\n\nThe perimeter is **$51$ cm**. Multiplying by $3^2 = 9$ is the rule for area, not perimeter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "perimeter", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "x13-pa-rectangle",
+      "type": "numeric",
+      "stem_md": "A rectangle is $5$ cm long and $2$ cm wide. It is enlarged with scale factor $3$. Find the area of the image, in cm$^2$.",
+      "answer_key": {
+        "value": 90,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The image is $5 \\times 3 = 15$ cm long and $2 \\times 3 = 6$ cm wide, so its area is $15 \\times 6 = 90$ cm$^2$.\n\nCheck: the area of the rectangle is $5 \\times 2 = 10$, and $10 \\times 3^2 = 90$. So **$90$ cm$^2$**. Multiplying the area by $3$ only gives $30$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "rectangle", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "x13-pa-rectangle-b",
+      "type": "numeric",
+      "stem_md": "A rectangle is $4$ cm long and $7$ cm wide. It is enlarged with scale factor $2$. Find the area of the image, in cm$^2$.",
+      "answer_key": {
+        "value": 112,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The image is $4 \\times 2 = 8$ cm long and $7 \\times 2 = 14$ cm wide, so its area is $8 \\times 14 = 112$ cm$^2$.\n\nCheck: the area of the rectangle is $4 \\times 7 = 28$, and $28 \\times 2^2 = 112$. So **$112$ cm$^2$**. Multiplying the area by $2$ only gives $56$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "area", "rectangle", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "x13-pa-k-from-area-a",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $2$ cm$^2$. After an enlargement, its image has an area of $50$ cm$^2$. What is the scale factor?",
+      "answer_key": {
+        "value": 5,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area is multiplied by $50 \\div 2 = 25$. Area is multiplied by $k^2$, so $k^2 = 25$ and $k = 5$.\n\nThe scale factor is **$5$**. The answer $25$ forgets that $25$ is the square of the scale factor.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "area",
+        "scale factor",
+        "enlargement",
+        "perimeter",
+        "area"
+      ]
+    },
+    {
+      "ref": "x13-pa-k-from-area-b",
+      "type": "numeric",
+      "stem_md": "A shape has an area of $7$ cm$^2$. After an enlargement, its image has an area of $28$ cm$^2$. What is the scale factor?",
+      "answer_key": {
+        "value": 2,
+        "kind": "multiplier"
+      },
+      "solution_md": "The area is multiplied by $28 \\div 7 = 4$. Area is multiplied by $k^2$, so $k^2 = 4$ and $k = 2$.\n\nThe scale factor is **$2$**. The answer $4$ forgets that $4$ is the square of the scale factor.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "area",
+        "scale factor",
+        "enlargement",
+        "perimeter",
+        "area"
+      ]
+    },
+    {
+      "ref": "x13-pa-area-ratio-a",
+      "type": "exact",
+      "stem_md": "Square $A$ is enlarged with scale factor $6$ to give square $B$. Write the ratio of the area of $A$ to the area of $B$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["1:36"]
+      },
+      "solution_md": "Lengths are multiplied by $6$, so areas are multiplied by $6^2 = 36$. The ratio of the areas is **$1 : 36$**.\n\n$1 : 6$ is the ratio of the lengths, and of the perimeters.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "area", "ratio", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "x13-pa-area-ratio-b",
+      "type": "exact",
+      "stem_md": "Square $A$ is enlarged with scale factor $7$ to give square $B$. Write the ratio of the area of $A$ to the area of $B$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["1:49"]
+      },
+      "solution_md": "Lengths are multiplied by $7$, so areas are multiplied by $7^2 = 49$. The ratio of the areas is **$1 : 49$**.\n\n$1 : 7$ is the ratio of the lengths, and of the perimeters.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "area", "ratio", "enlargement", "perimeter", "area"]
+    },
+    {
+      "ref": "x13-pa-claim-a",
+      "type": "mcq",
+      "stem_md": "Hoda says: \"If I enlarge a rectangle with scale factor $2$, its area doubles.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hoda is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Hoda is wrong: the area is $8$ times as big."
+        },
+        {
+          "id": "c",
+          "text_md": "Hoda is wrong: the area stays the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Hoda is wrong: the area is $4$ times as big."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The length and the width are both doubled, so the area is multiplied by $2 \\times 2 = 4$: it is **$4$ times** as big. A $3$ by $1$ rectangle (area $3$) becomes $6$ by $2$ (area $12$).",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "find the mistake",
+        "area",
+        "perimeter",
+        "enlargement",
+        "perimeter",
+        "area"
+      ]
+    },
+    {
+      "ref": "x13-pa-claim-b",
+      "type": "mcq",
+      "stem_md": "Fady says: \"A triangle enlarged with scale factor $5$ has a perimeter $25$ times as long.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Fady is wrong: the perimeter is $5$ times as long."
+        },
+        {
+          "id": "b",
+          "text_md": "Fady is right: $5^2 = 25$."
+        },
+        {
+          "id": "c",
+          "text_md": "Fady is wrong: the perimeter is $10$ times as long."
+        },
+        {
+          "id": "d",
+          "text_md": "Fady is right only for an equilateral triangle."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Each side is multiplied by $5$, so the perimeter is multiplied by **$5$**. The factor $5^2 = 25$ is for area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "find the mistake",
+        "area",
+        "perimeter",
+        "enlargement",
+        "perimeter",
+        "area"
+      ]
     }
   ],
   "quiz": {
     "title": "Perimeter and area after enlarging: quiz",
     "questions": [
       {
-        "ref": "q10-perimeter-k3"
+        "ref": "q10-perimeter-k3",
+        "slot": 1
       },
       {
-        "ref": "q11-area-k2"
+        "ref": "pa01-perimeter-a",
+        "slot": 1
       },
       {
-        "ref": "s05-original-area"
+        "ref": "pa02-perimeter-b",
+        "slot": 1
       },
       {
-        "ref": "s06-karim-claim"
+        "ref": "q11-area-k2",
+        "slot": 2
       },
       {
-        "ref": "s07-area-ratio"
+        "ref": "pa03-area-a",
+        "slot": 2
+      },
+      {
+        "ref": "pa04-area-b",
+        "slot": 2
+      },
+      {
+        "ref": "s07-area-ratio",
+        "slot": 3
+      },
+      {
+        "ref": "pa05-area-ratio-a",
+        "slot": 3
+      },
+      {
+        "ref": "pa06-area-ratio-b",
+        "slot": 3
+      },
+      {
+        "ref": "s06-karim-claim",
+        "slot": 4
+      },
+      {
+        "ref": "pa07-claim-perimeter",
+        "slot": 4
+      },
+      {
+        "ref": "pa08-claim-area",
+        "slot": 4
+      },
+      {
+        "ref": "e17-k-from-area",
+        "slot": 5
+      },
+      {
+        "ref": "pa09-k-from-area-a",
+        "slot": 5
+      },
+      {
+        "ref": "pa10-k-from-area-b",
+        "slot": 5
+      },
+      {
+        "ref": "pa11-rectangle-a",
+        "slot": 6
+      },
+      {
+        "ref": "pa12-rectangle-b",
+        "slot": 6
+      },
+      {
+        "ref": "pa13-rectangle-c",
+        "slot": 6
+      },
+      {
+        "ref": "pa14-back-a",
+        "slot": 7
+      },
+      {
+        "ref": "pa15-back-b",
+        "slot": 7
+      },
+      {
+        "ref": "pa16-back-c",
+        "slot": 7
+      },
+      {
+        "ref": "pa17-perimeter-ratio-a",
+        "slot": 8
+      },
+      {
+        "ref": "pa18-perimeter-ratio-b",
+        "slot": 8
+      },
+      {
+        "ref": "pa19-perimeter-ratio-c",
+        "slot": 8
       }
     ]
   }

@@ -4,7 +4,785 @@
   "lesson": {
     "title": "Bearings on a scale drawing",
     "summary": "Use bearings and a scale to find a position on a map.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nA scale can be written three ways: \"$1$ cm represents $100$ m\", \"$1$ to $10\\,000$\" or ${1 : 10\\,000}$. Measure every length and bearing carefully.\n\n## Key points\n\n- Real length to drawing: divide by what $1$ cm represents.\n- Drawing to real length: multiply by what $1$ cm represents.\n- A ratio scale uses one unit: ${1 : 200\\,000}$ means $1$ cm represents $2$ km.\n- At the end of each leg, draw a new north line for the next bearing.\n- The bearing of the way back differs by $180^\\circ$.\n\n## Example\n\n${1 : 50\\,000}$: $1$ cm represents $0.5$ km, so a line of $7$ cm is ${7 \\times 0.5 = 3.5}$ km.\n\n## Watch out\n\nChange a ratio scale into km before you multiply: $100\\,000$ cm is $1$ km.",
+    "mistakes": [
+      {
+        "wrong_md": "$1$ cm represents $40$ m, so a $600$ m path is drawn $24\\,000$ cm long.",
+        "why_md": "That multiplies: a drawing is smaller than real life.",
+        "right_md": "${600 \\div 40 = 15}$ cm"
+      },
+      {
+        "wrong_md": "Scale ${1 : 200\\,000}$, a line of $6$ cm: the distance is $1\\,200\\,000$ km.",
+        "why_md": "That number is in centimetres.",
+        "right_md": "$1$ cm is $2$ km, so ${6 \\times 2 = 12}$ km."
+      },
+      {
+        "wrong_md": "Measure the second bearing from the first north line.",
+        "why_md": "The second leg starts at the end of the first.",
+        "right_md": "Draw a new north line at the turn and measure from it."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "q14-scale-length",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $20$ m. A path is $350$ m long. How long is its line on the drawing, in cm?",
+      "answer_key": {
+        "value": 17.5,
+        "units": ["cm", "centimetres"],
+        "allow_fraction": true
+      },
+      "solution_md": "Each centimetre stands for $20$ m, so divide: $350 \\div 20 = 17.5$ cm. Multiplying, $350 \\times 20 = 7000$, goes the wrong way: that changes a drawing length into a real one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings"]
+    },
+    {
+      "ref": "sd01-drawing-length-a",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $50$ m. A running track is $425$ m long. How long is its line on the drawing, in cm?",
+      "answer_key": {
+        "value": 8.5,
+        "units": ["cm"],
+        "allow_fraction": true
+      },
+      "solution_md": "Each centimetre stands for $50$ m, so divide: $425 \\div 50 = 8.5$.\n\nThe line is **$8.5$ cm** long. Multiplying, $425 \\times 50 = 21\\,250$, goes the wrong way: that turns a drawing length into a real one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd02-drawing-length-b",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $10$ km. A ferry route is $85$ km long. How long is its line on the drawing, in cm?",
+      "answer_key": {
+        "value": 8.5,
+        "units": ["cm"],
+        "allow_fraction": true
+      },
+      "solution_md": "Each centimetre stands for $10$ km, so divide: $85 \\div 10 = 8.5$.\n\nThe line is **$8.5$ cm** long. Multiplying, $85 \\times 10 = 850$, goes the wrong way: that turns a drawing length into a real one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "e23-scale-real",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $5$ km. A boat's course is drawn as a line $7.2$ cm long. How far does the boat sail, in km?",
+      "answer_key": {
+        "value": 36,
+        "units": ["km", "kilometres"]
+      },
+      "solution_md": "Each centimetre is $5$ km: $7.2 \\times 5 = 36$ km. Dividing, $7.2 \\div 5 = 1.44$, goes the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings"]
+    },
+    {
+      "ref": "sd03-real-a",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $100$ m. A walk from a school gate to a mosque is drawn as a line $6.5$ cm long. How long is it in real life, in m?",
+      "answer_key": {
+        "value": 650,
+        "units": ["m"]
+      },
+      "solution_md": "Each centimetre is $100$ m, so multiply: $6.5 \\times 100 = 650$.\n\nIt is **$650$ m**. Dividing, $6.5 \\div 100$, goes the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd04-real-b",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $20$ km. A road between two villages is drawn as a line $4.3$ cm long. How long is it in real life, in km?",
+      "answer_key": {
+        "value": 86,
+        "units": ["km"]
+      },
+      "solution_md": "Each centimetre is $20$ km, so multiply: $4.3 \\times 20 = 86$.\n\nIt is **$86$ km**. Dividing, $4.3 \\div 20$, goes the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "q15-ratio-scale",
+      "type": "numeric",
+      "stem_md": "A map has a scale of $1 : 25\\,000$. Two wells are $6$ cm apart on the map. How far apart are they in real life, in km?",
+      "answer_key": {
+        "value": 1.5,
+        "units": ["km", "kilometres"],
+        "allow_fraction": true
+      },
+      "solution_md": "$6 \\times 25\\,000 = 150\\,000$ cm. $150\\,000$ cm $= 1500$ m $= 1.5$ km. The answer $150\\,000$ is in cm, not km.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "scale drawings"]
+    },
+    {
+      "ref": "sd05-ratio-real-a",
+      "type": "numeric",
+      "stem_md": "A map has a scale of $1 : 400\\,000$. The distance between two water towers measures $9$ cm on the map. How far is it in real life, in km?",
+      "answer_key": {
+        "value": 36,
+        "units": ["km"]
+      },
+      "solution_md": "$1$ cm on the map is $400\\,000$ cm on the ground. Change that into km: $400\\,000 \\div 100 = 4000$ m, and $4000 \\div 1000 = 4$ km. So $1$ cm represents $4$ km.\n\n$9 \\times 4 = 36$, so it is **$36$ km**. $9 \\times 400\\,000 = 3\\,600\\,000$ is the distance in **cm**, not km.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "scale drawings",
+        "ratio scale",
+        "scale drawings",
+        "bearings"
+      ]
+    },
+    {
+      "ref": "sd06-ratio-real-b",
+      "type": "numeric",
+      "stem_md": "A map has a scale of $1 : 500\\,000$. A straight canal measures $3.4$ cm on the map. How far is it in real life, in km?",
+      "answer_key": {
+        "value": 17,
+        "units": ["km"]
+      },
+      "solution_md": "$1$ cm on the map is $500\\,000$ cm on the ground. Change that into km: $500\\,000 \\div 100 = 5000$ m, and $5000 \\div 1000 = 5$ km. So $1$ cm represents $5$ km.\n\n$3.4 \\times 5 = 17$, so it is **$17$ km**. $3.4 \\times 500\\,000 = 1\\,700\\,000$ is the distance in **cm**, not km.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "scale drawings",
+        "ratio scale",
+        "scale drawings",
+        "bearings"
+      ]
+    },
+    {
+      "ref": "sd07-ratio-drawing-a",
+      "type": "numeric",
+      "stem_md": "A scale drawing uses a scale of $1 : 300\\,000$. Two farms are $12$ km apart. How far apart are they on the drawing, in cm?",
+      "answer_key": {
+        "value": 4,
+        "units": ["cm"]
+      },
+      "solution_md": "First change the scale into km: $1$ cm represents $300\\,000$ cm, which is $300\\,000 \\div 100\\,000 = 3$ km.\n\nThen divide: $12 \\div 3 = 4$, so **$4$ cm**. Dividing $12$ by $300\\,000$ without changing the units gives a tiny number that cannot be drawn.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "scale drawings",
+        "ratio scale",
+        "scale drawings",
+        "bearings"
+      ]
+    },
+    {
+      "ref": "sd08-ratio-drawing-b",
+      "type": "numeric",
+      "stem_md": "A scale drawing uses a scale of $1 : 3\\,000\\,000$. Two airports are $150$ km apart. How far apart are they on the drawing, in cm?",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"]
+      },
+      "solution_md": "First change the scale into km: $1$ cm represents $3\\,000\\,000$ cm, which is $3\\,000\\,000 \\div 100\\,000 = 30$ km.\n\nThen divide: $150 \\div 30 = 5$, so **$5$ cm**. Dividing $150$ by $3\\,000\\,000$ without changing the units gives a tiny number that cannot be drawn.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "scale drawings",
+        "ratio scale",
+        "scale drawings",
+        "bearings"
+      ]
+    },
+    {
+      "ref": "sd09-ratio-drawing-c",
+      "type": "numeric",
+      "stem_md": "A scale drawing uses a scale of $1 : 800\\,000$. A port and an island are $64$ km apart. How far apart are they on the drawing, in cm?",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "solution_md": "First change the scale into km: $1$ cm represents $800\\,000$ cm, which is $800\\,000 \\div 100\\,000 = 8$ km.\n\nThen divide: $64 \\div 8 = 8$, so **$8$ cm**. Dividing $64$ by $800\\,000$ without changing the units gives a tiny number that cannot be drawn.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "scale drawings",
+        "ratio scale",
+        "scale drawings",
+        "bearings"
+      ]
+    },
+    {
+      "ref": "sd10-same-scale-a",
+      "type": "mcq",
+      "stem_md": "A scale says \"$1$ cm represents $50$ m\". Which ratio scale is the same?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1 : 50$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1 : 50\\,000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1 : 5\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1 : 500$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A ratio scale has the same unit on both sides, so change $50$ m into cm: $50 \\times 100 = 5000$ cm.\n\nThe scale is **$1 : 5\\,000$**. $1 : 50$ would mean $1$ cm represents $50$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio scale", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd11-same-scale-b",
+      "type": "mcq",
+      "stem_md": "A scale says \"$1$ cm represents $2$ km\". Which ratio scale is the same?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1 : 200\\,000$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1 : 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1 : 2\\,000\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1 : 20\\,000$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A ratio scale has the same unit on both sides, so change $2$ km into cm: $2 \\times 100\\,000 = 200\\,000$ cm.\n\nThe scale is **$1 : 200\\,000$**. $1 : 2$ would mean $1$ cm represents $2$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio scale", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd12-same-scale-c",
+      "type": "mcq",
+      "stem_md": "A scale says \"$1$ cm represents $25$ m\". Which ratio scale is the same?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1 : 25$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1 : 2\\,500$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1 : 25\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1 : 250$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A ratio scale has the same unit on both sides, so change $25$ m into cm: $25 \\times 100 = 2500$ cm.\n\nThe scale is **$1 : 2\\,500$**. $1 : 25$ would mean $1$ cm represents $25$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio scale", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "e25-second-leg",
+      "type": "mcq",
+      "stem_md": "Hany makes a scale drawing of a walk: $400$ m on a bearing of $070^\\circ$, then $300$ m on a bearing of $160^\\circ$. He has drawn the first line. What must he do to draw the second line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Measure $160^\\circ$ clockwise from the first line"
+        },
+        {
+          "id": "b",
+          "text_md": "Measure $160^\\circ$ anticlockwise from the north line at the start"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw a new north line at the end of the first line and measure $160^\\circ$ clockwise from it"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure $160^\\circ - 70^\\circ = 90^\\circ$ from the north line at the start"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Every bearing is measured clockwise from north at the point you start from. The second leg starts at the end of the first line, so draw a new north line there and measure $160^\\circ$ from it. Measuring from the first line gives a direction $70^\\circ$ too far round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scale drawings"]
+    },
+    {
+      "ref": "sd13-legs-ship",
+      "type": "mcq",
+      "stem_md": "A ship sails $150$ km on a bearing of $075^\\circ$, then $80$ km on a bearing of $140^\\circ$. A scale drawing uses $1$ cm to represent $10$ km. What should the drawing show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A line $15$ cm on $075^\\circ$, then a line $8$ cm on $140^\\circ$ measured from the first north line"
+        },
+        {
+          "id": "b",
+          "text_md": "A line $15$ cm on $075^\\circ$, then a new north line and a line $8$ cm on $140^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "A line $150$ cm on $075^\\circ$, then a new north line and a line $80$ cm on $140^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "A line $15$ cm on $075^\\circ$, then a new north line and a line $8$ cm on $065^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Lengths: $150 \\div 10 = 15$ cm and $80 \\div 10 = 8$ cm. Each bearing is measured clockwise from north **where that leg starts**, so draw a new north line at the end of the first line and measure $140^\\circ$ from it.\n\nThe second bearing is not changed: $065^\\circ$ would be the turn, not the bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd14-legs-yacht",
+      "type": "mcq",
+      "stem_md": "A yacht sails $60$ km on a bearing of $040^\\circ$, then $35$ km on a bearing of $110^\\circ$. A scale drawing uses $1$ cm to represent $5$ km. What should the drawing show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A line $12$ cm on $040^\\circ$, then a line $7$ cm on $110^\\circ$ measured from the first north line"
+        },
+        {
+          "id": "b",
+          "text_md": "A line $60$ cm on $040^\\circ$, then a new north line and a line $35$ cm on $110^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "A line $12$ cm on $040^\\circ$, then a new north line and a line $7$ cm on $070^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "A line $12$ cm on $040^\\circ$, then a new north line and a line $7$ cm on $110^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Lengths: $60 \\div 5 = 12$ cm and $35 \\div 5 = 7$ cm. Each bearing is measured clockwise from north **where that leg starts**, so draw a new north line at the end of the first line and measure $110^\\circ$ from it.\n\nThe second bearing is not changed: $070^\\circ$ would be the turn, not the bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd15-back-a",
+      "type": "numeric",
+      "stem_md": "On a scale drawing of a boat trip, the bearing of the end point from the start, measured with a protractor, is $064^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 244,
+        "units": ["°"],
+        "kind": "bearing"
+      },
+      "solution_md": "The way back is the opposite direction: half a turn. $64^\\circ$ is less than $180^\\circ$, so add: $64^\\circ + 180^\\circ = 244^\\circ$.\n\nThe bearing back is **$244^\\circ$**. $296^\\circ$ does not point back to the start.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd16-back-b",
+      "type": "numeric",
+      "stem_md": "On a scale drawing of a hike, the bearing of the end point from the start, measured with a protractor, is $205^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 25,
+        "units": ["°"],
+        "kind": "bearing"
+      },
+      "solution_md": "The way back is the opposite direction: half a turn. $205^\\circ$ is more than $180^\\circ$, so subtract: $205^\\circ - 180^\\circ = 25^\\circ$.\n\nThe bearing back is **$025^\\circ$**. $155^\\circ$ does not point back to the start.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd17-back-c",
+      "type": "numeric",
+      "stem_md": "On a scale drawing of a cycle ride, the bearing of the end point from the start, measured with a protractor, is $112^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 292,
+        "units": ["°"],
+        "kind": "bearing"
+      },
+      "solution_md": "The way back is the opposite direction: half a turn. $112^\\circ$ is less than $180^\\circ$, so add: $112^\\circ + 180^\\circ = 292^\\circ$.\n\nThe bearing back is **$292^\\circ$**. $248^\\circ$ does not point back to the start.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd18-turn-ship",
+      "type": "numeric",
+      "stem_md": "A ship travels on a bearing of $075^\\circ$, then turns and travels on a bearing of $140^\\circ$. Before drawing the journey to scale, find the angle between the two legs at the turn, in degrees.",
+      "answer_key": {
+        "value": 115,
+        "units": ["°"]
+      },
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $75^\\circ + 180^\\circ = 255^\\circ$. The second leg is on $140^\\circ$.\n\nThe angle between them is $255^\\circ - 140^\\circ = 115^\\circ$. So the angle is **$115^\\circ$**. Subtracting the two bearings gives $65^\\circ$, which is not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd19-turn-walker",
+      "type": "numeric",
+      "stem_md": "A walker travels on a bearing of $035^\\circ$, then turns and travels on a bearing of $260^\\circ$. Before drawing the journey to scale, find the angle between the two legs at the turn, in degrees.",
+      "answer_key": {
+        "value": 45,
+        "units": ["°"]
+      },
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $35^\\circ + 180^\\circ = 215^\\circ$. The second leg is on $260^\\circ$.\n\nThe angle between them is $260^\\circ - 215^\\circ = 45^\\circ$. So the angle is **$45^\\circ$**. Subtracting the two bearings gives $225^\\circ$, which is not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "sd20-turn-plane",
+      "type": "numeric",
+      "stem_md": "A small plane travels on a bearing of $115^\\circ$, then turns and travels on a bearing of $240^\\circ$. Before drawing the journey to scale, find the angle between the two legs at the turn, in degrees.",
+      "answer_key": {
+        "value": 55,
+        "units": ["°"]
+      },
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $115^\\circ + 180^\\circ = 295^\\circ$. The second leg is on $240^\\circ$.\n\nThe angle between them is $295^\\circ - 240^\\circ = 55^\\circ$. So the angle is **$55^\\circ$**. Subtracting the two bearings gives $125^\\circ$, which is not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-sd-drawing-a",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $25$ m. A footpath is $340$ m long. How long is its line on the drawing, in cm?",
+      "answer_key": {
+        "value": 13.6,
+        "units": ["cm"],
+        "allow_fraction": true
+      },
+      "solution_md": "Each centimetre stands for $25$ m, so divide: $340 \\div 25 = 13.6$.\n\nThe line is **$13.6$ cm** long. Multiplying, $340 \\times 25 = 8500$, goes the wrong way: that turns a drawing length into a real one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-sd-drawing-b",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $4$ km. A bus route is $26$ km long. How long is its line on the drawing, in cm?",
+      "answer_key": {
+        "value": 6.5,
+        "units": ["cm"],
+        "allow_fraction": true
+      },
+      "solution_md": "Each centimetre stands for $4$ km, so divide: $26 \\div 4 = 6.5$.\n\nThe line is **$6.5$ cm** long. Multiplying, $26 \\times 4 = 104$, goes the wrong way: that turns a drawing length into a real one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-sd-real-a",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $200$ m. A school field is drawn as a line $3.8$ cm long. How long is it in real life, in m?",
+      "answer_key": {
+        "value": 760,
+        "units": ["m"]
+      },
+      "solution_md": "Each centimetre is $200$ m, so multiply: $3.8 \\times 200 = 760$.\n\nIt is **$760$ m**. Dividing, $3.8 \\div 200$, goes the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-sd-real-b",
+      "type": "numeric",
+      "stem_md": "On a scale drawing, $1$ cm represents $15$ km. A river is drawn as a line $6.4$ cm long. How long is it in real life, in km?",
+      "answer_key": {
+        "value": 96,
+        "units": ["km"]
+      },
+      "solution_md": "Each centimetre is $15$ km, so multiply: $6.4 \\times 15 = 96$.\n\nIt is **$96$ km**. Dividing, $6.4 \\div 15$, goes the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale drawings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "e24-ratio-scale",
+      "type": "numeric",
+      "stem_md": "A scale drawing has a scale of $1 : 20\\,000$. The line from a camp to an oasis measures $9.5$ cm. How far is the oasis from the camp in real life, in km?",
+      "answer_key": {
+        "value": 1.9,
+        "units": ["km", "kilometres"],
+        "allow_fraction": true
+      },
+      "solution_md": "$1$ cm on the drawing is $20\\,000$ cm, which is $200$ m or $0.2$ km. So $9.5 \\times 0.2 = 1.9$ km. ($9.5 \\times 20\\,000 = 190\\,000$ cm $= 1900$ m $= 1.9$ km.) $190$ comes from dividing by $1000$ once instead of by $100\\,000$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "scale drawings"]
+    },
+    {
+      "ref": "x13-sd-ratio-real",
+      "type": "numeric",
+      "stem_md": "A map has a scale of $1 : 150\\,000$. A straight stretch of motorway measures $8.4$ cm on the map. How far is it in real life, in km?",
+      "answer_key": {
+        "value": 12.6,
+        "units": ["km"],
+        "allow_fraction": true
+      },
+      "solution_md": "$1$ cm on the map is $150\\,000$ cm on the ground. Change that into km: $150\\,000 \\div 100 = 1500$ m, and $1500 \\div 1000 = 1.5$ km. So $1$ cm represents $1.5$ km.\n\n$8.4 \\times 1.5 = 12.6$, so it is **$12.6$ km**. $8.4 \\times 150\\,000 = 1\\,260\\,000$ is the distance in **cm**, not km.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "scale drawings",
+        "ratio scale",
+        "scale drawings",
+        "bearings"
+      ]
+    },
+    {
+      "ref": "x13-sd-same-scale-a",
+      "type": "mcq",
+      "stem_md": "A scale says \"$1$ cm represents $5$ km\". Which ratio scale is the same?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1 : 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1 : 5\\,000\\,000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1 : 50\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1 : 500\\,000$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A ratio scale has the same unit on both sides, so change $5$ km into cm: $5 \\times 100\\,000 = 500\\,000$ cm.\n\nThe scale is **$1 : 500\\,000$**. $1 : 5$ would mean $1$ cm represents $5$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio scale", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-sd-same-scale-b",
+      "type": "mcq",
+      "stem_md": "A scale says \"$1$ cm represents $40$ m\". Which ratio scale is the same?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1 : 40$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1 : 4\\,000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1 : 40\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1 : 400$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A ratio scale has the same unit on both sides, so change $40$ m into cm: $40 \\times 100 = 4000$ cm.\n\nThe scale is **$1 : 4\\,000$**. $1 : 40$ would mean $1$ cm represents $40$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio scale", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-sd-back-a",
+      "type": "numeric",
+      "stem_md": "On a scale drawing of a boat trip, the bearing of the end point from the start, measured with a protractor, is $128^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 308,
+        "units": ["°"],
+        "kind": "bearing"
+      },
+      "solution_md": "The way back is the opposite direction: half a turn. $128^\\circ$ is less than $180^\\circ$, so add: $128^\\circ + 180^\\circ = 308^\\circ$.\n\nThe bearing back is **$308^\\circ$**. $232^\\circ$ does not point back to the start.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-sd-back-b",
+      "type": "numeric",
+      "stem_md": "On a scale drawing of a walk, the bearing of the end point from the start, measured with a protractor, is $317^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 137,
+        "units": ["°"],
+        "kind": "bearing"
+      },
+      "solution_md": "The way back is the opposite direction: half a turn. $317^\\circ$ is more than $180^\\circ$, so subtract: $317^\\circ - 180^\\circ = 137^\\circ$.\n\nThe bearing back is **$137^\\circ$**. $043^\\circ$ does not point back to the start.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-sd-turn-a",
+      "type": "numeric",
+      "stem_md": "A boat travels on a bearing of $140^\\circ$, then turns and travels on a bearing of $255^\\circ$. Before drawing the journey to scale, find the angle between the two legs at the turn, in degrees.",
+      "answer_key": {
+        "value": 65,
+        "units": ["°"]
+      },
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $140^\\circ + 180^\\circ = 320^\\circ$. The second leg is on $255^\\circ$.\n\nThe angle between them is $320^\\circ - 255^\\circ = 65^\\circ$. So the angle is **$65^\\circ$**. Subtracting the two bearings gives $115^\\circ$, which is not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-sd-turn-b",
+      "type": "numeric",
+      "stem_md": "A cyclist travels on a bearing of $070^\\circ$, then turns and travels on a bearing of $200^\\circ$. Before drawing the journey to scale, find the angle between the two legs at the turn, in degrees.",
+      "answer_key": {
+        "value": 50,
+        "units": ["°"]
+      },
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $70^\\circ + 180^\\circ = 250^\\circ$. The second leg is on $200^\\circ$.\n\nThe angle between them is $250^\\circ - 200^\\circ = 50^\\circ$. So the angle is **$50^\\circ$**. Subtracting the two bearings gives $130^\\circ$, which is not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]
+    }
+  ],
+  "quiz": {
+    "title": "Bearings on a scale drawing: quiz",
+    "questions": [
+      {
+        "ref": "q14-scale-length",
+        "slot": 1
+      },
+      {
+        "ref": "sd01-drawing-length-a",
+        "slot": 1
+      },
+      {
+        "ref": "sd02-drawing-length-b",
+        "slot": 1
+      },
+      {
+        "ref": "e23-scale-real",
+        "slot": 2
+      },
+      {
+        "ref": "sd03-real-a",
+        "slot": 2
+      },
+      {
+        "ref": "sd04-real-b",
+        "slot": 2
+      },
+      {
+        "ref": "q15-ratio-scale",
+        "slot": 3
+      },
+      {
+        "ref": "sd05-ratio-real-a",
+        "slot": 3
+      },
+      {
+        "ref": "sd06-ratio-real-b",
+        "slot": 3
+      },
+      {
+        "ref": "sd07-ratio-drawing-a",
+        "slot": 4
+      },
+      {
+        "ref": "sd08-ratio-drawing-b",
+        "slot": 4
+      },
+      {
+        "ref": "sd09-ratio-drawing-c",
+        "slot": 4
+      },
+      {
+        "ref": "sd10-same-scale-a",
+        "slot": 5
+      },
+      {
+        "ref": "sd11-same-scale-b",
+        "slot": 5
+      },
+      {
+        "ref": "sd12-same-scale-c",
+        "slot": 5
+      },
+      {
+        "ref": "e25-second-leg",
+        "slot": 6
+      },
+      {
+        "ref": "sd13-legs-ship",
+        "slot": 6
+      },
+      {
+        "ref": "sd14-legs-yacht",
+        "slot": 6
+      },
+      {
+        "ref": "sd15-back-a",
+        "slot": 7
+      },
+      {
+        "ref": "sd16-back-b",
+        "slot": 7
+      },
+      {
+        "ref": "sd17-back-c",
+        "slot": 7
+      },
+      {
+        "ref": "sd18-turn-ship",
+        "slot": 8
+      },
+      {
+        "ref": "sd19-turn-walker",
+        "slot": 8
+      },
+      {
+        "ref": "sd20-turn-plane",
+        "slot": 8
+      }
+    ]
+  }
 }
