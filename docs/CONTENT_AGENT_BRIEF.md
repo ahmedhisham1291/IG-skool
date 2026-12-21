@@ -249,7 +249,12 @@ Key rules:
 - When a right form is marked wrong: add it to `accepted`, add a unit to `units`, or say in the
   stem how to write the answer ("Write your answer in index form").
 - Context answers with money: list the units a child types, for example
-  `["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]` (lesson 1.3).
+  `["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]` (lesson 1.3). A key that lists
+  one of them lists them all (`MONEY_UNITS` in `packages/shared/src/lesson-pack/course-rules.ts`).
+  Enforced: content check (`tooling/content-check/keys.mjs`).
+- Write a decimal as the short decimal (`62.4`), never as a program prints it
+  (`62.400000000000006`): not in a text a kid reads, a key or the answer checks. Enforced: content
+  check.
 
 ### Quiz and exam
 

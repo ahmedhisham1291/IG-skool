@@ -35,6 +35,7 @@ import {
 } from '../../packages/shared/src/lesson-pack/course-rules.ts';
 import { groupSlots, poolReport } from '../../packages/shared/src/pools/index.ts';
 import { cardProblems } from './card.mjs';
+import { checksBeside, keyRuleProblems, noiseInText } from './keys.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const katex = createRequire(join(ROOT, 'apps/mobile/package.json'))('katex');
@@ -422,8 +423,13 @@ function main() {
     // A rich video draws its captions in the picture as the voice takes them (docs/adr/0116):
     // its captions.vtt is a record of those times, so the reading speed is not checked there.
     const rich = basename(dirname(file)) === 'video-rich';
-    for (const p of captionProblems(readFileSync(file, 'utf8'), { speed: !rich }))
+    const vtt = readFileSync(file, 'utf8');
+    for (const p of captionProblems(vtt, { speed: !rich }))
       failures.push(`${relative(ROOT, file)}: ${p}`);
+    for (const n of noiseInText(vtt))
+      failures.push(
+        `${relative(ROOT, file)}: floating-point noise (${n}): write the short decimal`,
+      );
   }
   const files = [
     ...contentFiles(join(ROOT, 'content'), 'pack.json').map((f) => [f, packTexts]),
@@ -446,6 +452,8 @@ function main() {
     for (const p of questionProblems(parsed.questions)) failures.push(`${where} ${p}`);
     for (const w of questionWarnings(parsed)) warnings.push(`${where} ${w}`);
     const { plain, md } = textsOf(parsed);
+    for (const p of keyRuleProblems(parsed, checksBeside(file), [...plain, ...md]))
+      failures.push(`${where} ${p}`);
     for (const [field, text] of plain) {
       texts += 1;
       for (const p of plainProblems(text ?? '')) failures.push(`${where} ${field}: ${p}`);
