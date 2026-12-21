@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Multiplying by a negative",
-    "summary": "Reverse the sign when multiplying or dividing by a negative number."
+    "summary": "Reverse the sign when multiplying or dividing by a negative number.",
+    "notes_md": "## Remember\n\nWhen you multiply or divide both sides by a **negative** number, **reverse** the inequality sign.\n\n## Key points\n\n- $<$ becomes $>$, and $\\le$ becomes $\\ge$.\n- Dividing by a positive number keeps the sign.\n- Adding or subtracting never changes the sign.\n- Check with a value: ${x = 0}$ is often easy.\n\n## Example\n\n${3 - 2x \\le 11}$. Subtract $3$: ${-2x \\le 8}$.\n\nDivide by $-2$ and reverse: ${x \\ge -4}$.\n\n## Watch out\n\nA negative number on the other side does not reverse it: ${4x > -8}$ gives ${x > -2}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${-6x > 18}$, so ${x > -3}$.",
+        "why_md": "Dividing by $-6$ reverses the sign. Check ${x = 0}$: ${0 > 18}$ is false.",
+        "right_md": "${x < -3}$"
+      },
+      {
+        "wrong_md": "${4x > -8}$, so ${x < -2}$.",
+        "why_md": "You divide by $4$, a positive number, so the sign stays.",
+        "right_md": "${x > -2}$"
+      },
+      {
+        "wrong_md": "${-4x \\ge 12}$, so ${x \\ge -3}$.",
+        "why_md": "Dividing by $-4$ needs the sign reversed.",
+        "right_md": "${x \\le -3}$"
+      }
+    ]
   },
   "questions": [
     {

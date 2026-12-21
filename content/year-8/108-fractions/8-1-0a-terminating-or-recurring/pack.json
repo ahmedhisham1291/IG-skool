@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Terminating or recurring",
-    "summary": "Tell from the denominator whether a fraction terminates or recurs."
+    "summary": "Tell from the denominator whether a fraction terminates or recurs.",
+    "notes_md": "## Remember\n\nIn its **simplest form**, a fraction **terminates** only when the prime factors of its denominator are $2$s and $5$s. Otherwise it **recurs**.\n\n## Key points\n\n- Simplify the fraction first.\n- Write the denominator as a product of primes.\n- Only $2$s and $5$s: terminating.\n- Any other prime, such as $3$ or $7$: recurring.\n\n## Example\n\n${\\frac{7}{16}}$: ${16 = 2^4}$, only $2$s.\n\nSo it terminates: ${0.4375}$.\n\n## Watch out\n\nSimplify first: ${\\frac{3}{15} = \\frac{1}{5} = 0.2}$ terminates, even though $15$ has a factor $3$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{3}{15}}$ recurs, because ${15 = 3 \\times 5}$.",
+        "why_md": "The fraction was not simplified first.",
+        "right_md": "${\\frac{3}{15} = \\frac{1}{5} = 0.2}$, which terminates."
+      },
+      {
+        "wrong_md": "Every fraction with a $5$ in the denominator terminates.",
+        "why_md": "Another prime may be there too: ${15 = 3 \\times 5}$.",
+        "right_md": "${\\frac{1}{15} = 0.0\\dot{6}}$ recurs."
+      },
+      {
+        "wrong_md": "${\\frac{1}{6}}$ recurs, so ${\\frac{3}{6}}$ recurs too.",
+        "why_md": "${\\frac{3}{6}}$ simplifies to ${\\frac{1}{2}}$.",
+        "right_md": "${\\frac{3}{6} = 0.5}$ terminates."
+      }
+    ]
   },
   "questions": [
     {

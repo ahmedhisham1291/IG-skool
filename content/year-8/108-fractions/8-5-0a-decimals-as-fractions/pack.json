@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Decimals as fractions",
-    "summary": "Change a decimal to a fraction to make a calculation easier."
+    "summary": "Change a decimal to a fraction to make a calculation easier.",
+    "notes_md": "## Remember\n\nMany decimals are easy fractions. Change a decimal to a fraction when it makes the numbers **cancel**.\n\n## Key points\n\n- ${0.25 = \\frac{1}{4}}$, ${0.75 = \\frac{3}{4}}$, ${0.5 = \\frac{1}{2}}$.\n- ${1.25 = \\frac{5}{4}}$ and ${1.5 = \\frac{3}{2}}$.\n- Split a decimal: ${2.5 \\times 14 = 28 + 7 = 35}$.\n- Give an exact fraction when the decimal would recur: ${0.5 \\times \\frac{2}{3} = \\frac{1}{3}}$.\n\n## Example\n\n${0.75 \\times 16}$: ${\\frac{3}{4}}$ of $16$.\n\nA quarter is $4$, so three quarters is $12$.\n\n## Watch out\n\n${1.25}$ is ${\\frac{5}{4}}$, not ${\\frac{1}{25}}$; ${2.75}$ is ${2\\frac{3}{4}}$, not ${2\\frac{3}{5}}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${1.25 = \\frac{1}{25}}$",
+        "why_md": "${\\frac{1}{25} = 0.04}$.",
+        "right_md": "${1.25 = 1\\frac{1}{4} = \\frac{5}{4}}$"
+      },
+      {
+        "wrong_md": "${1.5 \\times 1.5 \\times 8 = 12}$",
+        "why_md": "${1.5}$ was used only once.",
+        "right_md": "${\\frac{3}{2} \\times \\frac{3}{2} \\times 8 = 18}$"
+      },
+      {
+        "wrong_md": "${2.5 \\times 14 = 2 \\times 14 + 5 \\times 14}$",
+        "why_md": "The ${0.5}$ was written as $5$.",
+        "right_md": "${2 \\times 14 + 0.5 \\times 14 = 35}$"
+      }
+    ]
   },
   "questions": [
     {

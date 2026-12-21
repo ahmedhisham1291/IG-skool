@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Recurring decimals to fractions",
-    "summary": "Write a recurring decimal as a fraction."
+    "summary": "Write a recurring decimal as a fraction.",
+    "notes_md": "## Remember\n\nBuild a recurring decimal from a **unit fraction** you know, such as ${\\frac{1}{9} = 0.\\dot{1}}$ or ${\\frac{1}{11} = 0.\\dot{0}\\dot{9}}$.\n\n## Key points\n\n- ${0.\\dot{4} = 4 \\times 0.\\dot{1} = \\frac{4}{9}}$\n- Find how many times the known block fits: $54$ is ${6 \\times 09}$.\n- Simplify the fraction at the end.\n- Check by dividing the top by the bottom.\n\n## Example\n\n${0.\\dot{5}\\dot{4}}$: ${54 = 6 \\times 9}$, so it is ${6 \\times 0.\\dot{0}\\dot{9}}$.\n\n${0.\\dot{5}\\dot{4} = \\frac{6}{11}}$. Check: ${6 \\div 11 = 0.5454\\ldots}$ ✓\n\n## Watch out\n\n${0.\\dot{4}}$ is not ${\\frac{4}{10}}$: ${\\frac{4}{10} = 0.4}$ stops, so it is too small.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${0.\\dot{4} = \\frac{4}{10}}$",
+        "why_md": "${\\frac{4}{10} = 0.4}$ exactly; it stops.",
+        "right_md": "${0.\\dot{4} = \\frac{4}{9}}$"
+      },
+      {
+        "wrong_md": "${0.\\dot{5}\\dot{4} = \\frac{54}{100}}$",
+        "why_md": "${\\frac{54}{100} = 0.54}$ stops.",
+        "right_md": "${6 \\times \\frac{1}{11} = \\frac{6}{11}}$"
+      },
+      {
+        "wrong_md": "${0.\\dot{9}}$ is less than $1$.",
+        "why_md": "${\\frac{9}{9} = 0.\\dot{9}}$, and ${\\frac{9}{9} = 1}$.",
+        "right_md": "${0.\\dot{9} = 1}$ exactly."
+      }
+    ]
   },
   "questions": [
     {

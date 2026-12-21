@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Area of part of a circle",
-    "summary": "Work out the area of a semicircle or a quarter circle."
+    "summary": "Work out the area of a semicircle or a quarter circle.",
+    "notes_md": "## Remember\n\nFind the area of the **whole circle**, then take the part: **half** for a semicircle, a **quarter** for a quarter circle.\n\n## Key points\n\n- Semicircle: ${\\frac{1}{2}\\pi r^2}$.\n- Quarter circle: ${\\frac{1}{4}\\pi r^2}$.\n- Halve a diameter first to get the radius.\n- A perimeter is different: the arc plus the straight edges.\n\n## Example\n\nQuarter circle, radius ${10\\text{ cm}}$: whole circle ${100\\pi}$.\n\nQuarter ${= 25\\pi = 78.5\\text{ cm}^2}$ (1 d.p.).\n\n## Watch out\n\nTake the right part: ${157.1\\text{ cm}^2}$ is half the circle, not a quarter.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Semicircle of radius $6$: ${36\\pi\\text{ cm}^2}$.",
+        "why_md": "${36\\pi}$ is the whole circle.",
+        "right_md": "${18\\pi\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Quarter circle of radius $10$: ${157.1\\text{ cm}^2}$.",
+        "why_md": "That is half the circle.",
+        "right_md": "${25\\pi = 78.5\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Perimeter of a semicircle of diameter $20$: ${31.4\\text{ cm}}$.",
+        "why_md": "That is the arc alone; the diameter is a straight edge too.",
+        "right_md": "${10\\pi + 20 = 51.4\\text{ cm}}$"
+      }
+    ]
   },
   "questions": [
     {

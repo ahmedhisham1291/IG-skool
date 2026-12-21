@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Equations with fractions",
-    "summary": "Solve an equation that has a fraction in it."
+    "summary": "Solve an equation that has a fraction in it.",
+    "notes_md": "## Remember\n\nTo clear a fraction, **multiply both sides** by the number on the bottom.\n\n## Key points\n\n- Undo the last step first, as with any equation.\n- ${\\frac{x}{3} - 2 = 4}$: add $2$ first, then multiply by $3$.\n- ${\\frac{x + 6}{3} = 5}$: multiply by $3$ first, then subtract $6$.\n- The unknown on the bottom: multiply both sides by it.\n- Check in the original equation.\n\n## Example\n\n${\\frac{x + 6}{3} = 5}$. Multiply by $3$: ${x + 6 = 15}$.\n\n${x = 9}$. Check: ${\\frac{15}{3} = 5}$ ✓\n\n## Watch out\n\n${\\frac{36}{c} = 4}$ is not ${c = 36 \\times 4}$. Multiply both sides by $c$: ${36 = 4c}$, so ${c = 9}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{36}{c} = 4}$, so ${c = 144}$.",
+        "why_md": "Multiply both sides by $c$ first.",
+        "right_md": "${36 = 4c}$, so ${c = 9}$."
+      },
+      {
+        "wrong_md": "${\\frac{x}{3} = 6}$, so ${x = 2}$.",
+        "why_md": "Dividing by $3$ is undone by multiplying by $3$.",
+        "right_md": "${x = 18}$"
+      },
+      {
+        "wrong_md": "${\\frac{x + 6}{3} = 5}$, so ${x + 6 = 15}$ and ${x = 21}$.",
+        "why_md": "The $+ 6$ is undone by subtracting $6$.",
+        "right_md": "${x = 9}$"
+      }
+    ]
   },
   "questions": [
     {

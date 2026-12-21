@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Solving inequalities",
-    "summary": "Solve a linear inequality like an equation."
+    "summary": "Solve a linear inequality like an equation.",
+    "notes_md": "## Remember\n\nSolve an inequality **like an equation**: do the same to both sides. The answer is a **range** of values.\n\n## Key points\n\n- Keep the inequality sign in every line.\n- Multiply out brackets first.\n- With the letter on both sides, collect the letter terms on one side.\n- Check with a value inside the range.\n\n## Example\n\n${3x - 5 < 13}$. Add $5$: ${3x < 18}$.\n\nDivide by $3$: ${x < 6}$.\n\n## Watch out\n\nThe answer is a range, not one number: ${2x < 10}$ gives ${x < 5}$, not ${x = 5}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${x + 7 > 3}$, so ${x > 10}$.",
+        "why_md": "$7$ was added, not taken away.",
+        "right_md": "${x > -4}$"
+      },
+      {
+        "wrong_md": "${2x < 10}$, so ${x = 5}$.",
+        "why_md": "The answer is a range; keep the sign.",
+        "right_md": "${x < 5}$"
+      },
+      {
+        "wrong_md": "${4(x + 2) > 20}$ gives ${4x + 2 > 20}$.",
+        "why_md": "The $4$ multiplies both terms in the bracket.",
+        "right_md": "${4x + 8 > 20}$, so ${x > 3}$."
+      }
+    ]
   },
   "questions": [
     {

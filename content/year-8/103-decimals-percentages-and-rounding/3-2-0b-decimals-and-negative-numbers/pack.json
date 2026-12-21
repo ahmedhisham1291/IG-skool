@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Decimals and negative numbers",
-    "summary": "Multiply and divide decimals when a number is negative."
+    "summary": "Multiply and divide decimals when a number is negative.",
+    "notes_md": "## Remember\n\nWork with the decimals as usual, then use the **sign rules**: same signs positive, different signs negative.\n\n## Key points\n\n- Multiply: leave out the points, then count the decimal places.\n- Divide by a decimal: multiply both numbers by $10$ or $100$ first.\n- Decide the sign at the end.\n- Check by multiplying back.\n\n## Example\n\n${-6.4 \\div 0.8}$: multiply both by $10$, so ${-64 \\div 8 = -8}$.\n\nCheck: ${(-8) \\times 0.8 = -6.4}$ ✓\n\n## Watch out\n\nKeep the sign and the point: ${5 \\times (-0.4) = -2}$, not $2$ and not $-20$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${(-0.3) \\times (-0.6) = -0.18}$",
+        "why_md": "A negative times a negative is positive.",
+        "right_md": "${0.18}$"
+      },
+      {
+        "wrong_md": "${5 \\times (-0.4) = -20}$",
+        "why_md": "The decimal point was lost: there is one decimal place.",
+        "right_md": "${-2.0 = -2}$"
+      },
+      {
+        "wrong_md": "${-6.4 \\div 0.8 = -0.8}$",
+        "why_md": "${-64 \\div 8}$ is already the answer; do not divide by $10$ again.",
+        "right_md": "${-8}$"
+      }
+    ]
   },
   "questions": [
     {
