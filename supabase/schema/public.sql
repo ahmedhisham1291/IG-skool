@@ -2546,6 +2546,16 @@ begin
   return query
     select v.* from public.v_section_progress v
     where v.kid_id = p_kid and (p_subject is null or v.subject_id = p_subject)
+      and (
+        exists (
+          select 1 from public.lessons l
+          where l.section_id = v.section_id and public.lesson_is_live(l.id)
+        )
+        or exists (
+          select 1 from public.lesson_placements pl
+          where pl.section_id = v.section_id and public.lesson_is_live(pl.lesson_id)
+        )
+      )
     order by v.section_position, v.section_title, v.section_id;
 end;
 $$;
