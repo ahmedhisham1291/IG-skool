@@ -14,6 +14,7 @@ import {
   mark,
   MarkingError,
 } from '@ig-skool/shared';
+import { everyAnswered } from './attempt_questions.ts';
 import type { Ctx } from './handler.ts';
 import type {
   Assessment,
@@ -269,4 +270,24 @@ export async function completeByQuiz(
 ): Promise<void> {
   if (attempt.status === 'submitted' && assessment.kind === 'quiz' && assessment.lesson_id)
     await completeIfDone(learning, attempt.kid_id, assessment.lesson_id, now);
+}
+
+/**
+ * Closes an open quiz as submitted when every question of its draw that still exists has an
+ * answer (everyAnswered()), wherever a function meets it: the close is a second write after the
+ * last answer is stored, and a cut between the two must not leave the quiz open for good (adr
+ * 0050, addendum of 21 December). score_attempt() takes the attempt's lock and returns a closed
+ * attempt unchanged, so two calls at once, or a second run, close it once with one score.
+ */
+export async function closeAnsweredQuiz(
+  learning: LearningStore,
+  attempt: Attempt,
+  assessment: Assessment,
+  questions: readonly AssessmentQuestion[],
+  stored: readonly StoredAnswer[],
+  now: Date,
+): Promise<Attempt> {
+  if (assessment.kind !== 'quiz' || attempt.status !== 'in_progress') return attempt;
+  if (!everyAnswered(questions, stored)) return attempt;
+  return await learning.scoreAttempt(attempt.id, { status: 'submitted', at: now.toISOString() });
 }

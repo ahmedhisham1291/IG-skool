@@ -1,7 +1,8 @@
 // start-attempt: a kid starts a quiz or an exam of a lesson they can access, or the end-of-unit
 // test (an exam of a section, W66c) of a section they can access. An open attempt is
 // returned again (resumed), so the call is safe to repeat; an exam past its deadline and grace is
-// closed as expired first. Exams get a server deadline and count against max_attempts. With
+// closed as expired first, and a quiz with every question answered is handed in (its close was cut
+// short) and a new one opened. Exams get a server deadline and count against max_attempts. With
 // `resume_only` the call never starts an attempt: the phone sends it whenever the kid did not
 // press Start, so a resume that comes too late cannot use up an attempt (docs/adr/0054).
 // A unit test stays locked until the kid has completed every published lesson of its section
@@ -13,6 +14,8 @@
 import type { z } from 'zod';
 import { AppError, canStartAttempt } from '@ig-skool/shared';
 import {
+  closeAnsweredQuiz,
+  completeByQuiz,
   settleOverdue,
   toMarkedAnswer,
   toPublicQuestion,
@@ -26,6 +29,7 @@ import type {
   AssessmentQuestion,
   Attempt,
   LearningStore,
+  StoredAnswer,
 } from '../_shared/learning_ports.ts';
 import { input, type output } from './schema.ts';
 
@@ -38,11 +42,26 @@ async function openOrNew(
   pool: AssessmentQuestion[],
   now: Date,
   resumeOnly: boolean,
-): Promise<{ attempt: Attempt; resumed: boolean }> {
+): Promise<{ attempt: Attempt; resumed: boolean; answers?: StoredAnswer[] }> {
   const open = await learning.openAttempt(assessment.id, kidId);
   if (open) {
     const settled = await settleOverdue(learning, open, now);
-    if (settled.status === 'in_progress') return { attempt: settled, resumed: true };
+    // A quiz whose every question is answered is handed in, not resumed: its close was cut short
+    // after the last answer (adr 0050, addendum of 21 December). A new attempt follows.
+    const answers =
+      assessment.kind === 'quiz' && settled.status === 'in_progress'
+        ? await learning.listAnswers(settled.id)
+        : [];
+    const current = await closeAnsweredQuiz(
+      learning,
+      settled,
+      assessment,
+      questionsOf(pool, settled.question_ids),
+      answers,
+      now,
+    );
+    if (current.status === 'in_progress') return { attempt: current, resumed: true, answers };
+    await completeByQuiz(learning, current, assessment, now);
   }
   if (resumeOnly) throw new AppError('conflict', 'No open attempt to resume.');
   if (!assessment.lesson_id && (await learning.unitTestLocked(kidId, assessment.id)))
@@ -58,6 +77,9 @@ async function openOrNew(
       ? new Date(now.getTime() + (assessment.time_limit_s ?? 0) * 1000).toISOString()
       : null;
   const earlier = await learning.listAttempts(assessment.id, kidId);
+  // A completion cut short after an earlier quiz closed is done before the kid takes it again.
+  const handedIn = earlier.find((a) => a.status === 'submitted');
+  if (handedIn) await completeByQuiz(learning, handedIn, assessment, now);
   const drawn = drawFor(pool, earlier, cryptoRandom);
   const created = await learning.insertAttempt({
     assessment_id: assessment.id,
@@ -98,7 +120,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
     const pool = await learning.listQuestions(assessment.id);
     if (pool.length === 0) throw new AppError('not_found', 'The assessment has no questions.');
 
-    const { attempt, resumed } = await openOrNew(
+    const { attempt, resumed, answers } = await openOrNew(
       learning,
       assessment,
       caller.id,
@@ -110,7 +132,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
 
     let answered: Output['answered'] = [];
     if (assessment.kind === 'quiz' && resumed) {
-      const stored = await learning.listAnswers(attempt.id);
+      const stored = answers ?? (await learning.listAnswers(attempt.id));
       const keys = await learning.getKeys(stored.map((a) => a.question_id));
       const byId = new Map(questions.map((q) => [q.question_id, q]));
       answered = stored.flatMap((a) => {

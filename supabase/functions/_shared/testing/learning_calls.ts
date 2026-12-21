@@ -78,3 +78,43 @@ export async function finishQuiz(
   }
   return last!;
 }
+
+/**
+ * Makes the next close of an attempt as submitted fail, as a cut connection or a killed worker
+ * would after the last answer was stored (review F-2 of 21 December). Returns a counter of the
+ * closes that changed an open attempt.
+ */
+export function failNextClose(env: TestEnv): { closes: number } {
+  const counter = { closes: 0 };
+  const real = env.learning.scoreAttempt.bind(env.learning);
+  let failNext = true;
+  env.learning.scoreAttempt = (id, close, unmarkable) => {
+    if (close?.status === 'submitted') {
+      if (failNext) {
+        failNext = false;
+        return Promise.reject(new Error('score_attempt: connection lost'));
+      }
+      if (env.learning.attempts.find((a) => a.id === id)?.status === 'in_progress')
+        counter.closes += 1;
+    }
+    return real(id, close, unmarkable);
+  };
+  return counter;
+}
+
+/**
+ * A quiz of lesson 1 left open with every question answered: the last answer was stored and the
+ * close that follows it failed, so answer-question answered an error.
+ */
+export async function stuckQuiz(env: TestEnv) {
+  const started = await start(env, LEARN.quiz1);
+  const id = started.attempt.id;
+  const first = await answer(env, id, LEARN.qMcq, RIGHT[LEARN.qMcq]);
+  assert.equal(first.status, 200, JSON.stringify(first.body));
+  const counter = failNextClose(env);
+  const last = await answer(env, id, LEARN.qNum, RIGHT[LEARN.qNum]);
+  assert.equal(last.status, 500, 'the close failed after the answer was stored');
+  assert.equal(env.learning.answers.filter((a) => a.attempt_id === id).length, 2);
+  assert.equal(env.learning.attempts.find((a) => a.id === id)?.status, 'in_progress');
+  return { id, counter };
+}
