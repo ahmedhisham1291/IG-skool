@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Right-angled triangles",
-    "summary": "Construct a right-angled triangle from its hypotenuse and one side."
+    "summary": "Construct a right-angled triangle from its hypotenuse and one side.",
+    "notes_md": "## Remember\n\nGiven the hypotenuse and one side: draw the side, **construct the right angle**, then an arc of the hypotenuse from the other end.\n\n## Key points\n\n- The hypotenuse is opposite the right angle; it is the longest side.\n- Perpendicular at a point $P$: arcs from $P$, then equal arcs from where they cut the line.\n- Perpendicular from a point to a line is the shortest distance to it.\n\n## Example\n\nArcs of ${4\\text{ cm}}$ from $P$ cut the line at $A$ and $B$.\n\nSo ${AB = 4 + 4 = 8\\text{ cm}}$, then equal arcs from $A$ and $B$.\n\n## Watch out\n\nConstruct the right angle with compasses. A right angle drawn by eye or with a protractor is not a construction.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Draw the right angle by eye.",
+        "why_md": "A guessed right angle is not a construction.",
+        "right_md": "Construct the perpendicular at the point with compasses."
+      },
+      {
+        "wrong_md": "Use the hypotenuse as the side next to the right angle.",
+        "why_md": "The hypotenuse is opposite the right angle.",
+        "right_md": "Draw the other side first, then the arc of the hypotenuse from its far end."
+      },
+      {
+        "wrong_md": "The shortest distance from $P$ to a line is any arc from $P$.",
+        "why_md": "An arc only finds points the same distance from $P$.",
+        "right_md": "The shortest distance is the perpendicular from $P$ to the line."
+      }
+    ]
   },
   "questions": [
     {

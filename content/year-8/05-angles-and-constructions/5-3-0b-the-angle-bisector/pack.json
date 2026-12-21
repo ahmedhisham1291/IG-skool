@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "The angle bisector",
-    "summary": "Construct the bisector of an angle with compasses."
+    "summary": "Construct the bisector of an angle with compasses.",
+    "notes_md": "## Remember\n\nThe **angle bisector** cuts an angle into two equal angles. Each half is half of the angle.\n\n## Key points\n\n- First, an arc from the vertex cuts both arms.\n- Then equal arcs from those two points.\n- Join the vertex to where these arcs cross.\n- The arcs make a kite, and its diagonal halves the angle.\n\n## Example\n\nAngle ${ABC = 84^\\circ}$.\n\nThe bisector makes two angles of ${84 \\div 2 = 42^\\circ}$.\n\n## Watch out\n\nMeasuring half the angle with a protractor is not a construction. Use compasses and leave the arcs.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Start by measuring the angle with a protractor.",
+        "why_md": "A construction uses compasses and a ruler only.",
+        "right_md": "Start with an arc centred at the vertex."
+      },
+      {
+        "wrong_md": "Draw the second pair of arcs from the vertex.",
+        "why_md": "The second pair must be from the points where the first arc cut the arms.",
+        "right_md": "Equal arcs from those two points, then join the vertex to their crossing."
+      },
+      {
+        "wrong_md": "The bisector of ${84^\\circ}$ gives ${84^\\circ}$ and ${42^\\circ}$.",
+        "why_md": "A bisector makes two equal angles.",
+        "right_md": "Each angle is ${42^\\circ}$."
+      }
+    ]
   },
   "questions": [
     {

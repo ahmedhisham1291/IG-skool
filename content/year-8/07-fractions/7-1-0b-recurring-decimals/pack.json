@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Recurring decimals",
-    "summary": "Write a recurring decimal with dot notation."
+    "summary": "Write a recurring decimal with dot notation.",
+    "notes_md": "## Remember\n\nA **recurring** decimal repeats for ever. Put a dot over the **first and last digits** of the block that repeats.\n\n## Key points\n\n- ${0.333\\ldots = 0.\\dot{3}}$\n- ${0.636363\\ldots = 0.\\dot{6}\\dot{3}}$\n- ${0.1\\dot{6} = 0.1666\\ldots}$: only the $6$ repeats.\n- A decimal that stops is **terminating**.\n- A calculator rounds its last digit, so it does not show the exact value.\n\n## Example\n\n${0.252525\\ldots}$: the block $25$ repeats.\n\nSo it is ${0.\\dot{2}\\dot{5}}$.\n\n## Watch out\n\n${0.2\\dot{7}}$ means ${0.2777\\ldots}$. For ${0.2727\\ldots}$ write ${0.\\dot{2}\\dot{7}}$, with a dot on both digits.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${0.272727\\ldots = 0.2\\dot{7}}$",
+        "why_md": "${0.2\\dot{7}}$ means only the $7$ repeats: ${0.2777\\ldots}$.",
+        "right_md": "${0.272727\\ldots = 0.\\dot{2}\\dot{7}}$"
+      },
+      {
+        "wrong_md": "${0.1\\dot{2} = 0.121212\\ldots}$",
+        "why_md": "The dot is over the $2$ only, so only the $2$ repeats.",
+        "right_md": "${0.1\\dot{2} = 0.12222\\ldots}$"
+      },
+      {
+        "wrong_md": "${\\frac{2}{3} = 0.6666666667}$ exactly.",
+        "why_md": "The calculator rounds its last digit.",
+        "right_md": "${\\frac{2}{3} = 0.\\dot{6}}$"
+      }
+    ]
   },
   "questions": [
     {

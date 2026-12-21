@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "The distributive law with fractions",
-    "summary": "Take out a common factor to make a fraction calculation easier."
+    "summary": "Take out a common factor to make a fraction calculation easier.",
+    "notes_md": "## Remember\n\nTake out a **common factor**: the distributive law makes the numbers easier.\n\n$$a \\times b + a \\times c = a \\times (b + c)$$\n\n## Key points\n\n- Look for the same fraction multiplying every part of the calculation.\n- Add (or subtract) the other numbers first, then multiply once by the fraction.\n- A minus stays a minus: ${a \\times b - a \\times c = a \\times (b - c)}$.\n- Take out only a number that is in every part.\n\n## Example\n\n${\\frac{2}{5} \\times 13 + \\frac{2}{5} \\times 7 = \\frac{2}{5} \\times (13 + 7)}$\n\n${= \\frac{2}{5} \\times 20 = 8}$, because ${20 \\div 5 = 4}$ and ${2 \\times 4 = 8}$.\n\n## Watch out\n\n${\\frac{5}{6} \\times 19 - \\frac{5}{6} \\times 7 = \\frac{5}{6} \\times 12 = 10}$. Keep the minus: not ${19 + 7}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{2}{3} \\times 7 + 7 = \\frac{2}{3} \\times 14}$",
+        "why_md": "The second $7$ is not multiplied by ${\\frac{2}{3}}$, so it is not a common factor.",
+        "right_md": "Work it out as ${\\frac{14}{3} + 7 = 11\\frac{2}{3}}$."
+      },
+      {
+        "wrong_md": "${\\frac{2}{5} \\times 13 + \\frac{2}{5} \\times 7 = \\frac{4}{5}}$",
+        "why_md": "Only the fractions were added; the $13$ and $7$ were lost.",
+        "right_md": "${\\frac{2}{5} \\times (13 + 7) = \\frac{2}{5} \\times 20 = 8}$"
+      },
+      {
+        "wrong_md": "${\\frac{5}{6} \\times 19 - \\frac{5}{6} \\times 7 = \\frac{5}{6} \\times 26}$",
+        "why_md": "The minus sign became a plus.",
+        "right_md": "${\\frac{5}{6} \\times (19 - 7) = \\frac{5}{6} \\times 12 = 10}$"
+      }
+    ]
   },
   "questions": [
     {

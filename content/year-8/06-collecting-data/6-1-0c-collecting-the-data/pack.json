@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Collecting the data",
-    "summary": "Choose a method and design a data collection sheet or a fair question."
+    "summary": "Choose a method and design a data collection sheet or a fair question.",
+    "notes_md": "## Remember\n\nChoose a method, design a **data collection sheet** with a column for everything you need, ask **fair** questions, and **trial** it first.\n\n## Key points\n\n- Methods: questionnaire, interview, observation, measurement, or secondary data.\n- In a tally, each group of five marks is $5$.\n- A fair question does not push people to an answer.\n- Answer boxes must not overlap and must leave no gaps.\n\n## Example\n\nTally for bicycle: two groups of five and three single marks.\n\nFrequency: ${5 + 5 + 3 = 13}$.\n\n## Watch out\n\nCheck the total: the frequencies must add up to the number of people asked.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Count a tally group of five as $4$ marks.",
+        "why_md": "The crossing mark is the fifth mark.",
+        "right_md": "Each group is $5$: two groups and $3$ marks make $13$."
+      },
+      {
+        "wrong_md": "\"Everyone agrees school starts too early. Do you agree?\"",
+        "why_md": "It tells people what others think, so it is a leading question.",
+        "right_md": "\"What time do you think school should start?\""
+      },
+      {
+        "wrong_md": "Answer boxes \"$0$ to $2$\" and \"$2$ to $4$\" hours.",
+        "why_md": "An answer of $2$ fits both boxes.",
+        "right_md": "Use classes that do not overlap: ${0 \\le t < 2}$ and ${2 \\le t < 4}$."
+      }
+    ]
   },
   "questions": [
     {

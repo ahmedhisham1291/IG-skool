@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Dividing by a decimal",
-    "summary": "Change a division by a decimal into an equal division by a whole number."
+    "summary": "Change a division by a decimal into an equal division by a whole number.",
+    "notes_md": "## Remember\n\nMultiply **both** numbers by $10$, $100$ or $1000$ until the divisor is a whole number. The answer stays the same.\n\n## Key points\n\n- One decimal place in the divisor: multiply both by $10$.\n- Two decimal places: multiply both by $100$.\n- Do not divide by $10$ at the end: the new division has the same answer.\n- Check by multiplying back.\n\n## Example\n\n${0.36 \\div 0.04}$: multiply both by $100$.\n\n${36 \\div 4 = 9}$. Check: ${9 \\times 0.04 = 0.36}$ ✓\n\n## Watch out\n\nMultiply both numbers by the same amount: ${0.72 \\div 0.9 = 7.2 \\div 9 = 0.8}$, not ${72 \\div 9}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${4.5 \\div 0.9 = 45 \\div 9 = 5}$, then divide by $10$: ${0.5}$.",
+        "why_md": "${45 \\div 9}$ is an equal division, so $5$ is already the answer.",
+        "right_md": "${4.5 \\div 0.9 = 5}$. Check: ${5 \\times 0.9 = 4.5}$ ✓"
+      },
+      {
+        "wrong_md": "${0.72 \\div 0.9 = 72 \\div 9 = 8}$",
+        "why_md": "$0.72$ was multiplied by $100$ but $0.9$ only by $10$.",
+        "right_md": "Multiply both by $10$: ${7.2 \\div 9 = 0.8}$."
+      },
+      {
+        "wrong_md": "Dividing always makes a number smaller.",
+        "why_md": "Dividing by a number between $0$ and $1$ gives a bigger answer.",
+        "right_md": "${18 \\div 0.3 = 180 \\div 3 = 60}$"
+      }
+    ]
   },
   "questions": [
     {

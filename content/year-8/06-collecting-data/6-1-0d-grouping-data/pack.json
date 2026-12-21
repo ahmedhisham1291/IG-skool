@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Grouping data",
-    "summary": "Group data in classes with clear boundaries."
+    "summary": "Group data in classes with clear boundaries.",
+    "notes_md": "## Remember\n\nGroup continuous data in classes like ${150 \\le h < 160}$: the **lower** boundary is **in**, the **upper** is **out**.\n\n## Key points\n\n- Every value must fit in exactly one class.\n- No gaps and no overlaps between classes.\n- A value on a boundary goes in the class that starts with it.\n- Cover every value: from the smallest to the largest.\n\n## Example\n\nClasses ${150 \\le h < 160}$ and ${160 \\le h < 170}$.\n\nA height of ${160\\text{ cm}}$ goes in ${160 \\le h < 170}$.\n\n## Watch out\n\n${160}$ is not in ${150 \\le h < 160}$: the sign $<$ leaves it out.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${160\\text{ cm}}$ goes in ${150 \\le h < 160}$.",
+        "why_md": "${h < 160}$ means less than $160$, so $160$ is not in that class.",
+        "right_md": "It goes in ${160 \\le h < 170}$."
+      },
+      {
+        "wrong_md": "Classes ${0\\text{ to }15}$, ${15\\text{ to }30}$, ${30\\text{ to }45}$.",
+        "why_md": "$15$ and $30$ fit two classes.",
+        "right_md": "${0 \\le t < 15}$, ${15 \\le t < 30}$, ${30 \\le t < 45}$, ${45 \\le t < 60}$."
+      },
+      {
+        "wrong_md": "Count ${16.0}$ s in ${14 \\le t < 16}$.",
+        "why_md": "$16$ is the upper boundary, so it is out.",
+        "right_md": "${16.0}$ goes in ${16 \\le t < 18}$."
+      }
+    ]
   },
   "questions": [
     {
