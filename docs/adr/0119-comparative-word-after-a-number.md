@@ -26,7 +26,7 @@ and applied to stems with no comparison at all.
   record). Only when that verdict is `wrong_unit` or `invalid` is a word looked for
   (`splitComparative`), on the answer with its final full stop dropped and its Arabic-Indic and
   Persian digits read as 0-9 first, so every script meets the same rules (`٤ more` is `4 more`).
-- **One word, set off by spaces, not first.** The answer must hold exactly one of the 26 words as a
+- **One word, set off by whitespace (JavaScript's `\s`), not first.** The answer must hold exactly one of the 26 words as a
   whole word (no letter of any script touching it), anywhere: a second one before or after the
   number (`more 4 less`, `4 more goals more`) leaves the verdict as typed. `4more`, `4 more!` and
   `more 4` are not read. A word the `i` flag matches but that is not one of the 26 in plain
@@ -38,7 +38,9 @@ and applied to stems with no comparison at all.
   only then is it marked together with what follows. So no form of a number after the word is
   ever joined to the one before it: not `4 more 500`, `1 more ٠٠٠`, `1 more ×10^3`,
   `4 more x 10^5`, `37 more ½`, `37 more 1/2` or `4 more ,000`. No sign before the number
-  (`-5 more` is not accepted for 5 or for -5).
+  (`-5 more` is not accepted for 5 or for -5): the part before the word is read after the common
+  clean-up (`cleanMathText`), so every dash it reads as a minus (`–5 more`, `‐5 more`) and `±`
+  count too.
 - **Which word.** With a word the key lists, the answer without it is marked and its verdict is
   used, unless it is `invalid` (then the verdict as typed stands). With an **opposite** of a listed
   word (more/fewer, more/less, greater/less, greater/smaller, bigger/smaller, longer/shorter,
@@ -56,29 +58,40 @@ and applied to stems with no comparison at all.
   word, and the field may list only words its stem contains (or a synonym of one: further and
   farther).
 - **Deploy order.** `numericKeySchema` is strict, so an engine older than this record refuses a
-  key that carries `comparatives`. The functions that carry this engine must reach a project
-  before any content with the field. Lesson publishing already enforces this (docs/adr/0075:
-  "Publish lessons to production" stops until "Production environment" holds the commit's
-  `packages/shared/src`; on test the publish run waits for the server deploy). The panel's pack
-  import follows `main` through Vercel ahead of the production server (adr 0075, Consequences):
-  do not import a pack whose keys carry the field on production before "Production environment"
-  has run.
+  key that carries `comparatives` (the question errors; it fails closed, never accepts). The
+  functions that carry this engine must reach a project before any content with the field.
+  - Lesson publishing enforces this (docs/adr/0075, 0083): "Publish lessons to production" waits
+    for, or stops until, "Production environment" holds the commit's `packages/shared/src`; on
+    test the publish run waits for the server deploy.
+  - The production panel (and its pack import) is held by the Vercel Deployment Check
+    "Production server holds this commit" (docs/adr/0083) once the owner has set it up. Until
+    then the panel follows `main` ahead of the production server: do not import a pack whose keys
+    carry the field on production before "Production environment" has run.
+- **The follow-up content change** (not this record's pull request) must:
+  - wait until "Production environment" holds this commit before its content is published;
+  - remove the comparative words from `units` on every key that gets the field (legacy lists
+    such as `["goals", "more", "more goals"]`): a unit that is a comparative word is accepted as
+    typed, before this rule runs, so `4 more` would stay right on a `["less"]` key; its content
+    check should refuse a key whose `units` hold a comparative word when the field is set;
+  - not give the field to multiplier stems ("3 times more" is ambiguous).
 
 ## Evidence
 
 Proven by tests in CI (`packages/shared/src/marking`):
 
-- `properties.test.ts` (fast-check, generated keys, values split anywhere, ASCII, Arabic-Indic and
+- `comparative.properties.test.ts` (fast-check, generated keys, values split anywhere, ASCII, Arabic-Indic and
   Persian digits, words before and after the number, tails `½`, `1/2`, `×10^3`, `x 10^2`, `/2`,
   `.5`, `,000`, `500`, `e3`, units): a key without the field marks exactly as
   `markNumericAsTyped`; with the field, an answer right as typed keeps its verdict, a verdict other
   than `wrong_unit`/`invalid` is kept, and a new acceptance has one listed word, set off as a
   token, no sign, and a number before it that `markNumericAsTyped` accepts on its own. Run against
   the version first reviewed, this property finds its leaks (`1 taller ٠٠٠` for 1000,
-  `٤.٥ more players longer`) within its 2,000 runs.
-- `comparative.test.ts`: the cases of both reviews.
+  `٤.٥ more players longer`) within its 2,000 runs. The value's minus is written with every dash
+  the clean-up reads, so a sign guard that knows only `-` and `−` is found too (`—4 shorter`),
+  most runs; the third review found that gap (`–3 more` for -3).
+- `comparative.test.ts`: the cases of the three reviews.
 
-Differential (not in CI): the second review's harness, run against this engine on all numeric keys
+Differential (not in CI): the second and third reviews' harnesses, run against this engine on all numeric keys
 of `content/` (with the Learner 9 chapter 14 packs), every key without the field, with
 `["more","longer"]`, with `["less"]` and with its stem's own words; the counts are in the pull
 request. An earlier version of this record claimed "0 unfair acceptances" from a harness that had

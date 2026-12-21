@@ -66,7 +66,16 @@ describe('a key with comparatives: ["more"]', () => {
     expect(result(numeric, players, text)).toEqual({ correct: false, feedback });
   });
 
-  it.each(['-4 more', '−4 more', 'x = -4 more'])('gives no sign leniency: %s', (text) => {
+  it.each([
+    '-4 more',
+    '−4 more',
+    'x = -4 more',
+    '–4 more',
+    '—4 more',
+    '‐4 more',
+    '‑4 more',
+    '±4 more',
+  ])('gives no sign leniency: %s', (text) => {
     expect(result(numeric, players, text).correct).toBe(false);
     expect(result(numeric, more({ value: -4 }), text).correct).toBe(false);
   });

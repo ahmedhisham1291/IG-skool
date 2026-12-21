@@ -22,8 +22,9 @@ export function markNumeric(key: NumericKey, text: string): Verdict {
   if (!key.comparatives || plain.correct) return plain;
   if (plain.feedback !== 'wrong_unit' && plain.feedback !== 'invalid') return plain;
   const split = splitComparative(toAsciiDigits(dropFinalFullStop(text.trim(), true)));
-  // No sign before the number: "-5 more" says neither 5 nor -5 clearly.
-  if (!split || /^[^\d]*[-−]/.test(split.head)) return plain;
+  // No sign before the number: "-5 more" says neither 5 nor -5 clearly. The head is read after
+  // the common clean-up, so every dash it reads as a minus counts here too.
+  if (!split || /^[^\d]*[-±]/.test(cleanMathText(split.head))) return plain;
   const listed = key.comparatives.includes(split.word);
   if (!listed && !isOpposite(split.word, key.comparatives)) return plain;
   const again = markWithoutWord(key, split.head, split.tail);
