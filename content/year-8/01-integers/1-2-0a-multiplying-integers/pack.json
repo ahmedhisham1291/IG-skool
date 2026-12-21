@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Multiplying integers",
-    "summary": "Multiply two integers, including two negatives, with the sign rules."
+    "summary": "Multiply two integers, including two negatives, with the sign rules.",
+    "notes_md": "## Remember\n\nSame signs give a **positive** answer. Different signs give a **negative** answer.\n\n## Key points\n\n- Multiply the sizes first, then decide the sign.\n- ${(-) \\times (-) = (+)}$ and ${(-) \\times (+) = (-)}$.\n- With more factors, count the negatives.\n- An even number of negatives gives a positive product; an odd number gives a negative product.\n\n## Example\n\n${(-2) \\times (-3) \\times (-5)}$: size ${2 \\times 3 \\times 5 = 30}$.\n\nThree negatives is odd, so the answer is ${-30}$.\n\n## Watch out\n\n\"Two negatives make a positive\" is for multiplying, not adding: ${-3 + (-4) = -7}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${(-2) \\times (-3) \\times (-4) = 24}$",
+        "why_md": "The two-factor rule was used on three factors. Three negatives is an odd number.",
+        "right_md": "${(-2) \\times (-3) \\times (-4) = -24}$"
+      },
+      {
+        "wrong_md": "${-3 + (-4) = 7}$",
+        "why_md": "The sign rule is for multiplying and dividing. Adding two negatives goes further below zero.",
+        "right_md": "${-3 + (-4) = -7}$"
+      },
+      {
+        "wrong_md": "${4 \\times (-3)}$ must be bigger than $4$.",
+        "why_md": "A product with a negative factor is negative here, so it is smaller.",
+        "right_md": "${4 \\times (-3) = -12}$"
+      }
+    ]
   },
   "questions": [
     {

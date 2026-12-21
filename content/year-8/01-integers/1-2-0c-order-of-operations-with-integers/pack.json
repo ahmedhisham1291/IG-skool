@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Order of operations with integers",
-    "summary": "Work out a calculation with negatives, brackets and indices in the right order."
+    "summary": "Work out a calculation with negatives, brackets and indices in the right order.",
+    "notes_md": "## Remember\n\n**Brackets**, then **indices**, then $\\times$ and $\\div$ left to right, then $+$ and $-$ left to right.\n\n## Key points\n\n- Put a negative number in brackets when you square it.\n- ${(-5)^2 = 25}$, but ${-5^2 = -25}$.\n- $\\times$ and $\\div$ have the same priority: go left to right.\n- Estimate by rounding to the nearest whole number or $10$, then decide the sign.\n\n## Example\n\n${-2 \\times (5 - 8) \\div 2}$\n\n${= -2 \\times (-3) \\div 2 = 6 \\div 2 = 3}$\n\n## Watch out\n\nDo not always multiply first: ${-20 \\div 4 \\times (-2) = (-5) \\times (-2) = 10}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${-5^2 = 25}$",
+        "why_md": "Without brackets only the $5$ is squared, and the minus stays.",
+        "right_md": "${-5^2 = -(5^2) = -25}$, but ${(-5)^2 = 25}$."
+      },
+      {
+        "wrong_md": "${-20 \\div 4 \\times (-2) = -20 \\div (-8) = 2.5}$",
+        "why_md": "$\\times$ and $\\div$ have the same priority; the multiplication was done first.",
+        "right_md": "Left to right: ${(-5) \\times (-2) = 10}$"
+      },
+      {
+        "wrong_md": "${-2 \\times 5 - 8 \\div 2 = -2 \\times (-3) \\div 2 = 3}$",
+        "why_md": "With no brackets, the subtraction is done last, not first.",
+        "right_md": "${-10 - 4 = -14}$"
+      }
+    ]
   },
   "questions": [
     {

@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Prime numbers",
-    "summary": "Tell whether a number is prime: it has exactly two factors."
+    "summary": "Tell whether a number is prime: it has exactly two factors.",
+    "notes_md": "## Remember\n\nA **prime** number has exactly two factors: $1$ and itself.\n\n## Key points\n\n- $1$ is not prime: it has only one factor.\n- $2$ is the only even prime.\n- A number with more than two factors is **composite**.\n- To test a number, try dividing by the primes $2$, $3$, $5$, $7$, …\n- The primes up to $20$: $2$, $3$, $5$, $7$, $11$, $13$, $17$, $19$.\n\n## Example\n\nIs $29$ prime? It does not divide by $2$, $3$, $5$ or $7$.\n\nSo $29$ has only the factors $1$ and $29$: it is prime.\n\n## Watch out\n\nOdd does not mean prime: ${9 = 3 \\times 3}$ and ${21 = 3 \\times 7}$ are odd but not prime.\n",
+    "mistakes": [
+      {
+        "wrong_md": "$1$ is a prime number.",
+        "why_md": "A prime needs exactly two different factors. $1$ has only one factor, so it is neither prime nor composite.",
+        "right_md": "The smallest prime is $2$."
+      },
+      {
+        "wrong_md": "$27$ is odd, so it is prime.",
+        "why_md": "Being odd is not enough. $27$ divides by $3$: ${27 = 3 \\times 9}$.",
+        "right_md": "$27$ is composite. Test every odd number by dividing by small primes."
+      },
+      {
+        "wrong_md": "$2$ is even, so it is not prime.",
+        "why_md": "$2$ has exactly two factors, $1$ and $2$.",
+        "right_md": "$2$ is prime, and it is the only even prime."
+      }
+    ]
   },
   "questions": [
     {

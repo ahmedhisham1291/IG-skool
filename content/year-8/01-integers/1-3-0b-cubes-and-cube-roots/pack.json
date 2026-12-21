@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Cubes and cube roots",
-    "summary": "Cube an integer and find a cube root, positive or negative."
+    "summary": "Cube an integer and find a cube root, positive or negative.",
+    "notes_md": "## Remember\n\nCubing **keeps the sign**, so every number has exactly **one** cube root, with the same sign.\n\n## Key points\n\n- ${n^3 = n \\times n \\times n}$\n- A negative cubed stays negative: ${(-4)^3 = 16 \\times (-4) = -64}$.\n- ${\\sqrt[3]{1000} = 10}$ and ${\\sqrt[3]{-1000} = -10}$.\n- Know the cubes: $1$, $8$, $27$, $64$, $125$, $1000$.\n- ${x^3 = n}$ has one solution, positive or negative like $n$.\n\n## Example\n\nWork out each root first, then subtract.\n\n${\\sqrt[3]{27} - \\sqrt{25}}$\n\n${= 3 - 5 = -2}$\n\n## Watch out\n\nA cube root has one answer, not two: ${\\sqrt[3]{-1000}}$ is only $-10$, because ${10^3 = 1000}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\sqrt[3]{-1000} = 10}$ or $-10$",
+        "why_md": "${10^3 = 1000}$, not $-1000$. Cubing keeps the sign, so there is only one cube root.",
+        "right_md": "${\\sqrt[3]{-1000} = -10}$"
+      },
+      {
+        "wrong_md": "${(-4)^3 = 64}$",
+        "why_md": "Three negative factors give a negative answer.",
+        "right_md": "${(-4)^3 = (-4) \\times (-4) \\times (-4) = -64}$"
+      },
+      {
+        "wrong_md": "${2^3 = 6}$",
+        "why_md": "Cubing means multiplying three $2$s, not $2 \\times 3$.",
+        "right_md": "${2^3 = 2 \\times 2 \\times 2 = 8}$"
+      }
+    ]
   },
   "questions": [
     {

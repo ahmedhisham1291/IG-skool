@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Estimating roots",
-    "summary": "Estimate a square or cube root between two whole numbers."
+    "summary": "Estimate a square or cube root between two whole numbers.",
+    "notes_md": "## Remember\n\nTo estimate a root, find the **square numbers either side**: ${49 < 50 < 64}$, so $\\sqrt{50}$ is between $7$ and $8$.\n\n## Key points\n\n- List the squares: $36$, $49$, $64$, $81$, $100$.\n- The root lies between their square roots.\n- Closer to which square? Then the root is closer to that number.\n- Cube roots work the same way with cubes: $27$, $64$, $125$.\n\n## Example\n\n${36 < 40 < 49}$, so $\\sqrt{40}$ is between $6$ and $7$.\n\n$40$ is much nearer $36$, so ${\\sqrt{40} \\approx 6.3}$.\n\n## Watch out\n\nA square root is not half the number: $\\sqrt{50}$ is about $7$, not $25$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\sqrt{50} = 25}$",
+        "why_md": "$25$ is half of $50$. Check: ${25^2 = 625}$, far too big.",
+        "right_md": "${49 < 50 < 64}$, so ${7 < \\sqrt{50} < 8}$."
+      },
+      {
+        "wrong_md": "${\\sqrt{40} \\approx 6.5}$, because it is between $6$ and $7$.",
+        "why_md": "$40$ is $4$ above $36$ but $9$ below $49$, so it is nearer $6$.",
+        "right_md": "${6.3^2 = 39.69}$, so ${\\sqrt{40} \\approx 6.3}$."
+      },
+      {
+        "wrong_md": "${\\sqrt[3]{100}}$ is between $9$ and $10$.",
+        "why_md": "Those come from the squares. A cube root needs the cubes.",
+        "right_md": "${64 < 100 < 125}$, so ${4 < \\sqrt[3]{100} < 5}$."
+      }
+    ]
   },
   "questions": [
     {
