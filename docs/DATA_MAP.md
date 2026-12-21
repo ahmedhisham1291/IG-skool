@@ -50,6 +50,18 @@ Answer keys and solutions are in `question_keys`, readable by editors and admins
 | Weekly report record (parent, week, kid count) | `weekly_reports` | One report a week | Until the parent is deleted | Functions only |
 | Preferences | `notification_prefs` | Push and email choices | Until deleted | The user |
 
+## Payments (docs/adr/0085; nothing is charged while `free_period` is on)
+
+| Data | Where | Why | Kept | Who reads it |
+| --- | --- | --- | --- | --- |
+| Free weeks a family has used (0 to 3) | `family_billing` | Three free weeks per family for life, also after a child is removed | Until the parent is deleted (cascade) | The parent, admin; written by functions only |
+| A kid's access: kind (trial, pro, grant), dates | `entitlements` | Who may open content once `free_period` is off | Until the kid is deleted (cascade) | The kid, the parent, admin; written by functions only |
+| The family's subscription: plan, status, provider and its reference, dates | `subscriptions` | Paid places | Until the parent is deleted (cascade) | The parent, admin; written by functions only |
+| Payment intents: parent, plan, provider, amount, times | `billing_intents` | Binding a purchase to the family | Until the parent is deleted (cascade) | Functions only (service role) |
+| Payments: parent, plan, provider transaction reference, amount, currency, times | `billing_payments` | The family's payment record | Until the parent is deleted (cascade) | The parent, admin; written by functions only |
+| Provider events seen: provider, event id, kind, time (no person) | `billing_events` | A webhook is applied once | No retention yet | Functions only (service role) |
+| Keyed hashes (HMAC-SHA-256 under `TRIAL_MEMORY_KEY`) of a deleted parent's email, Apple or Google account and verified WhatsApp number, with the free weeks used (a family that used none leaves no row) | `trial_memory` | A new account of the same person does not get three more free weeks | Only while `TRIAL_MEMORY_KEY` is set (SETUP.md, step 3a: not on production before the privacy policy names it): 12 months after the deletion; an expired row is removed at the next remembered deletion, not by `prune_old_rows()` | Functions only (service role) |
+
 ## Audit log
 
 `public.audit_log` keeps privileged actions (who, what, which id, when) for accountability. Its
@@ -68,7 +80,11 @@ progress, class membership, attachments, notifications, push tokens and tickets,
 weekly reports, Auth identities, factors and sessions. The functions then remove the users'
 entries from Auth's audit trail, and the files of the kid's attachments are removed by
 storage-cleanup within about 10 minutes. What is kept: `audit_log` entries with ids only (above),
-and rate-limit windows for at most 2 days. The CI test `abuse: delete-family leaves no row...`
+and rate-limit windows for at most 2 days; and, only while `TRIAL_MEMORY_KEY` is set, the
+`trial_memory` hashes of the parent's email, Apple or Google account and verified WhatsApp number
+for 12 months, with the number of free weeks used and nothing else (Payments, above). Today's
+privacy policy does not name them, so the key stays unset on production until it does (SETUP.md,
+step 3a). The CI test `abuse: delete-family leaves no row...`
 checks every uuid column of every table in `public` and `auth` after a deletion.
 
 Backups of the hosted database keep deleted data until they expire (Supabase: 7 days on Pro,
@@ -85,7 +101,7 @@ longer with point-in-time recovery). The privacy policy must say so.
 | Mux | Videos (no personal data); viewers' IP addresses through playback | Video | Mux Data is not used; no viewer ids are sent |
 | Cloudflare Turnstile | Browser and device signals of people signing in | Bot protection | DPA |
 | Sentry (W21, when `SENTRY_DSN` is set) | Error events; from the phone only while an adult is signed in (W174, adr 0105) | Monitoring | Scrub user data; no replays; DPA before production |
-| Expo Observe (EAS; **off since W174**, only in a build made with `APP_OBSERVE=on`, `apps/mobile/src/lib/observe.ts`, adr 0105) | Native crash reports, start-up and screen times, an installation id; no network traces, routes or ids of ours | Crash and performance monitoring | DPA (Expo); privacy answers in docs/store/app-store-checklist.md, section 4 |
+| Expo Observe (EAS; **off since W174**, only in a build made with `APP_OBSERVE=on`, and then only while an adult is signed in since #298, `apps/mobile/src/lib/observe.ts`, adr 0105) | Native crash reports, start-up and screen times, an installation id; no network traces, routes or ids of ours | Crash and performance monitoring | DPA (Expo); privacy answers in docs/store/app-store-checklist.md, section 4 |
 | EAS Update and EAS Build (Expo) | The app's code; the phone's request for updates (IP address, a random installation id `EAS-Client-ID`, app and runtime version, a failed update's id) | Building the app and sending app updates | DPA (Expo) |
 | Vercel (hosts the web panel) | Requests to the panel: IP address, staff sessions in cookies, pages | Hosting the web panel | Region, DPA, log retention |
 | Apple and Google sign-in | The parent's choice to sign in with them; they return an id, the email and the name | Sign-in | Their own terms; nothing is sent beyond the sign-in itself |

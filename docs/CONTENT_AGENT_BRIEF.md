@@ -2,14 +2,16 @@
 
 The one file to read before you make lesson content for IG Skoool: notes, quizzes, exams, labs,
 diagrams and videos. Every rule you need is here, with its exact values. The linked documents
-only give more depth. Values were taken from the code on `main` on 14 Dec 2026; where a doc and
+only give more depth. Values were taken from the code on `main` on 14 Dec 2026, and those of the lesson model (quiz,
+chapter exam, coming soon) on 21 Dec 2026; where a doc and
 the code disagree, the code wins.
 
 Each rule names what enforces it: a check that fails CI or the publish run, or "by eye" when no
 script can see it. "CI" means the pull request's checks.
 
 IG Skoool is a maths app for kids aged about 11 to 18 in Egyptian IG schools, Year 7 to Year 12.
-Everything is in English. A lesson has notes, one video, one lab, one quiz and one exam.
+Everything is in English. A one-topic lesson has notes, one video, maybe one lab, and one quiz;
+the exam belongs to the chapter (docs/adr/0112).
 
 ## Rules that come first
 
@@ -53,7 +55,7 @@ by the coordinator session, not by you, unless you are told otherwise.
 
 ```
 content/year-<n>/<NN>-<unit-name>/<u>-<l>-<lesson-name>/
-  pack.json            notes, questions, keys, quiz, exam           (you write)
+  pack.json            notes, questions, keys, quiz                 (you write)
   answer-checks.json   typed answers you checked, by question ref   (you write)
   README.md            what the lesson is, sources and licences     (you write)
   lab.html             the interactive lab                          (you write)
@@ -139,8 +141,8 @@ listed shows only in its own folder's unit. A wrong file (a lesson listed twice,
 that does not exist, a book or a unit number twice) stops the publish run before anything is sent.
 Enforced: schema (`yearBooksSchema`) and publish run (CI runs it dry).
 
-README: one paragraph saying what the lesson holds (number of questions, quiz and exam sizes,
-time limit, diagrams, lab steps, video length), then "Sources and licences": fonts Jost and Inter
+README: one paragraph saying what the lesson holds (number of questions, quiz size,
+diagrams, lab steps, video length), then "Sources and licences": fonts Jost and Inter
 (SIL Open Font License 1.1), KaTeX (MIT), the narration voice, and any other source. Brand guard
 reads READMEs too.
 
@@ -158,9 +160,10 @@ everywhere. Whole file at most 1 000 000 bytes. Enforced by: the schema in CI
 | `lesson.summary` | plain text | up to 500; no Markdown, no `$` (the four lessons: 148 to 252) |
 | `lesson.notes_md` | Markdown with LaTeX | up to 100 000 (the four lessons: about 7 000 to 8 200) |
 | `lesson.lab_slug` | text | leave out (section 2) |
+| `lesson.coming_soon` | `true` | optional: a lesson of the map with nothing yet; no quiz or exam (section 3, "Quiz and exam"; docs/adr/0117) |
 | `questions` | list | 1 to 200 |
-| `quiz` | `{ title, questions: [{ ref, marks? }] }` | 1 to 100 items |
-| `exam` | `{ title, time_limit_s?, max_attempts?, questions: [{ ref, marks? }] }` | `time_limit_s` 60 to 14 400; `max_attempts` 1 to 10; 1 to 100 items |
+| `quiz` | `{ title, questions: [{ ref, marks?, slot? }] }` | 1 to 100 items |
+| `exam` | `{ title, time_limit_s?, max_attempts?, questions: [{ ref, marks?, slot? }] }` | the schema still reads a lesson exam (`time_limit_s` 60 to 14 400; `max_attempts` 1 to 10; 1 to 100 items); a one-topic lesson has none: do not write one |
 
 A question:
 
@@ -186,7 +189,7 @@ A question:
   slot test the same skill at the same difficulty and carry the same marks. A lesson quiz shows 8
   slots with at least 2 alternatives each (3 preferred, so 16 to 24 quiz questions); a chapter
   exam totals 40 marks a try with at least 2 alternatives a slot (80 marks of exam questions).
-- Titles: `"<Lesson title>: practice"` and `"<Lesson title>: exam"` (the four lessons).
+- Quiz title: `"<Lesson title>: practice"` (the four lessons).
 - Question images: a pack cannot carry them. Put pictures in the notes, or describe the figure in
   the stem.
 
@@ -253,28 +256,33 @@ Key rules:
 
 ### Quiz and exam
 
-| | Quiz | Exam |
-| --- | --- | --- |
-| Purpose | practice | the lesson's grade (best exam percentage) |
-| Tries | unlimited | `max_attempts`: `2` |
-| Time | none | `time_limit_s`: `1800` (30 minutes) |
-| Feedback | right or wrong and the worked solution after each answer | score and which answers were wrong; solutions only after the last attempt or a full-marks attempt |
-| Questions | at least 10 (the four lessons: 12 or 13, 15 to 19 marks) | at least 10, totalling exactly **30 marks** (the four lessons: 14 to 19 questions) |
-| Level mix | mostly `level-1`, some `level-2`, at most 3 `level-3` | by marks, about 9 `level-1`, 13 `level-2` and 8 `level-3` (30%, 45%, 25%); the coordinator's proposal, the owner may adjust it. Lessons 1.3 and 1.4: 9, 13, 8; lesson 1.2: 8, 12, 10; lesson 1.1: 2, 16, 12 |
+A one-topic lesson has a quiz and no exam; the exam belongs to the chapter (`unit-test.json`,
+section "End-of-unit tests"; docs/adr/0112). Do not write an `exam` in a lesson pack.
 
-- Every lesson exam is 30 minutes with 2 attempts (the owner's decision). Write
-  `"time_limit_s": 1800` and `"max_attempts": 2` in every exam; never rely on the default. Left
-  out, the admin's default applies on the first import only (the product default is 30 minutes
-  and 2 attempts since W66a, but an admin can change it). Every lesson under `content/` sets `1800` and `2`.
-- A lesson is complete when 90% of its video is watched and its exam is submitted once.
-- A quiz has at least 10 questions and an exam at least 10 (the owner's decision). More are welcome
-  when the questions are good and needed; there is no upper limit beyond the schema's 100.
-- Every lesson exam totals exactly 30 marks (the owner's decision). Reach 30 with more questions,
-  never by raising the marks of a question beyond its steps.
-- Enforced: the content check (`node tooling/content-check/check.mjs`, CI) fails a pack whose quiz
-  or exam has fewer than 10 questions or whose exam does not total 30 marks
-  (`LESSON_ASSESSMENT_MIN_QUESTIONS` and `LESSON_EXAM_MARKS` in
-  `packages/shared/src/lesson-pack/course-rules.ts`). The level mix is by eye.
+| | Lesson quiz | Chapter exam (`unit-test.json`) |
+| --- | --- | --- |
+| Purpose | practice; the lesson's grade (best quiz percentage) | the chapter's grade (best exam percentage) |
+| Tries | unlimited | `max_attempts`: `2` |
+| Time | none | `time_limit_s`: `2700` (45 minutes), or `2100` (35 minutes) for a smaller chapter |
+| Feedback | right or wrong and the worked solution after each answer | score and which answers were wrong; solutions only after the last attempt or a full-marks attempt |
+| Questions | at least 3 (`LESSON_MIN_QUIZ`); 8 slots of 2 to 3 alternatives preferred (section 3, `slot`) | **40 marks** a try, or **30 marks** for a smaller chapter; never below 30 |
+| Level mix | mostly `level-1`, some `level-2`, at most 3 `level-3` | by eye, across the chapter's lessons |
+
+- A lesson is complete when its video, if it has a ready one, is watched to 90% and its quiz, if it
+  has a published one, is submitted once (`supabase/functions/_shared/attempts.ts`). A lesson with
+  neither is not completable and is not counted.
+- A lesson of the map that has nothing yet is a coming-soon pack: `"lesson": { ..., "coming_soon":
+  true }` with the map's title and idea, and no quiz or exam (docs/adr/0117; the schema refuses
+  one). It is published and shown as coming soon. Remove the flag in the same change that adds a
+  quiz of at least 3 questions; until then keep any questions you have as spares.
+- The chapter exam sizes (40 marks, 45 minutes, 2 attempts; or 30, 35 and 2) are the owner's rule.
+  Write `"time_limit_s"` and `"max_attempts"` in every `unit-test.json`; never rely on the default.
+- Enforced: the content check (`node tooling/content-check/check.mjs`, CI) fails a one-topic pack
+  that is not coming soon and whose quiz has fewer than 3 questions (`LESSON_MIN_QUIZ` in
+  `packages/shared/src/lesson-pack/course-rules.ts`; slots count once each). With slots it fails a
+  slot with fewer than 2 alternatives and warns on fewer than preferred, on a quiz of other than 8
+  slots and on a chapter exam of other than 40 marks a try (`packages/shared/src/pools/rules.ts`).
+  The level mix is by eye.
 - A single-choice question is worth 1 mark. The content check warns (does not fail) on one worth
   more, in the question or in its quiz or exam item.
 - The four lessons have 32 to 37 questions in their packs.
@@ -451,8 +459,8 @@ locked WebView on the phone and a sandboxed frame on the web, with no network.
 | Same shape as the four labs: a few guided steps, then about 6 practice challenges that report progress | by eye |
 
 **Labs and completion** (decided by the coordinator, as the owner left the choice). A lab does not count
-towards completing a lesson. Completion stays the clear server-checked rule: 90% of the video
-watched and the exam submitted once. Lab progress lives only on the phone, and a completion flag
+towards completing a lesson. Completion stays the clear server-checked rule: 90% of a ready video
+watched and the published quiz submitted once. Lab progress lives only on the phone, and a completion flag
 sent by the app would be easy to fake, while completion is written only by Edge Functions. Labs are
 for exploring, and making completion depend on them would block kids on older or slower phones. A
 possible later item, not decided: record that a lab was opened, so a parent can see it, without
@@ -738,15 +746,15 @@ import, `voice=recording_<from> rates=[...]`, `quality={...}` with `caption_sync
 `step_sync_s`, `tracks=...`, and `lesson=published`, `lesson=draft(video_not_ready)` or
 `lesson=kept_hidden`. A failed lesson does not stop the others; the run ends red.
 
-**A lesson is done** when it is published on the test project with notes, quiz, exam and lab, and
+**A lesson is done** when it is published on the test project with notes, quiz and lab, and
 with a voiced video that passed the sync check (0.3 s) and the layout check.
 
 ## 12. Reporting to the owner
 
 The owner is not an engineer. For each lesson, say in plain words:
 
-- What was made: notes (number of worked examples and diagrams), questions (count, quiz and exam
-  sizes, marks, time limit), the lab (its steps), the video (scenes, length).
+- What was made: notes (number of worked examples and diagrams), questions (count, quiz size,
+  marks), the lab (its steps), the video (scenes, length).
 - What was checked, and how: which checks ran and passed, the key check, the stills you looked at,
   the sync numbers of the publish run.
 - What was only read, not proven (for example "the lab was not tried on a real phone").
@@ -765,14 +773,15 @@ Never:
 
 ## End-of-unit tests
 
-Decided by the owner: each unit ends with one test, built from the lessons' spare questions. The
+Decided by the owner: each chapter (unit) ends with one test, its chapter exam, built from the
+lessons' spare questions; a chapter without enough questions has none yet (docs/adr/0112). The
 first one is Year 8 Unit 1: `content/year-8/01-integers/unit-test.json`. Format:
 docs/LESSON_PACK.md, "Unit tests"; decision: docs/adr/0067; publishing: docs/CONTENT_PIPELINE.md,
 "End-of-unit tests". Schema: `packages/shared/src/lesson-pack/unit-test.ts`.
 
 ### Spare questions
 
-- Every lesson pack carries spare questions: in `questions`, but in neither the quiz nor the exam.
+- Every lesson pack carries spare questions: in `questions`, but not in the quiz.
   Keep them in the pack. Write about 6 per lesson, spread over `level-1`, `level-2` and `level-3`,
   to the same standard as exam questions (sections 3 and 4). They exist for the unit test. The
   four Year 8 Unit 1 lessons have 6, 5, 7 and 6.
@@ -783,7 +792,8 @@ docs/LESSON_PACK.md, "Unit tests"; decision: docs/adr/0067; publishing: docs/CON
   lesson folders. Optional: `unit-test-checks.json` beside it.
 - It becomes one exam of the unit's section, shown to kids after the unit's lessons.
 - Decided by the owner: the test stays **locked for a kid until the kid has completed every
-  published lesson of the unit** (90% of the video watched and the exam submitted once). The phone
+  completable lesson shown in the chapter**, its own and the ones placed in it (a ready video
+  watched to 90% and the published quiz submitted once; a coming-soon lesson does not count). The phone
   shows "x of y lessons done" until then, and the server refuses to start it (`unit_test_locked`;
   docs/adr/0070). An attempt already open may finish.
 - The **unit folder is the test's identity** (`year-8/01-integers`). Edit the file in place to
@@ -799,8 +809,8 @@ check) and the publish run.
 | --- | --- | --- |
 | `format` | text | exactly `"ig-skool/unit-test"` |
 | `version` | number | exactly `1` |
-| `title` | plain text | 1 to 160 characters: `"<Unit title>: end-of-unit test"` |
-| `time_limit_s` | whole number | 60 to 14 400. Left out: the admin's exam default (30 minutes until changed). Always set it (below) |
+| `title` | plain text | 1 to 160 characters: `"Chapter <n>: <Unit title> exam"` (every file under `content/` today) |
+| `time_limit_s` | whole number | 60 to 14 400. Left out: the admin's exam default (30 minutes until changed). Always set it: `2700`, or `2100` for a smaller chapter (below) |
 | `max_attempts` | whole number | 1 to 10. Left out: the admin's default (2 until changed). Always set it: `2` |
 | `questions` | list | optional: the test's own questions, written exactly like a pack's questions (section 3), refs unique in the file |
 | `items` | list | 1 to 100, in the order kids see them |
@@ -854,32 +864,33 @@ in the same pull request.
   `test=would_import` in a dry run.
 - The test is published only when **every lesson of the unit is published**, and then stays
   published (staff can hide it in the panel).
-- It does not count towards lesson completion. Its grade is the best percentage. Solutions follow
-  the lesson exam rule: after the last attempt or a full-marks attempt.
+- It does not count towards lesson completion. Its best percentage is the chapter's grade.
+  Solutions: after the last attempt or a full-marks attempt.
 
 ### Content rules for a unit test (the owner's)
 
 | Rule | Enforced by |
 | --- | --- |
 | Built from the lessons' spare questions | check (spares only without `reuse`) |
-| About 16 to 20 questions | by eye |
-| Every lesson of the unit represented, in balance (Year 8 Unit 1: 5, 4, 5 and 4 questions from its four lessons) | by eye |
+| 40 marks a try, or 30 for a smaller chapter; never below 30 | by eye; the content check warns on a pooled exam of other than 40 |
+| Every lesson of the unit represented, in balance | by eye |
 | Ordered easier to harder (`level-1` first, `level-3` last) | by eye |
 | `"max_attempts": 2` | by eye |
-| `time_limit_s`: about 1.5 minutes per mark, rounded up to a whole 5 minutes. Year 8 Unit 1: 36 marks, 54 minutes, rounded up to 55: `3300` | by eye |
+| `time_limit_s`: `2700` (45 minutes) for 40 marks, `2100` (35 minutes) for 30 | by eye |
 | No "always, sometimes or never true" questions | by eye |
 
 ### Example (shortened)
 
-The shape of `content/year-8/01-integers/unit-test.json`, cut to 4 of its 18 items, plus one own
-question to show that form (the real file has none):
+The shape of an older version of `content/year-8/01-integers/unit-test.json`, cut to 4 items, plus
+one own question to show that form (the real file has none; today it is "Chapter 1: Integers exam",
+`2700`, 26 items of 40 marks):
 
 ```json
 {
   "format": "ig-skool/unit-test",
   "version": 1,
   "title": "Integers: end-of-unit test",
-  "time_limit_s": 3300,
+  "time_limit_s": 2700,
   "max_attempts": 2,
   "questions": [
     {
@@ -916,10 +927,10 @@ With its `unit-test-checks.json`:
 Unit: content/year-__/__-__________/unit-test.json
 
 [ ] Every lesson of the unit is in the same pull request or already merged
-[ ] format, version, title "<Unit title>: end-of-unit test"
-[ ] About 16 to 20 items, every lesson in balance, easier to harder
+[ ] format, version, title "Chapter <n>: <Unit title> exam"
+[ ] 40 marks a try (30 for a smaller chapter), every lesson in balance, easier to harder
 [ ] Spare questions only; no "reuse" without the owner's word
-[ ] max_attempts 2; time_limit_s = 1.5 min per mark, rounded up to 5 min
+[ ] max_attempts 2; time_limit_s 2700 for 40 marks, 2100 for 30
 [ ] No "always, sometimes or never true" question
 [ ] Own questions (if any): worked solution, level tag, unit-test-checks.json
 [ ] Key check, content check and dry run pass; the unit folder was not renamed
@@ -936,17 +947,15 @@ Layout
 
 Pack
 [ ] pack.json passes the schema; no lab_slug; calculator and tags on every question
-[ ] Quiz at least 10 questions (mostly level 1); exam at least 10 (levels 1 to 3)
-[ ] Exam totals exactly 30 marks; level mix about 9, 13, 8 marks
-[ ] No question in both quiz and exam
-[ ] Exam sets "time_limit_s": 1800 and "max_attempts": 2
+[ ] Quiz at least 3 questions (mostly level 1), 8 slots preferred; no exam in the pack
+[ ] Or: "coming_soon": true with no quiz, until the quiz has 3 questions
 [ ] No "always, sometimes or never true" question anywhere
 [ ] About 6 spare questions (levels 1 to 3) for the end-of-unit test
 [ ] Every key solved by hand; answer-checks.json has likely right forms and mistakes
 [ ] Key check passes
 [ ] Worked solution on every question
 [ ] No give-aways; one clear answer; plausible distractors; marks follow steps
-[ ] No exam question on a special case the lesson does not teach
+[ ] No question on a special case the lesson does not teach
 
 Texts
 [ ] Content check passes; titles and summary plain text
@@ -981,6 +990,6 @@ Narration
 [ ] Handed over by the coordinator; publish run voiced, sync at most 0.3 s
 
 Done
-[ ] Published on the test project with notes, quiz, exam, lab and voiced video
+[ ] Published on the test project with notes, quiz, lab and voiced video
 [ ] Report sent to the owner
 ```

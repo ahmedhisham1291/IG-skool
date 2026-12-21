@@ -283,3 +283,9 @@ unchanged.
   simpler one was taken. The kid's own Learn page still lists recap items as optional viewing.
 - The class grid is checked whole (`isCompleteGrid`, adr 0079) on the rows as they arrive, recap
   rows included, and the recap rows are left out after that check.
+
+## Addendum, 21 December 2026: lessons with nothing yet are shown (docs/adr/0117)
+
+Replaced by docs/adr/0117 (W204): "a lesson with nothing to use yet is not created" no longer
+holds. Every lesson of the map is published, the empty ones as coming soon (`coming_soon` in the
+pack, no quiz); they are not completable, so they are not counted and do not lock a chapter exam.

@@ -1,7 +1,7 @@
 # Content pipeline: from a lesson folder to a published lesson
 
 A lesson lives in the repository as a folder `content/year-<n>/<unit>/<lesson>/` with `pack.json`
-(notes, questions, quiz, exam), `diagrams/`, `lab.html` and `video/` (`script.md`, `scenes.js`).
+(notes, questions, quiz; a lesson exam only in an older pack), `diagrams/`, `lab.html` and `video/` (`script.md`, `scenes.js`) or `video-rich/` (docs/adr/0116).
 The **Publish lessons** workflow puts it on the test project with no hand step (W48,
 docs/adr/0052-publishing-lessons-from-the-repository.md).
 
@@ -31,8 +31,10 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**`, `tooling/
    the hash of the last imported pack, video and captions). Anything unchanged is skipped.
 4. **Pack.** A new folder is imported exactly like the panel's Lesson packs page (a draft lesson
    with its questions, quiz and exam, and its pictures). The subject is the year's
-   ("Mathematics", slug `mathematics-year-8` for Year 8), the section is the unit folder
-   (`01-integers` becomes "Integers", position 1), the lesson's place follows the folder order, and
+   ("Mathematics", slug `mathematics-year-8` for Year 8), the section is the unit folder: its
+   title is the main book's own title in the year's `books.json` ("Expressions, formulae and
+   equations", docs/adr/0117), else the folder name (`01-integers` becomes "Integers"), and its
+   position is the folder number, the lesson's place follows the folder order, and
    `lab_slug` is `y<year>-<lesson folder>` when the folder has `lab.html`. A unit listed in the
    year's `courses.json` goes into that extra course instead (see "Several courses in one year"). A changed pack updates
    the **same** lesson (see "Kids' attempts" below).
