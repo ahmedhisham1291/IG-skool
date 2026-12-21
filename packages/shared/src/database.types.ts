@@ -3050,6 +3050,7 @@ export type Database = {
         Row: {
           best_exam_pct: number | null;
           best_quiz_pct: number | null;
+          completable: boolean | null;
           completed_at: string | null;
           exam_attempts_used: number | null;
           exam_max_attempts: number | null;
@@ -3318,6 +3319,7 @@ export type Database = {
         Returns: {
           best_exam_pct: number | null;
           best_quiz_pct: number | null;
+          completable: boolean | null;
           completed_at: string | null;
           exam_attempts_used: number | null;
           exam_max_attempts: number | null;
@@ -3480,6 +3482,7 @@ export type Database = {
         Returns: {
           best_exam_pct: number | null;
           best_quiz_pct: number | null;
+          completable: boolean | null;
           completed_at: string | null;
           exam_attempts_used: number | null;
           exam_max_attempts: number | null;
@@ -3604,6 +3607,7 @@ export type Database = {
         Returns: {
           best_exam_pct: number | null;
           best_quiz_pct: number | null;
+          completable: boolean | null;
           completed_at: string | null;
           exam_attempts_used: number | null;
           exam_max_attempts: number | null;

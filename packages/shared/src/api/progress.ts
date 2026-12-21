@@ -86,6 +86,11 @@ export const lessonProgressRow = z.object({
   status: lessonStatusSchema,
   /** The lesson's kind (#300); missing from a server before it, which is read as 'lesson'. */
   kind: lessonKindSchema.optional(),
+  /**
+   * Whether the lesson has something to complete (v_completable_lessons, docs/adr/0117): false
+   * for a coming-soon lesson and a recap item. Missing from a server before it: the row counts.
+   */
+  completable: z.boolean().optional(),
 });
 
 /** class_progress_by_kid: one row per kid of the class, with that kid's class_lesson_progress rows. */
@@ -181,10 +186,10 @@ export type AttemptHistoryRow = z.infer<typeof attemptHistoryRow>;
 export type KidSummaryRow = z.infer<typeof kidSummaryRow>;
 
 /**
- * Whether a row is a one-topic lesson that counts, written once for every screen of a parent or
- * a teacher (docs/adr/0112): a recap item is optional viewing that never completes and is never
- * counted, so their lists, grids and exports leave it out, as their "X of Y" already does. A row
- * without a kind (a server before #300) is a lesson.
+ * Whether a row is a one-topic lesson, written once for the parent's screens (docs/adr/0112): a
+ * recap item is optional viewing that never completes and is never counted, so their lists leave
+ * it out, as their "X of Y" already does. A coming-soon lesson stays: the parent sees it as coming
+ * soon (docs/adr/0117). A row without a kind (a server before #300) is a lesson.
  */
 export function isCountedLesson(row: { kind?: LessonKind | null | undefined }): boolean {
   return row.kind !== 'recap';
@@ -195,6 +200,27 @@ export function countedLessons<T extends { kind?: LessonKind | null | undefined 
   rows: readonly T[],
 ): T[] {
   return rows.filter(isCountedLesson);
+}
+
+/**
+ * Whether a teacher's list shows and counts a row, written once for the teacher's screens and
+ * exports on the phone and the panel: a one-topic lesson (`isCountedLesson`) with something to
+ * complete. A coming-soon lesson has no status or grade to report yet and the server's "X of Y"
+ * leaves it out (docs/adr/0117), so their lists, grids and exports do too. A row without
+ * `completable` (a server before the column) counts.
+ */
+export function isTrackedLesson(row: {
+  kind?: LessonKind | null | undefined;
+  completable?: boolean | null | undefined;
+}): boolean {
+  return isCountedLesson(row) && row.completable !== false;
+}
+
+/** The rows a teacher's list shows and counts (`isTrackedLesson`), in the order given. */
+export function trackedLessons<
+  T extends { kind?: LessonKind | null | undefined; completable?: boolean | null | undefined },
+>(rows: readonly T[]): T[] {
+  return rows.filter(isTrackedLesson);
 }
 
 /**

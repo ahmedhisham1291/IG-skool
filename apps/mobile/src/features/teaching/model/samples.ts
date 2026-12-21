@@ -92,6 +92,8 @@ function lessonRow(
     completed_at: done ? '2026-12-01T17:00:00Z' : null,
     last_activity_at: kid.last_activity_at,
     status: done ? 'completed' : 'in_progress',
+    kind: 'lesson',
+    completable: true,
   };
 }
 

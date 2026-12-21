@@ -176,8 +176,8 @@ select is(
   array['kid_id', 'subject_id', 'subject_position', 'section_id', 'section_position', 'lesson_id',
     'lesson_title', 'lesson_position', 'watched_pct', 'last_position_s', 'quiz_attempts_submitted',
     'best_quiz_pct', 'exam_attempts_used', 'exam_max_attempts', 'best_exam_pct', 'completed_at',
-    'last_activity_at', 'status', 'kind'],
-  'v_lesson_progress: every column where it was, and the kind last');
+    'last_activity_at', 'status', 'kind', 'completable'],
+  'v_lesson_progress: every column where it was, then the kind and whether the lesson is completable (adr 0117)');
 select tests.authenticate_as(tests.uid('parent1'));
 select results_eq(
   format($$ select lesson_id, kind from public.kid_lesson_progress(%L, %L) order by lesson_id $$, tests.uid('kid1'), tests.uid('subject')),

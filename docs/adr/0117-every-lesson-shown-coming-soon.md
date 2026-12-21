@@ -68,3 +68,23 @@ its folder name.
 the same day), still as the caller. The computed field `lessons.completable` still calls it once per
 row, as PostgREST computes such fields; it is now a PL/pgSQL function, which keeps its plan for the
 session (about 0.30 s against 0.34 s for 327 lessons as a kid, locally). The answers are unchanged.
+
+## Addendum, 21 December 2026 (a teacher's lists)
+
+A teacher's screens listed a coming-soon lesson as an ordinary lesson that was "Not started" or
+0%, while the "X of Y" beside it, counted on the server, left it out. The progress row now carries
+the fact: `v_lesson_progress` ends with a column `completable` (true when the lesson is in
+`v_completable_lessons`, read as the caller and joined once per statement in the view's lesson
+side), and so do `kid_lesson_progress()`, `class_lesson_progress()`, `lesson_progress_of_kids()`
+and the jsonb rows of `class_progress_by_kid()`. Nothing else about any row changed (compared row
+by row for every kind of caller on a scaled seed and on the repository's seed, locally). The views
+and functions that counted completable lessons by joining `v_completable_lessons` on top of the
+progress rows now keep the rows whose `completable` is true.
+
+The rule for a teacher's list is `isTrackedLesson()` in `packages/shared`: a one-topic lesson
+(`isCountedLesson()`, not a recap item) that is not coming soon. The phone's teacher kid screen
+and class screen, and the panel's class grid, its CSV and its kid page use it, so each lists
+exactly the lessons its "X of Y" counts. A row from a server before the column has no
+`completable` and counts, as before. The parent's chapter screen keeps showing a coming-soon
+lesson as coming soon (`isCountedLesson()` only), and the kid's pages do not change: both still
+read `lessons.completable` in a separate request, which could now come from the row instead.
