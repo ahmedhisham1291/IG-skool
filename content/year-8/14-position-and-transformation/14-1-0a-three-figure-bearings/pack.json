@@ -534,6 +534,50 @@
       "tags": ["level-1", "fluency", "compass points", "bearings"]
     },
     {
+      "ref": "tb06-west",
+      "type": "numeric",
+      "stem_md": "Write the compass direction west as a three-figure bearing, in degrees.",
+      "answer_key": {
+        "value": 270,
+        "units": ["°"],
+        "kind": "bearing"
+      },
+      "solution_md": "Measure from north, clockwise: east is $090^\\circ$, south $180^\\circ$, west $270^\\circ$.\n\nWest is **$270^\\circ$**. Measuring anticlockwise would give $090^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "compass points", "bearings"]
+    },
+    {
+      "ref": "tb07-between-north-east",
+      "type": "mcq",
+      "stem_md": "Which bearing points between north and east?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$070^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$110^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$250^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$300^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "North and east are $000^\\circ$ and $090^\\circ$, so a bearing between them lies between those angles: **$070^\\circ$**. The others point into other quarters.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "compass points", "bearings"]
+    },
+    {
       "ref": "tb01-written-5",
       "type": "mcq",
       "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $5^\\circ$ clockwise from the north line at $P$. How is the bearing of $Q$ from $P$ written?",
@@ -594,6 +638,45 @@
       "tags": ["level-1", "fluency", "three-figure bearing", "bearings"]
     },
     {
+      "ref": "tb08-anticlockwise-48",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the line from $S$ to $T$ is $48^\\circ$ anticlockwise from the north line at $S$. What is the bearing of $T$ from $S$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 312,
+        "units": ["°"]
+      },
+      "solution_md": "Bearings turn clockwise. $48^\\circ$ anticlockwise from north is the same direction as $360^\\circ - 48^\\circ = 312^\\circ$ clockwise.\n\nThe bearing is **$312^\\circ$**. Writing $048^\\circ$ turns the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "measuring", "bearings"]
+    },
+    {
+      "ref": "tb09-past-east",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the line from $J$ to $K$ is $25^\\circ$ clockwise past the east direction at $J$. What is the bearing of $K$ from $J$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 115,
+        "units": ["°"]
+      },
+      "solution_md": "Due east is a bearing of $090^\\circ$. Turning a further $25^\\circ$ clockwise gives $90^\\circ + 25^\\circ = 115^\\circ$.\n\nThe bearing is **$115^\\circ$**. $25^\\circ$ alone is measured from east, not from north.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "measuring", "bearings"]
+    },
+    {
+      "ref": "tb10-angle-between",
+      "type": "numeric",
+      "stem_md": "From a point $A$, the bearing of $B$ is $024^\\circ$ and the bearing of $C$ is $131^\\circ$. Find the angle $BAC$, in degrees.",
+      "answer_key": {
+        "value": 107,
+        "units": ["°"]
+      },
+      "solution_md": "Both bearings are measured clockwise from the same north line at $A$, so the angle between the two lines is the difference: $131^\\circ - 24^\\circ = 107^\\circ$.\n\nAngle $BAC$ is **$107^\\circ$**. Adding the bearings, $155^\\circ$, does not give the angle between the lines.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angles", "bearings"]
+    },
+    {
       "ref": "tb03-angle-between",
       "type": "numeric",
       "stem_md": "From a point $A$, the bearing of $B$ is $052^\\circ$ and the bearing of $C$ is $160^\\circ$. Find the angle $BAC$, in degrees.",
@@ -605,6 +688,19 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "angles", "bearings"]
+    },
+    {
+      "ref": "tb11-across-north-b",
+      "type": "numeric",
+      "stem_md": "From a lighthouse, one landmark is on a bearing of $345^\\circ$ and another is on a bearing of $070^\\circ$. Find the angle between the two directions (the angle less than $180^\\circ$), in degrees.",
+      "answer_key": {
+        "value": 85,
+        "units": ["°"]
+      },
+      "solution_md": "The two directions are on either side of north. From $345^\\circ$ round to north is $360^\\circ - 345^\\circ = 15^\\circ$, and from north on to $070^\\circ$ is $70^\\circ$.\n\nThe angle is $15^\\circ + 70^\\circ = 85^\\circ$, so **$85^\\circ$**. The difference $345^\\circ - 70^\\circ = 275^\\circ$ is the reflex angle the other way round.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "angles", "bearings"]
     },
     {
       "ref": "tb04-across-north",
@@ -620,30 +716,17 @@
       "tags": ["level-2", "multi-step", "angles", "bearings"]
     },
     {
-      "ref": "x14-tb-wrong-way",
+      "ref": "x14-tb-between",
       "type": "numeric",
-      "stem_md": "Yara wants to draw a bearing of $290^\\circ$. By mistake she measures $290^\\circ$ **anticlockwise** from north. What bearing has she drawn? Give it as a three-figure bearing.",
+      "stem_md": "From a point $A$, the bearing of $B$ is $041^\\circ$ and the bearing of $C$ is $167^\\circ$. Find the angle $BAC$, in degrees.",
       "answer_key": {
-        "value": 70,
+        "value": 126,
         "units": ["°"]
       },
-      "solution_md": "$290^\\circ$ anticlockwise from north is the same direction as $360^\\circ - 290^\\circ = 70^\\circ$ clockwise from north.\n\nSo she has drawn a bearing of **$070^\\circ$**. Bearings are always measured clockwise.",
+      "solution_md": "Both bearings are measured clockwise from the same north line at $A$, so the angle between the two lines is the difference: $167^\\circ - 41^\\circ = 126^\\circ$.\n\nAngle $BAC$ is **$126^\\circ$**. Adding the bearings, $208^\\circ$, does not give the angle between the lines.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "measuring", "bearings"]
-    },
-    {
-      "ref": "x14-tb-due-east",
-      "type": "numeric",
-      "stem_md": "Boat $A$ is due east of a lighthouse $L$. Boat $B$ is on a bearing of $125^\\circ$ from $L$. Find the angle $ALB$, in degrees.",
-      "answer_key": {
-        "value": 35,
-        "units": ["°"]
-      },
-      "solution_md": "Due east is a bearing of $090^\\circ$. Both bearings are measured from north at $L$, so the angle between them is $125^\\circ - 90^\\circ = 35^\\circ$.\n\nAngle $ALB$ is **$35^\\circ$**. $125^\\circ$ is the angle from north, not from the line $LA$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "angles", "bearings"]
+      "tags": ["level-1", "fluency", "angles", "bearings"]
     },
     {
       "ref": "x14-tb-equilateral",
@@ -667,11 +750,11 @@
         "slot": 1
       },
       {
-        "ref": "e01-north-west",
+        "ref": "tb05-south",
         "slot": 1
       },
       {
-        "ref": "tb05-south",
+        "ref": "tb06-west",
         "slot": 1
       },
       {
@@ -683,7 +766,7 @@
         "slot": 2
       },
       {
-        "ref": "e05-between-south-west",
+        "ref": "tb07-between-north-east",
         "slot": 2
       },
       {
@@ -707,7 +790,7 @@
         "slot": 4
       },
       {
-        "ref": "e04-anticlockwise-72",
+        "ref": "tb08-anticlockwise-48",
         "slot": 4
       },
       {
@@ -715,7 +798,7 @@
         "slot": 5
       },
       {
-        "ref": "e10-past-south",
+        "ref": "tb09-past-east",
         "slot": 5
       },
       {
@@ -727,7 +810,7 @@
         "slot": 6
       },
       {
-        "ref": "e08-angle-between-bearings",
+        "ref": "tb10-angle-between",
         "slot": 6
       },
       {
@@ -739,7 +822,7 @@
         "slot": 7
       },
       {
-        "ref": "e14-reflex-difference",
+        "ref": "tb11-across-north-b",
         "slot": 7
       },
       {

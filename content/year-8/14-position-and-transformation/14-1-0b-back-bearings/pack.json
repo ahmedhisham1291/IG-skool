@@ -211,6 +211,19 @@
       "tags": ["level-3", "problem solving", "back bearing", "equations"]
     },
     {
+      "ref": "bb13-back-072",
+      "type": "numeric",
+      "stem_md": "The bearing of $H$ from $G$ is $072^\\circ$. Find the bearing of $G$ from $H$, as a three-figure bearing.",
+      "answer_key": {
+        "value": 252,
+        "units": ["°"]
+      },
+      "solution_md": "Coming back you face the opposite way: half a turn. $72^\\circ$ is less than $180^\\circ$, so add: $72^\\circ + 180^\\circ = 252^\\circ$. The bearing is **$252^\\circ$**.\n\n$360^\\circ - 72^\\circ = 288^\\circ$ is wrong: it does not point back.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
+    },
+    {
       "ref": "bb01-back-205",
       "type": "numeric",
       "stem_md": "The bearing of $F$ from $E$ is $205^\\circ$. Find the bearing of $E$ from $F$, as a three-figure bearing.",
@@ -219,6 +232,19 @@
         "units": ["°"]
       },
       "solution_md": "Coming back you face the opposite way: half a turn. $205^\\circ$ is more than $180^\\circ$, so subtract: $205^\\circ - 180^\\circ = 25^\\circ$. The bearing is **$025^\\circ$**.\n\nAdding gives $385^\\circ$, more than a full turn, so it is not a bearing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
+    },
+    {
+      "ref": "bb14-back-330",
+      "type": "numeric",
+      "stem_md": "The bearing of $W$ from $V$ is $330^\\circ$. Find the bearing of $V$ from $W$, as a three-figure bearing.",
+      "answer_key": {
+        "value": 150,
+        "units": ["°"]
+      },
+      "solution_md": "Coming back you face the opposite way: half a turn. $330^\\circ$ is more than $180^\\circ$, so subtract: $330^\\circ - 180^\\circ = 150^\\circ$. The bearing is **$150^\\circ$**.\n\nAdding gives $510^\\circ$, more than a full turn, so it is not a bearing.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
@@ -337,6 +363,19 @@
       "tags": ["level-2", "multi-step", "two legs", "back bearing", "bearings", "back bearing"]
     },
     {
+      "ref": "bb15-legs-reflex-c",
+      "type": "numeric",
+      "stem_md": "A swimmer goes from $K$ on a bearing of $130^\\circ$ to $L$. Then the swimmer goes on a bearing of $010^\\circ$ to $M$. Find the angle $KLM$, in degrees.",
+      "answer_key": {
+        "value": 60,
+        "units": ["°"]
+      },
+      "solution_md": "Draw a new north line at $L$. The bearing back to $K$ is $130^\\circ + 180^\\circ = 310^\\circ$. The bearing of $M$ from $L$ is $010^\\circ$.\n\nThe angle between them: $310^\\circ - 10^\\circ = 300^\\circ$, more than $180^\\circ$, so the angle inside the path is $360^\\circ - 300^\\circ = 60^\\circ$.\n\nAngle $KLM$ is **$60^\\circ$**. The difference of the two bearings, $120^\\circ$, is the turn at $L$, not the angle between the legs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two legs", "back bearing", "bearings", "back bearing"]
+    },
+    {
       "ref": "bb06-legs-reflex-a",
       "type": "numeric",
       "stem_md": "A runner goes from $R$ on a bearing of $140^\\circ$ to $S$. Then the runner goes on a bearing of $030^\\circ$ to $T$. Find the angle $RST$, in degrees.",
@@ -389,6 +428,26 @@
       "tags": ["level-3", "problem solving", "back bearing", "bearings", "back bearing"]
     },
     {
+      "ref": "bb16-back-five-times",
+      "type": "numeric",
+      "stem_md": "The bearing of $A$ from $B$ is $5$ times the bearing of $B$ from $A$. Find the bearing of $B$ from $A$. Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 45,
+        "units": ["°"]
+      },
+      "solution_md": "Call the bearing of $B$ from $A$ $x$. If $x$ is less than $180^\\circ$, the back bearing is $x + 180$, so $x + 180 = 5x$, $4x = 180$ and $x = 45$.\n\nCheck: $45^\\circ + 180^\\circ = 225^\\circ = 5 \\times 45^\\circ$. So the bearing is **$045^\\circ$**. If $x$ were $180^\\circ$ or more, the back bearing $x - 180$ would be smaller than $x$, not $5$ times as big.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "back bearing",
+        "equations",
+        "bearings",
+        "back bearing"
+      ]
+    },
+    {
       "ref": "bb10-back-seven-times",
       "type": "numeric",
       "stem_md": "The bearing of $A$ from $B$ is $7$ times the bearing of $B$ from $A$. Find the bearing of $B$ from $A$. Give it as a three-figure bearing.",
@@ -429,45 +488,6 @@
       ]
     },
     {
-      "ref": "x14-bb-back-a",
-      "type": "numeric",
-      "stem_md": "The bearing of $K$ from $J$ is $157^\\circ$. Find the bearing of $J$ from $K$. Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 337,
-        "units": ["°"]
-      },
-      "solution_md": "Coming back you face the opposite way: half a turn. $157^\\circ$ is less than $180^\\circ$, so add: $157^\\circ + 180^\\circ = 337^\\circ$. The bearing is **$337^\\circ$**.\n\n$360^\\circ - 157^\\circ = 203^\\circ$ is wrong: it does not point back.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
-    },
-    {
-      "ref": "x14-bb-back-b",
-      "type": "numeric",
-      "stem_md": "The bearing of $N$ from $M$ is $284^\\circ$. Find the bearing of $M$ from $N$. Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 104,
-        "units": ["°"]
-      },
-      "solution_md": "Coming back you face the opposite way: half a turn. $284^\\circ$ is more than $180^\\circ$, so subtract: $284^\\circ - 180^\\circ = 104^\\circ$. The bearing is **$104^\\circ$**.\n\nAdding gives $464^\\circ$, more than a full turn, so it is not a bearing.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "back bearing", "bearings", "back bearing"]
-    },
-    {
-      "ref": "x14-bb-legs-a",
-      "type": "numeric",
-      "stem_md": "A cyclist goes from $G$ on a bearing of $030^\\circ$ to $H$. Then the cyclist goes on a bearing of $160^\\circ$ to $J$. Find the angle $GHJ$, in degrees.",
-      "answer_key": {
-        "value": 50,
-        "units": ["°"]
-      },
-      "solution_md": "Draw a new north line at $H$. The bearing back to $G$ is $30^\\circ + 180^\\circ = 210^\\circ$. The bearing of $J$ from $H$ is $160^\\circ$.\n\nThe angle between them: $210^\\circ - 160^\\circ = 50^\\circ$.\n\nAngle $GHJ$ is **$50^\\circ$**. The difference of the two bearings, $130^\\circ$, is the turn at $H$, not the angle between the legs.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "two legs", "back bearing", "bearings", "back bearing"]
-    },
-    {
       "ref": "x14-bb-two-points-a",
       "type": "numeric",
       "stem_md": "Lighthouse $P$ is due north of lighthouse $Q$. A ship $S$ is on a bearing of $110^\\circ$ from $P$ and on a bearing of $040^\\circ$ from $Q$. Find the angle $PSQ$, in degrees.",
@@ -506,7 +526,7 @@
         "slot": 1
       },
       {
-        "ref": "e06-back-115",
+        "ref": "bb13-back-072",
         "slot": 1
       },
       {
@@ -514,11 +534,11 @@
         "slot": 2
       },
       {
-        "ref": "e07-back-312",
+        "ref": "bb01-back-205",
         "slot": 2
       },
       {
-        "ref": "bb01-back-205",
+        "ref": "bb14-back-330",
         "slot": 2
       },
       {
@@ -558,7 +578,7 @@
         "slot": 5
       },
       {
-        "ref": "e17-two-legs-reflex",
+        "ref": "bb15-legs-reflex-c",
         "slot": 6
       },
       {
@@ -582,7 +602,7 @@
         "slot": 7
       },
       {
-        "ref": "e22-back-is-four-times",
+        "ref": "bb16-back-five-times",
         "slot": 8
       },
       {
