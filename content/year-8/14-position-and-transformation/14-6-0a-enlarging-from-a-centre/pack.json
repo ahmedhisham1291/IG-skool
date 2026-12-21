@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Enlarging from a centre",
-    "summary": "Enlarge a shape by a whole-number scale factor from a centre."
+    "summary": "Enlarge a shape by a whole-number scale factor from a centre.",
+    "notes_md": "## Remember\n\nAn enlargement needs a **scale factor** and a **centre**. Multiply each move from the centre by the scale factor.\n\n## Key points\n\n- Count the moves from the centre to each vertex.\n- Multiply the moves, then count them from the centre again.\n- Every length is multiplied by the scale factor.\n- Angles stay the same.\n- Scale factor ${= \\text{image length} \\div \\text{object length}}$.\n\n## Example\n\n${A(3, 1)}$, scale factor $2$, centre ${(0, 0)}$.\n\n$3$ right, $1$ up becomes $6$ right, $2$ up: ${A^{\\prime} = (6, 2)}$.\n\n## Watch out\n\nMultiply, do not add: a side of ${5\\text{ cm}}$ with scale factor $4$ becomes ${20\\text{ cm}}$, not ${9\\text{ cm}}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${A(3, 1)}$ with scale factor $2$ becomes ${(5, 3)}$.",
+        "why_md": "$2$ was added to each coordinate. An enlargement multiplies.",
+        "right_md": "${(6, 2)}$"
+      },
+      {
+        "wrong_md": "A side of ${4\\text{ cm}}$ becomes ${12\\text{ cm}}$: the scale factor is $8$.",
+        "why_md": "The difference is not the scale factor.",
+        "right_md": "${12 \\div 4 = 3}$"
+      },
+      {
+        "wrong_md": "Multiply the coordinates when the centre is not ${(0, 0)}$.",
+        "why_md": "The moves are counted from the centre, not from the origin.",
+        "right_md": "Multiply the moves from the centre, then count from the centre."
+      }
+    ]
   },
   "questions": [
     {

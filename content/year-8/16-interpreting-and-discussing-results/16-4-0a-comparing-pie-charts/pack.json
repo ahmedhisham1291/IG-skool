@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Comparing pie charts",
-    "summary": "Compare two pie charts, knowing they show proportions."
+    "summary": "Compare two pie charts, knowing they show proportions.",
+    "notes_md": "## Remember\n\nA pie chart shows **parts of one whole**. Each angle shows a **share** of ${360^\\circ}$.\n\n$$\\text{angle} = \\frac{\\text{frequency}}{\\text{total}} \\times 360^\\circ$$\n\n## Key points\n\n- Use a pie chart for parts of a whole, not for change over time.\n- The same angle in two pie charts is the same fraction, not the same number.\n- Find each number before you compare.\n\n## Example\n\n$15$ of $60$ students chose basketball.\n\n${\\frac{15}{60} \\times 360^\\circ = 90^\\circ}$\n\n## Watch out\n\n${90^\\circ}$ is ${\\frac{1}{4}}$ of $240$ students ($60$) but ${\\frac{1}{4}}$ of $480$ students ($120$): same sector, different numbers.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The basketball sector is ${15^\\circ}$, because $15$ chose it.",
+        "why_md": "The angle is a share of ${360^\\circ}$, not the number itself.",
+        "right_md": "${\\frac{15}{60} \\times 360^\\circ = 90^\\circ}$"
+      },
+      {
+        "wrong_md": "Both schools have a ${90^\\circ}$ walking sector, so the same number walk.",
+        "why_md": "The schools are different sizes.",
+        "right_md": "${\\frac{1}{4} \\times 240 = 60}$ and ${\\frac{1}{4} \\times 480 = 120}$."
+      },
+      {
+        "wrong_md": "A pie chart of temperature each month.",
+        "why_md": "Months are not parts of a whole.",
+        "right_md": "Use a time series graph."
+      }
+    ]
   },
   "questions": [
     {

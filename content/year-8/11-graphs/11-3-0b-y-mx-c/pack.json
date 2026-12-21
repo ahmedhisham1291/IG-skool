@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "y = mx + c",
-    "summary": "Read the gradient and the y-intercept from y = mx + c."
+    "summary": "Read the gradient and the y-intercept from y = mx + c.",
+    "notes_md": "## Remember\n\n$$y = mx + c$$\n\n$m$ is the **gradient**; the line crosses the $y$-axis at ${(0, c)}$.\n\n## Key points\n\n- The gradient is the number in front of $x$.\n- The $y$-intercept is the number added on.\n- Parallel lines have the same gradient.\n- To sketch, mark ${(0, c)}$, then step with the gradient.\n\n## Example\n\n${y = 4x + 9}$: gradient $4$.\n\nIt crosses the $y$-axis at ${(0, 9)}$.\n\n## Watch out\n\n${y = 7 - 2x}$ has gradient $-2$, not $7$. Write it as ${y = -2x + 7}$ first.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The gradient of ${y = 5x - 3}$ is $-3$.",
+        "why_md": "$-3$ is the $y$-intercept. The gradient is the number in front of $x$.",
+        "right_md": "The gradient is $5$."
+      },
+      {
+        "wrong_md": "${y = 4x + 9}$ crosses the $y$-axis at ${(9, 0)}$.",
+        "why_md": "${(9, 0)}$ is on the $x$-axis. On the $y$-axis, ${x = 0}$.",
+        "right_md": "${(0, 9)}$"
+      },
+      {
+        "wrong_md": "The gradient of ${y = 7 - 2x}$ is $2$.",
+        "why_md": "The minus sign belongs to the $2x$.",
+        "right_md": "${y = -2x + 7}$, so the gradient is $-2$."
+      }
+    ]
   },
   "questions": [
     {

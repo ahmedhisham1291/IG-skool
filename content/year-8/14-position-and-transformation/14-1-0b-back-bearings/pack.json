@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Back bearings",
-    "summary": "Work out the bearing of A from B from the bearing of B from A."
+    "summary": "Work out the bearing of A from B from the bearing of B from A.",
+    "notes_md": "## Remember\n\nThe bearing back differs by ${180^\\circ}$: **add** ${180^\\circ}$ if the bearing is **less** than ${180^\\circ}$, **subtract** it if it is **more**.\n\n## Key points\n\n- Coming back you face the opposite way: half a turn.\n- A back bearing is always between ${000^\\circ}$ and ${359^\\circ}$.\n- North lines are parallel, so alternate angles are equal.\n- On a journey, draw a new north line at each turn.\n\n## Example\n\nBearing of $B$ from $A$ is ${040^\\circ}$.\n\nBearing of $A$ from $B$: ${40^\\circ + 180^\\circ = 220^\\circ}$.\n\n## Watch out\n\nFor ${250^\\circ}$, adding gives ${430^\\circ}$, which is not a bearing. Subtract: ${070^\\circ}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Back bearing of ${250^\\circ}$: ${250^\\circ + 180^\\circ = 430^\\circ}$.",
+        "why_md": "A bearing must be less than ${360^\\circ}$.",
+        "right_md": "${250^\\circ - 180^\\circ = 070^\\circ}$"
+      },
+      {
+        "wrong_md": "Back bearing of ${040^\\circ}$: ${360^\\circ - 40^\\circ = 320^\\circ}$.",
+        "why_md": "That does not point back to $A$. Coming back is half a turn.",
+        "right_md": "${040^\\circ + 180^\\circ = 220^\\circ}$"
+      },
+      {
+        "wrong_md": "Measure the second leg of a journey from the first north line.",
+        "why_md": "Each leg starts at a new point.",
+        "right_md": "Draw a new north line at each turn."
+      }
+    ]
   },
   "questions": [
     {

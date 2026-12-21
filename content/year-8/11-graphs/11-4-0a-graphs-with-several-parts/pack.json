@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Graphs with several parts",
-    "summary": "Read a graph made of several parts."
+    "summary": "Read a graph made of several parts.",
+    "notes_md": "## Remember\n\nOn a distance-time graph: going **up** is moving away, **flat** is stopped, going **down** is coming back.\n\n## Key points\n\n- Read each straight part on its own.\n- A flat part: time goes on but the distance stays the same.\n- The length of a stop is the end time minus the start time.\n- Read the axis labels and units first.\n\n## Example\n\nFlat from ${(10, 800)}$ to ${(14, 800)}$.\n\nThe stop lasts ${14 - 10 = 4}$ minutes, at $800$ m from the start.\n\n## Watch out\n\nA line going down is coming back towards the start, not going downhill.\n",
+    "mistakes": [
+      {
+        "wrong_md": "A falling line on a distance-time graph means going downhill.",
+        "why_md": "The graph shows the distance from the start, not the height.",
+        "right_md": "It means coming back towards the start."
+      },
+      {
+        "wrong_md": "A stop from $10$ to $14$ minutes lasts $14$ minutes.",
+        "why_md": "$14$ is when the stop ends.",
+        "right_md": "${14 - 10 = 4}$ minutes."
+      },
+      {
+        "wrong_md": "A flat part means moving fast.",
+        "why_md": "On a flat part the distance does not change.",
+        "right_md": "The person is stopped."
+      }
+    ]
   },
   "questions": [
     {

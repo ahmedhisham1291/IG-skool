@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Volume of a triangular prism",
-    "summary": "Work out a volume as area of cross-section times length."
+    "summary": "Work out a volume as area of cross-section times length.",
+    "notes_md": "## Remember\n\nThe volume of a prism is the area of the cross-section times the length.\n\n$$V = \\tfrac{1}{2} \\times b \\times h \\times l$$\n\n## Key points\n\n- $h$ is the perpendicular height of the triangle.\n- Use the same unit for every length.\n- Volume is in cubic units: cm³ or m³.\n- ${1000\\text{ cm}^3 = 1}$ litre.\n\n## Example\n\nRight-angled triangle with sides ${3\\text{ cm}}$ and ${4\\text{ cm}}$; length ${10\\text{ cm}}$.\n\n${A = \\frac{1}{2} \\times 3 \\times 4 = 6\\text{ cm}^2}$, ${V = 6 \\times 10 = 60\\text{ cm}^3}$.\n\n## Watch out\n\nDo not forget the ${\\frac{1}{2}}$: without it you get ${120\\text{ cm}^3}$, twice too big.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${V = 3 \\times 4 \\times 10 = 120\\text{ cm}^3}$",
+        "why_md": "The ${\\frac{1}{2}}$ in the area of the triangle was forgotten.",
+        "right_md": "${\\frac{1}{2} \\times 3 \\times 4 \\times 10 = 60\\text{ cm}^3}$"
+      },
+      {
+        "wrong_md": "Use the sloping side of the triangle as its height.",
+        "why_md": "The height must be perpendicular to the base.",
+        "right_md": "Use the perpendicular height."
+      },
+      {
+        "wrong_md": "${2000\\text{ cm}^3 = 2\\,000\\,000}$ litres.",
+        "why_md": "A litre is bigger than a cm³, so the number of litres is smaller.",
+        "right_md": "${2000 \\div 1000 = 2}$ litres."
+      }
+    ]
   },
   "questions": [
     {

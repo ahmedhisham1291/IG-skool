@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Writing a function",
-    "summary": "Write a function for a situation in words."
+    "summary": "Write a function for a situation in words.",
+    "notes_md": "## Remember\n\nA function shows how one amount depends on another. The number **with the letter** is the amount **for each unit**; the number **added on** is a **fixed charge**.\n\n## Key points\n\n- Choose letters that fit: $c$ for cost, $m$ for months.\n- Multiply the amount for each unit by the letter.\n- Add the fixed charge once.\n- Check with ${m = 1}$.\n\n## Example\n\nA club costs $30$ pounds to join and $20$ pounds a month.\n\n${c = 20m + 30}$. Check: ${m = 1}$ gives $50$ ✓\n\n## Watch out\n\nDo not swap the numbers: ${c = 30m + 20}$ charges the joining fee every month.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${c = 30m + 20}$ for $30$ pounds to join and $20$ a month.",
+        "why_md": "The numbers were swapped. The monthly amount goes with the letter.",
+        "right_md": "${c = 20m + 30}$"
+      },
+      {
+        "wrong_md": "$5$ months cost ${50 \\times 5 = 250}$ pounds.",
+        "why_md": "The joining fee is paid once, not every month.",
+        "right_md": "${20 \\times 5 + 30 = 130}$ pounds."
+      },
+      {
+        "wrong_md": "${c = 45g + 250}$ is written ${c = 250g + 45}$.",
+        "why_md": "The $45$ is for each guest, so it goes with $g$; $250$ is added once.",
+        "right_md": "${c = 45g + 250}$"
+      }
+    ]
   },
   "questions": [
     {

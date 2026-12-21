@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Graphs from real life",
-    "summary": "Plot and read a real-life graph such as a conversion graph."
+    "summary": "Plot and read a real-life graph such as a conversion graph.",
+    "notes_md": "## Remember\n\nLabel the axes with what they measure, choose a **sensible range**, and read values **both ways**.\n\n## Key points\n\n- Time cannot be negative: start the range at $0$.\n- On a cost graph, the line meets the cost axis at the fixed charge.\n- A conversion graph changes one unit into another.\n- Use a known pair to scale: ${50\\text{ miles} = 80\\text{ km}}$.\n\n## Example\n\n${50\\text{ miles} = 80\\text{ km}}$, so ${10\\text{ miles} = 16\\text{ km}}$.\n\n${20\\text{ miles} = 2 \\times 16 = 32\\text{ km}}$.\n\n## Watch out\n\nInclude the fixed charge: ${C = 15h + 20}$ for $3$ hours is ${45 + 20 = 65}$ pounds, not $45$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${C = 15h + 20}$ for $3$ hours: $45$ pounds.",
+        "why_md": "The $20$ pounds charged at the start was left out.",
+        "right_md": "${15 \\times 3 + 20 = 65}$ pounds."
+      },
+      {
+        "wrong_md": "Changing $20$ miles to km gives ${12.5}$.",
+        "why_md": "The graph was read the wrong way: that changes $20$ km to miles.",
+        "right_md": "${20\\text{ miles} = 32\\text{ km}}$"
+      },
+      {
+        "wrong_md": "A job of at most $8$ hours, drawn for $h$ from $-4$ to $8$.",
+        "why_md": "Time cannot be negative.",
+        "right_md": "Draw $h$ from $0$ to $8$."
+      }
+    ]
   },
   "questions": [
     {

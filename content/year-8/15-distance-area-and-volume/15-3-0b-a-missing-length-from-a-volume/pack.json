@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "A missing length from a volume",
-    "summary": "Work backwards from a volume to a missing length."
+    "summary": "Work backwards from a volume to a missing length.",
+    "notes_md": "## Remember\n\nWork backwards: **divide** the volume by the area of the cross-section to get the length.\n\n$$l = V \\div A$$\n\n## Key points\n\n- For the area: ${A = V \\div l}$.\n- For a missing height of the triangle: ${\\frac{1}{2} \\times b \\times h = A}$.\n- Use the same unit for every length.\n- Check: put your answer back into ${V = A \\times l}$.\n\n## Example\n\n${V = 189\\text{ cm}^3}$, ${l = 9\\text{ cm}}$, base ${7\\text{ cm}}$.\n\n${A = 189 \\div 9 = 21}$, so ${h = 2 \\times 21 \\div 7 = 6\\text{ cm}}$.\n\n## Watch out\n\nKeep the ${\\frac{1}{2}}$: forgetting it gives a height of $3$, which is half the right answer.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{1}{2} \\times 7 \\times h = 21}$ gives ${h = 3}$.",
+        "why_md": "The ${\\frac{1}{2}}$ was forgotten.",
+        "right_md": "${h = 2 \\times 21 \\div 7 = 6\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "${V = 150}$, triangle ${5 \\times 6}$: ${l = 150 \\div 30 = 5}$.",
+        "why_md": "The area of the triangle needs the ${\\frac{1}{2}}$.",
+        "right_md": "${A = 15}$, so ${l = 150 \\div 15 = 10\\text{ cm}}$."
+      },
+      {
+        "wrong_md": "${V = 216}$, ${l = 9}$: area ${= 216 \\times 9}$.",
+        "why_md": "Working backwards needs division.",
+        "right_md": "${A = 216 \\div 9 = 24\\text{ cm}^2}$"
+      }
+    ]
   },
   "questions": [
     {

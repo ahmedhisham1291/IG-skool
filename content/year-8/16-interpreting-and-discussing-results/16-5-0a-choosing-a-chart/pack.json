@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Choosing a chart",
-    "summary": "Choose the best diagram for a set of data."
+    "summary": "Choose the best diagram for a set of data.",
+    "notes_md": "## Remember\n\nAsk two questions: **what kind of data** is it, and **what question** should the chart answer?\n\n## Key points\n\n- Bar chart: compare categories.\n- Pie chart: parts of one whole.\n- Time series graph: change over time.\n- Frequency diagram: grouped continuous data, bars touching.\n- Stem-and-leaf diagram: every value, with a key.\n\n## Example\n\nFarida records the noon temperature every day for two weeks.\n\nIt changes over time, so a time series graph fits best.\n\n## Watch out\n\nDo not join categories with a line: a line from \"chess\" to \"drama\" means nothing. Use a bar chart.\n",
+    "mistakes": [
+      {
+        "wrong_md": "A line graph for favourite clubs.",
+        "why_md": "Categories are not in order, so a line between them means nothing.",
+        "right_md": "Use a bar chart."
+      },
+      {
+        "wrong_md": "Gaps between the bars of grouped times.",
+        "why_md": "Continuous groups meet, so the bars must touch.",
+        "right_md": "Draw a frequency diagram with touching bars."
+      },
+      {
+        "wrong_md": "A stem-and-leaf diagram with no key.",
+        "why_md": "${2 \\mid 7}$ could be $27$, ${2.7}$ or $270$.",
+        "right_md": "Always add a key."
+      }
+    ]
   },
   "questions": [
     {
