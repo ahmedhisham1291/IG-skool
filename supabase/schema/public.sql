@@ -1638,16 +1638,13 @@ begin
     raise exception 'not allowed to read this class' using errcode = '42501';
   end if;
   return query
-    select v.*
+    select lp.*
     from public.classes c
-    join public.class_members cm on cm.class_id = c.id
-    cross join lateral (
-      select lp.* from public.v_lesson_progress lp
-      where lp.kid_id = cm.kid_id and lp.subject_id = c.subject_id
-      offset 0
-    ) v
+    cross join lateral public.lesson_progress_of_kids(
+      array(select cm.kid_id from public.class_members cm where cm.class_id = c.id), c.subject_id
+    ) lp
     where c.id = p_class
-    order by v.kid_id, v.section_position, v.lesson_position, v.lesson_title, v.lesson_id;
+    order by lp.kid_id, lp.section_position, lp.lesson_position, lp.lesson_title, lp.lesson_id;
 end;
 $$;
 

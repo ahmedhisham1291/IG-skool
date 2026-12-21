@@ -79,7 +79,15 @@ side), and so do `kid_lesson_progress()`, `class_lesson_progress()`, `lesson_pro
 and the jsonb rows of `class_progress_by_kid()`. Nothing else about any row changed (compared row
 by row for every kind of caller on a scaled seed and on the repository's seed, locally). The views
 and functions that counted completable lessons by joining `v_completable_lessons` on top of the
-progress rows now keep the rows whose `completable` is true.
+progress rows now keep the rows whose `completable` is true. `class_lesson_progress()` read the
+view once per kid of the class, which would have read the rule once per kid; it now reads
+`lesson_progress_of_kids()` for the class's kids, as `class_progress_by_kid()` does (adr 0111).
+
+The column has a price: the rule is read under the caller's policies, whose per-row checks on
+`lessons` and `lesson_videos` cost about 35 ms for one kid's 312 lessons locally, so
+`kid_lesson_progress()` went from about 45 to 80 ms and `class_progress_by_kid()` for 50 kids from
+about 105 to 120 ms. The kid's units and subjects, the summaries and the weekly report did not
+change, and `class_lesson_progress()` for 50 kids went from about 1.2 s to 0.09 s.
 
 The rule for a teacher's list is `isTrackedLesson()` in `packages/shared`: a one-topic lesson
 (`isCountedLesson()`, not a recap item) that is not coming soon. The phone's teacher kid screen

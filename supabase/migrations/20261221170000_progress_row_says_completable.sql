@@ -7,9 +7,11 @@
 --    The view joins it once per statement in its lesson side, never a call per row. A recap item,
 --    a coming-soon lesson and a lesson whose ready video has no duration read false.
 -- 2. lesson_progress_of_kids() builds the row by hand and gets the same column in the same place.
---    kid_lesson_progress() and class_lesson_progress() return v.* of the view and
---    class_progress_by_kid() returns to_jsonb() of lesson_progress_of_kids(): they carry the column
---    without a change.
+--    kid_lesson_progress() returns v.* of the view and class_progress_by_kid() returns to_jsonb()
+--    of lesson_progress_of_kids(): they carry the column without a change. class_lesson_progress()
+--    read the view once per kid of the class, which would now read the rule once per kid: it reads
+--    lesson_progress_of_kids() for the class's kids instead, as class_progress_by_kid() does (adr
+--    0111), with the same rows in the same order.
 -- 3. The readers that counted completable lessons by joining v_completable_lessons on top of the
 --    progress rows (v_section_progress, v_subject_progress, kids_progress_summary() and
 --    weekly_kid_summary()) now keep the rows whose completable is true: the same rows, and the
@@ -146,6 +148,27 @@ as $$
     where a.kid_id = k.id and a.assessment_id in (live.quiz_id, live.exam_id)
   ) t
   where k.id = any (p_kids) and k.role = 'kid'
+$$;
+
+create or replace function public.class_lesson_progress(p_class uuid)
+returns setof public.v_lesson_progress
+language plpgsql
+stable
+set search_path = ''
+as $$
+begin
+  if p_class is null or not (public.strong_session() and (public.teaches_class(p_class) or public.is_admin())) then
+    raise exception 'not allowed to read this class' using errcode = '42501';
+  end if;
+  return query
+    select lp.*
+    from public.classes c
+    cross join lateral public.lesson_progress_of_kids(
+      array(select cm.kid_id from public.class_members cm where cm.class_id = c.id), c.subject_id
+    ) lp
+    where c.id = p_class
+    order by lp.kid_id, lp.section_position, lp.lesson_position, lp.lesson_title, lp.lesson_id;
+end;
 $$;
 
 create or replace view public.v_section_progress with (security_invoker = true) as
