@@ -4,6 +4,7 @@ import {
   classKidLessonsRow,
   countedLessons,
   examAttemptsLeft,
+  isComingSoonLesson,
   isCountedLesson,
   isTrackedLesson,
   kidAttemptsArgs,
@@ -183,6 +184,21 @@ describe("a teacher's lessons (docs/adr/0117)", () => {
     expect(soon.completable).toBe(false);
     expect(lessonProgressRow.safeParse({ ...lesson, completable: 'yes' }).success).toBe(false);
     expect([plain, ready, soon, recap].map(isTrackedLesson)).toEqual([true, true, false, false]);
+  });
+
+  it('calls only a one-topic lesson the server says has nothing to complete coming soon', () => {
+    const plain = lessonProgressRow.parse(lesson);
+    const soon = lessonProgressRow.parse({ ...lesson, kind: 'lesson', completable: false });
+    const ready = lessonProgressRow.parse({ ...lesson, kind: 'lesson', completable: true });
+    const recap = lessonProgressRow.parse({ ...lesson, kind: 'recap', completable: false });
+    const noKind = lessonProgressRow.parse({ ...lesson, completable: false });
+    expect([plain, ready, soon, recap, noKind].map(isComingSoonLesson)).toEqual([
+      false,
+      false,
+      true,
+      false,
+      true,
+    ]);
   });
 
   it('leaves a coming-soon lesson to the parent: counted, not tracked', () => {

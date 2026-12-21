@@ -15,6 +15,8 @@ const lessonRow = z.object({
   lab_slug: z.string().nullable(),
   kind: z.enum(['lesson', 'recap']),
   mistakes: lessonMistakesSchema.catch([]),
+  /** The server's lesson_completable() of this one lesson (docs/adr/0117). */
+  completable: z.boolean(),
 });
 const coverRow = z.object({
   recap_id: z.string(),
@@ -58,7 +60,7 @@ export async function fetchLesson(kidId: string, lessonId: string): Promise<Less
   const [lesson, video, assessments, progress, covers] = await Promise.all([
     client
       .from('lessons')
-      .select('id, title, summary, notes_md, section_id, lab_slug, kind, mistakes')
+      .select('id, title, summary, notes_md, section_id, lab_slug, kind, mistakes, completable')
       .eq('id', lessonId)
       .maybeSingle(),
     client
@@ -102,6 +104,7 @@ export async function fetchLesson(kidId: string, lessonId: string): Promise<Less
     video: v ? { status: v.status, durationS: v.duration_s } : null,
     quiz: row.kind === 'lesson' ? toAssessment(list.find((a) => a.kind === 'quiz')) : null,
     kind: row.kind,
+    completable: row.completable,
     mistakes: row.kind === 'lesson' ? row.mistakes : [],
     recap: recap?.recap ? { id: recap.recap_id, title: recap.recap.title } : null,
     covers: links

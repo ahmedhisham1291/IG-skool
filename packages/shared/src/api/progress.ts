@@ -203,17 +203,30 @@ export function countedLessons<T extends { kind?: LessonKind | null | undefined 
 }
 
 /**
+ * Whether a row is a lesson coming soon (docs/adr/0117), written once for every screen: a
+ * one-topic lesson (`isCountedLesson`) that the server's lesson_completable() says has nothing to
+ * complete, as the progress row's `completable` carries it. A recap item is never coming soon, and
+ * a row without `completable` (a server before the column) is not.
+ */
+export function isComingSoonLesson(row: {
+  kind?: LessonKind | null | undefined;
+  completable?: boolean | null | undefined;
+}): boolean {
+  return isCountedLesson(row) && row.completable === false;
+}
+
+/**
  * Whether a teacher's list shows and counts a row, written once for the teacher's screens and
- * exports on the phone and the panel: a one-topic lesson (`isCountedLesson`) with something to
- * complete. A coming-soon lesson has no status or grade to report yet and the server's "X of Y"
- * leaves it out (docs/adr/0117), so their lists, grids and exports do too. A row without
- * `completable` (a server before the column) counts.
+ * exports on the phone and the panel: a one-topic lesson (`isCountedLesson`) that is not coming
+ * soon (`isComingSoonLesson`). A coming-soon lesson has no status or grade to report yet and the
+ * server's "X of Y" leaves it out (docs/adr/0117), so their lists, grids and exports do too. A row
+ * without `completable` (a server before the column) counts.
  */
 export function isTrackedLesson(row: {
   kind?: LessonKind | null | undefined;
   completable?: boolean | null | undefined;
 }): boolean {
-  return isCountedLesson(row) && row.completable !== false;
+  return isCountedLesson(row) && !isComingSoonLesson(row);
 }
 
 /** The rows a teacher's list shows and counts (`isTrackedLesson`), in the order given. */

@@ -14,6 +14,7 @@ import {
   sampleKids,
   sampleLessons,
   sampleNewKid,
+  sampleSoonLessons,
   sampleSections,
   sampleThreeBookSections,
   sampleUnitTest,
@@ -315,11 +316,10 @@ export const familyGallery: GalleryEntry[] = [
       <SectionView
         title="Number"
         subtitle="Laila"
-        state={{ status: 'ready', data: sampleLessons }}
+        state={{ status: 'ready', data: sampleSoonLessons }}
         onRetry={noop}
         onBack={noop}
         unitTest={sampleUnitTest}
-        comingSoon={new Set(sampleLessons.slice(3).map((l) => l.lesson_id))}
       />
     ),
   },

@@ -238,12 +238,14 @@ export function LessonScreen() {
   const freshQuiz = useFreshQuestions(detail?.quiz?.id);
   const labSlug = detail?.labSlug ?? null;
   const labShown = labSlug !== null && slotShows('lessonLab', { slug: labSlug });
+  const soon = detail ? isComingSoon(detail, { lab: labShown }) : false;
+  // A lesson coming soon may have a video row that is not ready yet: its frame says coming soon.
   const video = detail ? (
-    detail.kind === 'lesson' && detail.video === null ? (
+    detail.kind === 'lesson' && (detail.video === null || soon) ? (
       <VideoComing
         recap={detail.recap}
         onOpenRecap={(id) => router.push(learnRoutes.lesson(id))}
-        soon={isComingSoon(detail, { lab: labShown })}
+        soon={soon}
       />
     ) : (
       <LessonVideo

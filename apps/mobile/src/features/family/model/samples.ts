@@ -144,6 +144,11 @@ export const sampleLessons: LessonProgressRow[] = [
   lesson(5, 'Bounds and accuracy', 'not_started', 0, null, null),
 ];
 
+/** The same chapter with its last two lessons coming soon, as their rows say (docs/adr/0117). */
+export const sampleSoonLessons: LessonProgressRow[] = sampleLessons.map((l, i) =>
+  i < 3 ? l : { ...l, kind: 'lesson', completable: false },
+);
+
 function attempt(
   n: number,
   title: string,
