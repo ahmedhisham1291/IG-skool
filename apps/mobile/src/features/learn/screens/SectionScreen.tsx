@@ -15,6 +15,8 @@ import {
   SkeletonText,
 } from '@/ui';
 import { ChapterList } from '../components/ChapterList';
+import { countsText } from '../components/OutlineRows';
+import { sectionCounts } from '../model/chapter';
 import { useOutline } from '../hooks/useLearn';
 import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
@@ -46,9 +48,7 @@ export function SectionView({
     <Screen
       onBack={onBack}
       title={section?.book ? words.chapter(section.number, section.title) : section?.title}
-      subtitle={
-        section ? words.sectionSubtitle(section.lessonsCompleted, section.lessonsTotal) : undefined
-      }
+      subtitle={section ? countsText(sectionCounts(section)) : undefined}
       testID="section-screen"
     >
       {state.status === 'loading' ? (

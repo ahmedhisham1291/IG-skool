@@ -75,6 +75,7 @@ export {
 export type { YearCourse, YearCourses, YearCoursesParse } from './courses.ts';
 export {
   foldersOfBooks,
+  mainUnitTitle,
   parseYearBooks,
   placeLessons,
   YEAR_BOOKS_FILE,

@@ -78,3 +78,22 @@ export function lessonTabs(
       (tab !== 'files' || has.files),
   );
 }
+
+/**
+ * A one-topic lesson with nothing to show yet (docs/adr/0117): no video, no quiz, no notes, no
+ * common mistakes and no lab. It opens to a calm "coming soon" page; a lesson with any one of them
+ * shows what it has, and each missing part says it is on its way.
+ */
+export function isComingSoon(
+  detail: Pick<LessonDetail, 'kind' | 'video' | 'quiz' | 'notesMd' | 'mistakes'>,
+  has: { lab: boolean },
+): boolean {
+  return (
+    detail.kind === 'lesson' &&
+    detail.video === null &&
+    detail.quiz === null &&
+    detail.notesMd.trim() === '' &&
+    detail.mistakes.length === 0 &&
+    !has.lab
+  );
+}

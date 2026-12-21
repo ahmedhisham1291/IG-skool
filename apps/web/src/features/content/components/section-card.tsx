@@ -140,6 +140,9 @@ function LessonRow({ lesson, handle }: { lesson: LessonSummary; handle: React.Re
         >
           {lesson.title}
         </Link>
+        {lesson.comingSoon ? (
+          <span className="truncate text-text-muted type-caption">{t.lessonRow.comingSoon}</span>
+        ) : null}
         {lesson.alsoIn.length > 0 ? (
           <span className="truncate text-text-muted type-caption">
             {t.lessonRow.alsoIn(unitList(lesson.alsoIn))}

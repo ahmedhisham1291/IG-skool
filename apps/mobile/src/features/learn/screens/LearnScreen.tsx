@@ -17,12 +17,13 @@ import {
   Skeleton,
   SkeletonGroup,
   SkeletonRow,
-  Arc,
   radius,
   Disclosure,
 } from '@/ui';
 import { ContinueCard } from '../components/ContinueCard';
 import { ChapterList } from '../components/ChapterList';
+import { CountsArc, countsText } from '../components/OutlineRows';
+import { sectionCounts, sumCounts } from '../model/chapter';
 import { useOpenParts } from '@/lib/openPartsStore';
 import { bookKey, chapterKey, isOpen, type OpenState } from '@/lib/openParts';
 import { useOutline } from '../hooks/useLearn';
@@ -60,16 +61,6 @@ function LearnLoading() {
 
 const noop = () => undefined;
 
-function progressArc(title: string, done: number, total: number) {
-  return (
-    <Arc
-      progress={done / Math.max(1, total)}
-      size={32}
-      accessibilityLabel={strings.learn.sectionArc(title)}
-    />
-  );
-}
-
 function Chapter({
   section,
   props,
@@ -80,18 +71,13 @@ function Chapter({
   const words = strings.learn;
   const title = section.book ? words.chapter(section.number, section.title) : section.title;
   const key = chapterKey(section.id);
+  const counts = sectionCounts(section);
   return (
     <Disclosure
       level="chapter"
       title={title}
-      subtitle={
-        section.locked
-          ? words.lockedLesson
-          : words.sectionSubtitle(section.lessonsCompleted, section.lessonsTotal)
-      }
-      trailing={
-        section.locked ? null : progressArc(title, section.lessonsCompleted, section.lessonsTotal)
-      }
+      subtitle={section.locked ? words.lockedLesson : countsText(counts)}
+      trailing={section.locked ? null : <CountsArc title={title} counts={counts} />}
       open={isOpen(props.openParts ?? {}, key)}
       onToggle={() => props.onToggle?.(key)}
       onEnter={() => props.onOpenSection(section.id)}
@@ -133,15 +119,14 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
         groupByBook(subject.sections).map((group) => {
           const heading = group.book ?? (several ? subject.title : words.sections);
           const key = bookKey(subject.id, group.units[0]?.bookNumber ?? 0);
-          const done = group.units.reduce((n, u) => n + u.lessonsCompleted, 0);
-          const total = group.units.reduce((n, u) => n + u.lessonsTotal, 0);
+          const counts = sumCounts(group.units.map(sectionCounts));
           return (
             <Disclosure
               key={key}
               level="book"
               title={heading}
-              subtitle={words.outline.bookValue(done, total)}
-              trailing={progressArc(heading, done, total)}
+              subtitle={countsText(counts)}
+              trailing={<CountsArc title={heading} counts={counts} />}
               open={isOpen(props.openParts ?? {}, key)}
               onToggle={() => props.onToggle?.(key)}
               testID={`book-${subject.id}-${group.book ?? ''}`}

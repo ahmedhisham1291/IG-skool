@@ -1,7 +1,13 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { foldersOfBooks, parseYearBooks, placeLessons, type FolderLesson } from './books.ts';
+import {
+  foldersOfBooks,
+  mainUnitTitle,
+  parseYearBooks,
+  placeLessons,
+  type FolderLesson,
+} from './books.ts';
 
 const YEAR_8 = new URL('../../../../content/year-8/', import.meta.url);
 
@@ -149,5 +155,35 @@ describe('a unit folder of another book (docs/adr/0112)', () => {
         { title: 'Shapes and measurements', position: 107, book: 'Learner 9' },
       ],
     ]);
+  });
+});
+
+describe('the main book names its own chapters (docs/adr/0117)', () => {
+  it('reads unit titles with their commas, and none by default', () => {
+    const titled = {
+      ...minimal,
+      main: {
+        title: 'Learner 8',
+        units: [
+          {
+            folder: '02-expressions-formulae-and-equations',
+            title: 'Expressions, formulae and equations',
+          },
+        ],
+      },
+    };
+    const parsed = parseYearBooks(JSON.stringify(titled));
+    if (!parsed.ok) throw new Error(parsed.issues.join('; '));
+    expect(mainUnitTitle(parsed.books, '02-expressions-formulae-and-equations')).toBe(
+      'Expressions, formulae and equations',
+    );
+    expect(mainUnitTitle(parsed.books, '01-integers')).toBeNull();
+    const plain = parseYearBooks(JSON.stringify(minimal));
+    expect(plain.ok && plain.books.main.units).toEqual([]);
+    const bad = {
+      ...titled,
+      main: { ...titled.main, units: [{ folder: 'Not A Slug', title: 'x' }] },
+    };
+    expect(parseYearBooks(JSON.stringify(bad))).toMatchObject({ ok: false });
   });
 });

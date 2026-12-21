@@ -61,7 +61,7 @@ jest.mock('@/lib/db', () => ({
 }));
 
 const facts = (rows: readonly { lesson_id: string }[]) =>
-  rows.map((r) => ({ id: r.lesson_id, kind: 'lesson', lab_slug: null }));
+  rows.map((r) => ({ id: r.lesson_id, kind: 'lesson', lab_slug: null, completable: true }));
 
 /** Every list whole, from the samples. */
 function answerSamples() {

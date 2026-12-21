@@ -2,7 +2,73 @@
   "format": "ig-skool/year-books",
   "version": 1,
   "main": {
-    "title": "Learner 8"
+    "title": "Learner 8",
+    "units": [
+      {
+        "folder": "01-integers",
+        "title": "Integers"
+      },
+      {
+        "folder": "02-expressions-formulae-and-equations",
+        "title": "Expressions, formulae and equations"
+      },
+      {
+        "folder": "03-place-value-and-rounding",
+        "title": "Place value and rounding"
+      },
+      {
+        "folder": "04-decimals",
+        "title": "Decimals"
+      },
+      {
+        "folder": "05-angles-and-constructions",
+        "title": "Angles and constructions"
+      },
+      {
+        "folder": "06-collecting-data",
+        "title": "Collecting data"
+      },
+      {
+        "folder": "07-fractions",
+        "title": "Fractions"
+      },
+      {
+        "folder": "08-shapes-and-symmetry",
+        "title": "Shapes and symmetry"
+      },
+      {
+        "folder": "09-sequences-and-functions",
+        "title": "Sequences and functions"
+      },
+      {
+        "folder": "10-percentages",
+        "title": "Percentages"
+      },
+      {
+        "folder": "11-graphs",
+        "title": "Graphs"
+      },
+      {
+        "folder": "12-ratio-and-proportion",
+        "title": "Ratio and proportion"
+      },
+      {
+        "folder": "13-probability",
+        "title": "Probability"
+      },
+      {
+        "folder": "14-position-and-transformation",
+        "title": "Position and transformation"
+      },
+      {
+        "folder": "15-distance-area-and-volume",
+        "title": "Distance, area and volume"
+      },
+      {
+        "folder": "16-interpreting-and-discussing-results",
+        "title": "Interpreting and discussing results"
+      }
+    ]
   },
   "books": [
     {
@@ -15,7 +81,19 @@
           "folder": "101-number-and-calculation",
           "lessons": [
             {
+              "lesson": "1-1-0a-rational-and-irrational-numbers"
+            },
+            {
               "lesson": "1-1-0b-estimating-roots"
+            },
+            {
+              "lesson": "1-2-0a-standard-form-for-large-numbers"
+            },
+            {
+              "lesson": "1-2-0b-standard-form-for-small-numbers"
+            },
+            {
+              "lesson": "1-3-0a-negative-indices"
             },
             {
               "lesson": "1-3-0b-index-laws"
@@ -28,6 +106,9 @@
           "folder": "102-expressions-and-formulae",
           "lessons": [
             {
+              "lesson": "2-1-0a-substituting-into-expressions"
+            },
+            {
               "lesson": "2-2-0a-expressions-with-powers-and-several"
             },
             {
@@ -35,6 +116,18 @@
             },
             {
               "lesson": "2-3-0a-index-laws-in-algebra"
+            },
+            {
+              "lesson": "2-4-0a-expanding-two-brackets"
+            },
+            {
+              "lesson": "2-5-0a-algebraic-fractions"
+            },
+            {
+              "lesson": "2-6-0a-deriving-formulae"
+            },
+            {
+              "lesson": "2-6-0b-rearranging-formulae"
             }
           ]
         },
@@ -43,6 +136,9 @@
           "title": "Decimals, percentages and rounding",
           "folder": "103-decimals-percentages-and-rounding",
           "lessons": [
+            {
+              "lesson": "3-1-0a-powers-of-10"
+            },
             {
               "lesson": "3-2-0a-estimating-with-decimals"
             },
@@ -54,6 +150,12 @@
             },
             {
               "lesson": "4-3-dividing-by-decimals"
+            },
+            {
+              "lesson": "3-3-0a-compound-percentages"
+            },
+            {
+              "lesson": "3-4-0a-upper-and-lower-bounds"
             }
           ]
         },
@@ -72,10 +174,16 @@
               "lesson": "2-10-constructing-and-solving-equations"
             },
             {
+              "lesson": "4-2-0a-simultaneous-equations"
+            },
+            {
               "lesson": "4-3-0a-solving-inequalities"
             },
             {
               "lesson": "4-3-0b-multiplying-by-a-negative"
+            },
+            {
+              "lesson": "4-3-0c-solving-two-sided-inequalities"
             },
             {
               "lesson": "2-12-inequalities-part-2"
@@ -88,10 +196,31 @@
           "folder": "105-angles",
           "lessons": [
             {
+              "lesson": "5-1-0a-calculating-angles"
+            },
+            {
+              "lesson": "5-2-0a-interior-angles-of-polygons"
+            },
+            {
+              "lesson": "5-3-0a-exterior-angles-of-polygons"
+            },
+            {
+              "lesson": "5-4-0a-constructing-60-and-30"
+            },
+            {
+              "lesson": "5-4-0b-constructing-45"
+            },
+            {
               "lesson": "5-4-0c-regular-polygons-in-a-circle"
             },
             {
               "lesson": "5-6-constructions-part-2"
+            },
+            {
+              "lesson": "5-5-0a-finding-the-hypotenuse"
+            },
+            {
+              "lesson": "5-5-0b-finding-a-shorter-side"
             }
           ]
         },
@@ -101,6 +230,9 @@
           "folder": "106-statistical-investigations",
           "lessons": [
             {
+              "lesson": "6-1-0a-testing-predictions"
+            },
+            {
               "lesson": "6-1-data-collection"
             },
             {
@@ -108,6 +240,12 @@
             },
             {
               "lesson": "6-2-0b-biased-questions"
+            },
+            {
+              "lesson": "6-2-0c-a-sample-in-proportion"
+            },
+            {
+              "lesson": "6-2-0d-misleading-conclusions"
             },
             {
               "lesson": "6-3-sampling-part-2"
@@ -129,7 +267,13 @@
               "lesson": "7-1-0c-area-of-part-of-a-circle"
             },
             {
+              "lesson": "7-2-0a-areas-of-compound-shapes"
+            },
+            {
               "lesson": "8-3-area-of-a-circle"
+            },
+            {
+              "lesson": "7-3-0a-large-and-small-units"
             }
           ]
         },
@@ -151,7 +295,16 @@
               "lesson": "8-2-0a-fractions-and-the-order-of-operations"
             },
             {
+              "lesson": "8-3-0a-cancelling-before-multiplying"
+            },
+            {
+              "lesson": "8-4-0a-cancelling-before-dividing"
+            },
+            {
               "lesson": "8-5-0a-decimals-as-fractions"
+            },
+            {
+              "lesson": "8-5-0b-decimal-or-fraction"
             },
             {
               "lesson": "7-9-making-fraction-calculations-easier-part-2"
@@ -191,6 +344,9 @@
               "lesson": "9-3-0a-functions-with-indices"
             },
             {
+              "lesson": "9-3-0b-a-function-as-an-equation"
+            },
+            {
               "lesson": "9-4-representing-functions"
             }
           ]
@@ -222,7 +378,48 @@
               "lesson": "11-3-gradient-and-intercept"
             },
             {
+              "lesson": "10-4-0a-where-two-lines-cross"
+            },
+            {
+              "lesson": "10-4-0b-speed-time-graphs"
+            },
+            {
               "lesson": "11-4-interpreting-graphs"
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "title": "Ratio and proportion",
+          "folder": "111-ratio-and-proportion",
+          "lessons": [
+            {
+              "lesson": "11-1-0a-using-ratios"
+            },
+            {
+              "lesson": "11-2-0a-direct-proportion"
+            },
+            {
+              "lesson": "11-2-0b-inverse-proportion"
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "title": "Probability",
+          "folder": "112-probability",
+          "lessons": [
+            {
+              "lesson": "12-1-0a-mutually-exclusive-events"
+            },
+            {
+              "lesson": "12-2-0a-independent-events"
+            },
+            {
+              "lesson": "12-3-0a-tree-diagrams"
+            },
+            {
+              "lesson": "12-4-0a-chance-experiments"
             }
           ]
         },
@@ -232,7 +429,16 @@
           "folder": "113-position-and-transformation",
           "lessons": [
             {
+              "lesson": "13-1-0a-bearings-on-a-scale-drawing"
+            },
+            {
               "lesson": "14-1-bearings"
+            },
+            {
+              "lesson": "13-2-0a-points-on-a-line-segment"
+            },
+            {
+              "lesson": "13-3-0a-combining-transformations"
             },
             {
               "lesson": "13-4-0a-describing-an-enlargement"
@@ -281,6 +487,18 @@
           "title": "Interpreting and discussing results",
           "folder": "115-interpreting-and-discussing-results",
           "lessons": [
+            {
+              "lesson": "15-1-0a-frequency-polygons"
+            },
+            {
+              "lesson": "15-2-0a-scatter-graphs"
+            },
+            {
+              "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams"
+            },
+            {
+              "lesson": "15-4-0a-statistics-for-grouped-data"
+            },
             {
               "lesson": "15-5-0a-comparing-two-sets-of-data"
             },

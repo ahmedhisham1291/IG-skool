@@ -44,7 +44,17 @@ export const yearBooksSchema = z
     format: z.literal(YEAR_BOOKS_FORMAT),
     version: z.literal(1),
     /** The book of every unit folder of the year. */
-    main: z.strictObject({ title: bookTitle }),
+    main: z.strictObject({
+      title: bookTitle,
+      /**
+       * The book's own chapter titles by unit folder, commas included (docs/adr/0117); a folder
+       * not listed takes its title from its name ("01-integers": "Integers").
+       */
+      units: z
+        .array(z.strictObject({ folder: slug, title: z.string().trim().min(1).max(120) }))
+        .max(50)
+        .default([]),
+    }),
     books: z.array(bookSchema).max(4),
   })
   .superRefine((value, ctx) => {
@@ -91,6 +101,11 @@ export function parseYearBooks(text: string): YearBooksParse {
       .slice(0, 10)
       .map((issue) => `${formatPath(issue.path) || '(file)'}: ${issue.message}`),
   };
+}
+
+/** The main book's own title of a unit folder, or null when books.json names none. */
+export function mainUnitTitle(books: YearBooks, folder: string): string | null {
+  return books.main.units.find((u) => u.folder === folder)?.title ?? null;
 }
 
 /** The book unit a unit folder belongs to wholly (`folder`), by folder name. */

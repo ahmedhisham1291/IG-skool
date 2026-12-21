@@ -44,6 +44,11 @@ export interface LessonSummary {
   updatedAt: string;
   /** The other units the lesson is also shown in (lesson_placements), in tree order. */
   alsoIn: UnitRef[];
+  /**
+   * A one-topic lesson with nothing to complete yet (no ready video, no published quiz), shown to
+   * kids as coming soon: the server's lesson_completable() (docs/adr/0117).
+   */
+  comingSoon?: boolean;
 }
 
 /** The end-of-unit test of a section (W66c): an exam of the section, not of a lesson. */

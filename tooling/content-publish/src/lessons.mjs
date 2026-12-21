@@ -8,6 +8,7 @@ import path from 'node:path';
 import {
   parseYearBooks,
   parseYearCourses,
+  mainUnitTitle,
   placeLessons,
   YEAR_BOOKS_FILE,
   foldersOfBooks,
@@ -23,6 +24,16 @@ const dirs = (dir) =>
         .filter((n) => statSync(path.join(dir, n)).isDirectory())
         .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
     : [];
+
+/**
+ * A unit folder's place and title: the main book's own title from books.json when it names one
+ * ("Expressions, formulae and equations", docs/adr/0117), else from the folder's name.
+ */
+export function unitOfYear(folder, books) {
+  const unit = unitOf(folder);
+  const title = books ? mainUnitTitle(books, folder) : null;
+  return title ? { ...unit, title } : unit;
+}
 
 /** "01-integers" -> { position: 1, title: "Integers" }. */
 export function unitOf(folder) {
@@ -108,7 +119,7 @@ export function discover(contentDir) {
           dir,
           year,
           folder,
-          unit: unitOf(unitFolder),
+          unit: unitOfYear(unitFolder, books),
           course: courses.get(unitFolder) ?? null,
           position: index,
           // A rich video (video-rich/, docs/adr/0116) takes the place of a scenes.js video.

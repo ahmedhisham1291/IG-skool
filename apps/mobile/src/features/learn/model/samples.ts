@@ -221,6 +221,22 @@ export const sampleCardLesson: LessonDetail = {
   ].join('\n'),
 };
 
+/** A one-topic lesson with nothing in it yet, covered by a recap (docs/adr/0117). */
+export const sampleSoonLesson: LessonDetail = {
+  ...sampleLesson,
+  title: 'Upper and lower bounds',
+  summary: 'Find the bounds of a rounded number.',
+  notesMd: '',
+  labSlug: null,
+  video: null,
+  quiz: null,
+  mistakes: [],
+  recap: { id: sampleId(106), title: 'Recap: Number' },
+};
+
+/** The same with no recap: the one way on is back to the chapter. */
+export const sampleSoonLessonNoRecap: LessonDetail = { ...sampleSoonLesson, recap: null };
+
 /** A recap item: an older video over several lessons (docs/adr/0112). */
 export const sampleRecapLesson: LessonDetail = {
   ...sampleLesson,
@@ -254,9 +270,9 @@ export function sampleChapterOutline(open = true): Outline {
     unitTests: [sampleUnitTestRow()],
     open,
     facts: new Map([
-      [sampleId(106), { kind: 'recap', labSlug: 'y8-1-3-square-cube-roots' }],
-      [sampleId(100), { kind: 'lesson', labSlug: 'y8-1-3-square-cube-roots' }],
-      [sampleId(102), { kind: 'lesson', labSlug: 'y8-1-4-indices' }],
+      [sampleId(106), { kind: 'recap', labSlug: 'y8-1-3-square-cube-roots', completable: false }],
+      [sampleId(100), { kind: 'lesson', labSlug: 'y8-1-3-square-cube-roots', completable: true }],
+      [sampleId(102), { kind: 'lesson', labSlug: 'y8-1-4-indices', completable: true }],
     ]),
     covers: [100, 101, 102, 103, 104, 105].map((n) => ({
       recapId: sampleId(106),
@@ -292,5 +308,41 @@ export function sampleBooksOutline(): Outline {
     placements: samplePlacements,
     unitTests: [sampleUnitTestRow()],
     open: true,
+  });
+}
+
+/** Lessons with nothing in them yet (docs/adr/0117): two in Number, one in Algebra, all of Geometry. */
+export const SAMPLE_SOON = [104, 105, 112, 120, 121].map(sampleId);
+
+/**
+ * Every lesson shown, some coming soon (docs/adr/0117): the server counts only the lessons with
+ * something to complete, so Number reads 3 of 4 done, 4 of 6 ready and Geometry is coming soon.
+ */
+export function sampleSoonOutline(): Outline {
+  const soon = new Set(SAMPLE_SOON);
+  const sections = sampleSectionRows.map((row) => {
+    const ready = sampleLessonRows.filter(
+      (l) => l.section_id === row.section_id && !soon.has(l.lesson_id),
+    );
+    const done = ready.filter((l) => l.status === 'completed').length;
+    return {
+      ...row,
+      book: 'Learner 8',
+      lessons_total: ready.length,
+      lessons_completed: done,
+      completed_pct: ready.length === 0 ? 0 : (100 * done) / ready.length,
+    };
+  });
+  return buildOutline({
+    subjects: sampleSubjectRows,
+    sections,
+    lessons: sampleLessonRows,
+    open: true,
+    facts: new Map(
+      sampleLessonRows.map((l) => [
+        l.lesson_id,
+        { kind: 'lesson', labSlug: null, completable: !soon.has(l.lesson_id) },
+      ]),
+    ),
   });
 }

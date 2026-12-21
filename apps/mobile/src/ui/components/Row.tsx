@@ -19,6 +19,8 @@ export interface RowProps {
   /** Rows are separated by hairlines; the last row of a list has none. */
   last?: boolean;
   destructive?: boolean;
+  /** A quieter title, for an item that is not ready yet (a lesson coming soon). */
+  quiet?: boolean;
   accessibilityLabel?: string;
   accessibilityHint?: string;
   testID?: string;
@@ -34,6 +36,7 @@ export function Row({
   onPress,
   last = false,
   destructive = false,
+  quiet = false,
   accessibilityLabel,
   accessibilityHint,
   testID,
@@ -43,7 +46,7 @@ export function Row({
     <>
       {icon ? <Icon icon={icon} tone={destructive ? 'danger' : 'textMuted'} /> : null}
       <View style={styles.text}>
-        <Text variant="bodyLarge" tone={destructive ? 'danger' : 'text'}>
+        <Text variant="bodyLarge" tone={destructive ? 'danger' : quiet ? 'textMuted' : 'text'}>
           {title}
         </Text>
         {lines.map((line) => (

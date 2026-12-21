@@ -79,7 +79,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, updated_at, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, assessment_questions(question_id, position, marks, slot)))',
+      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, updated_at, kind, completable, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, assessment_questions(question_id, position, marks, slot)))',
     )
     .eq('id', id)
     .maybeSingle();
@@ -109,6 +109,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
       videoStatus: lesson.lesson_videos?.status ?? null,
       updatedAt: lesson.updated_at,
       alsoIn: alsoIn(lesson.lesson_placements),
+      comingSoon: lesson.kind === 'lesson' && lesson.completable === false,
     })),
     unitTest: unitTestOf(section.assessments),
   }));

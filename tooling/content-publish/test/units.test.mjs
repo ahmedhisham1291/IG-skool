@@ -32,6 +32,13 @@ test('lesson folders are found in course order with their keys', () => {
     position: 12,
     title: 'Ratio and proportion',
   });
+  // The main book's own chapter titles, commas included (docs/adr/0117).
+  const unit2 = lessons.find((l) =>
+    l.key.startsWith('year-8/02-expressions-formulae-and-equations/'),
+  );
+  assert.deepEqual(unit2.unit, { position: 2, title: 'Expressions, formulae and equations' });
+  const year7 = discover(content).filter((l) => l.year === 7);
+  assert.equal(year7.find((l) => l.unit.position === 15).unit.title, 'Shapes, area and volume');
   assert.equal(select(lessons, { only: [] }).length, 0, 'nothing unless asked');
   assert.equal(select(lessons, { only: ['content/year-8/01-integers/1-4-indices'] }).length, 1);
   assert.equal(

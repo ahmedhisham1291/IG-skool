@@ -141,6 +141,33 @@ describe('parseLessonPack', () => {
     expect(parsed.quiz).toBeUndefined();
   });
 
+  // docs/adr/0117: a lesson planned in the map and shown before it has anything in it.
+  it('takes a coming-soon lesson with no questions, never with a quiz, an exam or as a recap', () => {
+    const soon = withChange(
+      [['lesson', 'coming_soon'], true],
+      [['questions'], []],
+      [['quiz'], REMOVE],
+      [['exam'], REMOVE],
+    );
+    expect(parseLessonPack(soon).ok).toBe(true);
+    const withQuiz = JSON.parse(soon) as Record<string, unknown>;
+    const quiz = example().quiz;
+    expect(issuePaths(JSON.stringify({ ...withQuiz, quiz }))).toContain('quiz');
+    expect(issuePaths(withChange([['lesson', 'coming_soon'], true]))).toEqual(
+      expect.arrayContaining(['quiz', 'exam']),
+    );
+    const recap = withChange(
+      [['lesson', 'coming_soon'], true],
+      [['lesson', 'kind'], 'recap'],
+      [['lesson', 'title'], 'Recap: Area'],
+      [['quiz'], REMOVE],
+      [['exam'], REMOVE],
+    );
+    expect(issuePaths(recap)).toContain('lesson.coming_soon');
+    const empty = withChange([['questions'], []], [['quiz'], REMOVE], [['exam'], REMOVE]);
+    expect(issuePaths(empty)).toContain('questions');
+  });
+
   it('takes an optional lab slug', () => {
     expect(lessonPackSchema.parse(example()).lesson.lab_slug).toBeUndefined();
     const withLab = parseLessonPack(

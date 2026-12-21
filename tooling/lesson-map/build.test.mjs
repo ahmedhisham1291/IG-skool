@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { examItems } from './apply.mjs';
 import { CHAPTER_EXAM_SIZES, LESSON_MIN_QUIZ } from './build.mjs';
 import { esc } from './markdown.mjs';
+import { comingSoonPack, fill } from './fill.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const yearDir = path.join(root, 'content/year-8');
@@ -61,6 +62,44 @@ test('every lesson that was made has its quiz of at least the minimum, and no ex
   }
   for (const l of lessons)
     if (l.quiz.length >= LESSON_MIN_QUIZ) assert.ok(map.applied[l.id], `${l.id} was not made`);
+});
+
+// docs/adr/0117: every chapter and lesson of the map is shown, the empty ones as coming soon.
+test('every lesson of the map has its folder, books.json lists every chapter', () => {
+  const { lessons, missing, stale, twice } = fill(map, { write: false });
+  assert.equal(lessons.length, 72 + 123 + 83);
+  assert.deepEqual(missing, [], 'run node tooling/lesson-map/fill.mjs');
+  assert.deepEqual(stale, [], 'books.json is behind the map: run node tooling/lesson-map/fill.mjs');
+  assert.deepEqual(twice, []);
+  for (const l of lessons) {
+    const pack = JSON.parse(
+      fs.readFileSync(path.join(root, 'content', l.key, 'pack.json'), 'utf8'),
+    );
+    assert.equal(pack.lesson.title, l.item.title, l.id);
+    if (pack.lesson.coming_soon) {
+      assert.equal(pack.quiz, undefined, `${l.id}: a coming-soon lesson has no quiz`);
+      assert.equal(pack.exam, undefined, l.id);
+    } else assert.ok((pack.quiz?.questions.length ?? 0) >= LESSON_MIN_QUIZ, `${l.id} quiz`);
+  }
+  const books = JSON.parse(fs.readFileSync(path.join(yearDir, 'books.json'), 'utf8'));
+  assert.equal(books.books[0].units.length, 15);
+  const main = new Map(books.main.units.map((u) => [u.folder, u.title]));
+  assert.equal(
+    main.get('02-expressions-formulae-and-equations'),
+    'Expressions, formulae and equations',
+  );
+  assert.equal(main.get('15-distance-area-and-volume'), 'Distance, area and volume');
+});
+
+test('a coming-soon pack holds the title and idea only', () => {
+  const pack = comingSoonPack({ id: 'L8-3.1a', title: 'Rounding', idea: 'Round to 1 dp.' });
+  assert.deepEqual(pack.lesson, {
+    title: 'Rounding',
+    summary: 'Round to 1 dp.',
+    coming_soon: true,
+  });
+  assert.deepEqual(pack.questions, []);
+  assert.equal(pack.quiz, undefined);
 });
 
 test('every old lesson is a recap item titled "Recap: ..." with no quiz or exam', () => {

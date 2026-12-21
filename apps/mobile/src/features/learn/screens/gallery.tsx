@@ -24,6 +24,9 @@ import {
   sampleComingLesson,
   sampleRecapLesson,
   sampleCardLesson,
+  sampleSoonLesson,
+  sampleSoonLessonNoRecap,
+  sampleSoonOutline,
 } from '../model/samples';
 import { ChapterLabView } from './ChapterLabScreen';
 import { LearnView } from './LearnScreen';
@@ -103,7 +106,7 @@ function lesson(
       onRetry={noop}
       onStartQuiz={noop}
       onOpenLesson={noop}
-      files={options.files ?? files('ready')}
+      files={options.files === null ? undefined : (options.files ?? files('ready'))}
       notePictures={options.notePictures}
       lab={options.lab}
     />
@@ -345,6 +348,59 @@ export const learnGallery: GalleryEntry[] = [
     group: g,
     render: () =>
       lesson('notes', { state: { status: 'ready', data: sampleRecapLesson }, stats: null }),
+  },
+  // docs/adr/0117: every lesson shown, the empty ones as coming soon.
+  {
+    id: 'learn-show-everything',
+    title: 'Learn, every lesson shown: some and all coming soon',
+    group: g,
+    render: () =>
+      learn(
+        { status: 'ready', data: sampleSoonOutline() },
+        {
+          [bookKey(sampleId(1), 0)]: true,
+          [chapterKey(sampleId(10))]: true,
+          [chapterKey(sampleId(12))]: true,
+        },
+      ),
+  },
+  {
+    id: 'learn-section-coming-soon',
+    title: 'Chapter, every lesson coming soon',
+    group: g,
+    render: () => (
+      <SectionView
+        state={{ status: 'ready', data: findSection(sampleSoonOutline(), sampleId(12)) }}
+        onBack={noop}
+        onRetry={noop}
+        onOpenLesson={noop}
+        onOpenUnitTest={noop}
+      />
+    ),
+  },
+  {
+    id: 'lesson-coming-soon',
+    title: 'Lesson, coming soon, with the recap',
+    group: g,
+    render: () =>
+      lesson('notes', {
+        state: { status: 'ready', data: sampleSoonLesson },
+        stats: null,
+        files: null,
+        video: <VideoComing recap={sampleSoonLesson.recap} onOpenRecap={noop} soon />,
+      }),
+  },
+  {
+    id: 'lesson-coming-soon-no-recap',
+    title: 'Lesson, coming soon, back to the chapter',
+    group: g,
+    render: () =>
+      lesson('notes', {
+        state: { status: 'ready', data: sampleSoonLessonNoRecap },
+        stats: null,
+        files: null,
+        video: <VideoComing recap={null} onOpenRecap={noop} soon />,
+      }),
   },
   {
     id: 'learn-books-collapsed',

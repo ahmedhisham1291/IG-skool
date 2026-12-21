@@ -5,7 +5,7 @@
 // mini player on, the video keeps playing in a corner while the kid reads below it (docs/adr/0073).
 import { isAppError, type ImageUrlResponse } from '@ig-skool/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { SearchX } from 'lucide-react-native';
+import { Hourglass, SearchX } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
@@ -34,7 +34,13 @@ import { useLesson, useOutline } from '../hooks/useLearn';
 import { useMiniPlayer, type FloatingTop } from '../hooks/useMiniPlayer';
 import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
-import { completionSteps, lessonTabs, type LessonDetail, type LessonTab } from '../model/lesson';
+import {
+  completionSteps,
+  isComingSoon,
+  lessonTabs,
+  type LessonDetail,
+  type LessonTab,
+} from '../model/lesson';
 import { findLesson, type OutlineLesson } from '../model/outline';
 import { learnRoutes } from '../model/routes';
 
@@ -73,9 +79,26 @@ function tabOptions(lesson: LessonDetail, files: boolean, lab: boolean) {
   }));
 }
 
+/**
+ * A lesson with nothing in it yet (docs/adr/0117): one calm line and one way on. With a recap the
+ * way on is the recap button above, in the video frame; without one, back to the chapter.
+ */
+function ComingSoonBody({ lesson, onBack }: { lesson: LessonDetail; onBack: () => void }) {
+  const words = strings.learn.comingSoon;
+  return (
+    <EmptyState
+      icon={Hourglass}
+      title={words.title}
+      body={words.body}
+      actionLabel={lesson.recap ? undefined : words.back}
+      onAction={lesson.recap ? undefined : onBack}
+    />
+  );
+}
+
 /** Title, summary and where the lesson stands: before the pinned row. */
-function LessonLead(props: LessonViewProps & { lesson: LessonDetail }) {
-  const { lesson, stats, celebrate } = props;
+function LessonLead(props: LessonViewProps & { lesson: LessonDetail; soon: boolean }) {
+  const { lesson, stats, celebrate, soon } = props;
   return (
     <>
       <View style={styles.head}>
@@ -86,7 +109,7 @@ function LessonLead(props: LessonViewProps & { lesson: LessonDetail }) {
           </Text>
         ) : null}
       </View>
-      {lesson.kind === 'recap' ? (
+      {soon ? null : lesson.kind === 'recap' ? (
         <RecapPanel covers={lesson.covers} onOpenLesson={props.onOpenLesson} />
       ) : (
         <CompletionCard
@@ -121,15 +144,16 @@ export function LessonView(props: LessonViewProps) {
   const { state, context, video, onBack, onRetry, tab, onTab, files, lab } = props;
   const words = strings.learn;
   const lesson = state.status === 'ready' ? state.data : null;
+  const soon = lesson ? isComingSoon(lesson, { lab: Boolean(lab) }) : false;
   return (
     <LessonLayout
       onBack={onBack}
       context={context}
       top={video}
       floating={props.floating}
-      lead={lesson ? <LessonLead {...props} lesson={lesson} /> : undefined}
+      lead={lesson ? <LessonLead {...props} lesson={lesson} soon={soon} /> : undefined}
       pinned={
-        lesson ? (
+        lesson && !soon ? (
           <Segmented
             options={tabOptions(lesson, Boolean(files), Boolean(lab))}
             value={tab}
@@ -165,7 +189,8 @@ export function LessonView(props: LessonViewProps) {
           onAction={onBack}
         />
       ) : null}
-      {lesson ? <LessonPart {...props} lesson={lesson} /> : null}
+      {lesson && soon ? <ComingSoonBody lesson={lesson} onBack={onBack} /> : null}
+      {lesson && !soon ? <LessonPart {...props} lesson={lesson} /> : null}
     </LessonLayout>
   );
 }
@@ -199,9 +224,14 @@ export function LessonScreen() {
     : (base ?? { status: 'loading' });
   const detail = lesson.data;
   const labSlug = detail?.labSlug ?? null;
+  const labShown = labSlug !== null && slotShows('lessonLab', { slug: labSlug });
   const video = detail ? (
     detail.kind === 'lesson' && detail.video === null ? (
-      <VideoComing recap={detail.recap} onOpenRecap={(id) => router.push(learnRoutes.lesson(id))} />
+      <VideoComing
+        recap={detail.recap}
+        onOpenRecap={(id) => router.push(learnRoutes.lesson(id))}
+        soon={isComingSoon(detail, { lab: labShown })}
+      />
     ) : (
       <LessonVideo
         lessonId={detail.id}
@@ -236,11 +266,7 @@ export function LessonScreen() {
           <Slot name="lessonFiles" lessonId={lessonId} />
         ) : undefined
       }
-      lab={
-        labSlug && slotShows('lessonLab', { slug: labSlug }) ? (
-          <Slot name="lessonLab" slug={labSlug} />
-        ) : undefined
-      }
+      lab={labSlug && labShown ? <Slot name="lessonLab" slug={labSlug} /> : undefined}
     />
   );
 }

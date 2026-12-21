@@ -85,6 +85,7 @@ export const mockSubjectTree: SubjectTree = {
           videoStatus: null,
           updatedAt: at,
           alsoIn: [],
+          comingSoon: true,
         },
       ],
       unitTest: {
