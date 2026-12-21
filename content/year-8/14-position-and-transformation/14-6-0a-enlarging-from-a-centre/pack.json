@@ -4,17 +4,17 @@
   "lesson": {
     "title": "Enlarging from a centre",
     "summary": "Enlarge a shape by a whole-number scale factor from a centre.",
-    "notes_md": "## Remember\n\nAn enlargement needs a **scale factor** and a **centre**. Multiply each move from the centre by the scale factor.\n\n## Key points\n\n- Multiply each move from the centre to a vertex, then count it from the centre.\n- Centre, vertex and image lie on one line; the image is $k$ times as far out.\n- Every length is multiplied by the scale factor.\n- Angles stay the same.\n- Scale factor ${= \\text{image length} \\div \\text{object length}}$.\n\n## Example\n\n${A(3, 1)}$, scale factor $2$, centre ${(0, 0)}$.\n\n$3$ right, $1$ up becomes $6$ right, $2$ up: ${A^{\\prime} = (6, 2)}$.\n\n## Watch out\n\nMultiply, do not add: a side of ${5\\text{ cm}}$ with scale factor $4$ becomes ${20\\text{ cm}}$, not ${9\\text{ cm}}$.\n",
+    "notes_md": "## Remember\n\nAn enlargement needs a **scale factor** and a **centre**. Multiply each move from the centre by the scale factor.\n\n## Key points\n\n- Multiply each move from the centre to a vertex, then count it from the centre.\n- Centre, vertex and image lie on one line; the image is $k$ times as far out.\n- Every length is multiplied by the scale factor.\n- Angles stay the same.\n- Scale factor ${= \\text{image length} \\div \\text{object length}}$.\n\n## Example\n\n${A(4, 1)}$, scale factor $2$, centre ${(0, 0)}$.\n\n$4$ right, $1$ up becomes $8$ right, $2$ up: ${A^{\\prime} = (8, 2)}$.\n\n## Watch out\n\nMultiply, do not add: a side of ${11\\text{ cm}}$ with scale factor $3$ becomes ${33\\text{ cm}}$, not ${14\\text{ cm}}$.\n",
     "mistakes": [
       {
-        "wrong_md": "${A(3, 1)}$ with scale factor $2$ becomes ${(5, 3)}$.",
+        "wrong_md": "${A(4, 1)}$ with scale factor $2$ becomes ${(6, 3)}$.",
         "why_md": "$2$ was added to each coordinate. An enlargement multiplies.",
-        "right_md": "${(6, 2)}$"
+        "right_md": "${(8, 2)}$"
       },
       {
-        "wrong_md": "A side of ${4\\text{ cm}}$ becomes ${12\\text{ cm}}$: the scale factor is $8$.",
+        "wrong_md": "A side of ${7\\text{ cm}}$ becomes ${14\\text{ cm}}$: the scale factor is $7$.",
         "why_md": "The difference is not the scale factor.",
-        "right_md": "${12 \\div 4 = 3}$"
+        "right_md": "${14 \\div 7 = 2}$"
       },
       {
         "wrong_md": "Multiply the coordinates when the centre is not ${(0, 0)}$.",
@@ -621,11 +621,11 @@
     {
       "ref": "x14-en-find-centre-b",
       "type": "mcq",
-      "stem_md": "A shape is enlarged with scale factor $3$. Its vertex $F(4, 5)$ moves to $F^{\\prime}(8, 7)$. Which point is the centre of enlargement?",
+      "stem_md": "A shape is enlarged with scale factor $3$. Its vertex $F(3, 3)$ moves to $F^{\\prime}(7, 5)$. Which point is the centre of enlargement?",
       "options": [
         {
           "id": "a",
-          "text_md": "$(2, 4)$"
+          "text_md": "$(1, 2)$"
         },
         {
           "id": "b",
@@ -633,7 +633,7 @@
         },
         {
           "id": "c",
-          "text_md": "$(6, 6)$"
+          "text_md": "$(5, 4)$"
         },
         {
           "id": "d",
@@ -643,7 +643,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $3$ times as far from the centre as the vertex is.\n\nTry $(2, 4)$: to $F$ is $2$ right and $1$ up; times $3$ is $6$ right and $3$ up, which reaches $(8, 7)$. So the centre is **$(2, 4)$**.\n\nFrom $(0, 0)$, $3$ times the move to $F$ reaches $(12, 15)$, not $F^{\\prime}$.",
+      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $3$ times as far from the centre as the vertex is.\n\nTry $(1, 2)$: to $F$ is $2$ right and $1$ up; times $3$ is $6$ right and $3$ up, which reaches $(7, 5)$. So the centre is **$(1, 2)$**.\n\nFrom $(0, 0)$, $3$ times the move to $F$ reaches $(9, 9)$, not $F^{\\prime}$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
