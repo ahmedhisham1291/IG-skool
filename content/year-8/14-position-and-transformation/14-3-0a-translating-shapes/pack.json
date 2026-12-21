@@ -4,7 +4,912 @@
   "lesson": {
     "title": "Translating shapes",
     "summary": "Translate a shape by a column vector.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nA **column vector** describes a translation: the top number moves right ($+$) or left ($-$), the bottom number up ($+$) or down ($-$).\n\n## Key points\n\n- ${\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}}$ means $2$ units left and $5$ units up.\n- The image of a point: add the top number to $x$ and the bottom number to $y$.\n- The vector from object to image is image minus object.\n- To translate back, change the sign of both numbers.\n- The object and the image are congruent.\n\n## Example\n\n$B(-2, 1)$ translated by ${\\begin{pmatrix} 4 \\\\ -3 \\end{pmatrix}}$: ${(-2 + 4, 1 + (-3)) = (2, -2)}$.\n\n## Watch out\n\nThe top number is the move across: do not swap the two numbers.",
+    "mistakes": [
+      {
+        "wrong_md": "${\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}}$ means $3$ units up and $2$ units left.",
+        "why_md": "The top number is the move across, the bottom number the move up or down.",
+        "right_md": "$3$ units right and $2$ units down."
+      },
+      {
+        "wrong_md": "The vector back from ${\\begin{pmatrix} 4 \\\\ -3 \\end{pmatrix}}$ is ${\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}}$.",
+        "why_md": "Swapping the numbers gives a different move.",
+        "right_md": "Change both signs: ${\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}}$."
+      },
+      {
+        "wrong_md": "$A(1, 4)$ moves to $(6, 2)$, so the vector is ${\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}}$.",
+        "why_md": "That is object minus image: the way back.",
+        "right_md": "Image minus object: ${\\begin{pmatrix} 5 \\\\ -2 \\end{pmatrix}}$."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "tr01-words-a",
+      "type": "mcq",
+      "stem_md": "A shape is translated $5$ units left and $2$ units up. Which column vector describes this translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 2 \\\\ -5 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ -2 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The top number is the move across: right is positive, left is negative, so $-5$. The bottom number is the move up or down: up is positive, down is negative, so $2$.\n\nThe vector is **$\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$**. Writing the numbers the other way up, $\\begin{pmatrix} 2 \\\\ -5 \\end{pmatrix}$, would mean $2$ units right and $5$ units down.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr02-words-b",
+      "type": "mcq",
+      "stem_md": "A shape is translated $3$ units right and $4$ units down. Which column vector describes this translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ -4 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The top number is the move across: right is positive, left is negative, so $3$. The bottom number is the move up or down: up is positive, down is negative, so $-4$.\n\nThe vector is **$\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}$**. Writing the numbers the other way up, $\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}$, would mean $4$ units left and $3$ units up.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr03-words-c",
+      "type": "mcq",
+      "stem_md": "A shape is translated $6$ units left and $1$ unit down. Which column vector describes this translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ -1 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -6 \\\\ -1 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -1 \\\\ -6 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -6 \\\\ 1 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The top number is the move across: right is positive, left is negative, so $-6$. The bottom number is the move up or down: up is positive, down is negative, so $-1$.\n\nThe vector is **$\\begin{pmatrix} -6 \\\\ -1 \\end{pmatrix}$**. Writing the numbers the other way up, $\\begin{pmatrix} -1 \\\\ -6 \\end{pmatrix}$, would mean $1$ unit left and $6$ units down.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr04-meaning-a",
+      "type": "mcq",
+      "stem_md": "A shape is translated using the column vector $\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}$. How does the shape move?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ units right and $5$ units up"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ units left and $5$ units up"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$ units left and $5$ units down"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ units right and $5$ units down"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The top number, $-4$, is the move across: negative, so left. The bottom number, $5$, is the move up or down: positive, so up.\n\nSo $\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}$ means $4$ units left and $5$ units up.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr05-meaning-b",
+      "type": "mcq",
+      "stem_md": "A shape is translated using the column vector $\\begin{pmatrix} 6 \\\\ -2 \\end{pmatrix}$. How does the shape move?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$ units left and $2$ units down"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ units right and $2$ units up"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ units left and $2$ units up"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$ units right and $2$ units down"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The top number, $6$, is the move across: positive, so right. The bottom number, $-2$, is the move up or down: negative, so down.\n\nSo $\\begin{pmatrix} 6 \\\\ -2 \\end{pmatrix}$ means $6$ units right and $2$ units down.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr06-meaning-c",
+      "type": "mcq",
+      "stem_md": "A shape is translated using the column vector $\\begin{pmatrix} -1 \\\\ -7 \\end{pmatrix}$. How does the shape move?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ unit left and $7$ units down"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$ unit right and $7$ units down"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$ unit left and $7$ units up"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$ unit right and $7$ units up"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The top number, $-1$, is the move across: negative, so left. The bottom number, $-7$, is the move up or down: negative, so down.\n\nSo $\\begin{pmatrix} -1 \\\\ -7 \\end{pmatrix}$ means $1$ unit left and $7$ units down.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr07-image-a",
+      "type": "exact",
+      "stem_md": "The point $A(1, 2)$ is translated using the column vector $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$. Write the coordinates of its image, $A^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(4,6)", "4,6", "A'(4,6)", "A'=(4,6)"]
+      },
+      "solution_md": "Add the top number to the $x$-coordinate and the bottom number to the $y$-coordinate: $(1 + 3, 2 + 4) = (4, 6)$.\n\n$A^{\\prime}$ is **$(4, 6)$**: $3$ units right and $4$ units up from $A(1, 2)$. Adding the top number to $y$ and the bottom number to $x$ gives $(5, 5)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "image", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr08-image-b",
+      "type": "exact",
+      "stem_md": "The point $B(2, 1)$ is translated using the column vector $\\begin{pmatrix} 5 \\\\ 2 \\end{pmatrix}$. Write the coordinates of its image, $B^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(7,3)", "7,3", "B'(7,3)", "B'=(7,3)"]
+      },
+      "solution_md": "Add the top number to the $x$-coordinate and the bottom number to the $y$-coordinate: $(2 + 5, 1 + 2) = (7, 3)$.\n\n$B^{\\prime}$ is **$(7, 3)$**: $5$ units right and $2$ units up from $B(2, 1)$. Adding the top number to $y$ and the bottom number to $x$ gives $(4, 6)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "image", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr09-image-c",
+      "type": "exact",
+      "stem_md": "The point $C(0, 3)$ is translated using the column vector $\\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix}$. Write the coordinates of its image, $C^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(2,9)", "2,9", "C'(2,9)", "C'=(2,9)"]
+      },
+      "solution_md": "Add the top number to the $x$-coordinate and the bottom number to the $y$-coordinate: $(0 + 2, 3 + 6) = (2, 9)$.\n\n$C^{\\prime}$ is **$(2, 9)$**: $2$ units right and $6$ units up from $C(0, 3)$. Adding the top number to $y$ and the bottom number to $x$ gives $(6, 5)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "image", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr10-image-neg-a",
+      "type": "exact",
+      "stem_md": "The point $P(-5, 2)$ is translated using the column vector $\\begin{pmatrix} 3 \\\\ -6 \\end{pmatrix}$. Write the coordinates of its image, $P^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-2,-4)", "-2,-4", "P'(-2,-4)", "P'=(-2,-4)"]
+      },
+      "solution_md": "Add the top number to the $x$-coordinate and the bottom number to the $y$-coordinate: $(-5 + 3, 2 + (-6)) = (-2, -4)$.\n\n$P^{\\prime}$ is **$(-2, -4)$**: $3$ units right and $6$ units down from $P(-5, 2)$. Adding the top number to $y$ and the bottom number to $x$ gives $(-11, 5)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "negative numbers", "image", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr11-image-neg-b",
+      "type": "exact",
+      "stem_md": "The point $Q(4, -1)$ is translated using the column vector $\\begin{pmatrix} -7 \\\\ -3 \\end{pmatrix}$. Write the coordinates of its image, $Q^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-3,-4)", "-3,-4", "Q'(-3,-4)", "Q'=(-3,-4)"]
+      },
+      "solution_md": "Add the top number to the $x$-coordinate and the bottom number to the $y$-coordinate: $(4 + (-7), -1 + (-3)) = (-3, -4)$.\n\n$Q^{\\prime}$ is **$(-3, -4)$**: $7$ units left and $3$ units down from $Q(4, -1)$. Adding the top number to $y$ and the bottom number to $x$ gives $(1, -8)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "negative numbers", "image", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr12-image-neg-c",
+      "type": "exact",
+      "stem_md": "The point $R(-2, -5)$ is translated using the column vector $\\begin{pmatrix} -4 \\\\ 8 \\end{pmatrix}$. Write the coordinates of its image, $R^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-6,3)", "-6,3", "R'(-6,3)", "R'=(-6,3)"]
+      },
+      "solution_md": "Add the top number to the $x$-coordinate and the bottom number to the $y$-coordinate: $(-2 + (-4), -5 + 8) = (-6, 3)$.\n\n$R^{\\prime}$ is **$(-6, 3)$**: $4$ units left and $8$ units up from $R(-2, -5)$. Adding the top number to $y$ and the bottom number to $x$ gives $(6, -9)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "negative numbers", "image", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr13-vector-a",
+      "type": "mcq",
+      "stem_md": "A triangle is translated. Its vertex $A(2, 5)$ moves to $A^{\\prime}(-1, 7)$. Which column vector describes the translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -1 \\\\ 7 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The vector is image minus object. Across: $-1 - 2 = -3$. Up or down: $7 - 5 = 2$.\n\nThe vector is **$\\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}$**. $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$ is the translation back from the image to the object.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr14-vector-b",
+      "type": "mcq",
+      "stem_md": "A triangle is translated. Its vertex $B(-3, 1)$ moves to $B^{\\prime}(2, -3)$. Which column vector describes the translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ 4 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ -4 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The vector is image minus object. Across: $2 - (-3) = 5$. Up or down: $-3 - 1 = -4$.\n\nThe vector is **$\\begin{pmatrix} 5 \\\\ -4 \\end{pmatrix}$**. $\\begin{pmatrix} -5 \\\\ 4 \\end{pmatrix}$ is the translation back from the image to the object.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr15-vector-c",
+      "type": "mcq",
+      "stem_md": "A triangle is translated. Its vertex $C(4, -2)$ moves to $C^{\\prime}(1, -6)$. Which column vector describes the translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ -4 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -4 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 1 \\\\ -6 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The vector is image minus object. Across: $1 - 4 = -3$. Up or down: $-6 - (-2) = -4$.\n\nThe vector is **$\\begin{pmatrix} -3 \\\\ -4 \\end{pmatrix}$**. $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$ is the translation back from the image to the object.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr16-back-a",
+      "type": "mcq",
+      "stem_md": "A shape is translated using the column vector $\\begin{pmatrix} 5 \\\\ -2 \\end{pmatrix}$. Which column vector translates the image back to where the shape started?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 2 \\\\ -5 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ -2 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "To undo a move, go the same distance the opposite way: change the sign of both numbers.\n\n$\\begin{pmatrix} 5 \\\\ -2 \\end{pmatrix}$ means $5$ units right and $2$ units down, so the way back is $5$ units left and $2$ units up: **$\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$**. Changing only one sign would leave the shape in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr17-back-b",
+      "type": "mcq",
+      "stem_md": "A shape is translated using the column vector $\\begin{pmatrix} -3 \\\\ -6 \\end{pmatrix}$. Which column vector translates the image back to where the shape started?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ -6 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ -6 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "To undo a move, go the same distance the opposite way: change the sign of both numbers.\n\n$\\begin{pmatrix} -3 \\\\ -6 \\end{pmatrix}$ means $3$ units left and $6$ units down, so the way back is $3$ units right and $6$ units up: **$\\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}$**. Changing only one sign would leave the shape in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr18-back-c",
+      "type": "mcq",
+      "stem_md": "A shape is translated using the column vector $\\begin{pmatrix} -7 \\\\ 4 \\end{pmatrix}$. Which column vector translates the image back to where the shape started?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 7 \\\\ -4 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -4 \\\\ 7 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 7 \\\\ 4 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -7 \\\\ 4 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "To undo a move, go the same distance the opposite way: change the sign of both numbers.\n\n$\\begin{pmatrix} -7 \\\\ 4 \\end{pmatrix}$ means $7$ units left and $4$ units up, so the way back is $7$ units right and $4$ units down: **$\\begin{pmatrix} 7 \\\\ -4 \\end{pmatrix}$**. Changing only one sign would leave the shape in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr19-object-a",
+      "type": "exact",
+      "stem_md": "A square is translated using the column vector $\\begin{pmatrix} 7 \\\\ 3 \\end{pmatrix}$. One vertex of the image is $E^{\\prime}(4, 6)$. Work out the coordinates of the vertex $E$ of the original square.",
+      "answer_key": {
+        "accepted": ["(-3,3)", "-3,3", "E(-3,3)", "E=(-3,3)"]
+      },
+      "solution_md": "$E$ moved $7$ units right and $3$ units up to reach $E^{\\prime}$. Go back the opposite way, using $\\begin{pmatrix} -7 \\\\ -3 \\end{pmatrix}$: $(4 + (-7), 6 + (-3)) = (-3, 3)$.\n\n$E$ is **$(-3, 3)$**. Check: $(-3 + 7, 3 + 3) = (4, 6)$. Adding the vector again gives $(11, 9)$, which is wrong: that moves further away.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr20-object-b",
+      "type": "exact",
+      "stem_md": "A square is translated using the column vector $\\begin{pmatrix} -4 \\\\ 2 \\end{pmatrix}$. One vertex of the image is $F^{\\prime}(-1, 6)$. Work out the coordinates of the vertex $F$ of the original square.",
+      "answer_key": {
+        "accepted": ["(3,4)", "3,4", "F(3,4)", "F=(3,4)"]
+      },
+      "solution_md": "$F$ moved $4$ units left and $2$ units up to reach $F^{\\prime}$. Go back the opposite way, using $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$: $(-1 + 4, 6 + (-2)) = (3, 4)$.\n\n$F$ is **$(3, 4)$**. Check: $(3 + (-4), 4 + 2) = (-1, 6)$. Adding the vector again gives $(-5, 8)$, which is wrong: that moves further away.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr21-object-c",
+      "type": "exact",
+      "stem_md": "A square is translated using the column vector $\\begin{pmatrix} 6 \\\\ -7 \\end{pmatrix}$. One vertex of the image is $G^{\\prime}(5, -3)$. Work out the coordinates of the vertex $G$ of the original square.",
+      "answer_key": {
+        "accepted": ["(-1,4)", "-1,4", "G(-1,4)", "G=(-1,4)"]
+      },
+      "solution_md": "$G$ moved $6$ units right and $7$ units down to reach $G^{\\prime}$. Go back the opposite way, using $\\begin{pmatrix} -6 \\\\ 7 \\end{pmatrix}$: $(5 + (-6), -3 + 7) = (-1, 4)$.\n\n$G$ is **$(-1, 4)$**. Check: $(-1 + 6, 4 + (-7)) = (5, -3)$. Adding the vector again gives $(11, -10)$, which is wrong: that moves further away.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr22-congruent-angles",
+      "type": "mcq",
+      "stem_md": "Triangle $KLM$ has a right angle at $L$, and $KM$ is $5$ units long. It is translated using the column vector $\\begin{pmatrix} -2 \\\\ 4 \\end{pmatrix}$ to give triangle $K^{\\prime}L^{\\prime}M^{\\prime}$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Angle $K^{\\prime}L^{\\prime}M^{\\prime}$ is $90^\\circ$ and $K^{\\prime}M^{\\prime}$ is $5$ units long."
+        },
+        {
+          "id": "b",
+          "text_md": "Angle $K^{\\prime}L^{\\prime}M^{\\prime}$ is $90^\\circ$ and $K^{\\prime}M^{\\prime}$ is $9$ units long."
+        },
+        {
+          "id": "c",
+          "text_md": "Angle $K^{\\prime}L^{\\prime}M^{\\prime}$ is $94^\\circ$ and $K^{\\prime}M^{\\prime}$ is $5$ units long."
+        },
+        {
+          "id": "d",
+          "text_md": "Angle $K^{\\prime}L^{\\prime}M^{\\prime}$ is $90^\\circ$ and $K^{\\prime}M^{\\prime}$ is $3$ units long."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A translation only moves the shape. Every length and every angle stays the same, so the image is **congruent** to the object.\n\nSo angle $K^{\\prime}L^{\\prime}M^{\\prime}$ is still $90^\\circ$ and $K^{\\prime}M^{\\prime}$ is still $5$ units. The numbers in the vector tell you how far the shape moves, not how its sides change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr23-what-changes",
+      "type": "mcq",
+      "stem_md": "A shape is translated on a coordinate grid. What changes?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Its size"
+        },
+        {
+          "id": "b",
+          "text_md": "Its angles"
+        },
+        {
+          "id": "c",
+          "text_md": "Its position only"
+        },
+        {
+          "id": "d",
+          "text_md": "Its shape and its position"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A translation slides the shape right or left and up or down. **Only its position changes**: the lengths, the angles and the size stay the same, so the object and the image are congruent.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "translation", "column vectors"]
+    },
+    {
+      "ref": "tr24-congruent-word",
+      "type": "mcq",
+      "stem_md": "Rectangle $R$ is translated to give rectangle $S$. Which word describes $R$ and $S$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Enlarged"
+        },
+        {
+          "id": "b",
+          "text_md": "Congruent"
+        },
+        {
+          "id": "c",
+          "text_md": "Smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Different in size"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "After a translation the object and the image have the same shape and the same size: they are **congruent**. Only the position is different.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-words-a",
+      "type": "mcq",
+      "stem_md": "A shape is translated $7$ units right and $3$ units down. Which column vector describes this translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -7 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ 7 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 7 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 7 \\\\ -3 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The top number is the move across: right is positive, left is negative, so $7$. The bottom number is the move up or down: up is positive, down is negative, so $-3$.\n\nThe vector is **$\\begin{pmatrix} 7 \\\\ -3 \\end{pmatrix}$**. Writing the numbers the other way up, $\\begin{pmatrix} -3 \\\\ 7 \\end{pmatrix}$, would mean $3$ units left and $7$ units up.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-words-b",
+      "type": "mcq",
+      "stem_md": "A shape is translated $2$ units left and $5$ units up. Which column vector describes this translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 2 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -2 \\\\ -5 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The top number is the move across: right is positive, left is negative, so $-2$. The bottom number is the move up or down: up is positive, down is negative, so $5$.\n\nThe vector is **$\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$**. Writing the numbers the other way up, $\\begin{pmatrix} 5 \\\\ -2 \\end{pmatrix}$, would mean $5$ units right and $2$ units down.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-image-a",
+      "type": "exact",
+      "stem_md": "The point $J(-3, 4)$ is translated using the column vector $\\begin{pmatrix} 6 \\\\ -5 \\end{pmatrix}$. Write the coordinates of its image, $J^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(3,-1)", "3,-1", "J'(3,-1)", "J'=(3,-1)"]
+      },
+      "solution_md": "Add the top number to the $x$-coordinate and the bottom number to the $y$-coordinate: $(-3 + 6, 4 + (-5)) = (3, -1)$.\n\n$J^{\\prime}$ is **$(3, -1)$**: $6$ units right and $5$ units down from $J(-3, 4)$. Adding the top number to $y$ and the bottom number to $x$ gives $(-8, 10)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "negative numbers", "image", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-image-b",
+      "type": "exact",
+      "stem_md": "The point $K(5, -2)$ is translated using the column vector $\\begin{pmatrix} -8 \\\\ -1 \\end{pmatrix}$. Write the coordinates of its image, $K^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-3,-3)", "-3,-3", "K'(-3,-3)", "K'=(-3,-3)"]
+      },
+      "solution_md": "Add the top number to the $x$-coordinate and the bottom number to the $y$-coordinate: $(5 + (-8), -2 + (-1)) = (-3, -3)$.\n\n$K^{\\prime}$ is **$(-3, -3)$**: $8$ units left and $1$ unit down from $K(5, -2)$. Adding the top number to $y$ and the bottom number to $x$ gives $(4, -10)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "negative numbers", "image", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-vector-a",
+      "type": "mcq",
+      "stem_md": "A triangle is translated. Its vertex $L(-2, 3)$ moves to $L^{\\prime}(3, -1)$. Which column vector describes the translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ 4 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ -4 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The vector is image minus object. Across: $3 - (-2) = 5$. Up or down: $-1 - 3 = -4$.\n\nThe vector is **$\\begin{pmatrix} 5 \\\\ -4 \\end{pmatrix}$**. $\\begin{pmatrix} -5 \\\\ 4 \\end{pmatrix}$ is the translation back from the image to the object.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-vector-b",
+      "type": "mcq",
+      "stem_md": "A triangle is translated. Its vertex $N(6, -4)$ moves to $N^{\\prime}(1, 2)$. Which column vector describes the translation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ -6 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ 6 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ -5 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The vector is image minus object. Across: $1 - 6 = -5$. Up or down: $2 - (-4) = 6$.\n\nThe vector is **$\\begin{pmatrix} -5 \\\\ 6 \\end{pmatrix}$**. $\\begin{pmatrix} 5 \\\\ -6 \\end{pmatrix}$ is the translation back from the image to the object.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "column vectors", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-back-a",
+      "type": "mcq",
+      "stem_md": "A shape is translated using the column vector $\\begin{pmatrix} -6 \\\\ 3 \\end{pmatrix}$. Which column vector translates the image back to where the shape started?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ 6 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -6 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ -3 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "To undo a move, go the same distance the opposite way: change the sign of both numbers.\n\n$\\begin{pmatrix} -6 \\\\ 3 \\end{pmatrix}$ means $6$ units left and $3$ units up, so the way back is $6$ units right and $3$ units down: **$\\begin{pmatrix} 6 \\\\ -3 \\end{pmatrix}$**. Changing only one sign would leave the shape in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-back-b",
+      "type": "mcq",
+      "stem_md": "A shape is translated using the column vector $\\begin{pmatrix} 4 \\\\ 9 \\end{pmatrix}$. Which column vector translates the image back to where the shape started?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -9 \\\\ -4 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -4 \\\\ -9 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -4 \\\\ 9 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 4 \\\\ 9 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "To undo a move, go the same distance the opposite way: change the sign of both numbers.\n\n$\\begin{pmatrix} 4 \\\\ 9 \\end{pmatrix}$ means $4$ units right and $9$ units up, so the way back is $4$ units left and $9$ units down: **$\\begin{pmatrix} -4 \\\\ -9 \\end{pmatrix}$**. Changing only one sign would leave the shape in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "inverse", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-rectangle-a",
+      "type": "exact",
+      "stem_md": "Rectangle $ABCD$ has opposite vertices $A(-3, 2)$ and $C(5, -1)$. It is translated so that $A$ moves to $A^{\\prime}(4, 7)$. Work out the coordinates of $C^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(12,4)", "12,4", "C'(12,4)", "C'=(12,4)"]
+      },
+      "solution_md": "First the vector: $4 - (-3) = 7$ and $7 - 2 = 5$, so $\\begin{pmatrix} 7 \\\\ 5 \\end{pmatrix}$.\n\nEvery vertex moves by the same vector: $(5 + 7, -1 + 5) = (12, 4)$.\n\n$C^{\\prime}$ is **$(12, 4)$**. Using the coordinates of $A^{\\prime}$ as the vector gives $(9, 6)$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "translation", "column vectors"]
+    },
+    {
+      "ref": "x14-tr-rectangle-b",
+      "type": "exact",
+      "stem_md": "Rectangle $ABCD$ has opposite vertices $A(1, -4)$ and $C(7, 2)$. It is translated so that $A$ moves to $A^{\\prime}(-3, 0)$. Work out the coordinates of $C^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(3,6)", "3,6", "C'(3,6)", "C'=(3,6)"]
+      },
+      "solution_md": "First the vector: $-3 - 1 = -4$ and $0 - (-4) = 4$, so $\\begin{pmatrix} -4 \\\\ 4 \\end{pmatrix}$.\n\nEvery vertex moves by the same vector: $(7 + (-4), 2 + 4) = (3, 6)$.\n\n$C^{\\prime}$ is **$(3, 6)$**. Using the coordinates of $A^{\\prime}$ as the vector gives $(4, 2)$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "translation", "column vectors"]
+    }
+  ],
+  "quiz": {
+    "title": "Translating shapes: quiz",
+    "questions": [
+      {
+        "ref": "tr01-words-a",
+        "slot": 1
+      },
+      {
+        "ref": "tr02-words-b",
+        "slot": 1
+      },
+      {
+        "ref": "tr03-words-c",
+        "slot": 1
+      },
+      {
+        "ref": "tr04-meaning-a",
+        "slot": 2
+      },
+      {
+        "ref": "tr05-meaning-b",
+        "slot": 2
+      },
+      {
+        "ref": "tr06-meaning-c",
+        "slot": 2
+      },
+      {
+        "ref": "tr07-image-a",
+        "slot": 3
+      },
+      {
+        "ref": "tr08-image-b",
+        "slot": 3
+      },
+      {
+        "ref": "tr09-image-c",
+        "slot": 3
+      },
+      {
+        "ref": "tr10-image-neg-a",
+        "slot": 4
+      },
+      {
+        "ref": "tr11-image-neg-b",
+        "slot": 4
+      },
+      {
+        "ref": "tr12-image-neg-c",
+        "slot": 4
+      },
+      {
+        "ref": "tr13-vector-a",
+        "slot": 5
+      },
+      {
+        "ref": "tr14-vector-b",
+        "slot": 5
+      },
+      {
+        "ref": "tr15-vector-c",
+        "slot": 5
+      },
+      {
+        "ref": "tr16-back-a",
+        "slot": 6
+      },
+      {
+        "ref": "tr17-back-b",
+        "slot": 6
+      },
+      {
+        "ref": "tr18-back-c",
+        "slot": 6
+      },
+      {
+        "ref": "tr19-object-a",
+        "slot": 7
+      },
+      {
+        "ref": "tr20-object-b",
+        "slot": 7
+      },
+      {
+        "ref": "tr21-object-c",
+        "slot": 7
+      },
+      {
+        "ref": "tr22-congruent-angles",
+        "slot": 8
+      },
+      {
+        "ref": "tr23-what-changes",
+        "slot": 8
+      },
+      {
+        "ref": "tr24-congruent-word",
+        "slot": 8
+      }
+    ]
+  }
 }

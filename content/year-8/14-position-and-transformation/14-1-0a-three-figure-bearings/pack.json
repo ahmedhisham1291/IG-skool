@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Three-figure bearings",
     "summary": "Measure and draw a bearing from north, clockwise, in three figures.",
-    "notes_md": "## Remember\n\nA **bearing** is measured from **north**, **clockwise**, and written with **three figures**: ${000^\\circ}$ to ${359^\\circ}$.\n\n## Key points\n\n- N ${000^\\circ}$, E ${090^\\circ}$, S ${180^\\circ}$, W ${270^\\circ}$.\n- NE ${045^\\circ}$, SE ${135^\\circ}$, SW ${225^\\circ}$, NW ${315^\\circ}$.\n- The bearing of $B$ from $A$ is measured at $A$: draw the north line there.\n- Over ${180^\\circ}$: measure the smaller angle and take it from ${360^\\circ}$.\n\n## Example\n\n$B$ is ${8^\\circ}$ clockwise from north at $A$.\n\nThe bearing of $B$ from $A$ is ${008^\\circ}$.\n\n## Watch out\n\nAlways turn clockwise: ${35^\\circ}$ anticlockwise from north is ${325^\\circ}$, not ${035^\\circ}$.\n",
+    "notes_md": "## Remember\n\nA **bearing** is measured from **north**, **clockwise**, and written with **three figures**: ${000^\\circ}$ to ${359^\\circ}$.\n\n## Key points\n\n- N ${000^\\circ}$, E ${090^\\circ}$, S ${180^\\circ}$, W ${270^\\circ}$.\n- NE ${045^\\circ}$, SE ${135^\\circ}$, SW ${225^\\circ}$, NW ${315^\\circ}$.\n- The bearing of $B$ from $A$ is measured at $A$: draw the north line there.\n- Over ${180^\\circ}$: measure the smaller angle and take it from ${360^\\circ}$.\n\n## Example\n\n$B$ is ${7^\\circ}$ clockwise from north at $A$.\n\nThe bearing of $B$ from $A$ is ${007^\\circ}$.\n\n## Watch out\n\nAlways turn clockwise: ${35^\\circ}$ anticlockwise from north is ${325^\\circ}$, not ${035^\\circ}$.\n",
     "mistakes": [
       {
         "wrong_md": "${35^\\circ}$ anticlockwise from north is a bearing of ${035^\\circ}$.",
@@ -12,9 +12,9 @@
         "right_md": "${360^\\circ - 35^\\circ = 325^\\circ}$"
       },
       {
-        "wrong_md": "A bearing of ${8^\\circ}$ is written ${080^\\circ}$ or ${8^\\circ}$.",
-        "why_md": "${080^\\circ}$ is ten times as big; ${8^\\circ}$ has only one figure.",
-        "right_md": "${008^\\circ}$"
+        "wrong_md": "A bearing of ${7^\\circ}$ is written ${070^\\circ}$ or ${7^\\circ}$.",
+        "why_md": "${070^\\circ}$ is ten times as big; ${7^\\circ}$ has only one figure.",
+        "right_md": "${007^\\circ}$"
       },
       {
         "wrong_md": "The bearing of $B$ from $A$ is measured at $B$.",
@@ -101,7 +101,7 @@
     {
       "ref": "q04-clockwise-reading",
       "type": "numeric",
-      "stem_md": "In an accurate drawing, the angle measured clockwise from the north line at $A$ to the line $AB$ is $117^\\circ$. What is the bearing of $B$ from $A$, in degrees?",
+      "stem_md": "In an accurate drawing, the angle measured clockwise from the north line at $A$ to the line $AB$ is $117^\\circ$. What is the bearing of $B$ from $A$? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 117,
         "units": ["°", "degrees", "deg", "degree"]
@@ -114,7 +114,7 @@
     {
       "ref": "q05-anticlockwise-reading",
       "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $25^\\circ$ **anticlockwise** from the north line at $P$. What is the bearing of $Q$ from $P$, in degrees?",
+      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $25^\\circ$ **anticlockwise** from the north line at $P$. What is the bearing of $Q$ from $P$? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 335,
         "units": ["°", "degrees", "deg", "degree"]
@@ -170,7 +170,7 @@
     {
       "ref": "q10-wrong-way-round",
       "type": "numeric",
-      "stem_md": "Fathi wants to draw a bearing of $200^\\circ$. By mistake he measures $200^\\circ$ **anticlockwise** from north. What bearing has he drawn, in degrees?",
+      "stem_md": "Fathi wants to draw a bearing of $200^\\circ$. By mistake he measures $200^\\circ$ **anticlockwise** from north. What bearing has he drawn? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 160,
         "units": ["°", "degrees", "deg", "degree"]
@@ -196,7 +196,7 @@
     {
       "ref": "e15-west-plus",
       "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $D$ to $E$ is $52^\\circ$ clockwise past the west direction at $D$. What is the bearing of $E$ from $D$, in degrees?",
+      "stem_md": "In an accurate drawing, the line from $D$ to $E$ is $52^\\circ$ clockwise past the west direction at $D$. What is the bearing of $E$ from $D$? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 322,
         "units": ["°", "degrees", "deg", "degree"]
@@ -209,7 +209,7 @@
     {
       "ref": "e16-turn-from-west",
       "type": "numeric",
-      "stem_md": "Shahira faces west. She turns $135^\\circ$ clockwise. On what bearing is she now facing, in degrees?",
+      "stem_md": "Shahira faces west. She turns $135^\\circ$ clockwise. On what bearing is she now facing? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 45,
         "units": ["°", "degrees", "deg", "degree"]
@@ -249,7 +249,7 @@
     {
       "ref": "s03-anticlockwise-63",
       "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $U$ to $V$ is $63^\\circ$ anticlockwise from the north line at $U$. What is the bearing of $V$ from $U$, in degrees?",
+      "stem_md": "In an accurate drawing, the line from $U$ to $V$ is $63^\\circ$ anticlockwise from the north line at $U$. What is the bearing of $V$ from $U$? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 297,
         "units": ["°", "degrees", "deg", "degree"]
@@ -288,7 +288,7 @@
     {
       "ref": "s07-isosceles-east",
       "type": "numeric",
-      "stem_md": "A ship sails $6$ km from $P$ on a bearing of $045^\\circ$ to $Q$, then $6$ km on a bearing of $135^\\circ$ to $R$. Find the bearing of $R$ from $P$, in degrees.",
+      "stem_md": "A ship sails $6$ km from $P$ on a bearing of $045^\\circ$ to $Q$, then $6$ km on a bearing of $135^\\circ$ to $R$. Find the bearing of $R$ from $P$. Give it as a three-figure bearing.",
       "answer_key": {
         "value": 90,
         "units": ["°", "degrees", "deg", "degree"]
@@ -315,7 +315,7 @@
     {
       "ref": "e02-due-west",
       "type": "numeric",
-      "stem_md": "A boat sails due west. On what bearing does it sail, in degrees?",
+      "stem_md": "A boat sails due west. On what bearing does it sail? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 270,
         "units": ["°", "degrees", "deg", "degree"]
@@ -328,7 +328,7 @@
     {
       "ref": "e03-clockwise-84",
       "type": "numeric",
-      "stem_md": "In an accurate drawing, the angle measured clockwise from the north line at $F$ to the line $FG$ is $84^\\circ$. What is the bearing of $G$ from $F$, in degrees?",
+      "stem_md": "In an accurate drawing, the angle measured clockwise from the north line at $F$ to the line $FG$ is $84^\\circ$. What is the bearing of $G$ from $F$? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 84,
         "units": ["°", "degrees", "deg", "degree"]
@@ -341,7 +341,7 @@
     {
       "ref": "e04-anticlockwise-72",
       "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $H$ to $K$ is $72^\\circ$ anticlockwise from the north line at $H$. What is the bearing of $K$ from $H$, in degrees?",
+      "stem_md": "In an accurate drawing, the line from $H$ to $K$ is $72^\\circ$ anticlockwise from the north line at $H$. What is the bearing of $K$ from $H$? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 288,
         "units": ["°", "degrees", "deg", "degree"]
@@ -397,7 +397,7 @@
     {
       "ref": "e10-past-south",
       "type": "numeric",
-      "stem_md": "In an accurate drawing, the north line at $P$ is carried on downwards to point south. The line $PR$ is $40^\\circ$ clockwise past south. What is the bearing of $R$ from $P$, in degrees?",
+      "stem_md": "In an accurate drawing, the north line at $P$ is carried on downwards to point south. The line $PR$ is $40^\\circ$ clockwise past south. What is the bearing of $R$ from $P$? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 220,
         "units": ["°", "degrees", "deg", "degree"]
@@ -509,7 +509,7 @@
     {
       "ref": "e21-isosceles-return",
       "type": "numeric",
-      "stem_md": "A ship sails $8$ km from $P$ on a bearing of $060^\\circ$ to $Q$. Then it sails $8$ km on a bearing of $150^\\circ$ to $R$. Find the bearing of $P$ from $R$, in degrees.",
+      "stem_md": "A ship sails $8$ km from $P$ on a bearing of $060^\\circ$ to $Q$. Then it sails $8$ km on a bearing of $150^\\circ$ to $R$. Find the bearing of $P$ from $R$. Give it as a three-figure bearing.",
       "answer_key": {
         "value": 285,
         "units": ["°", "degrees", "deg", "degree"]
@@ -518,61 +518,245 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "problem solving", "multi-step", "two legs", "isosceles"]
+    },
+    {
+      "ref": "tb05-south",
+      "type": "numeric",
+      "stem_md": "Write the compass direction south as a three-figure bearing, in degrees.",
+      "answer_key": {
+        "value": 180,
+        "units": ["°"],
+        "kind": "bearing"
+      },
+      "solution_md": "Measure from north, clockwise. A quarter turn reaches east, $090^\\circ$; half a turn reaches south.\n\nSouth is **$180^\\circ$**. $090^\\circ$ is east and $270^\\circ$ is west.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "compass points", "bearings"]
+    },
+    {
+      "ref": "tb01-written-5",
+      "type": "mcq",
+      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $5^\\circ$ clockwise from the north line at $P$. How is the bearing of $Q$ from $P$ written?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$050^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$005^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$355^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A bearing is always written with three figures, so put two zeros in front: **$005^\\circ$**. $5^\\circ$ has too few figures, $050^\\circ$ is ten times as big, and $355^\\circ$ is the direction $5^\\circ$ anticlockwise from north.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "three-figure bearing", "bearings"]
+    },
+    {
+      "ref": "tb02-written-60",
+      "type": "mcq",
+      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $60^\\circ$ clockwise from the north line at $P$. How is the bearing of $Q$ from $P$ written?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$60^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$060^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$006^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$300^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A bearing is always written with three figures, so put a zero in front: **$060^\\circ$**. $60^\\circ$ has too few figures, $006^\\circ$ is a tenth of the angle, and $300^\\circ$ is the direction $60^\\circ$ anticlockwise from north.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "three-figure bearing", "bearings"]
+    },
+    {
+      "ref": "tb03-angle-between",
+      "type": "numeric",
+      "stem_md": "From a point $A$, the bearing of $B$ is $052^\\circ$ and the bearing of $C$ is $160^\\circ$. Find the angle $BAC$, in degrees.",
+      "answer_key": {
+        "value": 108,
+        "units": ["°"]
+      },
+      "solution_md": "Both bearings are measured clockwise from the same north line at $A$, so the angle between the two lines is the difference: $160^\\circ - 52^\\circ = 108^\\circ$.\n\nAngle $BAC$ is **$108^\\circ$**. Adding the bearings, $212^\\circ$, does not give the angle between the lines.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angles", "bearings"]
+    },
+    {
+      "ref": "tb04-across-north",
+      "type": "numeric",
+      "stem_md": "From a hilltop, one landmark is on a bearing of $330^\\circ$ and another is on a bearing of $065^\\circ$. Find the angle between the two directions (the angle less than $180^\\circ$), in degrees.",
+      "answer_key": {
+        "value": 95,
+        "units": ["°"]
+      },
+      "solution_md": "The two directions are on either side of north. From $330^\\circ$ round to north is $360^\\circ - 330^\\circ = 30^\\circ$, and from north on to $065^\\circ$ is $65^\\circ$.\n\nThe angle is $30^\\circ + 65^\\circ = 95^\\circ$, so **$95^\\circ$**. The difference $330^\\circ - 65^\\circ = 265^\\circ$ is the reflex angle the other way round.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "angles", "bearings"]
+    },
+    {
+      "ref": "x14-tb-wrong-way",
+      "type": "numeric",
+      "stem_md": "Yara wants to draw a bearing of $290^\\circ$. By mistake she measures $290^\\circ$ **anticlockwise** from north. What bearing has she drawn? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 70,
+        "units": ["°"]
+      },
+      "solution_md": "$290^\\circ$ anticlockwise from north is the same direction as $360^\\circ - 290^\\circ = 70^\\circ$ clockwise from north.\n\nSo she has drawn a bearing of **$070^\\circ$**. Bearings are always measured clockwise.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "measuring", "bearings"]
+    },
+    {
+      "ref": "x14-tb-due-east",
+      "type": "numeric",
+      "stem_md": "Boat $A$ is due east of a lighthouse $L$. Boat $B$ is on a bearing of $125^\\circ$ from $L$. Find the angle $ALB$, in degrees.",
+      "answer_key": {
+        "value": 35,
+        "units": ["°"]
+      },
+      "solution_md": "Due east is a bearing of $090^\\circ$. Both bearings are measured from north at $L$, so the angle between them is $125^\\circ - 90^\\circ = 35^\\circ$.\n\nAngle $ALB$ is **$35^\\circ$**. $125^\\circ$ is the angle from north, not from the line $LA$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "angles", "bearings"]
+    },
+    {
+      "ref": "x14-tb-equilateral",
+      "type": "numeric",
+      "stem_md": "A boat sails $4$ km from $P$ on a bearing of $020^\\circ$ to $Q$. Then it sails $4$ km on a bearing of $140^\\circ$ to $R$. Find the bearing of $R$ from $P$. Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 80,
+        "units": ["°"]
+      },
+      "solution_md": "At $Q$, the bearing back to $P$ is $20^\\circ + 180^\\circ = 200^\\circ$. The bearing of $R$ from $Q$ is $140^\\circ$, so angle $PQR = 200^\\circ - 140^\\circ = 60^\\circ$.\n\n$PQ = QR = 4$ km, so triangle $PQR$ is isosceles with a $60^\\circ$ angle between the equal sides: the other two angles are $(180^\\circ - 60^\\circ) \\div 2 = 60^\\circ$ each, so angle $QPR = 60^\\circ$.\n\n$R$ is clockwise from $Q$ as seen from $P$, so the bearing of $R$ from $P$ is $20^\\circ + 60^\\circ =$ **$080^\\circ$**. Subtracting instead gives $320^\\circ$, a direction to the west of $Q$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "two legs", "bearings"]
     }
   ],
   "quiz": {
     "title": "Three-figure bearings: quiz",
     "questions": [
       {
-        "ref": "q01-east-bearing"
+        "ref": "q02-south-west",
+        "slot": 1
       },
       {
-        "ref": "q02-south-west"
+        "ref": "e01-north-west",
+        "slot": 1
       },
       {
-        "ref": "q03-three-figures"
+        "ref": "tb05-south",
+        "slot": 1
       },
       {
-        "ref": "q04-clockwise-reading"
+        "ref": "q01-east-bearing",
+        "slot": 2
       },
       {
-        "ref": "q05-anticlockwise-reading"
+        "ref": "q06-which-direction-315",
+        "slot": 2
       },
       {
-        "ref": "q06-which-direction-315"
+        "ref": "e05-between-south-west",
+        "slot": 2
       },
       {
-        "ref": "q09-co-interior"
+        "ref": "q03-three-figures",
+        "slot": 3
       },
       {
-        "ref": "q10-wrong-way-round"
+        "ref": "tb01-written-5",
+        "slot": 3
       },
       {
-        "ref": "q11-angle-between"
+        "ref": "tb02-written-60",
+        "slot": 3
       },
       {
-        "ref": "e15-west-plus"
+        "ref": "q05-anticlockwise-reading",
+        "slot": 4
       },
       {
-        "ref": "e16-turn-from-west"
+        "ref": "s03-anticlockwise-63",
+        "slot": 4
       },
       {
-        "ref": "e18-due-south-angle"
+        "ref": "e04-anticlockwise-72",
+        "slot": 4
       },
       {
-        "ref": "s01-north-east"
+        "ref": "e15-west-plus",
+        "slot": 5
       },
       {
-        "ref": "s03-anticlockwise-63"
+        "ref": "e10-past-south",
+        "slot": 5
       },
       {
-        "ref": "s04-reflex-difference"
+        "ref": "e16-turn-from-west",
+        "slot": 5
       },
       {
-        "ref": "s06-triangle-south"
+        "ref": "q11-angle-between",
+        "slot": 6
       },
       {
-        "ref": "s07-isosceles-east"
+        "ref": "e08-angle-between-bearings",
+        "slot": 6
+      },
+      {
+        "ref": "tb03-angle-between",
+        "slot": 6
+      },
+      {
+        "ref": "s04-reflex-difference",
+        "slot": 7
+      },
+      {
+        "ref": "e14-reflex-difference",
+        "slot": 7
+      },
+      {
+        "ref": "tb04-across-north",
+        "slot": 7
+      },
+      {
+        "ref": "s06-triangle-south",
+        "slot": 8
+      },
+      {
+        "ref": "s07-isosceles-east",
+        "slot": 8
+      },
+      {
+        "ref": "e20-triangle-east",
+        "slot": 8
       }
     ]
   }
