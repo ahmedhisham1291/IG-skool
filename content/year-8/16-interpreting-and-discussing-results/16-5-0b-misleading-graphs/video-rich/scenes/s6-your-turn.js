@@ -1,9 +1,13 @@
 // Scene 6, your turn, exam style [3]: likes 45 and 54, axis from 42. (a) looks 12 / 3 = 4 times
 // as tall; (b) really 54 / 45 = 1.2 times; (c) start the axis at zero. A 5-second pause first.
+// The full-width exam sheet: the question and its chart on top, the three parts in three columns,
+// each answer under its part; the pause card sits where the answers will come.
 (() => {
   const W = Work;
-  const { P, by, ink } = St;
+  const { ink } = St;
   const T6 = D.turn;
+  const J = (size, fill = W.INK) => ({ fam: 'Jost', weight: 600, size, fill });
+  const COLS = [90, 700, 1310];
   Lesson.add({
     id: 's6',
     draw(t, S) {
@@ -13,113 +17,68 @@
         tC = S.said('Part c'),
         tPause = S.said('work it out') + 0.7,
         tReady = S.said('Ready'),
-        tA2 = S.said('Part a', tReady),
         tMinus1 = S.said('Fifty-four minus forty-two'),
         tMinus2 = S.said('Forty-five minus forty-two'),
         tDiv = S.said('Twelve divided by three'),
         tB2 = S.said('Part b', tReady),
+        tReal = S.said('Really, one point two'),
         tC2 = S.said('Part c', tReady),
         tMarks = S.said('Three marks');
-      const poses = {
-        layla: by(t, [
-          [0, P('think', 'thinking', 15)],
-          [tReady, P('stand', 'listening', 15)],
-          [tC2, P('point', 'explaining', 55)],
-          [tMarks, P('armsFolded', 'smug', 15)],
-        ]),
-        yassin: by(t, [
-          [0, P('think', 'thinking', 10)],
-          [tReady, P('armsFolded', 'listening', 10)],
-          [tMarks, P('stand', 'determined', 10)],
-        ]),
-        youssef: by(t, [
-          [0, P('think', 'thinking', -20)],
-          [tReady, P('count', 'explaining', -20)],
-          [tB2, P('stand', 'listening', -20)],
-        ]),
-      };
-      let s = St.room(t, S, poses, { from: [-0.4, 1.5, -5.4], to: [-0.5, 1.45, -5.0] });
-      s += W.sheet(980, 40, 880, 880, W.fadeIn(t, 0.2, 0.5));
-      s += W.head(1020, 96, 'Exam practice', '', W.fadeIn(t, 0.3));
-      s += ink(t, tShows, 1020, 160, '4', { fam: 'Jost', weight: 600, size: 40 });
-      s += ink(t, tShows, 1070, 160, 'A bar chart shows the likes on two', { size: 28 });
-      s += ink(t, tShows, 1070, 198, `posts: ${T6.a} and ${T6.b}. Its vertical axis`, { size: 28 });
-      s += ink(t, tShows, 1070, 236, `starts at ${T6.start}.`, { size: 28 });
+      let s = Board.board(t, { label: 'Exam practice' });
+      s += ink(t, tShows, 90, 170, 'A bar chart shows the likes on two posts:', { size: 44 });
+      s += ink(
+        t,
+        tShows,
+        90,
+        230,
+        `${T6.a} and ${T6.b}. Its vertical axis starts at ${T6.start}.`,
+        {
+          size: 44,
+        },
+      );
       // the chart
-      const o = {
-        x: 1650,
-        y: 230,
-        w: 170,
-        h: 150,
-        min: T6.start,
-        max: 56,
-        tick: 2,
-        labels: ['Post 1', 'Post 2'],
-        ratio: 0.6,
-        ts: 16,
-        ls: 18,
-      };
+      const o = { ...Ch.BIG, x: 1420, y: 390, w: 380, h: 270, min: T6.start, max: 56, tick: 2 };
+      o.ts = 26;
+      o.ls = 30;
+      o.lb = 40;
+      o.labels = ['Post 1', 'Post 2'];
+      o.ratio = 0.55;
       s += `<g opacity="${W.fadeIn(t, tShows + 1, 0.5).toFixed(3)}">${Ch.axes(o, 1)}${Ch.bars(
         o,
         [T6.a, T6.b],
         () => 1,
         (i) => Ch.COL[i],
       )}</g>`;
+      // the three parts, side by side
       const parts = [
-        [tA, '(a)', ['How many times as tall as the shorter', 'bar does the taller bar look?']],
-        [tB, '(b)', ['How many times as many likes does the', 'second post really have?']],
-        [tC, '(c)', ['Say what should change to make', 'the chart fair.']],
+        [tA, '(a)', ['How many times as tall as the', 'shorter bar does the taller', 'bar look?']],
+        [tB, '(b)', ['How many times as many likes', 'does the second post really', 'have?']],
+        [tC, '(c)', ['Say what should change to', 'make the chart fair.']],
       ];
       parts.forEach(([at, lab, lines], i) => {
-        const y = 300 + i * 196;
-        s += ink(t, at, 1070, y, lab, { size: 26, weight: 600 });
-        lines.forEach((l, j) => (s += ink(t, at, 1116, y + j * 34, l, { size: 26 })));
-        s += ink(t, at + 0.8, 1830, y + 34, '[1]', { anchor: 'end', size: 26, fill: W.INK2 });
+        const x = COLS[i];
+        if (i)
+          s += `<path d="M ${x - 25} 455 V 930" stroke="${W.LINE}" stroke-width="3" opacity="${W.fadeIn(t, at).toFixed(3)}"/>`;
+        s += ink(t, at, x, 490, lab, J(44));
+        s += ink(t, at + 0.8, x + 540, 490, '[1]', { anchor: 'end', size: 36, fill: W.INK2 });
+        lines.forEach((l, j) => (s += ink(t, at, x, 540 + j * 44, l, { size: 36 })));
       });
-      // the answers
-      s += ink(
-        t,
-        tMinus1,
-        1116,
-        384,
-        `${T6.b} − ${T6.start} = ${T6.seenB},   ${T6.a} − ${T6.start} = ${T6.seenA}`,
-        { fam: 'Jost', weight: 600, size: 30, fill: W.SKY_D },
+      // the answers, each under its part
+      const [xa, xb, xc] = COLS;
+      s += ink(t, tMinus1, xa, 730, `${T6.b} − ${T6.start} = ${T6.seenB}`, J(48, W.SKY_D));
+      s += ink(t, tMinus2, xa, 790, `${T6.a} − ${T6.start} = ${T6.seenA}`, J(48, W.SKY_D));
+      s += ink(t, tDiv, xa, 850, `${T6.seenB} ÷ ${T6.seenA} = ${T6.looks}`, J(56, W.SKY_D));
+      s += ink(t, tDiv + 0.6, xa, 912, `looks ${T6.looks} times as tall ✓`, J(40, W.GREEN_D));
+      s += ink(t, tB2 + 0.4, xb, 760, `${T6.b} ÷ ${T6.a} = ${T6.really}`, J(56, W.SKY_D));
+      s += ink(t, tReal, xb, 830, `really ${T6.really} times as many ✓`, J(40, W.GREEN_D));
+      ['Start the vertical axis at 0,', 'so the length of each bar', 'shows its value. ✓'].forEach(
+        (l, j) =>
+          (s += ink(t, tC2 + 0.4, xc, 740 + j * 56, l, J(38, j === 2 ? W.GREEN_D : W.SKY_D))),
       );
-      s += ink(
-        t,
-        tDiv,
-        1116,
-        424,
-        `${T6.seenB} ÷ ${T6.seenA} = ${T6.looks}: looks ${T6.looks} times as tall`,
-        { fam: 'Jost', weight: 600, size: 30, fill: W.SKY_D },
-      );
-      s += ink(t, tDiv + 0.6, 1830, 424, '✓', { anchor: 'end', size: 32, fill: W.GREEN_D });
-      s += ink(
-        t,
-        tB2 + 0.4,
-        1116,
-        600,
-        `${T6.b} ÷ ${T6.a} = ${T6.really}: really ${T6.really} times as many`,
-        { fam: 'Jost', weight: 600, size: 30, fill: W.SKY_D },
-      );
-      s += ink(t, tB2 + 1.6, 1830, 600, '✓', { anchor: 'end', size: 32, fill: W.GREEN_D });
-      s += ink(t, tC2 + 0.4, 1116, 800, 'Start the vertical axis at 0, so each bar', {
-        fam: 'Jost',
-        weight: 600,
-        size: 30,
-        fill: W.SKY_D,
-      });
-      s += ink(t, tC2 + 0.4, 1116, 838, 'length shows its value.', {
-        fam: 'Jost',
-        weight: 600,
-        size: 30,
-        fill: W.SKY_D,
-      });
-      s += ink(t, tC2 + 1.6, 1830, 838, '✓', { anchor: 'end', size: 32, fill: W.GREEN_D });
-      s += HUD.pauseCard(t, tPause, 5, 540, 300);
-      s += HUD.timedPill(t, 1420, 890, 'Three marks: one for each part', tMarks, {
+      s += HUD.pauseCard(t, tPause, 5, 960, 790);
+      s += HUD.timedPill(t, 960, 900, 'Three marks: one for each part', tMarks, {
         tone: 'green',
-        size: 26,
+        size: 30,
       });
       return s;
     },

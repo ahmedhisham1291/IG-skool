@@ -6,6 +6,8 @@
   const W = Work;
   const { P, by, ink } = St;
   const ST = D.stalls;
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
+  const TEMPS = [24, 26, 29, 31, 33, 32, 30, 27];
   Lesson.add({
     id: 's2',
     draw(t, S) {
@@ -21,175 +23,154 @@
         tCut = S.said('A cut axis'),
         tRule = S.said('This rule is for bar charts'),
         tZig = S.said('A time series graph may');
-      const poses = {
-        layla: by(t, [
-          [0, P('present', 'explaining', 55)],
-          [tFair, P('stand', 'listening', 15)],
-          [tLeftA, P('count', 'explaining', 15)],
-          [tCut, P('armsFolded', 'determined', 15)],
-        ]),
-        yassin: by(t, [
-          [0, P('armsFolded', 'listening', 10)],
-          [tYv, P('handsOnHips', 'smug', 10)],
-          [tSame, P('think', 'puzzled', 10)],
-        ]),
-        youssef: by(t, [
-          [0, P('stand', 'listening', -20)],
-          [tLoses, P('think', 'thinking', -20)],
-          [tRule, P('stand', 'listening', -20)],
-        ]),
-      };
-      let s = St.room(t, S, poses, { from: [-0.5, 1.42, -4.8], to: [-0.4, 1.4, -4.5] });
-      s += W.sheet(980, 40, 880, 880, W.fadeIn(t, 0.2, 0.5));
-      s += W.head(1020, 96, 'On a bar chart', 'Length of bar = value', W.fadeIn(t, tLen, 0.5), {
-        size: 40,
-      });
-      s += ink(t, tZero, 1440, 144, 'so the axis starts at 0', {
-        size: 30,
-        fill: W.BRASS_D,
-        fam: 'Jost',
-        weight: 600,
-      });
+      let s = Board.board(t, { label: 'Check 1: the axis' });
       const kTop = 1 - W.fadeIn(t, tRule, 0.5);
-      // the fair chart, from zero
-      const fair = {
-        x: 1080,
-        y: 720,
-        w: 300,
-        h: 480,
-        max: 80,
-        tick: 10,
-        labels: ['8A', '8B'],
-        ratio: 0.55,
-        yTitle: 'Cups sold',
-        yt: 56,
-      };
-      const kf = W.fadeIn(t, tFair, 0.5) * kTop;
-      if (kf > 0) {
-        let a = HUD.T(1230, 210, 'Fair: from 0', { size: 30, fill: W.GREEN_D });
-        a += Ch.axes(fair, 1);
-        a += Ch.bars(
-          fair,
-          [ST.a, ST.b],
-          (i) => K.ease.io(K.prog(t, tFair + 1.2 + i * 0.4, 0.8)),
-          (i) => Ch.COL[i],
-        );
-        // the 60 every bar loses on Yassin's chart
-        const kl = W.fadeIn(t, tLoses, 0.6);
-        if (kl > 0) {
-          const y60 = Ch.yOf(fair, ST.start);
-          a += `<g opacity="${kl.toFixed(3)}"><rect x="${fair.x + 2}" y="${y60}" width="${fair.w}" height="${fair.y - y60}" fill="${W.RED_D}" opacity="0.18"/><path d="M ${fair.x} ${y60} H ${fair.x + fair.w + 10}" stroke="${W.RED_D}" stroke-width="3" stroke-dasharray="10 6"/>`;
-          a +=
-            HUD.T(fair.x + fair.w + 14, (y60 + fair.y) / 2, 'lost:', {
-              anchor: 'start',
-              fam: 'Inter',
-              weight: 600,
-              size: 24,
-              fill: W.RED_D,
-            }) +
-            HUD.T(fair.x + fair.w + 14, (y60 + fair.y) / 2 + 30, '60', {
-              anchor: 'start',
-              fam: 'Inter',
-              weight: 600,
-              size: 24,
-              fill: W.RED_D,
-            }) +
-            '</g>';
-        }
-        a += ink(t, tNearly + 0.4, 1230, 820, 'nearly the same height', {
-          anchor: 'middle',
-          size: 24,
-          fill: W.INK2,
+      if (kTop > 0) {
+        let a = ink(t, Math.min(tLen, 0.3), 88, 170, 'On a bar chart: length of bar = value', {
+          fam: 'Jost',
+          weight: 600,
+          size: 56,
         });
-        s += `<g opacity="${kf.toFixed(3)}">${a}</g>`;
-      }
-      // Yassin's chart, from 60
-      const cut = {
-        x: 1590,
-        y: 720,
-        w: 250,
-        h: 480,
-        min: ST.start,
-        max: 74,
-        tick: 2,
-        labels: ['8A', '8B'],
-        ratio: 0.55,
-      };
-      const kc = W.fadeIn(t, tYv, 0.5) * kTop;
-      if (kc > 0) {
-        let a = HUD.T(1715, 210, "Yassin's: from 60", { size: 30, fill: W.RED_D });
-        a += Ch.axes(cut, 1);
-        a += Ch.bars(
-          cut,
-          [ST.a, ST.b],
-          (i) => K.ease.io(K.prog(t, tYv + 1.0 + i * 0.4, 0.8)),
-          (i) => Ch.COL[i],
-        );
-        const slot = cut.w / 2;
-        [
-          [0, tLeftA, `${ST.a} − ${ST.start} = ${ST.seenA}`],
-          [1, tLeftB, `${ST.b} − ${ST.start} = ${ST.seenB}`],
-        ].forEach(([i, at, txt]) => {
-          const v = [ST.a, ST.b][i];
-          const x = cut.x + slot * i + slot / 2;
-          s += '';
-          a += ink(t, at + 0.5, x, Ch.yOf(cut, v) - 18, txt, {
+        a += ink(t, tZero, 1832, 170, 'so the axis starts at 0', {
+          anchor: 'end',
+          fam: 'Jost',
+          weight: 600,
+          size: 48,
+          fill: W.BRASS_D,
+        });
+        // the fair chart, from zero
+        const fair = { ...Ch.BIG, x: 250, y: 790, w: 560, h: 490, max: 80, tick: 10 };
+        fair.labels = ['8A', '8B'];
+        fair.ratio = 0.55;
+        fair.yTitle = 'Cups sold';
+        const kf = W.fadeIn(t, tFair, 0.5);
+        if (kf > 0) {
+          let c = HUD.T(530, 260, 'Fair: from 0', { size: 52, fill: W.GREEN_D });
+          c += Ch.axes(fair, 1);
+          c += Ch.bars(
+            fair,
+            [ST.a, ST.b],
+            (i) => K.ease.io(K.prog(t, tFair + 1.2 + i * 0.4, 0.8)),
+            (i) => Ch.COL[i],
+          );
+          // the 60 every bar loses on Yassin's chart
+          const kl = W.fadeIn(t, tLoses, 0.6);
+          if (kl > 0) {
+            const y60 = Ch.yOf(fair, ST.start);
+            c += `<g opacity="${kl.toFixed(3)}"><rect x="${fair.x + 2}" y="${y60}" width="${fair.w}" height="${fair.y - y60}" fill="${W.RED_D}" opacity="0.16"/><path d="M ${fair.x} ${y60} H ${fair.x + fair.w + 10}" stroke="${W.RED_D}" stroke-width="4" stroke-dasharray="12 8"/>`;
+            c += HUD.T(fair.x + fair.w + 24, (y60 + fair.y) / 2 - 10, 'lost:', {
+              anchor: 'start',
+              size: 40,
+              fill: W.RED_D,
+            });
+            c +=
+              HUD.T(fair.x + fair.w + 24, (y60 + fair.y) / 2 + 50, '60', {
+                anchor: 'start',
+                size: 64,
+                fill: W.RED_D,
+              }) + '</g>';
+          }
+          c += ink(t, tNearly + 0.4, 530, 910, 'nearly the same height', {
             anchor: 'middle',
-            fam: 'Jost',
-            weight: 600,
-            size: 23,
-            fill: W.INK,
+            size: 40,
+            fill: W.INK2,
+            out: tCut - 0.3,
           });
+          a += `<g opacity="${kf.toFixed(3)}">${c}</g>`;
+        }
+        // Yassin's chart, from 60
+        const cut = { ...Ch.BIG, x: 1220, y: 790, w: 560, h: 490, min: ST.start, max: 74, tick: 2 };
+        cut.labels = ['8A', '8B'];
+        cut.ratio = 0.55;
+        const kc = W.fadeIn(t, tYv, 0.5);
+        if (kc > 0) {
+          let c = HUD.T(1500, 260, "Yassin's: from 60", { size: 52, fill: W.RED_D });
+          c += Ch.axes(cut, 1);
+          c += Ch.bars(
+            cut,
+            [ST.a, ST.b],
+            (i) => K.ease.io(K.prog(t, tYv + 1.0 + i * 0.4, 0.8)),
+            (i) => Ch.COL[i],
+          );
+          const slot = cut.w / 2;
+          [
+            [0, tLeftA, `${ST.a} − ${ST.start} = ${ST.seenA}`],
+            [1, tLeftB, `${ST.b} − ${ST.start} = ${ST.seenB}`],
+          ].forEach(([i, at, txt]) => {
+            const v = [ST.a, ST.b][i];
+            c += ink(t, at + 0.5, cut.x + slot * i + slot / 2, Ch.yOf(cut, v) - 22, txt, {
+              anchor: 'middle',
+              fam: 'Jost',
+              weight: 600,
+              size: 44,
+            });
+          });
+          c += ink(t, tSame, 1500, 910, 'same data, new picture', {
+            anchor: 'middle',
+            size: 40,
+            fill: W.RED_D,
+            out: tCut - 0.3,
+          });
+          a += `<g opacity="${kc.toFixed(3)}">${c}</g>`;
+        }
+        a += HUD.timedPill(t, 960, 895, 'A cut axis makes small differences look big', tCut, {
+          tone: 'brass',
+          size: 44,
         });
-        a += ink(t, tSame, 1715, 820, 'same data, new picture', {
-          anchor: 'middle',
-          size: 24,
-          fill: W.RED_D,
-        });
-        s += `<g opacity="${kc.toFixed(3)}">${a}</g>`;
+        s += `<g opacity="${kTop.toFixed(3)}">${a}</g>`;
       }
-      s += HUD.timedPill(t, 1420, 880, 'A cut axis makes small differences look big', tCut, {
-        tone: 'brass',
-        size: 28,
-        out: tRule,
-      });
       // the rule is for bar charts: a time series graph may start above zero with a zigzag
       const kz = W.fadeIn(t, tRule, 0.5);
       if (kz > 0) {
-        const o = {
-          x: 1180,
-          y: 760,
-          w: 560,
-          h: 400,
-          min: 20,
-          max: 34,
-          tick: 2,
-          yTitle: 'Temperature (°C)',
-          yt: 60,
-          xTitle: 'Month',
-          xt: 40,
-        };
-        let a = ink(t, tRule, 1020, 220, 'The zero rule is for bar charts.', {
+        const o = { ...Ch.BIG, x: 320, y: 790, w: 1440, h: 470, min: 20, max: 34, tick: 2 };
+        o.yTitle = 'Temperature (°C)';
+        o.xTitle = 'Month';
+        o.xt = 116;
+        let a = ink(t, tRule, 88, 160, 'The zero rule is for bar charts.', {
           fam: 'Jost',
           weight: 600,
-          size: 34,
+          size: 56,
         });
         a += ink(
           t,
           tZig,
-          1020,
-          266,
+          88,
+          226,
           'A time series graph may start above 0, with the break marked:',
-          { size: 24, fill: W.INK2 },
+          {
+            size: 40,
+            fill: W.INK2,
+          },
         );
         a += Ch.axes(o, W.fadeIn(t, tZig, 0.5));
-        a += Ch.line(o, [24, 26, 29, 31, 33, 32, 30, 27], K.ease.io(K.prog(t, tZig + 0.6, 2.0)), {
+        const L = Ch.line(o, TEMPS, K.ease.io(K.prog(t, tZig + 0.6, 2.0)), {
           pad: true,
-        }).svg;
+          sw: 6,
+          r: 11,
+        });
+        a += L.svg;
+        L.P.forEach(([x], i) => {
+          a += ink(t, tZig + 0.4, x, o.y + 50, MONTHS[i], {
+            anchor: 'middle',
+            size: 34,
+            fill: W.INK,
+          });
+        });
         const kk = W.fadeIn(t, S.said('zigzag'), 0.5);
-        a += `<g opacity="${kk.toFixed(3)}"><path d="M ${o.x - 10} ${o.y - 10} l 20 -8 l -20 -8 l 20 -8" fill="none" stroke="${W.INK}" stroke-width="3"/><circle cx="${o.x}" cy="${o.y - 22}" r="30" fill="none" stroke="${W.BRASS}" stroke-width="4"/></g>`;
+        a += `<g opacity="${kk.toFixed(3)}"><path d="M ${o.x - 16} ${o.y - 12} l 32 -12 l -32 -12 l 32 -12" fill="none" stroke="${W.INK}" stroke-width="5"/><circle cx="${o.x}" cy="${o.y - 30}" r="34" fill="none" stroke="${W.BRASS}" stroke-width="5"/></g>`;
         s += `<g opacity="${kz.toFixed(3)}">${a}</g>`;
       }
+      // one small kid at a time
+      const yPose = by(t, [
+        [0, P('handsOnHips', 'smug', -25)],
+        [tSame, P('think', 'puzzled', -25)],
+      ]);
+      s += Board.kid(t, 'yassin', yPose, { x: 1830, h: 210, a: tYv + 0.6, out: tCut - 0.2 });
+      s += Board.kid(t, 'layla', P('point', 'explaining', 25), {
+        x: 150,
+        a: tZig + 1,
+        out: S.dur - 0.5,
+      });
       return s;
     },
   });
