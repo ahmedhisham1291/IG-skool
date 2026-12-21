@@ -13,6 +13,7 @@ import { hasThreeFigures, readNumberText } from './labels.ts';
 import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
 import { cleanMathText, dropFinalFullStop, splitLeadingUnit, splitTrailingUnit } from './text.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
+import { dropComparative } from './comparative.ts';
 
 export function markNumeric(key: NumericKey, text: string): Verdict {
   if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
@@ -21,7 +22,7 @@ export function markNumeric(key: NumericKey, text: string): Verdict {
   const trimmed = toAsciiDigits(dropFinalFullStop(text.trim(), false));
 
   const units = key.units ?? [];
-  const number = readNumberText(key, trimmed);
+  const number = dropComparative(readNumberText(key, trimmed));
   let { rest, unit } = splitLeadingUnit(number, units);
   if (unit === null) ({ rest, unit } = splitTrailingUnit(number, units));
 

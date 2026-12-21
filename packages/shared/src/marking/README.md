@@ -62,6 +62,8 @@ Key fields, all optional except `value`:
   spelling with a plural rule (`matchstick`/`matchsticks`). Another dimension is still
   `wrong_unit` (`cm` or `cm^3` for `cm^2`). Currency signs may come first (`$12.50`). With
   `unit_required: true` an answer without a unit is `missing_unit`.
+  One comparative word after the number (`4 more`, `4 more players`, `2.5 minutes longer`) is
+  dropped before the unit and the value are read (`comparative.ts`, docs/adr/0119); numeric only.
 - A name and `=` before the number is read (`x = 4`, `θ = 60`, `gradient = 2`, `SF = 3`; one to three
   words of letters, optional subscript), never checked against the question (docs/adr/0081).
   `2x = 4`, `x² = 4` and `x = y = 4` are not read.
