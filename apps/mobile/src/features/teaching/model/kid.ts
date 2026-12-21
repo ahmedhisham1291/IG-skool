@@ -1,5 +1,5 @@
 // How a lesson reads on the teacher's page of one kid. Pure.
-import { isCountedLesson } from '@ig-skool/shared';
+import { isTrackedLesson } from '@ig-skool/shared';
 import type { Outline, OutlineLesson, OutlineSection } from '@/features/learn';
 import { formatPercent, formatWatched } from '@/lib/format';
 import { strings } from '@/strings';
@@ -23,9 +23,10 @@ export function kidLessonLine(lesson: OutlineLesson): string {
 
 /**
  * The chapters of the kid's lessons tab, book by book in the Learn page's order (docs/adr/0118),
- * each with its counted lessons only: a recap item has no status or grade to report and the
- * chapter's "X of Y" leaves it out (docs/adr/0112). A chapter with no counted lesson is not
- * listed. `place` reads "Learner 8 · Chapter 1: Integers".
+ * each with the lessons a teacher's list shows (`isTrackedLesson`) only: a recap item and a
+ * coming-soon lesson have no status or grade to report and the chapter's "X of Y" leaves them
+ * out (docs/adr/0112, 0117). A chapter with no such lesson is not listed. `place` reads
+ * "Learner 8 · Chapter 1: Integers".
  */
 export function kidSections(outline: Outline): (OutlineSection & { place: string })[] {
   return outline.books
@@ -33,7 +34,9 @@ export function kidSections(outline: Outline): (OutlineSection & { place: string
       book.sections.map((section) => ({
         ...section,
         place: strings.learn.chapterInBook(book.title, section.number, section.title),
-        lessons: section.lessons.filter(isCountedLesson),
+        lessons: section.lessons.filter((lesson) =>
+          isTrackedLesson({ kind: lesson.kind, completable: !lesson.comingSoon }),
+        ),
       })),
     )
     .filter((section) => section.lessons.length > 0);

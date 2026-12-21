@@ -156,6 +156,8 @@ function lessonRow(kidIndex: number, lessonIndex: number): LessonProgressRow {
     completed_at: done ? '2026-12-01T09:00:00Z' : null,
     last_activity_at: done || current ? '2026-12-06T16:20:00Z' : null,
     status: done ? 'completed' : current ? 'in_progress' : 'not_started',
+    kind: 'lesson',
+    completable: true,
   };
 }
 

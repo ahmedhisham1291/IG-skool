@@ -5,6 +5,7 @@ import {
   countedLessons,
   examAttemptsLeft,
   isCountedLesson,
+  isTrackedLesson,
   kidAttemptsArgs,
   kidProgressArgs,
   kidsSummaryArgs,
@@ -14,6 +15,7 @@ import {
   MAX_HISTORY_PAGE,
   sectionProgressRow,
   subjectProgressRow,
+  trackedLessons,
 } from './progress.ts';
 
 const KID = '50000000-0000-4000-8000-000000000001';
@@ -165,6 +167,41 @@ describe('lesson kind (docs/adr/0112)', () => {
       ],
     });
     expect(countedLessons(row.lessons).map((l) => l.lesson_title)).toEqual([
+      'Fractions',
+      'Decimals',
+    ]);
+  });
+});
+
+describe("a teacher's lessons (docs/adr/0117)", () => {
+  it('reads completable, and a row without it (a server before the column) counts', () => {
+    const plain = lessonProgressRow.parse(lesson);
+    const soon = lessonProgressRow.parse({ ...lesson, kind: 'lesson', completable: false });
+    const ready = lessonProgressRow.parse({ ...lesson, kind: 'lesson', completable: true });
+    const recap = lessonProgressRow.parse({ ...lesson, kind: 'recap', completable: false });
+    expect(plain.completable).toBeUndefined();
+    expect(soon.completable).toBe(false);
+    expect(lessonProgressRow.safeParse({ ...lesson, completable: 'yes' }).success).toBe(false);
+    expect([plain, ready, soon, recap].map(isTrackedLesson)).toEqual([true, true, false, false]);
+  });
+
+  it('leaves a coming-soon lesson to the parent: counted, not tracked', () => {
+    const soon = lessonProgressRow.parse({ ...lesson, kind: 'lesson', completable: false });
+    expect(isCountedLesson(soon)).toBe(true);
+    expect(isTrackedLesson(soon)).toBe(false);
+  });
+
+  it('keeps the tracked lessons of a class row, in order', () => {
+    const row = classKidLessonsRow.parse({
+      kid_id: KID,
+      lessons: [
+        { ...lesson, lesson_title: 'Recap: fractions', kind: 'recap', completable: false },
+        { ...lesson, lesson_title: 'Percentages', kind: 'lesson', completable: false },
+        { ...lesson, kind: 'lesson', completable: true },
+        { ...lesson, lesson_title: 'Decimals' },
+      ],
+    });
+    expect(trackedLessons(row.lessons).map((l) => l.lesson_title)).toEqual([
       'Fractions',
       'Decimals',
     ]);

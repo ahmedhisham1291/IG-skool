@@ -78,6 +78,27 @@ const K1_LESSON = {
   completed_at: '2026-12-01T10:10:00Z',
   last_activity_at: '2026-12-01T10:10:00Z',
   status: 'completed',
+  kind: 'lesson',
+  completable: true,
+};
+
+// A coming-soon lesson (docs/adr/0117): published with nothing to complete yet, so the server's
+// "X of Y" (lessons_total 1 above) leaves it out.
+const K1_SOON = {
+  ...K1_LESSON,
+  lesson_id: '20000000-0000-4000-8000-000000000030',
+  lesson_title: 'Coming next',
+  lesson_position: 2,
+  watched_pct: 0,
+  quiz_attempts_submitted: 0,
+  best_quiz_pct: null,
+  exam_attempts_used: 0,
+  exam_max_attempts: null,
+  best_exam_pct: null,
+  completed_at: null,
+  last_activity_at: null,
+  status: 'not_started',
+  completable: false,
 };
 
 /** What the progress functions answer the current teacher. */
@@ -103,7 +124,8 @@ function rpcAnswer(name: string, args: Record<string, unknown>) {
       error: null,
     };
   if (name === 'class_progress_by_kid')
-    return { data: [{ kid_id: K1, lessons: [K1_LESSON] }], error: null };
+    return { data: [{ kid_id: K1, lessons: [K1_LESSON, K1_SOON] }], error: null };
+  if (name === 'kid_lesson_progress') return { data: [K1_LESSON, K1_SOON], error: null };
   return { data: [], error: null };
 }
 
@@ -234,5 +256,22 @@ describe('the CSV export', () => {
     staff.current = null as unknown as typeof staff.current;
     const response = await GET(new Request('http://panel.test'), exportParams(C1));
     expect(response.status).toBe(401);
+  });
+});
+
+describe('coming-soon lessons (docs/adr/0117)', () => {
+  it('are not on the kid page, which lists as many lessons as its "X of Y" counts', async () => {
+    const detail = await getKidDetail(C1, K1);
+    expect(detail?.lessons.map((l) => l.lesson_title)).toEqual(['Fractions']);
+    expect(detail?.lessons).toHaveLength(detail?.summary?.lessons_total ?? -1);
+  });
+
+  it('are not in the class grid nor in its CSV', async () => {
+    const progress = await getClassProgress(C1);
+    expect(progress?.lessons.map((l) => l.lesson_title)).toEqual(['Fractions', 'Coming next']);
+    const response = await GET(new Request('http://panel.test'), exportParams(C1));
+    const csv = await response.text();
+    expect(csv).toContain('Fractions');
+    expect(csv).not.toContain('Coming next');
   });
 });

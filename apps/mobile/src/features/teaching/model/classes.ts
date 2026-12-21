@@ -3,8 +3,8 @@
 import {
   type KidSummaryRow,
   type LessonProgressRow,
-  countedLessons,
   lessonGradePct,
+  trackedLessons,
 } from '@ig-skool/shared';
 
 export const ACTIVE_DAYS = 7;
@@ -128,11 +128,12 @@ export function toKidItem(row: KidSummaryRow): KidItem {
 
 /**
  * One row per lesson in course order, with how many of the class's kids completed it. Recap
- * items are left out: they never complete and are never counted (docs/adr/0112).
+ * items and coming-soon lessons are left out (`trackedLessons`): they have nothing to complete
+ * and the kids' "X of Y" does not count them (docs/adr/0112, 0117).
  */
 export function lessonItems(rows: readonly LessonProgressRow[]): LessonItem[] {
   const groups = new Map<string, LessonProgressRow[]>();
-  for (const r of countedLessons(rows))
+  for (const r of trackedLessons(rows))
     groups.set(r.lesson_id, [...(groups.get(r.lesson_id) ?? []), r]);
   return [...groups.values()]
     .map((g) => g[0] as LessonProgressRow)

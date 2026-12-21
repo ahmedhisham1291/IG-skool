@@ -2,7 +2,14 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { learnSamples, type OutlineLesson } from '@/features/learn';
 import { strings } from '@/strings';
-import { average, buildClassList, isActive, kidName, lessonItems } from '../model/classes';
+import {
+  average,
+  buildClassDetail,
+  buildClassList,
+  isActive,
+  kidName,
+  lessonItems,
+} from '../model/classes';
 import { kidLessonLine, kidSections } from '../model/kid';
 import {
   NOW,
@@ -243,5 +250,63 @@ describe('KidView', () => {
   it('shows not found for someone the teacher does not teach', async () => {
     await render(<KidView {...kidProps({ profile: { status: 'ready', data: null } })} />);
     expect(screen.getByText(words.kid.notFound.title)).toBeTruthy();
+  });
+});
+
+// A coming-soon lesson (docs/adr/0117) has nothing to complete yet: the server's "X of Y" leaves it
+// out, so the teacher's lists leave it out too, and each list counts as many lessons as it shows.
+describe('coming-soon lessons on the teacher’s screens', () => {
+  const soonTitle = 'Ratio and proportion';
+  function soonClass() {
+    const kids = sampleKidRows.slice(0, 3).map((k) => ({
+      ...k,
+      lessons_total: 4,
+      lessons_completed: Math.min(k.lessons_completed, 4),
+    }));
+    const rows = sampleLessonRows(kids).map((r) =>
+      r.lesson_title === soonTitle
+        ? { ...r, kind: 'lesson' as const, completable: false, status: 'not_started' as const }
+        : { ...r, kind: 'lesson' as const, completable: true },
+    );
+    return buildClassDetail({ id: sampleId(300), name: 'Year 10 Blue' }, kids, rows, NOW);
+  }
+
+  it('the class lists only the lessons its kids’ "X of Y" counts', () => {
+    const detail = soonClass();
+    expect(detail.lessons.map((l) => l.title)).not.toContain(soonTitle);
+    for (const kid of detail.kids) expect(detail.lessons).toHaveLength(kid.total);
+  });
+
+  it('the class screen does not show a coming-soon lesson', async () => {
+    await render(
+      <ClassView
+        {...classProps({ tab: 'lessons', state: { status: 'ready', data: soonClass() } })}
+      />,
+    );
+    expect(screen.getByText('Percentages')).toBeTruthy();
+    expect(screen.queryByText(soonTitle)).toBeNull();
+  });
+
+  it('a kid’s chapters list only the lessons their "X of Y" counts', () => {
+    const outline = learnSamples.sampleSoonOutline();
+    const soon = outline.subjects
+      .flatMap((s) => s.sections)
+      .flatMap((s) => s.lessons)
+      .filter((l) => l.comingSoon);
+    expect(soon.length).toBeGreaterThan(0);
+    const shown = kidSections(outline);
+    const ids = shown.flatMap((s) => s.lessons).map((l) => l.id);
+    for (const l of soon) expect(ids).not.toContain(l.id);
+    for (const section of shown) expect(section.lessons.length).toBe(section.lessonsTotal);
+  });
+
+  it('the kid screen does not show a coming-soon lesson', async () => {
+    const outline = learnSamples.sampleSoonOutline();
+    const lessons = outline.subjects.flatMap((s) => s.sections).flatMap((s) => s.lessons);
+    await render(<KidView {...kidProps({ outline: { status: 'ready', data: outline } })} />);
+    for (const l of lessons.filter((x) => !x.comingSoon))
+      expect(screen.getByText(l.title)).toBeTruthy();
+    for (const l of lessons.filter((x) => x.comingSoon))
+      expect(screen.queryByText(l.title)).toBeNull();
   });
 });

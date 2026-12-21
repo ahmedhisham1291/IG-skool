@@ -13,11 +13,11 @@ import {
   attemptHistoryRow,
   attemptReviewResponse,
   classKidLessonsRow,
-  countedLessons,
   isCompleteGrid,
   kidSummaryRow,
   lessonProgressRow,
   toAppError,
+  trackedLessons,
 } from '@ig-skool/shared';
 import { z } from 'zod';
 
@@ -221,8 +221,9 @@ export async function getKidDetail(classId: string, kidId: string): Promise<KidD
     kid,
     summary: summaryRows.find((row) => row.kid_id === kidId) ?? null,
     sections,
-    // A recap item has no status or grade to report and is never counted (docs/adr/0112).
-    lessons: countedLessons(lessonRows),
+    // A recap item and a coming-soon lesson have no status or grade to report and are never
+    // counted (docs/adr/0112, 0117).
+    lessons: trackedLessons(lessonRows),
     unitTests: unitTestRows,
     attempts: attemptRows,
   };

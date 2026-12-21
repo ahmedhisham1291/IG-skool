@@ -167,6 +167,38 @@ describe('recap items', () => {
   });
 });
 
+// A coming-soon lesson in the second section (docs/adr/0117): published with nothing to complete
+// yet. The kids' "X of Y" (lessons_total 2) leaves it out, so the grid and the CSV do too.
+const SOON = '00000000-0000-4000-8000-0000000000c8';
+const withSoon = {
+  ...progress,
+  lessons: [
+    ...progress.lessons.map((row) => ({ ...row, kind: 'lesson' as const, completable: true })),
+    ...[K1, K2, K3].map((kid) => ({
+      ...lesson(kid, SOON, SEC2, 9, 'not_started', null),
+      lesson_title: 'Coming next',
+      kind: 'lesson' as const,
+      completable: false,
+    })),
+  ],
+};
+
+describe('coming-soon lessons', () => {
+  it('are left out of the grid, which lists as many lessons as each kid\'s "X of Y" counts', () => {
+    const grid = buildClassGrid(withSoon);
+    expect(grid.lessons.map((l) => l.id)).toEqual([L1, L2]);
+    expect(grid.kids[0]?.cells[SOON]).toBeUndefined();
+    expect(grid.averages.lessons[SOON]).toBeUndefined();
+    for (const kid of withSoon.summary) expect(grid.lessons).toHaveLength(kid.lessons_total);
+  });
+
+  it('are left out of the CSV', () => {
+    const csv = classCsv(buildClassGrid(withSoon));
+    expect(csv).not.toContain('Coming next');
+    expect(csv).toBe(classCsv(buildClassGrid(progress)));
+  });
+});
+
 describe('csv', () => {
   it('quotes separators and neutralises formulas', () => {
     expect(csvCell('a,b')).toBe('"a,b"');

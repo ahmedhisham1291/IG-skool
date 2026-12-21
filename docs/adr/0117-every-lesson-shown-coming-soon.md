@@ -68,3 +68,31 @@ its folder name.
 the same day), still as the caller. The computed field `lessons.completable` still calls it once per
 row, as PostgREST computes such fields; it is now a PL/pgSQL function, which keeps its plan for the
 session (about 0.30 s against 0.34 s for 327 lessons as a kid, locally). The answers are unchanged.
+
+## Addendum, 21 December 2026 (a teacher's lists)
+
+A teacher's screens listed a coming-soon lesson as an ordinary lesson that was "Not started" or
+0%, while the "X of Y" beside it, counted on the server, left it out. The progress row now carries
+the fact: `v_lesson_progress` ends with a column `completable` (true when the lesson is in
+`v_completable_lessons`, read as the caller and joined once per statement in the view's lesson
+side), and so do `kid_lesson_progress()`, `class_lesson_progress()`, `lesson_progress_of_kids()`
+and the jsonb rows of `class_progress_by_kid()`. Nothing else about any row changed (compared row
+by row for every kind of caller on a scaled seed and on the repository's seed, locally). The views
+and functions that counted completable lessons by joining `v_completable_lessons` on top of the
+progress rows now keep the rows whose `completable` is true. `class_lesson_progress()` read the
+view once per kid of the class, which would have read the rule once per kid; it now reads
+`lesson_progress_of_kids()` for the class's kids, as `class_progress_by_kid()` does (adr 0111).
+
+The column has a price: the rule is read under the caller's policies, whose per-row checks on
+`lessons` and `lesson_videos` cost about 35 ms for one kid's 312 lessons locally, so
+`kid_lesson_progress()` went from about 45 to 80 ms and `class_progress_by_kid()` for 50 kids from
+about 105 to 120 ms. The kid's units and subjects, the summaries and the weekly report did not
+change, and `class_lesson_progress()` for 50 kids went from about 1.2 s to 0.09 s.
+
+The rule for a teacher's list is `isTrackedLesson()` in `packages/shared`: a one-topic lesson
+(`isCountedLesson()`, not a recap item) that is not coming soon. The phone's teacher kid screen
+and class screen, and the panel's class grid, its CSV and its kid page use it, so each lists
+exactly the lessons its "X of Y" counts. A row from a server before the column has no
+`completable` and counts, as before. The parent's chapter screen keeps showing a coming-soon
+lesson as coming soon (`isCountedLesson()` only), and the kid's pages do not change: both still
+read `lessons.completable` in a separate request, which could now come from the row instead.
