@@ -314,6 +314,31 @@
       "tags": ["level-3", "problem solving", "lengths", "enlargement"]
     },
     {
+      "ref": "en13-origin-k2",
+      "type": "exact",
+      "stem_md": "The point $P(6, 1)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $P^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(12,2)", "12,2", "P'(12,2)", "P'=(12,2)"]
+      },
+      "solution_md": "From the centre $(0, 0)$ to $P$ is $6$ right and $1$ up. Times $2$: $12$ right and $2$ up.\n\nCount that from the centre: **$(12, 2)$**. Adding $2$ to each coordinate gives $(8, 3)$, which is wrong: an enlargement multiplies.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "en14-k-from-lengths",
+      "type": "numeric",
+      "stem_md": "A side of $8$ cm becomes $40$ cm in an enlargement. What is the scale factor?",
+      "answer_key": {
+        "value": 5,
+        "kind": "multiplier"
+      },
+      "solution_md": "Scale factor $=$ image length $\\div$ object length $= 40 \\div 8 = 5$.\n\nThe scale factor is **$5$**. The difference, $40 - 8 = 32$, is not the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale factor", "enlargement"]
+    },
+    {
       "ref": "en01-k-from-lengths",
       "type": "numeric",
       "stem_md": "A side of $6$ cm becomes $24$ cm in an enlargement. What is the scale factor?",
@@ -351,6 +376,19 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "lengths", "enlargement"]
+    },
+    {
+      "ref": "en15-angle-same",
+      "type": "numeric",
+      "stem_md": "A triangle has an angle of $64^\\circ$. It is enlarged with scale factor $5$. What is the size of the corresponding angle in the image, in degrees?",
+      "answer_key": {
+        "value": 64,
+        "units": ["°"]
+      },
+      "solution_md": "Angles do not change in an enlargement: only the lengths are multiplied. The angle is still **$64^\\circ$**. Multiplying by $5$ gives $320^\\circ$, which cannot be an angle of a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angles", "enlargement"]
     },
     {
       "ref": "en04-angle-same",
@@ -426,6 +464,18 @@
       "tags": ["level-2", "reasoning", "invariant points", "enlargement"]
     },
     {
+      "ref": "en16-centre-2-1",
+      "type": "exact",
+      "stem_md": "The point $R(5, 3)$ is enlarged with scale factor $2$, centre $(2, 1)$. Write the coordinates of $R^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(8,5)", "8,5", "R'(8,5)", "R'=(8,5)"]
+      },
+      "solution_md": "From the centre $(2, 1)$ to $R$ is $3$ right and $2$ up. Times $2$: $6$ right and $4$ up.\n\nCount that from the centre: **$(8, 5)$**. Multiplying the coordinates of $R$ gives $(10, 6)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
       "ref": "en06-centre-1-2",
       "type": "exact",
       "stem_md": "The point $Q(3, 4)$ is enlarged with scale factor $2$, centre $(1, 2)$. Write the coordinates of $Q^{\\prime}$.",
@@ -436,6 +486,30 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "en17-centre-k3",
+      "type": "exact",
+      "stem_md": "The point $S(3, 4)$ is enlarged with scale factor $3$, centre $(2, 2)$. Write the coordinates of $S^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(5,8)", "5,8", "S'(5,8)", "S'=(5,8)"]
+      },
+      "solution_md": "From the centre $(2, 2)$ to $S$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up.\n\nCount that from the centre: **$(5, 8)$**. Multiplying the coordinates of $S$ gives $(9, 12)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "en18-centre-k2",
+      "type": "exact",
+      "stem_md": "The point $T(5, 2)$ is enlarged with scale factor $2$, centre $(1, 1)$. Write the coordinates of $T^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(9,3)", "9,3", "T'(9,3)", "T'=(9,3)"]
+      },
+      "solution_md": "From the centre $(1, 1)$ to $T$ is $4$ right and $1$ up. Times $2$: $8$ right and $2$ up.\n\nCount that from the centre: **$(9, 3)$**. Multiplying the coordinates of $T$ gives $(10, 4)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "coordinates", "enlargement"]
     },
     {
       "ref": "en10-find-centre-a",
@@ -540,18 +614,6 @@
       "tags": ["level-1", "fluency", "coordinates", "enlargement"]
     },
     {
-      "ref": "x14-en-origin-b",
-      "type": "exact",
-      "stem_md": "The point $B(4, 1)$ is enlarged with scale factor $3$, centre $(0, 0)$. Write the coordinates of $B^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(12,3)", "12,3", "B'(12,3)", "B'=(12,3)"]
-      },
-      "solution_md": "From the centre $(0, 0)$ to $B$ is $4$ right and $1$ up. Times $3$: $12$ right and $3$ up.\n\nCount that from the centre: **$(12, 3)$**. Adding $3$ to each coordinate gives $(7, 4)$, which is wrong: an enlargement multiplies.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
-    },
-    {
       "ref": "x14-en-two-forward",
       "type": "numeric",
       "stem_md": "Shape $A$ is enlarged with scale factor $3$ to give shape $B$. Then $B$ is enlarged with scale factor $2$, from the same centre, to give shape $C$. A side of $A$ is $2$ cm long. How long is the corresponding side of $C$, in cm?",
@@ -563,30 +625,6 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "problem solving", "lengths", "enlargement"]
-    },
-    {
-      "ref": "x14-en-centre-a",
-      "type": "exact",
-      "stem_md": "The point $C(4, 3)$ is enlarged with scale factor $2$, centre $(2, 1)$. Write the coordinates of $C^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(6,5)", "6,5", "C'(6,5)", "C'=(6,5)"]
-      },
-      "solution_md": "From the centre $(2, 1)$ to $C$ is $2$ right and $2$ up. Times $2$: $4$ right and $4$ up.\n\nCount that from the centre: **$(6, 5)$**. Multiplying the coordinates of $C$ gives $(8, 6)$, which is wrong because the centre is not $(0, 0)$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "coordinates", "enlargement"]
-    },
-    {
-      "ref": "x14-en-centre-b",
-      "type": "exact",
-      "stem_md": "The point $D(1, 4)$ is enlarged with scale factor $3$, centre $(2, 2)$. Write the coordinates of $D^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(-1,8)", "-1,8", "D'(-1,8)", "D'=(-1,8)"]
-      },
-      "solution_md": "From the centre $(2, 2)$ to $D$ is $1$ left and $2$ up. Times $3$: $3$ left and $6$ up.\n\nCount that from the centre: **$(-1, 8)$**. Multiplying the coordinates of $D$ gives $(3, 12)$, which is wrong because the centre is not $(0, 0)$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "coordinates", "enlargement"]
     },
     {
       "ref": "x14-en-find-centre-a",
@@ -661,7 +699,7 @@
         "slot": 1
       },
       {
-        "ref": "e01-origin-k2",
+        "ref": "en13-origin-k2",
         "slot": 1
       },
       {
@@ -669,7 +707,7 @@
         "slot": 2
       },
       {
-        "ref": "e02-k-from-lengths",
+        "ref": "en14-k-from-lengths",
         "slot": 2
       },
       {
@@ -693,7 +731,7 @@
         "slot": 4
       },
       {
-        "ref": "e03-angle-same",
+        "ref": "en15-angle-same",
         "slot": 4
       },
       {
@@ -717,7 +755,7 @@
         "slot": 6
       },
       {
-        "ref": "e05-centre-2-1",
+        "ref": "en16-centre-2-1",
         "slot": 6
       },
       {
@@ -729,11 +767,11 @@
         "slot": 7
       },
       {
-        "ref": "e08-centre-3-2",
+        "ref": "en17-centre-k3",
         "slot": 7
       },
       {
-        "ref": "e09-vertex-c",
+        "ref": "en18-centre-k2",
         "slot": 7
       },
       {
