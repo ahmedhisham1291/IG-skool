@@ -20,7 +20,7 @@ select tables_are('public', array[
 
 select views_are('public', array[
   'v_lesson_grades', 'v_section_progress', 'v_lesson_progress', 'v_subject_progress', 'v_attempt_history',
-  'v_unit_test_progress'
+  'v_unit_test_progress', 'v_completable_lessons'
 ], 'public has the progress and grade views');
 
 select is_empty(

@@ -1505,23 +1505,19 @@ CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='tr
             "l"."title" AS "lesson_title",
             "l"."position" AS "lesson_position",
             "su"."school_year",
-            "l"."kind"
-           FROM (("public"."lessons" "l"
+            "l"."kind",
+            "x"."exam_max_attempts",
+            "x"."quiz_id",
+            "x"."exam_id"
+           FROM ((("public"."lessons" "l"
              JOIN "public"."sections" "s" ON (("s"."id" = "l"."section_id")))
              JOIN "public"."subjects" "su" ON (("su"."id" = "s"."subject_id")))
+             CROSS JOIN LATERAL ( SELECT "max"("a"."max_attempts") FILTER (WHERE (("a"."kind" = 'exam'::"public"."assessment_kind") AND "a"."published")) AS "exam_max_attempts",
+                    ("array_agg"("a"."id") FILTER (WHERE ("a"."kind" = 'quiz'::"public"."assessment_kind")))[1] AS "quiz_id",
+                    ("array_agg"("a"."id") FILTER (WHERE ("a"."kind" = 'exam'::"public"."assessment_kind")))[1] AS "exam_id"
+                   FROM "public"."assessments" "a"
+                  WHERE ("a"."lesson_id" = "l"."id")) "x")
           WHERE (("l"."status" = 'published'::"public"."lesson_status") AND "s"."published" AND "su"."published")
-        ), "tries" AS (
-         SELECT "a"."kid_id",
-            "s"."lesson_id",
-            "count"(*) FILTER (WHERE (("s"."kind" = 'quiz'::"public"."assessment_kind") AND ("a"."status" = 'submitted'::"public"."attempt_status"))) AS "quiz_attempts_submitted",
-            "max"("round"((((100)::numeric * "a"."score") / "a"."max_score"), 2)) FILTER (WHERE (("s"."kind" = 'quiz'::"public"."assessment_kind") AND ("a"."status" = 'submitted'::"public"."attempt_status") AND ("a"."score" IS NOT NULL) AND ("a"."max_score" > (0)::numeric))) AS "best_quiz_pct",
-            "count"(*) FILTER (WHERE ("s"."kind" = 'exam'::"public"."assessment_kind")) AS "exam_attempts_used",
-            "max"("round"((((100)::numeric * "a"."score") / "a"."max_score"), 2)) FILTER (WHERE (("s"."kind" = 'exam'::"public"."assessment_kind") AND ("a"."status" = 'submitted'::"public"."attempt_status") AND ("a"."score" IS NOT NULL) AND ("a"."max_score" > (0)::numeric))) AS "best_exam_pct",
-            "max"(COALESCE("a"."submitted_at", "a"."started_at")) AS "last_attempt_at"
-           FROM ("public"."attempts" "a"
-             JOIN "public"."assessments" "s" ON (("s"."id" = "a"."assessment_id")))
-          WHERE ("s"."lesson_id" IS NOT NULL)
-          GROUP BY "a"."kid_id", "s"."lesson_id"
         )
  SELECT "k"."id" AS "kid_id",
     "live"."subject_id",
@@ -1533,24 +1529,30 @@ CREATE OR REPLACE VIEW "public"."v_lesson_progress" WITH ("security_invoker"='tr
     "live"."lesson_position",
     (COALESCE("p"."watched_pct", (0)::numeric))::numeric(5,2) AS "watched_pct",
     COALESCE("p"."last_position_s", 0) AS "last_position_s",
-    (COALESCE("t"."quiz_attempts_submitted", (0)::bigint))::integer AS "quiz_attempts_submitted",
+    ("t"."quiz_attempts_submitted")::integer AS "quiz_attempts_submitted",
     "t"."best_quiz_pct",
-    (COALESCE("t"."exam_attempts_used", (0)::bigint))::integer AS "exam_attempts_used",
-    "e"."max_attempts" AS "exam_max_attempts",
+    ("t"."exam_attempts_used")::integer AS "exam_attempts_used",
+    "live"."exam_max_attempts",
     "t"."best_exam_pct",
     "p"."completed_at",
     GREATEST("p"."updated_at", "t"."last_attempt_at") AS "last_activity_at",
         CASE
             WHEN ("p"."completed_at" IS NOT NULL) THEN 'completed'::"text"
-            WHEN ((COALESCE("p"."watched_s", 0) > 0) OR ("t"."lesson_id" IS NOT NULL)) THEN 'in_progress'::"text"
+            WHEN ((COALESCE("p"."watched_s", 0) > 0) OR ("t"."tries" > 0)) THEN 'in_progress'::"text"
             ELSE 'not_started'::"text"
         END AS "status",
     "live"."kind"
-   FROM (((("public"."profiles" "k"
+   FROM ((("public"."profiles" "k"
      CROSS JOIN "live")
      LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."kid_id" = "k"."id") AND ("p"."lesson_id" = "live"."lesson_id"))))
-     LEFT JOIN "tries" "t" ON ((("t"."kid_id" = "k"."id") AND ("t"."lesson_id" = "live"."lesson_id"))))
-     LEFT JOIN "public"."assessments" "e" ON ((("e"."lesson_id" = "live"."lesson_id") AND ("e"."kind" = 'exam'::"public"."assessment_kind") AND "e"."published")))
+     CROSS JOIN LATERAL ( SELECT "count"(*) AS "tries",
+            "count"(*) FILTER (WHERE (("a"."assessment_id" = "live"."quiz_id") AND ("a"."status" = 'submitted'::"public"."attempt_status"))) AS "quiz_attempts_submitted",
+            "max"("round"((((100)::numeric * "a"."score") / "a"."max_score"), 2)) FILTER (WHERE (("a"."assessment_id" = "live"."quiz_id") AND ("a"."status" = 'submitted'::"public"."attempt_status") AND ("a"."score" IS NOT NULL) AND ("a"."max_score" > (0)::numeric))) AS "best_quiz_pct",
+            "count"(*) FILTER (WHERE ("a"."assessment_id" = "live"."exam_id")) AS "exam_attempts_used",
+            "max"("round"((((100)::numeric * "a"."score") / "a"."max_score"), 2)) FILTER (WHERE (("a"."assessment_id" = "live"."exam_id") AND ("a"."status" = 'submitted'::"public"."attempt_status") AND ("a"."score" IS NOT NULL) AND ("a"."max_score" > (0)::numeric))) AS "best_exam_pct",
+            "max"(COALESCE("a"."submitted_at", "a"."started_at")) AS "last_attempt_at"
+           FROM "public"."attempts" "a"
+          WHERE (("a"."kid_id" = "k"."id") AND ("a"."assessment_id" = ANY (ARRAY["live"."quiz_id", "live"."exam_id"])))) "t")
   WHERE ("k"."role" = 'kid'::"public"."app_role");
 
 
@@ -2464,11 +2466,20 @@ CREATE OR REPLACE FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") RETU
     AS $$
 begin
   perform public.assert_can_see_kid(p_kid);
+  -- A placement is listed when its lesson has a row of v_lesson_progress for the kid: the kid's
+  -- profile and the live lesson (its home unit and subject published) readable by the caller.
   return query
     select p.lesson_id, p.section_id, p.position
     from public.lesson_placements p
-    join public.v_lesson_progress v on v.kid_id = p_kid and v.lesson_id = p.lesson_id
     join public.sections s on s.id = p.section_id and s.published
+    where exists (select 1 from public.profiles k where k.id = p_kid and k.role = 'kid')
+      and exists (
+        select 1
+        from public.lessons l
+        join public.sections hs on hs.id = l.section_id
+        join public.subjects su on su.id = hs.subject_id
+        where l.id = p.lesson_id and l.status = 'published' and hs.published and su.published
+      )
     order by s.position, p.position, p.lesson_id;
 end;
 $$;
@@ -2494,30 +2505,6 @@ $$;
 ALTER FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."lesson_completable"("p_lesson" "uuid") RETURNS boolean
-    LANGUAGE "sql" STABLE
-    SET "search_path" TO ''
-    AS $$
-  select exists (select 1 from public.lessons l where l.id = p_lesson and l.kind = 'lesson')
-    and (
-      exists (
-        select 1 from public.lesson_videos v
-        where v.lesson_id = p_lesson and v.status = 'ready' and coalesce(v.duration_s, 0) > 0
-      ) or exists (
-        select 1 from public.assessments a
-        where a.lesson_id = p_lesson and a.kind = 'quiz' and a.published
-      )
-    );
-$$;
-
-
-ALTER FUNCTION "public"."lesson_completable"("p_lesson" "uuid") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") IS 'True when the lesson has a ready video or a published exam, the parts completion needs (completeIfDone). Security invoker: the caller''s RLS applies.';
-
-
-
 CREATE TABLE IF NOT EXISTS "public"."lesson_placements" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "lesson_id" "uuid" NOT NULL,
@@ -2535,6 +2522,69 @@ COMMENT ON TABLE "public"."lesson_placements" IS 'A lesson shown in a second uni
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."lesson_videos" (
+    "lesson_id" "uuid" NOT NULL,
+    "mux_upload_id" "text",
+    "mux_asset_id" "text",
+    "mux_playback_id" "text",
+    "duration_s" numeric(10,3),
+    "status" "public"."video_status" DEFAULT 'uploading'::"public"."video_status" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "error_message" "text",
+    "next_upload_id" "text",
+    "next_asset_id" "text",
+    "next_status" "public"."video_status",
+    "next_error_message" "text",
+    "text_tracks" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
+    "tracks_version" integer DEFAULT 0 NOT NULL,
+    "upload_started_at" timestamp with time zone,
+    CONSTRAINT "lesson_videos_duration_s_check" CHECK (("duration_s" >= (0)::numeric)),
+    CONSTRAINT "lesson_videos_error_message_check" CHECK (("char_length"("error_message") <= 500)),
+    CONSTRAINT "lesson_videos_next_consistent" CHECK ((("next_upload_id" IS NULL) = ("next_status" IS NULL))),
+    CONSTRAINT "lesson_videos_next_error_message_check" CHECK (("char_length"("next_error_message") <= 500)),
+    CONSTRAINT "lesson_videos_next_status_check" CHECK (("next_status" IS DISTINCT FROM 'ready'::"public"."video_status")),
+    CONSTRAINT "lesson_videos_text_tracks_check" CHECK (("jsonb_typeof"("text_tracks") = 'array'::"text")),
+    CONSTRAINT "lesson_videos_tracks_version_check" CHECK (("tracks_version" >= 0))
+);
+
+
+ALTER TABLE "public"."lesson_videos" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."lesson_videos"."next_upload_id" IS 'Mux upload that will replace the current video once its asset is ready.';
+
+
+
+COMMENT ON COLUMN "public"."lesson_videos"."text_tracks" IS 'Caption tracks of the current Mux asset, kept in step by mux-upload-url and mux-webhook.';
+
+
+
+COMMENT ON COLUMN "public"."lesson_videos"."tracks_version" IS 'Bumped on every write of text_tracks; writers compare and set on it (adr 0045).';
+
+
+
+COMMENT ON COLUMN "public"."lesson_videos"."upload_started_at" IS 'When the newest upload link of the row was made; storage-cleanup asks Mux about an upload still without an asset after the link''s life.';
+
+
+
+CREATE OR REPLACE VIEW "public"."v_completable_lessons" WITH ("security_invoker"='true') AS
+ SELECT "id" AS "lesson_id"
+   FROM "public"."lessons" "l"
+  WHERE (("kind" = 'lesson'::"text") AND ((EXISTS ( SELECT 1
+           FROM "public"."lesson_videos" "v"
+          WHERE (("v"."lesson_id" = "l"."id") AND ("v"."status" = 'ready'::"public"."video_status") AND (COALESCE("v"."duration_s", (0)::numeric) > (0)::numeric)))) OR (EXISTS ( SELECT 1
+           FROM "public"."assessments" "a"
+          WHERE (("a"."lesson_id" = "l"."id") AND ("a"."kind" = 'quiz'::"public"."assessment_kind") AND "a"."published")))));
+
+
+ALTER VIEW "public"."v_completable_lessons" OWNER TO "postgres";
+
+
+COMMENT ON VIEW "public"."v_completable_lessons" IS 'The one rule of a completable lesson (adr 0112, 0117): the ids of the one-topic lessons with a ready video or a published quiz, the parts completion needs (completeIfDone). Security invoker: the caller''s RLS applies. lesson_completable() and the progress views read it.';
+
+
+
 CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='true') AS
  SELECT "k"."id" AS "kid_id",
     "s"."id" AS "section_id",
@@ -2544,13 +2594,13 @@ CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='t
             WHEN (COALESCE("lp"."lessons_total", (0)::bigint) = 0) THEN (0)::numeric
             ELSE "round"(((100.0 * ("lp"."lessons_completed")::numeric) / ("lp"."lessons_total")::numeric), 2)
         END AS "completed_pct",
-    "public"."chapter_exam_best_pct"("k"."id", "s"."id") AS "avg_best_exam_pct",
+    "eb"."best_pct" AS "avg_best_exam_pct",
     "s"."subject_id",
     "s"."title" AS "section_title",
     "s"."position" AS "section_position",
     "lp"."last_activity_at",
     "s"."book"
-   FROM ((("public"."profiles" "k"
+   FROM (((("public"."profiles" "k"
      CROSS JOIN "public"."sections" "s")
      JOIN "public"."subjects" "su" ON ((("su"."id" = "s"."subject_id") AND "su"."published")))
      LEFT JOIN ( SELECT "v"."kid_id",
@@ -2559,14 +2609,20 @@ CREATE OR REPLACE VIEW "public"."v_section_progress" WITH ("security_invoker"='t
             "count"("v"."completed_at") AS "lessons_completed",
             "round"("avg"("v"."best_exam_pct"), 2) AS "avg_best_exam_pct",
             "max"("v"."last_activity_at") AS "last_activity_at"
-           FROM ("public"."v_lesson_progress" "v"
+           FROM (("public"."v_lesson_progress" "v"
+             JOIN "public"."v_completable_lessons" "c" ON (("c"."lesson_id" = "v"."lesson_id")))
              CROSS JOIN LATERAL ( SELECT "v"."section_id" AS "unit_id"
                 UNION
                  SELECT "pl"."section_id" AS "unit_id"
                    FROM "public"."lesson_placements" "pl"
                   WHERE ("pl"."lesson_id" = "v"."lesson_id")) "u")
-          WHERE "public"."lesson_completable"("v"."lesson_id")
           GROUP BY "v"."kid_id", "u"."unit_id") "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."unit_id" = "s"."id"))))
+     LEFT JOIN ( SELECT "bk"."id" AS "kid_id",
+            "b"."section_id",
+            "b"."best_pct"
+           FROM ("public"."profiles" "bk"
+             CROSS JOIN LATERAL "public"."chapter_exam_bests"(ARRAY["bk"."id"]) "b"("kid_id", "section_id", "best_pct"))
+          WHERE ("bk"."role" = 'kid'::"public"."app_role")) "eb" ON ((("eb"."kid_id" = "k"."id") AND ("eb"."section_id" = "s"."id"))))
   WHERE (("k"."role" = 'kid'::"public"."app_role") AND "s"."published");
 
 
@@ -2606,23 +2662,29 @@ CREATE OR REPLACE VIEW "public"."v_subject_progress" WITH ("security_invoker"='t
     "su"."slug" AS "subject_slug",
     "su"."title" AS "subject_title",
     "su"."position" AS "subject_position",
-    "count"("lp"."lesson_id") AS "lessons_total",
-    "count"("lp"."completed_at") AS "lessons_completed",
+    COALESCE("lp"."lessons_total", (0)::bigint) AS "lessons_total",
+    COALESCE("lp"."lessons_completed", (0)::bigint) AS "lessons_completed",
         CASE
-            WHEN ("count"("lp"."lesson_id") = 0) THEN (0)::numeric
-            ELSE "round"(((100.0 * ("count"("lp"."completed_at"))::numeric) / ("count"("lp"."lesson_id"))::numeric), 2)
+            WHEN (COALESCE("lp"."lessons_total", (0)::bigint) = 0) THEN (0)::numeric
+            ELSE "round"(((100.0 * ("lp"."lessons_completed")::numeric) / ("lp"."lessons_total")::numeric), 2)
         END AS "completed_pct",
     ( SELECT "g"."grade_pct"
            FROM "public"."chapter_grades"(ARRAY["k"."id"], "su"."id") "g"("kid_id", "grade_pct")) AS "avg_best_exam_pct",
-    "max"("lp"."last_activity_at") AS "last_activity_at"
+    "lp"."last_activity_at"
    FROM (("public"."profiles" "k"
      CROSS JOIN "public"."subjects" "su")
-     LEFT JOIN "public"."v_lesson_progress" "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."subject_id" = "su"."id") AND "public"."lesson_completable"("lp"."lesson_id"))))
+     LEFT JOIN ( SELECT "v"."kid_id",
+            "v"."subject_id",
+            "count"("v"."lesson_id") AS "lessons_total",
+            "count"("v"."completed_at") AS "lessons_completed",
+            "max"("v"."last_activity_at") AS "last_activity_at"
+           FROM ("public"."v_lesson_progress" "v"
+             JOIN "public"."v_completable_lessons" "c" ON (("c"."lesson_id" = "v"."lesson_id")))
+          GROUP BY "v"."kid_id", "v"."subject_id") "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."subject_id" = "su"."id"))))
   WHERE (("k"."role" = 'kid'::"public"."app_role") AND "su"."published" AND (EXISTS ( SELECT 1
            FROM ("public"."lessons" "l"
              JOIN "public"."sections" "s" ON (("s"."id" = "l"."section_id")))
-          WHERE (("s"."subject_id" = "su"."id") AND "s"."published" AND ("l"."status" = 'published'::"public"."lesson_status")))))
-  GROUP BY "k"."id", "su"."id", "su"."slug", "su"."title", "su"."position";
+          WHERE (("s"."subject_id" = "su"."id") AND "s"."published" AND ("l"."status" = 'published'::"public"."lesson_status")))));
 
 
 ALTER VIEW "public"."v_subject_progress" OWNER TO "postgres";
@@ -2727,7 +2789,7 @@ CREATE OR REPLACE VIEW "public"."v_unit_test_progress" WITH ("security_invoker"=
      LEFT JOIN "tries" "tr" ON ((("tr"."kid_id" = "k"."id") AND ("tr"."assessment_id" = "tests"."assessment_id"))))
      CROSS JOIN LATERAL ( SELECT ("count"(*))::integer AS "lessons_total",
             ("count"(*) FILTER (WHERE ("p"."completed_at" IS NOT NULL)))::integer AS "lessons_done"
-           FROM ((((( SELECT "l_1"."id" AS "lesson_id"
+           FROM (((((( SELECT "l_1"."id" AS "lesson_id"
                    FROM "public"."lessons" "l_1"
                   WHERE ("l_1"."section_id" = "tests"."section_id")
                 UNION
@@ -2737,8 +2799,9 @@ CREATE OR REPLACE VIEW "public"."v_unit_test_progress" WITH ("security_invoker"=
              JOIN "public"."lessons" "l" ON (("l"."id" = "u"."lesson_id")))
              JOIN "public"."sections" "hs" ON (("hs"."id" = "l"."section_id")))
              JOIN "public"."subjects" "hsu" ON (("hsu"."id" = "hs"."subject_id")))
+             JOIN "public"."v_completable_lessons" "c" ON (("c"."lesson_id" = "l"."id")))
              LEFT JOIN "public"."lesson_progress" "p" ON ((("p"."lesson_id" = "l"."id") AND ("p"."kid_id" = "k"."id"))))
-          WHERE (("l"."status" = 'published'::"public"."lesson_status") AND "hs"."published" AND "hsu"."published" AND "public"."lesson_completable"("l"."id"))) "lc")
+          WHERE (("l"."status" = 'published'::"public"."lesson_status") AND "hs"."published" AND "hsu"."published")) "lc")
   WHERE ("k"."role" = 'kid'::"public"."app_role");
 
 
@@ -2819,7 +2882,7 @@ begin
       select distinct rw.lesson_id from rows rw
     ),
     completable as materialized (
-      select ls.lesson_id from lessons ls where public.lesson_completable(ls.lesson_id)
+      select ls.lesson_id from lessons ls join public.v_completable_lessons c on c.lesson_id = ls.lesson_id
     ),
     counted as (
       select rw.kid_id,
@@ -2853,6 +2916,23 @@ $$;
 
 
 ALTER FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subject" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."lesson_completable"("p_lesson" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  return exists (select 1 from public.v_completable_lessons c where c.lesson_id = p_lesson);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."lesson_completable"("p_lesson" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") IS 'True when the lesson has a ready video or a published quiz, the parts completion needs (completeIfDone); the rule is v_completable_lessons. Security invoker: the caller''s RLS applies.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."lesson_is_live"("lesson" "uuid") RETURNS boolean
@@ -5217,7 +5297,8 @@ CREATE OR REPLACE FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_s
       count(lp.completed_at) as completed,
       count(*) filter (where lp.completed_at >= p_since and lp.completed_at < p_until) as week
     from public.v_lesson_progress lp
-    where lp.kid_id = k.id and public.lesson_completable(lp.lesson_id)
+    join public.v_completable_lessons c on c.lesson_id = lp.lesson_id
+    where lp.kid_id = k.id
   ) l on true
   left join public.chapter_grades(p_kids) g on g.kid_id = k.id
   left join lateral (
@@ -5729,52 +5810,6 @@ ALTER TABLE "public"."lesson_recap_covers" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."lesson_recap_covers" IS 'The lessons a recap item covers, in the same subject (W192, adr 0112).';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."lesson_videos" (
-    "lesson_id" "uuid" NOT NULL,
-    "mux_upload_id" "text",
-    "mux_asset_id" "text",
-    "mux_playback_id" "text",
-    "duration_s" numeric(10,3),
-    "status" "public"."video_status" DEFAULT 'uploading'::"public"."video_status" NOT NULL,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "error_message" "text",
-    "next_upload_id" "text",
-    "next_asset_id" "text",
-    "next_status" "public"."video_status",
-    "next_error_message" "text",
-    "text_tracks" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
-    "tracks_version" integer DEFAULT 0 NOT NULL,
-    "upload_started_at" timestamp with time zone,
-    CONSTRAINT "lesson_videos_duration_s_check" CHECK (("duration_s" >= (0)::numeric)),
-    CONSTRAINT "lesson_videos_error_message_check" CHECK (("char_length"("error_message") <= 500)),
-    CONSTRAINT "lesson_videos_next_consistent" CHECK ((("next_upload_id" IS NULL) = ("next_status" IS NULL))),
-    CONSTRAINT "lesson_videos_next_error_message_check" CHECK (("char_length"("next_error_message") <= 500)),
-    CONSTRAINT "lesson_videos_next_status_check" CHECK (("next_status" IS DISTINCT FROM 'ready'::"public"."video_status")),
-    CONSTRAINT "lesson_videos_text_tracks_check" CHECK (("jsonb_typeof"("text_tracks") = 'array'::"text")),
-    CONSTRAINT "lesson_videos_tracks_version_check" CHECK (("tracks_version" >= 0))
-);
-
-
-ALTER TABLE "public"."lesson_videos" OWNER TO "postgres";
-
-
-COMMENT ON COLUMN "public"."lesson_videos"."next_upload_id" IS 'Mux upload that will replace the current video once its asset is ready.';
-
-
-
-COMMENT ON COLUMN "public"."lesson_videos"."text_tracks" IS 'Caption tracks of the current Mux asset, kept in step by mux-upload-url and mux-webhook.';
-
-
-
-COMMENT ON COLUMN "public"."lesson_videos"."tracks_version" IS 'Bumped on every write of text_tracks; writers compare and set on it (adr 0045).';
-
-
-
-COMMENT ON COLUMN "public"."lesson_videos"."upload_started_at" IS 'When the newest upload link of the row was made; storage-cleanup asks Mux about an upload still without an asset after the link''s life.';
 
 
 
@@ -8358,14 +8393,18 @@ GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject"
 
 
 
-REVOKE ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "authenticated";
-GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "service_role";
-
-
-
 GRANT ALL ON TABLE "public"."lesson_placements" TO "service_role";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."lesson_placements" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."lesson_videos" TO "service_role";
+GRANT SELECT ON TABLE "public"."lesson_videos" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."v_completable_lessons" TO "service_role";
+GRANT SELECT ON TABLE "public"."v_completable_lessons" TO "authenticated";
 
 
 
@@ -8411,6 +8450,12 @@ GRANT ALL ON FUNCTION "public"."kid_unit_test_progress"("p_kid" "uuid", "p_subje
 REVOKE ALL ON FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subject" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subject" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "service_role";
 
 
 
@@ -9004,11 +9049,6 @@ GRANT SELECT ON TABLE "public"."kid_sessions" TO "authenticated";
 
 GRANT ALL ON TABLE "public"."lesson_recap_covers" TO "service_role";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."lesson_recap_covers" TO "authenticated";
-
-
-
-GRANT ALL ON TABLE "public"."lesson_videos" TO "service_role";
-GRANT SELECT ON TABLE "public"."lesson_videos" TO "authenticated";
 
 
 
