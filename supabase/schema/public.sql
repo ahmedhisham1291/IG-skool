@@ -4931,8 +4931,8 @@ CREATE OR REPLACE FUNCTION "public"."video_upload_waits"() RETURNS boolean
   select exists (
     select 1 from public.lesson_videos v
     where v.upload_started_at < now() - interval '75 minutes'
-      and ((v.status = 'uploading' and v.mux_asset_id is null)
-        or (v.next_status = 'uploading' and v.next_asset_id is null))
+      and ((v.status = 'uploading' and v.mux_upload_id is not null)
+        or (v.next_status = 'uploading' and v.next_upload_id is not null))
   )
 $$;
 
