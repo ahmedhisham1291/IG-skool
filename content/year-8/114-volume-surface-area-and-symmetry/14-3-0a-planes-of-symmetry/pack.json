@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Planes of symmetry",
     "summary": "Find the planes of symmetry of a 3D shape.",
-    "notes_md": "## Remember\n\nA **plane of symmetry** cuts a solid into two halves that are **mirror images** of each other.\n\n## Key points\n\n- A cube has $9$ planes: $3$ between opposite faces and $6$ through opposite edges.\n- A cuboid with $3$ different lengths has $3$.\n- A square-based pyramid has $4$, one for each line of symmetry of the base.\n- A prism with a regular $n$-sided end has ${n + 1}$.\n- A cylinder has infinitely many.\n\n## Example\n\nA prism with regular $11$-sided ends.\n\n$11$ planes along it and $1$ across the middle: ${11 + 1 = 12}$.\n\n## Watch out\n\nTwo equal halves are not enough: they must be mirror images. A diagonal cut of a cuboid is not a plane of symmetry.\n",
+    "notes_md": "## Remember\n\nA **plane of symmetry** cuts a solid into two halves that are **mirror images** of each other.\n\n## Key points\n\n- A cube has $9$ planes: $3$ between opposite faces and $6$ through opposite edges.\n- A cuboid with $3$ different lengths has $3$.\n- A square-based pyramid has $4$, one for each line of symmetry of the base.\n- Other prisms with a regular $n$-sided end have ${n + 1}$.\n- A cylinder has infinitely many.\n\n## Example\n\nA prism with regular $11$-sided ends.\n\n$11$ planes along it and $1$ across the middle: ${11 + 1 = 12}$.\n\n## Watch out\n\nEqual halves must also be mirror images. A diagonal cut of a cuboid with $3$ different lengths is not a plane of symmetry.\n",
     "mistakes": [
       {
         "wrong_md": "A cube has $3$ planes of symmetry.",
@@ -60,7 +60,7 @@
       "stem_md": "A square-based pyramid has its apex directly above the centre of its base. How many planes of symmetry does it have?",
       "answer_key": {
         "value": 4,
-        "units": ["planes"]
+        "units": ["planes", "planes of symmetry"]
       },
       "solution_md": "Each plane of symmetry goes through the apex and cuts the square base along one of its lines of symmetry. A square has $4$ lines of symmetry: $2$ through the midpoints of opposite sides and $2$ along the diagonals. So the pyramid has $4$ planes of symmetry. There is no plane across the middle, because the top and the bottom are different.",
       "marks": 2,
@@ -86,7 +86,7 @@
       "stem_md": "A cuboid measures $7$ cm by $4$ cm by $2$ cm. How many planes of symmetry does it have?",
       "answer_key": {
         "value": 3,
-        "units": ["planes"]
+        "units": ["planes", "planes of symmetry"]
       },
       "solution_md": "Each plane of symmetry cuts one of the three lengths in half: one across the $7$ cm length, one across the $4$ cm width and one across the $2$ cm height. That is $3$ planes. A diagonal cut does not work here, because the faces are rectangles, not squares; that is why a cube has more.",
       "marks": 2,
@@ -135,19 +135,753 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "3d shapes", "symmetry", "curved solids"]
+    },
+    {
+      "ref": "ps22-ten-sided-prism",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are regular polygons with $10$ sides. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 11,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "A regular polygon with $10$ sides has $10$ lines of symmetry. Each gives a plane along the length of the prism: $10$ planes. One more plane cuts across the middle of the length, halfway between the ends.\n\n$10 + 1 = 11$, so **$11$** planes of symmetry. Forgetting the plane across the middle gives $10$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps01-seven-sided-prism",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are regular polygons with $7$ sides. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 8,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "A regular polygon with $7$ sides has $7$ lines of symmetry. Each gives a plane along the length of the prism: $7$ planes. One more plane cuts across the middle of the length, halfway between the ends.\n\n$7 + 1 = 8$, so **$8$** planes of symmetry. Forgetting the plane across the middle gives $7$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps02-twelve-sided-prism",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are regular polygons with $12$ sides. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 13,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "A regular polygon with $12$ sides has $12$ lines of symmetry. Each gives a plane along the length of the prism: $12$ planes. One more plane cuts across the middle of the length, halfway between the ends.\n\n$12 + 1 = 13$, so **$13$** planes of symmetry. Forgetting the plane across the middle gives $12$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps03-hexagon-pyramid",
+      "type": "numeric",
+      "stem_md": "A pyramid has a base that is a regular hexagon, and its apex is directly above the centre of its base. How many planes of symmetry does it have?",
+      "answer_key": {
+        "value": 6,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "Each line of symmetry of the base gives a vertical plane through the apex: the base has $6$, so the pyramid has **$6$** planes of symmetry. There is no horizontal plane: the top piece is a small pyramid and the bottom piece is not, so they are not mirror images.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps04-pentagon-pyramid",
+      "type": "numeric",
+      "stem_md": "A pyramid has a base that is a regular pentagon, and its apex is directly above the centre of its base. How many planes of symmetry does it have?",
+      "answer_key": {
+        "value": 5,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "Each line of symmetry of the base gives a vertical plane through the apex: the base has $5$, so the pyramid has **$5$** planes of symmetry. There is no horizontal plane: the top piece is a small pyramid and the bottom piece is not, so they are not mirror images.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps23-cuboid-square-two",
+      "type": "mcq",
+      "stem_md": "A cuboid measures $4$ cm by $9$ cm by $9$ cm. How many planes of symmetry does it have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Two of its faces are $9$ cm by $9$ cm squares, so it is a prism with square ends. A square has $4$ lines of symmetry, giving $4$ planes along the $4$ cm length, and $1$ more cuts across the middle: **$5$**. It is not a cube, so it does not have $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps05-cuboid-three",
+      "type": "mcq",
+      "stem_md": "A cuboid measures $6$ cm by $4$ cm by $3$ cm. How many planes of symmetry does it have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "With three different lengths, a cuboid has **$3$** planes: one halfway along each length. A diagonal cut gives two equal halves that are not mirror images, so it is not a plane of symmetry.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps06-cuboid-square",
+      "type": "mcq",
+      "stem_md": "A cuboid measures $5$ cm by $5$ cm by $8$ cm, so two of its faces are squares. How many planes of symmetry does it have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "It is a prism with square ends: a square has $4$ lines of symmetry, giving $4$ planes along the $8$ cm length, and $1$ more cuts across the middle: **$5$**. Only a cube, with all edges equal, has $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps07-infinite",
+      "type": "mcq",
+      "stem_md": "Which of these shapes has infinitely many planes of symmetry?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A cuboid"
+        },
+        {
+          "id": "b",
+          "text_md": "A cylinder"
+        },
+        {
+          "id": "c",
+          "text_md": "A square-based pyramid"
+        },
+        {
+          "id": "d",
+          "text_md": "A triangular prism"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Any plane that contains the axis of **a cylinder** cuts it into two mirror-image halves, and it can be turned to any angle round the axis: infinitely many planes. The others have a fixed number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps08-cone",
+      "type": "mcq",
+      "stem_md": "How many planes of symmetry does a cone have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$"
+        },
+        {
+          "id": "c",
+          "text_md": "Infinitely many"
+        },
+        {
+          "id": "d",
+          "text_md": "None"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Every plane through the apex and the centre of the circular base cuts a cone into mirror-image halves, at any angle round: **infinitely many**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps09-sphere",
+      "type": "mcq",
+      "stem_md": "How many planes of symmetry does a ball (a sphere) have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$"
+        },
+        {
+          "id": "d",
+          "text_md": "Infinitely many"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Every plane through the centre of a sphere cuts it into two mirror-image halves, so it has **infinitely many** planes of symmetry.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps10-isosceles-prism",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are isosceles triangles that are not equilateral. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 2,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "The end has $1$ line of symmetry, which gives a plane along the length of the prism. One more plane cuts across the middle of the length.\n\n$1 + 1 = 2$, so **$2$** planes of symmetry.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps11-rhombus-prism",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are rhombuses that are not squares. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 3,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "The end has $2$ lines of symmetry, and each gives a plane along the length of the prism. One more plane cuts across the middle of the length.\n\n$2 + 1 = 3$, so **$3$** planes of symmetry.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps12-trapezium-prism",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are isosceles trapezia with only one pair of parallel sides. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 2,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "The end has $1$ line of symmetry, which gives a plane along the length of the prism. One more plane cuts across the middle of the length.\n\n$1 + 1 = 2$, so **$2$** planes of symmetry.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps13-what-is",
+      "type": "mcq",
+      "stem_md": "What is a plane of symmetry of a solid?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A flat cut that divides the solid into two halves that are mirror images of each other"
+        },
+        {
+          "id": "b",
+          "text_md": "Any flat cut that divides the solid into two pieces of equal volume"
+        },
+        {
+          "id": "c",
+          "text_md": "A line of symmetry drawn on one face"
+        },
+        {
+          "id": "d",
+          "text_md": "The largest face of the solid"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A plane of symmetry divides a solid into **two halves that are mirror images** of each other in the plane. Equal volume is not enough: the halves must reflect onto each other.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps14-equal-not-enough",
+      "type": "mcq",
+      "stem_md": "A solid is cut into two pieces with the same volume. When is the cut a plane of symmetry?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Always"
+        },
+        {
+          "id": "b",
+          "text_md": "Only when the two pieces are mirror images of each other in the cut"
+        },
+        {
+          "id": "c",
+          "text_md": "Never"
+        },
+        {
+          "id": "d",
+          "text_md": "Only when the solid is a prism"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Equal volume is not enough. The cut is a plane of symmetry **only when the two pieces are mirror images** of each other in the plane.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps15-which-cut",
+      "type": "mcq",
+      "stem_md": "Which cut is always a plane of symmetry?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Any cut through the centre of the solid"
+        },
+        {
+          "id": "b",
+          "text_md": "A cut that leaves two pieces of equal mass"
+        },
+        {
+          "id": "c",
+          "text_md": "A cut whose two pieces are mirror images of each other in the cut"
+        },
+        {
+          "id": "d",
+          "text_md": "A cut through two opposite corners"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A plane of symmetry is exactly a cut whose **two pieces are mirror images** of each other in the plane. Equal mass or passing through the centre is not enough.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps16-cube-cuboid",
+      "type": "numeric",
+      "stem_md": "How many more planes of symmetry does a cube have than a cuboid $7$ cm by $4$ cm by $2$ cm?",
+      "answer_key": {
+        "value": 6,
+        "units": [
+          "planes",
+          "planes of symmetry",
+          "more",
+          "more planes",
+          "planes more",
+          "moreplaneofsymmetry",
+          "planeofsymmetrymore"
+        ]
+      },
+      "solution_md": "A cube has $9$ planes of symmetry and a cuboid $7$ cm by $4$ cm by $2$ cm has $3$.\n\n$9 - 3 = 6$, so **$6$** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compare", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps17-prism-pyramid",
+      "type": "numeric",
+      "stem_md": "How many more planes of symmetry does a prism with regular hexagon ends have than a square-based pyramid with its apex above the centre of the base?",
+      "answer_key": {
+        "value": 3,
+        "units": [
+          "planes",
+          "planes of symmetry",
+          "more",
+          "more planes",
+          "planes more",
+          "moreplaneofsymmetry",
+          "planeofsymmetrymore"
+        ]
+      },
+      "solution_md": "A prism with regular hexagon ends has $7$ planes of symmetry and a square-based pyramid with its apex above the centre of the base has $4$.\n\n$7 - 4 = 3$, so **$3$** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compare", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps18-pentagon-pair",
+      "type": "numeric",
+      "stem_md": "How many more planes of symmetry does a prism with regular pentagon ends have than a pyramid on a regular pentagon base with its apex above the centre?",
+      "answer_key": {
+        "value": 1,
+        "units": [
+          "planes",
+          "planes of symmetry",
+          "more",
+          "more planes",
+          "planes more",
+          "moreplaneofsymmetry",
+          "planeofsymmetrymore"
+        ]
+      },
+      "solution_md": "A prism with regular pentagon ends has $6$ planes of symmetry and a pyramid on a regular pentagon base with its apex above the centre has $5$.\n\n$6 - 5 = 1$, so **$1$** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compare", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps19-vertical-hexagon",
+      "type": "mcq",
+      "stem_md": "A prism with regular hexagon ends stands on one of its ends. How many of its planes of symmetry are vertical?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each of the hexagon's $6$ lines of symmetry gives a vertical plane: **$6$**. The seventh plane, halfway up, is horizontal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps20-horizontal-pyramid",
+      "type": "mcq",
+      "stem_md": "A square-based pyramid with its apex above the centre stands on its base. How many of its planes of symmetry are horizontal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "All $4$ planes are vertical, through the apex. A horizontal cut gives a small pyramid on top and a different shape below, so there are **$0$** horizontal planes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "ps21-horizontal-cuboid",
+      "type": "mcq",
+      "stem_md": "A cuboid $6$ cm by $4$ cm by $3$ cm stands on a $6$ cm by $4$ cm face. How many of its planes of symmetry are horizontal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Of its $3$ planes, two are vertical and **$1$** is horizontal, halfway up the $3$ cm height.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "x14-ps-cuboid-three",
+      "type": "numeric",
+      "stem_md": "A cuboid measures $10$ cm by $6$ cm by $3$ cm. How many planes of symmetry does it have?",
+      "answer_key": {
+        "value": 3,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "Its three lengths are all different. There is one plane halfway along each length: **$3$**. A diagonal cut gives two equal halves that are not mirror images, so it is not a plane of symmetry.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "x14-ps-twenty-sided-prism",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are regular polygons with $20$ sides. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 21,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "A regular polygon with $20$ sides has $20$ lines of symmetry. Each gives a plane along the length of the prism: $20$ planes. One more plane cuts across the middle of the length, halfway between the ends.\n\n$20 + 1 = 21$, so **$21$** planes of symmetry. Forgetting the plane across the middle gives $20$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "x14-ps-kite-prism",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are kites that are not rhombuses. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 2,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "The end has $1$ line of symmetry, which gives a plane along the length of the prism. One more plane cuts across the middle of the length.\n\n$1 + 1 = 2$, so **$2$** planes of symmetry.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "x14-ps-rectangle-prism",
+      "type": "numeric",
+      "stem_md": "A prism has ends that are rectangles $5$ cm by $8$ cm, and it is $12$ cm long. How many planes of symmetry does the prism have?",
+      "answer_key": {
+        "value": 3,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "The end has $2$ lines of symmetry, and each gives a plane along the length of the prism. One more plane cuts across the middle of the length.\n\n$2 + 1 = 3$, so **$3$** planes of symmetry.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "x14-ps-octagon-pyramid",
+      "type": "numeric",
+      "stem_md": "A pyramid has a base that is a regular octagon, and its apex is directly above the centre of its base. How many planes of symmetry does it have?",
+      "answer_key": {
+        "value": 8,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "Each line of symmetry of the base gives a vertical plane through the apex: the base has $8$, so the pyramid has **$8$** planes of symmetry. There is no horizontal plane: the top piece is a small pyramid and the bottom piece is not, so they are not mirror images.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "x14-ps-triangle-pyramid",
+      "type": "numeric",
+      "stem_md": "A pyramid has a base that is an equilateral triangle (its sloping faces are not equilateral), and its apex is directly above the centre of its base. How many planes of symmetry does it have?",
+      "answer_key": {
+        "value": 3,
+        "units": ["planes", "planes of symmetry"]
+      },
+      "solution_md": "Each line of symmetry of the base gives a vertical plane through the apex: the base has $3$, so the pyramid has **$3$** planes of symmetry. There is no horizontal plane: the top piece is a small pyramid and the bottom piece is not, so they are not mirror images.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "x14-ps-cube-pyramid",
+      "type": "numeric",
+      "stem_md": "How many more planes of symmetry does a cube have than a square-based pyramid with its apex above the centre of the base?",
+      "answer_key": {
+        "value": 5,
+        "units": [
+          "planes",
+          "planes of symmetry",
+          "more",
+          "more planes",
+          "planes more",
+          "moreplaneofsymmetry",
+          "planeofsymmetrymore"
+        ]
+      },
+      "solution_md": "A cube has $9$ planes of symmetry and a square-based pyramid with its apex above the centre of the base has $4$.\n\n$9 - 4 = 5$, so **$5$** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compare", "planes of symmetry", "3D shapes"]
+    },
+    {
+      "ref": "x14-ps-triangle-cuboid",
+      "type": "numeric",
+      "stem_md": "How many more planes of symmetry does a prism with equilateral triangle ends have than a cuboid $8$ cm by $5$ cm by $2$ cm?",
+      "answer_key": {
+        "value": 1,
+        "units": [
+          "planes",
+          "planes of symmetry",
+          "more",
+          "more planes",
+          "planes more",
+          "moreplaneofsymmetry",
+          "planeofsymmetrymore"
+        ]
+      },
+      "solution_md": "A prism with equilateral triangle ends has $4$ planes of symmetry and a cuboid $8$ cm by $5$ cm by $2$ cm has $3$.\n\n$4 - 3 = 1$, so **$1$** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compare", "planes of symmetry", "3D shapes"]
     }
   ],
   "quiz": {
     "title": "Planes of symmetry: quiz",
     "questions": [
       {
-        "ref": "q12-cube-planes"
+        "ref": "ps22-ten-sided-prism",
+        "slot": 1
       },
       {
-        "ref": "q14-sq-pyramid-planes"
+        "ref": "ps01-seven-sided-prism",
+        "slot": 1
       },
       {
-        "ref": "q18-eleven-sided-prism-planes"
+        "ref": "ps02-twelve-sided-prism",
+        "slot": 1
+      },
+      {
+        "ref": "q14-sq-pyramid-planes",
+        "slot": 2
+      },
+      {
+        "ref": "ps03-hexagon-pyramid",
+        "slot": 2
+      },
+      {
+        "ref": "ps04-pentagon-pyramid",
+        "slot": 2
+      },
+      {
+        "ref": "ps23-cuboid-square-two",
+        "slot": 3
+      },
+      {
+        "ref": "ps05-cuboid-three",
+        "slot": 3
+      },
+      {
+        "ref": "ps06-cuboid-square",
+        "slot": 3
+      },
+      {
+        "ref": "ps07-infinite",
+        "slot": 4
+      },
+      {
+        "ref": "ps08-cone",
+        "slot": 4
+      },
+      {
+        "ref": "ps09-sphere",
+        "slot": 4
+      },
+      {
+        "ref": "ps10-isosceles-prism",
+        "slot": 5
+      },
+      {
+        "ref": "ps11-rhombus-prism",
+        "slot": 5
+      },
+      {
+        "ref": "ps12-trapezium-prism",
+        "slot": 5
+      },
+      {
+        "ref": "ps13-what-is",
+        "slot": 6
+      },
+      {
+        "ref": "ps14-equal-not-enough",
+        "slot": 6
+      },
+      {
+        "ref": "ps15-which-cut",
+        "slot": 6
+      },
+      {
+        "ref": "ps16-cube-cuboid",
+        "slot": 7
+      },
+      {
+        "ref": "ps17-prism-pyramid",
+        "slot": 7
+      },
+      {
+        "ref": "ps18-pentagon-pair",
+        "slot": 7
+      },
+      {
+        "ref": "ps19-vertical-hexagon",
+        "slot": 8
+      },
+      {
+        "ref": "ps20-horizontal-pyramid",
+        "slot": 8
+      },
+      {
+        "ref": "ps21-horizontal-cuboid",
+        "slot": 8
       }
     ]
   }
