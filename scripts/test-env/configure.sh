@@ -30,7 +30,8 @@ check_admin_email
 step project 'Check that the project exists and is active in the Supabase dashboard.'
 find_project
 # The demo lessons and the relaxed settings below never go to production (docs/adr/0060).
-if [ "$PROJECT_TRUE_NAME" = ig-skool-production ] || [ "$(environment_mark)" = production ]; then
+mark=$(environment_mark)
+if [ "$PROJECT_TRUE_NAME" = ig-skool-production ] || [ "$mark" = production ]; then
   fail 'This project is the production project. The test workflow never changes it: point SUPABASE_TEST_PROJECT_REF at the test project, or delete that variable.'
 fi
 

@@ -114,9 +114,9 @@ jobs:
           shellcheck -x -S warning scripts/content/*.sh
           DRY_RUN=1 bash scripts/content/publish-run.sh open
           DRY_RUN=1 bash scripts/content/publish-run.sh close
-          DRY_RUN=1 PUBLISH_ENV=production bash scripts/content/publish-run.sh open
+          DRY_RUN=1 DRY_MARK=production PUBLISH_ENV=production bash scripts/content/publish-run.sh open
           bash scripts/content/publish-run.test.sh
-          DRY_RUN=1 bash scripts/content/copy-narration.sh
+          DRY_RUN=1 DRY_MARK=production bash scripts/content/copy-narration.sh
       # Lesson diagrams (W45): every diagrams/*.png is drawn from its current SVG, and every picture
       # link in a pack's notes points at an existing PNG with an alt text within the limit.
       - name: Lesson diagrams are up to date and linked

@@ -37,8 +37,26 @@ dry_answer() {
     'GET /projects/'*/api-keys*) echo '[{"name": "service_role", "api_key": "dry run key"}]' ;;
     'GET /projects/'*/secrets) echo '[{"name": "WHATSAPP_MOCK_CODE"}]' ;;
     'GET /projects/'*) echo "{\"status\": \"ACTIVE_HEALTHY\", \"name\": \"$PROJECT_NAME\"}" ;;
-    'POST /projects/'*/database/query) echo '[{"n": 0}]' ;;
+    'POST /projects/'*/database/query) dry_sql "$(jq -r '.query' <<<"$2")" ;;
     *) echo '{}' ;;
+  esac
+}
+
+# The dry run's database (tests): DRY_PROJECT=empty is a new project, where a query on a table
+# of public fails (as Supabase answers) until the migrations ran; DRY_MARK is the project's mark,
+# DRY_DEMO_USERS the number of demo users.
+dry_sql() {
+  local fresh=''
+  [ "${DRY_PROJECT:-}" != empty ] || [ -n "${DRY_MIGRATED:-}" ] || fresh=1
+  if [ -n "$fresh" ] && grep -qE '(from|into|update|join) public\.' <<<"$1"; then
+    echo "$LOG.api /database/query http_400: ERROR: 42P01: relation does not exist (dry run)" >&2
+    return 1
+  fi
+  case "$1" in
+    *to_regclass*) if [ -n "$fresh" ]; then echo '[{"n": false}]'; else echo '[{"n": true}]'; fi ;;
+    *deployment.environment*) jq -cn --arg m "${DRY_MARK:-none}" '[{n: $m}]' ;;
+    *@example.com*) echo "[{\"n\": ${DRY_DEMO_USERS:-0}}]" ;;
+    *) echo '[{"n": 0}]' ;;
   esac
 }
 
@@ -56,8 +74,8 @@ api() { # method path [json body]: the Management API with the access token; pri
   if [ -n "$DRY_RUN" ]; then
     echo "dry-run: $1 $API${2%%\?*}" >&2
     [ -z "${3:-}" ] || dry_body "$1" "$2" "$3"
-    dry_answer "$1 $2"
-    return 0
+    dry_answer "$1 $2" "${3:-}"
+    return
   fi
   local data=() out code
   [ -n "${3:-}" ] && data=(--data "$3")
@@ -123,12 +141,9 @@ find_project() {
   echo "$LOG.project $REF"
 }
 
-# Which environment the project says it is (app_settings deployment.environment, written by the
-# production workflow): production, test, or none.
-environment_mark() {
-  sql "select coalesce((select value #>> '{}' from public.app_settings where key = 'deployment.environment'), 'none') as n" |
-    jq -r '.[0].n // "none" | tostring'
-}
+# environment_mark: production, test or none (scripts/lib/marker.sh).
+# shellcheck source=scripts/lib/marker.sh
+. scripts/lib/marker.sh
 
 # A deploy never puts older server code back (docs/adr/0075): it is refused when the server's
 # last real deploy already holds server code that this commit (DEPLOY_COMMIT) lacks, as after a
@@ -161,6 +176,7 @@ push_schema() {
   # --remote=<ref> finds the IPv4 pooler through the token (GitHub runners have no IPv6).
   # --yes: the CLI asks before changing a hosted project and cannot ask on a runner.
   run supabase db push --remote="$REF" --yes
+  [ -z "$DRY_RUN" ] || DRY_MIGRATED=1
 
   # From here the database already runs the new migrations: until the functions deploy, the
   # project runs the new schema with the old functions, so the hint says to start a new run.

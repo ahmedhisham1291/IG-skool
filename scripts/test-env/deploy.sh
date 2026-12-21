@@ -24,7 +24,8 @@ need_tools
 step project 'Check that the project exists and is active in the Supabase dashboard.'
 find_project
 # Never production (docs/adr/0060): by name and by the mark the production workflow writes.
-if [ "$PROJECT_TRUE_NAME" = ig-skool-production ] || [ "$(environment_mark)" = production ]; then
+mark=$(environment_mark)
+if [ "$PROJECT_TRUE_NAME" = ig-skool-production ] || [ "$mark" = production ]; then
   fail 'This project is the production project. This workflow never changes it: point SUPABASE_TEST_PROJECT_REF at the test project, or delete that variable.'
 fi
 
