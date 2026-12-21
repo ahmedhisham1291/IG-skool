@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Time series graphs lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+    <style>
+      .table {
+        border-collapse: collapse;
+        margin: 8px 0 12px;
+        font-family: var(--font);
+      }
+      .table th,
+      .table td {
+        border-bottom: 1px solid var(--line);
+        padding: 6px 14px 6px 0;
+        text-align: left;
+        font-weight: 400;
+      }
+      .table th {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Time series graphs<small>Year 8, Unit 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Change over time</h1>
+      <p class="intro">
+        A time series graph shows how something changes over time. Time goes across, each point is
+        plotted at a regular time, and the points are joined with straight lines.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="plot" aria-selected="true">
+          <span class="n">Step 1</span>Plot
+        </button>
+        <button class="tab" role="tab" data-tab="half" aria-selected="false">
+          <span class="n">Step 2</span>Between
+        </button>
+        <button class="tab" role="tab" data-tab="rise" aria-selected="false">
+          <span class="n">Step 3</span>Steepest
+        </button>
+        <button class="tab" role="tab" data-tab="trend" aria-selected="false">
+          <span class="n">Step 4</span>Trend
+        </button>
+        <button class="tab" role="tab" data-tab="temp" aria-selected="false">
+          <span class="n">Step 5</span>Read
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A time series graph"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="plot">
+            <h2>The value of a phone</h2>
+            <table class="table" aria-label="The value of a phone">
+              <tr>
+                <th scope="col">Age (years)</th>
+                <th scope="col">Value (EGP)</th>
+              </tr>
+              <tr>
+                <td>0</td>
+                <td>18 000</td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>13 500</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>10 500</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>8 500</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>7 500</td>
+              </tr>
+            </table>
+          </div>
+          <div data-panel="half" hidden>
+            <h2>Between two points</h2>
+            <p>Drag the gold marker along the time axis. The dashed lines read the graph.</p>
+          </div>
+          <div data-panel="rise" hidden>
+            <h2>The padel club</h2>
+            <p>Members at the end of each month. Tap a line between two months.</p>
+          </div>
+          <div data-panel="trend" hidden>
+            <h2>What is the trend?</h2>
+            <p>
+              The trend is how the data change over the whole time, not from one point to the next.
+            </p>
+          </div>
+          <div data-panel="temp" hidden>
+            <h2>Temperature on a school trip</h2>
+            <p>Measured every 2 hours, from 06:00 to 18:00.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Time series graph</b
+            ><span class="f">Points at regular times, joined by straight lines</span>
+          </li>
+          <li><b>Time</b><span class="f">Always on the horizontal axis</span></li>
+          <li><b>Trend</b><span class="f">How the data change over the whole period</span></li>
+          <li>
+            <b>Biggest rise or fall</b
+            ><span class="f">Work out each change: the steepest line wins</span>
+          </li>
+          <li>
+            <b>Between two points</b><span class="f">A value read off the line is an estimate</span>
+          </li>
+          <li>
+            <b>Every graph</b><span class="f">A title, both axes labelled, a sensible scale</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          phone: {
+            xs: ['0', '1', '2', '3', '4'],
+            vals: [18000, 13500, 10500, 8500, 7500],
+            max: 20000,
+            step: 2000,
+            snap: 500,
+            start: 10000,
+            at: 0.5,
+            half: 15750,
+            options: [13500, 15000, 15750, 16500],
+          },
+          club: {
+            xs: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            vals: [14, 22, 25, 27, 38, 40],
+            max: 45,
+            step: 5,
+            rise: 3,
+          },
+          trends: [
+            {
+              t: 'Price of a bus ticket (EGP)',
+              x: 'Year',
+              xs: ['2020', '2021', '2022', '2023', '2024', '2025'],
+              vals: [5, 6, 6, 7, 8, 9],
+              max: 10,
+              step: 2,
+              ans: 'up',
+            },
+            {
+              t: 'Phone battery (%)',
+              x: 'Time',
+              xs: ['1 pm', '2 pm', '3 pm', '4 pm', '5 pm', '6 pm'],
+              vals: [100, 86, 71, 60, 44, 30],
+              max: 100,
+              step: 20,
+              ans: 'down',
+            },
+            {
+              t: 'Visitors to a park',
+              x: 'Day',
+              xs: ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+              vals: [40, 35, 42, 38, 41, 37, 40],
+              max: 50,
+              step: 10,
+              ans: 'none',
+            },
+          ],
+          temp: {
+            xs: ['06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00'],
+            vals: [14, 17, 21, 25, 26, 23, 19],
+            max: 30,
+            step: 5,
+            at: 2.5,
+            estimate: 23,
+            options: [21, 22, 23, 25],
+            fall: 5,
+          },
+        });
+
+        /* ---- The maths: every change, the biggest one and each estimate are computed ---- */
+        function changes(v) {
+          return v.slice(1).map(function (x, i) {
+            return x - v[i];
+          });
+        }
+        function biggest(v, sign) {
+          var c = changes(v);
+          var best = 0;
+          c.forEach(function (d, i) {
+            if (sign * d > sign * c[best]) best = i;
+          });
+          return best;
+        }
+        function between(v, at) {
+          var i = Math.floor(at);
+          return v[i] + (v[i + 1] - v[i]) * (at - i);
+        }
+        function trendOf(v) {
+          var c = changes(v);
+          if (
+            c.every(function (d) {
+              return d >= 0;
+            }) &&
+            v[v.length - 1] > v[0]
+          )
+            return 'up';
+          if (
+            c.every(function (d) {
+              return d <= 0;
+            }) &&
+            v[v.length - 1] < v[0]
+          )
+            return 'down';
+          return 'none';
+        }
+        var P = DATA.phone;
+        var T = DATA.temp;
+        var ok = [
+          between(P.vals, P.at) === P.half && P.options.indexOf(P.half) >= 0,
+          biggest(P.vals, -1) === 0,
+          biggest(DATA.club.vals, 1) === DATA.club.rise,
+          between(T.vals, T.at) === T.estimate && T.options.indexOf(T.estimate) >= 0,
+          biggest(T.vals, -1) === T.fall,
+        ].concat(
+          DATA.trends.map(function (g) {
+            return trendOf(g.vals) === g.ans;
+          }),
+        );
+        if (!Kit.check('Time series graphs lab', ok)) return;
+
+        var TASKS = ['plot', 'half', 'rise', 'trend', 'temp1', 'temp2'];
+        var TOTAL = TASKS.length;
+        var S;
+        function fresh() {
+          return { tab: 'plot', done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        /** 13500 as 13 500, the way the table writes it. */
+        function num(v) {
+          var s = String(Math.round(v * 100) / 100);
+          return Math.abs(v) >= 10000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : s;
+        }
+
+        /* ---- One line graph for every step: the values put in markup are numbers or escaped ---- */
+        var svg = $('scene');
+        var BOX = { x0: 64, x1: 340, top: 40, base: 236 };
+        function geom(o) {
+          var n = o.xs.length;
+          return {
+            dx: (BOX.x1 - BOX.x0 - 16) / (n - 1),
+            k: (BOX.base - BOX.top) / o.max,
+            x: function (i) {
+              return BOX.x0 + 8 + i * this.dx;
+            },
+            y: function (v) {
+              return BOX.base - v * this.k;
+            },
+          };
+        }
+        function graph(o) {
+          var g = geom(o);
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          var top = '';
+          h +=
+            '<text x="202" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
+            Kit.esc(o.title) +
+            '</text>';
+          for (var v = 0; v <= o.max; v += o.step)
+            h +=
+              '<path d="M' +
+              BOX.x0 +
+              ' ' +
+              g.y(v) +
+              ' H' +
+              BOX.x1 +
+              '" stroke="#dce2ea"/><text x="' +
+              (BOX.x0 - 8) +
+              '" y="' +
+              (g.y(v) + 4) +
+              '" text-anchor="end" font-family="Inter" font-size="11" fill="#51607a">' +
+              num(v) +
+              '</text>';
+          o.xs.forEach(function (lab, i) {
+            h +=
+              '<text x="' +
+              g.x(i) +
+              '" y="' +
+              (BOX.base + 17) +
+              '" text-anchor="middle" font-family="Inter" font-size="11" fill="#0f2542">' +
+              Kit.esc(lab) +
+              '</text>';
+          });
+          h +=
+            '<path d="M' +
+            BOX.x0 +
+            ' ' +
+            BOX.top +
+            ' V' +
+            BOX.base +
+            ' H' +
+            BOX.x1 +
+            '" fill="none" stroke="#0f2542" stroke-width="1.5"/>';
+          h +=
+            '<text x="202" y="' +
+            (BOX.base + 40) +
+            '" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">' +
+            Kit.esc(o.x) +
+            '</text><text transform="translate(14 ' +
+            (BOX.top + BOX.base) / 2 +
+            ') rotate(-90)" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">' +
+            Kit.esc(o.y) +
+            '</text>';
+          var v0 = o.vals;
+          if (o.joined !== false)
+            for (var i = 0; i + 1 < v0.length; i += 1) {
+              var hi = o.hi === i;
+              var good = o.good === i;
+              h +=
+                '<path d="M' +
+                g.x(i) +
+                ' ' +
+                g.y(v0[i]) +
+                ' L' +
+                g.x(i + 1) +
+                ' ' +
+                g.y(v0[i + 1]) +
+                '" stroke="' +
+                (good ? '#0e7a5b' : hi ? '#c23b3b' : '#1c6fb7') +
+                '" stroke-width="' +
+                (good || hi ? 4 : 2.5) +
+                '" stroke-linecap="round"/>';
+              if (o.segs)
+                top +=
+                  '<g' +
+                  Kit.piece(
+                    'seg',
+                    i,
+                    'The line from ' + o.xs[i] + ' to ' + o.xs[i + 1] + '. Tap to choose it.',
+                  ) +
+                  '><path class="ring" d="M' +
+                  g.x(i) +
+                  ' ' +
+                  g.y(v0[i]) +
+                  ' L' +
+                  g.x(i + 1) +
+                  ' ' +
+                  g.y(v0[i + 1]) +
+                  '" stroke="transparent" stroke-width="48" stroke-linecap="butt"/></g>';
+            }
+          if (o.read !== undefined) {
+            var rx = g.x(o.read);
+            var ry = g.y(between(v0, o.read));
+            h +=
+              '<path d="M' +
+              rx +
+              ' ' +
+              BOX.base +
+              ' V' +
+              ry +
+              ' H' +
+              BOX.x0 +
+              '" fill="none" stroke="#8a6a24" stroke-width="2" stroke-dasharray="5 4"/>';
+            top +=
+              '<g' +
+              Kit.piece(
+                'reader',
+                'r',
+                'The reading marker. Drag it along the time axis, or tap to move it half a step.',
+              ) +
+              '><circle cx="' +
+              rx +
+              '" cy="' +
+              BOX.base +
+              '" r="28" fill="transparent"/><circle class="ring" cx="' +
+              rx +
+              '" cy="' +
+              BOX.base +
+              '" r="9" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          }
+          v0.forEach(function (v, i) {
+            var px = g.x(i);
+            var py = g.y(v);
+            if (o.drag)
+              top +=
+                '<g' +
+                Kit.piece(
+                  'pt',
+                  i,
+                  'The point for ' + o.xs[i] + ', at ' + num(v) + '. Drag it up or down.',
+                ) +
+                '><circle cx="' +
+                px +
+                '" cy="' +
+                py +
+                '" r="27" fill="transparent"/><circle class="ring" cx="' +
+                px +
+                '" cy="' +
+                py +
+                '" r="' +
+                (o.sel === i ? 9 : 7) +
+                '" fill="' +
+                (o.right && o.right[i] ? '#0e7a5b' : '#c9a35b') +
+                '" stroke="#0f2542" stroke-width="1.5"/></g>';
+            else h += '<circle cx="' + px + '" cy="' + py + '" r="4.5" fill="#0f2542"/>';
+          });
+          svg.innerHTML = h + top;
+        }
+        function chips(label, options, fn, text) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o) {
+            box.appendChild(button(text ? text(o) : String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+
+        /* ---- Step 1: plot the points ---- */
+        function drawPlot() {
+          var st = S.cur;
+          var right = st.v.map(function (v, i) {
+            return v === P.vals[i];
+          });
+          graph({
+            title: 'The value of a phone',
+            xs: P.xs,
+            vals: st.v,
+            max: P.max,
+            step: P.step,
+            x: 'Age (years)',
+            y: 'Value (EGP)',
+            drag: !st.ok,
+            sel: st.sel,
+            right: right,
+            joined: st.ok,
+          });
+          Kit.show(
+            $('eq'),
+            st.ok
+              ? { cls: 'rel-ok', t: 'Plotted and joined' }
+              : 'Year ' + P.xs[st.sel] + ': ' + num(st.v[st.sel]) + ' EGP',
+          );
+          $('hintline').textContent = st.ok
+            ? 'Straight lines from point to point.'
+            : 'Drag each gold point to its value. Green means it is in the right place.';
+          var act = $('act');
+          act.textContent = '';
+          if (!st.ok) {
+            act.appendChild(Kit.make('p', {}, ['Fine-tune year ' + P.xs[st.sel] + ':']));
+            act.appendChild(
+              chips(
+                'Move the point',
+                [-500, 500],
+                function (d) {
+                  setPoint(st.sel, st.v[st.sel] + d);
+                },
+                function (d) {
+                  return (d > 0 ? '+ ' : '− ') + Math.abs(d);
+                },
+              ),
+            );
+          } else nextButton();
+          Kit.work(
+            st.v.map(function (v, i) {
+              return { row: 'Year ' + P.xs[i] + ': ' + num(v) + ' EGP' + (right[i] ? ' ✓' : '') };
+            }),
+            st.ok ? 'Time across, a title, both axes labelled ✓' : '',
+          );
+        }
+        function setPoint(i, v) {
+          var st = S.cur;
+          if (st.ok) return;
+          st.sel = i;
+          st.v[i] = Math.max(0, Math.min(P.max, Math.round(v / P.snap) * P.snap));
+          if (
+            st.v.every(function (x, j) {
+              return x === P.vals[j];
+            })
+          ) {
+            st.ok = true;
+            mark('plot');
+            feedback('Every point is right, so now join them with straight lines.', 'good');
+            say('omar', 'happy', 'It loses value every year, but a little less each year.');
+          }
+          drawPlot();
+        }
+
+        /* ---- Steps 2 and 5: read between the points ---- */
+        function drawHalf() {
+          var st = S.cur;
+          graph({
+            title: 'The value of a phone',
+            xs: P.xs,
+            vals: P.vals,
+            max: P.max,
+            step: P.step,
+            x: 'Age (years)',
+            y: 'Value (EGP)',
+            read: st.at,
+            hi: st.done ? biggest(P.vals, -1) : undefined,
+          });
+          Kit.show($('eq'), 'Marker at ' + num(st.at) + (st.at === 1 ? ' year' : ' years'));
+          $('hintline').textContent = 'Read up to the line, then across to the value axis.';
+          var act = $('act');
+          act.textContent = '';
+          if (!st.done) {
+            act.appendChild(Kit.make('p', {}, ['Estimate the value after half a year.']));
+            act.appendChild(
+              chips('Answers', P.options, answerHalf, function (o) {
+                return num(o) + ' EGP';
+              }),
+            );
+          } else nextButton();
+          Kit.work(st.lines, st.done ? 'Read off the line, so it is an estimate ✓' : '');
+        }
+        function answerHalf(o) {
+          var st = S.cur;
+          if (o !== P.half) {
+            feedback(
+              o === P.vals[1]
+                ? 'That is the value after one whole year. Move the marker to 0.5.'
+                : 'Put the marker on 0.5: halfway between 18 000 and 13 500.',
+              'bad',
+            );
+            return;
+          }
+          st.done = true;
+          st.lines.push({ row: '(18 000 + 13 500) ÷ 2 = ' + num(P.half) + ' EGP' });
+          st.lines.push({ row: 'Biggest fall: 18 000 − 13 500 = 4 500, in the first year' });
+          mark('half');
+          feedback(
+            'Yes, about 15 750 EGP. Phones are not sold at half-year points: it is an estimate.',
+            'good',
+          );
+          say('omar', 'happy', 'And the red line is the steepest fall: the first year.');
+          drawHalf();
+        }
+
+        /* ---- Step 3: the steepest rise ---- */
+        function drawRise() {
+          var st = S.cur;
+          var C = DATA.club;
+          graph({
+            title: 'Padel club members',
+            xs: C.xs,
+            vals: C.vals,
+            max: C.max,
+            step: C.step,
+            x: 'Month',
+            y: 'Members',
+            segs: !st.done,
+            hi: st.wrong,
+            good: st.done ? C.rise : undefined,
+          });
+          Kit.show(
+            $('eq'),
+            st.done
+              ? { cls: 'rel-ok', t: 'Apr to May: +11 members' }
+              : 'Where did members go up the most?',
+          );
+          $('hintline').textContent = st.done ? '' : 'Tap the line you think rises the most.';
+          var act = $('act');
+          act.textContent = '';
+          if (st.done) nextButton();
+          var c = changes(C.vals);
+          Kit.work(
+            st.seen.map(function (i) {
+              return {
+                row:
+                  C.xs[i] +
+                  ' to ' +
+                  C.xs[i + 1] +
+                  ': ' +
+                  C.vals[i + 1] +
+                  ' − ' +
+                  C.vals[i] +
+                  ' = +' +
+                  c[i],
+              };
+            }),
+            st.done ? 'The steepest line is the biggest rise ✓' : '',
+          );
+        }
+        function pickRise(i) {
+          var st = S.cur;
+          var C = DATA.club;
+          var c = changes(C.vals);
+          if (st.seen.indexOf(i) < 0) st.seen.push(i);
+          if (i === C.rise) {
+            st.done = true;
+            st.wrong = undefined;
+            mark('rise');
+            feedback('Yes: +11, the steepest line on the graph.', 'good');
+            say('omar', 'happy', 'The highest point is June, but the biggest jump was into May.');
+          } else {
+            st.wrong = i;
+            feedback(
+              i === C.vals.length - 2
+                ? 'June is the highest point, but May to June is only +' +
+                    c[i] +
+                    '. Look for the steepest line.'
+                : 'That line rises by ' + c[i] + '. Is there a steeper one?',
+              'bad',
+            );
+          }
+          drawRise();
+        }
+
+        /* ---- Step 4: the trend ---- */
+        var WORDS = { up: 'Going up', down: 'Going down', none: 'No clear trend' };
+        function drawTrend() {
+          var st = S.cur;
+          var g = DATA.trends[Math.min(st.q, DATA.trends.length - 1)];
+          graph({
+            title: g.t,
+            xs: g.xs,
+            vals: g.vals,
+            max: g.max,
+            step: g.step,
+            x: g.x,
+            y: g.t.split(' (')[0],
+          });
+          Kit.show(
+            $('eq'),
+            st.q < DATA.trends.length
+              ? 'Graph ' + (st.q + 1) + ' of ' + DATA.trends.length
+              : { cls: 'rel-ok', t: 'All three trends' },
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.q < DATA.trends.length)
+            act.appendChild(
+              chips('Trend', ['up', 'down', 'none'], answerTrend, function (o) {
+                return WORDS[o];
+              }),
+            );
+          else nextButton();
+          Kit.work(st.lines, '');
+        }
+        function answerTrend(o) {
+          var st = S.cur;
+          var g = DATA.trends[st.q];
+          if (o !== g.ans) {
+            feedback(
+              g.ans === 'none'
+                ? 'It goes up and down and ends where it started: no clear trend.'
+                : 'Look from the first point to the last, over the whole graph.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push({ row: g.t.split(' (')[0] + ': ' + WORDS[o].toLowerCase() });
+          st.q += 1;
+          feedback(WORDS[o] + '.', 'good');
+          if (st.q === DATA.trends.length) {
+            mark('trend');
+            say('omar', 'happy', 'A flat week with ups and downs still has no clear trend.');
+          }
+          drawTrend();
+        }
+
+        /* ---- Step 5: read the temperature ---- */
+        function drawTemp() {
+          var st = S.cur;
+          graph({
+            title: 'Temperature on a school trip',
+            xs: T.xs,
+            vals: T.vals,
+            max: T.max,
+            step: T.step,
+            x: 'Time',
+            y: 'Temperature (°C)',
+            read: st.q === 0 ? st.at : undefined,
+            segs: st.q === 1,
+            hi: st.wrong,
+            good: st.q > 1 ? T.fall : undefined,
+          });
+          var times = [
+            '06:00',
+            '07:00',
+            '08:00',
+            '09:00',
+            '10:00',
+            '11:00',
+            '12:00',
+            '13:00',
+            '14:00',
+            '15:00',
+            '16:00',
+            '17:00',
+            '18:00',
+          ];
+          Kit.show(
+            $('eq'),
+            st.q === 0
+              ? 'Marker at ' + times[st.at * 2]
+              : st.q === 1
+                ? 'Where did it fall the most?'
+                : { cls: 'rel-ok', t: '16:00 to 18:00: −4 °C' },
+          );
+          $('hintline').textContent = st.q === 1 ? 'Tap the line that falls the most.' : '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.q === 0) {
+            act.appendChild(Kit.make('p', {}, ['Estimate the temperature at 11:00.']));
+            act.appendChild(
+              chips('Answers', T.options, answerTemp, function (o) {
+                return o + ' °C';
+              }),
+            );
+          } else if (st.q > 1) nextButton();
+          Kit.work(
+            st.lines,
+            st.q > 1 ? 'Estimate between points; biggest fall from the changes ✓' : '',
+          );
+        }
+        function answerTemp(o) {
+          var st = S.cur;
+          if (o !== T.estimate) {
+            feedback(
+              'Move the marker to 11:00, halfway between 10:00 and 12:00, and read across.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push({ row: '11:00: (21 + 25) ÷ 2 = 23 °C, an estimate' });
+          st.q = 1;
+          mark('temp1');
+          feedback('About 23 °C. Nobody measured at 11:00, so it is an estimate.', 'good');
+          drawTemp();
+        }
+        function pickFall(i) {
+          var st = S.cur;
+          var c = changes(T.vals);
+          if (i === T.fall) {
+            st.q = 2;
+            st.wrong = undefined;
+            st.lines.push({ row: '16:00 to 18:00: 19 − 23 = −4 °C' });
+            mark('temp2');
+            feedback('Yes: down 4 degrees, the steepest line going down.', 'good');
+            say('omar', 'happy', 'The sun goes down, and so does the line.');
+          } else {
+            st.wrong = i;
+            feedback(
+              c[i] >= 0
+                ? 'That line goes up by ' + c[i] + '. Look for a line going down.'
+                : 'That line falls by ' + -c[i] + '. Is there a steeper one?',
+              'bad',
+            );
+          }
+          drawTemp();
+        }
+
+        /* ---- Steps ---- */
+        var ORDER = ['plot', 'half', 'rise', 'trend', 'temp'];
+        var GOALS = {
+          plot: 'Plot the phone’s value for each year. Time goes across.',
+          half: 'Use the line to estimate a value between two points.',
+          rise: 'Find the biggest rise. Not the highest point: the steepest line.',
+          trend: 'Describe each graph over the whole time.',
+          temp: 'Estimate at 11:00, then find the biggest fall.',
+        };
+        function nextButton() {
+          var act = $('act');
+          act.textContent = '';
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function open() {
+          var t = S.tab;
+          $('act').textContent = '';
+          feedback('', '');
+          if (t === 'plot') {
+            S.cur = {
+              v: P.vals.map(function () {
+                return P.start;
+              }),
+              sel: 0,
+              ok: false,
+            };
+            say('omar', 'calm', 'My brother’s phone loses value every year. Plot it for me.');
+          } else if (t === 'half') {
+            S.cur = { at: 0, done: false, lines: [] };
+            say('omar', 'think', 'What was it worth after six months? The table does not say.');
+          } else if (t === 'rise') {
+            S.cur = { seen: [], done: false };
+            say('omar', 'think', 'The coach asks when membership jumped the most.');
+          } else if (t === 'trend') {
+            S.cur = { q: 0, lines: [] };
+            say('omar', 'calm', 'Step back and look at the whole graph.');
+          } else {
+            S.cur = { q: 0, at: 0, lines: [] };
+            say('omar', 'calm', 'We measured the temperature every two hours on the trip.');
+          }
+          Kit.show($('goal'), GOALS[t]);
+          draw();
+        }
+        function draw() {
+          var t = S.tab;
+          if (t === 'plot') drawPlot();
+          else if (t === 'half') drawHalf();
+          else if (t === 'rise') drawRise();
+          else if (t === 'trend') drawTrend();
+          else drawTemp();
+          showCount();
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(
+            {
+              plot: 'Each grid line is 2 000 EGP. 13 500 is three quarters of the way from 12 000 to 14 000. Tap a point, then use + 500 and − 500 to fine-tune.',
+              half: 'Half a year is halfway between year 0 and year 1, so the value is about halfway between 18 000 and 13 500.',
+              rise: 'Work out each change: 22 − 14 = 8, 25 − 22 = 3, and so on.',
+              trend: 'Compare the start with the end, and ask if it moves mostly one way.',
+              temp: 'Between two times, read off the straight line joining them.',
+            }[S.tab],
+            '',
+          );
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        function valueAt(p) {
+          var g = geom({ xs: P.xs, max: P.max });
+          return (BOX.base - p.y) / g.k;
+        }
+        Kit.pieces(svg, 'pt', {
+          tap: function (id) {
+            S.cur.sel = Number(id);
+            drawPlot();
+          },
+          move: function (p, id) {
+            var st = S.cur;
+            st.sel = Number(id);
+            st.v[st.sel] = Math.max(0, Math.min(P.max, Math.round(valueAt(p) / P.snap) * P.snap));
+            drawPlot();
+          },
+          drop: function (p, id) {
+            setPoint(Number(id), valueAt(p));
+          },
+          cancel: draw,
+        });
+        function series() {
+          return S.tab === 'half' ? P : T;
+        }
+        function readerTo(at) {
+          var n = series().xs.length - 1;
+          S.cur.at = Math.max(0, Math.min(n, Math.round(at * 2) / 2));
+          draw();
+        }
+        Kit.pieces(svg, 'reader', {
+          tap: function () {
+            var n = series().xs.length - 1;
+            readerTo(S.cur.at >= n ? 0 : S.cur.at + 0.5);
+          },
+          move: function (p) {
+            var g = geom(series());
+            readerTo((p.x - BOX.x0 - 8) / g.dx);
+          },
+          drop: function (p) {
+            var g = geom(series());
+            readerTo((p.x - BOX.x0 - 8) / g.dx);
+          },
+          cancel: draw,
+        });
+        Kit.pieces(svg, 'seg', {
+          tap: function (id) {
+            if (S.tab === 'rise') pickRise(Number(id));
+            else pickFall(Number(id));
+          },
+          drop: function () {},
+        });
+
+        showTab('plot');
+      })();
+    </script>
+  </body>
+</html>

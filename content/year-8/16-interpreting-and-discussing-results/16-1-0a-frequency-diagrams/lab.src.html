@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Frequency diagrams lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .table {
+        border-collapse: collapse;
+        margin: 8px 0 12px;
+        font-family: var(--font);
+      }
+      .table th,
+      .table td {
+        border-bottom: 1px solid var(--line);
+        padding: 6px 14px 6px 0;
+        text-align: left;
+        font-weight: 400;
+      }
+      .table th {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Frequency diagrams<small>Year 8, Unit 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>How often, at a glance</h1>
+      <p class="intro">
+        A frequency diagram shows how often values occur. Every value goes in exactly one class, the
+        height of each bar is the frequency, and measured data have bars that touch.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="sort" aria-selected="true">
+          <span class="n">Step 1</span>Sort
+        </button>
+        <button class="tab" role="tab" data-tab="build" aria-selected="false">
+          <span class="n">Step 2</span>Build
+        </button>
+        <button class="tab" role="tab" data-tab="read" aria-selected="false">
+          <span class="n">Step 3</span>Read
+        </button>
+        <button class="tab" role="tab" data-tab="claims" aria-selected="false">
+          <span class="n">Step 4</span>True or not
+        </button>
+        <button class="tab" role="tab" data-tab="gaps" aria-selected="false">
+          <span class="n">Step 5</span>Gaps
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A frequency diagram"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="sort">
+            <h2>The speed camera</h2>
+            <p>Eleven cars pass a camera. Put each speed in its class.</p>
+          </div>
+          <div data-panel="build" hidden>
+            <h2>Masses of 20 teachers</h2>
+            <table class="table" aria-label="Masses of 20 teachers">
+              <tr>
+                <th scope="col">Mass, <i>m</i> (kg)</th>
+                <th scope="col">Frequency</th>
+              </tr>
+              <tr>
+                <td>60 &lt; <i>m</i> ≤ 70</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td>70 &lt; <i>m</i> ≤ 80</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td>80 &lt; <i>m</i> ≤ 90</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td>90 &lt; <i>m</i> ≤ 100</td>
+                <td>4</td>
+              </tr>
+            </table>
+          </div>
+          <div data-panel="read" hidden>
+            <h2>Fruit eaten by class 8T</h2>
+            <p>Tap a bar to read its frequency off the axis.</p>
+          </div>
+          <div data-panel="claims" hidden>
+            <h2>True, false or can’t tell?</h2>
+            <p>The diagram shows the speeds of the cars on another day.</p>
+          </div>
+          <div data-panel="gaps" hidden>
+            <h2>Gaps or no gaps?</h2>
+            <p>Counted data have gaps between the bars. Measured data have bars that touch.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Frequency</b><span class="f">How many values are in a class</span></li>
+          <li>
+            <b>Classes</b><span class="f">Equal widths; every value in exactly one class</span>
+          </li>
+          <li><b>60 &lt; s ≤ 70</b><span class="f">More than 60, up to and including 70</span></li>
+          <li><b>Counted data</b><span class="f">Bars the same width, equal gaps</span></li>
+          <li><b>Measured data</b><span class="f">No gaps: the bars touch</span></li>
+          <li>
+            <b>Every diagram</b><span class="f">A title, both axes labelled, sensible scales</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          sort: {
+            edges: [60, 70, 80, 90],
+            speeds: [62, 74, 70, 79, 84, 68, 80, 71, 76, 88, 73],
+            freq: [3, 6, 2],
+          },
+          build: { edges: [60, 70, 80, 90, 100], freq: [3, 7, 6, 4], total: 20, max: 8 },
+          read: {
+            cats: ['0–3', '4–7', '8–11', '12–15'],
+            freq: [7, 6, 9, 4],
+            questions: [
+              { q: 'How many students ate 4–7 pieces of fruit?', options: [4, 6, 7, 9], ans: 6 },
+              {
+                q: 'How many more students ate 8–11 pieces than 12–15 pieces?',
+                options: [4, 5, 9, 13],
+                ans: 5,
+              },
+              { q: 'How many students are in class 8T?', options: [9, 15, 24, 26], ans: 26 },
+            ],
+          },
+          claims: {
+            edges: [50, 60, 70, 80, 90, 100],
+            freq: [2, 3, 6, 12, 5],
+            list: [
+              { t: '28 cars passed the camera.', ans: 'true' },
+              { t: '17 cars went faster than the 80 km/h limit.', ans: 'true' },
+              { t: 'The slowest car went at 50 km/h.', ans: 'cant' },
+              { t: 'A car at exactly 80 km/h is in the 80 < s ≤ 90 bar.', ans: 'false' },
+            ],
+          },
+          gaps: [
+            {
+              t: 'Goals scored in 20 football matches',
+              counted: true,
+              cats: ['0', '1', '2', '3', '4'],
+              freq: [3, 6, 5, 4, 2],
+              x: 'Goals',
+            },
+            {
+              t: 'Masses of 20 newborn kittens (g)',
+              counted: false,
+              edges: [80, 90, 100, 110, 120],
+              freq: [4, 7, 6, 3],
+              x: 'Mass (g)',
+            },
+            {
+              t: 'Number of pets at home, 20 students',
+              counted: true,
+              cats: ['0', '1', '2', '3'],
+              freq: [5, 8, 4, 3],
+              x: 'Pets',
+            },
+            {
+              t: 'Times for 20 runners in a 100 m race (s)',
+              counted: false,
+              edges: [12, 14, 16, 18, 20],
+              freq: [2, 6, 9, 3],
+              x: 'Time (s)',
+            },
+          ],
+        });
+
+        /* ---- The maths: classes and totals are computed, never typed twice ---- */
+        function sum(list) {
+          return list.reduce(function (s, v) {
+            return s + v;
+          }, 0);
+        }
+        /** The class of a value with classes a < x ≤ b: -1 when it is in none. */
+        function classOf(edges, v) {
+          for (var i = 0; i + 1 < edges.length; i += 1)
+            if (v > edges[i] && v <= edges[i + 1]) return i;
+          return -1;
+        }
+        function counts(edges, values) {
+          var c = edges.slice(1).map(function () {
+            return 0;
+          });
+          values.forEach(function (v) {
+            c[classOf(edges, v)] += 1;
+          });
+          return c;
+        }
+        var R = DATA.read;
+        var C = DATA.claims;
+        var claimTruth = [
+          sum(C.freq) === 28,
+          C.freq[3] + C.freq[4] === 17 && C.edges[3] === 80,
+          C.edges[0] === 50,
+          classOf(C.edges, 80) === 2,
+        ];
+        var ok = [
+          String(counts(DATA.sort.edges, DATA.sort.speeds)) === String(DATA.sort.freq),
+          sum(DATA.build.freq) === DATA.build.total,
+          R.questions[0].ans === R.freq[1],
+          R.questions[1].ans === R.freq[2] - R.freq[3],
+          R.questions[2].ans === sum(R.freq),
+          claimTruth.every(Boolean),
+        ].concat(
+          DATA.gaps.map(function (g) {
+            return (
+              sum(g.freq) === 20 &&
+              (g.counted ? g.cats.length : g.edges.length - 1) === g.freq.length
+            );
+          }),
+        );
+        if (!Kit.check('Frequency diagrams lab', ok)) return;
+
+        var TASKS = ['sort', 'build', 'read0', 'read1', 'read2', 'claims', 'gaps'];
+        var TOTAL = TASKS.length;
+        var S;
+        function fresh() {
+          return { tab: 'sort', done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+
+        /* ---- One bar chart for every step: the values put in markup are numbers or escaped ---- */
+        var svg = $('scene');
+        var BOX = { x0: 58, x1: 340, top: 44, base: 232 };
+        function chart(o) {
+          var n = o.freq.length;
+          var slot = (BOX.x1 - BOX.x0) / n;
+          var k = (BOX.base - BOX.top) / o.max;
+          var gap = o.cats ? slot * 0.16 : 0;
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          var top = '';
+          h +=
+            '<text x="199" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
+            Kit.esc(o.title) +
+            '</text>';
+          for (var v = 0; v <= o.max; v += o.step) {
+            var y = BOX.base - v * k;
+            h +=
+              '<path d="M' +
+              BOX.x0 +
+              ' ' +
+              y +
+              ' H' +
+              BOX.x1 +
+              '" stroke="#dce2ea"/><text x="' +
+              (BOX.x0 - 8) +
+              '" y="' +
+              (y + 5) +
+              '" text-anchor="end" font-family="Inter" font-size="12" fill="#51607a">' +
+              v +
+              '</text>';
+          }
+          o.freq.forEach(function (f, i) {
+            var x = BOX.x0 + i * slot + gap;
+            var w = slot - 2 * gap;
+            var hi = o.hi === i;
+            if (f > 0)
+              h +=
+                '<rect x="' +
+                x +
+                '" y="' +
+                (BOX.base - f * k) +
+                '" width="' +
+                w +
+                '" height="' +
+                f * k +
+                '" fill="' +
+                (hi ? '#ecdcb8' : '#d6e8f7') +
+                '" stroke="' +
+                (hi ? '#8a6a24' : '#1c6fb7') +
+                '" stroke-width="1.5"/>';
+            if (o.cats)
+              h +=
+                '<text x="' +
+                (x + w / 2) +
+                '" y="' +
+                (BOX.base + 18) +
+                '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">' +
+                Kit.esc(o.cats[i]) +
+                '</text>';
+            if (o.labels && f > 0)
+              h +=
+                '<text x="' +
+                (x + w / 2) +
+                '" y="' +
+                (BOX.base - f * k - 6) +
+                '" text-anchor="middle" font-family="Jost" font-size="13" fill="#0f2542">' +
+                f +
+                '</text>';
+            if (o.zones)
+              h +=
+                '<rect x="' +
+                (x + 4) +
+                '" y="' +
+                BOX.top +
+                '" width="' +
+                (w - 8) +
+                '" height="' +
+                (BOX.base - BOX.top - 2) +
+                '" rx="10" fill="none" stroke="#c9a35b" stroke-dasharray="4 4"/><text x="' +
+                (x + w / 2) +
+                '" y="' +
+                (BOX.top + 18) +
+                '" text-anchor="middle" font-family="Jost" font-size="12" fill="#8a6a24">' +
+                Kit.esc(band(o.edges, i, 's')) +
+                '</text>';
+            if (o.piece)
+              top +=
+                '<g' +
+                Kit.piece(o.piece, i, o.pieceLabel(i)) +
+                '><rect x="' +
+                (x + 2) +
+                '" y="' +
+                (o.column ? BOX.top : BOX.base - f * k - 22) +
+                '" width="' +
+                (w - 4) +
+                '" height="' +
+                (o.column ? BOX.base - BOX.top : 44) +
+                '" fill="transparent"/>' +
+                (o.column
+                  ? ''
+                  : '<rect class="ring" x="' +
+                    (x + w / 2 - 16) +
+                    '" y="' +
+                    (BOX.base - f * k - 5) +
+                    '" width="32" height="10" rx="5" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/>') +
+                '</g>';
+          });
+          if (o.edges)
+            o.edges.forEach(function (e, i) {
+              h +=
+                '<text x="' +
+                (BOX.x0 + i * slot) +
+                '" y="' +
+                (BOX.base + 18) +
+                '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">' +
+                e +
+                '</text>';
+            });
+          if (o.read !== undefined && o.read !== null) {
+            var ry = BOX.base - o.freq[o.read] * k;
+            h +=
+              '<path d="M' +
+              (BOX.x0 + o.read * slot + gap) +
+              ' ' +
+              ry +
+              ' H' +
+              BOX.x0 +
+              '" stroke="#8a6a24" stroke-width="2" stroke-dasharray="5 4"/>';
+          }
+          h +=
+            '<path d="M' +
+            BOX.x0 +
+            ' ' +
+            BOX.top +
+            ' V' +
+            BOX.base +
+            ' H' +
+            BOX.x1 +
+            '" fill="none" stroke="#0f2542" stroke-width="1.5"/>';
+          h +=
+            '<text x="199" y="' +
+            (BOX.base + 42) +
+            '" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">' +
+            Kit.esc(o.x) +
+            '</text><text transform="translate(18 ' +
+            (BOX.top + BOX.base) / 2 +
+            ') rotate(-90)" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">Frequency</text>';
+          svg.innerHTML = h + top;
+        }
+        function band(edges, i, letter) {
+          return edges[i] + ' < ' + letter + ' ≤ ' + edges[i + 1];
+        }
+
+        /* ---- Step 1: sort the speeds into classes ---- */
+        function drawSort() {
+          var st = S.cur;
+          var e = DATA.sort.edges;
+          chart({
+            title: 'Speeds of cars passing a camera',
+            edges: e,
+            freq: st.c,
+            max: 8,
+            step: 1,
+            x: 'Speed, s (km/h)',
+            labels: true,
+            piece: st.i < DATA.sort.speeds.length ? 'cls' : null,
+            column: true,
+            zones: st.i < DATA.sort.speeds.length,
+            pieceLabel: function (i) {
+              return 'The class ' + band(e, i, 's') + ', ' + st.c[i] + ' cars so far';
+            },
+          });
+          var sp = DATA.sort.speeds[st.i];
+          Kit.show(
+            $('eq'),
+            st.i < DATA.sort.speeds.length
+              ? 'Car ' + (st.i + 1) + ' of ' + DATA.sort.speeds.length + ': ' + sp + ' km/h'
+              : { cls: 'rel-ok', t: 'All ' + sum(st.c) + ' cars sorted' },
+          );
+          $('hintline').textContent =
+            st.i < DATA.sort.speeds.length ? 'Tap the column this speed belongs in.' : '';
+          Kit.work(
+            st.c.map(function (f, i) {
+              return { row: band(e, i, 's') + ': ' + f + (f === 1 ? ' car' : ' cars') };
+            }),
+            st.i >= DATA.sort.speeds.length
+              ? 'Total: ' + st.c.join(' + ') + ' = ' + sum(st.c) + ' cars ✓'
+              : '',
+          );
+        }
+        function sortInto(i) {
+          var st = S.cur;
+          var e = DATA.sort.edges;
+          var sp = DATA.sort.speeds[st.i];
+          if (sp === undefined) return;
+          var right = classOf(e, sp);
+          if (i !== right) {
+            var edgeCase = sp === e[right + 1];
+            feedback(
+              edgeCase
+                ? sp +
+                    ' is not more than ' +
+                    sp +
+                    ', so it is not in ' +
+                    band(e, i, 's') +
+                    '. The ≤ sign puts it in ' +
+                    band(e, right, 's') +
+                    '.'
+                : sp + ' km/h is between ' + e[right] + ' and ' + e[right + 1] + '. Try again.',
+              'bad',
+            );
+            if (edgeCase) say('omar', 'think', 'On the boundary. Which class has the “≤”?');
+            return;
+          }
+          st.c[i] += 1;
+          st.i += 1;
+          feedback(
+            sp === e[i + 1]
+              ? 'Yes: ' + sp + ' is up to and including ' + e[i + 1] + '.'
+              : 'Yes: ' + band(e, i, 's') + '.',
+            'good',
+          );
+          if (st.i === DATA.sort.speeds.length) {
+            mark('sort');
+            say('omar', 'happy', 'Every car in exactly one class. The bars are the frequencies.');
+            nextButton();
+          }
+          drawSort();
+        }
+
+        /* ---- Step 2: build the diagram by dragging the bars ---- */
+        function drawBuild() {
+          var b = DATA.build;
+          var st = S.cur;
+          chart({
+            title: 'Masses of 20 teachers',
+            edges: b.edges,
+            freq: st.v,
+            max: b.max,
+            step: 1,
+            x: 'Mass, m (kg)',
+            piece: st.ok ? null : 'bar',
+            pieceLabel: function (i) {
+              return (
+                'The bar for ' +
+                band(b.edges, i, 'm') +
+                ', height ' +
+                st.v[i] +
+                '. Drag it up or down, or tap to add one.'
+              );
+            },
+          });
+          Kit.show(
+            $('eq'),
+            st.ok
+              ? { cls: 'rel-ok', t: 'Total ' + st.v.join(' + ') + ' = ' + sum(st.v) + ' teachers' }
+              : 'Total so far: ' + sum(st.v),
+          );
+          $('hintline').textContent = st.ok
+            ? 'The bars touch: mass is measured, so the data are continuous.'
+            : 'Drag the gold handle of each bar to its frequency from the table.';
+          Kit.work(
+            st.v.map(function (f, i) {
+              return { row: band(b.edges, i, 'm') + ': ' + f + (f === b.freq[i] ? ' ✓' : '') };
+            }),
+            st.ok ? 'Title, both axes labelled, equal classes, no gaps ✓' : '',
+          );
+        }
+        function setBar(i, v) {
+          var st = S.cur;
+          if (st.ok) return;
+          st.v[i] = Math.max(0, Math.min(DATA.build.max, v));
+          checkBuild();
+        }
+        function checkBuild() {
+          var st = S.cur;
+          var b = DATA.build;
+          var right = st.v.every(function (v, i) {
+            return v === b.freq[i];
+          });
+          if (right) {
+            st.ok = true;
+            mark('build');
+            feedback('All four bars match the table, and they add up to 20.', 'good');
+            say('omar', 'happy', 'Twenty teachers, four classes of 10 kg, no gaps.');
+            nextButton();
+          }
+          drawBuild();
+        }
+
+        /* ---- Step 3: read the diagram ---- */
+        function drawRead() {
+          var st = S.cur;
+          chart({
+            title: 'Pieces of fruit eaten by 8T in one week',
+            cats: R.cats,
+            freq: R.freq,
+            max: 10,
+            step: 2,
+            x: 'Number of pieces of fruit',
+            hi: st.hi,
+            read: st.hi,
+            piece: 'rb',
+            column: true,
+            pieceLabel: function (i) {
+              return 'The bar for ' + R.cats[i] + ' pieces. Tap to read it.';
+            },
+          });
+          Kit.show(
+            $('eq'),
+            st.hi === null
+              ? 'Tap a bar to read it'
+              : R.cats[st.hi] + ' pieces: ' + R.freq[st.hi] + ' students',
+          );
+          $('hintline').textContent = 'Counted data: equal gaps between the bars.';
+          var q = R.questions[st.q];
+          var act = $('act');
+          act.textContent = '';
+          if (q) {
+            act.appendChild(Kit.make('p', {}, [q.q]));
+            var chips = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': 'Answers' });
+            q.options.forEach(function (o) {
+              chips.appendChild(
+                button(String(o), '', function () {
+                  answerRead(o);
+                }),
+              );
+            });
+            act.appendChild(chips);
+          } else nextButton();
+          Kit.work(
+            st.lines,
+            st.q >= R.questions.length ? 'All three read from the bar heights ✓' : '',
+          );
+        }
+        function answerRead(o) {
+          var st = S.cur;
+          var q = R.questions[st.q];
+          if (o !== q.ans) {
+            var why = [
+              'Find the bar labelled 4–7 and read across to the frequency axis.',
+              'Read both bars, 8–11 and 12–15, then subtract.',
+              'Every student is in one bar: add all four frequencies.',
+            ][st.q];
+            feedback(why, 'bad');
+            return;
+          }
+          var line = [
+            { row: '4–7 pieces: ' + R.freq[1] + ' students' },
+            { row: R.freq[2] + ' − ' + R.freq[3] + ' = ' + q.ans + ' more' },
+            { row: R.freq.join(' + ') + ' = ' + q.ans + ' students' },
+          ][st.q];
+          st.lines.push(line);
+          mark('read' + st.q);
+          st.q += 1;
+          feedback('Right.', 'good');
+          if (st.q === R.questions.length)
+            say('omar', 'happy', 'Twenty-six in the class. Every student is in exactly one bar.');
+          drawRead();
+        }
+
+        /* ---- Step 4: true, false or can't tell ---- */
+        var VERDICT = { true: 'True', false: 'False', cant: 'Can’t tell' };
+        function drawClaims() {
+          var st = S.cur;
+          chart({
+            title: 'Speeds of cars on another day',
+            edges: C.edges,
+            freq: C.freq,
+            max: 12,
+            step: 2,
+            x: 'Speed, s (km/h)',
+          });
+          var cl = C.list[st.q];
+          Kit.show(
+            $('eq'),
+            cl
+              ? 'Claim ' + (st.q + 1) + ' of ' + C.list.length
+              : { cls: 'rel-ok', t: 'All four claims checked' },
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (cl) {
+            act.appendChild(Kit.make('p', {}, ['“' + cl.t + '”']));
+            var chips = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': 'Verdict' });
+            ['true', 'false', 'cant'].forEach(function (v) {
+              chips.appendChild(
+                button(VERDICT[v], '', function () {
+                  answerClaim(v);
+                }),
+              );
+            });
+            act.appendChild(chips);
+          } else nextButton();
+          Kit.work(st.lines, '');
+        }
+        function answerClaim(v) {
+          var st = S.cur;
+          var cl = C.list[st.q];
+          var why = [
+            C.freq.join(' + ') + ' = ' + sum(C.freq) + ' cars.',
+            'Over 80 km/h: ' +
+              C.freq[3] +
+              ' + ' +
+              C.freq[4] +
+              ' = ' +
+              (C.freq[3] + C.freq[4]) +
+              ' cars.',
+            'The first bar is 50 < s ≤ 60: the slowest car went faster than 50, but the diagram cannot say exactly how fast.',
+            '80 is not more than 80. A car at exactly 80 km/h is in the 70 < s ≤ 80 bar.',
+          ][st.q];
+          if (v !== cl.ans) {
+            feedback('Not quite. ' + why, 'bad');
+            return;
+          }
+          st.lines.push({ row: VERDICT[v] + ': ' + why });
+          st.q += 1;
+          feedback(VERDICT[v] + '.', 'good');
+          if (st.q === C.list.length) {
+            mark('claims');
+            say('omar', 'happy', 'A grouped diagram tells you the class, never the exact value.');
+          }
+          drawClaims();
+        }
+
+        /* ---- Step 5: gaps or no gaps ---- */
+        function drawGaps() {
+          var st = S.cur;
+          var g = DATA.gaps[Math.min(st.q, DATA.gaps.length - 1)];
+          var shown = st.q < DATA.gaps.length ? st.shown : true;
+          if (shown)
+            chart({
+              title: g.t,
+              cats: g.counted ? g.cats : null,
+              edges: g.counted ? null : g.edges,
+              freq: g.freq,
+              max: 10,
+              step: 2,
+              x: g.x,
+            });
+          else {
+            var h = '<rect width="360" height="300" fill="#ffffff"/>';
+            h +=
+              '<rect x="40" y="90" width="280" height="110" rx="20" fill="#f5f7fa" stroke="#dce2ea"/><text x="180" y="138" text-anchor="middle" font-family="Jost" font-size="16" fill="#0f2542">' +
+              Kit.esc(g.t.split(' (')[0]) +
+              '</text><text x="180" y="166" text-anchor="middle" font-family="Inter" font-size="13" fill="#51607a">Counted or measured?</text>';
+            svg.innerHTML = h;
+          }
+          Kit.show(
+            $('eq'),
+            st.q < DATA.gaps.length
+              ? 'Card ' + (st.q + 1) + ' of ' + DATA.gaps.length
+              : { cls: 'rel-ok', t: 'All four sorted' },
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.q < DATA.gaps.length && !st.shown) {
+            var chips = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': 'Choose' });
+            chips.appendChild(button('Counted: gaps', '', answerGap.bind(null, true)));
+            chips.appendChild(button('Measured: bars touch', '', answerGap.bind(null, false)));
+            act.appendChild(chips);
+          } else if (st.q < DATA.gaps.length)
+            act.appendChild(
+              button('Next card', 'primary wide', function () {
+                st.q += 1;
+                st.shown = false;
+                if (st.q === DATA.gaps.length) {
+                  mark('gaps');
+                  say('omar', 'happy', 'Goals and pets are counted; mass and time are measured.');
+                }
+                feedback('', '');
+                drawGaps();
+              }),
+            );
+          else nextButton();
+          Kit.work(st.lines, '');
+        }
+        function answerGap(counted) {
+          var st = S.cur;
+          var g = DATA.gaps[st.q];
+          if (counted !== g.counted) {
+            feedback(
+              g.counted
+                ? 'You count these, whole numbers only: there is nothing between 1 and 2, so leave gaps.'
+                : 'This is measured: any value in between is possible, so the bars touch.',
+              'bad',
+            );
+            return;
+          }
+          st.shown = true;
+          st.lines.push({
+            row: g.t.split(' (')[0] + ': ' + (g.counted ? 'counted, gaps' : 'measured, no gaps'),
+          });
+          feedback(g.counted ? 'Counted, so equal gaps.' : 'Measured, so the bars touch.', 'good');
+          drawGaps();
+        }
+
+        /* ---- Steps ---- */
+        var ORDER = ['sort', 'build', 'read', 'claims', 'gaps'];
+        var GOALS = {
+          sort: 'Each car goes in exactly one class. Watch the speeds on a boundary.',
+          build: 'Drag each bar to its frequency. Mass is measured, so the bars touch.',
+          read: 'Answer the three questions from the bar heights.',
+          claims: 'Decide if each claim is true, false, or something the diagram cannot tell you.',
+          gaps: 'For each set of data, choose the right kind of bars.',
+        };
+        function nextButton() {
+          var act = $('act');
+          act.textContent = '';
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function open() {
+          var t = S.tab;
+          $('act').textContent = '';
+          feedback('', '');
+          if (t === 'sort') {
+            S.cur = { i: 0, c: [0, 0, 0] };
+            say('omar', 'calm', 'The camera logs every car. Help me put them in classes.');
+          } else if (t === 'build') {
+            S.cur = { v: [0, 0, 0, 0], ok: false };
+            say('omar', 'calm', 'Here is the table. You draw the diagram.');
+          } else if (t === 'read') {
+            S.cur = { q: 0, hi: null, lines: [] };
+            say('omar', 'calm', 'Class 8T counted the fruit they ate in one week.');
+          } else if (t === 'claims') {
+            S.cur = { q: 0, lines: [] };
+            say('omar', 'think', 'People say lots of things about a diagram. Are they right?');
+          } else {
+            S.cur = { q: 0, shown: false, lines: [] };
+            say('omar', 'calm', 'Is the data counted or measured? That decides the gaps.');
+          }
+          Kit.show($('goal'), GOALS[t]);
+          draw();
+        }
+        function draw() {
+          var t = S.tab;
+          if (t === 'sort') drawSort();
+          else if (t === 'build') drawBuild();
+          else if (t === 'read') drawRead();
+          else if (t === 'claims') drawClaims();
+          else drawGaps();
+          showCount();
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          var t = S.tab;
+          feedback(
+            {
+              sort: '60 < s ≤ 70 means more than 60 and up to 70, so 70 itself is in it, and 60 is not.',
+              build: 'Each line on the axis is one teacher. Drag up, or tap a bar to add one.',
+              read: 'Tap a bar: the dashed line shows where to read the frequency.',
+              claims: 'A class like 50 < s ≤ 60 says only that the value is in that range.',
+              gaps: 'Could you have a value halfway between two? Then it is measured.',
+            }[t],
+            '',
+          );
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'cls', {
+          tap: function (id) {
+            sortInto(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'rb', {
+          tap: function (id) {
+            S.cur.hi = Number(id);
+            drawRead();
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'bar', {
+          tap: function (id) {
+            var i = Number(id);
+            setBar(i, S.cur.v[i] >= DATA.build.max ? 0 : S.cur.v[i] + 1);
+          },
+          move: function (p, id) {
+            var k = (BOX.base - BOX.top) / DATA.build.max;
+            S.cur.v[Number(id)] = Math.max(
+              0,
+              Math.min(DATA.build.max, Math.round((BOX.base - p.y) / k)),
+            );
+            drawBuild();
+          },
+          drop: function (p, id) {
+            var k = (BOX.base - BOX.top) / DATA.build.max;
+            setBar(Number(id), Math.round((BOX.base - p.y) / k));
+          },
+          cancel: draw,
+        });
+
+        showTab('sort');
+      })();
+    </script>
+  </body>
+</html>
