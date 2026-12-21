@@ -58,3 +58,12 @@ export function introAction(intro: ExamIntro, deviceNowMs: number): IntroAction 
 export function attemptsLeft(intro: ExamIntro): number {
   return left(intro.attemptsUsed, intro.maxAttempts) ?? 0;
 }
+
+/**
+ * True when the attempt about to start, or the open one being resumed, is the kid's last: its
+ * review then shows the solutions (get-attempt-review: after the last attempt or full marks).
+ */
+export function isLastAttempt(intro: ExamIntro, action: IntroAction): boolean {
+  const current = action === 'start' ? intro.attemptsUsed + 1 : intro.attemptsUsed;
+  return current >= intro.maxAttempts;
+}

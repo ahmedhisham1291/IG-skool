@@ -213,6 +213,7 @@ describe('pinned row of lesson parts', () => {
         onBack={noop}
         onRetry={noop}
         onStartQuiz={noop}
+        freshQuiz={false}
         onOpenLesson={noop}
       />,
     );

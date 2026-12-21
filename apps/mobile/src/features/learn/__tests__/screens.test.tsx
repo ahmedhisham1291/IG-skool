@@ -211,6 +211,7 @@ function lessonProps(overrides: Partial<LessonViewProps> = {}): LessonViewProps 
     onBack: jest.fn(),
     onRetry: jest.fn(),
     onStartQuiz: jest.fn(),
+    freshQuiz: false,
     onOpenLesson: jest.fn(),
     ...overrides,
   };

@@ -2,6 +2,8 @@
 //   router.push(assessmentRoutes.quiz(lesson.quizId))
 //   router.push(assessmentRoutes.exam(lesson.examId))
 export { assessmentRoutes } from './model/routes';
+// Whether a quiz or exam draws new questions on each try: the lesson's quiz panel says so there.
+export { useFreshQuestions } from './hooks/useFreshQuestions';
 export { ExamRoute, QuizRoute, ResultsRoute, ReviewRoute } from './screens/routes';
 export { assessmentsGallery } from './screens/gallery';
 // The kid's layout mounts it: exam submissions queued on the phone are sent when the app opens.

@@ -3318,6 +3318,12 @@ export type Database = {
           parent_id: string;
         }[];
       };
+      fresh_question_assessments: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          assessment_id: string;
+        }[];
+      };
       grant_free_week: {
         Args: { p_kid: string; p_memory?: string[]; p_parent: string };
         Returns: string;

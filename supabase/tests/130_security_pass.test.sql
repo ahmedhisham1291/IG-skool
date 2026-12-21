@@ -31,6 +31,7 @@ select set_eq(
     'kid_lesson_placements(p_kid uuid)', 'lesson_mistakes_ok(p jsonb)', 'chapter_exam_best_pct(p_kid uuid, p_section uuid)',
     'chapter_exam_bests(p_kids uuid[])', 'chapter_grades(p_kids uuid[], p_subject uuid)',
     'completable(l lessons)',
+    'fresh_question_assessments()',
     'section_is_live(section uuid)', 'kid_unit_test_progress(p_kid uuid, p_subject uuid)',
     'kid_subject_progress(p_kid uuid)', 'kid_time_spent(p_kid uuid)',
     'kid_attempt_history(p_kid uuid, p_lesson uuid, p_limit integer, p_before timestamp with time zone)',

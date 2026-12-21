@@ -8,7 +8,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Hourglass, SearchX } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { assessmentRoutes } from '@/features/assessments';
+import { assessmentRoutes, useFreshQuestions } from '@/features/assessments';
 import { useFeature } from '@/lib/featureSwitches';
 import { strings } from '@/strings';
 import {
@@ -59,6 +59,8 @@ export interface LessonViewProps {
   onBack: () => void;
   onRetry: () => void;
   onStartQuiz: (assessmentId: string) => void;
+  /** The lesson's quiz draws new questions on each try; false while that is not known. */
+  freshQuiz: boolean;
   /** Opens another lesson or recap item (a recap's lessons, a lesson's recap). */
   onOpenLesson: (lessonId: string) => void;
   /** Links to the pictures in the notes, when already at hand (the gallery). */
@@ -131,7 +133,12 @@ function LessonPart(props: LessonViewProps & { lesson: LessonDetail }) {
         <NotesPanel lessonId={lesson.id} notes={lesson.notesMd} pictures={props.notePictures} />
       ) : null}
       {tab === 'quiz' ? (
-        <QuizPanel quiz={lesson.quiz} stats={stats} onStart={props.onStartQuiz} />
+        <QuizPanel
+          quiz={lesson.quiz}
+          stats={stats}
+          fresh={props.freshQuiz}
+          onStart={props.onStartQuiz}
+        />
       ) : null}
       {tab === 'mistakes' ? <MistakesPanel mistakes={lesson.mistakes} /> : null}
       {tab === 'files' ? files : null}
@@ -223,6 +230,7 @@ export function LessonScreen() {
     ? { status: 'ready', data: null }
     : (base ?? { status: 'loading' });
   const detail = lesson.data;
+  const freshQuiz = useFreshQuestions(detail?.quiz?.id);
   const labSlug = detail?.labSlug ?? null;
   const labShown = labSlug !== null && slotShows('lessonLab', { slug: labSlug });
   const video = detail ? (
@@ -260,6 +268,7 @@ export function LessonScreen() {
       onBack={() => (router.canGoBack() ? router.back() : router.replace(learnRoutes.home))}
       onRetry={() => void lesson.refetch()}
       onStartQuiz={(id) => router.push(assessmentRoutes.quiz(id))}
+      freshQuiz={freshQuiz}
       onOpenLesson={(id) => router.push(learnRoutes.lesson(id))}
       files={
         filesOn && lessonId && hasSlot('lessonFiles') ? (

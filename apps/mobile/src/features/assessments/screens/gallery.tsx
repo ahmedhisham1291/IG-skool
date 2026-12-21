@@ -197,9 +197,22 @@ export const assessmentsGallery: GalleryEntry[] = [
   },
   {
     id: 'exam-intro',
-    title: 'Exam, start',
+    title: 'Exam, start, new questions each try',
     group: g,
-    render: () => <ExamIntroView {...intro} intro={SAMPLE_INTRO} action="start" />,
+    render: () => <ExamIntroView {...intro} intro={SAMPLE_INTRO} action="start" fresh />,
+  },
+  {
+    id: 'exam-intro-last-try',
+    title: 'Exam, last attempt, same questions',
+    group: g,
+    render: () => (
+      <ExamIntroView
+        {...intro}
+        intro={{ ...SAMPLE_INTRO, attemptsUsed: 1, lastClosedAttemptId: SAMPLE_IDS.attempt }}
+        action="start"
+        fresh={false}
+      />
+    ),
   },
   {
     id: 'exam-intro-none-left',
@@ -210,6 +223,7 @@ export const assessmentsGallery: GalleryEntry[] = [
         {...intro}
         intro={{ ...SAMPLE_INTRO, attemptsUsed: 2, lastClosedAttemptId: SAMPLE_IDS.attempt }}
         action="none_left"
+        fresh={false}
       />
     ),
   },

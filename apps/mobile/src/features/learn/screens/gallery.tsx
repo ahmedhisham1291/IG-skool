@@ -93,6 +93,7 @@ function lesson(
     lab?: ReactNode;
     notePictures?: ImageUrlResponse;
     context?: string;
+    freshQuiz?: boolean;
   } = {},
 ) {
   return (
@@ -106,6 +107,7 @@ function lesson(
       onBack={noop}
       onRetry={noop}
       onStartQuiz={noop}
+      freshQuiz={options.freshQuiz ?? false}
       onOpenLesson={noop}
       files={options.files === null ? undefined : (options.files ?? files('ready'))}
       notePictures={options.notePictures}
@@ -345,7 +347,18 @@ export const learnGallery: GalleryEntry[] = [
     group: g,
     render: () => lesson('notes', { state: { status: 'ready', data: sampleCardLesson } }),
   },
-  { id: 'lesson-quiz', title: 'Lesson, quiz', group: g, render: () => lesson('quiz') },
+  {
+    id: 'lesson-quiz',
+    title: 'Lesson, quiz, new questions each try',
+    group: g,
+    render: () => lesson('quiz', { freshQuiz: true }),
+  },
+  {
+    id: 'lesson-quiz-same-questions',
+    title: 'Lesson, quiz, same questions each try',
+    group: g,
+    render: () => lesson('quiz'),
+  },
   {
     id: 'lesson-mistakes',
     title: 'Lesson, common mistakes',

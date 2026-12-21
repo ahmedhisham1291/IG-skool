@@ -1947,6 +1947,42 @@ $$;
 ALTER FUNCTION "public"."find_kid_code"("p_hash" "text") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."fresh_question_assessments"() RETURNS TABLE("assessment_id" "uuid")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with slots as (
+    select aq.assessment_id, aq.slot, count(*) as size
+    from public.assessment_questions aq
+    group by aq.assessment_id, aq.slot
+  ),
+  fresh as (
+    select s.assessment_id
+    from slots s
+    group by s.assessment_id
+    having bool_and(s.slot is not null and s.size >= 2)
+  )
+  select a.id
+  from public.assessments a
+  join fresh f on f.assessment_id = a.id
+  where public.strong_session()
+    and a.published
+    and case
+      when a.lesson_id is not null then public.lesson_is_live(a.lesson_id)
+      when a.section_id is not null then public.section_is_live(a.section_id)
+      else true
+    end
+  order by a.id
+$$;
+
+
+ALTER FUNCTION "public"."fresh_question_assessments"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."fresh_question_assessments"() IS 'Ids of the published assessments of live content, for a strong session, where every question sits in a slot of two or more, so each try draws new questions (D-25, adr 0115).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[] DEFAULT '{}'::"text"[]) RETURNS timestamp with time zone
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -8198,6 +8234,12 @@ GRANT ALL ON FUNCTION "public"."family_max_kids"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."find_kid_code"("p_hash" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."find_kid_code"("p_hash" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."fresh_question_assessments"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."fresh_question_assessments"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."fresh_question_assessments"() TO "service_role";
 
 
 
