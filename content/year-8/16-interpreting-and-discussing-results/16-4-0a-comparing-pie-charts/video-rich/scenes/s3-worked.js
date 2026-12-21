@@ -55,10 +55,10 @@
       );
       const lab = (a) => (i) => (i ? '' : `${a}°`);
       s += PIE.pie(t, {
-        cx: 330,
-        cy: 430,
-        r: 190,
-        fs: 44,
+        cx: 320,
+        cy: 450,
+        r: 230,
+        fs: 50,
         angles: [X.phone, 360 - X.phone],
         cols: TWO,
         at: { draw: tX, labels: tX + 1.6 },
@@ -69,10 +69,10 @@
         hl: { i: 0, a: tAns + 1.5, col: Work.GREEN_D },
       });
       s += PIE.pie(t, {
-        cx: 830,
-        cy: 430,
-        r: 190,
-        fs: 44,
+        cx: 850,
+        cy: 450,
+        r: 230,
+        fs: 50,
         angles: [Y.phone, 360 - Y.phone],
         cols: TWO,
         at: { draw: tY, labels: tY + 1.6 },
@@ -85,20 +85,20 @@
       s += PIE.legend(t, {
         a: tX + 1.0,
         names: ['Phone', 'Console or PC'],
-        x: 250,
-        y: 830,
-        gap: 340,
+        x: 240,
+        y: 890,
+        gap: 400,
         cols: TWO,
       });
       if (t > t16)
-        s += `<g opacity="${Work.fadeIn(t, t16 + 0.6).toFixed(3)}">${HUD.T(330, 750, `= ${X.n} phone players`, { size: 44, fill: Work.SKY_D })}</g>`;
+        s += `<g opacity="${Work.fadeIn(t, t16 + 0.6).toFixed(3)}">${HUD.T(320, 820, `= ${X.n} phone players`, { size: 50, fill: Work.SKY_D })}</g>`;
       if (t > t30)
-        s += `<g opacity="${Work.fadeIn(t, t30 + 0.6).toFixed(3)}">${HUD.T(830, 750, `= ${Y.n} phone players`, { size: 44, fill: Work.SKY_D })}</g>`;
+        s += `<g opacity="${Work.fadeIn(t, t30 + 0.6).toFixed(3)}">${HUD.T(850, 820, `= ${Y.n} phone players`, { size: 50, fill: Work.SKY_D })}</g>`;
       s += HUD.card(t, {
         a: tA,
-        x: 1100,
-        y: 180,
-        w: 740,
+        x: 1150,
+        y: 170,
+        w: 690,
         title: 'Working',
         rows: [
           {
@@ -107,7 +107,7 @@
               ['a  ', HUD.C.muted],
               ['144° > 120°: Club X', HUD.C.white],
             ],
-            size: 46,
+            size: 50,
           },
           {
             a: tXn + 1.4,
@@ -115,14 +115,14 @@
               ['b  ', HUD.C.muted],
               ['X: 144/360 = 2/5', HUD.C.white],
             ],
-            size: 46,
+            size: 50,
           },
-          { a: t16 + 0.4, segs: [['    2/5 × 40 = 16', HUD.C.white]], size: 46, gap: 8 },
-          { a: tYn + 1.4, segs: [['    Y: 120/360 = 1/3', HUD.C.white]], size: 46, gap: 12 },
+          { a: t16 + 0.4, segs: [['    2/5 × 40 = 16', HUD.C.white]], size: 50, gap: 8 },
+          { a: tYn + 1.4, segs: [['    Y: 120/360 = 1/3', HUD.C.white]], size: 50, gap: 12 },
           {
             a: t30 + 0.4,
             segs: [['    1/3 × 90 = 30: Club Y', HUD.C.successInk]],
-            size: 46,
+            size: 50,
             gap: 8,
           },
         ],

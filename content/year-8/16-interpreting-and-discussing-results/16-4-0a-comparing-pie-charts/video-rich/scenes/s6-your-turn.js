@@ -44,10 +44,10 @@
       let s = Board.board(t, { label: 'Exam style' });
       const lab = (a) => (i) => (i ? '' : `${a}°`);
       s += PIE.pie(t, {
-        cx: 300,
-        cy: 330,
-        r: 170,
-        fs: 42,
+        cx: 320,
+        cy: 360,
+        r: 210,
+        fs: 48,
         angles: [P.football, 360 - P.football],
         cols: TWO,
         at: { draw: tP + 0.5, labels: tP + 2.5 },
@@ -57,10 +57,10 @@
         totalAt: tP + 0.5,
       });
       s += PIE.pie(t, {
-        cx: 780,
-        cy: 330,
-        r: 170,
-        fs: 42,
+        cx: 850,
+        cy: 360,
+        r: 210,
+        fs: 48,
         angles: [Q.football, 360 - Q.football],
         cols: TWO,
         at: { draw: tQ + 0.5, labels: tQ + 2.5 },
@@ -73,13 +73,13 @@
         a: tP + 1.5,
         names: ['Football', 'Other sports'],
         x: 200,
-        y: 640,
-        gap: 340,
+        y: 690,
+        gap: 400,
         cols: TWO,
       });
       if (t > tWhich) {
         const k = Work.fadeIn(t, tWhich);
-        s += `<g opacity="${k.toFixed(3)}">${HUD.T(100, 750, '6', { anchor: 'start', size: 52 })}${HUD.T(160, 750, 'Which school has more students who', { anchor: 'start', fam: 'Inter', weight: 500, size: 40 })}${HUD.T(160, 805, 'chose football? Show your working.', { anchor: 'start', fam: 'Inter', weight: 500, size: 40 })}${HUD.T(1000, 860, '[3]', { anchor: 'end', fam: 'Inter', weight: 500, size: 38, fill: Work.INK2 })}</g>`;
+        s += `<g opacity="${k.toFixed(3)}">${HUD.T(100, 780, '6', { anchor: 'start', size: 52 })}${HUD.T(160, 780, 'Which school has more students who', { anchor: 'start', fam: 'Inter', weight: 500, size: 40 })}${HUD.T(160, 835, 'chose football? Show your working.', { anchor: 'start', fam: 'Inter', weight: 500, size: 40 })}${HUD.T(1060, 890, '[3]', { anchor: 'end', fam: 'Inter', weight: 500, size: 38, fill: Work.INK2 })}</g>`;
       }
       s += HUD.timedPill(t, 1440, 300, 'Your turn', 0.4, {
         tone: 'dark',
@@ -89,9 +89,9 @@
       s += HUD.pauseCard(t, tPause, S.lines[4].end - tPause, 1440, 420);
       s += HUD.card(t, {
         a: tReady + 0.4,
-        x: 1100,
-        y: 180,
-        w: 740,
+        x: 1150,
+        y: 170,
+        w: 690,
         title: 'Answer',
         rows: [
           {
@@ -100,19 +100,19 @@
               ['P  ', HUD.C.muted],
               ['140/360 × 180', HUD.C.white],
             ],
-            size: 48,
+            size: 52,
           },
-          { a: t70, segs: [['    = 140 ÷ 2 = 70', HUD.C.white]], size: 48, gap: 8 },
+          { a: t70, segs: [['    = 140 ÷ 2 = 70', HUD.C.white]], size: 52, gap: 8 },
           {
             a: tQw + 1.4,
             segs: [
               ['Q  ', HUD.C.muted],
               ['100/360 × 270', HUD.C.white],
             ],
-            size: 48,
+            size: 52,
           },
-          { a: t75, segs: [['    = ¾ × 100 = 75', HUD.C.white]], size: 48, gap: 8 },
-          { a: tSo, segs: [['Q has more, by 5', HUD.C.successInk]], size: 48 },
+          { a: t75, segs: [['    = ¾ × 100 = 75', HUD.C.white]], size: 52, gap: 8 },
+          { a: tSo, segs: [['Q has more, by 5', HUD.C.successInk]], size: 52 },
         ],
       });
       s += HUD.timedPill(t, 1440, 820, '1 mark each number, 1 for the conclusion', tMarks, {

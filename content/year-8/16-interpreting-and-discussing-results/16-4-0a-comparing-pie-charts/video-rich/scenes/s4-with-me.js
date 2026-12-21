@@ -32,10 +32,10 @@
         tNad = S.said("Nadeen's sector");
       let s = Board.board(t, { label: 'Student council: school trip vote' });
       s += PIE.pie(t, {
-        cx: 300,
-        cy: 350,
-        r: 180,
-        fs: 40,
+        cx: 320,
+        cy: 420,
+        r: 230,
+        fs: 50,
         angles: D.y8.angles,
         at: { draw: -3, labels: -3 },
         title: 'Year 8',
@@ -43,10 +43,10 @@
         totalAt: -3,
       });
       s += PIE.pie(t, {
-        cx: 780,
-        cy: 350,
-        r: 180,
-        fs: 40,
+        cx: 850,
+        cy: 420,
+        r: 230,
+        fs: 50,
         angles: D.y9.angles,
         at: { draw: -3, labels: -3 },
         title: 'Year 9',
@@ -54,21 +54,21 @@
         totalAt: -3,
         hl: { i: 0, a: tY9 + 1.5, col: Work.BRASS_D },
       });
-      s += PIE.legend(t, { a: -3, names: D.places, x: 140, y: 800, gap: 300 });
+      s += PIE.legend(t, { a: -3, names: D.places, x: 160, y: 880, gap: 330 });
       if (t > tY8)
-        s += `<g opacity="${Work.fadeIn(t, tY8 + 0.3).toFixed(3)}">${HUD.T(300, 700, 'Sokhna: 80', { size: 52, fill: Work.GREEN_D })}</g>`;
+        s += `<g opacity="${Work.fadeIn(t, tY8 + 0.3).toFixed(3)}">${HUD.T(320, 800, 'Sokhna: 80', { size: 60, fill: Work.GREEN_D })}</g>`;
       if (t > tSixty)
-        s += `<g opacity="${Work.fadeIn(t, tSixty).toFixed(3)}">${HUD.T(780, 700, 'Sokhna: 60', { size: 52, fill: Work.RED_D })}</g>`;
+        s += `<g opacity="${Work.fadeIn(t, tSixty).toFixed(3)}">${HUD.T(850, 800, 'Sokhna: 60', { size: 60, fill: Work.RED_D })}</g>`;
       s += HUD.card(t, {
         a: tFrac,
-        x: 1100,
-        y: 180,
-        w: 740,
+        x: 1150,
+        y: 170,
+        w: 690,
         title: 'Year 9, Sokhna',
         rows: [
-          { a: t38, segs: [['135/360 = 3/8', HUD.C.white]], size: 56 },
-          { a: tOf + 2.2, segs: [['160 ÷ 8 = 20', HUD.C.white]], size: 56 },
-          { a: t60, segs: [['3 × 20 = 60 students', HUD.C.successInk]], size: 56 },
+          { a: t38, segs: [['135/360 = 3/8', HUD.C.white]], size: 62 },
+          { a: tOf + 2.2, segs: [['160 ÷ 8 = 20', HUD.C.white]], size: 62 },
+          { a: t60, segs: [['3 × 20 = 60 students', HUD.C.successInk]], size: 62 },
         ],
       });
       s += HUD.timedPill(t, 1380, 900, 'Bigger sector, fewer students', tSo, {
