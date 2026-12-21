@@ -95,7 +95,8 @@
       "stem_md": "Eight students spent these minutes on a revision app: $30$, $45$, $25$, $50$, $40$, $35$, $20$, $55$. Find the median.",
       "answer_key": {
         "value": 37.5,
-        "units": ["minutes"]
+        "units": ["minutes"],
+        "allow_fraction": true
       },
       "solution_md": "Write the values in order: $20$, $25$, $30$, $35$, $40$, $45$, $50$, $55$.\n\nThere are $8$ values, so the median is half way between the $4$th and $5$th: $(35 + 40) \\div 2 = 37.5$.\n\nThe median is **$37.5$** minutes. Taking the middle of the list before ordering it gives a wrong answer.",
       "marks": 1,
@@ -182,10 +183,10 @@
     {
       "ref": "av13-meandiff-goals",
       "type": "numeric",
-      "stem_md": "The goals two teams scored in their matches:\n\n- Team A: $2$, $3$, $1$, $4$, $0$\n- Team B: $3$, $3$, $2$, $4$, $5$, $1$\n\nWhich team scored more goals per match on average, and by how many? Give the difference.",
+      "stem_md": "The goals two teams scored in their matches:\n\n- Team A: $2$, $3$, $1$, $4$, $0$\n- Team B: $3$, $3$, $2$, $4$, $5$, $1$\n\nBy how many goals per match is the higher mean bigger than the lower mean?",
       "answer_key": {
         "value": 1,
-        "units": ["goals"]
+        "units": ["goals", "more", "more goals"]
       },
       "solution_md": "Team A: mean $= 10 \\div 5 = 2$.\n\nTeam B: mean $= 18 \\div 6 = 3$.\n\nTeam B is higher on average, by $3 - 2 = 1$, so **$1$** goals. The groups have different sizes, so compare means, not totals.",
       "marks": 2,
@@ -198,7 +199,8 @@
       "stem_md": "The minutes two groups took to solve a puzzle:\n\n- Group A: $12$, $15$, $9$, $14$\n- Group B: $10$, $8$, $11$, $7$, $9$\n\nOn average, how many minutes longer did one group take than the other?",
       "answer_key": {
         "value": 3.5,
-        "units": ["minutes"]
+        "units": ["minutes", "more", "more minutes"],
+        "allow_fraction": true
       },
       "solution_md": "Group A: mean $= 50 \\div 4 = 12.5$.\n\nGroup B: mean $= 45 \\div 5 = 9$.\n\nGroup A is higher on average, by $12.5 - 9 = 3.5$, so **$3.5$** minutes. The groups have different sizes, so compare means, not totals.",
       "marks": 2,
@@ -208,105 +210,105 @@
     {
       "ref": "av15-meandiff-steps",
       "type": "numeric",
-      "stem_md": "The steps, in thousands, two friends walked each day:\n\n- Nour: $8$, $11$, $6$, $9$, $10$, $10$\n- Ziad: $12$, $7$, $13$, $8$\n\nOn average, how many thousand more steps a day did one friend walk than the other?",
+      "stem_md": "The steps two friends walked each day:\n\n- Nour: $8000$, $11\\,000$, $6000$, $9000$, $10\\,000$, $10\\,000$\n- Ziad: $12\\,000$, $7000$, $13\\,000$, $8000$\n\nOn average, how many more steps a day did one friend walk than the other?",
       "answer_key": {
-        "value": 1,
-        "units": ["thousand"]
+        "value": 1000,
+        "units": ["steps", "more", "more steps"]
       },
-      "solution_md": "Nour: mean $= 54 \\div 6 = 9$.\n\nZiad: mean $= 40 \\div 4 = 10$.\n\nZiad is higher on average, by $10 - 9 = 1$, so **$1$** thousand. The groups have different sizes, so compare means, not totals.",
+      "solution_md": "Nour: mean $= 54000 \\div 6 = 9000$.\n\nZiad: mean $= 40000 \\div 4 = 10000$.\n\nZiad is higher on average, by $10000 - 9000 = 1000$, so **$1000$** steps. The groups have different sizes, so compare means, not totals.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "averages", "comparing data"]
     },
     {
-      "ref": "av16-consistent-players",
+      "ref": "av16-both-players",
       "type": "mcq",
-      "stem_md": "Two players scored these points in five games:\n\n- Player A: $12$, $15$, $14$, $13$, $16$\n- Player B: $8$, $20$, $11$, $17$, $19$\n\nWhich is more consistent, and why?",
+      "stem_md": "Two players scored these points in five games:\n\n- Player A: $12$, $15$, $14$, $13$, $16$\n- Player B: $8$, $20$, $11$, $17$, $19$\n\nUse the mean and the range to compare them. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Player A, because its range is smaller"
+          "text_md": "Player A is higher on average and more consistent."
         },
         {
           "id": "b",
-          "text_md": "Player B, because its range is smaller"
+          "text_md": "Player A is higher on average and more varied."
         },
         {
           "id": "c",
-          "text_md": "Player A, because its mean is larger"
+          "text_md": "Player B is higher on average and more consistent."
         },
         {
           "id": "d",
-          "text_md": "Player B, because its mean is larger"
+          "text_md": "Player B is higher on average and more varied."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Means: Player A $70 \\div 5 = 14$; Player B $75 \\div 5 = 15$. So Player B is higher on average.\n\nRanges: Player A $16 - 12 = 4$; Player B $20 - 8 = 12$. The smaller range is the more consistent set.\n\nSo **Player B is higher on average and more varied**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "averages", "comparing data"]
+    },
+    {
+      "ref": "av17-both-cities",
+      "type": "mcq",
+      "stem_md": "The noon temperatures, in °C, on five days in two cities:\n\n- Aswan: $38$, $41$, $40$, $43$, $39$\n- Alexandria: $28$, $33$, $25$, $31$, $30$\n\nUse the mean and the range to compare them. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Aswan is higher on average and more consistent."
+        },
+        {
+          "id": "b",
+          "text_md": "Aswan is higher on average and more varied."
+        },
+        {
+          "id": "c",
+          "text_md": "Alexandria is higher on average and more consistent."
+        },
+        {
+          "id": "d",
+          "text_md": "Alexandria is higher on average and more varied."
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Ranges: Player A $16 - 12 = 4$; Player B $20 - 8 = 12$.\n\nThe smaller range means the values are closer together: more consistent. So **Player A**. An average says which is higher, not which is more consistent; Player B has the larger range.",
+      "solution_md": "Means: Aswan $201 \\div 5 = 40.2$; Alexandria $147 \\div 5 = 29.4$. So Aswan is higher on average.\n\nRanges: Aswan $43 - 38 = 5$; Alexandria $33 - 25 = 8$. The smaller range is the more consistent set.\n\nSo **Aswan is higher on average and more consistent**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "averages", "comparing data"]
+      "tags": ["level-2", "reasoning", "multi-step", "averages", "comparing data"]
     },
     {
-      "ref": "av17-varied-cities",
+      "ref": "av18-both-classes",
       "type": "mcq",
-      "stem_md": "The noon temperatures, in °C, on five days in two cities:\n\n- Aswan: $38$, $41$, $40$, $43$, $39$\n- Alexandria: $28$, $33$, $25$, $31$, $30$\n\nWhich is more varied, and why?",
+      "stem_md": "The test marks of five students in each of two classes:\n\n- Class 8A: $45$, $52$, $61$, $48$, $70$\n- Class 8B: $55$, $58$, $62$, $60$, $57$\n\nUse the mean and the range to compare them. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Aswan, because its range is larger"
+          "text_md": "Class 8A is higher on average and more consistent."
         },
         {
           "id": "b",
-          "text_md": "Alexandria, because its range is larger"
+          "text_md": "Class 8A is higher on average and more varied."
         },
         {
           "id": "c",
-          "text_md": "Aswan, because its mean is larger"
+          "text_md": "Class 8B is higher on average and more consistent."
         },
         {
           "id": "d",
-          "text_md": "Alexandria, because its mean is larger"
+          "text_md": "Class 8B is higher on average and more varied."
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "c"
       },
-      "solution_md": "Ranges: Aswan $43 - 38 = 5$; Alexandria $33 - 25 = 8$.\n\nThe larger range means the values are more spread out: more varied. So **Alexandria**. An average says which is higher, not which is more varied; Aswan has the smaller range.",
+      "solution_md": "Means: Class 8A $276 \\div 5 = 55.2$; Class 8B $292 \\div 5 = 58.4$. So Class 8B is higher on average.\n\nRanges: Class 8A $70 - 45 = 25$; Class 8B $62 - 55 = 7$. The smaller range is the more consistent set.\n\nSo **Class 8B is higher on average and more consistent**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "averages", "comparing data"]
-    },
-    {
-      "ref": "av18-varied-classes",
-      "type": "mcq",
-      "stem_md": "The test marks of five students in each of two classes:\n\n- Class 8A: $45$, $52$, $61$, $48$, $70$\n- Class 8B: $55$, $58$, $62$, $60$, $57$\n\nWhich is more varied, and why?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Class 8A, because its range is larger"
-        },
-        {
-          "id": "b",
-          "text_md": "Class 8B, because its range is larger"
-        },
-        {
-          "id": "c",
-          "text_md": "Class 8A, because its mean is larger"
-        },
-        {
-          "id": "d",
-          "text_md": "Class 8B, because its mean is larger"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "Ranges: Class 8A $70 - 45 = 25$; Class 8B $62 - 55 = 7$.\n\nThe larger range means the values are more spread out: more varied. So **Class 8A**. An average says which is higher, not which is more varied; Class 8B has the smaller range.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "reasoning", "averages", "comparing data"]
+      "tags": ["level-2", "reasoning", "multi-step", "averages", "comparing data"]
     },
     {
       "ref": "av19-totals-delivery",
@@ -401,7 +403,7 @@
     {
       "ref": "av22-best-pocket",
       "type": "mcq",
-      "stem_md": "Seven friends get this pocket money each week, in pounds: $100$, $120$, $110$, $100$, $130$, $115$, $900$. Which average best represents a typical amount?",
+      "stem_md": "Seven friends get this pocket money each week, in EGP: $100$, $120$, $110$, $100$, $130$, $115$, $900$. Which average best represents a typical amount?",
       "options": [
         {
           "id": "a",
@@ -423,7 +425,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The value $900$ is far from the rest and pulls the mean up to $225$, more than six of the seven friends get. The mode, $100$, is the lowest amount. The median, $115$, is the middle value and is not pulled by one extreme value.\n\nSo **the median** fits best. The range is not an average.",
+      "solution_md": "The value $900$ is far from the rest and pulls the mean up to $225$, more than six of the seven friends get. The mode, $100$, is shared by only $2$ of the $7$ friends and is the smallest amount, so it is not typical either. The median, $115$, is the middle value and is not pulled by one extreme value.\n\nSo **the median** fits best. The range is not an average.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "choosing an average", "averages", "comparing data"]
@@ -453,7 +455,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The $48$ pulls the mean up to about $12.8$ minutes, longer than five of the six players took. The median, $6$ minutes, is not pulled by one extreme value.\n\nSo **the median** fits best. The range measures spread, not a typical value.",
+      "solution_md": "The $48$ pulls the mean up to about $12.8$ minutes, longer than five of the six players took. The median, $6$ minutes, is not pulled by one extreme value. There are two modes, $5$ and $6$, so the mode does not give one typical value.\n\nSo **the median** fits best. The range measures spread, not a typical value.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "choosing an average", "averages", "comparing data"]
@@ -507,7 +509,8 @@
       "stem_md": "The times, in minutes, that two groups took to walk to a stadium:\n\n- Group A: $34$, $29$, $31$, $40$, $36$\n- Group B: $30$, $27$, $33$, $28$, $35$, $31$\n\nWork out the difference between the two medians.",
       "answer_key": {
         "value": 3.5,
-        "units": ["minutes"]
+        "units": ["minutes"],
+        "allow_fraction": true
       },
       "solution_md": "Group A in order: $29$, $31$, $34$, $36$, $40$; median $34$.\n\nGroup B in order: $27$, $28$, $30$, $31$, $33$, $35$; median $30.5$.\n\nDifference: $34 - 30.5 = 3.5$, so **$3.5$** minutes.",
       "marks": 2,
@@ -547,7 +550,7 @@
     {
       "ref": "x16-av-varied-prices",
       "type": "mcq",
-      "stem_md": "The prices, in pounds, of a phone case in five shops in two malls:\n\n- Mall P: $120$, $150$, $135$, $160$, $140$\n- Mall Q: $95$, $180$, $130$, $210$, $150$\n\nWhich is more varied, and why?",
+      "stem_md": "The prices, in EGP, of a phone case in five shops in two malls:\n\n- Mall P: $120$, $150$, $135$, $160$, $140$\n- Mall Q: $95$, $180$, $130$, $210$, $150$\n\nWhich is more varied, and why?",
       "options": [
         {
           "id": "a",
@@ -580,7 +583,8 @@
       "stem_md": "The table shows the goals a team scored in each of its matches this season, with the number of matches.\n\n- $0$ goals: $3$\n- $1$ goal: $5$\n- $2$ goals: $6$\n- $3$ goals: $4$\n- $4$ goals: $2$\n\nWork out the mean.",
       "answer_key": {
         "value": 1.85,
-        "units": ["goals"]
+        "units": ["goals"],
+        "allow_fraction": true
       },
       "solution_md": "Multiply each value by its frequency and add: $0 \\times 3 + 1 \\times 5 + 2 \\times 6 + 3 \\times 4 + 4 \\times 2 = 37$.\n\nThe number of values is the total frequency: $3 + 5 + 6 + 4 + 2 = 20$.\n\nMean $= 37 \\div 20 = 1.85$, so **$1.85$** goals. Dividing by the number of rows ($5$) is the usual mistake.",
       "marks": 3,
@@ -600,7 +604,8 @@
       "stem_md": "The table shows the number of phones in the homes of some students, with the number of homes.\n\n- $1$ phone: $4$\n- $2$ phones: $7$\n- $3$ phones: $6$\n- $4$ phones: $3$\n\nWork out the mean.",
       "answer_key": {
         "value": 2.4,
-        "units": ["phones"]
+        "units": ["phones"],
+        "allow_fraction": true
       },
       "solution_md": "Multiply each value by its frequency and add: $1 \\times 4 + 2 \\times 7 + 3 \\times 6 + 4 \\times 3 = 48$.\n\nThe number of values is the total frequency: $4 + 7 + 6 + 3 = 20$.\n\nMean $= 48 \\div 20 = 2.4$, so **$2.4$** phones. Dividing by the number of rows ($4$) is the usual mistake.",
       "marks": 3,
@@ -679,15 +684,15 @@
         "slot": 5
       },
       {
-        "ref": "av16-consistent-players",
+        "ref": "av16-both-players",
         "slot": 6
       },
       {
-        "ref": "av17-varied-cities",
+        "ref": "av17-both-cities",
         "slot": 6
       },
       {
-        "ref": "av18-varied-classes",
+        "ref": "av18-both-classes",
         "slot": 6
       },
       {

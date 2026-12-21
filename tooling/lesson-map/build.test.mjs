@@ -178,6 +178,7 @@ test('every lesson that was made says in its summary what the map says it is', (
 // W207 map fixes. L9-1.3b's questions are powers of negative numbers, not negative indices.
 test('L9-1.3b promises what its quiz asks: powers of negative numbers', () => {
   const pack = packs().get(map.applied['L9-1.3b']);
+  assert.equal(pack.lesson.title, 'Powers of negative numbers');
   assert.doesNotMatch(pack.lesson.summary, /negative ind/i);
   assert.match(pack.lesson.summary, /powers of negative numbers/);
   for (const { ref } of pack.quiz.questions) {
@@ -187,16 +188,21 @@ test('L9-1.3b promises what its quiz asks: powers of negative numbers', () => {
   }
 });
 
-// L8-7.6a keeps its adding and subtracting questions; the commutative law went to 7.6b
-// (reordering) and the estimates of mixed-number products to 7.4a's bank.
+// L8-7.6a's quiz is 8 slots on adding and subtracting fractions; the commutative law went to 7.6b
+// (reordering), the estimates of mixed-number products to 7.4a's bank, the brackets question to
+// 7.6a's bank.
 test('L8-7.6a quiz holds its own topic; moved questions live in their lessons', () => {
   const p = packs();
   const quizRefs = (id) => p.get(map.applied[id]).quiz.questions.map((q) => q.ref);
-  assert.deepEqual(quizRefs('L8-7.6a'), [
-    'fe-q13-related-subtract',
-    'fe-q14-cross-add',
-    'fe-q16-brackets-first',
-  ]);
+  const p76a = p.get(map.applied['L8-7.6a']);
+  const slots = new Set(p76a.quiz.questions.map((q) => q.slot));
+  assert.equal(slots.size, 8);
+  for (const ref of quizRefs('L8-7.6a'))
+    assert.ok(
+      p76a.questions.find((q) => q.ref === ref).tags.includes('adding and subtracting'),
+      `${ref} adds or subtracts fractions`,
+    );
+  assert.ok(!quizRefs('L8-7.6a').includes('fe-q16-brackets-first'));
   assert.ok(quizRefs('L8-7.6b').includes('fe-e02-which-law'));
   const l74a = p.get('year-8/07-fractions/7-4-0a-multiplying-by-a-mixed-number');
   const bank = l74a.questions.map((q) => q.ref);

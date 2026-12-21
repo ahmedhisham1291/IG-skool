@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Choosing a chart",
     "summary": "Choose the best diagram for a set of data.",
-    "notes_md": "## Remember\n\nAsk two questions: **what kind of data** is it, and **what question** should the chart answer?\n\n## Key points\n\n- Bar chart: compare categories.\n- Pie chart: parts of one whole.\n- Time series graph: change over time.\n- Frequency diagram: grouped continuous data, bars touching.\n- Stem-and-leaf diagram: every value, with a key.\n\n## Example\n\nFarida records the noon temperature every day for two weeks.\n\nIt changes over time, so a time series graph fits best.\n\n## Watch out\n\nDo not join categories with a line: a line from \"chess\" to \"drama\" means nothing. Use a bar chart.\n",
+    "notes_md": "## Remember\n\nAsk two questions: **what kind of data** is it, and **what question** should the chart answer?\n\n## Key points\n\n- Bar chart: compare categories; a dual bar chart compares two sets side by side.\n- Compound bar chart: each part and the total, in one bar.\n- Pie chart: parts of one whole. Time series graph: change over time.\n- Scatter graph: two measurements of the same things, one point each.\n- Frequency diagram: grouped data in equal classes. Stem-and-leaf diagram: every value, with a key.\n\n## Example\n\nFarida records the noon temperature every day for two weeks.\n\nIt changes over time, so a time series graph fits best.\n\n## Watch out\n\nDo not join categories with a line: a line from \"chess\" to \"drama\" means nothing. Use a bar chart.",
     "mistakes": [
       {
         "wrong_md": "A line graph for favourite clubs.",
@@ -131,7 +131,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Colours are categorical: there is nothing halfway between red and blue, so a line joining them shows nothing. A bar chart, or a pie chart, fits categorical data. A frequency diagram is for grouped continuous data, so (d) is wrong too.",
+      "solution_md": "Colours are categorical: there is nothing halfway between red and blue, so a line joining them shows nothing. A bar chart, or a pie chart, fits categorical data. A frequency diagram is for grouped data in equal classes, not for colours, so (d) is wrong too.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "find the mistake", "reasoning", "representing data", "choosing a chart"]
@@ -393,7 +393,7 @@
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "A **pie chart** compares the proportion of each sector with the whole amount. That is what this question needs.\n\nA **frequency diagram** compares continuous data in equal classes, with the bars touching. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "solution_md": "A **pie chart** compares the proportion of each sector with the whole amount. That is what this question needs.\n\nA **frequency diagram** shows grouped data in equal classes: the bars touch for continuous data and have equal gaps for discrete data. A **time series graph** shows how data changes over time. Neither does the job here.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
@@ -669,43 +669,43 @@
       "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
     },
     {
-      "ref": "ch14-group-race",
+      "ref": "rd07-frequency-diagram",
       "type": "mcq",
-      "stem_md": "The times of $50$ runners in a $5$ km race are grouped into equal classes of $5$ minutes. A club wants to compare how many runners are in each class. Which fits best?",
+      "stem_md": "A farmer weighs $40$ watermelons and groups the masses as $2 \\le m < 4$, $4 \\le m < 6$, $6 \\le m < 8$ and $8 \\le m < 10$ kg. Which chart fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A bar chart with gaps between the bars"
+        },
+        {
+          "id": "b",
+          "text_md": "A frequency diagram with the bars touching"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A pie chart with one sector for each watermelon"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Mass is continuous and the groups meet: $4$ kg ends one group and begins the next. So the bars of a frequency diagram touch, with no gaps. Gaps would suggest that some masses are impossible. A time series graph is for change over time, and $40$ sectors would make a pie chart unreadable.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "frequency diagrams"]
+    },
+    {
+      "ref": "rd11-stem-leaf-why",
+      "type": "mcq",
+      "stem_md": "A teacher has the marks of $25$ students in a test. She wants a diagram that shows the shape of the marks and still keeps every mark. Which fits best?",
       "options": [
         {
           "id": "a",
           "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "c",
-          "text_md": "A dual bar chart"
-        },
-        {
-          "id": "d",
-          "text_md": "A frequency diagram"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      },
-      "solution_md": "A **frequency diagram** compares continuous data in equal classes, with the bars touching. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **time series graph** shows how data changes over time. Neither does the job here.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "ch15-group-scores",
-      "type": "mcq",
-      "stem_md": "A teacher has the scores out of $50$ of $28$ students. She wants to see them grouped, but still see every score. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A time series graph"
         },
         {
           "id": "b",
@@ -713,7 +713,7 @@
         },
         {
           "id": "c",
-          "text_md": "A pie chart"
+          "text_md": "A time series graph"
         },
         {
           "id": "d",
@@ -723,10 +723,10 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "A **stem-and-leaf diagram** shows the data grouped, but you still see the actual values. That is what this question needs.\n\nA **time series graph** shows how data changes over time. A **pie chart** compares the proportion of each sector with the whole amount. Neither does the job here.",
+      "solution_md": "A stem-and-leaf diagram keeps every value, and its rows of leaves show the shape like a bar chart turned on its side. A pie chart and a compound bar chart lose the single values, and a time series graph is for change over time.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
     },
     {
       "ref": "ch16-group-bags",
@@ -753,7 +753,7 @@
       "answer_key": {
         "correct": "d"
       },
-      "solution_md": "A **frequency diagram** compares continuous data in equal classes, with the bars touching. That is what this question needs.\n\nA **scatter graph** compares two sets of data about the same people or things, one point each. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "solution_md": "A **frequency diagram** shows grouped data in equal classes: the bars touch for continuous data and have equal gaps for discrete data. That is what this question needs.\n\nA **scatter graph** compares two sets of data about the same people or things, one point each. A **time series graph** shows how data changes over time. Neither does the job here.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
@@ -817,6 +817,66 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "find the mistake", "reasoning", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "rd27-choose-stem-leaf",
+      "type": "mcq",
+      "stem_md": "A coach has the long-jump distances of $18$ students, in centimetres. He wants to see every distance and the shape of the data in one diagram. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Only the stem-and-leaf diagram keeps every value and also shows the shape. The others lose the single values, and a time series graph is for change over time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
+    },
+    {
+      "ref": "x16-sl-choose",
+      "type": "mcq",
+      "stem_md": "A swimming coach has the times, in seconds, of $22$ swimmers. She wants one diagram that keeps every time and still shows how the times are spread. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A dual bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **stem-and-leaf diagram** groups the times by their stems, so the spread shows, and keeps every single time as a leaf. A pie chart shows parts of a whole, and a time series graph shows change over time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "stem-and-leaf", "representing data", "choosing a chart"]
     },
     {
       "ref": "x16-ch-time-tomatoes",
@@ -1045,11 +1105,11 @@
         "slot": 6
       },
       {
-        "ref": "ch14-group-race",
+        "ref": "rd07-frequency-diagram",
         "slot": 7
       },
       {
-        "ref": "ch15-group-scores",
+        "ref": "rd11-stem-leaf-why",
         "slot": 7
       },
       {

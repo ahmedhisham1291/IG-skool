@@ -43,7 +43,7 @@
       "stem_md": "School A has $240$ students and School B has $480$. In each school's pie chart, the sector for walking to school is $90^\\circ$. How many more students walk to school at School B than at School A?",
       "answer_key": {
         "value": 60,
-        "units": ["students", "pupils", "people"]
+        "units": ["students", "pupils", "people", "more", "more students"]
       },
       "solution_md": "$90^\\circ$ is $\\frac{90}{360} = \\frac{1}{4}$ of each pie. School A: $\\frac{1}{4} \\times 240 = 60$. School B: $\\frac{1}{4} \\times 480 = 120$. $120 - 60 = 60$ more. The sectors are the same size, but they stand for different numbers, because the schools are different sizes; the answer is not $0$.",
       "marks": 2,
@@ -82,7 +82,7 @@
       "stem_md": "Club A has $90$ members and Club B has $150$. In Club A's pie chart the sector for members who cycle is $100^\\circ$; in Club B's it is $72^\\circ$. How many more members cycle in Club B than in Club A?",
       "answer_key": {
         "value": 5,
-        "units": ["members", "people"]
+        "units": ["members", "people", "more", "more members"]
       },
       "solution_md": "Club A: $\\frac{100}{360} \\times 90 = 25$. Club B: $\\frac{72}{360} \\times 150 = \\frac{1}{5} \\times 150 = 30$. $30 - 25 = 5$ more in Club B, even though its sector is smaller.",
       "marks": 2,
@@ -275,7 +275,7 @@
       "stem_md": "A running club has $150$ members and a cycling club has $400$. In each club's pie chart, the sector for members under $16$ is $72^\\circ$. How many more members under $16$ does the cycling club have than the running club?",
       "answer_key": {
         "value": 50,
-        "units": ["members"]
+        "units": ["members", "more", "more members"]
       },
       "solution_md": "Work out each number before you compare.\n\nRunning club: $\\frac{72}{360} \\times 150 = \\frac{1}{5} \\times 150 = 30$\n\nCycling club: $\\frac{72}{360} \\times 400 = \\frac{1}{5} \\times 400 = 80$\n\n$80 - 30 = 50$, so **$50$** more. The sectors are the same size, but the totals are not, so the numbers differ.",
       "marks": 2,
@@ -288,7 +288,7 @@
       "stem_md": "School A has $210$ Year 8 students and School B has $330$. In each school's pie chart, the sector for students who take the bus is $120^\\circ$. How many more students take the bus at School B than at School A?",
       "answer_key": {
         "value": 40,
-        "units": ["students"]
+        "units": ["students", "more", "more students"]
       },
       "solution_md": "Work out each number before you compare.\n\nSchool A: $\\frac{120}{360} \\times 210 = \\frac{1}{3} \\times 210 = 70$\n\nSchool B: $\\frac{120}{360} \\times 330 = \\frac{1}{3} \\times 330 = 110$\n\n$110 - 70 = 40$, so **$40$** more. The sectors are the same size, but the totals are not, so the numbers differ.",
       "marks": 2,
@@ -301,7 +301,7 @@
       "stem_md": "Gym A has $360$ members and Gym B has $200$. In Gym A's pie chart the sector for members who swim is $50^\\circ$; in Gym B's it is $108^\\circ$. How many more members swim at Gym B than at Gym A?",
       "answer_key": {
         "value": 10,
-        "units": ["members"]
+        "units": ["members", "more", "more members"]
       },
       "solution_md": "Work out each number before you compare.\n\nGym A: $\\frac{50}{360} \\times 360 = \\frac{5}{36} \\times 360 = 50$\n\nGym B: $\\frac{108}{360} \\times 200 = \\frac{3}{10} \\times 200 = 60$\n\n$60 - 50 = 10$, so **$10$** more. Comparing the angles alone does not answer the question.",
       "marks": 2,
@@ -314,7 +314,7 @@
       "stem_md": "On Friday a cinema sold $80$ tickets and on Saturday $270$. In Friday's pie chart the sector for the action film is $135^\\circ$; in Saturday's it is $48^\\circ$. How many more tickets for the action film were sold on Saturday than on Friday?",
       "answer_key": {
         "value": 6,
-        "units": ["tickets"]
+        "units": ["tickets", "more", "more tickets"]
       },
       "solution_md": "Work out each number before you compare.\n\nFriday: $\\frac{135}{360} \\times 80 = \\frac{3}{8} \\times 80 = 30$\n\nSaturday: $\\frac{48}{360} \\times 270 = \\frac{2}{15} \\times 270 = 36$\n\n$36 - 30 = 6$, so **$6$** more. Comparing the angles alone does not answer the question.",
       "marks": 2,
@@ -569,7 +569,7 @@
       "stem_md": "Café A served $240$ drinks on Friday and Café B served $400$. In Café A's pie chart the sector for iced coffee is $135^\\circ$; in Café B's it is $99^\\circ$. How many more iced coffees did Café B serve than Café A?",
       "answer_key": {
         "value": 20,
-        "units": ["drinks"]
+        "units": ["drinks", "more", "more drinks"]
       },
       "solution_md": "Work out each number before you compare.\n\nCafé A: $\\frac{135}{360} \\times 240 = \\frac{3}{8} \\times 240 = 90$\n\nCafé B: $\\frac{99}{360} \\times 400 = \\frac{11}{40} \\times 400 = 110$\n\n$110 - 90 = 20$, so **$20$** more. Comparing the angles alone does not answer the question.",
       "marks": 2,
@@ -612,7 +612,7 @@
       "stem_md": "A pie chart shows how $720$ students get to school. The walking sector is $15^\\circ$ bigger than the cycling sector. How many more students walk than cycle?",
       "answer_key": {
         "value": 30,
-        "units": ["students"]
+        "units": ["students", "more", "more students"]
       },
       "solution_md": "A difference of $15^\\circ$ is $\\frac{15}{360} = \\frac{1}{24}$ of the circle.\n\n$\\frac{1}{24} \\times 720 = 30$, so **$30$** more students walk. You do not need either sector's own size.",
       "marks": 1,

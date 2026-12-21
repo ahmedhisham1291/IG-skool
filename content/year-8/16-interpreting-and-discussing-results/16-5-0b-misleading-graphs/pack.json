@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Misleading graphs",
     "summary": "Spot what makes a graph misleading.",
-    "notes_md": "## Remember\n\nA graph can mislead by its **shape**. Always **read the numbers**, not the size of the bars or pictures.\n\n## Key points\n\n- Check where the vertical axis starts: not from zero makes small changes look big.\n- Check the scale steps are equal.\n- Check the labels and units.\n- A picture twice as tall and twice as wide looks four times as big.\n\n## Example\n\nSales of $64$ and $72$, axis starting at $60$.\n\nThe bars show $4$ and $12$: the taller looks $3$ times as tall, but ${72 \\div 64}$ is only about ${1.1}$.\n\n## Watch out\n\nDoubling the height and the width makes a picture ${2 \\times 2 = 4}$ times as big, not twice.\n",
+    "notes_md": "## Remember\n\nA graph can mislead by its **shape**. Always **read the numbers**, not the size of the bars or pictures.\n\n## Key points\n\n- On a bar chart the axis must start at zero: a cut axis makes small differences look big.\n- Check the scale steps are equal.\n- Check the labels and units.\n- A picture twice as tall and twice as wide looks four times as big.\n\n## Example\n\nSales of $64$ and $72$, axis starting at $60$.\n\nThe bars show $4$ and $12$: the taller looks $3$ times as tall, but ${72 \\div 64}$ is only about ${1.1}$.\n\n## Watch out\n\nDoubling the height and the width makes a picture ${2 \\times 2 = 4}$ times as big, not twice.\n",
     "mistakes": [
       {
         "wrong_md": "The taller bar is $3$ times the shorter, so sales were $3$ times as high.",
@@ -194,7 +194,7 @@
         "value": 4,
         "kind": "multiplier"
       },
-      "solution_md": "With the axis starting at $44$, each bar shows only the part above $44$.\n\nShorter bar: $48 - 44 = 4$. Taller bar: $60 - 44 = 16$.\n\n$16 \\div 4 = 4$, so the taller bar looks **$4$** times as tall. Really, $60 \\div 48$ is only about $1.3$.",
+      "solution_md": "With the axis starting at $44$, each bar shows only the part above $44$.\n\nShorter bar: $48 - 44 = 4$. Taller bar: $60 - 44 = 16$.\n\n$16 \\div 4 = 4$, so the taller bar looks **$4$** times as tall. Really, $60 \\div 48 = 1.25$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
@@ -662,14 +662,14 @@
       "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]
     },
     {
-      "ref": "x16-mg-picture-four",
+      "ref": "x16-mg-picture-five",
       "type": "numeric",
-      "stem_md": "A poster shows a box of trainers for each year. Sales went from $500$ pairs to $2000$ pairs, so the second box is drawn $4$ times as tall and $4$ times as wide. How many times as big is the area of the second picture?",
+      "stem_md": "A poster shows a box of trainers for each year. Sales went from $400$ pairs to $2000$ pairs, so the second box is drawn $5$ times as tall and $5$ times as wide. How many times as big is the area of the second picture?",
       "answer_key": {
-        "value": 16,
+        "value": 25,
         "kind": "multiplier"
       },
-      "solution_md": "The area of a picture is its height times its width. Making it $4$ times as tall and $4$ times as wide multiplies the area by $4 \\times 4 = 16$.\n\nSo it looks **$16$** times as big, not $4$ times.",
+      "solution_md": "The area of a picture is its height times its width. Making it $5$ times as tall and $5$ times as wide multiplies the area by $5 \\times 5 = 25$.\n\nSo it looks **$25$** times as big, not $5$ times.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "representing data", "misleading graphs"]

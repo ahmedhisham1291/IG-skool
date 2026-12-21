@@ -64,34 +64,34 @@
       "tags": ["level-1", "fluency", "key", "stem-and-leaf"]
     },
     {
-      "ref": "rd11-stem-leaf-why",
+      "ref": "sl23-why-ordered",
       "type": "mcq",
-      "stem_md": "A teacher has the marks of $25$ students in a test. She wants a diagram that shows the shape of the marks and still keeps every mark. Which fits best?",
+      "stem_md": "Why are the leaves of a stem-and-leaf diagram written in order, from smallest to largest?",
       "options": [
         {
           "id": "a",
-          "text_md": "A pie chart"
+          "text_md": "So that the key is not needed"
         },
         {
           "id": "b",
-          "text_md": "A stem-and-leaf diagram"
+          "text_md": "So that every row has the same number of leaves"
         },
         {
           "id": "c",
-          "text_md": "A time series graph"
+          "text_md": "So that the values can be read in order of size, and the median, mode and range found quickly"
         },
         {
           "id": "d",
-          "text_md": "A compound bar chart"
+          "text_md": "So that the stems go up in tens"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "c"
       },
-      "solution_md": "A stem-and-leaf diagram keeps every value, and its rows of leaves show the shape like a bar chart turned on its side. A pie chart and a compound bar chart lose the single values, and a time series graph is for change over time.",
+      "solution_md": "An **ordered** diagram lists every value in order of size. Then the smallest and largest values (for the range), repeated values (for the mode) and the middle value (for the median) can be read straight off. A key is still needed.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
     },
     {
       "ref": "sl03-needs-key",
@@ -263,7 +263,8 @@
       "stem_md": "The stem-and-leaf diagram shows the marks out of $60$ of $16$ students in a test.\n\n- $2 \\mid 1\\ 8$\n- $3 \\mid 3\\ 5\\ 8\\ 8$\n- $4 \\mid 2\\ 4\\ 7\\ 9\\ 9\\ 9$\n- $5 \\mid 1\\ 4\\ 6\\ 8$\n- Key: $4 \\mid 2$ means $42$ marks\n\nFind the median.",
       "answer_key": {
         "value": 45.5,
-        "units": ["marks"]
+        "units": ["marks"],
+        "allow_fraction": true
       },
       "solution_md": "There are $16$ values, already in order. The median is half way between the $8$th and $9$th values.\n\nThey are $44$ and $47$, so the median is $(44 + 47) \\div 2 = 45.5$.\n\nThe median is **$45.5$** marks.",
       "marks": 2,
@@ -439,66 +440,6 @@
       "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
     },
     {
-      "ref": "rd27-choose-stem-leaf",
-      "type": "mcq",
-      "stem_md": "A coach has the long-jump distances of $18$ students, in centimetres. He wants to see every distance and the shape of the data in one diagram. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "c",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "d",
-          "text_md": "A compound bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "Only the stem-and-leaf diagram keeps every value and also shows the shape. The others lose the single values, and a time series graph is for change over time.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
-    },
-    {
-      "ref": "x16-sl-choose",
-      "type": "mcq",
-      "stem_md": "A swimming coach has the times, in seconds, of $22$ swimmers. She wants one diagram that keeps every time and still shows how the times are spread. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "c",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "d",
-          "text_md": "A dual bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A **stem-and-leaf diagram** groups the times by their stems, so the spread shows, and keeps every single time as a leaf. A pie chart shows parts of a whole, and a time series graph shows change over time.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "choosing a chart", "stem-and-leaf"]
-    },
-    {
       "ref": "rd46-stem-leaf-median",
       "type": "numeric",
       "stem_md": "The stem-and-leaf diagram shows the minutes $11$ students spent reading one evening.\n\n- $1 \\mid 5\\ 8$\n- $2 \\mid 0\\ 3\\ 3\\ 7$\n- $3 \\mid 1\\ 4\\ 6$\n- $4 \\mid 2\\ 2$\n- Key: $2 \\mid 5$ means $25$ minutes\n\nFind the median time in minutes.",
@@ -506,7 +447,7 @@
         "value": 27,
         "units": ["minutes"]
       },
-      "solution_md": "In order the times are $15, 18, 20, 23, 23, 27, 31, 34, 36, 42, 42$. There are $11$ values, so the median is the $6$th: $27$ minutes. The mode is $23$ or $42$ (each twice), which is not what is asked.",
+      "solution_md": "In order the times are $15, 18, 20, 23, 23, 27, 31, 34, 36, 42, 42$. There are $11$ values, so the median is the $6$th: $27$ minutes. The data has two modes, $23$ and $42$ (each twice), which is not what is asked.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "stem-and-leaf", "median"]
@@ -543,7 +484,8 @@
       "stem_md": "The stem-and-leaf diagram shows the goals scored by each of the $8$ teams in a school football league.\n\n- $2 \\mid 3\\ 7$\n- $3 \\mid 1\\ 4\\ 4\\ 8$\n- $4 \\mid 2\\ 7$\n- Key: $3 \\mid 4$ means $34$ goals\n\nWork out the mean.",
       "answer_key": {
         "value": 34.5,
-        "units": ["goals"]
+        "units": ["goals"],
+        "allow_fraction": true
       },
       "solution_md": "Read every value from the diagram using the key, then add them: the total is $276$.\n\nThere are $8$ values, so the mean is $276 \\div 8 = 34.5$, **$34.5$** goals. Working out a mean for each row and averaging those means gives a wrong answer when the rows hold different numbers of values.",
       "marks": 3,
@@ -567,7 +509,7 @@
         "slot": 1
       },
       {
-        "ref": "rd11-stem-leaf-why",
+        "ref": "sl23-why-ordered",
         "slot": 2
       },
       {

@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Time series graphs",
     "summary": "Draw and read a time series graph and its trend.",
-    "notes_md": "## Remember\n\nA **time series graph** shows how data changes over time: points plotted at regular times and joined by straight lines.\n\n## Key points\n\n- Time goes on the horizontal axis.\n- Plot each point accurately, then join the points with straight lines.\n- The **trend** is how the data changes over the whole period.\n- A value read between two points is only an estimate.\n\n## Example\n\nA phone is worth $18\\,000$ pounds new and $13\\,500$ pounds after one year.\n\nAfter half a year: ${(18\\,000 + 13\\,500) \\div 2 = 15\\,750}$ pounds, an estimate.\n\n## Watch out\n\nThe biggest rise is the steepest line going up, not the highest point.",
+    "notes_md": "## Remember\n\nA **time series graph** shows how data changes over time: points plotted at regular times and joined by straight lines.\n\n## Key points\n\n- Time goes on the horizontal axis.\n- Plot each point accurately, then join the points with straight lines.\n- The **trend** is how the data changes over the whole period.\n- A value read between two points is only an estimate.\n\n## Example\n\nA phone is worth $18\\,000$ EGP new and $13\\,500$ EGP after one year.\n\nAfter half a year: ${(18\\,000 + 13\\,500) \\div 2 = 15\\,750}$ EGP, an estimate.\n\n## Watch out\n\nThe biggest rise is the steepest line going up, not the highest point.",
     "mistakes": [
       {
         "wrong_md": "Time on the vertical axis.",
@@ -207,7 +207,7 @@
     {
       "ref": "ts07-fall-phone",
       "type": "numeric",
-      "stem_md": "A time series graph shows the value of a phone, in pounds, at the end of each year after it was bought:\n\n- Year 0: $18\\,000$ EGP\n- Year 1: $13\\,500$ EGP\n- Year 2: $10\\,500$ EGP\n- Year 3: $8700$ EGP\n- Year 4: $7500$ EGP\n\nWhat was the biggest fall in value from one year to the next?",
+      "stem_md": "A time series graph shows the value of a phone, in EGP, at the end of each year after it was bought:\n\n- Year 0: $18\\,000$ EGP\n- Year 1: $13\\,500$ EGP\n- Year 2: $10\\,500$ EGP\n- Year 3: $8700$ EGP\n- Year 4: $7500$ EGP\n\nWhat was the biggest fall in value from one year to the next? Give the size of the fall.",
       "answer_key": {
         "value": 4500,
         "units": ["EGP"]
@@ -220,7 +220,7 @@
     {
       "ref": "ts08-fall-data",
       "type": "numeric",
-      "stem_md": "A time series graph shows the data, in GB, left on Nour's monthly bundle every five days:\n\n- Day 0: $40$ GB\n- Day 5: $33$ GB\n- Day 10: $29$ GB\n- Day 15: $18$ GB\n- Day 20: $12$ GB\n- Day 25: $9$ GB\n\nWhat was the biggest fall in data left between two neighbouring points?",
+      "stem_md": "A time series graph shows the data, in GB, left on Nour's monthly bundle every five days:\n\n- Day 0: $40$ GB\n- Day 5: $33$ GB\n- Day 10: $29$ GB\n- Day 15: $18$ GB\n- Day 20: $12$ GB\n- Day 25: $9$ GB\n\nWhat was the biggest fall in data left between two neighbouring points? Give the size of the fall.",
       "answer_key": {
         "value": 11,
         "units": ["GB"]
@@ -233,7 +233,7 @@
     {
       "ref": "ts09-fall-cafe",
       "type": "numeric",
-      "stem_md": "A time series graph shows the visitors to a beach café each month:\n\n- Jul: $950$ visitors\n- Aug: $1020$ visitors\n- Sep: $760$ visitors\n- Oct: $540$ visitors\n- Nov: $390$ visitors\n- Dec: $310$ visitors\n\nWhat was the biggest fall in visitors from one month to the next?",
+      "stem_md": "A time series graph shows the visitors to a beach café each month:\n\n- Jul: $950$ visitors\n- Aug: $1020$ visitors\n- Sep: $760$ visitors\n- Oct: $540$ visitors\n- Nov: $390$ visitors\n- Dec: $310$ visitors\n\nWhat was the biggest fall in visitors from one month to the next? Give the size of the fall.",
       "answer_key": {
         "value": 260,
         "units": ["visitors"]
@@ -259,7 +259,7 @@
     {
       "ref": "ts11-mid-scooter",
       "type": "numeric",
-      "stem_md": "A time series graph shows the value of a scooter, in pounds. The point for 2 years is at $42\\,000$ and the point for 3 years is at $36\\,000$, joined by a straight line. Estimate its value after $2\\frac{1}{2}$ years.",
+      "stem_md": "A time series graph shows the value of a scooter, in EGP. The point for 2 years is at $42\\,000$ and the point for 3 years is at $36\\,000$, joined by a straight line. Estimate its value after $2\\frac{1}{2}$ years.",
       "answer_key": {
         "value": 39000,
         "units": ["EGP"]
@@ -315,7 +315,7 @@
     {
       "ref": "ts14-trend-down",
       "type": "mcq",
-      "stem_md": "A time series graph shows the price, in pounds, of last year's football boots each month after a new model came out:\n\n- Mar: $3200$ EGP\n- Apr: $2900$ EGP\n- May: $2650$ EGP\n- Jun: $2400$ EGP\n- Jul: $2100$ EGP\n\nWhich describes the trend?",
+      "stem_md": "A time series graph shows the price, in EGP, of last year's football boots each month after a new model came out:\n\n- Mar: $3200$ EGP\n- Apr: $2900$ EGP\n- May: $2650$ EGP\n- Jun: $2400$ EGP\n- Jul: $2100$ EGP\n\nWhich describes the trend?",
       "options": [
         {
           "id": "a",
@@ -375,7 +375,7 @@
     {
       "ref": "ts16-high-canteen",
       "type": "numeric",
-      "stem_md": "A time series graph shows the school canteen's profit each year, in thousands of pounds:\n\n- 2019: $42$ thousand EGP\n- 2020: $18$ thousand EGP\n- 2021: $35$ thousand EGP\n- 2022: $51$ thousand EGP\n- 2023: $47$ thousand EGP\n\nIn which year was the profit highest?",
+      "stem_md": "A time series graph shows the school canteen's profit each year, in thousands of EGP:\n\n- 2019: $42$ thousand EGP\n- 2020: $18$ thousand EGP\n- 2021: $35$ thousand EGP\n- 2022: $51$ thousand EGP\n- 2023: $47$ thousand EGP\n\nIn which year was the profit highest?",
       "answer_key": {
         "value": 2022
       },
@@ -501,7 +501,7 @@
     {
       "ref": "ts22-trend-phone-less",
       "type": "mcq",
-      "stem_md": "A time series graph shows the value of a phone, in pounds, each year after it was bought:\n\n- Year 0: $18\\,000$ EGP\n- Year 1: $13\\,500$ EGP\n- Year 2: $10\\,500$ EGP\n- Year 3: $8700$ EGP\n- Year 4: $7500$ EGP\n\nWhich describes the trend?",
+      "stem_md": "A time series graph shows the value of a phone, in EGP, each year after it was bought:\n\n- Year 0: $18\\,000$ EGP\n- Year 1: $13\\,500$ EGP\n- Year 2: $10\\,500$ EGP\n- Year 3: $8700$ EGP\n- Year 4: $7500$ EGP\n\nWhich describes the trend?",
       "options": [
         {
           "id": "a",
@@ -591,7 +591,7 @@
     {
       "ref": "x16-ts-trend-ticket",
       "type": "mcq",
-      "stem_md": "A time series graph shows the price, in pounds, of a match ticket each season:\n\n- 2020: $150$ EGP\n- 2021: $180$ EGP\n- 2022: $220$ EGP\n- 2023: $260$ EGP\n- 2024: $300$ EGP\n\nWhich describes the trend?",
+      "stem_md": "A time series graph shows the price, in EGP, of a match ticket each season:\n\n- 2020: $150$ EGP\n- 2021: $180$ EGP\n- 2022: $220$ EGP\n- 2023: $260$ EGP\n- 2024: $300$ EGP\n\nWhich describes the trend?",
       "options": [
         {
           "id": "a",

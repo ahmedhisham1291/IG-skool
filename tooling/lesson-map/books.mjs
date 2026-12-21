@@ -1753,7 +1753,7 @@ export const BOOKS = [
               L('a', 'Negative indices', 'Understand a negative index as one over a power.'),
               L(
                 'b',
-                'Index laws',
+                'Powers of negative numbers',
                 'Work out powers of negative numbers and their signs, and see how brackets change the answer.',
                 {
                   from: F14,

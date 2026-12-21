@@ -55,34 +55,34 @@
       "tags": ["level-1", "fluency", "representing data", "frequency diagrams"]
     },
     {
-      "ref": "rd07-frequency-diagram",
+      "ref": "fd00-gaps-heights",
       "type": "mcq",
-      "stem_md": "A farmer weighs $40$ watermelons and groups the masses as $2 \\le m < 4$, $4 \\le m < 6$, $6 \\le m < 8$ and $8 \\le m < 10$ kg. Which chart fits best?",
+      "stem_md": "Karim measures the heights, $h$ cm, of the plants in a school garden and groups them in the classes $10 \\le h < 15$, $15 \\le h < 20$, $20 \\le h < 25$ and $25 \\le h < 30$. How should he draw the bars of his frequency diagram?",
       "options": [
         {
           "id": "a",
-          "text_md": "A bar chart with gaps between the bars"
+          "text_md": "All the same width, with equal gaps, because the data is counted"
         },
         {
           "id": "b",
-          "text_md": "A frequency diagram with the bars touching"
+          "text_md": "Wider bars for the classes with more plants"
         },
         {
           "id": "c",
-          "text_md": "A time series graph"
+          "text_md": "All the same width, touching, because the data is continuous and the classes meet"
         },
         {
           "id": "d",
-          "text_md": "A pie chart with one sector for each watermelon"
+          "text_md": "With gaps of any size, as long as each bar is labelled"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "c"
       },
-      "solution_md": "Mass is continuous and the groups meet: $4$ kg ends one group and begins the next. So the bars of a frequency diagram touch, with no gaps. Gaps would suggest that some masses are impossible. A time series graph is for change over time, and $40$ sectors would make a pie chart unreadable.",
+      "solution_md": "Heights are **measured**, so the data is continuous: one class ends exactly where the next begins ($15 \\le h < 20$ starts where $10 \\le h < 15$ stops). So the bars are the same width and **touch**, with no gaps.\n\nEqual gaps are for discrete data, such as counts.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "frequency diagrams"]
+      "tags": ["level-1", "fluency", "drawing charts", "frequency diagrams"]
     },
     {
       "ref": "fd01-gaps-messages",
@@ -120,7 +120,7 @@
       "stem_md": "A frequency diagram shows how many goals each player in a five-a-side league scored this season. The bars show:\n\n- $0$ to $4$: $3$ players\n- $5$ to $9$: $6$ players\n- $10$ to $14$: $4$ players\n- $15$ to $19$: $2$ players\n\nHow many more players scored $5$ to $9$ goals than scored $15$ to $19$ goals?",
       "answer_key": {
         "value": 4,
-        "units": ["players"]
+        "units": ["players", "more", "more players"]
       },
       "solution_md": "Read the two bars: $5$ to $9$ has $6$ and $15$ to $19$ has $2$.\n\n$6 - 2 = 4$, so **$4$** more. Adding the two ($8$) answers a different question.",
       "marks": 1,
@@ -133,7 +133,7 @@
       "stem_md": "A frequency diagram shows the hours, $t$, that Year 8 students spent on their phones last Saturday. The bars show:\n\n- $0 < t \\le 1$: $5$ students\n- $1 < t \\le 2$: $11$ students\n- $2 < t \\le 3$: $8$ students\n- $3 < t \\le 4$: $3$ students\n\nHow many more students are in the class $1 < t \\le 2$ than in the class $3 < t \\le 4$?",
       "answer_key": {
         "value": 8,
-        "units": ["students"]
+        "units": ["students", "more", "more students"]
       },
       "solution_md": "Read the two bars: $1 < t \\le 2$ has $11$ and $3 < t \\le 4$ has $3$.\n\n$11 - 3 = 8$, so **$8$** more. Adding the two ($14$) answers a different question.",
       "marks": 1,
@@ -146,7 +146,7 @@
       "stem_md": "A frequency diagram shows the minutes, $t$, students spend on the bus to school. The bars show:\n\n- $10 \\le t < 20$: $7$ students\n- $20 \\le t < 30$: $12$ students\n- $30 \\le t < 40$: $9$ students\n- $40 \\le t < 50$: $2$ students\n\nHow many more students are in the class $20 \\le t < 30$ than in the class $10 \\le t < 20$?",
       "answer_key": {
         "value": 5,
-        "units": ["students"]
+        "units": ["students", "more", "more students"]
       },
       "solution_md": "Read the two bars: $20 \\le t < 30$ has $12$ and $10 \\le t < 20$ has $7$.\n\n$12 - 7 = 5$, so **$5$** more. Adding the two ($19$) answers a different question.",
       "marks": 1,
@@ -363,7 +363,7 @@
     {
       "ref": "fd17-classes-discrete",
       "type": "mcq",
-      "stem_md": "Ziad counts the goals scored in each match of a season, from $0$ to $29$. Which set of classes is right for a frequency diagram, with every value in exactly one class and equal class intervals?",
+      "stem_md": "Ziad records the goals scored by each player in a league in one season, from $0$ to $29$. Which set of classes is right for a frequency diagram, with every value in exactly one class and equal class intervals?",
       "options": [
         {
           "id": "a",
@@ -385,7 +385,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Each class of **b** holds $10$ values and the classes do not overlap, so every number of goals has exactly one class.\n\nIn **a**, $10$ and $20$ are in two classes. In **c**, the classes are not equal. In **d**, $10$ to $19$ is missing.",
+      "solution_md": "Each class of **b** holds $10$ values and the classes do not overlap, so every player's number of goals has exactly one class.\n\nIn **a**, $10$ and $20$ are in two classes. In **c**, the classes are not equal. In **d**, $10$ to $19$ is missing.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "class intervals", "frequency diagrams"]
@@ -393,7 +393,7 @@
     {
       "ref": "fd18-classes-continuous",
       "type": "mcq",
-      "stem_md": "Nadeen records how many minutes, $t$, her friends spend gaming in an evening, from $0$ up to $30$ minutes. Which set of classes is right for a frequency diagram, with every value in exactly one class and equal class intervals?",
+      "stem_md": "Nadeen records how many minutes, $t$, her friends spend gaming in an evening, from $0$ minutes up to, but not including, $30$ minutes. Which set of classes is right for a frequency diagram, with every value in exactly one class and equal class intervals?",
       "options": [
         {
           "id": "a",
@@ -661,7 +661,7 @@
         "slot": 1
       },
       {
-        "ref": "rd07-frequency-diagram",
+        "ref": "fd00-gaps-heights",
         "slot": 1
       },
       {
