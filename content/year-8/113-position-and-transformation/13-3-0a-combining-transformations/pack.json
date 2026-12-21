@@ -4,7 +4,1068 @@
   "lesson": {
     "title": "Combining transformations",
     "summary": "Describe the result of two transformations together.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nDo combined transformations in order, one point at a time. After reflections, rotations and translations the image is **congruent** to the object.\n\n## Key points\n\n- Reflection: give the equation of the mirror line.\n- Translation: give the column vector.\n- Rotation: give the centre, the angle and the direction (not for $180^\\circ$).\n- The order of the transformations can change the image.\n- Two reflections in parallel lines make one translation.\n\n## Example\n\n$(4, 1)$, translated by ${\\begin{pmatrix} -1 \\\\ 2 \\end{pmatrix}}$, then reflected in ${y = 2}$: ${(4, 1) \\to (3, 3) \\to (3, 1)}$.\n\n## Watch out\n\nTo work back to the start, undo the last transformation first.",
+    "mistakes": [
+      {
+        "wrong_md": "$(4, 1)$ reflected in ${y = 2}$ is $(0, 1)$.",
+        "why_md": "That is the reflection in ${x = 2}$.",
+        "right_md": "$(4, 3)$"
+      },
+      {
+        "wrong_md": "The same two transformations in the other order always give the same image.",
+        "why_md": "The order can matter.",
+        "right_md": "Do them in the order given."
+      },
+      {
+        "wrong_md": "After a reflection and a rotation, the image is not congruent to the object.",
+        "why_md": "Neither changes any length or angle.",
+        "right_md": "The image is congruent to the object."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "ct01-needs-reflection",
+      "type": "mcq",
+      "stem_md": "To describe a reflection fully, what must you give?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The column vector"
+        },
+        {
+          "id": "b",
+          "text_md": "The equation of the mirror line"
+        },
+        {
+          "id": "c",
+          "text_md": "The centre and the angle"
+        },
+        {
+          "id": "d",
+          "text_md": "The scale factor"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A reflection is described by its **mirror line**, given as an equation such as $x = 3$ or $y = x$. A column vector describes a translation, a centre and an angle describe a rotation, and a scale factor belongs to an enlargement.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct02-needs-rotation",
+      "type": "mcq",
+      "stem_md": "To describe a $90^\\circ$ rotation fully, what must you give?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angle and the direction"
+        },
+        {
+          "id": "b",
+          "text_md": "The centre and the angle"
+        },
+        {
+          "id": "c",
+          "text_md": "The centre, the angle and the direction"
+        },
+        {
+          "id": "d",
+          "text_md": "The column vector and the angle"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A rotation needs **the centre, the angle and the direction** (clockwise or anticlockwise). Only for $180^\\circ$ can the direction be left out, because both ways give the same image.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct03-needs-translation",
+      "type": "mcq",
+      "stem_md": "To describe a translation fully, what must you give?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The column vector"
+        },
+        {
+          "id": "b",
+          "text_md": "The equation of a line"
+        },
+        {
+          "id": "c",
+          "text_md": "The centre of translation"
+        },
+        {
+          "id": "d",
+          "text_md": "The angle and the distance"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A translation is described by its **column vector**: the top number is the move right or left, the bottom number the move up or down. Nothing turns, so there is no centre and no angle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct04-tr-then-ry",
+      "type": "exact",
+      "stem_md": "The point $P(1, 2)$ is transformed by a translation by $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$, followed by a reflection in the line $y = 3$. Write the coordinates of the final image of $P$.",
+      "answer_key": {
+        "accepted": ["(3,5)", "3,5", "P'(3,5)", "P'=(3,5)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$: $(1, 2) \\to (3, 1)$.\n\nReflect in $y = 3$: the point is $2$ units below the line, so it goes as far to the other side: $(3, 1) \\to (3, 5)$.\n\nThe final image is **$(3, 5)$**. Doing them in the other order gives $(3, 3)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct05-tr-then-rx",
+      "type": "exact",
+      "stem_md": "The point $Q(-3, 4)$ is transformed by a translation by $\\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix}$, followed by a reflection in the line $x = 1$. Write the coordinates of the final image of $Q$.",
+      "answer_key": {
+        "accepted": ["(6,2)", "6,2", "Q'(6,2)", "Q'=(6,2)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix}$: $(-3, 4) \\to (-4, 2)$.\n\nReflect in $x = 1$: the point is $5$ units left of the line, so it goes as far to the other side: $(-4, 2) \\to (6, 2)$.\n\nThe final image is **$(6, 2)$**. Doing them in the other order gives $(4, 2)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct06-tr-then-ry-b",
+      "type": "exact",
+      "stem_md": "The point $R(4, -1)$ is transformed by a translation by $\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$, followed by a reflection in the line $y = 2$. Write the coordinates of the final image of $R$.",
+      "answer_key": {
+        "accepted": ["(1,0)", "1,0", "R'(1,0)", "R'=(1,0)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$: $(4, -1) \\to (1, 4)$.\n\nReflect in $y = 2$: the point is $2$ units above the line, so it goes as far to the other side: $(1, 4) \\to (1, 0)$.\n\nThe final image is **$(1, 0)$**. Doing them in the other order gives $(1, 10)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct07-rx-then-half",
+      "type": "exact",
+      "stem_md": "The point $S(2, 3)$ is transformed by a reflection in the $y$-axis, followed by a rotation of $180^\\circ$ about $(1, 1)$. Write the coordinates of the final image of $S$.",
+      "answer_key": {
+        "accepted": ["(4,-1)", "4,-1", "S'(4,-1)", "S'=(4,-1)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nReflect in the $y$-axis: the point is $2$ units right of the line, so it goes as far to the other side: $(2, 3) \\to (-2, 3)$.\n\nRotate $180^\\circ$ about $(1, 1)$: from the centre the point is $3$ left and $2$ up; the image is $3$ right and $2$ down from it: $(-2, 3) \\to (4, -1)$.\n\nThe final image is **$(4, -1)$**. Doing them in the other order gives $(0, -1)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct08-ry-then-half",
+      "type": "exact",
+      "stem_md": "The point $T(-1, 4)$ is transformed by a reflection in the $x$-axis, followed by a rotation of $180^\\circ$ about $(0, 2)$. Write the coordinates of the final image of $T$.",
+      "answer_key": {
+        "accepted": ["(1,8)", "1,8", "T'(1,8)", "T'=(1,8)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nReflect in the $x$-axis: the point is $4$ units above the line, so it goes as far to the other side: $(-1, 4) \\to (-1, -4)$.\n\nRotate $180^\\circ$ about $(0, 2)$: from the centre the point is $1$ left and $6$ down; the image is $1$ right and $6$ up from it: $(-1, -4) \\to (1, 8)$.\n\nThe final image is **$(1, 8)$**. Doing them in the other order gives $(1, 0)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct09-rx-then-half-b",
+      "type": "exact",
+      "stem_md": "The point $U(5, -2)$ is transformed by a reflection in the line $x = 3$, followed by a rotation of $180^\\circ$ about $(0, 0)$. Write the coordinates of the final image of $U$.",
+      "answer_key": {
+        "accepted": ["(-1,2)", "-1,2", "U'(-1,2)", "U'=(-1,2)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nReflect in $x = 3$: the point is $2$ units right of the line, so it goes as far to the other side: $(5, -2) \\to (1, -2)$.\n\nRotate $180^\\circ$ about $(0, 0)$: from the centre the point is $1$ right and $2$ down; the image is $1$ left and $2$ up from it: $(1, -2) \\to (-1, 2)$.\n\nThe final image is **$(-1, 2)$**. Doing them in the other order gives $(11, 2)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct16-cw-then-tr",
+      "type": "exact",
+      "stem_md": "The point $V(4, 2)$ is transformed by a rotation of $90^\\circ$ clockwise about $(2, 1)$, followed by a translation by $\\begin{pmatrix} -1 \\\\ 3 \\end{pmatrix}$. Write the coordinates of the final image of $V$.",
+      "answer_key": {
+        "accepted": ["(2,2)", "2,2", "V'(2,2)", "V'=(2,2)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ clockwise about $(2, 1)$: from the centre the point is $2$ right and $1$ up; turned a quarter clockwise that is $1$ right and $2$ down: $(4, 2) \\to (3, -1)$.\n\nTranslate by $\\begin{pmatrix} -1 \\\\ 3 \\end{pmatrix}$: $(3, -1) \\to (2, 2)$.\n\nThe final image is **$(2, 2)$**. Doing them in the other order gives $(6, 0)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct17-acw-then-tr",
+      "type": "exact",
+      "stem_md": "The point $W(1, 5)$ is transformed by a rotation of $90^\\circ$ anticlockwise about $(3, 3)$, followed by a translation by $\\begin{pmatrix} 2 \\\\ -2 \\end{pmatrix}$. Write the coordinates of the final image of $W$.",
+      "answer_key": {
+        "accepted": ["(3,-1)", "3,-1", "W'(3,-1)", "W'=(3,-1)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ anticlockwise about $(3, 3)$: from the centre the point is $2$ left and $2$ up; turned a quarter anticlockwise that is $2$ left and $2$ down: $(1, 5) \\to (1, 1)$.\n\nTranslate by $\\begin{pmatrix} 2 \\\\ -2 \\end{pmatrix}$: $(1, 1) \\to (3, -1)$.\n\nThe final image is **$(3, -1)$**. Doing them in the other order gives $(3, 3)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct18-cw-then-tr-b",
+      "type": "exact",
+      "stem_md": "The point $X(-2, 3)$ is transformed by a rotation of $90^\\circ$ clockwise about $(0, 1)$, followed by a translation by $\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$. Write the coordinates of the final image of $X$.",
+      "answer_key": {
+        "accepted": ["(5,4)", "5,4", "X'(5,4)", "X'=(5,4)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ clockwise about $(0, 1)$: from the centre the point is $2$ left and $2$ up; turned a quarter clockwise that is $2$ right and $2$ up: $(-2, 3) \\to (2, 3)$.\n\nTranslate by $\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$: $(2, 3) \\to (5, 4)$.\n\nThe final image is **$(5, 4)$**. Doing them in the other order gives $(3, 0)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct10-congruent-after-two",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ is reflected in the $y$-axis, then the image is rotated $90^\\circ$ clockwise to give triangle $E$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$A$ and $E$ are congruent: reflections and rotations keep lengths and angles."
+        },
+        {
+          "id": "b",
+          "text_md": "$A$ and $E$ are not congruent: two transformations change the shape."
+        },
+        {
+          "id": "c",
+          "text_md": "$A$ and $E$ are not congruent: a rotation changes the angles."
+        },
+        {
+          "id": "d",
+          "text_md": "$A$ and $E$ are congruent only if the centre of rotation is $(0, 0)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Reflections, rotations and translations only change the position of a shape. Every length and every angle stays the same after each one, so after any combination of them the object and the image are **congruent**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "transformations", "combined transformations"]
+    },
+    {
+      "ref": "ct11-not-congruent",
+      "type": "mcq",
+      "stem_md": "Which of these combinations gives an image that is **not** congruent to the object?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation, then a reflection"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation, then a translation"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection, then an enlargement with scale factor $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "Two reflections"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Reflections, rotations and translations keep the size, so their combinations give congruent images. An **enlargement with scale factor $2$** doubles every length, so that image is not congruent to the object.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "transformations", "combined transformations"]
+    },
+    {
+      "ref": "ct12-what-stays",
+      "type": "mcq",
+      "stem_md": "A shape is rotated, then translated, then reflected. Compared with the object, what is true about the final image?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Its lengths are equal and its angles are equal."
+        },
+        {
+          "id": "b",
+          "text_md": "Its lengths are equal but its angles are different."
+        },
+        {
+          "id": "c",
+          "text_md": "Its lengths are longer but its angles are equal."
+        },
+        {
+          "id": "d",
+          "text_md": "Its lengths and its angles are both different."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Each of these transformations keeps every length and every angle. So after all three, corresponding **lengths are equal and angles are equal**: the image is congruent to the object.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "transformations", "combined transformations"]
+    },
+    {
+      "ref": "ct13-two-mirrors",
+      "type": "mcq",
+      "stem_md": "A shape is reflected in the line $x = 1$, then the image is reflected in the line $x = 4$. Which single transformation has the same effect?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $x = 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$ about $(4, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Try a point. $(0, 2)$ reflected in $x = 1$ goes to $(2, 2)$, and then in $x = 4$ to $(6, 2)$. It moved $6$ right and $0$ up. Try $(3, 5)$: $(3, 5) \\to (-1, 5) \\to (9, 5)$, again $6$ right.\n\nEvery point moves the same way, so it is a **translation by $\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}$**: twice the distance between the mirror lines. $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$ is only that distance once.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "single transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct14-axes",
+      "type": "mcq",
+      "stem_md": "A shape is reflected in the $x$-axis, then the image is reflected in the $y$-axis. Which single transformation has the same effect?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $y = x$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the line $y = -x$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Try a point: $(3, 1) \\to (3, -1) \\to (-3, -1)$. Both coordinates change sign, which is what a half turn about the origin does.\n\nSo it is a **rotation of $180^\\circ$ about $(0, 0)$**. A reflection in $y = x$ would swap the coordinates to $(1, 3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "single transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct15-two-translations",
+      "type": "mcq",
+      "stem_md": "A shape is translated by $\\begin{pmatrix} 2 \\\\ -5 \\end{pmatrix}$, then the image is translated by $\\begin{pmatrix} -6 \\\\ 1 \\end{pmatrix}$. Which single transformation has the same effect?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ -4 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} 8 \\\\ -6 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ 6 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A reflection in the line $y = x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The two moves add up. Across: $2 + (-6) = -4$. Up or down: $-5 + 1 = -4$.\n\nSo it is **a translation by $\\begin{pmatrix} -4 \\\\ -4 \\end{pmatrix}$**. Subtracting the vectors gives $\\begin{pmatrix} 8 \\\\ -6 \\end{pmatrix}$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "single transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct19-describe-reflection",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(1, 2)$. Triangle $B$ has vertices $(1, 5)$, $(3, 5)$, $(1, 4)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $y = 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the line $x = 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$ about $(2, 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The $x$-coordinates stay the same and the triangle is flipped over: $(1, 2)$, the top vertex of $A$, becomes $(1, 4)$, the bottom vertex of $B$. So it is a reflection in a horizontal line, halfway between $(1, 1)$ and $(1, 5)$: $\\frac{1 + 5}{2} = 3$.\n\nIt is a **reflection in the line $y = 3$**. A translation by $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$ would keep $(1, 2)$ above $(1, 1)$; a half turn about $(2, 3)$ would also move the vertices across.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct20-describe-translation",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(1, 2)$. Triangle $B$ has vertices $(-3, 3)$, $(-1, 3)$, $(-3, 4)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation by $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the line $x = -1$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} 2 \\\\ -4 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Every vertex moves the same way: $(1, 1) \\to (-3, 3)$ is $4$ left and $2$ up, and so are the others. The triangle is not turned or flipped.\n\nSo it is a **translation by $\\begin{pmatrix} -4 \\\\ 2 \\end{pmatrix}$**. $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$ is the way back from $B$ to $A$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct21-describe-rotation",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(1, 2)$. Triangle $B$ has vertices $(-1, -1)$, $(-3, -1)$, $(-1, -2)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $y = x$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} -2 \\\\ -2 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every coordinate changes sign: $(3, 1) \\to (-3, -1)$. The triangle is turned upside down, so it is a half turn, and the centre is the midpoint of each vertex and its image: $(0, 0)$.\n\nIt is a **rotation of $180^\\circ$ about $(0, 0)$**. A quarter turn would send $(3, 1)$ to $(1, -3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct22-back-a",
+      "type": "exact",
+      "stem_md": "A point $A$ is transformed by a reflection in the line $y = 3$, followed by a translation by $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$. The final image is $(5, 4)$. Work out the coordinates of $A$.",
+      "answer_key": {
+        "accepted": ["(3,1)", "3,1", "A(3,1)", "A=(3,1)"]
+      },
+      "solution_md": "Work backwards: undo the second transformation first, then the first.\n\nUndo a translation by $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$: $(5, 4) \\to (3, 5)$.\n\nUndo a reflection in the line $y = 3$: the point is $2$ units above the line, so it goes as far to the other side: $(3, 5) \\to (3, 1)$.\n\nSo $A$ is **$(3, 1)$**. Check: $(3, 1) \\to (3, 5) \\to (5, 4)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct23-back-b",
+      "type": "exact",
+      "stem_md": "A point $B$ is transformed by a translation by $\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}$, followed by a reflection in the line $x = 1$. The final image is $(-2, 6)$. Work out the coordinates of $B$.",
+      "answer_key": {
+        "accepted": ["(1,4)", "1,4", "B(1,4)", "B=(1,4)"]
+      },
+      "solution_md": "Work backwards: undo the second transformation first, then the first.\n\nUndo a reflection in the line $x = 1$: the point is $3$ units left of the line, so it goes as far to the other side: $(-2, 6) \\to (4, 6)$.\n\nUndo a translation by $\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}$: $(4, 6) \\to (1, 4)$.\n\nSo $B$ is **$(1, 4)$**. Check: $(1, 4) \\to (4, 6) \\to (-2, 6)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct24-back-c",
+      "type": "exact",
+      "stem_md": "A point $C$ is transformed by a reflection in the line $x = 2$, followed by a translation by $\\begin{pmatrix} -1 \\\\ 4 \\end{pmatrix}$. The final image is $(3, -1)$. Work out the coordinates of $C$.",
+      "answer_key": {
+        "accepted": ["(0,-5)", "0,-5", "C(0,-5)", "C=(0,-5)"]
+      },
+      "solution_md": "Work backwards: undo the second transformation first, then the first.\n\nUndo a translation by $\\begin{pmatrix} -1 \\\\ 4 \\end{pmatrix}$: $(3, -1) \\to (4, -5)$.\n\nUndo a reflection in the line $x = 2$: the point is $2$ units right of the line, so it goes as far to the other side: $(4, -5) \\to (0, -5)$.\n\nSo $C$ is **$(0, -5)$**. Check: $(0, -5) \\to (4, -5) \\to (3, -1)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-tr-then-ry",
+      "type": "exact",
+      "stem_md": "The point $D(3, 1)$ is transformed by a translation by $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$, followed by a reflection in the line $y = 5$. Write the coordinates of the final image of $D$.",
+      "answer_key": {
+        "accepted": ["(4,7)", "4,7", "D'(4,7)", "D'=(4,7)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$: $(3, 1) \\to (4, 3)$.\n\nReflect in $y = 5$: the point is $2$ units below the line, so it goes as far to the other side: $(4, 3) \\to (4, 7)$.\n\nThe final image is **$(4, 7)$**. Doing them in the other order gives $(4, 11)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-tr-then-rx",
+      "type": "exact",
+      "stem_md": "The point $E(-2, -3)$ is transformed by a translation by $\\begin{pmatrix} 4 \\\\ 1 \\end{pmatrix}$, followed by a reflection in the line $x = -1$. Write the coordinates of the final image of $E$.",
+      "answer_key": {
+        "accepted": ["(-4,-2)", "-4,-2", "E'(-4,-2)", "E'=(-4,-2)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} 4 \\\\ 1 \\end{pmatrix}$: $(-2, -3) \\to (2, -2)$.\n\nReflect in $x = -1$: the point is $3$ units right of the line, so it goes as far to the other side: $(2, -2) \\to (-4, -2)$.\n\nThe final image is **$(-4, -2)$**. Doing them in the other order gives $(4, -2)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-cw-then-tr",
+      "type": "exact",
+      "stem_md": "The point $F(5, 3)$ is transformed by a rotation of $90^\\circ$ clockwise about $(3, 3)$, followed by a translation by $\\begin{pmatrix} -1 \\\\ -1 \\end{pmatrix}$. Write the coordinates of the final image of $F$.",
+      "answer_key": {
+        "accepted": ["(2,0)", "2,0", "F'(2,0)", "F'=(2,0)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ clockwise about $(3, 3)$: from the centre the point is $2$ right; turned a quarter clockwise that is $2$ down: $(5, 3) \\to (3, 1)$.\n\nTranslate by $\\begin{pmatrix} -1 \\\\ -1 \\end{pmatrix}$: $(3, 1) \\to (2, 0)$.\n\nThe final image is **$(2, 0)$**. Doing them in the other order gives $(2, 2)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-acw-then-tr",
+      "type": "exact",
+      "stem_md": "The point $G(2, 4)$ is transformed by a rotation of $90^\\circ$ anticlockwise about $(1, 2)$, followed by a translation by $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$. Write the coordinates of the final image of $G$.",
+      "answer_key": {
+        "accepted": ["(2,1)", "2,1", "G'(2,1)", "G'=(2,1)"]
+      },
+      "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ anticlockwise about $(1, 2)$: from the centre the point is $1$ right and $2$ up; turned a quarter anticlockwise that is $2$ left and $1$ up: $(2, 4) \\to (-1, 3)$.\n\nTranslate by $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$: $(-1, 3) \\to (2, 1)$.\n\nThe final image is **$(2, 1)$**. Doing them in the other order gives $(1, 6)$: the order matters.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-single-mirrors",
+      "type": "mcq",
+      "stem_md": "A shape is reflected in the line $y = 1$, then the image is reflected in the line $y = 3$. Which single transformation has the same effect?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the line $y = 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Try a point. $(2, 0)$ reflected in $y = 1$ goes to $(2, 2)$, and then in $y = 3$ to $(2, 4)$: $4$ up. Try $(5, 6)$: $(5, 6) \\to (5, -4) \\to (5, 10)$, again $4$ up.\n\nEvery point moves the same way, so it is a **translation by $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$**, twice the distance between the lines.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "single transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-single-translations",
+      "type": "mcq",
+      "stem_md": "A shape is translated by $\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}$, then the image is translated by $\\begin{pmatrix} 5 \\\\ -6 \\end{pmatrix}$. Which single transformation has the same effect?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation by $\\begin{pmatrix} -8 \\\\ 10 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} 2 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The moves add up. Across: $-3 + 5 = 2$. Up or down: $4 + (-6) = -2$. So it is **a translation by $\\begin{pmatrix} 2 \\\\ -2 \\end{pmatrix}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "single transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-describe-reflection",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(2, 1)$, $(4, 1)$, $(4, 2)$. Triangle $B$ has vertices $(0, 1)$, $(-2, 1)$, $(-2, 2)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $y = 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ 0 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "d",
+          "text_md": "A reflection in the line $x = 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The $y$-coordinates stay the same and the triangle is flipped: $(4, 2)$, on the right of $A$, becomes $(-2, 2)$, on the left of $B$. The mirror line is vertical, halfway between $(2, 1)$ and $(0, 1)$: $\\frac{2 + 0}{2} = 1$.\n\nIt is a **reflection in the line $x = 1$**. The $y$-axis is $x = 0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-describe-rotation",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 2)$, $(4, 2)$, $(1, 3)$. Triangle $B$ has vertices $(1, -2)$, $(-2, -2)$, $(1, -3)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $180^\\circ$ about $(1, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the $x$-axis"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ -4 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$(4, 2)$, to the right of $(1, 2)$, becomes $(-2, -2)$, to the left of $(1, -2)$, and the triangle is upside down: a half turn. The centre is the midpoint of $(1, 2)$ and $(1, -2)$: $(1, 0)$.\n\nIt is a **rotation of $180^\\circ$ about $(1, 0)$**. A reflection in the $x$-axis would keep $(4, 2)$ on the right.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-back-a",
+      "type": "exact",
+      "stem_md": "A point $H$ is transformed by a translation by $\\begin{pmatrix} -2 \\\\ 3 \\end{pmatrix}$, followed by a reflection in the line $y = 4$. The final image is $(1, 7)$. Work out the coordinates of $H$.",
+      "answer_key": {
+        "accepted": ["(3,-2)", "3,-2", "H(3,-2)", "H=(3,-2)"]
+      },
+      "solution_md": "Work backwards: undo the second transformation first, then the first.\n\nUndo a reflection in the line $y = 4$: the point is $3$ units above the line, so it goes as far to the other side: $(1, 7) \\to (1, 1)$.\n\nUndo a translation by $\\begin{pmatrix} -2 \\\\ 3 \\end{pmatrix}$: $(1, 1) \\to (3, -2)$.\n\nSo $H$ is **$(3, -2)$**. Check: $(3, -2) \\to (1, 1) \\to (1, 7)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-back-b",
+      "type": "exact",
+      "stem_md": "A point $J$ is transformed by a reflection in the line $x = 2$, followed by a translation by $\\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix}$. The final image is $(7, -3)$. Work out the coordinates of $J$.",
+      "answer_key": {
+        "accepted": ["(1,-2)", "1,-2", "J(1,-2)", "J=(1,-2)"]
+      },
+      "solution_md": "Work backwards: undo the second transformation first, then the first.\n\nUndo a translation by $\\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix}$: $(7, -3) \\to (3, -2)$.\n\nUndo a reflection in the line $x = 2$: the point is $1$ unit right of the line, so it goes as far to the other side: $(3, -2) \\to (1, -2)$.\n\nSo $J$ is **$(1, -2)$**. Check: $(1, -2) \\to (3, -2) \\to (7, -3)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "combined transformations",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-congruent-a",
+      "type": "mcq",
+      "stem_md": "Shape $P$ is translated, then reflected, then rotated $180^\\circ$ to give shape $Q$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$Q$ is bigger than $P$."
+        },
+        {
+          "id": "b",
+          "text_md": "$P$ and $Q$ are congruent."
+        },
+        {
+          "id": "c",
+          "text_md": "$Q$ has different angles from $P$."
+        },
+        {
+          "id": "d",
+          "text_md": "$P$ and $Q$ are congruent only if the translation comes last."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Translations, reflections and rotations keep every length and every angle, in any order. So $P$ and $Q$ are **congruent**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "transformations", "combined transformations"]
+    },
+    {
+      "ref": "x13-ct-congruent-b",
+      "type": "mcq",
+      "stem_md": "Which of these combinations can give an image of a different size from the object?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation, then a reflection"
+        },
+        {
+          "id": "b",
+          "text_md": "Two translations"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection, then a rotation, then a translation"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation, then an enlargement with scale factor $3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Reflections, rotations and translations keep the size. Only the **enlargement with scale factor $3$** changes it: every length becomes $3$ times as long.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "transformations", "combined transformations"]
+    }
+  ],
+  "quiz": {
+    "title": "Combining transformations: quiz",
+    "questions": [
+      {
+        "ref": "ct01-needs-reflection",
+        "slot": 1
+      },
+      {
+        "ref": "ct02-needs-rotation",
+        "slot": 1
+      },
+      {
+        "ref": "ct03-needs-translation",
+        "slot": 1
+      },
+      {
+        "ref": "ct04-tr-then-ry",
+        "slot": 2
+      },
+      {
+        "ref": "ct05-tr-then-rx",
+        "slot": 2
+      },
+      {
+        "ref": "ct06-tr-then-ry-b",
+        "slot": 2
+      },
+      {
+        "ref": "ct07-rx-then-half",
+        "slot": 3
+      },
+      {
+        "ref": "ct08-ry-then-half",
+        "slot": 3
+      },
+      {
+        "ref": "ct09-rx-then-half-b",
+        "slot": 3
+      },
+      {
+        "ref": "ct16-cw-then-tr",
+        "slot": 4
+      },
+      {
+        "ref": "ct17-acw-then-tr",
+        "slot": 4
+      },
+      {
+        "ref": "ct18-cw-then-tr-b",
+        "slot": 4
+      },
+      {
+        "ref": "ct10-congruent-after-two",
+        "slot": 5
+      },
+      {
+        "ref": "ct11-not-congruent",
+        "slot": 5
+      },
+      {
+        "ref": "ct12-what-stays",
+        "slot": 5
+      },
+      {
+        "ref": "ct13-two-mirrors",
+        "slot": 6
+      },
+      {
+        "ref": "ct14-axes",
+        "slot": 6
+      },
+      {
+        "ref": "ct15-two-translations",
+        "slot": 6
+      },
+      {
+        "ref": "ct19-describe-reflection",
+        "slot": 7
+      },
+      {
+        "ref": "ct20-describe-translation",
+        "slot": 7
+      },
+      {
+        "ref": "ct21-describe-rotation",
+        "slot": 7
+      },
+      {
+        "ref": "ct22-back-a",
+        "slot": 8
+      },
+      {
+        "ref": "ct23-back-b",
+        "slot": 8
+      },
+      {
+        "ref": "ct24-back-c",
+        "slot": 8
+      }
+    ]
+  }
 }

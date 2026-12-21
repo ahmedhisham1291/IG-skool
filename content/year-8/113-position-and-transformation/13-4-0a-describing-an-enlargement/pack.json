@@ -4,22 +4,22 @@
   "lesson": {
     "title": "Describing an enlargement",
     "summary": "Find the centre and scale factor of an enlargement.",
-    "notes_md": "## Remember\n\nDescribe an enlargement fully: give the **scale factor** and the **centre**.\n\n$$\\text{scale factor} = \\text{image length} \\div \\text{object length}$$\n\n## Key points\n\n- Lines through matching vertices meet at the centre.\n- A scale factor between $0$ and $1$ makes the image smaller.\n- Multiply each move from the centre by the scale factor.\n- Angles stay the same.\n\n## Example\n\n${B(6, 9)}$, scale factor ${\\frac{1}{3}}$, centre ${(0, 0)}$.\n\nA third of $6$ right, $9$ up is $2$ right, $3$ up: ${(2, 3)}$.\n\n## Watch out\n\nA smaller image has a scale factor less than $1$: half the size is ${\\frac{1}{2}}$, not $2$.\n",
+    "notes_md": "## Remember\n\nDescribe an enlargement fully: give the **scale factor** and the **centre of enlargement**.\n\n## Key points\n\n- Scale factor: an image length divided by the matching object length.\n- Ray lines through corresponding vertices meet at the centre.\n- Each image vertex is $k$ times as far from the centre as its object vertex.\n- The centre can be inside the shape: the image then surrounds it.\n- Angles stay the same, so the image is not congruent to the object.\n\n## Example\n\n$(6, 4)$, scale factor $3$, centre $(5, 5)$: $1$ right and $1$ down becomes $3$ right and $3$ down, so $(8, 2)$.\n\n## Watch out\n\nCount the moves from the centre: multiplying the coordinates works only for the centre $(0, 0)$.",
     "mistakes": [
-      {
-        "wrong_md": "A side of ${10\\text{ cm}}$ with scale factor ${\\frac{1}{2}}$ becomes ${20\\text{ cm}}$.",
-        "why_md": "A scale factor less than $1$ makes the image smaller.",
-        "right_md": "${10 \\times \\frac{1}{2} = 5\\text{ cm}}$"
-      },
-      {
-        "wrong_md": "${B(6, 9)}$ with scale factor ${\\frac{1}{3}}$: ${(18, 27)}$.",
-        "why_md": "This multiplies by $3$, not by ${\\frac{1}{3}}$.",
-        "right_md": "${(2, 3)}$"
-      },
       {
         "wrong_md": "\"An enlargement with scale factor $2$.\"",
         "why_md": "A full description needs the centre too.",
-        "right_md": "\"Scale factor $2$, centre ${(1, 1)}$\", for example."
+        "right_md": "\"Enlargement, scale factor $2$, centre $(1, 1)$\", for example."
+      },
+      {
+        "wrong_md": "A side of $2$ cm becomes $6$ cm, so the scale factor is $4$.",
+        "why_md": "$4$ is the difference of the lengths.",
+        "right_md": "${6 \\div 2 = 3}$"
+      },
+      {
+        "wrong_md": "$(6, 4)$ with scale factor $2$, centre $(4, 3)$, becomes $(12, 8)$.",
+        "why_md": "That doubles the coordinates, as if the centre were $(0, 0)$.",
+        "right_md": "$(6, 4)$ is $2$ right and $1$ up from $(4, 3)$; doubled that is $4$ right and $2$ up: $(8, 5)$."
       }
     ]
   },
@@ -314,31 +314,713 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "find the mistake", "centre of enlargement"]
+    },
+    {
+      "ref": "de01-ray-lines",
+      "type": "mcq",
+      "stem_md": "You are given a shape and its enlargement. How can you find the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Find the midpoint of two corresponding vertices"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw ray lines through corresponding vertices: they meet at the centre"
+        },
+        {
+          "id": "c",
+          "text_md": "Divide an image length by an object length"
+        },
+        {
+          "id": "d",
+          "text_md": "Use the vertex nearest to the origin"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every image vertex lies on the line from the centre through its object vertex. So **ray lines drawn through corresponding vertices all meet at the centre**. Dividing lengths gives the scale factor, not the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ray lines", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de02-not-congruent",
+      "type": "mcq",
+      "stem_md": "A triangle is enlarged with scale factor $3$. Which statement about the triangle and its image is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They are congruent: the angles are the same."
+        },
+        {
+          "id": "b",
+          "text_md": "They are not congruent: the sides are different lengths, but the angles are the same."
+        },
+        {
+          "id": "c",
+          "text_md": "They are not congruent: the angles are $3$ times as big."
+        },
+        {
+          "id": "d",
+          "text_md": "They are congruent: only the position changes."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "An enlargement changes every length (here by $3$) but keeps every angle. Shapes of different sizes are **not congruent**. Reflections, rotations and translations give congruent images; an enlargement does not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de03-inside-square",
+      "type": "exact",
+      "stem_md": "A square has vertices $(4, 4)$, $(6, 4)$, $(6, 6)$, $(4, 6)$. It is enlarged with scale factor $3$, centre $(5, 5)$, which is inside the square. Write the coordinates of the image of the vertex $(6, 6)$.",
+      "answer_key": {
+        "accepted": ["(8,8)", "8,8"]
+      },
+      "solution_md": "From the centre $(5, 5)$ to $(6, 6)$ is $1$ right and $1$ up. Times $3$: $3$ right and $3$ up.\n\nCount that from the centre: **$(8, 8)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(18, 18)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de04-inside-rectangle",
+      "type": "exact",
+      "stem_md": "A rectangle has vertices $(2, 1)$, $(8, 1)$, $(8, 5)$, $(2, 5)$. It is enlarged with scale factor $2$, centre $(4, 3)$, which is inside the rectangle. Write the coordinates of the image of the vertex $(8, 5)$.",
+      "answer_key": {
+        "accepted": ["(12,7)", "12,7"]
+      },
+      "solution_md": "From the centre $(4, 3)$ to $(8, 5)$ is $4$ right and $2$ up. Times $2$: $8$ right and $4$ up.\n\nCount that from the centre: **$(12, 7)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(16, 10)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de05-inside-triangle",
+      "type": "exact",
+      "stem_md": "A triangle has vertices $(3, 2)$, $(7, 2)$, $(3, 6)$. It is enlarged with scale factor $2$, centre $(4, 3)$, which is inside the triangle. Write the coordinates of the image of the vertex $(7, 2)$.",
+      "answer_key": {
+        "accepted": ["(10,1)", "10,1"]
+      },
+      "solution_md": "From the centre $(4, 3)$ to $(7, 2)$ is $3$ right and $1$ down. Times $2$: $6$ right and $2$ down.\n\nCount that from the centre: **$(10, 1)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(14, 4)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de06-sf-a",
+      "type": "numeric",
+      "stem_md": "Triangle $B$ is an enlargement of triangle $A$. A side of $A$ goes from $(1, 1)$ to $(1, 3)$. The corresponding side of $B$ goes from $(-2, -3)$ to $(-2, 3)$. What is the scale factor of the enlargement?",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      },
+      "solution_md": "The side of $A$ is $2$ units long and the side of $B$ is $6$ units long.\n\nScale factor $= 6 \\div 2 = 3$, so **$3$**. The difference, $4$, is not a scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale factor", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de07-sf-b",
+      "type": "numeric",
+      "stem_md": "Triangle $B$ is an enlargement of triangle $A$. A side of $A$ goes from $(12, 15)$ to $(15, 15)$. The corresponding side of $B$ goes from $(10, 17)$ to $(19, 17)$. What is the scale factor of the enlargement?",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      },
+      "solution_md": "The side of $A$ is $3$ units long and the side of $B$ is $9$ units long.\n\nScale factor $= 9 \\div 3 = 3$, so **$3$**. The difference, $6$, is not a scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale factor", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de08-sf-c",
+      "type": "numeric",
+      "stem_md": "Triangle $B$ is an enlargement of triangle $A$. A side of $A$ goes from $(3, 1)$ to $(3, 2)$. The corresponding side of $B$ goes from $(5, -1)$ to $(5, 4)$. What is the scale factor of the enlargement?",
+      "answer_key": {
+        "value": 5,
+        "kind": "multiplier"
+      },
+      "solution_md": "The side of $A$ is $1$ units long and the side of $B$ is $5$ units long.\n\nScale factor $= 5 \\div 1 = 5$, so **$5$**. The difference, $4$, is not a scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale factor", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de09-find-centre",
+      "type": "exact",
+      "stem_md": "An enlargement with scale factor $3$ maps $P(2, 3)$ to $P^{\\prime}(4, 7)$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(1,1)", "1,1"]
+      },
+      "solution_md": "The centre, $P$ and $P^{\\prime}$ are on one ray line, and $P^{\\prime}$ is $3$ times as far from the centre as $P$. So the move from $P$ to $P^{\\prime}$, $2$ right and $4$ up, is $2$ times the move from the centre to $P$.\n\nThe move from the centre to $P$ is $1$ right and $2$ up, so the centre is **$(1, 1)$**. Check: $3$ times that move from $(1, 1)$ reaches $(4, 7)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "find the centre",
+        "multi-step",
+        "enlargement",
+        "centre of enlargement"
+      ]
+    },
+    {
+      "ref": "de10-describe-inside",
+      "type": "mcq",
+      "stem_md": "A square has vertices $(4, 4)$, $(6, 4)$, $(6, 6)$, $(4, 6)$. Its image after an enlargement has vertices $(2, 2)$, $(8, 2)$, $(8, 8)$, $(2, 8)$, in the same order. Which describes the enlargement fully?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Enlargement, scale factor $3$, centre $(5, 5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "Enlargement, scale factor $3$, centre $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "Enlargement, scale factor $4$, centre $(5, 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "Enlargement, scale factor $3$, centre $(4, 4)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A side of the square is $2$ units long and its image is $6$ units long, so the scale factor is $6 \\div 2 = 3$.\n\nRay lines through corresponding vertices meet at $(5, 5)$. Check: $(4, 4)$ is $1$ left and $1$ down from $(5, 5)$; times $3$ is $3$ left and $3$ down, which reaches $(2, 2)$.\n\nSo it is an **enlargement, scale factor $3$, centre $(5, 5)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "describe", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de11-which-centre-a",
+      "type": "mcq",
+      "stem_md": "An enlargement with scale factor $2$ maps $Q(4, 2)$ to $Q^{\\prime}(7, 1)$. Which point is the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(1, 3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(5.5, 1.5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(3, 1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Test each point: the centre must send $Q$ to $Q^{\\prime}$. From $(1, 3)$ to $Q$ is $3$ right and $1$ down; times $2$ is $6$ right and $2$ down, which reaches $(7, 1)$.\n\nThe centre is **$(1, 3)$**. From $(0, 0)$, $2$ times the move to $Q$ reaches $(8, 4)$ instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de12-which-centre-b",
+      "type": "mcq",
+      "stem_md": "An enlargement with scale factor $3$ maps $R(5, 4)$ to $R^{\\prime}(9, 8)$. Which point is the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(7, 6)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(2, 3)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(3, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Test each point: the centre must send $R$ to $R^{\\prime}$. From $(3, 2)$ to $R$ is $2$ right and $2$ up; times $3$ is $6$ right and $6$ up, which reaches $(9, 8)$.\n\nThe centre is **$(3, 2)$**. From $(0, 0)$, $3$ times the move to $R$ reaches $(15, 12)$ instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de13-mistake-a",
+      "type": "mcq",
+      "stem_md": "Omar enlarges a shape with scale factor $2$, centre $(3, 3)$. For the vertex $(4, 5)$, Omar multiplies the coordinates by $2$ and gets $(8, 10)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar is right: an enlargement multiplies the coordinates."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar is wrong: Omar should add $2$ to each coordinate, giving $(6, 7)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Omar is wrong: from the centre the vertex is $1$ right and $2$ up, so the image is $(5, 7)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Omar is wrong: the image is $(7, 8)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Multiplying the coordinates works only when the centre is $(0, 0)$. Here, $(4, 5)$ is $1$ right and $2$ up from $(3, 3)$; times $2$ is $2$ right and $4$ up.\n\nSo Omar is wrong and the image is **$(5, 7)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de14-mistake-b",
+      "type": "mcq",
+      "stem_md": "Nadine enlarges a shape with scale factor $3$, centre $(2, 2)$. For the vertex $(3, 1)$, Nadine multiplies the coordinates by $3$ and gets $(9, 3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nadine is right: an enlargement multiplies the coordinates."
+        },
+        {
+          "id": "b",
+          "text_md": "Nadine is wrong: from the centre the vertex is $1$ right and $1$ down, so the image is $(5, -1)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Nadine is wrong: Nadine should add $3$ to each coordinate, giving $(6, 4)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Nadine is wrong: the image is $(5, 3)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Multiplying the coordinates works only when the centre is $(0, 0)$. Here, $(3, 1)$ is $1$ right and $1$ down from $(2, 2)$; times $3$ is $3$ right and $3$ down.\n\nSo Nadine is wrong and the image is **$(5, -1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de15-rect-centre-a",
+      "type": "exact",
+      "stem_md": "Rectangle $X$ has vertices $(2, 1)$, $(4, 1)$, $(4, 2)$, $(2, 2)$. Rectangle $Y$ has vertices $(4, 3)$, $(10, 3)$, $(10, 6)$, $(4, 6)$, in the same order. $Y$ is an enlargement of $X$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(1,0)", "1,0"]
+      },
+      "solution_md": "Scale factor: the width of $X$ is $2$ and the width of $Y$ is $6$, so $k = 6 \\div 2 = 3$.\n\nThe move from $(2, 1)$ to $(4, 3)$ is $2$ right and $2$ up, which is $2$ times the move from the centre to $(2, 1)$. So that move is $1$ right and $1$ up, and the centre is **$(1, 0)$**.\n\nCheck with another vertex: $(4, 2)$ is $3$ right and $2$ up from $(1, 0)$; times $3$ reaches $(10, 6)$. The ray lines through the vertices all meet there.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "find the centre",
+        "describe",
+        "enlargement",
+        "centre of enlargement"
+      ]
+    },
+    {
+      "ref": "de16-rect-centre-b",
+      "type": "exact",
+      "stem_md": "Rectangle $X$ has vertices $(1, 1)$, $(2, 1)$, $(2, 3)$, $(1, 3)$. Rectangle $Y$ has vertices $(2, 0)$, $(4, 0)$, $(4, 4)$, $(2, 4)$, in the same order. $Y$ is an enlargement of $X$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(0,2)", "0,2"]
+      },
+      "solution_md": "Scale factor: the width of $X$ is $1$ and the width of $Y$ is $2$, so $k = 2 \\div 1 = 2$.\n\nThe move from $(1, 1)$ to $(2, 0)$ is $1$ right and $1$ down, which is $1$ time the move from the centre to $(1, 1)$. So that move is $1$ right and $1$ down, and the centre is **$(0, 2)$**.\n\nCheck with another vertex: $(2, 3)$ is $2$ right and $1$ up from $(0, 2)$; times $2$ reaches $(4, 4)$. The ray lines through the vertices all meet there.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "find the centre",
+        "describe",
+        "enlargement",
+        "centre of enlargement"
+      ]
+    },
+    {
+      "ref": "de17-rect-centre-c",
+      "type": "exact",
+      "stem_md": "Rectangle $X$ has vertices $(3, 2)$, $(5, 2)$, $(5, 4)$, $(3, 4)$. Rectangle $Y$ has vertices $(2, 1)$, $(6, 1)$, $(6, 5)$, $(2, 5)$, in the same order. $Y$ is an enlargement of $X$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(4,3)", "4,3"]
+      },
+      "solution_md": "Scale factor: the width of $X$ is $2$ and the width of $Y$ is $4$, so $k = 4 \\div 2 = 2$.\n\nThe move from $(3, 2)$ to $(2, 1)$ is $1$ left and $1$ down, which is $1$ time the move from the centre to $(3, 2)$. So that move is $1$ left and $1$ down, and the centre is **$(4, 3)$**.\n\nCheck with another vertex: $(5, 4)$ is $1$ right and $1$ up from $(4, 3)$; times $2$ reaches $(6, 5)$. The ray lines through the vertices all meet there.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "find the centre",
+        "describe",
+        "enlargement",
+        "centre of enlargement"
+      ]
+    },
+    {
+      "ref": "x13-de-inside-a",
+      "type": "exact",
+      "stem_md": "A square has vertices $(2, 2)$, $(4, 2)$, $(4, 4)$, $(2, 4)$. It is enlarged with scale factor $4$, centre $(3, 3)$, which is inside the square. Write the coordinates of the image of the vertex $(4, 2)$.",
+      "answer_key": {
+        "accepted": ["(7,-1)", "7,-1"]
+      },
+      "solution_md": "From the centre $(3, 3)$ to $(4, 2)$ is $1$ right and $1$ down. Times $4$: $4$ right and $4$ down.\n\nCount that from the centre: **$(7, -1)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(16, 8)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "x13-de-inside-b",
+      "type": "exact",
+      "stem_md": "A rectangle has vertices $(1, 3)$, $(7, 3)$, $(7, 7)$, $(1, 7)$. It is enlarged with scale factor $2$, centre $(3, 5)$, which is inside the rectangle. Write the coordinates of the image of the vertex $(1, 3)$.",
+      "answer_key": {
+        "accepted": ["(-1,1)", "-1,1"]
+      },
+      "solution_md": "From the centre $(3, 5)$ to $(1, 3)$ is $2$ left and $2$ down. Times $2$: $4$ left and $4$ down.\n\nCount that from the centre: **$(-1, 1)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(2, 6)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "x13-de-sf-a",
+      "type": "numeric",
+      "stem_md": "Triangle $B$ is an enlargement of triangle $A$. A side of $A$ goes from $(2, 2)$ to $(2, 4)$. The corresponding side of $B$ goes from $(1, 0)$ to $(1, 8)$. What is the scale factor of the enlargement?",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      },
+      "solution_md": "The side of $A$ is $2$ units long and the side of $B$ is $8$ units long.\n\nScale factor $= 8 \\div 2 = 4$, so **$4$**. The difference, $6$, is not a scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale factor", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "x13-de-sf-b",
+      "type": "numeric",
+      "stem_md": "Triangle $B$ is an enlargement of triangle $A$. A side of $A$ goes from $(11, 13)$ to $(14, 13)$. The corresponding side of $B$ goes from $(-12, 10)$ to $(6, 10)$. What is the scale factor of the enlargement?",
+      "answer_key": {
+        "value": 6,
+        "kind": "multiplier"
+      },
+      "solution_md": "The side of $A$ is $3$ units long and the side of $B$ is $18$ units long.\n\nScale factor $= 18 \\div 3 = 6$, so **$6$**. The difference, $15$, is not a scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale factor", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "x13-de-find-centre-a",
+      "type": "exact",
+      "stem_md": "An enlargement with scale factor $2$ maps $P(3, 5)$ to $P^{\\prime}(5, 8)$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(1,2)", "1,2"]
+      },
+      "solution_md": "The centre, $P$ and $P^{\\prime}$ are on one ray line, and $P^{\\prime}$ is $2$ times as far from the centre as $P$. So the move from $P$ to $P^{\\prime}$, $2$ right and $3$ up, is $1$ time the move from the centre to $P$.\n\nThe move from the centre to $P$ is $2$ right and $3$ up, so the centre is **$(1, 2)$**. Check: $2$ times that move from $(1, 2)$ reaches $(5, 8)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "find the centre",
+        "multi-step",
+        "enlargement",
+        "centre of enlargement"
+      ]
+    },
+    {
+      "ref": "x13-de-find-centre-b",
+      "type": "exact",
+      "stem_md": "An enlargement with scale factor $3$ maps $P(4, 2)$ to $P^{\\prime}(8, 4)$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(2,1)", "2,1"]
+      },
+      "solution_md": "The centre, $P$ and $P^{\\prime}$ are on one ray line, and $P^{\\prime}$ is $3$ times as far from the centre as $P$. So the move from $P$ to $P^{\\prime}$, $4$ right and $2$ up, is $2$ times the move from the centre to $P$.\n\nThe move from the centre to $P$ is $2$ right and $1$ up, so the centre is **$(2, 1)$**. Check: $3$ times that move from $(2, 1)$ reaches $(8, 4)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "find the centre",
+        "multi-step",
+        "enlargement",
+        "centre of enlargement"
+      ]
+    },
+    {
+      "ref": "x13-de-describe-a",
+      "type": "mcq",
+      "stem_md": "A square has vertices $(2, 2)$, $(4, 2)$, $(4, 4)$, $(2, 4)$. Its image after an enlargement has vertices $(1, 1)$, $(5, 1)$, $(5, 5)$, $(1, 5)$, in the same order. Which describes the enlargement fully?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Enlargement, scale factor $2$, centre $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "Enlargement, scale factor $3$, centre $(3, 3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "Enlargement, scale factor $2$, centre $(3, 3)$"
+        },
+        {
+          "id": "d",
+          "text_md": "Enlargement, scale factor $2$, centre $(2, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A side of the square is $2$ units long and its image is $4$ units long, so the scale factor is $4 \\div 2 = 2$.\n\nRay lines through corresponding vertices meet at $(3, 3)$. Check: $(2, 2)$ is $1$ left and $1$ down from $(3, 3)$; times $2$ is $2$ left and $2$ down, which reaches $(1, 1)$.\n\nSo it is an **enlargement, scale factor $2$, centre $(3, 3)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "describe", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "x13-de-describe-b",
+      "type": "mcq",
+      "stem_md": "A square has vertices $(5, 1)$, $(6, 1)$, $(6, 2)$, $(5, 2)$. Its image after an enlargement has vertices $(8, 4)$, $(12, 4)$, $(12, 8)$, $(8, 8)$, in the same order. Which describes the enlargement fully?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Enlargement, scale factor $4$, centre $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "Enlargement, scale factor $4$, centre $(4, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "Enlargement, scale factor $5$, centre $(4, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "Enlargement, scale factor $4$, centre $(5, 1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A side of the square is $1$ units long and its image is $4$ units long, so the scale factor is $4 \\div 1 = 4$.\n\nRay lines through corresponding vertices meet at $(4, 0)$. Check: $(5, 1)$ is $1$ right and $1$ up from $(4, 0)$; times $4$ is $4$ right and $4$ up, which reaches $(8, 4)$.\n\nSo it is an **enlargement, scale factor $4$, centre $(4, 0)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "describe", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "x13-de-rect-centre-a",
+      "type": "exact",
+      "stem_md": "Rectangle $X$ has vertices $(2, 2)$, $(5, 2)$, $(5, 3)$, $(2, 3)$. Rectangle $Y$ has vertices $(3, 3)$, $(9, 3)$, $(9, 5)$, $(3, 5)$, in the same order. $Y$ is an enlargement of $X$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(1,1)", "1,1"]
+      },
+      "solution_md": "Scale factor: the width of $X$ is $3$ and the width of $Y$ is $6$, so $k = 6 \\div 3 = 2$.\n\nThe move from $(2, 2)$ to $(3, 3)$ is $1$ right and $1$ up, which is $1$ time the move from the centre to $(2, 2)$. So that move is $1$ right and $1$ up, and the centre is **$(1, 1)$**.\n\nCheck with another vertex: $(5, 3)$ is $4$ right and $2$ up from $(1, 1)$; times $2$ reaches $(9, 5)$. The ray lines through the vertices all meet there.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "find the centre",
+        "describe",
+        "enlargement",
+        "centre of enlargement"
+      ]
+    },
+    {
+      "ref": "x13-de-rect-centre-b",
+      "type": "exact",
+      "stem_md": "Rectangle $X$ has vertices $(4, 3)$, $(6, 3)$, $(6, 4)$, $(4, 4)$. Rectangle $Y$ has vertices $(2, 3)$, $(8, 3)$, $(8, 6)$, $(2, 6)$, in the same order. $Y$ is an enlargement of $X$. Find the centre of enlargement.",
+      "answer_key": {
+        "accepted": ["(5,3)", "5,3"]
+      },
+      "solution_md": "Scale factor: the width of $X$ is $2$ and the width of $Y$ is $6$, so $k = 6 \\div 2 = 3$.\n\nThe move from $(4, 3)$ to $(2, 3)$ is $2$ left, which is $2$ times the move from the centre to $(4, 3)$. So that move is $1$ left, and the centre is **$(5, 3)$**.\n\nCheck with another vertex: $(6, 4)$ is $1$ right and $1$ up from $(5, 3)$; times $3$ reaches $(8, 6)$. The ray lines through the vertices all meet there.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "find the centre",
+        "describe",
+        "enlargement",
+        "centre of enlargement"
+      ]
+    },
+    {
+      "ref": "x13-de-which-centre-a",
+      "type": "mcq",
+      "stem_md": "An enlargement with scale factor $2$ maps $S(3, 4)$ to $S^{\\prime}(4, 7)$. Which point is the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(3.5, 5.5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(1, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Test each point: the centre must send $S$ to $S^{\\prime}$. From $(2, 1)$ to $S$ is $1$ right and $3$ up; times $2$ is $2$ right and $6$ up, which reaches $(4, 7)$.\n\nThe centre is **$(2, 1)$**. From $(0, 0)$, $2$ times the move to $S$ reaches $(6, 8)$ instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "x13-de-which-centre-b",
+      "type": "mcq",
+      "stem_md": "An enlargement with scale factor $3$ maps $T(6, 3)$ to $T^{\\prime}(10, 5)$. Which point is the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(8, 4)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(4, 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(2, 4)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Test each point: the centre must send $T$ to $T^{\\prime}$. From $(4, 2)$ to $T$ is $2$ right and $1$ up; times $3$ is $6$ right and $3$ up, which reaches $(10, 5)$.\n\nThe centre is **$(4, 2)$**. From $(0, 0)$, $3$ times the move to $T$ reaches $(18, 9)$ instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the centre", "enlargement", "centre of enlargement"]
     }
   ],
   "quiz": {
     "title": "Describing an enlargement: quiz",
     "questions": [
       {
-        "ref": "q07-half-length"
+        "ref": "e06-full-description",
+        "slot": 1
       },
       {
-        "ref": "q08-third-origin"
+        "ref": "de01-ray-lines",
+        "slot": 1
       },
       {
-        "ref": "q09-half-meaning"
+        "ref": "de02-not-congruent",
+        "slot": 1
       },
       {
-        "ref": "q12-describe"
+        "ref": "de03-inside-square",
+        "slot": 2
       },
       {
-        "ref": "q14-find-centre"
+        "ref": "de04-inside-rectangle",
+        "slot": 2
       },
       {
-        "ref": "s02-k-third"
+        "ref": "de05-inside-triangle",
+        "slot": 2
       },
       {
-        "ref": "s04-which-centre"
+        "ref": "de06-sf-a",
+        "slot": 3
+      },
+      {
+        "ref": "de07-sf-b",
+        "slot": 3
+      },
+      {
+        "ref": "de08-sf-c",
+        "slot": 3
+      },
+      {
+        "ref": "q14-find-centre",
+        "slot": 4
+      },
+      {
+        "ref": "e10-find-centre",
+        "slot": 4
+      },
+      {
+        "ref": "de09-find-centre",
+        "slot": 4
+      },
+      {
+        "ref": "q12-describe",
+        "slot": 5
+      },
+      {
+        "ref": "e14-centre-on-vertex",
+        "slot": 5
+      },
+      {
+        "ref": "de10-describe-inside",
+        "slot": 5
+      },
+      {
+        "ref": "s04-which-centre",
+        "slot": 6
+      },
+      {
+        "ref": "de11-which-centre-a",
+        "slot": 6
+      },
+      {
+        "ref": "de12-which-centre-b",
+        "slot": 6
+      },
+      {
+        "ref": "e21-origin-shortcut",
+        "slot": 7
+      },
+      {
+        "ref": "de13-mistake-a",
+        "slot": 7
+      },
+      {
+        "ref": "de14-mistake-b",
+        "slot": 7
+      },
+      {
+        "ref": "de15-rect-centre-a",
+        "slot": 8
+      },
+      {
+        "ref": "de16-rect-centre-b",
+        "slot": 8
+      },
+      {
+        "ref": "de17-rect-centre-c",
+        "slot": 8
       }
     ]
   }

@@ -55,6 +55,8 @@ Every north line is drawn straight up and every point is placed from a bearing a
 the legs of 6 cm on 060° and 8 cm on 150° meet at a right angle, so the camp to the treasure is
 exactly 10 cm (500 m) on 113.1°.
 
+In W207 its five scale-drawing questions (`q14-scale-length`, `q15-ratio-scale`, `e23-scale-real`, `e24-ratio-scale`, `e25-second-leg`) moved to the Learner 9 lesson 13.1a "Bearings on a scale drawing" (`year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing`), as the lesson map places them, so this recap holds no questions.
+
 ## Publishing
 
 The "Publish lessons" workflow publishes this folder to the test project when a change to it is
