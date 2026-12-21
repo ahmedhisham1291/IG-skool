@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { MAX_EVENT_CLAIMS } from '../_shared/notify_ports.ts';
 import { SupabaseNotifyStore } from '../_shared/supabase_notify.ts';
 import { ABANDONED_AFTER_MS, ABANDONED_ERROR } from '../send-notification/logic.ts';
-import { admin, sql } from './helpers.ts';
+import { admin, sql, unique } from './helpers.ts';
 
 const store = new SupabaseNotifyStore(admin);
 // No scheduled send-notification run can claim these events meanwhile: pg_cron calls the
@@ -59,4 +59,68 @@ Deno.test('notify store: closeAbandonedEvents closes only events at their last t
   await sql(
     `delete from public.notification_events where id in ('${stuck}', '${recent}', '${retrying}')`,
   );
+});
+
+const SEED_LESSON = '00000000-0000-4000-8300-000000000001';
+
+/** One parent with `kids` kids, made by SQL as the database owner (no function, no email). */
+async function bigFamily(kids: number): Promise<{ parent: string; tag: string }> {
+  const tag = unique('aud');
+  const user = (id: string, meta: string, email: string) =>
+    `insert into auth.users (instance_id, id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
+     select '00000000-0000-0000-0000-000000000000', ${id}, 'authenticated', 'authenticated', ${email}, ${meta}, '{}'::jsonb, now(), now()`;
+  const parent = await sql(
+    `${user('gen_random_uuid()', `'{"role":"parent"}'::jsonb`, `'${tag}-parent@test.invalid'`)} returning id`,
+  );
+  await sql(
+    `${user(
+      'gen_random_uuid()',
+      `jsonb_build_object('role', 'kid', 'username', '${tag}_' || g, 'parent_id', '${parent}', 'display_name', 'Kid ' || g)`,
+      `'kid-' || replace(gen_random_uuid()::text, '-', '') || '@kids.igskool.invalid'`,
+    )} from generate_series(1, ${kids}) g`,
+  );
+  return { parent, tag };
+}
+
+// F-4: the real Data API cuts every answer at max_rows (1,000). A new lesson names every kid, so
+// with more than 1,000 kids on the stack only a paged, counted read reaches them all.
+Deno.test('notify store: the audience of a new lesson is read whole past 1,000 kids', async () => {
+  assert.equal(
+    await sql(
+      `select public.lesson_completable('${SEED_LESSON}') and public.lesson_is_live('${SEED_LESSON}')`,
+    ),
+    't',
+    'the seed lesson is one a lesson_published event names kids for',
+  );
+  const { parent } = await bigFamily(1001);
+  try {
+    const audience = await store.audience({
+      id: crypto.randomUUID(),
+      kind: 'lesson_published',
+      entity_id: SEED_LESSON,
+      tries: 1,
+    });
+    const total = Number(
+      await sql(
+        `select count(*) from public.notification_audience('lesson_published', '${SEED_LESSON}')`,
+      ),
+    );
+    assert.ok(total > 1000, `the stack has ${total} recipients`);
+    assert.equal(audience.length, total, 'every recipient the database names');
+    assert.equal(new Set(audience.map((r) => r.user_id)).size, total, 'each once');
+    const mine = (await sql(`select id from public.profiles where parent_id = '${parent}'`)).split(
+      '\n',
+    );
+    assert.equal(mine.length, 1001);
+    const read = new Set(audience.map((r) => r.user_id));
+    assert.ok(
+      mine.every((id) => read.has(id)),
+      'all 1,001 kids of the family',
+    );
+  } finally {
+    await sql(
+      `delete from auth.users where id in (select id from public.profiles where parent_id = '${parent}');
+       delete from auth.users where id = '${parent}'`,
+    );
+  }
 });

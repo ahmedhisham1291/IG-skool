@@ -73,3 +73,19 @@
   relies on that header.
 - Option not taken: one request with a larger `max_rows`. It moves the cliff instead of removing
   it, and the hosted project's limit is not ours to rely on.
+
+## Addendum, 21 December 2026: the server's own reads follow the same rule
+
+- The Edge Functions read through the same `readAllRows` (the vendored copy of
+  `packages/shared`) wherever a list has no bound below 1,000 rows: the audience of a
+  notification event (`notification_audience()`, every kid for a new lesson, ordered by
+  `user_id, recipient, kid_id`), the push tokens of a batch of users (`user_id, token`), a kid's
+  tries at one assessment (`started_at, id`; a quiz has no limit) and the exams that share an
+  attempt's questions (`question_id, assessment_id`). Finding F-4.
+- An incomplete read throws before anything is written: `send-notification` records the event as
+  failed and tries it again, as for any other failure, and the inbox write
+  (`on conflict (user_id, dedupe_key) do nothing`) gives nobody a second row or a second push.
+- A list with a bound (`limit`, a request schema's maximum, the family's kid limit, one
+  assessment's questions) keeps its single request. `supabase/functions/_shared/testing/data_api.ts`
+  is a fake Data API that cuts every answer at 1,000 rows, for the stores' tests; the e2e suite
+  reads the audience of a new lesson with 1,001 kids on the local stack.

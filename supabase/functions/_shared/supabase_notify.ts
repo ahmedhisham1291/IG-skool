@@ -1,7 +1,13 @@
 // The real NotifyStore on supabase-js with the service role. The weekly numbers come from the
 // W13 views (v_lesson_progress, v_attempt_history; docs/adr/0008), aggregated per kid in SQL by
 // weekly_kid_summary().
-import { type AppSettingRow, featureKey, isFeatureOn, readFeatureSwitches } from '@ig-skool/shared';
+import {
+  type AppSettingRow,
+  featureKey,
+  isFeatureOn,
+  readAllRows,
+  readFeatureSwitches,
+} from '@ig-skool/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   type EventContext,
@@ -107,10 +113,21 @@ export class SupabaseNotifyStore implements NotifyStore {
   }
 
   async audience(event: NotificationEvent): Promise<Recipient[]> {
-    const res = await this.db.rpc('notification_audience', {
-      p_kind: event.kind,
-      p_entity: event.entity_id,
-    });
+    // Every kid for a new lesson: past max_rows (docs/adr/0079), so read in counted pages, in an
+    // order one row per (user, recipient, kid) makes total. An incomplete read throws: the event
+    // then fails and is tried again, and nothing was written from the cut list.
+    const res = await readAllRows('notification_audience', (from, to) =>
+      this.db
+        .rpc(
+          'notification_audience',
+          { p_kind: event.kind, p_entity: event.entity_id },
+          { count: 'exact' },
+        )
+        .order('user_id')
+        .order('recipient')
+        .order('kid_id')
+        .range(from, to),
+    );
     return (check(res, 'notification_audience') ?? []) as Recipient[];
   }
 
@@ -143,7 +160,17 @@ export class SupabaseNotifyStore implements NotifyStore {
   async pushTokens(userIds: string[]): Promise<PushTokenRow[]> {
     const out: PushTokenRow[] = [];
     for (const part of chunks(userIds)) {
-      const res = await this.db.from('push_tokens').select('user_id, token').in('user_id', part);
+      // A user's tokens are not capped by the table (only register_push_token keeps ten), so 150
+      // users can hold more than max_rows tokens: read in counted pages.
+      const res = await readAllRows('push_tokens', (from, to) =>
+        this.db
+          .from('push_tokens')
+          .select('user_id, token', { count: 'exact' })
+          .in('user_id', part)
+          .order('user_id')
+          .order('token')
+          .range(from, to),
+      );
       out.push(...((check(res, 'push_tokens.select') ?? []) as PushTokenRow[]));
     }
     return out;
