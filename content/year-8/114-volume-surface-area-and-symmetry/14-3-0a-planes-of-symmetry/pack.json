@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Planes of symmetry",
-    "summary": "Find the planes of symmetry of a 3D shape."
+    "summary": "Find the planes of symmetry of a 3D shape.",
+    "notes_md": "## Remember\n\nA **plane of symmetry** cuts a solid into two halves that are **mirror images** of each other.\n\n## Key points\n\n- A cube has $9$ planes: $3$ between opposite faces and $6$ through opposite edges.\n- A cuboid with $3$ different lengths has $3$.\n- A square-based pyramid has $4$, one for each line of symmetry of the base.\n- A prism with a regular $n$-sided end has ${n + 1}$.\n- A cylinder has infinitely many.\n\n## Example\n\nA prism with regular $11$-sided ends.\n\n$11$ planes along it and $1$ across the middle: ${11 + 1 = 12}$.\n\n## Watch out\n\nTwo equal halves are not enough: they must be mirror images. A diagonal cut of a cuboid is not a plane of symmetry.\n",
+    "mistakes": [
+      {
+        "wrong_md": "A cube has $3$ planes of symmetry.",
+        "why_md": "The $6$ diagonal planes through opposite edges were missed.",
+        "right_md": "${3 + 6 = 9}$"
+      },
+      {
+        "wrong_md": "The $11$-sided prism has $11$ planes.",
+        "why_md": "The plane across the middle of its length was missed.",
+        "right_md": "$12$"
+      },
+      {
+        "wrong_md": "A diagonal cut of a cuboid with $3$ different lengths is a plane of symmetry.",
+        "why_md": "The two halves are equal but not mirror images.",
+        "right_md": "That cuboid has only $3$ planes."
+      }
+    ]
   },
   "questions": [
     {

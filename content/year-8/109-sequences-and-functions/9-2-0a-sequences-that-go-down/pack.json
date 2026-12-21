@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Sequences that go down",
-    "summary": "Find the nth term of a decreasing or fractional linear sequence."
+    "summary": "Find the nth term of a decreasing or fractional linear sequence.",
+    "notes_md": "## Remember\n\nA sequence that goes down has a **negative** difference, so its $n$th term has a negative number in front of $n$, such as ${28 - 3n}$.\n\n$$n\\text{th term} = \\text{difference} \\times n + (\\text{first term} - \\text{difference})$$\n\n## Key points\n\n- ${25, 22, 19, \\ldots}$ goes down by $3$: difference $-3$.\n- Write it with the number first: ${28 - 3n}$.\n- A number is a term only if $n$ is a positive whole number.\n\n## Example\n\n${25, 22, 19, 16, \\ldots}$: ${25 - (-3) = 28}$.\n\n$n$th term ${28 - 3n}$. Check: ${28 - 3 \\times 4 = 16}$ ✓\n\n## Watch out\n\nKeep the minus sign: ${3n + 22}$ goes up, but this sequence goes down.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The $n$th term of ${25, 22, 19, 16}$ is ${3n + 22}$.",
+        "why_md": "The minus sign was lost; this sequence goes down.",
+        "right_md": "${28 - 3n}$"
+      },
+      {
+        "wrong_md": "The $n$th term of ${31, 27, 23}$ has $4n$ in it.",
+        "why_md": "The difference is $-4$.",
+        "right_md": "${35 - 4n}$"
+      },
+      {
+        "wrong_md": "For ${61 - 4n = 13}$, ${n = 18.5}$.",
+        "why_md": "Take $13$ from $61$: ${4n = 48}$.",
+        "right_md": "${n = 12}$, so $13$ is the 12th term."
+      }
+    ]
   },
   "questions": [
     {

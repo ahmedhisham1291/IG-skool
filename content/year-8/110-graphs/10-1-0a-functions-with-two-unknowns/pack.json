@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Functions with two unknowns",
-    "summary": "Describe a situation with a function of two unknowns."
+    "summary": "Describe a situation with a function of two unknowns.",
+    "notes_md": "## Remember\n\nA function can have **two unknowns**, such as ${15a + 10k = 85}$. Check a pair by **putting both values in**.\n\n## Key points\n\n- Give each unknown its own letter.\n- Know one value? Substitute it, then solve for the other.\n- Only values that make sense count: whole tickets, whole people.\n- Several pairs can fit the same function.\n\n## Example\n\n${15a + 10k = 85}$ with ${a = 3}$: ${45 + 10k = 85}$.\n\n${10k = 40}$, so ${k = 4}$. Check: ${45 + 40 = 85}$ ✓\n\n## Watch out\n\nIn $3$ years both people are $3$ years older: ${g + m = 52}$ becomes ${G + M = 58}$, not $55$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${g + m = 52}$; in $3$ years, ${G + M = 55}$.",
+        "why_md": "Both people get $3$ years older, so add $3$ twice.",
+        "right_md": "${G + M = 58}$"
+      },
+      {
+        "wrong_md": "${3s + 4c = 60}$ with equal numbers: ${7n = 60}$, so ${n = 8.6}$ stools.",
+        "why_md": "You cannot have part of a stool.",
+        "right_md": "${60 \\div 7}$ is not whole, so the numbers cannot be equal."
+      },
+      {
+        "wrong_md": "${15a + 10k = 85}$ with ${a = 3}$: ${k = 85 - 45 = 40}$.",
+        "why_md": "${10k = 40}$, so one more step is needed.",
+        "right_md": "${k = 4}$"
+      }
+    ]
   },
   "questions": [
     {

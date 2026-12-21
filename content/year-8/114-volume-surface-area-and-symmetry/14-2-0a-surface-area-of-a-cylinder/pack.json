@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Surface area of a cylinder",
-    "summary": "Work out the surface area of a cylinder from its net."
+    "summary": "Work out the surface area of a cylinder from its net.",
+    "notes_md": "## Remember\n\nThe net of a cylinder is **two circles** and a **rectangle**. The rectangle is ${2\\pi r}$ wide and $h$ high.\n\n$$\\text{Surface area} = 2\\pi r^2 + 2\\pi rh$$\n\n## Key points\n\n- The rectangle wraps once round the circle, so its width is the circumference.\n- No lid: one circle only, ${\\pi r^2 + 2\\pi rh}$.\n- A tube with no ends: ${2\\pi rh}$.\n- Surface area is in cm² or m².\n\n## Example\n\nRadius ${2\\text{ cm}}$, height ${9\\text{ cm}}$.\n\nCurved surface ${= 2 \\times \\pi \\times 2 \\times 9 = 36\\pi\\text{ cm}^2}$.\n\n## Watch out\n\nCount both circles on a closed cylinder: ${2 \\times 25\\pi = 50\\pi}$, not ${25\\pi}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Two ends of radius $5$: ${20\\pi\\text{ cm}^2}$.",
+        "why_md": "${2 \\times 5 \\times 2}$ doubles instead of squaring.",
+        "right_md": "${2 \\times \\pi \\times 5^2 = 50\\pi\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "The rectangle of a cylinder of radius $4$ is ${4\\pi}$ wide.",
+        "why_md": "Its width is the circumference, ${2\\pi r}$.",
+        "right_md": "${8\\pi\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "A cup with no lid has two circles.",
+        "why_md": "An open cylinder has only one end.",
+        "right_md": "${\\pi r^2 + 2\\pi rh}$"
+      }
+    ]
   },
   "questions": [
     {

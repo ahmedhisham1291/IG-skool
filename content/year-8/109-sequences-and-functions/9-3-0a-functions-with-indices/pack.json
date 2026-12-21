@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Functions with indices",
-    "summary": "Work out outputs and inputs of a function machine with a power."
+    "summary": "Work out outputs and inputs of a function machine with a power.",
+    "notes_md": "## Remember\n\nWith a power, the order still matters: in ${y = x^2 + 3}$, **square first**, then add $3$.\n\n## Key points\n\n- A negative input squared is positive: ${(-6)^2 = 36}$.\n- ${3x^2}$ squares $x$ first; ${(3x)^2}$ multiplies first.\n- Backwards: undo the last step first, then take the square root.\n- ${x^2 = 25}$ has two inputs, $5$ and $-5$, unless inputs must be positive.\n\n## Example\n\n${y = x^2 - 3}$, output $61$, inputs positive.\n\n${61 + 3 = 64}$, and ${\\sqrt{64} = 8}$. Check: ${8^2 - 3 = 61}$ ✓\n\n## Watch out\n\n${(-2)^2 + 3 = 4 + 3 = 7}$, not ${-4 + 3 = -1}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${y = x^2}$ at ${x = -6}$: ${-36}$.",
+        "why_md": "A negative times a negative is positive.",
+        "right_md": "${36}$"
+      },
+      {
+        "wrong_md": "${y = x^2 + 3}$ at ${x = -2}$: ${-4 + 3 = -1}$.",
+        "why_md": "${(-2)^2 = 4}$, not $-4$.",
+        "right_md": "${4 + 3 = 7}$"
+      },
+      {
+        "wrong_md": "${x^2 = 25}$, so ${x = 5}$ only.",
+        "why_md": "${(-5)^2 = 25}$ as well.",
+        "right_md": "${x = 5}$ or ${x = -5}$, unless the inputs must be positive."
+      }
+    ]
   },
   "questions": [
     {
