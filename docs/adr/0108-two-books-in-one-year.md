@@ -34,7 +34,7 @@ Option 3.
 - `lesson_placements(lesson_id, section_id, position)`: a lesson shown in another unit. A trigger
   keeps a placement in the lesson's own subject (so its school year) and never in its home unit;
   moving a lesson's home or a unit's subject drops placements that no longer fit. Readable with
-  the lesson and the unit (their own published and school-year policies decide), written by
+  the lesson and the unit (their own published policies decide), written by
   editors and the service role. `kid_lesson_placements(kid)` gives the outline what it needs, for
   whoever may see the kid.
 - Access is the lesson's, through its home unit: `can_access_lesson()` and the year rules do not
