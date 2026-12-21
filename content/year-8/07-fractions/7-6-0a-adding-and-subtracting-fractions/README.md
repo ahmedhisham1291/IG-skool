@@ -2,5 +2,10 @@
 
 One-topic lesson L8-7.6a (docs/adr/0112): Add or subtract fractions quickly with a common denominator.
 
-Its questions were moved from the older lessons named by `content/year-8/lesson-map.json`.
-Notes (a revision card), common mistakes, its video and its lab come later.
+- Quiz: 8 slots of 3 alternatives on adding and subtracting fractions only (docs/adr/0115), the
+  book's two methods: change one fraction when one denominator is a multiple of the other, or
+  multiply across. 22 questions written in W207; kept: `fe-q13-related-subtract`, `fe-q14-cross-add`.
+- In W207 the commutative-law question went to L8-7.6b, the four estimates of mixed-number products
+  to L8-7.4a's bank, and `fe-q16-brackets-first` (brackets, then a multiplication) to this lesson's
+  bank. The other bank questions are for the chapter exam.
+- Notes are a revision card with common mistakes; no video or lab yet.

@@ -15,126 +15,6 @@
   },
   "questions": [
     {
-      "ref": "rd07-frequency-diagram",
-      "type": "mcq",
-      "stem_md": "A farmer weighs $40$ watermelons and groups the masses as $2 \\le m < 4$, $4 \\le m < 6$, $6 \\le m < 8$ and $8 \\le m < 10$ kg. Which chart fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A bar chart with gaps between the bars"
-        },
-        {
-          "id": "b",
-          "text_md": "A frequency diagram with the bars touching"
-        },
-        {
-          "id": "c",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "d",
-          "text_md": "A pie chart with one sector for each watermelon"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Mass is continuous and the groups meet: $4$ kg ends one group and begins the next. So the bars of a frequency diagram touch, with no gaps. Gaps would suggest that some masses are impossible. A time series graph is for change over time, and $40$ sectors would make a pie chart unreadable.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "frequency diagrams"]
-    },
-    {
-      "ref": "rd11-stem-leaf-why",
-      "type": "mcq",
-      "stem_md": "A teacher has the marks of $25$ students in a test. She wants a diagram that shows the shape of the marks and still keeps every mark. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "c",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "d",
-          "text_md": "A compound bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A stem-and-leaf diagram keeps every value, and its rows of leaves show the shape like a bar chart turned on its side. A pie chart and a compound bar chart lose the single values, and a time series graph is for change over time.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
-    },
-    {
-      "ref": "rd27-choose-stem-leaf",
-      "type": "mcq",
-      "stem_md": "A coach has the long-jump distances of $18$ students, in centimetres. He wants to see every distance and the shape of the data in one diagram. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "c",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "d",
-          "text_md": "A compound bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "Only the stem-and-leaf diagram keeps every value and also shows the shape. The others lose the single values, and a time series graph is for change over time.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
-    },
-    {
-      "ref": "rd28-bars-touch",
-      "type": "mcq",
-      "stem_md": "In which chart should the bars touch, with no gaps between them?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A bar chart of favourite colours"
-        },
-        {
-          "id": "b",
-          "text_md": "A dual bar chart of goals scored by two teams"
-        },
-        {
-          "id": "c",
-          "text_md": "A frequency diagram of grouped heights"
-        },
-        {
-          "id": "d",
-          "text_md": "A bar chart of the number of pets"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "Heights are continuous, and the groups meet with no gaps, so the bars of a frequency diagram touch. Colours are categorical and goals and pets are discrete, so those bar charts have gaps.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "frequency diagrams"]
-    },
-    {
       "ref": "rd13-scatter-point",
       "type": "mcq",
       "stem_md": "On a scatter graph, the mass of each fish in kg goes across and its length in cm goes up. One point is at $2.5$ across and $40$ up. What does this point show?",
@@ -195,19 +75,6 @@
       "tags": ["level-2", "scatter graph", "correlation", "reasoning"]
     },
     {
-      "ref": "rd15-stem-key",
-      "type": "numeric",
-      "stem_md": "In a stem-and-leaf diagram of the masses of some puppies, the key says $4 \\mid 6$ means $4.6$ kg. What mass does $3 \\mid 8$ show, in kg?",
-      "answer_key": {
-        "value": 3.8,
-        "units": ["kg"]
-      },
-      "solution_md": "The key shows the stem is the whole kilograms and the leaf the tenths, so $3 \\mid 8$ means $3.8$ kg. Reading it as $38$ ignores the key.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "stem-and-leaf", "key"]
-    },
-    {
       "ref": "rd45-choose-scatter",
       "type": "mcq",
       "stem_md": "A doctor records the age and the resting heart rate of $30$ patients. She wants to see whether the two are linked. Which chart fits best?",
@@ -236,19 +103,6 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "choosing a chart", "scatter graph"]
-    },
-    {
-      "ref": "rd46-stem-leaf-median",
-      "type": "numeric",
-      "stem_md": "The stem-and-leaf diagram shows the minutes $11$ students spent reading one evening.\n\n- $1 \\mid 5\\ 8$\n- $2 \\mid 0\\ 3\\ 3\\ 7$\n- $3 \\mid 1\\ 4\\ 6$\n- $4 \\mid 2\\ 2$\n- Key: $2 \\mid 5$ means $25$ minutes\n\nFind the median time in minutes.",
-      "answer_key": {
-        "value": 27,
-        "units": ["minutes"]
-      },
-      "solution_md": "In order the times are $15, 18, 20, 23, 23, 27, 31, 34, 36, 42, 42$. There are $11$ values, so the median is the $6$th: $27$ minutes. The mode is $23$ or $42$ (each twice), which is not what is asked.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "stem-and-leaf", "median"]
     }
   ]
 }

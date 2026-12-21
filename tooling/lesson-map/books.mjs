@@ -1751,9 +1751,14 @@ export const BOOKS = [
             title: 'Indices',
             lessons: [
               L('a', 'Negative indices', 'Understand a negative index as one over a power.'),
-              L('b', 'Index laws', 'Use the index laws with positive, zero and negative indices.', {
-                from: F14,
-              }),
+              L(
+                'b',
+                'Powers of negative numbers',
+                'Work out powers of negative numbers and their signs, and see how brackets change the answer.',
+                {
+                  from: F14,
+                },
+              ),
             ],
           },
         ],
