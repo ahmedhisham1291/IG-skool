@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Stem-and-leaf diagrams lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Stem-and-leaf diagrams<small>Year 8, Unit 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Every value, in order</h1>
+      <p class="intro">
+        A stem-and-leaf diagram keeps every value and puts them in order. The stem is the tens, the
+        leaf is the last digit, and the key says how to read it.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="build" aria-selected="true">
+          <span class="n">Step 1</span>Build
+        </button>
+        <button class="tab" role="tab" data-tab="key" aria-selected="false">
+          <span class="n">Step 2</span>Key
+        </button>
+        <button class="tab" role="tab" data-tab="mode" aria-selected="false">
+          <span class="n">Step 3</span>Mode
+        </button>
+        <button class="tab" role="tab" data-tab="median" aria-selected="false">
+          <span class="n">Step 4</span>Median
+        </button>
+        <button class="tab" role="tab" data-tab="range" aria-selected="false">
+          <span class="n">Step 5</span>Range
+        </button>
+        <button class="tab" role="tab" data-tab="dec" aria-selected="false">
+          <span class="n">Step 6</span>Decimals
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A stem-and-leaf diagram"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="build">
+            <h2>Homework minutes</h2>
+            <p>15 students wrote down how many minutes their homework took one evening.</p>
+          </div>
+          <div data-panel="key" hidden>
+            <h2>Read the key</h2>
+            <p>
+              The leaf is only the last digit. The key turns a stem and a leaf back into a value.
+            </p>
+          </div>
+          <div data-panel="mode" hidden>
+            <h2>The mode</h2>
+            <p>The most common value: look for a leaf that repeats in the same row.</p>
+          </div>
+          <div data-panel="median" hidden>
+            <h2>The median</h2>
+            <p>The middle value. The diagram is already in order, so count in from both ends.</p>
+          </div>
+          <div data-panel="range" hidden>
+            <h2>The range</h2>
+            <p>Largest minus smallest: the first leaf and the last leaf.</p>
+          </div>
+          <div data-panel="dec" hidden>
+            <h2>Seedlings</h2>
+            <p>The heights of 10 seedlings. Look at the key before you read anything.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Stem</b><span class="f">The first digit or digits, written once down the side</span>
+          </li>
+          <li>
+            <b>Leaf</b><span class="f">Only the last digit: with key 1 | 4 = 14, 3 | 8 is 38</span>
+          </li>
+          <li>
+            <b>Order</b><span class="f">Leaves from smallest to largest, lined up in columns</span>
+          </li>
+          <li><b>Key</b><span class="f">Always write one: 2 | 3 means 23, or 2.3</span></li>
+          <li><b>Median</b><span class="f">The middle value: for 15 values, the 8th</span></li>
+          <li><b>Range</b><span class="f">Last leaf minus first leaf: largest − smallest</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          homework: {
+            values: [23, 31, 18, 27, 35, 23, 14, 29, 40, 31, 26, 19, 33, 23, 42],
+            stems: [1, 2, 3, 4],
+            mode: 23,
+            median: 27,
+            range: 28,
+            key: { stem: 3, leaf: 5, ans: '35', options: ['5', '3.5', '35', '53'] },
+            rangeOptions: [4, 26, 28, 42],
+          },
+          seeds: {
+            stems: [3, 4, 5],
+            values: [3.2, 3.6, 3.8, 4.1, 4.5, 4.7, 4.7, 4.9, 5.0, 5.3],
+            questions: [
+              {
+                q: 'What is the tallest height?',
+                options: ['5.3 cm', '53 cm', '3 cm', '0.53 cm'],
+                ans: '5.3 cm',
+              },
+              {
+                q: 'What is the median height?',
+                options: ['4.5 cm', '4.6 cm', '4.7 cm', '4.1 cm'],
+                ans: '4.6 cm',
+              },
+            ],
+          },
+        });
+
+        /* ---- The maths: order, mode, median and range are computed from the values ---- */
+        function sorted(v) {
+          return v.slice().sort(function (a, b) {
+            return a - b;
+          });
+        }
+        function median(v) {
+          var s = sorted(v);
+          var n = s.length;
+          return n % 2 ? s[(n - 1) / 2] : Math.round(((s[n / 2 - 1] + s[n / 2]) / 2) * 1000) / 1000;
+        }
+        function mode(v) {
+          var best = null;
+          var most = 0;
+          v.forEach(function (x) {
+            var c = v.filter(function (y) {
+              return y === x;
+            }).length;
+            if (c > most) {
+              most = c;
+              best = x;
+            }
+          });
+          return best;
+        }
+        function stemOf(x, dec) {
+          return dec ? Math.floor(x + 1e-9) : Math.floor(x / 10);
+        }
+        function leafOf(x, dec) {
+          return dec ? Math.round((x - Math.floor(x + 1e-9)) * 10) : x % 10;
+        }
+        var H = DATA.homework;
+        var D = DATA.seeds;
+        var HS = sorted(H.values);
+        var DS = sorted(D.values);
+        var ok = [
+          mode(H.values) === H.mode,
+          median(H.values) === H.median,
+          HS[HS.length - 1] - HS[0] === H.range,
+          String(H.key.stem * 10 + H.key.leaf) === H.key.ans,
+          D.questions[0].ans === DS[DS.length - 1].toFixed(1) + ' cm',
+          D.questions[1].ans === median(D.values).toFixed(1) + ' cm',
+        ];
+        if (!Kit.check('Stem-and-leaf diagrams lab', ok)) return;
+
+        var TASKS = ['build', 'key', 'mode', 'median', 'range', 'dec0', 'dec1'];
+        var TOTAL = TASKS.length;
+        var S;
+        function fresh() {
+          return { tab: 'build', done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+
+        /* ---- The diagram: numbers only go into markup, and the escaped title ---- */
+        var svg = $('scene');
+        var ROW = 52;
+        var GAP = 50;
+        var X0 = 76;
+        function diagram(o) {
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          var top = '';
+          h +=
+            '<text x="180" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
+            Kit.esc(o.title) +
+            '</text>';
+          var y0 = 40;
+          h +=
+            '<path d="M' +
+            (X0 - 22) +
+            ' ' +
+            y0 +
+            ' V' +
+            (y0 + ROW * o.stems.length) +
+            '" stroke="#0f2542" stroke-width="1.5"/>';
+          var n = 0;
+          o.stems.forEach(function (st, r) {
+            var cy = y0 + ROW * r + ROW / 2;
+            h +=
+              '<text x="' +
+              (X0 - 34) +
+              '" y="' +
+              (cy + 7) +
+              '" text-anchor="end" font-family="Jost" font-size="22" fill="#0f2542">' +
+              st +
+              '</text>';
+            if (r) h += '<path d="M24 ' + (y0 + ROW * r) + ' H340" stroke="#dce2ea"/>';
+            o.values
+              .filter(function (x) {
+                return stemOf(x, o.dec) === st;
+              })
+              .forEach(function (x, i) {
+                var cx = X0 + GAP / 2 + i * GAP - 20;
+                var mark = o.marks && o.marks[n];
+                if (mark)
+                  h +=
+                    '<circle cx="' +
+                    cx +
+                    '" cy="' +
+                    cy +
+                    '" r="17" fill="' +
+                    { good: '#e3f6ef', bad: '#fbeaea', sel: '#f6eedc' }[mark] +
+                    '" stroke="' +
+                    { good: '#0e7a5b', bad: '#c23b3b', sel: '#8a6a24' }[mark] +
+                    '" stroke-width="1.5"/>';
+                h +=
+                  '<text x="' +
+                  cx +
+                  '" y="' +
+                  (cy + 7) +
+                  '" text-anchor="middle" font-family="Jost" font-size="22" fill="#0f2542">' +
+                  leafOf(x, o.dec) +
+                  '</text>';
+                if (o.pieces)
+                  top +=
+                    '<g' +
+                    Kit.piece(
+                      'leaf',
+                      n,
+                      'Leaf ' +
+                        leafOf(x, o.dec) +
+                        ' on stem ' +
+                        st +
+                        ', the value ' +
+                        x +
+                        '. Tap to choose it.',
+                    ) +
+                    '><rect class="ring" x="' +
+                    (cx - GAP / 2) +
+                    '" y="' +
+                    (y0 + ROW * r) +
+                    '" width="' +
+                    GAP +
+                    '" height="' +
+                    ROW +
+                    '" rx="12" fill="transparent"/></g>';
+                n += 1;
+              });
+          });
+          h +=
+            '<text x="340" y="' +
+            (y0 + ROW * o.stems.length + 30) +
+            '" text-anchor="end" font-family="Inter" font-size="14" fill="#51607a">Key: ' +
+            Kit.esc(o.key) +
+            '</text>';
+          svg.innerHTML = h + top;
+        }
+        function homework(o) {
+          diagram({
+            title: 'Homework time (minutes)',
+            stems: H.stems,
+            values: o.values || HS,
+            key: '1 | 4 means 14 minutes',
+            pieces: o.pieces,
+            marks: o.marks,
+          });
+        }
+        function chips(label, options, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o) {
+            box.appendChild(button(String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+        function marksFor(pairs) {
+          var m = {};
+          pairs.forEach(function (p) {
+            m[p[0]] = p[1];
+          });
+          return m;
+        }
+
+        /* ---- Step 1: build in order ---- */
+        function drawBuild() {
+          var st = S.cur;
+          homework({ values: st.placed });
+          var left = H.values.length - st.placed.length;
+          Kit.show(
+            $('eq'),
+            left
+              ? 'Placed ' + st.placed.length + ' of ' + H.values.length
+              : { cls: 'rel-ok', t: 'All 15 in order' },
+          );
+          $('hintline').textContent = left
+            ? 'Tap the smallest value still on a card.'
+            : 'Every leaf is in order, lined up in columns.';
+          var act = $('act');
+          act.textContent = '';
+          if (left) {
+            var box = Kit.make('div', {
+              cls: 'chips',
+              role: 'group',
+              'aria-label': 'Values to place',
+            });
+            H.values.forEach(function (v, i) {
+              if (!st.used[i])
+                box.appendChild(
+                  button(String(v), '', function () {
+                    place(i);
+                  }),
+                );
+            });
+            act.appendChild(box);
+          } else nextButton();
+          Kit.work([], left ? '' : 'Stems 1 to 4 are the tens; each leaf is the units digit ✓');
+        }
+        function place(i) {
+          var st = S.cur;
+          var v = H.values[i];
+          var rest = H.values.filter(function (x, j) {
+            return !st.used[j];
+          });
+          var low = Math.min.apply(null, rest);
+          if (v !== low) {
+            feedback(v + ' is not the smallest left: a smaller value is still waiting.', 'bad');
+            return;
+          }
+          st.used[i] = true;
+          st.placed.push(v);
+          feedback(v + ': stem ' + stemOf(v) + ', leaf ' + leafOf(v) + '.', 'good');
+          if (st.placed.length === H.values.length) {
+            mark('build');
+            say('omar', 'happy', 'In order straight away. Now the diagram reads like a list.');
+          }
+          drawBuild();
+        }
+
+        /* ---- Step 2: the key ---- */
+        function drawKey() {
+          var st = S.cur;
+          homework({ marks: st.done ? marksFor([[HS.indexOf(35), 'good']]) : {} });
+          Kit.show(
+            $('eq'),
+            st.done ? { cls: 'rel-ok', t: '3 | 5 means 35 minutes' } : 'What does 3 | 5 mean?',
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (!st.done) {
+            act.appendChild(Kit.make('p', {}, ['The key says 1 | 4 means 14. So 3 | 5 means:']));
+            act.appendChild(chips('Answers', H.key.options, answerKey));
+          } else nextButton();
+          Kit.work(st.done ? [{ row: 'Stem 3 is 30, leaf 5 is 5: 30 + 5 = 35' }] : [], '');
+        }
+        function answerKey(o) {
+          if (o !== H.key.ans) {
+            feedback(
+              o === '5'
+                ? 'The leaf is only the last digit. Put the stem in front of it.'
+                : 'Read it the way the key reads 1 | 4: as a whole number of minutes.',
+              'bad',
+            );
+            return;
+          }
+          S.cur.done = true;
+          mark('key');
+          feedback('Yes: 35 minutes.', 'good');
+          drawKey();
+        }
+
+        /* ---- Steps 3 to 5: tap leaves ---- */
+        function drawTap() {
+          var st = S.cur;
+          var t = S.tab;
+          homework({ pieces: !st.done || (t === 'range' && st.picks.length < 2), marks: st.marks });
+          var eqs = {
+            mode: st.done
+              ? { cls: 'rel-ok', t: 'Mode = 23 minutes' }
+              : 'Tap a leaf that shows the mode',
+            median: st.done ? { cls: 'rel-ok', t: 'Median = 27 minutes' } : 'Tap the median',
+            range: st.done
+              ? { cls: 'rel-ok', t: 'Range = 28 minutes' }
+              : st.picks.length === 0
+                ? 'Tap the smallest value'
+                : st.picks.length === 1
+                  ? 'Now tap the largest value'
+                  : 'Work out the range',
+          };
+          Kit.show($('eq'), eqs[t]);
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (t === 'range' && st.picks.length === 2 && !st.done) {
+            act.appendChild(
+              Kit.make('p', {}, ['Range = ' + HS[HS.length - 1] + ' − ' + HS[0] + ' =']),
+            );
+            act.appendChild(chips('Answers', H.rangeOptions, answerRange));
+          }
+          if (st.done) nextButton();
+          Kit.work(st.lines, '');
+        }
+        function tapLeaf(n) {
+          var st = S.cur;
+          var v = HS[n];
+          var t = S.tab;
+          if (t === 'mode') {
+            if (v === H.mode) {
+              st.done = true;
+              st.marks = marksFor(
+                HS.map(function (x, i) {
+                  return [i, x === H.mode ? 'good' : ''];
+                }),
+              );
+              st.lines.push({ row: '23 appears 3 times; no other value appears more than twice' });
+              mark('mode');
+              feedback('Yes: three 3s on stem 2, so 23 is the mode.', 'good');
+            } else {
+              st.marks = marksFor([[n, 'bad']]);
+              var c = HS.filter(function (x) {
+                return x === v;
+              }).length;
+              feedback(
+                v +
+                  ' appears ' +
+                  (c === 1 ? 'once' : c + ' times') +
+                  '. Look for the leaf that repeats most.',
+                'bad',
+              );
+            }
+          } else if (t === 'median') {
+            if (n === (HS.length - 1) / 2) {
+              st.done = true;
+              st.marks = marksFor(
+                HS.map(function (x, i) {
+                  return [i, i === n ? 'good' : i < n ? 'sel' : ''];
+                }),
+              );
+              st.lines.push({ row: '15 values: (15 + 1) ÷ 2 = 8th value' });
+              st.lines.push({ row: '7 below it, 7 above it: 27 minutes' });
+              mark('median');
+              feedback('Yes: the 8th of 15 values, with 7 on each side.', 'good');
+              say('omar', 'happy', 'No sorting needed: the diagram is already in order.');
+            } else {
+              st.marks = marksFor([[n, 'bad']]);
+              feedback(
+                'That is value number ' +
+                  (n + 1) +
+                  ' of 15. The middle one has 7 values on each side.',
+                'bad',
+              );
+            }
+          } else {
+            var want = st.picks.length === 0 ? 0 : HS.length - 1;
+            if (n === want || HS[n] === HS[want]) {
+              st.picks.push(want);
+              st.marks = marksFor(
+                st.picks.map(function (i) {
+                  return [i, 'sel'];
+                }),
+              );
+              feedback(
+                st.picks.length === 1
+                  ? 'Smallest: 14 minutes, the first leaf.'
+                  : 'Largest: 42 minutes, the last leaf.',
+                'good',
+              );
+            } else {
+              feedback(
+                st.picks.length === 0
+                  ? 'The smallest is the first leaf of the first stem.'
+                  : 'The largest is the last leaf of the last stem.',
+                'bad',
+              );
+            }
+          }
+          drawTap();
+        }
+        function answerRange(o) {
+          var st = S.cur;
+          if (o !== H.range) {
+            feedback('Subtract: largest − smallest, 42 − 14.', 'bad');
+            return;
+          }
+          st.done = true;
+          st.lines.push({ row: 'Range = 42 − 14 = 28 minutes' });
+          mark('range');
+          feedback('Yes: 28 minutes.', 'good');
+          drawTap();
+        }
+
+        /* ---- Step 6: a decimal key ---- */
+        function drawDec() {
+          var st = S.cur;
+          diagram({
+            title: 'Heights of seedlings (cm)',
+            stems: D.stems,
+            values: DS,
+            dec: true,
+            key: '4 | 7 means 4.7 cm',
+            marks:
+              st.q > 0
+                ? marksFor(
+                    [[DS.length - 1, 'good']].concat(
+                      st.q > 1
+                        ? [
+                            [4, 'good'],
+                            [5, 'good'],
+                          ]
+                        : [],
+                    ),
+                  )
+                : {},
+          });
+          var q = D.questions[st.q];
+          Kit.show(
+            $('eq'),
+            q
+              ? 'Question ' + (st.q + 1) + ' of 2'
+              : { cls: 'rel-ok', t: 'Tallest 5.3 cm, median 4.6 cm' },
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (q) {
+            act.appendChild(Kit.make('p', {}, [q.q]));
+            act.appendChild(chips('Answers', q.options, answerDec));
+          }
+          Kit.work(st.lines, q ? '' : 'Read every value with the key ✓');
+        }
+        function answerDec(o) {
+          var st = S.cur;
+          var q = D.questions[st.q];
+          if (o !== q.ans) {
+            feedback(
+              st.q === 0
+                ? 'With this key, 5 | 3 means 5.3, not 53.'
+                : '10 values: the median is halfway between the 5th and the 6th, 4.5 and 4.7.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push({
+            row: st.q === 0 ? 'Last leaf: 5 | 3 = 5.3 cm' : '(4.5 + 4.7) ÷ 2 = 4.6 cm',
+          });
+          mark('dec' + st.q);
+          st.q += 1;
+          feedback('Yes: ' + o + '.', 'good');
+          if (st.q === D.questions.length)
+            say('omar', 'happy', 'Same diagram shape, different key: always read the key.');
+          drawDec();
+        }
+
+        /* ---- Steps ---- */
+        var ORDER = ['build', 'key', 'mode', 'median', 'range', 'dec'];
+        var GOALS = {
+          build: 'Tap the values from smallest to largest. Each one becomes a leaf on its stem.',
+          key: 'Use the key to turn a stem and a leaf into a value.',
+          mode: 'Find the most common value.',
+          median: 'Find the middle value: count in from both ends.',
+          range: 'Tap the smallest and the largest, then subtract.',
+          dec: 'A new diagram with a decimal key. Read it carefully.',
+        };
+        function nextButton() {
+          var act = $('act');
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function open() {
+          var t = S.tab;
+          feedback('', '');
+          if (t === 'build') {
+            S.cur = { placed: [], used: {} };
+            say('omar', 'calm', 'Fifteen times, all mixed up. Let’s build the diagram in order.');
+          } else if (t === 'key') {
+            S.cur = { done: false };
+            say('omar', 'think', 'My friend read 3 | 5 as 5 minutes. Was she right?');
+          } else if (t === 'dec') {
+            S.cur = { q: 0, lines: [] };
+            say('omar', 'calm', 'Our seedlings, measured in centimetres.');
+          } else {
+            S.cur = { done: false, lines: [], marks: {}, picks: [] };
+            say(
+              'omar',
+              'calm',
+              {
+                mode: 'Which time came up most often?',
+                median: 'Which time is in the middle?',
+                range: 'How spread out are the times?',
+              }[t],
+            );
+          }
+          Kit.show($('goal'), GOALS[t]);
+          draw();
+        }
+        function draw() {
+          var t = S.tab;
+          if (t === 'build') drawBuild();
+          else if (t === 'key') drawKey();
+          else if (t === 'dec') drawDec();
+          else drawTap();
+          showCount();
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(
+            {
+              build: 'Look at the tens first: the smallest value starts with 1.',
+              key: 'The stem gives the tens, the leaf the units.',
+              mode: 'Three leaves are the same on one stem.',
+              median: 'Count 7 leaves from the start: the next one is the middle.',
+              range: 'The first leaf of the top row, and the last leaf of the bottom row.',
+              dec: 'Here the stem is the whole number of centimetres and the leaf is the tenths.',
+            }[S.tab],
+            '',
+          );
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        Kit.pieces(svg, 'leaf', {
+          tap: function (id) {
+            tapLeaf(Number(id));
+          },
+          drop: function () {},
+        });
+
+        showTab('build');
+      })();
+    </script>
+  </body>
+</html>
