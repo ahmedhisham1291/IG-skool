@@ -4,18 +4,24 @@
 // same result.
 import { textTrackStatusSchema, type TextTrack } from '@ig-skool/shared';
 import type { Logger } from '../_shared/handler.ts';
+import { assetData } from '../_shared/mux_asset.ts';
 import {
-  EMPTY_VIDEO,
-  lessonFromPassthrough,
-  type VideoDeps,
-  type VideoMatch,
-  type VideoPatch,
-  type VideoRecord,
-} from '../_shared/video_ports.ts';
-import { safeFailure } from '../_shared/log_safe.ts';
+  type AssetDeps,
+  assetDeleted,
+  assetErrored,
+  assetReady,
+  ChangedMeanwhile,
+  type EventResult,
+  message,
+  slotOf,
+  update,
+} from '../_shared/video_asset.ts';
+import type { VideoDeps } from '../_shared/video_ports.ts';
 import { TRACK_ERRORS } from '../_shared/video_reconcile.ts';
 import { changeTracks } from '../_shared/video_tracks.ts';
-import { type AssetData, assetData, trackData, type TrackData, uploadData } from './schema.ts';
+import { trackData, type TrackData, uploadData } from './schema.ts';
+
+export type { EventResult };
 
 export interface WebhookDeps {
   video: VideoDeps;
@@ -23,51 +29,11 @@ export interface WebhookDeps {
   log: Logger;
 }
 
-export interface EventResult {
-  handled: boolean;
-  action: string;
-}
-
-const MAX_MESSAGE = 500;
-
-function message(parts: (string | undefined)[] | undefined, fallback: string): string {
-  const text = (parts ?? []).filter(Boolean).join('; ').trim();
-  return (text || fallback).slice(0, MAX_MESSAGE);
-}
-
-class ChangedMeanwhile extends Error {
-  constructor() {
-    super('lesson_videos changed meanwhile; Mux will retry');
-  }
-}
-
-async function update(
-  deps: WebhookDeps,
-  row: VideoRecord,
-  match: VideoMatch,
-  patch: VideoPatch,
-): Promise<void> {
-  if (!(await deps.video.videos.updateVideo(row.lesson_id, match, patch)))
-    throw new ChangedMeanwhile();
-}
-
-async function bestEffortDelete(deps: WebhookDeps, assetId: string): Promise<void> {
-  try {
-    await deps.video.mux?.deleteAsset(assetId);
-  } catch (error) {
-    deps.log.error('mux-webhook.delete_failed', { ...safeFailure(error) });
-  }
-}
-
-type Slot = 'current' | 'next' | null;
-
-function slotOf(row: VideoRecord, uploadId: string | undefined, assetId: string | null): Slot {
-  if (uploadId ? row.mux_upload_id === uploadId : assetId && row.mux_asset_id === assetId)
-    return 'current';
-  if (uploadId ? row.next_upload_id === uploadId : assetId && row.next_asset_id === assetId)
-    return 'next';
-  return null;
-}
+const asAsset = (deps: WebhookDeps): AssetDeps => ({
+  video: deps.video,
+  log: deps.log,
+  name: 'mux-webhook',
+});
 
 async function uploadEvent(deps: WebhookDeps, type: string, raw: unknown): Promise<EventResult> {
   const data = uploadData.parse(raw);
@@ -96,120 +62,12 @@ async function uploadEvent(deps: WebhookDeps, type: string, raw: unknown): Promi
   return { handled: true, action: 'upload_failed' };
 }
 
-async function findAssetRow(deps: WebhookDeps, data: AssetData): Promise<VideoRecord | null> {
-  const { videos } = deps.video;
-  return (
-    (data.upload_id ? await videos.findByUpload(data.upload_id) : null) ??
-    (await videos.findByAsset(data.id))
-  );
-}
-
-async function assetReady(deps: WebhookDeps, data: AssetData): Promise<EventResult> {
-  const row = await findAssetRow(deps, data);
-  const slot = row ? slotOf(row, data.upload_id, data.id) : null;
-  if (!row || !slot) {
-    // An asset of an upload this app replaced before Mux finished it: nothing points at it.
-    const lessonId = lessonFromPassthrough(data.passthrough);
-    if (lessonId && (await deps.video.videos.getVideo(lessonId))) {
-      await bestEffortDelete(deps, data.id);
-      return { handled: true, action: 'orphan_deleted' };
-    }
-    return { handled: false, action: 'unknown_asset' };
-  }
-  const playbackId = data.playback_ids?.find((p) => p.policy === 'signed')?.id;
-  if (!playbackId) return failAsset(deps, row, slot, data, 'The video has no signed playback id.');
-  const ready: VideoPatch = {
-    mux_asset_id: data.id,
-    mux_playback_id: playbackId,
-    duration_s: data.duration === undefined ? null : Math.round(data.duration * 1000) / 1000,
-    status: 'ready',
-    error_message: null,
-  };
-  if (slot === 'current') {
-    await update(deps, row, { mux_upload_id: row.mux_upload_id }, ready);
-    return { handled: true, action: 'ready' };
-  }
-  // The replacement is ready: swap it in, then remove the old asset. Its captions went with it.
-  await update(
-    deps,
-    row,
-    { next_upload_id: row.next_upload_id },
-    {
-      ...ready,
-      mux_upload_id: row.next_upload_id,
-      next_upload_id: null,
-      next_asset_id: null,
-      next_status: null,
-      next_error_message: null,
-      text_tracks: [],
-    },
-  );
-  if (row.mux_asset_id && row.mux_asset_id !== data.id)
-    await bestEffortDelete(deps, row.mux_asset_id);
-  return { handled: true, action: 'replaced' };
-}
-
-async function failAsset(
-  deps: WebhookDeps,
-  row: VideoRecord,
-  slot: 'current' | 'next',
-  data: AssetData,
-  fallback: string,
-): Promise<EventResult> {
-  const text = message(data.errors?.messages, fallback);
-  if (slot === 'current') {
-    await update(
-      deps,
-      row,
-      { mux_upload_id: row.mux_upload_id },
-      { mux_asset_id: data.id, status: 'errored', error_message: text, mux_playback_id: null },
-    );
-  } else {
-    await update(
-      deps,
-      row,
-      { next_upload_id: row.next_upload_id },
-      { next_asset_id: data.id, next_status: 'errored', next_error_message: text },
-    );
-  }
-  return { handled: true, action: 'errored' };
-}
-
-async function assetEvent(deps: WebhookDeps, type: string, raw: unknown): Promise<EventResult> {
+/** The asset transitions are shared with the repair of storage-cleanup (_shared/video_asset.ts). */
+function assetEvent(deps: WebhookDeps, type: string, raw: unknown): Promise<EventResult> {
   const data = assetData.parse(raw);
-  if (type === 'video.asset.ready') return assetReady(deps, data);
-  const row = await findAssetRow(deps, data);
-  const slot = row ? slotOf(row, data.upload_id, data.id) : null;
-  if (!row || !slot) return { handled: false, action: 'unknown_asset' };
-  if (type === 'video.asset.errored')
-    return failAsset(deps, row, slot, data, 'Mux could not process the video.');
-  // video.asset.deleted: someone removed it in Mux.
-  if (slot === 'current') {
-    await update(
-      deps,
-      row,
-      { mux_upload_id: row.mux_upload_id },
-      {
-        ...EMPTY_VIDEO,
-        mux_upload_id: row.mux_upload_id,
-        status: 'errored',
-        error_message: 'The video was deleted in Mux. Upload it again.',
-        next_upload_id: row.next_upload_id,
-        next_asset_id: row.next_asset_id,
-        next_status: row.next_status,
-        next_error_message: row.next_error_message,
-        upload_started_at: row.upload_started_at,
-      },
-    );
-  } else {
-    await update(
-      deps,
-      row,
-      { next_upload_id: row.next_upload_id },
-      { next_upload_id: null, next_asset_id: null, next_status: null, next_error_message: null },
-    );
-  }
-  return { handled: true, action: 'deleted' };
+  if (type === 'video.asset.ready') return assetReady(asAsset(deps), data);
+  if (type === 'video.asset.errored') return assetErrored(asAsset(deps), data);
+  return assetDeleted(asAsset(deps), data);
 }
 
 function trackStatus(type: string, data: TrackData): TextTrack['status'] {

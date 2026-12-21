@@ -134,6 +134,38 @@ Deno.test(
   },
 );
 
+Deno.test('Mux REST client: an asset is read as its event; unknown is null', async () => {
+  let status = 200;
+  let data: unknown = {
+    id: 'a1',
+    status: 'ready',
+    upload_id: 'u1',
+    duration: 12.5,
+    playback_ids: [{ id: 'p1', policy: 'signed' }],
+    tracks: [{ id: 't1', type: 'video' }],
+  };
+  const urls: string[] = [];
+  const fakeFetch: typeof fetch = (input) => {
+    urls.push(String(input));
+    return Promise.resolve(new Response(JSON.stringify({ data }), { status }));
+  };
+  const client = new MuxRestClient({ tokenId: 'id1', tokenSecret: 'sec1' }, fakeFetch);
+  assert.deepEqual(await client.assetState('a1'), {
+    id: 'a1',
+    status: 'ready',
+    upload_id: 'u1',
+    duration: 12.5,
+    playback_ids: [{ id: 'p1', policy: 'signed' }],
+  });
+  assert.deepEqual(urls, ['https://api.mux.com/video/v1/assets/a1']);
+  data = { id: 'a1' };
+  await assert.rejects(client.assetState('a1'), /without an id or status/);
+  status = 404;
+  assert.equal(await client.assetState('gone'), null);
+  for (status of [401, 429, 500])
+    await assert.rejects(client.assetState('a1'), (e) => e instanceof MuxApiError);
+});
+
 Deno.test('env: Mux is on only with all five variables; the upload origin defaults to *', () => {
   const base = {
     SUPABASE_URL: 'http://127.0.0.1:54321',

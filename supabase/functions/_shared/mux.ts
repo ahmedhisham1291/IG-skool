@@ -2,6 +2,7 @@
 // mock in tests. Only the calls the video functions make.
 import type { MuxEnv } from './env.ts';
 import { refusalType, ServiceRefusal } from './log_safe.ts';
+import { type AssetState, assetState } from './mux_asset.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export interface NewUpload {
@@ -40,6 +41,8 @@ export interface MuxClient {
   cancelUpload(uploadId: string): Promise<void>;
   /** A 404 is UPLOAD_NOT_FOUND; every other refusal or failure throws. */
   uploadState(uploadId: string): Promise<UploadState>;
+  /** The asset as Mux holds it now; null when Mux does not know it (404). */
+  assetState(assetId: string): Promise<AssetState | null>;
   deleteAsset(assetId: string): Promise<void>;
   createTextTrack(assetId: string, track: NewTextTrack): Promise<{ id: string; status: string }>;
   deleteTrack(assetId: string, trackId: string): Promise<void>;
@@ -126,6 +129,19 @@ export class MuxRestClient implements MuxClient {
     };
   }
 
+  async assetState(assetId: string): Promise<AssetState | null> {
+    let data: Record<string, unknown>;
+    try {
+      data = await this.#call('get asset', 'GET', `/assets/${encodeURIComponent(assetId)}`);
+    } catch (error) {
+      if (error instanceof MuxApiError && error.status === 404) return null;
+      throw error;
+    }
+    const parsed = assetState.safeParse(data);
+    if (!parsed.success) throw new Error('Mux get asset answered without an id or status');
+    return parsed.data;
+  }
+
   async deleteAsset(assetId: string): Promise<void> {
     try {
       await this.#call('delete asset', 'DELETE', `/assets/${encodeURIComponent(assetId)}`);
@@ -199,6 +215,12 @@ export class MockMuxClient implements MuxClient {
   readonly forgottenUploads = new Set<string>();
   /** Every upload id asked about, in order. */
   readonly askedUploads: string[] = [];
+  /** What Mux says of an asset; `preparing` when not set. */
+  readonly assetStates = new Map<string, AssetState>();
+  /** Assets Mux no longer knows, as after someone deleted them there. */
+  readonly goneAssets = new Set<string>();
+  /** Every asset id asked about, in order. */
+  readonly askedAssets: string[] = [];
   /** Set to make only the creation of a text track fail. */
   failingTrackCreate = false;
   #n = 0;
@@ -229,6 +251,12 @@ export class MockMuxClient implements MuxClient {
     if (!known || this.forgottenUploads.has(uploadId))
       return Promise.resolve({ status: UPLOAD_NOT_FOUND, assetId: null });
     return Promise.resolve(this.uploadStates.get(uploadId) ?? { status: 'waiting', assetId: null });
+  }
+  assetState(assetId: string): Promise<AssetState | null> {
+    this.#check();
+    this.askedAssets.push(assetId);
+    if (this.goneAssets.has(assetId)) return Promise.resolve(null);
+    return Promise.resolve(this.assetStates.get(assetId) ?? { id: assetId, status: 'preparing' });
   }
   deleteAsset(assetId: string) {
     this.#check();

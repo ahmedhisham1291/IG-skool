@@ -49,7 +49,7 @@ export interface VideoStore {
   insertVideo(row: VideoRecord): Promise<boolean>;
   /** Updates the row while it still matches `match`. False when it no longer does. */
   updateVideo(lessonId: string, match: VideoMatch, patch: VideoPatch): Promise<boolean>;
-  /** Rows whose current or next upload has no asset and started before `startedBefore`. */
+  /** Rows whose current or next upload is still `uploading` and started before `startedBefore`. */
   waitingUploads(startedBefore: string, limit: number): Promise<VideoRecord[]>;
 }
 

@@ -74,8 +74,8 @@ export class FakeVideoStore implements VideoStore, CaptionFiles {
   }
   waitingUploads(startedBefore: string, limit: number) {
     const waits = (r: VideoRecord) =>
-      (r.status === 'uploading' && r.mux_asset_id === null) ||
-      (r.next_status === 'uploading' && r.next_asset_id === null);
+      (r.status === 'uploading' && r.mux_upload_id !== null) ||
+      (r.next_status === 'uploading' && r.next_upload_id !== null);
     const rows = [...this.rows.values()]
       .filter(
         (r) => r.upload_started_at !== null && r.upload_started_at < startedBefore && waits(r),

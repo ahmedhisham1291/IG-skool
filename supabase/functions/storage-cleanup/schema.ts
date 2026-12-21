@@ -17,5 +17,7 @@ export const output = z.object({
   uploads: z.object({
     adopted: z.number().int().min(0),
     cleared: z.number().int().min(0),
+    /** Uploads whose asset Mux had finished without its event arriving, settled as the event. */
+    finished: z.number().int().min(0),
   }),
 });
