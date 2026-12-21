@@ -94,8 +94,8 @@ export class SupabaseVideoStore implements VideoStore {
       .select(COLUMNS)
       .lt('upload_started_at', startedBefore)
       .or(
-        'and(status.eq.uploading,mux_asset_id.is.null),' +
-          'and(next_status.eq.uploading,next_asset_id.is.null)',
+        'and(status.eq.uploading,mux_upload_id.not.is.null),' +
+          'and(next_status.eq.uploading,next_upload_id.not.is.null)',
       )
       .order('upload_started_at')
       .limit(limit);

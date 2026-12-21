@@ -26,7 +26,7 @@ select is(public.video_upload_waits(), false, 'not before the link''s hour and t
 update public.lesson_videos
 set next_asset_id = 'asset-late', upload_started_at = now() - interval '3 hours'
 where lesson_id = tests.uid('lesson1');
-select is(public.video_upload_waits(), false, 'a replacement whose asset arrived is the webhook''s');
+select is(public.video_upload_waits(), true, 'a replacement with an asset still uploading waits too (20261221180000)');
 
 update public.lesson_videos
 set next_upload_id = null, next_asset_id = null, next_status = null

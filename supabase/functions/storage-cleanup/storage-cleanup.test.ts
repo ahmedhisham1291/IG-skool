@@ -6,7 +6,7 @@ import { setupVideo } from '../_shared/testing/fake_video.ts';
 import { BATCH, type CleanupDeps, spec } from './logic.ts';
 
 const SECRET = 'cron-secret-for-the-tests';
-const NONE = { adopted: 0, cleared: 0 };
+const NONE = { adopted: 0, cleared: 0, finished: 0 };
 
 const key = (f: StoredFile) => `${f.bucket}:${f.path}`;
 
@@ -185,7 +185,7 @@ Deno.test('storage-cleanup: settles a replacement upload nobody finished (E-13)'
   };
   const res = await run(withVideo, {});
   assert.deepEqual(res.body, {
-    data: { removed: 0, failed: 0, more: false, uploads: { adopted: 0, cleared: 1 } },
+    data: { removed: 0, failed: 0, more: false, uploads: { adopted: 0, cleared: 1, finished: 0 } },
   });
   assert.equal(video.store.rows.get(LEARN.lesson1)?.next_status, null);
   assert.equal(video.store.rows.get(LEARN.lesson1)?.mux_asset_id, 'asset1');
