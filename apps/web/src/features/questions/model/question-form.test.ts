@@ -171,6 +171,18 @@ describe('toFormValues', () => {
     expect(saved({ ...values, value: '3' })).toEqual({ ...key, value: 3 });
   });
 
+  it('keeps the comparative words of a key when the question is saved (adr 0119)', () => {
+    const key = { value: 4, units: ['players'], comparatives: ['more'] };
+    const values = toFormValues(stored('numeric', key));
+    expect(values.keptKey).toEqual({ type: 'numeric', fields: { comparatives: ['more'] } });
+    expect(saved(values)).toEqual(key);
+    expect(saved({ ...values, value: '5', units: 'goals' })).toEqual({
+      value: 5,
+      units: ['goals'],
+      comparatives: ['more'],
+    });
+  });
+
   it('lets a typed absolute tolerance replace a kept relative one', () => {
     const values = toFormValues(stored('numeric', { value: 2.5, tolerance: { rel: 0.01 } }));
     expect(saved({ ...values, tolerance: '0.1' })).toEqual({ value: 2.5, tolerance: { abs: 0.1 } });

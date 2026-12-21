@@ -1,6 +1,7 @@
 // Types and zod schemas for questions, answer keys and answers.
 // Field names inside jsonb use snake_case, like the rest of the database (`text_md`).
 
+import { COMPARATIVE_WORDS } from './comparative.ts';
 import { z } from 'zod';
 
 /** Longest answer the engine reads. Longer answers are marked wrong as invalid. */
@@ -74,6 +75,9 @@ const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
  * - `units`: accepted spellings of the unit, such as `["cm^2"]`; `cm2`, `cm²` and `CM^2` match too.
  *   With `unit_required` an answer without a unit is wrong; otherwise the unit may be left out.
  * - `allow_fraction`: accept `2/5` for 0.4. Off by default, so "write as a decimal" means a decimal.
+ * - `comparatives`: the comparative words of the stem (`["more"]` for "how many more…?"). With it,
+ *   `4 more` and `4 more players` are read as `4` and `4 players`; an opposite word, such as
+ *   `4 fewer`, is `incorrect` (docs/adr/0119). Without it a word after the number is not read.
  * - `kind`: `position` also reads `8th`, `position 8`, `22nd term`; `multiplier` also reads `×3`,
  *   `x3`, `scale factor 3`, `3 times` (labels.ts). A name and `=` (`x = 4`) is always read.
  *   `bearing` reads no extra words but needs three figures before any decimal point (`045`, `045°`);
@@ -94,6 +98,11 @@ export const numericKeySchema = z
     unit_required: z.boolean().optional(),
     allow_fraction: z.boolean().optional(),
     kind: z.enum(NUMBER_KINDS).optional(),
+    comparatives: z
+      .array(z.enum(COMPARATIVE_WORDS))
+      .min(1)
+      .max(COMPARATIVE_WORDS.length)
+      .optional(),
   })
   .refine((k) => !(k.sig_figs !== undefined && k.decimal_places !== undefined), {
     message: 'Use sig_figs or decimal_places, not both',
