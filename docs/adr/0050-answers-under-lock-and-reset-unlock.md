@@ -42,3 +42,35 @@
   nothing is stored and no worked solution is sent. An open exam can still be handed in.
 - Considered: refusing every quiz hand-in in `submit-attempt`. Kept the narrow way out so that a
   quiz whose unanswered question was removed after the draw can still be closed.
+
+## Addendum, 21 December 2026: a quiz with every answer in closes wherever it is met (review F-2)
+
+- **The gap.** `answer-question` stores the last answer of a quiz (`record_answers()`, one
+  transaction), reads the answers back, and then closes the quiz (`score_attempt()`, a second
+  transaction). The close ran only in the branch for an answer not stored yet. When the function
+  was cut between the two writes (a lost connection, a killed worker, a redeploy), the quiz stayed
+  `in_progress` with every question answered: the phone's repeat of the same answer found it
+  stored and skipped the close, `start-attempt` resumed the attempt for ever, and the phone never
+  hands a quiz in. The lesson never completed by that quiz and the chapter exam stayed locked.
+- **The rule.** An open quiz whose every drawn question that still exists has an answer
+  (`everyAnswered()`, the rule of the addendum of 20 December) is closed as submitted wherever a
+  kid's function meets it: `closeAnsweredQuiz()` in `functions/_shared/attempts.ts`. Then the
+  completion rule runs (`completeByQuiz()`).
+  - `answer-question` runs it after every answer, new or repeated, so the phone's retry of the
+    last answer mends the cut and answers the marked result.
+  - `start-attempt` runs it on the open quiz before deciding: a normal start then opens a new
+    attempt with its own draw; with `resume_only` the quiz is closed and the answer is `conflict`
+    as for any closed attempt (the phone sends `resume_only` for exams only). This also heals
+    attempts that were stuck before this change, and the kid who never repeats the last answer.
+- **Safe twice and at once.** Answers are still stored only under the attempt's lock by
+  `record_answers()`. The close is `score_attempt()`, which takes the same lock (`for update`) and
+  returns an attempt that is no longer `in_progress` unchanged: two calls at once, or a second
+  run, close it once with one score and one `submitted_at`. A repeat while a question is still
+  unanswered closes nothing. No migration was needed.
+- **Not changed.** `get-attempt-review` still answers `conflict` for an open attempt: it is read by
+  parents and teachers too, and the phone reaches it for a quiz only after the closing answer
+  succeeded. `submit-attempt` already closed such a quiz by the same rule.
+- Considered: one SQL function that stores the last answer and closes the quiz in one transaction.
+  It would close the gap at its source, but needs a migration and moves the rule
+  "every drawn question that still exists" into SQL beside its copy in TypeScript; closing on
+  every meeting keeps the rule in one place and also mends attempts already stuck.

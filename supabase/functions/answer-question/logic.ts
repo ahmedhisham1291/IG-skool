@@ -1,13 +1,15 @@
 // answer-question: a kid answers one question of their open quiz attempt. The answer is marked,
 // stored and returned with the worked solution. The first answer to a question stands: sending
 // it again returns the same result, a different one is refused. The answer to the last question
-// closes the attempt as submitted and may complete the lesson (adr 0112). An answer that arrives
+// closes the attempt as submitted and may complete the lesson (adr 0112); a repeat of it closes a
+// quiz whose close was cut short (adr 0050, addendum of 21 December). An answer that arrives
 // after the attempt was closed is refused, and so is one for a lesson the kid can no longer reach
 // or a quiz an editor has hidden since, with start-attempt's forbidden code (adr 0050, addendum
 // of 20 December).
 import type { z } from 'zod';
 import { type AnswerInput, AppError } from '@ig-skool/shared';
 import {
+  closeAnsweredQuiz,
   completeByQuiz,
   markOne,
   newAnswer,
@@ -15,7 +17,7 @@ import {
   toMarkedAnswer,
   toSummary,
 } from '../_shared/attempts.ts';
-import { attemptQuestions, everyAnswered } from '../_shared/attempt_questions.ts';
+import { attemptQuestions } from '../_shared/attempt_questions.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
 
@@ -64,12 +66,10 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
         null,
       );
       stored = await learning.listAnswers(attempt.id);
-      if (everyAnswered(questions, stored))
-        current = await learning.scoreAttempt(attempt.id, {
-          status: 'submitted',
-          at: now.toISOString(),
-        });
     }
+    // After a new answer and on a repeat too: a close cut short after the last answer was stored
+    // is done by the phone's repeat of that answer (adr 0050, addendum of 21 December).
+    current = await closeAnsweredQuiz(learning, current, assessment, questions, stored, now);
     await completeByQuiz(learning, current, assessment, now);
     const mine = stored.find((a) => a.question_id === question.question_id);
     if (!mine) throw new AppError('conflict', 'This attempt is closed.');

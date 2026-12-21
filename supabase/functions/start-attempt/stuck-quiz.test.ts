@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { startAttemptResponse } from '@ig-skool/shared';
 import { call, IDS, setup } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
-import { KID1, start, stuckQuiz } from '../_shared/testing/learning_calls.ts';
+import { answer, KID1, RIGHT, start, stuckQuiz } from '../_shared/testing/learning_calls.ts';
 import { spec } from './logic.ts';
 
 Deno.test(
@@ -55,5 +55,30 @@ Deno.test(
     assert.equal(env.learning.attempts.find((a) => a.id === id)?.status, 'submitted');
     const progress = env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`);
     assert.ok(progress?.completed_at);
+  },
+);
+
+Deno.test(
+  'start-attempt: a completion cut short after a quiz closed is done on the next start',
+  async () => {
+    const env = setup();
+    env.learning.videos.delete(LEARN.lesson1);
+    const real = env.learning.recordProgress.bind(env.learning);
+    let failNext = true;
+    env.learning.recordProgress = (w) => {
+      if (!failNext) return real(w);
+      failNext = false;
+      return Promise.reject(new Error('lesson_progress: connection lost'));
+    };
+    const started = await start(env, LEARN.quiz1);
+    await answer(env, started.attempt.id, LEARN.qMcq, RIGHT[LEARN.qMcq]);
+    const last = await answer(env, started.attempt.id, LEARN.qNum, RIGHT[LEARN.qNum]);
+    assert.equal(last.status, 500, 'the completion failed after the quiz closed');
+    assert.equal(env.learning.attempts[0]?.status, 'submitted');
+    const progress = () => env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`);
+    assert.equal(progress()?.completed_at ?? null, null);
+
+    await start(env, LEARN.quiz1);
+    assert.equal(progress()?.completed_at, env.world.clock.toISOString());
   },
 );
