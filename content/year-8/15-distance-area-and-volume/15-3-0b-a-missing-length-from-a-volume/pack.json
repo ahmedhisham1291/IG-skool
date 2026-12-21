@@ -66,7 +66,7 @@
     {
       "ref": "s06-trough-length",
       "type": "numeric",
-      "stem_md": "A trough is a triangular prism. Its cross-section is a triangle $60$ cm across the top and $25$ cm deep. When full it holds $45$ litres. How long is the trough, in cm?",
+      "stem_md": "A trough is a triangular prism. Its cross-section is a triangle $60$ cm across the top and $25$ cm deep. When full it holds $45$ litres. How long is the trough, in cm? ($1$ litre $= 1000$ cm$^3$.)",
       "answer_key": {
         "value": 60,
         "units": ["cm"]
@@ -120,12 +120,13 @@
     {
       "ref": "ml01-area",
       "type": "numeric",
-      "stem_md": "A prism has volume $168$ cm$^3$ and length $8$ cm. Find the area of its cross-section in cm$^2$.",
+      "stem_md": "A prism has volume $126$ cm$^3$ and length $12$ cm. Find the area of its cross-section in cm$^2$.",
       "answer_key": {
-        "value": 21,
-        "units": ["cm^2"]
+        "value": 10.5,
+        "units": ["cm^2"],
+        "allow_fraction": true
       },
-      "solution_md": "$V = A \\times l$, so $A = V \\div l$: $168 \\div 8 = 21$.\n\nThe area is **$21$** cm$^2$. Check: $21 \\times 8 = 168$. Multiplying, $168 \\times 8$, works the wrong way.",
+      "solution_md": "$V = A \\times l$, so $A = V \\div l$: $126 \\div 12 = 10.5$.\n\nThe area is **$10.5$** cm$^2$. Check: $10.5 \\times 12 = 126$. Multiplying, $126 \\times 12$, works the wrong way.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "missing length", "triangular prism"]
@@ -133,12 +134,13 @@
     {
       "ref": "ml02-area-two",
       "type": "numeric",
-      "stem_md": "A prism has volume $132$ cm$^3$ and length $11$ cm. Find the area of its cross-section in cm$^2$.",
+      "stem_md": "A prism has volume $165$ cm$^3$ and length $10$ cm. Find the area of its cross-section in cm$^2$.",
       "answer_key": {
-        "value": 12,
-        "units": ["cm^2"]
+        "value": 16.5,
+        "units": ["cm^2"],
+        "allow_fraction": true
       },
-      "solution_md": "$V = A \\times l$, so $A = V \\div l$: $132 \\div 11 = 12$.\n\nThe area is **$12$** cm$^2$. Check: $12 \\times 11 = 132$. Multiplying, $132 \\times 11$, works the wrong way.",
+      "solution_md": "$V = A \\times l$, so $A = V \\div l$: $165 \\div 10 = 16.5$.\n\nThe area is **$16.5$** cm$^2$. Check: $16.5 \\times 10 = 165$. Multiplying, $165 \\times 10$, works the wrong way.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "missing length", "triangular prism"]
@@ -198,12 +200,12 @@
     {
       "ref": "ml07-length-tri-two",
       "type": "numeric",
-      "stem_md": "A triangular prism has volume $270$ cm$^3$. Its triangle end has base $9$ cm and perpendicular height $5$ cm. How long is the prism, in cm?",
+      "stem_md": "A triangular prism has volume $280$ cm$^3$. Its triangle end has base $8$ cm and perpendicular height $5$ cm. How long is the prism, in cm?",
       "answer_key": {
-        "value": 12,
+        "value": 14,
         "units": ["cm"]
       },
-      "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 9 \\times 5 = 22.5$ cm$^2$.\n\nLength: $270 \\div 22.5 = 12$, so **$12$** cm. Forgetting the half gives $6$, half the right length.",
+      "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 8 \\times 5 = 20$ cm$^2$.\n\nLength: $280 \\div 20 = 14$, so **$14$** cm. Forgetting the half gives $7$, half the right length.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
@@ -392,7 +394,7 @@
     {
       "ref": "ml18-trough",
       "type": "numeric",
-      "stem_md": "A water trough is a triangular prism. Its cross-section is a triangle $50$ cm across the top and $20$ cm deep. When full it holds $40$ litres. How long is it, in cm?",
+      "stem_md": "A water trough is a triangular prism. Its cross-section is a triangle $50$ cm across the top and $20$ cm deep. When full it holds $40$ litres. How long is it, in cm? ($1$ litre $= 1000$ cm$^3$.)",
       "answer_key": {
         "value": 80,
         "units": ["cm"]
@@ -405,7 +407,7 @@
     {
       "ref": "ml19-gutter",
       "type": "numeric",
-      "stem_md": "A garden water channel is a triangular prism. Its cross-section is a triangle $40$ cm across the top and $30$ cm deep. When full it holds $54$ litres. How long is it, in cm?",
+      "stem_md": "A garden water channel is a triangular prism. Its cross-section is a triangle $40$ cm across the top and $30$ cm deep. When full it holds $54$ litres. How long is it, in cm? ($1$ litre $= 1000$ cm$^3$.)",
       "answer_key": {
         "value": 90,
         "units": ["cm"]
