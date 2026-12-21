@@ -51,14 +51,15 @@
       "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
     },
     {
-      "ref": "fp03-mid-time",
+      "ref": "fp03-mid-messages",
       "type": "numeric",
-      "stem_md": "A frequency table shows the times, $t$ minutes, that students spent on a bus. What is the midpoint of the class $20 \\le t < 30$, in minutes?",
+      "stem_md": "A frequency table shows the number of messages each student in a class sent one evening, in the classes $0$–$9$, $10$–$19$, $20$–$29$ and $30$–$39$. What is the midpoint of the class $10$–$19$?",
       "answer_key": {
-        "value": 25,
-        "units": ["minutes"]
+        "value": 14.5,
+        "units": ["messages"],
+        "allow_fraction": true
       },
-      "solution_md": "The midpoint is half way between the ends of the class: $(20 + 30) \\div 2 = 25$.\n\nSo the point for this class is plotted at **$25$** minutes. The ends $20$ and $30$ are not the midpoint.",
+      "solution_md": "For discrete data, the class $10$–$19$ holds the whole numbers from $10$ to $19$. Its midpoint is half way between its ends: $(10 + 19) \\div 2 = 14.5$.\n\nSo the point for this class is plotted at **$14.5$**. The ends $10$ and $19$ are not the midpoint.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
@@ -184,61 +185,61 @@
       "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
     },
     {
-      "ref": "fp08-across",
+      "ref": "fp08-steps",
       "type": "mcq",
-      "stem_md": "On a frequency polygon, what goes along the horizontal axis?",
+      "stem_md": "Yasmin has a grouped frequency table. Which steps draw its frequency polygon?",
       "options": [
         {
           "id": "a",
-          "text_md": "The frequencies"
+          "text_md": "Plot each frequency at the end of its class, then draw a bar for each class."
         },
         {
           "id": "b",
-          "text_md": "The values of the data, with each point at the midpoint of its class"
+          "text_md": "Plot each class number against its frequency, then join the first point to the last."
         },
         {
           "id": "c",
-          "text_md": "The number of each class: 1, 2, 3, and so on"
+          "text_md": "Find the midpoint of each class, plot each frequency against its midpoint, then join the points with straight lines."
         },
         {
           "id": "d",
-          "text_md": "The cumulative totals"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "The horizontal axis carries the **values of the data** on an even scale, and each point sits at the **midpoint** of its class. The frequencies go up the vertical axis.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
-    },
-    {
-      "ref": "fp09-join",
-      "type": "mcq",
-      "stem_md": "How are the points of a frequency polygon joined?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "With a smooth curve"
-        },
-        {
-          "id": "b",
-          "text_md": "They are not joined"
-        },
-        {
-          "id": "c",
-          "text_md": "With straight lines, one point to the next"
-        },
-        {
-          "id": "d",
-          "text_md": "Each point is joined to the origin"
+          "text_md": "Find the midpoint of each class, plot it, and leave the points unjoined."
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "The points are joined **with straight lines**, one point to the next, in order of the classes.",
+      "solution_md": "Find each **midpoint**, plot the **frequency** against it, and **join the points with straight lines**, one to the next. Bars belong to a frequency diagram, and points left unjoined are not a polygon.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp09-drawn-right",
+      "type": "mcq",
+      "stem_md": "Which of these is a frequency polygon drawn correctly from a grouped frequency table?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Points at the midpoints of the classes, at the heights of their frequencies, joined in order with straight lines"
+        },
+        {
+          "id": "b",
+          "text_md": "Points at the ends of the classes, joined with a smooth curve"
+        },
+        {
+          "id": "c",
+          "text_md": "Bars centred on the midpoints, with gaps between them"
+        },
+        {
+          "id": "d",
+          "text_md": "Points at the midpoints of the classes, not joined"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A frequency polygon has a point for each class at its **midpoint**, as high as its **frequency**, and the points are **joined in order with straight lines**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
@@ -285,11 +286,11 @@
     {
       "ref": "fp13-frac-gym",
       "type": "exact",
-      "stem_md": "A frequency table shows the masses, $m$ kg, of the members of a gym class:\n\n- $40 \\le m < 50$: $6$ members\n- $50 \\le m < 60$: $10$ members\n- $60 \\le m < 70$: $5$ members\n- $70 \\le m < 80$: $3$ members\n\nWhat fraction of the members have a mass less than $60$? Give your answer as a fraction in its simplest form.",
+      "stem_md": "A frequency polygon shows the masses, $m$ kg, of the members of a gym class. Its classes are $40 \\le m < 50$, $50 \\le m < 60$ and so on, and its points are $(45, 6)$, $(55, 10)$, $(65, 5)$, $(75, 3)$.\n\nWhat fraction of the members have a mass less than $60$? Give your answer as a fraction in its simplest form.",
       "answer_key": {
         "accepted": ["2/3"]
       },
-      "solution_md": "The classes below $60$ hold $6 + 10 = 16$ members. In total there are $6 + 10 + 5 + 3 = 24$.\n\n$\\frac{16}{24} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
+      "solution_md": "Each point stands for the class around its midpoint. The points at $45$ and $55$ are the classes below $60$; they hold $6 + 10 = 16$ members. In total there are $6 + 10 + 5 + 3 = 24$.\n\n$\\frac{16}{24} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
@@ -297,11 +298,11 @@
     {
       "ref": "fp14-frac-wait",
       "type": "exact",
-      "stem_md": "A frequency table shows the minutes, $t$, that customers waited for a table at a café:\n\n- $0 \\le t < 10$: $9$ customers\n- $10 \\le t < 20$: $12$ customers\n- $20 \\le t < 30$: $6$ customers\n- $30 \\le t < 40$: $3$ customers\n\nWhat fraction of the customers have a wait less than $20$? Give your answer as a fraction in its simplest form.",
+      "stem_md": "A frequency polygon shows the minutes, $t$, that customers waited for a table at a café. Its classes are $0 \\le t < 10$, $10 \\le t < 20$ and so on, and its points are $(5, 9)$, $(15, 12)$, $(25, 6)$, $(35, 3)$.\n\nWhat fraction of the customers have a wait less than $20$? Give your answer as a fraction in its simplest form.",
       "answer_key": {
         "accepted": ["7/10"]
       },
-      "solution_md": "The classes below $20$ hold $9 + 12 = 21$ customers. In total there are $9 + 12 + 6 + 3 = 30$.\n\n$\\frac{21}{30} = \\frac{7}{10}$, so **$\\frac{7}{10}$**.",
+      "solution_md": "Each point stands for the class around its midpoint. The points at $5$ and $15$ are the classes below $20$; they hold $9 + 12 = 21$ customers. In total there are $9 + 12 + 6 + 3 = 30$.\n\n$\\frac{21}{30} = \\frac{7}{10}$, so **$\\frac{7}{10}$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
@@ -309,11 +310,11 @@
     {
       "ref": "fp15-frac-swim",
       "type": "exact",
-      "stem_md": "A frequency table shows the times, $t$ seconds, of swimmers in a $50$ m race:\n\n- $30 \\le t < 35$: $4$ swimmers\n- $35 \\le t < 40$: $10$ swimmers\n- $40 \\le t < 45$: $8$ swimmers\n- $45 \\le t < 50$: $6$ swimmers\n\nWhat fraction of the swimmers have a time less than $40$? Give your answer as a fraction in its simplest form.",
+      "stem_md": "A frequency polygon shows the times, $t$ seconds, of swimmers in a $50$ m race. Its classes are $30 \\le t < 35$, $35 \\le t < 40$ and so on, and its points are $(32.5, 4)$, $(37.5, 10)$, $(42.5, 8)$, $(47.5, 6)$.\n\nWhat fraction of the swimmers have a time less than $40$? Give your answer as a fraction in its simplest form.",
       "answer_key": {
         "accepted": ["1/2"]
       },
-      "solution_md": "The classes below $40$ hold $4 + 10 = 14$ swimmers. In total there are $4 + 10 + 8 + 6 = 28$.\n\n$\\frac{14}{28} = \\frac{1}{2}$, so **$\\frac{1}{2}$**.",
+      "solution_md": "Each point stands for the class around its midpoint. The points at $32.5$ and $37.5$ are the classes below $40$; they hold $4 + 10 = 14$ swimmers. In total there are $4 + 10 + 8 + 6 = 28$.\n\n$\\frac{14}{28} = \\frac{1}{2}$, so **$\\frac{1}{2}$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
@@ -343,7 +344,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The highest point of Clinic B is at the class $20 \\le t < 30$; for Clinic A it is at $0 \\le t < 10$. Most of Clinic B's points are further to the right, where the times are longer.\n\nSo **Clinic B's waits are generally longer**. Using the midpoints, the estimated means are $12.5$ minutes for Clinic A and $22.3$ minutes for Clinic B.",
+      "solution_md": "The highest point of Clinic B is at the class $20 \\le t < 30$; for Clinic A it is at $0 \\le t < 10$. Both polygons are plotted at the same midpoints; only their heights differ. Clinic B's highest points are at the right, in the classes with the longer times, so more of its waits are long.\n\nSo **Clinic B's waits are generally longer**. Using the midpoints, the estimated means are $12.5$ minutes for Clinic A and $22.3$ minutes for Clinic B.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -373,7 +374,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The highest point of Shop P is at the class $30 \\le t < 45$; for Shop Q it is at $0 \\le t < 15$. Most of Shop P's points are further to the right, where the times are longer.\n\nSo **Shop P's repairs are generally longer**. Using the midpoints, the estimated means are $33.2$ minutes for Shop P and $20.8$ minutes for Shop Q.",
+      "solution_md": "The highest point of Shop P is at the class $30 \\le t < 45$; for Shop Q it is at $0 \\le t < 15$. Both polygons are plotted at the same midpoints; only their heights differ. Shop P's highest points are at the right, in the classes with the longer times, so more of its repairs are long.\n\nSo **Shop P's repairs are generally longer**. Using the midpoints, the estimated means are $33.2$ minutes for Shop P and $20.8$ minutes for Shop Q.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -403,7 +404,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The highest point of Club X is at the class $30 \\le t < 35$; for Club Y it is at $25 \\le t < 30$. Most of Club X's points are further to the right, where the times are longer.\n\nSo **Club X's times are generally longer**. Using the midpoints, the estimated means are $31.7$ minutes for Club X and $27.3$ minutes for Club Y.",
+      "solution_md": "The highest point of Club X is at the class $30 \\le t < 35$; for Club Y it is at $25 \\le t < 30$. Both polygons are plotted at the same midpoints; only their heights differ. Club X's highest points are at the right, in the classes with the longer times, so more of its times are long.\n\nSo **Club X's times are generally longer**. Using the midpoints, the estimated means are $31.7$ minutes for Club X and $27.3$ minutes for Club Y.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -603,15 +604,14 @@
       "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
     },
     {
-      "ref": "x15-fp-mid-sleep",
+      "ref": "x15-fp-mid-goals",
       "type": "numeric",
-      "stem_md": "A frequency table shows the hours, $t$, that students slept one night. What is the midpoint of the class $5 \\le t < 8$, in hours?",
+      "stem_md": "A frequency table shows the goals each player in a futsal league scored in a season, in the classes $0$–$4$, $5$–$9$, $10$–$14$ and $15$–$19$. What is the midpoint of the class $10$–$14$?",
       "answer_key": {
-        "value": 6.5,
-        "units": ["hours"],
-        "allow_fraction": true
+        "value": 12,
+        "units": ["goals"]
       },
-      "solution_md": "The midpoint is half way between the ends of the class: $(5 + 8) \\div 2 = 6.5$.\n\nSo the point for this class is plotted at **$6.5$** hours. The ends $5$ and $8$ are not the midpoint.",
+      "solution_md": "For discrete data, the class $10$–$14$ holds the whole numbers from $10$ to $14$. Its midpoint is half way between its ends: $(10 + 14) \\div 2 = 12$.\n\nSo the point for this class is plotted at **$12$**. The ends $10$ and $14$ are not the midpoint.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
@@ -619,11 +619,11 @@
     {
       "ref": "x15-fp-frac-travel",
       "type": "exact",
-      "stem_md": "A frequency table shows the minutes, $t$, that employees took to travel to work:\n\n- $0 \\le t < 15$: $6$ employees\n- $15 \\le t < 30$: $14$ employees\n- $30 \\le t < 45$: $7$ employees\n- $45 \\le t < 60$: $3$ employees\n\nWhat fraction of the employees have a journey less than $30$? Give your answer as a fraction in its simplest form.",
+      "stem_md": "A frequency polygon shows the minutes, $t$, that employees took to travel to work. Its classes are $0 \\le t < 15$, $15 \\le t < 30$ and so on, and its points are $(7.5, 6)$, $(22.5, 14)$, $(37.5, 7)$, $(52.5, 3)$.\n\nWhat fraction of the employees have a journey less than $30$? Give your answer as a fraction in its simplest form.",
       "answer_key": {
         "accepted": ["2/3"]
       },
-      "solution_md": "The classes below $30$ hold $6 + 14 = 20$ employees. In total there are $6 + 14 + 7 + 3 = 30$.\n\n$\\frac{20}{30} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
+      "solution_md": "Each point stands for the class around its midpoint. The points at $7.5$ and $22.5$ are the classes below $30$; they hold $6 + 14 = 20$ employees. In total there are $6 + 14 + 7 + 3 = 30$.\n\n$\\frac{20}{30} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
@@ -631,11 +631,11 @@
     {
       "ref": "x15-fp-frac-delivery",
       "type": "exact",
-      "stem_md": "A frequency table shows the minutes, $t$, that food deliveries took:\n\n- $10 \\le t < 20$: $8$ deliveries\n- $20 \\le t < 30$: $15$ deliveries\n- $30 \\le t < 40$: $9$ deliveries\n- $40 \\le t < 50$: $4$ deliveries\n\nWhat fraction of the deliveries have a time less than $30$? Give your answer as a fraction in its simplest form.",
+      "stem_md": "A frequency polygon shows the minutes, $t$, that food deliveries took. Its classes are $10 \\le t < 20$, $20 \\le t < 30$ and so on, and its points are $(15, 6)$, $(25, 12)$, $(35, 10)$, $(45, 4)$.\n\nWhat fraction of the deliveries have a time less than $30$? Give your answer as a fraction in its simplest form.",
       "answer_key": {
-        "accepted": ["23/36"]
+        "accepted": ["9/16"]
       },
-      "solution_md": "The classes below $30$ hold $8 + 15 = 23$ deliveries. In total there are $8 + 15 + 9 + 4 = 36$.\n\n$\\frac{23}{36}$, so **$\\frac{23}{36}$**.",
+      "solution_md": "Each point stands for the class around its midpoint. The points at $15$ and $25$ are the classes below $30$; they hold $6 + 12 = 18$ deliveries. In total there are $6 + 12 + 10 + 4 = 32$.\n\n$\\frac{18}{32} = \\frac{9}{16}$, so **$\\frac{9}{16}$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
@@ -691,7 +691,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The highest point of Bank A is at the class $10 \\le t < 15$; for Bank B it is at $0 \\le t < 5$. Most of Bank A's points are further to the right, where the times are longer.\n\nSo **Bank A's waits are generally longer**. Using the midpoints, the estimated means are $12.2$ minutes for Bank A and $6.8$ minutes for Bank B.",
+      "solution_md": "The highest point of Bank A is at the class $10 \\le t < 15$; for Bank B it is at $0 \\le t < 5$. Both polygons are plotted at the same midpoints; only their heights differ. Bank A's highest points are at the right, in the classes with the longer times, so more of its waits are long.\n\nSo **Bank A's waits are generally longer**. Using the midpoints, the estimated means are $12.2$ minutes for Bank A and $6.8$ minutes for Bank B.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -721,7 +721,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The highest point of Line 2 is at the class $8 \\le t < 12$; for Line 1 it is at $0 \\le t < 4$. Most of Line 2's points are further to the right, where the times are longer.\n\nSo **Line 2's calls are generally longer**. Using the midpoints, the estimated means are $5$ minutes for Line 1 and $9.4$ minutes for Line 2.",
+      "solution_md": "The highest point of Line 2 is at the class $8 \\le t < 12$; for Line 1 it is at $0 \\le t < 4$. Both polygons are plotted at the same midpoints; only their heights differ. Line 2's highest points are at the right, in the classes with the longer times, so more of its calls are long.\n\nSo **Line 2's calls are generally longer**. Using the midpoints, the estimated means are $5$ minutes for Line 1 and $9.4$ minutes for Line 2.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -729,12 +729,12 @@
     {
       "ref": "x15-fp-below-gyms",
       "type": "numeric",
-      "stem_md": "Two gyms recorded how long, $t$ minutes, members took to finish a workout.\n\n- Gym A: $0 \\le t < 15$: $5$; $15 \\le t < 30$: $12$; $30 \\le t < 45$: $9$; $45 \\le t < 60$: $4$\n- Gym B: $0 \\le t < 15$: $11$; $15 \\le t < 30$: $13$; $30 \\le t < 45$: $4$; $45 \\le t < 60$: $2$\n\nHow many more members took less than $30$ minutes at Gym B than at Gym A?",
+      "stem_md": "Two gyms recorded how long, $t$ minutes, members took to finish a workout. Both frequency polygons use the classes $0 \\le t < 15$, $15 \\le t < 30$ and so on.\n\n- Gym A: points $(7.5, 5)$, $(22.5, 12)$, $(37.5, 9)$, $(52.5, 4)$\n- Gym B: points $(7.5, 11)$, $(22.5, 13)$, $(37.5, 4)$, $(52.5, 2)$\n\nHow many more members took less than $30$ minutes at Gym B than at Gym A?",
       "answer_key": {
         "value": 7,
-        "units": ["members", "more", "more members"]
+        "units": ["members", "more", "more members", "members more"]
       },
-      "solution_md": "Less than $30$ minutes means the classes $0 \\le t < 15$ and $15 \\le t < 30$.\n\nGym A: $5 + 12 = 17$. Gym B: $11 + 13 = 24$.\n\n$24 - 17 = 7$, so **$7$** more.",
+      "solution_md": "Less than $30$ minutes means the classes $0 \\le t < 15$ and $15 \\le t < 30$: the points at the midpoints $7.5$ and $22.5$.\n\nGym A: $5 + 12 = 17$. Gym B: $11 + 13 = 24$.\n\n$24 - 17 = 7$, so **$7$** more.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "two sets of data", "frequency polygons"]
@@ -742,12 +742,12 @@
     {
       "ref": "x15-fp-below-taxis",
       "type": "numeric",
-      "stem_md": "Two taxi firms recorded how long, $t$ minutes, their customers waited.\n\n- Firm X: $0 \\le t < 5$: $8$; $5 \\le t < 10$: $10$; $10 \\le t < 15$: $7$; $15 \\le t < 20$: $5$\n- Firm Y: $0 \\le t < 5$: $3$; $5 \\le t < 10$: $6$; $10 \\le t < 15$: $12$; $15 \\le t < 20$: $9$\n\nHow many more customers took less than $10$ minutes at Firm X than at Firm Y?",
+      "stem_md": "Two taxi firms recorded how long, $t$ minutes, their customers waited. Both frequency polygons use the classes $0 \\le t < 5$, $5 \\le t < 10$ and so on.\n\n- Firm X: points $(2.5, 8)$, $(7.5, 10)$, $(12.5, 7)$, $(17.5, 5)$\n- Firm Y: points $(2.5, 3)$, $(7.5, 6)$, $(12.5, 12)$, $(17.5, 9)$\n\nHow many more customers took less than $10$ minutes at Firm X than at Firm Y?",
       "answer_key": {
         "value": 9,
-        "units": ["customers", "more", "more customers"]
+        "units": ["customers", "more", "more customers", "customers more"]
       },
-      "solution_md": "Less than $10$ minutes means the classes $0 \\le t < 5$ and $5 \\le t < 10$.\n\nFirm X: $8 + 10 = 18$. Firm Y: $3 + 6 = 9$.\n\n$18 - 9 = 9$, so **$9$** more.",
+      "solution_md": "Less than $10$ minutes means the classes $0 \\le t < 5$ and $5 \\le t < 10$: the points at the midpoints $2.5$ and $7.5$.\n\nFirm X: $8 + 10 = 18$. Firm Y: $3 + 6 = 9$.\n\n$18 - 9 = 9$, so **$9$** more.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "two sets of data", "frequency polygons"]
@@ -825,7 +825,7 @@
         "slot": 1
       },
       {
-        "ref": "fp03-mid-time",
+        "ref": "fp03-mid-messages",
         "slot": 1
       },
       {
@@ -845,11 +845,11 @@
         "slot": 3
       },
       {
-        "ref": "fp08-across",
+        "ref": "fp08-steps",
         "slot": 3
       },
       {
-        "ref": "fp09-join",
+        "ref": "fp09-drawn-right",
         "slot": 3
       },
       {
