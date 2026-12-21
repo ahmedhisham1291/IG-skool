@@ -1,5 +1,5 @@
 // The database rules a publish run can meet only against rows an earlier run made (W214,
-// docs/adr/0119): the content functions answer them as `conflict` with a fixed text of their own,
+// docs/adr/0120): the content functions answer them as `conflict` with a fixed text of their own,
 // so "import: internal: internal" no longer hides the cause. Nothing of the database's own error
 // is passed on; an error that is not one of these rules stays unexpected (internal, logged).
 import { AppError } from '@ig-skool/shared';

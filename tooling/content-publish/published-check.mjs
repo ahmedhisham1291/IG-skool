@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The content of this checkout against what main has published (W214, docs/adr/0119): fails,
+// The content of this checkout against what main has published (W214, docs/adr/0120): fails,
 // naming the files and question refs, when a publish run of this content after the base would be
 // refused by a database rule that a fresh database cannot show (src/published-state.mjs).
 //   node tooling/content-publish/published-check.mjs [--base <rev>] [--published <rev>]

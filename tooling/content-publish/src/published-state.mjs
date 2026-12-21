@@ -1,4 +1,4 @@
-// The content of a pull request against what main has already published (W214, docs/adr/0119).
+// The content of a pull request against what main has already published (W214, docs/adr/0120).
 // The CI dry run imports nothing, and a fresh database would accept every pack anyway; but the
 // database keeps a question in quizzes or in exams, never both (check_question_kind, 23514), and
 // a published exam takes no question whose answer may have been shown (check_exam_key_revealed,

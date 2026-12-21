@@ -519,7 +519,7 @@ jobs:
           # The history of main: the content is checked against what main has published.
           fetch-depth: 0
       - uses: ./.github/actions/setup
-      # W214 (docs/adr/0119): a question that changes side between quizzes and exams against the
+      # W214 (docs/adr/0120): a question that changes side between quizzes and exams against the
       # merge base with main fails here, naming the files and refs, instead of failing the shared
       # Publish lessons run. While the latest publish run on main failed, a refusal that does not
       # hold against its last successful run is main's own unpublished content (a fix like #349).
