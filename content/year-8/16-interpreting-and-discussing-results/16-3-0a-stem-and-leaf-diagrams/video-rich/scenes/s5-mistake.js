@@ -32,7 +32,7 @@
         t35 = S.said('Thirty-five appears'),
         tSo = S.said('So the mode'),
         tScore = S.said('Talia, one');
-      const DG = { x: 300, y: 300, rh: 124, size: 96, sw: 116, cw: 104, w: 900 };
+      const DG = { x: 260, y: 300, rh: 140, size: 112, sw: 124, cw: 120, w: 1000 };
       let s = Board.board(t, {
         label: 'Class quiz scores (out of 50)',
         k: Work.fadeIn(t, tShows - 0.6, 0.6),
@@ -51,7 +51,7 @@
         at: { frame: tShows + 0.4 },
         leafAt: (r, i) => tShows + 1.0 + r * 0.25 + i * 0.07,
         leafCol: col,
-        key: { a: tKey, size: 42, dy: -20, text: 'Key: 3 | 5 means 35' },
+        key: { a: tKey, size: 48, dy: -40, text: 'Key: 3 | 5 means 35' },
         ring:
           t < tRead
             ? fives.map((p, k) => ({ ...p, a: tCounted + 0.8 + k * 0.25, col: Work.RED_D }))

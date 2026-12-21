@@ -51,7 +51,7 @@
           { r: 0, i: 0, a: tRange + 0.6, col: Work.RED_D },
           { r: 3, i: 1, a: tRange + 1.0, col: Work.RED_D },
         ],
-        count: { a: tMed + 0.6, d: 0.15, upto: 8, size: 28 },
+        count: { a: tMed + 0.6, d: 0.15, upto: 8, size: 34 },
       });
       const part = (a, y, txt, mk) =>
         t < a

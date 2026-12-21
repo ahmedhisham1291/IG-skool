@@ -50,7 +50,7 @@
         leafAt: (r, i) => (r === 2 && i === 0 ? tStem + 0.6 : -2),
         leafCol: (r, i) => (r === 2 && i === 0 ? Work.BRASS_D : Work.SKY_D),
         key: { a: -2, size: 40, dy: -30, text: 'Key: 2 | 3 means 23 keepy-ups' },
-        count: { a: cnt[0], d: (cnt[6] - cnt[0]) / 6, upto: 7, size: 30 },
+        count: { a: cnt[0], d: (cnt[6] - cnt[0]) / 6, upto: 7, size: 36 },
         ring: [
           { r: 2, i: 0, a: tIs, col: Work.GREEN_D },
           ...(t > tRange

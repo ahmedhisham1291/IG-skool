@@ -53,7 +53,7 @@
         tD = S.said('Part D'),
         tRows = S.said('Those are the first'),
         tYassir = S.said('One of them');
-      const DG = { x: 150, y: 270, rh: 100, size: 72, sw: 100, cw: 84, w: 640 };
+      const DG = { x: 140, y: 280, rh: 104, size: 80, sw: 104, cw: 96, w: 700 };
       let s = Board.board(t, { label: 'Exam practice' });
       s += Work.head(88, 150, '', 'Battery left on 20 phones (%)', Work.fadeIn(t, tShows), {
         size: 50,
@@ -69,18 +69,18 @@
         rows: B.rows,
         at: { frame: tShows + 0.6 },
         leafAt: (r, i) => tShows + 1.4 + r * 0.3 + i * 0.08,
-        key: { a: tKey, size: 38, dy: -10, text: 'Key: 3 | 4 means 34%' },
+        key: { a: tKey, size: 40, dy: -24, text: 'Key: 3 | 4 means 34%' },
         ring: [
           ...[1, 2, 3].map((i) => ({ r: 3, i, a: tFour + 0.6 + i * 0.3, col: Work.BRASS_D })),
           { r: 2, i: 4, a: tTenth + 0.4, col: Work.SKY_D },
           { r: 3, i: 0, a: tEleventh + 0.3, col: Work.SKY_D },
         ],
         rowMark: t > tRows ? { r: 0, n: 2, a: tRows, col: Work.GREEN_D } : null,
-        count: { a: tCount + 0.6, d: 0.1, size: 26 },
+        count: { a: tCount + 0.6, d: 0.1, size: 32 },
         leafCol: hl,
       });
       s += HUD.card(t, {
-        a: tModeIs,
+        a: S.said('Part A'),
         x: 900,
         y: 190,
         w: 940,
