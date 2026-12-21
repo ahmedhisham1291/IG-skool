@@ -2,7 +2,7 @@
 
 ## Now
 
-This folder is now a recap item (docs/adr/0112): its video, lab, recap card and the old long notes (`notes-full.md`, for reference only). Its quiz and exam are gone and its questions went to the one-topic lessons of chapter 16 (W197, W207). Three bank questions on scatter graphs stay here: `rd13-scatter-point`, `rd14-negative-correlation` and `rd45-choose-scatter`. The text below describes the lesson as it was first written.
+This folder is now a recap item (docs/adr/0112): its video, lab, recap card and the old long notes (`notes-full.md`, for reference only). Its quiz and exam are gone and its questions went to the one-topic lessons of chapter 16 (W197, W207). Its last three, on scatter graphs (`rd13-scatter-point`, `rd14-negative-correlation`, `rd45-choose-scatter`), went to Learner 9 chapter 15 in W207, so it holds no questions. The text below describes the lesson as it was first written.
 
 This folder holds the complete lesson 16.9 "Representing data" of Year 8, Unit 16 Interpreting and
 discussing results. `pack.json` is the lesson pack: notes (getting started, key words, the idea in

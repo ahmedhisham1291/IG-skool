@@ -4,7 +4,914 @@
   "lesson": {
     "title": "Frequency polygons",
     "summary": "Draw and read a frequency polygon.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nA **frequency polygon** plots each **frequency** against the **midpoint** of its class, then joins the points with straight lines.\n\n## Key points\n\n- Midpoint: add the two ends of the class and halve.\n- The data values go across; the frequencies go up.\n- Draw two polygons on one grid to compare two sets.\n- The points do not show the single values.\n\n## Example\n\nClass ${20 \\le t < 30}$ with frequency $9$: midpoint ${(20 + 30) \\div 2 = 25}$, so plot ${(25, 9)}$.\n\n## Watch out\n\nPlot at the midpoint of the class, not at its start or its end.",
+    "mistakes": [
+      {
+        "wrong_md": "Plot ${(20, 9)}$ for the class ${20 \\le t < 30}$.",
+        "why_md": "That is the start of the class.",
+        "right_md": "Plot at the midpoint: ${(25, 9)}$."
+      },
+      {
+        "wrong_md": "The largest value is at the last point, $65$ kg.",
+        "why_md": "Each point stands for a whole class.",
+        "right_md": "The largest value is somewhere in the last class."
+      },
+      {
+        "wrong_md": "Join the points with a smooth curve.",
+        "why_md": "A frequency polygon uses straight lines.",
+        "right_md": "Join each point to the next with a straight line."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "fp01-mid-mass",
+      "type": "numeric",
+      "stem_md": "A frequency table shows the masses, $m$ kg, of some gym members. What is the midpoint of the class $60 \\le m < 70$, in kg?",
+      "answer_key": {
+        "value": 65,
+        "units": ["kg"]
+      },
+      "solution_md": "The midpoint is half way between the ends of the class: $(60 + 70) \\div 2 = 65$.\n\nSo the point for this class is plotted at **$65$** kg. The ends $60$ and $70$ are not the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
+    },
+    {
+      "ref": "fp02-mid-height",
+      "type": "numeric",
+      "stem_md": "A frequency table shows the heights, $h$ cm, of a basketball squad. What is the midpoint of the class $170 \\le h < 180$, in cm?",
+      "answer_key": {
+        "value": 175,
+        "units": ["cm"]
+      },
+      "solution_md": "The midpoint is half way between the ends of the class: $(170 + 180) \\div 2 = 175$.\n\nSo the point for this class is plotted at **$175$** cm. The ends $170$ and $180$ are not the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
+    },
+    {
+      "ref": "fp03-mid-time",
+      "type": "numeric",
+      "stem_md": "A frequency table shows the times, $t$ minutes, that students spent on a bus. What is the midpoint of the class $20 \\le t < 30$, in minutes?",
+      "answer_key": {
+        "value": 25,
+        "units": ["minutes"]
+      },
+      "solution_md": "The midpoint is half way between the ends of the class: $(20 + 30) \\div 2 = 25$.\n\nSo the point for this class is plotted at **$25$** minutes. The ends $20$ and $30$ are not the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
+    },
+    {
+      "ref": "fp04-point-time",
+      "type": "mcq",
+      "stem_md": "A frequency table shows the times, $t$ minutes, that players took to finish a game level. The class $20 \\le t < 30$ has frequency $9$. Which point is plotted for it on the frequency polygon?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(20, 9)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(30, 9)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(9, 25)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(25, 9)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A frequency polygon plots each **frequency** (up) against the **midpoint** of its class (across). The midpoint is $(20 + 30) \\div 2 = 25$.\n\nSo the point is **$(25, 9)$**. The ends of the class are not plotted, and the frequency goes up, not across.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp05-point-mass",
+      "type": "mcq",
+      "stem_md": "A frequency table shows the masses, $m$ kg, of the players in a squad. The class $50 \\le m < 60$ has frequency $14$. Which point is plotted for it on the frequency polygon?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(50, 14)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(60, 14)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(14, 55)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(55, 14)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A frequency polygon plots each **frequency** (up) against the **midpoint** of its class (across). The midpoint is $(50 + 60) \\div 2 = 55$.\n\nSo the point is **$(55, 14)$**. The ends of the class are not plotted, and the frequency goes up, not across.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp06-point-length",
+      "type": "mcq",
+      "stem_md": "A frequency table shows the lengths, $l$ cm, of some fish caught on a trip. The class $30 \\le l < 35$ has frequency $6$. Which point is plotted for it on the frequency polygon?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(30, 6)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(32.5, 6)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(35, 6)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(6, 32.5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A frequency polygon plots each **frequency** (up) against the **midpoint** of its class (across). The midpoint is $(30 + 35) \\div 2 = 32.5$.\n\nSo the point is **$(32.5, 6)$**. The ends of the class are not plotted, and the frequency goes up, not across.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp07-how-draw",
+      "type": "mcq",
+      "stem_md": "Which describes how to draw a frequency polygon from a grouped frequency table?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Plot each frequency at the start of its class, and join the points with a smooth curve."
+        },
+        {
+          "id": "b",
+          "text_md": "Plot each frequency against the midpoint of its class, and join the points with straight lines."
+        },
+        {
+          "id": "c",
+          "text_md": "Draw a bar for each class, with gaps between the bars."
+        },
+        {
+          "id": "d",
+          "text_md": "Plot each midpoint against its frequency, and do not join the points."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Find the **midpoint** of each class, plot the **frequency** against it, and **join the points with straight lines**. Bars belong to a frequency diagram, and points left unjoined are not a polygon.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp08-across",
+      "type": "mcq",
+      "stem_md": "On a frequency polygon, what goes along the horizontal axis?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The frequencies"
+        },
+        {
+          "id": "b",
+          "text_md": "The values of the data, with each point at the midpoint of its class"
+        },
+        {
+          "id": "c",
+          "text_md": "The number of each class: 1, 2, 3, and so on"
+        },
+        {
+          "id": "d",
+          "text_md": "The cumulative totals"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The horizontal axis carries the **values of the data** on an even scale, and each point sits at the **midpoint** of its class. The frequencies go up the vertical axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp09-join",
+      "type": "mcq",
+      "stem_md": "How are the points of a frequency polygon joined?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "With a smooth curve"
+        },
+        {
+          "id": "b",
+          "text_md": "They are not joined"
+        },
+        {
+          "id": "c",
+          "text_md": "With straight lines, one point to the next"
+        },
+        {
+          "id": "d",
+          "text_md": "Each point is joined to the origin"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The points are joined **with straight lines**, one point to the next, in order of the classes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp10-total-squad",
+      "type": "numeric",
+      "stem_md": "A frequency polygon shows the masses, in kg, of a rowing squad. Its points are $(55, 3)$, $(65, 8)$, $(75, 6)$, $(85, 2)$. How many rowers does it show?",
+      "answer_key": {
+        "value": 19,
+        "units": ["rowers"]
+      },
+      "solution_md": "The second number of each point is a frequency. Add them: $3 + 8 + 6 + 2 = 19$.\n\nThe polygon shows **$19$** rowers. Adding the midpoints gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp11-total-bus",
+      "type": "numeric",
+      "stem_md": "A frequency polygon shows the minutes students waited for a bus. Its points are $(2.5, 4)$, $(7.5, 9)$, $(12.5, 7)$, $(17.5, 5)$. How many students does it show?",
+      "answer_key": {
+        "value": 25,
+        "units": ["students"]
+      },
+      "solution_md": "The second number of each point is a frequency. Add them: $4 + 9 + 7 + 5 = 25$.\n\nThe polygon shows **$25$** students. Adding the midpoints gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp12-total-plants",
+      "type": "numeric",
+      "stem_md": "A frequency polygon shows the heights, in cm, of plants in a school garden. Its points are $(15, 5)$, $(25, 11)$, $(35, 8)$, $(45, 4)$. How many plants does it show?",
+      "answer_key": {
+        "value": 28,
+        "units": ["plants"]
+      },
+      "solution_md": "The second number of each point is a frequency. Add them: $5 + 11 + 8 + 4 = 28$.\n\nThe polygon shows **$28$** plants. Adding the midpoints gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp13-frac-gym",
+      "type": "exact",
+      "stem_md": "A frequency table shows the masses, $m$ kg, of the members of a gym class:\n\n- $40 \\le m < 50$: $6$ members\n- $50 \\le m < 60$: $10$ members\n- $60 \\le m < 70$: $5$ members\n- $70 \\le m < 80$: $3$ members\n\nWhat fraction of the members have a mass less than $60$? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["2/3"]
+      },
+      "solution_md": "The classes below $60$ hold $6 + 10 = 16$ members. In total there are $6 + 10 + 5 + 3 = 24$.\n\n$\\frac{16}{24} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp14-frac-wait",
+      "type": "exact",
+      "stem_md": "A frequency table shows the minutes, $t$, that customers waited for a table at a café:\n\n- $0 \\le t < 10$: $9$ customers\n- $10 \\le t < 20$: $12$ customers\n- $20 \\le t < 30$: $6$ customers\n- $30 \\le t < 40$: $3$ customers\n\nWhat fraction of the customers have a wait less than $20$? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["7/10"]
+      },
+      "solution_md": "The classes below $20$ hold $9 + 12 = 21$ customers. In total there are $9 + 12 + 6 + 3 = 30$.\n\n$\\frac{21}{30} = \\frac{7}{10}$, so **$\\frac{7}{10}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp15-frac-swim",
+      "type": "exact",
+      "stem_md": "A frequency table shows the times, $t$ seconds, of swimmers in a $50$ m race:\n\n- $30 \\le t < 35$: $4$ swimmers\n- $35 \\le t < 40$: $10$ swimmers\n- $40 \\le t < 45$: $8$ swimmers\n- $45 \\le t < 50$: $6$ swimmers\n\nWhat fraction of the swimmers have a time less than $40$? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/2"]
+      },
+      "solution_md": "The classes below $40$ hold $4 + 10 = 14$ swimmers. In total there are $4 + 10 + 8 + 6 = 28$.\n\n$\\frac{14}{28} = \\frac{1}{2}$, so **$\\frac{1}{2}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp16-compare-clinics",
+      "type": "mcq",
+      "stem_md": "Two clinics recorded how long patients waited, in minutes.\n\n- Clinic A: $0 \\le t < 10$: $20$; $10 \\le t < 20$: $12$; $20 \\le t < 30$: $6$; $30 \\le t < 40$: $2$\n- Clinic B: $0 \\le t < 10$: $5$; $10 \\le t < 20$: $10$; $20 \\le t < 30$: $16$; $30 \\le t < 40$: $9$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The Clinic A polygon peaks further to the right, so Clinic A waits are generally longer."
+        },
+        {
+          "id": "b",
+          "text_md": "The Clinic B polygon peaks further to the right, so Clinic B waits are generally longer."
+        },
+        {
+          "id": "c",
+          "text_md": "The two sets of times are about the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Polygons on the same grid cannot be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The highest point of Clinic B is at the class $20 \\le t < 30$; for Clinic A it is at $0 \\le t < 10$. Most of Clinic B's points are further to the right, where the times are longer.\n\nSo **Clinic B's waits are generally longer**. Using the midpoints, the estimated means are $12.5$ minutes for Clinic A and $22.3$ minutes for Clinic B.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+    },
+    {
+      "ref": "fp17-compare-shops",
+      "type": "mcq",
+      "stem_md": "Two phone repair shops recorded how long their repairs took, in minutes.\n\n- Shop P: $0 \\le t < 15$: $4$; $15 \\le t < 30$: $9$; $30 \\le t < 45$: $15$; $45 \\le t < 60$: $7$\n- Shop Q: $0 \\le t < 15$: $16$; $15 \\le t < 30$: $10$; $30 \\le t < 45$: $6$; $45 \\le t < 60$: $3$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The Shop P polygon peaks further to the right, so Shop P repairs are generally longer."
+        },
+        {
+          "id": "b",
+          "text_md": "The Shop Q polygon peaks further to the right, so Shop Q repairs are generally longer."
+        },
+        {
+          "id": "c",
+          "text_md": "The two sets of times are about the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Polygons on the same grid cannot be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The highest point of Shop P is at the class $30 \\le t < 45$; for Shop Q it is at $0 \\le t < 15$. Most of Shop P's points are further to the right, where the times are longer.\n\nSo **Shop P's repairs are generally longer**. Using the midpoints, the estimated means are $33.2$ minutes for Shop P and $20.8$ minutes for Shop Q.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+    },
+    {
+      "ref": "fp18-compare-runners",
+      "type": "mcq",
+      "stem_md": "Two running clubs recorded the times, in minutes, of their members in a $5$ km race.\n\n- Club X: $20 \\le t < 25$: $3$; $25 \\le t < 30$: $7$; $30 \\le t < 35$: $12$; $35 \\le t < 40$: $8$\n- Club Y: $20 \\le t < 25$: $10$; $25 \\le t < 30$: $14$; $30 \\le t < 35$: $5$; $35 \\le t < 40$: $2$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The Club X polygon peaks further to the right, so Club X times are generally longer."
+        },
+        {
+          "id": "b",
+          "text_md": "The Club Y polygon peaks further to the right, so Club Y times are generally longer."
+        },
+        {
+          "id": "c",
+          "text_md": "The two sets of times are about the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Polygons on the same grid cannot be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The highest point of Club X is at the class $30 \\le t < 35$; for Club Y it is at $25 \\le t < 30$. Most of Club X's points are further to the right, where the times are longer.\n\nSo **Club X's times are generally longer**. Using the midpoints, the estimated means are $31.7$ minutes for Club X and $27.3$ minutes for Club Y.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+    },
+    {
+      "ref": "fp19-modal-goals",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the minutes, $t$, students spent reading one evening. Its points are $(7.5, 6)$, $(22.5, 13)$, $(37.5, 9)$, $(52.5, 4)$. Which class has the most values?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0 \\le t < 15$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15 \\le t < 30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$30 \\le t < 45$"
+        },
+        {
+          "id": "d",
+          "text_md": "$45 \\le t < 60$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The highest point, $(22.5, 13)$, has the greatest frequency, $13$. Its midpoint $22.5$ belongs to the class **$15 \\le t < 30$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp20-modal-mass",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the masses, $m$ kg, of parcels at a courier. Its points are $(1, 5)$, $(3, 8)$, $(5, 12)$, $(7, 7)$. Which class has the most values?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0 \\le m < 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2 \\le m < 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4 \\le m < 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6 \\le m < 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The highest point, $(5, 12)$, has the greatest frequency, $12$. Its midpoint $5$ belongs to the class **$4 \\le m < 6$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp21-modal-height",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the heights, $h$ cm, of trees in a park. Its points are $(175, 11)$, $(225, 7)$, $(275, 4)$, $(325, 2)$. Which class has the most values?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$150 \\le h < 200$"
+        },
+        {
+          "id": "b",
+          "text_md": "$200 \\le h < 250$"
+        },
+        {
+          "id": "c",
+          "text_md": "$250 \\le h < 300$"
+        },
+        {
+          "id": "d",
+          "text_md": "$300 \\le h < 350$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The highest point, $(175, 11)$, has the greatest frequency, $11$. Its midpoint $175$ belongs to the class **$150 \\le h < 200$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp22-mistake-mass",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the masses, $m$ kg, of a class. Its last point is at $(65, 8)$, for the class $60 \\le m < 70$. Arun says: \"The largest value is $65$ kg.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Arun is right: the last point is at $65$."
+        },
+        {
+          "id": "b",
+          "text_md": "Arun is wrong: the largest value is $70$ kg."
+        },
+        {
+          "id": "c",
+          "text_md": "Arun is wrong: the polygon only shows that the largest value is in $60 \\le m < 70$, not what it is."
+        },
+        {
+          "id": "d",
+          "text_md": "Arun is wrong: the largest value is $8$ kg."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Each point is plotted at the **midpoint** of its class, for the whole class. The data is grouped, so the exact values are not shown: the largest value is somewhere in $60 \\le m < 70$.\n\n$8$ is a frequency, not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "frequency polygons"]
+    },
+    {
+      "ref": "fp23-mistake-time",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the minutes, $t$, that a class spent on homework. Its last point is at $(35, 5)$, for the class $30 \\le t < 40$. Laila says: \"The largest value is $35$ minutes.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Laila is right: the last point is at $35$."
+        },
+        {
+          "id": "b",
+          "text_md": "Laila is wrong: the largest value is $40$ minutes."
+        },
+        {
+          "id": "c",
+          "text_md": "Laila is wrong: the polygon only shows that the largest value is in $30 \\le t < 40$, not what it is."
+        },
+        {
+          "id": "d",
+          "text_md": "Laila is wrong: the largest value is $5$ minutes."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Each point is plotted at the **midpoint** of its class, for the whole class. The data is grouped, so the exact values are not shown: the largest value is somewhere in $30 \\le t < 40$.\n\n$5$ is a frequency, not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "frequency polygons"]
+    },
+    {
+      "ref": "fp24-mistake-length",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the lengths, $l$ cm, of some fish. Its last point is at $(37.5, 2)$, for the class $35 \\le l < 40$. Omar says: \"The largest value is $37.5$ cm.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar is right: the last point is at $37.5$."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar is wrong: the largest value is $40$ cm."
+        },
+        {
+          "id": "c",
+          "text_md": "Omar is wrong: the polygon only shows that the largest value is in $35 \\le l < 40$, not what it is."
+        },
+        {
+          "id": "d",
+          "text_md": "Omar is wrong: the largest value is $2$ cm."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Each point is plotted at the **midpoint** of its class, for the whole class. The data is grouped, so the exact values are not shown: the largest value is somewhere in $35 \\le l < 40$.\n\n$2$ is a frequency, not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-mid-wait",
+      "type": "numeric",
+      "stem_md": "A frequency table shows the waiting times, $t$ minutes, at a bank. What is the midpoint of the class $15 \\le t < 30$, in minutes?",
+      "answer_key": {
+        "value": 22.5,
+        "units": ["minutes"],
+        "allow_fraction": true
+      },
+      "solution_md": "The midpoint is half way between the ends of the class: $(15 + 30) \\div 2 = 22.5$.\n\nSo the point for this class is plotted at **$22.5$** minutes. The ends $15$ and $30$ are not the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-mid-sleep",
+      "type": "numeric",
+      "stem_md": "A frequency table shows the hours, $t$, that students slept one night. What is the midpoint of the class $5 \\le t < 8$, in hours?",
+      "answer_key": {
+        "value": 6.5,
+        "units": ["hours"],
+        "allow_fraction": true
+      },
+      "solution_md": "The midpoint is half way between the ends of the class: $(5 + 8) \\div 2 = 6.5$.\n\nSo the point for this class is plotted at **$6.5$** hours. The ends $5$ and $8$ are not the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-frac-travel",
+      "type": "exact",
+      "stem_md": "A frequency table shows the minutes, $t$, that employees took to travel to work:\n\n- $0 \\le t < 15$: $6$ employees\n- $15 \\le t < 30$: $14$ employees\n- $30 \\le t < 45$: $7$ employees\n- $45 \\le t < 60$: $3$ employees\n\nWhat fraction of the employees have a journey less than $30$? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["2/3"]
+      },
+      "solution_md": "The classes below $30$ hold $6 + 14 = 20$ employees. In total there are $6 + 14 + 7 + 3 = 30$.\n\n$\\frac{20}{30} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-frac-delivery",
+      "type": "exact",
+      "stem_md": "A frequency table shows the minutes, $t$, that food deliveries took:\n\n- $10 \\le t < 20$: $8$ deliveries\n- $20 \\le t < 30$: $15$ deliveries\n- $30 \\le t < 40$: $9$ deliveries\n- $40 \\le t < 50$: $4$ deliveries\n\nWhat fraction of the deliveries have a time less than $30$? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["23/36"]
+      },
+      "solution_md": "The classes below $30$ hold $8 + 15 = 23$ deliveries. In total there are $8 + 15 + 9 + 4 = 36$.\n\n$\\frac{23}{36}$, so **$\\frac{23}{36}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-total-cyclists",
+      "type": "numeric",
+      "stem_md": "A frequency polygon shows the distances, in km, that members of a cycling club rode on Saturday. Its points are $(10, 7)$, $(30, 13)$, $(50, 10)$, $(70, 6)$. How many members does it show?",
+      "answer_key": {
+        "value": 36,
+        "units": ["members"]
+      },
+      "solution_md": "The second number of each point is a frequency. Add them: $7 + 13 + 10 + 6 = 36$.\n\nThe polygon shows **$36$** members. Adding the midpoints gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-total-concert",
+      "type": "numeric",
+      "stem_md": "A frequency polygon shows the ages, in years, of people at a school concert. Its points are $(15, 12)$, $(25, 9)$, $(35, 15)$, $(45, 8)$. How many people does it show?",
+      "answer_key": {
+        "value": 44,
+        "units": ["people"]
+      },
+      "solution_md": "The second number of each point is a frequency. Add them: $12 + 9 + 15 + 8 = 44$.\n\nThe polygon shows **$44$** people. Adding the midpoints gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-compare-banks",
+      "type": "mcq",
+      "stem_md": "Two banks recorded how long customers waited, in minutes.\n\n- Bank A: $0 \\le t < 5$: $3$; $5 \\le t < 10$: $6$; $10 \\le t < 15$: $11$; $15 \\le t < 20$: $10$\n- Bank B: $0 \\le t < 5$: $14$; $5 \\le t < 10$: $9$; $10 \\le t < 15$: $4$; $15 \\le t < 20$: $3$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The Bank A polygon peaks further to the right, so Bank A waits are generally longer."
+        },
+        {
+          "id": "b",
+          "text_md": "The Bank B polygon peaks further to the right, so Bank B waits are generally longer."
+        },
+        {
+          "id": "c",
+          "text_md": "The two sets of times are about the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Polygons on the same grid cannot be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The highest point of Bank A is at the class $10 \\le t < 15$; for Bank B it is at $0 \\le t < 5$. Most of Bank A's points are further to the right, where the times are longer.\n\nSo **Bank A's waits are generally longer**. Using the midpoints, the estimated means are $12.2$ minutes for Bank A and $6.8$ minutes for Bank B.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-compare-calls",
+      "type": "mcq",
+      "stem_md": "Two help lines recorded how long calls lasted, in minutes.\n\n- Line 1: $0 \\le t < 4$: $18$; $4 \\le t < 8$: $11$; $8 \\le t < 12$: $5$; $12 \\le t < 16$: $2$\n- Line 2: $0 \\le t < 4$: $4$; $4 \\le t < 8$: $8$; $8 \\le t < 12$: $13$; $12 \\le t < 16$: $11$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The Line 1 polygon peaks further to the right, so Line 1 calls are generally longer."
+        },
+        {
+          "id": "b",
+          "text_md": "The Line 2 polygon peaks further to the right, so Line 2 calls are generally longer."
+        },
+        {
+          "id": "c",
+          "text_md": "The two sets of times are about the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Polygons on the same grid cannot be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The highest point of Line 2 is at the class $8 \\le t < 12$; for Line 1 it is at $0 \\le t < 4$. Most of Line 2's points are further to the right, where the times are longer.\n\nSo **Line 2's calls are generally longer**. Using the midpoints, the estimated means are $5$ minutes for Line 1 and $9.4$ minutes for Line 2.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-below-gyms",
+      "type": "numeric",
+      "stem_md": "Two gyms recorded how long, $t$ minutes, members took to finish a workout.\n\n- Gym A: $0 \\le t < 15$: $5$; $15 \\le t < 30$: $12$; $30 \\le t < 45$: $9$; $45 \\le t < 60$: $4$\n- Gym B: $0 \\le t < 15$: $11$; $15 \\le t < 30$: $13$; $30 \\le t < 45$: $4$; $45 \\le t < 60$: $2$\n\nHow many more members took less than $30$ minutes at Gym B than at Gym A?",
+      "answer_key": {
+        "value": 7,
+        "units": ["members", "more", "more members"]
+      },
+      "solution_md": "Less than $30$ minutes means the classes $0 \\le t < 15$ and $15 \\le t < 30$.\n\nGym A: $5 + 12 = 17$. Gym B: $11 + 13 = 24$.\n\n$24 - 17 = 7$, so **$7$** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two sets of data", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-below-taxis",
+      "type": "numeric",
+      "stem_md": "Two taxi firms recorded how long, $t$ minutes, their customers waited.\n\n- Firm X: $0 \\le t < 5$: $8$; $5 \\le t < 10$: $10$; $10 \\le t < 15$: $7$; $15 \\le t < 20$: $5$\n- Firm Y: $0 \\le t < 5$: $3$; $5 \\le t < 10$: $6$; $10 \\le t < 15$: $12$; $15 \\le t < 20$: $9$\n\nHow many more customers took less than $10$ minutes at Firm X than at Firm Y?",
+      "answer_key": {
+        "value": 9,
+        "units": ["customers", "more", "more customers"]
+      },
+      "solution_md": "Less than $10$ minutes means the classes $0 \\le t < 5$ and $5 \\le t < 10$.\n\nFirm X: $8 + 10 = 18$. Firm Y: $3 + 6 = 9$.\n\n$18 - 9 = 9$, so **$9$** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two sets of data", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-mistake-age",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the ages, $a$ years, of a choir. Its last point is at $(35, 6)$, for the class $30 \\le a < 40$. Hana says: \"The largest value is $35$ years.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana is right: the last point is at $35$."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana is wrong: the largest value is $40$ years."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana is wrong: the polygon only shows that the largest value is in $30 \\le a < 40$, not what it is."
+        },
+        {
+          "id": "d",
+          "text_md": "Hana is wrong: the largest value is $6$ years."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Each point is plotted at the **midpoint** of its class, for the whole class. The data is grouped, so the exact values are not shown: the largest value is somewhere in $30 \\le a < 40$.\n\n$6$ is a frequency, not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "frequency polygons"]
+    },
+    {
+      "ref": "x15-fp-mistake-sprint",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the times, $t$ seconds, of sprinters. Its last point is at $(14.5, 3)$, for the class $14 \\le t < 15$. Ziad says: \"The largest value is $14.5$ seconds.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ziad is right: the last point is at $14.5$."
+        },
+        {
+          "id": "b",
+          "text_md": "Ziad is wrong: the largest value is $15$ seconds."
+        },
+        {
+          "id": "c",
+          "text_md": "Ziad is wrong: the polygon only shows that the largest value is in $14 \\le t < 15$, not what it is."
+        },
+        {
+          "id": "d",
+          "text_md": "Ziad is wrong: the largest value is $3$ seconds."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Each point is plotted at the **midpoint** of its class, for the whole class. The data is grouped, so the exact values are not shown: the largest value is somewhere in $14 \\le t < 15$.\n\n$3$ is a frequency, not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "frequency polygons"]
+    }
+  ],
+  "quiz": {
+    "title": "Frequency polygons: quiz",
+    "questions": [
+      {
+        "ref": "fp01-mid-mass",
+        "slot": 1
+      },
+      {
+        "ref": "fp02-mid-height",
+        "slot": 1
+      },
+      {
+        "ref": "fp03-mid-time",
+        "slot": 1
+      },
+      {
+        "ref": "fp04-point-time",
+        "slot": 2
+      },
+      {
+        "ref": "fp05-point-mass",
+        "slot": 2
+      },
+      {
+        "ref": "fp06-point-length",
+        "slot": 2
+      },
+      {
+        "ref": "fp07-how-draw",
+        "slot": 3
+      },
+      {
+        "ref": "fp08-across",
+        "slot": 3
+      },
+      {
+        "ref": "fp09-join",
+        "slot": 3
+      },
+      {
+        "ref": "fp10-total-squad",
+        "slot": 4
+      },
+      {
+        "ref": "fp11-total-bus",
+        "slot": 4
+      },
+      {
+        "ref": "fp12-total-plants",
+        "slot": 4
+      },
+      {
+        "ref": "fp13-frac-gym",
+        "slot": 5
+      },
+      {
+        "ref": "fp14-frac-wait",
+        "slot": 5
+      },
+      {
+        "ref": "fp15-frac-swim",
+        "slot": 5
+      },
+      {
+        "ref": "fp16-compare-clinics",
+        "slot": 6
+      },
+      {
+        "ref": "fp17-compare-shops",
+        "slot": 6
+      },
+      {
+        "ref": "fp18-compare-runners",
+        "slot": 6
+      },
+      {
+        "ref": "fp19-modal-goals",
+        "slot": 7
+      },
+      {
+        "ref": "fp20-modal-mass",
+        "slot": 7
+      },
+      {
+        "ref": "fp21-modal-height",
+        "slot": 7
+      },
+      {
+        "ref": "fp22-mistake-mass",
+        "slot": 8
+      },
+      {
+        "ref": "fp23-mistake-time",
+        "slot": 8
+      },
+      {
+        "ref": "fp24-mistake-length",
+        "slot": 8
+      }
+    ]
+  }
 }

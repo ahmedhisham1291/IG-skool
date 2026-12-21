@@ -4,7 +4,1177 @@
   "lesson": {
     "title": "Scatter graphs",
     "summary": "Draw a scatter graph and describe the correlation.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nA **scatter graph** has one point for each person or thing. **Positive** correlation: as one value increases, so does the other. **Negative**: as one increases, the other decreases.\n\n## Key points\n\n- No correlation: no relationship between the two values.\n- Strong: most points close to the line of best fit; weak: most are not.\n- Draw the line of best fit through the middle of the points.\n- Estimate from the line only inside the range of the data.\n- A correlation does not show that one value causes the other.\n\n## Example\n\nA line of best fit passes through ${(0, 10)}$ and ${(10, 30)}$. At $5$ across it reads $20$.\n\n## Watch out\n\nA point ${(3, 45)}$ is $3$ across and $45$ up: read across first.",
+    "mistakes": [
+      {
+        "wrong_md": "The graph shows correlation, so one value causes the other.",
+        "why_md": "Something else may link them, such as age.",
+        "right_md": "Say only that the two values tend to go together."
+      },
+      {
+        "wrong_md": "Use the line of best fit far beyond the data.",
+        "why_md": "The relationship may change outside the range.",
+        "right_md": "Estimate only inside the range of the data."
+      },
+      {
+        "wrong_md": "A line of best fit must go through the origin.",
+        "why_md": "It follows the trend of the points.",
+        "right_md": "Draw it through the middle of the points, with about as many on each side."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "rd13-scatter-point",
+      "type": "mcq",
+      "stem_md": "On a scatter graph, the mass of each fish in kg goes across and its length in cm goes up. One point is at $2.5$ across and $40$ up. What does this point show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean mass of the fish is $2.5$ kg."
+        },
+        {
+          "id": "b",
+          "text_md": "A fish with a mass of $40$ kg and a length of $2.5$ cm."
+        },
+        {
+          "id": "c",
+          "text_md": "$2.5$ fish that are each $40$ cm long."
+        },
+        {
+          "id": "d",
+          "text_md": "A fish with a mass of $2.5$ kg and a length of $40$ cm."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Each point of a scatter graph is one fish: across to its mass, $2.5$ kg, and up to its length, $40$ cm. Swapping the axes gives b, which is impossible for a fish. A point is one fish, not a count or a mean.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "scatter graph", "reading"]
+    },
+    {
+      "ref": "sg01-read-phones",
+      "type": "mcq",
+      "stem_md": "On a scatter graph, the age of each phone in years goes across and its price in EGP goes up. One point is at $3$ across and $4500$ up. What does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One phone with age $3$ years and price $4500$ EGP"
+        },
+        {
+          "id": "b",
+          "text_md": "One phone with age $4500$ years and price $3$ EGP"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$ phones, each with price $4500$ EGP"
+        },
+        {
+          "id": "d",
+          "text_md": "The mean age is $3$ years"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Each point of a scatter graph is **one phone**: across to its age, $3$ years, and up to its price, $4500$ EGP.\n\nSwapping the two values reads the axes the wrong way round, and a point is never a count or a mean.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg02-read-players",
+      "type": "mcq",
+      "stem_md": "On a scatter graph, the height of each player in cm goes across and their mass in kg goes up. One point is at $172$ across and $64$ up. What does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One player with height $64$ cm and mass $172$ kg"
+        },
+        {
+          "id": "b",
+          "text_md": "One player with height $172$ cm and mass $64$ kg"
+        },
+        {
+          "id": "c",
+          "text_md": "$172$ players, each with mass $64$ kg"
+        },
+        {
+          "id": "d",
+          "text_md": "The mean height is $172$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each point of a scatter graph is **one player**: across to its height, $172$ cm, and up to its mass, $64$ kg.\n\nSwapping the two values reads the axes the wrong way round, and a point is never a count or a mean.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "rd14-negative-correlation",
+      "type": "mcq",
+      "stem_md": "A café records the outside temperature and the number of cups of hot tea it sells each day. On warmer days it tends to sell fewer cups. What does a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation, because both are numbers that are measured or counted."
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation."
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation."
+        },
+        {
+          "id": "d",
+          "text_md": "Positive correlation."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "As the temperature goes up, the number of cups tends to go down, so the points go down from left to right: negative correlation. Positive would mean both tend to rise together, and no correlation would mean no pattern at all.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "scatter graph", "correlation", "reasoning"]
+    },
+    {
+      "ref": "sg03-describe-revision",
+      "type": "mcq",
+      "stem_md": "A teacher records how many hours each student revised and their test mark. Students who revised more tended to score higher. What type of correlation would a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell from a scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "As the hours of revision increase, the marks tend to increase.\n\nSo **positive correlation**. Positive: as one value increases, the other increases. Negative: as one increases, the other decreases. None: no relationship.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg04-describe-shoe",
+      "type": "mcq",
+      "stem_md": "A coach records the shoe size and the month of birth of each player in a squad. There is no pattern between them. What type of correlation would a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell from a scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Shoe size has no relationship with the month a player was born in.\n\nSo **no correlation**. Positive: as one value increases, the other increases. Negative: as one increases, the other decreases. None: no relationship.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg05-data-temp-drinks",
+      "type": "mcq",
+      "stem_md": "A shop records the noon temperature (°C) and the cold drinks it sells on six days.\n\n- Temperature: $24$, $27$, $30$, $33$, $35$, $38$\n- Drinks sold: $41$, $47$, $52$, $60$, $63$, $70$\n\nWhat type of correlation does a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "Positive and negative at the same time"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Plot one point for each pair. As the temperature increases, the drinks sold tends to increase too: the points go up from left to right.\n\nSo **positive correlation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg06-data-age-value",
+      "type": "mcq",
+      "stem_md": "A website lists the age (years) and the price (thousand EGP) of six used scooters.\n\n- Age: $1$, $2$, $4$, $5$, $7$, $9$\n- Price: $48$, $44$, $37$, $33$, $26$, $19$\n\nWhat type of correlation does a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "Positive and negative at the same time"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Plot one point for each pair. As the age increases, the price tends to decrease: the points go down from left to right.\n\nSo **negative correlation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg07-data-height-score",
+      "type": "mcq",
+      "stem_md": "A class records each student's height (cm) and their score out of $20$ in a spelling test.\n\n- Height: $148$, $152$, $155$, $158$, $161$, $165$, $169$\n- Score: $14$, $9$, $17$, $11$, $15$, $8$, $13$\n\nWhat type of correlation does a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "Positive and negative at the same time"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Plot one point for each pair. The points show no pattern: larger values of one go with large and small values of the other alike.\n\nSo **no correlation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg08-strong",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows positive correlation, and most of the points lie close to the line of best fit. How is the correlation described?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Strong positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Weak positive correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "Strong negative correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "No correlation"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "When most points are **close to the line of best fit**, the correlation is **strong**. The points go up from left to right, so it is positive: **strong positive correlation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg09-weak",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows negative correlation, but most of the points are not close to the line of best fit. How is the correlation described?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Strong negative correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Weak positive correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "Weak negative correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "No correlation"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "When most points are **not close** to the line of best fit, the correlation is **weak**. It is still negative, so: **weak negative correlation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg10-strength-meaning",
+      "type": "mcq",
+      "stem_md": "What does \"strong correlation\" mean on a scatter graph?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The line of best fit is steep"
+        },
+        {
+          "id": "b",
+          "text_md": "Most of the points lie close to the line of best fit"
+        },
+        {
+          "id": "c",
+          "text_md": "The values are large"
+        },
+        {
+          "id": "d",
+          "text_md": "The line goes through the origin"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "**Strong** means most points lie **close to the line of best fit**. A steep line or large values say nothing about the strength.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg11-est-revision",
+      "type": "numeric",
+      "stem_md": "A scatter graph shows hours of revision (across) and test mark out of $50$ (up) for a class. The line of best fit passes through $(2, 18)$ and $(10, 42)$. Use the line to estimate the mark when the number of hours is $6$. Give the number only.",
+      "answer_key": {
+        "value": 30
+      },
+      "solution_md": "Along the line, each step of $1$ across changes the value by $(42 - 18) \\div (10 - 2) = 3$.\n\nFrom $2$ to $6$ is $4$ steps: $18 + 4 \\times 3 = 30$.\n\nThe estimate is **$30$** marks. It is an estimate: the real values are scattered about the line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg12-est-temp",
+      "type": "numeric",
+      "stem_md": "A scatter graph shows the noon temperature in °C (across) and the bottles of water a kiosk sells (up). The line of best fit passes through $(20, 30)$ and $(36, 78)$. Use the line to estimate the number of bottles when the temperature is $28$. Give the number only.",
+      "answer_key": {
+        "value": 54
+      },
+      "solution_md": "Along the line, each step of $1$ across changes the value by $(78 - 30) \\div (36 - 20) = 3$.\n\nFrom $20$ to $28$ is $8$ steps: $30 + 8 \\times 3 = 54$.\n\nThe estimate is **$54$** bottles. It is an estimate: the real values are scattered about the line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg13-est-scooter",
+      "type": "numeric",
+      "stem_md": "A scatter graph shows the age in years (across) and the price in thousand EGP (up) of used scooters. The line of best fit passes through $(1, 50)$ and $(9, 18)$. Use the line to estimate the price in thousand EGP when the age is $5$. Give the number only.",
+      "answer_key": {
+        "value": 34
+      },
+      "solution_md": "Along the line, each step of $1$ across changes the value by $(18 - 50) \\div (9 - 1) = -4$.\n\nFrom $1$ to $5$ is $4$ steps: $50 + 4 \\times (-4) = 34$.\n\nThe estimate is **$34$**. It is an estimate: the real values are scattered about the line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg14-line-where",
+      "type": "mcq",
+      "stem_md": "Where should a line of best fit be drawn?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Through the first and the last point"
+        },
+        {
+          "id": "b",
+          "text_md": "Through the origin, always"
+        },
+        {
+          "id": "c",
+          "text_md": "Approximately through the middle of all the points, following their trend"
+        },
+        {
+          "id": "d",
+          "text_md": "Through as many points as possible, even if the rest are on one side"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A line of best fit is a straight line drawn **approximately through the middle of all the points**, with about as many points on each side, following their trend. It does not have to pass through the origin or through any particular point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg15-line-when",
+      "type": "mcq",
+      "stem_md": "When can you draw a line of best fit on a scatter graph?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only when there is positive or negative correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Only when there is no correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "For any scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "Only when every point lies on a straight line"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A line of best fit shows the relationship between the two sets of data, so it is drawn **when there is positive or negative correlation**. With no correlation there is no relationship to show.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg16-line-use",
+      "type": "mcq",
+      "stem_md": "What is a line of best fit used for?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "To find the exact value of every point"
+        },
+        {
+          "id": "b",
+          "text_md": "To estimate a value of one set of data from a value of the other"
+        },
+        {
+          "id": "c",
+          "text_md": "To count the points"
+        },
+        {
+          "id": "d",
+          "text_md": "To find the mode"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "You read from the line to **estimate** one value from the other, for example a test mark from hours of revision. It gives estimates, not exact values.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg17-outside-fish",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows the sea temperature from $19$ °C to $28$ °C and the number of fish seen. Tamer uses the line of best fit to predict the number of fish at $35$ °C. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Tamer is right: carry the line on to $35$ °C."
+        },
+        {
+          "id": "b",
+          "text_md": "The prediction is not reliable: $35$ °C is outside the range of the data, and the relationship may not continue."
+        },
+        {
+          "id": "c",
+          "text_md": "The prediction is exact, because the line is straight."
+        },
+        {
+          "id": "d",
+          "text_md": "You can never use a line of best fit."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The line describes the data **inside its range**, here $19$ °C to $28$ °C. Outside it, the relationship may change, so a prediction at $35$ °C is **not reliable**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg18-outside-bird",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows the body lengths of birds from $35$ cm to $60$ cm and their wingspans. Should the line of best fit be used to estimate the wingspan of a bird $90$ cm long?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, the line works for any length."
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because the correlation is positive."
+        },
+        {
+          "id": "c",
+          "text_md": "No: $90$ cm is outside the range of the data, so the estimate may be far out."
+        },
+        {
+          "id": "d",
+          "text_md": "No: a line of best fit cannot be used for estimates at all."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Use a line of best fit only **inside the range of the data**. $90$ cm is far outside $35$ to $60$ cm, so the estimate may be badly wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg19-outside-cars",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows the age of used cars, from $1$ to $12$ years, and their value. Nour uses the line of best fit to find the value of a car $25$ years old, and gets a negative number. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She read the axes the wrong way round."
+        },
+        {
+          "id": "b",
+          "text_md": "Old cars are worth less than nothing."
+        },
+        {
+          "id": "c",
+          "text_md": "$25$ years is outside the range of the data, so the line does not describe it."
+        },
+        {
+          "id": "d",
+          "text_md": "The correlation must be positive."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The line only describes the data **inside its range**, $1$ to $12$ years. Carried on to $25$ years it gives an impossible value. Never predict far outside the data.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg20-cause-foot",
+      "type": "mcq",
+      "stem_md": "A scatter graph of foot length and maths test result for some learners shows a positive correlation. Which conclusion is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Longer feet make you better at maths."
+        },
+        {
+          "id": "b",
+          "text_md": "Being good at maths makes your feet grow."
+        },
+        {
+          "id": "c",
+          "text_md": "The correlation does not mean one causes the other; something else, such as age, may link them."
+        },
+        {
+          "id": "d",
+          "text_md": "The graph must be wrong."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A correlation shows that two values tend to go together, **not that one causes the other**. Older learners tend to have longer feet and to know more maths, so age can link the two.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg21-cause-icecream",
+      "type": "mcq",
+      "stem_md": "On hot days a beach town sells more ice creams and more sun cream, so a scatter graph of the two shows positive correlation. Which conclusion is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Buying ice cream makes people buy sun cream."
+        },
+        {
+          "id": "b",
+          "text_md": "Both rise with the temperature; one does not cause the other."
+        },
+        {
+          "id": "c",
+          "text_md": "Sun cream makes people hungry."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no correlation."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Both sales rise **with the temperature**. The correlation is real, but **neither causes the other**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg22-cause-phones",
+      "type": "mcq",
+      "stem_md": "In a survey, students with more apps on their phone tended to have older brothers and sisters. Which conclusion is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Having older brothers and sisters must cause more apps."
+        },
+        {
+          "id": "b",
+          "text_md": "There is a correlation, but it does not prove that one causes the other."
+        },
+        {
+          "id": "c",
+          "text_md": "More apps cause students to have older brothers and sisters."
+        },
+        {
+          "id": "d",
+          "text_md": "A correlation always means cause."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The survey shows the two values **tend to go together**. It does **not prove** that one causes the other.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-data-study",
+      "type": "mcq",
+      "stem_md": "Seven students record the hours they spent gaming and their score out of $30$ in a quiz.\n\n- Hours gaming: $2$, $4$, $5$, $7$, $8$, $10$, $12$\n- Quiz score: $27$, $24$, $23$, $19$, $17$, $14$, $10$\n\nWhat type of correlation does a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "Positive and negative at the same time"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Plot one point for each pair. As the hours gaming increases, the quiz score tends to decrease: the points go down from left to right.\n\nSo **negative correlation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-data-sales",
+      "type": "mcq",
+      "stem_md": "A shop records the visitors and the sales on six days.\n\n- Visitors: $120$, $150$, $180$, $210$, $260$, $300$\n- Sales: $30$, $37$, $44$, $52$, $64$, $75$\n\nWhat type of correlation does a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "Positive and negative at the same time"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Plot one point for each pair. As the visitors increases, the sales tends to increase too: the points go up from left to right.\n\nSo **positive correlation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-est-run",
+      "type": "numeric",
+      "stem_md": "A scatter graph shows the age in years (across) and the time in minutes to run $5$ km (up) of some adult runners. The line of best fit passes through $(20, 22)$ and $(60, 34)$. Use the line to estimate the time in minutes when the age is $45$. Give the number only.",
+      "answer_key": {
+        "value": 29.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Along the line, each step of $1$ across changes the value by $(34 - 22) \\div (60 - 20) = 0.3$.\n\nFrom $20$ to $45$ is $25$ steps: $22 + 25 \\times 0.3 = 29.5$.\n\nThe estimate is **$29.5$** minutes. It is an estimate: the real values are scattered about the line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-est-phone",
+      "type": "numeric",
+      "stem_md": "A scatter graph shows the screen size in cm (across) and the price in thousand EGP (up) of some phones. The line of best fit passes through $(12, 8)$ and $(18, 20)$. Use the line to estimate the price in thousand EGP when the screen size is $16$. Give the number only.",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "Along the line, each step of $1$ across changes the value by $(20 - 8) \\div (18 - 12) = 2$.\n\nFrom $12$ to $16$ is $4$ steps: $8 + 4 \\times 2 = 16$.\n\nThe estimate is **$16$**. It is an estimate: the real values are scattered about the line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-outlier-taxi",
+      "type": "mcq",
+      "stem_md": "A taxi driver records the distance in km and the time in minutes of six journeys.\n\n- distance $2$, time $6$\n- distance $5$, time $12$\n- distance $8$, time $18$\n- distance $10$, time $41$\n- distance $13$, time $28$\n- distance $16$, time $34$\n\nOne point does not fit the correlation. Which one?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 6)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(8, 18)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(10, 41)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(13, 28)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Plot the points. All but one follow the trend: as one value increases, the other increases. The point **$(10, 41)$** is far from that pattern.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-outlier-revision",
+      "type": "mcq",
+      "stem_md": "A teacher records the hours revised and the test mark of six students.\n\n- hours $1$, mark $12$\n- hours $3$, mark $18$\n- hours $4$, mark $21$\n- hours $6$, mark $27$\n- hours $8$, mark $8$\n- hours $9$, mark $36$\n\nOne point does not fit the correlation. Which one?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(1, 12)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(4, 21)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(6, 27)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(8, 8)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Plot the points. All but one follow the trend: as one value increases, the other increases. The point **$(8, 8)$** is far from that pattern.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-describe-age-value",
+      "type": "mcq",
+      "stem_md": "A dealer records the age and the value of used phones. Older phones tend to be worth less. What type of correlation would a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell from a scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "As the age increases, the value tends to decrease.\n\nSo **negative correlation**. Positive: as one value increases, the other increases. Negative: as one increases, the other decreases. None: no relationship.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-describe-arm-height",
+      "type": "mcq",
+      "stem_md": "A coach records the arm span and the height of the players. Players with a longer arm span tend to be taller. What type of correlation would a scatter graph of this data show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell from a scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "As the arm span increases, the height tends to increase.\n\nSo **positive correlation**. Positive: as one value increases, the other increases. Negative: as one increases, the other decreases. None: no relationship.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-strength-a",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows that as one value increases the other tends to increase, and the points lie close to the line of best fit. Which describes it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Weak positive correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Strong positive correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "Strong negative correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "No correlation"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Both tend to increase together: **positive**. The points are close to the line: **strong**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-strength-b",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows that as one value increases the other tends to decrease, and many points are far from the line of best fit. Which describes it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Weak negative correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Strong negative correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "Weak positive correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "No correlation"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "One increases as the other decreases: **negative**. Many points are far from the line: **weak**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-outside-a",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows the hours of revision, from $1$ to $10$, and test marks. Can the line of best fit be used to estimate the mark of a student who revised for $30$ hours?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, read it off the line."
+        },
+        {
+          "id": "b",
+          "text_md": "No: $30$ hours is outside the range of the data, so the estimate is not reliable."
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because the correlation is strong."
+        },
+        {
+          "id": "d",
+          "text_md": "No: lines of best fit are never used."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$30$ hours is far **outside the range** $1$ to $10$ hours, where the relationship may not hold, so the estimate is not reliable.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-outside-b",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows the heights of trees, from $2$ m to $9$ m, and their ages. Should the line of best fit be used to estimate the age of a tree $40$ m tall?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, carry the line on."
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, if the correlation is positive."
+        },
+        {
+          "id": "c",
+          "text_md": "No: lines of best fit are never used for estimates."
+        },
+        {
+          "id": "d",
+          "text_md": "No: $40$ m is far outside the range of the data, so the estimate is not reliable."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$40$ m is far **outside the range** $2$ to $9$ m. The relationship may change there, so the estimate is not reliable.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-cause-a",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows that towns with more cafés tend to have more pharmacies. Which conclusion is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Opening a café causes pharmacies to open."
+        },
+        {
+          "id": "b",
+          "text_md": "Both tend to grow with the number of people living in a town; the correlation does not show cause."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no correlation."
+        },
+        {
+          "id": "d",
+          "text_md": "Pharmacies cause cafés to open."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Bigger towns have more of both. The correlation is real, but it **does not show that one causes the other**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "x15-sg-cause-b",
+      "type": "mcq",
+      "stem_md": "A scatter graph shows that students who own more pairs of trainers tend to get higher marks in PE. Which conclusion is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Buying trainers raises PE marks."
+        },
+        {
+          "id": "b",
+          "text_md": "There is no correlation."
+        },
+        {
+          "id": "c",
+          "text_md": "The correlation does not prove that one causes the other; students who like sport may do both."
+        },
+        {
+          "id": "d",
+          "text_md": "High PE marks make students buy trainers."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The two values **tend to go together**, but that does **not prove cause**: students who love sport may buy more trainers and also score well in PE.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    }
+  ],
+  "quiz": {
+    "title": "Scatter graphs: quiz",
+    "questions": [
+      {
+        "ref": "rd13-scatter-point",
+        "slot": 1
+      },
+      {
+        "ref": "sg01-read-phones",
+        "slot": 1
+      },
+      {
+        "ref": "sg02-read-players",
+        "slot": 1
+      },
+      {
+        "ref": "rd14-negative-correlation",
+        "slot": 2
+      },
+      {
+        "ref": "sg03-describe-revision",
+        "slot": 2
+      },
+      {
+        "ref": "sg04-describe-shoe",
+        "slot": 2
+      },
+      {
+        "ref": "sg05-data-temp-drinks",
+        "slot": 3
+      },
+      {
+        "ref": "sg06-data-age-value",
+        "slot": 3
+      },
+      {
+        "ref": "sg07-data-height-score",
+        "slot": 3
+      },
+      {
+        "ref": "sg08-strong",
+        "slot": 4
+      },
+      {
+        "ref": "sg09-weak",
+        "slot": 4
+      },
+      {
+        "ref": "sg10-strength-meaning",
+        "slot": 4
+      },
+      {
+        "ref": "sg11-est-revision",
+        "slot": 5
+      },
+      {
+        "ref": "sg12-est-temp",
+        "slot": 5
+      },
+      {
+        "ref": "sg13-est-scooter",
+        "slot": 5
+      },
+      {
+        "ref": "sg14-line-where",
+        "slot": 6
+      },
+      {
+        "ref": "sg15-line-when",
+        "slot": 6
+      },
+      {
+        "ref": "sg16-line-use",
+        "slot": 6
+      },
+      {
+        "ref": "sg17-outside-fish",
+        "slot": 7
+      },
+      {
+        "ref": "sg18-outside-bird",
+        "slot": 7
+      },
+      {
+        "ref": "sg19-outside-cars",
+        "slot": 7
+      },
+      {
+        "ref": "sg20-cause-foot",
+        "slot": 8
+      },
+      {
+        "ref": "sg21-cause-icecream",
+        "slot": 8
+      },
+      {
+        "ref": "sg22-cause-phones",
+        "slot": 8
+      }
+    ]
+  }
 }
