@@ -4,7 +4,1021 @@
   "lesson": {
     "title": "Equally likely outcomes",
     "summary": "List outcomes in a list or diagram and find probabilities.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nWhen all the outcomes are equally likely:\n\n$$P(\\text{event}) = \\frac{\\text{number of outcomes in the event}}{\\text{number of all outcomes}}$$\n\n## Key points\n\n- List the outcomes in order, or use a table or a tree diagram.\n- For two objects, multiply: two dice give ${6 \\times 6 = 36}$ outcomes.\n- HT and TH are two different outcomes.\n- Totals and products are not equally likely: count the outcomes that give them.\n- You may simplify the fraction.\n\n## Example\n\nA coin and a spinner numbered $1$ to $3$: H1, H2, H3, T1, T2, T3. ${P(\\text{tail and odd}) = \\frac{2}{6} = \\frac{1}{3}}$.\n\n## Watch out\n\nA coin and a spinner numbered $1$ to $7$ give ${2 \\times 7 = 14}$ outcomes, not ${2 + 7 = 9}$.",
+    "mistakes": [
+      {
+        "wrong_md": "Two coins have $3$ outcomes: two heads, two tails, or one of each.",
+        "why_md": "One of each can happen in two ways: HT and TH.",
+        "right_md": "There are $4$ outcomes: HH, HT, TH and TT."
+      },
+      {
+        "wrong_md": "The cards $2$, $5$ and $9$ make $5$ numbers: $259$, $295$, $529$, $592$ and $925$.",
+        "why_md": "$952$ is missing. List the numbers with each digit first in turn.",
+        "right_md": "There are $6$ numbers: $259$, $295$, $529$, $592$, $925$ and $952$."
+      },
+      {
+        "wrong_md": "Two dice: $4$ outcomes give a total of $9$ and $32$ do not, so the probability is $\\frac{4}{32}$.",
+        "why_md": "Divide by all the outcomes, not by the other outcomes.",
+        "right_md": "${\\frac{4}{36} = \\frac{1}{9}}$"
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "eq01-coin-spinner",
+      "type": "numeric",
+      "stem_md": "A fair coin is thrown and a fair spinner with $4$ equal sections numbered $1$ to $4$ is spun. How many different outcomes are there?",
+      "answer_key": {
+        "value": 8,
+        "units": ["outcomes"]
+      },
+      "solution_md": "Each of the $2$ outcomes of the coin can go with each of the $4$ outcomes of the spinner. A table with $2$ rows and $4$ columns has $2 \\times 4 = 8$ cells.\n\n- H: H1, H2, H3, H4\n- T: T1, T2, T3, T4\n\nThere are **$8$** outcomes. Adding, $2 + 4 = 6$, misses most of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "counting outcomes",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq02-colours-dice",
+      "type": "numeric",
+      "stem_md": "A fair spinner with $3$ equal sections coloured red, blue and green is spun and a fair 6-sided dice is thrown. How many different outcomes are there?",
+      "answer_key": {
+        "value": 18,
+        "units": ["outcomes"]
+      },
+      "solution_md": "Each of the $3$ outcomes of the spinner can go with each of the $6$ outcomes of the dice. A table with $3$ rows and $6$ columns has $3 \\times 6 = 18$ cells.\n\n- red: (red, 1), (red, 2), (red, 3), (red, 4), (red, 5), (red, 6)\n- blue: (blue, 1), (blue, 2), (blue, 3), (blue, 4), (blue, 5), (blue, 6)\n- green: (green, 1), (green, 2), (green, 3), (green, 4), (green, 5), (green, 6)\n\nThere are **$18$** outcomes. Adding, $3 + 6 = 9$, misses most of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "counting outcomes",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq03-two-spinners",
+      "type": "numeric",
+      "stem_md": "A fair spinner with $5$ equal sections numbered $1$ to $5$ is spun and a fair spinner with $3$ equal sections numbered $1$ to $3$ is spun. How many different outcomes are there?",
+      "answer_key": {
+        "value": 15,
+        "units": ["outcomes"]
+      },
+      "solution_md": "Each of the $5$ outcomes of the first spinner can go with each of the $3$ outcomes of the second one. A table with $5$ rows and $3$ columns has $5 \\times 3 = 15$ cells.\n\n- $1$: (1, 1), (1, 2), (1, 3)\n- $2$: (2, 1), (2, 2), (2, 3)\n- $3$: (3, 1), (3, 2), (3, 3)\n- $4$: (4, 1), (4, 2), (4, 3)\n- $5$: (5, 1), (5, 2), (5, 3)\n\nThere are **$15$** outcomes. Adding, $5 + 3 = 8$, misses most of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "counting outcomes",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq04-tail-three",
+      "type": "numeric",
+      "stem_md": "A fair coin is thrown and a fair spinner with $4$ equal sections numbered $1$ to $4$ is spun. Find the probability of a tail and a $3$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.125,
+        "allow_fraction": true
+      },
+      "solution_md": "All $8$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4\n- T: T1, T2, T3, T4\n\nOne outcome is a tail and a $3$: T3.\n\nThe probability is **$\\frac{1}{8}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "single outcome",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq05-head-five",
+      "type": "numeric",
+      "stem_md": "A fair coin is thrown and a fair spinner with $5$ equal sections numbered $1$ to $5$ is spun. Find the probability of a head and a $5$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.1,
+        "allow_fraction": true
+      },
+      "solution_md": "All $10$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4, H5\n- T: T1, T2, T3, T4, T5\n\nOne outcome is a head and a $5$: H5.\n\nThe probability is **$\\frac{1}{10}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "single outcome",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq06-red-four",
+      "type": "numeric",
+      "stem_md": "A fair spinner with $3$ equal sections coloured red, blue and green is spun and a fair spinner with $4$ equal sections numbered $1$ to $4$ is spun. Find the probability of red and a $4$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.08333333333333333,
+        "allow_fraction": true
+      },
+      "solution_md": "All $12$ outcomes are equally likely:\n\n- red: (red, 1), (red, 2), (red, 3), (red, 4)\n- blue: (blue, 1), (blue, 2), (blue, 3), (blue, 4)\n- green: (green, 1), (green, 2), (green, 3), (green, 4)\n\nOne outcome is red and a $4$: (red, 4).\n\nThe probability is **$\\frac{1}{12}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "single outcome",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq07-head-odd",
+      "type": "numeric",
+      "stem_md": "A fair coin is thrown and a fair 6-sided dice is thrown. Find the probability of a head and an odd number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true
+      },
+      "solution_md": "All $12$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4, H5, H6\n- T: T1, T2, T3, T4, T5, T6\n\n$3$ outcomes are a head and an odd number: H1, H3, H5.\n\nThe probability is $\\frac{3}{12}$, which simplifies to **$\\frac{1}{4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "events",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq08-tail-more-than-2",
+      "type": "numeric",
+      "stem_md": "A fair coin is thrown and a fair spinner with $5$ equal sections numbered $1$ to $5$ is spun. Find the probability of a tail and a number more than $2$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.3,
+        "allow_fraction": true
+      },
+      "solution_md": "All $10$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4, H5\n- T: T1, T2, T3, T4, T5\n\n$3$ outcomes are a tail and a number more than $2$: T3, T4, T5.\n\nThe probability is **$\\frac{3}{10}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "events",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq09-both-odd",
+      "type": "numeric",
+      "stem_md": "A fair spinner with $3$ equal sections numbered $1$ to $3$ is spun and a fair spinner with $4$ equal sections numbered $1$ to $4$ is spun. Find the probability of both spinners showing an odd number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.3333333333333333,
+        "allow_fraction": true
+      },
+      "solution_md": "All $12$ outcomes are equally likely:\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4)\n\n$4$ outcomes are both spinners showing an odd number: (1, 1), (1, 3), (3, 1), (3, 3).\n\nThe probability is $\\frac{4}{12}$, which simplifies to **$\\frac{1}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "events",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq10-total-8",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $8$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.1388888888888889,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $8$:\n\n$2 + 6 = 8$, $3 + 5 = 8$, $4 + 4 = 8$, $5 + 3 = 8$, $6 + 2 = 8$.\n\nThat is $5$ outcomes out of $36$. The probability is **$\\frac{5}{36}$**. The totals are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "totals",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq11-total-4",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $4$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.08333333333333333,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $4$:\n\n$1 + 3 = 4$, $2 + 2 = 4$, $3 + 1 = 4$.\n\nThat is $3$ outcomes out of $36$. The probability is $\\frac{3}{36}$, which simplifies to **$\\frac{1}{12}$**. The totals are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "totals",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq12-total-10",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $10$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.08333333333333333,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $10$:\n\n$4 + 6 = 10$, $5 + 5 = 10$, $6 + 4 = 10$.\n\nThat is $3$ outcomes out of $36$. The probability is $\\frac{3}{36}$, which simplifies to **$\\frac{1}{12}$**. The totals are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "totals",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq13-product-12",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is $12$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.1111111111111111,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is $12$:\n\n$2 \\times 6 = 12$, $3 \\times 4 = 12$, $4 \\times 3 = 12$, $6 \\times 2 = 12$.\n\nThat is $4$ outcomes out of $36$. The probability is $\\frac{4}{36}$, which simplifies to **$\\frac{1}{9}$**. The products are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "products",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq14-product-6",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is $6$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.1111111111111111,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is $6$:\n\n$1 \\times 6 = 6$, $2 \\times 3 = 6$, $3 \\times 2 = 6$, $6 \\times 1 = 6$.\n\nThat is $4$ outcomes out of $36$. The probability is $\\frac{4}{36}$, which simplifies to **$\\frac{1}{9}$**. The products are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "products",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq15-product-over-20",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is more than $20$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.16666666666666666,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is more than $20$:\n\n$4 \\times 6 = 24$, $5 \\times 5 = 25$, $5 \\times 6 = 30$, $6 \\times 4 = 24$, $6 \\times 5 = 30$, $6 \\times 6 = 36$.\n\nThat is $6$ outcomes out of $36$. The probability is $\\frac{6}{36}$, which simplifies to **$\\frac{1}{6}$**. The products are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "products",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq16-cards-over-300",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $1$, $3$ and $7$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is more than $300$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.6666666666666666,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn: $137$, $173$, $317$, $371$, $713$, $731$. There are $6$ equally likely numbers.\n\n$4$ are more than $300$: $317$, $371$, $713$, $731$.\n\nThe probability is $\\frac{4}{6}$, which simplifies to **$\\frac{2}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq17-cards-even",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $1$, $3$ and $8$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is an even number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.3333333333333333,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn: $138$, $183$, $318$, $381$, $813$, $831$. There are $6$ equally likely numbers.\n\n$2$ are an even number: $138$, $318$.\n\nThe probability is $\\frac{2}{6}$, which simplifies to **$\\frac{1}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq18-cards-under-500",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $2$, $5$ and $7$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is less than $500$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.3333333333333333,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn: $257$, $275$, $527$, $572$, $725$, $752$. There are $6$ equally likely numbers.\n\n$2$ are less than $500$: $257$, $275$.\n\nThe probability is $\\frac{2}{6}$, which simplifies to **$\\frac{1}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq19-mistake-totals",
+      "type": "mcq",
+      "stem_md": "Two fair 6-sided dice are thrown and the numbers are added. Ziad says: \"There are $11$ possible totals, from $2$ to $12$, so the probability of a total of $7$ is $\\frac{1}{11}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ziad is wrong: the totals are not equally likely. $6$ of the $36$ outcomes give $7$, so the probability is $\\frac{1}{6}$."
+        },
+        {
+          "id": "b",
+          "text_md": "Ziad is right: there are $11$ totals and $7$ is one of them."
+        },
+        {
+          "id": "c",
+          "text_md": "Ziad is wrong: there are $12$ totals, so the probability is $\\frac{1}{12}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Ziad is wrong: the probability is $\\frac{7}{36}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The $11$ totals are not equally likely: a total of $2$ needs $(1, 1)$, but a total of $7$ comes from $(1, 6)$, $(2, 5)$, $(3, 4)$, $(4, 3)$, $(5, 2)$ and $(6, 1)$.\n\nUse the $36$ equally likely outcomes: $6$ give $7$, so the probability is $\\frac{6}{36} = \\frac{1}{6}$. **Ziad is wrong.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "find the mistake",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq20-mistake-add",
+      "type": "mcq",
+      "stem_md": "A fair coin and a fair 6-sided dice are thrown. Rana says: \"There are $6 + 2 = 8$ outcomes, so the probability of a tail and a $2$ is $\\frac{1}{8}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rana is right: the coin has $2$ outcomes and the dice has $6$."
+        },
+        {
+          "id": "b",
+          "text_md": "Rana is wrong: there are $2 \\times 6 = 12$ outcomes, so the probability is $\\frac{1}{12}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Rana is wrong: there are $6$ outcomes, so the probability is $\\frac{1}{6}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Rana is wrong: the probability is $\\frac{2}{8}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each side of the coin goes with each of the $6$ numbers: H1 to H6 and T1 to T6. That is $2 \\times 6 = 12$ equally likely outcomes, not $8$.\n\nOnly T2 is a tail and a $2$, so the probability is $\\frac{1}{12}$. **Rana is wrong.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "find the mistake",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq21-mistake-spinners",
+      "type": "mcq",
+      "stem_md": "Two fair spinners each have $3$ equal sections numbered $1$ to $3$. They are spun and the numbers are added. Hazem says: \"The totals $2$, $3$, $4$, $5$ and $6$ are equally likely, so the probability of a total of $4$ is $\\frac{1}{5}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hazem is right: there are $5$ totals and $4$ is one of them."
+        },
+        {
+          "id": "b",
+          "text_md": "Hazem is wrong: $1$ of the $9$ outcomes gives $4$, so the probability is $\\frac{1}{9}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hazem is wrong: the probability is $\\frac{4}{9}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Hazem is wrong: $3$ of the $9$ outcomes give $4$, so the probability is $\\frac{1}{3}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "There are $3 \\times 3 = 9$ equally likely outcomes. A total of $4$ comes from $(1, 3)$, $(2, 2)$ and $(3, 1)$: $3$ outcomes. A total of $2$ comes only from $(1, 1)$, so the totals are not equally likely.\n\nThe probability is $\\frac{3}{9} = \\frac{1}{3}$. **Hazem is wrong.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "find the mistake",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq22-at-least-one-head",
+      "type": "numeric",
+      "stem_md": "Three fair coins are thrown. List all the possible outcomes, then find the probability of at least one head. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.875,
+        "allow_fraction": true
+      },
+      "solution_md": "Each coin is H or T, so there are $2 \\times 2 \\times 2 = 8$ equally likely outcomes. A tree diagram, or a list in order, gives them all:\n\nHHH, HHT, HTH, HTT, THH, THT, TTH, TTT.\n\n$7$ of them give at least one head: HHH, HHT, HTH, HTT, THH, THT, TTH.\n\nThe probability is **$\\frac{7}{8}$**. Counting \"$3$ heads, $2$ heads, $1$ head, $0$ heads\" as four outcomes is wrong: they are not equally likely.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "three coins",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq23-at-least-two-tails",
+      "type": "numeric",
+      "stem_md": "Three fair coins are thrown. List all the possible outcomes, then find the probability of at least two tails. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Each coin is H or T, so there are $2 \\times 2 \\times 2 = 8$ equally likely outcomes. A tree diagram, or a list in order, gives them all:\n\nHHH, HHT, HTH, HTT, THH, THT, TTH, TTT.\n\n$4$ of them give at least two tails: HTT, THT, TTH, TTT.\n\nThe probability is $\\frac{4}{8}$, which simplifies to **$\\frac{1}{2}$**. Counting \"$3$ heads, $2$ heads, $1$ head, $0$ heads\" as four outcomes is wrong: they are not equally likely.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "three coins",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "eq24-all-same",
+      "type": "numeric",
+      "stem_md": "Three fair coins are thrown. List all the possible outcomes, then find the probability of all three coins showing the same. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true
+      },
+      "solution_md": "Each coin is H or T, so there are $2 \\times 2 \\times 2 = 8$ equally likely outcomes. A tree diagram, or a list in order, gives them all:\n\nHHH, HHT, HTH, HTT, THH, THT, TTH, TTT.\n\n$2$ of them give all three coins showing the same: HHH, TTT.\n\nThe probability is $\\frac{2}{8}$, which simplifies to **$\\frac{1}{4}$**. Counting \"$3$ heads, $2$ heads, $1$ head, $0$ heads\" as four outcomes is wrong: they are not equally likely.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "three coins",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-two-spinners",
+      "type": "numeric",
+      "stem_md": "A fair spinner with $4$ equal sections numbered $1$ to $4$ is spun and a second fair spinner with $4$ equal sections numbered $1$ to $4$ is spun. How many different outcomes are there?",
+      "answer_key": {
+        "value": 16,
+        "units": ["outcomes"]
+      },
+      "solution_md": "Each of the $4$ outcomes of the first spinner can go with each of the $4$ outcomes of the second one. A table with $4$ rows and $4$ columns has $4 \\times 4 = 16$ cells.\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4)\n\nThere are **$16$** outcomes. Adding, $4 + 4 = 8$, misses most of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "counting outcomes",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-coin-ten",
+      "type": "numeric",
+      "stem_md": "A fair coin is thrown and a fair spinner with $10$ equal sections numbered $1$ to $10$ is spun. How many different outcomes are there?",
+      "answer_key": {
+        "value": 20,
+        "units": ["outcomes"]
+      },
+      "solution_md": "Each of the $2$ outcomes of the coin can go with each of the $10$ outcomes of the spinner. A table with $2$ rows and $10$ columns has $2 \\times 10 = 20$ cells.\n\n- H: H1, H2, H3, H4, H5, H6, H7, H8, H9, H10\n- T: T1, T2, T3, T4, T5, T6, T7, T8, T9, T10\n\nThere are **$20$** outcomes. Adding, $2 + 10 = 12$, misses most of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "counting outcomes",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-five-one",
+      "type": "numeric",
+      "stem_md": "A fair spinner with $5$ equal sections numbered $1$ to $5$ is spun and a fair spinner with $3$ equal sections numbered $1$ to $3$ is spun. Find the probability of a $5$ on the first spinner and a $1$ on the second. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.06666666666666667,
+        "allow_fraction": true
+      },
+      "solution_md": "All $15$ outcomes are equally likely:\n\n- $1$: (1, 1), (1, 2), (1, 3)\n- $2$: (2, 1), (2, 2), (2, 3)\n- $3$: (3, 1), (3, 2), (3, 3)\n- $4$: (4, 1), (4, 2), (4, 3)\n- $5$: (5, 1), (5, 2), (5, 3)\n\nOne outcome is a $5$ on the first spinner and a $1$ on the second: (5, 1).\n\nThe probability is **$\\frac{1}{15}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "single outcome",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-two-blue",
+      "type": "numeric",
+      "stem_md": "A fair 6-sided dice is thrown and a fair spinner with $3$ equal sections coloured red, blue and green is spun. Find the probability of a $2$ and blue. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.05555555555555555,
+        "allow_fraction": true
+      },
+      "solution_md": "All $18$ outcomes are equally likely:\n\n- $1$: (1, red), (1, blue), (1, green)\n- $2$: (2, red), (2, blue), (2, green)\n- $3$: (3, red), (3, blue), (3, green)\n- $4$: (4, red), (4, blue), (4, green)\n- $5$: (5, red), (5, blue), (5, green)\n- $6$: (6, red), (6, blue), (6, green)\n\nOne outcome is a $2$ and blue: (2, blue).\n\nThe probability is **$\\frac{1}{18}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "single outcome",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-head-over-4",
+      "type": "numeric",
+      "stem_md": "A fair coin is thrown and a fair 6-sided dice is thrown. Find the probability of a head and a number more than $4$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.16666666666666666,
+        "allow_fraction": true
+      },
+      "solution_md": "All $12$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4, H5, H6\n- T: T1, T2, T3, T4, T5, T6\n\n$2$ outcomes are a head and a number more than $4$: H5, H6.\n\nThe probability is $\\frac{2}{12}$, which simplifies to **$\\frac{1}{6}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "events",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-both-even",
+      "type": "numeric",
+      "stem_md": "A fair spinner with $4$ equal sections numbered $1$ to $4$ is spun and a fair spinner with $5$ equal sections numbered $1$ to $5$ is spun. Find the probability of both spinners showing an even number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.2,
+        "allow_fraction": true
+      },
+      "solution_md": "All $20$ outcomes are equally likely:\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4), (1, 5)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4), (2, 5)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4), (3, 5)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4), (4, 5)\n\n$4$ outcomes are both spinners showing an even number: (2, 2), (2, 4), (4, 2), (4, 4).\n\nThe probability is $\\frac{4}{20}$, which simplifies to **$\\frac{1}{5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "events",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-total-5",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $5$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.1111111111111111,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $5$:\n\n$1 + 4 = 5$, $2 + 3 = 5$, $3 + 2 = 5$, $4 + 1 = 5$.\n\nThat is $4$ outcomes out of $36$. The probability is $\\frac{4}{36}$, which simplifies to **$\\frac{1}{9}$**. The totals are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "totals",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-total-11",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $11$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.05555555555555555,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $11$:\n\n$5 + 6 = 11$, $6 + 5 = 11$.\n\nThat is $2$ outcomes out of $36$. The probability is $\\frac{2}{36}$, which simplifies to **$\\frac{1}{18}$**. The totals are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "totals",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-product-8",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is $8$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.05555555555555555,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is $8$:\n\n$2 \\times 4 = 8$, $4 \\times 2 = 8$.\n\nThat is $2$ outcomes out of $36$. The probability is $\\frac{2}{36}$, which simplifies to **$\\frac{1}{18}$**. The products are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "products",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-product-4",
+      "type": "numeric",
+      "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is $4$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.08333333333333333,
+        "allow_fraction": true
+      },
+      "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is $4$:\n\n$1 \\times 4 = 4$, $2 \\times 2 = 4$, $4 \\times 1 = 4$.\n\nThat is $3$ outcomes out of $36$. The probability is $\\frac{3}{36}$, which simplifies to **$\\frac{1}{12}$**. The products are not equally likely, so do not count them as single outcomes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "products",
+        "two dice",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-cards-over-600",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $4$, $6$ and $9$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is more than $600$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.6666666666666666,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn: $469$, $496$, $649$, $694$, $946$, $964$. There are $6$ equally likely numbers.\n\n$4$ are more than $600$: $649$, $694$, $946$, $964$.\n\nThe probability is $\\frac{4}{6}$, which simplifies to **$\\frac{2}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-cards-odd",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $1$, $5$ and $8$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is an odd number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.6666666666666666,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn: $158$, $185$, $518$, $581$, $815$, $851$. There are $6$ equally likely numbers.\n\n$4$ are an odd number: $185$, $581$, $815$, $851$.\n\nThe probability is $\\frac{4}{6}$, which simplifies to **$\\frac{2}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-mistake-dice",
+      "type": "mcq",
+      "stem_md": "Two fair 6-sided dice are thrown. Sherif says: \"There are $6 + 6 = 12$ outcomes, so the probability that both dice show $1$ is $\\frac{1}{12}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sherif is wrong: there are $6 \\times 6 = 36$ outcomes, so the probability is $\\frac{1}{36}$."
+        },
+        {
+          "id": "b",
+          "text_md": "Sherif is right: each dice has $6$ outcomes."
+        },
+        {
+          "id": "c",
+          "text_md": "Sherif is wrong: the probability is $\\frac{2}{12}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Sherif is wrong: there are $6$ outcomes, so the probability is $\\frac{1}{6}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Each of the $6$ numbers on the first dice goes with each of the $6$ numbers on the second: $6 \\times 6 = 36$ equally likely outcomes. Only $(1, 1)$ has both dice showing $1$.\n\nThe probability is $\\frac{1}{36}$. **Sherif is wrong.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "find the mistake",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-mistake-coin",
+      "type": "mcq",
+      "stem_md": "A fair coin is thrown and a fair spinner with $4$ equal sections numbered $1$ to $4$ is spun. Malak says: \"There are $4 + 2 = 6$ outcomes, so the probability of a head and a $3$ is $\\frac{1}{6}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Malak is right: the coin has $2$ outcomes and the spinner has $4$."
+        },
+        {
+          "id": "b",
+          "text_md": "Malak is wrong: there are $4$ outcomes, so the probability is $\\frac{1}{4}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Malak is wrong: there are $2 \\times 4 = 8$ outcomes, so the probability is $\\frac{1}{8}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Malak is wrong: the probability is $\\frac{3}{8}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Each side of the coin goes with each of the $4$ numbers: H1 to H4 and T1 to T4. That is $2 \\times 4 = 8$ equally likely outcomes. Only H3 is a head and a $3$.\n\nThe probability is $\\frac{1}{8}$. **Malak is wrong.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "find the mistake",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-at-least-one-tail",
+      "type": "numeric",
+      "stem_md": "Three fair coins are thrown. List all the possible outcomes, then find the probability of at least one tail. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.875,
+        "allow_fraction": true
+      },
+      "solution_md": "Each coin is H or T, so there are $2 \\times 2 \\times 2 = 8$ equally likely outcomes. A tree diagram, or a list in order, gives them all:\n\nHHH, HHT, HTH, HTT, THH, THT, TTH, TTT.\n\n$7$ of them give at least one tail: HHT, HTH, HTT, THH, THT, TTH, TTT.\n\nThe probability is **$\\frac{7}{8}$**. Counting \"$3$ heads, $2$ heads, $1$ head, $0$ heads\" as four outcomes is wrong: they are not equally likely.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "three coins",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    },
+    {
+      "ref": "x13-eq-not-all-same",
+      "type": "numeric",
+      "stem_md": "Three fair coins are thrown. List all the possible outcomes, then find the probability of the three coins not all showing the same. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.75,
+        "allow_fraction": true
+      },
+      "solution_md": "Each coin is H or T, so there are $2 \\times 2 \\times 2 = 8$ equally likely outcomes. A tree diagram, or a list in order, gives them all:\n\nHHH, HHT, HTH, HTT, THH, THT, TTH, TTT.\n\n$6$ of them give the three coins not all showing the same: HHT, HTH, HTT, THH, THT, TTH.\n\nThe probability is $\\frac{6}{8}$, which simplifies to **$\\frac{3}{4}$**. Counting \"$3$ heads, $2$ heads, $1$ head, $0$ heads\" as four outcomes is wrong: they are not equally likely.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "three coins",
+        "probability",
+        "equally likely outcomes",
+        "sample space"
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Equally likely outcomes: quiz",
+    "questions": [
+      {
+        "ref": "eq01-coin-spinner",
+        "slot": 1
+      },
+      {
+        "ref": "eq02-colours-dice",
+        "slot": 1
+      },
+      {
+        "ref": "eq03-two-spinners",
+        "slot": 1
+      },
+      {
+        "ref": "eq04-tail-three",
+        "slot": 2
+      },
+      {
+        "ref": "eq05-head-five",
+        "slot": 2
+      },
+      {
+        "ref": "eq06-red-four",
+        "slot": 2
+      },
+      {
+        "ref": "eq07-head-odd",
+        "slot": 3
+      },
+      {
+        "ref": "eq08-tail-more-than-2",
+        "slot": 3
+      },
+      {
+        "ref": "eq09-both-odd",
+        "slot": 3
+      },
+      {
+        "ref": "eq10-total-8",
+        "slot": 4
+      },
+      {
+        "ref": "eq11-total-4",
+        "slot": 4
+      },
+      {
+        "ref": "eq12-total-10",
+        "slot": 4
+      },
+      {
+        "ref": "eq13-product-12",
+        "slot": 5
+      },
+      {
+        "ref": "eq14-product-6",
+        "slot": 5
+      },
+      {
+        "ref": "eq15-product-over-20",
+        "slot": 5
+      },
+      {
+        "ref": "eq16-cards-over-300",
+        "slot": 6
+      },
+      {
+        "ref": "eq17-cards-even",
+        "slot": 6
+      },
+      {
+        "ref": "eq18-cards-under-500",
+        "slot": 6
+      },
+      {
+        "ref": "eq19-mistake-totals",
+        "slot": 7
+      },
+      {
+        "ref": "eq20-mistake-add",
+        "slot": 7
+      },
+      {
+        "ref": "eq21-mistake-spinners",
+        "slot": 7
+      },
+      {
+        "ref": "eq22-at-least-one-head",
+        "slot": 8
+      },
+      {
+        "ref": "eq23-at-least-two-tails",
+        "slot": 8
+      },
+      {
+        "ref": "eq24-all-same",
+        "slot": 8
+      }
+    ]
+  }
 }
