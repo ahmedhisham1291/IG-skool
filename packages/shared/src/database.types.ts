@@ -3027,6 +3027,12 @@ export type Database = {
           lesson_id: string;
         };
         ComputedFields: never;
+        Insert: {
+          lesson_id?: string | null;
+        };
+        Update: {
+          lesson_id?: string | null;
+        };
         Relationships: [];
       };
       v_lesson_grades: {
