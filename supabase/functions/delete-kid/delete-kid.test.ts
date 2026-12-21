@@ -66,3 +66,21 @@ Deno.test('delete-kid: a failed recompute is logged and the deletion stands', as
     },
   ]);
 });
+
+Deno.test('delete-kid: a failed audit purge is logged and the recompute still runs', async () => {
+  const env = setup();
+  env.world.purgeAuthAudit = () => Promise.reject(new Error('purge_auth_audit: down'));
+  const recomputed: string[] = [];
+  const recompute = env.billing.recomputeFamily.bind(env.billing);
+  env.billing.recomputeFamily = (parentId) => {
+    recomputed.push(parentId);
+    return recompute(parentId);
+  };
+  const res = await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid1 });
+  assert.deepEqual(res.body, { data: { ok: true } });
+  assert.equal(env.world.profiles.has(IDS.kid1), false);
+  assert.deepEqual(recomputed, [IDS.parent1]);
+  assert.deepEqual(env.errors, [
+    { event: 'delete-kid.purge_failed', data: { name: 'Error', where: 'purge_auth_audit' } },
+  ]);
+});
