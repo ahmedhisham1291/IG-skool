@@ -101,9 +101,10 @@ jobs:
         run: |
           node --test tooling/content-check/links.test.mjs
           node tooling/content-check/links.mjs
+      # Revision cards: every lesson's notes are a card of 60 to 120 words or empty (card.mjs).
       - name: Lesson texts render on the web and the phone
         run: |
-          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tooling/content-check/check.test.mjs
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tooling/content-check/check.test.mjs tooling/content-check/card.test.mjs
           node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tooling/content-check/check.mjs
       # The publishing tool (W48): its units, and a run of the open and close script that prints
       # every call instead of making it.
