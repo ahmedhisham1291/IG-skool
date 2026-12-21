@@ -1,4 +1,5 @@
 // The real LearningStore on supabase-js with the service role.
+import { readAllRows } from '@ig-skool/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type {
   ImageBucket,
@@ -93,13 +94,20 @@ export class SupabaseLearningStore implements LearningStore {
     exceptId: string,
   ): Promise<{ question_id: string; exam: Assessment }[]> {
     if (questionIds.length === 0) return [];
-    const res = await this.db
-      .from('assessment_questions')
-      .select(`question_id, assessments!inner (${ASSESSMENT_COLUMNS})`)
-      .in('question_id', questionIds)
-      .neq('assessment_id', exceptId)
-      .eq('assessments.kind', 'exam')
-      .eq('assessments.published', true);
+    // Not bounded by the schema (a question may sit in any number of exams), and a cut list would
+    // show keys an unfinished exam still hides: read in counted pages (docs/adr/0079).
+    const res = await readAllRows('assessment_questions.sharing', (from, to) =>
+      this.db
+        .from('assessment_questions')
+        .select(`question_id, assessments!inner (${ASSESSMENT_COLUMNS})`, { count: 'exact' })
+        .in('question_id', questionIds)
+        .neq('assessment_id', exceptId)
+        .eq('assessments.kind', 'exam')
+        .eq('assessments.published', true)
+        .order('question_id')
+        .order('assessment_id')
+        .range(from, to),
+    );
     const rows = (check(res, 'assessment_questions.sharing') ?? []) as unknown as {
       question_id: string;
       assessments: Assessment | null;
@@ -203,12 +211,19 @@ export class SupabaseLearningStore implements LearningStore {
   }
 
   async listAttempts(assessmentId: string, kidId: string): Promise<Attempt[]> {
-    const res = await this.db
-      .from('attempts')
-      .select(ATTEMPT_COLUMNS)
-      .eq('assessment_id', assessmentId)
-      .eq('kid_id', kidId);
-    return (check(res, 'attempts.list') ?? []).map(toAttempt);
+    // A quiz has unlimited tries: past max_rows an unpaged read would drop some, and the draw of
+    // the next try would forget when their questions were seen. Read in counted pages.
+    const res = await readAllRows('attempts.list', (from, to) =>
+      this.db
+        .from('attempts')
+        .select(ATTEMPT_COLUMNS, { count: 'exact' })
+        .eq('assessment_id', assessmentId)
+        .eq('kid_id', kidId)
+        .order('started_at')
+        .order('id')
+        .range(from, to),
+    );
+    return ((check(res, 'attempts.list') ?? []) as Record<string, unknown>[]).map(toAttempt);
   }
 
   async hasSubmittedAttempt(assessmentId: string, kidId: string): Promise<boolean> {
