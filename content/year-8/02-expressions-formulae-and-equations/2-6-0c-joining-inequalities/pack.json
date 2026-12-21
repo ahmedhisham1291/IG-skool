@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Joining inequalities",
-    "summary": "Write two inequalities as one, or as an equivalent one."
+    "summary": "Write two inequalities as one, or as an equivalent one.",
+    "notes_md": "## Remember\n\nTwo inequalities **join into one** where their ranges overlap: ${k \\ge -5}$ and ${k < 0}$ give ${-5 \\le k < 0}$.\n\n## Key points\n\n- Write the smaller number on the left: ${k \\ge -5}$ is ${-5 \\le k}$.\n- Read from the letter: in ${-4 \\le y < 7}$, $y$ is at least $-4$ and less than $7$.\n- Turning it round turns both signs: ${2 < y < 9}$ is ${9 > y > 2}$.\n- Adding, subtracting, or multiplying by a positive number on both sides keeps it true.\n\n## Example\n\n${x < 6}$, multiplied by $4$ on both sides: ${4x < 24}$.\n\n## Watch out\n\nDo the same to both sides: ${x \\ge 3}$ is the same as ${5x \\ge 15}$, not ${5x \\ge 8}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${2 < y < 9}$ is the same as ${2 > y > 9}$.",
+        "why_md": "Turning it round means turning both signs as well.",
+        "right_md": "${9 > y > 2}$"
+      },
+      {
+        "wrong_md": "\"$t$ is greater than $-6$ and at most $1$\": ${-6 \\le t \\le 1}$.",
+        "why_md": "\"Greater than\" leaves $-6$ out.",
+        "right_md": "${-6 < t \\le 1}$"
+      },
+      {
+        "wrong_md": "${x < 6}$ is equivalent to ${4x < 10}$.",
+        "why_md": "$4$ was added to one side and the other was multiplied. Do the same to both sides.",
+        "right_md": "${4x < 24}$"
+      }
+    ]
   },
   "questions": [
     {

@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Order of operations in expressions",
-    "summary": "Use brackets and the order of operations correctly in an expression."
+    "summary": "Use brackets and the order of operations correctly in an expression.",
+    "notes_md": "## Remember\n\nExpressions follow the order of operations: **brackets**, indices, $\\times$ and $\\div$, then $+$ and $-$.\n\n## Key points\n\n- If adding or subtracting must come first, put it in brackets.\n- \"Add $2$, then multiply by $5$\" is ${5(n + 2)}$.\n- \"Multiply by $5$, then add $2$\" is ${5n + 2}$.\n- A fraction line groups the top: \"add $10$, then halve\" is ${\\frac{n + 10}{2}}$.\n- To substitute, work out the brackets first.\n\n## Example\n\n${3(p + 4)}$ when ${p = 6}$.\n\nBrackets first: ${6 + 4 = 10}$. Then ${3 \\times 10 = 30}$.\n\n## Watch out\n\n${n + 10 \\div 2}$ halves only the $10$. Write ${\\frac{n + 10}{2}}$ to halve the whole thing.\n",
+    "mistakes": [
+      {
+        "wrong_md": "\"Add $2$, then multiply by $5$\" is ${5n + 2}$.",
+        "why_md": "${5n + 2}$ multiplies first. The adding must come first, so it goes in brackets.",
+        "right_md": "${5(n + 2)}$"
+      },
+      {
+        "wrong_md": "${5 + 2k}$ when ${k = 8}$ is ${7 \\times 8 = 56}$.",
+        "why_md": "Multiplying comes before adding.",
+        "right_md": "${2 \\times 8 = 16}$, then ${5 + 16 = 21}$."
+      },
+      {
+        "wrong_md": "\"One quarter of $y$, then subtract $3$\" is ${\\frac{y - 3}{4}}$.",
+        "why_md": "That subtracts first, then divides.",
+        "right_md": "${\\frac{y}{4} - 3}$"
+      }
+    ]
   },
   "questions": [
     {

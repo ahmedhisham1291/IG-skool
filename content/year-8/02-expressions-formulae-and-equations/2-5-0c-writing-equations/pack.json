@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Writing equations",
-    "summary": "Write an equation from a problem or a shape and solve it."
+    "summary": "Write an equation from a problem or a shape and solve it.",
+    "notes_md": "## Remember\n\nChoose a letter for the unknown, write the other amounts with it, and use a fact that makes **two things equal**.\n\n## Key points\n\n- Write the steps in the order they happen.\n- Use shape facts: perimeter, angles on a line add to ${180^\\circ}$.\n- Solve the equation, then answer the question asked.\n- Check your answer in the problem.\n\n## Example\n\nA square has sides ${(x + 3)\\text{ cm}}$ and perimeter ${36\\text{ cm}}$.\n\n${4(x + 3) = 36}$, so ${x + 3 = 9}$ and ${x = 6}$.\n\n## Watch out\n\nAnswer the question: if it asks for a length, work out $x$, then the length.\n",
+    "mistakes": [
+      {
+        "wrong_md": "\"Multiply $n$ by $3$, then subtract $4$; the answer is $20$\": ${3(n - 4) = 20}$.",
+        "why_md": "The brackets subtract first. Here the multiplying happens first.",
+        "right_md": "${3n - 4 = 20}$, so ${n = 8}$."
+      },
+      {
+        "wrong_md": "A square with sides ${(x + 3)\\text{ cm}}$ and perimeter ${36\\text{ cm}}$: ${x + 3 = 36}$.",
+        "why_md": "The perimeter is four sides, not one.",
+        "right_md": "${4(x + 3) = 36}$, so ${x = 6}$."
+      },
+      {
+        "wrong_md": "A rectangle is ${x\\text{ cm}}$ wide and ${(2x + 3)\\text{ cm}}$ long, with perimeter ${54\\text{ cm}}$. The length is ${8\\text{ cm}}$.",
+        "why_md": "${x = 8}$ is the width. The question asks for the length.",
+        "right_md": "${6x + 6 = 54}$, ${x = 8}$, length ${2 \\times 8 + 3 = 19\\text{ cm}}$."
+      }
+    ]
   },
   "questions": [
     {

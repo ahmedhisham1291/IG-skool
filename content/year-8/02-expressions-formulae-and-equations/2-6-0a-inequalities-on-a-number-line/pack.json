@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Inequalities on a number line",
-    "summary": "Read and draw an inequality with open and closed circles."
+    "summary": "Read and draw an inequality with open and closed circles.",
+    "notes_md": "## Remember\n\nAn **open circle** means the end is not included ($<$ or $>$). A **closed circle** means it is included ($\\le$ or $\\ge$).\n\n## Key points\n\n- $<$ less than, $>$ greater than.\n- $\\le$ less than or equal to, $\\ge$ greater than or equal to.\n- The arrow points to the numbers that fit.\n- On the number line, further right is bigger: ${-2 > -6}$.\n\n## Example\n\nA closed circle at $3$ and an arrow to the left.\n\n$3$ is included, and the numbers go down: ${x \\le 3}$.\n\n## Watch out\n\nCheck the circles: for ${-3 < x \\le 2}$, the circle at $-3$ is open and at $2$ it is closed.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${-6 > -2}$",
+        "why_md": "$-6$ is to the left of $-2$, so it is smaller.",
+        "right_md": "${-2 > -6}$"
+      },
+      {
+        "wrong_md": "A closed circle at $3$ with an arrow to the left is ${x < 3}$.",
+        "why_md": "A closed circle means $3$ is included.",
+        "right_md": "${x \\le 3}$"
+      },
+      {
+        "wrong_md": "$-3$ is a solution of ${x \\ge -2}$.",
+        "why_md": "$-3$ is to the left of $-2$, so it is smaller than $-2$.",
+        "right_md": "$-3$ is not a solution; $-2$, $0$ and $1.5$ are."
+      }
+    ]
   },
   "questions": [
     {
