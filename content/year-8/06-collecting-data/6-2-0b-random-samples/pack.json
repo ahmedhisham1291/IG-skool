@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Random samples",
-    "summary": "Choose a random sample, for example with random numbers."
+    "summary": "Choose a random sample, for example with random numbers.",
+    "notes_md": "## Remember\n\nIn a **random sample**, every member has the **same chance** of being picked, and nobody decides who is in it.\n\n## Key points\n\n- Draw names from mixed, identical cards without looking.\n- Or number the list and use random numbers.\n- Skip numbers that are not on the list, and skip repeats.\n- A bigger random sample gives more reliable results.\n\n## Example\n\nMembers $01$ to $60$; random numbers $38$, $71$, $05$, $38$, $60$.\n\nSkip $71$ (too big) and the second $38$: choose $38$, $05$, $60$.\n\n## Watch out\n\n\"The first $20$ people I met\" is not random: they were not chosen by chance.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Ask the volunteers: that is random.",
+        "why_md": "Volunteers choose themselves, so not everyone has the same chance.",
+        "right_md": "Pick names by chance, for example by drawing cards."
+      },
+      {
+        "wrong_md": "Keep $71$ when the list only goes up to $60$.",
+        "why_md": "Member $71$ does not exist.",
+        "right_md": "Skip numbers that are not on the list, and repeats."
+      },
+      {
+        "wrong_md": "Choose the students sitting near the door.",
+        "why_md": "A habit decides who is chosen, not chance.",
+        "right_md": "Draw names from mixed cards without looking."
+      }
+    ]
   },
   "questions": [
     {

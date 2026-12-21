@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Types of data",
-    "summary": "Tell discrete, continuous and categorical data apart, and primary from secondary."
+    "summary": "Tell discrete, continuous and categorical data apart, and primary from secondary.",
+    "notes_md": "## Remember\n\n**Categorical** data are words. **Discrete** data are counted. **Continuous** data are measured.\n\n## Key points\n\n- Favourite sport, colour: categorical.\n- Number of pets, goals, people in a car: discrete.\n- Height, mass, time: continuous, and can take any value.\n- **Primary** data you collect yourself; **secondary** data someone else collected.\n\n## Example\n\nThe number of people in each car is counted: a car holds $3$ people, never ${3.5}$.\n\nSo it is discrete data.\n\n## Watch out\n\nA time rounded to the nearest minute is still continuous: it was measured, not counted.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Times written to the nearest minute are discrete.",
+        "why_md": "Rounding does not change the type. A time is measured.",
+        "right_md": "Times are continuous data."
+      },
+      {
+        "wrong_md": "Shoe size is continuous.",
+        "why_md": "Shoe sizes come in fixed steps, so they are counted values.",
+        "right_md": "Shoe size is discrete data."
+      },
+      {
+        "wrong_md": "Data from a website you found are primary.",
+        "why_md": "You did not collect them yourself.",
+        "right_md": "They are secondary data."
+      }
+    ]
   },
   "questions": [
     {

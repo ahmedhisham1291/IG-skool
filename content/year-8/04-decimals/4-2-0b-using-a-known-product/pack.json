@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Using a known product",
-    "summary": "Use one product to work out related products."
+    "summary": "Use one product to work out related products.",
+    "notes_md": "## Remember\n\nOne product gives many: the **digits stay the same** and the **point moves**.\n\n## Key points\n\n- The answer has as many decimal places as the two numbers together.\n- ${36 \\times 14 = 504}$, so ${3.6 \\times 1.4 = 5.04}$.\n- Check the size with an estimate.\n- Multiplying a positive number by a number between $0$ and $1$ makes it smaller.\n\n## Example\n\n${23 \\times 47 = 1081}$. Work out ${2.3 \\times 0.47}$.\n\n${1 + 2 = 3}$ decimal places, so ${1.081}$. Estimate: ${2 \\times 0.5 = 1}$ ✓\n\n## Watch out\n\n${3.6 \\times 1.4}$ is not ${50.4}$: the estimate ${4 \\times 1 = 4}$ shows the answer is ${5.04}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${36 \\times 14 = 504}$, so ${3.6 \\times 1.4 = 50.4}$.",
+        "why_md": "Only one decimal place was counted. There are two in total.",
+        "right_md": "${3.6 \\times 1.4 = 5.04}$. Estimate: ${4 \\times 1 = 4}$ ✓"
+      },
+      {
+        "wrong_md": "${12 \\times 0.98}$ is bigger than $12$.",
+        "why_md": "$0.98$ is less than $1$, so multiplying by it makes $12$ smaller.",
+        "right_md": "${12 \\times 0.98 = 11.76}$"
+      },
+      {
+        "wrong_md": "${0.5 \\times 0.6 = 0.03}$",
+        "why_md": "The zero of $30$ was dropped before the point was placed.",
+        "right_md": "Place the point first: ${0.30 = 0.3}$."
+      }
+    ]
   },
   "questions": [
     {

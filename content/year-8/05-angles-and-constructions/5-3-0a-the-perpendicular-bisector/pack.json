@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "The perpendicular bisector",
-    "summary": "Construct the perpendicular bisector of a line with compasses."
+    "summary": "Construct the perpendicular bisector of a line with compasses.",
+    "notes_md": "## Remember\n\nThe **perpendicular bisector** of $AB$ cuts it in half at ${90^\\circ}$. Every point on it is the same distance from $A$ and $B$.\n\n## Key points\n\n- Open the compasses to **more than half** of $AB$.\n- Draw arcs from $A$ and from $B$ with the same width.\n- Join the two points where the arcs cross.\n- Leave the arcs on the page: they are your working.\n\n## Example\n\n${AB = 12\\text{ cm}}$. The bisector meets $AB$ at $M$.\n\n${AM = 12 \\div 2 = 6\\text{ cm}}$, and the angle at $M$ is ${90^\\circ}$.\n\n## Watch out\n\nDo not change the compass width between the two arcs, or the line is in the wrong place.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Set the compasses to exactly half of $AB$.",
+        "why_md": "At exactly half, the arcs only touch at the midpoint, so there is no line to draw.",
+        "right_md": "Use a width of more than half of $AB$."
+      },
+      {
+        "wrong_md": "Measure the midpoint with a ruler and draw ${90^\\circ}$ with a protractor.",
+        "why_md": "That is measuring, not constructing.",
+        "right_md": "Use compasses only, and keep the arcs."
+      },
+      {
+        "wrong_md": "Change the width for the arc from $B$.",
+        "why_md": "The arcs must be equal, or the crossing points are not the same distance from $A$ and $B$.",
+        "right_md": "Keep the same width for both arcs."
+      }
+    ]
   },
   "questions": [
     {
