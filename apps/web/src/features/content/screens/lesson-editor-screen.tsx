@@ -246,6 +246,7 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
             renderPreview={(source) => (
               <NotesPreview
                 source={source}
+                kind={lesson.kind}
                 links={pictures.links}
                 missing={pictures.missing}
                 onBroken={pictures.refresh}

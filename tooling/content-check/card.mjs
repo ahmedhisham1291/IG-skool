@@ -9,6 +9,8 @@
 // display formula and one picture, and an inline formula with an operator or a relation wrapped
 // in braces, `${3x = 15}$`, so the phone never breaks it across two lines.
 
+import { cardParts } from '../../packages/shared/src/notes-card.ts';
+
 export const CARD_WORDS = { min: 60, max: 120 };
 const LESSON_PARTS = ['Remember', 'Key points', 'Example', 'Watch out'];
 const LIMITS = { Remember: 30, Example: 40, 'Watch out': 25, bullet: 20, recapLine: 25 };
@@ -25,23 +27,26 @@ export function cardWords(text) {
   return t.split(/\s+/).filter((w) => /[\p{L}\p{N}✓]/u.test(w)).length;
 }
 
-/** The parts of a card by its `##` headings, and what is wrong with its shape. */
-function parts(md) {
+/**
+ * The parts of a card, cut at its `##` headings by the apps' own rule (cardParts of
+ * packages/shared), and what is wrong with its shape.
+ */
+function parts(md, kind) {
   const problems = [];
-  const found = new Map();
-  let current = null;
-  for (const line of md.split('\n')) {
-    const heading = /^(#{1,6})\s+(.*)$/.exec(line.trim());
-    if (heading) {
-      if (heading[1] !== '##') problems.push(`only ## headings: "${line.trim()}"`);
-      current = heading[2].trim();
-      if (found.has(current)) problems.push(`"${current}" twice`);
-      found.set(current, []);
-    } else if (current === null) {
-      if (line.trim()) problems.push('text before the first heading');
-    } else found.get(current).push(line);
+  const body = new Map();
+  for (const part of cardParts(md, kind)) {
+    if (part.heading === null) {
+      problems.push('text before the first heading');
+      continue;
+    }
+    if (body.has(part.heading)) problems.push(`"${part.heading}" twice`);
+    body.set(part.heading, part.md);
   }
-  const body = new Map([...found].map(([k, v]) => [k, v.join('\n').trim()]));
+  for (const line of md.split('\n')) {
+    const heading = /^(#{1,6})\s+/.exec(line.trim());
+    if (heading && (heading[1] !== '##' || !/^##\s/.test(line)))
+      problems.push(`only ## headings: "${line.trim()}"`);
+  }
   return { body, problems };
 }
 
@@ -128,7 +133,7 @@ export function cardProblems(lesson) {
   const md = (lesson?.notes_md ?? '').trim();
   if (md === '') return { problems: [], words: 0 };
   const recap = (lesson.kind ?? 'lesson') === 'recap';
-  const { body, problems } = parts(md);
+  const { body, problems } = parts(md, recap ? 'recap' : 'lesson');
   const names = [...body.keys()];
   const wanted = recap
     ? ['Remember', ...(body.has('Key formulas') ? ['Key formulas'] : []), 'Watch out']

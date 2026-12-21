@@ -41,7 +41,7 @@ export interface LessonDetail {
 
 export interface CompletionSteps {
   completed: boolean;
-  /** Null when the lesson has no ready video: that part is skipped. */
+  /** Null when the lesson has no ready video with a duration: that part is skipped. */
   video: { done: boolean; watchedPct: number } | null;
   /** Null when the lesson has no quiz. */
   quiz: { done: boolean } | null;
@@ -51,7 +51,8 @@ export function completionSteps(
   detail: LessonDetail,
   stats: Pick<OutlineLesson, 'quizAttemptsSubmitted'> | null,
 ): CompletionSteps {
-  const hasVideo = detail.video?.status === 'ready';
+  // The server's rule (lesson_completable(), completeIfDone): a ready video with a duration.
+  const hasVideo = detail.video?.status === 'ready' && (detail.video.durationS ?? 0) > 0;
   return {
     completed: detail.completedAt !== null,
     video: hasVideo

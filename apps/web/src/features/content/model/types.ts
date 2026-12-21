@@ -91,6 +91,8 @@ export interface LessonDetail {
   title: string;
   summary: string;
   notesMd: string;
+  /** A one-topic lesson or a recap item: it picks the revision card's look (docs/adr/0112). */
+  kind: 'lesson' | 'recap';
   /** The lab bundled with the apps for this lesson, or null. */
   labSlug: string | null;
   status: LessonStatus;

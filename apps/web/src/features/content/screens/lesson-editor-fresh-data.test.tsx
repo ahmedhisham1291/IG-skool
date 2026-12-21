@@ -27,6 +27,7 @@ const lesson: LessonDetail = {
   title: 'Area of a circle',
   summary: 'Radius and area.',
   notesMd: 'Area is pi r squared.',
+  kind: 'lesson',
   labSlug: null,
   status: 'draft',
   publishedAt: null,

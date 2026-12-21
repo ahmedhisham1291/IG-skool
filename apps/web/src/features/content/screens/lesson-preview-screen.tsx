@@ -123,6 +123,7 @@ function LessonPreviewScreen({
             ) : lesson.notesMd.trim() ? (
               <NotesPreview
                 source={lesson.notesMd}
+                kind={lesson.kind}
                 links={pictures.links}
                 missing={pictures.missing}
                 onBroken={pictures.refresh}
