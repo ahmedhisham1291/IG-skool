@@ -4,7 +4,630 @@
   "lesson": {
     "title": "Factors",
     "summary": "Find every factor of a number, in pairs.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nA **factor** of a number divides into it exactly, with no remainder.\n\n## Key points\n\n- Factors come in **pairs** that multiply to give the number: ${4 \\times 6 = 24}$.\n- Test $1$, $2$, $3$ and so on, in order, and write down both numbers of each pair.\n- Stop when the left side meets the right side.\n- A pair like ${10 \\times 10}$ gives one factor: write it once.\n- Never forget $1$ and the number itself.\n\n## Example\n\nFactors of $24$: ${1 \\times 24}$, ${2 \\times 12}$, ${3 \\times 8}$, ${4 \\times 6}$.\n\nSo $1, 2, 3, 4, 6, 8, 12, 24$: eight factors.\n\n## Watch out\n\nHalving ${48, 24, 12, 6, 3}$ misses $1$, $2$, $4$, $8$ and $16$. Test every number in order.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Factors of $48$ by halving: $48, 24, 12, 6, 3$.",
+        "why_md": "Halving only finds some factors. Five are missing: $1$, $2$, $4$, $8$ and $16$.",
+        "right_md": "Test $1, 2, 3, \\dots$ in order and write each pair: ${1 \\times 48}$, ${2 \\times 24}$, ${3 \\times 16}$, ${4 \\times 12}$, ${6 \\times 8}$. So $1, 2, 3, 4, 6, 8, 12, 16, 24, 48$."
+      },
+      {
+        "wrong_md": "Factors of $15$: $3, 5$.",
+        "why_md": "$1$ and the number itself are always factors: ${1 \\times 15 = 15}$.",
+        "right_md": "Factors of $15$: $1, 3, 5, 15$."
+      },
+      {
+        "wrong_md": "Factors of $100$: $1, 2, 4, 5, 10, 10, 20, 25, 50, 100$ (ten factors).",
+        "why_md": "${10 \\times 10}$ is one pair with the same number twice. $10$ is one factor.",
+        "right_md": "Write $10$ once: $1, 2, 4, 5, 10, 20, 25, 50, 100$, nine factors."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "fmp-02-count-factors-36",
+      "type": "numeric",
+      "stem_md": "How many factors does $36$ have?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "Write the factor pairs: $1 \\times 36$, $2 \\times 18$, $3 \\times 12$, $4 \\times 9$, $6 \\times 6$.\n\nThe factors are $1, 2, 3, 4, 6, 9, 12, 18, 36$. The pair $6 \\times 6$ gives only one factor, so there are **$9$** factors.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["factors multiples primes", "factors", "fluency", "level-1"]
+    },
+    {
+      "ref": "fa01-which-factor-42",
+      "type": "mcq",
+      "stem_md": "Which of these is a factor of $42$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$42 \\div 7 = 6$ exactly, with no remainder, so **$7$** is a factor of $42$ ($7 \\times 6 = 42$). The others leave a remainder: $42 \\div 8 = 5.25$, $42 \\div 9 = 4.67$, $42 \\div 12 = 3.50$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "fa02-which-factor-56",
+      "type": "mcq",
+      "stem_md": "Which of these is a factor of $56$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$56 \\div 8 = 7$ exactly, with no remainder, so **$8$** is a factor of $56$ ($8 \\times 7 = 56$). The others leave a remainder: $56 \\div 6 = 9.33$, $56 \\div 9 = 6.22$, $56 \\div 12 = 4.67$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "fa03-which-factor-75",
+      "type": "mcq",
+      "stem_md": "Which of these is a factor of $75$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$35$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$75 \\div 15 = 5$ exactly, with no remainder, so **$15$** is a factor of $75$ ($15 \\times 5 = 75$). The others leave a remainder: $75 \\div 10 = 7.50$, $75 \\div 20 = 3.75$, $75 \\div 35 = 2.14$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "fa04-count-40",
+      "type": "numeric",
+      "stem_md": "How many factors does $40$ have?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "Write the factor pairs in order: $1 \\times 40$, $2 \\times 20$, $4 \\times 10$, $5 \\times 8$.\n\nThe factors are $1, 2, 4, 5, 8, 10, 20, 40$, so there are **$8$** factors.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "fa05-count-64",
+      "type": "numeric",
+      "stem_md": "How many factors does $64$ have?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Write the factor pairs in order: $1 \\times 64$, $2 \\times 32$, $4 \\times 16$, $8 \\times 8$. The pair $8 \\times 8$ gives only one factor.\n\nThe factors are $1, 2, 4, 8, 16, 32, 64$, so there are **$7$** factors.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "fa06-partner-84",
+      "type": "numeric",
+      "stem_md": "$6$ is a factor of $84$. What is its partner in the factor pair?",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "A factor pair multiplies to give the number: $6 \\times 14 = 84$, so the partner is **$14$**. Check: $84 \\div 6 = 14$, with no remainder.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factor pairs", "factors"]
+    },
+    {
+      "ref": "fa07-partner-108",
+      "type": "numeric",
+      "stem_md": "$9$ is a factor of $108$. What is its partner in the factor pair?",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "A factor pair multiplies to give the number: $9 \\times 12 = 108$, so the partner is **$12$**. Check: $108 \\div 9 = 12$, with no remainder.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factor pairs", "factors"]
+    },
+    {
+      "ref": "fa08-partner-135",
+      "type": "numeric",
+      "stem_md": "$15$ is a factor of $135$. What is its partner in the factor pair?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "A factor pair multiplies to give the number: $15 \\times 9 = 135$, so the partner is **$9$**. Check: $135 \\div 15 = 9$, with no remainder.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factor pairs", "factors"]
+    },
+    {
+      "ref": "fa09-list-18",
+      "type": "exact",
+      "stem_md": "Write down all the factors of $18$, from smallest to largest, separated by commas.",
+      "answer_key": {
+        "accepted": ["1, 2, 3, 6, 9, 18", "1,2,3,6,9,18"]
+      },
+      "solution_md": "Test $1, 2, 3, \\dots$ in order and write each pair: $1 \\times 18$, $2 \\times 9$, $3 \\times 6$. Stop when the left side meets the right side.\n\nRead down the left, then up the right: **$1, 2, 3, 6, 9, 18$**. That is $6$ factors, with $1$ and $18$ included.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factor pairs", "multi-step", "factors"]
+    },
+    {
+      "ref": "fa10-list-32",
+      "type": "exact",
+      "stem_md": "Write down all the factors of $32$, from smallest to largest, separated by commas.",
+      "answer_key": {
+        "accepted": ["1, 2, 4, 8, 16, 32", "1,2,4,8,16,32"]
+      },
+      "solution_md": "Test $1, 2, 3, \\dots$ in order and write each pair: $1 \\times 32$, $2 \\times 16$, $4 \\times 8$. Stop when the left side meets the right side.\n\nRead down the left, then up the right: **$1, 2, 4, 8, 16, 32$**. That is $6$ factors, with $1$ and $32$ included.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factor pairs", "multi-step", "factors"]
+    },
+    {
+      "ref": "fa11-list-45",
+      "type": "exact",
+      "stem_md": "Write down all the factors of $45$, from smallest to largest, separated by commas.",
+      "answer_key": {
+        "accepted": ["1, 3, 5, 9, 15, 45", "1,3,5,9,15,45"]
+      },
+      "solution_md": "Test $1, 2, 3, \\dots$ in order and write each pair: $1 \\times 45$, $3 \\times 15$, $5 \\times 9$. Stop when the left side meets the right side.\n\nRead down the left, then up the right: **$1, 3, 5, 9, 15, 45$**. That is $6$ factors, with $1$ and $45$ included.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "factor pairs", "multi-step", "factors"]
+    },
+    {
+      "ref": "fa12-stop-72",
+      "type": "mcq",
+      "stem_md": "You are finding the factors of $72$ by testing $1, 2, 3, \\dots$ in order. You have just found $8 \\times 9$. What should you do next?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Test $10$, $11$ and $12$"
+        },
+        {
+          "id": "b",
+          "text_md": "Stop: the next number, $9$, is already on the right"
+        },
+        {
+          "id": "c",
+          "text_md": "Test every number up to $72$"
+        },
+        {
+          "id": "d",
+          "text_md": "Halve $72$ to find the rest"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The next number to test is $9$, and $9$ is already on the right as the partner of $8$. The left side has met the right side, so **stop**. The factors of $72$ are $1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "factor pairs", "factors"]
+    },
+    {
+      "ref": "fa13-stop-60",
+      "type": "mcq",
+      "stem_md": "You are finding the factors of $60$ by testing $1, 2, 3, \\dots$ in order. You have just found $6 \\times 10$. Which numbers do you still need to test?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "None: stop now"
+        },
+        {
+          "id": "b",
+          "text_md": "$7$, $8$ and $9$"
+        },
+        {
+          "id": "c",
+          "text_md": "Every number from $7$ to $30$"
+        },
+        {
+          "id": "d",
+          "text_md": "Every number from $11$ to $59$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Keep testing until you reach a number already on the right. $10$ is on the right, so test **$7$, $8$ and $9$**. None of them divides $60$ exactly, so the pairs are complete: $1 \\times 60$, $2 \\times 30$, $3 \\times 20$, $4 \\times 15$, $5 \\times 12$, $6 \\times 10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "factor pairs", "factors"]
+    },
+    {
+      "ref": "fa14-stop-81",
+      "type": "mcq",
+      "stem_md": "You are finding the factors of $81$ by testing $1, 2, 3, \\dots$ in order. You reach $9 \\times 9$. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Stop, and write $9$ once"
+        },
+        {
+          "id": "b",
+          "text_md": "Stop, and write $9$ twice"
+        },
+        {
+          "id": "c",
+          "text_md": "Test $10$ to $81$"
+        },
+        {
+          "id": "d",
+          "text_md": "Halve $81$ to find the rest"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The left side has met the right side at the same number, so stop. $9 \\times 9$ is one pair with the same number twice, so **$9$ is written once**. The factors of $81$ are $1, 3, 9, 27, 81$: five factors.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "factor pairs", "factors"]
+    },
+    {
+      "ref": "fa15-not-factor-96",
+      "type": "mcq",
+      "stem_md": "Which of these is **not** a factor of $96$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$16$"
+        },
+        {
+          "id": "c",
+          "text_md": "$18$"
+        },
+        {
+          "id": "d",
+          "text_md": "$24$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$96 \\div 12 = 8$, $96 \\div 16 = 6$, $96 \\div 24 = 4$, all with no remainder. But $96 \\div 18 = 5$ remainder $6$, so **$18$** is not a factor of $96$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "fa16-not-factor-72",
+      "type": "mcq",
+      "stem_md": "Which of these is **not** a factor of $72$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$12$"
+        },
+        {
+          "id": "d",
+          "text_md": "$16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$72 \\div 8 = 9$, $72 \\div 9 = 8$, $72 \\div 12 = 6$, all with no remainder. But $72 \\div 16 = 4$ remainder $8$, so **$16$** is not a factor of $72$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "fa17-not-factor-84",
+      "type": "mcq",
+      "stem_md": "Which of these is **not** a factor of $84$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$12$"
+        },
+        {
+          "id": "c",
+          "text_md": "$14$"
+        },
+        {
+          "id": "d",
+          "text_md": "$16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$84 \\div 7 = 12$, $84 \\div 12 = 7$, $84 \\div 14 = 6$, all with no remainder. But $84 \\div 16 = 5$ remainder $4$, so **$16$** is not a factor of $84$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "fa18-halving-40",
+      "type": "mcq",
+      "stem_md": "Nadeen lists the factors of $40$ by halving: $40, 20, 10, 5$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nadeen is right: those are all the factors."
+        },
+        {
+          "id": "b",
+          "text_md": "Nadeen missed $1$, $2$, $4$ and $8$."
+        },
+        {
+          "id": "c",
+          "text_md": "Nadeen missed only $1$."
+        },
+        {
+          "id": "d",
+          "text_md": "Nadeen is wrong: $5$ is not a factor of $40$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Halving only finds some factors. The pairs are $1 \\times 40$, $2 \\times 20$, $4 \\times 10$, $5 \\times 8$, so the factors are $1, 2, 4, 5, 8, 10, 20, 40$. Nadeen **missed $1$, $2$, $4$ and $8$**. $5$ is a factor: $40 \\div 5 = 8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "factors"]
+    },
+    {
+      "ref": "fa19-halving-36",
+      "type": "mcq",
+      "stem_md": "Hana lists the factors of $36$ by halving: $36, 18, 9$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana is right: those are all the factors."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana missed $1$, $2$, $3$, $4$, $6$ and $12$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana missed only $1$."
+        },
+        {
+          "id": "d",
+          "text_md": "Hana is wrong: $9$ is not a factor of $36$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Halving only finds some factors. The pairs are $1 \\times 36$, $2 \\times 18$, $3 \\times 12$, $4 \\times 9$, $6 \\times 6$, so the factors are $1, 2, 3, 4, 6, 9, 12, 18, 36$. Hana **missed $1$, $2$, $3$, $4$, $6$ and $12$**. $9$ is a factor: $36 \\div 9 = 4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "factors"]
+    },
+    {
+      "ref": "fa20-halving-80",
+      "type": "mcq",
+      "stem_md": "Mohamed lists the factors of $80$ by halving: $80, 40, 20, 10, 5$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mohamed is right: those are all the factors."
+        },
+        {
+          "id": "b",
+          "text_md": "Mohamed missed $1$, $2$, $4$, $8$ and $16$."
+        },
+        {
+          "id": "c",
+          "text_md": "Mohamed missed only $1$."
+        },
+        {
+          "id": "d",
+          "text_md": "Mohamed is wrong: $5$ is not a factor of $80$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Halving only finds some factors. The pairs are $1 \\times 80$, $2 \\times 40$, $4 \\times 20$, $5 \\times 16$, $8 \\times 10$, so the factors are $1, 2, 4, 5, 8, 10, 16, 20, 40, 80$. Mohamed **missed $1$, $2$, $4$, $8$ and $16$**. $5$ is a factor: $80 \\div 5 = 16$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "factors"]
+    },
+    {
+      "ref": "fa21-groups-30",
+      "type": "numeric",
+      "stem_md": "A class of $30$ students splits into groups of equal size. Each group has at least $2$ students, and there is more than one group. How many different group sizes are possible?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "Every possible size is a factor of $30$. The pairs are $1 \\times 30$, $2 \\times 15$, $3 \\times 10$, $5 \\times 6$, so the factors are $1, 2, 3, 5, 6, 10, 15, 30$. Leave out $1$ and $30$ (the rule needs at least $2$ students in a group and more than one group): $2, 3, 5, 6, 10, 15$. That is **$6$** sizes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "factors"]
+    },
+    {
+      "ref": "fa22-rows-36",
+      "type": "numeric",
+      "stem_md": "Laila puts $36$ chairs in equal rows. Each row has at least $2$ chairs, and there is more than one row. How many different row lengths are possible?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "Every possible size is a factor of $36$. The pairs are $1 \\times 36$, $2 \\times 18$, $3 \\times 12$, $4 \\times 9$, $6 \\times 6$, so the factors are $1, 2, 3, 4, 6, 9, 12, 18, 36$. Leave out $1$ and $36$ (the rule needs at least $2$ chairs in a row and more than one group): $2, 3, 4, 6, 9, 12, 18$. That is **$7$** sizes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "factors"]
+    },
+    {
+      "ref": "fa23-bags-42",
+      "type": "numeric",
+      "stem_md": "Omar shares $42$ sweets into bags with the same number in each. Each bag has at least $2$ sweets, and there is more than one bag. How many different bag sizes are possible?",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "Every possible size is a factor of $42$. The pairs are $1 \\times 42$, $2 \\times 21$, $3 \\times 14$, $6 \\times 7$, so the factors are $1, 2, 3, 6, 7, 14, 21, 42$. Leave out $1$ and $42$ (the rule needs at least $2$ sweets in a bag and more than one group): $2, 3, 6, 7, 14, 21$. That is **$6$** sizes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "factors"]
+    }
+  ],
+  "quiz": {
+    "title": "Factors: quiz",
+    "questions": [
+      {
+        "ref": "fa01-which-factor-42",
+        "slot": 1
+      },
+      {
+        "ref": "fa02-which-factor-56",
+        "slot": 1
+      },
+      {
+        "ref": "fa03-which-factor-75",
+        "slot": 1
+      },
+      {
+        "ref": "fmp-02-count-factors-36",
+        "slot": 2
+      },
+      {
+        "ref": "fa04-count-40",
+        "slot": 2
+      },
+      {
+        "ref": "fa05-count-64",
+        "slot": 2
+      },
+      {
+        "ref": "fa06-partner-84",
+        "slot": 3
+      },
+      {
+        "ref": "fa07-partner-108",
+        "slot": 3
+      },
+      {
+        "ref": "fa08-partner-135",
+        "slot": 3
+      },
+      {
+        "ref": "fa09-list-18",
+        "slot": 4
+      },
+      {
+        "ref": "fa10-list-32",
+        "slot": 4
+      },
+      {
+        "ref": "fa11-list-45",
+        "slot": 4
+      },
+      {
+        "ref": "fa12-stop-72",
+        "slot": 5
+      },
+      {
+        "ref": "fa13-stop-60",
+        "slot": 5
+      },
+      {
+        "ref": "fa14-stop-81",
+        "slot": 5
+      },
+      {
+        "ref": "fa15-not-factor-96",
+        "slot": 6
+      },
+      {
+        "ref": "fa16-not-factor-72",
+        "slot": 6
+      },
+      {
+        "ref": "fa17-not-factor-84",
+        "slot": 6
+      },
+      {
+        "ref": "fa18-halving-40",
+        "slot": 7
+      },
+      {
+        "ref": "fa19-halving-36",
+        "slot": 7
+      },
+      {
+        "ref": "fa20-halving-80",
+        "slot": 7
+      },
+      {
+        "ref": "fa21-groups-30",
+        "slot": 8
+      },
+      {
+        "ref": "fa22-rows-36",
+        "slot": 8
+      },
+      {
+        "ref": "fa23-bags-42",
+        "slot": 8
+      }
+    ]
+  }
 }
