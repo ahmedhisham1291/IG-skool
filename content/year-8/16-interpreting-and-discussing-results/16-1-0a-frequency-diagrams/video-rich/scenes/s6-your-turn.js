@@ -190,8 +190,7 @@
             } else g += text(PX + (j ? 40 : 0), y, l, { size: 28, fam: 'Inter', anchor: 'start' });
           });
           const yl = q.y + q.lines.length * 40 + 30;
-          const ylM = q.ans2 ? q.y - 10 : yl;
-          g += text(PX + PW, ylM, '[1]', { size: 28, fam: 'Inter', anchor: 'end', fill: W.INK2 });
+          g += text(PX + PW, yl, '[1]', { size: 28, fam: 'Inter', anchor: 'end', fill: W.INK2 });
           g += `<path d="M ${PX + 40} ${yl + 8} H ${PX + PW - 60}" stroke="${W.LINE}" stroke-width="2" stroke-dasharray="3 7"/>`;
           const ak = W.fadeIn(t, q.aat, 0.4);
           if (ak > 0) {
