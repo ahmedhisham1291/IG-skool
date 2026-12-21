@@ -42,7 +42,7 @@ test('frequency diagrams lab: sort, build, read, claims, gaps', async ({ page })
     [1, 7],
     [2, 6],
     [3, 4],
-  ])
+  ] as const)
     for (let k = 0; k < n; k += 1) await tap(page, `[data-bar="${i}"]`);
   await expect(eq(page)).toHaveText('Total 3 + 7 + 6 + 4 = 20 teachers');
   await press(page, 'Next step');
