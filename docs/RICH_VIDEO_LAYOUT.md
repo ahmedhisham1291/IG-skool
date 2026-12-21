@@ -3,7 +3,28 @@
 The owner watched the first chapter 16 video in the app and asked for two things in every new
 rich video (docs/adr/0116). The approved videos already published stay exactly as they are.
 
-## The board fills the frame
+## Two modes, both full screen
+
+Never half a screen of idle characters. Pick the mode by where the maths lives:
+
+1. **Scene mode**: when the maths lives in a real-world layout (a football pitch, a padel court, a
+   room, a garden, a map; for example a perimeter lesson), draw that layout across the whole
+   screen and teach on it: lengths, labels, arrows and working appear on the layout itself, step
+   by step.
+2. **Board mode**: when the lesson is graphs, tables or equations with no real layout, use the
+   full-screen board of `lib/layout.js` (below).
+
+## Always step by step, for a 12-year-old
+
+- One new thing on screen at a time, appearing when the voice says it; nothing appears before it
+  is explained.
+- Earlier steps stay visible while the next is built.
+- The thing being talked about is highlighted (a ring, a colour, a marked row).
+- The final answer is shown clearly.
+- The voice timing is fixed by the take: stagger the picture to the narration, never the
+  reverse.
+
+## Board mode: the board fills the frame
 
 - The teaching board covers the whole width (at least about 90%) and the full height above the
   caption band: the board of `lib/layout.js` is x 40 to 1880, y 24 to 944 on the 1920 x 1080 page
