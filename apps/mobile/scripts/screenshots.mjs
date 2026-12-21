@@ -6,7 +6,8 @@
 //   pnpm screenshots --store      the store set (STORE below) at Apple's and Google's sizes, as
 //                                 JPEG (no alpha channel), into docs/store/screenshots/
 //   pnpm screenshots --tablet     the store set at tablet window sizes, upright and turned, into
-//                                 .screenshots/tablet/ (docs/adr/0106)
+//                                 .screenshots/tablet/ (docs/adr/0106); ids after it capture
+//                                 only those
 // Uses the installed Google Chrome when there is one (PLAYWRIGHT_CHANNEL=chrome), else
 // Playwright's own Chromium (`pnpm exec playwright install chromium`).
 
@@ -134,7 +135,7 @@ if (store) {
     const dir = join(root, '.screenshots', 'tablet', size.dir);
     mkdirSync(dir, { recursive: true });
     const page = await newPage(size.width, size.height, 1);
-    for (const id of STORE_IDS) {
+    for (const id of only.length > 0 ? only : STORE_IDS) {
       await open(page, id);
       await page.screenshot({ path: join(dir, `${id}.png`) });
       console.log(`captured tablet/${size.dir}/${id}`);

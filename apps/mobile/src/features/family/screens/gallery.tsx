@@ -15,6 +15,7 @@ import {
   sampleLessons,
   sampleNewKid,
   sampleSections,
+  sampleThreeBookSections,
   sampleUnitTest,
 } from '../model/samples';
 import { DeviceCodeView } from './DeviceCodeScreen';
@@ -248,6 +249,15 @@ export const familyGallery: GalleryEntry[] = [
     ),
   },
   { id: 'kid-page', title: 'Child, progress', group: g, render: () => kidPage({}) },
+  {
+    id: 'kid-page-three-books',
+    title: 'Child, progress: Learner 7, 8 and 9 from two subjects, each once (docs/adr/0118)',
+    group: g,
+    render: () =>
+      kidPage({
+        body: { ...progressBody, state: { status: 'ready', data: sampleThreeBookSections } },
+      }),
+  },
   {
     id: 'kid-page-attempts',
     title: 'Child, exams and quizzes',

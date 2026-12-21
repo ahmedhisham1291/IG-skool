@@ -21,7 +21,13 @@ import {
   useKidSections,
   useKidUnitTests,
 } from '../hooks/useFamily';
-import { lessonGrade, lessonStatus, lessonsOf, unitTestGrade } from '../model/progress';
+import {
+  chapterPlace,
+  lessonGrade,
+  lessonStatus,
+  lessonsOf,
+  unitTestGrade,
+} from '../model/progress';
 import { familyRoutes } from '../model/routes';
 import { kidName } from '../model/summary';
 
@@ -163,7 +169,7 @@ export function SectionScreen({ kidId, sectionId }: { kidId: string; sectionId: 
       : undefined;
   return (
     <SectionView
-      title={section?.section_title ?? ''}
+      title={section ? chapterPlace(section) : ''}
       subtitle={kid.kid ? kidName(kid.kid) : ''}
       state={toViewState({ ...lessons, error: lessons.error ?? placements.error, data: rows })}
       onRetry={() => {

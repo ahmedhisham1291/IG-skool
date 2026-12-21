@@ -1,10 +1,16 @@
-// "My progress": the average grade and lessons done, each section with its share and grade,
-// then every quiz and exam attempt, newest first.
+// "My progress": the average grade and lessons done, each chapter with its share and grade under
+// its book (each book once, docs/adr/0118), then every quiz and exam attempt, newest first.
 import type { AttemptHistoryRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { ChartLine, ListChecks } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import { learnRoutes, useOutline, type Outline, type OutlineSection } from '@/features/learn';
+import {
+  learnRoutes,
+  useOutline,
+  type Outline,
+  type OutlineBook,
+  type OutlineSection,
+} from '@/features/learn';
 import { formatPercent } from '@/lib/format';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
@@ -68,32 +74,33 @@ function sectionLines(s: OutlineSection): string[] {
   ];
 }
 
-function SectionGrades({
-  sections,
-  onOpen,
-}: {
-  sections: OutlineSection[];
-  onOpen: (id: string) => void;
-}) {
+function SectionGrades({ books, onOpen }: { books: OutlineBook[]; onOpen: (id: string) => void }) {
   const words = strings.progress;
   return (
-    <View>
-      <Text variant="heading">{words.sections}</Text>
-      {sections.map((s, i) => (
-        <Row
-          key={s.id}
-          title={s.title}
-          subtitle={sectionLines(s)}
-          trailing={
-            <Arc
-              progress={s.lessonsCompleted / Math.max(1, s.lessonsTotal)}
-              size={32}
-              accessibilityLabel={words.sectionArc(s.title)}
-            />
-          }
-          onPress={() => onOpen(s.id)}
-          last={i === sections.length - 1}
-        />
+    <View style={styles.books}>
+      {books.map((book) => (
+        <View key={book.key}>
+          <Text variant="heading">{book.title}</Text>
+          {book.sections.map((s, i) => {
+            const title = strings.learn.chapter(s.number, s.title);
+            return (
+              <Row
+                key={s.id}
+                title={title}
+                subtitle={sectionLines(s)}
+                trailing={
+                  <Arc
+                    progress={s.lessonsCompleted / Math.max(1, s.lessonsTotal)}
+                    size={32}
+                    accessibilityLabel={words.sectionArc(title)}
+                  />
+                }
+                onPress={() => onOpen(s.id)}
+                last={i === book.sections.length - 1}
+              />
+            );
+          })}
+        </View>
       ))}
     </View>
   );
@@ -142,7 +149,7 @@ function History(props: ProgressViewProps) {
 export function ProgressView(props: ProgressViewProps) {
   const { state, onRetry, onOpenSection, onGoLearn } = props;
   const words = strings.progress;
-  const sections = state.status === 'ready' ? state.data.subjects.flatMap((s) => s.sections) : [];
+  const books = state.status === 'ready' ? state.data.books : [];
   return (
     <Screen title={words.title} testID="progress-screen">
       {state.status === 'loading' ? (
@@ -167,7 +174,7 @@ export function ProgressView(props: ProgressViewProps) {
       {state.status === 'ready' && state.data.lessonCount > 0 ? (
         <>
           <SummaryCard summary={summarize(state.data.subjects)} />
-          <SectionGrades sections={sections} onOpen={onOpenSection} />
+          <SectionGrades books={books} onOpen={onOpenSection} />
           <History {...props} />
         </>
       ) : null}
@@ -196,4 +203,7 @@ export function ProgressScreen() {
   );
 }
 
-const styles = StyleSheet.create({ more: { alignSelf: 'flex-start', marginTop: space(3) } });
+const styles = StyleSheet.create({
+  books: { gap: space(6) },
+  more: { alignSelf: 'flex-start', marginTop: space(3) },
+});

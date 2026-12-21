@@ -8,12 +8,15 @@ import {
   type SubjectProgressRow,
   type UnitTestProgressRow,
   bookNumber,
+  booksOf,
   chapterNumber,
   lessonGradePct,
   lessonsOfSection,
 } from '@ig-skool/shared';
 import { coverCounts, type LessonFacts, type RecapCover, recapOf } from './chapter';
 import { type OutlineUnitTest, toUnitTest } from './unitTest';
+import { bookKey } from '@/lib/openParts';
+import { strings } from '@/strings';
 
 export type LessonState = 'locked' | 'done' | 'in_progress' | 'not_started';
 
@@ -55,6 +58,8 @@ export interface OutlineSection {
   book: string | null;
   /** The chapter's number in its book. */
   number: number;
+  /** Its stored position: the order of its book's chapters. */
+  position: number;
   /** Which book of its subject the unit follows (`bookNumber`, docs/adr/0108). */
   bookNumber: number;
   /** Lessons with something to complete (the server's count); coming-soon ones are not in it. */
@@ -79,9 +84,18 @@ export interface OutlineSubject {
   sections: OutlineSection[];
 }
 
+/** A book at the top of the Learn page (docs/adr/0118): its chapters, from every subject. */
+export interface OutlineBook {
+  /** The key its open or closed state is kept under (`bookKey` of its first chapter). */
+  key: string;
+  title: string;
+  sections: OutlineSection[];
+}
+
 export interface ContinueTarget {
   lessonId: string;
   lessonTitle: string;
+  /** Where the lesson is: "Learner 8 · Chapter 1: Integers". */
   sectionTitle: string;
   /** `resume` picks up a started lesson; `start` opens the next new one. */
   mode: 'resume' | 'start';
@@ -92,6 +106,8 @@ export interface ContinueTarget {
 
 export interface Outline {
   subjects: OutlineSubject[];
+  /** What the top level shows: each book once, in order, and nothing else (docs/adr/0118). */
+  books: OutlineBook[];
   /** Null when every open lesson is done, or when lessons are locked. */
   next: ContinueTarget | null;
   open: boolean;
@@ -168,7 +184,7 @@ export function pickNext(
   if (!open) return null;
   // A recap item is optional viewing and a coming-soon lesson has nothing to do yet: the
   // Continue card leads to lessons with something to complete only (docs/adr/0112, 0117).
-  lessons = lessons.filter((l) => !skip(l.lesson_id));
+  lessons = lessons.filter((l) => !skip(l.lesson_id) && sectionTitles.has(l.section_id));
   const started = lessons
     .filter((l) => l.status === 'in_progress')
     .sort((a, b) => (b.last_activity_at ?? '').localeCompare(a.last_activity_at ?? ''));
@@ -202,7 +218,6 @@ export function buildOutline({
   };
   const ordered = [...lessons].sort(inCourseOrder);
   const tests = new Map(unitTests.map((t) => [t.section_id, t]));
-  const sectionTitles = new Map(sections.map((s) => [s.section_id, s.section_title]));
   const outlineSubjects = [...subjects]
     .sort((a, b) => a.subject_position - b.subject_position)
     .map((subject) => ({
@@ -217,12 +232,32 @@ export function buildOutline({
         .map((s) => toSection(s, ordered, placements, tests, open, extras)),
     }))
     .filter((subject) => subject.sections.length > 0);
+  const books = toBooks(outlineSubjects.flatMap((subject) => subject.sections));
+  // A lesson whose chapter is in no book is not shown, so the Continue card never leads to it.
+  const shown = new Map(books.flatMap((b) => b.sections.map((s) => [s.id, placeOf(b, s)])));
   return {
     subjects: outlineSubjects,
-    next: pickNext(lessons, sectionTitles, open, skip),
+    books,
+    next: pickNext(lessons, shown, open, skip),
     open,
     lessonCount: lessons.length,
   };
+}
+
+/** The books of the outline: the shared rule (`booksOf`), on the chapters of every subject. */
+function toBooks(sections: OutlineSection[]): OutlineBook[] {
+  return booksOf(sections, (s) => ({ book: s.book, position: s.position, title: s.title })).map(
+    ({ book, units }) => ({
+      key: bookKey(units[0]?.subjectId ?? '', units[0]?.bookNumber ?? 0),
+      title: book,
+      sections: units,
+    }),
+  );
+}
+
+/** "Learner 8 · Chapter 1: Integers": a chapter's place, for the Continue card. */
+function placeOf(book: OutlineBook, section: OutlineSection): string {
+  return strings.learn.chapterInBook(book.title, section.number, section.title);
 }
 
 function toSection(
@@ -242,6 +277,7 @@ function toSection(
     subjectId: s.subject_id,
     book: s.book ?? null,
     number: chapterNumber(s.section_position),
+    position: s.section_position,
     bookNumber: bookNumber(s.section_position),
     lessonsTotal: s.lessons_total,
     lessonsCompleted: s.lessons_completed,

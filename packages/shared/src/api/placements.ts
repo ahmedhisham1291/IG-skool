@@ -36,18 +36,48 @@ export function lessonsOfSection<T extends LessonProgressRow>(
     .map((s) => s.row);
 }
 
-/** Units in runs of the same book, in the order given, for one heading per book (W181). */
-export function groupByBook<T extends { book?: string | null }>(
+/** A unit as the book list reads it: its book (null: none) and its place. */
+export interface ShelfUnit {
+  book?: string | null;
+  position: number;
+  title: string;
+}
+
+/**
+ * The books of an outline, each once, with its units in order (docs/adr/0118). This is the one
+ * rule for what the top level of the kid's Learn page and the parent's page of a child shows:
+ * books only. Units are grouped by their book's name across subjects, so a book is never drawn
+ * twice, whatever the order the units arrive in. A unit with no book is not shown: every unit of
+ * the content names its book (`books.json`), and the server already leaves out a unit with no
+ * live lesson (kid_section_progress). Books come in the order of their first unit's book number
+ * (a subject's main book first, docs/adr/0108), then by name with numbers read as numbers
+ * ("Learner 7", "Learner 8", "Learner 9"); a book's units by position, then title.
+ */
+export function booksOf<T>(
   units: readonly T[],
-): { book: string | null; units: T[] }[] {
-  const groups: { book: string | null; units: T[] }[] = [];
+  read: (unit: T) => ShelfUnit,
+): { book: string; units: T[] }[] {
+  const byBook = new Map<string, T[]>();
   for (const unit of units) {
-    const book = unit.book ?? null;
-    const last = groups.at(-1);
-    if (last && last.book === book) last.units.push(unit);
-    else groups.push({ book, units: [unit] });
+    const book = read(unit).book;
+    if (!book) continue;
+    const list = byBook.get(book);
+    if (list) list.push(unit);
+    else byBook.set(book, [unit]);
   }
-  return groups;
+  const inOrder = (a: T, b: T) => {
+    const x = read(a);
+    const y = read(b);
+    return x.position - y.position || x.title.localeCompare(y.title, 'en');
+  };
+  const rank = (list: T[]) => Math.min(...list.map((u) => bookNumber(read(u).position)));
+  return [...byBook.entries()]
+    .map(([book, list]) => ({ book, units: [...list].sort(inOrder) }))
+    .sort(
+      (a, b) =>
+        rank(a.units) - rank(b.units) ||
+        a.book.localeCompare(b.book, 'en', { numeric: true, sensitivity: 'base' }),
+    );
 }
 
 /**

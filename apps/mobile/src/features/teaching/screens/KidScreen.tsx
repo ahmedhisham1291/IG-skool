@@ -75,7 +75,7 @@ function Lessons({ outline }: { outline: Outline }) {
         <View key={section.id}>
           <View style={styles.sectionHead}>
             <Text variant="heading" style={styles.flex}>
-              {section.title}
+              {section.place}
             </Text>
             <Text variant="body" tone="textMuted" tabular>
               {strings.teaching.summary.of(section.lessonsCompleted, section.lessonsTotal)}

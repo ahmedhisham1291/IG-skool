@@ -82,6 +82,7 @@ function section(id: string, title: string, pos: number): SectionProgressRow {
     section_title: title,
     section_position: pos,
     last_activity_at: null,
+    book: 'Learner 8',
   };
 }
 
@@ -344,5 +345,66 @@ export function sampleSoonOutline(): Outline {
         { kind: 'lesson', labSlug: null, completable: !soon.has(l.lesson_id) },
       ]),
     ),
+  });
+}
+
+/**
+ * The test project's shape on 21 Dec (docs/adr/0118): two subjects both titled "Mathematics".
+ * Year 7 holds Learner 7 and an old demo unit "Number" with no book at chapter 1's position;
+ * Year 8 holds Learner 8 and Learner 9. The Learn page shows Learner 7, 8 and 9, each once.
+ */
+export function sampleThreeBooksOutline(): Outline {
+  const YEAR7 = sampleId(2);
+  const y7 = (n: number, id: number, title: string, book: string | null): SectionProgressRow => ({
+    ...section(sampleId(id), title, n),
+    subject_id: YEAR7,
+    lessons_total: 1,
+    lessons_completed: 0,
+    completed_pct: 0,
+    avg_best_exam_pct: null,
+    book,
+  });
+  const year7Lessons: LessonProgressRow[] = [
+    [30, 'Integers', 'Adding and subtracting integers'],
+    [31, 'Expressions, formulae and equations', 'Constructing expressions'],
+    [32, 'Number', 'Fractions, decimals and percentages'],
+  ].map(([n, , title], i) => ({
+    ...sampleLessonRows[5]!,
+    subject_id: YEAR7,
+    subject_position: 0,
+    section_id: sampleId(Number(n)),
+    section_position: i === 1 ? 2 : 1,
+    lesson_id: sampleId(Number(n) + 100),
+    lesson_title: String(title),
+    lesson_position: 1,
+  }));
+  const learner9: SectionProgressRow = {
+    ...section(SECOND_BOOK, 'Expressions and formulae', 102),
+    lessons_total: 2,
+    lessons_completed: 0,
+    completed_pct: 0,
+    avg_best_exam_pct: null,
+    book: 'Learner 9',
+  };
+  return buildOutline({
+    subjects: [
+      {
+        ...sampleSubjectRows[0]!,
+        subject_id: YEAR7,
+        subject_slug: 'mathematics',
+        subject_position: 0,
+      },
+      sampleSubjectRows[0]!,
+    ],
+    sections: [
+      y7(1, 30, 'Integers', 'Learner 7'),
+      ...sampleSectionRows,
+      y7(1, 32, 'Number', null),
+      y7(2, 31, 'Expressions, formulae and equations', 'Learner 7'),
+      learner9,
+    ],
+    lessons: [...sampleLessonRows, ...year7Lessons],
+    placements: samplePlacements,
+    open: true,
   });
 }
