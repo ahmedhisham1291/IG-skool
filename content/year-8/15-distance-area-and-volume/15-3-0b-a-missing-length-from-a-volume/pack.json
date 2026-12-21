@@ -116,28 +116,469 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml01-area",
+      "type": "numeric",
+      "stem_md": "A prism has volume $168$ cm$^3$ and length $8$ cm. Find the area of its cross-section in cm$^2$.",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$V = A \\times l$, so $A = V \\div l$: $168 \\div 8 = 21$.\n\nThe area is **$21$** cm$^2$. Check: $21 \\times 8 = 168$. Multiplying, $168 \\times 8$, works the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml02-area-two",
+      "type": "numeric",
+      "stem_md": "A prism has volume $132$ cm$^3$ and length $11$ cm. Find the area of its cross-section in cm$^2$.",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$V = A \\times l$, so $A = V \\div l$: $132 \\div 11 = 12$.\n\nThe area is **$12$** cm$^2$. Check: $12 \\times 11 = 132$. Multiplying, $132 \\times 11$, works the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml03-length",
+      "type": "numeric",
+      "stem_md": "A prism has volume $240$ cm$^3$, and its cross-section has an area of $16$ cm$^2$. How long is the prism, in cm?",
+      "answer_key": {
+        "value": 15,
+        "units": ["cm"]
+      },
+      "solution_md": "$V = A \\times l$, so $l = V \\div A$: $240 \\div 16 = 15$.\n\nThe prism is **$15$** cm long. Check: $16 \\times 15 = 240$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml04-length-two",
+      "type": "numeric",
+      "stem_md": "A prism has volume $175$ cm$^3$, and its cross-section has an area of $25$ cm$^2$. How long is the prism, in cm?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "solution_md": "$V = A \\times l$, so $l = V \\div A$: $175 \\div 25 = 7$.\n\nThe prism is **$7$** cm long. Check: $25 \\times 7 = 175$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml05-length-m",
+      "type": "numeric",
+      "stem_md": "A prism has volume $96$ m$^3$, and its cross-section has an area of $12$ m$^2$. How long is the prism, in m?",
+      "answer_key": {
+        "value": 8,
+        "units": ["m"]
+      },
+      "solution_md": "$V = A \\times l$, so $l = V \\div A$: $96 \\div 12 = 8$.\n\nThe prism is **$8$** m long. Check: $12 \\times 8 = 96$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml06-length-tri",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $168$ cm$^3$. Its triangle end has base $6$ cm and perpendicular height $8$ cm. How long is the prism, in cm?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 6 \\times 8 = 24$ cm$^2$.\n\nLength: $168 \\div 24 = 7$, so **$7$** cm. Forgetting the half gives $3.5$, half the right length.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml07-length-tri-two",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $270$ cm$^3$. Its triangle end has base $9$ cm and perpendicular height $5$ cm. How long is the prism, in cm?",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"]
+      },
+      "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 9 \\times 5 = 22.5$ cm$^2$.\n\nLength: $270 \\div 22.5 = 12$, so **$12$** cm. Forgetting the half gives $6$, half the right length.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml08-height",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $300$ cm$^3$ and length $10$ cm. The base of its triangle end is $12$ cm. Find the perpendicular height of the triangle in cm.",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"]
+      },
+      "solution_md": "Area of the triangle: $300 \\div 10 = 30$ cm$^2$. Then $\\frac{1}{2} \\times 12 \\times h = 30$, so $h = 2 \\times 30 \\div 12 = 5$.\n\nThe height is **$5$** cm. Forgetting the half gives $2.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml09-base",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $210$ cm$^3$ and length $7$ cm. The perpendicular height of its triangle end is $6$ cm. Find the base of the triangle in cm.",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"]
+      },
+      "solution_md": "Area of the triangle: $210 \\div 7 = 30$ cm$^2$. Then $\\frac{1}{2} \\times b \\times 6 = 30$, so $b = 2 \\times 30 \\div 6 = 10$.\n\nThe base is **$10$** cm. Forgetting the half gives $5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml10-base-two",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $144$ cm$^3$ and length $8$ cm. The perpendicular height of its triangle end is $4$ cm. Find the base of the triangle in cm.",
+      "answer_key": {
+        "value": 9,
+        "units": ["cm"]
+      },
+      "solution_md": "Area of the triangle: $144 \\div 8 = 18$ cm$^2$. Then $\\frac{1}{2} \\times b \\times 4 = 18$, so $b = 2 \\times 18 \\div 4 = 9$.\n\nThe base is **$9$** cm. Forgetting the half gives $4.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml11-base-m",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $360$ m$^3$ and length $12$ m. The perpendicular height of its triangle end is $5$ m. Find the base of the triangle in m.",
+      "answer_key": {
+        "value": 12,
+        "units": ["m"]
+      },
+      "solution_md": "Area of the triangle: $360 \\div 12 = 30$ m$^2$. Then $\\frac{1}{2} \\times b \\times 5 = 30$, so $b = 2 \\times 30 \\div 5 = 12$.\n\nThe base is **$12$** m. Forgetting the half gives $6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml12-mistake-times",
+      "type": "mcq",
+      "stem_md": "A prism has volume $180$ cm$^3$ and a cross-section of area $15$ cm$^2$. Find its length. The working is: $l = 180 \\times 15 = 2700$ cm. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The working is right."
+        },
+        {
+          "id": "b",
+          "text_md": "It is wrong: the answer is $12$ cm."
+        },
+        {
+          "id": "c",
+          "text_md": "It is wrong: the answer is $24$ cm."
+        },
+        {
+          "id": "d",
+          "text_md": "It is wrong: a missing length cannot be found from a volume."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "To work backwards from ${V = A \\times l}$, **divide**: $180 \\div 15 = 12$. Multiplying makes the length far too big.\n\nSo the answer is **$12$ cm**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml13-mistake-height",
+      "type": "mcq",
+      "stem_md": "A triangular prism has volume $200$ cm$^3$ and length $10$ cm. The base of its triangle end is $8$ cm. Find the perpendicular height of the triangle. The working is: area $= 200 \\div 10 = 20$, so $h = 20 \\div 8 = 2.5$ cm. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The working is right."
+        },
+        {
+          "id": "b",
+          "text_md": "It is wrong: the answer is $10$ cm."
+        },
+        {
+          "id": "c",
+          "text_md": "It is wrong: the answer is $5$ cm."
+        },
+        {
+          "id": "d",
+          "text_md": "It is wrong: a missing length cannot be found from a volume."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The area $20$ cm$^2$ is right, but it is $\\frac{1}{2} \\times 8 \\times h$, so $h = 2 \\times 20 \\div 8 = 5$. The working forgot the half.\n\nSo the answer is **$5$ cm**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml14-mistake-length",
+      "type": "mcq",
+      "stem_md": "A triangular prism has volume $240$ cm$^3$. Its triangle end has base $8$ cm and perpendicular height $5$ cm. Find its length. The working is: $l = 240 \\div (8 \\times 5) = 6$ cm. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The working is right."
+        },
+        {
+          "id": "b",
+          "text_md": "It is wrong: the answer is $24$ cm."
+        },
+        {
+          "id": "c",
+          "text_md": "It is wrong: the answer is $12$ cm."
+        },
+        {
+          "id": "d",
+          "text_md": "It is wrong: a missing length cannot be found from a volume."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The triangle's area is $\\frac{1}{2} \\times 8 \\times 5 = 20$ cm$^2$, not $40$. So $l = 240 \\div 20 = 12$. The working forgot the half.\n\nSo the answer is **$12$ cm**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml15-ramp",
+      "type": "numeric",
+      "stem_md": "A concrete ramp shaped as a triangular prism has volume $6$ m$^3$. Its triangle end has base $4$ m and perpendicular height $1$ m. How long is the prism, in m?",
+      "answer_key": {
+        "value": 3,
+        "units": ["m"]
+      },
+      "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 4 \\times 1 = 2$ m$^2$.\n\nLength: $6 \\div 2 = 3$, so **$3$** m. Forgetting the half gives $1.5$, half the right length.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml16-chocolate",
+      "type": "numeric",
+      "stem_md": "A chocolate box shaped as a triangular prism has volume $360$ cm$^3$. Its triangle end has base $6$ cm and perpendicular height $5$ cm. How long is the prism, in cm?",
+      "answer_key": {
+        "value": 24,
+        "units": ["cm"]
+      },
+      "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 6 \\times 5 = 15$ cm$^2$.\n\nLength: $360 \\div 15 = 24$, so **$24$** cm. Forgetting the half gives $12$, half the right length.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml17-tent",
+      "type": "numeric",
+      "stem_md": "A tent shaped as a triangular prism has volume $9$ m$^3$. Its triangle end has base $3$ m and perpendicular height $2$ m. How long is the prism, in m?",
+      "answer_key": {
+        "value": 3,
+        "units": ["m"]
+      },
+      "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 3 \\times 2 = 3$ m$^2$.\n\nLength: $9 \\div 3 = 3$, so **$3$** m. Forgetting the half gives $1.5$, half the right length.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml18-trough",
+      "type": "numeric",
+      "stem_md": "A water trough is a triangular prism. Its cross-section is a triangle $50$ cm across the top and $20$ cm deep. When full it holds $40$ litres. How long is it, in cm?",
+      "answer_key": {
+        "value": 80,
+        "units": ["cm"]
+      },
+      "solution_md": "$40$ litres $=$ $40 \\times 1000 = 40\\,000$ cm$^3$. Area of the triangle: $\\frac{1}{2} \\times 50 \\times 20 = 500$ cm$^2$.\n\nLength: $40\\,000 \\div 500 = 80$, so **$80$** cm. Dividing the litres without changing them to cm$^3$ gives a length far too small.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "litres", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "ml19-gutter",
+      "type": "numeric",
+      "stem_md": "A garden water channel is a triangular prism. Its cross-section is a triangle $40$ cm across the top and $30$ cm deep. When full it holds $54$ litres. How long is it, in cm?",
+      "answer_key": {
+        "value": 90,
+        "units": ["cm"]
+      },
+      "solution_md": "$54$ litres $=$ $54 \\times 1000 = 54\\,000$ cm$^3$. Area of the triangle: $\\frac{1}{2} \\times 40 \\times 30 = 600$ cm$^2$.\n\nLength: $54\\,000 \\div 600 = 90$, so **$90$** cm. Dividing the litres without changing them to cm$^3$ gives a length far too small.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "litres", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "x15-ml-length",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $252$ cm$^3$. Its triangle end has base $7$ cm and perpendicular height $8$ cm. How long is the prism, in cm?",
+      "answer_key": {
+        "value": 9,
+        "units": ["cm"]
+      },
+      "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 7 \\times 8 = 28$ cm$^2$.\n\nLength: $252 \\div 28 = 9$, so **$9$** cm. Forgetting the half gives $4.5$, half the right length.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "x15-ml-height-a",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $315$ cm$^3$ and length $9$ cm. The base of its triangle end is $10$ cm. Find the perpendicular height of the triangle in cm.",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "solution_md": "Area of the triangle: $315 \\div 9 = 35$ cm$^2$. Then $\\frac{1}{2} \\times 10 \\times h = 35$, so $h = 2 \\times 35 \\div 10 = 7$.\n\nThe height is **$7$** cm. Forgetting the half gives $3.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "x15-ml-height-b",
+      "type": "numeric",
+      "stem_md": "A triangular prism has volume $220$ cm$^3$ and length $11$ cm. The base of its triangle end is $5$ cm. Find the perpendicular height of the triangle in cm.",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "solution_md": "Area of the triangle: $220 \\div 11 = 20$ cm$^2$. Then $\\frac{1}{2} \\times 5 \\times h = 20$, so $h = 2 \\times 20 \\div 5 = 8$.\n\nThe height is **$8$** cm. Forgetting the half gives $4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "x15-ml-area-a",
+      "type": "numeric",
+      "stem_md": "A prism has volume $156$ cm$^3$ and length $12$ cm. Find the area of its cross-section in cm$^2$.",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$V = A \\times l$, so $A = V \\div l$: $156 \\div 12 = 13$.\n\nThe area is **$13$** cm$^2$. Check: $13 \\times 12 = 156$. Multiplying, $156 \\times 12$, works the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "x15-ml-area-b",
+      "type": "numeric",
+      "stem_md": "A prism has volume $266$ cm$^3$ and length $7$ cm. Find the area of its cross-section in cm$^2$.",
+      "answer_key": {
+        "value": 38,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$V = A \\times l$, so $A = V \\div l$: $266 \\div 7 = 38$.\n\nThe area is **$38$** cm$^2$. Check: $38 \\times 7 = 266$. Multiplying, $266 \\times 7$, works the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "triangular prism"]
     }
   ],
   "quiz": {
     "title": "A missing length from a volume: quiz",
     "questions": [
       {
-        "ref": "q13-missing-height"
+        "ref": "q15-area-from-volume",
+        "slot": 1
       },
       {
-        "ref": "e16-missing-height"
+        "ref": "ml01-area",
+        "slot": 1
       },
       {
-        "ref": "s04-missing-length"
+        "ref": "ml02-area-two",
+        "slot": 1
       },
       {
-        "ref": "s06-trough-length"
+        "ref": "ml03-length",
+        "slot": 2
       },
       {
-        "ref": "q15-area-from-volume"
+        "ref": "ml04-length-two",
+        "slot": 2
       },
       {
-        "ref": "s07-length-one-dp"
+        "ref": "ml05-length-m",
+        "slot": 2
+      },
+      {
+        "ref": "s04-missing-length",
+        "slot": 3
+      },
+      {
+        "ref": "ml06-length-tri",
+        "slot": 3
+      },
+      {
+        "ref": "ml07-length-tri-two",
+        "slot": 3
+      },
+      {
+        "ref": "q13-missing-height",
+        "slot": 4
+      },
+      {
+        "ref": "e16-missing-height",
+        "slot": 4
+      },
+      {
+        "ref": "ml08-height",
+        "slot": 4
+      },
+      {
+        "ref": "ml09-base",
+        "slot": 5
+      },
+      {
+        "ref": "ml10-base-two",
+        "slot": 5
+      },
+      {
+        "ref": "ml11-base-m",
+        "slot": 5
+      },
+      {
+        "ref": "ml12-mistake-times",
+        "slot": 6
+      },
+      {
+        "ref": "ml13-mistake-height",
+        "slot": 6
+      },
+      {
+        "ref": "ml14-mistake-length",
+        "slot": 6
+      },
+      {
+        "ref": "ml15-ramp",
+        "slot": 7
+      },
+      {
+        "ref": "ml16-chocolate",
+        "slot": 7
+      },
+      {
+        "ref": "ml17-tent",
+        "slot": 7
+      },
+      {
+        "ref": "s06-trough-length",
+        "slot": 8
+      },
+      {
+        "ref": "ml18-trough",
+        "slot": 8
+      },
+      {
+        "ref": "ml19-gutter",
+        "slot": 8
       }
     ]
   }

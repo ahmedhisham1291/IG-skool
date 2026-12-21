@@ -4,7 +4,644 @@
   "lesson": {
     "title": "Area of a parallelogram",
     "summary": "Work out the area of a parallelogram as base times height.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nArea of a parallelogram $=$ base $\\times$ perpendicular height.\n\n$$A = b \\times h$$\n\n## Key points\n\n- The height meets the base at a right angle.\n- The sloping side is not the height.\n- Cut a triangle off one end and move it to the other: a rectangle with the same base and height.\n- Area is in square units: cm$^2$ or m$^2$.\n\n## Example\n\nBase ${10\\text{ cm}}$, height ${4\\text{ cm}}$, sloping side ${5\\text{ cm}}$: ${A = 10 \\times 4 = 40\\text{ cm}^2}$.\n\n## Watch out\n\nDo not halve: a parallelogram is not a triangle.",
+    "mistakes": [
+      {
+        "wrong_md": "Base $10$, sloping side $5$: ${A = 10 \\times 5 = 50\\text{ cm}^2}$.",
+        "why_md": "The sloping side is not the height.",
+        "right_md": "Use the height $4$: ${A = 10 \\times 4 = 40\\text{ cm}^2}$."
+      },
+      {
+        "wrong_md": "${A = \\frac{1}{2} \\times 10 \\times 4 = 20\\text{ cm}^2}$",
+        "why_md": "The half is for a triangle.",
+        "right_md": "${A = 10 \\times 4 = 40\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Base ${6\\text{ cm}}$, height ${30\\text{ mm}}$: ${A = 6 \\times 30 = 180\\text{ cm}^2}$.",
+        "why_md": "The lengths are in different units.",
+        "right_md": "${30\\text{ mm} = 3\\text{ cm}}$, so ${A = 6 \\times 3 = 18\\text{ cm}^2}$."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "pg01-area",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $9$ cm and perpendicular height $6$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 54,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Area of a parallelogram $= b \\times h$: $9 \\times 6 = 54$.\n\nThe area is **$54$** cm$^2$. Halving, as for a triangle, gives $27$, which is wrong: a parallelogram is not a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg02-area-tile",
+      "type": "numeric",
+      "stem_md": "A floor tile is a parallelogram with base $12$ cm and perpendicular height $5$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 60,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Area of a parallelogram $= b \\times h$: $12 \\times 5 = 60$.\n\nThe area is **$60$** cm$^2$. Halving, as for a triangle, gives $30$, which is wrong: a parallelogram is not a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg03-area-bed",
+      "type": "numeric",
+      "stem_md": "A flower bed is a parallelogram with base $8$ m and perpendicular height $7$ m. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 56,
+        "units": ["m^2"]
+      },
+      "solution_md": "Area of a parallelogram $= b \\times h$: $8 \\times 7 = 56$.\n\nThe area is **$56$** m$^2$. Halving, as for a triangle, gives $28$, which is wrong: a parallelogram is not a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg04-slant",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $10$ cm. Its sloping sides are $7$ cm long, and its perpendicular height is $6$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 60,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Use the base and the **perpendicular height**, which meets the base at a right angle: $10 \\times 6 = 60$.\n\nThe area is **$60$** cm$^2$. The sloping side, $7$ cm, is not the height: $10 \\times 7 = 70$ is too big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg05-slant-two",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $15$ cm. Its sloping sides are $9$ cm long, and its perpendicular height is $8$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 120,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Use the base and the **perpendicular height**, which meets the base at a right angle: $15 \\times 8 = 120$.\n\nThe area is **$120$** cm$^2$. The sloping side, $9$ cm, is not the height: $15 \\times 9 = 135$ is too big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg06-slant-m",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $11$ m. Its sloping sides are $6$ m long, and its perpendicular height is $5$ m. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 55,
+        "units": ["m^2"]
+      },
+      "solution_md": "Use the base and the **perpendicular height**, which meets the base at a right angle: $11 \\times 5 = 55$.\n\nThe area is **$55$** m$^2$. The sloping side, $6$ m, is not the height: $11 \\times 6 = 66$ is too big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg07-decimal",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $2.5$ m and perpendicular height $4$ m. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 10,
+        "units": ["m^2"]
+      },
+      "solution_md": "Area of a parallelogram $= b \\times h$: $2.5 \\times 4 = 10$.\n\nThe area is **$10$** m$^2$. Halving, as for a triangle, gives $5$, which is wrong: a parallelogram is not a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg08-decimal-cm",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $7.5$ cm and perpendicular height $6$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 45,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Area of a parallelogram $= b \\times h$: $7.5 \\times 6 = 45$.\n\nThe area is **$45$** cm$^2$. Halving, as for a triangle, gives $22.5$, which is wrong: a parallelogram is not a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg09-decimal-m",
+      "type": "numeric",
+      "stem_md": "A ramp top is a parallelogram with base $1.5$ m and perpendicular height $8$ m. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 12,
+        "units": ["m^2"]
+      },
+      "solution_md": "Area of a parallelogram $= b \\times h$: $1.5 \\times 8 = 12$.\n\nThe area is **$12$** m$^2$. Halving, as for a triangle, gives $6$, which is wrong: a parallelogram is not a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg10-units-mm",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $6$ cm and perpendicular height $45$ mm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 27,
+        "units": ["cm^2"]
+      },
+      "solution_md": "First write both lengths in cm: $45$ mm $=$ $4.5$ cm.\n\nThen $6 \\times 4.5 = 27$, so the area is **$27$** cm$^2$. Multiplying $6$ by $45$ without changing the units gives $270$, which mixes two units.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "units", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg11-units-to-mm",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $30$ mm and perpendicular height $4$ cm. Work out its area in mm$^2$.",
+      "answer_key": {
+        "value": 1200,
+        "units": ["mm^2"]
+      },
+      "solution_md": "First write both lengths in mm: $4$ cm $=$ $40$ mm.\n\nThen $30 \\times 40 = 1200$, so the area is **$1200$** mm$^2$. Multiplying $30$ by $4$ without changing the units gives $120$, which mixes two units.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "units", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg12-units-cm",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $8$ cm and perpendicular height $25$ mm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm^2"]
+      },
+      "solution_md": "First write both lengths in cm: $25$ mm $=$ $2.5$ cm.\n\nThen $8 \\times 2.5 = 20$, so the area is **$20$** cm$^2$. Multiplying $8$ by $25$ without changing the units gives $200$, which mixes two units.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "units", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg13-missing-base",
+      "type": "numeric",
+      "stem_md": "A parallelogram has an area of $72$ cm$^2$. Its perpendicular height is $6$ cm. Work out the length of its base, in cm.",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"]
+      },
+      "solution_md": "$A = b \\times h$, so $6 \\times ? = 72$. Work backwards by dividing: $72 \\div 6 = 12$.\n\nThe base is **$12$** cm. Check: $12 \\times 6 = 72$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg14-missing-height",
+      "type": "numeric",
+      "stem_md": "A parallelogram has an area of $91$ cm$^2$. Its base is $13$ cm. Work out the length of its perpendicular height, in cm.",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "solution_md": "$A = b \\times h$, so $13 \\times ? = 91$. Work backwards by dividing: $91 \\div 13 = 7$.\n\nThe perpendicular height is **$7$** cm. Check: $7 \\times 13 = 91$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg15-missing-base-m",
+      "type": "numeric",
+      "stem_md": "A parallelogram has an area of $54$ m$^2$. Its perpendicular height is $4.5$ m. Work out the length of its base, in m.",
+      "answer_key": {
+        "value": 12,
+        "units": ["m"]
+      },
+      "solution_md": "$A = b \\times h$, so $4.5 \\times ? = 54$. Work backwards by dividing: $54 \\div 4.5 = 12$.\n\nThe base is **$12$** m. Check: $12 \\times 4.5 = 54$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg16-mistake",
+      "type": "mcq",
+      "stem_md": "A parallelogram has base $11$ cm, sloping sides of $7$ cm and perpendicular height $6$ cm. Bassem writes: area $= 11 \\times 7 = 77$ cm$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Bassem is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Bassem is wrong: use the perpendicular height, so the area is $66$ cm$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Bassem is wrong: the area is half of that, $38.5$ cm$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Bassem is wrong: add the four sides, so the area is $36$ cm$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Bassem multiplied the base by the **sloping side**. The height of a parallelogram is the perpendicular height, at right angles to the base.\n\n$11 \\times 6 = 66$, so the area is **$66$** cm$^2$. There is no half in the area of a parallelogram, and adding sides gives a perimeter, not an area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg17-mistake-two",
+      "type": "mcq",
+      "stem_md": "A parallelogram has base $12$ cm, sloping sides of $10$ cm and perpendicular height $8$ cm. Farida writes: area $= 12 \\times 10 = 120$ cm$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Farida is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Farida is wrong: the area is half of that, $60$ cm$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Farida is wrong: use the perpendicular height, so the area is $96$ cm$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Farida is wrong: add the four sides, so the area is $44$ cm$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Farida multiplied the base by the **sloping side**. The height of a parallelogram is the perpendicular height, at right angles to the base.\n\n$12 \\times 8 = 96$, so the area is **$96$** cm$^2$. There is no half in the area of a parallelogram, and adding sides gives a perimeter, not an area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg18-mistake-m",
+      "type": "mcq",
+      "stem_md": "A parallelogram has base $7$ m, sloping sides of $5$ m and perpendicular height $4$ m. Ali writes: area $= 7 \\times 5 = 35$ m$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ali is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Ali is wrong: the area is half of that, $17.5$ m$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Ali is wrong: add the four sides, so the area is $24$ m$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Ali is wrong: use the perpendicular height, so the area is $28$ m$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Ali multiplied the base by the **sloping side**. The height of a parallelogram is the perpendicular height, at right angles to the base.\n\n$7 \\times 4 = 28$, so the area is **$28$** m$^2$. There is no half in the area of a parallelogram, and adding sides gives a perimeter, not an area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg19-why-bh",
+      "type": "mcq",
+      "stem_md": "Why is the area of a parallelogram its base times its perpendicular height?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A parallelogram is half of a rectangle."
+        },
+        {
+          "id": "b",
+          "text_md": "A triangle cut from one end fits on the other end to make a rectangle with the same base and height."
+        },
+        {
+          "id": "c",
+          "text_md": "Its sloping sides are as long as its height."
+        },
+        {
+          "id": "d",
+          "text_md": "Every parallelogram is a rectangle."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Cut a right-angled triangle off one end and move it to the other end. The pieces make a **rectangle with the same base and the same perpendicular height**, so the area is base times height. A parallelogram is not half a rectangle, and its sloping sides are longer than its height.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg20-same-as-rectangle",
+      "type": "mcq",
+      "stem_md": "A parallelogram and a rectangle have the same base and the same perpendicular height. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The parallelogram has the bigger area."
+        },
+        {
+          "id": "b",
+          "text_md": "The rectangle has the bigger area."
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same area."
+        },
+        {
+          "id": "d",
+          "text_md": "The areas cannot be compared without the sloping sides."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Moving a triangle from one end of the parallelogram to the other makes a rectangle with the same base and height, so **they have the same area**: base times height for both. The sloping sides are not needed.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg21-leaning",
+      "type": "mcq",
+      "stem_md": "Two parallelograms both have base $8$ cm and perpendicular height $5$ cm, but one leans over much more than the other. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They both have an area of $40$ cm$^2$."
+        },
+        {
+          "id": "b",
+          "text_md": "The one that leans more has the bigger area."
+        },
+        {
+          "id": "c",
+          "text_md": "The one that leans more has the smaller area."
+        },
+        {
+          "id": "d",
+          "text_md": "Their areas cannot be found without the sloping sides."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The area of a parallelogram depends only on its base and perpendicular height: $8 \\times 5 = 40$ cm$^2$ for both. Leaning more makes the sloping sides longer, but **both areas are $40$ cm$^2$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg22-compare",
+      "type": "numeric",
+      "stem_md": "Parallelogram A has base $12$ cm and perpendicular height $5$ cm. Parallelogram B has base $9$ cm and perpendicular height $8$ cm. How many cm$^2$ greater is the area of B than the area of A?",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm^2", "more", "more cm^2", "cm^2 more"]
+      },
+      "solution_md": "A: $12 \\times 5 = 60$ cm$^2$. B: $9 \\times 8 = 72$ cm$^2$.\n\nDifference: $72 - 60 = 12$, so B is **$12$** cm$^2$ greater.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compare", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg23-compare-two",
+      "type": "numeric",
+      "stem_md": "Parallelogram A has base $15$ cm and perpendicular height $4$ cm. Parallelogram B has base $7$ cm and perpendicular height $10$ cm. How many cm$^2$ greater is the area of B than the area of A?",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm^2", "more", "more cm^2", "cm^2 more"]
+      },
+      "solution_md": "A: $15 \\times 4 = 60$ cm$^2$. B: $7 \\times 10 = 70$ cm$^2$.\n\nDifference: $70 - 60 = 10$, so B is **$10$** cm$^2$ greater.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compare", "area", "parallelogram"]
+    },
+    {
+      "ref": "pg24-compare-m",
+      "type": "numeric",
+      "stem_md": "Parallelogram A has base $6.5$ m and perpendicular height $4$ m. Parallelogram B has base $5$ m and perpendicular height $6$ m. How many m$^2$ greater is the area of B than the area of A?",
+      "answer_key": {
+        "value": 4,
+        "units": ["m^2", "more", "more m^2", "m^2 more"]
+      },
+      "solution_md": "A: $6.5 \\times 4 = 26$ m$^2$. B: $5 \\times 6 = 30$ m$^2$.\n\nDifference: $30 - 26 = 4$, so B is **$4$** m$^2$ greater.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compare", "area", "parallelogram"]
+    },
+    {
+      "ref": "x15-pg-area-a",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $14$ m and perpendicular height $5$ m. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 70,
+        "units": ["m^2"]
+      },
+      "solution_md": "Area of a parallelogram $= b \\times h$: $14 \\times 5 = 70$.\n\nThe area is **$70$** m$^2$. Halving, as for a triangle, gives $35$, which is wrong: a parallelogram is not a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "x15-pg-area-b",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $16$ cm and perpendicular height $3$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 48,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Area of a parallelogram $= b \\times h$: $16 \\times 3 = 48$.\n\nThe area is **$48$** cm$^2$. Halving, as for a triangle, gives $24$, which is wrong: a parallelogram is not a triangle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "x15-pg-slant-a",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $13$ cm. Its sloping sides are $10$ cm long, and its perpendicular height is $6$ cm. Work out its area in cm$^2$.",
+      "answer_key": {
+        "value": 78,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Use the base and the **perpendicular height**, which meets the base at a right angle: $13 \\times 6 = 78$.\n\nThe area is **$78$** cm$^2$. The sloping side, $10$ cm, is not the height: $13 \\times 10 = 130$ is too big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "x15-pg-slant-b",
+      "type": "numeric",
+      "stem_md": "A parallelogram has base $9$ m. Its sloping sides are $8$ m long, and its perpendicular height is $6$ m. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 54,
+        "units": ["m^2"]
+      },
+      "solution_md": "Use the base and the **perpendicular height**, which meets the base at a right angle: $9 \\times 6 = 54$.\n\nThe area is **$54$** m$^2$. The sloping side, $8$ m, is not the height: $9 \\times 8 = 72$ is too big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "area", "parallelogram"]
+    },
+    {
+      "ref": "x15-pg-missing-a",
+      "type": "numeric",
+      "stem_md": "A parallelogram has an area of $105$ m$^2$. Its base is $15$ m. Work out the length of its perpendicular height, in m.",
+      "answer_key": {
+        "value": 7,
+        "units": ["m"]
+      },
+      "solution_md": "$A = b \\times h$, so $15 \\times ? = 105$. Work backwards by dividing: $105 \\div 15 = 7$.\n\nThe perpendicular height is **$7$** m. Check: $7 \\times 15 = 105$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "parallelogram"]
+    },
+    {
+      "ref": "x15-pg-missing-b",
+      "type": "numeric",
+      "stem_md": "A parallelogram has an area of $63$ cm$^2$. Its perpendicular height is $4.5$ cm. Work out the length of its base, in cm.",
+      "answer_key": {
+        "value": 14,
+        "units": ["cm"]
+      },
+      "solution_md": "$A = b \\times h$, so $4.5 \\times ? = 63$. Work backwards by dividing: $63 \\div 4.5 = 14$.\n\nThe base is **$14$** cm. Check: $14 \\times 4.5 = 63$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "missing length", "area", "parallelogram"]
+    },
+    {
+      "ref": "x15-pg-scale-a",
+      "type": "numeric",
+      "stem_md": "Parallelogram A has base $5$ cm and perpendicular height $3$ cm. Parallelogram B has a base twice as long and a perpendicular height twice as long. How many times the area of A is the area of B?",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      },
+      "solution_md": "A: $5 \\times 3 = 15$ cm$^2$. B: $10 \\times 6 = 60$ cm$^2$.\n\n$60 \\div 15 = 4$, so B's area is **$4$ times** A's area. Both lengths changed, so the area is multiplied by $2 \\times 2 = 4$, not by $2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "area", "parallelogram"]
+    },
+    {
+      "ref": "x15-pg-scale-b",
+      "type": "numeric",
+      "stem_md": "Parallelogram A has base $4$ cm and perpendicular height $3$ cm. Parallelogram B has a base twice as long and a perpendicular height three times as long. How many times the area of A is the area of B?",
+      "answer_key": {
+        "value": 6,
+        "kind": "multiplier"
+      },
+      "solution_md": "A: $4 \\times 3 = 12$ cm$^2$. B: $8 \\times 9 = 72$ cm$^2$.\n\n$72 \\div 12 = 6$, so B's area is **$6$ times** A's area. Both lengths changed, so the area is multiplied by $2 \\times 3 = 6$, not by $3$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "area", "parallelogram"]
+    }
+  ],
+  "quiz": {
+    "title": "Area of a parallelogram: quiz",
+    "questions": [
+      {
+        "ref": "pg01-area",
+        "slot": 1
+      },
+      {
+        "ref": "pg02-area-tile",
+        "slot": 1
+      },
+      {
+        "ref": "pg03-area-bed",
+        "slot": 1
+      },
+      {
+        "ref": "pg04-slant",
+        "slot": 2
+      },
+      {
+        "ref": "pg05-slant-two",
+        "slot": 2
+      },
+      {
+        "ref": "pg06-slant-m",
+        "slot": 2
+      },
+      {
+        "ref": "pg07-decimal",
+        "slot": 3
+      },
+      {
+        "ref": "pg08-decimal-cm",
+        "slot": 3
+      },
+      {
+        "ref": "pg09-decimal-m",
+        "slot": 3
+      },
+      {
+        "ref": "pg10-units-mm",
+        "slot": 4
+      },
+      {
+        "ref": "pg11-units-to-mm",
+        "slot": 4
+      },
+      {
+        "ref": "pg12-units-cm",
+        "slot": 4
+      },
+      {
+        "ref": "pg13-missing-base",
+        "slot": 5
+      },
+      {
+        "ref": "pg14-missing-height",
+        "slot": 5
+      },
+      {
+        "ref": "pg15-missing-base-m",
+        "slot": 5
+      },
+      {
+        "ref": "pg16-mistake",
+        "slot": 6
+      },
+      {
+        "ref": "pg17-mistake-two",
+        "slot": 6
+      },
+      {
+        "ref": "pg18-mistake-m",
+        "slot": 6
+      },
+      {
+        "ref": "pg19-why-bh",
+        "slot": 7
+      },
+      {
+        "ref": "pg20-same-as-rectangle",
+        "slot": 7
+      },
+      {
+        "ref": "pg21-leaning",
+        "slot": 7
+      },
+      {
+        "ref": "pg22-compare",
+        "slot": 8
+      },
+      {
+        "ref": "pg23-compare-two",
+        "slot": 8
+      },
+      {
+        "ref": "pg24-compare-m",
+        "slot": 8
+      }
+    ]
+  }
 }
