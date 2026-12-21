@@ -18,7 +18,7 @@ window.SL = (() => {
 
   // o: x, y (baseline of the first row), rows [{ stem, leaves }], rh, sw, cw, size,
   // at.frame (stems and line), leafAt(r, i) (null: not written yet), ring [{ r, i, a, col }],
-  // rowMark { r, a, col }, count { a, d, upto } (the order number above each leaf, up to upto), key { a, text, x },
+  // rowMark { r, n, a, col }, count { a, d, upto } (the order number above each leaf, up to upto), key { a, text, x },
   // leafCol(r, i) for a leaf's colour.
   function diagram(t, o) {
     const rh = o.rh ?? 64,
@@ -26,10 +26,11 @@ window.SL = (() => {
       size = o.size ?? 44;
     let s = '';
     const n = o.rows.length;
-    if (o.rowMark && t >= o.rowMark.a) {
-      const y = o.y + o.rowMark.r * rh;
-      s += `<rect x="${o.x - 14}" y="${f(y - size * 0.95)}" width="${o.w ?? 560}" height="${f(size * 1.3)}" rx="12" fill="${o.rowMark.col}" opacity="${(0.14 * fi(t, o.rowMark.a)).toFixed(3)}"/>`;
-    }
+    if (o.rowMark && t >= o.rowMark.a)
+      for (let r = o.rowMark.r; r < o.rowMark.r + (o.rowMark.n ?? 1); r++) {
+        const y = o.y + r * rh;
+        s += `<rect x="${o.x - 14}" y="${f(y - size * 0.95)}" width="${o.w ?? 560}" height="${f(size * 1.3)}" rx="12" fill="${o.rowMark.col}" opacity="${(0.14 * fi(t, o.rowMark.a)).toFixed(3)}"/>`;
+      }
     o.rows.forEach((r, ri) => {
       const a = o.at.frame + ri * 0.15;
       s += g(
@@ -55,7 +56,7 @@ window.SL = (() => {
             T(p.x, p.y - size * 0.86, String(k), {
               fam: 'Inter',
               weight: 600,
-              size: 20,
+              size: o.count.size ?? 20,
               fill: o.count.col || BRASS,
             }),
           );
@@ -65,16 +66,16 @@ window.SL = (() => {
       if (t < R.a) continue;
       const p = pos(o, R.r, R.i);
       const kk = fi(t, R.a, 0.4);
-      s += `<circle cx="${f(p.x)}" cy="${f(p.y - size * 0.34)}" r="${f(size * 0.62 * kk)}" fill="none" stroke="${R.col}" stroke-width="5"/>`;
+      s += `<circle cx="${f(p.x)}" cy="${f(p.y - size * 0.34)}" r="${f(size * 0.62 * kk)}" fill="none" stroke="${R.col}" stroke-width="${size > 60 ? 7 : 5}"/>`;
     }
     if (o.key)
       s += g(
         fi(t, o.key.a, 0.5),
-        T(o.key.x ?? o.x - 10, o.y + n * rh + 20, o.key.text, {
+        T(o.key.x ?? o.x - 10, o.y + n * rh + (o.key.dy ?? 20), o.key.text, {
           anchor: 'start',
           fam: 'Inter',
           weight: 600,
-          size: 30,
+          size: o.key.size ?? 30,
           fill: INK,
         }),
       );

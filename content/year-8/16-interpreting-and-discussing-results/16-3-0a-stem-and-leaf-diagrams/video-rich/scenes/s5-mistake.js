@@ -24,7 +24,6 @@
     draw(t, S) {
       const tShows = S.said('This diagram'),
         tKey = S.said('Key: three'),
-        tAsk = S.said('The question asks'),
         tAh = S.said('The mode is five'),
         tCounted = S.said('He has counted'),
         tBut = S.said('But a leaf'),
@@ -33,40 +32,11 @@
         t35 = S.said('Thirty-five appears'),
         tSo = S.said('So the mode'),
         tScore = S.said('Talia, one');
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.5, 1.7, -7.0], [-0.7, 1.65, -6.5], k1),
-        tgt: [-0.7, 1.2, 3],
-        fov: 42,
-        cx: 480,
-        cy: 430,
+      const DG = { x: 300, y: 300, rh: 124, size: 96, sw: 116, cw: 104, w: 900 };
+      let s = Board.board(t, {
+        label: 'Class quiz scores (out of 50)',
+        k: Work.fadeIn(t, tShows - 0.6, 0.6),
       });
-      const R = Pl.classroom(C, t);
-      const aPose =
-        t < tAh
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: 25 }
-          : t < tBut
-            ? { ...Cast.pose('point'), face: 'smug', turn: 30 }
-            : t < tScore
-              ? { ...Cast.pose('handsOnHips'), face: 'oops', turn: 25 }
-              : { ...Cast.pose('shrug'), face: 'deadpan', turn: 25 };
-      const tPose =
-        t < tBut
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: 25 }
-          : t < tScore
-            ? { ...Kids.holding('marker'), face: 'explaining', turn: 35 }
-            : { ...Cast.pose('armsFolded'), face: 'smug', turn: 25 };
-      const yPose = { ...Cast.pose('stand'), face: t < tBut ? 'listening' : 'thinking', turn: 15 };
-      let s =
-        R.bg +
-        W3.paint([
-          ...R.items,
-          Kids.at(C, 'yassir', -2.4, 0.9, t, yPose),
-          Kids.at(C, 'ahmed', -1.1, 0.4, t, aPose),
-          Kids.at(C, 'talia', 0.3, 0.3, t, tPose),
-        ]);
-      s += Work.sheet(1040, 40, 840, 860, Work.fadeIn(t, tShows - 0.3, 0.6));
-      s += SL.label(t, tShows, 1080, 92, 'Class quiz scores (out of 50)');
       const col = (r, i) => {
         if (!isFive(r, i)) return Work.SKY_D;
         if (t > tRead) return Q.rows[r].stem === 3 ? Work.GREEN_D : Work.INK2;
@@ -76,38 +46,43 @@
       const fives = [];
       Q.rows.forEach((row, r) => row.leaves.forEach((l, i) => l === 5 && fives.push({ r, i })));
       s += SL.diagram(t, {
-        x: 1200,
-        y: 240,
-        rh: 84,
-        size: 52,
-        cw: 66,
+        ...DG,
         rows: Q.rows,
         at: { frame: tShows + 0.4 },
         leafAt: (r, i) => tShows + 1.0 + r * 0.25 + i * 0.07,
         leafCol: col,
-        key: { a: tKey, text: 'Key: 3 | 5 means 35' },
+        key: { a: tKey, size: 42, dy: -20, text: 'Key: 3 | 5 means 35' },
         ring:
           t < tRead
-            ? fives.map((f, k) => ({ ...f, a: tCounted + 0.8 + k * 0.25, col: Work.RED_D }))
+            ? fives.map((p, k) => ({ ...p, a: tCounted + 0.8 + k * 0.25, col: Work.RED_D }))
             : fives
-                .filter((f) => Q.rows[f.r].stem === 3)
-                .map((f) => ({ ...f, a: t35, col: Work.GREEN_D })),
+                .filter((p) => Q.rows[p.r].stem === 3)
+                .map((p) => ({ ...p, a: t35, col: Work.GREEN_D })),
         rowMark: t > t35 ? { r: 2, a: t35, col: Work.GREEN_D } : null,
-        w: 560,
       });
-      s += HUD.bubble(t, tAh, 'Mode = 5', 700, 170, 560, 330, { size: 40, out: tRead });
-      s += HUD.timedPill(t, 1460, 760, 'Nobody scored 5', tBut + 1.2, {
+      s += HUD.timedPill(t, 1480, 300, 'Nobody scored 5', tBut + 1.2, {
         tone: 'red',
-        size: 32,
+        size: 44,
         out: t25 - 0.2,
       });
-      s += HUD.timedPill(t, 1460, 760, '25 twice, 35 three times', t25, {
+      s += HUD.timedPill(t, 1480, 300, '25 twice, 35 three times', t25, {
         tone: 'sky',
-        size: 32,
+        size: 40,
         out: tSo - 0.2,
       });
-      s += HUD.timedPill(t, 1460, 760, 'Mode = 35', tSo, { tone: 'green', size: 40 });
-      s += HUD.timedPill(t, 560, 120, 'Talia 1 – 0 Ahmed', tScore, { tone: 'dark', size: 44 });
+      s += HUD.timedPill(t, 1480, 300, 'Mode = 35', tSo, { tone: 'green', size: 56 });
+      s += HUD.timedPill(t, 1480, 440, 'Talia 1 – 0 Ahmed', tScore, { tone: 'dark', size: 48 });
+      const aPose =
+        t < tBut
+          ? { ...Cast.pose('point'), face: 'smug', turn: -30 }
+          : { ...Cast.pose('shrug'), face: 'oops', turn: -25 };
+      s += Board.kid(t, 'ahmed', aPose, { x: 1790, a: tAh - 1.2, out: tRead - 0.2 });
+      s += HUD.bubble(t, tAh, 'Mode = 5', 1560, 640, 1760, 720, { size: 52, out: tRead });
+      const tPose =
+        t < tScore
+          ? { ...Kids.holding('marker'), face: 'explaining', turn: -30 }
+          : { ...Cast.pose('armsFolded'), face: 'smug', turn: -25 };
+      s += Board.kid(t, 'talia', tPose, { x: 1790, a: tRead });
       return s;
     },
   });

@@ -36,62 +36,21 @@
       const tLate = S.said('Yassir turns up'),
         tWhere = S.said('Your go'),
         tStem = S.said('Stem three, leaf zero'),
-        tMed = S.said('Now there are'),
         tMid = S.said('With thirteen'),
         tIs = S.said('The median is thirty'),
         tTac = S.said('He calls this'),
         tRange = S.said('And the range');
       const cnt = COUNT.map((w) => S.said(w, 5));
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.6, 1.8, -8.2], [-0.9, 1.65, -7.4], k1),
-        tgt: [-0.9, 1.15, 2],
-        fov: 40,
-        cx: 500,
-        cy: 520,
-      });
-      const P = Pl.pitch(C, t, { benchZ: 1.8, ballX: 0.4, ballZ: -0.5 });
-      const yw = Kids.walk('yassir', t, 0.6, 2.2, 0.3, 1.0);
-      const yPose = yw.pose
-        ? { ...yw.pose, face: 'determined' }
-        : t < tIs
-          ? { ...Cast.pose('handsOnHips'), face: 'listening', turn: -20 }
-          : t < tRange
-            ? { ...Cast.pose('armsFolded'), face: 'smug', turn: -20 }
-            : { ...Cast.pose('stand'), face: 'listening', turn: -20 };
-      const tPose = {
-        ...Kids.holding('clipboard'),
-        face: t < tWhere ? 'listening' : 'explaining',
-        turn: 20,
-      };
-      const aPose = {
-        ...Cast.pose(t < tTac ? 'armsFolded' : 'shrug'),
-        face: t < tTac ? 'listening' : 'deadpan',
-        turn: 25,
-      };
-      let s =
-        P.bg +
-        W3.paint([
-          ...P.items,
-          Kids.at(C, 'ahmed', -2.8, 0.6, t, aPose),
-          Kids.at(C, 'talia', -1.4, 0.1, t, tPose),
-          Kids.at(C, 'yassir', yw.x, 0.5, t, yPose),
-        ]);
-      s += Work.sheet(1040, 40, 840, 860, 1);
-      s += SL.label(t, 0, 1080, 92, 'Keepy-ups, with Yassir');
-      // the 7th value (index 6) is Yassir's 30: row 2, leaf 0
+      const DG = { x: 260, y: 260, rh: 116, size: 88, sw: 110, cw: 96, w: 700 };
+      let s = Board.board(t, { label: 'Keepy-ups, with Yassir' });
       s += SL.diagram(t, {
-        x: 1200,
-        y: 240,
-        rh: 80,
-        size: 50,
-        cw: 62,
+        ...DG,
         rows: L.rows,
         at: { frame: -2 },
         leafAt: (r, i) => (r === 2 && i === 0 ? tStem + 0.6 : -2),
         leafCol: (r, i) => (r === 2 && i === 0 ? Work.BRASS_D : Work.SKY_D),
-        key: { a: -2, text: 'Key: 2 | 3 means 23 keepy-ups' },
-        count: { a: cnt[0], d: (cnt[6] - cnt[0]) / 6, upto: 7 },
+        key: { a: -2, size: 40, dy: -30, text: 'Key: 2 | 3 means 23 keepy-ups' },
+        count: { a: cnt[0], d: (cnt[6] - cnt[0]) / 6, upto: 7, size: 30 },
         ring: [
           { r: 2, i: 0, a: tIs, col: Work.GREEN_D },
           ...(t > tRange
@@ -101,23 +60,41 @@
               ]
             : []),
         ],
-        w: 560,
       });
-      s += HUD.timedPill(t, 1460, 760, '13 values: the 7th is the middle', tMid, {
+      s += HUD.timedPill(t, 1360, 300, 'Yassir: 30 keepy-ups', tLate + 1.0, {
         tone: 'brass',
-        size: 30,
-        out: tIs - 0.2,
+        size: 44,
       });
-      s += HUD.timedPill(t, 1460, 760, "Median = 30 (Yassir's score)", tIs, {
+      s += HUD.timedPill(t, 1360, 470, '13 values: the 7th is the middle', tMid, {
+        tone: 'sky',
+        size: 40,
+      });
+      s += HUD.timedPill(t, 1360, 600, "Median = 30 (Yassir's score)", tIs, {
         tone: 'green',
-        size: 32,
-        out: tRange - 0.2,
+        size: 44,
       });
-      s += HUD.timedPill(t, 1460, 760, 'Range = 52 − 17 = 35', tRange + 1.8, {
+      s += HUD.timedPill(t, 1360, 730, 'Range = 52 − 17 = 35', tRange + 1.8, {
         tone: 'red',
-        size: 32,
+        size: 44,
       });
-      s += HUD.timedPill(t, 560, 120, 'Late, but average', tTac, { tone: 'dark', size: 40 });
+      s += Board.kid(
+        t,
+        'talia',
+        { ...Kids.holding('clipboard'), face: 'explaining', turn: 20 },
+        { x: 130, a: tWhere, out: tIs - 0.3 },
+      );
+      const yPose =
+        t < tIs
+          ? { ...Cast.pose('handsOnHips'), face: 'determined', turn: -20 }
+          : t < tRange
+            ? { ...Cast.pose('armsFolded'), face: 'smug', turn: -20 }
+            : { ...Cast.pose('stand'), face: 'listening', turn: -20 };
+      s += Board.kid(t, 'yassir', yPose, { x: 1790, a: tLate });
+      s += HUD.timedPill(t, 1360, 170, 'Late, but average', tTac, {
+        tone: 'dark',
+        size: 40,
+        out: tRange,
+      });
       return s;
     },
   });

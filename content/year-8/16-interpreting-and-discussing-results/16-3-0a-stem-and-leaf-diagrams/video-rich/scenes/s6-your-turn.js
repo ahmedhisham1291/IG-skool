@@ -32,51 +32,18 @@
         tHalf = S.said('Half way between'),
         tRange = S.said('The range:'),
         tEach = S.said('One mark each');
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.3, 1.7, -7.0], [-0.5, 1.65, -6.4], k1),
-        tgt: [-0.5, 1.2, 3],
-        fov: 42,
-        cx: 500,
-        cy: 430,
-      });
-      const R = Pl.classroom(C, t);
-      const inPause = t > tPause && t < tReady;
-      const tPose = inPause
-        ? { ...Kids.holding('marker'), face: 'determined', turn: 30 }
-        : { ...Cast.pose('armsFolded'), face: 'listening', turn: 25 };
-      const aPose = inPause
-        ? { ...Cast.pose('think'), face: 'thinking', turn: 20 }
-        : t > tEach
-          ? { ...Cast.pose('thumbsUp'), face: 'happy', turn: 20 }
-          : { ...Cast.pose('stand'), face: 'listening', turn: 20 };
-      const yPose = inPause
-        ? { ...Kids.holding('phone'), face: 'deadpan', turn: -20, headTilt: 6 }
-        : { ...Cast.pose('handsOnHips'), face: 'listening', turn: -20 };
-      let s =
-        R.bg +
-        W3.paint([
-          ...R.items,
-          Kids.at(C, 'talia', -2.2, 0.6, t, tPose),
-          Kids.at(C, 'ahmed', -0.8, 0.2, t, aPose),
-          Kids.at(C, 'yassir', 0.7, 0.6, t, yPose),
-        ]);
-      s += Work.sheet(1000, 30, 880, 880, 1);
-      s += SL.label(t, 0, 1040, 82, 'Exam style');
+      const DG = { x: 160, y: 300, rh: 104, size: 80, sw: 100, cw: 88, w: 700 };
+      let s = Board.board(t, { label: 'Exam style' });
       if (t > tShows) {
         const k = Work.fadeIn(t, tShows);
-        s += `<g opacity="${k.toFixed(3)}">${HUD.T(1040, 134, '5', { anchor: 'start', size: 40 })}${HUD.T(1096, 134, 'Time to finish a game level (seconds)', { anchor: 'start', fam: 'Inter', weight: 500, size: 30 })}</g>`;
+        s += `<g opacity="${k.toFixed(3)}">${HUD.T(88, 160, '5', { anchor: 'start', size: 54 })}${HUD.T(150, 160, 'Time to finish a game level (seconds)', { anchor: 'start', fam: 'Inter', weight: 500, size: 44 })}</g>`;
       }
       s += SL.diagram(t, {
-        x: 1140,
-        y: 240,
-        rh: 74,
-        size: 48,
-        cw: 62,
+        ...DG,
         rows: G.rows,
         at: { frame: tShows + 0.5 },
         leafAt: (r, i) => tShows + 1.1 + r * 0.3 + i * 0.08,
-        key: { a: tKey, text: 'Key: 5 | 2 means 52 seconds' },
+        key: { a: tKey, size: 38, dy: -20, text: 'Key: 5 | 2 means 52 seconds' },
         ring: [
           ...[1, 2, 3].map((i) => ({ r: 2, i, a: tReady + 1.0 + i * 0.25, col: Work.BRASS_D })),
           { r: 1, i: 4, a: t7 + 0.3, col: Work.SKY_D },
@@ -84,27 +51,26 @@
           { r: 0, i: 0, a: tRange + 0.6, col: Work.RED_D },
           { r: 3, i: 1, a: tRange + 1.0, col: Work.RED_D },
         ],
-        count: { a: tMed + 0.6, d: 0.15, upto: 8 },
-        w: 500,
+        count: { a: tMed + 0.6, d: 0.15, upto: 8, size: 28 },
       });
       const part = (a, y, txt, mk) =>
         t < a
           ? ''
-          : `<g opacity="${Work.fadeIn(t, a).toFixed(3)}">${HUD.T(1096, y, txt, { anchor: 'start', fam: 'Inter', weight: 500, size: 30 })}${HUD.T(1840, y, mk, { anchor: 'end', fam: 'Inter', weight: 500, size: 28, fill: Work.INK2 })}</g>`;
-      s += part(tFind, 640, '(a) the mode', '[1]');
-      s += part(tFind + 0.6, 690, '(b) the median', '[1]');
-      s += part(tFind + 1.2, 740, '(c) the range', '[1]');
-      s += HUD.pauseCard(t, tPause, S.lines[4].end - tPause, 500, 160);
-      s += HUD.timedPill(t, 540, 110, 'Your turn', 0.4, {
+          : `<g opacity="${Work.fadeIn(t, a).toFixed(3)}">${HUD.T(160, y, txt, { anchor: 'start', fam: 'Inter', weight: 500, size: 40 })}${HUD.T(760, y, mk, { anchor: 'end', fam: 'Inter', weight: 500, size: 36, fill: Work.INK2 })}</g>`;
+      s += part(tFind, 800, '(a) the mode', '[1]');
+      s += part(tFind + 0.6, 854, '(b) the median', '[1]');
+      s += part(tFind + 1.2, 908, '(c) the range', '[1]');
+      s += HUD.timedPill(t, 1320, 300, 'Your turn', 0.4, {
         tone: 'dark',
-        size: 48,
+        size: 56,
         out: tPause - 0.3,
       });
+      s += HUD.pauseCard(t, tPause, S.lines[4].end - tPause, 1320, 420);
       s += HUD.card(t, {
         a: tReady + 0.4,
-        x: 50,
-        y: 40,
-        w: 880,
+        x: 880,
+        y: 190,
+        w: 960,
         title: 'Answer',
         rows: [
           {
@@ -113,7 +79,7 @@
               ['(a)  ', HUD.C.muted],
               ['Mode = 63 s', HUD.C.white],
             ],
-            size: 38,
+            size: 52,
           },
           {
             a: tHalf,
@@ -121,7 +87,7 @@
               ['(b)  ', HUD.C.muted],
               ['(59 + 61) ÷ 2 = 60 s', HUD.C.white],
             ],
-            size: 38,
+            size: 52,
           },
           {
             a: tRange + 1.4,
@@ -129,11 +95,23 @@
               ['(c)  ', HUD.C.muted],
               ['74 − 45 = 29 s', HUD.C.white],
             ],
-            size: 38,
+            size: 52,
           },
-          { a: tEach + 0.6, segs: [['Three marks', HUD.C.successInk]], size: 34 },
+          { a: tEach + 0.6, segs: [['Three marks, with the units', HUD.C.successInk]], size: 44 },
         ],
       });
+      s += Board.kid(
+        t,
+        'ahmed',
+        { ...Cast.pose('think'), face: 'thinking', turn: -20 },
+        { x: 1790, a: tPause, out: tReady },
+      );
+      s += Board.kid(
+        t,
+        'talia',
+        { ...Cast.pose('thumbsUp'), face: 'happy', turn: -20 },
+        { x: 1790, a: tEach },
+      );
       return s;
     },
   });

@@ -24,78 +24,59 @@
         t4 = S.said('The range is'),
         tAh = S.said('As for Ahmed'),
         tTal = S.said('Talia has already');
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.6, 1.8, -8.6], [-0.9, 1.6, -7.8], k1),
-        tgt: [-0.9, 1.15, 2],
-        fov: 40,
-        cx: 520,
-        cy: 520,
-      });
-      const P = Pl.pitch(C, t, { gold: true, benchZ: 1.8, ballX: -1.9, ballZ: -0.2 });
-      const aPose =
-        t < tAh
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: 25 }
-          : { ...Cast.pose('handsOnHips'), face: 'determined', turn: 25 };
-      const tPose = {
-        ...Kids.holding('clipboard'),
-        face: t < tTal ? 'listening' : 'smug',
-        turn: 15,
-      };
-      const yPose = {
-        ...Cast.pose('armsFolded'),
-        face: t < tTal ? 'listening' : 'smug',
-        turn: -20,
-      };
-      let s =
-        P.bg +
-        W3.paint([
-          ...P.items,
-          Kids.at(C, 'ahmed', -2.7, 0.5, t, aPose),
-          Kids.at(C, 'talia', -1.3, 0.0, t, tPose),
-          Kids.at(C, 'yassir', 0.2, 0.6, t, yPose),
-        ]);
+      let s = Board.board(t, { label: 'To sum up' });
       s += HUD.card(t, {
         a: 0.6,
-        x: 1000,
-        y: 60,
-        w: 860,
+        x: 120,
+        y: 130,
+        w: 1680,
         title: 'Stem-and-leaf diagrams',
         rows: [
           {
             a: t1,
             segs: [
               ['1  ', HUD.C.brass],
-              ['Leaves in order, in columns;', HUD.C.white],
+              ['Leaves in order, in columns; always a key', HUD.C.white],
             ],
-            size: 38,
+            size: 56,
           },
-          { a: t1 + 2.5, segs: [['    always a key', HUD.C.white]], size: 38, gap: 6 },
           {
             a: t2,
             segs: [
               ['2  ', HUD.C.brass],
               ['Stem + leaf + key = a value', HUD.C.white],
             ],
-            size: 38,
-            gap: 22,
+            size: 56,
+            gap: 30,
           },
           {
             a: t3,
             segs: [
               ['3  ', HUD.C.brass],
-              ['Median: middle (even: half way)', HUD.C.white],
+              ['Median: the middle (even: half way)', HUD.C.white],
             ],
-            size: 38,
-            gap: 22,
+            size: 56,
+            gap: 30,
           },
-          { a: t4, segs: [['    Range: largest − smallest', HUD.C.white]], size: 38, gap: 6 },
+          { a: t4, segs: [['    Range: largest − smallest', HUD.C.white]], size: 56, gap: 12 },
         ],
       });
-      s += HUD.timedPill(t, 560, 120, 'Retest: 1 | 7 so far', tTal + 0.6, {
+      s += HUD.timedPill(t, 960, 740, 'Retest: 1 | 7 so far', tTal + 0.6, {
         tone: 'dark',
-        size: 40,
+        size: 64,
       });
+      s += Board.kid(
+        t,
+        'ahmed',
+        { ...Cast.pose('handsOnHips'), face: 'determined', turn: 25 },
+        { x: 130, a: tAh },
+      );
+      s += Board.kid(
+        t,
+        'talia',
+        { ...Kids.holding('clipboard'), face: 'smug', turn: -20 },
+        { x: 1790, a: tTal },
+      );
       return s;
     },
   });

@@ -32,7 +32,6 @@
     draw(t, S) {
       const tStems = S.said('Write the stems'),
         tSo = S.said('And so on'),
-        tUn = S.said('That is an unordered'),
         tAgain = S.said('Now write it again'),
         tCols = S.said('Keep the leaves'),
         tKey = S.said('Last, the key'),
@@ -42,93 +41,75 @@
         (x) => x + 1.2,
       );
       const place = T1.raw.map((_, i) => (i < 3 ? first[i] : tSo + (i - 3) * 0.25));
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.6, 1.7, -7.2], [-0.8, 1.65, -6.7], k1),
-        tgt: [-0.8, 1.2, 3],
-        fov: 42,
-        cx: 480,
-        cy: 430,
-      });
-      const R = Pl.classroom(C, t);
-      const tPose =
-        t < tAgain
-          ? { ...Kids.holding('marker'), face: 'explaining', turn: 30 }
-          : { ...Cast.pose('present'), face: 'explaining', turn: 30 };
-      const yPose =
-        t < tShape
-          ? { ...Cast.pose('think'), face: 'thinking', turn: 25 }
-          : { ...Cast.pose('thumbsUp'), face: 'happy', turn: 25 };
-      const aPose = {
-        ...Cast.pose('armsFolded'),
-        face: t < tWithout ? 'listening' : 'thinking',
-        turn: 20,
-      };
-      let s =
-        R.bg +
-        W3.paint([
-          ...R.items,
-          Kids.at(C, 'ahmed', -2.4, 0.9, t, aPose),
-          Kids.at(C, 'yassir', -1.1, 0.5, t, yPose),
-          Kids.at(C, 'talia', 0.3, 0.2, t, tPose),
-        ]);
-      s += Work.sheet(1040, 40, 840, 860, 1);
-      s += SL.label(t, 0, 1080, 92, 'Keepy-ups, in order of play');
+      const UN = { x: 200, y: 340, rh: 104, size: 80, sw: 100, cw: 84, w: 640 };
+      const OR = { ...UN, x: 1000 };
+      let s = Board.board(t, { label: 'Keepy-ups, in order of play' });
       s += SL.list(t, {
         vals: T1.raw,
         at: () => 0,
         done: (i) => place[i],
-        x: 1110,
+        x: 120,
         y: 150,
-        per: 6,
-        gap: 130,
-        lh: 60,
-        size: 40,
+        per: 12,
+        gap: 146,
+        size: 58,
       });
-      s += SL.rule(1080, 1840, 250);
-      s += SL.label(t, tStems, 1080, 300, 'Unordered');
+      s += SL.rule(80, 1840, 196);
+      s += SL.label(t, tStems, 160, 250, 'Unordered');
       s += SL.diagram(t, {
-        x: 1090,
-        y: 380,
+        ...UN,
         rows: T1.un,
         at: { frame: tStems + 0.6 },
-        leafAt: (r, i) => {
-          const k = slot.findIndex(([rr, ii]) => rr === r && ii === i);
-          return place[k] + 0.1;
-        },
-        w: 360,
+        leafAt: (r, i) => place[slot.findIndex(([rr, ii]) => rr === r && ii === i)] + 0.1,
       });
-      s += SL.label(t, tAgain, 1480, 300, 'Ordered');
+      s += SL.label(t, tAgain, 960, 250, 'Ordered');
       s += SL.diagram(t, {
-        x: 1480,
-        y: 380,
+        ...OR,
         rows: T1.or,
         at: { frame: tAgain + 0.4 },
         leafAt: (r, i) => tAgain + 1.4 + r * 0.6 + i * 0.12,
-        key: { a: tKey, x: 1300, text: 'Key: 2 | 3 means 23 keepy-ups' },
-        w: 380,
+        key: { a: tKey, x: 990, size: 40, dy: -40, text: 'Key: 2 | 3 means 23 keepy-ups' },
       });
       if (t > tCols && t < tKey + 0.5) {
         const k = Work.fadeIn(t, tCols) * (1 - Work.fadeIn(t, tKey));
         let cols = '';
         for (let i = 0; i < 4; i++) {
-          const p = SL.pos({ x: 1480, y: 380 }, 0, i);
-          cols += `<rect x="${p.x - 20}" y="${p.y - 48}" width="40" height="${5 * 64 - 6}" rx="10" fill="none" stroke="${Work.BRASS}" stroke-width="3" stroke-dasharray="6 6"/>`;
+          const p = SL.pos(OR, 0, i);
+          cols += `<rect x="${p.x - 30}" y="${p.y - 74}" width="60" height="${5 * OR.rh - 12}" rx="14" fill="none" stroke="${Work.BRASS}" stroke-width="4" stroke-dasharray="8 8"/>`;
         }
         s += `<g opacity="${k.toFixed(3)}">${cols}</g>`;
       }
       s += HUD.timedPill(
         t,
-        1460,
-        860,
+        960,
+        900,
         'stem = tens   leaf = units',
         S.said('the stem is the tens'),
-        { tone: 'brass', size: 30, out: tKey - 0.3 },
+        { tone: 'brass', size: 36, out: tKey - 0.3 },
       );
-      s += HUD.timedPill(t, 1460, 860, 'No key? 2 | 3 could be 23 or 2.3', tWithout + 0.3, {
+      s += HUD.timedPill(t, 960, 900, 'No key? 2 | 3 could be 23 or 2.3', tWithout + 0.3, {
         tone: 'red',
-        size: 28,
+        size: 36,
+        out: tShape,
       });
+      s += Board.kid(
+        t,
+        'talia',
+        { ...Kids.holding('marker'), face: 'explaining', turn: -25 },
+        { x: 1790, a: tStems, out: tWithout - 0.3 },
+      );
+      s += Board.kid(
+        t,
+        'ahmed',
+        { ...Cast.pose('think'), face: 'thinking', turn: -20 },
+        { x: 1790, a: tWithout, out: tShape - 0.2 },
+      );
+      s += Board.kid(
+        t,
+        'yassir',
+        { ...Cast.pose('thumbsUp'), face: 'happy', turn: -20 },
+        { x: 1790, a: tShape },
+      );
       return s;
     },
   });
