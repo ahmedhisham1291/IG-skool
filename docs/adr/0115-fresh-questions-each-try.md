@@ -92,3 +92,33 @@ where kids get 8 questions and 40 marks.
   a question used in quizzes and in exams. The SQLSTATE cannot tell them apart, so the builder's
   message under the questions names both rules instead of the generic "Something in the form is
   not right". One mark field per slot keeps the first from being reached from the panel.
+
+## Addendum, 21 December 2026: "New questions each try" only where it is true (D-25)
+
+The phone told every kid "New questions each try." on every quiz panel and in every exam's rules,
+but only an assessment with alternatives draws new questions; most quizzes and every chapter exam
+had none yet and gave the same paper on each try.
+
+- **The rule, once, in SQL.** `fresh_question_assessments()` answers the ids of the assessments
+  whose every question sits in a slot of two or more questions. That is what the draw guarantees:
+  in each such slot `drawQuestions()` takes an alternative the kid has not seen, or else the least
+  recently seen one, which is never the one of the try before; so every question differs from the
+  try before. A question with no slot, or alone in its slot, comes back on every try, so one such
+  question makes the sentence untrue and the assessment is not listed. A looser rule (some slot of
+  two or more, the draw's own `isPooled()`) was refused: the sentence would be false for the
+  questions that repeat. An assessment with no question is not listed.
+- **What it answers, and to whom.** Security definer, since kids read no `assessment_questions`;
+  it answers only for a strong session (a weak one gets an empty list), only published
+  assessments of a live lesson or a live unit (`lesson_is_live`, `section_is_live`, as the read
+  policy of `assessments`), and only their ids: no question, slot, count or key. anon may not call
+  it. pgTAP: `241_fresh_question_assessments`.
+- **The phone.** The assessments feature reads the list once (`api/freshQuestions.ts`, paged and
+  counted as adr 0079 asks, key `assessmentKeys.freshQuestions()`) and shows `useFreshQuestions()`
+  to the learn feature through its `index.ts`; learn already depends on assessments, so no
+  feature imports the other's inner files and no cycle appears. The quiz panel and the exam intro
+  show the sentence only for an id in the list; while the list loads, after it failed, or for any
+  other id, they leave it out, with no error state.
+- **Solutions, said truly.** The exam intro's rule on solutions follows `get-attempt-review`: on
+  the last attempt (the one about to start, or the open one being resumed) "Solutions appear after
+  you submit."; before it "You see your score after you submit. Solutions appear after your last
+  attempt, or with full marks."

@@ -13,6 +13,7 @@ import {
   useStartAttempt,
   type StartedAttempt,
 } from '../hooks/useAttempts';
+import { useFreshQuestions } from '../hooks/useFreshQuestions';
 import { QuestionImagesProvider } from '../hooks/useQuestionImages';
 import { useExamPlayer, type SubmitPhase } from '../hooks/useExamPlayer';
 import type { SavedExam } from '../model/exam';
@@ -109,6 +110,7 @@ function ExamSession({ data, saved }: { data: StartedAttempt; saved: SavedExam |
  */
 export function ExamScreen({ assessmentId }: { assessmentId: string }) {
   const intro = useExamIntro(assessmentId);
+  const fresh = useFreshQuestions(assessmentId);
   const [pressed, setPressed] = useState<'start' | 'resume' | null>(null);
   const resumeOnly = pressed !== 'start';
   const action = intro.data?.action;
@@ -152,6 +154,7 @@ export function ExamScreen({ assessmentId }: { assessmentId: string }) {
     <ExamIntroView
       intro={shown.intro}
       action={shown.action}
+      fresh={fresh}
       onStart={() => {
         const mode = shown.action === 'start' ? 'start' : 'resume';
         setPressed(mode);

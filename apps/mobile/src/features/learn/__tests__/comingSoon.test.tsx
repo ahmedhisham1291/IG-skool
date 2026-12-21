@@ -144,6 +144,7 @@ describe('a lesson coming soon', () => {
         onBack={onBack}
         onRetry={noop}
         onStartQuiz={noop}
+        freshQuiz={false}
         onOpenLesson={noop}
       />,
     );

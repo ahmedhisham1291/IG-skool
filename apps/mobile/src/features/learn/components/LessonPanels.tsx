@@ -79,10 +79,13 @@ function NotesBody({
 export function QuizPanel({
   quiz,
   stats,
+  fresh,
   onStart,
 }: {
   quiz: AssessmentInfo | null;
   stats: Stats;
+  /** The quiz draws new questions on each try (the server's list, adr 0115); false until known. */
+  fresh: boolean;
   onStart: (id: string) => void;
 }) {
   const words = strings.learn.quiz;
@@ -99,9 +102,11 @@ export function QuizPanel({
       <Text variant="body" tone="textMuted">
         {words.how}
       </Text>
-      <Text variant="body" tone="textMuted">
-        {words.fresh}
-      </Text>
+      {fresh ? (
+        <Text variant="body" tone="textMuted">
+          {words.fresh}
+        </Text>
+      ) : null}
       <Button
         label={(stats?.quizAttemptsSubmitted ?? 0) > 0 ? words.again : words.start}
         onPress={() => onStart(quiz.id)}

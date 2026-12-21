@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Arc, Button, Card, Notice, Screen, Text, colors, space } from '@/ui';
 import { minutesOf } from '../model/clock';
-import { attemptsLeft, type IntroAction } from '../model/intro';
+import { attemptsLeft, isLastAttempt, type IntroAction } from '../model/intro';
 import type { ExamIntro } from '../model/types';
 
 const words = strings.assessments.exam;
@@ -11,6 +11,8 @@ const words = strings.assessments.exam;
 export interface ExamIntroViewProps {
   intro: ExamIntro;
   action: IntroAction;
+  /** The exam draws new questions on each try (fresh_question_assessments, adr 0115). */
+  fresh: boolean;
   onStart: () => void;
   starting: boolean;
   onSeeResults: (attemptId: string) => void;
@@ -20,6 +22,7 @@ export interface ExamIntroViewProps {
 export function ExamIntroView({
   intro,
   action,
+  fresh,
   onStart,
   starting,
   onSeeResults,
@@ -27,6 +30,11 @@ export function ExamIntroView({
 }: ExamIntroViewProps) {
   const minutes = minutesOf(intro.timeLimitS);
   const last = intro.lastClosedAttemptId;
+  const rules = [
+    ...words.rules,
+    isLastAttempt(intro, action) ? words.solutionsLast : words.solutionsLater,
+    ...(fresh ? [words.fresh] : []),
+  ];
   const footer =
     action === 'none_left' ? (
       last ? (
@@ -81,8 +89,8 @@ export function ExamIntroView({
       {action === 'none_left' ? <Notice message={words.noneLeft} /> : null}
       {action !== 'none_left' ? (
         <View>
-          {words.rules.map((rule, i) => (
-            <View key={i} style={[styles.rule, i < words.rules.length - 1 && styles.divider]}>
+          {rules.map((rule, i) => (
+            <View key={i} style={[styles.rule, i < rules.length - 1 && styles.divider]}>
               <Text variant="label" tone="brassText" tabular style={styles.ruleNumber}>
                 {i + 1}
               </Text>

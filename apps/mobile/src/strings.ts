@@ -323,9 +323,13 @@ export const strings = {
         'The timer starts when you tap Start exam and keeps running if you leave the app.',
         'Answer in any order. Flag a question to come back to it.',
         'Your answers are sent when you submit, or by themselves when time is up.',
-        'Solutions appear after you submit.',
-        'New questions each try.',
       ],
+      /** The rule on solutions for the last attempt, and for an earlier one (get-attempt-review). */
+      solutionsLast: 'Solutions appear after you submit.',
+      solutionsLater:
+        'You see your score after you submit. Solutions appear after your last attempt, or with full marks.',
+      /** Only for an exam that draws new questions on each try (adr 0115). */
+      fresh: 'New questions each try.',
       start: 'Start exam',
       resume: 'Resume exam',
       resumeNote: 'You have an exam in progress. The timer kept running.',
