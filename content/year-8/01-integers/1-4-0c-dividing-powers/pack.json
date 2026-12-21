@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Dividing powers",
-    "summary": "Divide powers of the same number by subtracting the indices."
+    "summary": "Divide powers of the same number by subtracting the indices.",
+    "notes_md": "## Remember\n\nTo divide powers of the **same base**, keep the base and **subtract the indices**.\n\n$$a^m \\div a^n = a^{m-n}$$\n\n## Key points\n\n- ${8^9 \\div 8^2 = 8^{9-2} = 8^7}$\n- Subtract the indices first; do not work out the big powers.\n- With $\\times$ and $\\div$ together, go left to right.\n- The law works only when the bases are the same. Otherwise, work out each power.\n\n## Example\n\nAdd the indices on top, then subtract: ${\\frac{3^5 \\times 3^4}{3^6} = \\frac{3^9}{3^6} = 3^3}$\n\n${= 27}$\n\n## Watch out\n\nSubtract the indices, do not divide them: ${5^9 \\div 5^7 = 5^2 = 25}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${8^6 \\div 8^2 = 8^3}$",
+        "why_md": "The indices were divided. Dividing powers subtracts them.",
+        "right_md": "${8^6 \\div 8^2 = 8^4}$"
+      },
+      {
+        "wrong_md": "${8^9 \\div 8^2 = 1^7}$",
+        "why_md": "The bases were divided. The base stays the same.",
+        "right_md": "${8^9 \\div 8^2 = 8^7}$"
+      },
+      {
+        "wrong_md": "${2^6 \\div 2^3 \\times 2 = 2^6 \\div 2^4 = 2^2}$",
+        "why_md": "The multiplication was done before the division on its left. Go left to right.",
+        "right_md": "${2^6 \\div 2^3 = 2^3}$, then ${2^3 \\times 2 = 2^4}$."
+      }
+    ]
   },
   "questions": [
     {

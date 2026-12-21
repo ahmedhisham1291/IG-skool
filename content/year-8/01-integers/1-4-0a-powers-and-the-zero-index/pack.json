@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Powers and the zero index",
-    "summary": "Write a number as a power and know that a number to the power zero is 1."
+    "summary": "Write a number as a power and know that a number to the power zero is 1.",
+    "notes_md": "## Remember\n\n$a^n$ means $n$ factors of $a$ multiplied together. Any number except $0$ to the power $0$ is $1$.\n\n## Key points\n\n- In $a^n$, $a$ is the **base** and $n$ is the **index**.\n- Count the factors to write the index: ${6 \\times 6 \\times 6 \\times 6 \\times 6 = 6^5}$.\n- Build up a power: ${2^6}$ is $2$, $4$, $8$, $16$, $32$, $64$.\n- ${17^0 = 1}$, because ${17^3 \\div 17^3 = 1}$.\n\n## Example\n\nWork out $2^6$.\n\n${2^6 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 64}$\n\n## Watch out\n\nDo not multiply the base by the index: ${2^5 = 32}$, not ${2 \\times 5 = 10}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${2^5 = 10}$",
+        "why_md": "This multiplies the base by the index.",
+        "right_md": "${2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32}$"
+      },
+      {
+        "wrong_md": "${a^0 = 0}$",
+        "why_md": "No factors does not mean zero. ${a^3 \\div a^3 = 1}$, and it is also $a^0$.",
+        "right_md": "${a^0 = 1}$ (for any $a$ except $0$)."
+      },
+      {
+        "wrong_md": "In $9^5$ the index is $9$.",
+        "why_md": "The index is the small raised number; it counts the factors.",
+        "right_md": "The base is $9$ and the index is $5$."
+      }
+    ]
   },
   "questions": [
     {

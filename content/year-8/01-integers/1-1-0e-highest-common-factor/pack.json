@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Highest common factor",
-    "summary": "Find the HCF of two numbers from their prime factors."
+    "summary": "Find the HCF of two numbers from their prime factors.",
+    "notes_md": "## Remember\n\nThe **HCF** is the biggest number that divides both numbers. From prime factors: take the **shared primes** with the **lower power**.\n\n## Key points\n\n- Write each number as a product of primes first.\n- Use only the primes that are in both numbers.\n- For each shared prime, take the lower power.\n- Multiply them together.\n- Equal groups or bags with none left over: find the HCF.\n\n## Example\n\n${48 = 2^4 \\times 3}$ and ${180 = 2^2 \\times 3^2 \\times 5}$.\n\nShared primes, lower powers: ${2^2}$ and $3$.\n\nHCF ${= 4 \\times 3 = 12}$\n\n## Watch out\n\nThe HCF can never be bigger than the smaller number. If it is, you used the higher powers.\n",
+    "mistakes": [
+      {
+        "wrong_md": "HCF of $18$ and $24$: ${2^3 \\times 3^2 = 72}$",
+        "why_md": "Taking the higher powers gives the LCM, and $72$ cannot divide $18$.",
+        "right_md": "${18 = 2 \\times 3^2}$ and ${24 = 2^3 \\times 3}$, so HCF ${= 2 \\times 3 = 6}$."
+      },
+      {
+        "wrong_md": "HCF of ${2^3 \\times 3 \\times 5^2}$ and ${2^2 \\times 3^2 \\times 5}$ includes ${5^2}$.",
+        "why_md": "For each shared prime the HCF takes the lower power, which is $5^1$.",
+        "right_md": "HCF ${= 2^2 \\times 3 \\times 5 = 60}$"
+      },
+      {
+        "wrong_md": "\"Two buses meet again after how many minutes?\" Find the HCF.",
+        "why_md": "Events that repeat until they meet again need a common multiple, not a common factor.",
+        "right_md": "Use the LCM for repeating events, the HCF for equal groups."
+      }
+    ]
   },
   "questions": [
     {

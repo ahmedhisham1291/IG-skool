@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Squares and square roots",
-    "summary": "Square an integer and find both square roots of a number."
+    "summary": "Square an integer and find both square roots of a number.",
+    "notes_md": "## Remember\n\nA square is never negative. A positive number has **two** square roots: ${x^2 = 81}$ gives ${x = 9}$ or ${x = -9}$.\n\n## Key points\n\n- ${(-6)^2 = (-6) \\times (-6) = 36}$\n- The root sign $\\sqrt{\\ }$ means the positive root only: ${\\sqrt{144} = 12}$.\n- Both square roots of $169$ together are written ${\\pm 13}$.\n- A negative number has no square root, because a square is never negative.\n- Know the squares up to ${15^2 = 225}$.\n\n## Example\n\nSolve ${x^2 = 169}$.\n\n${13^2 = 169}$ and ${(-13)^2 = 169}$, so ${x = 13}$ or ${x = -13}$.\n\n## Watch out\n\nKeep the brackets: ${(-6)^2 = 36}$, but ${-6^2 = -36}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${x^2 = 81}$, so ${x = 9}$.",
+        "why_md": "$-9$ works too: ${(-9)^2 = 81}$. An equation like this has two solutions.",
+        "right_md": "${x = 9}$ or ${x = -9}$. But ${\\sqrt{81} = 9}$ only."
+      },
+      {
+        "wrong_md": "${\\sqrt{-36} = -6}$",
+        "why_md": "${(-6)^2 = 36}$, not $-36$. No number squared gives a negative answer.",
+        "right_md": "$-36$ has no square root."
+      },
+      {
+        "wrong_md": "${-6^2 = 36}$",
+        "why_md": "Without brackets only the $6$ is squared; the minus stays.",
+        "right_md": "${-6^2 = -36}$ and ${(-6)^2 = 36}$."
+      }
+    ]
   },
   "questions": [
     {

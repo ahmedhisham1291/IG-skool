@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Prime factors",
-    "summary": "Write a number as a product of primes, in index form."
+    "summary": "Write a number as a product of primes, in index form.",
+    "notes_md": "## Remember\n\nEvery whole number bigger than $1$ is a product of primes, in exactly one way.\n\n## Key points\n\n- Use a factor tree, or divide again and again by primes.\n- Keep going until every branch ends in a prime.\n- Write repeated primes as powers: ${2 \\times 2 \\times 2 = 2^3}$.\n- Write the primes in order, smallest first.\n- Check: multiply the answer out to get the number back.\n\n## Example\n\n${60 = 6 \\times 10 = 2 \\times 3 \\times 2 \\times 5}$\n\nIn index form: ${60 = 2^2 \\times 3 \\times 5}$\n\nCheck: ${4 \\times 3 \\times 5 = 60}$ ✓\n\n## Watch out\n\nEvery branch must end in a prime: ${126 = 2 \\times 63}$ is not finished, because ${63 = 3^2 \\times 7}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${156 = 2 \\times 2 \\times 39}$",
+        "why_md": "The tree stopped too early: $39$ is not prime, because ${39 = 3 \\times 13}$.",
+        "right_md": "${156 = 2^2 \\times 3 \\times 13}$"
+      },
+      {
+        "wrong_md": "${2^3 = 6}$",
+        "why_md": "A power is repeated multiplication, not the base times the index.",
+        "right_md": "${2^3 = 2 \\times 2 \\times 2 = 8}$"
+      },
+      {
+        "wrong_md": "${126 = 2^2 \\times 3 \\times 7}$",
+        "why_md": "Multiply it out: ${4 \\times 3 \\times 7 = 84}$, not $126$. A factor was copied wrongly.",
+        "right_md": "${126 = 2 \\times 3^2 \\times 7}$. Always multiply back to check."
+      }
+    ]
   },
   "questions": [
     {

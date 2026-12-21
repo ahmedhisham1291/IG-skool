@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Dividing integers",
-    "summary": "Divide integers as the inverse of multiplying."
+    "summary": "Divide integers as the inverse of multiplying.",
+    "notes_md": "## Remember\n\nDivision undoes multiplication, so the **same sign rules** work: same signs positive, different signs negative.\n\n## Key points\n\n- Divide the sizes, then decide the sign.\n- One multiplication gives two divisions: ${(-9) \\times 7 = -63}$, so ${-63 \\div 7 = -9}$.\n- Find a missing number with the inverse.\n- Check by multiplying back.\n- Dividing two integers can give a fraction: ${(-10) \\div 15 = -\\frac{2}{3}}$.\n\n## Example\n\n${x \\div (-5) = -9}$. Use the inverse: ${x = (-9) \\times (-5) = 45}$.\n\nCheck: ${45 \\div (-5) = -9}$ ✓\n\n## Watch out\n\nCheck the sign by multiplying back: ${-96 \\div 8 = -12}$, because ${(-12) \\times 8 = -96}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${x \\div (-5) = -9}$, so ${x = -45}$.",
+        "why_md": "Check it: ${-45 \\div (-5) = 9}$, not $-9$. Same signs give a positive answer.",
+        "right_md": "${x = (-9) \\times (-5) = 45}$"
+      },
+      {
+        "wrong_md": "${-96 \\div 8 = 12}$",
+        "why_md": "The sign was lost. Different signs give a negative answer.",
+        "right_md": "${-96 \\div 8 = -12}$"
+      },
+      {
+        "wrong_md": "${-20 \\div 4 \\times (-2) = -20 \\div (-8)}$",
+        "why_md": "$\\times$ and $\\div$ have the same priority, so work from left to right.",
+        "right_md": "${-20 \\div 4 \\times (-2) = (-5) \\times (-2) = 10}$"
+      }
+    ]
   },
   "questions": [
     {
