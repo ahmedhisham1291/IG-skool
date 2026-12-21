@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Function machines",
-    "summary": "Find outputs from inputs with a function machine, table or mapping."
+    "summary": "Find outputs from inputs with a function machine, table or mapping.",
+    "notes_md": "## Remember\n\nA function turns each **input** into exactly one **output**. Run a function machine **in order**.\n\n## Key points\n\n- Do the steps in the order they are shown.\n- A table of values lists inputs and their outputs.\n- A mapping diagram joins each input to its output.\n- Substitute each input into the equation, such as ${y = 4x - 1}$.\n\n## Example\n\nMachine: ${\\times 3}$, then ${+ 4}$. Input $5$.\n\n${5 \\times 3 = 15}$, then ${15 + 4 = 19}$.\n\n## Watch out\n\nKeep the order: ${\\times 3}$ then ${+ 4}$ on $5$ gives $19$; adding first gives $27$, which is wrong.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\times 3}$, then ${+ 4}$, input $5$: ${(5 + 4) \\times 3 = 27}$.",
+        "why_md": "The machine was run in the wrong order.",
+        "right_md": "${5 \\times 3 + 4 = 19}$"
+      },
+      {
+        "wrong_md": "${- 2}$, then ${\\times 4}$, input $9$: ${9 \\times 4 - 2 = 34}$.",
+        "why_md": "The subtraction comes first in this machine.",
+        "right_md": "${(9 - 2) \\times 4 = 28}$"
+      },
+      {
+        "wrong_md": "Outputs of ${y = 4x - 1}$ for ${x = 0, 1, 2, 3}$: $1$, $5$, $9$, $13$.",
+        "why_md": "The $1$ was added instead of taken away.",
+        "right_md": "$-1$, $3$, $7$, $11$"
+      }
+    ]
   },
   "questions": [
     {

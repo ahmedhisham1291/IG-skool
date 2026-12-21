@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Finding the function",
-    "summary": "Find the function from a table of inputs and outputs."
+    "summary": "Find the function from a table of inputs and outputs.",
+    "notes_md": "## Remember\n\nSee how much the output goes up for each $1$ on the input: that is the **multiplier**. Then adjust with an add or subtract.\n\n## Key points\n\n- Follow $x$ through the machine: ${\\times 5}$, then ${- 2}$ gives ${y = 5x - 2}$.\n- ${y = 5(x - 2)}$ means subtract first, then multiply.\n- If the inputs jump by more than $1$, divide the output change by the input change.\n- Check your function with a pair from the table.\n\n## Example\n\n$1$ maps to $8$ and $4$ maps to $17$.\n\nMultiplier ${9 \\div 3 = 3}$; ${8 - 3 = 5}$, so ${y = 3x + 5}$.\n\n## Watch out\n\nThe first output is not the number to add: $3$, $10$, $17$, $24$ is ${y = 7x - 4}$, not ${7x + 3}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "$1 \\to 8$ and $4 \\to 17$, so the multiplier is $9$.",
+        "why_md": "The input went up by $3$, not $1$. Divide the output change by it.",
+        "right_md": "${9 \\div 3 = 3}$, so ${y = 3x + 5}$."
+      },
+      {
+        "wrong_md": "Outputs $3$, $10$, $17$, $24$ for inputs $1$ to $4$: ${y = 7x + 3}$.",
+        "why_md": "The first output was taken as the number to add.",
+        "right_md": "Compare with $7x$: each output is $4$ less, so ${y = 7x - 4}$."
+      },
+      {
+        "wrong_md": "${\\times 5}$, then ${- 2}$: ${y = 5(x - 2)}$.",
+        "why_md": "The bracket subtracts first.",
+        "right_md": "${y = 5x - 2}$"
+      }
+    ]
   },
   "questions": [
     {

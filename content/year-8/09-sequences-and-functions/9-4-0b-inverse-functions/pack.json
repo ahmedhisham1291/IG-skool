@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Inverse functions",
-    "summary": "Run a function backwards to find the input."
+    "summary": "Run a function backwards to find the input.",
+    "notes_md": "## Remember\n\nTo find the input, run the machine **backwards**: use the inverse steps, **last step first**.\n\n## Key points\n\n- The inverse of ${+ 3}$ is ${- 3}$; the inverse of ${\\times 4}$ is ${\\div 4}$.\n- Start from the output.\n- The reverse equation starts ${x = \\ldots}$: ${y = 2x + 6}$ gives ${x = \\frac{y - 6}{2}}$.\n- Check: put the input through the machine forwards.\n\n## Example\n\n${\\times 4}$, then ${+ 3}$; output $31$.\n\n${31 - 3 = 28}$, ${28 \\div 4 = 7}$. Check: ${7 \\times 4 + 3 = 31}$ ✓\n\n## Watch out\n\nUndo the last step first: dividing $31$ by $4$ first gives ${4.75}$, which does not check.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Output $31$ of ${\\times 4}$ then ${+ 3}$: ${31 \\div 4 - 3 = 4.75}$.",
+        "why_md": "The first step was undone first.",
+        "right_md": "${(31 - 3) \\div 4 = 7}$"
+      },
+      {
+        "wrong_md": "The reverse of ${y = 2x + 6}$ is ${x = \\frac{y}{2} - 6}$.",
+        "why_md": "This undoes ${\\times 2}$ before ${+ 6}$.",
+        "right_md": "${x = \\frac{y - 6}{2}}$"
+      },
+      {
+        "wrong_md": "${y = 3(x + 2)}$ with output $36$: ${(36 - 2) \\div 3}$.",
+        "why_md": "Here the last step is ${\\times 3}$, so undo it first.",
+        "right_md": "${36 \\div 3 = 12}$, ${12 - 2 = 10}$."
+      }
+    ]
   },
   "questions": [
     {

@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Term-to-term rules",
-    "summary": "Make a sequence from its first term and a term-to-term rule."
+    "summary": "Make a sequence from its first term and a term-to-term rule.",
+    "notes_md": "## Remember\n\nA sequence starts with a **first term** and follows a **term-to-term rule**: use the rule again and again.\n\n## Key points\n\n- A rule can add, subtract, multiply or divide.\n- Find the rule from the change between terms: ${11 - 4 = 7}$.\n- Test the rule on every pair of terms, not just one.\n- Do a two-step rule in the order it is written.\n- The first term is term $1$.\n\n## Example\n\nFirst term $5$, rule \"multiply by $2$\".\n\n$5$, $10$, $20$, $40$: the 4th term is $40$.\n\n## Watch out\n\n${3, 6, 12, \\ldots}$ does not add $3$: ${12 - 6 = 6}$. The rule is \"multiply by $2$\", so the next term is $24$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${3, 6, 12}$: the rule is \"add $3$\", so the next term is $15$.",
+        "why_md": "The rule was tested on one step only. ${12 - 6 = 6}$, not $3$.",
+        "right_md": "The rule is \"multiply by $2$\": the next term is $24$."
+      },
+      {
+        "wrong_md": "Start $4$, \"multiply by $3$, then subtract $5$\" gives ${(4 - 5) \\times 3 = -3}$.",
+        "why_md": "The steps were done in the wrong order.",
+        "right_md": "${4 \\times 3 - 5 = 7}$"
+      },
+      {
+        "wrong_md": "First term $5$, \"multiply by $2$\": the 4th term is $80$.",
+        "why_md": "$80$ is the 5th term. The first term is term $1$.",
+        "right_md": "$5$, $10$, $20$, $40$: the 4th term is $40$."
+      }
+    ]
   },
   "questions": [
     {

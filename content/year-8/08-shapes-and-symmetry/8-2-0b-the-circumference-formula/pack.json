@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "The circumference formula",
-    "summary": "Work out a circumference with C = πd."
+    "summary": "Work out a circumference with C = πd.",
+    "notes_md": "## Remember\n\n$$C = \\pi d = 2\\pi r$$\n\n## Key points\n\n- Given the diameter, use ${C = \\pi d}$.\n- Given the radius, use ${C = 2\\pi r}$, or double it first.\n- \"In terms of $\\pi$\": keep $\\pi$ as a letter, ${7\\pi\\text{ cm}}$.\n- Use the value of $\\pi$ the question gives; otherwise the $\\pi$ key.\n- Check: the circumference is a little more than $3$ diameters.\n\n## Example\n\nDiameter ${20\\text{ cm}}$, ${\\pi = 3.14}$.\n\n${C = 3.14 \\times 20 = 62.8\\text{ cm}}$\n\n## Watch out\n\nRadius ${5\\text{ m}}$: ${C = 2\\pi \\times 5 = 10\\pi\\text{ m}}$, not ${5\\pi}$. Using $r$ in ${\\pi d}$ gives half.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Radius ${6\\text{ cm}}$: ${C = \\pi \\times 6}$.",
+        "why_md": "${C = \\pi d}$ needs the diameter. With the radius it gives only half.",
+        "right_md": "${d = 12}$, so ${C = 12\\pi = 37.7\\text{ cm}}$."
+      },
+      {
+        "wrong_md": "Diameter ${20\\text{ cm}}$: ${C = 2 \\times 3.14 \\times 20 = 125.6\\text{ cm}}$.",
+        "why_md": "This uses ${2\\pi}$ with the diameter, so it is twice too big.",
+        "right_md": "${C = 3.14 \\times 20 = 62.8\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "Round the decimal of $\\pi$ early.",
+        "why_md": "Rounding too early can change the last digits.",
+        "right_md": "Keep the full value and round only at the end."
+      }
+    ]
   },
   "questions": [
     {

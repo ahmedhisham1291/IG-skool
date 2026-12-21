@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Parts of a circle and pi",
-    "summary": "Name the parts of a circle and know pi as circumference over diameter."
+    "summary": "Name the parts of a circle and know pi as circumference over diameter.",
+    "notes_md": "## Remember\n\nThe **radius** goes from the centre to the edge. The **diameter** goes across through the centre: ${d = 2r}$. For every circle, ${C \\div d = \\pi}$.\n\n## Key points\n\n- A **chord** joins two points on the circle.\n- An **arc** is part of the circumference.\n- The **circumference** is the distance round the circle.\n- ${\\pi \\approx 3.14}$: a little more than $3$.\n\n## Example\n\nRadius ${9\\text{ cm}}$: diameter ${d = 2 \\times 9 = 18\\text{ cm}}$.\n\nDiameter ${15\\text{ cm}}$: radius ${r = 15 \\div 2 = 7.5\\text{ cm}}$.\n\n## Watch out\n\nDouble the radius to get the diameter, and halve the diameter to get the radius. Do not mix them up.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Radius ${9\\text{ cm}}$, so the diameter is ${4.5\\text{ cm}}$.",
+        "why_md": "The diameter is two radii, so it is longer than the radius.",
+        "right_md": "${d = 2 \\times 9 = 18\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "Diameter ${15\\text{ cm}}$, so the radius is ${30\\text{ cm}}$.",
+        "why_md": "The radius is half the diameter.",
+        "right_md": "${r = 15 \\div 2 = 7.5\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "${\\pi}$ is exactly $3$.",
+        "why_md": "A circumference is a little more than $3$ diameters.",
+        "right_md": "${\\pi \\approx 3.14}$"
+      }
+    ]
   },
   "questions": [
     {
