@@ -578,6 +578,19 @@
       "tags": ["level-2", "multi-step", "context", "litres", "cylinder"]
     },
     {
+      "ref": "cy13-exact-two",
+      "type": "exact",
+      "stem_md": "A cylinder has radius $3$ cm and a height of $8$ cm. Find its volume in terms of $\\pi$, in cm$^3$.",
+      "answer_key": {
+        "accepted": ["72pi"],
+        "units": ["cm^3"]
+      },
+      "solution_md": "$V = \\pi r^2 h$: $\\pi \\times 3^2 \\times 8 = \\pi \\times 9 \\times 8 = 72\\pi$.\n\nThe volume is **$72\\pi$** cm$^3$. Doubling the radius instead of squaring it gives $48\\pi$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "exact", "volume", "cylinder"]
+    },
+    {
       "ref": "cy01-exact",
       "type": "exact",
       "stem_md": "A cylinder has radius $5$ cm and a height of $2$ cm. Find its volume in terms of $\\pi$, in cm$^3$.",
@@ -677,6 +690,20 @@
       "tags": ["level-1", "fluency", "volume", "cylinder"]
     },
     {
+      "ref": "cy14-rounded-two",
+      "type": "numeric",
+      "stem_md": "A cylinder has radius $6$ cm and height $5$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 565.5,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "$V = \\pi \\times 6^2 \\times 5 = 180\\pi = 565.487\\ldots$\n\nCorrect to one decimal place: **$565.5$** cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "rounding", "volume", "cylinder"]
+    },
+    {
       "ref": "cy06-rounded",
       "type": "numeric",
       "stem_md": "A cylinder has radius $5$ cm and height $8$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
@@ -749,6 +776,20 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "compare", "volume", "cylinder"]
+    },
+    {
+      "ref": "cy15-height-two",
+      "type": "numeric",
+      "stem_md": "A cylinder has volume $750$ cm$^3$ and radius $6$ cm. Find its height in cm, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 6.6,
+        "units": ["cm"],
+        "decimal_places": 1
+      },
+      "solution_md": "$750 = \\pi \\times 6^2 \\times h$, so $h = 750 \\div (36\\pi) = 6.631\\ldots$\n\nThe height is **$6.6$** cm, correct to one decimal place.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
     },
     {
       "ref": "cy09-height",
@@ -895,7 +936,7 @@
     "title": "Volume of a cylinder: quiz",
     "questions": [
       {
-        "ref": "q01-exact-volume",
+        "ref": "cy13-exact-two",
         "slot": 1
       },
       {
@@ -931,7 +972,7 @@
         "slot": 3
       },
       {
-        "ref": "q02-rounded-volume",
+        "ref": "cy14-rounded-two",
         "slot": 4
       },
       {
@@ -959,7 +1000,7 @@
         "slot": 6
       },
       {
-        "ref": "s02-pot-height",
+        "ref": "cy15-height-two",
         "slot": 6
       },
       {

@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Volume of any prism",
     "summary": "Work out the volume of a prism with any cross-section.",
-    "notes_md": "## Remember\n\nThe volume of **any** prism is the area of its cross-section times its length.\n\n$$V = A \\times l$$\n\n## Key points\n\n- Find the area of the cross-section first.\n- Split a compound cross-section into rectangles and triangles.\n- Trapezium: ${\\frac{1}{2} \\times (a + b) \\times h}$.\n- For a missing length, ${l = V \\div A}$.\n- Volume is in cubic units: cm³ or m³.\n\n## Example\n\nTrapezium with parallel sides $4$ and ${6\\text{ cm}}$, ${3\\text{ cm}}$ apart; length ${10\\text{ cm}}$.\n\n${A = \\frac{1}{2} \\times 10 \\times 3 = 15}$, so ${V = 150\\text{ cm}^3}$.\n\n## Watch out\n\nMultiply only the area and the length, not every number in the question.\n",
+    "notes_md": "## Remember\n\nThe volume of **any** prism is the area of its cross-section times its length.\n\n$$V = A \\times l$$\n\n## Key points\n\n- Find the area of the cross-section first.\n- Split a compound cross-section into rectangles and triangles.\n- Trapezium: ${\\frac{1}{2} \\times (a + b) \\times h}$.\n- For a missing length, ${l = V \\div A}$.\n- Volume is in cubic units: cm³ or m³. ${1000\\text{ cm}^3}$ is $1$ litre.\n\n## Example\n\nTrapezium with parallel sides $4$ and ${6\\text{ cm}}$, ${3\\text{ cm}}$ apart; length ${10\\text{ cm}}$.\n\n${A = \\frac{1}{2} \\times 10 \\times 3 = 15}$, so ${V = 150\\text{ cm}^3}$.\n\n## Watch out\n\nMultiply only the area and the length, not every number in the question.\n",
     "mistakes": [
       {
         "wrong_md": "Trapezium $4$, $6$, height $3$, length $10$: ${4 \\times 6 \\times 3 \\times 10 = 720}$.",
@@ -207,6 +207,19 @@
       "tags": ["level-1", "fluency", "volume", "prisms"]
     },
     {
+      "ref": "vp18-length-three",
+      "type": "numeric",
+      "stem_md": "A prism has volume $270$ cm$^3$ and a cross-section of area $18$ cm$^2$. How long is it, in cm?",
+      "answer_key": {
+        "value": 15,
+        "units": ["cm"]
+      },
+      "solution_md": "$270 = 18 \\times l$, so $l = 270 \\div 18 = 15$.\n\nThe prism is **$15$** cm long. Check: $18 \\times 15 = 270$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "missing length", "volume", "prisms"]
+    },
+    {
       "ref": "vp03-length",
       "type": "numeric",
       "stem_md": "A prism has volume $312$ cm$^3$ and a cross-section of area $24$ cm$^2$. How long is it, in cm?",
@@ -231,6 +244,19 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "missing length", "volume", "prisms"]
+    },
+    {
+      "ref": "vp19-trapezium-two",
+      "type": "numeric",
+      "stem_md": "A prism is $6$ cm long. Its cross-section is a trapezium with parallel sides $5$ cm and $11$ cm, which are $4$ cm apart. Find its volume in cm$^3$.",
+      "answer_key": {
+        "value": 192,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Area of the trapezium: $\\frac{1}{2} \\times (5 + 11) \\times 4 = 32$ cm$^2$.\n\nVolume: $32 \\times 6 = 192$, so **$192$** cm$^3$. Forgetting the half gives $384$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "trapezium", "volume", "prisms"]
     },
     {
       "ref": "vp05-trapezium",
@@ -572,7 +598,7 @@
         "slot": 1
       },
       {
-        "ref": "q09-length-from-volume",
+        "ref": "vp18-length-three",
         "slot": 2
       },
       {
@@ -584,7 +610,7 @@
         "slot": 2
       },
       {
-        "ref": "q08-trapezium-prism",
+        "ref": "vp19-trapezium-two",
         "slot": 3
       },
       {

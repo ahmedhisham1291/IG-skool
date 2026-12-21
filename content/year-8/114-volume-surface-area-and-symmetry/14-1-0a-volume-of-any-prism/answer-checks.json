@@ -1,7 +1,19 @@
 {
   "q01-area-times-length": {
-    "right": ["63", "63 cm³", "63cm^3", "63 cubic centimetre", "63 cm cubed"],
-    "wrong": ["16", "126", "31.5"]
+    "right": [
+      "63",
+      "63 cm³",
+      "63cm^3",
+      "63 cubic centimetre",
+      "63 cm cubed",
+      "63 cm^3",
+      "63cm³",
+      "63 cm3",
+      "63cm3",
+      "63 cubic cm",
+      "63cubic cm"
+    ],
+    "wrong": ["16", "126", "31.5", "63 cm²"]
   },
   "q08-trapezium-prism": {
     "right": ["150", "150 cm³", "150cm3"],
@@ -12,76 +24,215 @@
     "wrong": ["5000", "175", "225"]
   },
   "q10-l-shape-prism": {
-    "right": ["130", "130 cm³", "130 cm^3"],
-    "wrong": ["70", "60", "1680", "26"]
+    "right": [
+      "130",
+      "130 cm³",
+      "130 cm^3",
+      "130cm^3",
+      "130cm³",
+      "130 cm3",
+      "130cm3",
+      "130 cubic cm",
+      "130cubic cm"
+    ],
+    "wrong": ["70", "60", "1680", "26", "130 cm²"]
   },
   "e15-channel-length": {
-    "right": ["5", "5 m", "5 metres"],
-    "wrong": ["500", "0.5", "2.5", "50"]
+    "right": ["5", "5 m", "5 metres", "5m"],
+    "wrong": ["500", "0.5", "2.5", "50", "5 m²"]
   },
   "s03-trapezium-prism": {
-    "right": ["350", "350 cm³", "350 cm^3"],
-    "wrong": ["700", "3360", "50"]
+    "right": [
+      "350",
+      "350 cm³",
+      "350 cm^3",
+      "350cm^3",
+      "350cm³",
+      "350 cm3",
+      "350cm3",
+      "350 cubic cm",
+      "350cubic cm"
+    ],
+    "wrong": ["700", "3360", "50", "350 cm²"]
   },
   "s05-t-shape-prism": {
-    "right": ["132", "132 cm³", "132 cm3"],
-    "wrong": ["252", "33", "72"]
+    "right": [
+      "132",
+      "132 cm³",
+      "132 cm3",
+      "132 cm^3",
+      "132cm^3",
+      "132cm³",
+      "132cm3",
+      "132 cubic cm",
+      "132cubic cm"
+    ],
+    "wrong": ["252", "33", "72", "132 cm²"]
   },
   "e04-area-times-length-m": {
     "right": ["15", "15 m³", "15m^3"],
     "wrong": ["8.5", "150", "1.5"]
   },
   "e08-trapezium-prism": {
-    "right": ["336", "336 cm³", "336cm^3"],
-    "wrong": ["672", "2160", "30"]
+    "right": [
+      "336",
+      "336 cm³",
+      "336cm^3",
+      "336 cm^3",
+      "336cm³",
+      "336 cm3",
+      "336cm3",
+      "336 cubic cm",
+      "336cubic cm"
+    ],
+    "wrong": ["672", "2160", "30", "336 cm²"]
   },
   "e11-l-shape-prism": {
-    "right": ["162", "162 cm³", "162 cm3"],
-    "wrong": ["210", "126", "27"]
+    "right": [
+      "162",
+      "162 cm³",
+      "162 cm3",
+      "162 cm^3",
+      "162cm^3",
+      "162cm³",
+      "162cm3",
+      "162 cubic cm",
+      "162cubic cm"
+    ],
+    "wrong": ["210", "126", "27", "162 cm²"]
   },
   "e14-shed-compound": {
-    "right": ["160", "160 m³", "160 m^3"],
-    "wrong": ["200", "120", "240"]
+    "right": ["160", "160 m³", "160 m^3", "160m^3", "160m³"],
+    "wrong": ["200", "120", "240", "160 m²"]
   },
   "e18-l-shape-mistake": {
-    "right": ["340", "340 cm³", "340 cm^3", "340 cubic centimetres"],
-    "wrong": ["540", "200", "34", "740"]
+    "right": [
+      "340",
+      "340 cm³",
+      "340 cm^3",
+      "340 cubic centimetres",
+      "340cm^3",
+      "340cm³",
+      "340 cm3",
+      "340cm3",
+      "340 cubic cm",
+      "340cubic cm"
+    ],
+    "wrong": ["540", "200", "34", "740", "340 cm²"]
   },
   "vp01-volume": {
-    "right": ["84"],
-    "wrong": ["20", "42"]
+    "right": [
+      "84",
+      "84 cm^3",
+      "84cm^3",
+      "84 cm³",
+      "84cm³",
+      "84 cm3",
+      "84cm3",
+      "84 cubic cm",
+      "84cubic cm"
+    ],
+    "wrong": ["20", "42", "84 cm²"]
   },
   "vp02-volume-m": {
-    "right": ["14"],
-    "wrong": ["7.5", "7"]
+    "right": ["14", "14 m^3", "14m^3", "14 m³", "14m³"],
+    "wrong": ["7.5", "7", "14 m²"]
+  },
+  "vp18-length-three": {
+    "right": ["15", "15 cm", "15cm"],
+    "wrong": ["4860", "252", "15 cm²"]
   },
   "vp03-length": {
-    "right": ["13"],
-    "wrong": ["7488", "288"]
+    "right": ["13", "13 cm", "13cm"],
+    "wrong": ["7488", "288", "13 cm²"]
   },
   "vp04-length-two": {
-    "right": ["11"],
-    "wrong": ["1584", "120"]
+    "right": ["11", "11 cm", "11cm"],
+    "wrong": ["1584", "120", "11 cm²"]
+  },
+  "vp19-trapezium-two": {
+    "right": [
+      "192",
+      "192 cm^3",
+      "192cm^3",
+      "192 cm³",
+      "192cm³",
+      "192 cm3",
+      "192cm3",
+      "192 cubic cm",
+      "192cubic cm"
+    ],
+    "wrong": ["384", "1320", "192 cm²"]
   },
   "vp05-trapezium": {
-    "right": ["180"],
-    "wrong": ["360", "756"]
+    "right": [
+      "180",
+      "180 cm^3",
+      "180cm^3",
+      "180 cm³",
+      "180cm³",
+      "180 cm3",
+      "180cm3",
+      "180 cubic cm",
+      "180cubic cm"
+    ],
+    "wrong": ["360", "756", "180 cm²"]
   },
   "vp06-l-shape": {
-    "right": ["186"],
-    "wrong": ["1440", "62"]
+    "right": [
+      "186",
+      "186 cm^3",
+      "186cm^3",
+      "186 cm³",
+      "186cm³",
+      "186 cm3",
+      "186cm3",
+      "186 cubic cm",
+      "186cubic cm"
+    ],
+    "wrong": ["1440", "62", "186 cm²"]
   },
   "vp07-l-shape-two": {
-    "right": ["260"],
-    "wrong": ["1440", "52"]
+    "right": [
+      "260",
+      "260 cm^3",
+      "260cm^3",
+      "260 cm³",
+      "260cm³",
+      "260 cm3",
+      "260cm3",
+      "260 cubic cm",
+      "260cubic cm"
+    ],
+    "wrong": ["1440", "52", "260 cm²"]
   },
   "vp08-t-shape": {
-    "right": ["220"],
-    "wrong": ["400"]
+    "right": [
+      "220",
+      "220 cm^3",
+      "220cm^3",
+      "220 cm³",
+      "220cm³",
+      "220 cm3",
+      "220cm3",
+      "220 cubic cm",
+      "220cubic cm"
+    ],
+    "wrong": ["400", "220 cm²"]
   },
   "vp09-t-shape-two": {
-    "right": ["238"],
-    "wrong": ["448"]
+    "right": [
+      "238",
+      "238 cm^3",
+      "238cm^3",
+      "238 cm³",
+      "238cm³",
+      "238 cm3",
+      "238cm3",
+      "238 cubic cm",
+      "238cubic cm"
+    ],
+    "wrong": ["448", "238 cm²"]
   },
   "vp10-which-prism": {
     "right": ["c"],
@@ -96,12 +247,12 @@
     "wrong": ["b", "c", "d"]
   },
   "vp13-channel": {
-    "right": ["4"],
-    "wrong": ["400"]
+    "right": ["4", "4 m", "4m"],
+    "wrong": ["400", "4 m²"]
   },
   "vp14-gutter": {
-    "right": ["4"],
-    "wrong": ["400"]
+    "right": ["4", "4 m", "4m"],
+    "wrong": ["400", "4 m²"]
   },
   "vp15-mistake-trapezium": {
     "right": ["c"],
@@ -116,19 +267,49 @@
     "wrong": ["a", "b", "c"]
   },
   "x14-vp-trapezium": {
-    "right": ["320"],
-    "wrong": ["640", "2400"]
+    "right": [
+      "320",
+      "320 cm^3",
+      "320cm^3",
+      "320 cm³",
+      "320cm³",
+      "320 cm3",
+      "320cm3",
+      "320 cubic cm",
+      "320cubic cm"
+    ],
+    "wrong": ["640", "2400", "320 cm²"]
   },
   "x14-vp-l-shape": {
-    "right": ["252"],
-    "wrong": ["432"]
+    "right": [
+      "252",
+      "252 cm^3",
+      "252cm^3",
+      "252 cm³",
+      "252cm³",
+      "252 cm3",
+      "252cm3",
+      "252 cubic cm",
+      "252cubic cm"
+    ],
+    "wrong": ["432", "252 cm²"]
   },
   "x14-vp-shed": {
-    "right": ["78"],
-    "wrong": ["60", "96"]
+    "right": ["78", "78 m^3", "78m^3", "78 m³", "78m³"],
+    "wrong": ["60", "96", "78 m²"]
   },
   "x14-vp-cut-corner": {
-    "right": ["290"],
-    "wrong": ["350", "60"]
+    "right": [
+      "290",
+      "290 cm^3",
+      "290cm^3",
+      "290 cm³",
+      "290cm³",
+      "290 cm3",
+      "290cm3",
+      "290 cubic cm",
+      "290cubic cm"
+    ],
+    "wrong": ["350", "60", "290 cm²"]
   }
 }

@@ -302,6 +302,19 @@
       "tags": ["level-3", "reasoning", "formula", "cylinder"]
     },
     {
+      "ref": "cs17-circles-three",
+      "type": "exact",
+      "stem_md": "A closed cylinder has radius $8$ cm. Work out the total area of its two circular ends, in cm$^2$. Give your answer in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["128pi"],
+        "units": ["cm^2"]
+      },
+      "solution_md": "One end: $\\pi \\times 8^2 = 64\\pi$. Two ends: **$128\\pi$** cm$^2$. Counting one end only gives $64\\pi$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "cylinder"]
+    },
+    {
       "ref": "cs01-circles",
       "type": "exact",
       "stem_md": "A closed cylinder has radius $3$ cm. Work out the total area of its two circular ends, in cm$^2$. Give your answer in terms of $\\pi$.",
@@ -328,6 +341,19 @@
       "tags": ["level-1", "fluency", "surface area", "cylinder"]
     },
     {
+      "ref": "cs18-width-three",
+      "type": "exact",
+      "stem_md": "A cylinder has radius $11$ cm. Its net has a rectangle for the curved surface. How wide is that rectangle, in cm? Give your answer in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["22pi"],
+        "units": ["cm"]
+      },
+      "solution_md": "The rectangle wraps once round the circle, so its width is the **circumference**: $2 \\times \\pi \\times 11 = 22\\pi$, so **$22\\pi$** cm. $121\\pi$ is the area of the circle, not its circumference.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "cylinder"]
+    },
+    {
       "ref": "cs03-width",
       "type": "exact",
       "stem_md": "A cylinder has radius $6$ cm. Its net has a rectangle for the curved surface. How wide is that rectangle, in cm? Give your answer in terms of $\\pi$.",
@@ -349,6 +375,19 @@
         "units": ["cm"]
       },
       "solution_md": "The rectangle wraps once round the circle, so its width is the **circumference**: $2 \\times \\pi \\times 2.5 = 5\\pi$, so **$5\\pi$** cm. $6.25\\pi$ is the area of the circle, not its circumference.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "surface area", "cylinder"]
+    },
+    {
+      "ref": "cs19-curved",
+      "type": "exact",
+      "stem_md": "A cylinder has radius $3$ cm and height $7$ cm. Work out its curved surface area in terms of $\\pi$, in cm$^2$.",
+      "answer_key": {
+        "accepted": ["42pi"],
+        "units": ["cm^2"]
+      },
+      "solution_md": "The curved surface is a rectangle: circumference times height. $2 \\times \\pi \\times 3 \\times 7 = 42\\pi$, so **$42\\pi$** cm$^2$. Leaving out the $2$ gives $21\\pi$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "surface area", "cylinder"]
@@ -395,12 +434,12 @@
     {
       "ref": "cs08-open-tin",
       "type": "exact",
-      "stem_md": "A pencil tin is a cylinder with no lid. Its radius is $4$ cm and its height is $5$ cm. Work out the area of its outside surface in terms of $\\pi$, in cm$^2$.",
+      "stem_md": "A pencil tin is a cylinder with no lid. Its radius is $4$ cm and its height is $6$ cm. Work out the area of its outside surface in terms of $\\pi$, in cm$^2$.",
       "answer_key": {
-        "accepted": ["56pi"],
+        "accepted": ["64pi"],
         "units": ["cm^2"]
       },
-      "solution_md": "With no lid there is only **one** circle: $\\pi \\times 4^2 = 16\\pi$. Curved surface: $2 \\times \\pi \\times 4 \\times 5 = 40\\pi$.\n\nTotal: $16\\pi + 40\\pi = 56\\pi$, so **$56\\pi$** cm$^2$. Counting two circles gives $72\\pi$.",
+      "solution_md": "With no lid there is only **one** circle: $\\pi \\times 4^2 = 16\\pi$. Curved surface: $2 \\times \\pi \\times 4 \\times 6 = 48\\pi$.\n\nTotal: $16\\pi + 48\\pi = 64\\pi$, so **$64\\pi$** cm$^2$. Counting two circles gives $80\\pi$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "context", "surface area", "cylinder"]
@@ -565,12 +604,12 @@
     {
       "ref": "x14-cs-curved",
       "type": "exact",
-      "stem_md": "A cylinder has radius $4$ cm and height $6$ cm. Work out its curved surface area in terms of $\\pi$, in cm$^2$.",
+      "stem_md": "A cylinder has radius $7$ cm and height $2$ cm. Work out its curved surface area in terms of $\\pi$, in cm$^2$.",
       "answer_key": {
-        "accepted": ["48pi"],
+        "accepted": ["28pi"],
         "units": ["cm^2"]
       },
-      "solution_md": "The curved surface is a rectangle: circumference times height. $2 \\times \\pi \\times 4 \\times 6 = 48\\pi$, so **$48\\pi$** cm$^2$.",
+      "solution_md": "The curved surface is a rectangle: circumference times height. $2 \\times \\pi \\times 7 \\times 2 = 28\\pi$, so **$28\\pi$** cm$^2$. Leaving out the $2$ gives $14\\pi$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "surface area", "cylinder"]
@@ -605,12 +644,12 @@
     {
       "ref": "x14-cs-height",
       "type": "numeric",
-      "stem_md": "A closed cylinder has radius $4$ cm. Its surface area is $80\\pi$ cm$^2$. Work out its height, in cm.",
+      "stem_md": "A closed cylinder has radius $3$ cm. Its surface area is $54\\pi$ cm$^2$. Work out its height, in cm.",
       "answer_key": {
         "value": 6,
         "units": ["cm"]
       },
-      "solution_md": "Two circles: $2\\pi \\times 4^2 = 32\\pi$. So the curved surface is $80\\pi - 32\\pi = 48\\pi$.\n\n$2\\pi \\times 4 \\times h = 48\\pi$, so $h = 48 \\div 8 = 6$. The height is **$6$** cm.",
+      "solution_md": "Two circles: $2\\pi \\times 3^2 = 18\\pi$. So the curved surface is $54\\pi - 18\\pi = 36\\pi$.\n\n$2\\pi \\times 3 \\times h = 36\\pi$, so $h = 36 \\div 6 = 6$. The height is **$6$** cm.",
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "problem solving", "surface area", "cylinder"]
@@ -620,7 +659,7 @@
     "title": "Surface area of a cylinder: quiz",
     "questions": [
       {
-        "ref": "q07-two-circles",
+        "ref": "cs17-circles-three",
         "slot": 1
       },
       {
@@ -632,7 +671,7 @@
         "slot": 1
       },
       {
-        "ref": "q08-rectangle-width",
+        "ref": "cs18-width-three",
         "slot": 2
       },
       {
@@ -644,7 +683,7 @@
         "slot": 2
       },
       {
-        "ref": "q09-curved-surface",
+        "ref": "cs19-curved",
         "slot": 3
       },
       {
