@@ -13,6 +13,7 @@ import {
   questionWarnings,
   textStyle,
   unitTestPool,
+  unitTestSizeProblems,
   unitTestTexts,
 } from './check.mjs';
 
@@ -85,7 +86,7 @@ test('captions are WebVTT, in order and readable', () => {
   assert.ok(captionProblems(fast.replace('WEBVTT', 'VTT'), { speed: false }).length > 0);
 });
 
-test('a lesson quiz holds at least 3 questions; a lesson exam, where one is left, 10 questions and 30 marks', () => {
+test('a lesson quiz holds at least 3 questions', () => {
   const refs = Array.from({ length: 22 }, (_, i) => `q${i}`);
   const questions = refs.map((ref, i) => ({ ref, marks: i < 10 ? 2 : 1 }));
   const items = (list) => list.map((ref) => ({ ref }));
@@ -94,8 +95,6 @@ test('a lesson quiz holds at least 3 questions; a lesson exam, where one is left
     quiz: { questions: quiz },
     ...(exam ? { exam: { questions: exam } } : {}),
   });
-  // Exam: ten 2-mark questions (20) and ten 1-mark questions (10) is 30.
-  const exam = items(refs.slice(0, 20));
   assert.deepEqual(
     assessmentProblems(pack(items(refs.slice(10, 13)))),
     [],
@@ -108,17 +107,21 @@ test('a lesson quiz holds at least 3 questions; a lesson exam, where one is left
     assessmentProblems({ questions: [], lesson: {} }).some((p) => /quiz has 0/.test(p)),
     'an empty lesson must say it is coming soon',
   );
-  assert.deepEqual(assessmentProblems(pack(items(refs.slice(10, 20)), exam)), []);
-  assert.ok(
-    assessmentProblems(pack(items(refs.slice(10, 20)), exam.slice(0, 19))).some((p) =>
-      /29 marks/.test(p),
-    ),
-  );
-  assert.ok(
-    assessmentProblems(pack(items(refs.slice(10, 20)), exam.slice(0, 9))).some((p) =>
-      /exam has 9/.test(p),
-    ),
-  );
+});
+
+test('a one-topic lesson has no exam, not even one of the old 10 questions and 30 marks (adr 0112)', () => {
+  const refs = Array.from({ length: 20 }, (_, i) => `q${i}`);
+  const questions = refs.map((ref, i) => ({ ref, marks: i < 10 ? 2 : 1 }));
+  const items = (list) => list.map((ref) => ({ ref }));
+  const exam = { title: 'Exam', questions: items(refs) };
+  const rule =
+    'a one-topic lesson has no exam (docs/adr/0112); its questions go to the chapter exam (unit-test.json)';
+  const lesson = { lesson: {}, questions, quiz: { questions: items(refs.slice(10, 18)) } };
+  assert.deepEqual(assessmentProblems(lesson), []);
+  assert.deepEqual(assessmentProblems({ ...lesson, exam }), [rule]);
+  assert.deepEqual(assessmentProblems({ ...lesson, exam: { questions: items(['q0']) } }), [rule]);
+  // A coming-soon pack is a one-topic lesson too (the pack schema also refuses its exam).
+  assert.deepEqual(assessmentProblems({ lesson: { coming_soon: true }, questions, exam }), [rule]);
 });
 
 test('a recap item has neither quiz nor exam (adr 0112)', () => {
@@ -260,4 +263,38 @@ test('a chapter exam pool reads marks from the lesson packs and checks its slots
     ],
   };
   assert.deepEqual(unitTestPool(old, (f) => packs[f]).problems, []);
+});
+
+test('a chapter exam is 40 marks, 45 minutes and 2 attempts, or 30, 35 and 2 (CLAUDE.md)', () => {
+  const big = { time_limit_s: 2700, max_attempts: 2 };
+  const small = { time_limit_s: 2100, max_attempts: 2 };
+  assert.deepEqual(unitTestSizeProblems(big, 40), []);
+  assert.deepEqual(unitTestSizeProblems(small, 30), []);
+  const refused = (test, marks) => {
+    const problems = unitTestSizeProblems(test, marks);
+    assert.equal(problems.length, 1, JSON.stringify({ test, marks }));
+    assert.match(problems[0], /CHAPTER_EXAM_SIZES/);
+    return problems[0];
+  };
+  assert.equal(
+    refused(small, 25),
+    'the chapter exam has 25 marks, 2100 s (35 minutes) and 2 attempts; a chapter exam has 40 marks, 2700 s (45 minutes) and 2 attempts, or 30 marks, 2100 s (35 minutes) and 2 attempts (CHAPTER_EXAM_SIZES)',
+  );
+  refused({ ...big, max_attempts: 3 }, 40);
+  refused(small, 40);
+  refused(big, 30);
+  refused({}, 40);
+});
+
+test('the size of a pooled chapter exam counts one question per slot', () => {
+  const packs = { l1: { questions: Array.from({ length: 40 }, (_, n) => q(`p${n}`, 2)) } };
+  const items = Array.from({ length: 40 }, (_, n) => ({
+    lesson: 'l1',
+    ref: `p${n}`,
+    slot: Math.floor(n / 2) + 1,
+  }));
+  const test1 = { time_limit_s: 2700, max_attempts: 2, items };
+  const { marks } = unitTestPool(test1, (f) => packs[f]);
+  assert.equal(marks, 40);
+  assert.deepEqual(unitTestSizeProblems(test1, marks), []);
 });

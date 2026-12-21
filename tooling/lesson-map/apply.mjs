@@ -7,7 +7,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CHAPTER_EXAM_SIZES, LESSON_MIN_QUIZ } from './build.mjs';
+import {
+  CHAPTER_EXAM_SIZES,
+  LESSON_MIN_QUIZ,
+} from '../../packages/shared/src/lesson-pack/course-rules.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const yearDir = path.join(root, 'content/year-8');

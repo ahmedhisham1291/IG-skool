@@ -7,20 +7,17 @@ import { fileURLToPath } from 'node:url';
 import { BOOKS, OLD_BOOK, UNPLACED_PILOTS } from './books.mjs';
 import { RULES, RECAP_L8_CHECK, any } from './rules.mjs';
 import { toMarkdown } from './markdown.mjs';
+// A chapter exam takes the biggest of CHAPTER_EXAM_SIZES whose marks the chapter's pool of exam
+// questions can fill; below the smallest, the exam stays hidden. A one-topic lesson is shown once
+// its quiz has LESSON_MIN_QUIZ questions (one with its own video sooner, its quiz coming).
+import {
+  CHAPTER_EXAM_SIZES,
+  LESSON_MIN_QUIZ,
+} from '../../packages/shared/src/lesson-pack/course-rules.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const yearDir = path.join(root, 'content/year-8');
 const outFile = path.join(yearDir, 'lesson-map.json');
-
-// Proposed size of a chapter exam (data; the owner may change it): the biggest size whose marks
-// the chapter's pool of exam questions can fill. Below the smallest, the exam stays hidden.
-export const CHAPTER_EXAM_SIZES = [
-  { marks: 40, time_limit_s: 45 * 60, max_attempts: 2 },
-  { marks: 30, time_limit_s: 35 * 60, max_attempts: 2 },
-];
-// Fewest quiz questions a one-topic lesson needs before it is shown to kids (a lesson with its
-// own video is shown with fewer, its quiz coming).
-export const LESSON_MIN_QUIZ = 3;
 
 const shortBook = (title) => `L${title.replace(/\D/g, '')}`;
 

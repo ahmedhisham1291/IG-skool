@@ -29,8 +29,7 @@ import {
   packPictureLinks,
 } from '../../packages/shared/src/lesson-pack/pictures.ts';
 import {
-  LESSON_ASSESSMENT_MIN_QUESTIONS,
-  LESSON_EXAM_MARKS,
+  CHAPTER_EXAM_SIZES,
   LESSON_MIN_QUIZ,
 } from '../../packages/shared/src/lesson-pack/course-rules.ts';
 import { groupSlots, poolReport } from '../../packages/shared/src/pools/index.ts';
@@ -231,10 +230,9 @@ export function packTexts(pack) {
 
 /**
  * The owner's size rules for a lesson under content/ (docs/adr/0112): a one-topic lesson has a
- * quiz of at least LESSON_MIN_QUIZ questions (none while it is coming soon, docs/adr/0117); a
- * recap item has neither quiz nor exam; a lesson exam
- * left from before the chapter exams holds at least LESSON_ASSESSMENT_MIN_QUESTIONS questions and
- * exactly LESSON_EXAM_MARKS marks (an item's own `marks`, else its question's, else 1).
+ * quiz of at least LESSON_MIN_QUIZ questions (none while it is coming soon, docs/adr/0117) and no
+ * exam: its exam questions go to its chapter's unit-test.json; a recap item has neither quiz nor
+ * exam.
  */
 export function assessmentProblems(pack) {
   const problems = [];
@@ -243,6 +241,10 @@ export function assessmentProblems(pack) {
       if (pack[kind]) problems.push(`a recap item has no ${kind}; its questions go to its lessons`);
     return problems;
   }
+  if (pack.exam)
+    problems.push(
+      'a one-topic lesson has no exam (docs/adr/0112); its questions go to the chapter exam (unit-test.json)',
+    );
   // A coming-soon lesson (docs/adr/0117) has no quiz or exam yet; the pack schema refuses one, so
   // a quiz of 1 or 2 questions is never published by marking its lesson coming soon.
   if (pack.lesson?.coming_soon === true) return problems;
@@ -253,18 +255,6 @@ export function assessmentProblems(pack) {
   if (quiz < LESSON_MIN_QUIZ)
     problems.push(`the quiz has ${quiz} questions; a lesson needs at least ${LESSON_MIN_QUIZ}`);
   problems.push(...poolReport(quizItems, 'quiz').problems.map((p) => `quiz: ${p}`));
-  if (!pack.exam) return problems;
-  const count = pack.exam.questions?.length ?? 0;
-  if (count < LESSON_ASSESSMENT_MIN_QUESTIONS)
-    problems.push(
-      `the exam has ${count} questions; a lesson exam needs at least ${LESSON_ASSESSMENT_MIN_QUESTIONS}`,
-    );
-  const total = pack.exam.questions.reduce(
-    (sum, item) => sum + (item.marks ?? marksOf.get(item.ref) ?? 1),
-    0,
-  );
-  if (total !== LESSON_EXAM_MARKS)
-    problems.push(`the exam totals ${total} marks; a lesson exam totals ${LESSON_EXAM_MARKS}`);
   return problems;
 }
 
@@ -297,6 +287,21 @@ export function unitTestPool(test, packOf) {
     };
   });
   return poolReport(items, 'chapterExam');
+}
+
+const sizeText = (s) =>
+  `${s.marks} marks, ${s.time_limit_s} s (${s.time_limit_s / 60} minutes) and ${s.max_attempts} attempts`;
+
+/**
+ * A chapter exam is one of CHAPTER_EXAM_SIZES (CLAUDE.md, Product rules): its marks a try (`marks`,
+ * one question per slot, as unitTestPool counts them), its `time_limit_s` and its `max_attempts`.
+ */
+export function unitTestSizeProblems(test, marks) {
+  const size = { marks, time_limit_s: test.time_limit_s, max_attempts: test.max_attempts };
+  if (CHAPTER_EXAM_SIZES.some((s) => Object.keys(s).every((k) => s[k] === size[k]))) return [];
+  return [
+    `the chapter exam has ${sizeText(size)}; a chapter exam has ${CHAPTER_EXAM_SIZES.map(sizeText).join(', or ')} (CHAPTER_EXAM_SIZES)`,
+  ];
 }
 
 // A plain letter outside maths, optionally in brackets or with a dot: `a`, `(b)`, `C.`. Point
@@ -447,6 +452,7 @@ function main() {
     if (textsOf === unitTestTexts) {
       const report = unitTestPool(parsed, (folder) => readPack(join(dirname(file), folder)));
       for (const p of report.problems) failures.push(`${where}: ${p}`);
+      for (const p of unitTestSizeProblems(parsed, report.marks)) failures.push(`${where}: ${p}`);
       for (const w of report.warnings) warnings.push(`${where} ${w}`);
     }
     for (const p of questionProblems(parsed.questions)) failures.push(`${where} ${p}`);

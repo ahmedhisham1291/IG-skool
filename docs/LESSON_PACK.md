@@ -388,13 +388,15 @@ before.
 ```
 
 Sizes for content under `content/` (`packages/shared/src/pools/rules.ts`, checked by the content
-check once a quiz or exam uses slots):
+check once a quiz or exam uses slots; the chapter exam's marks, minutes and attempts are
+`CHAPTER_EXAM_SIZES` in `packages/shared/src/lesson-pack/course-rules.ts`, checked on every
+`unit-test.json`):
 
 | | Shown per try | Alternatives per slot |
 | --- | --- | --- |
 | Lesson quiz | 8 slots | at least 2, 3 preferred |
 | Chapter exam (`unit-test.json`) | 40 marks, 45 minutes, 2 attempts | at least 2, so both attempts are fully different |
-| Chapter exam of a smaller chapter | 30 marks, 35 minutes (`2100`), 2 attempts; never below 30 marks (the owner's rule; the pool check warns on other than 40) | at least 2 |
+| Chapter exam of a smaller chapter | 30 marks, 35 minutes (`2100`), 2 attempts; never below 30 marks (the owner's rule; the content check fails any other size) | at least 2 |
 
 The alternatives of a slot must carry the same marks (the pack schema, the content check and the
 database refuse otherwise). The quiz's size for the course rules is its number of slots.

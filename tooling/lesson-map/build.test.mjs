@@ -7,7 +7,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { examItems } from './apply.mjs';
-import { CHAPTER_EXAM_SIZES, LESSON_MIN_QUIZ } from './build.mjs';
+import {
+  CHAPTER_EXAM_SIZES,
+  LESSON_MIN_QUIZ,
+} from '../../packages/shared/src/lesson-pack/course-rules.ts';
 import { esc } from './markdown.mjs';
 import { comingSoonPack, fill } from './fill.mjs';
 
