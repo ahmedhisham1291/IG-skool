@@ -284,10 +284,11 @@ section "End-of-unit tests"; docs/adr/0112). Do not write an `exam` in a lesson 
   Write `"time_limit_s"` and `"max_attempts"` in every `unit-test.json`; never rely on the default.
 - Enforced: the content check (`node tooling/content-check/check.mjs`, CI) fails a one-topic pack
   that is not coming soon and whose quiz has fewer than 3 questions (`LESSON_MIN_QUIZ` in
-  `packages/shared/src/lesson-pack/course-rules.ts`; slots count once each). With slots it fails a
-  slot with fewer than 2 alternatives and warns on fewer than preferred, on a quiz of other than 8
-  slots and on a chapter exam of other than 40 marks a try (`packages/shared/src/pools/rules.ts`).
-  The level mix is by eye.
+  `packages/shared/src/lesson-pack/course-rules.ts`; slots count once each), and one with an exam.
+  It fails a `unit-test.json` that is not one of the two chapter exam sizes in marks a try,
+  `time_limit_s` and `max_attempts` (`CHAPTER_EXAM_SIZES`, same file). With slots it fails a slot
+  with fewer than 2 alternatives and warns on fewer than preferred and on a quiz of other than 8
+  slots (`packages/shared/src/pools/rules.ts`). The level mix is by eye.
 - A single-choice question is worth 1 mark. The content check warns (does not fail) on one worth
   more, in the question or in its quiz or exam item.
 - The four lessons have 32 to 37 questions in their packs.
@@ -877,11 +878,11 @@ in the same pull request.
 | Rule | Enforced by |
 | --- | --- |
 | Built from the lessons' spare questions | check (spares only without `reuse`) |
-| 40 marks a try, or 30 for a smaller chapter; never below 30 | by eye; the content check warns on a pooled exam of other than 40 |
+| 40 marks a try, or 30 for a smaller chapter; never below 30 | the content check (`CHAPTER_EXAM_SIZES`; a slot counts once) |
 | Every lesson of the unit represented, in balance | by eye |
 | Ordered easier to harder (`level-1` first, `level-3` last) | by eye |
-| `"max_attempts": 2` | by eye |
-| `time_limit_s`: `2700` (45 minutes) for 40 marks, `2100` (35 minutes) for 30 | by eye |
+| `"max_attempts": 2` | the content check |
+| `time_limit_s`: `2700` (45 minutes) for 40 marks, `2100` (35 minutes) for 30 | the content check |
 | No "always, sometimes or never true" questions | by eye |
 
 ### Example (shortened)

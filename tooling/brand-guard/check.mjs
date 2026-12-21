@@ -25,7 +25,10 @@ export const FORBIDDEN = [
   /\bStage [1-9]\b/,
 ];
 
-/** Files and folders that hold user-facing or store-facing text (lesson packs and videos too). */
+/**
+ * Files and folders that hold user-facing or store-facing text: lesson packs, the video renderers
+ * and the rich videos' cast (drawn into every video), and the lab kit (bundled into lesson labs).
+ */
 export const CHECKED = [
   'apps/mobile/src',
   'apps/mobile/app',
@@ -37,6 +40,9 @@ export const CHECKED = [
   'supabase/templates',
   'content',
   'tooling/lesson-video/src',
+  'tooling/rich-video/src',
+  'tooling/rich-video/cast',
+  'tooling/labs/kit',
   'README.md',
 ];
 

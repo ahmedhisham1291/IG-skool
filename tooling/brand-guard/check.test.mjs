@@ -94,3 +94,24 @@ test('strips SQL comments and keeps strings and line numbers', () => {
 test('the user-facing files of the repository are clean', () => {
   assert.deepEqual(check(resolve(import.meta.dirname, '..', '..')), []);
 });
+
+test('checks the rich videos and the lab kit, whose words reach kids inside videos and labs', () => {
+  // Built from parts, so that the guard's own search never meets the whole name in this file.
+  const board = ['Cam', 'bridge'].join('');
+  const root = mkdtempSync(join(tmpdir(), 'brand-guard-'));
+  try {
+    for (const dir of ['tooling/rich-video/src', 'tooling/rich-video/cast', 'tooling/labs/kit'])
+      mkdirSync(join(root, dir), { recursive: true });
+    writeFileSync(join(root, 'tooling/rich-video/src', 'page.mjs'), `const t = '${board}';\n`);
+    writeFileSync(join(root, 'tooling/rich-video/cast', 'title.js'), `\nshow('${board} maths');\n`);
+    writeFileSync(join(root, 'tooling/labs/kit', 'kit.css'), `/* ${board} */\n`);
+    writeFileSync(join(root, 'tooling/labs/kit', 'kit.js'), 'export const ok = 1;\n');
+    assert.deepEqual(check(root).sort(), [
+      `tooling/labs/kit/kit.css:1: "${board}"`,
+      `tooling/rich-video/cast/title.js:2: "${board}"`,
+      `tooling/rich-video/src/page.mjs:1: "${board}"`,
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
