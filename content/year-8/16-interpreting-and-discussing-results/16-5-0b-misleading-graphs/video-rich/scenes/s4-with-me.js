@@ -39,6 +39,7 @@
         tNobody = S.said('Nobody can tell'),
         tNeeds = S.said('A bar chart needs');
       const part2 = t > tLabels - 0.2;
+      const dx = 300 * (1 - W.fadeIn(t, tFix - 0.6, 0.8));
       let s = Board.board(t, { label: part2 ? 'Check 3: the labels' : 'Check 2: the scale' });
       s += HUD.banner(t, 0.3, 'Your go, with me', { size: 64, y: 480, x: 960, out: tScale + 1.0 });
       // check two: the uneven scale, then the fixed one
@@ -88,6 +89,8 @@
           tone: 'brass',
           size: 34,
         });
+        // centred on the board until the fixed axis comes in beside it
+        a = `<g transform="translate(${dx.toFixed(1)},0)">${a}</g>`;
         // the fixed axis
         const f = { ...Ch.BIG, x: 1340, y: 800, w: 480, h: 540, max: 100, tick: 20, ts: 40 };
         const kf = W.fadeIn(t, tFix, 0.5);
@@ -148,7 +151,7 @@
         [0, P('present', 'proud', 20)],
         [tWrong, P('think', 'puzzled', 15)],
       ]);
-      s += Board.kid(t, 'yassin', yPose, { x: 1060, a: tMarks, out: tTwice - 0.3 });
+      s += Board.kid(t, 'yassin', yPose, { x: 1060 + dx, a: tMarks, out: tTwice - 0.3 });
       s += Board.kid(
         t,
         'layla',

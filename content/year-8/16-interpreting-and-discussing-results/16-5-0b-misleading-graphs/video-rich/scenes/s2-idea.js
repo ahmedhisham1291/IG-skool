@@ -76,7 +76,9 @@
             fill: W.INK2,
             out: tCut - 0.3,
           });
-          a += `<g opacity="${kf.toFixed(3)}">${c}</g>`;
+          // centred on the board until Yassin's chart comes in beside it
+          const dx = 430 * (1 - W.fadeIn(t, tYv - 0.6, 0.8));
+          a += `<g opacity="${kf.toFixed(3)}" transform="translate(${dx.toFixed(1)},0)">${c}</g>`;
         }
         // Yassin's chart, from 60
         const cut = { ...Ch.BIG, x: 1220, y: 790, w: 560, h: 490, min: ST.start, max: 74, tick: 2 };

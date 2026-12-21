@@ -111,7 +111,7 @@
           { size: 44, fill: W.GREEN_D },
         );
         // the chart of the question: the axis start unknown until s is found
-        const o = { ...Ch.BIG, x: 1300, y: 780, w: 480, h: 480, min: B.s, max: B.hi, tick: 5 };
+        const o = { ...Ch.BIG, x: 1240, y: 830, w: 560, h: 560, min: B.s, max: B.hi, tick: 5 };
         o.labels = ['A', 'B'];
         o.ratio = 0.55;
         o.noNumbers = t < tSo;
@@ -162,7 +162,7 @@
       ]);
       s += Board.kid(t, 'yassin', yPose, { x: 1830, h: 200, a: tTwelve, out: tMore + 2 });
       s += Board.kid(t, 'youssef', H('marker', 'determined', 25), {
-        x: 1000,
+        x: 880,
         h: 210,
         a: tCall,
         out: tSo + 1.5,
