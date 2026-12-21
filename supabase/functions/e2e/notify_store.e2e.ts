@@ -63,23 +63,26 @@ Deno.test('notify store: closeAbandonedEvents closes only events at their last t
 
 const SEED_LESSON = '00000000-0000-4000-8300-000000000001';
 
-/** One parent with `kids` kids, made by SQL as the database owner (no function, no email). */
-async function bigFamily(kids: number): Promise<{ parent: string; tag: string }> {
+/** The family kid limit (family.max_kids, 8) holds for SQL inserts too: a trigger keeps it. */
+const KIDS_PER_FAMILY = 8;
+
+/** `kids` kids in families of eight, made by SQL as the database owner (no function, no email). */
+async function manyKids(kids: number): Promise<string> {
   const tag = unique('aud');
-  const user = (id: string, meta: string, email: string) =>
+  const users = (rows: string) =>
     `insert into auth.users (instance_id, id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
-     select '00000000-0000-0000-0000-000000000000', ${id}, 'authenticated', 'authenticated', ${email}, ${meta}, '{}'::jsonb, now(), now()`;
-  const parent = await sql(
-    `${user('gen_random_uuid()', `'{"role":"parent"}'::jsonb`, `'${tag}-parent@test.invalid'`)} returning id`,
-  );
+     select '00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated', ${rows}`;
+  const families = Math.ceil(kids / KIDS_PER_FAMILY);
   await sql(
-    `${user(
-      'gen_random_uuid()',
-      `jsonb_build_object('role', 'kid', 'username', '${tag}_' || g, 'parent_id', '${parent}', 'display_name', 'Kid ' || g)`,
-      `'kid-' || replace(gen_random_uuid()::text, '-', '') || '@kids.igskool.invalid'`,
-    )} from generate_series(1, ${kids}) g`,
+    `${users(`'${tag}-p' || n || '@test.invalid', '{"role":"parent"}'::jsonb, '{}'::jsonb, now(), now()
+      from generate_series(1, ${families}) n`)};
+     ${users(`'kid-' || replace(gen_random_uuid()::text, '-', '') || '@kids.igskool.invalid',
+      jsonb_build_object('role', 'kid', 'username', '${tag}_' || g, 'parent_id', p.id, 'display_name', 'Kid ' || g),
+      '{}'::jsonb, now(), now()
+      from generate_series(1, ${kids}) g
+      join auth.users p on p.email = '${tag}-p' || ((g - 1) / ${KIDS_PER_FAMILY} + 1) || '@test.invalid'`)}`,
   );
-  return { parent, tag };
+  return tag;
 }
 
 // F-4: the real Data API cuts every answer at max_rows (1,000). A new lesson names every kid, so
@@ -92,7 +95,8 @@ Deno.test('notify store: the audience of a new lesson is read whole past 1,000 k
     't',
     'the seed lesson is one a lesson_published event names kids for',
   );
-  const { parent } = await bigFamily(1001);
+  const tag = await manyKids(1001);
+  const parents = `select id from auth.users where email like '${tag}-p%'`;
   try {
     const audience = await store.audience({
       id: crypto.randomUUID(),
@@ -108,19 +112,19 @@ Deno.test('notify store: the audience of a new lesson is read whole past 1,000 k
     assert.ok(total > 1000, `the stack has ${total} recipients`);
     assert.equal(audience.length, total, 'every recipient the database names');
     assert.equal(new Set(audience.map((r) => r.user_id)).size, total, 'each once');
-    const mine = (await sql(`select id from public.profiles where parent_id = '${parent}'`)).split(
-      '\n',
-    );
+    const mine = (
+      await sql(`select id from public.profiles where parent_id in (${parents})`)
+    ).split('\n');
     assert.equal(mine.length, 1001);
     const read = new Set(audience.map((r) => r.user_id));
     assert.ok(
       mine.every((id) => read.has(id)),
-      'all 1,001 kids of the family',
+      'all 1,001 kids made here',
     );
   } finally {
     await sql(
-      `delete from auth.users where id in (select id from public.profiles where parent_id = '${parent}');
-       delete from auth.users where id = '${parent}'`,
+      `delete from auth.users where id in (select id from public.profiles where parent_id in (${parents}));
+       delete from auth.users where id in (${parents})`,
     );
   }
 });
