@@ -552,3 +552,26 @@ jobs:
       # under auditConfig.ignoreGhsas, each with a reason.
       - name: Audit dependencies
         run: pnpm audit --audit-level high
+
+  # The Node setup of the production gate jobs ("Production environment", "Production follows
+  # CI", "Production panel"), run here on a real runner: those jobs have no pnpm and install no
+  # packages, and they run on main only, so this is where a broken setup shows first.
+  production-node:
+    name: production-node
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+      # Loads the gate scripts as those jobs do (no packages, no secret, nothing changed): an
+      # import from node_modules would fail here.
+      - name: Load the gate scripts
+        run: |
+          node --version
+          node --input-type=module -e "await import('./scripts/app-update/production-follows-ci.mjs'); await import('./scripts/app-update/server-check.mjs');"
