@@ -1,16 +1,18 @@
 // Scene 3, worked example (exam level): Eslam's seven games 4, 20, 9, 18, 6, 22, 5. Mean 84 / 7 =
 // 12 (divide by seven, not five); range 22 - 4 = 18. Compare one statistic at a time: means 13
 // and 12 (Hadeer one point more per game on average); ranges 3 and 18 (Eslam more varied, Hadeer
-// more consistent). Both dot plots on one scale.
+// more consistent). Both dot plots on one scale, across the board.
 (() => {
   const W = Work;
-  const { P, H, by, ink } = St;
+  const { P, by, ink } = St;
   const { hadeer: Hd, eslam: Es } = D;
+  const J = (size, fill = W.INK) => ({ fam: 'Jost', weight: 600, size, fill });
   const WORDS = ['four', 'twenty', 'nine', 'eighteen', 'six', 'twenty-two', 'five'];
   Lesson.add({
     id: 's3',
     draw(t, S) {
-      const tScores = S.said('His scores'),
+      const tWork = S.said('Work out the mean'),
+        tScores = S.said('His scores'),
         tAdd = S.said('Add them up'),
         tSeven = S.said('so divide by seven'),
         tDiv = S.said('Eighty-four divided by seven'),
@@ -21,113 +23,104 @@
         tAvg = S.said('On average, Hadeer'),
         tRanges = S.said('The ranges: Hadeer'),
         tVaried = S.said("Eslam's scores are far"),
-        tNotice = S.said('Notice the wording'),
-        tNever = S.said('Never mix them up');
+        tNotice = S.said('Notice the wording');
       const seq = [];
       WORDS.forEach((w, i) => seq.push(S.said(w, i ? seq[i - 1] + 0.01 : tScores)));
-      const poses = {
-        hadeer: by(t, [
-          [0, P('armsFolded', 'listening', 15)],
-          [tAvg, P('handsOnHips', 'smug', 15)],
-          [tNotice, P('stand', 'listening', 15)],
-        ]),
-        eslam: by(t, [
-          [0, P('count', 'determined', 10)],
-          [tDiv, P('stand', 'listening', 10)],
-          [tAvg, P('think', 'puzzled', 10)],
-          [tVaried, P('shrug', 'deadpan', 10)],
-        ]),
-        aya: by(t, [
-          [0, H('clipboard', 'listening', -20)],
-          [tCmp, P('present', 'explaining', 55)],
-          [tNotice, P('count', 'explaining', -20)],
-        ]),
-      };
-      let s = St.room(t, S, poses);
-      s += W.sheet(1020, 40, 840, 880, W.fadeIn(t, 0.2, 0.5));
-      s += W.head(1060, 96, 'Exam practice', "Eslam's seven games", W.fadeIn(t, 0.3), { size: 38 });
-      // the working, then the comparison table
+      let s = Board.board(t, { label: 'Exam practice' });
+      // the working: mean on the left, range on the right
       const k1 = 1 - W.fadeIn(t, tCmp - 0.2, 0.5);
       if (k1 > 0) {
-        let a = SD.chips(t, Es.values, 1070, 250, { show: (i) => seq[i], w: 92, gap: 14 });
-        a += ink(t, tAdd, 1080, 350, `Mean:  ${Es.values.join(' + ')} = ${Es.total}`, {
-          fam: 'Jost',
-          weight: 600,
-          size: 30,
+        let a = ink(t, 0.2, 88, 160, "Eslam's seven games", J(56));
+        a += ink(
+          t,
+          tWork,
+          88,
+          230,
+          'Work out the mean and the range, and use them to compare the two players.',
+          {
+            size: 40,
+            fill: W.INK2,
+          },
+        );
+        a += SD.chips(t, Es.values, 110, 380, {
+          show: (i) => seq[i],
+          w: 150,
+          gap: 24,
+          h: 110,
+          size: 72,
+          hl: (i) =>
+            t > tRange && (Es.values[i] === Es.max || Es.values[i] === Es.min) ? W.BRASS : null,
         });
-        a += ink(t, tSeven, 1080, 400, `${Es.n} games, so divide by ${Es.n}`, {
-          size: 28,
-          fill: W.BRASS_D,
-          weight: 600,
-        });
-        a += ink(t, tDiv, 1080, 450, `${Es.total} ÷ ${Es.n} = ${Es.mean} points a game`, {
-          fam: 'Jost',
-          weight: 600,
-          size: 32,
-          fill: W.SKY_D,
-        });
-        a += ink(t, tRange, 1080, 520, `Range:  largest ${Es.max}, smallest ${Es.min}`, {
-          fam: 'Jost',
-          weight: 600,
-          size: 30,
-        });
-        a += ink(t, tMinus, 1080, 570, `${Es.max} − ${Es.min} = ${Es.range}`, {
-          fam: 'Jost',
-          weight: 600,
-          size: 32,
-          fill: W.BRASS_D,
-        });
+        a += ink(t, tAdd, 110, 530, `Add:  ${Es.values.join(' + ')} = ${Es.total}`, J(44));
+        a += ink(
+          t,
+          tSeven,
+          110,
+          610,
+          `${Es.n} games, so ÷ ${Es.n}, not ÷ ${Hd.n}`,
+          J(48, W.BRASS_D),
+        );
+        a += ink(t, tDiv, 110, 710, `Mean = ${Es.total} ÷ ${Es.n} = ${Es.mean}`, J(64, W.SKY_D));
+        a += ink(t, tDiv + 0.8, 110, 780, 'points a game', { size: 40, fill: W.SKY_D });
+        a += `<path d="M 1060 470 V 800" stroke="${W.LINE}" stroke-width="3" opacity="${W.fadeIn(t, tRange).toFixed(3)}"/>`;
+        a += ink(t, tRange, 1110, 530, `Largest:  ${Es.max}`, J(52));
+        a += ink(t, tRange + 1.2, 1110, 610, `Smallest:  ${Es.min}`, J(52));
+        a += ink(
+          t,
+          tMinus,
+          1110,
+          710,
+          `Range = ${Es.max} − ${Es.min} = ${Es.range}`,
+          J(64, W.BRASS_D),
+        );
         s += `<g opacity="${k1.toFixed(3)}">${a}</g>`;
       }
+      // the comparison: the table, one statistic at a time, and both dot plots
       const k2 = W.fadeIn(t, tCmp, 0.5);
       if (k2 > 0) {
         let a = '';
-        const rowY = [250, 310];
-        a += ink(t, tCmp, 1080, 200, 'Player', { size: 24, fill: W.INK2 });
-        a += ink(t, tCmp, 1300, 200, 'Mean', { size: 24, fill: W.INK2 });
-        a += ink(t, tCmp, 1460, 200, 'Range', { size: 24, fill: W.INK2 });
+        const COLX = [110, 560, 860];
+        const lit = (x, from, to) =>
+          t > from && t < to
+            ? `<rect x="${x - 30}" y="190" width="240" height="240" rx="20" fill="#FBF4E6" opacity="${W.fadeIn(t, from).toFixed(3)}"/>`
+            : '';
+        a += lit(COLX[1], tMeans, tRanges) + lit(COLX[2], tRanges, tNotice);
+        ['Player', 'Mean', 'Range'].forEach(
+          (h, i) => (a += ink(t, tCmp, COLX[i], 240, h, { size: 40, fill: W.INK2 })),
+        );
         [
           ['Hadeer', Hd, Ch.COL[1]],
           ['Eslam', Es, Ch.COL[0]],
         ].forEach(([n, st, col], i) => {
-          a += ink(t, tCmp + 0.2, 1080, rowY[i], n, {
-            fam: 'Jost',
-            weight: 600,
-            size: 34,
-            fill: col,
-          });
-          a += ink(t, tMeans + i * 0.6, 1300, rowY[i], String(st.mean), {
-            fam: 'Jost',
-            weight: 600,
-            size: 34,
-            fill: W.SKY_D,
-          });
-          a += ink(t, tRanges + i * 0.6, 1460, rowY[i], String(st.range), {
-            fam: 'Jost',
-            weight: 600,
-            size: 34,
-            fill: W.BRASS_D,
-          });
+          const y = 320 + i * 80;
+          a += ink(t, tCmp + 0.2, COLX[0], y, n, J(60, col));
+          a += ink(t, tMeans + i * 0.6, COLX[1], y, String(st.mean), J(60, W.SKY_D));
+          a += ink(t, tRanges + i * 0.6, COLX[2], y, String(st.range), J(60, W.BRASS_D));
         });
         a += ink(
           t,
           tAvg,
-          1080,
-          400,
-          `Means: on average, Hadeer scored ${Hd.mean - Es.mean} point more per game.`,
-          { size: 26 },
+          1150,
+          260,
+          `Means: Hadeer scored ${Hd.mean - Es.mean} point more`,
+          J(40, W.SKY_D),
         );
-        a += ink(t, tVaried, 1080, 446, "Ranges: Eslam's scores are more varied;", { size: 26 });
-        a += ink(t, tVaried, 1080, 482, "Hadeer's are more consistent.", { size: 26 });
-        a += SD.dotplot(t, Hd.values, 1200, 610, 600, 0, 25, {
-          a: tRanges,
+        a += ink(t, tAvg, 1150, 310, 'per game, on average.', J(40, W.SKY_D));
+        a += ink(t, tVaried, 1150, 380, "Ranges: Eslam's scores are", J(40, W.BRASS_D));
+        a += ink(t, tVaried, 1150, 430, "more varied; Hadeer's are", J(40, W.BRASS_D));
+        a += ink(t, tVaried, 1150, 480, 'more consistent.', J(40, W.BRASS_D));
+        const dp = { z: 1.4, tick: 5 };
+        a += SD.dotplot(t, Hd.values, 320, 680, 1450, 0, 25, {
+          ...dp,
+          a: tCmp + 0.4,
           label: 'Hadeer',
           col: Ch.COL[1],
           rangeAt: tRanges + 0.6,
           rangeText: `range ${Hd.range}`,
         }).svg;
-        a += SD.dotplot(t, Es.values, 1200, 750, 600, 0, 25, {
-          a: tRanges,
+        a += SD.dotplot(t, Es.values, 320, 820, 1450, 0, 25, {
+          ...dp,
+          a: tCmp + 0.4,
           label: 'Eslam',
           col: Ch.COL[0],
           rangeAt: tRanges + 1.2,
@@ -135,14 +128,29 @@
         }).svg;
         a += HUD.timedPill(
           t,
-          1440,
-          885,
-          'Mean: who scores more.  Range: who is more consistent.',
+          960,
+          548,
+          'Mean: who scores more.   Range: who is more consistent.',
           tNotice + 0.4,
-          { tone: 'brass', size: 24 },
+          {
+            tone: 'brass',
+            size: 36,
+          },
         );
         s += `<g opacity="${k2.toFixed(3)}">${a}</g>`;
       }
+      // one small kid at a time
+      s += Board.kid(t, 'eslam', by(t, [[0, P('count', 'determined', -25)]]), {
+        x: 1810,
+        a: tScores,
+        out: tSeven,
+      });
+      s += Board.kid(t, 'hadeer', P('handsOnHips', 'smug', -25), {
+        x: 1830,
+        h: 200,
+        a: tAvg,
+        out: tRanges,
+      });
       return s;
     },
   });

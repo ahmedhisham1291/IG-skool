@@ -46,11 +46,13 @@ window.Kids = (() => {
       : null;
     return { x, pose, moving };
   }
-  // Props drawn as hand items (centred, about 40 units across): a phone, a clipboard, a marker.
+  // Props drawn as hand items (centred, about 40 units across): a phone, a clipboard, a marker,
+  // a basketball (orange with its black seams).
   const PROPS = {
     phone: `<rect x="-11" y="-20" width="22" height="40" rx="5" fill="#1B2A3F" stroke="${OUT}" stroke-width="3"/><rect x="-7" y="-15" width="14" height="28" rx="2" fill="#3E6A9A"/>`,
     clipboard: `<rect x="-20" y="-26" width="40" height="52" rx="4" fill="#B9814B" stroke="${OUT}" stroke-width="3"/><rect x="-15" y="-18" width="30" height="40" rx="2" fill="#FFFFFF"/><rect x="-8" y="-29" width="16" height="8" rx="2" fill="#8C96A3" stroke="${OUT}" stroke-width="2"/><path d="M -10 -8 H 10 M -10 0 H 10 M -10 8 H 6" stroke="#9AA6B5" stroke-width="2.5"/>`,
     marker: `<rect x="-5" y="-22" width="10" height="40" rx="3" fill="#1C3D66" stroke="${OUT}" stroke-width="2.5"/><rect x="-5" y="-22" width="10" height="10" rx="3" fill="#C9A35B"/>`,
+    ball: `<circle r="20" fill="#E8692E" stroke="${OUT}" stroke-width="3"/><path d="M -20 0 H 20 M 0 -20 V 20 M -13 -15 Q -4 0 -13 15 M 13 -15 Q 4 0 13 15" fill="none" stroke="${OUT}" stroke-width="2.5"/>`,
   };
   const holding = (item, base = 'holdItem') => ({
     ...Cast.pose(base),

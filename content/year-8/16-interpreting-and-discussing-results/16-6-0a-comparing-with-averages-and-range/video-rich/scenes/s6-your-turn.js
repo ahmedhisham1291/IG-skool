@@ -1,10 +1,14 @@
 // Scene 6, your turn, exam style [5]: Team X 1, 3, 2, 4, 0 and Team Y 3, 2, 4, 3, 3, 3. (a) means
-// 10 / 5 = 2 and 18 / 6 = 3 [2]; (b) ranges 4 - 0 = 4 and 4 - 2 = 2 [1]; (c) Y scored more on
-// average (one more per match) and is more consistent (smaller range) [2]. A 5-second pause first.
+// 10 / 5 = 2 and 18 / 6 = 3; (b) ranges 4 - 0 = 4 and 4 - 2 = 2; (c) Y scored more on average
+// (one more goal per match) and is more consistent (smaller range). A 5-second pause first.
+// The full-width exam sheet: the question on top, the three parts in three columns, each answer
+// under its part; the pause card sits where the answers will come.
 (() => {
   const W = Work;
-  const { P, by, ink } = St;
+  const { ink } = St;
   const { teamX: X, teamY: Y } = D;
+  const J = (size, fill = W.INK) => ({ fam: 'Jost', weight: 600, size, fill });
+  const COLS = [90, 700, 1310];
   Lesson.add({
     id: 's6',
     draw(t, S) {
@@ -23,79 +27,64 @@
         tC2 = S.said('Part c', tReady),
         tAlso = S.said('Team Y also has'),
         tBoth = S.said('For both marks');
-      const poses = {
-        hadeer: by(t, [
-          [0, P('think', 'thinking', 15)],
-          [tReady, P('stand', 'listening', 15)],
-          [tBoth, P('armsFolded', 'smug', 15)],
-        ]),
-        eslam: by(t, [
-          [0, P('think', 'thinking', 10)],
-          [tReady, P('count', 'explaining', 10)],
-          [tC2, P('stand', 'listening', 10)],
-        ]),
-        aya: by(t, [
-          [0, P('think', 'thinking', -20)],
-          [tReady, P('armsFolded', 'listening', -20)],
-          [tC2, P('present', 'explaining', 55)],
-        ]),
-      };
-      let s = St.room(t, S, poses, { from: [-0.4, 1.5, -5.4], to: [-0.5, 1.45, -5.0] });
-      s += W.sheet(980, 40, 880, 880, W.fadeIn(t, 0.2, 0.5));
-      s += W.head(1020, 96, 'Exam practice', '', W.fadeIn(t, 0.3));
-      s += ink(t, tTwo, 1020, 156, '5', { fam: 'Jost', weight: 600, size: 40 });
-      s += ink(t, tTwo, 1070, 156, 'Two teams recorded the goals they scored in each match.', {
-        size: 26,
-      });
-      s += ink(t, tX, 1070, 204, `Team X (5 matches):  ${X.values.join(',  ')}`, {
-        fam: 'Jost',
-        weight: 600,
-        size: 30,
-      });
-      s += ink(t, tY, 1070, 250, `Team Y (6 matches):  ${Y.values.join(',  ')}`, {
-        fam: 'Jost',
-        weight: 600,
-        size: 30,
-      });
+      let s = Board.board(t, { label: 'Exam practice' });
+      s += ink(
+        t,
+        tTwo,
+        90,
+        170,
+        'Two five-a-side teams recorded the goals they scored in each match.',
+        {
+          size: 44,
+        },
+      );
+      s += ink(t, tX, 90, 250, `Team X (5 matches):   ${X.values.join(',  ')}`, J(52, Ch.COL[0]));
+      s += ink(t, tY, 90, 330, `Team Y (6 matches):   ${Y.values.join(',  ')}`, J(52, Ch.COL[1]));
       const parts = [
-        [tA, '(a)', 'Work out the mean for each team.', '[2]', 320],
-        [tB, '(b)', 'Work out the range for each team.', '[1]', 500],
-        [tC, '(c)', 'Use the means and the ranges to compare the teams.', '[2]', 640],
+        [tA, '(a)', '[2]', ['Work out the mean', 'for each team.']],
+        [tB, '(b)', '[1]', ['Work out the range', 'for each team.']],
+        [tC, '(c)', '[2]', ['Use the means and the ranges', 'to compare the two teams.']],
       ];
-      parts.forEach(([at, lab, q, m, y]) => {
-        s += ink(t, at, 1070, y, lab, { size: 26, weight: 600 });
-        s += ink(t, at, 1116, y, q, { size: 26 });
-        s += ink(t, at + 0.8, 1830, y, m, { anchor: 'end', size: 26, fill: W.INK2 });
+      parts.forEach(([at, lab, m, lines], i) => {
+        const x = COLS[i];
+        if (i)
+          s += `<path d="M ${x - 25} 390 V 930" stroke="${W.LINE}" stroke-width="3" opacity="${W.fadeIn(t, at).toFixed(3)}"/>`;
+        s += ink(t, at, x, 430, lab, J(44));
+        s += ink(t, at + 0.8, x + 540, 430, m, { anchor: 'end', size: 36, fill: W.INK2 });
+        lines.forEach((l, j) => (s += ink(t, at, x, 482 + j * 46, l, { size: 38 })));
       });
-      const A = (at, x, y, txt, o = {}) =>
-        ink(t, at, x, y, txt, { fam: 'Jost', weight: 600, size: 28, fill: W.SKY_D, ...o });
-      s += A(tXa + 0.3, 1116, 370, `X: ${X.total} ÷ ${X.n} = ${X.mean}`);
-      s += A(tYa + 0.3, 1116, 420, `Y: ${Y.total} ÷ ${Y.n} = ${Y.mean}`);
-      s += A(tXb + 0.3, 1116, 550, `X: ${X.max} − ${X.min} = ${X.range}`);
-      s += A(tYb + 0.3, 1450, 550, `Y: ${Y.max} − ${Y.min} = ${Y.range}`);
-      s += A(
-        tC2 + 0.4,
-        1116,
-        690,
-        `Y scored more on average: ${Y.mean - X.mean} more goal per match.`,
-        { size: 26 },
-      );
-      s += A(tAlso + 0.3, 1116, 730, 'Y has the smaller range: more consistent.', { size: 26 });
+      // the answers, each under its part
+      const [xa, xb, xc] = COLS;
+      s += ink(t, tXa + 0.3, xa, 650, `X:  ${X.total} ÷ ${X.n} = ${X.mean}`, J(56, W.SKY_D));
+      s += ink(t, tYa + 0.3, xa, 740, `Y:  ${Y.total} ÷ ${Y.n} = ${Y.mean}`, J(56, W.SKY_D));
+      s += ink(t, tXb + 0.3, xb, 650, `X:  ${X.max} − ${X.min} = ${X.range}`, J(56, W.SKY_D));
+      s += ink(t, tYb + 0.3, xb, 740, `Y:  ${Y.max} − ${Y.min} = ${Y.range}`, J(56, W.SKY_D));
       [
-        [tYa + 1, 420],
-        [tYb + 1, 550],
-        [tAlso + 1.2, 730],
+        [tC2 + 0.4, 'Y scored more on average:'],
+        [tC2 + 0.4, `${Y.mean - X.mean} more goal per match.`],
+        [tAlso + 0.3, 'Y has the smaller range,'],
+        [tAlso + 0.3, 'so it is more consistent.'],
       ].forEach(
-        ([at, y]) => (s += ink(t, at, 1830, y, '✓', { anchor: 'end', size: 30, fill: W.GREEN_D })),
+        ([at, l], j) => (s += ink(t, at, xc, 640 + j * 56 + (j > 1 ? 30 : 0), l, J(38, W.SKY_D))),
       );
-      s += HUD.pauseCard(t, tPause, 5, 540, 300);
+      [
+        [tYa + 1, xa, 740],
+        [tYb + 1, xb, 740],
+        [tAlso + 1.2, xc, 838],
+      ].forEach(
+        ([at, x, y]) => (s += ink(t, at, x + 540, y, '✓', { anchor: 'end', ...J(48, W.GREEN_D) })),
+      );
+      s += HUD.pauseCard(t, tPause, 5, 960, 720);
       s += HUD.timedPill(
         t,
-        1420,
-        860,
+        960,
+        890,
         '(c): one comparison with the means, one with the ranges',
         tBoth,
-        { tone: 'green', size: 24 },
+        {
+          tone: 'green',
+          size: 32,
+        },
       );
       return s;
     },

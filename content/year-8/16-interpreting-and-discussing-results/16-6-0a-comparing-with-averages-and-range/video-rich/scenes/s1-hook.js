@@ -1,14 +1,24 @@
 // Scene 1, hook: one place left in the Year 8 basketball final. Eslam: 84 points this season to
 // Hadeer's 65. But Hadeer played 5 games and Eslam 7: totals from different numbers of games tell
 // you very little. Compare with an average and the range.
+// Scene mode first (docs/RICH_VIDEO_LAYOUT.md): basketball practice on the school court, full
+// screen, the names and the facts written on the court as the voice says them; then the team
+// sheet fills the board.
 (() => {
   const W = Work;
   const { P, H, by, ink } = St;
   const { hadeer: Hd, eslam: Es } = D;
+  const J = (size, fill = W.INK) => ({ fam: 'Jost', weight: 600, size, fill });
+  // where each kid stands on the court (x, z in metres)
+  const SPOT = { hadeer: [-1.7, 0.5], eslam: [0, 0.1], aya: [1.7, 0.5] };
   Lesson.add({
     id: 's1',
     draw(t, S) {
-      const tTwo = S.said('Two players want it'),
+      const tThu = S.said('The Year eight team'),
+        tPlace = S.said('and there is one place'),
+        tTwo = S.said('Two players want it'),
+        tHadN = S.said('Hadeer and Eslam'),
+        tEsN = S.said('Eslam.', tHadN),
         tAya = S.said('Aya is captain'),
         tCase = S.said('Eslam has already'),
         tPts = S.said('Eighty-four points'),
@@ -19,83 +29,104 @@
         tSeven = S.said('Eslam played seven'),
         tLittle = S.said('Comparing totals'),
         tFair = S.said('To compare two sets');
-      const poses = {
-        hadeer: by(t, [
-          [0, P('stand', 'listening', 15)],
-          [tCase, P('armsFolded', 'deadpan', 20)],
-          [tFive, P('stand', 'listening', 15)],
-        ]),
-        eslam: by(t, [
-          [0, P('stand', 'determined', 10)],
-          [tCase, P('count', 'smug', 10)],
-          [tDone, P('armsFolded', 'smug', 10)],
-          [tNot, P('stand', 'puzzled', 10)],
-        ]),
-        aya: by(t, [
-          [0, H('clipboard', 'listening', -20)],
-          [tNot, P('present', 'determined', 55)],
-          [tLittle, H('clipboard', 'thinking', -20)],
-          [tFair, P('present', 'explaining', 55)],
-        ]),
-      };
-      let s = St.room(t, S, poses);
-      const kc = W.fadeIn(t, tTwo, 0.5);
-      if (kc > 0) {
-        let a = W.sheet(1080, 60, 780, 820, 1);
-        a += W.head(1120, 116, 'Team sheet: Thursday final', 'One place left', 1, { size: 40 });
-        a += ink(t, tTwo, 1120, 240, 'Hadeer', {
-          fam: 'Jost',
-          weight: 600,
-          size: 44,
-          fill: Ch.COL[1],
+      const SWITCH = tCase - 0.3;
+      let s = '';
+      // the court, full screen, with the kids at practice
+      if (t < SWITCH + 0.6) {
+        const k1 = K.ease.io(K.prog(t, 0, SWITCH));
+        const C = W3.cam({
+          pos: K.mix([0.3, 1.35, -4.4], [0, 1.3, -3.8], k1),
+          tgt: [0, 1.75, 3],
+          fov: 50,
+          cx: 960,
+          cy: 560,
         });
-        a += ink(t, tTwo + 0.5, 1500, 240, 'Eslam', {
-          fam: 'Jost',
-          weight: 600,
-          size: 44,
-          fill: Ch.COL[0],
+        const R = Pl.court(C, t, { ballX: 3.2, ballZ: 1.4 });
+        const poses = {
+          hadeer: by(t, [
+            [0, P('stand', 'listening', 15)],
+            [tTwo, P('handsOnHips', 'determined', 15)],
+          ]),
+          eslam: by(t, [
+            [0, H('ball', 'happy', 10)],
+            [tTwo, H('ball', 'determined', 10)],
+          ]),
+          aya: by(t, [
+            [0, H('clipboard', 'listening', -20)],
+            [tAya, H('clipboard', 'determined', -20)],
+          ]),
+        };
+        const kids = Kids.ids.map((id) => Kids.at(C, id, SPOT[id][0], SPOT[id][1], t, poses[id]));
+        s += R.bg + W3.paint([...R.items, ...kids]);
+        // the facts, written on the court as they are said
+        s += HUD.timedPill(t, 520, 120, 'Thursday: the final', tThu, { tone: 'dark', size: 48 });
+        s += HUD.timedPill(t, 1400, 120, 'One place left', tPlace, { tone: 'brass', size: 48 });
+        const tag = (id, at, text, col) => {
+          const kid = kids[Kids.ids.indexOf(id)];
+          return HUD.timedPill(t, kid.head.x, kid.head.y - 90, text, at, { tone: col, size: 44 });
+        };
+        s += tag('hadeer', tHadN, 'Hadeer', 'plain');
+        s += tag('eslam', tEsN, 'Eslam', 'sky');
+        s += tag('aya', tAya, 'Aya: captain', 'dark');
+        s += HUD.banner(t, 0.3, 'Comparing with averages and range', {
+          size: 64,
+          y: 120,
+          x: 960,
+          out: tThu - 0.2,
         });
-        a += ink(t, tAya, 1120, 296, 'Captain: Aya', { size: 26, fill: W.INK2 });
-        a += ink(t, tHad, 1120, 400, `${Hd.total} points`, { fam: 'Jost', weight: 600, size: 52 });
-        a += ink(t, tPts, 1500, 400, `${Es.total} points`, { fam: 'Jost', weight: 600, size: 52 });
-        a += ink(t, tFive, 1120, 470, `in ${Hd.n} games`, {
-          size: 32,
-          fill: W.BRASS_D,
-          weight: 600,
-        });
-        a += ink(t, tSeven, 1500, 470, `in ${Es.n} games`, {
-          size: 32,
-          fill: W.BRASS_D,
-          weight: 600,
-        });
-        a += HUD.timedPill(t, 1470, 340, 'Done.', tDone, { tone: 'sky', size: 30, out: tNot });
-        a += ink(t, tLittle, 1120, 580, 'Totals from different numbers of games', {
-          size: 28,
-          fill: W.RED_D,
-        });
-        a += ink(t, tLittle, 1120, 618, 'tell you very little.', { size: 28, fill: W.RED_D });
-        a += ink(t, tFair + 0.4, 1120, 730, 'Compare fairly with', { size: 30, fill: W.INK2 });
-        a += ink(t, S.said('an average', tFair), 1120, 800, 'an average', {
-          fam: 'Jost',
-          weight: 600,
-          size: 44,
-          fill: W.SKY_D,
-        });
-        a += ink(t, S.said('and the range', tFair), 1400, 800, '+  the range', {
-          fam: 'Jost',
-          weight: 600,
-          size: 44,
-          fill: W.BRASS_D,
-        });
-        s += `<g opacity="${kc.toFixed(3)}">${a}</g>`;
       }
-      s += HUD.banner(t, 0.4, 'Comparing with averages and range', {
-        size: 56,
-        y: 110,
-        x: 560,
-        out: tTwo + 0.6,
+      const kb = Board.fi(t, SWITCH, 0.6);
+      if (kb <= 0) return s;
+      let a = Board.board(t, { label: 'Team sheet: Thursday final' });
+      a += HUD.T(960, 160, 'One place left: Hadeer or Eslam?', { size: 60, fill: W.INK });
+      [
+        [520, 'Hadeer', Ch.COL[1], Hd, tHad, tFive],
+        [1400, 'Eslam', Ch.COL[0], Es, tPts, tSeven],
+      ].forEach(([x, name, col, P0, tP, tG]) => {
+        a += HUD.T(x, 290, name, { size: 72, fill: col });
+        a += ink(t, tP, x, 420, `${P0.total} points`, { anchor: 'middle', ...J(100) });
+        a += ink(t, tG, x, 520, `in ${P0.n} games`, { anchor: 'middle', ...J(60, W.BRASS_D) });
       });
-      return s;
+      a += `<path d="M 960 230 V 560" stroke="${W.LINE}" stroke-width="3"/>`;
+      a += HUD.timedPill(t, 1400, 600, 'Done.', tDone, { tone: 'sky', size: 44, out: tNot });
+      a += ink(
+        t,
+        tLittle,
+        960,
+        660,
+        'Totals from different numbers of games tell you very little.',
+        {
+          anchor: 'middle',
+          size: 46,
+          fill: W.RED_D,
+          weight: 600,
+        },
+      );
+      a += ink(t, tFair + 0.4, 960, 760, 'To compare fairly, use two numbers for each:', {
+        anchor: 'middle',
+        size: 44,
+        fill: W.INK2,
+      });
+      a += ink(t, S.said('an average', tFair), 720, 870, 'an average', {
+        anchor: 'middle',
+        ...J(72, W.SKY_D),
+      });
+      a += ink(t, S.said('and the range', tFair), 1240, 870, '+  the range', {
+        anchor: 'middle',
+        ...J(72, W.BRASS_D),
+      });
+      // one small kid at a time
+      const ePose = by(t, [
+        [0, P('count', 'smug', -25)],
+        [tDone, P('armsFolded', 'smug', -25)],
+      ]);
+      a += Board.kid(t, 'eslam', ePose, { x: 1800, a: SWITCH + 0.4, out: tNot - 0.3 });
+      a += Board.kid(t, 'aya', H('clipboard', 'determined', 25), {
+        x: 130,
+        a: tNot,
+        out: tFair + 2,
+      });
+      return s + `<g opacity="${kb.toFixed(3)}">${a}</g>`;
     },
   });
 })();

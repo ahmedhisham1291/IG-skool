@@ -3,14 +3,18 @@
 // his three big games pull the mean up; the median only takes the middle value.
 (() => {
   const W = Work;
-  const { P, H, by, ink } = St;
+  const { H, ink } = St;
   const { hadeer: Hd, eslam: Es } = D;
+  const J = (size, fill = W.INK) => ({ fam: 'Jost', weight: 600, size, fill });
+  const CW = 200,
+    CG = 40,
+    CX = 170; // the chips: width, gap and the first one's left edge
   Lesson.add({
     id: 's4',
     draw(t, S) {
-      const tStep = S.said('Step one'),
+      const tFind = S.said("Find Eslam's median"),
+        tStep = S.said('Step one'),
         tOrder = S.said('put the scores in order'),
-        tList = S.said('Four, five, six'),
         tSeven = S.said('Seven values'),
         tCount = S.said('Count in from'),
         tNine = S.said('The median is nine'),
@@ -18,86 +22,77 @@
         tWhy = S.said("Why is Eslam's mean"),
         tPull = S.said('His three big games'),
         tJust = S.said('The median just takes');
-      const poses = {
-        hadeer: by(t, [
-          [0, P('stand', 'listening', 15)],
-          [tHad, P('handsOnHips', 'smug', 15)],
-          [tWhy, P('think', 'thinking', 15)],
-        ]),
-        eslam: by(t, [
-          [0, H('marker', 'determined', 50)],
-          [tSeven, P('count', 'explaining', 10)],
-          [tHad, P('armsFolded', 'deadpan', 10)],
-          [tPull, P('shrug', 'smug', 10)],
-        ]),
-        aya: by(t, [
-          [0, P('armsFolded', 'listening', -20)],
-          [tWhy, P('present', 'explaining', 55)],
-        ]),
-      };
-      let s = St.room(t, S, poses, { from: [-0.6, 1.4, -4.6], to: [-0.4, 1.45, -5.0] });
-      s += W.sheet(1020, 40, 840, 880, W.fadeIn(t, 0.2, 0.5));
-      s += HUD.banner(t, 0.3, 'Your go, with me', { size: 54, y: 120, x: 540, out: tStep });
-      s += W.head(1060, 96, "Eslam's median", 'Order first', W.fadeIn(t, 0.4), { size: 38 });
+      let s = Board.board(t, { label: "Your go, with me: Eslam's median" });
+      s += HUD.banner(t, 0.3, 'Your go, with me', { size: 64, y: 480, x: 960, out: tFind + 0.6 });
+      const k = W.fadeIn(t, tFind, 0.5);
+      if (k <= 0) return s;
+      let a = ink(t, tStep, 88, 170, 'Step 1: put the scores in order', J(60, W.BRASS_D));
       // the chips slide into order, then the middle one lights up
-      s += SD.chips(t, Es.values, 1070, 250, {
-        show: () => 0.5,
-        w: 92,
-        gap: 14,
+      a += SD.chips(t, Es.values, CX, 340, {
+        show: () => tFind,
+        w: CW,
+        gap: CG,
+        h: 120,
+        size: 80,
         orderAt: tOrder + 0.3,
         hl: (i, r) => (t > tNine - 0.4 && r === 3 ? W.BRASS : null),
       });
-      // counting in from both ends
-      if (t > tCount) {
-        const step = 106;
+      // counting in from both ends: 1, 2, 3 from each side
+      if (t > tCount)
         for (let j = 0; j < 3; j++) {
-          const kk = W.fadeIn(t, tCount + 0.3 + j * 0.35, 0.3);
+          const kk = W.fadeIn(t, tCount + 0.3 + j * 0.45, 0.3);
           [j, 6 - j].forEach(
             (r) =>
-              (s += `<g opacity="${kk.toFixed(3)}">${HUD.T(1070 + r * step + 46, 300, '✓', { fam: 'Inter', size: 26, fill: W.INK2 })}</g>`),
+              (a += `<g opacity="${kk.toFixed(3)}">${HUD.T(CX + r * (CW + CG) + CW / 2, 450, String(j + 1), { size: 48, fill: W.INK2 })}</g>`),
           );
         }
-      }
-      s += ink(t, tSeven, 1080, 370, `${Es.n} values: the middle one is the 4th`, { size: 30 });
-      s += ink(t, tNine, 1080, 430, `Median = ${Es.median}`, {
-        fam: 'Jost',
-        weight: 600,
-        size: 40,
-        fill: W.BRASS_D,
-      });
-      s += ink(t, tHad, 1080, 500, `Hadeer's median: ${Hd.median}. Means and medians agree:`, {
-        size: 28,
-      });
-      s += ink(t, tHad + 1.2, 1080, 538, 'on average, Hadeer scores more.', {
-        size: 28,
-        fill: W.GREEN_D,
-        weight: 600,
-      });
+      if (t > tNine - 0.4)
+        a += `<g opacity="${W.fadeIn(t, tNine - 0.4).toFixed(3)}">${HUD.T(CX + 3 * (CW + CG) + CW / 2, 460, 'the 4th', { size: 48, fill: W.BRASS_D })}</g>`;
+      a += ink(t, tSeven, 88, 560, `${Es.n} values, so the middle one is the 4th.`, { size: 46 });
+      a += ink(t, tNine, 88, 650, `Median = ${Es.median}`, J(72, W.BRASS_D));
+      a += ink(t, tHad, 88, 740, `Hadeer's median: ${Hd.median}.`, J(48));
+      a += ink(t, tHad + 1.4, 88, 810, 'It agrees with the means:', { size: 42 });
+      a += ink(t, tHad + 2.4, 88, 870, 'on average, Hadeer scores more.', J(46, W.GREEN_D));
       // mean and median on Eslam's dot plot
-      const dp = SD.dotplot(t, Es.values, 1200, 800, 600, 0, 25, {
+      const Y0 = 800;
+      const dp = SD.dotplot(t, Es.values, 1010, Y0, 820, 0, 25, {
         a: tWhy,
-        label: 'Eslam',
         col: Ch.COL[0],
+        tick: 5,
+        z: 1.6,
         marks: [
           [Es.median, tWhy + 0.6, `median ${Es.median}`, W.BRASS_D],
           [Es.mean, tWhy + 1.4, `mean ${Es.mean}`, W.SKY_D, 34],
         ],
       });
-      s += dp.svg;
+      a += dp.svg;
+      a += ink(
+        t,
+        tWhy,
+        1420,
+        560,
+        `Why is the mean (${Es.mean}) above the median (${Es.median})?`,
+        {
+          anchor: 'middle',
+          size: 38,
+        },
+      );
       if (t > tPull) {
         const kk = W.fadeIn(t, tPull, 0.5),
-          x0 = dp.X(18) - 18,
-          x1 = dp.X(22) + 18;
-        s += `<g opacity="${kk.toFixed(3)}"><rect x="${x0}" y="${800 - 34}" width="${x1 - x0}" height="40" rx="18" fill="none" stroke="${W.RED_D}" stroke-width="3"/>${HUD.T((x0 + x1) / 2, 800 - 46, 'three big games', { fam: 'Inter', weight: 600, size: 22, fill: W.RED_D })}</g>`;
+          x0 = dp.X(18) - 26,
+          x1 = dp.X(22) + 26;
+        a += `<g opacity="${kk.toFixed(3)}"><rect x="${x0}" y="${Y0 - 56}" width="${x1 - x0}" height="64" rx="28" fill="none" stroke="${W.RED_D}" stroke-width="5"/>${HUD.T((x0 + x1) / 2, Y0 - 76, 'three big games', { size: 40, fill: W.RED_D })}</g>`;
       }
-      s += HUD.timedPill(
-        t,
-        1440,
-        885,
-        'Big values at one end pull the mean, not the median',
-        tJust + 0.6,
-        { tone: 'brass', size: 24 },
-      );
+      a += HUD.timedPill(t, 1420, 905, 'Big values pull the mean, not the median', tJust + 0.6, {
+        tone: 'brass',
+        size: 36,
+      });
+      s += `<g opacity="${k.toFixed(3)}">${a}</g>`;
+      s += Board.kid(t, 'eslam', H('marker', 'determined', -25), {
+        x: 1810,
+        a: tStep,
+        out: tSeven,
+      });
       return s;
     },
   });

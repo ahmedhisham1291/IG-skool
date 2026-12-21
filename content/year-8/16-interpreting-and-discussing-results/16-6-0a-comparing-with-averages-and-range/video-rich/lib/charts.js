@@ -48,12 +48,12 @@ window.Ch = (() => {
       }
     s += `<path d="M ${f(o.x)} ${f(o.y - o.h - 10)} V ${f(o.y)} H ${f(o.x + o.w + 10)}" fill="none" stroke="${INK}" stroke-width="${o.sw || 3}"/>`;
     if (o.yTitle)
-      s += `<g transform="translate(${f(o.x - (o.yt || 64))} ${f(o.y - o.h / 2)}) rotate(-90)">${T(0, 0, o.yTitle, { fam: 'Inter', weight: 500, size: 22, fill: INK2 })}</g>`;
+      s += `<g transform="translate(${f(o.x - (o.yt || 64))} ${f(o.y - o.h / 2)}) rotate(-90)">${T(0, 0, o.yTitle, { fam: 'Inter', weight: 500, size: o.tts || 22, fill: INK2 })}</g>`;
     if (o.xTitle)
       s += T(o.x + o.w / 2, o.y + (o.xt || 70), o.xTitle, {
         fam: 'Inter',
         weight: 500,
-        size: 22,
+        size: o.tts || 22,
         fill: INK2,
       });
     return s + '</g>';
@@ -69,7 +69,7 @@ window.Ch = (() => {
       const g = clamp(grow(i));
       const x = o.x + slot * i + (slot - bw) / 2;
       if (o.labels)
-        s += T(x + bw / 2, o.y + 34, o.labels[i], {
+        s += T(x + bw / 2, o.y + (o.lb || 34), o.labels[i], {
           fam: 'Inter',
           weight: 500,
           size: o.ls || 22,
@@ -121,7 +121,11 @@ window.Ch = (() => {
         s += `<rect x="${f(x)}" y="${f(y1)}" width="${f(bw)}" height="${f(y0 - y1)}" fill="${COL[j]}" stroke="${INK}" stroke-width="2"/>`;
         base += v * k;
       });
-      s += T(x + bw / 2, o.y + 34, o.labels[i], { fam: 'Inter', weight: 500, size: o.ls || 22 });
+      s += T(x + bw / 2, o.y + (o.lb || 34), o.labels[i], {
+        fam: 'Inter',
+        weight: 500,
+        size: o.ls || 22,
+      });
     });
     return s;
   }
@@ -222,7 +226,7 @@ window.Ch = (() => {
       s += `<path d="M ${f(o.x + 26)} ${f(o.y + 8)} l 6 -16 l 6 16 l 6 -16" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
     }
     s += T(o.x + o.w / 2, o.y + 66, o.xTitle, { fam: 'Inter', weight: 500, size: 22, fill: INK2 });
-    s += `<g transform="translate(${f(o.x - 62)} ${f(o.y - o.h / 2)}) rotate(-90)">${T(0, 0, o.yTitle, { fam: 'Inter', weight: 500, size: 22, fill: INK2 })}</g>`;
+    s += `<g transform="translate(${f(o.x - 62)} ${f(o.y - o.h / 2)}) rotate(-90)">${T(0, 0, o.yTitle, { fam: 'Inter', weight: 500, size: o.tts || 22, fill: INK2 })}</g>`;
     return s + '</g>';
   }
   // Frequency diagram: touching bars (continuous groups meet).
@@ -270,7 +274,10 @@ window.Ch = (() => {
     });
     return s + '</g>';
   }
+  // Text sizes for a chart that fills the board and reads at phone size (docs/RICH_VIDEO_LAYOUT.md).
+  const BIG = { ts: 32, ls: 40, lb: 50, sw: 4, tts: 32, yt: 110 };
   return {
+    BIG,
     axes,
     yOf,
     bars,
