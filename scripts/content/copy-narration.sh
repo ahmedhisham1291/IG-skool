@@ -7,7 +7,8 @@
 #
 # Needs SUPABASE_ACCESS_TOKEN (production), TEST_ACCESS_TOKEN (the repository secret
 # SUPABASE_ACCESS_TOKEN of the test project), curl, jq. Optional PROJECT_REF, TEST_PROJECT_REF.
-# Without TEST_ACCESS_TOKEN it copies nothing and says so. DRY_RUN=1 prints every call.
+# Without TEST_ACCESS_TOKEN it copies nothing and says so. DRY_RUN=1 prints every call
+# (DRY_MARK stands in for the production project's mark).
 set -Eeuo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -38,6 +39,10 @@ storage() { # method url [file]: the Storage API with the side's service key
 
 step production 'The production project could not be read. Run the workflow again.'
 find_project
+# Writes only to a project that "Production environment" has set up and marked (its narration
+# bucket comes with the migrations), as the publishing run that follows requires too.
+mark=$(environment_mark)
+[ "$mark" = production ] || fail 'This project is not marked as production. Run the "Production environment" workflow first.'
 PROD_REF=$REF PROD_URL=$URL
 have=$(recordings)
 service_key

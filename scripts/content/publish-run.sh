@@ -19,7 +19,8 @@
 # ig-skool-production instead and needs the project marked production by the production
 # workflow; a test run refuses a project marked production.
 # GH_TOKEN and GITHUB_SHA serve the server check (scripts/app-update/server-check.mjs).
-# DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it);
+# DRY_RUN=1 prints every call instead of making it and needs no token (CI runs it); DRY_MARK
+# (production, test) and DRY_PROJECT=empty then stand in for the project;
 # DRY_SERVER_STATE (current, latest, superseded or unreadable) then stands in for GitHub's answer (tests).
 set -Eeuo pipefail
 cd "$(dirname "$0")/../.."
@@ -47,6 +48,13 @@ api() { # method path [json body]: the Management API; prints the body
     echo "dry-run: $1 $API${2%%\?*}" >&2
     case "$1 $2" in
       'GET /projects') echo "[{\"name\": \"$PROJECT_NAME\", \"ref\": \"dryrunprojectrefabcd\"}]" ;;
+      # DRY_PROJECT=empty: a new project without migrations; DRY_MARK: the project's mark.
+      'POST /projects/'*/database/query)
+        case "${3:-}" in
+          *to_regclass*) if [ "${DRY_PROJECT:-}" = empty ]; then echo '[{"n": false}]'; else echo '[{"n": true}]'; fi ;;
+          *deployment.environment*) jq -cn --arg m "${DRY_MARK:-none}" '[{n: $m}]' ;;
+          *) echo '[]' ;;
+        esac ;;
       *) echo '[]' ;;
     esac
     return 0
@@ -69,6 +77,8 @@ api() { # method path [json body]: the Management API; prints the body
   rm -f "$out"
 }
 sql() { api POST "/projects/$REF/database/query" "$(jq -n --arg q "$1" '{query: $q}')"; }
+# shellcheck source=scripts/lib/marker.sh
+. scripts/lib/marker.sh
 run() { if [ -n "$DRY_RUN" ]; then echo "dry-run: $*"; else "$@"; fi; }
 to_env() { if [ -n "${GITHUB_ENV:-}" ]; then echo "$1=$2" >>"$GITHUB_ENV"; else echo "publish-run.env $1 (not shown)"; fi; }
 
@@ -83,11 +93,11 @@ if [ -z "$REF" ]; then
 fi
 [[ "$REF" =~ ^[a-z]{20}$ ]] || fail "No project named $PROJECT_NAME, and no valid GitHub variable $REF_VARIABLE."
 # Test runs never reach production; production runs only a project the production workflow set up.
-mark=$(sql "select coalesce((select value #>> '{}' from public.app_settings where key = 'deployment.environment'), 'none') as n" | jq -r '.[0].n // "none" | tostring')
+mark=$(environment_mark)
 if [ "$PUBLISH_ENV" = test ] && [ "$mark" = production ]; then
   fail 'This project is the production project. Publish to it only with "Publish lessons to production"; point SUPABASE_TEST_PROJECT_REF at the test project.'
 fi
-if [ "$PUBLISH_ENV" = production ] && [ "$mark" != production ] && [ -z "$DRY_RUN" ]; then
+if [ "$PUBLISH_ENV" = production ] && [ "$mark" != production ]; then
   fail 'This project is not marked as production. Run the "Production environment" workflow first.'
 fi
 

@@ -11,7 +11,7 @@ check() { # name expected-exit pattern -- env assignments...
   shift 4
   out=$(env -u GITHUB_ACTIONS DRY_RUN=1 "$@" bash "$script" 2>&1) || code=$?
   if { [ "$want" = ok ] && [ "$code" != 0 ]; } || { [ "$want" = fails ] && [ "$code" = 0 ]; } ||
-    ! grep -qE -- "$pattern" <<<"$out"; then
+    ! grep -zqE -- "$pattern" <<<"$out"; then
     echo "not ok - $name (exit $code)"
     tail -3 <<<"$out"
     failures=$((failures + 1))
@@ -51,6 +51,20 @@ check 'checks the deployed server code' ok 'dry-run: server-check deployable pro
 check 'refuses when the server runs newer server code' fails 'already runs newer server code.*Production environment' -- "${all[@]}" DRY_SERVER_STATE=superseded
 check 'refuses when GitHub cannot be read' fails 'GitHub could not be read.*Start the run again' -- "${all[@]}" DRY_SERVER_STATE=unreadable
 check 'without Resend, email sign-up reported off' ok 'parents cannot confirm an email sign-up' -- CONFIRM=production "$panel"
+
+# The first run on a new, empty project (DRY_PROJECT=empty: no table of public before the
+# migrations), with only the video keys among the optional ones, finishes; the guards still hold.
+mux=(MUX_TOKEN_ID='a spaced phrase' MUX_TOKEN_SECRET='a spaced phrase' MUX_SIGNING_KEY_ID='a spaced phrase'
+  MUX_SIGNING_PRIVATE_KEY='a spaced phrase' MUX_WEBHOOK_SECRET='a spaced phrase')
+fresh=(CONFIRM=production "$panel" PROJECT_REF=abcdefghijklmnopqrst SUPABASE_DB_PASSWORD='a spaced phrase' DRY_PROJECT=empty "${mux[@]}")
+check 'empty project: finishes' ok 'prod-env.done' -- "${fresh[@]}"
+check 'empty project: checked, then migrated, then the settings written' ok \
+  'prod-env\.project.*dry-run: supabase db push.*prod-env\.settings.*prod-env\.done' -- "${fresh[@]}"
+check 'empty project: video keys set' ok '"MUX_TOKEN_ID","MUX_TOKEN_SECRET","MUX_SIGNING_KEY_ID","MUX_SIGNING_PRIVATE_KEY","MUX_WEBHOOK_SECRET"' -- "${fresh[@]}"
+check 'empty project: missing email and CAPTCHA reported' ok 'parents cannot confirm.*no bot check' -- "${fresh[@]}"
+check 'refuses a project marked test' fails 'marked as a test project' -- CONFIRM=production "$panel" DRY_MARK=test
+check 'refuses a project with the demo users' fails 'holds the demo users' -- CONFIRM=production "$panel" DRY_DEMO_USERS=3
+check 'a project marked production is run again' ok 'prod-env.done' -- CONFIRM=production "$panel" DRY_MARK=production DRY_DEMO_USERS=3
 
 out=$(env -u GITHUB_ACTIONS DRY_RUN=1 "${all[@]}" bash "$script" 2>&1)
 if grep -zqE 'dry-run: server-check deployable production.*dry-run: supabase db push' <<<"$out"; then
