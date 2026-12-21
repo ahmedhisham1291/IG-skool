@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Comparing pie charts lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Comparing pie charts<small>Year 8, Unit 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Shares of a whole</h1>
+      <p class="intro">
+        A pie chart shows parts of one whole. Each angle is a share of 360°. The same angle in two
+        pie charts is the same fraction, not the same number, so find the numbers before you
+        compare.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="build" aria-selected="true">
+          <span class="n">Step 1</span>Build
+        </button>
+        <button class="tab" role="tab" data-tab="read" aria-selected="false">
+          <span class="n">Step 2</span>Read
+        </button>
+        <button class="tab" role="tab" data-tab="same" aria-selected="false">
+          <span class="n">Step 3</span>Same angle
+        </button>
+        <button class="tab" role="tab" data-tab="share" aria-selected="false">
+          <span class="n">Step 4</span>Share or number
+        </button>
+        <button class="tab" role="tab" data-tab="when" aria-selected="false">
+          <span class="n">Step 5</span>When
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="Pie charts"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="build">
+            <h2>Favourite sports of 60 students</h2>
+            <p>Basketball 15, football 24, swimming 12, tennis 9.</p>
+          </div>
+          <div data-panel="read" hidden>
+            <h2>How 90 students get to school</h2>
+            <p>Read a number from an angle: the angle is a fraction of 360°.</p>
+          </div>
+          <div data-panel="same" hidden>
+            <h2>Two schools, two pie charts</h2>
+            <p>The same sector size. Is it the same number of students?</p>
+          </div>
+          <div data-panel="share" hidden>
+            <h2>A bigger slice, fewer people?</h2>
+            <p>Share and number are different questions. Answer both.</p>
+          </div>
+          <div data-panel="when" hidden>
+            <h2>When is a pie chart right?</h2>
+            <p>A pie chart is for parts of one whole, not for change over time.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Angle</b><span class="f">frequency ÷ total × 360°</span></li>
+          <li><b>Number</b><span class="f">angle ÷ 360° × total</span></li>
+          <li><b>Check</b><span class="f">The angles add up to 360°</span></li>
+          <li><b>Same angle</b><span class="f">90° is ¼ of 240 (60) but ¼ of 480 (120)</span></li>
+          <li><b>Compare</b><span class="f">Find each number before you compare</span></li>
+          <li>
+            <b>Use it for</b><span class="f">Parts of one whole, never change over time</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          build: {
+            total: 60,
+            parts: [
+              { name: 'Basketball', f: 15 },
+              { name: 'Football', f: 24 },
+              { name: 'Swimming', f: 12 },
+              { name: 'Tennis', f: 9 },
+            ],
+            snap: 6,
+          },
+          read: {
+            total: 90,
+            parts: [
+              { name: 'Walk', angle: 120 },
+              { name: 'Bus', angle: 160 },
+              { name: 'Car', angle: 80 },
+            ],
+            ask: 0,
+            options: [20, 30, 40, 120],
+            ans: 30,
+          },
+          same: {
+            a: { total: 240, angle: 90 },
+            b: { total: 480, angle: 90 },
+            ans: 'B',
+          },
+          share: {
+            a: { total: 200, angle: 108 },
+            b: { total: 600, angle: 72 },
+            more: 'B',
+            bigger: 'A',
+          },
+          when: {
+            cards: [
+              { t: 'How the 30 students in a class get to school', pie: true },
+              { t: 'The temperature at noon every day for two weeks', pie: false },
+              { t: 'How the money from a school fair was spent', pie: true },
+              { t: 'The number of members of a club each month', pie: false },
+            ],
+          },
+        });
+
+        /* ---- The maths: every angle and every number is computed ---- */
+        function angleOf(f, total) {
+          return (f / total) * 360;
+        }
+        function numberOf(angle, total) {
+          return (angle / 360) * total;
+        }
+        var B = DATA.build;
+        var R = DATA.read;
+        var M = DATA.same;
+        var H = DATA.share;
+        var angles = B.parts.map(function (p) {
+          return angleOf(p.f, B.total);
+        });
+        function whole(v) {
+          return Math.abs(v - Math.round(v)) < 1e-9;
+        }
+        var ok = [
+          angles.every(function (a) {
+            return whole(a) && a % B.snap === 0;
+          }),
+          angles.reduce(function (s, a) {
+            return s + a;
+          }, 0) === 360,
+          R.parts.reduce(function (s, p) {
+            return s + p.angle;
+          }, 0) === 360,
+          numberOf(R.parts[R.ask].angle, R.total) === R.ans,
+          numberOf(M.b.angle, M.b.total) > numberOf(M.a.angle, M.a.total) && M.ans === 'B',
+          numberOf(H.b.angle, H.b.total) > numberOf(H.a.angle, H.a.total) === (H.more === 'B'),
+          H.a.angle > H.b.angle === (H.bigger === 'A'),
+        ];
+        if (!Kit.check('Comparing pie charts lab', ok)) return;
+
+        var TASKS = ['build', 'read', 'same', 'more', 'bigger', 'when'];
+        var TOTAL = TASKS.length;
+        var S;
+        function fresh() {
+          return { tab: 'build', done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+
+        /* ---- Pies: only numbers and escaped names go into markup ---- */
+        var svg = $('scene');
+        var FILLS = ['#d6e8f7', '#ecdcb8', '#cfe8dc', '#e4e0f0'];
+        function pt(cx, cy, r, deg) {
+          var a = ((deg - 90) * Math.PI) / 180;
+          return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+        }
+        function sector(cx, cy, r, from, to, fill, stroke) {
+          if (to - from >= 359.999)
+            return (
+              '<circle cx="' +
+              cx +
+              '" cy="' +
+              cy +
+              '" r="' +
+              r +
+              '" fill="' +
+              fill +
+              '" stroke="' +
+              stroke +
+              '" stroke-width="1.5"/>'
+            );
+          var a = pt(cx, cy, r, from);
+          var b = pt(cx, cy, r, to);
+          return (
+            '<path d="M' +
+            cx +
+            ' ' +
+            cy +
+            ' L' +
+            a.x +
+            ' ' +
+            a.y +
+            ' A' +
+            r +
+            ' ' +
+            r +
+            ' 0 ' +
+            (to - from > 180 ? 1 : 0) +
+            ' 1 ' +
+            b.x +
+            ' ' +
+            b.y +
+            ' Z" fill="' +
+            fill +
+            '" stroke="' +
+            stroke +
+            '" stroke-width="1.5" stroke-linejoin="round"/>'
+          );
+        }
+        function label(cx, cy, r, from, to, text, size) {
+          var m = pt(cx, cy, r * 0.62, (from + to) / 2);
+          return (
+            '<text x="' +
+            m.x +
+            '" y="' +
+            (m.y + 4) +
+            '" text-anchor="middle" font-family="Inter" font-size="' +
+            (size || 12) +
+            '" fill="#0f2542">' +
+            Kit.esc(text) +
+            '</text>'
+          );
+        }
+        function title(x, text, y) {
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            (y || 22) +
+            '" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
+            Kit.esc(text) +
+            '</text>'
+          );
+        }
+        /** Two pie charts side by side, each with one marked sector. */
+        function pair(a, b, name, hi) {
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          [
+            { s: a, cx: 92, t: 'School A' },
+            { s: b, cx: 268, t: 'School B' },
+          ].forEach(function (p) {
+            h += sector(p.cx, 150, 76, 0, 360, '#f5f7fa', '#51607a');
+            h += sector(p.cx, 150, 76, 0, p.s.angle, hi === p.t ? '#ecdcb8' : '#d6e8f7', '#0f2542');
+            h += label(p.cx, 150, 76, 0, p.s.angle, p.s.angle + '°', 13);
+            h +=
+              title(p.cx, p.t, 46) +
+              '<text x="' +
+              p.cx +
+              '" y="' +
+              254 +
+              '" text-anchor="middle" font-family="Inter" font-size="13" fill="#51607a">' +
+              p.s.total +
+              ' students</text>';
+          });
+          h += title(180, name);
+          svg.innerHTML = h;
+        }
+        function chips(label, options, fn, text) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o) {
+            box.appendChild(button(text ? text(o) : String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+
+        /* ---- Step 1: build the pie chart ---- */
+        var CX = 180;
+        var CY = 162;
+        var RAD = 104;
+        function startOf(i) {
+          return angles.slice(0, i).reduce(function (s, a) {
+            return s + a;
+          }, 0);
+        }
+        function drawBuild() {
+          var st = S.cur;
+          var h =
+            '<rect width="360" height="300" fill="#ffffff"/>' +
+            title(180, 'Favourite sports of 60 students');
+          h += sector(CX, CY, RAD, 0, 360, '#f5f7fa', '#dce2ea');
+          for (var i = 0; i < st.i; i += 1) {
+            h += sector(CX, CY, RAD, startOf(i), startOf(i + 1), FILLS[i], '#0f2542');
+            h += label(CX, CY, RAD, startOf(i), startOf(i + 1), B.parts[i].name);
+          }
+          var top = '';
+          if (st.i < B.parts.length - 1) {
+            var s0 = startOf(st.i);
+            h += sector(CX, CY, RAD, s0, s0 + st.a, FILLS[st.i], '#8a6a24');
+            if (st.a >= 36) h += label(CX, CY, RAD, s0, s0 + st.a, st.a + '°', 14);
+            var e = pt(CX, CY, RAD, s0 + st.a);
+            top +=
+              '<g' +
+              Kit.piece(
+                'edge',
+                st.i,
+                'The edge of the ' +
+                  B.parts[st.i].name +
+                  ' sector, at ' +
+                  st.a +
+                  ' degrees. Drag it round, or tap to add 6 degrees.',
+              ) +
+              '><circle cx="' +
+              e.x +
+              '" cy="' +
+              e.y +
+              '" r="27" fill="transparent"/><circle class="ring" cx="' +
+              e.x +
+              '" cy="' +
+              e.y +
+              '" r="10" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          }
+          svg.innerHTML = h + top;
+          var cur = B.parts[st.i];
+          Kit.show(
+            $('eq'),
+            st.i < B.parts.length - 1
+              ? cur.name + ': ' + st.a + '°'
+              : { cls: 'rel-ok', t: 'The angles add up to 360°' },
+          );
+          $('hintline').textContent =
+            st.i < B.parts.length - 1
+              ? 'Drag the gold edge round the circle. 6° is one student.'
+              : '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.i < B.parts.length - 1) {
+            act.appendChild(
+              Kit.make('p', {}, [cur.name + ': ' + cur.f + ' of ' + B.total + ' students.']),
+            );
+            act.appendChild(
+              chips(
+                'Adjust and check',
+                ['−', '+', 'check'],
+                function (o) {
+                  if (o === 'check') checkSector();
+                  else setAngle(st.a + (o === '+' ? B.snap : -B.snap));
+                },
+                function (o) {
+                  return o === 'check' ? 'Check this sector' : o + ' 6°';
+                },
+              ),
+            );
+          } else nextButton();
+          Kit.work(st.lines, st.i === B.parts.length ? '90 + 144 + 72 + 54 = 360° ✓' : '');
+        }
+        function setAngle(a) {
+          var st = S.cur;
+          var room = 360 - startOf(st.i) - B.snap;
+          st.a = Math.max(B.snap, Math.min(room, Math.round(a / B.snap) * B.snap));
+          drawBuild();
+        }
+        function checkSector() {
+          var st = S.cur;
+          var p = B.parts[st.i];
+          var want = angles[st.i];
+          if (st.a !== want) {
+            feedback(
+              st.a === p.f
+                ? p.f +
+                    '° is not ' +
+                    p.f +
+                    ' students. Work out ' +
+                    p.f +
+                    ' ÷ ' +
+                    B.total +
+                    ' × 360°.'
+                : 'Not yet: ' +
+                    p.name +
+                    ' is ' +
+                    p.f +
+                    '/' +
+                    B.total +
+                    ' of the circle. Work out ' +
+                    p.f +
+                    ' ÷ ' +
+                    B.total +
+                    ' × 360°.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push({ row: p.name + ': ' + p.f + ' ÷ ' + B.total + ' × 360° = ' + want + '°' });
+          st.i += 1;
+          st.a = B.snap;
+          feedback('Yes: ' + want + '°.', 'good');
+          if (st.i === B.parts.length - 1) {
+            var last = B.parts[st.i];
+            st.lines.push({
+              row:
+                last.name +
+                ': 360° − ' +
+                startOf(st.i) +
+                '° = ' +
+                angles[st.i] +
+                '° (' +
+                last.f +
+                ' ÷ ' +
+                B.total +
+                ' × 360° ✓)',
+            });
+            st.i += 1;
+            mark('build');
+            say(
+              'omar',
+              'happy',
+              'The last sector is what is left, and it checks: 9 ÷ 60 × 360° = 54°.',
+            );
+          }
+          drawBuild();
+        }
+
+        /* ---- Step 2: read a number from an angle ---- */
+        function drawRead() {
+          var st = S.cur;
+          var h =
+            '<rect width="360" height="300" fill="#ffffff"/>' +
+            title(180, 'How 90 students get to school');
+          var from = 0;
+          R.parts.forEach(function (p, i) {
+            h += sector(
+              CX,
+              CY,
+              RAD,
+              from,
+              from + p.angle,
+              i === R.ask && st.done ? '#ecdcb8' : FILLS[i],
+              '#0f2542',
+            );
+            h += label(CX, CY, RAD, from, from + p.angle, p.name + ' ' + p.angle + '°');
+            from += p.angle;
+          });
+          svg.innerHTML = h;
+          Kit.show(
+            $('eq'),
+            st.done ? { cls: 'rel-ok', t: '30 students walk' } : 'How many students walk?',
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (!st.done) act.appendChild(chips('Answers', R.options, answerRead));
+          else nextButton();
+          Kit.work(
+            st.done ? [{ row: '120° ÷ 360° = ⅓' }, { row: '⅓ × 90 = 30 students' }] : [],
+            st.done ? 'Check: bus 40 + car 20 + walk 30 = 90 ✓' : '',
+          );
+        }
+        function answerRead(o) {
+          if (o !== R.ans) {
+            feedback(
+              o === 120
+                ? '120 is the angle, not the number of students. 120° is what fraction of 360°?'
+                : 'Work out 120 ÷ 360 × 90.',
+              'bad',
+            );
+            return;
+          }
+          S.cur.done = true;
+          mark('read');
+          feedback('Yes: a third of the circle is a third of the 90 students.', 'good');
+          drawRead();
+        }
+
+        /* ---- Step 3: the same angle, different numbers ---- */
+        function drawSame() {
+          var st = S.cur;
+          pair(M.a, M.b, 'Students who chose football', st.done ? 'School B' : null);
+          Kit.show(
+            $('eq'),
+            st.done
+              ? { cls: 'rel-ok', t: 'A: 60, B: 120' }
+              : 'Which school has more students choosing football?',
+          );
+          $('hintline').textContent = 'Both sectors are 90°: a quarter of the circle.';
+          var act = $('act');
+          act.textContent = '';
+          if (!st.done)
+            act.appendChild(
+              chips('Answers', ['A', 'B', 'same'], answerSame, function (o) {
+                return o === 'same' ? 'The same' : 'School ' + o;
+              }),
+            );
+          else nextButton();
+          Kit.work(
+            st.done
+              ? [{ row: 'A: ¼ × 240 = 60 students' }, { row: 'B: ¼ × 480 = 120 students' }]
+              : [],
+            st.done ? 'Same angle, same fraction, different numbers ✓' : '',
+          );
+        }
+        function answerSame(o) {
+          if (o !== M.ans) {
+            feedback(
+              o === 'same'
+                ? 'Same angle means the same fraction. A quarter of 240 and a quarter of 480 are not the same.'
+                : 'Find each number: a quarter of each total.',
+              'bad',
+            );
+            return;
+          }
+          S.cur.done = true;
+          mark('same');
+          feedback('Yes: School B, 120 against 60.', 'good');
+          say('omar', 'happy', 'Same-sized slice, twice as many students. The totals matter.');
+          drawSame();
+        }
+
+        /* ---- Step 4: share or number ---- */
+        function drawShare() {
+          var st = S.cur;
+          pair(
+            H.a,
+            H.b,
+            'Students who walk to school',
+            st.q > 1 ? null : st.q === 1 ? 'School B' : null,
+          );
+          var qs = [
+            'Which school has more students who walk?',
+            'Which school has the bigger share of students who walk?',
+          ];
+          Kit.show(
+            $('eq'),
+            st.q < 2
+              ? qs[st.q]
+              : { cls: 'rel-ok', t: 'B has more walkers; A has the bigger share' },
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.q < 2)
+            act.appendChild(
+              chips('Answers', ['A', 'B'], answerShare, function (o) {
+                return 'School ' + o;
+              }),
+            );
+          else nextButton();
+          Kit.work(
+            st.lines,
+            st.q === 2 ? 'Number: find it first. Share: compare the angles ✓' : '',
+          );
+        }
+        function answerShare(o) {
+          var st = S.cur;
+          if (st.q === 0) {
+            if (o !== H.more) {
+              feedback(
+                'The bigger slice is not the bigger number. Work out 108 ÷ 360 × 200 and 72 ÷ 360 × 600.',
+                'bad',
+              );
+              return;
+            }
+            st.lines.push(
+              { row: 'A: 108 ÷ 360 × 200 = 60 students' },
+              { row: 'B: 72 ÷ 360 × 600 = 120 students' },
+            );
+            mark('more');
+            feedback('Yes: B has 120 walkers, A has 60, even though B’s slice is smaller.', 'good');
+          } else {
+            if (o !== H.bigger) {
+              feedback(
+                'Share is the fraction of the school: compare the angles, 108° and 72°.',
+                'bad',
+              );
+              return;
+            }
+            st.lines.push({ row: 'Share: A 108° (30%), B 72° (20%)' });
+            mark('bigger');
+            feedback('Yes: 30% of School A walk, against 20% of School B.', 'good');
+            say('omar', 'happy', 'More people, smaller share. Both true at the same time.');
+          }
+          st.q += 1;
+          drawShare();
+        }
+
+        /* ---- Step 5: when to use a pie chart ---- */
+        function drawWhen() {
+          var st = S.cur;
+          var c = DATA.when.cards[st.q];
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          if (c) {
+            h +=
+              '<rect x="30" y="90" width="300" height="120" rx="20" fill="#f5f7fa" stroke="#dce2ea"/>';
+            var words = c.t.split(' ');
+            var lines = [''];
+            words.forEach(function (w) {
+              if ((lines[lines.length - 1] + ' ' + w).length > 30) lines.push(w);
+              else lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + w).trim();
+            });
+            lines.forEach(function (ln, i) {
+              h +=
+                '<text x="180" y="' +
+                (150 - (lines.length - 1) * 11 + i * 22) +
+                '" text-anchor="middle" font-family="Jost" font-size="16" fill="#0f2542">' +
+                Kit.esc(ln) +
+                '</text>';
+            });
+          } else {
+            h += title(180, 'Parts of one whole: pie chart', 150);
+          }
+          svg.innerHTML = h;
+          Kit.show(
+            $('eq'),
+            c
+              ? 'Card ' + (st.q + 1) + ' of ' + DATA.when.cards.length
+              : { cls: 'rel-ok', t: 'All four sorted' },
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (c)
+            act.appendChild(
+              chips('Choose', [true, false], answerWhen, function (o) {
+                return o ? 'Pie chart fits' : 'Not a pie chart';
+              }),
+            );
+          Kit.work(st.lines, '');
+        }
+        function answerWhen(o) {
+          var st = S.cur;
+          var c = DATA.when.cards[st.q];
+          if (o !== c.pie) {
+            feedback(
+              c.pie
+                ? 'These are parts of one whole: every student, or every pound, is in one slice.'
+                : 'This changes over time. A time series graph shows that; a pie chart cannot.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push({ row: (c.pie ? 'Pie chart: ' : 'Not a pie: ') + c.t.toLowerCase() });
+          st.q += 1;
+          feedback(
+            c.pie ? 'Yes: parts of one whole.' : 'Right: change over time is a time series graph.',
+            'good',
+          );
+          if (st.q === DATA.when.cards.length) {
+            mark('when');
+            say('omar', 'happy', 'Pie charts for shares of one whole. Nothing else.');
+          }
+          drawWhen();
+        }
+
+        /* ---- Steps ---- */
+        var ORDER = ['build', 'read', 'same', 'share', 'when'];
+        var GOALS = {
+          build: 'Make each sector the right angle: frequency ÷ total × 360°.',
+          read: 'Turn an angle back into a number of students.',
+          same: 'Find the numbers before you compare.',
+          share: 'More students, or a bigger share? Two different questions.',
+          when: 'Decide which data a pie chart can show.',
+        };
+        function nextButton() {
+          var act = $('act');
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function open() {
+          var t = S.tab;
+          feedback('', '');
+          if (t === 'build') {
+            S.cur = { i: 0, a: B.snap, lines: [] };
+            say('omar', 'calm', 'Sixty students voted. Let’s turn the votes into angles.');
+          } else if (t === 'read') {
+            S.cur = { done: false };
+            say('omar', 'think', 'The chart shows angles, not people. How many walk?');
+          } else if (t === 'same') {
+            S.cur = { done: false };
+            say('omar', 'think', 'Same slice for football in both schools. Same number of fans?');
+          } else if (t === 'share') {
+            S.cur = { q: 0, lines: [] };
+            say('omar', 'think', 'School A’s walking slice is bigger. So more walkers?');
+          } else {
+            S.cur = { q: 0, lines: [] };
+            say('omar', 'calm', 'Not everything belongs in a pie chart.');
+          }
+          Kit.show($('goal'), GOALS[t]);
+          draw();
+        }
+        function draw() {
+          var t = S.tab;
+          if (t === 'build') drawBuild();
+          else if (t === 'read') drawRead();
+          else if (t === 'same') drawSame();
+          else if (t === 'share') drawShare();
+          else drawWhen();
+          showCount();
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(
+            {
+              build:
+                '60 students share 360°, so each student is 360 ÷ 60 = 6°. 15 students: 15 × 6°.',
+              read: '120° is 120/360 = ⅓ of the circle, so ⅓ of the students.',
+              same: '90° is a quarter. A quarter of each school’s total.',
+              share: 'Number: angle ÷ 360 × total. Share: just the angle.',
+              when: 'Ask: is every item in exactly one slice of one whole?',
+            }[S.tab],
+            '',
+          );
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        function angleAt(p) {
+          var deg = (Math.atan2(p.x - CX, CY - p.y) * 180) / Math.PI;
+          return deg < 0 ? deg + 360 : deg;
+        }
+        Kit.pieces(svg, 'edge', {
+          tap: function () {
+            setAngle(S.cur.a + B.snap);
+          },
+          move: function (p) {
+            setAngle(angleAt(p) - startOf(S.cur.i));
+          },
+          drop: function (p) {
+            setAngle(angleAt(p) - startOf(S.cur.i));
+          },
+          cancel: draw,
+        });
+
+        showTab('build');
+      })();
+    </script>
+  </body>
+</html>
