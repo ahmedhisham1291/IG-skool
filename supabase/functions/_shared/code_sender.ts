@@ -64,7 +64,9 @@ export class TwilioVerifySender implements CodeSender {
     }
     if (!res.ok) {
       const twilio = await twilioCode(res);
-      if (res.status === 429 || twilio === MAX_CHECK_ATTEMPTS) return 'expired';
+      // Only this verification's own tries running out is the user's: any other 429 (the
+      // service's or the account's rate limit) is the service refusing, and counts no try.
+      if (twilio === MAX_CHECK_ATTEMPTS) return 'expired';
       throw new ServiceRefusal(
         'twilio.check',
         res.status,

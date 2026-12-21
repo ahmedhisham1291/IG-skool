@@ -11,6 +11,7 @@ import {
   type TestEnv,
   WEAK_SESSION,
 } from '../_shared/testing/fakes.ts';
+import { TwilioVerifySender } from '../_shared/code_sender.ts';
 import { hotp, totpStep } from '../_shared/totp.ts';
 import { spec as whatsappSpec } from '../two-step-whatsapp/logic.ts';
 import { spec } from './logic.ts';
@@ -73,6 +74,23 @@ Deno.test('two-step-verify: a WhatsApp code works once, on one session', async (
   });
   assert.equal(again.body.error?.code, 'code_expired');
   assert.equal(await env.world.sessionStrength(IDS.parent1, OTHER_SESSION), 'weak');
+});
+
+Deno.test('two-step-verify: a busy WhatsApp code service counts no wrong try', async () => {
+  const env = setup();
+  // Verify's rate limit of the service (60207), not of this verification: not the user's fault.
+  const busy: typeof fetch = () =>
+    Promise.resolve(new Response(JSON.stringify({ code: 60207, status: 429 }), { status: 429 }));
+  env.deps.codeSender = new TwilioVerifySender(
+    { accountSid: 'AC1', authToken: 'a test phrase', verifyServiceSid: 'VA1' },
+    busy,
+  );
+  for (let i = 0; i < 5; i++) {
+    const res = await call(spec, env, 'parent1:aal1', { method: 'whatsapp', code: '246810' });
+    assert.equal(res.body.error?.code, 'internal');
+  }
+  assert.equal(env.steps.wrong.size, 0, 'no wrong try counted');
+  assert.ok(!env.world.endedSessions.has(WEAK_SESSION), 'the session is not signed out');
 });
 
 Deno.test("two-step-verify: one user's code does nothing for another user", async () => {
