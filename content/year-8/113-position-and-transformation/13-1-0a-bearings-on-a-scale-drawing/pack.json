@@ -7,9 +7,9 @@
     "notes_md": "## Remember\n\nA scale can be written three ways: \"$1$ cm represents $100$ m\", \"$1$ to $10\\,000$\" or ${1 : 10\\,000}$. Measure every length and bearing carefully.\n\n## Key points\n\n- Real length to drawing: divide by what $1$ cm represents.\n- Drawing to real length: multiply by what $1$ cm represents.\n- A ratio scale uses one unit: ${1 : 200\\,000}$ means $1$ cm represents $2$ km.\n- At the end of each leg, draw a new north line for the next bearing.\n- The bearing of the way back differs by $180^\\circ$.\n\n## Example\n\n${1 : 50\\,000}$: $1$ cm represents $0.5$ km, so a line of $7$ cm is ${7 \\times 0.5 = 3.5}$ km.\n\n## Watch out\n\nChange a ratio scale into km before you multiply: $100\\,000$ cm is $1$ km.",
     "mistakes": [
       {
-        "wrong_md": "$1$ cm represents $20$ m, so a $300$ m path is drawn $6000$ cm long.",
+        "wrong_md": "$1$ cm represents $40$ m, so a $600$ m path is drawn $24\\,000$ cm long.",
         "why_md": "That multiplies: a drawing is smaller than real life.",
-        "right_md": "${300 \\div 20 = 15}$ cm"
+        "right_md": "${600 \\div 40 = 15}$ cm"
       },
       {
         "wrong_md": "Scale ${1 : 200\\,000}$, a line of $6$ cm: the distance is $1\\,200\\,000$ km.",
@@ -122,12 +122,12 @@
     {
       "ref": "sd05-ratio-real-a",
       "type": "numeric",
-      "stem_md": "A map has a scale of $1 : 200\\,000$. The distance between two radio masts measures $9$ cm on the map. How far is it in real life, in km?",
+      "stem_md": "A map has a scale of $1 : 400\\,000$. The distance between two water towers measures $9$ cm on the map. How far is it in real life, in km?",
       "answer_key": {
-        "value": 18,
+        "value": 36,
         "units": ["km"]
       },
-      "solution_md": "$1$ cm on the map is $200\\,000$ cm on the ground. Change that into km: $200\\,000 \\div 100 = 2000$ m, and $2000 \\div 1000 = 2$ km. So $1$ cm represents $2$ km.\n\n$9 \\times 2 = 18$, so it is **$18$ km**. $9 \\times 200\\,000 = 1\\,800\\,000$ is the distance in **cm**, not km.",
+      "solution_md": "$1$ cm on the map is $400\\,000$ cm on the ground. Change that into km: $400\\,000 \\div 100 = 4000$ m, and $4000 \\div 1000 = 4$ km. So $1$ cm represents $4$ km.\n\n$9 \\times 4 = 36$, so it is **$36$ km**. $9 \\times 400\\,000 = 3\\,600\\,000$ is the distance in **cm**, not km.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -162,13 +162,12 @@
     {
       "ref": "sd07-ratio-drawing-a",
       "type": "numeric",
-      "stem_md": "A scale drawing uses a scale of $1 : 200\\,000$. Two farms are $5$ km apart. How far apart are they on the drawing, in cm?",
+      "stem_md": "A scale drawing uses a scale of $1 : 300\\,000$. Two farms are $12$ km apart. How far apart are they on the drawing, in cm?",
       "answer_key": {
-        "value": 2.5,
-        "units": ["cm"],
-        "allow_fraction": true
+        "value": 4,
+        "units": ["cm"]
       },
-      "solution_md": "First change the scale into km: $1$ cm represents $200\\,000$ cm, which is $200\\,000 \\div 100\\,000 = 2$ km.\n\nThen divide: $5 \\div 2 = 2.5$, so **$2.5$ cm**. Dividing $5$ by $200\\,000$ without changing the units gives a tiny number that cannot be drawn.",
+      "solution_md": "First change the scale into km: $1$ cm represents $300\\,000$ cm, which is $300\\,000 \\div 100\\,000 = 3$ km.\n\nThen divide: $12 \\div 3 = 4$, so **$4$ cm**. Dividing $12$ by $300\\,000$ without changing the units gives a tiny number that cannot be drawn.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -183,12 +182,12 @@
     {
       "ref": "sd08-ratio-drawing-b",
       "type": "numeric",
-      "stem_md": "A scale drawing uses a scale of $1 : 2\\,000\\,000$. Two lighthouses are $140$ km apart. How far apart are they on the drawing, in cm?",
+      "stem_md": "A scale drawing uses a scale of $1 : 3\\,000\\,000$. Two airports are $150$ km apart. How far apart are they on the drawing, in cm?",
       "answer_key": {
-        "value": 7,
+        "value": 5,
         "units": ["cm"]
       },
-      "solution_md": "First change the scale into km: $1$ cm represents $2\\,000\\,000$ cm, which is $2\\,000\\,000 \\div 100\\,000 = 20$ km.\n\nThen divide: $140 \\div 20 = 7$, so **$7$ cm**. Dividing $140$ by $2\\,000\\,000$ without changing the units gives a tiny number that cannot be drawn.",
+      "solution_md": "First change the scale into km: $1$ cm represents $3\\,000\\,000$ cm, which is $3\\,000\\,000 \\div 100\\,000 = 30$ km.\n\nThen divide: $150 \\div 30 = 5$, so **$5$ cm**. Dividing $150$ by $3\\,000\\,000$ without changing the units gives a tiny number that cannot be drawn.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -406,7 +405,8 @@
       "stem_md": "On a scale drawing of a boat trip, the bearing of the end point from the start, measured with a protractor, is $064^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 244,
-        "units": ["°"]
+        "units": ["°"],
+        "kind": "bearing"
       },
       "solution_md": "The way back is the opposite direction: half a turn. $64^\\circ$ is less than $180^\\circ$, so add: $64^\\circ + 180^\\circ = 244^\\circ$.\n\nThe bearing back is **$244^\\circ$**. $296^\\circ$ does not point back to the start.",
       "marks": 1,
@@ -419,7 +419,8 @@
       "stem_md": "On a scale drawing of a hike, the bearing of the end point from the start, measured with a protractor, is $205^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 25,
-        "units": ["°"]
+        "units": ["°"],
+        "kind": "bearing"
       },
       "solution_md": "The way back is the opposite direction: half a turn. $205^\\circ$ is more than $180^\\circ$, so subtract: $205^\\circ - 180^\\circ = 25^\\circ$.\n\nThe bearing back is **$025^\\circ$**. $155^\\circ$ does not point back to the start.",
       "marks": 1,
@@ -432,7 +433,8 @@
       "stem_md": "On a scale drawing of a cycle ride, the bearing of the end point from the start, measured with a protractor, is $112^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 292,
-        "units": ["°"]
+        "units": ["°"],
+        "kind": "bearing"
       },
       "solution_md": "The way back is the opposite direction: half a turn. $112^\\circ$ is less than $180^\\circ$, so add: $112^\\circ + 180^\\circ = 292^\\circ$.\n\nThe bearing back is **$292^\\circ$**. $248^\\circ$ does not point back to the start.",
       "marks": 1,
@@ -447,7 +449,7 @@
         "value": 115,
         "units": ["°"]
       },
-      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $75^\\circ + 180^\\circ = 255^\\circ$. The second leg is on $140^\\circ$.\n\nThe angle between them is $255^\\circ - 140^\\circ = 115^\\circ$. So the angle is **$115^\\circ$**. The difference of the two bearings, $65^\\circ$, is the turn, not the angle between the legs.",
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $75^\\circ + 180^\\circ = 255^\\circ$. The second leg is on $140^\\circ$.\n\nThe angle between them is $255^\\circ - 140^\\circ = 115^\\circ$. So the angle is **$115^\\circ$**. Subtracting the two bearings gives $65^\\circ$, which is not the angle between the legs.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]
@@ -460,7 +462,7 @@
         "value": 45,
         "units": ["°"]
       },
-      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $35^\\circ + 180^\\circ = 215^\\circ$. The second leg is on $260^\\circ$.\n\nThe angle between them is $260^\\circ - 215^\\circ = 45^\\circ$. So the angle is **$45^\\circ$**. The difference of the two bearings, $225^\\circ$, is the turn, not the angle between the legs.",
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $35^\\circ + 180^\\circ = 215^\\circ$. The second leg is on $260^\\circ$.\n\nThe angle between them is $260^\\circ - 215^\\circ = 45^\\circ$. So the angle is **$45^\\circ$**. Subtracting the two bearings gives $225^\\circ$, which is not the angle between the legs.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]
@@ -468,12 +470,12 @@
     {
       "ref": "sd20-turn-plane",
       "type": "numeric",
-      "stem_md": "A small plane travels on a bearing of $110^\\circ$, then turns and travels on a bearing of $020^\\circ$. Before drawing the journey to scale, find the angle between the two legs at the turn, in degrees.",
+      "stem_md": "A small plane travels on a bearing of $115^\\circ$, then turns and travels on a bearing of $240^\\circ$. Before drawing the journey to scale, find the angle between the two legs at the turn, in degrees.",
       "answer_key": {
-        "value": 90,
+        "value": 55,
         "units": ["°"]
       },
-      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $110^\\circ + 180^\\circ = 290^\\circ$. The second leg is on $020^\\circ$.\n\nThe angle between them is $290^\\circ - 20^\\circ = 270^\\circ$; inside the path it is $360^\\circ - 270^\\circ = 90^\\circ$. So the angle is **$90^\\circ$**. The difference of the two bearings, $90^\\circ$, is the turn, not the angle between the legs.",
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $115^\\circ + 180^\\circ = 295^\\circ$. The second leg is on $240^\\circ$.\n\nThe angle between them is $295^\\circ - 240^\\circ = 55^\\circ$. So the angle is **$55^\\circ$**. Subtracting the two bearings gives $125^\\circ$, which is not the angle between the legs.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]
@@ -535,12 +537,13 @@
     {
       "ref": "e24-ratio-scale",
       "type": "numeric",
-      "stem_md": "A scale drawing has a scale of $1 : 50\\,000$. The line from a camp to an oasis measures $7.4$ cm. How far is the oasis from the camp in real life, in km?",
+      "stem_md": "A scale drawing has a scale of $1 : 20\\,000$. The line from a camp to an oasis measures $9.5$ cm. How far is the oasis from the camp in real life, in km?",
       "answer_key": {
-        "value": 3.7,
-        "units": ["km", "kilometres"]
+        "value": 1.9,
+        "units": ["km", "kilometres"],
+        "allow_fraction": true
       },
-      "solution_md": "$1$ cm on the drawing is $50\\,000$ cm, which is $500$ m or $0.5$ km. So $7.4 \\times 0.5 = 3.7$ km. ($7.4 \\times 50\\,000 = 370\\,000$ cm $= 3700$ m $= 3.7$ km.) $370$ comes from changing cm into m only once.",
+      "solution_md": "$1$ cm on the drawing is $20\\,000$ cm, which is $200$ m or $0.2$ km. So $9.5 \\times 0.2 = 1.9$ km. ($9.5 \\times 20\\,000 = 190\\,000$ cm $= 1900$ m $= 1.9$ km.) $190$ comes from dividing by $1000$ once instead of by $100\\,000$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "scale drawings"]
@@ -548,12 +551,13 @@
     {
       "ref": "x13-sd-ratio-real",
       "type": "numeric",
-      "stem_md": "A map has a scale of $1 : 250\\,000$. The route of a sailing race measures $8.4$ cm on the map. How far is it in real life, in km?",
+      "stem_md": "A map has a scale of $1 : 150\\,000$. A straight stretch of motorway measures $8.4$ cm on the map. How far is it in real life, in km?",
       "answer_key": {
-        "value": 21,
-        "units": ["km"]
+        "value": 12.6,
+        "units": ["km"],
+        "allow_fraction": true
       },
-      "solution_md": "$1$ cm on the map is $250\\,000$ cm on the ground. Change that into km: $250\\,000 \\div 100 = 2500$ m, and $2500 \\div 1000 = 2.5$ km. So $1$ cm represents $2.5$ km.\n\n$8.4 \\times 2.5 = 21$, so it is **$21$ km**. $8.4 \\times 250\\,000 = 2\\,100\\,000$ is the distance in **cm**, not km.",
+      "solution_md": "$1$ cm on the map is $150\\,000$ cm on the ground. Change that into km: $150\\,000 \\div 100 = 1500$ m, and $1500 \\div 1000 = 1.5$ km. So $1$ cm represents $1.5$ km.\n\n$8.4 \\times 1.5 = 12.6$, so it is **$12.6$ km**. $8.4 \\times 150\\,000 = 1\\,260\\,000$ is the distance in **cm**, not km.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -631,7 +635,8 @@
       "stem_md": "On a scale drawing of a boat trip, the bearing of the end point from the start, measured with a protractor, is $128^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 308,
-        "units": ["°"]
+        "units": ["°"],
+        "kind": "bearing"
       },
       "solution_md": "The way back is the opposite direction: half a turn. $128^\\circ$ is less than $180^\\circ$, so add: $128^\\circ + 180^\\circ = 308^\\circ$.\n\nThe bearing back is **$308^\\circ$**. $232^\\circ$ does not point back to the start.",
       "marks": 1,
@@ -644,7 +649,8 @@
       "stem_md": "On a scale drawing of a walk, the bearing of the end point from the start, measured with a protractor, is $317^\\circ$. On what bearing must it travel to go straight back to the start? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 137,
-        "units": ["°"]
+        "units": ["°"],
+        "kind": "bearing"
       },
       "solution_md": "The way back is the opposite direction: half a turn. $317^\\circ$ is more than $180^\\circ$, so subtract: $317^\\circ - 180^\\circ = 137^\\circ$.\n\nThe bearing back is **$137^\\circ$**. $043^\\circ$ does not point back to the start.",
       "marks": 1,
@@ -654,12 +660,12 @@
     {
       "ref": "x13-sd-turn-a",
       "type": "numeric",
-      "stem_md": "A boat travels on a bearing of $160^\\circ$, then turns and travels on a bearing of $040^\\circ$. Before drawing the journey to scale, find the angle between the two legs at the turn, in degrees.",
+      "stem_md": "A boat travels on a bearing of $140^\\circ$, then turns and travels on a bearing of $255^\\circ$. Before drawing the journey to scale, find the angle between the two legs at the turn, in degrees.",
       "answer_key": {
-        "value": 60,
+        "value": 65,
         "units": ["°"]
       },
-      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $160^\\circ + 180^\\circ = 340^\\circ$. The second leg is on $040^\\circ$.\n\nThe angle between them is $340^\\circ - 40^\\circ = 300^\\circ$; inside the path it is $360^\\circ - 300^\\circ = 60^\\circ$. So the angle is **$60^\\circ$**. The difference of the two bearings, $120^\\circ$, is the turn, not the angle between the legs.",
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $140^\\circ + 180^\\circ = 320^\\circ$. The second leg is on $255^\\circ$.\n\nThe angle between them is $320^\\circ - 255^\\circ = 65^\\circ$. So the angle is **$65^\\circ$**. Subtracting the two bearings gives $115^\\circ$, which is not the angle between the legs.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]
@@ -672,7 +678,7 @@
         "value": 50,
         "units": ["°"]
       },
-      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $70^\\circ + 180^\\circ = 250^\\circ$. The second leg is on $200^\\circ$.\n\nThe angle between them is $250^\\circ - 200^\\circ = 50^\\circ$. So the angle is **$50^\\circ$**. The difference of the two bearings, $130^\\circ$, is the turn, not the angle between the legs.",
+      "solution_md": "At the turn, draw a new north line. The bearing back along the first leg is $70^\\circ + 180^\\circ = 250^\\circ$. The second leg is on $200^\\circ$.\n\nThe angle between them is $250^\\circ - 200^\\circ = 50^\\circ$. So the angle is **$50^\\circ$**. Subtracting the two bearings gives $130^\\circ$, which is not the angle between the legs.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "two legs", "scale drawings", "bearings"]

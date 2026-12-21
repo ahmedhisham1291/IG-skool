@@ -297,23 +297,23 @@
     {
       "ref": "ct10-congruent-after-two",
       "type": "mcq",
-      "stem_md": "Triangle $A$ is reflected in the $y$-axis, then the image is rotated $90^\\circ$ clockwise to give triangle $E$. Which statement is correct?",
+      "stem_md": "Kite $K$ is rotated $90^\\circ$ anticlockwise about $(2, 1)$, then the image is reflected in the $x$-axis to give kite $L$. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "$A$ and $E$ are congruent: reflections and rotations keep lengths and angles."
+          "text_md": "$K$ and $L$ are congruent: rotations and reflections keep lengths and angles."
         },
         {
           "id": "b",
-          "text_md": "$A$ and $E$ are not congruent: two transformations change the shape."
+          "text_md": "$K$ and $L$ are not congruent: two transformations change the shape."
         },
         {
           "id": "c",
-          "text_md": "$A$ and $E$ are not congruent: a rotation changes the angles."
+          "text_md": "$K$ and $L$ are not congruent: a rotation changes the angles."
         },
         {
           "id": "d",
-          "text_md": "$A$ and $E$ are congruent only if the centre of rotation is $(0, 0)$."
+          "text_md": "$K$ and $L$ are congruent only if the centre of rotation is $(0, 0)$."
         }
       ],
       "answer_key": {
@@ -457,31 +457,31 @@
       ]
     },
     {
-      "ref": "ct15-two-translations",
+      "ref": "ct15-two-mirrors-y",
       "type": "mcq",
-      "stem_md": "A shape is translated by $\\begin{pmatrix} 2 \\\\ -5 \\end{pmatrix}$, then the image is translated by $\\begin{pmatrix} -6 \\\\ 1 \\end{pmatrix}$. Which single transformation has the same effect?",
+      "stem_md": "A shape is reflected in the line $y = 5$, then the image is reflected in the line $y = 2$. Which single transformation has the same effect?",
       "options": [
         {
           "id": "a",
-          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ -4 \\end{pmatrix}$"
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$"
         },
         {
           "id": "b",
-          "text_md": "A translation by $\\begin{pmatrix} 8 \\\\ -6 \\end{pmatrix}$"
+          "text_md": "A reflection in the line $y = 7$"
         },
         {
           "id": "c",
-          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ 6 \\end{pmatrix}$"
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}$"
         },
         {
           "id": "d",
-          "text_md": "A reflection in the line $y = x$"
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ -6 \\end{pmatrix}$"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       },
-      "solution_md": "The two moves add up. Across: $2 + (-6) = -4$. Up or down: $-5 + 1 = -4$.\n\nSo it is **a translation by $\\begin{pmatrix} -4 \\\\ -4 \\end{pmatrix}$**. Subtracting the vectors gives $\\begin{pmatrix} 8 \\\\ -6 \\end{pmatrix}$, which is wrong.",
+      "solution_md": "Try a point. $(1, 4)$ reflected in $y = 5$ goes to $(1, 6)$, and then in $y = 2$ to $(1, -2)$: $6$ down. Try $(3, 0)$: $(3, 0) \\to (3, 10) \\to (3, -6)$, again $6$ down.\n\nEvery point moves the same way, so it is a **translation by $\\begin{pmatrix} 0 \\\\ -6 \\end{pmatrix}$**: twice the distance between the mirror lines, towards the second line. $\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}$ moves the wrong way.",
       "marks": 1,
       "calculator": false,
       "tags": [
@@ -763,31 +763,31 @@
       ]
     },
     {
-      "ref": "x13-ct-single-translations",
+      "ref": "x13-ct-single-mirrors-x",
       "type": "mcq",
-      "stem_md": "A shape is translated by $\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}$, then the image is translated by $\\begin{pmatrix} 5 \\\\ -6 \\end{pmatrix}$. Which single transformation has the same effect?",
+      "stem_md": "A shape is reflected in the line $x = 2$, then the image is reflected in the line $x = -1$. Which single transformation has the same effect?",
       "options": [
         {
           "id": "a",
-          "text_md": "A translation by $\\begin{pmatrix} -8 \\\\ 10 \\end{pmatrix}$"
+          "text_md": "A translation by $\\begin{pmatrix} -3 \\\\ 0 \\end{pmatrix}$"
         },
         {
           "id": "b",
-          "text_md": "A translation by $\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}$"
+          "text_md": "A translation by $\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}$"
         },
         {
           "id": "c",
-          "text_md": "A translation by $\\begin{pmatrix} 2 \\\\ -2 \\end{pmatrix}$"
+          "text_md": "A translation by $\\begin{pmatrix} -6 \\\\ 0 \\end{pmatrix}$"
         },
         {
           "id": "d",
-          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+          "text_md": "A reflection in the line $x = 1$"
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "The moves add up. Across: $-3 + 5 = 2$. Up or down: $4 + (-6) = -2$. So it is **a translation by $\\begin{pmatrix} 2 \\\\ -2 \\end{pmatrix}$**.",
+      "solution_md": "Try a point. $(3, 1)$ reflected in $x = 2$ goes to $(1, 1)$, and then in $x = -1$ to $(-3, 1)$: $6$ left. Try $(0, 4)$: $(0, 4) \\to (4, 4) \\to (-6, 4)$, again $6$ left.\n\nEvery point moves the same way, so it is a **translation by $\\begin{pmatrix} -6 \\\\ 0 \\end{pmatrix}$**, twice the distance between the lines, towards the second line.",
       "marks": 1,
       "calculator": false,
       "tags": [
@@ -1039,7 +1039,7 @@
         "slot": 6
       },
       {
-        "ref": "ct15-two-translations",
+        "ref": "ct15-two-mirrors-y",
         "slot": 6
       },
       {
