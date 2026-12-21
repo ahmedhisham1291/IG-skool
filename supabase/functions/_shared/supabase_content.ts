@@ -8,6 +8,7 @@ import {
   LESSON_IMAGES_BUCKET,
   lessonImagePath,
 } from '@ig-skool/shared';
+import { contentRuleError } from './content_rules.ts';
 import type {
   ContentStore,
   LessonStatus,
@@ -21,7 +22,8 @@ const NARRATION_BUCKET = 'narration';
 type Result<T> = { data: T; error: { message: string; code?: string } | null };
 
 function check<T>(result: Result<T>, what: string): T {
-  if (result.error) throw new Error(`${what}: ${result.error.message}`);
+  if (result.error)
+    throw contentRuleError(result.error) ?? new Error(`${what}: ${result.error.message}`);
   return result.data;
 }
 

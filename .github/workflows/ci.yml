@@ -509,11 +509,32 @@ jobs:
     name: content-pipeline
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
+          # The history of main: the content is checked against what main has published.
+          fetch-depth: 0
       - uses: ./.github/actions/setup
+      # W214 (docs/adr/0120): a question that changes side between quizzes and exams against the
+      # merge base with main fails here, naming the files and refs, instead of failing the shared
+      # Publish lessons run. While the latest publish run on main failed, a refusal that does not
+      # hold against its last successful run is main's own unpublished content (a fix like #349).
+      - name: Content against what main has published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --test tooling/content-publish/test/history/*.test.mjs
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-lessons.yml/runs?branch=main&status=completed&per_page=50" \
+            --jq '[.workflow_runs[] | select(.event == "push") | {c: .conclusion, s: .head_sha}]' || echo '[]')
+          published=""
+          if [ "$(echo "$runs" | jq -r '.[0].c // "success"')" != "success" ]; then
+            published=$(echo "$runs" | jq -r '[.[] | select(.c == "success")][0].s // empty')
+          fi
+          node tooling/content-publish/published-check.mjs ${published:+--published "$published"}
       - name: Install ffmpeg
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
       - name: Dry run over every lesson
