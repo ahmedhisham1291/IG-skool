@@ -10,19 +10,38 @@ import {
 import type { ParsedNumber } from './numbers.ts';
 import { toAsciiDigits } from '../digits.ts';
 import { hasThreeFigures, readNumberText } from './labels.ts';
+import { splitComparative } from './comparative.ts';
 import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
 import { cleanMathText, dropFinalFullStop, splitLeadingUnit, splitTrailingUnit } from './text.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
-import { dropComparative } from './comparative.ts';
 
 export function markNumeric(key: NumericKey, text: string): Verdict {
+  const plain = markPlain(key, text);
+  // A key that lists the stem's comparative words (adr 0119) also reads "4 more" and "4 more
+  // players"; the answer is first marked as typed, so nothing else changes.
+  if (!key.comparatives || plain.correct) return plain;
+  if (plain.feedback !== 'wrong_unit' && plain.feedback !== 'invalid') return plain;
+  const split = splitComparative(dropFinalFullStop(text.trim(), true));
+  // One word only, and no sign before the number: "-5 more" says neither 5 nor -5 clearly.
+  if (!split || splitComparative(split.rest) || /^[^\d]*[-−]/.test(split.rest)) return plain;
+  const again = markPlain(key, split.rest);
+  if (!key.comparatives.includes(split.word)) {
+    // The opposite word ("4 fewer" where the stem asks how many more) is a wrong statement.
+    return again.correct
+      ? { correct: false, feedback: 'incorrect', normalised: again.normalised }
+      : plain;
+  }
+  return again.correct || again.feedback !== 'invalid' ? again : plain;
+}
+
+function markPlain(key: NumericKey, text: string): Verdict {
   if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
   if (text.trim().length > MAX_ANSWER_LENGTH) return TOO_LONG;
   // Arabic-Indic and Persian digits become 0-9 before the readers of a key's `kind` see them.
   const trimmed = toAsciiDigits(dropFinalFullStop(text.trim(), false));
 
   const units = key.units ?? [];
-  const number = dropComparative(readNumberText(key, trimmed));
+  const number = readNumberText(key, trimmed);
   let { rest, unit } = splitLeadingUnit(number, units);
   if (unit === null) ({ rest, unit } = splitTrailingUnit(number, units));
 

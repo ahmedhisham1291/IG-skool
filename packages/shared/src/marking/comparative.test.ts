@@ -1,8 +1,9 @@
-// A comparative word after the number (docs/adr/0119): the stem's own "more", "longer" or
-// "fewer" is accepted; the value and the unit are still checked; exact keys are unchanged (mcq answers are option ids, never text).
+// A comparative word after a numeric answer, for keys that opt in (docs/adr/0119): the stem's own
+// word is accepted, the opposite word is incorrect, a split number is never re-joined, and a key
+// without `comparatives` marks exactly as before.
 import { describe, expect, it } from 'vitest';
 
-import { dropComparative } from './comparative.ts';
+import { splitComparative } from './comparative.ts';
 import { mark } from './mark.ts';
 
 const numeric = { type: 'numeric', marks: 1 } as const;
@@ -12,72 +13,143 @@ const result = (q: typeof numeric | typeof exact, key: object, text: string) => 
   return { correct: r.isCorrect, feedback: r.feedback };
 };
 const RIGHT = { correct: true, feedback: 'correct' };
+const more = (key: object) => ({ ...key, comparatives: ['more'] });
 
-describe('numeric: a comparative word after the number', () => {
-  const players = { value: 4, units: ['players'] };
-  const minutes = { value: 2.5, units: ['minutes'], allow_fraction: true };
-
-  it.each(['4 more', '4 more players', '4 players more', '4 MORE', '4 fewer', '4 fewer players'])(
-    'accepts %s for 4 players',
-    (text) => expect(result(numeric, players, text)).toEqual(RIGHT),
-  );
+describe('a key with comparatives: ["more"]', () => {
+  const players = more({ value: 4, units: ['players'] });
 
   it.each([
-    '2.5 minutes longer',
-    '2.5 longer',
-    '2.5 min longer',
-    '2 1/2 minutes longer',
-    '2.5 more minutes',
-  ])('accepts %s for 2.5 minutes', (text) => expect(result(numeric, minutes, text)).toEqual(RIGHT));
+    '4 more',
+    '4 more players',
+    '4 players more',
+    '4 MORE',
+    '4 more.',
+    'x = 4 more players',
+    '٤ more',
+    '4',
+    '4 players',
+  ])('accepts %s for 4 players', (text) => expect(result(numeric, players, text)).toEqual(RIGHT));
 
-  it('accepts a comparative with a key that has no units', () => {
-    expect(result(numeric, { value: 12 }, '12 more')).toEqual(RIGHT);
-  });
+  it.each([
+    [more({ value: 20, units: ['%'] }), '20% more'],
+    [more({ value: 3, units: ['EGP'] }), 'EGP 3 more'],
+    [more({ value: 3, units: ['EGP'] }), '3 more EGP'],
+    [more({ value: 3, units: ['$'] }), '$3 more'],
+    [more({ value: 4000 }), '4,000 more'],
+    [more({ value: 400000 }), '4 × 10^5 more'],
+    [more({ value: 1.5, allow_fraction: true }), '1 1/2 more'],
+    [
+      { value: 2.5, units: ['minutes'], allow_fraction: true, comparatives: ['longer'] },
+      '2.5 minutes longer',
+    ],
+    [
+      { value: 2.5, units: ['minutes'], allow_fraction: true, comparatives: ['longer'] },
+      '2 1/2 min longer',
+    ],
+    [{ value: 3, units: ['EGP'], comparatives: ['cheaper'] }, 'EGP 3 cheaper'],
+    [{ value: 3, units: ['EGP'], comparatives: ['cheaper'] }, '3 cheaper EGP'],
+  ])('accepts the fair form %#', (key, text) => expect(result(numeric, key, text)).toEqual(RIGHT));
+
+  it.each(['4 fewer', '4 less', '4 fewer players', '4 LESS players'])(
+    'marks the opposite word incorrect: %s',
+    (text) => {
+      expect(result(numeric, players, text)).toEqual({ correct: false, feedback: 'incorrect' });
+    },
+  );
 
   it.each([
     ['5 more', 'incorrect'],
     ['5 more players', 'incorrect'],
-    ['-4 fewer', 'incorrect'],
+    ['0.4 more', 'incorrect'],
     ['40 more', 'incorrect'],
   ])('still marks a wrong value wrong: %s', (text, feedback) => {
     expect(result(numeric, players, text)).toEqual({ correct: false, feedback });
   });
 
-  it.each(['4 more kg', '4 kg more', '4 kg longer'])(
+  it.each(['-4 more', '−4 more', 'x = -4 more'])('gives no sign leniency: %s', (text) => {
+    expect(result(numeric, players, text).correct).toBe(false);
+    expect(result(numeric, more({ value: -4 }), text).correct).toBe(false);
+  });
+
+  it.each(['4 more kg', '4 kg more', '3 EGP more'])(
     'still marks a wrong unit wrong: %s',
     (text) => {
       expect(result(numeric, players, text)).toEqual({ correct: false, feedback: 'wrong_unit' });
     },
   );
 
-  it('keeps unit_required: a comparative is not a unit', () => {
-    const key = { value: 4, units: ['players'], unit_required: true };
-    expect(result(numeric, key, '4 more')).toEqual({ correct: false, feedback: 'missing_unit' });
-    expect(result(numeric, key, '4 more players')).toEqual(RIGHT);
-  });
-
-  it('does not take a word that only starts like one, or two comparatives', () => {
-    expect(result(numeric, players, '4 moreover').correct).toBe(false);
-    expect(result(numeric, players, '4more').correct).toBe(false);
-    expect(result(numeric, players, '4 more more').correct).toBe(false);
-  });
-});
-
-describe('the rule leaves other types alone', () => {
-  it('exact keys do not drop a comparative', () => {
-    expect(result(exact, { accepted: ['4'] }, '4 more').correct).toBe(false);
-    expect(result(exact, { accepted: ['4'] }, '4')).toEqual(RIGHT);
-  });
-});
-
-describe('dropComparative', () => {
   it.each([
-    ['4 more', '4'],
-    ['4 more players', '4 players'],
-    ['2.5 minutes longer', '2.5 minutes'],
-    ['(2+2) more', '(2+2)'],
-    ['more 4', 'more 4'],
-    ['4', '4'],
-    ['x more', 'x more'],
-  ])('%s -> %s', (text, want) => expect(dropComparative(text)).toBe(want));
+    [more({ value: 4500 }), '4 more 500'],
+    [more({ value: 12345 }), '12 more 345'],
+    [more({ value: 4.5, allow_fraction: true }), '4 more 1/2'],
+    [more({ value: 37.5, allow_fraction: true }), '37 more 1/2'],
+    [{ value: 1000, comparatives: ['less'] }, '1 less 000'],
+    [more({ value: 45 }), '4 more 5'],
+  ])('never re-joins a split number %#', (key, text) =>
+    expect(result(numeric, key, text).correct).toBe(false),
+  );
+
+  it.each([
+    '4 more than 3',
+    '4 or more',
+    'more than 4',
+    'at least 4',
+    '4 more than',
+    '4 more more',
+    '4 mоre',
+    '4\u200bmore',
+    '4moreover',
+    '4more',
+    '4 more!',
+  ])('refuses %s', (text) => expect(result(numeric, players, text).correct).toBe(false));
+
+  it('keeps unit_required: a comparative is not a unit', () => {
+    const key = { value: 4, units: ['cm'], unit_required: true, comparatives: ['longer'] };
+    expect(result(numeric, key, '4 cm longer')).toEqual(RIGHT);
+    expect(result(numeric, key, '4 longer')).toEqual({ correct: false, feedback: 'missing_unit' });
+    const heavier = { value: 4, units: ['kg'], unit_required: true, comparatives: ['heavier'] };
+    expect(result(numeric, heavier, '4 heavier')).toEqual({
+      correct: false,
+      feedback: 'missing_unit',
+    });
+  });
+
+  it('keeps a compound unit the key lists (answers main accepted stay accepted)', () => {
+    expect(result(numeric, more({ value: 4, units: ['more players'] }), '4 more players')).toEqual(
+      RIGHT,
+    );
+    const longer = { value: 4, units: ['minutes longer'], comparatives: ['longer'] };
+    expect(result(numeric, longer, '4 minutes longer')).toEqual(RIGHT);
+  });
+});
+
+describe('a key without comparatives marks as before', () => {
+  it.each(['4 more', '4 more players', '2 later', '4 fewer'])('%s stays wrong', (text) => {
+    expect(result(numeric, { value: 4, units: ['players'] }, text).correct).toBe(false);
+  });
+
+  it('a key listing "more" as a unit keeps it', () => {
+    expect(
+      result(numeric, { value: 4, units: ['players', 'more', 'more players'] }, '4 more players'),
+    ).toEqual(RIGHT);
+  });
+
+  it('exact keys never read a comparative', () => {
+    expect(result(exact, { accepted: ['4'] }, '4 more').correct).toBe(false);
+  });
+});
+
+describe('splitComparative', () => {
+  it.each([
+    ['4 more', { rest: '4', word: 'more' }],
+    ['4 More players', { rest: '4 players', word: 'more' }],
+    ['2.5 minutes longer', { rest: '2.5 minutes', word: 'longer' }],
+    ['4 more 500', null],
+    ['more 4', null],
+    ['4', null],
+  ])('%s', (text, want) => expect(splitComparative(text)).toEqual(want));
+
+  it('does not split input longer than the answer limit', () => {
+    expect(splitComparative(`${'4 '.repeat(150)}more`)).toBeNull();
+  });
 });
