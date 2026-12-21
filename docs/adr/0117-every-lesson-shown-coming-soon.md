@@ -96,3 +96,19 @@ exactly the lessons its "X of Y" counts. A row from a server before the column h
 `completable` and counts, as before. The parent's chapter screen keeps showing a coming-soon
 lesson as coming soon (`isCountedLesson()` only), and the kid's pages do not change: both still
 read `lessons.completable` in a separate request, which could now come from the row instead.
+
+## Addendum, 21 December 2026 (the phone reads the row)
+
+The phone's Learn outline and the parent's chapter list no longer ask for `lessons.completable` of
+every lesson (about 0.3 s of database time per load as a kid): both take it from the progress row,
+through one rule in `packages/shared`, `isComingSoonLesson()` (a one-topic lesson whose row says
+`completable` is false; a row without the column is not coming soon, as before). The outline's
+remaining lesson read asks only for the lessons that name a lab (`id, lab_slug`); the kind comes
+with the row too. `isTrackedLesson()` is now "counted and not coming soon".
+
+The lesson page used a rule of its own (no video row, no quiz, no notes, no mistakes, no lab), which
+disagreed with the list for a lesson whose only video was still uploading: "Coming soon" in the
+list, an ordinary page with a waiting player when opened. The page now reads the server's answer
+for its one lesson (the computed field, one row) and opens to the calm page when the lesson is
+coming soon by that rule and has nothing else to show: no notes, no common mistakes and no lab of
+its own. Such a lesson's video frame says it is coming soon, whatever video row it has.

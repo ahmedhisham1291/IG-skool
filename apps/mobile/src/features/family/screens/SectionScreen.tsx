@@ -1,5 +1,10 @@
 // The lessons of one section for one child: status and lesson grade, then the unit test (W66c).
-import type { LessonProgressRow, SectionProgressRow, UnitTestProgressRow } from '@ig-skool/shared';
+import {
+  isComingSoonLesson,
+  type LessonProgressRow,
+  type SectionProgressRow,
+  type UnitTestProgressRow,
+} from '@ig-skool/shared';
 import {
   BookOpen,
   CircleCheck,
@@ -14,7 +19,6 @@ import { strings } from '@/strings';
 import { EmptyState, ErrorState, Row, Screen, SkeletonGroup, SkeletonRow } from '@/ui';
 import { useBack } from '../hooks/useBack';
 import {
-  useComingSoon,
   useKid,
   useKidLessons,
   useKidPlacements,
@@ -47,8 +51,6 @@ export interface SectionViewProps {
   onBack: () => void;
   /** The section's end-of-unit test with the child's result, when it has one. */
   unitTest?: UnitTestProgressRow | null;
-  /** Lessons with nothing in them yet, shown quietly (docs/adr/0117); none when left out. */
-  comingSoon?: ReadonlySet<string>;
 }
 
 /** A lesson with nothing in it yet: quiet, no status and no grade (docs/adr/0117). */
@@ -93,7 +95,6 @@ export function SectionView({
   onRetry,
   onBack,
   unitTest,
-  comingSoon,
 }: SectionViewProps) {
   return (
     <Screen testID="kid-section" title={title} subtitle={subtitle} onBack={onBack}>
@@ -118,7 +119,8 @@ export function SectionView({
       {state.status === 'ready' && state.data.length > 0 ? (
         <View>
           {state.data.map((lesson, i) => {
-            if (comingSoon?.has(lesson.lesson_id))
+            // A lesson coming soon, as its row says (docs/adr/0117): quiet.
+            if (isComingSoonLesson(lesson))
               return (
                 <SoonRow
                   key={lesson.lesson_id}
@@ -159,7 +161,6 @@ export function SectionScreen({ kidId, sectionId }: { kidId: string; sectionId: 
   const lessons = useKidLessons(kidId);
   const placements = useKidPlacements(kidId);
   const unitTests = useKidUnitTests(kidId);
-  const comingSoon = useComingSoon();
   const section: SectionProgressRow | undefined = sections.data?.find(
     (row) => row.section_id === sectionId,
   );
@@ -178,7 +179,6 @@ export function SectionScreen({ kidId, sectionId }: { kidId: string; sectionId: 
       }}
       onBack={back}
       unitTest={unitTests.data?.find((row) => row.section_id === sectionId) ?? null}
-      comingSoon={comingSoon.data}
     />
   );
 }

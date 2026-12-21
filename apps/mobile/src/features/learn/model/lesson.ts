@@ -2,7 +2,7 @@
 // decides completion (save-progress, answer-question and submit-attempt); the steps only
 // explain it, with the threshold from packages/shared.
 
-import { COMPLETION_WATCHED_PCT, type LessonMistake } from '@ig-skool/shared';
+import { COMPLETION_WATCHED_PCT, isComingSoonLesson, type LessonMistake } from '@ig-skool/shared';
 import type { OutlineLesson } from './outline';
 
 export type VideoStatus = 'uploading' | 'ready' | 'errored';
@@ -26,6 +26,11 @@ export interface LessonDetail {
   quiz: AssessmentInfo | null;
   /** A one-topic lesson or a recap item (docs/adr/0112). */
   kind: 'lesson' | 'recap';
+  /**
+   * Whether the lesson has something to complete: the server's lesson_completable(), the answer
+   * its progress row carries in the list (docs/adr/0117).
+   */
+  completable: boolean;
   /** The common mistakes of a one-topic lesson; empty hides the tab. */
   mistakes: LessonMistake[];
   /** A lesson: the recap item that covers it, if any. */
@@ -81,18 +86,17 @@ export function lessonTabs(
 }
 
 /**
- * A one-topic lesson with nothing to show yet (docs/adr/0117): no video, no quiz, no notes, no
- * common mistakes and no lab. It opens to a calm "coming soon" page; a lesson with any one of them
- * shows what it has, and each missing part says it is on its way.
+ * Whether the lesson opens to the calm "coming soon" page (docs/adr/0117): a lesson coming soon by
+ * the server's rule (`isComingSoonLesson`, as its row in the list says) with nothing else to show,
+ * no notes, no common mistakes and no lab. A coming-soon lesson with any of them shows what it has,
+ * and each missing part says it is on its way.
  */
 export function isComingSoon(
-  detail: Pick<LessonDetail, 'kind' | 'video' | 'quiz' | 'notesMd' | 'mistakes'>,
+  detail: Pick<LessonDetail, 'kind' | 'completable' | 'notesMd' | 'mistakes'>,
   has: { lab: boolean },
 ): boolean {
   return (
-    detail.kind === 'lesson' &&
-    detail.video === null &&
-    detail.quiz === null &&
+    isComingSoonLesson(detail) &&
     detail.notesMd.trim() === '' &&
     detail.mistakes.length === 0 &&
     !has.lab

@@ -9,11 +9,13 @@ import {
   type UnitTestProgressRow,
   bookNumber,
   booksOf,
+  isComingSoonLesson,
+  isTrackedLesson,
   chapterNumber,
   lessonGradePct,
   lessonsOfSection,
 } from '@ig-skool/shared';
-import { coverCounts, type LessonFacts, type RecapCover, recapOf } from './chapter';
+import { coverCounts, type RecapCover, recapOf } from './chapter';
 import { type OutlineUnitTest, toUnitTest } from './unitTest';
 import { bookKey } from '@/lib/openParts';
 import { strings } from '@/strings';
@@ -124,8 +126,8 @@ export interface OutlineInput {
   unitTests?: UnitTestProgressRow[];
   /** The free period (or later a plan): when false every lesson is locked, as on the server. */
   open: boolean;
-  /** Each lesson's kind and lab (docs/adr/0112); a lesson not listed is a one-topic lesson. */
-  facts?: ReadonlyMap<string, LessonFacts>;
+  /** The lab each lesson names, by lesson id (docs/adr/0112); a lesson not listed has none. */
+  labs?: ReadonlyMap<string, string>;
   /** Which recap item covers which lesson; none when left out. */
   covers?: readonly RecapCover[];
 }
@@ -137,14 +139,15 @@ export function lessonState(row: LessonProgressRow, open: boolean): LessonState 
 }
 
 interface Extras {
-  facts: ReadonlyMap<string, LessonFacts>;
+  labs: ReadonlyMap<string, string>;
   recaps: ReadonlyMap<string, string>;
   counts: ReadonlyMap<string, number>;
 }
 
 function toLesson(row: LessonProgressRow, open: boolean, x: Extras): OutlineLesson {
-  const facts = x.facts.get(row.lesson_id);
-  const kind = facts?.kind ?? 'lesson';
+  // The row says its kind and whether it is coming soon (docs/adr/0117); a row from a server
+  // before those columns is a lesson that counts (`isComingSoonLesson`).
+  const kind = row.kind ?? 'lesson';
   return {
     id: row.lesson_id,
     title: row.lesson_title,
@@ -159,8 +162,8 @@ function toLesson(row: LessonProgressRow, open: boolean, x: Extras): OutlineLess
     examMaxAttempts: row.exam_max_attempts,
     completedAt: row.completed_at,
     kind,
-    labSlug: facts?.labSlug ?? null,
-    comingSoon: kind === 'lesson' && facts?.completable === false,
+    labSlug: x.labs.get(row.lesson_id) ?? null,
+    comingSoon: isComingSoonLesson(row),
     recapId: kind === 'lesson' ? (x.recaps.get(row.lesson_id) ?? null) : null,
     coversCount: kind === 'recap' ? (x.counts.get(row.lesson_id) ?? 0) : 0,
   };
@@ -179,12 +182,11 @@ export function pickNext(
   lessons: LessonProgressRow[],
   sectionTitles: ReadonlyMap<string, string>,
   open: boolean,
-  skip: (lessonId: string) => boolean = () => false,
 ): ContinueTarget | null {
   if (!open) return null;
   // A recap item is optional viewing and a coming-soon lesson has nothing to do yet: the
   // Continue card leads to lessons with something to complete only (docs/adr/0112, 0117).
-  lessons = lessons.filter((l) => !skip(l.lesson_id) && sectionTitles.has(l.section_id));
+  lessons = lessons.filter((l) => isTrackedLesson(l) && sectionTitles.has(l.section_id));
   const started = lessons
     .filter((l) => l.status === 'in_progress')
     .sort((a, b) => (b.last_activity_at ?? '').localeCompare(a.last_activity_at ?? ''));
@@ -208,14 +210,10 @@ export function buildOutline({
   placements = [],
   unitTests = [],
   open,
-  facts = new Map(),
+  labs = new Map(),
   covers = [],
 }: OutlineInput): Outline {
-  const extras: Extras = { facts, recaps: recapOf(covers), counts: coverCounts(covers) };
-  const skip = (id: string) => {
-    const f = facts.get(id);
-    return f?.kind === 'recap' || f?.completable === false;
-  };
+  const extras: Extras = { labs, recaps: recapOf(covers), counts: coverCounts(covers) };
   const ordered = [...lessons].sort(inCourseOrder);
   const tests = new Map(unitTests.map((t) => [t.section_id, t]));
   const outlineSubjects = [...subjects]
@@ -238,7 +236,7 @@ export function buildOutline({
   return {
     subjects: outlineSubjects,
     books,
-    next: pickNext(lessons, shown, open, skip),
+    next: pickNext(lessons, shown, open),
     open,
     lessonCount: lessons.length,
   };

@@ -1,17 +1,6 @@
 // What a chapter (a book unit) shows besides its progress (docs/adr/0112): its one-topic lessons
 // and recap items in order, and the chapter lab built from its lessons' own labs. Pure.
 
-/** A lesson's kind and lab, and the recap item that covers it, from the content tables. */
-export interface LessonFacts {
-  kind: 'lesson' | 'recap';
-  labSlug: string | null;
-  /**
-   * Whether the lesson has something to complete (a ready video or a published quiz), as the
-   * server's lesson_completable() says; false: a lesson coming soon (docs/adr/0117).
-   */
-  completable: boolean;
-}
-
 /** A chapter's figures: lessons done of those ready, and how many one-topic lessons it plans. */
 export interface ChapterCounts {
   done: number;

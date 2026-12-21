@@ -6,7 +6,6 @@ import { fetchKidDevice, fetchKidSchoolYear, fetchKids } from '../api/kids';
 import {
   ATTEMPTS_PAGE,
   fetchAttempts,
-  fetchComingSoon,
   fetchLessons,
   fetchPlacements,
   fetchUnitTests,
@@ -52,11 +51,6 @@ export function useKidTimeSpent(kidId: string) {
 
 export function useKidLessons(kidId: string) {
   return useQuery({ queryKey: familyKeys.lessons(kidId), queryFn: () => fetchLessons(kidId) });
-}
-
-/** The lessons shown as coming soon (docs/adr/0117); the same for every child. */
-export function useComingSoon() {
-  return useQuery({ queryKey: familyKeys.comingSoon(), queryFn: fetchComingSoon });
 }
 
 export function useKidPlacements(kidId: string) {

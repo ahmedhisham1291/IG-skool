@@ -56,18 +56,6 @@ export function fetchLessons(kidId: string): Promise<LessonProgressRow[]> {
 }
 
 /**
- * The live lessons with nothing to complete yet, shown as coming soon (docs/adr/0117): the
- * server's lesson_completable() through the computed field `completable`; RLS decides which.
- */
-export async function fetchComingSoon(): Promise<ReadonlySet<string>> {
-  const row = z.object({ id: z.string(), kind: z.string(), completable: z.boolean() });
-  const rows = await readWholeList(row, 'coming-soon lessons', (from, to) =>
-    db().from('lessons').select('id, kind, completable', counted).order('id').range(from, to),
-  );
-  return new Set(rows.filter((r) => r.kind === 'lesson' && !r.completable).map((r) => r.id));
-}
-
-/**
  * Where lessons are also shown besides their home unit (W181). (lesson, unit) is unique
  * (lesson_placements_once), so the order is total; a unit sorts its lessons itself.
  */

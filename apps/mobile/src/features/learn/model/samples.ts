@@ -161,6 +161,7 @@ export const sampleLesson: LessonDetail = {
   video: { status: 'ready', durationS: 520 },
   quiz: { id: sampleId(500), title: 'Ratio quiz', timeLimitS: null, maxAttempts: null },
   kind: 'lesson',
+  completable: true,
   mistakes: [
     {
       wrong_md: 'Share 40 in the ratio $3 : 2$: $40 \\div 3$ and $40 \\div 2$.',
@@ -231,6 +232,7 @@ export const sampleSoonLesson: LessonDetail = {
   labSlug: null,
   video: null,
   quiz: null,
+  completable: false,
   mistakes: [],
   recap: { id: sampleId(106), title: 'Recap: Number' },
 };
@@ -246,6 +248,7 @@ export const sampleRecapLesson: LessonDetail = {
   summary: 'A review of the lessons above.',
   kind: 'recap',
   quiz: null,
+  completable: false,
   mistakes: [],
   covers: [100, 101, 102, 103].map((n) => ({
     id: sampleId(n),
@@ -277,6 +280,8 @@ export function sampleChapterOutline(open = true): Outline {
     status: 'not_started',
     watched_pct: 0,
     best_exam_pct: null,
+    kind: 'recap',
+    completable: false,
   };
   return buildOutline({
     subjects: sampleSubjectRows,
@@ -284,10 +289,10 @@ export function sampleChapterOutline(open = true): Outline {
     lessons: [...sampleLessonRows, recapRow],
     unitTests: [sampleUnitTestRow()],
     open,
-    facts: new Map([
-      [sampleId(106), { kind: 'recap', labSlug: 'y8-1-3-square-cube-roots', completable: false }],
-      [sampleId(100), { kind: 'lesson', labSlug: 'y8-1-3-square-cube-roots', completable: true }],
-      [sampleId(102), { kind: 'lesson', labSlug: 'y8-1-4-indices', completable: true }],
+    labs: new Map([
+      [sampleId(106), 'y8-1-3-square-cube-roots'],
+      [sampleId(100), 'y8-1-3-square-cube-roots'],
+      [sampleId(102), 'y8-1-4-indices'],
     ]),
     covers: [100, 101, 102, 103, 104, 105].map((n) => ({
       recapId: sampleId(106),
@@ -351,14 +356,12 @@ export function sampleSoonOutline(): Outline {
   return buildOutline({
     subjects: sampleSubjectRows,
     sections,
-    lessons: sampleLessonRows,
+    lessons: sampleLessonRows.map((l) => ({
+      ...l,
+      kind: 'lesson' as const,
+      completable: !soon.has(l.lesson_id),
+    })),
     open: true,
-    facts: new Map(
-      sampleLessonRows.map((l) => [
-        l.lesson_id,
-        { kind: 'lesson', labSlug: null, completable: !soon.has(l.lesson_id) },
-      ]),
-    ),
   });
 }
 

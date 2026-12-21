@@ -11,9 +11,10 @@ import { LearnView } from '../screens/LearnScreen';
 
 let mockFreePeriod: unknown = true;
 
-/** An empty counted list that takes `.order()` and `.range()`, as the outline pages it. */
+/** An empty counted list that takes `.not()`, `.order()` and `.range()`, as the outline pages it. */
 function mockEmptyList(): object {
   const list: object = Object.assign(Promise.resolve({ data: [], error: null, count: 0 }), {
+    not: () => list,
     order: () => list,
     range: () => list,
   });
@@ -24,7 +25,7 @@ jest.mock('@/lib/db', () => ({
   ...jest.requireActual('@/lib/db'),
   db: () => ({
     from: () => ({
-      // The lesson kinds and recap covers are read whole (a thenable); app_settings by key.
+      // The lesson labs and recap covers are read whole (a thenable); app_settings by key.
       select: () =>
         Object.assign(mockEmptyList(), {
           eq: () => ({

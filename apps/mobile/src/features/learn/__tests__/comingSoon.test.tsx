@@ -10,7 +10,6 @@ import { findLesson, findSection } from '../model/outline';
 import {
   SAMPLE_SOON,
   sampleId,
-  sampleLesson,
   sampleSoonLesson,
   sampleSoonLessonNoRecap,
   sampleSoonOutline,
@@ -121,15 +120,13 @@ describe('the Learn page', () => {
 });
 
 describe('a lesson coming soon', () => {
-  it('is one with nothing at all; any part makes it a lesson that shows what it has', () => {
+  it('is one the server says has nothing to complete and that has nothing else to show', () => {
     expect(isComingSoon(sampleSoonLesson, { lab: false })).toBe(true);
     expect(isComingSoon(sampleSoonLesson, { lab: true })).toBe(false);
     expect(isComingSoon({ ...sampleSoonLesson, notesMd: '## Remember' }, { lab: false })).toBe(
       false,
     );
-    expect(isComingSoon({ ...sampleSoonLesson, quiz: sampleLesson.quiz }, { lab: false })).toBe(
-      false,
-    );
+    expect(isComingSoon({ ...sampleSoonLesson, completable: true }, { lab: false })).toBe(false);
     expect(isComingSoon({ ...sampleSoonLesson, kind: 'recap' }, { lab: false })).toBe(false);
   });
 

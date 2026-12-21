@@ -24,33 +24,29 @@ import {
 import { z } from 'zod';
 import { db, parseResult, readWholeList } from '@/lib/db';
 import { callFunction } from '@/lib/functions';
-import type { LessonFacts, RecapCover } from '../model/chapter';
+import type { RecapCover } from '../model/chapter';
 import { buildOutline, type Outline } from '../model/outline';
 
-const factsRow = z.object({
-  id: z.string(),
-  kind: z.enum(['lesson', 'recap']),
-  lab_slug: z.string().nullable(),
-  /** The server's lesson_completable() as a computed field (docs/adr/0117). */
-  completable: z.boolean(),
-});
+const labRow = z.object({ id: z.string(), lab_slug: z.string() });
 const coverRow = z.object({ recap_id: z.string(), lesson_id: z.string() });
 /** Every list asks for the exact total, which `readWholeList` checks the rows against. */
 const counted = { count: 'exact' } as const;
 
 /**
- * Each live lesson's kind, lab and whether it has something to complete (docs/adr/0112, 0117),
- * and the recap covers; RLS decides which.
+ * The lessons that name a lab of their own, and the recap covers; RLS decides which. A lesson's
+ * kind and whether it is coming soon come with its progress row (docs/adr/0117): no request asks
+ * for the computed field `completable`, which the Data API would compute once per lesson.
  */
-async function fetchLessonFacts(): Promise<{
-  facts: Map<string, LessonFacts>;
+async function fetchLessonExtras(): Promise<{
+  labs: Map<string, string>;
   covers: RecapCover[];
 }> {
-  const [facts, covers] = await Promise.all([
-    readWholeList(factsRow, 'lesson kinds', (from, to) =>
+  const [labs, covers] = await Promise.all([
+    readWholeList(labRow, 'lesson labs', (from, to) =>
       db()
         .from('lessons')
-        .select('id, kind, lab_slug, completable', counted)
+        .select('id, lab_slug', counted)
+        .not('lab_slug', 'is', null)
         .order('id')
         .range(from, to),
     ),
@@ -64,9 +60,7 @@ async function fetchLessonFacts(): Promise<{
     ),
   ]);
   return {
-    facts: new Map(
-      facts.map((r) => [r.id, { kind: r.kind, labSlug: r.lab_slug, completable: r.completable }]),
-    ),
+    labs: new Map(labs.map((r) => [r.id, r.lab_slug])),
     covers: covers.map((r) => ({ recapId: r.recap_id, lessonId: r.lesson_id })),
   };
 }
@@ -146,7 +140,7 @@ export async function fetchOutline(kidId: string, own: boolean): Promise<Outline
         .range(from, to),
     ),
     own ? fetchLessonsOpen() : true,
-    fetchLessonFacts(),
+    fetchLessonExtras(),
   ]);
   return buildOutline({
     subjects,
@@ -155,7 +149,7 @@ export async function fetchOutline(kidId: string, own: boolean): Promise<Outline
     placements,
     unitTests,
     open,
-    facts: extra.facts,
+    labs: extra.labs,
     covers: extra.covers,
   });
 }

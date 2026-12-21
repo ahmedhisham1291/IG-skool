@@ -7,7 +7,6 @@ export const familyKeys = {
   sections: (kidId: string) => ['family', 'kid', kidId, 'sections'] as const,
   lessons: (kidId: string) => ['family', 'kid', kidId, 'lessons'] as const,
   placements: (kidId: string) => ['family', 'kid', kidId, 'placements'] as const,
-  comingSoon: () => ['family', 'coming-soon'] as const,
   unitTests: (kidId: string) => ['family', 'kid', kidId, 'unit-tests'] as const,
   attempts: (kidId: string) => ['family', 'kid', kidId, 'attempts'] as const,
   device: (kidId: string) => ['family', 'kid', kidId, 'device'] as const,
