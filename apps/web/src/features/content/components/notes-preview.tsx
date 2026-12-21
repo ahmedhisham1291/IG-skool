@@ -1,6 +1,12 @@
 'use client';
 
-import { cardParts, isStyledCard, plainMarkdown, splitNotes } from '@ig-skool/shared';
+import {
+  cardParts,
+  isStyledCard,
+  plainMarkdown,
+  splitNotes,
+  type CardKind,
+} from '@ig-skool/shared';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
@@ -9,7 +15,7 @@ import { MathMarkdown } from '@/ui/math-markdown';
 
 const t = strings.content.editor;
 
-interface NotesPreviewProps {
+interface NotesTextProps {
   source: string;
   /** Signed links by picture name. */
   links: ReadonlyMap<string, string>;
@@ -20,12 +26,17 @@ interface NotesPreviewProps {
   className?: string;
 }
 
+interface NotesPreviewProps extends NotesTextProps {
+  /** The lesson's kind: a recap's card draws its Remember plain (docs/adr/0112). */
+  kind: CardKind;
+}
+
 /**
  * Notes as a student sees them: text through MathMarkdown (untrusted, images off), and pictures
  * only from the lesson's own storage, by name, through signed links. Nothing else becomes an image.
  */
-function NotesPreview({ source, links, missing, onBroken, className }: NotesPreviewProps) {
-  const parts = React.useMemo(() => cardParts(source), [source]);
+function NotesPreview({ source, kind, links, missing, onBroken, className }: NotesPreviewProps) {
+  const parts = React.useMemo(() => cardParts(source, kind), [source, kind]);
   if (!isStyledCard(parts))
     return (
       <NotesText
@@ -76,7 +87,7 @@ function NotesPreview({ source, links, missing, onBroken, className }: NotesPrev
 }
 
 /** Notes text and the lesson's own pictures, as a student sees them. */
-function NotesText({ source, links, missing, onBroken, className }: NotesPreviewProps) {
+function NotesText({ source, links, missing, onBroken, className }: NotesTextProps) {
   const segments = React.useMemo(() => splitNotes(source), [source]);
   return (
     <div className={cn('flex flex-col gap-4', className)}>

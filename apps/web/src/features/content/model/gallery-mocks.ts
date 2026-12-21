@@ -153,6 +153,7 @@ export const mockLesson: LessonDetail = {
     '',
     '> Keep $\\pi$ in your working until the last step, so rounding does not creep in.',
   ].join('\n'),
+  kind: 'lesson',
   labSlug: 'y8-1-3-square-cube-roots',
   status: 'draft',
   publishedAt: null,
@@ -238,5 +239,21 @@ export const mockCardLesson: LessonDetail = {
     '',
     '## Watch out',
     'Halve the diameter before you square it: never square the diameter.',
+  ].join('\n'),
+};
+
+/** A recap item whose card has no Key formulas: its Remember stays plain (D-31). */
+export const mockRecapCardLesson: LessonDetail = {
+  ...mockLesson,
+  title: 'Recap: Factors and primes',
+  kind: 'recap',
+  notesMd: [
+    '## Remember',
+    '- **Factors:** numbers that divide exactly into a number.',
+    '- **Multiples:** the numbers in its times table.',
+    '- **Primes:** exactly two factors, 1 and the number itself.',
+    '',
+    '## Watch out',
+    '1 is not a prime number: it has only one factor.',
   ].join('\n'),
 };

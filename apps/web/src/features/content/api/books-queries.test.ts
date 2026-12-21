@@ -99,6 +99,7 @@ describe('getLesson', () => {
     title: 'Adding fractions',
     summary: '',
     notes_md: '',
+    kind: 'recap',
     lab_slug: null,
     status: 'published',
     published_at: null,
@@ -139,6 +140,7 @@ describe('getLesson', () => {
       'Learner 8',
     );
     const detail = await getLesson('a');
+    expect(detail?.kind).toBe('recap');
     expect(detail?.section).toEqual({ id: 'home', title: 'Fractions', book: 'Learner 8' });
     expect(detail?.alsoIn).toEqual([
       { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9', published: true },

@@ -3,6 +3,7 @@
 import {
   cardParts,
   isStyledCard,
+  type CardKind,
   splitNotes,
   type ImageUrlResponse,
   type LessonMistake,
@@ -21,10 +22,13 @@ type Stats = Pick<OutlineLesson, 'bestQuizPct' | 'quizAttemptsSubmitted'> | null
 
 export function NotesPanel({
   lessonId,
+  kind,
   notes,
   pictures,
 }: {
   lessonId: string;
+  /** The lesson's kind: a recap's card draws its Remember plain (docs/adr/0112). */
+  kind: CardKind;
   notes: string;
   /** Picture links already at hand (the gallery); otherwise image-url is asked. */
   pictures?: ImageUrlResponse;
@@ -39,7 +43,7 @@ export function NotesPanel({
     );
   }
   // A revision card: its formula box and its warning card (docs/adr/0112); other notes as ever.
-  const parts = cardParts(notes);
+  const parts = cardParts(notes, kind);
   if (isStyledCard(parts)) {
     return (
       <NotesCard

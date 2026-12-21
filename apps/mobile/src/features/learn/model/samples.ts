@@ -253,6 +253,20 @@ export const sampleRecapLesson: LessonDetail = {
   })),
 };
 
+/** A recap item whose notes are a recap's card with no Key formulas: its Remember stays plain. */
+export const sampleRecapCardLesson: LessonDetail = {
+  ...sampleRecapLesson,
+  notesMd: [
+    '## Remember',
+    '- **Factors:** numbers that divide exactly into a number.',
+    '- **Multiples:** the numbers in its times table.',
+    '- **Primes:** exactly two factors, 1 and the number itself.',
+    '',
+    '## Watch out',
+    '1 is not a prime number: it has only one factor.',
+  ].join('\n'),
+};
+
 /** Number as a chapter of Learner 8 with a recap item after its lessons and two lesson labs. */
 export function sampleChapterOutline(open = true): Outline {
   const recapRow: LessonProgressRow = {

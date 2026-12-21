@@ -412,7 +412,6 @@ export const strings = {
       allDoneBody: 'Open a section to review a lesson or try an exam again.',
       arc: 'Lesson progress',
     },
-    sectionValue: (done: number, total: number) => `${done} of ${total}`,
     sectionArc: (title: string) => `${title} progress`,
     sectionSubtitle: (done: number, total: number) =>
       `${done} of ${total} ${total === 1 ? 'lesson' : 'lessons'} done`,
@@ -694,7 +693,7 @@ export const strings = {
       username: 'Username',
       usernameHint: '3 to 30 lowercase letters, digits, dots or underscores.',
       schoolYear: 'School year',
-      schoolYearHint: 'Your child sees the lessons of this year. You can change it later.',
+      schoolYearHint: 'You can change it later. Every child can open the books of every year.',
       year: (year: number) => `Year ${year}`,
       add: 'Add child',
       editTitle: 'Edit details',
@@ -1050,8 +1049,5 @@ export const strings = {
   gallery: {
     title: 'Gallery',
     subtitle: 'Every kit component and screen state, with mock data.',
-    kit: 'Kit',
-    screens: 'Screens',
-    off: 'The gallery is only in development builds.',
   },
 } as const;

@@ -26,6 +26,7 @@ const lesson: LessonDetail = {
   title: 'Angles',
   summary: '',
   notesMd: `Look:\n\n![A right angle](lesson-image:${OLD})\n\n![Outside](https://example.org/x.png)`,
+  kind: 'lesson',
   labSlug: null,
   status: 'draft',
   publishedAt: null,

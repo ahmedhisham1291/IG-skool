@@ -1,7 +1,7 @@
 import { COMPLETION_WATCHED_PCT, MAX_VIDEO_SECONDS, PLAYBACK_SPEEDS } from '@ig-skool/shared';
 import { strings } from '@/strings';
 import { lessonLine } from '../components/OutlineRows';
-import { completionSteps, lessonTabs } from '../model/lesson';
+import { completionSteps, lessonTabs, type LessonDetail } from '../model/lesson';
 import { buildOutline, findLesson, findSection, pickNext } from '../model/outline';
 import {
   TOKEN_REFRESH_MARGIN_MS,
@@ -249,6 +249,18 @@ describe('completion and tabs (docs/adr/0112)', () => {
     });
     const bare = { ...sampleLesson, video: null, quiz: null, completedAt: '2026-12-01T00:00:00Z' };
     expect(completionSteps(bare, null)).toEqual({ completed: true, video: null, quiz: null });
+  });
+
+  it('counts a video as a step only when the server does: ready, with a duration (G-27)', () => {
+    const steps = (video: LessonDetail['video']) =>
+      completionSteps({ ...sampleLesson, video }, null);
+    expect(steps({ status: 'ready', durationS: null }).video).toBeNull();
+    expect(steps({ status: 'ready', durationS: 0 }).video).toBeNull();
+    expect(steps({ status: 'uploading', durationS: 754 }).video).toBeNull();
+    expect(steps({ status: 'ready', durationS: 754 }).video).toEqual({
+      done: false,
+      watchedPct: 40,
+    });
   });
 
   it("shows a lesson's tabs in order, each only with something to show, and no exam", () => {

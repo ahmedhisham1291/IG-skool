@@ -25,7 +25,11 @@ describe('notes with pictures', () => {
       expires_at: '2099-01-01T00:00:00.000Z',
     });
     await wrap(
-      <NotesPanel lessonId={LESSON} notes={`Look:\n\n![A triangle](lesson-image:${NAME})`} />,
+      <NotesPanel
+        lessonId={LESSON}
+        kind="lesson"
+        notes={`Look:\n\n![A triangle](lesson-image:${NAME})`}
+      />,
     );
     await waitFor(() => expect(screen.getByLabelText('Picture: A triangle')).toBeTruthy());
     expect(mockFetch).toHaveBeenCalledWith(
@@ -36,14 +40,18 @@ describe('notes with pictures', () => {
   });
 
   it('asks for nothing when the notes have no picture of ours', async () => {
-    await wrap(<NotesPanel lessonId={LESSON} notes="![x](https://example.org/x.png)" />);
+    await wrap(
+      <NotesPanel lessonId={LESSON} kind="lesson" notes="![x](https://example.org/x.png)" />,
+    );
     expect(screen.getByTestId('lesson-notes')).toBeTruthy();
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
   it('offers a retry when no link can be had', async () => {
     mockFetch.mockRejectedValue(new Error('offline'));
-    await wrap(<NotesPanel lessonId={LESSON} notes={`![A triangle](lesson-image:${NAME})`} />);
+    await wrap(
+      <NotesPanel lessonId={LESSON} kind="lesson" notes={`![A triangle](lesson-image:${NAME})`} />,
+    );
     await waitFor(() => expect(screen.getByText('This picture did not load.')).toBeTruthy());
   });
 });

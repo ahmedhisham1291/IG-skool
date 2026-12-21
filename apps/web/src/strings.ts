@@ -1555,6 +1555,7 @@ export const strings = {
       'content-lesson-placed': 'Content, a lesson also shown in another book',
       'content-preview': 'Content, student preview',
       'content-preview-card': 'Content, student preview of a revision card',
+      'content-preview-recap-card': "Content, student preview of a recap's revision card",
       'lesson-loading': 'Lesson page, loading',
       'lesson-lab': 'Lesson page, lab',
       'lesson-lab-none': 'Lesson page, no lab',

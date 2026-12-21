@@ -24,6 +24,7 @@ import {
   sampleChapterOutline,
   sampleComingLesson,
   sampleRecapLesson,
+  sampleRecapCardLesson,
   sampleCardLesson,
   sampleSoonLesson,
   sampleSoonLessonNoRecap,
@@ -381,6 +382,13 @@ export const learnGallery: GalleryEntry[] = [
     group: g,
     render: () =>
       lesson('notes', { state: { status: 'ready', data: sampleRecapLesson }, stats: null }),
+  },
+  {
+    id: 'lesson-recap-card',
+    title: 'Recap item, notes as a revision card: Remember plain, watch out',
+    group: g,
+    render: () =>
+      lesson('notes', { state: { status: 'ready', data: sampleRecapCardLesson }, stats: null }),
   },
   // docs/adr/0117: every lesson shown, the empty ones as coming soon.
   {

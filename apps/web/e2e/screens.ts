@@ -30,6 +30,7 @@ export const main: Shot[] = [
   { name: '13-lesson-editor', path: '/gallery/content-lesson' },
   { name: '14-lesson-preview', path: '/gallery/content-preview' },
   { name: '14-lesson-preview-card', path: '/gallery/content-preview-card' },
+  { name: '14-lesson-preview-recap-card', path: '/gallery/content-preview-recap-card' },
   { name: '15-question-bank', path: '/gallery/questions-bank' },
   { name: '16-question-editor', path: '/gallery/question-editor' },
   { name: '17-question-numeric', path: '/gallery/question-editor-numeric' },

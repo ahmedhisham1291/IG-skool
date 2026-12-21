@@ -130,7 +130,12 @@ function LessonPart(props: LessonViewProps & { lesson: LessonDetail }) {
   return (
     <>
       {tab === 'notes' ? (
-        <NotesPanel lessonId={lesson.id} notes={lesson.notesMd} pictures={props.notePictures} />
+        <NotesPanel
+          lessonId={lesson.id}
+          kind={lesson.kind}
+          notes={lesson.notesMd}
+          pictures={props.notePictures}
+        />
       ) : null}
       {tab === 'quiz' ? (
         <QuizPanel
