@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Comparing with averages and range lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Averages and range<small>Year 8, Unit 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Which is better, and which is steadier?</h1>
+      <p class="intro">
+        Compare two sets of data with an average and the range. The average says which is higher
+        overall; the range says which is more varied. A smaller range means more consistent.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="level" aria-selected="true">
+          <span class="n">Step 1</span>Level out
+        </button>
+        <button class="tab" role="tab" data-tab="compare" aria-selected="false">
+          <span class="n">Step 2</span>Compare
+        </button>
+        <button class="tab" role="tab" data-tab="outlier" aria-selected="false">
+          <span class="n">Step 3</span>Extreme value
+        </button>
+        <button class="tab" role="tab" data-tab="sizes" aria-selected="false">
+          <span class="n">Step 4</span>Group sizes
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="Data to compare"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="level">
+            <h2>Goals in three matches</h2>
+            <p>Team A scored 2, 3 and 1 goals. Team B scored 4, 0 and 5.</p>
+          </div>
+          <div data-panel="compare" hidden>
+            <h2>Team A against Team B</h2>
+            <p>One question for the average, one for the range.</p>
+          </div>
+          <div data-panel="outlier" hidden>
+            <h2>Minutes to get to school</h2>
+            <p>Seven friends. One of them misses the bus one day.</p>
+          </div>
+          <div data-panel="sizes" hidden>
+            <h2>A quiz for two classes</h2>
+            <p>Class X has 5 students; Class Y has 8.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Mean</b><span class="f">Add the values, divide by how many there are</span></li>
+          <li><b>Median</b><span class="f">The middle value once they are in order</span></li>
+          <li><b>Mode</b><span class="f">The most common value</span></li>
+          <li>
+            <b>Range</b><span class="f">Largest − smallest; smaller means more consistent</span>
+          </li>
+          <li><b>Extreme value</b><span class="f">Pulls the mean, but not the median</span></li>
+          <li><b>Different sizes</b><span class="f">Compare means, not totals</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          teams: [
+            { name: 'Team A', goals: [2, 3, 1], mean: 2, range: 2 },
+            { name: 'Team B', goals: [4, 0, 5], mean: 3, range: 5 },
+          ],
+          more: 'B',
+          steadier: 'A',
+          trip: {
+            vals: [4, 5, 5, 6, 6, 7, 7],
+            to: 30,
+            max: 35,
+            mean0: 40 / 7,
+            mean1: 9,
+            median: 6,
+          },
+          classes: {
+            x: { n: 5, total: 60 },
+            y: { n: 8, total: 80 },
+            better: 'X',
+          },
+        });
+
+        /* ---- The maths: every mean, median and range is computed ---- */
+        function sum(v) {
+          return v.reduce(function (s, x) {
+            return s + x;
+          }, 0);
+        }
+        function mean(v) {
+          return sum(v) / v.length;
+        }
+        function median(v) {
+          var s = v.slice().sort(function (a, b) {
+            return a - b;
+          });
+          var n = s.length;
+          return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+        }
+        function range(v) {
+          return Math.max.apply(null, v) - Math.min.apply(null, v);
+        }
+        function fmt(v) {
+          return String(Math.round(v * 10) / 10);
+        }
+        var T = DATA.teams;
+        var P = DATA.trip;
+        var X = DATA.classes;
+        var after = P.vals.slice(0, -1).concat(P.to);
+        var ok = [
+          T.every(function (t) {
+            return mean(t.goals) === t.mean && range(t.goals) === t.range;
+          }),
+          T[1].mean > T[0].mean === (DATA.more === 'B'),
+          T[0].range < T[1].range === (DATA.steadier === 'A'),
+          Math.abs(mean(P.vals) - P.mean0) < 1e-9 && mean(after) === P.mean1,
+          median(P.vals) === P.median && median(after) === P.median,
+          X.x.total / X.x.n > X.y.total / X.y.n === (X.better === 'X') && X.y.total > X.x.total,
+        ];
+        if (!Kit.check('Comparing with averages and range lab', ok)) return;
+
+        var TASKS = ['levelA', 'levelB', 'more', 'steadier', 'outlier', 'sizes'];
+        var TOTAL = TASKS.length;
+        var S;
+        function fresh() {
+          return { tab: 'level', done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function chips(label, options, fn, text) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o) {
+            box.appendChild(button(text ? text(o) : String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+        var svg = $('scene');
+
+        /* ---- Step 1: level the goals out (the mean as sharing) ---- */
+        var COLX = [70, 180, 290];
+        var BASE = 236;
+        var BALL = 30;
+        function drawLevel() {
+          var st = S.cur;
+          var t = T[st.team];
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          var top = '';
+          h +=
+            '<text x="180" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
+            Kit.esc(t.name) +
+            ': goals in each match</text>';
+          h += '<path d="M20 ' + BASE + ' H340" stroke="#0f2542" stroke-width="1.5"/>';
+          st.s.forEach(function (n, i) {
+            var cx = COLX[i];
+            var sel = st.sel === i;
+            for (var k = 0; k < n; k += 1)
+              h +=
+                '<circle cx="' +
+                cx +
+                '" cy="' +
+                (BASE - BALL / 2 - k * BALL) +
+                '" r="' +
+                (BALL / 2 - 2) +
+                '" fill="' +
+                (sel && k === n - 1 ? '#c9a35b' : st.done ? '#e3f6ef' : '#d6e8f7') +
+                '" stroke="#0f2542" stroke-width="1.5"/>';
+            h +=
+              '<text x="' +
+              cx +
+              '" y="' +
+              (BASE + 20) +
+              '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">Match ' +
+              (i + 1) +
+              '</text><text x="' +
+              cx +
+              '" y="' +
+              (BASE + 40) +
+              '" text-anchor="middle" font-family="Jost" font-size="16" fill="#0f2542">' +
+              n +
+              '</text>';
+            if (!st.done)
+              top +=
+                '<g' +
+                Kit.piece(
+                  'col',
+                  i,
+                  'Match ' +
+                    (i + 1) +
+                    ', ' +
+                    n +
+                    (n === 1 ? ' goal' : ' goals') +
+                    (sel ? ', chosen' : '') +
+                    '. Tap to take a goal from here, or to give the chosen goal to this match. You can also drag a goal across.',
+                ) +
+                '><rect class="ring" x="' +
+                (cx - 48) +
+                '" y="44" width="96" height="' +
+                (BASE - 40) +
+                '" rx="14" fill="transparent"/></g>';
+          });
+          if (st.done)
+            h +=
+              '<path d="M24 ' +
+              (BASE - t.mean * BALL) +
+              ' H336" stroke="#8a6a24" stroke-width="2" stroke-dasharray="6 4"/>';
+          svg.innerHTML = h + top;
+          Kit.show(
+            $('eq'),
+            st.done
+              ? { cls: 'rel-ok', t: 'Level at ' + t.mean + ': the mean is ' + t.mean + ' goals' }
+              : t.name + ': ' + t.goals.join(', '),
+          );
+          $('hintline').textContent = st.done
+            ? ''
+            : 'Move goals from tall stacks to short ones until all three are level. Tap a stack, then another.';
+          var act = $('act');
+          act.textContent = '';
+          if (st.done)
+            act.appendChild(
+              st.team === 0
+                ? button('Now Team B', 'primary wide', function () {
+                    S.cur = {
+                      team: 1,
+                      s: T[1].goals.slice(),
+                      sel: null,
+                      done: false,
+                      lines: st.lines,
+                    };
+                    feedback('', '');
+                    drawLevel();
+                  })
+                : button('Next step', 'primary wide', function () {
+                    showTab('compare');
+                  }),
+            );
+          Kit.work(st.lines, '');
+        }
+        function moveGoal(from, to) {
+          var st = S.cur;
+          if (from === to || st.s[from] === 0) {
+            st.sel = null;
+            drawLevel();
+            return;
+          }
+          st.s[from] -= 1;
+          st.s[to] += 1;
+          st.sel = null;
+          var t = T[st.team];
+          if (
+            st.s.every(function (n) {
+              return n === st.s[0];
+            })
+          ) {
+            st.done = true;
+            st.lines.push({
+              row:
+                t.name +
+                ': (' +
+                t.goals.join(' + ') +
+                ') ÷ 3 = ' +
+                sum(t.goals) +
+                ' ÷ 3 = ' +
+                t.mean,
+            });
+            mark(st.team === 0 ? 'levelA' : 'levelB');
+            feedback('Level. Sharing the total equally is exactly what the mean does.', 'good');
+            if (st.team === 1)
+              say('omar', 'happy', 'Team B: 9 goals shared over 3 matches is 3 a match.');
+          } else feedback('', '');
+          drawLevel();
+        }
+        function tapCol(i) {
+          var st = S.cur;
+          if (st.done) return;
+          if (st.sel === null) {
+            if (st.s[i] === 0) {
+              feedback('No goals to take from that match.', 'bad');
+              return;
+            }
+            st.sel = i;
+            drawLevel();
+          } else if (st.sel === i) {
+            st.sel = null;
+            drawLevel();
+          } else moveGoal(st.sel, i);
+        }
+        function colAt(p) {
+          var best = 0;
+          COLX.forEach(function (x, i) {
+            if (Math.abs(p.x - x) < Math.abs(p.x - COLX[best])) best = i;
+          });
+          return best;
+        }
+
+        /* ---- Step 2: compare with the mean and the range ---- */
+        function drawCompare() {
+          var st = S.cur;
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          T.forEach(function (t, r) {
+            var y0 = 40 + r * 120;
+            h +=
+              '<text x="20" y="' +
+              y0 +
+              '" font-family="Jost" font-size="15" fill="#0f2542">' +
+              Kit.esc(t.name) +
+              '</text><path d="M30 ' +
+              (y0 + 60) +
+              ' H330" stroke="#0f2542" stroke-width="1.5"/>';
+            for (var v = 0; v <= 5; v += 1)
+              h +=
+                '<path d="M' +
+                (40 + v * 56) +
+                ' ' +
+                (y0 + 55) +
+                ' V' +
+                (y0 + 65) +
+                '" stroke="#0f2542"/><text x="' +
+                (40 + v * 56) +
+                '" y="' +
+                (y0 + 84) +
+                '" text-anchor="middle" font-family="Inter" font-size="12" fill="#51607a">' +
+                v +
+                '</text>';
+            var lo = Math.min.apply(null, t.goals);
+            var hi = Math.max.apply(null, t.goals);
+            if (st.q > 1 || st.showRange)
+              h +=
+                '<path d="M' +
+                (40 + lo * 56) +
+                ' ' +
+                (y0 + 26) +
+                ' H' +
+                (40 + hi * 56) +
+                '" stroke="#8a6a24" stroke-width="3"/><text x="' +
+                (40 + ((lo + hi) / 2) * 56) +
+                '" y="' +
+                (y0 + 20) +
+                '" text-anchor="middle" font-family="Inter" font-size="12" fill="#8a6a24">range ' +
+                t.range +
+                '</text>';
+            var seen = {};
+            t.goals.forEach(function (g) {
+              seen[g] = (seen[g] || 0) + 1;
+              h +=
+                '<circle cx="' +
+                (40 + g * 56) +
+                '" cy="' +
+                (y0 + 60 - seen[g] * 14) +
+                '" r="6" fill="#1c6fb7"/>';
+            });
+            h +=
+              '<path d="M' +
+              (40 + t.mean * 56) +
+              ' ' +
+              (y0 + 70) +
+              ' l-7 12 h14 Z" fill="#c9a35b" stroke="#0f2542"/>' +
+              '<text x="' +
+              (40 + t.mean * 56) +
+              '" y="' +
+              (y0 + 102) +
+              '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">mean ' +
+              t.mean +
+              '</text>';
+          });
+          svg.innerHTML = h;
+          var qs = ['Which team scores more goals on average?', 'Which team is more consistent?'];
+          Kit.show(
+            $('eq'),
+            st.q < 2 ? qs[st.q] : { cls: 'rel-ok', t: 'B scores more; A is more consistent' },
+          );
+          $('hintline').textContent = st.q === 1 ? 'Show the ranges if you need them.' : '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.q === 1 && !st.showRange)
+            act.appendChild(
+              button('Show the ranges', '', function () {
+                st.showRange = true;
+                drawCompare();
+              }),
+            );
+          if (st.q < 2)
+            act.appendChild(
+              chips('Answers', ['A', 'B'], answerCompare, function (o) {
+                return 'Team ' + o;
+              }),
+            );
+          else
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab('outlier');
+              }),
+            );
+          Kit.work(st.lines, st.q === 2 ? 'Average: who is higher. Range: who is steadier ✓' : '');
+        }
+        function answerCompare(o) {
+          var st = S.cur;
+          if (st.q === 0) {
+            if (o !== DATA.more) {
+              feedback('Compare the means: 2 for A, 3 for B.', 'bad');
+              return;
+            }
+            st.lines.push({ row: 'Means: A 2, B 3, so B scores more on average' });
+            mark('more');
+            feedback('Yes: Team B, with a mean of 3 goals.', 'good');
+          } else {
+            if (o !== DATA.steadier) {
+              feedback('Consistent means a small range. A: 3 − 1 = 2. B: 5 − 0 = 5.', 'bad');
+              return;
+            }
+            st.lines.push({ row: 'Ranges: A 3 − 1 = 2, B 5 − 0 = 5, so A is more consistent' });
+            mark('steadier');
+            feedback('Yes: Team A’s range is only 2. Team B is more varied.', 'good');
+            say('omar', 'happy', 'B scores more, but you never know which B will turn up.');
+          }
+          st.q += 1;
+          drawCompare();
+        }
+
+        /* ---- Step 3: one extreme value ---- */
+        var NL = { x0: 24, x1: 340, y: 200 };
+        function nx(v) {
+          return NL.x0 + (v / P.max) * (NL.x1 - NL.x0);
+        }
+        function drawOutlier() {
+          var st = S.cur;
+          var v = P.vals.slice(0, -1).concat(st.last);
+          var m = mean(v);
+          var md = median(v);
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          h +=
+            '<text x="180" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">Minutes to get to school</text>';
+          h +=
+            '<path d="M' +
+            NL.x0 +
+            ' ' +
+            NL.y +
+            ' H' +
+            NL.x1 +
+            '" stroke="#0f2542" stroke-width="1.5"/>';
+          for (var t = 0; t <= P.max; t += 5)
+            h +=
+              '<path d="M' +
+              nx(t) +
+              ' ' +
+              (NL.y - 5) +
+              ' V' +
+              (NL.y + 5) +
+              '" stroke="#0f2542"/><text x="' +
+              nx(t) +
+              '" y="' +
+              (NL.y + 22) +
+              '" text-anchor="middle" font-family="Inter" font-size="12" fill="#51607a">' +
+              t +
+              '</text>';
+          var seen = {};
+          v.slice(0, -1).forEach(function (x) {
+            seen[x] = (seen[x] || 0) + 1;
+            h +=
+              '<circle cx="' +
+              nx(x) +
+              '" cy="' +
+              (NL.y - 4 - seen[x] * 13) +
+              '" r="6" fill="#1c6fb7"/>';
+          });
+          h +=
+            '<path d="M' +
+            nx(m) +
+            ' 60 V' +
+            (NL.y - 40) +
+            '" stroke="#c23b3b" stroke-width="2"/><text x="' +
+            nx(m) +
+            '" y="54" text-anchor="middle" font-family="Inter" font-size="12" fill="#c23b3b">mean ' +
+            fmt(m) +
+            '</text>';
+          h +=
+            '<path d="M' +
+            nx(md) +
+            ' 92 V' +
+            (NL.y - 40) +
+            '" stroke="#0e7a5b" stroke-width="2"/><text x="' +
+            nx(md) +
+            '" y="86" text-anchor="middle" font-family="Inter" font-size="12" fill="#0e7a5b">median ' +
+            fmt(md) +
+            '</text>';
+          var lx = nx(st.last);
+          var ly = NL.y - 4 - ((seen[st.last] || 0) + 1) * 13;
+          var top =
+            '<g' +
+            Kit.piece(
+              'late',
+              'x',
+              'The friend who missed the bus, ' +
+                st.last +
+                ' minutes. Drag along the line, or tap to add 5 minutes.',
+            ) +
+            '><circle cx="' +
+            lx +
+            '" cy="' +
+            ly +
+            '" r="27" fill="transparent"/><circle class="ring" cx="' +
+            lx +
+            '" cy="' +
+            ly +
+            '" r="9" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          svg.innerHTML = h + (st.phase === 0 ? top : '');
+          Kit.show($('eq'), [
+            'Mean ',
+            { cls: 'rel-bad', t: fmt(m) },
+            ' · median ',
+            { cls: 'rel-ok', t: fmt(md) },
+          ]);
+          $('hintline').textContent =
+            st.phase === 0 ? 'Drag the gold friend out to ' + P.to + ' minutes.' : '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.phase === 1) {
+            act.appendChild(Kit.make('p', {}, ['Which average still describes a typical friend?']));
+            act.appendChild(
+              chips('Answers', ['mean', 'median'], answerOutlier, function (o) {
+                return o === 'mean' ? 'The mean, 9' : 'The median, 6';
+              }),
+            );
+          } else if (st.phase === 2)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab('sizes');
+              }),
+            );
+          Kit.work(
+            st.lines,
+            st.phase === 2 ? 'One extreme value pulls the mean, not the median ✓' : '',
+          );
+        }
+        function setLate(x) {
+          var st = S.cur;
+          if (st.phase !== 0) return;
+          st.last = Math.max(0, Math.min(P.max, Math.round(x)));
+          if (st.last === P.to) {
+            st.phase = 1;
+            st.lines.push(
+              { row: 'Before: 40 ÷ 7 ≈ 5.7 min; median 6 min' },
+              { row: 'After: 63 ÷ 7 = 9 min; median 6 min' },
+            );
+            say(
+              'omar',
+              'think',
+              'One slow day, and the mean jumps from 5.7 to 9. The median did not move.',
+            );
+          }
+          drawOutlier();
+        }
+        function answerOutlier(o) {
+          var st = S.cur;
+          if (o !== 'median') {
+            feedback('Six of the seven friends take 7 minutes or less. Is 9 typical?', 'bad');
+            return;
+          }
+          st.phase = 2;
+          mark('outlier');
+          feedback('Yes: the median, 6 minutes. The 30 pulls the mean up.', 'good');
+          drawOutlier();
+        }
+
+        /* ---- Step 4: groups of different sizes ---- */
+        function drawSizes() {
+          var st = S.cur;
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          [
+            { c: X.x, name: 'Class X', y: 60 },
+            { c: X.y, name: 'Class Y', y: 170 },
+          ].forEach(function (g) {
+            h +=
+              '<text x="20" y="' +
+              g.y +
+              '" font-family="Jost" font-size="15" fill="#0f2542">' +
+              g.name +
+              ': total ' +
+              g.c.total +
+              ' points</text>';
+            for (var i = 0; i < g.c.n; i += 1)
+              h +=
+                '<circle cx="' +
+                (34 + i * 38) +
+                '" cy="' +
+                (g.y + 34) +
+                '" r="14" fill="' +
+                (st.done ? '#e3f6ef' : '#d6e8f7') +
+                '" stroke="#0f2542" stroke-width="1.5"/>' +
+                (st.done
+                  ? '<text x="' +
+                    (34 + i * 38) +
+                    '" y="' +
+                    (g.y + 39) +
+                    '" text-anchor="middle" font-family="Jost" font-size="13" fill="#0f2542">' +
+                    g.c.total / g.c.n +
+                    '</text>'
+                  : '');
+          });
+          svg.innerHTML = h;
+          Kit.show(
+            $('eq'),
+            st.done
+              ? { cls: 'rel-ok', t: 'Means: X 12, Y 10' }
+              : 'Which class did better in the quiz?',
+          );
+          $('hintline').textContent = st.done
+            ? 'Each circle shows the mean: the total shared equally.'
+            : '';
+          var act = $('act');
+          act.textContent = '';
+          if (!st.done)
+            act.appendChild(
+              chips('Answers', ['X', 'Y'], answerSizes, function (o) {
+                return 'Class ' + o;
+              }),
+            );
+          Kit.work(st.lines, st.done ? 'Different group sizes: compare means, not totals ✓' : '');
+        }
+        function answerSizes(o) {
+          var st = S.cur;
+          if (o !== X.better) {
+            feedback(
+              'Y has the bigger total, but more students. Work out each mean: total ÷ number of students.',
+              'bad',
+            );
+            return;
+          }
+          st.done = true;
+          st.lines.push({ row: 'X: 60 ÷ 5 = 12 points' }, { row: 'Y: 80 ÷ 8 = 10 points' });
+          mark('sizes');
+          feedback('Yes: Class X, with a mean of 12 points against 10.', 'good');
+          say('omar', 'happy', 'More students, bigger total. The mean makes it fair.');
+          drawSizes();
+        }
+
+        /* ---- Steps ---- */
+        var GOALS = {
+          level: 'Share the goals out until every match has the same: that is the mean.',
+          compare: 'Use the mean for “more” and the range for “consistent”.',
+          outlier: 'Move one value far away and watch the mean and the median.',
+          sizes: 'Compare two groups of different sizes fairly.',
+        };
+        function open() {
+          var t = S.tab;
+          feedback('', '');
+          if (t === 'level') {
+            S.cur = { team: 0, s: T[0].goals.slice(), sel: null, done: false, lines: [] };
+            say('omar', 'calm', 'Two teams, three matches each. Let’s share the goals out fairly.');
+          } else if (t === 'compare') {
+            S.cur = { q: 0, showRange: false, lines: [] };
+            say('omar', 'think', 'Which team would you pick? It depends on the question.');
+          } else if (t === 'outlier') {
+            S.cur = { last: P.vals[P.vals.length - 1], phase: 0, lines: [] };
+            say('omar', 'calm', 'Most of us take about 5 or 6 minutes. Then the bus breaks down.');
+          } else {
+            S.cur = { done: false, lines: [] };
+            say(
+              'omar',
+              'think',
+              'Class Y scored 80 points altogether, Class X only 60. So Y wins?',
+            );
+          }
+          Kit.show($('goal'), GOALS[t]);
+          draw();
+        }
+        function draw() {
+          var t = S.tab;
+          if (t === 'level') drawLevel();
+          else if (t === 'compare') drawCompare();
+          else if (t === 'outlier') drawOutlier();
+          else drawSizes();
+          showCount();
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(
+            {
+              level: 'Take one from the tallest stack and give it to the shortest. Repeat.',
+              compare: 'The mean is the gold triangle. The range is largest − smallest.',
+              outlier: 'Tap the gold friend to move it 5 minutes at a time.',
+              sizes: 'Total ÷ number of students for each class.',
+            }[S.tab],
+            '',
+          );
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'col', {
+          tap: function (id) {
+            tapCol(Number(id));
+          },
+          move: function (p, id) {
+            S.cur.sel = Number(id);
+          },
+          drop: function (p, id) {
+            var st = S.cur;
+            st.sel = null;
+            if (st.s[Number(id)] === 0) {
+              feedback('No goals to take from that match.', 'bad');
+              drawLevel();
+              return;
+            }
+            moveGoal(Number(id), colAt(p));
+          },
+          cancel: draw,
+        });
+        Kit.pieces(svg, 'late', {
+          tap: function () {
+            var st = S.cur;
+            setLate(st.last >= P.to ? P.to : Math.min(P.to, (Math.floor(st.last / 5) + 1) * 5));
+          },
+          move: function (p) {
+            var st = S.cur;
+            st.last = Math.max(
+              0,
+              Math.min(P.max, Math.round(((p.x - NL.x0) / (NL.x1 - NL.x0)) * P.max)),
+            );
+            drawOutlier();
+          },
+          drop: function (p) {
+            setLate(((p.x - NL.x0) / (NL.x1 - NL.x0)) * P.max);
+          },
+          cancel: draw,
+        });
+
+        showTab('level');
+      })();
+    </script>
+  </body>
+</html>

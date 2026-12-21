@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Misleading graphs lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Misleading graphs<small>Year 8, Unit 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Read the numbers, not the shape</h1>
+      <p class="intro">
+        A graph can mislead by its shape: an axis that does not start at zero, uneven steps on a
+        scale, or a picture that grows in two directions. Always read the numbers.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="axis" aria-selected="true">
+          <span class="n">Step 1</span>Cut axis
+        </button>
+        <button class="tab" role="tab" data-tab="scale" aria-selected="false">
+          <span class="n">Step 2</span>Scale
+        </button>
+        <button class="tab" role="tab" data-tab="picture" aria-selected="false">
+          <span class="n">Step 3</span>Pictures
+        </button>
+        <button class="tab" role="tab" data-tab="claim" aria-selected="false">
+          <span class="n">Step 4</span>The advert
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A graph to check"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="axis">
+            <h2>A phone shop’s sales</h2>
+            <p>64 phones sold in January, 72 in February. The axis starts at 60.</p>
+          </div>
+          <div data-panel="scale" hidden>
+            <h2>Club members</h2>
+            <p>Look at the numbers up the side. Are the steps equal?</p>
+          </div>
+          <div data-panel="picture" hidden>
+            <h2>Twice as many</h2>
+            <p>The shop sold twice as many phones in March as in January.</p>
+          </div>
+          <div data-panel="claim" hidden>
+            <h2>The advert</h2>
+            <p>The shop puts the cut-axis graph on a poster: “Sales tripled!”</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Start at zero</b><span class="f">A bar chart’s axis must start at 0</span></li>
+          <li><b>Cut axis</b><span class="f">Makes small differences look big</span></li>
+          <li>
+            <b>Equal steps</b><span class="f">0, 10, 20, 30 … not 0, 10, 20, 30, 50, 100</span>
+          </li>
+          <li><b>Labels and units</b><span class="f">Check what is counted, and in what</span></li>
+          <li>
+            <b>Pictures</b
+            ><span class="f">2 × as tall and 2 × as wide looks 2 × 2 = 4 × as big</span>
+          </li>
+          <li><b>Always</b><span class="f">Read the numbers, not the size of the bars</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          sales: {
+            names: ['January', 'February'],
+            vals: [64, 72],
+            cut: 60,
+            top: 80,
+            looks: 3,
+            looksOptions: ['1.1', '2', '3', '8'],
+            real: 'about 1.1',
+            realOptions: ['about 1.1', '3', '8', 'about 0.9'],
+          },
+          scale: {
+            names: ['2022', '2023', '2024', '2025'],
+            vals: [25, 30, 50, 100],
+            ticks: [0, 10, 20, 30, 50, 100],
+            breakAt: 4,
+          },
+          picture: { k: 2, options: [2, 4, 8], ans: 4 },
+          claim: {
+            options: [
+              { t: 'Sales tripled', ok: false },
+              { t: 'Sales went up by 8 phones, about 12.5%', ok: true },
+              { t: 'Sales doubled', ok: false },
+            ],
+          },
+        });
+
+        /* ---- The maths: every ratio is computed from the sales ---- */
+        var A = DATA.sales;
+        var C = DATA.scale;
+        function looks(s) {
+          return (A.vals[1] - s) / (A.vals[0] - s);
+        }
+        function fix1(v) {
+          return String(Math.round(v * 10) / 10);
+        }
+        var steps = C.ticks.slice(1).map(function (t, i) {
+          return t - C.ticks[i];
+        });
+        var ok = [
+          looks(A.cut) === A.looks && A.looksOptions.indexOf(String(A.looks)) >= 0,
+          fix1(looks(0)) === '1.1' && A.real === 'about 1.1',
+          steps.findIndex(function (d) {
+            return d !== steps[0];
+          }) +
+            1 ===
+            C.breakAt,
+          DATA.picture.k * DATA.picture.k === DATA.picture.ans,
+          ((A.vals[1] - A.vals[0]) / A.vals[0]) * 100 === 12.5,
+        ];
+        if (!Kit.check('Misleading graphs lab', ok)) return;
+
+        var TASKS = ['looks', 'zero', 'real', 'scale', 'picture', 'claim'];
+        var TOTAL = TASKS.length;
+        var S;
+        function fresh() {
+          return { tab: 'axis', done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function chips(label, options, fn, text) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o) {
+            box.appendChild(button(text ? text(o) : String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+
+        /* ---- Bars on any scale: tick values and where each sits ---- */
+        var svg = $('scene');
+        var BOX = { x0: 60, x1: 330, top: 44, base: 236 };
+        /** o: { title, names, vals, ticks (values), pos (fraction up the axis of each tick), y } */
+        function bars(o) {
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          var top = '';
+          var H = BOX.base - BOX.top;
+          function yOf(v) {
+            for (var i = 0; i + 1 < o.ticks.length; i += 1)
+              if (v <= o.ticks[i + 1]) {
+                var f = (v - o.ticks[i]) / (o.ticks[i + 1] - o.ticks[i]);
+                return BOX.base - (o.pos[i] + f * (o.pos[i + 1] - o.pos[i])) * H;
+              }
+            return BOX.top;
+          }
+          h +=
+            '<text x="195" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
+            Kit.esc(o.title) +
+            '</text>';
+          o.ticks.forEach(function (t, i) {
+            var y = BOX.base - o.pos[i] * H;
+            var state = o.tickMark && o.tickMark[i];
+            h +=
+              '<path d="M' +
+              BOX.x0 +
+              ' ' +
+              y +
+              ' H' +
+              BOX.x1 +
+              '" stroke="#dce2ea"/><text x="' +
+              (BOX.x0 - 10) +
+              '" y="' +
+              (y + 5) +
+              '" text-anchor="end" font-family="Inter" font-size="13" fill="' +
+              (state === 'good' ? '#0e7a5b' : state === 'bad' ? '#c23b3b' : '#51607a') +
+              '">' +
+              t +
+              '</text>';
+          });
+          var n = o.vals.length;
+          var slot = (BOX.x1 - BOX.x0) / n;
+          o.vals.forEach(function (v, i) {
+            var y = yOf(v);
+            var x = BOX.x0 + slot * i + slot * 0.18;
+            h +=
+              '<rect x="' +
+              x +
+              '" y="' +
+              y +
+              '" width="' +
+              slot * 0.64 +
+              '" height="' +
+              (BOX.base - y) +
+              '" fill="#d6e8f7" stroke="#1c6fb7" stroke-width="1.5"/><text x="' +
+              (x + slot * 0.32) +
+              '" y="' +
+              (BOX.base + 18) +
+              '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">' +
+              Kit.esc(o.names[i]) +
+              '</text>';
+          });
+          h +=
+            '<path d="M' +
+            BOX.x0 +
+            ' ' +
+            BOX.top +
+            ' V' +
+            BOX.base +
+            ' H' +
+            BOX.x1 +
+            '" fill="none" stroke="#0f2542" stroke-width="1.5"/>' +
+            '<text transform="translate(14 ' +
+            (BOX.top + BOX.base) / 2 +
+            ') rotate(-90)" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">' +
+            Kit.esc(o.y) +
+            '</text>';
+          return { h: h, top: top };
+        }
+        function evenTicks(from, to) {
+          var range = to - from;
+          var step = range <= 20 ? 4 : range <= 40 ? 5 : 10;
+          var t = [];
+          for (var v = from; v <= to; v += step) t.push(v);
+          return t;
+        }
+
+        /* ---- Step 1: the cut axis ---- */
+        function drawAxis() {
+          var st = S.cur;
+          var ticks = evenTicks(st.s, A.top);
+          var pos = ticks.map(function (t) {
+            return (t - st.s) / (A.top - st.s);
+          });
+          var g = bars({
+            title: 'Phones sold',
+            names: A.names,
+            vals: A.vals,
+            ticks: ticks,
+            pos: pos,
+            y: 'Phones sold',
+          });
+          var top = g.top;
+          if (st.phase === 1)
+            top +=
+              '<g' +
+              Kit.piece(
+                'start',
+                'axis',
+                'The bottom of the axis, at ' +
+                  st.s +
+                  '. Drag it down towards 0, or tap to lower it by 10.',
+              ) +
+              '><rect x="' +
+              (BOX.x0 - 30) +
+              '" y="' +
+              (BOX.base - 24) +
+              '" width="60" height="52" fill="transparent"/><rect class="ring" x="' +
+              (BOX.x0 - 14) +
+              '" y="' +
+              (BOX.base - 5) +
+              '" width="28" height="10" rx="5" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          svg.innerHTML = g.h + top;
+          Kit.show(
+            $('eq'),
+            st.phase === 0
+              ? 'Axis starts at ' + st.s
+              : [
+                  'Axis starts at ' + st.s + ': February looks ',
+                  { cls: st.s === 0 ? 'rel-ok' : 'rel-bad', t: fix1(looks(st.s)) + ' ×' },
+                  ' as tall',
+                ],
+          );
+          $('hintline').textContent =
+            st.phase === 1 ? 'Drag the gold handle at the bottom of the axis down to 0.' : '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.phase === 0) {
+            act.appendChild(
+              Kit.make('p', {}, [
+                'On this graph, how many times as tall does February’s bar look?',
+              ]),
+            );
+            act.appendChild(chips('Answers', A.looksOptions, answerLooks));
+          } else if (st.phase === 2) {
+            act.appendChild(
+              Kit.make('p', {}, ['How many times as many phones were really sold in February?']),
+            );
+            act.appendChild(chips('Answers', A.realOptions, answerReal));
+          } else if (st.phase === 3) nextButton();
+          Kit.work(
+            st.lines,
+            st.phase === 3 ? 'Start a bar chart at 0, then the bars tell the truth ✓' : '',
+          );
+        }
+        function answerLooks(o) {
+          var st = S.cur;
+          if (o !== String(A.looks)) {
+            feedback(
+              'Measure the bars above the axis: January shows 64 − 60, February 72 − 60.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push({ row: 'Bars shown: 64 − 60 = 4 and 72 − 60 = 12; 12 ÷ 4 = 3' });
+          st.phase = 1;
+          mark('looks');
+          feedback('Yes: it looks 3 times as tall. Now move the axis to 0.', 'good');
+          drawAxis();
+        }
+        function setStart(s) {
+          var st = S.cur;
+          if (st.phase !== 1) return;
+          st.s = Math.max(0, Math.min(A.cut, Math.round(s / 10) * 10));
+          if (st.s === 0) {
+            st.phase = 2;
+            st.lines.push({ row: 'From 0: 72 ÷ 64 = 1.125' });
+            mark('zero');
+            say(
+              'omar',
+              'happy',
+              'From zero, the two bars look almost the same. Because they nearly are.',
+            );
+          }
+          drawAxis();
+        }
+        function answerReal(o) {
+          var st = S.cur;
+          if (o !== A.real) {
+            feedback('Divide the real numbers: 72 ÷ 64.', 'bad');
+            return;
+          }
+          st.lines.push({ row: '72 ÷ 64 ≈ 1.1, not 3' });
+          st.phase = 3;
+          mark('real');
+          feedback('Yes: about 1.1 times. The cut axis made it look like 3.', 'good');
+          drawAxis();
+        }
+
+        /* ---- Step 2: uneven steps ---- */
+        function drawScale() {
+          var st = S.cur;
+          var ticks = st.fixed ? [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100] : C.ticks;
+          var pos = ticks.map(function (t, i) {
+            return st.fixed ? t / 100 : i / (C.ticks.length - 1);
+          });
+          var mk = {};
+          if (st.wrong !== null) mk[st.wrong] = 'bad';
+          if (st.fixed) mk = {};
+          var g = bars({
+            title: 'Club members at the end of each year',
+            names: C.names,
+            vals: C.vals,
+            ticks: ticks,
+            pos: pos,
+            y: 'Members',
+            tickMark: mk,
+          });
+          svg.innerHTML = g.h + g.top;
+          Kit.show(
+            $('eq'),
+            st.fixed
+              ? { cls: 'rel-ok', t: 'Equal steps of 10: the real jump shows' }
+              : 'Where do the steps stop being equal?',
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.fixed) nextButton();
+          else {
+            act.appendChild(
+              Kit.make('p', {}, ['Tap the number on the scale where the steps stop being equal.']),
+            );
+            act.appendChild(
+              chips('Scale numbers', C.ticks, function (t) {
+                tapTick(C.ticks.indexOf(t));
+              }),
+            );
+          }
+          Kit.work(st.lines, st.fixed ? 'Check the scale steps are equal ✓' : '');
+        }
+        function tapTick(i) {
+          var st = S.cur;
+          if (st.fixed) return;
+          if (i !== C.breakAt) {
+            st.wrong = i;
+            feedback(
+              i < C.breakAt
+                ? 'Up to ' + C.ticks[i] + ' the steps are all 10. Keep going up.'
+                : 'That step is uneven too, but the first uneven step comes before it.',
+              'bad',
+            );
+            drawScale();
+            return;
+          }
+          st.fixed = true;
+          st.lines.push(
+            { row: '0, 10, 20, 30: steps of 10' },
+            { row: '30 to 50 is 20, and 50 to 100 is 50' },
+          );
+          mark('scale');
+          feedback(
+            'Yes: from 30 to 50 is a step of 20, drawn the same size as a step of 10.',
+            'good',
+          );
+          say('omar', 'happy', 'On a fair scale, 2025 doubles. The uneven scale hid it.');
+          drawScale();
+        }
+
+        /* ---- Step 3: a picture that grows both ways ---- */
+        var PW = 52;
+        var PH = 74;
+        var PX = 70;
+        var PB = 262;
+        function phone(x, y, w, h, fill, dashed) {
+          return (
+            '<rect x="' +
+            x +
+            '" y="' +
+            y +
+            '" width="' +
+            w +
+            '" height="' +
+            h +
+            '" rx="' +
+            w / 6 +
+            '" fill="' +
+            fill +
+            '" stroke="#0f2542" stroke-width="1.5"' +
+            (dashed ? ' stroke-dasharray="5 4"' : '') +
+            '/>'
+          );
+        }
+        function drawPicture() {
+          var st = S.cur;
+          var w = PW * st.k;
+          var hgt = PH * st.k;
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          h +=
+            '<text x="180" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">Phones sold</text>';
+          h +=
+            phone(PX, PB - PH, PW, PH, '#d6e8f7') +
+            '<text x="' +
+            (PX + PW / 2) +
+            '" y="' +
+            (PB + 22) +
+            '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">January</text>';
+          var bx = 190;
+          h += phone(bx, PB - hgt, w, hgt, '#ecdcb8');
+          if (st.k === 2)
+            for (var r = 0; r < 2; r += 1)
+              for (var c = 0; c < 2; c += 1)
+                h += phone(bx + c * PW, PB - hgt + r * PH, PW, PH, 'none', true);
+          h +=
+            '<text x="' +
+            (bx + w / 2) +
+            '" y="' +
+            (PB + 22) +
+            '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">March</text>';
+          var top = '';
+          if (st.phase === 0)
+            top +=
+              '<g' +
+              Kit.piece(
+                'grow',
+                'k',
+                'The corner of the March picture, ' +
+                  st.k +
+                  ' times as tall. Drag it up and out, or tap to grow it.',
+              ) +
+              '><circle cx="' +
+              (bx + w) +
+              '" cy="' +
+              (PB - hgt) +
+              '" r="27" fill="transparent"/><circle class="ring" cx="' +
+              (bx + w) +
+              '" cy="' +
+              (PB - hgt) +
+              '" r="10" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+          svg.innerHTML = h + top;
+          Kit.show($('eq'), 'March: ' + st.k + ' × as tall, ' + st.k + ' × as wide');
+          $('hintline').textContent =
+            st.phase === 0 ? 'Drag the gold corner until the March phone is twice as tall.' : '';
+          var act = $('act');
+          act.textContent = '';
+          if (st.phase === 1) {
+            act.appendChild(
+              Kit.make('p', {}, ['How many times as big does the March phone look?']),
+            );
+            act.appendChild(
+              chips('Answers', DATA.picture.options, answerPicture, function (o) {
+                return o + ' times';
+              }),
+            );
+          } else if (st.phase === 2) nextButton();
+          Kit.work(
+            st.lines,
+            st.phase === 2
+              ? 'Use a picture twice as tall only, or two pictures side by side ✓'
+              : '',
+          );
+        }
+        function grow(k) {
+          var st = S.cur;
+          if (st.phase !== 0) return;
+          st.k = Math.max(1, Math.min(DATA.picture.k, Math.round(k * 2) / 2));
+          if (st.k === DATA.picture.k) {
+            st.phase = 1;
+            say(
+              'omar',
+              'think',
+              'Twice as many phones. But look at all those dashed phones inside it.',
+            );
+          }
+          drawPicture();
+        }
+        function answerPicture(o) {
+          var st = S.cur;
+          if (o !== DATA.picture.ans) {
+            feedback('Count the dashed January phones that fit inside the March one.', 'bad');
+            return;
+          }
+          st.lines.push({ row: '2 × as tall and 2 × as wide: 2 × 2 = 4 × as big' });
+          st.phase = 2;
+          mark('picture');
+          feedback('Yes: 4 times as big, for only twice the sales.', 'good');
+          drawPicture();
+        }
+
+        /* ---- Step 4: the advert ---- */
+        function drawClaim() {
+          var st = S.cur;
+          var ticks = evenTicks(A.cut, A.top);
+          var g = bars({
+            title: 'Sales tripled!',
+            names: A.names,
+            vals: A.vals,
+            ticks: ticks,
+            pos: ticks.map(function (t) {
+              return (t - A.cut) / (A.top - A.cut);
+            }),
+            y: 'Phones sold',
+          });
+          svg.innerHTML = g.h;
+          Kit.show(
+            $('eq'),
+            st.done
+              ? { cls: 'rel-ok', t: '64 → 72: up 8, about 12.5%' }
+              : 'Which sentence is honest?',
+          );
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (!st.done)
+            act.appendChild(
+              chips('Claims', DATA.claim.options, answerClaim, function (o) {
+                return o.t;
+              }),
+            );
+          Kit.work(st.lines, st.done ? 'Read the numbers, not the size of the bars ✓' : '');
+        }
+        function answerClaim(o) {
+          var st = S.cur;
+          if (!o.ok) {
+            feedback(
+              'That is what the shape suggests. What do the numbers say? 64 then 72.',
+              'bad',
+            );
+            return;
+          }
+          st.done = true;
+          st.lines.push({ row: '72 − 64 = 8 more phones' }, { row: '8 ÷ 64 × 100 = 12.5%' });
+          mark('claim');
+          feedback('Yes. Honest, and much less exciting.', 'good');
+          say('omar', 'happy', 'Next time I see “tripled!”, I read the axis first.');
+          drawClaim();
+        }
+
+        /* ---- Steps ---- */
+        var ORDER = ['axis', 'scale', 'picture', 'claim'];
+        var GOALS = {
+          axis: 'See how a cut axis exaggerates, then fix it.',
+          scale: 'Find where the scale stops going up in equal steps.',
+          picture: 'Grow the picture and see how big it really looks.',
+          claim: 'Choose the sentence the numbers support.',
+        };
+        function nextButton() {
+          var act = $('act');
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function open() {
+          var t = S.tab;
+          feedback('', '');
+          if (t === 'axis') {
+            S.cur = { s: A.cut, phase: 0, lines: [] };
+            say('omar', 'think', 'February is way taller! The shop must be booming.');
+          } else if (t === 'scale') {
+            S.cur = { wrong: null, fixed: false, lines: [] };
+            say('omar', 'calm', 'This club grows steadily. Or does it?');
+          } else if (t === 'picture') {
+            S.cur = { k: 1, phase: 0, lines: [] };
+            say('omar', 'calm', 'Let’s show March with a bigger phone.');
+          } else {
+            S.cur = { done: false, lines: [] };
+            say('omar', 'think', 'The poster says sales tripled. Did they?');
+          }
+          Kit.show($('goal'), GOALS[t]);
+          draw();
+        }
+        function draw() {
+          var t = S.tab;
+          if (t === 'axis') drawAxis();
+          else if (t === 'scale') drawScale();
+          else if (t === 'picture') drawPicture();
+          else drawClaim();
+          showCount();
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(
+            {
+              axis: 'With the axis at 60, a bar only shows the part above 60.',
+              scale: 'Work out each step: 10 − 0, 20 − 10, 30 − 20, 50 − 30 …',
+              picture: 'Twice as tall and twice as wide: 2 rows of 2.',
+              claim: 'Compare 72 with 64: how many more, and what percentage of 64?',
+            }[S.tab],
+            '',
+          );
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'start', {
+          tap: function () {
+            setStart(S.cur.s - 10);
+          },
+          move: function (p, id, start) {
+            var st = S.cur;
+            if (st.s0 === undefined) st.s0 = st.s;
+            st.s = Math.max(0, Math.min(A.cut, st.s0 - Math.round((p.y - start.y) / 8) * 10));
+            drawAxis();
+          },
+          drop: function () {
+            var st = S.cur;
+            var s = st.s;
+            st.s = st.s0;
+            st.s0 = undefined;
+            setStart(s);
+          },
+          cancel: draw,
+        });
+        function kAt(p) {
+          return Math.max((PB - p.y) / PH, 1);
+        }
+        Kit.pieces(svg, 'grow', {
+          tap: function () {
+            grow(S.cur.k + 0.5);
+          },
+          move: function (p) {
+            S.cur.k = Math.max(1, Math.min(DATA.picture.k, Math.round(kAt(p) * 2) / 2));
+            drawPicture();
+          },
+          drop: function (p) {
+            grow(kAt(p));
+          },
+          cancel: draw,
+        });
+
+        showTab('axis');
+      })();
+    </script>
+  </body>
+</html>

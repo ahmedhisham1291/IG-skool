@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Choosing a chart lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Choosing a chart<small>Year 8, Unit 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The right chart for the job</h1>
+      <p class="intro">
+        Before you draw, ask two questions: what kind of data is it, and what question should the
+        chart answer? Then pick the chart made for that job.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="pick" aria-selected="true">
+          <span class="n">Step 1</span>Pick the chart
+        </button>
+        <button class="tab" role="tab" data-tab="line" aria-selected="false">
+          <span class="n">Step 2</span>Fix the slide
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="Charts to choose from"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="pick">
+            <h2>Seven slides for assembly</h2>
+            <p>Read the data and the question on each slide, then tap the chart that answers it.</p>
+          </div>
+          <div data-panel="line" hidden>
+            <h2>Hussein’s club votes</h2>
+            <p>He plotted a point for each club and joined them with a line.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Bar chart</b><span class="f">Compare categories</span></li>
+          <li>
+            <b>Dual bar chart</b><span class="f">Two sets side by side, category by category</span>
+          </li>
+          <li>
+            <b>Compound bar chart</b><span class="f">Each part and the total, in one bar</span>
+          </li>
+          <li><b>Pie chart</b><span class="f">Parts of one whole</span></li>
+          <li><b>Time series graph</b><span class="f">Change over time</span></li>
+          <li><b>Scatter graph</b><span class="f">Two measurements of the same things</span></li>
+          <li><b>Frequency diagram</b><span class="f">Grouped data in equal classes</span></li>
+          <li>
+            <b>Stem-and-leaf diagram</b><span class="f">Every value, in order, with a key</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          charts: [
+            { id: 'bar', name: ['Bar', 'chart'], job: 'compares categories' },
+            { id: 'dual', name: ['Dual bar', 'chart'], job: 'compares two sets side by side' },
+            {
+              id: 'compound',
+              name: ['Compound', 'bar chart'],
+              job: 'shows each part and the total in one bar',
+            },
+            { id: 'pie', name: ['Pie', 'chart'], job: 'shows the parts of one whole' },
+            { id: 'time', name: ['Time series', 'graph'], job: 'shows change over time' },
+            {
+              id: 'scatter',
+              name: ['Scatter', 'graph'],
+              job: 'links two measurements of the same things',
+            },
+            {
+              id: 'freq',
+              name: ['Frequency', 'diagram'],
+              job: 'shows grouped data in equal classes',
+            },
+            { id: 'stem', name: ['Stem-and-', 'leaf'], job: 'keeps every value, in order' },
+          ],
+          slides: [
+            {
+              data: 'Farida’s noon temperature, every day for two weeks.',
+              q: 'How did it change over the two weeks?',
+              ans: 'time',
+              why: 'The data come in order of time, so a time series graph.',
+            },
+            {
+              data: 'Classes 8A and 8B each chose a club: chess, drama, football or robotics.',
+              q: 'Compare the two classes, club by club.',
+              ans: 'dual',
+              why: 'Two sets with the same categories, side by side: a dual bar chart.',
+            },
+            {
+              data: 'Hussein’s mobile data each month, split into video, games and messages.',
+              q: 'Show each part and his total for each month.',
+              ans: 'compound',
+              why: 'Each month is one bar cut into its parts: a compound bar chart.',
+            },
+            {
+              data: '120 students chose their favourite canteen snack.',
+              q: 'What share of the students chose each snack?',
+              ans: 'pie',
+              why: 'Shares of one whole, the 120 students: a pie chart.',
+            },
+            {
+              data: 'The height and the arm span of each of 20 students.',
+              q: 'Do taller students have a longer arm span?',
+              ans: 'scatter',
+              why: 'Two measurements of each student, one point each: a scatter graph.',
+            },
+            {
+              data: 'The 100 m times of 40 students, put into equal classes.',
+              q: 'How are the times spread out?',
+              ans: 'freq',
+              why: 'Measured data, grouped in equal classes: a frequency diagram, bars touching.',
+            },
+            {
+              data: 'The quiz scores, out of 50, of 26 students.',
+              q: 'The teacher wants to see every score, in order.',
+              ans: 'stem',
+              why: 'Every value kept, in order: a stem-and-leaf diagram.',
+            },
+          ],
+          clubs: {
+            names: ['Chess', 'Drama', 'Football', 'Robotics'],
+            votes: [18, 25, 31, 12],
+            max: 35,
+          },
+        });
+
+        var CH = {};
+        DATA.charts.forEach(function (c) {
+          CH[c.id] = c;
+        });
+        var ok = DATA.slides.map(function (s) {
+          return !!CH[s.ans];
+        });
+        ok.push(
+          DATA.slides
+            .map(function (s) {
+              return s.ans;
+            })
+            .filter(function (a, i, all) {
+              return all.indexOf(a) === i;
+            }).length === DATA.slides.length,
+        );
+        if (!Kit.check('Choosing a chart lab', ok)) return;
+
+        var TASKS = DATA.slides
+          .map(function (s, i) {
+            return 'slide' + i;
+          })
+          .concat(['line']);
+        var TOTAL = TASKS.length;
+        var S;
+        function fresh() {
+          return { tab: 'pick', done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+
+        /* ---- The eight chart cards: fixed drawings, each a tappable piece ---- */
+        var svg = $('scene');
+        var INK = ' stroke="#0f2542" stroke-width="1.2"';
+        function icon(id, x, y) {
+          var h = '';
+          var base = y + 62;
+          var axes =
+            '<path d="M' +
+            (x + 14) +
+            ' ' +
+            (y + 12) +
+            ' V' +
+            base +
+            ' H' +
+            (x + 76) +
+            '" fill="none"' +
+            INK +
+            '/>';
+          function bar(bx, top, w, fill) {
+            return (
+              '<rect x="' +
+              bx +
+              '" y="' +
+              top +
+              '" width="' +
+              w +
+              '" height="' +
+              (base - top) +
+              '" fill="' +
+              fill +
+              '"' +
+              INK +
+              '/>'
+            );
+          }
+          if (id === 'bar')
+            h +=
+              axes +
+              bar(x + 20, y + 30, 12, '#d6e8f7') +
+              bar(x + 40, y + 18, 12, '#d6e8f7') +
+              bar(x + 60, y + 40, 12, '#d6e8f7');
+          if (id === 'dual')
+            h +=
+              axes +
+              bar(x + 19, y + 30, 8, '#d6e8f7') +
+              bar(x + 27, y + 38, 8, '#ecdcb8') +
+              bar(x + 42, y + 20, 8, '#d6e8f7') +
+              bar(x + 50, y + 28, 8, '#ecdcb8') +
+              bar(x + 63, y + 42, 8, '#d6e8f7');
+          if (id === 'compound') {
+            h += axes;
+            [
+              [22, 24, 38, 50],
+              [42, 16, 34, 46],
+              [62, 30, 42, 52],
+            ].forEach(function (b) {
+              h +=
+                bar(x + b[0], y + b[1], 12, '#ecdcb8') +
+                bar(x + b[0], y + b[2], 12, '#cfe8dc') +
+                bar(x + b[0], y + b[3], 12, '#d6e8f7');
+            });
+          }
+          if (id === 'pie')
+            h +=
+              '<circle cx="' +
+              (x + 45) +
+              '" cy="' +
+              (y + 38) +
+              '" r="26" fill="#d6e8f7"' +
+              INK +
+              '/><path d="M' +
+              (x + 45) +
+              ' ' +
+              (y + 38) +
+              ' V' +
+              (y + 12) +
+              ' A26 26 0 0 1 ' +
+              (x + 71) +
+              ' ' +
+              (y + 38) +
+              ' Z" fill="#ecdcb8"' +
+              INK +
+              '/><path d="M' +
+              (x + 45) +
+              ' ' +
+              (y + 38) +
+              ' L' +
+              (x + 27) +
+              ' ' +
+              (y + 57) +
+              '"' +
+              INK +
+              '/>';
+          if (id === 'time')
+            h +=
+              axes +
+              '<polyline points="' +
+              [
+                [20, 50],
+                [32, 40],
+                [44, 44],
+                [56, 28],
+                [68, 22],
+              ]
+                .map(function (p) {
+                  return x + p[0] + ',' + (y + p[1]);
+                })
+                .join(' ') +
+              '" fill="none" stroke="#1c6fb7" stroke-width="2"/>' +
+              [
+                [20, 50],
+                [32, 40],
+                [44, 44],
+                [56, 28],
+                [68, 22],
+              ]
+                .map(function (p) {
+                  return (
+                    '<circle cx="' +
+                    (x + p[0]) +
+                    '" cy="' +
+                    (y + p[1]) +
+                    '" r="2.5" fill="#0f2542"/>'
+                  );
+                })
+                .join('');
+          if (id === 'scatter')
+            h +=
+              axes +
+              [
+                [22, 52],
+                [28, 46],
+                [34, 48],
+                [40, 38],
+                [46, 40],
+                [52, 30],
+                [58, 32],
+                [64, 22],
+                [70, 24],
+              ]
+                .map(function (p) {
+                  return (
+                    '<circle cx="' +
+                    (x + p[0]) +
+                    '" cy="' +
+                    (y + p[1]) +
+                    '" r="2.5" fill="#1c6fb7"/>'
+                  );
+                })
+                .join('');
+          if (id === 'freq')
+            h +=
+              axes +
+              bar(x + 18, y + 44, 14, '#d6e8f7') +
+              bar(x + 32, y + 22, 14, '#d6e8f7') +
+              bar(x + 46, y + 30, 14, '#d6e8f7') +
+              bar(x + 60, y + 48, 14, '#d6e8f7');
+          if (id === 'stem')
+            h +=
+              '<path d="M' +
+              (x + 30) +
+              ' ' +
+              (y + 12) +
+              ' V' +
+              (y + 64) +
+              '"' +
+              INK +
+              '/>' +
+              [
+                ['1', '4 8'],
+                ['2', '3 3 6'],
+                ['3', '1 5'],
+              ]
+                .map(function (r, i) {
+                  return (
+                    '<text x="' +
+                    (x + 22) +
+                    '" y="' +
+                    (y + 26 + i * 16) +
+                    '" text-anchor="end" font-family="Jost" font-size="13" fill="#0f2542">' +
+                    r[0] +
+                    '</text><text x="' +
+                    (x + 36) +
+                    '" y="' +
+                    (y + 26 + i * 16) +
+                    '" font-family="Jost" font-size="13" fill="#0f2542">' +
+                    r[1] +
+                    '</text>'
+                  );
+                })
+                .join('');
+          return h;
+        }
+        function drawPick() {
+          var st = S.cur;
+          var s = DATA.slides[st.q];
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          var top = '';
+          DATA.charts.forEach(function (c, i) {
+            var x = (i % 4) * 90;
+            var y = Math.floor(i / 4) * 148 + 2;
+            var state = st.right === c.id ? 'good' : st.wrong === c.id ? 'bad' : '';
+            h +=
+              '<rect x="' +
+              (x + 3) +
+              '" y="' +
+              y +
+              '" width="84" height="142" rx="14" fill="' +
+              (state === 'good' ? '#e3f6ef' : state === 'bad' ? '#fbeaea' : '#f5f7fa') +
+              '" stroke="' +
+              (state === 'good' ? '#0e7a5b' : state === 'bad' ? '#c23b3b' : '#dce2ea') +
+              '" stroke-width="1.5"/>';
+            h += icon(c.id, x, y + 14);
+            c.name.forEach(function (ln, j) {
+              h +=
+                '<text x="' +
+                (x + 45) +
+                '" y="' +
+                (y + 104 + j * 16) +
+                '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">' +
+                Kit.esc(ln) +
+                '</text>';
+            });
+            if (s && !st.right)
+              top +=
+                '<g' +
+                Kit.piece(
+                  'chart',
+                  c.id,
+                  c.name.join(' ').replace('- ', '-') + '. Tap to choose it.',
+                ) +
+                '><rect class="ring" x="' +
+                (x + 3) +
+                '" y="' +
+                y +
+                '" width="84" height="142" rx="14" fill="transparent"/></g>';
+          });
+          svg.innerHTML = h + top;
+          Kit.show($('eq'), s ? s.q : { cls: 'rel-ok', t: 'Seven slides, seven different charts' });
+          $('hintline').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          if (s) {
+            act.appendChild(
+              Kit.make('p', {}, [
+                Kit.make('b', {}, [
+                  'Slide ' + (st.q + 1) + ' of ' + DATA.slides.length + '. Data: ',
+                ]),
+                s.data,
+              ]),
+            );
+            if (st.right)
+              act.appendChild(
+                button(
+                  st.q + 1 < DATA.slides.length ? 'Next slide' : 'Finish the slides',
+                  'primary wide',
+                  function () {
+                    st.q += 1;
+                    st.right = null;
+                    st.wrong = null;
+                    feedback('', '');
+                    drawPick();
+                  },
+                ),
+              );
+          } else
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab('line');
+              }),
+            );
+          Kit.work(st.lines, '');
+        }
+        function pick(id) {
+          var st = S.cur;
+          var s = DATA.slides[st.q];
+          if (!s || st.right) return;
+          if (id !== s.ans) {
+            st.wrong = id;
+            feedback(
+              'A ' +
+                CH[id].name.join(' ').replace('- ', '-').toLowerCase() +
+                ' ' +
+                CH[id].job +
+                '. Read the question again: ' +
+                s.q,
+              'bad',
+            );
+            drawPick();
+            return;
+          }
+          st.right = id;
+          st.wrong = null;
+          st.lines.push({
+            row:
+              'Slide ' + (st.q + 1) + ': ' + CH[id].name.join(' ').replace('- ', '-').toLowerCase(),
+          });
+          mark('slide' + st.q);
+          feedback(s.why, 'good');
+          if (st.q === DATA.slides.length - 1)
+            say('omar', 'happy', 'Seven slides, and only one pie chart. Rehab will be pleased.');
+          drawPick();
+        }
+
+        /* ---- Step 2: a line joining categories ---- */
+        var BOX = { x0: 54, x1: 340, top: 40, base: 232 };
+        function drawLine() {
+          var st = S.cur;
+          var c = DATA.clubs;
+          var order = st.order;
+          var n = order.length;
+          var slot = (BOX.x1 - BOX.x0) / n;
+          var k = (BOX.base - BOX.top) / c.max;
+          var h = '<rect width="360" height="300" fill="#ffffff"/>';
+          h +=
+            '<text x="197" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">Club votes, Year 8</text>';
+          for (var v = 0; v <= c.max; v += 5)
+            h +=
+              '<path d="M' +
+              BOX.x0 +
+              ' ' +
+              (BOX.base - v * k) +
+              ' H' +
+              BOX.x1 +
+              '" stroke="#dce2ea"/><text x="' +
+              (BOX.x0 - 8) +
+              '" y="' +
+              (BOX.base - v * k + 4) +
+              '" text-anchor="end" font-family="Inter" font-size="11" fill="#51607a">' +
+              v +
+              '</text>';
+          var pts = order.map(function (j, i) {
+            return { x: BOX.x0 + slot * (i + 0.5), y: BOX.base - c.votes[j] * k, j: j };
+          });
+          if (st.fixed)
+            pts.forEach(function (p) {
+              h +=
+                '<rect x="' +
+                (p.x - slot * 0.32) +
+                '" y="' +
+                p.y +
+                '" width="' +
+                slot * 0.64 +
+                '" height="' +
+                (BOX.base - p.y) +
+                '" fill="#d6e8f7" stroke="#1c6fb7" stroke-width="1.5"/>';
+            });
+          else
+            h +=
+              '<polyline points="' +
+              pts
+                .map(function (p) {
+                  return p.x + ',' + p.y;
+                })
+                .join(' ') +
+              '" fill="none" stroke="#c23b3b" stroke-width="2.5"/>' +
+              pts
+                .map(function (p) {
+                  return '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#0f2542"/>';
+                })
+                .join('');
+          pts.forEach(function (p) {
+            h +=
+              '<text x="' +
+              p.x +
+              '" y="' +
+              (BOX.base + 18) +
+              '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">' +
+              Kit.esc(c.names[p.j]) +
+              '</text>';
+          });
+          h +=
+            '<path d="M' +
+            BOX.x0 +
+            ' ' +
+            BOX.top +
+            ' V' +
+            BOX.base +
+            ' H' +
+            BOX.x1 +
+            '" fill="none" stroke="#0f2542" stroke-width="1.5"/>';
+          h +=
+            '<text x="197" y="276" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">Club</text><text transform="translate(16 136) rotate(-90)" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">Votes</text>';
+          svg.innerHTML = h;
+          Kit.show(
+            $('eq'),
+            st.fixed
+              ? { cls: 'rel-ok', t: 'A bar chart: one bar for each club' }
+              : 'What is wrong with this graph?',
+          );
+          $('hintline').textContent = st.fixed
+            ? 'Same data in any order: the bars do not change.'
+            : '';
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button(
+              st.fixed ? 'Reorder the clubs' : 'Reorder the clubs and watch the line',
+              '',
+              reorder,
+            ),
+          );
+          if (!st.fixed) {
+            var box = Kit.make('div', {
+              cls: 'chips',
+              role: 'group',
+              'aria-label': 'What is wrong?',
+            });
+            [
+              { t: 'The line joins categories', ok: true },
+              { t: 'The scale must start at 10', ok: false },
+              { t: 'The clubs belong on the vertical axis', ok: false },
+            ].forEach(function (o) {
+              box.appendChild(button(o.t, '', answerLine.bind(null, o.ok)));
+            });
+            act.appendChild(box);
+          }
+          Kit.work(
+            st.lines,
+            st.fixed
+              ? 'Categories: bars with gaps. Lines are for things in order, like time ✓'
+              : '',
+          );
+        }
+        function reorder() {
+          var st = S.cur;
+          st.order = st.order.slice(1).concat(st.order[0]);
+          st.moves += 1;
+          if (!st.fixed && st.moves === 1)
+            say(
+              'omar',
+              'think',
+              'Same votes, different shape. So what does the line show? Nothing.',
+            );
+          drawLine();
+        }
+        function answerLine(right) {
+          var st = S.cur;
+          if (!right) {
+            feedback(
+              'That is not the problem. What does a point halfway between Chess and Drama mean?',
+              'bad',
+            );
+            return;
+          }
+          st.fixed = true;
+          st.lines.push({ row: 'Halfway between chess and drama there is nothing to show' });
+          mark('line');
+          feedback(
+            'Yes: categories are names, not points in order. Here it is as a bar chart.',
+            'good',
+          );
+          say('omar', 'happy', 'Football wins with 31 votes, in any order.');
+          drawLine();
+        }
+
+        /* ---- Steps ---- */
+        var GOALS = {
+          pick: 'Ask: what kind of data, and what question? Then tap the chart.',
+          line: 'Reorder the clubs and watch the line, then say what is wrong.',
+        };
+        function open() {
+          feedback('', '');
+          if (S.tab === 'pick') {
+            S.cur = { q: 0, right: null, wrong: null, lines: [] };
+            say('omar', 'calm', 'Assembly on Friday: seven slides. Help me pick a chart for each.');
+          } else {
+            S.cur = { order: [0, 1, 2, 3], moves: 0, fixed: false, lines: [] };
+            say('omar', 'think', 'Hussein joined the clubs with a line. It goes up and down. Hmm.');
+          }
+          Kit.show($('goal'), GOALS[S.tab]);
+          draw();
+        }
+        function draw() {
+          if (S.tab === 'pick') drawPick();
+          else drawLine();
+          showCount();
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(
+            S.tab === 'pick'
+              ? 'Over time? Time series. Shares of one whole? Pie. Two measurements of each thing? Scatter. Every value? Stem-and-leaf.'
+              : 'Change the order of the clubs. Do the votes change? Does the line?',
+            '',
+          );
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        Kit.pieces(svg, 'chart', {
+          tap: pick,
+          drop: function () {},
+        });
+
+        showTab('pick');
+      })();
+    </script>
+  </body>
+</html>
