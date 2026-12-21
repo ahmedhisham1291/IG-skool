@@ -289,3 +289,20 @@ unchanged.
 Replaced by docs/adr/0117 (W204): "a lesson with nothing to use yet is not created" no longer
 holds. Every lesson of the map is published, the empty ones as coming soon (`coming_soon` in the
 pack, no quiz); they are not completable, so they are not counted and do not lock a chapter exam.
+
+## Addendum, 21 December 2026: the completable rule as a set, read once per statement
+
+- The rule "a one-topic lesson with a ready video or a published quiz" now lives in one view,
+  `v_completable_lessons(lesson_id)` (security invoker), and `lesson_completable(lesson)` asks it
+  about one id (migration `20261221160000_learn_reads_once_per_statement.sql`, review of 21 December
+  morning, F-3). The function keeps its name, arguments, grants and invoker rights, so the
+  Edge Functions' `completeIfDone` side and every SQL caller are unchanged, and a kid who asks about
+  a draft lesson or a lesson of a hidden unit still gets false (pgTAP 243). It was not made
+  `security definer`: it would then answer for drafts.
+- `v_section_progress`, `v_subject_progress`, `v_unit_test_progress`, `kids_progress_summary()` and
+  `weekly_kid_summary()` join the view instead of calling the function for each lesson row, so the
+  policies of `lessons`, `lesson_videos` and `assessments` run once per statement, not once per row
+  (about 1 ms a row as a kid, locally). `v_section_progress` joins `chapter_exam_bests()` once per
+  kid instead of `chapter_exam_best_pct()` per unit; `chapter_exam_bests()` stays the one rule of the
+  chapter grade, and `chapter_exam_best_pct()` stays for its callers. Timings (local) are in adr 0111.
+- The function's comment said "a published exam"; it reads a published quiz, and now says so.

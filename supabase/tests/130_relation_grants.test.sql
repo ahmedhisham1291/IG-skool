@@ -60,6 +60,7 @@ select set_eq(
     'subjects SELECT', 'subjects INSERT', 'subjects UPDATE', 'subjects DELETE',
     'subscriptions SELECT',
     'v_attempt_history SELECT',
+    'v_completable_lessons SELECT',
     'v_lesson_grades SELECT',
     'v_lesson_progress SELECT',
     'v_section_progress SELECT',

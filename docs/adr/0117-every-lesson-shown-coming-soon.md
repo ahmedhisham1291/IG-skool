@@ -61,3 +61,10 @@ its folder name.
 - A Learner 8 recap whose old folder number sorts after a later lesson keeps that place (chapter 5:
   its constructions recap after 5.3e); main-book order is folder order (adr 0108).
 - To fill a lesson: write its quiz (at least 3 questions) and remove `coming_soon`; it then counts.
+
+## Addendum, 21 December 2026
+
+`lesson_completable()` reads its rule from the view `v_completable_lessons` (adr 0112, addendum of
+the same day), still as the caller. The computed field `lessons.completable` still calls it once per
+row, as PostgREST computes such fields; it is now a PL/pgSQL function, which keeps its plan for the
+session (about 0.30 s against 0.34 s for 327 lessons as a kid, locally). The answers are unchanged.

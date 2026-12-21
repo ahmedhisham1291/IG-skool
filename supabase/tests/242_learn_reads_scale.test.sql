@@ -59,7 +59,8 @@ analyze public.sections;
 analyze public.profiles;
 
 -- The measure: run the read with explain (analyze, format json) and add up the rows that enter
--- every aggregate whose input reads attempts (the rows of its input times its loops). One pass over
+-- every aggregate that reads attempts directly, with no aggregate below it (the rows of its input
+-- times its loops). One pass over
 -- the kid's tries is about 2,100 rows wherever the planner puts it; the same aggregate computed
 -- again for each lesson row is about 2,100 times 300. Counting rows, not milliseconds, keeps the
 -- test steady on a slow runner, and it holds for any plan: a rescanned sort or hash still feeds
@@ -80,6 +81,7 @@ begin
     where node.n ->> 'Node Type' = 'Aggregate'
       and c ->> 'Parent Relationship' = 'Outer'
       and c::text like '%"Relation Name": "attempts"%'
+      and c::text not like '%"Node Type": "Aggregate"%'
   );
 end;
 $$;

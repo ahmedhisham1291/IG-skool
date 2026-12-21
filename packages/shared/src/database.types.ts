@@ -122,6 +122,13 @@ export type Database = {
             foreignKeyName: 'assessments_lesson_id_fkey';
             columns: ['lesson_id'];
             isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'assessments_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
             referencedRelation: 'v_lesson_progress';
             referencedColumns: ['lesson_id'];
           },
@@ -286,6 +293,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'lessons';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'attachments_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
           },
           {
             foreignKeyName: 'attachments_lesson_id_fkey';
@@ -1054,6 +1068,13 @@ export type Database = {
             foreignKeyName: 'content_sources_lesson_id_fkey';
             columns: ['lesson_id'];
             isOneToOne: true;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'content_sources_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: true;
             referencedRelation: 'v_lesson_progress';
             referencedColumns: ['lesson_id'];
           },
@@ -1450,6 +1471,13 @@ export type Database = {
             foreignKeyName: 'lesson_placements_lesson_id_fkey';
             columns: ['lesson_id'];
             isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'lesson_placements_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
             referencedRelation: 'v_lesson_progress';
             referencedColumns: ['lesson_id'];
           },
@@ -1562,6 +1590,13 @@ export type Database = {
             foreignKeyName: 'lesson_progress_lesson_id_fkey';
             columns: ['lesson_id'];
             isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'lesson_progress_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
             referencedRelation: 'v_lesson_progress';
             referencedColumns: ['lesson_id'];
           },
@@ -1596,6 +1631,13 @@ export type Database = {
             foreignKeyName: 'lesson_recap_covers_lesson_id_fkey';
             columns: ['lesson_id'];
             isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'lesson_recap_covers_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
             referencedRelation: 'v_lesson_progress';
             referencedColumns: ['lesson_id'];
           },
@@ -1605,6 +1647,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'lessons';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_recap_covers_recap_id_fkey';
+            columns: ['recap_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
           },
           {
             foreignKeyName: 'lesson_recap_covers_recap_id_fkey';
@@ -1678,6 +1727,13 @@ export type Database = {
             isOneToOne: true;
             referencedRelation: 'lessons';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lesson_videos_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
           },
           {
             foreignKeyName: 'lesson_videos_lesson_id_fkey';
@@ -2877,6 +2933,13 @@ export type Database = {
             foreignKeyName: 'assessments_lesson_id_fkey';
             columns: ['lesson_id'];
             isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'assessments_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
             referencedRelation: 'v_lesson_progress';
             referencedColumns: ['lesson_id'];
           },
@@ -2958,6 +3021,13 @@ export type Database = {
             referencedColumns: ['subject_id'];
           },
         ];
+      };
+      v_completable_lessons: {
+        Row: {
+          lesson_id: string;
+        };
+        ComputedFields: never;
+        Relationships: [];
       };
       v_lesson_grades: {
         Row: {
