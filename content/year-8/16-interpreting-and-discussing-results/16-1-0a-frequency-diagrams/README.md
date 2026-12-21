@@ -5,6 +5,13 @@ One-topic lesson L8-16.1a (docs/adr/0112): Draw and read a frequency diagram.
 - Notes: a revision card, and 3 common mistakes.
 - Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 23 written for it; moved in: `rd28-bars-touch` (moved from `16-9-representing-data`).
 - Chapter exam: 6 bank questions of this lesson in 3 slots of the chapter's `unit-test.json` (6 written for it).
-- No video or lab yet: they come in a later work item.
+- Video: `video-rich/`, a rich 2D video in the cast's natural motion and the Year 8 tone (Youssef,
+  Hadeer and Eslam, `Cast.choose(188, 3)`), rendered by `tooling/rich-video` from its kept voice
+  take (docs/adr/0116). It teaches the two cases of the card: counted (discrete) data with equal
+  gaps, measured (continuous) data with touching bars. Every number on screen is worked out and
+  checked in `video-rich/lib/data.js`. Script, drawings and animation are our own work; fonts Jost
+  and Inter (SIL Open Font License 1.1) from npm; the voice is one take in the owner's designed
+  voice, recorded on his account.
+- No lab yet.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.
