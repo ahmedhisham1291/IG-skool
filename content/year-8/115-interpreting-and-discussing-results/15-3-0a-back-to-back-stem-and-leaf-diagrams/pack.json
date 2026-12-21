@@ -4,7 +4,755 @@
   "lesson": {
     "title": "Back-to-back stem-and-leaf diagrams",
     "summary": "Compare two sets of data in a back-to-back stem-and-leaf diagram.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nA **back-to-back stem-and-leaf diagram** shows two sets on one stem. The left set's leaves go **backwards**: smallest nearest the stem.\n\n## Key points\n\n- Each side needs its own key.\n- Read the left side from the stem outwards.\n- Work out the mode, median, range or mean of each side.\n- Compare an average for the higher set, and the range for the more consistent set.\n\n## Example\n\n${7\\ 3 \\mid 2 \\mid 1\\ 5}$: the left values are $23$ and $27$; the right values are $21$ and $25$.\n\n## Watch out\n\nFor times, a higher average means slower, not faster.",
+    "mistakes": [
+      {
+        "wrong_md": "${3\\ 7 \\mid 2}$ on the left for $23$ and $27$.",
+        "why_md": "On the left, the smallest leaf goes nearest the stem.",
+        "right_md": "${7\\ 3 \\mid 2}$"
+      },
+      {
+        "wrong_md": "${7\\ 3 \\mid 2}$ on the left means $72$ and $32$.",
+        "why_md": "The stem holds the tens; the leaves are the units.",
+        "right_md": "It means $27$ and $23$: read it with the key."
+      },
+      {
+        "wrong_md": "The set with the smaller range has the higher scores.",
+        "why_md": "The range shows spread, not size.",
+        "right_md": "Use an average for higher; the range for more consistent."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bb01-smallest-p",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the seconds two groups took to solve a puzzle. Group P is on the left and Group Q on the right.\n\n- $8\\ 5\\ 2 \\mid 1 \\mid 9$\n- $7\\ 3\\ 3\\ 1 \\mid 2 \\mid 4\\ 6\\ 8\\ 8$\n- $6\\ 4\\ 0 \\mid 3 \\mid 1\\ 3\\ 5\\ 8$\n- $\\mid 4 \\mid 1\\ 4$\n- Key for Group P: $8 \\mid 1$ means $18$ seconds\n- Key for Group Q: $2 \\mid 6$ means $26$ seconds\n\nWhat is the smallest value for Group P?",
+      "answer_key": {
+        "value": 12,
+        "units": ["seconds"]
+      },
+      "solution_md": "Group P's leaves are on the **left**, read from the stem outwards, with the smallest nearest the stem. In the first row, the leaf next to the stem $1$ is $2$.\n\nBy the key, that is **$12$** seconds. Reading the row from the outside in gives the largest value of the row instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "key", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb02-smallest-x",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the points two basketball teams scored in their games. Team X is on the left and Team Y on the right.\n\n- $\\mid 3 \\mid 8$\n- $8\\ 5\\ 1 \\mid 4 \\mid 4\\ 7\\ 9$\n- $9\\ 6\\ 2\\ 2 \\mid 5 \\mid 1\\ 3\\ 3\\ 3\\ 5\\ 8$\n- $7\\ 3 \\mid 6 \\mid 1\\ 2$\n- $8\\ 4\\ 0 \\mid 7 \\mid$\n- Key for Team X: $8 \\mid 4$ means $48$ points\n- Key for Team Y: $4 \\mid 7$ means $47$ points\n\nWhat is the smallest value for Team X?",
+      "answer_key": {
+        "value": 41,
+        "units": ["points"]
+      },
+      "solution_md": "Team X's leaves are on the **left**, read from the stem outwards, with the smallest nearest the stem. In the first row, the leaf next to the stem $4$ is $1$.\n\nBy the key, that is **$41$** points. Reading the row from the outside in gives the largest value of the row instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "key", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb03-smallest-9a",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks out of $50$ of two classes in a test. Class 9A is on the left and Class 9B on the right.\n\n- $8 \\mid 0 \\mid$\n- $7\\ 4 \\mid 1 \\mid 2\\ 9$\n- $6\\ 6\\ 5\\ 2 \\mid 2 \\mid 1\\ 4\\ 7\\ 9$\n- $8\\ 3\\ 1 \\mid 3 \\mid 2\\ 2\\ 2\\ 5\\ 6$\n- $4 \\mid 4 \\mid 0\\ 6$\n- Key for Class 9A: $7 \\mid 1$ means $17$ marks\n- Key for Class 9B: $2 \\mid 1$ means $21$ marks\n\nWhat is the smallest value for Class 9A?",
+      "answer_key": {
+        "value": 8,
+        "units": ["marks"]
+      },
+      "solution_md": "Class 9A's leaves are on the **left**, read from the stem outwards, with the smallest nearest the stem. In the first row, the leaf next to the stem $0$ is $8$.\n\nBy the key, that is **$8$** marks. Reading the row from the outside in gives the largest value of the row instead.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "key", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb04-write-row-3",
+      "type": "mcq",
+      "stem_md": "Team Red goes on the **left** of an ordered back-to-back stem-and-leaf diagram. Its values with stem $3$ are $37$, $31$, $34$, $31$. How is this row written?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7\\ 4\\ 1\\ 1 \\mid 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1\\ 1\\ 4\\ 7 \\mid 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3 \\mid 7\\ 4\\ 1\\ 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7\\ 4\\ 1 \\mid 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "On the left the leaves are written **backwards**: the smallest leaf nearest the stem, getting bigger going left. Every leaf stays, repeated ones too.\n\nSo the row is $7\\ 4\\ 1\\ 1 \\mid 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb05-write-row-5",
+      "type": "mcq",
+      "stem_md": "Shop A goes on the **left** of an ordered back-to-back stem-and-leaf diagram. Its values with stem $5$ are $58$, $52$, $55$, $50$, $52$. How is this row written?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8\\ 5\\ 2\\ 2\\ 0 \\mid 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0\\ 2\\ 2\\ 5\\ 8 \\mid 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5 \\mid 8\\ 5\\ 2\\ 2\\ 0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8\\ 5\\ 2\\ 0 \\mid 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "On the left the leaves are written **backwards**: the smallest leaf nearest the stem, getting bigger going left. Every leaf stays, repeated ones too.\n\nSo the row is $8\\ 5\\ 2\\ 2\\ 0 \\mid 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb06-write-row-2",
+      "type": "mcq",
+      "stem_md": "Class 9C goes on the **left** of an ordered back-to-back stem-and-leaf diagram. Its values with stem $2$ are $26$, $29$, $21$, $24$, $24$. How is this row written?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9\\ 6\\ 4\\ 4\\ 1 \\mid 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1\\ 4\\ 4\\ 6\\ 9 \\mid 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2 \\mid 9\\ 6\\ 4\\ 4\\ 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9\\ 6\\ 4\\ 1 \\mid 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "On the left the leaves are written **backwards**: the smallest leaf nearest the stem, getting bigger going left. Every leaf stays, repeated ones too.\n\nSo the row is $9\\ 6\\ 4\\ 4\\ 1 \\mid 2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb07-count-q",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the seconds two groups took to solve a puzzle. Group P is on the left and Group Q on the right.\n\n- $8\\ 5\\ 2 \\mid 1 \\mid 9$\n- $7\\ 3\\ 3\\ 1 \\mid 2 \\mid 4\\ 6\\ 8\\ 8$\n- $6\\ 4\\ 0 \\mid 3 \\mid 1\\ 3\\ 5\\ 8$\n- $\\mid 4 \\mid 1\\ 4$\n- Key for Group P: $8 \\mid 1$ means $18$ seconds\n- Key for Group Q: $2 \\mid 6$ means $26$ seconds\n\nHow many values are there for Group Q?",
+      "answer_key": {
+        "value": 11,
+        "units": ["values"]
+      },
+      "solution_md": "Count only the leaves on the **right** of the stem, row by row: there are **$11$**. The leaves on the left belong to Group P.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb08-count-y",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the points two basketball teams scored in their games. Team X is on the left and Team Y on the right.\n\n- $\\mid 3 \\mid 8$\n- $8\\ 5\\ 1 \\mid 4 \\mid 4\\ 7\\ 9$\n- $9\\ 6\\ 2\\ 2 \\mid 5 \\mid 1\\ 3\\ 3\\ 3\\ 5\\ 8$\n- $7\\ 3 \\mid 6 \\mid 1\\ 2$\n- $8\\ 4\\ 0 \\mid 7 \\mid$\n- Key for Team X: $8 \\mid 4$ means $48$ points\n- Key for Team Y: $4 \\mid 7$ means $47$ points\n\nHow many values are there for Team Y?",
+      "answer_key": {
+        "value": 12,
+        "units": ["values"]
+      },
+      "solution_md": "Count only the leaves on the **right** of the stem, row by row: there are **$12$**. The leaves on the left belong to Team X.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb09-count-9b",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks out of $50$ of two classes in a test. Class 9A is on the left and Class 9B on the right.\n\n- $8 \\mid 0 \\mid$\n- $7\\ 4 \\mid 1 \\mid 2\\ 9$\n- $6\\ 6\\ 5\\ 2 \\mid 2 \\mid 1\\ 4\\ 7\\ 9$\n- $8\\ 3\\ 1 \\mid 3 \\mid 2\\ 2\\ 2\\ 5\\ 6$\n- $4 \\mid 4 \\mid 0\\ 6$\n- Key for Class 9A: $7 \\mid 1$ means $17$ marks\n- Key for Class 9B: $2 \\mid 1$ means $21$ marks\n\nHow many values are there for Class 9B?",
+      "answer_key": {
+        "value": 13,
+        "units": ["values"]
+      },
+      "solution_md": "Count only the leaves on the **right** of the stem, row by row: there are **$13$**. The leaves on the left belong to Class 9A.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb10-mode-p",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the seconds two groups took to solve a puzzle. Group P is on the left and Group Q on the right.\n\n- $8\\ 5\\ 2 \\mid 1 \\mid 9$\n- $7\\ 3\\ 3\\ 1 \\mid 2 \\mid 4\\ 6\\ 8\\ 8$\n- $6\\ 4\\ 0 \\mid 3 \\mid 1\\ 3\\ 5\\ 8$\n- $\\mid 4 \\mid 1\\ 4$\n- Key for Group P: $8 \\mid 1$ means $18$ seconds\n- Key for Group Q: $2 \\mid 6$ means $26$ seconds\n\nWhat is the mode for Group P.",
+      "answer_key": {
+        "value": 23,
+        "units": ["seconds"]
+      },
+      "solution_md": "Use only the left side, Group P, reading each row from the stem outwards.\n\nThe mode is the value that appears most often: $23$ appears $2$ times.\n\nSo **$23$** seconds.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb11-mode-x",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the points two basketball teams scored in their games. Team X is on the left and Team Y on the right.\n\n- $\\mid 3 \\mid 8$\n- $8\\ 5\\ 1 \\mid 4 \\mid 4\\ 7\\ 9$\n- $9\\ 6\\ 2\\ 2 \\mid 5 \\mid 1\\ 3\\ 3\\ 3\\ 5\\ 8$\n- $7\\ 3 \\mid 6 \\mid 1\\ 2$\n- $8\\ 4\\ 0 \\mid 7 \\mid$\n- Key for Team X: $8 \\mid 4$ means $48$ points\n- Key for Team Y: $4 \\mid 7$ means $47$ points\n\nWhat is the mode for Team X.",
+      "answer_key": {
+        "value": 52,
+        "units": ["points"]
+      },
+      "solution_md": "Use only the left side, Team X, reading each row from the stem outwards.\n\nThe mode is the value that appears most often: $52$ appears $2$ times.\n\nSo **$52$** points.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb12-mode-9a",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks out of $50$ of two classes in a test. Class 9A is on the left and Class 9B on the right.\n\n- $8 \\mid 0 \\mid$\n- $7\\ 4 \\mid 1 \\mid 2\\ 9$\n- $6\\ 6\\ 5\\ 2 \\mid 2 \\mid 1\\ 4\\ 7\\ 9$\n- $8\\ 3\\ 1 \\mid 3 \\mid 2\\ 2\\ 2\\ 5\\ 6$\n- $4 \\mid 4 \\mid 0\\ 6$\n- Key for Class 9A: $7 \\mid 1$ means $17$ marks\n- Key for Class 9B: $2 \\mid 1$ means $21$ marks\n\nWhat is the mode for Class 9A.",
+      "answer_key": {
+        "value": 26,
+        "units": ["marks"]
+      },
+      "solution_md": "Use only the left side, Class 9A, reading each row from the stem outwards.\n\nThe mode is the value that appears most often: $26$ appears $2$ times.\n\nSo **$26$** marks.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb13-median-q",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the seconds two groups took to solve a puzzle. Group P is on the left and Group Q on the right.\n\n- $8\\ 5\\ 2 \\mid 1 \\mid 9$\n- $7\\ 3\\ 3\\ 1 \\mid 2 \\mid 4\\ 6\\ 8\\ 8$\n- $6\\ 4\\ 0 \\mid 3 \\mid 1\\ 3\\ 5\\ 8$\n- $\\mid 4 \\mid 1\\ 4$\n- Key for Group P: $8 \\mid 1$ means $18$ seconds\n- Key for Group Q: $2 \\mid 6$ means $26$ seconds\n\nFind the median for Group Q.",
+      "answer_key": {
+        "value": 31,
+        "units": ["seconds"]
+      },
+      "solution_md": "Use only the right side, Group Q.\n\nThere are $11$ values, in order from the stem. The median is the $6$th value, $31$.\n\nSo **$31$** seconds.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb14-median-y",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the points two basketball teams scored in their games. Team X is on the left and Team Y on the right.\n\n- $\\mid 3 \\mid 8$\n- $8\\ 5\\ 1 \\mid 4 \\mid 4\\ 7\\ 9$\n- $9\\ 6\\ 2\\ 2 \\mid 5 \\mid 1\\ 3\\ 3\\ 3\\ 5\\ 8$\n- $7\\ 3 \\mid 6 \\mid 1\\ 2$\n- $8\\ 4\\ 0 \\mid 7 \\mid$\n- Key for Team X: $8 \\mid 4$ means $48$ points\n- Key for Team Y: $4 \\mid 7$ means $47$ points\n\nFind the median for Team Y.",
+      "answer_key": {
+        "value": 53,
+        "units": ["points"]
+      },
+      "solution_md": "Use only the right side, Team Y.\n\nThere are $12$ values, in order from the stem. The median is half way between the $6$th and $7$th values: $(53 + 53) \\div 2 = 53$.\n\nSo **$53$** points.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb15-median-9b",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks out of $50$ of two classes in a test. Class 9A is on the left and Class 9B on the right.\n\n- $8 \\mid 0 \\mid$\n- $7\\ 4 \\mid 1 \\mid 2\\ 9$\n- $6\\ 6\\ 5\\ 2 \\mid 2 \\mid 1\\ 4\\ 7\\ 9$\n- $8\\ 3\\ 1 \\mid 3 \\mid 2\\ 2\\ 2\\ 5\\ 6$\n- $4 \\mid 4 \\mid 0\\ 6$\n- Key for Class 9A: $7 \\mid 1$ means $17$ marks\n- Key for Class 9B: $2 \\mid 1$ means $21$ marks\n\nFind the median for Class 9B.",
+      "answer_key": {
+        "value": 32,
+        "units": ["marks"]
+      },
+      "solution_md": "Use only the right side, Class 9B.\n\nThere are $13$ values, in order from the stem. The median is the $7$th value, $32$.\n\nSo **$32$** marks.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb16-range-p",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the seconds two groups took to solve a puzzle. Group P is on the left and Group Q on the right.\n\n- $8\\ 5\\ 2 \\mid 1 \\mid 9$\n- $7\\ 3\\ 3\\ 1 \\mid 2 \\mid 4\\ 6\\ 8\\ 8$\n- $6\\ 4\\ 0 \\mid 3 \\mid 1\\ 3\\ 5\\ 8$\n- $\\mid 4 \\mid 1\\ 4$\n- Key for Group P: $8 \\mid 1$ means $18$ seconds\n- Key for Group Q: $2 \\mid 6$ means $26$ seconds\n\nWork out the range for Group P.",
+      "answer_key": {
+        "value": 24,
+        "units": ["seconds"]
+      },
+      "solution_md": "Use only the left side, Group P, reading each row from the stem outwards.\n\nThe largest value is $36$ and the smallest $12$: $36 - 12 = 24$.\n\nSo **$24$** seconds.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb17-range-x",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the points two basketball teams scored in their games. Team X is on the left and Team Y on the right.\n\n- $\\mid 3 \\mid 8$\n- $8\\ 5\\ 1 \\mid 4 \\mid 4\\ 7\\ 9$\n- $9\\ 6\\ 2\\ 2 \\mid 5 \\mid 1\\ 3\\ 3\\ 3\\ 5\\ 8$\n- $7\\ 3 \\mid 6 \\mid 1\\ 2$\n- $8\\ 4\\ 0 \\mid 7 \\mid$\n- Key for Team X: $8 \\mid 4$ means $48$ points\n- Key for Team Y: $4 \\mid 7$ means $47$ points\n\nWork out the range for Team X.",
+      "answer_key": {
+        "value": 37,
+        "units": ["points"]
+      },
+      "solution_md": "Use only the left side, Team X, reading each row from the stem outwards.\n\nThe largest value is $78$ and the smallest $41$: $78 - 41 = 37$.\n\nSo **$37$** points.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb18-range-9a",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks out of $50$ of two classes in a test. Class 9A is on the left and Class 9B on the right.\n\n- $8 \\mid 0 \\mid$\n- $7\\ 4 \\mid 1 \\mid 2\\ 9$\n- $6\\ 6\\ 5\\ 2 \\mid 2 \\mid 1\\ 4\\ 7\\ 9$\n- $8\\ 3\\ 1 \\mid 3 \\mid 2\\ 2\\ 2\\ 5\\ 6$\n- $4 \\mid 4 \\mid 0\\ 6$\n- Key for Class 9A: $7 \\mid 1$ means $17$ marks\n- Key for Class 9B: $2 \\mid 1$ means $21$ marks\n\nWork out the range for Class 9A.",
+      "answer_key": {
+        "value": 36,
+        "units": ["marks"]
+      },
+      "solution_md": "Use only the left side, Class 9A, reading each row from the stem outwards.\n\nThe largest value is $44$ and the smallest $8$: $44 - 8 = 36$.\n\nSo **$36$** marks.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb19-compare-a",
+      "type": "mcq",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the seconds two groups took to solve a puzzle. Group P is on the left and Group Q on the right.\n\n- $8\\ 5\\ 2 \\mid 1 \\mid 9$\n- $7\\ 3\\ 3\\ 1 \\mid 2 \\mid 4\\ 6\\ 8\\ 8$\n- $6\\ 4\\ 0 \\mid 3 \\mid 1\\ 3\\ 5\\ 8$\n- $\\mid 4 \\mid 1\\ 4$\n- Key for Group P: $8 \\mid 1$ means $18$ seconds\n- Key for Group Q: $2 \\mid 6$ means $26$ seconds\n\nWhich set has the higher median?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group P"
+        },
+        {
+          "id": "b",
+          "text_md": "Group Q"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same median"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot find a median from this diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Group P: median $23$. Group Q: median $31$.\n\nSo **Group Q** has the higher median.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb20-compare-b",
+      "type": "mcq",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the points two basketball teams scored in their games. Team X is on the left and Team Y on the right.\n\n- $\\mid 3 \\mid 8$\n- $8\\ 5\\ 1 \\mid 4 \\mid 4\\ 7\\ 9$\n- $9\\ 6\\ 2\\ 2 \\mid 5 \\mid 1\\ 3\\ 3\\ 3\\ 5\\ 8$\n- $7\\ 3 \\mid 6 \\mid 1\\ 2$\n- $8\\ 4\\ 0 \\mid 7 \\mid$\n- Key for Team X: $8 \\mid 4$ means $48$ points\n- Key for Team Y: $4 \\mid 7$ means $47$ points\n\nWhich set has the higher median?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Team X"
+        },
+        {
+          "id": "b",
+          "text_md": "Team Y"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same median"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot find a median from this diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Team X: median $57.5$. Team Y: median $53$.\n\nSo **Team X** has the higher median.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb21-compare-c",
+      "type": "mcq",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks out of $50$ of two classes in a test. Class 9A is on the left and Class 9B on the right.\n\n- $8 \\mid 0 \\mid$\n- $7\\ 4 \\mid 1 \\mid 2\\ 9$\n- $6\\ 6\\ 5\\ 2 \\mid 2 \\mid 1\\ 4\\ 7\\ 9$\n- $8\\ 3\\ 1 \\mid 3 \\mid 2\\ 2\\ 2\\ 5\\ 6$\n- $4 \\mid 4 \\mid 0\\ 6$\n- Key for Class 9A: $7 \\mid 1$ means $17$ marks\n- Key for Class 9B: $2 \\mid 1$ means $21$ marks\n\nWhich set has the higher median?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Class 9A"
+        },
+        {
+          "id": "b",
+          "text_md": "Class 9B"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same median"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot find a median from this diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Class 9A: median $26$. Class 9B: median $32$.\n\nSo **Class 9B** has the higher median.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb22-claim-faster",
+      "type": "mcq",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the seconds two groups took to solve a puzzle. Group P is on the left and Group Q on the right.\n\n- $8\\ 5\\ 2 \\mid 1 \\mid 9$\n- $7\\ 3\\ 3\\ 1 \\mid 2 \\mid 4\\ 6\\ 8\\ 8$\n- $6\\ 4\\ 0 \\mid 3 \\mid 1\\ 3\\ 5\\ 8$\n- $\\mid 4 \\mid 1\\ 4$\n- Key for Group P: $8 \\mid 1$ means $18$ seconds\n- Key for Group Q: $2 \\mid 6$ means $26$ seconds\n\nZara says: \"Group Q was faster, because its mode, $28$ seconds, is higher than Group P's, $23$ seconds.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Zara is right: the higher mode means faster."
+        },
+        {
+          "id": "b",
+          "text_md": "Zara is wrong: these are times, so higher values are slower. Group P's median, $23$ s, is lower than Group Q's, $31$ s, so Group P was faster on average."
+        },
+        {
+          "id": "c",
+          "text_md": "Zara is wrong: the modes are the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Zara is wrong: you cannot compare two groups of different sizes."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **time** that is higher is **slower**. Compare an average: Group P's median is $23$ s and Group Q's is $31$ s, so **Group P was faster** on average, the opposite of Zara's claim.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb23-claim-range",
+      "type": "mcq",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the points two basketball teams scored in their games. Team X is on the left and Team Y on the right.\n\n- $\\mid 3 \\mid 8$\n- $8\\ 5\\ 1 \\mid 4 \\mid 4\\ 7\\ 9$\n- $9\\ 6\\ 2\\ 2 \\mid 5 \\mid 1\\ 3\\ 3\\ 3\\ 5\\ 8$\n- $7\\ 3 \\mid 6 \\mid 1\\ 2$\n- $8\\ 4\\ 0 \\mid 7 \\mid$\n- Key for Team X: $8 \\mid 4$ means $48$ points\n- Key for Team Y: $4 \\mid 7$ means $47$ points\n\nZiad says: \"Team Y is the better team, because its range is smaller.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ziad is right: a smaller range means more points."
+        },
+        {
+          "id": "b",
+          "text_md": "Ziad is wrong: a smaller range means more consistent scores, not higher ones. Team X's median, $57.5$, is higher than Team Y's, $53$."
+        },
+        {
+          "id": "c",
+          "text_md": "Ziad is wrong: Team Y has the larger range."
+        },
+        {
+          "id": "d",
+          "text_md": "Ziad is wrong: the range cannot be found from this diagram."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The **range** measures how spread out the scores are: Team Y's, $24$, is smaller than Team X's, $37$, so Team Y is **more consistent**. Which team scores more is shown by an average: Team X's median is $57.5$ and Team Y's is $53$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bb24-claim-size",
+      "type": "mcq",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks out of $50$ of two classes in a test. Class 9A is on the left and Class 9B on the right.\n\n- $8 \\mid 0 \\mid$\n- $7\\ 4 \\mid 1 \\mid 2\\ 9$\n- $6\\ 6\\ 5\\ 2 \\mid 2 \\mid 1\\ 4\\ 7\\ 9$\n- $8\\ 3\\ 1 \\mid 3 \\mid 2\\ 2\\ 2\\ 5\\ 6$\n- $4 \\mid 4 \\mid 0\\ 6$\n- Key for Class 9A: $7 \\mid 1$ means $17$ marks\n- Key for Class 9B: $2 \\mid 1$ means $21$ marks\n\nHana says: \"Class 9B did better, because it has more students.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana is right: more students means better marks."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana is wrong: the number of students says nothing about the marks; compare an average such as the median."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana is wrong: both classes have the same number of students."
+        },
+        {
+          "id": "d",
+          "text_md": "Hana is wrong: Class 9A has more students."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Class 9B has $13$ students and 9A has $11$, but that tells you nothing about how well they did. **Compare an average**: 9A's median is $26$ and 9B's is $32$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-mean-bank",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the minutes customers waited at two branches of a bank. Branch 1 is on the left and Branch 2 on the right.\n\n- $8\\ 5 \\mid 0 \\mid 9$\n- $7\\ 4\\ 4\\ 2 \\mid 1 \\mid 1\\ 3\\ 5\\ 8\\ 8\\ 8$\n- $6\\ 3\\ 1 \\mid 2 \\mid 2\\ 4\\ 7\\ 9$\n- $0 \\mid 3 \\mid 1$\n- Key for Branch 1: $2 \\mid 1$ means $12$ minutes\n- Key for Branch 2: $1 \\mid 3$ means $13$ minutes\n\nWork out the mean for Branch 1.",
+      "answer_key": {
+        "value": 17,
+        "units": ["minutes"]
+      },
+      "solution_md": "Use only the left side, Branch 1, reading each row from the stem outwards.\n\nRead every value with the key and add them: the total is $170$. There are $10$ values: $170 \\div 10 = 17$.\n\nSo **$17$** minutes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-mean-swim",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the lengths two swimming clubs swam in a training session. Club L is on the left and Club R on the right.\n\n- $\\mid 1 \\mid 3$\n- $5\\ 2 \\mid 2 \\mid 4\\ 7\\ 9$\n- $8\\ 6\\ 6\\ 3\\ 1 \\mid 3 \\mid 2\\ 5\\ 7\\ 7\\ 7$\n- $5\\ 4\\ 0 \\mid 4 \\mid 2$\n- Key for Club L: $1 \\mid 3$ means $31$ lengths\n- Key for Club R: $2 \\mid 7$ means $27$ lengths\n\nWork out the mean for Club L.",
+      "answer_key": {
+        "value": 35,
+        "units": ["lengths"]
+      },
+      "solution_md": "Use only the left side, Club L, reading each row from the stem outwards.\n\nRead every value with the key and add them: the total is $350$. There are $10$ values: $350 \\div 10 = 35$.\n\nSo **$35$** lengths.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-mediandiff-bank",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the minutes customers waited at two branches of a bank. Branch 1 is on the left and Branch 2 on the right.\n\n- $8\\ 5 \\mid 0 \\mid 9$\n- $7\\ 4\\ 4\\ 2 \\mid 1 \\mid 1\\ 3\\ 5\\ 8\\ 8\\ 8$\n- $6\\ 3\\ 1 \\mid 2 \\mid 2\\ 4\\ 7\\ 9$\n- $0 \\mid 3 \\mid 1$\n- Key for Branch 1: $2 \\mid 1$ means $12$ minutes\n- Key for Branch 2: $1 \\mid 3$ means $13$ minutes\n\nWork out the difference between the two medians.",
+      "answer_key": {
+        "value": 2.5,
+        "units": ["minutes"],
+        "allow_fraction": true
+      },
+      "solution_md": "Branch 1 has $10$ values: median $15.5$. Branch 2 has $12$ values: median $18$.\n\nDifference: $18 - 15.5 = 2.5$, so **$2.5$** minutes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-mediandiff-swim",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the lengths two swimming clubs swam in a training session. Club L is on the left and Club R on the right.\n\n- $\\mid 1 \\mid 3$\n- $5\\ 2 \\mid 2 \\mid 4\\ 7\\ 9$\n- $8\\ 6\\ 6\\ 3\\ 1 \\mid 3 \\mid 2\\ 5\\ 7\\ 7\\ 7$\n- $5\\ 4\\ 0 \\mid 4 \\mid 2$\n- Key for Club L: $1 \\mid 3$ means $31$ lengths\n- Key for Club R: $2 \\mid 7$ means $27$ lengths\n\nWork out the difference between the two medians.",
+      "answer_key": {
+        "value": 2.5,
+        "units": ["lengths"],
+        "allow_fraction": true
+      },
+      "solution_md": "Club L has $10$ values: median $36$. Club R has $10$ values: median $33.5$.\n\nDifference: $36 - 33.5 = 2.5$, so **$2.5$** lengths.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-consistent-bank",
+      "type": "mcq",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the minutes customers waited at two branches of a bank. Branch 1 is on the left and Branch 2 on the right.\n\n- $8\\ 5 \\mid 0 \\mid 9$\n- $7\\ 4\\ 4\\ 2 \\mid 1 \\mid 1\\ 3\\ 5\\ 8\\ 8\\ 8$\n- $6\\ 3\\ 1 \\mid 2 \\mid 2\\ 4\\ 7\\ 9$\n- $0 \\mid 3 \\mid 1$\n- Key for Branch 1: $2 \\mid 1$ means $12$ minutes\n- Key for Branch 2: $1 \\mid 3$ means $13$ minutes\n\nWhich set is more consistent, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Branch 1, because its range is smaller"
+        },
+        {
+          "id": "b",
+          "text_md": "Branch 2, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Branch 1, because it has more values"
+        },
+        {
+          "id": "d",
+          "text_md": "Branch 2, because its median is higher"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Ranges: Branch 1 $30 - 5 = 25$; Branch 2 $31 - 9 = 22$.\n\nThe smaller range is the more consistent set: **Branch 2**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "range", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-consistent-swim",
+      "type": "mcq",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the lengths two swimming clubs swam in a training session. Club L is on the left and Club R on the right.\n\n- $\\mid 1 \\mid 3$\n- $5\\ 2 \\mid 2 \\mid 4\\ 7\\ 9$\n- $8\\ 6\\ 6\\ 3\\ 1 \\mid 3 \\mid 2\\ 5\\ 7\\ 7\\ 7$\n- $5\\ 4\\ 0 \\mid 4 \\mid 2$\n- Key for Club L: $1 \\mid 3$ means $31$ lengths\n- Key for Club R: $2 \\mid 7$ means $27$ lengths\n\nWhich set is more consistent, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Club L, because its range is smaller"
+        },
+        {
+          "id": "b",
+          "text_md": "Club R, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Club L, because it has more values"
+        },
+        {
+          "id": "d",
+          "text_md": "Club R, because its median is higher"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Ranges: Club L $45 - 22 = 23$; Club R $42 - 13 = 29$.\n\nThe smaller range is the more consistent set: **Club L**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "range", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-over-bank",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the minutes customers waited at two branches of a bank. Branch 1 is on the left and Branch 2 on the right.\n\n- $8\\ 5 \\mid 0 \\mid 9$\n- $7\\ 4\\ 4\\ 2 \\mid 1 \\mid 1\\ 3\\ 5\\ 8\\ 8\\ 8$\n- $6\\ 3\\ 1 \\mid 2 \\mid 2\\ 4\\ 7\\ 9$\n- $0 \\mid 3 \\mid 1$\n- Key for Branch 1: $2 \\mid 1$ means $12$ minutes\n- Key for Branch 2: $1 \\mid 3$ means $13$ minutes\n\nHow many values in the whole diagram, both sets together, are more than $20$?",
+      "answer_key": {
+        "value": 9,
+        "units": ["values"]
+      },
+      "solution_md": "Branch 1: $21$, $23$, $26$, $30$. Branch 2: $22$, $24$, $27$, $29$, $31$.\n\nTogether **$9$**. Use each side's key, and count both sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-over-swim",
+      "type": "numeric",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the lengths two swimming clubs swam in a training session. Club L is on the left and Club R on the right.\n\n- $\\mid 1 \\mid 3$\n- $5\\ 2 \\mid 2 \\mid 4\\ 7\\ 9$\n- $8\\ 6\\ 6\\ 3\\ 1 \\mid 3 \\mid 2\\ 5\\ 7\\ 7\\ 7$\n- $5\\ 4\\ 0 \\mid 4 \\mid 2$\n- Key for Club L: $1 \\mid 3$ means $31$ lengths\n- Key for Club R: $2 \\mid 7$ means $27$ lengths\n\nHow many values in the whole diagram, both sets together, are more than $35$?",
+      "answer_key": {
+        "value": 10,
+        "units": ["values"]
+      },
+      "solution_md": "Club L: $36$, $36$, $38$, $40$, $44$, $45$. Club R: $37$, $37$, $37$, $42$.\n\nTogether **$10$**. Use each side's key, and count both sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-frac-bank",
+      "type": "exact",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the minutes customers waited at two branches of a bank. Branch 1 is on the left and Branch 2 on the right.\n\n- $8\\ 5 \\mid 0 \\mid 9$\n- $7\\ 4\\ 4\\ 2 \\mid 1 \\mid 1\\ 3\\ 5\\ 8\\ 8\\ 8$\n- $6\\ 3\\ 1 \\mid 2 \\mid 2\\ 4\\ 7\\ 9$\n- $0 \\mid 3 \\mid 1$\n- Key for Branch 1: $2 \\mid 1$ means $12$ minutes\n- Key for Branch 2: $1 \\mid 3$ means $13$ minutes\n\nWhat fraction of the values for Branch 2 are less than $15$? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/4"]
+      },
+      "solution_md": "Branch 2 has $12$ values. Those less than $15$ are $9$, $11$, $13$: $3$ of them.\n\n$\\frac{3}{12} = \\frac{1}{4}$, so **$\\frac{1}{4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "x15-bb-frac-swim",
+      "type": "exact",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the lengths two swimming clubs swam in a training session. Club L is on the left and Club R on the right.\n\n- $\\mid 1 \\mid 3$\n- $5\\ 2 \\mid 2 \\mid 4\\ 7\\ 9$\n- $8\\ 6\\ 6\\ 3\\ 1 \\mid 3 \\mid 2\\ 5\\ 7\\ 7\\ 7$\n- $5\\ 4\\ 0 \\mid 4 \\mid 2$\n- Key for Club L: $1 \\mid 3$ means $31$ lengths\n- Key for Club R: $2 \\mid 7$ means $27$ lengths\n\nWhat fraction of the values for Club R are less than $30$? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["2/5"]
+      },
+      "solution_md": "Club R has $10$ values. Those less than $30$ are $13$, $24$, $27$, $29$: $4$ of them.\n\n$\\frac{4}{10} = \\frac{2}{5}$, so **$\\frac{2}{5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "reading charts", "stem-and-leaf", "two sets of data"]
+    }
+  ],
+  "quiz": {
+    "title": "Back-to-back stem-and-leaf diagrams: quiz",
+    "questions": [
+      {
+        "ref": "bb01-smallest-p",
+        "slot": 1
+      },
+      {
+        "ref": "bb02-smallest-x",
+        "slot": 1
+      },
+      {
+        "ref": "bb03-smallest-9a",
+        "slot": 1
+      },
+      {
+        "ref": "bb04-write-row-3",
+        "slot": 2
+      },
+      {
+        "ref": "bb05-write-row-5",
+        "slot": 2
+      },
+      {
+        "ref": "bb06-write-row-2",
+        "slot": 2
+      },
+      {
+        "ref": "bb07-count-q",
+        "slot": 3
+      },
+      {
+        "ref": "bb08-count-y",
+        "slot": 3
+      },
+      {
+        "ref": "bb09-count-9b",
+        "slot": 3
+      },
+      {
+        "ref": "bb10-mode-p",
+        "slot": 4
+      },
+      {
+        "ref": "bb11-mode-x",
+        "slot": 4
+      },
+      {
+        "ref": "bb12-mode-9a",
+        "slot": 4
+      },
+      {
+        "ref": "bb13-median-q",
+        "slot": 5
+      },
+      {
+        "ref": "bb14-median-y",
+        "slot": 5
+      },
+      {
+        "ref": "bb15-median-9b",
+        "slot": 5
+      },
+      {
+        "ref": "bb16-range-p",
+        "slot": 6
+      },
+      {
+        "ref": "bb17-range-x",
+        "slot": 6
+      },
+      {
+        "ref": "bb18-range-9a",
+        "slot": 6
+      },
+      {
+        "ref": "bb19-compare-a",
+        "slot": 7
+      },
+      {
+        "ref": "bb20-compare-b",
+        "slot": 7
+      },
+      {
+        "ref": "bb21-compare-c",
+        "slot": 7
+      },
+      {
+        "ref": "bb22-claim-faster",
+        "slot": 8
+      },
+      {
+        "ref": "bb23-claim-range",
+        "slot": 8
+      },
+      {
+        "ref": "bb24-claim-size",
+        "slot": 8
+      }
+    ]
+  }
 }

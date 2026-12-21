@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Comparing two sets of data",
     "summary": "Choose and draw a chart that compares two sets of data.",
-    "notes_md": "## Remember\n\nTo compare two groups, choose the chart by the question: **numbers** or **proportions**?\n\n## Key points\n\n- Dual bar chart: compare numbers, one category at a time.\n- Percentage compound bar chart: compare proportions when the groups are different sizes.\n- Compound bar chart: see each part and the total.\n- Two pie charts: compare proportions, not numbers.\n\n## Example\n\nClass 8E has $24$ students and 8F has $36$.\n\nTo compare the proportion choosing each sport, use bars each ${100\\%}$ tall.\n\n## Watch out\n\nWith groups of different sizes, compare proportions, not numbers: the bigger group looks bigger anyway.\n",
+    "notes_md": "## Remember\n\nTo compare two groups, choose the chart by the question: **numbers** or **proportions**?\n\n## Key points\n\n- Dual bar chart: compare numbers, one category at a time.\n- Percentage compound bar chart: compare proportions of groups of different sizes.\n- Compound bar chart: each part and the total in one bar.\n- Grouped data: two frequency polygons on one grid; every value: a back-to-back stem-and-leaf diagram.\n- Two measurements: a scatter graph. Change over time: two time series graphs.\n\n## Example\n\nClass 8E has $24$ students and 8F has $36$.\n\nTo compare the proportion choosing each sport, use bars each ${100\\%}$ tall.\n\n## Watch out\n\nWith groups of different sizes, compare proportions, not numbers: the bigger group looks bigger anyway.",
     "mistakes": [
       {
         "wrong_md": "Compare the sports of a class of $24$ and a class of $36$ by their numbers.",
@@ -49,7 +49,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "A dual bar chart puts a boys' bar and a girls' bar side by side for each fruit, so each pair can be compared. One pie chart cannot show two groups. A time series graph is for change over time, and a frequency diagram is for grouped measurements.",
+      "solution_md": "A dual bar chart puts a boys' bar and a girls' bar side by side for each fruit, so each pair can be compared. One pie chart cannot show two groups. A time series graph is for change over time, and a frequency diagram is for one set of grouped data.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "representing data", "choosing a chart", "two sets of data"]
@@ -247,19 +247,976 @@
         "choosing a chart",
         "two sets of data"
       ]
+    },
+    {
+      "ref": "ct01-dual-trips",
+      "type": "mcq",
+      "stem_md": "A school asks Year 8 and Year 9 students to vote for one of four trips. It wants to compare the two years trip by trip. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A dual bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. That is what this comparison needs.\n\nOne pie chart of both groups mixes them together, so they cannot be compared. A **scatter graph** compares two measurements of the same people or things, one point each.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct02-dual-goals",
+      "type": "mcq",
+      "stem_md": "Two five-a-side teams played the same six opponents. The coach wants to compare their goals against each opponent. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "b",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A dual bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. That is what this comparison needs.\n\n**Two time series graphs on the same axes** show how both sets change over the same times. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct03-pct-clubs",
+      "type": "mcq",
+      "stem_md": "A club with $40$ members and a club with $150$ members each say how they travel to training. A coach wants to compare the proportion of each club that walks, cycles or takes the bus. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "c",
+          "text_md": "A compound bar chart in percentages, each bar $100\\%$ tall"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Bars **each $100\\%$ tall** compare **proportions**, which is fair when the groups are different sizes. That is what this comparison needs.\n\nA **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct04-pct-schools",
+      "type": "mcq",
+      "stem_md": "School P has $300$ students and School Q has $1200$. A report compares the proportion of each school that chose each sport. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A compound bar chart in percentages, each bar $100\\%$ tall"
+        },
+        {
+          "id": "b",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "d",
+          "text_md": "One pie chart of both groups together"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Bars **each $100\\%$ tall** compare **proportions**, which is fair when the groups are different sizes. That is what this comparison needs.\n\nA **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. **Two time series graphs on the same axes** show how both sets change over the same times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct05-compound-orders",
+      "type": "mcq",
+      "stem_md": "A pizza shop has two branches. It wants one chart that shows each branch's total orders and how many were delivery and how many collection. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "d",
+          "text_md": "Two time series graphs on the same axes"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A **compound bar chart** has one bar per group, split into parts: you read each part and the total. That is what this comparison needs.\n\nA **scatter graph** compares two measurements of the same people or things, one point each. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct06-compound-books",
+      "type": "mcq",
+      "stem_md": "A library wants, for each of two classes, the total books borrowed and how many were fiction and non-fiction, in one chart. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "b",
+          "text_md": "Two frequency polygons on the same grid"
+        },
+        {
+          "id": "c",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **compound bar chart** has one bar per group, split into parts: you read each part and the total. That is what this comparison needs.\n\nA **scatter graph** compares two measurements of the same people or things, one point each. **Frequency polygons on the same grid** compare the shapes of two sets of grouped data.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct07-polygons-waits",
+      "type": "mcq",
+      "stem_md": "Two clinics have grouped waiting times in classes of $10$ minutes. A manager wants to compare the shapes of the two sets of waiting times. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "d",
+          "text_md": "Two frequency polygons on the same grid"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "**Frequency polygons on the same grid** compare the shapes of two sets of grouped data. That is what this comparison needs.\n\nOne pie chart of both groups mixes them together, so they cannot be compared. A **scatter graph** compares two measurements of the same people or things, one point each.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct08-polygons-heights",
+      "type": "mcq",
+      "stem_md": "The heights of the players in two academies are grouped in classes of $5$ cm. A coach wants to compare how the heights of the two academies are spread. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "b",
+          "text_md": "Two frequency polygons on the same grid"
+        },
+        {
+          "id": "c",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "**Frequency polygons on the same grid** compare the shapes of two sets of grouped data. That is what this comparison needs.\n\n**Two time series graphs on the same axes** show how both sets change over the same times. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct09-polygons-masses",
+      "type": "mcq",
+      "stem_md": "The masses of the parcels sent from two warehouses are grouped in equal classes. A manager wants to compare the two sets on one grid. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two frequency polygons on the same grid"
+        },
+        {
+          "id": "b",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "**Frequency polygons on the same grid** compare the shapes of two sets of grouped data. That is what this comparison needs.\n\nA **compound bar chart** has one bar per group, split into parts: you read each part and the total. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct10-b2b-marks",
+      "type": "mcq",
+      "stem_md": "A teacher has the test marks of $25$ students in Class 9A and $24$ in Class 9B. She wants to see every mark and compare the two classes. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "b",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "c",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A **back-to-back stem-and-leaf diagram** keeps every value of both sets on one stem, so their shapes compare. That is what this comparison needs.\n\nOne pie chart of both groups mixes them together, so they cannot be compared. **Two time series graphs on the same axes** show how both sets change over the same times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct11-b2b-times",
+      "type": "mcq",
+      "stem_md": "A coach has the $100$ m times of $18$ boys and $16$ girls. He wants one diagram that keeps every time and compares the two sets. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "c",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "Two time series graphs on the same axes"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A **back-to-back stem-and-leaf diagram** keeps every value of both sets on one stem, so their shapes compare. That is what this comparison needs.\n\nA **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct12-b2b-scores",
+      "type": "mcq",
+      "stem_md": "Two gaming teams each have $15$ players with their scores. A captain wants to compare the two teams and still see every score. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "c",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "d",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **back-to-back stem-and-leaf diagram** keeps every value of both sets on one stem, so their shapes compare. That is what this comparison needs.\n\nA **compound bar chart** has one bar per group, split into parts: you read each part and the total. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct13-scatter-revision",
+      "type": "mcq",
+      "stem_md": "A teacher has the hours each student revised and their test mark. She wants to see whether the two are related. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "d",
+          "text_md": "Two frequency polygons on the same grid"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **scatter graph** compares two measurements of the same people or things, one point each. That is what this comparison needs.\n\nA **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct14-scatter-temp",
+      "type": "mcq",
+      "stem_md": "A café has the noon temperature and the iced drinks it sold on each of $30$ days. The owner wants to see whether hotter days mean more iced drinks. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "d",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **scatter graph** compares two measurements of the same people or things, one point each. That is what this comparison needs.\n\nA **compound bar chart** has one bar per group, split into parts: you read each part and the total. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct15-scatter-phones",
+      "type": "mcq",
+      "stem_md": "A website has the battery size and the price of $20$ phones. Amr wants to see whether a bigger battery goes with a higher price. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "Two frequency polygons on the same grid"
+        },
+        {
+          "id": "c",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **scatter graph** compares two measurements of the same people or things, one point each. That is what this comparison needs.\n\nA **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. **Frequency polygons on the same grid** compare the shapes of two sets of grouped data.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct16-time-cities",
+      "type": "mcq",
+      "stem_md": "Laila has the monthly rainfall in Cairo and in Alexandria for one year. She wants to compare how the rainfall in the two cities changes through the year. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "b",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "**Two time series graphs on the same axes** show how both sets change over the same times. That is what this comparison needs.\n\nOne pie chart of both groups mixes them together, so they cannot be compared. A **scatter graph** compares two measurements of the same people or things, one point each.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct17-time-followers",
+      "type": "mcq",
+      "stem_md": "Two school clubs record their page followers at the end of each week for a term. The clubs want to compare how their followers grew. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "c",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "Two time series graphs on the same axes"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "**Two time series graphs on the same axes** show how both sets change over the same times. That is what this comparison needs.\n\nA **compound bar chart** has one bar per group, split into parts: you read each part and the total. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct18-time-prices",
+      "type": "mcq",
+      "stem_md": "A shop records the price of two phone models every month for a year. It wants to compare how the two prices changed. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "b",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "**Two time series graphs on the same axes** show how both sets change over the same times. That is what this comparison needs.\n\nA **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. One pie chart of both groups mixes them together, so they cannot be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct19-unfair-clubs",
+      "type": "mcq",
+      "stem_md": "Club A has $40$ members and $10$ of them play padel. Club B has $200$ members and $30$ play padel. Rami says: \"Padel is more popular in Club B.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rami is right: $30$ is more than $10$."
+        },
+        {
+          "id": "b",
+          "text_md": "Rami is wrong about popularity: $10$ out of $40$ is $25\\%$ and $30$ out of $200$ is $15\\%$, so padel is a bigger proportion of Club A."
+        },
+        {
+          "id": "c",
+          "text_md": "The comparison is fair: the bigger number always wins."
+        },
+        {
+          "id": "d",
+          "text_md": "Two groups can never be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The clubs are different sizes, so compare **proportions**: Club A ${10 \\div 40 = 25\\%}$, Club B ${30 \\div 200 = 15\\%}$. More of Club B play padel in number, but padel is **more popular in Club A**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct20-unfair-schools",
+      "type": "mcq",
+      "stem_md": "In School P, $60$ of $150$ students walk to school. In School Q, $90$ of $450$ walk. Dina says: \"Walking is more common at School Q.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Dina is right: $90$ is more than $60$."
+        },
+        {
+          "id": "b",
+          "text_md": "Dina is wrong: $60$ out of $150$ is $40\\%$ and $90$ out of $450$ is $20\\%$, so walking is more common at School P."
+        },
+        {
+          "id": "c",
+          "text_md": "The comparison is fair: the bigger number always wins."
+        },
+        {
+          "id": "d",
+          "text_md": "Two groups can never be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Compare **proportions** when the groups are different sizes: P ${60 \\div 150 = 40\\%}$, Q ${90 \\div 450 = 20\\%}$. Walking is **more common at School P**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "ct21-unfair-shops",
+      "type": "mcq",
+      "stem_md": "Shop X sold $80$ phones and $20$ were returned. Shop Y sold $400$ phones and $40$ were returned. Sherif says: \"Shop Y has the bigger problem with returns.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sherif is right: $40$ is more than $20$."
+        },
+        {
+          "id": "b",
+          "text_md": "Sherif is wrong: $20$ out of $80$ is $25\\%$ and $40$ out of $400$ is $10\\%$, so returns are a bigger proportion at Shop X."
+        },
+        {
+          "id": "c",
+          "text_md": "The comparison is fair: the bigger number always wins."
+        },
+        {
+          "id": "d",
+          "text_md": "Two groups can never be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Compare **proportions**: X ${20 \\div 80 = 25\\%}$, Y ${40 \\div 400 = 10\\%}$. Returns are a **bigger problem at Shop X**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "x15-ct-dual-snacks",
+      "type": "mcq",
+      "stem_md": "A canteen wants to compare how many Year 7 and how many Year 8 students chose each snack, side by side for every snack. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "c",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. That is what this comparison needs.\n\nA **compound bar chart** has one bar per group, split into parts: you read each part and the total. **Two time series graphs on the same axes** show how both sets change over the same times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "x15-ct-compound-tickets",
+      "type": "mcq",
+      "stem_md": "A cinema wants one chart that shows, for each of its two screens, the total tickets sold and how many were adult and how many child tickets. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "c",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A compound bar chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **compound bar chart** has one bar per group, split into parts: you read each part and the total. That is what this comparison needs.\n\nA **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time. **Two time series graphs on the same axes** show how both sets change over the same times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "x15-ct-time-visitors",
+      "type": "mcq",
+      "stem_md": "Two museums record their visitors each month for a year. A report compares how the visitors to the two museums changed through the year. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "b",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "c",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "**Two time series graphs on the same axes** show how both sets change over the same times. That is what this comparison needs.\n\nOne pie chart of both groups mixes them together, so they cannot be compared. A **compound bar chart** has one bar per group, split into parts: you read each part and the total.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "x15-ct-b2b-ages",
+      "type": "mcq",
+      "stem_md": "A survey has the ages of $20$ shoppers in each of two shops. The manager wants to see every age and compare the two shops. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "b",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "c",
+          "text_md": "A compound bar chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A back-to-back stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **back-to-back stem-and-leaf diagram** keeps every value of both sets on one stem, so their shapes compare. That is what this comparison needs.\n\nOne pie chart of both groups mixes them together, so they cannot be compared. **Two time series graphs on the same axes** show how both sets change over the same times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "rd45-choose-scatter",
+      "type": "mcq",
+      "stem_md": "A doctor records the age and the resting heart rate of $30$ patients. She wants to see whether the two are linked. Which chart fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A time series graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "There are two values for each patient and the question is whether they are linked, so plot one point per patient on a scatter graph. A pie chart shows parts of a whole, a dual bar chart compares two groups, and a time series graph shows change over time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "choosing a chart", "scatter graph"]
+    },
+    {
+      "ref": "x15-ct-scatter-fuel",
+      "type": "mcq",
+      "stem_md": "A driver records the distance and the fuel used on each of $25$ journeys. He wants to see whether longer journeys use more fuel. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One pie chart of both groups together"
+        },
+        {
+          "id": "b",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "c",
+          "text_md": "Two time series graphs on the same axes"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A **scatter graph** compares two measurements of the same people or things, one point each. That is what this comparison needs.\n\nOne pie chart of both groups mixes them together, so they cannot be compared. A **dual bar chart** puts the two sets side by side for each category, so they compare one category at a time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "x15-ct-unfair-classes",
+      "type": "mcq",
+      "stem_md": "In Class 9A, $12$ of $24$ students chose football. In Class 9B, $15$ of $40$ did. Tarek says: \"Football is more popular in Class 9B.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Tarek is right: $15$ is more than $12$."
+        },
+        {
+          "id": "b",
+          "text_md": "Tarek is wrong: $12$ out of $24$ is $50\\%$ and $15$ out of $40$ is $37.5\\%$, so football is more popular in Class 9A."
+        },
+        {
+          "id": "c",
+          "text_md": "The comparison is fair: the bigger number always wins."
+        },
+        {
+          "id": "d",
+          "text_md": "Two groups can never be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Compare **proportions**: 9A ${12 \\div 24 = 50\\%}$, 9B ${15 \\div 40 = 37.5\\%}$. Football is **more popular in Class 9A**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "x15-ct-unfair-gyms",
+      "type": "mcq",
+      "stem_md": "Gym M has $120$ members and $30$ come every day. Gym N has $500$ members and $50$ come every day. Hassan says: \"Gym N's members are keener.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hassan is right: $50$ is more than $30$."
+        },
+        {
+          "id": "b",
+          "text_md": "Hassan is wrong: $30$ out of $120$ is $25\\%$ and $50$ out of $500$ is $10\\%$, so a bigger proportion of Gym M come every day."
+        },
+        {
+          "id": "c",
+          "text_md": "The comparison is fair: the bigger number always wins."
+        },
+        {
+          "id": "d",
+          "text_md": "Two groups can never be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Compare **proportions**: M ${30 \\div 120 = 25\\%}$, N ${50 \\div 500 = 10\\%}$. A bigger share of **Gym M** comes every day.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reasoning", "representing data", "two sets of data"]
     }
   ],
   "quiz": {
     "title": "Comparing two sets of data: quiz",
     "questions": [
       {
-        "ref": "rd06-two-groups"
+        "ref": "rd06-two-groups",
+        "slot": 1
       },
       {
-        "ref": "rd54-compare-proportions"
+        "ref": "ct01-dual-trips",
+        "slot": 1
       },
       {
-        "ref": "rd16-compound-or-pie"
+        "ref": "ct02-dual-goals",
+        "slot": 1
+      },
+      {
+        "ref": "rd54-compare-proportions",
+        "slot": 2
+      },
+      {
+        "ref": "ct03-pct-clubs",
+        "slot": 2
+      },
+      {
+        "ref": "ct04-pct-schools",
+        "slot": 2
+      },
+      {
+        "ref": "rd16-compound-or-pie",
+        "slot": 3
+      },
+      {
+        "ref": "ct05-compound-orders",
+        "slot": 3
+      },
+      {
+        "ref": "ct06-compound-books",
+        "slot": 3
+      },
+      {
+        "ref": "ct07-polygons-waits",
+        "slot": 4
+      },
+      {
+        "ref": "ct08-polygons-heights",
+        "slot": 4
+      },
+      {
+        "ref": "ct09-polygons-masses",
+        "slot": 4
+      },
+      {
+        "ref": "ct10-b2b-marks",
+        "slot": 5
+      },
+      {
+        "ref": "ct11-b2b-times",
+        "slot": 5
+      },
+      {
+        "ref": "ct12-b2b-scores",
+        "slot": 5
+      },
+      {
+        "ref": "ct13-scatter-revision",
+        "slot": 6
+      },
+      {
+        "ref": "ct14-scatter-temp",
+        "slot": 6
+      },
+      {
+        "ref": "ct15-scatter-phones",
+        "slot": 6
+      },
+      {
+        "ref": "ct16-time-cities",
+        "slot": 7
+      },
+      {
+        "ref": "ct17-time-followers",
+        "slot": 7
+      },
+      {
+        "ref": "ct18-time-prices",
+        "slot": 7
+      },
+      {
+        "ref": "ct19-unfair-clubs",
+        "slot": 8
+      },
+      {
+        "ref": "ct20-unfair-schools",
+        "slot": 8
+      },
+      {
+        "ref": "ct21-unfair-shops",
+        "slot": 8
       }
     ]
   }
