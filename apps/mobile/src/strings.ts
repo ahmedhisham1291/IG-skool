@@ -408,12 +408,10 @@ export const strings = {
       allDoneBody: 'Open a section to review a lesson or try an exam again.',
       arc: 'Lesson progress',
     },
-    sections: 'Sections',
-    /** A book's heading when the kid's year has several subjects (W181). */
-    subjectBook: (subject: string, book: string) => `${subject}: ${book}`,
     sectionValue: (done: number, total: number) => `${done} of ${total}`,
     sectionArc: (title: string) => `${title} progress`,
-    sectionSubtitle: (done: number, total: number) => `${done} of ${total} lessons done`,
+    sectionSubtitle: (done: number, total: number) =>
+      `${done} of ${total} ${total === 1 ? 'lesson' : 'lessons'} done`,
     /** A chapter or book with some lessons coming soon (docs/adr/0117). */
     someReady: (done: number, ready: number, planned: number) =>
       `${done} of ${ready} done, ${ready} of ${planned} ready`,
@@ -422,8 +420,10 @@ export const strings = {
       planned === 1 ? 'Coming soon: 1 lesson' : `Coming soon: ${planned} lessons`,
     /** A book unit as a chapter (docs/adr/0112): "Chapter 1: Integers". */
     chapter: (n: number, title: string) => `Chapter ${n}: ${title}`,
+    chapterInBook: (book: string, n: number, title: string) => `${book} · Chapter ${n}: ${title}`,
     outline: {
-      bookValue: (done: number, total: number) => `${done} of ${total} lessons done`,
+      bookValue: (done: number, total: number) =>
+        `${done} of ${total} ${total === 1 ? 'lesson' : 'lessons'} done`,
     },
     recap: {
       covers: (n: number) => (n === 1 ? 'Recap of 1 lesson' : `Recap of ${n} lessons`),
@@ -597,7 +597,6 @@ export const strings = {
     lessonsDone: 'Lessons done',
     lessonsValue: (done: number, total: number) => `${done} of ${total}`,
     gradeArc: 'Average grade',
-    sections: 'Sections',
     sectionSubtitle: (done: number, total: number, grade: string | null) =>
       grade === null ? `${done} of ${total} done` : `${done} of ${total} done, grade ${grade}`,
     unitTestLine: (grade: string | null) =>

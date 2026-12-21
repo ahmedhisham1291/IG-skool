@@ -2,7 +2,7 @@ import { strings } from '@/strings';
 import { secondsLeft, shareLeft, spokenCode } from '../model/deviceCode';
 import { consentParagraphs, isConsentOutdated } from '../model/consent';
 import { fieldOfError } from '../model/errors';
-import { lessonGrade, lessonStatus, lessonsOf, sortSections } from '../model/progress';
+import { chapterPlace, lessonGrade, lessonStatus, lessonsOf } from '../model/progress';
 import { familyRoutes } from '../model/routes';
 import {
   SAMPLE_NOW,
@@ -72,13 +72,11 @@ describe('code for a new device', () => {
 });
 
 describe('progress words', () => {
-  it('orders sections and lessons by position', () => {
-    const reversed = [...sampleSections].reverse();
-    expect(sortSections(reversed).map((s) => s.section_title)).toEqual([
-      'Number',
-      'Algebra',
-      'Geometry',
-    ]);
+  it('names a chapter with its book, and orders lessons by position', () => {
+    const first = sampleSections[0]!;
+    expect(chapterPlace({ ...first, book: 'Learner 8', section_position: 101 })).toBe(
+      `Learner 8 · Chapter 1: ${first.section_title}`,
+    );
     const section = sampleLessons[0]?.section_id ?? '';
     expect(lessonsOf([...sampleLessons].reverse(), section)[0]?.lesson_title).toBe(
       'Types of number',

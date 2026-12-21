@@ -1,8 +1,8 @@
 // The kid's home: the Continue card, then the books (Learner 7, 8, 9) and their chapters, each
 // collapsible and closed until the kid opens it; what is open is remembered on the device
 // (docs/adr/0112). An open chapter lists its lessons, recaps, chapter lab and chapter exam; its
-// title enters the chapter screen. Only what is open is drawn.
-import { groupByBook } from '@ig-skool/shared';
+// title enters the chapter screen. Only what is open is drawn. The top level is the books and
+// nothing else, each once, from every subject (docs/adr/0118): no subject title is a heading.
 import { useRouter } from 'expo-router';
 import { BookOpen } from 'lucide-react-native';
 import { View } from 'react-native';
@@ -25,7 +25,7 @@ import { ChapterList } from '../components/ChapterList';
 import { CountsArc, countsText } from '../components/OutlineRows';
 import { sectionCounts, sumCounts } from '../model/chapter';
 import { useOpenParts } from '@/lib/openPartsStore';
-import { bookKey, chapterKey, isOpen, type OpenState } from '@/lib/openParts';
+import { chapterKey, isOpen, type OpenState } from '@/lib/openParts';
 import { useOutline } from '../hooks/useLearn';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
@@ -69,7 +69,7 @@ function Chapter({
   props: Omit<LearnViewProps, 'title' | 'state'>;
 }) {
   const words = strings.learn;
-  const title = section.book ? words.chapter(section.number, section.title) : section.title;
+  const title = words.chapter(section.number, section.title);
   const key = chapterKey(section.id);
   const counts = sectionCounts(section);
   return (
@@ -107,7 +107,6 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
       />
     );
   }
-  const several = outline.subjects.length > 1;
   return (
     <>
       {outline.open ? (
@@ -115,31 +114,27 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
       ) : (
         <Notice message={words.lockedNotice} />
       )}
-      {outline.subjects.flatMap((subject) =>
-        groupByBook(subject.sections).map((group) => {
-          const heading = group.book ?? (several ? subject.title : words.sections);
-          const key = bookKey(subject.id, group.units[0]?.bookNumber ?? 0);
-          const counts = sumCounts(group.units.map(sectionCounts));
-          return (
-            <Disclosure
-              key={key}
-              level="book"
-              title={heading}
-              subtitle={countsText(counts)}
-              trailing={<CountsArc title={heading} counts={counts} />}
-              open={isOpen(props.openParts ?? {}, key)}
-              onToggle={() => props.onToggle?.(key)}
-              testID={`book-${subject.id}-${group.book ?? ''}`}
-            >
-              <View>
-                {group.units.map((section) => (
-                  <Chapter key={section.id} section={section} props={props} />
-                ))}
-              </View>
-            </Disclosure>
-          );
-        }),
-      )}
+      {outline.books.map((book) => {
+        const counts = sumCounts(book.sections.map(sectionCounts));
+        return (
+          <Disclosure
+            key={book.key}
+            level="book"
+            title={book.title}
+            subtitle={countsText(counts)}
+            trailing={<CountsArc title={book.title} counts={counts} />}
+            open={isOpen(props.openParts ?? {}, book.key)}
+            onToggle={() => props.onToggle?.(book.key)}
+            testID={`book-${book.title}`}
+          >
+            <View>
+              {book.sections.map((section) => (
+                <Chapter key={section.id} section={section} props={props} />
+              ))}
+            </View>
+          </Disclosure>
+        );
+      })}
     </>
   );
 }

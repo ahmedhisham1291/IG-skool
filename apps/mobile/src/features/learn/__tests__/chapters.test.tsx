@@ -50,15 +50,12 @@ describe('open state', () => {
   it("keeps a book open whatever its title: a bracket, a full stop, an apostrophe, a letter like 'É'", async () => {
     const title = "Learner 8 (2nd ed.) Élan's";
     const outline = sampleChapterOutline();
-    const subjects = outline.subjects.map((s) => ({
-      ...s,
-      sections: s.sections.map((u) => ({ ...u, book: title })),
-    }));
+    const books = outline.books.map((b) => ({ ...b, title }));
     const onToggle = jest.fn();
     await render(
       <LearnView
         title="Learn"
-        state={{ status: 'ready', data: { ...outline, subjects } }}
+        state={{ status: 'ready', data: { ...outline, books } }}
         onRetry={jest.fn()}
         onOpenLesson={jest.fn()}
         onOpenSection={jest.fn()}

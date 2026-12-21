@@ -3,7 +3,7 @@
 -- (service role) and the phone (the kid, row-level security) count the same lessons.
 -- World: unit X (the world's 'Test section', home of lesson1 and of the draft lesson2), unit Y with
 -- its own lesson ly, a lesson ln that cannot be completed, the placed lesson1, lesson2 and lh, and a
--- unit test; unit H, home of lh; unit Z, empty. kid1 completed lesson1 and ly; kid3 (another
+-- unit test; unit H, home of lh; unit Z, empty (not listed, adr 0118). kid1 completed lesson1 and ly; kid3 (another
 -- family) completed ly and lh but not lesson1.
 begin;
 create extension if not exists pgtap with schema extensions;
@@ -65,9 +65,8 @@ select results_eq(
   format($$ select * from pg_temp.units(%L) $$, tests.uid('kid1')),
   $$ values (tests.uid('section'), 1::bigint, 1::bigint, 100.00::numeric),
             ('21800000-0000-4000-8000-000000000001'::uuid, 3::bigint, 2::bigint, 66.67::numeric),
-            ('21800000-0000-4000-8000-000000000002'::uuid, 0::bigint, 0::bigint, 0::numeric),
             ('21800000-0000-4000-8000-000000000003'::uuid, 1::bigint, 0::bigint, 0.00::numeric) $$,
-  'a placed lesson counts in its home unit and in the unit it is placed in; draft and uncompletable lessons do not count; an empty unit keeps its row with 0');
+  'a placed lesson counts in its home unit and in the unit it is placed in; draft and uncompletable lessons do not count; an empty unit is not listed (adr 0118)');
 select results_eq(
   format($$ select * from pg_temp.unit_test(%L) $$, tests.uid('kid1')),
   $$ values (2, 3, true) $$,
@@ -112,8 +111,7 @@ select results_eq(
 select results_eq(
   format($$ select * from pg_temp.units(%L) $$, tests.uid('kid1')),
   $$ values (tests.uid('section'), 1::bigint, 1::bigint, 100.00::numeric),
-            ('21800000-0000-4000-8000-000000000001'::uuid, 2::bigint, 2::bigint, 100.00::numeric),
-            ('21800000-0000-4000-8000-000000000002'::uuid, 0::bigint, 0::bigint, 0::numeric) $$,
+            ('21800000-0000-4000-8000-000000000001'::uuid, 2::bigint, 2::bigint, 100.00::numeric) $$,
   'the unit counts drop the hidden lesson and the hidden unit, as before');
 
 select tests.authenticate_kid(tests.uid('kid3'));

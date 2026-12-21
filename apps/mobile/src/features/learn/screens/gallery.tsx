@@ -18,6 +18,7 @@ import {
   sampleLabLesson,
   sampleLesson,
   sampleBooksOutline,
+  sampleThreeBooksOutline,
   sampleOutline,
   sampleUnitTestRow,
   sampleChapterOutline,
@@ -159,6 +160,22 @@ export const learnGallery: GalleryEntry[] = [
     render: () => learn({ status: 'ready', data: sampleBooksOutline() }),
   },
   {
+    id: 'learn-home-three-books',
+    title: 'Learn, Learner 7, 8 and 9 from two subjects, each once (docs/adr/0118)',
+    group: g,
+    render: () => learn({ status: 'ready', data: sampleThreeBooksOutline() }),
+  },
+  {
+    id: 'learn-home-three-books-open',
+    title: 'Learn, Learner 7 open: its chapters only',
+    group: g,
+    render: () =>
+      learn(
+        { status: 'ready', data: sampleThreeBooksOutline() },
+        { [bookKey(sampleId(2), 0)]: true },
+      ),
+  },
+  {
     id: 'learn-home-loading',
     title: 'Learn, loading',
     group: g,
@@ -182,7 +199,10 @@ export const learnGallery: GalleryEntry[] = [
     title: 'Learn, no lessons yet',
     group: g,
     render: () =>
-      learn({ status: 'ready', data: { subjects: [], next: null, open: true, lessonCount: 0 } }),
+      learn({
+        status: 'ready',
+        data: { subjects: [], books: [], next: null, open: true, lessonCount: 0 },
+      }),
   },
   {
     id: 'learn-section',

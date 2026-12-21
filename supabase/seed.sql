@@ -51,8 +51,10 @@ values ('00000000-0000-4000-8000-000000000004', '00000000-0000-4000-8000-0000000
 insert into public.subjects (id, slug, title, position, published, school_year)
 values ('00000000-0000-4000-8100-000000000001', 'mathematics', 'Mathematics', 1, true, 7);
 
-insert into public.sections (id, subject_id, title, position, published)
-values ('00000000-0000-4000-8200-000000000001', '00000000-0000-4000-8100-000000000001', 'Number', 1, true);
+-- The demo unit names its book like every unit of the content: the apps show books only, so a
+-- unit without one would be left out of the kid's and the parent's outline (docs/adr/0118).
+insert into public.sections (id, subject_id, title, position, published, book)
+values ('00000000-0000-4000-8200-000000000001', '00000000-0000-4000-8100-000000000001', 'Number', 1, true, 'Learner 7');
 
 insert into public.lessons (id, section_id, title, summary, notes_md, position, status) values
   ('00000000-0000-4000-8300-000000000001', '00000000-0000-4000-8200-000000000001',

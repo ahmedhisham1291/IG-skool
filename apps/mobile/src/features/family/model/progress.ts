@@ -4,6 +4,7 @@ import {
   type LessonProgressRow,
   type SectionProgressRow,
   type UnitTestProgressRow,
+  chapterNumber,
   countedLessons,
   lessonGradePct,
   lessonsOfSection,
@@ -13,8 +14,11 @@ import { strings } from '@/strings';
 
 const words = strings.family;
 
-export function sortSections(rows: SectionProgressRow[]): SectionProgressRow[] {
-  return [...rows].sort((a, b) => a.section_position - b.section_position);
+/** A chapter's place for its own page's title: "Learner 8 · Chapter 1: Integers". */
+export function chapterPlace(row: SectionProgressRow): string {
+  return row.book
+    ? strings.learn.chapterInBook(row.book, chapterNumber(row.section_position), row.section_title)
+    : row.section_title;
 }
 
 /**

@@ -93,7 +93,7 @@ describe('ProgressView', () => {
     expect(screen.getByText('86')).toBeTruthy();
     expect(screen.getByText('78%')).toBeTruthy();
     expect(screen.getByText(words.late)).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: /^Number/ }));
+    await fireEvent.press(screen.getByRole('button', { name: /^Chapter 1: Number/ }));
     expect(p.onOpenSection).toHaveBeenCalledWith(sampleId(10));
     await fireEvent.press(screen.getByRole('button', { name: words.showOlder }));
     expect(p.onMore).toHaveBeenCalled();

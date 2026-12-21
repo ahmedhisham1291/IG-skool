@@ -22,13 +22,19 @@ export function kidLessonLine(lesson: OutlineLesson): string {
 }
 
 /**
- * The sections of the kid's lessons tab, each with its counted lessons only: a recap item has no
- * status or grade to report and the section's "X of Y" leaves it out (docs/adr/0112). A section
- * with no counted lesson is not listed.
+ * The chapters of the kid's lessons tab, book by book in the Learn page's order (docs/adr/0118),
+ * each with its counted lessons only: a recap item has no status or grade to report and the
+ * chapter's "X of Y" leaves it out (docs/adr/0112). A chapter with no counted lesson is not
+ * listed. `place` reads "Learner 8 · Chapter 1: Integers".
  */
-export function kidSections(outline: Outline): OutlineSection[] {
-  return outline.subjects
-    .flatMap((s) => s.sections)
-    .map((section) => ({ ...section, lessons: section.lessons.filter(isCountedLesson) }))
+export function kidSections(outline: Outline): (OutlineSection & { place: string })[] {
+  return outline.books
+    .flatMap((book) =>
+      book.sections.map((section) => ({
+        ...section,
+        place: strings.learn.chapterInBook(book.title, section.number, section.title),
+        lessons: section.lessons.filter(isCountedLesson),
+      })),
+    )
     .filter((section) => section.lessons.length > 0);
 }

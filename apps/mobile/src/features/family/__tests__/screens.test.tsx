@@ -263,7 +263,10 @@ describe('KidView', () => {
       onOpen: open,
     });
     await render(<KidView {...props} />);
-    await fireEvent.press(screen.getByRole('button', { name: /^Number/ }));
+    await fireEvent.press(
+      screen.getByRole('button', { name: strings.kit.disclosure.expand('Learner 8') }),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: /^Chapter 1: Number/ }));
     expect(open).toHaveBeenCalledWith(sampleSections[0]?.section_id);
     await fireEvent.press(screen.getByRole('tab', { name: words.kid.attempts }));
     expect(props.onTab).toHaveBeenCalledWith('attempts');
