@@ -20,74 +20,97 @@
       },
     ],
     draw(t, S) {
-      const tVote = S.said('Year 8 and Year 9'),
-        tBook = S.said('Mohamed has to'),
+      const tBook = S.said('Mohamed has to'),
         tPies = S.said('What he has'),
         tNad = S.said('Nadeen takes'),
         tBig = S.said('Book the big'),
         tHana = S.said('Hana is not'),
         tProp = S.said('A pie chart shows');
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.4, 1.75, -7.4], [-0.7, 1.65, -6.6], k1),
-        tgt: [-0.7, 1.2, 3],
-        fov: 42,
-        cx: 480,
-        cy: 430,
-      });
-      const R = Pl.classroom(C, t);
-      const mPose =
-        t < tNad
-          ? { ...Kids.holding('clipboard'), face: t < tBook ? 'listening' : 'determined', turn: 15 }
-          : { ...Kids.holding('clipboard'), face: t < tHana ? 'thinking' : 'listening', turn: -10 };
-      const nPose =
-        t < tNad
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: -25 }
-          : t < tHana
-            ? { ...Cast.pose('point'), face: 'smug', turn: -30 }
-            : { ...Cast.pose('handsOnHips'), face: 'deadpan', turn: -25 };
-      const hPose =
-        t < tHana
-          ? { ...Cast.pose('stand'), face: 'listening', turn: 25 }
-          : { ...Cast.pose('think'), face: 'thinking', turn: 25 };
-      let s =
-        R.bg +
-        W3.paint([
-          ...R.items,
-          Kids.at(C, 'hana', -2.2, 0.6, t, hPose),
-          Kids.at(C, 'mohamed', -0.8, 0.3, t, mPose),
-          Kids.at(C, 'nadeen', 0.7, 0.7, t, nPose),
-        ]);
-      const kb = Work.fadeIn(t, tPies - 0.3, 0.6);
-      s += Work.sheet(1040, 40, 840, 860, kb);
+      // the opening shot in the classroom (about 5 s), then the board fills the frame
+      const SWITCH = 5.2;
+      let s = '';
+      if (t < SWITCH + 0.6) {
+        const k1 = ease.io(prog(t, 0, SWITCH));
+        const C = W3.cam({
+          pos: mix([-0.4, 1.75, -7.4], [-0.7, 1.65, -6.6], k1),
+          tgt: [-0.7, 1.2, 3],
+          fov: 42,
+          cx: 760,
+          cy: 430,
+        });
+        const R = Pl.classroom(C, t);
+        s +=
+          R.bg +
+          W3.paint([
+            ...R.items,
+            Kids.at(C, 'hana', -2.2, 0.6, t, {
+              ...Cast.pose('stand'),
+              face: 'listening',
+              turn: 25,
+            }),
+            Kids.at(C, 'mohamed', -0.8, 0.3, t, {
+              ...Kids.holding('clipboard'),
+              face: 'determined',
+              turn: 15,
+            }),
+            Kids.at(C, 'nadeen', 0.7, 0.7, t, {
+              ...Cast.pose('armsFolded'),
+              face: 'listening',
+              turn: -25,
+            }),
+          ]);
+      }
+      const kb = Board.fi(t, SWITCH, 0.6);
       if (kb > 0) {
-        s += Work.head(1080, 96, 'Student council', 'School trip vote', kb, { size: 36 });
+        const d0 = Math.max(tPies, SWITCH);
+        s += `<g opacity="${kb.toFixed(3)}">${Board.board(t, { label: 'Student council: school trip vote' })}`;
         s += PIE.pie(t, {
-          cx: 1250,
-          cy: 400,
-          r: 150,
+          cx: 520,
+          cy: 450,
+          r: 220,
+          fs: 46,
           angles: D.y8.angles,
-          at: { draw: tPies + 0.2, labels: tNad },
+          at: { draw: d0 + 0.2, labels: tNad },
           title: 'Year 8',
           hl: { i: 0, a: tNad + 1.2, col: Work.INK2 },
         });
         s += PIE.pie(t, {
-          cx: 1670,
-          cy: 400,
-          r: 150,
+          cx: 1400,
+          cy: 450,
+          r: 220,
+          fs: 46,
           angles: D.y9.angles,
-          at: { draw: tPies + 0.6, labels: tNad },
+          at: { draw: d0 + 0.6, labels: tNad },
           title: 'Year 9',
           hl: { i: 0, a: tNad + 1.0, col: Work.RED_D },
         });
-        s += PIE.legend(t, { a: tPies + 1.6, names: D.places, x: 1100, y: 640, gap: 250 });
-        s += `<g opacity="${Work.fadeIn(t, tHana + 1.2).toFixed(3)}">${HUD.T(1250, 760, '240 students', { fam: 'Inter', weight: 600, size: 32 })}${HUD.T(1670, 760, '160 students', { fam: 'Inter', weight: 600, size: 32, fill: Work.RED_D })}</g>`;
+        s += PIE.legend(t, { a: d0 + 1.6, names: D.places, x: 600, y: 800, gap: 300 });
+        s += `<g opacity="${Work.fadeIn(t, tHana + 1.2).toFixed(3)}">${HUD.T(520, 880, '240 students', { fam: 'Inter', weight: 600, size: 44 })}${HUD.T(1400, 880, '160 students', { fam: 'Inter', weight: 600, size: 44, fill: Work.RED_D })}</g>`;
+        s += '</g>';
       }
-      s += HUD.bubble(t, tBig - 0.2, 'Book the big bus.', 640, 170, 820, 330, {
-        size: 38,
+      s += Board.kid(
+        t,
+        'mohamed',
+        { ...Kids.holding('clipboard'), face: 'determined', turn: 20 },
+        { x: 140, a: Math.max(tBook, SWITCH), out: tNad - 0.3 },
+      );
+      s += Board.kid(
+        t,
+        'nadeen',
+        { ...Cast.pose('point'), face: 'smug', turn: -30 },
+        { x: 1790, a: tNad - 0.2, out: tHana + 1.0 },
+      );
+      s += HUD.bubble(t, tBig - 0.2, 'Book the big bus.', 1560, 640, 1760, 720, {
+        size: 44,
         out: tHana + 0.6,
       });
-      s += HUD.banner(t, tProp + 1.4, 'Comparing pie charts', { size: 66, y: 120, x: 540 });
+      s += Board.kid(
+        t,
+        'hana',
+        { ...Cast.pose('think'), face: 'thinking', turn: 25 },
+        { x: 140, a: tHana },
+      );
+      s += HUD.banner(t, tProp + 1.4, 'Comparing pie charts', { size: 56, y: 100, x: 1000 });
       return s;
     },
   });

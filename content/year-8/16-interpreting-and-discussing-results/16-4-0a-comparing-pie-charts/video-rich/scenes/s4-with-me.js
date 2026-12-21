@@ -30,78 +30,63 @@
         tY8 = S.said('In Year 8'),
         tSo = S.said('So more Year 8'),
         tNad = S.said("Nadeen's sector");
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.5, 1.7, -7.0], [-0.7, 1.65, -6.5], k1),
-        tgt: [-0.7, 1.2, 3],
-        fov: 42,
-        cx: 480,
-        cy: 430,
-      });
-      const R = Pl.classroom(C, t);
-      const nPose =
-        t < tNad
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: -25 }
-          : { ...Cast.pose('shrug'), face: 'deadpan', turn: -25 };
-      const mPose = {
-        ...Kids.holding('clipboard'),
-        face: t < tSo ? 'thinking' : 'determined',
-        turn: 15,
-      };
-      const hPose = {
-        ...Cast.pose(t < tNad ? 'stand' : 'armsFolded'),
-        face: t < tNad ? 'listening' : 'smug',
-        turn: 25,
-      };
-      let s =
-        R.bg +
-        W3.paint([
-          ...R.items,
-          Kids.at(C, 'hana', -2.2, 0.6, t, hPose),
-          Kids.at(C, 'mohamed', -0.8, 0.3, t, mPose),
-          Kids.at(C, 'nadeen', 0.7, 0.7, t, nPose),
-        ]);
-      s += Work.sheet(1040, 40, 840, 860, 1);
-      s += Work.head(1080, 96, 'Student council', 'School trip vote', 1, { size: 36 });
+      let s = Board.board(t, { label: 'Student council: school trip vote' });
       s += PIE.pie(t, {
-        cx: 1250,
-        cy: 400,
-        r: 150,
+        cx: 300,
+        cy: 350,
+        r: 180,
+        fs: 40,
         angles: D.y8.angles,
         at: { draw: -3, labels: -3 },
         title: 'Year 8',
+        total: '240 students',
+        totalAt: -3,
       });
       s += PIE.pie(t, {
-        cx: 1670,
-        cy: 400,
-        r: 150,
+        cx: 780,
+        cy: 350,
+        r: 180,
+        fs: 40,
         angles: D.y9.angles,
         at: { draw: -3, labels: -3 },
         title: 'Year 9',
+        total: '160 students',
+        totalAt: -3,
         hl: { i: 0, a: tY9 + 1.5, col: Work.BRASS_D },
       });
-      s += PIE.legend(t, { a: -3, names: D.places, x: 1100, y: 640, gap: 250 });
-      s += `${HUD.T(1250, 720, '240 students', { fam: 'Inter', weight: 600, size: 30 })}${HUD.T(1670, 720, '160 students', { fam: 'Inter', weight: 600, size: 30 })}`;
+      s += PIE.legend(t, { a: -3, names: D.places, x: 140, y: 800, gap: 300 });
       if (t > tY8)
-        s += `<g opacity="${Work.fadeIn(t, tY8 + 0.3).toFixed(3)}">${HUD.T(1250, 790, 'Sokhna: 80', { size: 36, fill: Work.GREEN_D })}</g>`;
+        s += `<g opacity="${Work.fadeIn(t, tY8 + 0.3).toFixed(3)}">${HUD.T(300, 700, 'Sokhna: 80', { size: 52, fill: Work.GREEN_D })}</g>`;
       if (t > tSixty)
-        s += `<g opacity="${Work.fadeIn(t, tSixty).toFixed(3)}">${HUD.T(1670, 790, 'Sokhna: 60', { size: 36, fill: Work.RED_D })}</g>`;
+        s += `<g opacity="${Work.fadeIn(t, tSixty).toFixed(3)}">${HUD.T(780, 700, 'Sokhna: 60', { size: 52, fill: Work.RED_D })}</g>`;
       s += HUD.card(t, {
         a: tFrac,
-        x: 50,
-        y: 40,
-        w: 880,
+        x: 1100,
+        y: 180,
+        w: 740,
         title: 'Year 9, Sokhna',
         rows: [
-          { a: t38, segs: [['135/360 = 3/8', HUD.C.white]], size: 42 },
-          { a: tOf + 2.2, segs: [['160 ÷ 8 = 20', HUD.C.white]], size: 42 },
-          { a: t60, segs: [['3 × 20 = 60 students', HUD.C.successInk]], size: 42 },
+          { a: t38, segs: [['135/360 = 3/8', HUD.C.white]], size: 56 },
+          { a: tOf + 2.2, segs: [['160 ÷ 8 = 20', HUD.C.white]], size: 56 },
+          { a: t60, segs: [['3 × 20 = 60 students', HUD.C.successInk]], size: 56 },
         ],
       });
-      s += HUD.timedPill(t, 1460, 860, 'Bigger sector, fewer students', tSo, {
+      s += HUD.timedPill(t, 1380, 900, 'Bigger sector, fewer students', tSo, {
         tone: 'red',
-        size: 30,
+        size: 40,
       });
+      s += Board.kid(
+        t,
+        'mohamed',
+        { ...Kids.holding('clipboard'), face: 'explaining', turn: -25 },
+        { x: 1790, a: tFrac, out: tNad - 0.3 },
+      );
+      s += Board.kid(
+        t,
+        'nadeen',
+        { ...Cast.pose('shrug'), face: 'deadpan', turn: -25 },
+        { x: 1790, a: tNad },
+      );
       return s;
     },
   });

@@ -44,92 +44,61 @@
         t30 = S.said('One third of ninety'),
         tSo = S.said('So Club Y has'),
         tShare = S.said('Club X has the bigger');
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.6, 1.8, -7.8], [-0.8, 1.75, -7.3], k1),
-        tgt: [-0.8, 1.0, 3],
-        fov: 42,
-        cx: 470,
-        cy: 600,
-      });
-      const R = Pl.classroom(C, t);
-      const mPose =
-        t < tB
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: 30 }
-          : { ...Kids.holding('marker'), face: 'explaining', turn: 30 };
-      const hPose = {
-        ...Kids.holding('phone'),
-        face: t < tShare ? 'listening' : 'smug',
-        turn: 25,
-        headTilt: 5,
-      };
-      const nPose = {
-        ...Cast.pose(t < tSo ? 'stand' : 'think'),
-        face: t < tSo ? 'listening' : 'thinking',
-        turn: 20,
-      };
-      let s =
-        R.bg +
-        W3.paint([
-          ...R.items,
-          Kids.at(C, 'nadeen', -2.6, 0.8, t, nPose),
-          Kids.at(C, 'mohamed', -1.2, 0.4, t, mPose),
-          Kids.at(C, 'hana', 0.2, 0.9, t, hPose),
-        ]);
-      s += Work.sheet(1040, 30, 840, 880, Work.fadeIn(t, 0.3, 0.6));
-      s += HUD.T(1080, 82, 'Exam practice', {
-        anchor: 'start',
-        fam: 'Inter',
-        weight: 500,
-        size: 26,
-        fill: Work.INK2,
-      });
-      s += Work.head(1080, 134, '', 'How the members mostly play', Work.fadeIn(t, tShow), {
-        size: 34,
-      });
+      let s = Board.board(t, { label: 'Exam practice' });
+      s += Work.head(
+        88,
+        140,
+        '',
+        'How the members of two gaming clubs mostly play',
+        Work.fadeIn(t, tShow),
+        { size: 44 },
+      );
+      const lab = (a) => (i) => (i ? '' : `${a}°`);
       s += PIE.pie(t, {
-        cx: 1250,
-        cy: 400,
-        r: 150,
+        cx: 330,
+        cy: 430,
+        r: 190,
+        fs: 44,
         angles: [X.phone, 360 - X.phone],
         cols: TWO,
         at: { draw: tX, labels: tX + 1.6 },
-        labelText: (i) => (i ? '' : `${X.phone}°`),
+        labelText: lab(X.phone),
         title: 'Club X',
+        total: `${X.total} members`,
+        totalAt: tX + 0.8,
         hl: { i: 0, a: tAns + 1.5, col: Work.GREEN_D },
       });
       s += PIE.pie(t, {
-        cx: 1670,
-        cy: 400,
-        r: 150,
+        cx: 830,
+        cy: 430,
+        r: 190,
+        fs: 44,
         angles: [Y.phone, 360 - Y.phone],
         cols: TWO,
         at: { draw: tY, labels: tY + 1.6 },
-        labelText: (i) => (i ? '' : `${Y.phone}°`),
+        labelText: lab(Y.phone),
         title: 'Club Y',
+        total: `${Y.total} members`,
+        totalAt: tY + 0.8,
         hl: t > tSo ? { i: 0, a: tSo, col: Work.GREEN_D } : null,
       });
       s += PIE.legend(t, {
         a: tX + 1.0,
         names: ['Phone', 'Console or PC'],
-        x: 1180,
-        y: 630,
-        gap: 300,
+        x: 250,
+        y: 830,
+        gap: 340,
         cols: TWO,
       });
-      if (t > tX + 0.8)
-        s += `<g opacity="${Work.fadeIn(t, tX + 0.8).toFixed(3)}">${HUD.T(1250, 720, `${X.total} members`, { fam: 'Inter', weight: 600, size: 30 })}</g>`;
-      if (t > tY + 0.8)
-        s += `<g opacity="${Work.fadeIn(t, tY + 0.8).toFixed(3)}">${HUD.T(1670, 720, `${Y.total} members`, { fam: 'Inter', weight: 600, size: 30 })}</g>`;
       if (t > t16)
-        s += `<g opacity="${Work.fadeIn(t, t16 + 0.6).toFixed(3)}">${HUD.T(1250, 790, `= ${X.n} phone players`, { size: 32, fill: Work.SKY_D })}</g>`;
+        s += `<g opacity="${Work.fadeIn(t, t16 + 0.6).toFixed(3)}">${HUD.T(330, 750, `= ${X.n} phone players`, { size: 44, fill: Work.SKY_D })}</g>`;
       if (t > t30)
-        s += `<g opacity="${Work.fadeIn(t, t30 + 0.6).toFixed(3)}">${HUD.T(1670, 790, `= ${Y.n} phone players`, { size: 32, fill: Work.SKY_D })}</g>`;
+        s += `<g opacity="${Work.fadeIn(t, t30 + 0.6).toFixed(3)}">${HUD.T(830, 750, `= ${Y.n} phone players`, { size: 44, fill: Work.SKY_D })}</g>`;
       s += HUD.card(t, {
-        a: tAns,
-        x: 50,
-        y: 40,
-        w: 880,
+        a: tA,
+        x: 1100,
+        y: 180,
+        w: 740,
         title: 'Working',
         rows: [
           {
@@ -138,7 +107,7 @@
               ['a  ', HUD.C.muted],
               ['144° > 120°: Club X', HUD.C.white],
             ],
-            size: 38,
+            size: 46,
           },
           {
             a: tXn + 1.4,
@@ -146,22 +115,28 @@
               ['b  ', HUD.C.muted],
               ['X: 144/360 = 2/5', HUD.C.white],
             ],
-            size: 38,
+            size: 46,
           },
-          { a: t16 + 0.4, segs: [['    2/5 × 40 = 16', HUD.C.white]], size: 38, gap: 6 },
-          { a: tYn + 1.4, segs: [['    Y: 120/360 = 1/3', HUD.C.white]], size: 38, gap: 10 },
+          { a: t16 + 0.4, segs: [['    2/5 × 40 = 16', HUD.C.white]], size: 46, gap: 8 },
+          { a: tYn + 1.4, segs: [['    Y: 120/360 = 1/3', HUD.C.white]], size: 46, gap: 12 },
           {
             a: t30 + 0.4,
             segs: [['    1/3 × 90 = 30: Club Y', HUD.C.successInk]],
-            size: 38,
-            gap: 6,
+            size: 46,
+            gap: 8,
           },
         ],
       });
-      s += HUD.timedPill(t, 1460, 860, 'Bigger share: X.  Bigger number: Y.', tShare, {
+      s += HUD.timedPill(t, 1380, 900, 'Bigger share: X.  Bigger number: Y.', tShare, {
         tone: 'brass',
-        size: 30,
+        size: 36,
       });
+      s += Board.kid(
+        t,
+        'mohamed',
+        { ...Kids.holding('marker'), face: 'explaining', turn: -25 },
+        { x: 1790, a: tB, out: tShare - 0.3 },
+      );
       return s;
     },
   });

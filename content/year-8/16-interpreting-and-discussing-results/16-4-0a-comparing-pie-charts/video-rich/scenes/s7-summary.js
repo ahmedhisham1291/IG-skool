@@ -30,87 +30,67 @@
         tBus = S.said('As for the buses'),
         t3b = S.said('Three buses'),
         tBook = S.said('Mohamed books');
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.6, 1.8, -8.6], [-0.9, 1.6, -7.8], k1),
-        tgt: [-0.9, 1.15, 2],
-        fov: 40,
-        cx: 520,
-        cy: 520,
-      });
-      const P = Pl.pitch(C, t, { gold: true, benchZ: 1.8, ballX: 0.4, ballZ: -0.4 });
-      const mPose = {
-        ...Kids.holding('clipboard'),
-        face: t < tBook ? 'listening' : 'determined',
-        turn: 15,
-      };
-      const nPose =
-        t < tBook
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: -20 }
-          : { ...Cast.pose('handsOnHips'), face: 'smug', turn: -25 };
-      const hPose = {
-        ...Cast.pose('armsFolded'),
-        face: t < tBook ? 'listening' : 'deadpan',
-        turn: 20,
-      };
-      let s =
-        P.bg +
-        W3.paint([
-          ...P.items,
-          Kids.at(C, 'hana', -2.7, 0.5, t, hPose),
-          Kids.at(C, 'mohamed', -1.3, 0.0, t, mPose),
-          Kids.at(C, 'nadeen', 0.2, 0.6, t, nPose),
-        ]);
+      let s = Board.board(t, { label: 'To sum up' });
       s += HUD.card(t, {
         a: 0.6,
-        x: 1000,
-        y: 60,
-        w: 860,
+        x: 120,
+        y: 110,
+        w: 1680,
         title: 'Comparing pie charts',
         rows: [
           {
             a: t1,
             segs: [
               ['1  ', HUD.C.brass],
-              ['Proportions of one whole:', HUD.C.white],
+              ['Proportions of one whole: angle = fraction × 360°', HUD.C.white],
             ],
-            size: 38,
+            size: 50,
           },
-          { a: t1 + 2.6, segs: [['    angle = fraction × 360°', HUD.C.white]], size: 38, gap: 6 },
           {
             a: t2,
             segs: [
               ['2  ', HUD.C.brass],
-              ['Same angle = same fraction,', HUD.C.white],
+              ['Same angle = same fraction, not the same number', HUD.C.white],
             ],
-            size: 38,
-            gap: 22,
+            size: 50,
+            gap: 26,
           },
-          { a: t2 + 2.0, segs: [['    not the same number', HUD.C.white]], size: 38, gap: 6 },
           {
             a: t3,
             segs: [
               ['3  ', HUD.C.brass],
               ['number = angle ÷ 360 × total', HUD.C.white],
             ],
-            size: 38,
-            gap: 22,
+            size: 50,
+            gap: 26,
           },
           {
             a: tBus,
             rule: true,
             segs: [[`Sokhna: ${D.y8.counts[0]} + ${D.y9.counts[0]} = ${D.sokhna}`, HUD.C.white]],
-            size: 38,
-            gap: 34,
+            size: 50,
+            gap: 40,
           },
           {
             a: t3b,
             segs: [[`${D.buses} buses of ${D.bus}, ${D.spare} seats spare`, HUD.C.successInk]],
-            size: 38,
-            gap: 6,
+            size: 50,
+            gap: 10,
           },
         ],
       });
+      s += Board.kid(
+        t,
+        'mohamed',
+        { ...Kids.holding('clipboard'), face: 'determined', turn: 20 },
+        { x: 140, a: tBook },
+      );
+      s += Board.kid(
+        t,
+        'nadeen',
+        { ...Cast.pose('handsOnHips'), face: 'smug', turn: -25 },
+        { x: 1790, a: tBook + 1.2 },
+      );
       return s;
     },
   });

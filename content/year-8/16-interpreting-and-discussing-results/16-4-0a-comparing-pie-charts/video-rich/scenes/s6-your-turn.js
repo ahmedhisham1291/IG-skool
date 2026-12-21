@@ -41,63 +41,30 @@
         t75 = S.said('Seventy-five students'),
         tSo = S.said('So School Q'),
         tMarks = S.said('One mark for');
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.3, 1.7, -7.0], [-0.5, 1.65, -6.4], k1),
-        tgt: [-0.5, 1.2, 3],
-        fov: 42,
-        cx: 500,
-        cy: 430,
-      });
-      const R = Pl.classroom(C, t);
-      const inPause = t > tPause && t < tReady;
-      const mPose = inPause
-        ? { ...Kids.holding('marker'), face: 'determined', turn: 30 }
-        : { ...Cast.pose('armsFolded'), face: 'listening', turn: 25 };
-      const hPose = inPause
-        ? { ...Cast.pose('think'), face: 'thinking', turn: 20 }
-        : t > tMarks
-          ? { ...Cast.pose('thumbsUp'), face: 'happy', turn: 20 }
-          : { ...Cast.pose('stand'), face: 'listening', turn: 20 };
-      const nPose = inPause
-        ? { ...Kids.holding('phone'), face: 'deadpan', turn: -20, headTilt: 6 }
-        : { ...Cast.pose('handsOnHips'), face: 'listening', turn: -20 };
-      let s =
-        R.bg +
-        W3.paint([
-          ...R.items,
-          Kids.at(C, 'mohamed', -2.2, 0.6, t, mPose),
-          Kids.at(C, 'hana', -0.8, 0.2, t, hPose),
-          Kids.at(C, 'nadeen', 0.7, 0.6, t, nPose),
-        ]);
-      s += Work.sheet(1000, 30, 880, 880, 1);
-      s += HUD.T(1040, 82, 'Exam style', {
-        anchor: 'start',
-        fam: 'Inter',
-        weight: 500,
-        size: 26,
-        fill: Work.INK2,
-      });
+      let s = Board.board(t, { label: 'Exam style' });
+      const lab = (a) => (i) => (i ? '' : `${a}°`);
       s += PIE.pie(t, {
-        cx: 1230,
-        cy: 360,
-        r: 140,
+        cx: 300,
+        cy: 330,
+        r: 170,
+        fs: 42,
         angles: [P.football, 360 - P.football],
         cols: TWO,
         at: { draw: tP + 0.5, labels: tP + 2.5 },
-        labelText: (i) => (i ? '' : `${P.football}°`),
+        labelText: lab(P.football),
         title: 'School P',
         total: `${P.total} students`,
         totalAt: tP + 0.5,
       });
       s += PIE.pie(t, {
-        cx: 1660,
-        cy: 360,
-        r: 140,
+        cx: 780,
+        cy: 330,
+        r: 170,
+        fs: 42,
         angles: [Q.football, 360 - Q.football],
         cols: TWO,
         at: { draw: tQ + 0.5, labels: tQ + 2.5 },
-        labelText: (i) => (i ? '' : `${Q.football}°`),
+        labelText: lab(Q.football),
         title: 'School Q',
         total: `${Q.total} students`,
         totalAt: tQ + 0.5,
@@ -105,26 +72,26 @@
       s += PIE.legend(t, {
         a: tP + 1.5,
         names: ['Football', 'Other sports'],
-        x: 1160,
+        x: 200,
         y: 640,
-        gap: 300,
+        gap: 340,
         cols: TWO,
       });
       if (t > tWhich) {
         const k = Work.fadeIn(t, tWhich);
-        s += `<g opacity="${k.toFixed(3)}">${HUD.T(1040, 730, '6', { anchor: 'start', size: 40 })}${HUD.T(1096, 730, 'Which school has more students who', { anchor: 'start', fam: 'Inter', weight: 500, size: 30 })}${HUD.T(1096, 772, 'chose football? Show your working.', { anchor: 'start', fam: 'Inter', weight: 500, size: 30 })}${HUD.T(1840, 814, '[3]', { anchor: 'end', fam: 'Inter', weight: 500, size: 28, fill: Work.INK2 })}</g>`;
+        s += `<g opacity="${k.toFixed(3)}">${HUD.T(100, 750, '6', { anchor: 'start', size: 52 })}${HUD.T(160, 750, 'Which school has more students who', { anchor: 'start', fam: 'Inter', weight: 500, size: 40 })}${HUD.T(160, 805, 'chose football? Show your working.', { anchor: 'start', fam: 'Inter', weight: 500, size: 40 })}${HUD.T(1000, 860, '[3]', { anchor: 'end', fam: 'Inter', weight: 500, size: 38, fill: Work.INK2 })}</g>`;
       }
-      s += HUD.pauseCard(t, tPause, S.lines[4].end - tPause, 500, 160);
-      s += HUD.timedPill(t, 540, 110, 'Your turn', 0.4, {
+      s += HUD.timedPill(t, 1440, 300, 'Your turn', 0.4, {
         tone: 'dark',
-        size: 48,
+        size: 56,
         out: tPause - 0.3,
       });
+      s += HUD.pauseCard(t, tPause, S.lines[4].end - tPause, 1440, 420);
       s += HUD.card(t, {
         a: tReady + 0.4,
-        x: 50,
-        y: 40,
-        w: 880,
+        x: 1100,
+        y: 180,
+        w: 740,
         title: 'Answer',
         rows: [
           {
@@ -133,25 +100,37 @@
               ['P  ', HUD.C.muted],
               ['140/360 × 180', HUD.C.white],
             ],
-            size: 38,
+            size: 48,
           },
-          { a: t70, segs: [['    = 140 ÷ 2 = 70', HUD.C.white]], size: 38, gap: 6 },
+          { a: t70, segs: [['    = 140 ÷ 2 = 70', HUD.C.white]], size: 48, gap: 8 },
           {
             a: tQw + 1.4,
             segs: [
               ['Q  ', HUD.C.muted],
               ['100/360 × 270', HUD.C.white],
             ],
-            size: 38,
+            size: 48,
           },
-          { a: t75, segs: [['    = ¾ × 100 = 75', HUD.C.white]], size: 38, gap: 6 },
-          { a: tSo, segs: [['Q has more, by 5', HUD.C.successInk]], size: 38 },
+          { a: t75, segs: [['    = ¾ × 100 = 75', HUD.C.white]], size: 48, gap: 8 },
+          { a: tSo, segs: [['Q has more, by 5', HUD.C.successInk]], size: 48 },
         ],
       });
-      s += HUD.timedPill(t, 1440, 860, '1 mark each number, 1 for the conclusion', tMarks, {
+      s += HUD.timedPill(t, 1440, 820, '1 mark each number, 1 for the conclusion', tMarks, {
         tone: 'brass',
-        size: 26,
+        size: 32,
       });
+      s += Board.kid(
+        t,
+        'hana',
+        { ...Cast.pose('think'), face: 'thinking', turn: -20 },
+        { x: 1790, a: tPause, out: tReady },
+      );
+      s += Board.kid(
+        t,
+        'hana',
+        { ...Cast.pose('thumbsUp'), face: 'happy', turn: -20 },
+        { x: 1790, a: tMarks },
+      );
       return s;
     },
   });
