@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Plotting a straight-line graph",
-    "summary": "Make a table of values and plot the line."
+    "summary": "Make a table of values and plot the line.",
+    "notes_md": "## Remember\n\nMake a **table of values**, choose a scale with **equal steps**, plot the points and rule the line.\n\n## Key points\n\n- Choose inputs, then work out each output.\n- Put negative inputs in brackets.\n- With ${\\frac{1}{2}x}$, choose even inputs.\n- Number each axis with equal steps that fit every point.\n- Check with a third point: all must lie on one line.\n\n## Example\n\n${y = 5 - 3x}$ at ${x = -2}$:\n\n${5 - 3 \\times (-2) = 5 + 6 = 11}$, so plot ${(-2, 11)}$.\n\n## Watch out\n\nKeep the steps equal: an axis numbered $0$, $1$, $2$, $4$, $8$ bends every line.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${y = 5 - 3x}$ at ${x = -2}$: ${5 - 6 = -1}$.",
+        "why_md": "The sign of $-2$ was lost.",
+        "right_md": "${5 - 3 \\times (-2) = 11}$"
+      },
+      {
+        "wrong_md": "An axis numbered $0$, $2$, $6$, $10$.",
+        "why_md": "The steps are not equal.",
+        "right_md": "Use equal steps, such as $-4$, $-2$, $0$, $2$, $4$, $6$."
+      },
+      {
+        "wrong_md": "On an axis with $2$ units a square, $3$ squares up is $3$.",
+        "why_md": "The scale was forgotten.",
+        "right_md": "$3$ squares up is $6$."
+      }
+    ]
   },
   "questions": [
     {

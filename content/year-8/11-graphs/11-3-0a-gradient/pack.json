@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Gradient",
-    "summary": "Find the gradient of a line, positive or negative."
+    "summary": "Find the gradient of a line, positive or negative.",
+    "notes_md": "## Remember\n\n$$\\text{gradient} = \\frac{\\text{rise}}{\\text{run}}$$\n\n## Key points\n\n- Go across from left to right.\n- Uphill: positive gradient. Downhill: negative. Flat: $0$.\n- From two points: rise ${= y_2 - y_1}$, run ${= x_2 - x_1}$.\n- Subtract in the same order on top and below.\n- On a real-life graph, use the numbers on the axes, not the squares.\n\n## Example\n\nThrough ${(1, 2)}$ and ${(3, 8)}$: rise ${8 - 2 = 6}$, run ${3 - 1 = 2}$.\n\nGradient ${= 6 \\div 2 = 3}$.\n\n## Watch out\n\nRise over run, not run over rise: through ${(0, 0)}$ and ${(2, 6)}$ the gradient is $3$, not ${\\frac{1}{3}}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Through ${(1, 2)}$ and ${(3, 8)}$: gradient ${\\frac{2}{6} = \\frac{1}{3}}$.",
+        "why_md": "The run was divided by the rise: it is upside down.",
+        "right_md": "${\\frac{6}{2} = 3}$"
+      },
+      {
+        "wrong_md": "Through ${(0, 6)}$ and ${(3, 0)}$: gradient $2$.",
+        "why_md": "The line goes down, so the gradient is negative.",
+        "right_md": "${\\frac{0 - 6}{3 - 0} = -2}$"
+      },
+      {
+        "wrong_md": "A line going down from left to right has gradient $0$.",
+        "why_md": "A gradient of $0$ is a flat line.",
+        "right_md": "Its gradient is negative."
+      }
+    ]
   },
   "questions": [
     {

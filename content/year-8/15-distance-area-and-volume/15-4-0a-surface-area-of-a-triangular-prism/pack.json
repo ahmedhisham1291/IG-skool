@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Surface area of a triangular prism",
-    "summary": "Add the areas of the faces of a triangular prism from its net."
+    "summary": "Add the areas of the faces of a triangular prism from its net.",
+    "notes_md": "## Remember\n\n**Surface area** is the total area of all the faces. A triangular prism has **$2$ triangles** and **$3$ rectangles**.\n\n## Key points\n\n- Sketch the net, find the area of each face, then add.\n- Each rectangle is a side of the triangle times the length of the prism.\n- Each triangle is ${\\frac{1}{2} \\times \\text{base} \\times \\text{height}}$.\n- Count the hidden faces too: $5$ in all.\n- Surface area is in square units: cm², not cm³.\n\n## Example\n\nEnds: base ${6\\text{ cm}}$, height ${7\\text{ cm}}$.\n\nOne end ${= \\frac{1}{2} \\times 6 \\times 7 = 21}$; two ends ${= 42\\text{ cm}^2}$.\n\n## Watch out\n\nThere are two triangle ends: counting one gives ${21\\text{ cm}^2}$, half of the ${42\\text{ cm}^2}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Two ends of base $6$ and height $7$: ${2 \\times 6 \\times 7 = 84\\text{ cm}^2}$.",
+        "why_md": "The ${\\frac{1}{2}}$ of the triangle was forgotten.",
+        "right_md": "${2 \\times 21 = 42\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Rectangle on a ${4\\text{ cm}}$ side of a ${9\\text{ cm}}$ prism: ${4 + 9 = 13}$.",
+        "why_md": "Adding two lengths does not give an area.",
+        "right_md": "${4 \\times 9 = 36\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Surface area in cm³.",
+        "why_md": "Surface area is an area, not a volume.",
+        "right_md": "Write cm² or m²."
+      }
+    ]
   },
   "questions": [
     {

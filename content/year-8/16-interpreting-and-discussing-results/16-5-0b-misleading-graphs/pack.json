@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Misleading graphs",
-    "summary": "Spot what makes a graph misleading."
+    "summary": "Spot what makes a graph misleading.",
+    "notes_md": "## Remember\n\nA graph can mislead by its **shape**. Always **read the numbers**, not the size of the bars or pictures.\n\n## Key points\n\n- Check where the vertical axis starts: not from zero makes small changes look big.\n- Check the scale steps are equal.\n- Check the labels and units.\n- A picture twice as tall and twice as wide looks four times as big.\n\n## Example\n\nSales of $64$ and $72$, axis starting at $60$.\n\nThe bars show $4$ and $12$: the taller looks $3$ times as tall, but ${72 \\div 64}$ is only about ${1.1}$.\n\n## Watch out\n\nDoubling the height and the width makes a picture ${2 \\times 2 = 4}$ times as big, not twice.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The taller bar is $3$ times the shorter, so sales were $3$ times as high.",
+        "why_md": "The axis starts at $60$, not $0$, so the bars are cut.",
+        "right_md": "Read the axis: ${72 \\div 64}$ is about ${1.1}$."
+      },
+      {
+        "wrong_md": "Sales doubled, so draw the bag twice as tall and twice as wide.",
+        "why_md": "The area grows by ${2 \\times 2 = 4}$.",
+        "right_md": "Double only the height, or use two bags of the same size."
+      },
+      {
+        "wrong_md": "Believe a graph from its shape.",
+        "why_md": "Missing labels, uneven scales and 3D can all mislead.",
+        "right_md": "Check the axes, the scale and the labels first."
+      }
+    ]
   },
   "questions": [
     {

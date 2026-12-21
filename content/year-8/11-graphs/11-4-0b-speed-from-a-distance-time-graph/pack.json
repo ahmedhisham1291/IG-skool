@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Speed from a distance-time graph",
-    "summary": "Find a speed as the gradient of a distance-time graph."
+    "summary": "Find a speed as the gradient of a distance-time graph.",
+    "notes_md": "## Remember\n\nThe **speed** is the **gradient** of a distance-time graph. The steeper the line, the faster.\n\n$$\\text{speed} = \\frac{\\text{distance}}{\\text{time}}$$\n\n## Key points\n\n- Read the distance and the time of one straight part.\n- Check the units: km per minute times $60$ is km/h.\n- Coming back has the same kind of speed: a speed is never negative.\n\n## Example\n\n$9$ km in $30$ minutes, which is half an hour.\n\n${9 \\div \\frac{1}{2} = 18\\text{ km/h}}$\n\n## Watch out\n\n${9 \\div 30 = 0.3}$ is in km per minute. Multiply by $60$: ${18\\text{ km/h}}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "$9$ km in $30$ minutes is ${0.3\\text{ km/h}}$.",
+        "why_md": "${0.3}$ is km per minute.",
+        "right_md": "${0.3 \\times 60 = 18\\text{ km/h}}$"
+      },
+      {
+        "wrong_md": "The higher line is the faster one.",
+        "why_md": "Speed is the gradient, not the height.",
+        "right_md": "The steeper line is faster."
+      },
+      {
+        "wrong_md": "Coming home from $12$ km in $30$ minutes: ${-24\\text{ km/h}}$.",
+        "why_md": "The line goes down because the distance from home falls; a speed is not negative.",
+        "right_md": "${24\\text{ km/h}}$"
+      }
+    ]
   },
   "questions": [
     {

@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Using a function",
-    "summary": "Use a function forwards and backwards to answer a question."
+    "summary": "Use a function forwards and backwards to answer a question.",
+    "notes_md": "## Remember\n\nTo work **forwards**, substitute. To work **backwards**, undo the steps in **reverse order**.\n\n## Key points\n\n- Multiply before you add.\n- Put a negative input in brackets: ${2 \\times (-1) - 5 = -7}$.\n- Backwards: undo the add or subtract first, then the multiply.\n- Check the answer makes sense: whole people, no negative amounts.\n\n## Example\n\nForwards: ${y = 4x + 3}$ with ${x = 5}$ gives ${20 + 3 = 23}$.\n\nBackwards from ${y = 23}$: ${23 - 3 = 20}$, ${20 \\div 4 = 5}$ ✓\n\n## Watch out\n\nWith a fixed charge, double the input does not double the output. Use the function each time.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${y = 2x - 5}$ with ${x = -1}$: ${2 - 5 = -3}$.",
+        "why_md": "The sign of $-1$ was lost.",
+        "right_md": "${2 \\times (-1) - 5 = -7}$"
+      },
+      {
+        "wrong_md": "${c = 200m + 150}$ backwards: divide by $200$ first.",
+        "why_md": "Undo the last step first, the ${+ 150}$.",
+        "right_md": "Take away $150$, then divide by $200$."
+      },
+      {
+        "wrong_md": "If $3$ hours cost $c$, then $6$ hours cost $2c$.",
+        "why_md": "The fixed charge is paid once, not twice.",
+        "right_md": "Put ${h = 6}$ into the function."
+      }
+    ]
   },
   "questions": [
     {
