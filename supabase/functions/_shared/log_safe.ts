@@ -2,13 +2,15 @@
 // never its message. Messages of database, Auth and HTTP errors can hold names, emails, phone
 // numbers or rows (CLAUDE.md: a log line carries an event name and an error code).
 import { AppError } from '@ig-skool/shared';
+import { TIME_LIMIT_TEXT } from './time_limit.ts';
 
 export interface SafeFailure {
   name: string;
   where: string;
   /** For a refused call to an outside service: its HTTP status. */
   status?: number;
-  /** ... and the service's machine-readable error type, when it gave a safe one. */
+  /** ... and the service's machine-readable error type, when it gave a safe one; `time_limit`
+   * for a call that got no answer in time (time_limit.ts). */
   type?: string;
 }
 
@@ -59,14 +61,19 @@ export function safeFailure(error: unknown): SafeFailure {
   if (error instanceof ServiceRefusal) {
     failure.status = error.status;
     if (error.type) failure.type = error.type;
-  }
+  } else if (TIME_LIMIT_TEXT.test(message)) failure.type = 'time_limit';
   return failure;
 }
 
 /** The same safe form as one short text, for a column that keeps the last failure. */
 export function safeFailureText(error: unknown): string {
   const { name, where, status, type } = safeFailure(error);
-  const refused = status === undefined ? '' : ` (status ${status}${type ? ` ${type}` : ''})`;
+  const refused =
+    status === undefined
+      ? type
+        ? ` (${type})`
+        : ''
+      : ` (status ${status}${type ? ` ${type}` : ''})`;
   return `${name} at ${where}${refused}`;
 }
 

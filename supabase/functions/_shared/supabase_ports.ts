@@ -20,19 +20,29 @@ import type {
   TokenClaims,
   VerifyToken,
 } from './ports.ts';
+import { type ServiceLimits, type ServiceTier, serviceFetch } from './service_limit.ts';
 import type { FetchFn } from './time_limit.ts';
 
 const PROFILE_COLUMNS = 'id, role, display_name, username, parent_id, deactivated_at, school_year';
 
-/** `fetchFn`: a fetch with a time limit (time_limit.ts) for a client that calls Auth only. */
+export interface ServiceClientOptions {
+  /** `request` (the default) or `job`: which calls get the long limit (service_limit.ts). */
+  tier?: ServiceTier;
+  /** The fetch under the limit; the tests pass a fake one and tiny limits. */
+  fetchFn?: FetchFn;
+  limitsMs?: ServiceLimits;
+}
+
+/** The service role client. Every call it makes has a time limit (service_limit.ts). */
 export function serviceClient(
   url: string,
   serviceRoleKey: string,
-  fetchFn?: FetchFn,
+  options: ServiceClientOptions = {},
 ): SupabaseClient {
+  const fetchFn = serviceFetch(options.tier ?? 'request', options.fetchFn, options.limitsMs);
   return createClient(url, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    ...(fetchFn ? { global: { fetch: fetchFn } } : {}),
+    global: { fetch: fetchFn },
   });
 }
 

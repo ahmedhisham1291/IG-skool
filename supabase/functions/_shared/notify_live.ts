@@ -13,7 +13,9 @@ export function liveScheduledDeps(): ScheduledDeps {
   if (cached) return cached;
   const env = loadEnv();
   cached = {
-    notify: new SupabaseNotifyStore(serviceClient(env.supabaseUrl, env.serviceRoleKey)),
+    notify: new SupabaseNotifyStore(
+      serviceClient(env.supabaseUrl, env.serviceRoleKey, { tier: 'job' }),
+    ),
     push: pushSenderFromEnv(env.expoPush),
     email: emailSenderFromEnv(env.resend),
     cronSecret: env.cronSecret,

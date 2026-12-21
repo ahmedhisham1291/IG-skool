@@ -12,7 +12,7 @@ let cached: CleanupDeps | null = null;
 function deps(): CleanupDeps {
   if (cached) return cached;
   const env = loadEnv();
-  const db = serviceClient(env.supabaseUrl, env.serviceRoleKey);
+  const db = serviceClient(env.supabaseUrl, env.serviceRoleKey, { tier: 'job' });
   cached = {
     files: new SupabaseFileCleanup(db),
     cronSecret: env.cronSecret,

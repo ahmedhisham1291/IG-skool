@@ -42,7 +42,7 @@ export class SupabaseSessionMinter implements SessionMinter {
     timeLimitMs: number = TIME_LIMIT_MS.auth,
   ) {
     this.fetchFn = withTimeLimit(fetch, timeLimitMs);
-    this.admin = serviceClient(url, serviceRoleKey, this.fetchFn);
+    this.admin = serviceClient(url, serviceRoleKey, { fetchFn: this.fetchFn });
   }
 
   private exchangeClient(clientIp: string | null): SupabaseClient {
