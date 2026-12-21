@@ -50,6 +50,6 @@ test('#349 passes against what was published before #343', async () => {
 });
 
 test('main passes against the commit before it', async () => {
-  const { problems } = compareStates(await stateAt('HEAD^'), await stateAt('HEAD'));
+  const { problems } = compareStates(await stateAt('origin/main^'), await stateAt('origin/main'));
   assert.deepEqual(problems, []);
 });
