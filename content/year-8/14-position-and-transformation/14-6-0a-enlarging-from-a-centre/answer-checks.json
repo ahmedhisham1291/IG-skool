@@ -64,8 +64,8 @@
     "wrong": ["(12, 12)", "(7, 10)", "(3, 6)"]
   },
   "e09-vertex-c": {
-    "right": ["(4, 7)", "(4,7)", "4, 7", "C'(4, 7)", "C′(4, 7)", "C' = (4, 7)"],
-    "wrong": ["(6, 9)", "(3, 6)", "(5, 7)"]
+    "right": ["(7, 8)", "(7,8)", "7, 8", "C'(7, 8)", "C′(7, 8)", "C' = (7, 8)"],
+    "wrong": ["(9, 12)", "(9, 10)", "(8, 7)"]
   },
   "e11-k-from-coords": {
     "right": ["3", "×3", "x 3", "3x", "3 times", "scale factor 3"],
@@ -91,6 +91,10 @@
     "right": ["118", "118°", "118 degrees"],
     "wrong": ["472", "122"]
   },
+  "en09-no-invariant": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
   "en05-invariant-vertex": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
@@ -110,13 +114,17 @@
     ],
     "wrong": ["(6, 8)", "(7, 8)", "(6, 5)", "(-5, -6)"]
   },
-  "en07-k-from-coords": {
-    "right": ["4", "×4", "scale factor 4"],
-    "wrong": ["6", "8"]
+  "en10-find-centre-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
-  "en08-k-from-coords": {
-    "right": ["3", "×3", "scale factor 3"],
-    "wrong": ["6", "9"]
+  "en11-find-centre-b": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "en12-find-centre-c": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
   "x14-en-origin-a": {
     "right": [
@@ -148,9 +156,9 @@
     ],
     "wrong": ["(7, 4)", "(3, 12)", "(-12, -3)"]
   },
-  "x14-en-two-back": {
-    "right": ["3", "3 cm"],
-    "wrong": ["13", "108"]
+  "x14-en-two-forward": {
+    "right": ["12", "12 cm"],
+    "wrong": ["7", "10"]
   },
   "x14-en-centre-a": {
     "right": [

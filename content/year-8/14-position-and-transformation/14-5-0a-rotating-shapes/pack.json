@@ -85,31 +85,31 @@
       "tags": ["level-1", "fluency", "describe a rotation", "rotation", "centre of rotation"]
     },
     {
-      "ref": "ro03-half-turn-direction",
+      "ref": "ro25-missing-direction",
       "type": "mcq",
-      "stem_md": "Farida says: \"For a rotation of $180^\\circ$ you do not need to say clockwise or anticlockwise.\" Which statement is correct?",
+      "stem_md": "Layla describes a rotation as \"$90^\\circ$, centre $(1, 4)$\". What else must she give?",
       "options": [
         {
           "id": "a",
-          "text_md": "Farida is wrong: the direction is always needed."
+          "text_md": "The centre of rotation"
         },
         {
           "id": "b",
-          "text_md": "Farida is wrong: $180^\\circ$ clockwise and $180^\\circ$ anticlockwise give different images."
+          "text_md": "The size of the angle"
         },
         {
           "id": "c",
-          "text_md": "Farida is right only when the centre is $(0, 0)$."
+          "text_md": "The direction: clockwise or anticlockwise"
         },
         {
           "id": "d",
-          "text_md": "Farida is right: a half turn either way ends in the same place."
+          "text_md": "Nothing: the description is complete"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       },
-      "solution_md": "A half turn clockwise and a half turn anticlockwise both turn the shape to face the opposite way, so they give **the same image**. Farida is right, for any centre. For $90^\\circ$ the direction matters.",
+      "solution_md": "A rotation needs the **angle**, the **direction** and the **centre**. Layla gave the angle and the centre. A quarter turn clockwise and a quarter turn anticlockwise end in different places, so she must say which: **the direction**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "describe a rotation", "rotation", "centre of rotation"]
@@ -331,94 +331,94 @@
       "tags": ["level-2", "reasoning", "centre of rotation", "rotation", "centre of rotation"]
     },
     {
-      "ref": "ro22-same-as-cw",
+      "ref": "ro26-describe-a",
       "type": "mcq",
-      "stem_md": "Which rotation has the same effect as $90^\\circ$ clockwise about $(2, 3)$?",
+      "stem_md": "Triangle $A$ has vertices $(2, 1)$, $(4, 1)$, $(2, 3)$. Triangle $B$ has vertices $(2, 1)$, $(2, -1)$, $(4, 1)$, in the same order. Which describes the rotation that takes $A$ to $B$?",
       "options": [
         {
           "id": "a",
-          "text_md": "$90^\\circ$ anticlockwise about $(2, 3)$"
+          "text_md": "Rotation $90^\\circ$ anticlockwise about $(2, 1)$"
         },
         {
           "id": "b",
-          "text_md": "$270^\\circ$ anticlockwise about $(2, 3)$"
+          "text_md": "Rotation $90^\\circ$ clockwise about $(2, 1)$"
         },
         {
           "id": "c",
-          "text_md": "$270^\\circ$ clockwise about $(2, 3)$"
+          "text_md": "Rotation $180^\\circ$ about $(2, 1)$"
         },
         {
           "id": "d",
-          "text_md": "$90^\\circ$ clockwise about $(3, 2)$"
+          "text_md": "Rotation $90^\\circ$ clockwise about $(0, 0)$"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "A full turn is $360^\\circ$. Turning $90^\\circ$ clockwise ends in the same place as turning the rest of the way round the other way: $360^\\circ - 90^\\circ = 270^\\circ$ **anticlockwise**, about the same centre. The centre must stay $(2, 3)$.",
+      "solution_md": "The vertex $(2, 1)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(2, 1)$ to $(4, 1)$ is $2$ right; to its image $(2, -1)$ is $2$ down. That is a quarter turn clockwise.\n\nSo the rotation is $90^\\circ$ clockwise about $(2, 1)$. A full description needs the angle, the direction and the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "equivalent rotations", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
     },
     {
-      "ref": "ro23-same-as-270",
+      "ref": "ro27-describe-b",
       "type": "mcq",
-      "stem_md": "Which rotation has the same effect as $270^\\circ$ clockwise about $(0, 0)$?",
+      "stem_md": "Triangle $A$ has vertices $(3, 2)$, $(3, 5)$, $(5, 2)$. Triangle $B$ has vertices $(3, 2)$, $(0, 2)$, $(3, 4)$, in the same order. Which describes the rotation that takes $A$ to $B$?",
       "options": [
         {
           "id": "a",
-          "text_md": "$90^\\circ$ clockwise about $(0, 0)$"
+          "text_md": "Rotation $90^\\circ$ clockwise about $(3, 2)$"
         },
         {
           "id": "b",
-          "text_md": "$180^\\circ$ about $(0, 0)$"
+          "text_md": "Rotation $180^\\circ$ about $(3, 2)$"
         },
         {
           "id": "c",
-          "text_md": "$90^\\circ$ anticlockwise about $(0, 0)$"
+          "text_md": "Rotation $90^\\circ$ anticlockwise about $(0, 0)$"
         },
         {
           "id": "d",
-          "text_md": "$270^\\circ$ anticlockwise about $(0, 0)$"
+          "text_md": "Rotation $90^\\circ$ anticlockwise about $(3, 2)$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "d"
       },
-      "solution_md": "Three quarter turns clockwise end in the same place as one quarter turn back: $360^\\circ - 270^\\circ = 90^\\circ$ **anticlockwise**, about the same centre.",
+      "solution_md": "The vertex $(3, 2)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(3, 2)$ to $(3, 5)$ is $3$ up; to its image $(0, 2)$ is $3$ left. That is a quarter turn anticlockwise.\n\nSo the rotation is $90^\\circ$ anticlockwise about $(3, 2)$. A full description needs the angle, the direction and the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "equivalent rotations", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
     },
     {
-      "ref": "ro24-too-much",
+      "ref": "ro28-describe-c",
       "type": "mcq",
-      "stem_md": "Hady describes a rotation as \"$180^\\circ$ clockwise, centre $(-1, 4)$\". Mariam says he has given more information than he needs. Which statement is correct?",
+      "stem_md": "Triangle $A$ has vertices $(-2, 1)$, $(1, 1)$, $(-2, 3)$. Triangle $B$ has vertices $(-2, 1)$, $(-2, -2)$, $(0, 1)$, in the same order. Which describes the rotation that takes $A$ to $B$?",
       "options": [
         {
           "id": "a",
-          "text_md": "Mariam is right: for $180^\\circ$ the direction is not needed."
+          "text_md": "Rotation $90^\\circ$ clockwise about $(-2, 1)$"
         },
         {
           "id": "b",
-          "text_md": "Mariam is wrong: every rotation needs a direction."
+          "text_md": "Rotation $90^\\circ$ anticlockwise about $(-2, 1)$"
         },
         {
           "id": "c",
-          "text_md": "Mariam is right: the centre is not needed for $180^\\circ$."
+          "text_md": "Rotation $180^\\circ$ about $(-2, 1)$"
         },
         {
           "id": "d",
-          "text_md": "Mariam is wrong: he must also give the coordinates of the image."
+          "text_md": "Rotation $90^\\circ$ clockwise about $(0, 0)$"
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "A half turn clockwise and a half turn anticlockwise end in the same place, so \"**$180^\\circ$, centre $(-1, 4)$**\" is enough. The centre is still needed: a half turn about another point puts the image somewhere else.",
+      "solution_md": "The vertex $(-2, 1)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(-2, 1)$ to $(1, 1)$ is $3$ right; to its image $(-2, -2)$ is $3$ down. That is a quarter turn clockwise.\n\nSo the rotation is $90^\\circ$ clockwise about $(-2, 1)$. A full description needs the angle, the direction and the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "equivalent rotations", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
     },
     {
       "ref": "x14-ro-half-origin-a",
@@ -589,7 +589,7 @@
         "slot": 1
       },
       {
-        "ref": "ro03-half-turn-direction",
+        "ref": "ro25-missing-direction",
         "slot": 1
       },
       {
@@ -665,15 +665,15 @@
         "slot": 7
       },
       {
-        "ref": "ro22-same-as-cw",
+        "ref": "ro26-describe-a",
         "slot": 8
       },
       {
-        "ref": "ro23-same-as-270",
+        "ref": "ro27-describe-b",
         "slot": 8
       },
       {
-        "ref": "ro24-too-much",
+        "ref": "ro28-describe-c",
         "slot": 8
       }
     ]

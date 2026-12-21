@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Enlarging from a centre",
     "summary": "Enlarge a shape by a whole-number scale factor from a centre.",
-    "notes_md": "## Remember\n\nAn enlargement needs a **scale factor** and a **centre**. Multiply each move from the centre by the scale factor.\n\n## Key points\n\n- Count the moves from the centre to each vertex.\n- Multiply the moves, then count them from the centre again.\n- Every length is multiplied by the scale factor.\n- Angles stay the same.\n- Scale factor ${= \\text{image length} \\div \\text{object length}}$.\n\n## Example\n\n${A(3, 1)}$, scale factor $2$, centre ${(0, 0)}$.\n\n$3$ right, $1$ up becomes $6$ right, $2$ up: ${A^{\\prime} = (6, 2)}$.\n\n## Watch out\n\nMultiply, do not add: a side of ${5\\text{ cm}}$ with scale factor $4$ becomes ${20\\text{ cm}}$, not ${9\\text{ cm}}$.\n",
+    "notes_md": "## Remember\n\nAn enlargement needs a **scale factor** and a **centre**. Multiply each move from the centre by the scale factor.\n\n## Key points\n\n- Multiply each move from the centre to a vertex, then count it from the centre.\n- Centre, vertex and image lie on one line; the image is $k$ times as far out.\n- Every length is multiplied by the scale factor.\n- Angles stay the same.\n- Scale factor ${= \\text{image length} \\div \\text{object length}}$.\n\n## Example\n\n${A(3, 1)}$, scale factor $2$, centre ${(0, 0)}$.\n\n$3$ right, $1$ up becomes $6$ right, $2$ up: ${A^{\\prime} = (6, 2)}$.\n\n## Watch out\n\nMultiply, do not add: a side of ${5\\text{ cm}}$ with scale factor $4$ becomes ${20\\text{ cm}}$, not ${9\\text{ cm}}$.\n",
     "mistakes": [
       {
         "wrong_md": "${A(3, 1)}$ with scale factor $2$ becomes ${(5, 3)}$.",
@@ -186,7 +186,7 @@
     {
       "ref": "q15-invariant-point",
       "type": "mcq",
-      "stem_md": "A shape and its image after an enlargement with scale factor $2$ share exactly one point that does not move, an invariant point. Where must the centre of enlargement be?",
+      "stem_md": "A shape is enlarged with scale factor $2$. It has exactly one invariant point: a point of the shape that does not move. Where must the centre of enlargement be?",
       "options": [
         {
           "id": "a",
@@ -278,11 +278,11 @@
     {
       "ref": "e09-vertex-c",
       "type": "exact",
-      "stem_md": "Triangle $ABC$ has vertices $A(2, 1)$, $B(3, 1)$ and $C(2, 3)$. It is enlarged with scale factor $3$, centre $(1, 1)$. Write the coordinates of $C^{\\prime}$.",
+      "stem_md": "Triangle $ABC$ has vertices $A(3, 1)$, $B(4, 1)$ and $C(3, 4)$. It is enlarged with scale factor $3$, centre $(1, 2)$. Write the coordinates of $C^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(4,7)", "4,7", "C'(4,7)", "C′(4,7)", "C'=(4,7)", "C′=(4,7)"]
+        "accepted": ["(7,8)", "7,8", "C'(7,8)", "C′(7,8)", "C'=(7,8)", "C′=(7,8)"]
       },
-      "solution_md": "From $(1, 1)$ to $C$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(1 + 3, 1 + 6) = (4, 7)$. Multiplying the coordinates of $C$ gives $(6, 9)$, which is wrong because the centre is not $(0, 0)$.",
+      "solution_md": "From $(1, 2)$ to $C$ is $2$ right and $2$ up. Times $3$: $6$ right and $6$ up. From the centre: $(1 + 6, 2 + 6) = (7, 8)$. Multiplying the coordinates of $C$ gives $(9, 12)$, which is wrong because the centre is not $(0, 0)$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
@@ -366,6 +366,36 @@
       "tags": ["level-1", "fluency", "angles", "enlargement"]
     },
     {
+      "ref": "en09-no-invariant",
+      "type": "mcq",
+      "stem_md": "A triangle is enlarged with scale factor $2$. The centre of enlargement is outside the triangle. How many invariant points are there, that is, points of the triangle that do not move?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "None"
+        },
+        {
+          "id": "b",
+          "text_md": "One"
+        },
+        {
+          "id": "c",
+          "text_md": "Three"
+        },
+        {
+          "id": "d",
+          "text_md": "Every point on one side"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Only the centre itself does not move: every other point moves $2$ times as far from the centre. The centre is outside the triangle, so no point of the triangle stays where it is: **none**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "invariant points", "enlargement"]
+    },
+    {
       "ref": "en05-invariant-vertex",
       "type": "mcq",
       "stem_md": "A square is enlarged with scale factor $3$. The centre of enlargement is one of the vertices of the square. How many invariant points are there, that is, points of the square that do not move?",
@@ -408,30 +438,94 @@
       "tags": ["level-1", "fluency", "coordinates", "enlargement"]
     },
     {
-      "ref": "en07-k-from-coords",
-      "type": "numeric",
-      "stem_md": "A side of an object goes from $(2, 1)$ to $(4, 1)$. The corresponding side of its image after an enlargement goes from $(5, 1)$ to $(13, 1)$. What is the scale factor?",
+      "ref": "en10-find-centre-a",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $2$. Its vertex $G(5, 3)$ moves to $G^{\\prime}(8, 4)$. Which point is the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(2, 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(6.5, 3.5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(3, 1)$"
+        }
+      ],
       "answer_key": {
-        "value": 4,
-        "kind": "multiplier"
+        "correct": "b"
       },
-      "solution_md": "The object side is $4 - 2 = 2$ units long. The image side is $13 - 5 = 8$ units long.\n\nScale factor $= 8 \\div 2 = 4$, so **$4$**. The difference of the lengths, $6$, is not a scale factor.",
-      "marks": 2,
+      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $2$ times as far from the centre as the vertex is.\n\nTry $(2, 2)$: to $G$ is $3$ right and $1$ up; times $2$ is $6$ right and $2$ up, which reaches $(8, 4)$. So the centre is **$(2, 2)$**.\n\nFrom $(0, 0)$, $2$ times the move to $G$ reaches $(10, 6)$, not $G^{\\prime}$.",
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "multi-step", "scale factor", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
     },
     {
-      "ref": "en08-k-from-coords",
-      "type": "numeric",
-      "stem_md": "A side of an object goes from $(1, 2)$ to $(1, 5)$. The corresponding side of its image after an enlargement goes from $(3, 6)$ to $(3, 15)$. What is the scale factor?",
+      "ref": "en11-find-centre-b",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $3$. Its vertex $H(2, 5)$ moves to $H^{\\prime}(4, 9)$. Which point is the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(3, 7)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(2, 4)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(1, 3)$"
+        }
+      ],
       "answer_key": {
-        "value": 3,
-        "kind": "multiplier"
+        "correct": "d"
       },
-      "solution_md": "The object side is $5 - 2 = 3$ units long. The image side is $15 - 6 = 9$ units long.\n\nScale factor $= 9 \\div 3 = 3$, so **$3$**. The difference of the lengths, $6$, is not a scale factor.",
-      "marks": 2,
+      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $3$ times as far from the centre as the vertex is.\n\nTry $(1, 3)$: to $H$ is $1$ right and $2$ up; times $3$ is $3$ right and $6$ up, which reaches $(4, 9)$. So the centre is **$(1, 3)$**.\n\nFrom $(0, 0)$, $3$ times the move to $H$ reaches $(6, 15)$, not $H^{\\prime}$.",
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "multi-step", "scale factor", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
+    },
+    {
+      "ref": "en12-find-centre-c",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $2$. Its vertex $J(5, 1)$ moves to $J^{\\prime}(7, 3)$. Which point is the centre of enlargement?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(3, -1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(6, 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(2, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $2$ times as far from the centre as the vertex is.\n\nTry $(3, -1)$: to $J$ is $2$ right and $2$ up; times $2$ is $4$ right and $4$ up, which reaches $(7, 3)$. So the centre is **$(3, -1)$**.\n\nFrom $(0, 0)$, $2$ times the move to $J$ reaches $(10, 2)$, not $J^{\\prime}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
     },
     {
       "ref": "x14-en-origin-a",
@@ -458,14 +552,14 @@
       "tags": ["level-1", "fluency", "coordinates", "enlargement"]
     },
     {
-      "ref": "x14-en-two-back",
+      "ref": "x14-en-two-forward",
       "type": "numeric",
-      "stem_md": "Shape $A$ is enlarged with scale factor $3$ to give shape $B$. Then $B$ is enlarged with scale factor $2$ to give shape $C$. A side of $C$ is $18$ cm long. How long is the corresponding side of $A$, in cm?",
+      "stem_md": "Shape $A$ is enlarged with scale factor $3$ to give shape $B$. Then $B$ is enlarged with scale factor $2$, from the same centre, to give shape $C$. A side of $A$ is $2$ cm long. How long is the corresponding side of $C$, in cm?",
       "answer_key": {
-        "value": 3,
+        "value": 12,
         "units": ["cm"]
       },
-      "solution_md": "Work backwards. The side of $B$ is $18 \\div 2 = 9$ cm, and the side of $A$ is $9 \\div 3 = 3$ cm.\n\nThe side of $A$ is **$3$ cm**. Check: $3 \\times 3 \\times 2 = 18$. Subtracting the scale factors, $18 - 2 - 3 = 13$, is wrong: an enlargement multiplies.",
+      "solution_md": "The side of $B$ is $2 \\times 3 = 6$ cm, and the side of $C$ is $6 \\times 2 = 12$ cm.\n\nThe side of $C$ is **$12$ cm**: the scale factors multiply, so $A$ to $C$ is one enlargement with scale factor $6$. Adding them, $2 + 3 + 2 = 7$, is wrong: an enlargement multiplies.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "problem solving", "lengths", "enlargement"]
@@ -607,11 +701,11 @@
         "slot": 4
       },
       {
-        "ref": "e15-what-changes",
+        "ref": "q15-invariant-point",
         "slot": 5
       },
       {
-        "ref": "q15-invariant-point",
+        "ref": "en09-no-invariant",
         "slot": 5
       },
       {
@@ -643,15 +737,15 @@
         "slot": 7
       },
       {
-        "ref": "e11-k-from-coords",
+        "ref": "en10-find-centre-a",
         "slot": 8
       },
       {
-        "ref": "en07-k-from-coords",
+        "ref": "en11-find-centre-b",
         "slot": 8
       },
       {
-        "ref": "en08-k-from-coords",
+        "ref": "en12-find-centre-c",
         "slot": 8
       }
     ]
