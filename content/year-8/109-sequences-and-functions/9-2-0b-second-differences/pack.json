@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Second differences",
-    "summary": "Use second differences to find an nth term with n²."
+    "summary": "Use second differences to find an nth term with n².",
+    "notes_md": "## Remember\n\n**First differences** are between terms. **Second differences** are between the first differences. If the second differences are all the same and not zero, the $n$th term has $n^2$.\n\n## Key points\n\n- First differences all the same: linear.\n- Second differences all the same and not zero: quadratic, with $n^2$.\n- ${2n^2}$ means square $n$, then double.\n- ${(2n)^2}$ means double, then square.\n\n## Example\n\n${4, 9, 16, 25, 36}$: first differences $5$, $7$, $9$, $11$.\n\nSecond differences: all $2$.\n\n## Watch out\n\nChanging first differences are not enough: check that the second differences are all the same.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The 6th term of ${n^2 + 1}$ is ${6 \\times 2 + 1 = 13}$.",
+        "why_md": "$n^2$ means $n$ times $n$, not $n$ times $2$.",
+        "right_md": "${6^2 + 1 = 37}$"
+      },
+      {
+        "wrong_md": "${2n^2}$ gives $4$, $16$, $36$, $64$.",
+        "why_md": "That is ${(2n)^2}$: it doubles before squaring.",
+        "right_md": "$2$, $8$, $18$, $32$"
+      },
+      {
+        "wrong_md": "The first differences change, so the sequence is quadratic.",
+        "why_md": "Quadratic needs the second differences to be the same.",
+        "right_md": "Work out the second differences and check."
+      }
+    ]
   },
   "questions": [
     {

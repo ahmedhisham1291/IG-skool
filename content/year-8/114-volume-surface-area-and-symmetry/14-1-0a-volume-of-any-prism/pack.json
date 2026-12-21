@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Volume of any prism",
-    "summary": "Work out the volume of a prism with any cross-section."
+    "summary": "Work out the volume of a prism with any cross-section.",
+    "notes_md": "## Remember\n\nThe volume of **any** prism is the area of its cross-section times its length.\n\n$$V = A \\times l$$\n\n## Key points\n\n- Find the area of the cross-section first.\n- Split a compound cross-section into rectangles and triangles.\n- Trapezium: ${\\frac{1}{2} \\times (a + b) \\times h}$.\n- For a missing length, ${l = V \\div A}$.\n- Volume is in cubic units: cm³ or m³.\n\n## Example\n\nTrapezium with parallel sides $4$ and ${6\\text{ cm}}$, ${3\\text{ cm}}$ apart; length ${10\\text{ cm}}$.\n\n${A = \\frac{1}{2} \\times 10 \\times 3 = 15}$, so ${V = 150\\text{ cm}^3}$.\n\n## Watch out\n\nMultiply only the area and the length, not every number in the question.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Trapezium $4$, $6$, height $3$, length $10$: ${4 \\times 6 \\times 3 \\times 10 = 720}$.",
+        "why_md": "Only the area of the cross-section and the length are multiplied.",
+        "right_md": "${A = 15\\text{ cm}^2}$, ${V = 150\\text{ cm}^3}$."
+      },
+      {
+        "wrong_md": "The same trapezium prism: ${10 \\times 3 \\times 10 = 300\\text{ cm}^3}$.",
+        "why_md": "The ${\\frac{1}{2}}$ in the area of the trapezium was forgotten.",
+        "right_md": "${150\\text{ cm}^3}$"
+      },
+      {
+        "wrong_md": "${V = 200}$, ${A = 25}$: ${l = 200 \\times 25 = 5000}$.",
+        "why_md": "Working backwards needs division.",
+        "right_md": "${l = 200 \\div 25 = 8\\text{ cm}}$"
+      }
+    ]
   },
   "questions": [
     {

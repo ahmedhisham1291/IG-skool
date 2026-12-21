@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Sequences with squares",
-    "summary": "Make a sequence from a rule with squares, forwards or backwards."
+    "summary": "Make a sequence from a rule with squares, forwards or backwards.",
+    "notes_md": "## Remember\n\nThe **square numbers** are $1$, $4$, $9$, $16$, $25$, …: the $n$th square number is ${n \\times n}$.\n\n## Key points\n\n- Square, do not double: the 8th square number is ${8 \\times 8 = 64}$.\n- The differences of square numbers are the odd numbers $3$, $5$, $7$, …\n- A rule with squares is done in order, such as \"square, then add $3$\".\n- To work backwards, undo the last step first.\n\n## Example\n\nPattern $n$ is an $n$ by $n$ square of dots.\n\nPattern 9 has $81$ dots and pattern 8 has $64$: ${81 - 64 = 17}$ more.\n\n## Watch out\n\n${1, 3, 6, 10}$ are the triangular numbers, not the square numbers.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The 8th square number is ${8 \\times 2 = 16}$.",
+        "why_md": "Squaring means multiplying the number by itself.",
+        "right_md": "${8 \\times 8 = 64}$"
+      },
+      {
+        "wrong_md": "The first four square numbers are $1$, $3$, $6$, $10$.",
+        "why_md": "Those are the triangular numbers.",
+        "right_md": "$1$, $4$, $9$, $16$"
+      },
+      {
+        "wrong_md": "Pattern 9 has $1$ more dot than pattern 8.",
+        "why_md": "The pattern is not linear: the differences grow.",
+        "right_md": "${81 - 64 = 17}$"
+      }
+    ]
   },
   "questions": [
     {

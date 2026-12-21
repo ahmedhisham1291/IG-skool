@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Describing an enlargement",
-    "summary": "Find the centre and scale factor of an enlargement."
+    "summary": "Find the centre and scale factor of an enlargement.",
+    "notes_md": "## Remember\n\nDescribe an enlargement fully: give the **scale factor** and the **centre**.\n\n$$\\text{scale factor} = \\text{image length} \\div \\text{object length}$$\n\n## Key points\n\n- Lines through matching vertices meet at the centre.\n- A scale factor between $0$ and $1$ makes the image smaller.\n- Multiply each move from the centre by the scale factor.\n- Angles stay the same.\n\n## Example\n\n${B(6, 9)}$, scale factor ${\\frac{1}{3}}$, centre ${(0, 0)}$.\n\nA third of $6$ right, $9$ up is $2$ right, $3$ up: ${(2, 3)}$.\n\n## Watch out\n\nA smaller image has a scale factor less than $1$: half the size is ${\\frac{1}{2}}$, not $2$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "A side of ${10\\text{ cm}}$ with scale factor ${\\frac{1}{2}}$ becomes ${20\\text{ cm}}$.",
+        "why_md": "A scale factor less than $1$ makes the image smaller.",
+        "right_md": "${10 \\times \\frac{1}{2} = 5\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "${B(6, 9)}$ with scale factor ${\\frac{1}{3}}$: ${(18, 27)}$.",
+        "why_md": "This multiplies by $3$, not by ${\\frac{1}{3}}$.",
+        "right_md": "${(2, 3)}$"
+      },
+      {
+        "wrong_md": "\"An enlargement with scale factor $2$.\"",
+        "why_md": "A full description needs the centre too.",
+        "right_md": "\"Scale factor $2$, centre ${(1, 1)}$\", for example."
+      }
+    ]
   },
   "questions": [
     {

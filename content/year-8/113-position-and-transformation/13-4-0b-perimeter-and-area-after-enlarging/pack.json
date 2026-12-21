@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Perimeter and area after enlarging",
-    "summary": "Say how perimeter and area change when a shape is enlarged."
+    "summary": "Say how perimeter and area change when a shape is enlarged.",
+    "notes_md": "## Remember\n\nWith scale factor $k$, lengths and **perimeter** are multiplied by $k$; **area** is multiplied by **${k^2}$**.\n\n## Key points\n\n- Perimeter: ${\\times k}$.\n- Area: ${\\times k^2}$, because the length and the width both grow.\n- Angles stay the same.\n- From the image back to the object: divide.\n\n## Example\n\nArea ${5\\text{ cm}^2}$, scale factor $2$.\n\nImage area ${= 5 \\times 2^2 = 20\\text{ cm}^2}$.\n\n## Watch out\n\nSquare the scale factor for area: with scale factor $3$, the area is $9$ times as big, not $3$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Area $5$, scale factor $2$: image area ${10\\text{ cm}^2}$.",
+        "why_md": "Both the length and the width are doubled.",
+        "right_md": "${5 \\times 4 = 20\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Perimeter $14$, scale factor $3$: ${14 \\times 9 = 126\\text{ cm}}$.",
+        "why_md": "${k^2}$ is the rule for area, not perimeter.",
+        "right_md": "${14 \\times 3 = 42\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "Image area $7$ after scale factor ${\\frac{1}{2}}$: the original is $14$.",
+        "why_md": "The area was multiplied by ${\\frac{1}{4}}$, so multiply back by $4$.",
+        "right_md": "${7 \\times 4 = 28\\text{ cm}^2}$"
+      }
+    ]
   },
   "questions": [
     {

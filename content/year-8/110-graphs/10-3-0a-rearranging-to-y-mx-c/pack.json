@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Rearranging to y = mx + c",
-    "summary": "Rearrange an equation to read its gradient and intercept."
+    "summary": "Rearrange an equation to read its gradient and intercept.",
+    "notes_md": "## Remember\n\nMake $y$ the subject first: write the line as **${y = mx + c}$**, then read the gradient $m$ and the intercept $c$.\n\n## Key points\n\n- Move the $x$ term to the other side: its sign changes.\n- Divide **every** term by the number in front of $y$.\n- Parallel lines have the same gradient.\n\n## Example\n\n${2y = 6x + 5}$: divide every term by $2$.\n\n${y = 3x + \\frac{5}{2}}$, so the gradient is $3$.\n\n## Watch out\n\n${3x + y = 8}$ gives ${y = -3x + 8}$: the gradient is $-3$, not $3$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${3x + y = 8}$ has gradient $3$.",
+        "why_md": "Moving ${3x}$ to the other side changes its sign.",
+        "right_md": "${y = -3x + 8}$, gradient $-3$."
+      },
+      {
+        "wrong_md": "${2y = 6x + 5}$ has gradient $6$.",
+        "why_md": "Divide every term by $2$ first.",
+        "right_md": "${y = 3x + \\frac{5}{2}}$, gradient $3$."
+      },
+      {
+        "wrong_md": "${x - 4y = 8}$ has gradient $1$.",
+        "why_md": "The number in front of $x$ was read before rearranging.",
+        "right_md": "${y = \\frac{1}{4}x - 2}$, gradient ${\\frac{1}{4}}$."
+      }
+    ]
   },
   "questions": [
     {

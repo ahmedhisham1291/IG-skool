@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Other nth terms",
-    "summary": "Use nth terms with n² and n³, and test whether a number is a term."
+    "summary": "Use nth terms with n² and n³, and test whether a number is a term.",
+    "notes_md": "## Remember\n\nCompare a sequence with ${n^2}$: ${1, 4, 9, 16, \\ldots}$ and with ${n^3}$: ${1, 8, 27, 64, \\ldots}$. A number is a term only if $n$ is a **positive whole number**.\n\n## Key points\n\n- ${n^2 + c}$: compare each term with the square numbers.\n- ${n^3}$ gives the cube numbers: ${5^3 = 125}$.\n- ${\\frac{n}{6}}$ gives fractions: the 9th term is ${\\frac{9}{6} = 1\\frac{1}{2}}$.\n- To test a number, solve and check that $n$ is whole.\n\n## Example\n\n${9, 12, 17, 24, \\ldots}$ is $8$ more than ${1, 4, 9, 16}$.\n\nSo the $n$th term is ${n^2 + 8}$.\n\n## Watch out\n\n${n^2 + 8 = 60}$ gives ${n = 7.2\\ldots}$, not a whole number, so $60$ is not a term.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${9, 12, 17, \\ldots}$ has $n$th term ${n^2 + 9}$.",
+        "why_md": "${n^2 + 9}$ starts at $10$. Compare with $1$, $4$, $9$.",
+        "right_md": "${n^2 + 8}$"
+      },
+      {
+        "wrong_md": "The 5th term of ${n^3}$ is ${5 \\times 3 = 15}$.",
+        "why_md": "Cubing means ${5 \\times 5 \\times 5}$.",
+        "right_md": "${125}$"
+      },
+      {
+        "wrong_md": "The 9th term of ${\\frac{n}{6}}$ is ${\\frac{6}{9}}$.",
+        "why_md": "The division is the wrong way round.",
+        "right_md": "${\\frac{9}{6} = 1\\frac{1}{2}}$"
+      }
+    ]
   },
   "questions": [
     {

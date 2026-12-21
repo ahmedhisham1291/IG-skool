@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Plotting curves",
-    "summary": "Plot a simple curve from a table of values."
+    "summary": "Plot a simple curve from a table of values.",
+    "notes_md": "## Remember\n\nMake a **table of values**, plot the points, and join them with **one smooth curve**, drawn by hand.\n\n## Key points\n\n- Square negative inputs carefully: ${(-2)^2 = 4}$.\n- ${y = x^2 + c}$ has its lowest point at ${(0, c)}$.\n- The curve is symmetrical about the $y$-axis.\n- Two inputs can give the same output: $3$ and $-3$.\n\n## Example\n\n${y = x^2 - 6}$ for ${x = -2}$ to $2$:\n\noutputs $-2$, $-5$, $-6$, $-5$, $-2$.\n\n## Watch out\n\nDo not join the points with a ruler: straight pieces make corners that are not on the curve.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${y = x^2 - 6}$ at ${x = -2}$: ${-4 - 6 = -10}$.",
+        "why_md": "${(-2)^2 = 4}$, not $-4$.",
+        "right_md": "${4 - 6 = -2}$"
+      },
+      {
+        "wrong_md": "Join the points of ${y = x^2 + 1}$ with straight lines.",
+        "why_md": "The points lie on a curve.",
+        "right_md": "Draw one smooth curve by hand."
+      },
+      {
+        "wrong_md": "On ${y = x^2 - 2}$, ${y = 7}$ only at ${x = 3}$.",
+        "why_md": "${(-3)^2 = 9}$ too.",
+        "right_md": "${x = 3}$ and ${x = -3}$."
+      }
+    ]
   },
   "questions": [
     {

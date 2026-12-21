@@ -3,7 +3,25 @@
   "version": 1,
   "lesson": {
     "title": "Lines from two intercepts",
-    "summary": "Plot a line such as 2x + 3y = 12 from where it crosses the axes."
+    "summary": "Plot a line such as 2x + 3y = 12 from where it crosses the axes.",
+    "notes_md": "## Remember\n\nFor a line like ${2x + 3y = 12}$, put **${x = 0}$** to find where it crosses the $y$-axis, and **${y = 0}$** for the $x$-axis. Plot both and join them.\n\n## Key points\n\n- On the $y$-axis, ${x = 0}$; on the $x$-axis, ${y = 0}$.\n- Write each point with $x$ first.\n- Check with a third point on the line.\n\n## Example\n\n${6x + 4y = 24}$: ${y = 0}$ gives ${x = 4}$, point ${(4, 0)}$.\n\n${x = 0}$ gives ${y = 6}$, point ${(0, 6)}$.\n\n## Watch out\n\nDo not swap them: for ${2x + 3y = 18}$, the $y$-axis point is ${(0, 6)}$; ${(9, 0)}$ is on the $x$-axis.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${5x + 2y = 20}$ crosses the $x$-axis at ${(0, 4)}$.",
+        "why_md": "The coordinates are the wrong way round.",
+        "right_md": "${(4, 0)}$"
+      },
+      {
+        "wrong_md": "${6x + 4y = 24}$ crosses at ${(6, 0)}$ and ${(0, 4)}$.",
+        "why_md": "Each was divided by the wrong number.",
+        "right_md": "${(4, 0)}$ and ${(0, 6)}$"
+      },
+      {
+        "wrong_md": "${3x + 2y = 12}$: ${x = 0}$ gives the point ${(6, 0)}$.",
+        "why_md": "${x = 0}$ gives a point on the $y$-axis.",
+        "right_md": "${(0, 6)}$"
+      }
+    ]
   },
   "questions": [
     {
