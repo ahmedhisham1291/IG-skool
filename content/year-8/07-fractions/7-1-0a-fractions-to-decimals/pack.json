@@ -4,21 +4,21 @@
   "lesson": {
     "title": "Fractions to decimals",
     "summary": "Change a fraction to a decimal by dividing.",
-    "notes_md": "## Remember\n\nA fraction is a division: ${\\frac{a}{b} = a \\div b}$.\n\n## Key points\n\n- Divide the top by the bottom, never the bottom by the top.\n- Use short division: write the top as ${7.0000}$ and carry on.\n- Or make an equivalent fraction over $10$ or $100$: ${\\frac{9}{20} = \\frac{45}{100} = 0.45}$.\n- A proper fraction gives a decimal less than $1$.\n\n## Example\n\n${\\frac{7}{16} = 7 \\div 16}$\n\nShort division of ${7.0000}$ by $16$ gives ${0.4375}$.\n\n## Watch out\n\n${\\frac{3}{5}}$ is ${3 \\div 5 = 0.6}$. Working out ${5 \\div 3}$ gives a number bigger than $1$, which is wrong.\n",
+    "notes_md": "## Remember\n\nA fraction is a division: the numerator divided by the denominator.\n\n$$\\frac{3}{8} = 3 \\div 8$$\n\n## Key points\n\n- Denominator goes into $10$ or $100$? Use an equivalent fraction: ${\\frac{9}{20} = \\frac{45}{100} = 0.45}$.\n- If not, use short division: write zeros after the decimal point and carry each remainder.\n- When the division comes to an end, the answer is a **terminating decimal**.\n- A **unit fraction** has a numerator of $1$. Use it to find others: ${\\frac{5}{8} = 5 \\times 0.125}$.\n\n## Example\n\n${\\frac{11}{4} = 2\\frac{3}{4}}$ and ${\\frac{3}{4} = 0.75}$, so ${\\frac{11}{4} = 2.75}$.\n\n## Watch out\n\n${\\frac{3}{5}}$ is ${3 \\div 5 = 0.6}$, not ${5 \\div 3}$. A proper fraction is less than $1$.\n",
     "mistakes": [
       {
         "wrong_md": "${\\frac{7}{8} = 8 \\div 7}$",
-        "why_md": "The division is the wrong way round. The top is divided by the bottom.",
+        "why_md": "The division is the wrong way round. Divide the numerator by the denominator.",
         "right_md": "${\\frac{7}{8} = 7 \\div 8 = 0.875}$"
       },
       {
-        "wrong_md": "${\\frac{9}{20} = 2.2}$",
-        "why_md": "This is ${20 \\div 9}$. A proper fraction is less than $1$.",
+        "wrong_md": "${\\frac{9}{20} = 0.9}$",
+        "why_md": "The denominator was not used. The numerator alone does not give the decimal.",
         "right_md": "${\\frac{9}{20} = \\frac{45}{100} = 0.45}$"
       },
       {
-        "wrong_md": "Stop the division when a remainder is left.",
-        "why_md": "With decimals, write zeros after the point and carry on.",
+        "wrong_md": "Stop the division when there is a remainder.",
+        "why_md": "Write zeros after the decimal point and carry on.",
         "right_md": "${7.0000 \\div 16 = 0.4375}$"
       }
     ]
@@ -85,7 +85,7 @@
       "answer_key": {
         "value": 0.85
       },
-      "solution_md": "$\\frac{17}{20} = \\frac{85}{100} = 0.85$, multiplying the top and bottom by $5$. The answer $1.18$ comes from $20 \\div 17$.",
+      "solution_md": "$\\frac{17}{20} = \\frac{85}{100} = 0.85$, multiplying the numerator and the denominator by $5$. The answer $1.18$ comes from $20 \\div 17$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "fractions to decimals"]
@@ -133,7 +133,7 @@
       "answer_key": {
         "value": 0.68
       },
-      "solution_md": "$\\frac{17}{25} = \\frac{68}{100} = 0.68$, multiplying the top and bottom by $4$. The answer $0.17$ forgets to divide by $25$ and just copies the numerator.",
+      "solution_md": "$\\frac{17}{25} = \\frac{68}{100} = 0.68$, multiplying the numerator and the denominator by $4$. The answer $0.17$ forgets to divide by $25$ and just copies the numerator.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "fractions to decimals"]
@@ -161,25 +161,717 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "context", "fractions to decimals"]
+    },
+    {
+      "ref": "fd01-which-division",
+      "type": "mcq",
+      "stem_md": "Which division gives the decimal equal to $\\frac{4}{5}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5 \\div 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 \\div 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4 \\times 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 - 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A fraction is a division: the numerator is divided by the denominator. So $\\frac{4}{5} = 4 \\div 5 = 0.8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "fluency"]
+    },
+    {
+      "ref": "fd02-which-division",
+      "type": "mcq",
+      "stem_md": "Which division gives the decimal equal to $\\frac{5}{8}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 \\div 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 \\times 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5 \\div 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8 - 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A fraction is a division: the numerator is divided by the denominator. So $\\frac{5}{8} = 5 \\div 8 = 0.625$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "fluency"]
+    },
+    {
+      "ref": "fd03-which-division",
+      "type": "mcq",
+      "stem_md": "Which division gives the decimal equal to $\\frac{7}{20}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20 \\div 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$7 \\times 20$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20 - 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7 \\div 20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A fraction is a division: the numerator is divided by the denominator. So $\\frac{7}{20} = 7 \\div 20 = 0.35$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "fluency"]
+    },
+    {
+      "ref": "fd04-equivalent",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{3}{20}$ as a decimal.",
+      "answer_key": {
+        "value": 0.15
+      },
+      "solution_md": "Multiply the numerator and the denominator by $5$ to get a denominator of $100$: $\\frac{3}{20} = \\frac{15}{100} = 0.15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "fluency"]
+    },
+    {
+      "ref": "fd05-equivalent",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{12}{25}$ as a decimal.",
+      "answer_key": {
+        "value": 0.48
+      },
+      "solution_md": "Multiply the numerator and the denominator by $4$ to get a denominator of $100$: $\\frac{12}{25} = \\frac{48}{100} = 0.48$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "fluency"]
+    },
+    {
+      "ref": "fd06-equivalent",
+      "type": "numeric",
+      "stem_md": "Write $\\frac{19}{50}$ as a decimal.",
+      "answer_key": {
+        "value": 0.38
+      },
+      "solution_md": "Multiply the numerator and the denominator by $2$ to get a denominator of $100$: $\\frac{19}{50} = \\frac{38}{100} = 0.38$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "fluency"]
+    },
+    {
+      "ref": "fd07-short-division",
+      "type": "numeric",
+      "stem_md": "Use a written method to write $\\frac{3}{8}$ as a decimal.",
+      "answer_key": {
+        "value": 0.375
+      },
+      "solution_md": "Divide $3$ by $8$: $8$ into $30$ is $3$ remainder $6$; $8$ into $60$ is $7$ remainder $4$; $8$ into $40$ is $5$ remainder $0$. The remainder is $0$, so the division comes to an end: $\\frac{3}{8} = 0.375$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "short division"]
+    },
+    {
+      "ref": "fd08-short-division",
+      "type": "numeric",
+      "stem_md": "Use a written method to write $\\frac{9}{16}$ as a decimal.",
+      "answer_key": {
+        "value": 0.5625
+      },
+      "solution_md": "Divide $9$ by $16$: $16$ into $90$ is $5$ remainder $10$; $16$ into $100$ is $6$ remainder $4$; $16$ into $40$ is $2$ remainder $8$; $16$ into $80$ is $5$ remainder $0$. The remainder is $0$, so the division comes to an end: $\\frac{9}{16} = 0.5625$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "short division"]
+    },
+    {
+      "ref": "fd09-short-division",
+      "type": "numeric",
+      "stem_md": "Use a written method to write $\\frac{11}{16}$ as a decimal.",
+      "answer_key": {
+        "value": 0.6875
+      },
+      "solution_md": "Divide $11$ by $16$: $16$ into $110$ is $6$ remainder $14$; $16$ into $140$ is $8$ remainder $12$; $16$ into $120$ is $7$ remainder $8$; $16$ into $80$ is $5$ remainder $0$. The remainder is $0$, so the division comes to an end: $\\frac{11}{16} = 0.6875$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "short division"]
+    },
+    {
+      "ref": "fd10-terminating",
+      "type": "mcq",
+      "stem_md": "$5 \\div 16 = 0.3125$. What kind of decimal is this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A terminating decimal, because the division comes to an end"
+        },
+        {
+          "id": "b",
+          "text_md": "A recurring decimal, because it has more than two digits"
+        },
+        {
+          "id": "c",
+          "text_md": "A recurring decimal, because the digits go on for ever"
+        },
+        {
+          "id": "d",
+          "text_md": "It is not a decimal, because it is less than $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The division comes to an end with remainder $0$, so all the digits can be written down: $0.3125$. That is a **terminating decimal**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "terminating decimal"]
+    },
+    {
+      "ref": "fd11-terminating",
+      "type": "mcq",
+      "stem_md": "$3 \\div 40 = 0.075$. What kind of decimal is this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A recurring decimal, because it has more than two digits"
+        },
+        {
+          "id": "b",
+          "text_md": "A terminating decimal, because the division comes to an end"
+        },
+        {
+          "id": "c",
+          "text_md": "A recurring decimal, because the digits go on for ever"
+        },
+        {
+          "id": "d",
+          "text_md": "It is not a decimal, because it is less than $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The division comes to an end with remainder $0$, so all the digits can be written down: $0.075$. That is a **terminating decimal**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "terminating decimal"]
+    },
+    {
+      "ref": "fd12-terminating",
+      "type": "mcq",
+      "stem_md": "$7 \\div 8 = 0.875$. What kind of decimal is this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A recurring decimal, because it has more than two digits"
+        },
+        {
+          "id": "b",
+          "text_md": "A recurring decimal, because the digits go on for ever"
+        },
+        {
+          "id": "c",
+          "text_md": "A terminating decimal, because the division comes to an end"
+        },
+        {
+          "id": "d",
+          "text_md": "It is not a decimal, because it is less than $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The division comes to an end with remainder $0$, so all the digits can be written down: $0.875$. That is a **terminating decimal**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fractions to decimals", "terminating decimal"]
+    },
+    {
+      "ref": "fd13-unit-fraction",
+      "type": "numeric",
+      "stem_md": "You know that $\\frac{1}{8} = 0.125$. Use this to write $\\frac{5}{8}$ as a decimal.",
+      "answer_key": {
+        "value": 0.625
+      },
+      "solution_md": "$\\frac{1}{8}$ is a **unit fraction**: its numerator is $1$. $\\frac{5}{8}$ is $5$ of them, so $5 \\times 0.125 = 0.625$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "unit fraction"]
+    },
+    {
+      "ref": "fd14-unit-fraction",
+      "type": "numeric",
+      "stem_md": "You know that $\\frac{1}{8} = 0.125$. Use this to write $\\frac{7}{8}$ as a decimal.",
+      "answer_key": {
+        "value": 0.875
+      },
+      "solution_md": "$\\frac{1}{8}$ is a **unit fraction**: its numerator is $1$. $\\frac{7}{8}$ is $7$ of them, so $7 \\times 0.125 = 0.875$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "unit fraction"]
+    },
+    {
+      "ref": "fd15-unit-fraction",
+      "type": "numeric",
+      "stem_md": "You know that $\\frac{1}{16} = 0.0625$. Use this to write $\\frac{3}{16}$ as a decimal.",
+      "answer_key": {
+        "value": 0.1875
+      },
+      "solution_md": "$\\frac{1}{16}$ is a **unit fraction**: its numerator is $1$. $\\frac{3}{16}$ is $3$ of them, so $3 \\times 0.0625 = 0.1875$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "unit fraction"]
+    },
+    {
+      "ref": "fd16-improper",
+      "type": "numeric",
+      "stem_md": "Without a calculator, write $\\frac{9}{4}$ as a decimal.",
+      "answer_key": {
+        "value": 2.25
+      },
+      "solution_md": "Change the improper fraction to a mixed number first: $\\frac{9}{4} = 2\\frac{1}{4}$. Then $\\frac{1}{4} = 0.25$, so $\\frac{9}{4} = 2.25$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "mixed numbers"]
+    },
+    {
+      "ref": "fd17-improper",
+      "type": "numeric",
+      "stem_md": "Without a calculator, write $\\frac{17}{5}$ as a decimal.",
+      "answer_key": {
+        "value": 3.4
+      },
+      "solution_md": "Change the improper fraction to a mixed number first: $\\frac{17}{5} = 3\\frac{2}{5}$. Then $\\frac{2}{5} = 0.4$, so $\\frac{17}{5} = 3.4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "mixed numbers"]
+    },
+    {
+      "ref": "fd18-improper",
+      "type": "numeric",
+      "stem_md": "Without a calculator, write $\\frac{13}{8}$ as a decimal.",
+      "answer_key": {
+        "value": 1.625
+      },
+      "solution_md": "Change the improper fraction to a mixed number first: $\\frac{13}{8} = 1\\frac{5}{8}$. Then $\\frac{5}{8} = 0.625$, so $\\frac{13}{8} = 1.625$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "mixed numbers"]
+    },
+    {
+      "ref": "fd19-order",
+      "type": "exact",
+      "stem_md": "Here are four fractions: $A = \\frac{3}{4}$, $B = \\frac{7}{10}$, $C = \\frac{5}{8}$, $D = \\frac{18}{25}$. Change them to decimals, then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R, S).",
+      "answer_key": {
+        "accepted": ["C, B, D, A"]
+      },
+      "solution_md": "As decimals: $A = 0.75$, $B = 0.7$, $C = 0.625$, $D = 0.72$. Compare the tenths first, then the hundredths. The order is **C, B, D, A**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "ordering"]
+    },
+    {
+      "ref": "fd20-order",
+      "type": "exact",
+      "stem_md": "Here are four fractions: $A = \\frac{9}{20}$, $B = \\frac{3}{8}$, $C = \\frac{2}{5}$, $D = \\frac{11}{25}$. Change them to decimals, then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R, S).",
+      "answer_key": {
+        "accepted": ["B, C, D, A"]
+      },
+      "solution_md": "As decimals: $A = 0.45$, $B = 0.375$, $C = 0.4$, $D = 0.44$. Compare the tenths first, then the hundredths. The order is **B, C, D, A**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "ordering"]
+    },
+    {
+      "ref": "fd21-order",
+      "type": "exact",
+      "stem_md": "Here are four fractions: $A = \\frac{7}{8}$, $B = \\frac{17}{20}$, $C = \\frac{4}{5}$, $D = \\frac{21}{25}$. Change them to decimals, then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R, S).",
+      "answer_key": {
+        "accepted": ["C, D, B, A"]
+      },
+      "solution_md": "As decimals: $A = 0.875$, $B = 0.85$, $C = 0.8$, $D = 0.84$. Compare the tenths first, then the hundredths. The order is **C, D, B, A**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "ordering"]
+    },
+    {
+      "ref": "fd22-context",
+      "type": "numeric",
+      "stem_md": "Omar trains for $45$ minutes. What fraction of an hour is this? Write your answer as a decimal number of hours.",
+      "answer_key": {
+        "value": 0.75,
+        "units": ["hours", "hour", "h"]
+      },
+      "solution_md": "An hour has $60$ minutes, so $45$ minutes is $\\frac{45}{60} = \\frac{3}{4}$ of an hour. As a decimal this is $0.75$ hours. The answer $0.45$ treats an hour as $100$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "context", "problem solving"]
+    },
+    {
+      "ref": "fd23-context",
+      "type": "numeric",
+      "stem_md": "Talia reads for $36$ minutes. What fraction of an hour is this? Write your answer as a decimal number of hours.",
+      "answer_key": {
+        "value": 0.6,
+        "units": ["hours", "hour", "h"]
+      },
+      "solution_md": "An hour has $60$ minutes, so $36$ minutes is $\\frac{36}{60} = \\frac{3}{5}$ of an hour. As a decimal this is $0.6$ hours. The answer $0.36$ treats an hour as $100$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "context", "problem solving"]
+    },
+    {
+      "ref": "fd24-context",
+      "type": "numeric",
+      "stem_md": "Yassin cooks for $27$ minutes. What fraction of an hour is this? Write your answer as a decimal number of hours.",
+      "answer_key": {
+        "value": 0.45,
+        "units": ["hours", "hour", "h"]
+      },
+      "solution_md": "An hour has $60$ minutes, so $27$ minutes is $\\frac{27}{60} = \\frac{9}{20}$ of an hour. As a decimal this is $0.45$ hours. The answer $0.27$ treats an hour as $100$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "context", "problem solving"]
+    },
+    {
+      "ref": "fd25-larger",
+      "type": "mcq",
+      "stem_md": "Use decimals to decide which is larger, $\\frac{5}{8}$ or $\\frac{3}{5}$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{5}{8}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{5}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$\\frac{5}{8} = 0.625$ and $\\frac{3}{5} = 0.6$. So $\\frac{5}{8}$ is larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "ordering"]
+    },
+    {
+      "ref": "fd26-larger",
+      "type": "mcq",
+      "stem_md": "Use decimals to decide which is larger, $\\frac{3}{4}$ or $\\frac{19}{25}$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{3}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{19}{25}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{3}{4} = 0.75$ and $\\frac{19}{25} = 0.76$. So $\\frac{19}{25}$ is larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "ordering"]
+    },
+    {
+      "ref": "fd27-larger",
+      "type": "mcq",
+      "stem_md": "Use decimals to decide which is larger, $\\frac{7}{16}$ or $\\frac{9}{20}$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{7}{16}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{9}{20}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{7}{16} = 0.4375$ and $\\frac{9}{20} = 0.45$. So $\\frac{9}{20}$ is larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fractions to decimals", "ordering"]
+    },
+    {
+      "ref": "fd28-mistake",
+      "type": "mcq",
+      "stem_md": "Hana writes $\\frac{2}{5} = 2.5$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "The decimal point is in the wrong place: it should be $0.25$."
+        },
+        {
+          "id": "c",
+          "text_md": "The numbers should be multiplied: it should be $10$."
+        },
+        {
+          "id": "d",
+          "text_md": "The division is the wrong way round: it should be $2 \\div 5 = 0.4$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$\\frac{2}{5}$ means $2 \\div 5$, not $5 \\div 2$. A proper fraction is less than $1$, so $2.5$ cannot be right. The answer is $0.4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "fractions to decimals", "find the mistake"]
+    },
+    {
+      "ref": "fd29-mistake",
+      "type": "mcq",
+      "stem_md": "Ahmed writes $\\frac{5}{8} = 1.6$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The division is the wrong way round: it should be $5 \\div 8 = 0.625$."
+        },
+        {
+          "id": "b",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "c",
+          "text_md": "The decimal point is in the wrong place: it should be $0.16$."
+        },
+        {
+          "id": "d",
+          "text_md": "The numbers should be multiplied: it should be $40$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$\\frac{5}{8}$ means $5 \\div 8$, not $8 \\div 5$. A proper fraction is less than $1$, so $1.6$ cannot be right. The answer is $0.625$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "fractions to decimals", "find the mistake"]
+    },
+    {
+      "ref": "fd30-mistake",
+      "type": "mcq",
+      "stem_md": "Youssef writes $\\frac{4}{25} = 6.25$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "The division is the wrong way round: it should be $4 \\div 25 = 0.16$."
+        },
+        {
+          "id": "c",
+          "text_md": "The decimal point is in the wrong place: it should be $0.625$."
+        },
+        {
+          "id": "d",
+          "text_md": "The numbers should be multiplied: it should be $100$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{4}{25}$ means $4 \\div 25$, not $25 \\div 4$. A proper fraction is less than $1$, so $6.25$ cannot be right. The answer is $0.16$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "fractions to decimals", "find the mistake"]
     }
   ],
   "quiz": {
     "title": "Fractions to decimals: quiz",
     "questions": [
       {
-        "ref": "p01-fraction-is-division"
+        "ref": "p01-fraction-is-division",
+        "slot": 1
       },
       {
-        "ref": "p02-nine-twentieths"
+        "ref": "fd01-which-division",
+        "slot": 1
       },
       {
-        "ref": "p03-five-eighths"
+        "ref": "fd02-which-division",
+        "slot": 1
       },
       {
-        "ref": "s01-seventeen-twentieths"
+        "ref": "fd03-which-division",
+        "slot": 1
       },
       {
-        "ref": "p14-build-from-sixteenth"
+        "ref": "p02-nine-twentieths",
+        "slot": 2
+      },
+      {
+        "ref": "s01-seventeen-twentieths",
+        "slot": 2
+      },
+      {
+        "ref": "fd04-equivalent",
+        "slot": 2
+      },
+      {
+        "ref": "fd05-equivalent",
+        "slot": 2
+      },
+      {
+        "ref": "fd06-equivalent",
+        "slot": 2
+      },
+      {
+        "ref": "p03-five-eighths",
+        "slot": 3
+      },
+      {
+        "ref": "fd07-short-division",
+        "slot": 3
+      },
+      {
+        "ref": "fd08-short-division",
+        "slot": 3
+      },
+      {
+        "ref": "fd09-short-division",
+        "slot": 3
+      },
+      {
+        "ref": "fd10-terminating",
+        "slot": 4
+      },
+      {
+        "ref": "fd11-terminating",
+        "slot": 4
+      },
+      {
+        "ref": "fd12-terminating",
+        "slot": 4
+      },
+      {
+        "ref": "p14-build-from-sixteenth",
+        "slot": 5
+      },
+      {
+        "ref": "fd13-unit-fraction",
+        "slot": 5
+      },
+      {
+        "ref": "fd14-unit-fraction",
+        "slot": 5
+      },
+      {
+        "ref": "fd15-unit-fraction",
+        "slot": 5
+      },
+      {
+        "ref": "fd16-improper",
+        "slot": 6
+      },
+      {
+        "ref": "fd17-improper",
+        "slot": 6
+      },
+      {
+        "ref": "fd18-improper",
+        "slot": 6
+      },
+      {
+        "ref": "fd19-order",
+        "slot": 7
+      },
+      {
+        "ref": "fd20-order",
+        "slot": 7
+      },
+      {
+        "ref": "fd21-order",
+        "slot": 7
+      },
+      {
+        "ref": "fd22-context",
+        "slot": 8
+      },
+      {
+        "ref": "fd23-context",
+        "slot": 8
+      },
+      {
+        "ref": "fd24-context",
+        "slot": 8
+      },
+      {
+        "ref": "fd25-larger",
+        "slot": 9
+      },
+      {
+        "ref": "fd26-larger",
+        "slot": 9
+      },
+      {
+        "ref": "fd27-larger",
+        "slot": 9
+      },
+      {
+        "ref": "fd28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "fd29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "fd30-mistake",
+        "slot": 10
       }
     ]
   }

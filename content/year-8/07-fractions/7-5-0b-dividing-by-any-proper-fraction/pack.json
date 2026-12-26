@@ -1,0 +1,749 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Dividing by any proper fraction",
+    "summary": "Divide an integer by a proper fraction with the reciprocal.",
+    "notes_md": "## Remember\n\nTurn the fraction **upside down** and multiply. This is multiplying by the **reciprocal**.\n\n$$7 \\div \\frac{2}{5} = 7 \\times \\frac{5}{2}$$\n\n## Key points\n\n- Turn only the fraction upside down. The integer stays as it is.\n- Change an improper answer to a mixed number in its lowest terms.\n- With a diagram: count the pieces, then make groups. A group that is not full gives the fraction part.\n- The larger the fraction you divide by, the smaller the answer.\n\n## Example\n\n${7 \\div \\frac{2}{5} = \\frac{35}{2} = 17\\frac{1}{2}}$\n\n## Watch out\n\nThe answer must be larger than the integer you started with. If it is smaller, check the reciprocal.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${6 \\div \\frac{2}{7} = 6 \\times \\frac{2}{7}}$",
+        "why_md": "The fraction was not turned upside down.",
+        "right_md": "${6 \\times \\frac{7}{2} = 21}$"
+      },
+      {
+        "wrong_md": "${3 \\div \\frac{2}{5} = 7\\frac{1}{5}}$",
+        "why_md": "$15$ fifths make $7$ groups of $2$ with $1$ left. That is $1$ out of $2$, not $1$ out of $5$.",
+        "right_md": "${\\frac{15}{2} = 7\\frac{1}{2}}$"
+      },
+      {
+        "wrong_md": "${9 \\div \\frac{6}{7} = \\frac{63}{6} = 10\\frac{3}{6}}$",
+        "why_md": "The answer is not in its lowest terms.",
+        "right_md": "${10\\frac{3}{6} = 10\\frac{1}{2}}$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "dr01-reciprocal",
+      "type": "exact",
+      "stem_md": "Write the reciprocal of $\\frac{3}{7}$ as a fraction.",
+      "answer_key": {
+        "accepted": ["7/3"]
+      },
+      "solution_md": "The reciprocal is the fraction turned upside down: $\\frac{7}{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "dr02-reciprocal",
+      "type": "exact",
+      "stem_md": "Write the reciprocal of $\\frac{5}{8}$ as a fraction.",
+      "answer_key": {
+        "accepted": ["8/5"]
+      },
+      "solution_md": "The reciprocal is the fraction turned upside down: $\\frac{8}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "dr03-reciprocal",
+      "type": "exact",
+      "stem_md": "Write the reciprocal of $\\frac{4}{9}$ as a fraction.",
+      "answer_key": {
+        "accepted": ["9/4"]
+      },
+      "solution_md": "The reciprocal is the fraction turned upside down: $\\frac{9}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "dr04-which",
+      "type": "mcq",
+      "stem_md": "Which calculation is the same as $7 \\div \\frac{2}{5}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7 \\times \\frac{5}{2}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$7 \\times \\frac{2}{5}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{7} \\times \\frac{2}{5}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7 \\div \\frac{5}{2}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Turn only the fraction upside down and multiply: $7 \\times \\frac{5}{2}$. The integer stays as it is.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "dr05-which",
+      "type": "mcq",
+      "stem_md": "Which calculation is the same as $6 \\div \\frac{5}{9}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6 \\times \\frac{5}{9}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6 \\times \\frac{9}{5}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{6} \\times \\frac{5}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6 \\div \\frac{9}{5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Turn only the fraction upside down and multiply: $6 \\times \\frac{9}{5}$. The integer stays as it is.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "dr06-which",
+      "type": "mcq",
+      "stem_md": "Which calculation is the same as $11 \\div \\frac{3}{4}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11 \\times \\frac{3}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{11} \\times \\frac{3}{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$11 \\times \\frac{4}{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11 \\div \\frac{4}{3}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Turn only the fraction upside down and multiply: $11 \\times \\frac{4}{3}$. The integer stays as it is.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "dr07-whole",
+      "type": "numeric",
+      "stem_md": "Work out $6 \\div \\frac{3}{5}$.",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $6 \\div \\frac{3}{5} = 6 \\times \\frac{5}{3} = \\frac{30}{3} = 10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "dr08-whole",
+      "type": "numeric",
+      "stem_md": "Work out $8 \\div \\frac{2}{9}$.",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $8 \\div \\frac{2}{9} = 8 \\times \\frac{9}{2} = \\frac{72}{2} = 36$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "dr09-whole",
+      "type": "numeric",
+      "stem_md": "Work out $10 \\div \\frac{5}{6}$.",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $10 \\div \\frac{5}{6} = 10 \\times \\frac{6}{5} = \\frac{60}{5} = 12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "dr10-mixed",
+      "type": "exact",
+      "stem_md": "Work out $5 \\div \\frac{3}{4}$. Give your answer as a mixed number.",
+      "answer_key": {
+        "accepted": ["6 2/3"]
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $5 \\div \\frac{3}{4} = 5 \\times \\frac{4}{3} = \\frac{20}{3}$. Write it as a mixed number: $\\frac{20}{3} = 6\\frac{2}{3}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal", "mixed numbers"]
+    },
+    {
+      "ref": "dr11-mixed",
+      "type": "exact",
+      "stem_md": "Work out $7 \\div \\frac{2}{3}$. Give your answer as a mixed number.",
+      "answer_key": {
+        "accepted": ["10 1/2"]
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $7 \\div \\frac{2}{3} = 7 \\times \\frac{3}{2} = \\frac{21}{2}$. Write it as a mixed number: $\\frac{21}{2} = 10\\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal", "mixed numbers"]
+    },
+    {
+      "ref": "dr12-mixed",
+      "type": "exact",
+      "stem_md": "Work out $8 \\div \\frac{5}{7}$. Give your answer as a mixed number.",
+      "answer_key": {
+        "accepted": ["11 1/5"]
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $8 \\div \\frac{5}{7} = 8 \\times \\frac{7}{5} = \\frac{56}{5}$. Write it as a mixed number: $\\frac{56}{5} = 11\\frac{1}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal", "mixed numbers"]
+    },
+    {
+      "ref": "dr13-lowest-terms",
+      "type": "exact",
+      "stem_md": "Work out $9 \\div \\frac{6}{7}$. Give your answer as a mixed number in its lowest terms.",
+      "answer_key": {
+        "accepted": ["10 1/2"]
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $9 \\div \\frac{6}{7} = 9 \\times \\frac{7}{6} = \\frac{63}{6}$. Simplify: $\\frac{63}{6} = \\frac{21}{2}$. Write it as a mixed number: $\\frac{21}{2} = 10\\frac{1}{2}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal", "mixed numbers"]
+    },
+    {
+      "ref": "dr14-lowest-terms",
+      "type": "exact",
+      "stem_md": "Work out $6 \\div \\frac{4}{5}$. Give your answer as a mixed number in its lowest terms.",
+      "answer_key": {
+        "accepted": ["7 1/2"]
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $6 \\div \\frac{4}{5} = 6 \\times \\frac{5}{4} = \\frac{30}{4}$. Simplify: $\\frac{30}{4} = \\frac{15}{2}$. Write it as a mixed number: $\\frac{15}{2} = 7\\frac{1}{2}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal", "mixed numbers"]
+    },
+    {
+      "ref": "dr15-lowest-terms",
+      "type": "exact",
+      "stem_md": "Work out $14 \\div \\frac{8}{9}$. Give your answer as a mixed number in its lowest terms.",
+      "answer_key": {
+        "accepted": ["15 3/4"]
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $14 \\div \\frac{8}{9} = 14 \\times \\frac{9}{8} = \\frac{126}{8}$. Simplify: $\\frac{126}{8} = \\frac{63}{4}$. Write it as a mixed number: $\\frac{63}{4} = 15\\frac{3}{4}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal", "mixed numbers"]
+    },
+    {
+      "ref": "dr16-groups",
+      "type": "exact",
+      "stem_md": "$3$ bars are cut into fifths. The pieces are put into groups of $2$. How many groups are there? Give your answer as a mixed number: a group that is not full counts as a fraction of a group.",
+      "answer_key": {
+        "accepted": ["7 1/2"]
+      },
+      "solution_md": "There are $3 \\times 5 = 15$ pieces. $15 \\div 2 = 7$ full groups, with $1$ left over out of the $2$ in a group. So there are $7\\frac{1}{2}$ groups: this is $3 \\div \\frac{2}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "diagram"]
+    },
+    {
+      "ref": "dr17-groups",
+      "type": "exact",
+      "stem_md": "$4$ bars are cut into fifths. The pieces are put into groups of $3$. How many groups are there? Give your answer as a mixed number: a group that is not full counts as a fraction of a group.",
+      "answer_key": {
+        "accepted": ["6 2/3"]
+      },
+      "solution_md": "There are $4 \\times 5 = 20$ pieces. $20 \\div 3 = 6$ full groups, with $2$ left over out of the $3$ in a group. So there are $6\\frac{2}{3}$ groups: this is $4 \\div \\frac{3}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "diagram"]
+    },
+    {
+      "ref": "dr18-groups",
+      "type": "exact",
+      "stem_md": "$2$ bars are cut into sevenths. The pieces are put into groups of $3$. How many groups are there? Give your answer as a mixed number: a group that is not full counts as a fraction of a group.",
+      "answer_key": {
+        "accepted": ["4 2/3"]
+      },
+      "solution_md": "There are $2 \\times 7 = 14$ pieces. $14 \\div 3 = 4$ full groups, with $2$ left over out of the $3$ in a group. So there are $4\\frac{2}{3}$ groups: this is $2 \\div \\frac{3}{7}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "diagram"]
+    },
+    {
+      "ref": "dr19-always-larger",
+      "type": "mcq",
+      "stem_md": "Yassir says, \"When I divide an integer by a proper fraction, the answer is always larger than the integer.\" Is he right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No: dividing always makes a number smaller."
+        },
+        {
+          "id": "b",
+          "text_md": "Only when the numerator is $1$."
+        },
+        {
+          "id": "c",
+          "text_md": "Only when the answer is a whole number."
+        },
+        {
+          "id": "d",
+          "text_md": "Yes: a proper fraction is less than $1$, so more than one fits into each whole."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The question is how many of the fraction fit. A proper fraction is less than $1$, so more than one fits into each whole. For example, $6 \\div \\frac{3}{4} = 8$. (The integer here is positive.)",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "explain"]
+    },
+    {
+      "ref": "dr20-larger-fraction",
+      "type": "mcq",
+      "stem_md": "Nadeen divides $12$ by two different proper fractions. Which fraction gives the larger answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The smaller fraction, because more of the smaller pieces fit into $12$."
+        },
+        {
+          "id": "b",
+          "text_md": "The larger fraction, because a larger number gives a larger answer."
+        },
+        {
+          "id": "c",
+          "text_md": "They give the same answer, because both start with $12$."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without a calculator."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Test it: $12 \\div \\frac{1}{4} = 48$ and $12 \\div \\frac{3}{4} = 16$. The smaller fraction gives the larger answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "explain"]
+    },
+    {
+      "ref": "dr21-which-larger",
+      "type": "mcq",
+      "stem_md": "Without working out the answers, decide which is larger.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9 \\div \\frac{5}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9 \\div \\frac{2}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{2}{7}$ is smaller than $\\frac{5}{7}$, so more of them fit into $9$. The answers are $31\\frac{1}{2}$ and $12\\frac{3}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "explain"]
+    },
+    {
+      "ref": "dr22-sequence",
+      "type": "mcq",
+      "stem_md": "Here is a sequence of calculations: $1 \\div \\frac{2}{8}$, $2 \\div \\frac{2}{8}$, $3 \\div \\frac{2}{8}$, ... Which sequence of answers is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8$, $16$, $24$, ..."
+        },
+        {
+          "id": "b",
+          "text_md": "$4$, $8$, $12$, ..."
+        },
+        {
+          "id": "c",
+          "text_md": "$2$, $4$, $6$, ..."
+        },
+        {
+          "id": "d",
+          "text_md": "$4$, $16$, $64$, ..."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$1 \\div \\frac{2}{8} = \\frac{8}{2} = 4$, $2 \\div \\frac{2}{8} = \\frac{16}{2} = 8$ and $3 \\div \\frac{2}{8} = \\frac{24}{2} = 12$. The answers go up by $4$. $\\frac{2}{8}$ is equal to $\\frac{1}{4}$, so dividing by $\\frac{1}{4}$ gives the same sequence.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "sequence"]
+    },
+    {
+      "ref": "dr23-sequence",
+      "type": "mcq",
+      "stem_md": "Here is a sequence of calculations: $1 \\div \\frac{3}{12}$, $2 \\div \\frac{3}{12}$, $3 \\div \\frac{3}{12}$, ... Which sequence of answers is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12$, $24$, $36$, ..."
+        },
+        {
+          "id": "b",
+          "text_md": "$3$, $6$, $9$, ..."
+        },
+        {
+          "id": "c",
+          "text_md": "$4$, $8$, $12$, ..."
+        },
+        {
+          "id": "d",
+          "text_md": "$4$, $16$, $64$, ..."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$1 \\div \\frac{3}{12} = \\frac{12}{3} = 4$, $2 \\div \\frac{3}{12} = \\frac{24}{3} = 8$ and $3 \\div \\frac{3}{12} = \\frac{36}{3} = 12$. The answers go up by $4$. $\\frac{3}{12}$ is equal to $\\frac{1}{4}$, so dividing by $\\frac{1}{4}$ gives the same sequence.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "sequence"]
+    },
+    {
+      "ref": "dr24-sequence",
+      "type": "mcq",
+      "stem_md": "Here is a sequence of calculations: $1 \\div \\frac{2}{10}$, $2 \\div \\frac{2}{10}$, $3 \\div \\frac{2}{10}$, ... Which sequence of answers is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10$, $20$, $30$, ..."
+        },
+        {
+          "id": "b",
+          "text_md": "$2$, $4$, $6$, ..."
+        },
+        {
+          "id": "c",
+          "text_md": "$5$, $25$, $125$, ..."
+        },
+        {
+          "id": "d",
+          "text_md": "$5$, $10$, $15$, ..."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$1 \\div \\frac{2}{10} = \\frac{10}{2} = 5$, $2 \\div \\frac{2}{10} = \\frac{20}{2} = 10$ and $3 \\div \\frac{2}{10} = \\frac{30}{2} = 15$. The answers go up by $5$. $\\frac{2}{10}$ is equal to $\\frac{1}{5}$, so dividing by $\\frac{1}{5}$ gives the same sequence.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "sequence"]
+    },
+    {
+      "ref": "dr25-context",
+      "type": "numeric",
+      "stem_md": "Omar has $9$ kg of flour. One cake needs $\\frac{3}{8}$ kg. How many cakes can he make?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "The question is how many lots of $\\frac{3}{8}$ are in $9$. Turn the fraction upside down and multiply: $9 \\div \\frac{3}{8} = 9 \\times \\frac{8}{3} = \\frac{72}{3} = 24$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal", "context"]
+    },
+    {
+      "ref": "dr26-context",
+      "type": "numeric",
+      "stem_md": "A path is $12$ m long. A stone slab is $\\frac{4}{5}$ m long. How many slabs, end to end, are as long as the path?",
+      "answer_key": {
+        "value": 15
+      },
+      "solution_md": "The question is how many lots of $\\frac{4}{5}$ are in $12$. Turn the fraction upside down and multiply: $12 \\div \\frac{4}{5} = 12 \\times \\frac{5}{4} = \\frac{60}{4} = 15$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal", "context"]
+    },
+    {
+      "ref": "dr27-context",
+      "type": "numeric",
+      "stem_md": "Aya has $4$ litres of paint. One chair needs $\\frac{2}{7}$ of a litre. How many chairs can she paint?",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "The question is how many lots of $\\frac{2}{7}$ are in $4$. Turn the fraction upside down and multiply: $4 \\div \\frac{2}{7} = 4 \\times \\frac{7}{2} = \\frac{28}{2} = 14$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal", "context"]
+    },
+    {
+      "ref": "dr28-mistake",
+      "type": "mcq",
+      "stem_md": "Eslam writes $6 \\div \\frac{2}{7} = 6 \\times \\frac{2}{7} = 1\\frac{5}{7}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The fraction was not turned upside down. The answer is $21$."
+        },
+        {
+          "id": "b",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "c",
+          "text_md": "The integer should be turned upside down. The answer is $\\frac{1}{21}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The integer and the fraction should be added. The answer is $6\\frac{2}{7}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $6 \\div \\frac{2}{7} = 6 \\times \\frac{7}{2} = \\frac{42}{2} = 21$. The answer must be larger than $6$, because $\\frac{2}{7}$ is less than $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "find the mistake"]
+    },
+    {
+      "ref": "dr29-mistake",
+      "type": "mcq",
+      "stem_md": "Rehab writes $10 \\div \\frac{3}{4} = 10 \\times \\frac{3}{4} = 7\\frac{1}{2}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "The fraction was not turned upside down. The answer is $13\\frac{1}{3}$."
+        },
+        {
+          "id": "c",
+          "text_md": "The integer should be turned upside down. The answer is $\\frac{3}{40}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The integer and the fraction should be added. The answer is $10\\frac{3}{4}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $10 \\div \\frac{3}{4} = 10 \\times \\frac{4}{3} = \\frac{40}{3}$. Write it as a mixed number: $\\frac{40}{3} = 13\\frac{1}{3}$. The answer must be larger than $10$, because $\\frac{3}{4}$ is less than $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "find the mistake"]
+    },
+    {
+      "ref": "dr30-mistake",
+      "type": "mcq",
+      "stem_md": "Noha writes $7 \\div \\frac{4}{9} = 7 \\times \\frac{4}{9} = 3\\frac{1}{9}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "The integer should be turned upside down. The answer is $\\frac{4}{63}$."
+        },
+        {
+          "id": "c",
+          "text_md": "The fraction was not turned upside down. The answer is $15\\frac{3}{4}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The integer and the fraction should be added. The answer is $7\\frac{4}{9}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $7 \\div \\frac{4}{9} = 7 \\times \\frac{9}{4} = \\frac{63}{4}$. Write it as a mixed number: $\\frac{63}{4} = 15\\frac{3}{4}$. The answer must be larger than $7$, because $\\frac{4}{9}$ is less than $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "reciprocal", "find the mistake"]
+    },
+    {
+      "ref": "x07-dr-divide-1",
+      "type": "exact",
+      "stem_md": "Work out $9 \\div \\frac{6}{11}$. Give your answer as a mixed number in its lowest terms.",
+      "answer_key": {
+        "accepted": ["16 1/2"]
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $9 \\div \\frac{6}{11} = 9 \\times \\frac{11}{6} = \\frac{99}{6}$. Simplify: $\\frac{99}{6} = \\frac{33}{2}$. Write it as a mixed number: $\\frac{33}{2} = 16\\frac{1}{2}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal"]
+    },
+    {
+      "ref": "x07-dr-divide-2",
+      "type": "exact",
+      "stem_md": "Work out $14 \\div \\frac{4}{9}$. Give your answer as a mixed number in its lowest terms.",
+      "answer_key": {
+        "accepted": ["31 1/2"]
+      },
+      "solution_md": "Turn the fraction upside down and multiply: $14 \\div \\frac{4}{9} = 14 \\times \\frac{9}{4} = \\frac{126}{4}$. Simplify: $\\frac{126}{4} = \\frac{63}{2}$. Write it as a mixed number: $\\frac{63}{2} = 31\\frac{1}{2}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "reciprocal"]
+    }
+  ],
+  "quiz": {
+    "title": "Dividing by any proper fraction: quiz",
+    "questions": [
+      {
+        "ref": "dr01-reciprocal",
+        "slot": 1
+      },
+      {
+        "ref": "dr02-reciprocal",
+        "slot": 1
+      },
+      {
+        "ref": "dr03-reciprocal",
+        "slot": 1
+      },
+      {
+        "ref": "dr04-which",
+        "slot": 2
+      },
+      {
+        "ref": "dr05-which",
+        "slot": 2
+      },
+      {
+        "ref": "dr06-which",
+        "slot": 2
+      },
+      {
+        "ref": "dr07-whole",
+        "slot": 3
+      },
+      {
+        "ref": "dr08-whole",
+        "slot": 3
+      },
+      {
+        "ref": "dr09-whole",
+        "slot": 3
+      },
+      {
+        "ref": "dr10-mixed",
+        "slot": 4
+      },
+      {
+        "ref": "dr11-mixed",
+        "slot": 4
+      },
+      {
+        "ref": "dr12-mixed",
+        "slot": 4
+      },
+      {
+        "ref": "dr13-lowest-terms",
+        "slot": 5
+      },
+      {
+        "ref": "dr14-lowest-terms",
+        "slot": 5
+      },
+      {
+        "ref": "dr15-lowest-terms",
+        "slot": 5
+      },
+      {
+        "ref": "dr16-groups",
+        "slot": 6
+      },
+      {
+        "ref": "dr17-groups",
+        "slot": 6
+      },
+      {
+        "ref": "dr18-groups",
+        "slot": 6
+      },
+      {
+        "ref": "dr19-always-larger",
+        "slot": 7
+      },
+      {
+        "ref": "dr20-larger-fraction",
+        "slot": 7
+      },
+      {
+        "ref": "dr21-which-larger",
+        "slot": 7
+      },
+      {
+        "ref": "dr22-sequence",
+        "slot": 8
+      },
+      {
+        "ref": "dr23-sequence",
+        "slot": 8
+      },
+      {
+        "ref": "dr24-sequence",
+        "slot": 8
+      },
+      {
+        "ref": "dr25-context",
+        "slot": 9
+      },
+      {
+        "ref": "dr26-context",
+        "slot": 9
+      },
+      {
+        "ref": "dr27-context",
+        "slot": 9
+      },
+      {
+        "ref": "dr28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "dr29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "dr30-mistake",
+        "slot": 10
+      }
+    ]
+  }
+}

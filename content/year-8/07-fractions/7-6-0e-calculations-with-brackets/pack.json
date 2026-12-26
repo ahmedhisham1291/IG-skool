@@ -1,0 +1,723 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Fraction calculations with brackets",
+    "summary": "Work out the bracket first in a calculation with fractions.",
+    "notes_md": "## Remember\n\nOrder of operations: **brackets first**, then indices, then division and multiplication, then addition and subtraction.\n\n## Key points\n\n- Work out the bracket and leave it as an improper fraction if it is more than $1$.\n- Multiply the numerators and multiply the denominators.\n- Two brackets? Work out each one first.\n- Write some steps down when the question is hard.\n\n## Example\n\n${\\frac{3}{5} \\times \\left(\\frac{1}{2} + \\frac{1}{3}\\right) = \\frac{3}{5} \\times \\frac{5}{6}}$\n\n${= \\frac{15}{30} = \\frac{1}{2}}$\n\n## Watch out\n\nIn a bracket you still need a common denominator: ${\\frac{5}{6} - \\frac{1}{2}}$ is ${\\frac{2}{6}}$, not ${\\frac{4}{4}}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{3}{4} \\times \\left(\\frac{1}{2} + \\frac{5}{6}\\right) = \\frac{3}{8} + \\frac{5}{6}}$",
+        "why_md": "The multiplication was done before the bracket.",
+        "right_md": "${\\frac{3}{4} \\times \\frac{4}{3} = 1}$"
+      },
+      {
+        "wrong_md": "${\\frac{4}{5} - \\frac{1}{3} = \\frac{3}{2}}$ inside a bracket.",
+        "why_md": "The denominators were subtracted. Use a common denominator.",
+        "right_md": "${\\frac{12}{15} - \\frac{5}{15} = \\frac{7}{15}}$"
+      },
+      {
+        "wrong_md": "${\\frac{7}{8} - \\left(\\frac{1}{2} + \\frac{1}{4}\\right) = \\frac{7}{8} - \\frac{1}{2} + \\frac{1}{4}}$",
+        "why_md": "The whole bracket is taken away, not only ${\\frac{1}{2}}$.",
+        "right_md": "${\\frac{7}{8} - \\frac{3}{4} = \\frac{1}{8}}$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "bf01-what-first",
+      "type": "mcq",
+      "stem_md": "What do you work out first in $\\frac{3}{4} \\times \\left(\\frac{1}{2} + \\frac{1}{3}\\right)$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{2} + \\frac{1}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{4} \\times \\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{4} \\times \\frac{1}{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "It does not matter."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Brackets come first: $\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$. Then multiply: $\\frac{3}{4} \\times \\frac{5}{6} = \\frac{5}{8}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf02-what-first",
+      "type": "mcq",
+      "stem_md": "What do you work out first in $\\frac{2}{5} \\times \\left(\\frac{5}{6} - \\frac{1}{4}\\right)$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{2}{5} \\times \\frac{5}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{5}{6} - \\frac{1}{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{2}{5} \\times \\frac{1}{4}$"
+        },
+        {
+          "id": "d",
+          "text_md": "It does not matter."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Brackets come first: $\\frac{5}{6} - \\frac{1}{4} = \\frac{10}{12} - \\frac{3}{12} = \\frac{7}{12}$. Then multiply: $\\frac{2}{5} \\times \\frac{7}{12} = \\frac{7}{30}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf03-what-first",
+      "type": "mcq",
+      "stem_md": "What do you work out first in $\\frac{4}{7} \\times \\left(\\frac{2}{3} + \\frac{1}{6}\\right)$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{7} \\times \\frac{2}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{4}{7} \\times \\frac{1}{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{2}{3} + \\frac{1}{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "It does not matter."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Brackets come first: $\\frac{2}{3} + \\frac{1}{6} = \\frac{4}{6} + \\frac{1}{6} = \\frac{5}{6}$. Then multiply: $\\frac{4}{7} \\times \\frac{5}{6} = \\frac{10}{21}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf04-integer-times",
+      "type": "numeric",
+      "stem_md": "Work out $8 \\times \\left(\\frac{7}{8} - \\frac{3}{8}\\right)$.",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "Brackets come first: $\\frac{7}{8} - \\frac{3}{8} = \\frac{4}{8} = \\frac{1}{2}$. Then $8 \\times \\frac{1}{2} = 4$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf05-integer-times",
+      "type": "numeric",
+      "stem_md": "Work out $20 \\times \\left(\\frac{4}{5} - \\frac{1}{4}\\right)$.",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "Brackets come first: $\\frac{4}{5} - \\frac{1}{4} = \\frac{16}{20} - \\frac{5}{20} = \\frac{11}{20}$. Then $20 \\times \\frac{11}{20} = 11$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf06-integer-times",
+      "type": "numeric",
+      "stem_md": "Work out $18 \\times \\left(\\frac{5}{6} - \\frac{2}{9}\\right)$.",
+      "answer_key": {
+        "value": 11
+      },
+      "solution_md": "Brackets come first: $\\frac{5}{6} - \\frac{2}{9} = \\frac{15}{18} - \\frac{4}{18} = \\frac{11}{18}$. Then $18 \\times \\frac{11}{18} = 11$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf07-fraction-times",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{3}{5} \\times \\left(\\frac{1}{2} + \\frac{1}{3}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/2"]
+      },
+      "solution_md": "Brackets come first: $\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$. Then multiply the numerators and multiply the denominators: $\\frac{3}{5} \\times \\frac{5}{6} = \\frac{15}{30} = \\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf08-fraction-times",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{4}{9} \\times \\left(\\frac{3}{4} + \\frac{3}{8}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/2"]
+      },
+      "solution_md": "Brackets come first: $\\frac{3}{4} + \\frac{3}{8} = \\frac{6}{8} + \\frac{3}{8} = \\frac{9}{8}$. Then multiply the numerators and multiply the denominators: $\\frac{4}{9} \\times \\frac{9}{8} = \\frac{36}{72} = \\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf09-fraction-times",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{2}{7} \\times \\left(\\frac{5}{6} + \\frac{1}{3}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/3"]
+      },
+      "solution_md": "Brackets come first: $\\frac{5}{6} + \\frac{1}{3} = \\frac{5}{6} + \\frac{2}{6} = \\frac{7}{6}$. Then multiply the numerators and multiply the denominators: $\\frac{2}{7} \\times \\frac{7}{6} = \\frac{14}{42} = \\frac{1}{3}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf10-integer-divided",
+      "type": "exact",
+      "stem_md": "Work out $6 \\div \\left(\\frac{1}{5} + \\frac{2}{5}\\right)$. Give your answer as a whole number.",
+      "answer_key": {
+        "accepted": ["10"]
+      },
+      "solution_md": "Brackets come first: $\\frac{1}{5} + \\frac{2}{5} = \\frac{3}{5}$. Then $6 \\div \\frac{3}{5} = 6 \\times 5 \\div 3 = 10$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations", "dividing"]
+    },
+    {
+      "ref": "bf11-integer-divided",
+      "type": "exact",
+      "stem_md": "Work out $5 \\div \\left(\\frac{1}{2} + \\frac{1}{8}\\right)$. Give your answer as a whole number.",
+      "answer_key": {
+        "accepted": ["8"]
+      },
+      "solution_md": "Brackets come first: $\\frac{1}{2} + \\frac{1}{8} = \\frac{4}{8} + \\frac{1}{8} = \\frac{5}{8}$. Then $5 \\div \\frac{5}{8} = 5 \\times 8 \\div 5 = 8$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations", "dividing"]
+    },
+    {
+      "ref": "bf12-integer-divided",
+      "type": "exact",
+      "stem_md": "Work out $7 \\div \\left(\\frac{1}{6} + \\frac{1}{4}\\right)$. Give your answer as a mixed number.",
+      "answer_key": {
+        "accepted": ["16 4/5"]
+      },
+      "solution_md": "Brackets come first: $\\frac{1}{6} + \\frac{1}{4} = \\frac{2}{12} + \\frac{3}{12} = \\frac{5}{12}$. Then $7 \\div \\frac{5}{12} = 7 \\times 12 \\div 5 = 16\\frac{4}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations", "dividing"]
+    },
+    {
+      "ref": "bf13-fraction-minus",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{7}{8} - \\left(\\frac{1}{2} + \\frac{1}{4}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/8"]
+      },
+      "solution_md": "Brackets come first: $\\frac{1}{2} + \\frac{1}{4} = \\frac{2}{4} + \\frac{1}{4} = \\frac{3}{4}$. Then $\\frac{7}{8} - \\frac{3}{4} = \\frac{7}{8} - \\frac{6}{8} = \\frac{1}{8}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf14-fraction-minus",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{9}{10} - \\left(\\frac{3}{5} - \\frac{1}{2}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["4/5"]
+      },
+      "solution_md": "Brackets come first: $\\frac{3}{5} - \\frac{1}{2} = \\frac{6}{10} - \\frac{5}{10} = \\frac{1}{10}$. Then $\\frac{9}{10} - \\frac{1}{10} = \\frac{8}{10} = \\frac{4}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf15-fraction-minus",
+      "type": "exact",
+      "stem_md": "Work out $\\frac{5}{6} - \\left(\\frac{3}{4} - \\frac{1}{3}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["5/12"]
+      },
+      "solution_md": "Brackets come first: $\\frac{3}{4} - \\frac{1}{3} = \\frac{9}{12} - \\frac{4}{12} = \\frac{5}{12}$. Then $\\frac{5}{6} - \\frac{5}{12} = \\frac{10}{12} - \\frac{5}{12} = \\frac{5}{12}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf16-two-brackets",
+      "type": "exact",
+      "stem_md": "Work out $\\left(\\frac{1}{3} + \\frac{1}{2}\\right) \\times \\left(\\frac{3}{5} - \\frac{1}{5}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/3"]
+      },
+      "solution_md": "Work out each bracket first: $\\frac{1}{3} + \\frac{1}{2} = \\frac{2}{6} + \\frac{3}{6} = \\frac{5}{6}$ and $\\frac{3}{5} - \\frac{1}{5} = \\frac{2}{5}$. Then multiply: $\\frac{5}{6} \\times \\frac{2}{5} = \\frac{10}{30} = \\frac{1}{3}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "order of operations", "multi-step"]
+    },
+    {
+      "ref": "bf17-two-brackets",
+      "type": "exact",
+      "stem_md": "Work out $\\left(\\frac{3}{8} + \\frac{1}{4}\\right) \\times \\left(\\frac{7}{10} - \\frac{1}{2}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/8"]
+      },
+      "solution_md": "Work out each bracket first: $\\frac{3}{8} + \\frac{1}{4} = \\frac{3}{8} + \\frac{2}{8} = \\frac{5}{8}$ and $\\frac{7}{10} - \\frac{1}{2} = \\frac{7}{10} - \\frac{5}{10} = \\frac{2}{10} = \\frac{1}{5}$. Then multiply: $\\frac{5}{8} \\times \\frac{1}{5} = \\frac{5}{40} = \\frac{1}{8}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "order of operations", "multi-step"]
+    },
+    {
+      "ref": "bf18-two-brackets",
+      "type": "exact",
+      "stem_md": "Work out $\\left(\\frac{2}{3} + \\frac{1}{9}\\right) \\times \\left(\\frac{5}{7} - \\frac{2}{7}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/3"]
+      },
+      "solution_md": "Work out each bracket first: $\\frac{2}{3} + \\frac{1}{9} = \\frac{6}{9} + \\frac{1}{9} = \\frac{7}{9}$ and $\\frac{5}{7} - \\frac{2}{7} = \\frac{3}{7}$. Then multiply: $\\frac{7}{9} \\times \\frac{3}{7} = \\frac{21}{63} = \\frac{1}{3}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "order of operations", "multi-step"]
+    },
+    {
+      "ref": "bf19-mixed-in-brackets",
+      "type": "exact",
+      "stem_md": "Work out $\\left(2\\frac{1}{4} + 3\\frac{3}{4}\\right) \\div \\frac{1}{2}$. Give your answer as a whole number.",
+      "answer_key": {
+        "accepted": ["12"]
+      },
+      "solution_md": "Brackets come first: $2\\frac{1}{4} + 3\\frac{3}{4} = 6$. Then $6 \\div \\frac{1}{2} = 6 \\times 2 \\div 1 = 12$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "fraction strategies",
+        "order of operations",
+        "mixed numbers",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "bf20-mixed-in-brackets",
+      "type": "exact",
+      "stem_md": "Work out $\\left(5\\frac{2}{3} + 4\\frac{1}{3}\\right) \\div \\frac{5}{8}$. Give your answer as a whole number.",
+      "answer_key": {
+        "accepted": ["16"]
+      },
+      "solution_md": "Brackets come first: $5\\frac{2}{3} + 4\\frac{1}{3} = 10$. Then $10 \\div \\frac{5}{8} = 10 \\times 8 \\div 5 = 16$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "fraction strategies",
+        "order of operations",
+        "mixed numbers",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "bf21-mixed-in-brackets",
+      "type": "exact",
+      "stem_md": "Work out $\\left(1\\frac{3}{5} + 2\\frac{2}{5}\\right) \\div \\frac{2}{3}$. Give your answer as a whole number.",
+      "answer_key": {
+        "accepted": ["6"]
+      },
+      "solution_md": "Brackets come first: $1\\frac{3}{5} + 2\\frac{2}{5} = 4$. Then $4 \\div \\frac{2}{3} = 4 \\times 3 \\div 2 = 6$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "fraction strategies",
+        "order of operations",
+        "mixed numbers",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "bf22-mixed-difference",
+      "type": "exact",
+      "stem_md": "Work out $3 \\times \\left(4\\frac{2}{3} - \\frac{1}{2}\\right)$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["12 1/2"]
+      },
+      "solution_md": "Brackets come first: $4\\frac{2}{3} - \\frac{1}{2} = 4\\frac{1}{6}$. Then $3 \\times 4\\frac{1}{6} = 12\\frac{1}{2}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "fraction strategies",
+        "order of operations",
+        "mixed numbers",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "bf23-mixed-difference",
+      "type": "exact",
+      "stem_md": "Work out $4 \\times \\left(2\\frac{3}{4} - \\frac{1}{8}\\right)$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["10 1/2"]
+      },
+      "solution_md": "Brackets come first: $2\\frac{3}{4} - \\frac{1}{8} = 2\\frac{5}{8}$. Then $4 \\times 2\\frac{5}{8} = 10\\frac{1}{2}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "fraction strategies",
+        "order of operations",
+        "mixed numbers",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "bf24-mixed-difference",
+      "type": "exact",
+      "stem_md": "Work out $5 \\times \\left(3\\frac{4}{5} - \\frac{3}{10}\\right)$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["17 1/2"]
+      },
+      "solution_md": "Brackets come first: $3\\frac{4}{5} - \\frac{3}{10} = 3\\frac{1}{2}$. Then $5 \\times 3\\frac{1}{2} = 17\\frac{1}{2}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "fraction strategies",
+        "order of operations",
+        "mixed numbers",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "bf25-with-and-without",
+      "type": "mcq",
+      "stem_md": "What is the difference between $6 \\times \\left(\\frac{2}{3} + \\frac{1}{2}\\right)$ and $6 \\times \\frac{2}{3} + \\frac{1}{2}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no difference: both are $7$."
+        },
+        {
+          "id": "b",
+          "text_md": "There is no difference: both are $4\\frac{1}{2}$."
+        },
+        {
+          "id": "c",
+          "text_md": "The first is $4\\frac{1}{2}$ and the second is $7$."
+        },
+        {
+          "id": "d",
+          "text_md": "The first is $7$ and the second is $4\\frac{1}{2}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "With brackets, work out the bracket first: $\\frac{2}{3} + \\frac{1}{2} = \\frac{4}{6} + \\frac{3}{6} = \\frac{7}{6}$, and $6 \\times \\frac{7}{6} = 7$. Without brackets, multiply first: $6 \\times \\frac{2}{3} = 4$, then $4 + \\frac{1}{2} = 4\\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf26-with-and-without",
+      "type": "mcq",
+      "stem_md": "What is the difference between $12 \\times \\left(\\frac{3}{4} - \\frac{1}{6}\\right)$ and $12 \\times \\frac{3}{4} - \\frac{1}{6}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The first is $7$ and the second is $8\\frac{5}{6}$."
+        },
+        {
+          "id": "b",
+          "text_md": "There is no difference: both are $7$."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no difference: both are $8\\frac{5}{6}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The first is $8\\frac{5}{6}$ and the second is $7$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "With brackets, work out the bracket first: $\\frac{3}{4} - \\frac{1}{6} = \\frac{9}{12} - \\frac{2}{12} = \\frac{7}{12}$, and $12 \\times \\frac{7}{12} = 7$. Without brackets, multiply first: $12 \\times \\frac{3}{4} = 9$, then $9 - \\frac{1}{6} = 8\\frac{5}{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf27-with-and-without",
+      "type": "mcq",
+      "stem_md": "What is the difference between $10 \\times \\left(\\frac{4}{5} - \\frac{1}{2}\\right)$ and $10 \\times \\frac{4}{5} - \\frac{1}{2}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no difference: both are $3$."
+        },
+        {
+          "id": "b",
+          "text_md": "The first is $3$ and the second is $7\\frac{1}{2}$."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no difference: both are $7\\frac{1}{2}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The first is $7\\frac{1}{2}$ and the second is $3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "With brackets, work out the bracket first: $\\frac{4}{5} - \\frac{1}{2} = \\frac{8}{10} - \\frac{5}{10} = \\frac{3}{10}$, and $10 \\times \\frac{3}{10} = 3$. Without brackets, multiply first: $10 \\times \\frac{4}{5} = 8$, then $8 - \\frac{1}{2} = 7\\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "order of operations"]
+    },
+    {
+      "ref": "bf28-mistake",
+      "type": "mcq",
+      "stem_md": "Omar works out $\\frac{1}{2} \\times \\left(\\frac{4}{5} - \\frac{1}{3}\\right)$. First step: \"$\\frac{4}{5} - \\frac{1}{3} = \\frac{3}{2}$.\" What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "The multiplication should be done before the bracket."
+        },
+        {
+          "id": "c",
+          "text_md": "The denominators were subtracted. The bracket is $\\frac{7}{15}$ and the answer is $\\frac{7}{30}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The fractions in the bracket should be added."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Fractions need a common denominator before you subtract: $\\frac{4}{5} - \\frac{1}{3} = \\frac{12}{15} - \\frac{5}{15} = \\frac{7}{15}$. Then $\\frac{1}{2} \\times \\frac{7}{15} = \\frac{7}{30}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "order of operations", "find the mistake"]
+    },
+    {
+      "ref": "bf29-mistake",
+      "type": "mcq",
+      "stem_md": "Talia works out $\\frac{2}{3} \\times \\left(\\frac{7}{8} - \\frac{3}{4}\\right)$. First step: \"$\\frac{7}{8} - \\frac{3}{4} = \\frac{4}{4}$.\" What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "The multiplication should be done before the bracket."
+        },
+        {
+          "id": "c",
+          "text_md": "The fractions in the bracket should be added."
+        },
+        {
+          "id": "d",
+          "text_md": "The denominators were subtracted. The bracket is $\\frac{1}{8}$ and the answer is $\\frac{1}{12}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Fractions need a common denominator before you subtract: $\\frac{7}{8} - \\frac{3}{4} = \\frac{7}{8} - \\frac{6}{8} = \\frac{1}{8}$. Then $\\frac{2}{3} \\times \\frac{1}{8} = \\frac{1}{12}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "order of operations", "find the mistake"]
+    },
+    {
+      "ref": "bf30-mistake",
+      "type": "mcq",
+      "stem_md": "Hussein works out $\\frac{3}{4} \\times \\left(\\frac{5}{6} - \\frac{1}{2}\\right)$. First step: \"$\\frac{5}{6} - \\frac{1}{2} = \\frac{4}{4}$.\" What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The denominators were subtracted. The bracket is $\\frac{1}{3}$ and the answer is $\\frac{1}{4}$."
+        },
+        {
+          "id": "b",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "c",
+          "text_md": "The multiplication should be done before the bracket."
+        },
+        {
+          "id": "d",
+          "text_md": "The fractions in the bracket should be added."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Fractions need a common denominator before you subtract: $\\frac{5}{6} - \\frac{1}{2} = \\frac{5}{6} - \\frac{3}{6} = \\frac{2}{6} = \\frac{1}{3}$. Then $\\frac{3}{4} \\times \\frac{1}{3} = \\frac{1}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "order of operations", "find the mistake"]
+    },
+    {
+      "ref": "x07-bf-two-brackets",
+      "type": "exact",
+      "stem_md": "Work out $\\left(\\frac{1}{4} + \\frac{1}{2}\\right) \\times \\left(\\frac{5}{6} - \\frac{1}{6}\\right)$. Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/2"]
+      },
+      "solution_md": "Work out each bracket first: $\\frac{1}{4} + \\frac{1}{2} = \\frac{1}{4} + \\frac{2}{4} = \\frac{3}{4}$ and $\\frac{5}{6} - \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3}$. Then multiply: $\\frac{3}{4} \\times \\frac{2}{3} = \\frac{6}{12} = \\frac{1}{2}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "order of operations", "multi-step"]
+    }
+  ],
+  "quiz": {
+    "title": "Fraction calculations with brackets: quiz",
+    "questions": [
+      {
+        "ref": "bf01-what-first",
+        "slot": 1
+      },
+      {
+        "ref": "bf02-what-first",
+        "slot": 1
+      },
+      {
+        "ref": "bf03-what-first",
+        "slot": 1
+      },
+      {
+        "ref": "bf04-integer-times",
+        "slot": 2
+      },
+      {
+        "ref": "bf05-integer-times",
+        "slot": 2
+      },
+      {
+        "ref": "bf06-integer-times",
+        "slot": 2
+      },
+      {
+        "ref": "bf07-fraction-times",
+        "slot": 3
+      },
+      {
+        "ref": "bf08-fraction-times",
+        "slot": 3
+      },
+      {
+        "ref": "bf09-fraction-times",
+        "slot": 3
+      },
+      {
+        "ref": "bf10-integer-divided",
+        "slot": 4
+      },
+      {
+        "ref": "bf11-integer-divided",
+        "slot": 4
+      },
+      {
+        "ref": "bf12-integer-divided",
+        "slot": 4
+      },
+      {
+        "ref": "bf13-fraction-minus",
+        "slot": 5
+      },
+      {
+        "ref": "bf14-fraction-minus",
+        "slot": 5
+      },
+      {
+        "ref": "bf15-fraction-minus",
+        "slot": 5
+      },
+      {
+        "ref": "bf16-two-brackets",
+        "slot": 6
+      },
+      {
+        "ref": "bf17-two-brackets",
+        "slot": 6
+      },
+      {
+        "ref": "bf18-two-brackets",
+        "slot": 6
+      },
+      {
+        "ref": "bf19-mixed-in-brackets",
+        "slot": 7
+      },
+      {
+        "ref": "bf20-mixed-in-brackets",
+        "slot": 7
+      },
+      {
+        "ref": "bf21-mixed-in-brackets",
+        "slot": 7
+      },
+      {
+        "ref": "bf22-mixed-difference",
+        "slot": 8
+      },
+      {
+        "ref": "bf23-mixed-difference",
+        "slot": 8
+      },
+      {
+        "ref": "bf24-mixed-difference",
+        "slot": 8
+      },
+      {
+        "ref": "bf25-with-and-without",
+        "slot": 9
+      },
+      {
+        "ref": "bf26-with-and-without",
+        "slot": 9
+      },
+      {
+        "ref": "bf27-with-and-without",
+        "slot": 9
+      },
+      {
+        "ref": "bf28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "bf29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "bf30-mistake",
+        "slot": 10
+      }
+    ]
+  }
+}

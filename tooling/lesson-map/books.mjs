@@ -1175,35 +1175,71 @@ export const BOOKS = [
           {
             number: '7.2',
             title: 'Ordering fractions',
-            lessons: one('a', 'Ordering fractions', 'Order positive and negative fractions.'),
+            lessons: [
+              L(
+                'a',
+                'Comparing fractions with a common denominator',
+                'Compare and order fractions by writing them with a common denominator.',
+              ),
+              L(
+                'b',
+                'Comparing fractions with decimals',
+                'Use division to write fractions as decimals or percentages, then compare them.',
+              ),
+              L(
+                'c',
+                'Ordering negative fractions',
+                'Compare and order negative fractions and mixed numbers.',
+              ),
+            ],
           },
           {
             number: '7.3',
             title: 'Subtracting mixed numbers',
-            lessons: one(
-              'a',
-              'Subtracting mixed numbers',
-              'Subtract one mixed number from another.',
-            ),
+            lessons: [
+              L(
+                'a',
+                'Subtracting mixed numbers',
+                'Subtract mixed numbers with the same denominator.',
+              ),
+              L(
+                'b',
+                'Subtracting with different denominators',
+                'Subtract mixed numbers with different denominators and check with an estimate.',
+              ),
+            ],
           },
           {
             number: '7.4',
             title: 'Multiplying an integer by a mixed number',
-            lessons: one(
-              'a',
-              'Multiplying by a mixed number',
-              'Multiply an integer by a mixed number by partitioning.',
-            ),
+            lessons: [
+              L(
+                'a',
+                'Multiplying by a mixed number',
+                'Multiply an integer by a mixed number by partitioning.',
+              ),
+              L(
+                'b',
+                'Multiplying with an improper fraction part',
+                'Multiply by a mixed number when the fraction part comes to more than one whole.',
+              ),
+            ],
           },
           {
             number: '7.5',
             title: 'Dividing an integer by a fraction',
-            lessons: one(
-              'a',
-              'Dividing by a fraction',
-              'Divide an integer by a proper fraction.',
-              F79,
-            ),
+            lessons: [
+              L(
+                'a',
+                'Dividing by a unit fraction',
+                'Divide an integer by a unit fraction by asking how many fit.',
+              ),
+              L(
+                'b',
+                'Dividing by any proper fraction',
+                'Divide an integer by a proper fraction with the reciprocal.',
+              ),
+            ],
           },
           {
             number: '7.6',
@@ -1226,6 +1262,16 @@ export const BOOKS = [
                 'The distributive law with fractions',
                 'Take out a common factor to make a fraction calculation easier.',
                 { from: F79 },
+              ),
+              L(
+                'd',
+                'Dividing by a fraction mentally',
+                'Divide an integer by a fraction in your head: times the denominator, divided by the numerator.',
+              ),
+              L(
+                'e',
+                'Fraction calculations with brackets',
+                'Work out the bracket first in a calculation with fractions.',
               ),
             ],
           },

@@ -4,7 +4,24 @@
   "lesson": {
     "title": "Multiplying by a mixed number",
     "summary": "Multiply an integer by a mixed number by partitioning.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nUse **partitioning**: multiply the whole part and the fraction part, then add.\n\n$$3\\frac{1}{4} \\times 8 = 3 \\times 8 + \\frac{1}{4} \\times 8$$\n\n## Key points\n\n- Estimate first: round the mixed number to the nearest whole number.\n- For the fraction part, divide by the denominator, then multiply by the numerator.\n- Area of a rectangle is length times width.\n- Total is the **mean** times how many there are.\n\n## Example\n\n${2\\frac{2}{3} \\times 12 = 2 \\times 12 + \\frac{2}{3} \\times 12}$\n\n${= 24 + 8 = 32}$. The estimate is ${3 \\times 12 = 36}$.\n\n## Watch out\n\nMultiply **both** parts: ${5\\frac{1}{3} \\times 12}$ is $64$, not ${60\\frac{1}{3}}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${5\\frac{1}{3} \\times 12 = 60\\frac{1}{3}}$",
+        "why_md": "Only the whole part was multiplied.",
+        "right_md": "${60 + 4 = 64}$"
+      },
+      {
+        "wrong_md": "${\\frac{3}{4} \\times 20 = 60}$",
+        "why_md": "The division by the denominator was forgotten.",
+        "right_md": "${20 \\div 4 = 5}$ and ${3 \\times 5 = 15}$"
+      },
+      {
+        "wrong_md": "${2\\frac{2}{3} \\times 12 = 2 \\times 12 \\times \\frac{2}{3}}$",
+        "why_md": "The two parts are added, not multiplied.",
+        "right_md": "${2 \\times 12 + \\frac{2}{3} \\times 12 = 32}$"
+      }
+    ]
   },
   "questions": [
     {
@@ -42,6 +59,706 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "fraction strategies", "partitioning", "mixed numbers"]
+    },
+    {
+      "ref": "mp01-partition",
+      "type": "mcq",
+      "stem_md": "Which calculation is the same as $3\\frac{1}{4} \\times 8$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3 \\times 8 + \\frac{1}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3 + \\frac{1}{4} \\times 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3 \\times 8 + 4 \\times 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3 \\times 8 + \\frac{1}{4} \\times 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$3\\frac{1}{4}$ means $3 + \\frac{1}{4}$. Both parts are multiplied by $8$: $3 \\times 8 + \\frac{1}{4} \\times 8 = 26$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp02-partition",
+      "type": "mcq",
+      "stem_md": "Which calculation is the same as $5\\frac{1}{2} \\times 6$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5 \\times 6 + \\frac{1}{2} \\times 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 \\times 6 + \\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5 + \\frac{1}{2} \\times 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 \\times 6 + 2 \\times 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$5\\frac{1}{2}$ means $5 + \\frac{1}{2}$. Both parts are multiplied by $6$: $5 \\times 6 + \\frac{1}{2} \\times 6 = 33$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp03-partition",
+      "type": "mcq",
+      "stem_md": "Which calculation is the same as $2\\frac{1}{3} \\times 9$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 \\times 9 + \\frac{1}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2 \\times 9 + \\frac{1}{3} \\times 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2 + \\frac{1}{3} \\times 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\times 9 + 3 \\times 9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$2\\frac{1}{3}$ means $2 + \\frac{1}{3}$. Both parts are multiplied by $9$: $2 \\times 9 + \\frac{1}{3} \\times 9 = 21$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp04-fraction-part",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{3}{4} \\times 20$.",
+      "answer_key": {
+        "value": 15
+      },
+      "solution_md": "Divide by the denominator: $20 \\div 4 = 5$. Multiply by the numerator: $3 \\times 5 = 15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp05-fraction-part",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{2}{5} \\times 15$.",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "Divide by the denominator: $15 \\div 5 = 3$. Multiply by the numerator: $2 \\times 3 = 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp06-fraction-part",
+      "type": "numeric",
+      "stem_md": "Work out $\\frac{5}{6} \\times 18$.",
+      "answer_key": {
+        "value": 15
+      },
+      "solution_md": "Divide by the denominator: $18 \\div 6 = 3$. Multiply by the numerator: $5 \\times 3 = 15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp07-unit-part",
+      "type": "numeric",
+      "stem_md": "Work out $4\\frac{1}{2} \\times 14$.",
+      "answer_key": {
+        "value": 63
+      },
+      "solution_md": "Partition: $4\\frac{1}{2} \\times 14 = 4 \\times 14 + \\frac{1}{2} \\times 14$. $4 \\times 14 = 56$ and $\\frac{1}{2} \\times 14 = 7$, so the total is $56 + 7 = 63$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp08-unit-part",
+      "type": "numeric",
+      "stem_md": "Work out $6\\frac{1}{4} \\times 12$.",
+      "answer_key": {
+        "value": 75
+      },
+      "solution_md": "Partition: $6\\frac{1}{4} \\times 12 = 6 \\times 12 + \\frac{1}{4} \\times 12$. $6 \\times 12 = 72$ and $\\frac{1}{4} \\times 12 = 3$, so the total is $72 + 3 = 75$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp09-unit-part",
+      "type": "numeric",
+      "stem_md": "Work out $3\\frac{1}{5} \\times 20$.",
+      "answer_key": {
+        "value": 64
+      },
+      "solution_md": "Partition: $3\\frac{1}{5} \\times 20 = 3 \\times 20 + \\frac{1}{5} \\times 20$. $3 \\times 20 = 60$ and $\\frac{1}{5} \\times 20 = 4$, so the total is $60 + 4 = 64$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp10-whole-answer",
+      "type": "numeric",
+      "stem_md": "Work out $2\\frac{2}{3} \\times 12$.",
+      "answer_key": {
+        "value": 32
+      },
+      "solution_md": "Partition: $2\\frac{2}{3} \\times 12 = 2 \\times 12 + \\frac{2}{3} \\times 12$. $2 \\times 12 = 24$ and $\\frac{2}{3} \\times 12 = 8$, so the total is $24 + 8 = 32$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp11-whole-answer",
+      "type": "numeric",
+      "stem_md": "Work out $5\\frac{3}{4} \\times 8$.",
+      "answer_key": {
+        "value": 46
+      },
+      "solution_md": "Partition: $5\\frac{3}{4} \\times 8 = 5 \\times 8 + \\frac{3}{4} \\times 8$. $5 \\times 8 = 40$ and $\\frac{3}{4} \\times 8 = 6$, so the total is $40 + 6 = 46$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp12-whole-answer",
+      "type": "numeric",
+      "stem_md": "Work out $4\\frac{3}{5} \\times 15$.",
+      "answer_key": {
+        "value": 69
+      },
+      "solution_md": "Partition: $4\\frac{3}{5} \\times 15 = 4 \\times 15 + \\frac{3}{5} \\times 15$. $4 \\times 15 = 60$ and $\\frac{3}{5} \\times 15 = 9$, so the total is $60 + 9 = 69$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "mp13-estimate",
+      "type": "numeric",
+      "stem_md": "Round the mixed number to the nearest whole number to estimate $3\\frac{7}{8} \\times 6$.",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "$3\\frac{7}{8}$ is about $4$, so the answer is about $4 \\times 6 = 24$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning", "estimate"]
+    },
+    {
+      "ref": "mp14-estimate",
+      "type": "numeric",
+      "stem_md": "Round the mixed number to the nearest whole number to estimate $5\\frac{1}{9} \\times 12$.",
+      "answer_key": {
+        "value": 60
+      },
+      "solution_md": "$5\\frac{1}{9}$ is about $5$, so the answer is about $5 \\times 12 = 60$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning", "estimate"]
+    },
+    {
+      "ref": "mp15-estimate",
+      "type": "numeric",
+      "stem_md": "Round the mixed number to the nearest whole number to estimate $7\\frac{4}{5} \\times 9$.",
+      "answer_key": {
+        "value": 72
+      },
+      "solution_md": "$7\\frac{4}{5}$ is about $8$, so the answer is about $8 \\times 9 = 72$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning", "estimate"]
+    },
+    {
+      "ref": "mp16-area",
+      "type": "numeric",
+      "stem_md": "A rectangular carpet is $8$ m long and $4\\frac{1}{4}$ m wide. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 34,
+        "units": ["m^2"]
+      },
+      "solution_md": "Area of a rectangle $=$ length $\\times$ width. Partition: $4\\frac{1}{4} \\times 8 = 4 \\times 8 + \\frac{1}{4} \\times 8$. $4 \\times 8 = 32$ and $\\frac{1}{4} \\times 8 = 2$, so the total is $32 + 2 = 34$. The area is $34$ m$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning", "area"]
+    },
+    {
+      "ref": "mp17-area",
+      "type": "numeric",
+      "stem_md": "A rectangular wall is $12$ m long and $2\\frac{5}{6}$ m wide. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 34,
+        "units": ["m^2"]
+      },
+      "solution_md": "Area of a rectangle $=$ length $\\times$ width. Partition: $2\\frac{5}{6} \\times 12 = 2 \\times 12 + \\frac{5}{6} \\times 12$. $2 \\times 12 = 24$ and $\\frac{5}{6} \\times 12 = 10$, so the total is $24 + 10 = 34$. The area is $34$ m$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning", "area"]
+    },
+    {
+      "ref": "mp18-area",
+      "type": "numeric",
+      "stem_md": "A rectangular garden bed is $20$ m long and $3\\frac{3}{10}$ m wide. Work out its area in m$^2$.",
+      "answer_key": {
+        "value": 66,
+        "units": ["m^2"]
+      },
+      "solution_md": "Area of a rectangle $=$ length $\\times$ width. Partition: $3\\frac{3}{10} \\times 20 = 3 \\times 20 + \\frac{3}{10} \\times 20$. $3 \\times 20 = 60$ and $\\frac{3}{10} \\times 20 = 6$, so the total is $60 + 6 = 66$. The area is $66$ m$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning", "area"]
+    },
+    {
+      "ref": "mp19-mean",
+      "type": "numeric",
+      "stem_md": "A box holds $18$ jars. The **mean** mass of a jar is $1\\frac{2}{9}$ kg. Work out the total mass of the jars in kg.",
+      "answer_key": {
+        "value": 22,
+        "units": ["kg"]
+      },
+      "solution_md": "Total $=$ mean $\\times$ how many there are. Partition: $1\\frac{2}{9} \\times 18 = 1 \\times 18 + \\frac{2}{9} \\times 18$. $1 \\times 18 = 18$ and $\\frac{2}{9} \\times 18 = 4$, so the total is $18 + 4 = 22$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning", "mean", "context"]
+    },
+    {
+      "ref": "mp20-mean",
+      "type": "numeric",
+      "stem_md": "A team plays $16$ matches. The **mean** number of goals in a match is $2\\frac{3}{8}$. Work out the total number of goals.",
+      "answer_key": {
+        "value": 38
+      },
+      "solution_md": "Total $=$ mean $\\times$ how many there are. Partition: $2\\frac{3}{8} \\times 16 = 2 \\times 16 + \\frac{3}{8} \\times 16$. $2 \\times 16 = 32$ and $\\frac{3}{8} \\times 16 = 6$, so the total is $32 + 6 = 38$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning", "mean", "context"]
+    },
+    {
+      "ref": "mp21-mean",
+      "type": "numeric",
+      "stem_md": "Youssef runs on $14$ days. The **mean** distance he runs in a day is $4\\frac{1}{7}$ km. Work out the total distance in km.",
+      "answer_key": {
+        "value": 58,
+        "units": ["km"]
+      },
+      "solution_md": "Total $=$ mean $\\times$ how many there are. Partition: $4\\frac{1}{7} \\times 14 = 4 \\times 14 + \\frac{1}{7} \\times 14$. $4 \\times 14 = 56$ and $\\frac{1}{7} \\times 14 = 2$, so the total is $56 + 2 = 58$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning", "mean", "context"]
+    },
+    {
+      "ref": "mp22-check",
+      "type": "mcq",
+      "stem_md": "Hadeer says $3\\frac{1}{2} \\times 10 = 30$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hadeer is right: the answer is $30$."
+        },
+        {
+          "id": "b",
+          "text_md": "Hadeer is wrong: the answer is $45$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hadeer is wrong: the answer is $35$."
+        },
+        {
+          "id": "d",
+          "text_md": "Hadeer is wrong: the answer is $38$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Partition: $3\\frac{1}{2} \\times 10 = 3 \\times 10 + \\frac{1}{2} \\times 10$. $3 \\times 10 = 30$ and $\\frac{1}{2} \\times 10 = 5$, so the total is $30 + 5 = 35$. The estimate is $4 \\times 10 = 40$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning", "explain", "estimate"]
+    },
+    {
+      "ref": "mp23-check",
+      "type": "mcq",
+      "stem_md": "Yassin says $6\\frac{2}{3} \\times 9 = 60$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassin is wrong: the answer is $54$."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassin is wrong: the answer is $69$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yassin is wrong: the answer is $63$."
+        },
+        {
+          "id": "d",
+          "text_md": "Yassin is right: the answer is $60$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Partition: $6\\frac{2}{3} \\times 9 = 6 \\times 9 + \\frac{2}{3} \\times 9$. $6 \\times 9 = 54$ and $\\frac{2}{3} \\times 9 = 6$, so the total is $54 + 6 = 60$. The estimate is $7 \\times 9 = 63$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning", "explain", "estimate"]
+    },
+    {
+      "ref": "mp24-check",
+      "type": "mcq",
+      "stem_md": "Nadeen says $2\\frac{3}{4} \\times 16 = 35$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nadeen is wrong: the answer is $44$."
+        },
+        {
+          "id": "b",
+          "text_md": "Nadeen is right: the answer is $35$."
+        },
+        {
+          "id": "c",
+          "text_md": "Nadeen is wrong: the answer is $60$."
+        },
+        {
+          "id": "d",
+          "text_md": "Nadeen is wrong: the answer is $47$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Partition: $2\\frac{3}{4} \\times 16 = 2 \\times 16 + \\frac{3}{4} \\times 16$. $2 \\times 16 = 32$ and $\\frac{3}{4} \\times 16 = 12$, so the total is $32 + 12 = 44$. The estimate is $3 \\times 16 = 48$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multiplying by a mixed number", "partitioning", "explain", "estimate"]
+    },
+    {
+      "ref": "mp25-cost",
+      "type": "numeric",
+      "stem_md": "A room is $4\\frac{2}{5}$ m long and $3$ m wide. Floor tiles cost $60$ pounds for one square metre, and the shop sells whole square metres only. Work out the cost of enough tiles for the floor, in pounds.",
+      "answer_key": {
+        "value": 840,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The area is length $\\times$ width. Partition: $4\\frac{2}{5} \\times 3 = 4 \\times 3 + \\frac{2}{5} \\times 3$. $4 \\times 3 = 12$ and $\\frac{2}{5} \\times 3 = \\frac{6}{5}$, which is $1\\frac{1}{5}$. Add: $12 + 1\\frac{1}{5} = 13\\frac{1}{5}$. Whole square metres only, so round up to $14$ m$^2$. Cost: $14 \\times 60 = 840$ pounds.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "multiplying by a mixed number",
+        "partitioning",
+        "area",
+        "money",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "mp26-cost",
+      "type": "numeric",
+      "stem_md": "A yard is $5\\frac{1}{4}$ m long and $6$ m wide. Grass costs $40$ pounds for one square metre, and the shop sells whole square metres only. Work out the cost of enough grass for the yard, in pounds.",
+      "answer_key": {
+        "value": 1280,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The area is length $\\times$ width. Partition: $5\\frac{1}{4} \\times 6 = 5 \\times 6 + \\frac{1}{4} \\times 6$. $5 \\times 6 = 30$ and $\\frac{1}{4} \\times 6 = \\frac{6}{4} = \\frac{3}{2}$, which is $1\\frac{1}{2}$. Add: $30 + 1\\frac{1}{2} = 31\\frac{1}{2}$. Whole square metres only, so round up to $32$ m$^2$. Cost: $32 \\times 40 = 1280$ pounds.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "multiplying by a mixed number",
+        "partitioning",
+        "area",
+        "money",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "mp27-cost",
+      "type": "numeric",
+      "stem_md": "A shop window is $3\\frac{5}{8}$ m wide and $2$ m high. Glass costs $200$ pounds for one square metre, and the shop sells whole square metres only. Work out the cost of enough glass for the window, in pounds.",
+      "answer_key": {
+        "value": 1600,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The area is length $\\times$ width. Partition: $3\\frac{5}{8} \\times 2 = 3 \\times 2 + \\frac{5}{8} \\times 2$. $3 \\times 2 = 6$ and $\\frac{5}{8} \\times 2 = \\frac{10}{8} = \\frac{5}{4}$, which is $1\\frac{1}{4}$. Add: $6 + 1\\frac{1}{4} = 7\\frac{1}{4}$. Whole square metres only, so round up to $8$ m$^2$. Cost: $8 \\times 200 = 1600$ pounds.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "multiplying by a mixed number",
+        "partitioning",
+        "area",
+        "money",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "mp28-mistake",
+      "type": "mcq",
+      "stem_md": "Omar writes $5\\frac{1}{3} \\times 12 = 60\\frac{1}{3}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "Only the whole-number part was multiplied by $12$. The answer is $64$."
+        },
+        {
+          "id": "c",
+          "text_md": "Only the fraction part should be multiplied. The answer is $9$."
+        },
+        {
+          "id": "d",
+          "text_md": "The mixed number should be rounded first. The answer is $60$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Partition: $5\\frac{1}{3} \\times 12 = 5 \\times 12 + \\frac{1}{3} \\times 12$. $5 \\times 12 = 60$ and $\\frac{1}{3} \\times 12 = 4$, so the total is $60 + 4 = 64$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "multiplying by a mixed number", "partitioning", "find the mistake"]
+    },
+    {
+      "ref": "mp29-mistake",
+      "type": "mcq",
+      "stem_md": "Hana writes $3\\frac{3}{4} \\times 8 = 24\\frac{3}{4}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "Only the fraction part should be multiplied. The answer is $9$."
+        },
+        {
+          "id": "c",
+          "text_md": "Only the whole-number part was multiplied by $8$. The answer is $30$."
+        },
+        {
+          "id": "d",
+          "text_md": "The mixed number should be rounded first. The answer is $32$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Partition: $3\\frac{3}{4} \\times 8 = 3 \\times 8 + \\frac{3}{4} \\times 8$. $3 \\times 8 = 24$ and $\\frac{3}{4} \\times 8 = 6$, so the total is $24 + 6 = 30$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "multiplying by a mixed number", "partitioning", "find the mistake"]
+    },
+    {
+      "ref": "mp30-mistake",
+      "type": "mcq",
+      "stem_md": "Yassir writes $4\\frac{2}{5} \\times 10 = 40\\frac{2}{5}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "Only the fraction part should be multiplied. The answer is $8$."
+        },
+        {
+          "id": "c",
+          "text_md": "The mixed number should be rounded first. The answer is $40$."
+        },
+        {
+          "id": "d",
+          "text_md": "Only the whole-number part was multiplied by $10$. The answer is $44$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Partition: $4\\frac{2}{5} \\times 10 = 4 \\times 10 + \\frac{2}{5} \\times 10$. $4 \\times 10 = 40$ and $\\frac{2}{5} \\times 10 = 4$, so the total is $40 + 4 = 44$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "multiplying by a mixed number", "partitioning", "find the mistake"]
+    },
+    {
+      "ref": "x07-mp-product-1",
+      "type": "numeric",
+      "stem_md": "Work out $3\\frac{2}{7} \\times 21$.",
+      "answer_key": {
+        "value": 69
+      },
+      "solution_md": "Partition: $3\\frac{2}{7} \\times 21 = 3 \\times 21 + \\frac{2}{7} \\times 21$. $3 \\times 21 = 63$ and $\\frac{2}{7} \\times 21 = 6$, so the total is $63 + 6 = 69$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
+    },
+    {
+      "ref": "x07-mp-product-2",
+      "type": "numeric",
+      "stem_md": "Work out $5\\frac{3}{8} \\times 16$.",
+      "answer_key": {
+        "value": 86
+      },
+      "solution_md": "Partition: $5\\frac{3}{8} \\times 16 = 5 \\times 16 + \\frac{3}{8} \\times 16$. $5 \\times 16 = 80$ and $\\frac{3}{8} \\times 16 = 6$, so the total is $80 + 6 = 86$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "multiplying by a mixed number", "partitioning"]
     }
-  ]
+  ],
+  "quiz": {
+    "title": "Multiplying by a mixed number: quiz",
+    "questions": [
+      {
+        "ref": "mp01-partition",
+        "slot": 1
+      },
+      {
+        "ref": "mp02-partition",
+        "slot": 1
+      },
+      {
+        "ref": "mp03-partition",
+        "slot": 1
+      },
+      {
+        "ref": "mp04-fraction-part",
+        "slot": 2
+      },
+      {
+        "ref": "mp05-fraction-part",
+        "slot": 2
+      },
+      {
+        "ref": "mp06-fraction-part",
+        "slot": 2
+      },
+      {
+        "ref": "mp07-unit-part",
+        "slot": 3
+      },
+      {
+        "ref": "mp08-unit-part",
+        "slot": 3
+      },
+      {
+        "ref": "mp09-unit-part",
+        "slot": 3
+      },
+      {
+        "ref": "mp10-whole-answer",
+        "slot": 4
+      },
+      {
+        "ref": "mp11-whole-answer",
+        "slot": 4
+      },
+      {
+        "ref": "mp12-whole-answer",
+        "slot": 4
+      },
+      {
+        "ref": "mp13-estimate",
+        "slot": 5
+      },
+      {
+        "ref": "mp14-estimate",
+        "slot": 5
+      },
+      {
+        "ref": "mp15-estimate",
+        "slot": 5
+      },
+      {
+        "ref": "mp16-area",
+        "slot": 6
+      },
+      {
+        "ref": "mp17-area",
+        "slot": 6
+      },
+      {
+        "ref": "mp18-area",
+        "slot": 6
+      },
+      {
+        "ref": "mp19-mean",
+        "slot": 7
+      },
+      {
+        "ref": "mp20-mean",
+        "slot": 7
+      },
+      {
+        "ref": "mp21-mean",
+        "slot": 7
+      },
+      {
+        "ref": "mp22-check",
+        "slot": 8
+      },
+      {
+        "ref": "mp23-check",
+        "slot": 8
+      },
+      {
+        "ref": "mp24-check",
+        "slot": 8
+      },
+      {
+        "ref": "mp25-cost",
+        "slot": 9
+      },
+      {
+        "ref": "mp26-cost",
+        "slot": 9
+      },
+      {
+        "ref": "mp27-cost",
+        "slot": 9
+      },
+      {
+        "ref": "mp28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "mp29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "mp30-mistake",
+        "slot": 10
+      }
+    ]
+  }
 }

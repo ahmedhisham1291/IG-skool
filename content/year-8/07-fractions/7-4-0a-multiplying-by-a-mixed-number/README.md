@@ -1,9 +1,12 @@
 # Multiplying by a mixed number
 
-One-topic lesson L8-7.4a (docs/adr/0112), shown as coming soon (docs/adr/0117): Multiply an integer by a mixed number by partitioning.
+One-topic lesson L8-7.4a (docs/adr/0112): Multiply an integer by a mixed number by partitioning.
 
-Its quiz, notes, common mistakes, video and lab come later. With a quiz of at least 3 questions, remove `coming_soon` from pack.json.
+- Written from the learner's book, section 7.4, pp. 154 to 157 (W340).
+- Notes: a revision card, and 3 common mistakes.
+- Quiz: 10 slots of alternatives on this topic only (docs/adr/0115): 30 questions. Bank: 5 more, for the
+  chapter's `unit-test.json` and as spares.
+- In words until question pictures exist; a figure is wanted for the areas `mp16` to `mp18`.
+- No video or lab of its own yet: they come in later work items.
 
-Bank questions waiting here (from L8-7.6c, W310): `fe-q09-split-mixed`, `fe-s04-split-mixed` and
-`fe-e09-split-mixed`, an integer times a mixed number by partitioning (book pp. 154 to 159). The four
-products of two mixed numbers left: the section does not have them.
+All questions, solutions and texts are our own work, with our own numbers and stories.

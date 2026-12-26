@@ -3,8 +3,646 @@
   "version": 1,
   "lesson": {
     "title": "Subtracting mixed numbers",
-    "summary": "Subtract one mixed number from another.",
-    "coming_soon": true
+    "summary": "Subtract mixed numbers with the same denominator.",
+    "notes_md": "## Remember\n\nChange to **improper fractions**, subtract, then change back to a **mixed number**.\n\n## Key points\n\n- Step 1: change each mixed number into an improper fraction.\n- Step 2: subtract the numerators, keep the denominator, and cancel.\n- Step 3: change an improper answer back to a mixed number.\n- Another way: exchange one whole, ${5\\frac{2}{7} = 4\\frac{9}{7}}$, then subtract the parts.\n\n## Example\n\n${6\\frac{1}{5} - 3\\frac{3}{5} = \\frac{31}{5} - \\frac{18}{5} = \\frac{13}{5} = 2\\frac{3}{5}}$\n\n## Watch out\n\nIn ${6\\frac{1}{5} - 3\\frac{3}{5}}$, do not work out ${\\frac{3}{5} - \\frac{1}{5}}$. The second fraction is the one you take away.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${6\\frac{1}{7} - 2\\frac{4}{7} = 4\\frac{3}{7}}$",
+        "why_md": "The fractions were subtracted the wrong way round.",
+        "right_md": "${\\frac{43}{7} - \\frac{18}{7} = \\frac{25}{7} = 3\\frac{4}{7}}$"
+      },
+      {
+        "wrong_md": "${3\\frac{2}{7} = \\frac{6}{7}}$",
+        "why_md": "Multiply the whole number by the denominator, then add the numerator.",
+        "right_md": "${3\\frac{2}{7} = \\frac{3 \\times 7 + 2}{7} = \\frac{23}{7}}$"
+      },
+      {
+        "wrong_md": "${\\frac{36}{8} = 4\\frac{4}{8}}$ is the final answer.",
+        "why_md": "The answer can still be cancelled.",
+        "right_md": "${4\\frac{4}{8} = 4\\frac{1}{2}}$"
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "sm01-to-improper",
+      "type": "exact",
+      "stem_md": "Write $3\\frac{2}{7}$ as an improper fraction.",
+      "answer_key": {
+        "accepted": ["23/7"]
+      },
+      "solution_md": "$3$ wholes are $3 \\times 7 = 21$ parts, and $2$ more parts make $23$. So $3\\frac{2}{7} = \\frac{23}{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm02-to-improper",
+      "type": "exact",
+      "stem_md": "Write $4\\frac{5}{8}$ as an improper fraction.",
+      "answer_key": {
+        "accepted": ["37/8"]
+      },
+      "solution_md": "$4$ wholes are $4 \\times 8 = 32$ parts, and $5$ more parts make $37$. So $4\\frac{5}{8} = \\frac{37}{8}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm03-to-improper",
+      "type": "exact",
+      "stem_md": "Write $2\\frac{7}{9}$ as an improper fraction.",
+      "answer_key": {
+        "accepted": ["25/9"]
+      },
+      "solution_md": "$2$ wholes are $2 \\times 9 = 18$ parts, and $7$ more parts make $25$. So $2\\frac{7}{9} = \\frac{25}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm04-to-mixed",
+      "type": "exact",
+      "stem_md": "Write $\\frac{17}{6}$ as a mixed number.",
+      "answer_key": {
+        "accepted": ["2 5/6"]
+      },
+      "solution_md": "$17 \\div 6 = 2$ remainder $5$, so there are $2$ wholes and $5$ parts left: $\\frac{17}{6} = 2\\frac{5}{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm05-to-mixed",
+      "type": "exact",
+      "stem_md": "Write $\\frac{23}{8}$ as a mixed number.",
+      "answer_key": {
+        "accepted": ["2 7/8"]
+      },
+      "solution_md": "$23 \\div 8 = 2$ remainder $7$, so there are $2$ wholes and $7$ parts left: $\\frac{23}{8} = 2\\frac{7}{8}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm06-to-mixed",
+      "type": "exact",
+      "stem_md": "Write $\\frac{31}{9}$ as a mixed number.",
+      "answer_key": {
+        "accepted": ["3 4/9"]
+      },
+      "solution_md": "$31 \\div 9 = 3$ remainder $4$, so there are $3$ wholes and $4$ parts left: $\\frac{31}{9} = 3\\frac{4}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm07-first-step",
+      "type": "mcq",
+      "stem_md": "To work out $5\\frac{1}{6} - 2\\frac{5}{6}$, change each mixed number into an improper fraction first. Which subtraction is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{31}{6} - \\frac{17}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{6}{6} - \\frac{7}{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{31}{6} - \\frac{10}{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{51}{6} - \\frac{25}{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$5 \\times 6 + 1 = 31$ and $2 \\times 6 + 5 = 17$. So $5\\frac{1}{6} = \\frac{31}{6}$ and $2\\frac{5}{6} = \\frac{17}{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm08-first-step",
+      "type": "mcq",
+      "stem_md": "To work out $4\\frac{3}{7} - 1\\frac{6}{7}$, change each mixed number into an improper fraction first. Which subtraction is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{7}{7} - \\frac{7}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{31}{7} - \\frac{13}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{31}{7} - \\frac{6}{7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{43}{7} - \\frac{16}{7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$4 \\times 7 + 3 = 31$ and $1 \\times 7 + 6 = 13$. So $4\\frac{3}{7} = \\frac{31}{7}$ and $1\\frac{6}{7} = \\frac{13}{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm09-first-step",
+      "type": "mcq",
+      "stem_md": "To work out $7\\frac{2}{9} - 3\\frac{4}{9}$, change each mixed number into an improper fraction first. Which subtraction is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{9}{9} - \\frac{7}{9}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{65}{9} - \\frac{12}{9}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{65}{9} - \\frac{31}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{72}{9} - \\frac{34}{9}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$7 \\times 9 + 2 = 65$ and $3 \\times 9 + 4 = 31$. So $7\\frac{2}{9} = \\frac{65}{9}$ and $3\\frac{4}{9} = \\frac{31}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm10-no-exchange",
+      "type": "exact",
+      "stem_md": "Work out $6\\frac{5}{7} - 2\\frac{2}{7}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 3/7"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $6\\frac{5}{7} = \\frac{47}{7}$ and $2\\frac{2}{7} = \\frac{16}{7}$. Subtract: $\\frac{47}{7} - \\frac{16}{7} = \\frac{31}{7}$. Change back to a mixed number: $\\frac{31}{7} = 4\\frac{3}{7}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm11-no-exchange",
+      "type": "exact",
+      "stem_md": "Work out $8\\frac{7}{9} - 5\\frac{2}{9}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["3 5/9"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $8\\frac{7}{9} = \\frac{79}{9}$ and $5\\frac{2}{9} = \\frac{47}{9}$. Subtract: $\\frac{79}{9} - \\frac{47}{9} = \\frac{32}{9}$. Change back to a mixed number: $\\frac{32}{9} = 3\\frac{5}{9}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm12-no-exchange",
+      "type": "exact",
+      "stem_md": "Work out $9\\frac{8}{11} - 4\\frac{3}{11}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["5 5/11"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $9\\frac{8}{11} = \\frac{107}{11}$ and $4\\frac{3}{11} = \\frac{47}{11}$. Subtract: $\\frac{107}{11} - \\frac{47}{11} = \\frac{60}{11}$. Change back to a mixed number: $\\frac{60}{11} = 5\\frac{5}{11}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm13-exchange",
+      "type": "exact",
+      "stem_md": "Work out $6\\frac{1}{5} - 3\\frac{3}{5}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["2 3/5"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $6\\frac{1}{5} = \\frac{31}{5}$ and $3\\frac{3}{5} = \\frac{18}{5}$. Subtract: $\\frac{31}{5} - \\frac{18}{5} = \\frac{13}{5}$. Change back to a mixed number: $\\frac{13}{5} = 2\\frac{3}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm14-exchange",
+      "type": "exact",
+      "stem_md": "Work out $7\\frac{2}{7} - 2\\frac{6}{7}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 3/7"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $7\\frac{2}{7} = \\frac{51}{7}$ and $2\\frac{6}{7} = \\frac{20}{7}$. Subtract: $\\frac{51}{7} - \\frac{20}{7} = \\frac{31}{7}$. Change back to a mixed number: $\\frac{31}{7} = 4\\frac{3}{7}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm15-exchange",
+      "type": "exact",
+      "stem_md": "Work out $5\\frac{3}{11} - 1\\frac{9}{11}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["3 5/11"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $5\\frac{3}{11} = \\frac{58}{11}$ and $1\\frac{9}{11} = \\frac{20}{11}$. Subtract: $\\frac{58}{11} - \\frac{20}{11} = \\frac{38}{11}$. Change back to a mixed number: $\\frac{38}{11} = 3\\frac{5}{11}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm16-simplify",
+      "type": "exact",
+      "stem_md": "Work out $7\\frac{1}{8} - 2\\frac{5}{8}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 1/2"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $7\\frac{1}{8} = \\frac{57}{8}$ and $2\\frac{5}{8} = \\frac{21}{8}$. Subtract: $\\frac{57}{8} - \\frac{21}{8} = \\frac{36}{8}$. Cancel: $\\frac{36}{8} = \\frac{9}{2}$. Change back to a mixed number: $\\frac{9}{2} = 4\\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm17-simplify",
+      "type": "exact",
+      "stem_md": "Work out $8\\frac{1}{9} - 3\\frac{7}{9}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 1/3"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $8\\frac{1}{9} = \\frac{73}{9}$ and $3\\frac{7}{9} = \\frac{34}{9}$. Subtract: $\\frac{73}{9} - \\frac{34}{9} = \\frac{39}{9}$. Cancel: $\\frac{39}{9} = \\frac{13}{3}$. Change back to a mixed number: $\\frac{13}{3} = 4\\frac{1}{3}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm18-simplify",
+      "type": "exact",
+      "stem_md": "Work out $6\\frac{3}{10} - 1\\frac{7}{10}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 3/5"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $6\\frac{3}{10} = \\frac{63}{10}$ and $1\\frac{7}{10} = \\frac{17}{10}$. Subtract: $\\frac{63}{10} - \\frac{17}{10} = \\frac{46}{10}$. Cancel: $\\frac{46}{10} = \\frac{23}{5}$. Change back to a mixed number: $\\frac{23}{5} = 4\\frac{3}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm19-exchange-one",
+      "type": "numeric",
+      "stem_md": "You can exchange one whole for a fraction: $5\\frac{2}{7}$ is the same as $4$ wholes and how many parts out of $7$?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "One whole is $\\frac{7}{7}$. So $5\\frac{2}{7} = 4 + 1 + \\frac{2}{7} = 4 + \\frac{7}{7} + \\frac{2}{7} = 4\\frac{9}{7}$: that is $9$ parts.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm20-exchange-one",
+      "type": "numeric",
+      "stem_md": "You can exchange one whole for a fraction: $8\\frac{3}{5}$ is the same as $7$ wholes and how many parts out of $5$?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "One whole is $\\frac{5}{5}$. So $8\\frac{3}{5} = 7 + 1 + \\frac{3}{5} = 7 + \\frac{5}{5} + \\frac{3}{5} = 7\\frac{8}{5}$: that is $8$ parts.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm21-exchange-one",
+      "type": "numeric",
+      "stem_md": "You can exchange one whole for a fraction: $4\\frac{1}{9}$ is the same as $3$ wholes and how many parts out of $9$?",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "One whole is $\\frac{9}{9}$. So $4\\frac{1}{9} = 3 + 1 + \\frac{1}{9} = 3 + \\frac{9}{9} + \\frac{1}{9} = 3\\frac{10}{9}$: that is $10$ parts.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm22-minus-fraction",
+      "type": "exact",
+      "stem_md": "Work out $3\\frac{2}{9} - \\frac{7}{9}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["2 4/9"]
+      },
+      "solution_md": "Change the mixed number into an improper fraction: $3\\frac{2}{9} = \\frac{29}{9}$. Subtract: $\\frac{29}{9} - \\frac{7}{9} = \\frac{22}{9}$. Change back to a mixed number: $\\frac{22}{9} = 2\\frac{4}{9}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm23-minus-fraction",
+      "type": "exact",
+      "stem_md": "Work out $4\\frac{1}{7} - \\frac{5}{7}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["3 3/7"]
+      },
+      "solution_md": "Change the mixed number into an improper fraction: $4\\frac{1}{7} = \\frac{29}{7}$. Subtract: $\\frac{29}{7} - \\frac{5}{7} = \\frac{24}{7}$. Change back to a mixed number: $\\frac{24}{7} = 3\\frac{3}{7}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm24-minus-fraction",
+      "type": "exact",
+      "stem_md": "Work out $6\\frac{3}{8} - \\frac{7}{8}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["5 1/2"]
+      },
+      "solution_md": "Change the mixed number into an improper fraction: $6\\frac{3}{8} = \\frac{51}{8}$. Subtract: $\\frac{51}{8} - \\frac{7}{8} = \\frac{44}{8}$. Cancel: $\\frac{44}{8} = \\frac{11}{2}$. Change back to a mixed number: $\\frac{11}{2} = 5\\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers"]
+    },
+    {
+      "ref": "sm25-context",
+      "type": "exact",
+      "stem_md": "A jug holds $3\\frac{1}{4}$ litres of juice. Omar pours out $1\\frac{3}{4}$ litres. How many litres of juice are left? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["1 1/2"],
+        "units": ["litres", "litre", "l"]
+      },
+      "solution_md": "Subtract what is taken away. Change each mixed number into an improper fraction: $3\\frac{1}{4} = \\frac{13}{4}$ and $1\\frac{3}{4} = \\frac{7}{4}$. Subtract: $\\frac{13}{4} - \\frac{7}{4} = \\frac{6}{4}$. Cancel: $\\frac{6}{4} = \\frac{3}{2}$. Change back to a mixed number: $\\frac{3}{2} = 1\\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers", "context"]
+    },
+    {
+      "ref": "sm26-context",
+      "type": "exact",
+      "stem_md": "A rope is $9\\frac{1}{6}$ m long. Hana cuts off $4\\frac{5}{6}$ m. How long is the rope now, in metres? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 1/3"],
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "Subtract what is taken away. Change each mixed number into an improper fraction: $9\\frac{1}{6} = \\frac{55}{6}$ and $4\\frac{5}{6} = \\frac{29}{6}$. Subtract: $\\frac{55}{6} - \\frac{29}{6} = \\frac{26}{6}$. Cancel: $\\frac{26}{6} = \\frac{13}{3}$. Change back to a mixed number: $\\frac{13}{3} = 4\\frac{1}{3}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers", "context"]
+    },
+    {
+      "ref": "sm27-context",
+      "type": "exact",
+      "stem_md": "A bag of rice has a mass of $5\\frac{2}{5}$ kg. Yassir uses $2\\frac{4}{5}$ kg. What mass of rice is left, in kg? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["2 3/5"],
+        "units": ["kg", "kilograms", "kilogram"]
+      },
+      "solution_md": "Subtract what is taken away. Change each mixed number into an improper fraction: $5\\frac{2}{5} = \\frac{27}{5}$ and $2\\frac{4}{5} = \\frac{14}{5}$. Subtract: $\\frac{27}{5} - \\frac{14}{5} = \\frac{13}{5}$. Change back to a mixed number: $\\frac{13}{5} = 2\\frac{3}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "mixed numbers", "context"]
+    },
+    {
+      "ref": "sm28-mistake",
+      "type": "mcq",
+      "stem_md": "Eslam writes $6\\frac{1}{7} - 2\\frac{4}{7} = 4\\frac{3}{7}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "The whole numbers should be added. The answer is $8\\frac{3}{7}$."
+        },
+        {
+          "id": "c",
+          "text_md": "The denominators should be subtracted too. The answer is $4$."
+        },
+        {
+          "id": "d",
+          "text_md": "The fractions were subtracted the wrong way round. The answer is $3\\frac{4}{7}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$\\frac{4}{7} - \\frac{1}{7}$ answers a different question: here $\\frac{4}{7}$ is the one taken away. Change each mixed number into an improper fraction: $6\\frac{1}{7} = \\frac{43}{7}$ and $2\\frac{4}{7} = \\frac{18}{7}$. Subtract: $\\frac{43}{7} - \\frac{18}{7} = \\frac{25}{7}$. Change back to a mixed number: $\\frac{25}{7} = 3\\frac{4}{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "mixed numbers", "find the mistake"]
+    },
+    {
+      "ref": "sm29-mistake",
+      "type": "mcq",
+      "stem_md": "Noha writes $8\\frac{2}{9} - 5\\frac{7}{9} = 3\\frac{5}{9}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The fractions were subtracted the wrong way round. The answer is $2\\frac{4}{9}$."
+        },
+        {
+          "id": "b",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "c",
+          "text_md": "The whole numbers should be added. The answer is $13\\frac{5}{9}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The denominators should be subtracted too. The answer is $3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$\\frac{7}{9} - \\frac{2}{9}$ answers a different question: here $\\frac{7}{9}$ is the one taken away. Change each mixed number into an improper fraction: $8\\frac{2}{9} = \\frac{74}{9}$ and $5\\frac{7}{9} = \\frac{52}{9}$. Subtract: $\\frac{74}{9} - \\frac{52}{9} = \\frac{22}{9}$. Change back to a mixed number: $\\frac{22}{9} = 2\\frac{4}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "mixed numbers", "find the mistake"]
+    },
+    {
+      "ref": "sm30-mistake",
+      "type": "mcq",
+      "stem_md": "Mohamed writes $7\\frac{1}{5} - 3\\frac{4}{5} = 4\\frac{3}{5}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "The fractions were subtracted the wrong way round. The answer is $3\\frac{2}{5}$."
+        },
+        {
+          "id": "c",
+          "text_md": "The whole numbers should be added. The answer is $10\\frac{3}{5}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The denominators should be subtracted too. The answer is $4$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{4}{5} - \\frac{1}{5}$ answers a different question: here $\\frac{4}{5}$ is the one taken away. Change each mixed number into an improper fraction: $7\\frac{1}{5} = \\frac{36}{5}$ and $3\\frac{4}{5} = \\frac{19}{5}$. Subtract: $\\frac{36}{5} - \\frac{19}{5} = \\frac{17}{5}$. Change back to a mixed number: $\\frac{17}{5} = 3\\frac{2}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "mixed numbers", "find the mistake"]
+    },
+    {
+      "ref": "x07-sm-subtract-1",
+      "type": "exact",
+      "stem_md": "Work out $9\\frac{1}{7} - 4\\frac{5}{7}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 3/7"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $9\\frac{1}{7} = \\frac{64}{7}$ and $4\\frac{5}{7} = \\frac{33}{7}$. Subtract: $\\frac{64}{7} - \\frac{33}{7} = \\frac{31}{7}$. Change back to a mixed number: $\\frac{31}{7} = 4\\frac{3}{7}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers"]
+    },
+    {
+      "ref": "x07-sm-subtract-2",
+      "type": "exact",
+      "stem_md": "Work out $8\\frac{2}{11} - 3\\frac{9}{11}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 4/11"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $8\\frac{2}{11} = \\frac{90}{11}$ and $3\\frac{9}{11} = \\frac{42}{11}$. Subtract: $\\frac{90}{11} - \\frac{42}{11} = \\frac{48}{11}$. Change back to a mixed number: $\\frac{48}{11} = 4\\frac{4}{11}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers"]
+    }
+  ],
+  "quiz": {
+    "title": "Subtracting mixed numbers: quiz",
+    "questions": [
+      {
+        "ref": "sm01-to-improper",
+        "slot": 1
+      },
+      {
+        "ref": "sm02-to-improper",
+        "slot": 1
+      },
+      {
+        "ref": "sm03-to-improper",
+        "slot": 1
+      },
+      {
+        "ref": "sm04-to-mixed",
+        "slot": 2
+      },
+      {
+        "ref": "sm05-to-mixed",
+        "slot": 2
+      },
+      {
+        "ref": "sm06-to-mixed",
+        "slot": 2
+      },
+      {
+        "ref": "sm07-first-step",
+        "slot": 3
+      },
+      {
+        "ref": "sm08-first-step",
+        "slot": 3
+      },
+      {
+        "ref": "sm09-first-step",
+        "slot": 3
+      },
+      {
+        "ref": "sm10-no-exchange",
+        "slot": 4
+      },
+      {
+        "ref": "sm11-no-exchange",
+        "slot": 4
+      },
+      {
+        "ref": "sm12-no-exchange",
+        "slot": 4
+      },
+      {
+        "ref": "sm13-exchange",
+        "slot": 5
+      },
+      {
+        "ref": "sm14-exchange",
+        "slot": 5
+      },
+      {
+        "ref": "sm15-exchange",
+        "slot": 5
+      },
+      {
+        "ref": "sm16-simplify",
+        "slot": 6
+      },
+      {
+        "ref": "sm17-simplify",
+        "slot": 6
+      },
+      {
+        "ref": "sm18-simplify",
+        "slot": 6
+      },
+      {
+        "ref": "sm19-exchange-one",
+        "slot": 7
+      },
+      {
+        "ref": "sm20-exchange-one",
+        "slot": 7
+      },
+      {
+        "ref": "sm21-exchange-one",
+        "slot": 7
+      },
+      {
+        "ref": "sm22-minus-fraction",
+        "slot": 8
+      },
+      {
+        "ref": "sm23-minus-fraction",
+        "slot": 8
+      },
+      {
+        "ref": "sm24-minus-fraction",
+        "slot": 8
+      },
+      {
+        "ref": "sm25-context",
+        "slot": 9
+      },
+      {
+        "ref": "sm26-context",
+        "slot": 9
+      },
+      {
+        "ref": "sm27-context",
+        "slot": 9
+      },
+      {
+        "ref": "sm28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "sm29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "sm30-mistake",
+        "slot": 10
+      }
+    ]
+  }
 }

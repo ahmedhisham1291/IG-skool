@@ -1,0 +1,770 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Subtracting with different denominators",
+    "summary": "Subtract mixed numbers with different denominators and check with an estimate.",
+    "notes_md": "## Remember\n\nFractions can be subtracted only when their denominators are the same. Use the **lowest common denominator**.\n\n## Key points\n\n- Step 1: change each mixed number into an improper fraction.\n- Step 2: write them with the lowest common denominator, subtract and cancel.\n- Step 3: change the answer back to a mixed number.\n- Check with an estimate: round each mixed number to the nearest whole number.\n\n## Example\n\n${5\\frac{1}{4} - 2\\frac{5}{8} = \\frac{21}{4} - \\frac{21}{8}}$\n\n${= \\frac{42}{8} - \\frac{21}{8} = \\frac{21}{8} = 2\\frac{5}{8}}$\n\n## Watch out\n\nNever take the smaller fraction from the larger one just because it is easier.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${5\\frac{1}{2} - \\frac{5}{8} = 5\\frac{4}{8} - \\frac{5}{8} = 5\\frac{1}{8}}$",
+        "why_md": "${\\frac{4}{8}}$ was taken from ${\\frac{5}{8}}$. The question asks for the other way.",
+        "right_md": "${\\frac{44}{8} - \\frac{5}{8} = \\frac{39}{8} = 4\\frac{7}{8}}$"
+      },
+      {
+        "wrong_md": "${\\frac{13}{2} - \\frac{19}{8} = \\frac{13}{8} - \\frac{19}{8}}$",
+        "why_md": "Only the denominator was changed. Multiply the numerator by $4$ too.",
+        "right_md": "${\\frac{52}{8} - \\frac{19}{8} = \\frac{33}{8} = 4\\frac{1}{8}}$"
+      },
+      {
+        "wrong_md": "${\\frac{25}{4} - \\frac{8}{3} = \\frac{17}{1}}$",
+        "why_md": "The denominators were subtracted. Use a common denominator.",
+        "right_md": "${\\frac{75}{12} - \\frac{32}{12} = \\frac{43}{12} = 3\\frac{7}{12}}$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "sd01-common-denominator",
+      "type": "numeric",
+      "stem_md": "You want to work out $4\\frac{1}{6} - 2\\frac{3}{8}$. What is the lowest common denominator of the two fractions?",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "$24$ is the smallest number that is a multiple of both $6$ and $8$: $6 \\times 4 = 24$ and $8 \\times 3 = 24$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd02-common-denominator",
+      "type": "numeric",
+      "stem_md": "You want to work out $5\\frac{2}{3} - 1\\frac{1}{4}$. What is the lowest common denominator of the two fractions?",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "$12$ is the smallest number that is a multiple of both $3$ and $4$: $3 \\times 4 = 12$ and $4 \\times 3 = 12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd03-common-denominator",
+      "type": "numeric",
+      "stem_md": "You want to work out $7\\frac{3}{10} - 2\\frac{5}{6}$. What is the lowest common denominator of the two fractions?",
+      "answer_key": {
+        "value": 30
+      },
+      "solution_md": "$30$ is the smallest number that is a multiple of both $10$ and $6$: $10 \\times 3 = 30$ and $6 \\times 5 = 30$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd04-second-step",
+      "type": "mcq",
+      "stem_md": "$6\\frac{1}{2} - 2\\frac{3}{8} = \\frac{13}{2} - \\frac{19}{8}$. Which line comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{13}{8} - \\frac{19}{8}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{6}{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{52}{8} - \\frac{19}{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{19}{8} - \\frac{19}{8}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$8$ is a multiple of $2$, so change $\\frac{13}{2}$: multiply the numerator and the denominator by $4$ to get $\\frac{52}{8}$. Then the numerators can be subtracted.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd05-second-step",
+      "type": "mcq",
+      "stem_md": "$5\\frac{1}{3} - 3\\frac{5}{6} = \\frac{16}{3} - \\frac{23}{6}$. Which line comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{16}{6} - \\frac{23}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{7}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{19}{6} - \\frac{23}{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{32}{6} - \\frac{23}{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$6$ is a multiple of $3$, so change $\\frac{16}{3}$: multiply the numerator and the denominator by $2$ to get $\\frac{32}{6}$. Then the numerators can be subtracted.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd06-second-step",
+      "type": "mcq",
+      "stem_md": "$4\\frac{2}{5} - 1\\frac{7}{10} = \\frac{22}{5} - \\frac{17}{10}$. Which line comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{44}{10} - \\frac{17}{10}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{22}{10} - \\frac{17}{10}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{5}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{27}{10} - \\frac{17}{10}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$10$ is a multiple of $5$, so change $\\frac{22}{5}$: multiply the numerator and the denominator by $2$ to get $\\frac{44}{10}$. Then the numerators can be subtracted.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd07-related",
+      "type": "exact",
+      "stem_md": "Work out $5\\frac{1}{4} - 2\\frac{5}{8}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["2 5/8"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $5\\frac{1}{4} = \\frac{21}{4}$ and $2\\frac{5}{8} = \\frac{21}{8}$. Use the lowest common denominator, $8$: $\\frac{42}{8} - \\frac{21}{8} = \\frac{21}{8}$. Change back to a mixed number: $\\frac{21}{8} = 2\\frac{5}{8}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd08-related",
+      "type": "exact",
+      "stem_md": "Work out $7\\frac{2}{3} - 3\\frac{8}{9}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["3 7/9"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $7\\frac{2}{3} = \\frac{23}{3}$ and $3\\frac{8}{9} = \\frac{35}{9}$. Use the lowest common denominator, $9$: $\\frac{69}{9} - \\frac{35}{9} = \\frac{34}{9}$. Change back to a mixed number: $\\frac{34}{9} = 3\\frac{7}{9}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd09-related",
+      "type": "exact",
+      "stem_md": "Work out $6\\frac{3}{10} - 4\\frac{4}{5}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["1 1/2"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $6\\frac{3}{10} = \\frac{63}{10}$ and $4\\frac{4}{5} = \\frac{24}{5}$. Use the lowest common denominator, $10$: $\\frac{63}{10} - \\frac{48}{10} = \\frac{15}{10}$. Cancel: $\\frac{15}{10} = \\frac{3}{2}$. Change back to a mixed number: $\\frac{3}{2} = 1\\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd10-unrelated",
+      "type": "exact",
+      "stem_md": "Work out $6\\frac{1}{4} - 2\\frac{2}{3}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["3 7/12"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $6\\frac{1}{4} = \\frac{25}{4}$ and $2\\frac{2}{3} = \\frac{8}{3}$. Use the lowest common denominator, $12$: $\\frac{75}{12} - \\frac{32}{12} = \\frac{43}{12}$. Change back to a mixed number: $\\frac{43}{12} = 3\\frac{7}{12}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd11-unrelated",
+      "type": "exact",
+      "stem_md": "Work out $8\\frac{2}{5} - 3\\frac{3}{4}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 13/20"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $8\\frac{2}{5} = \\frac{42}{5}$ and $3\\frac{3}{4} = \\frac{15}{4}$. Use the lowest common denominator, $20$: $\\frac{168}{20} - \\frac{75}{20} = \\frac{93}{20}$. Change back to a mixed number: $\\frac{93}{20} = 4\\frac{13}{20}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd12-unrelated",
+      "type": "exact",
+      "stem_md": "Work out $5\\frac{1}{6} - 1\\frac{4}{9}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["3 13/18"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $5\\frac{1}{6} = \\frac{31}{6}$ and $1\\frac{4}{9} = \\frac{13}{9}$. Use the lowest common denominator, $18$: $\\frac{93}{18} - \\frac{26}{18} = \\frac{67}{18}$. Change back to a mixed number: $\\frac{67}{18} = 3\\frac{13}{18}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "common denominator"]
+    },
+    {
+      "ref": "sd13-estimate",
+      "type": "numeric",
+      "stem_md": "Round each mixed number to the nearest whole number to estimate the answer to $9\\frac{4}{5} - 4\\frac{1}{8}$.",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "$9\\frac{4}{5}$ is about $10$ and $4\\frac{1}{8}$ is about $4$, so the answer is about $10 - 4 = 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "common denominator", "estimate"]
+    },
+    {
+      "ref": "sd14-estimate",
+      "type": "numeric",
+      "stem_md": "Round each mixed number to the nearest whole number to estimate the answer to $12\\frac{1}{6} - 5\\frac{7}{9}$.",
+      "answer_key": {
+        "value": 6
+      },
+      "solution_md": "$12\\frac{1}{6}$ is about $12$ and $5\\frac{7}{9}$ is about $6$, so the answer is about $12 - 6 = 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "common denominator", "estimate"]
+    },
+    {
+      "ref": "sd15-estimate",
+      "type": "numeric",
+      "stem_md": "Round each mixed number to the nearest whole number to estimate the answer to $8\\frac{3}{4} - 2\\frac{2}{11}$.",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "$8\\frac{3}{4}$ is about $9$ and $2\\frac{2}{11}$ is about $2$, so the answer is about $9 - 2 = 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "subtracting mixed numbers", "common denominator", "estimate"]
+    },
+    {
+      "ref": "sd16-between",
+      "type": "mcq",
+      "stem_md": "Without subtracting the fractions, decide which statement about the answer to $8\\frac{1}{5} - 2\\frac{6}{7}$ must be true.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is between $7$ and $9$."
+        },
+        {
+          "id": "b",
+          "text_md": "It is between $5$ and $7$."
+        },
+        {
+          "id": "c",
+          "text_md": "It is exactly $6$."
+        },
+        {
+          "id": "d",
+          "text_md": "It is less than $5$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The whole numbers give $8 - 2 = 6$. The two fraction parts are each less than $1$, so taking one from the other changes the answer by less than $1$, up or down. The answer is between $5$ and $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "common denominator", "explain"]
+    },
+    {
+      "ref": "sd17-between",
+      "type": "mcq",
+      "stem_md": "Without subtracting the fractions, decide which statement about the answer to $11\\frac{3}{4} - 4\\frac{1}{9}$ must be true.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is between $8$ and $10$."
+        },
+        {
+          "id": "b",
+          "text_md": "It is exactly $7$."
+        },
+        {
+          "id": "c",
+          "text_md": "It is between $6$ and $8$."
+        },
+        {
+          "id": "d",
+          "text_md": "It is less than $6$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The whole numbers give $11 - 4 = 7$. The two fraction parts are each less than $1$, so taking one from the other changes the answer by less than $1$, up or down. The answer is between $6$ and $8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "common denominator", "explain"]
+    },
+    {
+      "ref": "sd18-between",
+      "type": "mcq",
+      "stem_md": "Without subtracting the fractions, decide which statement about the answer to $7\\frac{2}{11} - 3\\frac{5}{6}$ must be true.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is between $5$ and $7$."
+        },
+        {
+          "id": "b",
+          "text_md": "It is exactly $4$."
+        },
+        {
+          "id": "c",
+          "text_md": "It is less than $3$."
+        },
+        {
+          "id": "d",
+          "text_md": "It is between $3$ and $5$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The whole numbers give $7 - 3 = 4$. The two fraction parts are each less than $1$, so taking one from the other changes the answer by less than $1$, up or down. The answer is between $3$ and $5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "common denominator", "explain"]
+    },
+    {
+      "ref": "sd19-difference",
+      "type": "exact",
+      "stem_md": "Aya cycles $14\\frac{1}{3}$ km on Friday and $9\\frac{3}{5}$ km on Saturday. How many kilometres further does she cycle on Friday? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 11/15"],
+        "units": ["km", "kilometres"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $14\\frac{1}{3} = \\frac{43}{3}$ and $9\\frac{3}{5} = \\frac{48}{5}$. Use the lowest common denominator, $15$: $\\frac{215}{15} - \\frac{144}{15} = \\frac{71}{15}$. Change back to a mixed number: $\\frac{71}{15} = 4\\frac{11}{15}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "common denominator", "context"]
+    },
+    {
+      "ref": "sd20-difference",
+      "type": "exact",
+      "stem_md": "One suitcase has a mass of $18\\frac{3}{8}$ kg. Another has a mass of $12\\frac{5}{6}$ kg. What is the difference in mass, in kg? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["5 13/24"],
+        "units": ["kg", "kilograms"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $18\\frac{3}{8} = \\frac{147}{8}$ and $12\\frac{5}{6} = \\frac{77}{6}$. Use the lowest common denominator, $24$: $\\frac{441}{24} - \\frac{308}{24} = \\frac{133}{24}$. Change back to a mixed number: $\\frac{133}{24} = 5\\frac{13}{24}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "common denominator", "context"]
+    },
+    {
+      "ref": "sd21-difference",
+      "type": "exact",
+      "stem_md": "A door is $3\\frac{1}{10}$ m wide in the plan of a hall. A window is $1\\frac{3}{4}$ m wide. How much wider is the door, in metres? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["1 7/20"],
+        "units": ["m", "metres"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $3\\frac{1}{10} = \\frac{31}{10}$ and $1\\frac{3}{4} = \\frac{7}{4}$. Use the lowest common denominator, $20$: $\\frac{62}{20} - \\frac{35}{20} = \\frac{27}{20}$. Change back to a mixed number: $\\frac{27}{20} = 1\\frac{7}{20}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers", "common denominator", "context"]
+    },
+    {
+      "ref": "sd22-two-cuts",
+      "type": "exact",
+      "stem_md": "A ribbon is $6\\frac{1}{2}$ m long. Layla cuts off a piece $1\\frac{3}{4}$ m long, then a piece $2\\frac{1}{8}$ m long. How much ribbon is left, in metres? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["2 5/8"],
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "First cut: Change each mixed number into an improper fraction: $6\\frac{1}{2} = \\frac{13}{2}$ and $1\\frac{3}{4} = \\frac{7}{4}$. Use the lowest common denominator, $4$: $\\frac{26}{4} - \\frac{7}{4} = \\frac{19}{4}$. Change back to a mixed number: $\\frac{19}{4} = 4\\frac{3}{4}$.\n\nSecond cut: Change each mixed number into an improper fraction: $4\\frac{3}{4} = \\frac{19}{4}$ and $2\\frac{1}{8} = \\frac{17}{8}$. Use the lowest common denominator, $8$: $\\frac{38}{8} - \\frac{17}{8} = \\frac{21}{8}$. Change back to a mixed number: $\\frac{21}{8} = 2\\frac{5}{8}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "subtracting mixed numbers",
+        "common denominator",
+        "context",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "sd23-two-cuts",
+      "type": "exact",
+      "stem_md": "A pipe is $7\\frac{1}{3}$ m long. Mahmoud cuts off a piece $2\\frac{5}{6}$ m long, then a piece $1\\frac{1}{2}$ m long. How much pipe is left, in metres? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["3"],
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "First cut: Change each mixed number into an improper fraction: $7\\frac{1}{3} = \\frac{22}{3}$ and $2\\frac{5}{6} = \\frac{17}{6}$. Use the lowest common denominator, $6$: $\\frac{44}{6} - \\frac{17}{6} = \\frac{27}{6}$. Cancel: $\\frac{27}{6} = \\frac{9}{2}$. Change back to a mixed number: $\\frac{9}{2} = 4\\frac{1}{2}$.\n\nSecond cut: Change each mixed number into an improper fraction: $4\\frac{1}{2} = \\frac{9}{2}$ and $1\\frac{1}{2} = \\frac{3}{2}$. Subtract: $\\frac{9}{2} - \\frac{3}{2} = \\frac{6}{2}$. $\\frac{6}{2} = 3$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "subtracting mixed numbers",
+        "common denominator",
+        "context",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "sd24-two-cuts",
+      "type": "exact",
+      "stem_md": "A plank of wood is $8\\frac{1}{5}$ m long. Ahmed cuts off a piece $3\\frac{1}{2}$ m long, then a piece $2\\frac{3}{10}$ m long. How much of the plank is left, in metres? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["2 2/5"],
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "First cut: Change each mixed number into an improper fraction: $8\\frac{1}{5} = \\frac{41}{5}$ and $3\\frac{1}{2} = \\frac{7}{2}$. Use the lowest common denominator, $10$: $\\frac{82}{10} - \\frac{35}{10} = \\frac{47}{10}$. Change back to a mixed number: $\\frac{47}{10} = 4\\frac{7}{10}$.\n\nSecond cut: Change each mixed number into an improper fraction: $4\\frac{7}{10} = \\frac{47}{10}$ and $2\\frac{3}{10} = \\frac{23}{10}$. Subtract: $\\frac{47}{10} - \\frac{23}{10} = \\frac{24}{10}$. Cancel: $\\frac{24}{10} = \\frac{12}{5}$. Change back to a mixed number: $\\frac{12}{5} = 2\\frac{2}{5}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "subtracting mixed numbers",
+        "common denominator",
+        "context",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "sd25-perimeter",
+      "type": "exact",
+      "stem_md": "The perimeter of a triangle is $12\\frac{1}{4}$ m. Two of its sides are $3\\frac{1}{2}$ m and $4\\frac{2}{3}$ m long. Work out the length of the third side in metres. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 1/12"],
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "The perimeter is the distance around the edge. The two known sides add up to $3\\frac{1}{2} + 4\\frac{2}{3} = 8\\frac{1}{6}$ m.\n\nTake this from the perimeter: Change each mixed number into an improper fraction: $12\\frac{1}{4} = \\frac{49}{4}$ and $8\\frac{1}{6} = \\frac{49}{6}$. Use the lowest common denominator, $12$: $\\frac{147}{12} - \\frac{98}{12} = \\frac{49}{12}$. Change back to a mixed number: $\\frac{49}{12} = 4\\frac{1}{12}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "subtracting mixed numbers",
+        "common denominator",
+        "perimeter",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "sd26-perimeter",
+      "type": "exact",
+      "stem_md": "The perimeter of a triangle is $8\\frac{1}{3}$ m. Two of its sides are $2\\frac{3}{4}$ m and $3\\frac{1}{6}$ m long. Work out the length of the third side in metres. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["2 5/12"],
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "The perimeter is the distance around the edge. The two known sides add up to $2\\frac{3}{4} + 3\\frac{1}{6} = 5\\frac{11}{12}$ m.\n\nTake this from the perimeter: Change each mixed number into an improper fraction: $8\\frac{1}{3} = \\frac{25}{3}$ and $5\\frac{11}{12} = \\frac{71}{12}$. Use the lowest common denominator, $12$: $\\frac{100}{12} - \\frac{71}{12} = \\frac{29}{12}$. Change back to a mixed number: $\\frac{29}{12} = 2\\frac{5}{12}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "subtracting mixed numbers",
+        "common denominator",
+        "perimeter",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "sd27-perimeter",
+      "type": "exact",
+      "stem_md": "The perimeter of a triangle is $13\\frac{1}{10}$ m. Two of its sides are $5\\frac{1}{5}$ m and $4\\frac{1}{2}$ m long. Work out the length of the third side in metres. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["3 2/5"],
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "The perimeter is the distance around the edge. The two known sides add up to $5\\frac{1}{5} + 4\\frac{1}{2} = 9\\frac{7}{10}$ m.\n\nTake this from the perimeter: Change each mixed number into an improper fraction: $13\\frac{1}{10} = \\frac{131}{10}$ and $9\\frac{7}{10} = \\frac{97}{10}$. Subtract: $\\frac{131}{10} - \\frac{97}{10} = \\frac{34}{10}$. Cancel: $\\frac{34}{10} = \\frac{17}{5}$. Change back to a mixed number: $\\frac{17}{5} = 3\\frac{2}{5}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "subtracting mixed numbers",
+        "common denominator",
+        "perimeter",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "sd28-mistake",
+      "type": "mcq",
+      "stem_md": "Talia writes $5\\frac{1}{2} = 5\\frac{4}{8}$ and then $5\\frac{4}{8} - \\frac{5}{8} = 5\\frac{1}{8}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The smaller numerator was taken from the larger one. The answer is $4\\frac{7}{8}$."
+        },
+        {
+          "id": "b",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "c",
+          "text_md": "$5\\frac{1}{2}$ is not equal to $5\\frac{4}{8}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The denominators should be subtracted as well."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$\\frac{4}{8}$ is smaller than $\\frac{5}{8}$, so one whole must be used. Change the mixed number into an improper fraction: $5\\frac{1}{2} = \\frac{11}{2}$. Use the lowest common denominator, $8$: $\\frac{44}{8} - \\frac{5}{8} = \\frac{39}{8}$. Change back to a mixed number: $\\frac{39}{8} = 4\\frac{7}{8}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "common denominator", "find the mistake"]
+    },
+    {
+      "ref": "sd29-mistake",
+      "type": "mcq",
+      "stem_md": "Hussein writes $3\\frac{2}{5} = 3\\frac{4}{10}$ and then $3\\frac{4}{10} - \\frac{7}{10} = 3\\frac{3}{10}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "The smaller numerator was taken from the larger one. The answer is $2\\frac{7}{10}$."
+        },
+        {
+          "id": "c",
+          "text_md": "$3\\frac{2}{5}$ is not equal to $3\\frac{4}{10}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The denominators should be subtracted as well."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{4}{10}$ is smaller than $\\frac{7}{10}$, so one whole must be used. Change the mixed number into an improper fraction: $3\\frac{2}{5} = \\frac{17}{5}$. Use the lowest common denominator, $10$: $\\frac{34}{10} - \\frac{7}{10} = \\frac{27}{10}$. Change back to a mixed number: $\\frac{27}{10} = 2\\frac{7}{10}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "common denominator", "find the mistake"]
+    },
+    {
+      "ref": "sd30-mistake",
+      "type": "mcq",
+      "stem_md": "Rehab writes $6\\frac{1}{3} = 6\\frac{3}{9}$ and then $6\\frac{3}{9} - \\frac{8}{9} = 6\\frac{5}{9}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "$6\\frac{1}{3}$ is not equal to $6\\frac{3}{9}$."
+        },
+        {
+          "id": "c",
+          "text_md": "The smaller numerator was taken from the larger one. The answer is $5\\frac{4}{9}$."
+        },
+        {
+          "id": "d",
+          "text_md": "The denominators should be subtracted as well."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$\\frac{3}{9}$ is smaller than $\\frac{8}{9}$, so one whole must be used. Change the mixed number into an improper fraction: $6\\frac{1}{3} = \\frac{19}{3}$. Use the lowest common denominator, $9$: $\\frac{57}{9} - \\frac{8}{9} = \\frac{49}{9}$. Change back to a mixed number: $\\frac{49}{9} = 5\\frac{4}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "common denominator", "find the mistake"]
+    },
+    {
+      "ref": "x07-sd-subtract-1",
+      "type": "exact",
+      "stem_md": "Work out $7\\frac{2}{5} - 3\\frac{2}{3}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["3 11/15"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $7\\frac{2}{5} = \\frac{37}{5}$ and $3\\frac{2}{3} = \\frac{11}{3}$. Use the lowest common denominator, $15$: $\\frac{111}{15} - \\frac{55}{15} = \\frac{56}{15}$. Change back to a mixed number: $\\frac{56}{15} = 3\\frac{11}{15}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers"]
+    },
+    {
+      "ref": "x07-sd-subtract-2",
+      "type": "exact",
+      "stem_md": "Work out $9\\frac{1}{6} - 4\\frac{3}{4}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["4 5/12"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $9\\frac{1}{6} = \\frac{55}{6}$ and $4\\frac{3}{4} = \\frac{19}{4}$. Use the lowest common denominator, $12$: $\\frac{110}{12} - \\frac{57}{12} = \\frac{53}{12}$. Change back to a mixed number: $\\frac{53}{12} = 4\\frac{5}{12}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "subtracting mixed numbers"]
+    },
+    {
+      "ref": "x07-sd-context-1",
+      "type": "exact",
+      "stem_md": "Mohamed walks $5\\frac{1}{8}$ km in the morning and $2\\frac{2}{3}$ km in the evening. How many kilometres further does he walk in the morning? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["2 11/24"],
+        "units": ["km", "kilometres"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $5\\frac{1}{8} = \\frac{41}{8}$ and $2\\frac{2}{3} = \\frac{8}{3}$. Use the lowest common denominator, $24$: $\\frac{123}{24} - \\frac{64}{24} = \\frac{59}{24}$. Change back to a mixed number: $\\frac{59}{24} = 2\\frac{11}{24}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "context"]
+    },
+    {
+      "ref": "x07-sd-context-2",
+      "type": "exact",
+      "stem_md": "A crate of oranges has a mass of $16\\frac{1}{4}$ kg. Nadeen sells $7\\frac{4}{5}$ kg. What mass of oranges is left, in kg? Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["8 9/20"],
+        "units": ["kg", "kilograms"]
+      },
+      "solution_md": "Change each mixed number into an improper fraction: $16\\frac{1}{4} = \\frac{65}{4}$ and $7\\frac{4}{5} = \\frac{39}{5}$. Use the lowest common denominator, $20$: $\\frac{325}{20} - \\frac{156}{20} = \\frac{169}{20}$. Change back to a mixed number: $\\frac{169}{20} = 8\\frac{9}{20}$.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "subtracting mixed numbers", "context"]
+    }
+  ],
+  "quiz": {
+    "title": "Subtracting with different denominators: quiz",
+    "questions": [
+      {
+        "ref": "sd01-common-denominator",
+        "slot": 1
+      },
+      {
+        "ref": "sd02-common-denominator",
+        "slot": 1
+      },
+      {
+        "ref": "sd03-common-denominator",
+        "slot": 1
+      },
+      {
+        "ref": "sd04-second-step",
+        "slot": 2
+      },
+      {
+        "ref": "sd05-second-step",
+        "slot": 2
+      },
+      {
+        "ref": "sd06-second-step",
+        "slot": 2
+      },
+      {
+        "ref": "sd07-related",
+        "slot": 3
+      },
+      {
+        "ref": "sd08-related",
+        "slot": 3
+      },
+      {
+        "ref": "sd09-related",
+        "slot": 3
+      },
+      {
+        "ref": "sd10-unrelated",
+        "slot": 4
+      },
+      {
+        "ref": "sd11-unrelated",
+        "slot": 4
+      },
+      {
+        "ref": "sd12-unrelated",
+        "slot": 4
+      },
+      {
+        "ref": "sd13-estimate",
+        "slot": 5
+      },
+      {
+        "ref": "sd14-estimate",
+        "slot": 5
+      },
+      {
+        "ref": "sd15-estimate",
+        "slot": 5
+      },
+      {
+        "ref": "sd16-between",
+        "slot": 6
+      },
+      {
+        "ref": "sd17-between",
+        "slot": 6
+      },
+      {
+        "ref": "sd18-between",
+        "slot": 6
+      },
+      {
+        "ref": "sd19-difference",
+        "slot": 7
+      },
+      {
+        "ref": "sd20-difference",
+        "slot": 7
+      },
+      {
+        "ref": "sd21-difference",
+        "slot": 7
+      },
+      {
+        "ref": "sd22-two-cuts",
+        "slot": 8
+      },
+      {
+        "ref": "sd23-two-cuts",
+        "slot": 8
+      },
+      {
+        "ref": "sd24-two-cuts",
+        "slot": 8
+      },
+      {
+        "ref": "sd25-perimeter",
+        "slot": 9
+      },
+      {
+        "ref": "sd26-perimeter",
+        "slot": 9
+      },
+      {
+        "ref": "sd27-perimeter",
+        "slot": 9
+      },
+      {
+        "ref": "sd28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "sd29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "sd30-mistake",
+        "slot": 10
+      }
+    ]
+  }
+}

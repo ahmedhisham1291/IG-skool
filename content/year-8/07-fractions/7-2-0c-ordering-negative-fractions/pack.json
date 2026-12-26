@@ -1,0 +1,909 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Ordering negative fractions",
+    "summary": "Compare and order negative fractions and mixed numbers.",
+    "notes_md": "## Remember\n\nWith negative fractions, the one **further from zero is the smaller**.\n\n## Key points\n\n- Compare the sizes without the negative signs, with a common denominator or with decimals.\n- Then turn the inequality sign round.\n- Or sketch a number line: the number further left is the smaller.\n- \"Starting with the smallest\" means starting furthest to the left.\n\n## Example\n\n${2\\frac{3}{8} > 2\\frac{1}{4}}$, because ${\\frac{3}{8} > \\frac{2}{8}}$.\n\nSo ${-2\\frac{3}{8} < -2\\frac{1}{4}}$.\n\n## Watch out\n\nA number that looks bigger is smaller when it is negative: ${-3\\frac{1}{2} < -\\frac{1}{2}}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{7}{4} > \\frac{5}{3}}$, so ${-\\frac{7}{4} > -\\frac{5}{3}}$.",
+        "why_md": "With negative signs, the inequality sign turns round.",
+        "right_md": "${-\\frac{7}{4} < -\\frac{5}{3}}$"
+      },
+      {
+        "wrong_md": "Smallest first: ${-\\frac{1}{2}}$, ${-1\\frac{1}{3}}$, ${-2\\frac{1}{4}}$.",
+        "why_md": "This starts with the number closest to zero, which is the largest.",
+        "right_md": "${-2\\frac{1}{4}}$, ${-1\\frac{1}{3}}$, ${-\\frac{1}{2}}$"
+      },
+      {
+        "wrong_md": "${-2\\frac{1}{3}}$ is between $-2$ and $-1$.",
+        "why_md": "${-2\\frac{1}{3}}$ is $-2$ and then ${\\frac{1}{3}}$ more to the left.",
+        "right_md": "${-2\\frac{1}{3}}$ is between $-3$ and $-2$."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "on01-number-line",
+      "type": "mcq",
+      "stem_md": "On a number line, which of these is further to the left: $-1\\frac{1}{4}$ or $-1\\frac{3}{4}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1\\frac{1}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-1\\frac{3}{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are at the same place."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$-1\\frac{3}{4}$ is further from zero than $-1\\frac{1}{4}$. Both are negative, so $-1\\frac{3}{4}$ is further to the left. That makes it the smaller number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "negative fractions", "number line"]
+    },
+    {
+      "ref": "on02-number-line",
+      "type": "mcq",
+      "stem_md": "On a number line, which of these is further to the left: $-2\\frac{2}{5}$ or $-2\\frac{9}{10}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-2\\frac{2}{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2\\frac{9}{10}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are at the same place."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$-2\\frac{9}{10}$ is further from zero than $-2\\frac{2}{5}$. Both are negative, so $-2\\frac{9}{10}$ is further to the left. That makes it the smaller number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "negative fractions", "number line"]
+    },
+    {
+      "ref": "on03-number-line",
+      "type": "mcq",
+      "stem_md": "On a number line, which of these is further to the left: $-3\\frac{1}{6}$ or $-3\\frac{2}{3}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-3\\frac{1}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-3\\frac{2}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are at the same place."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$-3\\frac{2}{3}$ is further from zero than $-3\\frac{1}{6}$. Both are negative, so $-3\\frac{2}{3}$ is further to the left. That makes it the smaller number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "negative fractions", "number line"]
+    },
+    {
+      "ref": "on04-equal-or-not",
+      "type": "mcq",
+      "stem_md": "Which symbol goes between $-\\frac{14}{3}$ and $-4\\frac{8}{12}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$=$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\neq$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$-\\frac{14}{3} = -4\\frac{2}{3} = -4\\frac{8}{12}$. So $-\\frac{14}{3} = -4\\frac{8}{12}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "negative fractions", "mixed numbers"]
+    },
+    {
+      "ref": "on05-equal-or-not",
+      "type": "mcq",
+      "stem_md": "Which symbol goes between $-\\frac{11}{4}$ and $-2\\frac{5}{8}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$=$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\neq$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$-\\frac{11}{4} = -2\\frac{3}{4} = -2\\frac{6}{8}$. So $-\\frac{11}{4} \\neq -2\\frac{5}{8}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "negative fractions", "mixed numbers"]
+    },
+    {
+      "ref": "on06-equal-or-not",
+      "type": "mcq",
+      "stem_md": "Which symbol goes between $-\\frac{27}{5}$ and $-5\\frac{6}{15}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$=$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\neq$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$-\\frac{27}{5} = -5\\frac{2}{5} = -5\\frac{6}{15}$. So $-\\frac{27}{5} = -5\\frac{6}{15}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "negative fractions", "mixed numbers"]
+    },
+    {
+      "ref": "on07-symbol",
+      "type": "mcq",
+      "stem_md": "Which symbol goes between $-\\frac{19}{8}$ and $-2\\frac{1}{4}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$<$"
+        },
+        {
+          "id": "b",
+          "text_md": "$>$"
+        },
+        {
+          "id": "c",
+          "text_md": "$=$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Without the negative signs: $\\frac{19}{8} = 2\\frac{3}{8}$ and $2\\frac{1}{4} = 2\\frac{2}{8}$, so $2\\frac{3}{8} > 2\\frac{2}{8}$. With the negative signs the symbol turns round: $-\\frac{19}{8} < -2\\frac{1}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "negative fractions", "common denominator"]
+    },
+    {
+      "ref": "on08-symbol",
+      "type": "mcq",
+      "stem_md": "Which symbol goes between $-\\frac{16}{3}$ and $-5\\frac{4}{9}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$<$"
+        },
+        {
+          "id": "b",
+          "text_md": "$>$"
+        },
+        {
+          "id": "c",
+          "text_md": "$=$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Without the negative signs: $\\frac{16}{3} = 5\\frac{1}{3} = 5\\frac{3}{9}$ and $5\\frac{4}{9} = 5\\frac{4}{9}$, so $5\\frac{3}{9} < 5\\frac{4}{9}$. With the negative signs the symbol turns round: $-\\frac{16}{3} > -5\\frac{4}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "negative fractions", "common denominator"]
+    },
+    {
+      "ref": "on09-symbol",
+      "type": "mcq",
+      "stem_md": "Which symbol goes between $-\\frac{25}{6}$ and $-4\\frac{2}{9}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$<$"
+        },
+        {
+          "id": "b",
+          "text_md": "$>$"
+        },
+        {
+          "id": "c",
+          "text_md": "$=$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Without the negative signs: $\\frac{25}{6} = 4\\frac{1}{6} = 4\\frac{3}{18}$ and $4\\frac{2}{9} = 4\\frac{4}{18}$, so $4\\frac{3}{18} < 4\\frac{4}{18}$. With the negative signs the symbol turns round: $-\\frac{25}{6} > -4\\frac{2}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "negative fractions", "common denominator"]
+    },
+    {
+      "ref": "on10-larger",
+      "type": "mcq",
+      "stem_md": "Which is larger, $-\\frac{13}{5}$ or $-\\frac{23}{8}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-\\frac{13}{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-\\frac{23}{8}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "As mixed numbers they are $-2\\frac{3}{5}$ and $-2\\frac{7}{8}$. Over the denominator $40$ their sizes are $\\frac{104}{40}$ and $\\frac{115}{40}$. The larger negative number is the one closer to zero: $-\\frac{13}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "negative fractions"]
+    },
+    {
+      "ref": "on11-larger",
+      "type": "mcq",
+      "stem_md": "Which is larger, $-\\frac{9}{4}$ or $-\\frac{20}{9}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-\\frac{9}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-\\frac{20}{9}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "As mixed numbers they are $-2\\frac{1}{4}$ and $-2\\frac{2}{9}$. Over the denominator $36$ their sizes are $\\frac{81}{36}$ and $\\frac{80}{36}$. The larger negative number is the one closer to zero: $-\\frac{20}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "negative fractions"]
+    },
+    {
+      "ref": "on12-larger",
+      "type": "mcq",
+      "stem_md": "Which is larger, $-\\frac{31}{7}$ or $-\\frac{22}{5}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-\\frac{31}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-\\frac{22}{5}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "As mixed numbers they are $-4\\frac{3}{7}$ and $-4\\frac{2}{5}$. Over the denominator $35$ their sizes are $\\frac{155}{35}$ and $\\frac{154}{35}$. The larger negative number is the one closer to zero: $-\\frac{22}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "negative fractions"]
+    },
+    {
+      "ref": "on13-turn-round",
+      "type": "mcq",
+      "stem_md": "You know that $1\\frac{3}{8} < 1\\frac{7}{8}$. What does this tell you about $-1\\frac{3}{8}$ and $-1\\frac{7}{8}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1\\frac{3}{8} > -1\\frac{7}{8}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-1\\frac{3}{8} < -1\\frac{7}{8}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-1\\frac{3}{8} = -1\\frac{7}{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: you must start again."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$1\\frac{3}{8}$ is closer to zero than $1\\frac{7}{8}$, so $-1\\frac{3}{8}$ is closer to zero than $-1\\frac{7}{8}$. Closer to zero is larger for negative numbers: $-1\\frac{3}{8} > -1\\frac{7}{8}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "negative fractions", "explain"]
+    },
+    {
+      "ref": "on14-turn-round",
+      "type": "mcq",
+      "stem_md": "You know that $2\\frac{2}{7} < 2\\frac{6}{7}$. What does this tell you about $-2\\frac{2}{7}$ and $-2\\frac{6}{7}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-2\\frac{2}{7} < -2\\frac{6}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2\\frac{2}{7} > -2\\frac{6}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2\\frac{2}{7} = -2\\frac{6}{7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: you must start again."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$2\\frac{2}{7}$ is closer to zero than $2\\frac{6}{7}$, so $-2\\frac{2}{7}$ is closer to zero than $-2\\frac{6}{7}$. Closer to zero is larger for negative numbers: $-2\\frac{2}{7} > -2\\frac{6}{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "negative fractions", "explain"]
+    },
+    {
+      "ref": "on15-turn-round",
+      "type": "mcq",
+      "stem_md": "You know that $3\\frac{1}{9} < 3\\frac{5}{9}$. What does this tell you about $-3\\frac{1}{9}$ and $-3\\frac{5}{9}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-3\\frac{1}{9} < -3\\frac{5}{9}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-3\\frac{1}{9} = -3\\frac{5}{9}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-3\\frac{1}{9} > -3\\frac{5}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: you must start again."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$3\\frac{1}{9}$ is closer to zero than $3\\frac{5}{9}$, so $-3\\frac{1}{9}$ is closer to zero than $-3\\frac{5}{9}$. Closer to zero is larger for negative numbers: $-3\\frac{1}{9} > -3\\frac{5}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "negative fractions", "explain"]
+    },
+    {
+      "ref": "on16-decimal",
+      "type": "mcq",
+      "stem_md": "Which decimal is equal to $-\\frac{17}{6}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-3.8333...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2.5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-0.3529...$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-2.8333...$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$-\\frac{17}{6} = -2\\frac{5}{6}$. Divide for the fraction part: $5 \\div 6 = 0.8333...$ So $-\\frac{17}{6} = -2.8333...$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "negative fractions", "decimals"]
+    },
+    {
+      "ref": "on17-decimal",
+      "type": "mcq",
+      "stem_md": "Which decimal is equal to $-\\frac{40}{9}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-4.4444...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-5.4444...$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4.4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-0.225$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$-\\frac{40}{9} = -4\\frac{4}{9}$. Divide for the fraction part: $4 \\div 9 = 0.4444...$ So $-\\frac{40}{9} = -4.4444...$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "negative fractions", "decimals"]
+    },
+    {
+      "ref": "on18-decimal",
+      "type": "mcq",
+      "stem_md": "Which decimal is equal to $-\\frac{39}{11}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-4.5454...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-3.5454...$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-3.6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-0.2820...$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$-\\frac{39}{11} = -3\\frac{6}{11}$. Divide for the fraction part: $6 \\div 11 = 0.5454...$ So $-\\frac{39}{11} = -3.5454...$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "negative fractions", "decimals"]
+    },
+    {
+      "ref": "on19-order-cards",
+      "type": "exact",
+      "stem_md": "Here are four fraction cards: $A = -2\\frac{1}{3}$, $B = -\\frac{11}{4}$, $C = -\\frac{5}{12}$, $D = -\\frac{5}{2}$. Write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R, S).",
+      "answer_key": {
+        "accepted": ["B, D, A, C"]
+      },
+      "solution_md": "Write them as mixed numbers with the denominator $12$: $A = -2\\frac{4}{12}$, $B = -2\\frac{9}{12}$, $C = -\\frac{5}{12}$, $D = -2\\frac{6}{12}$. The smallest is the one furthest from zero. The order is **B, D, A, C**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "common denominator"]
+    },
+    {
+      "ref": "on20-order-cards",
+      "type": "exact",
+      "stem_md": "Here are four fraction cards: $A = -\\frac{8}{5}$, $B = -1\\frac{7}{10}$, $C = -\\frac{3}{20}$, $D = -\\frac{7}{4}$. Write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R, S).",
+      "answer_key": {
+        "accepted": ["D, B, A, C"]
+      },
+      "solution_md": "Write them as mixed numbers with the denominator $20$: $A = -1\\frac{12}{20}$, $B = -1\\frac{14}{20}$, $C = -\\frac{3}{20}$, $D = -1\\frac{15}{20}$. The smallest is the one furthest from zero. The order is **D, B, A, C**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "common denominator"]
+    },
+    {
+      "ref": "on21-order-cards",
+      "type": "exact",
+      "stem_md": "Here are four fraction cards: $A = -\\frac{23}{6}$, $B = -3\\frac{5}{9}$, $C = -\\frac{11}{3}$, $D = -\\frac{7}{18}$. Write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R, S).",
+      "answer_key": {
+        "accepted": ["A, C, B, D"]
+      },
+      "solution_md": "Write them as mixed numbers with the denominator $18$: $A = -3\\frac{15}{18}$, $B = -3\\frac{10}{18}$, $C = -3\\frac{12}{18}$, $D = -\\frac{7}{18}$. The smallest is the one furthest from zero. The order is **A, C, B, D**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "common denominator"]
+    },
+    {
+      "ref": "on22-order-decimals",
+      "type": "exact",
+      "stem_md": "Here are three negative fractions: $A = -\\frac{18}{7}$, $B = -\\frac{28}{11}$, $C = -\\frac{23}{9}$. Use division to write them as decimals. Then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R).",
+      "answer_key": {
+        "accepted": ["A, C, B"]
+      },
+      "solution_md": "As decimals: $A = -2.5714...$, $B = -2.5454...$, $C = -2.5555...$ The numbers are negative, so the one furthest from zero is the smallest. The order is **A, C, B**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "decimals"]
+    },
+    {
+      "ref": "on23-order-decimals",
+      "type": "exact",
+      "stem_md": "Here are three negative fractions: $A = -\\frac{41}{12}$, $B = -\\frac{24}{7}$, $C = -\\frac{38}{11}$. Use division to write them as decimals. Then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R).",
+      "answer_key": {
+        "accepted": ["C, B, A"]
+      },
+      "solution_md": "As decimals: $A = -3.4166...$, $B = -3.4285...$, $C = -3.4545...$ The numbers are negative, so the one furthest from zero is the smallest. The order is **C, B, A**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "decimals"]
+    },
+    {
+      "ref": "on24-order-decimals",
+      "type": "exact",
+      "stem_md": "Here are three negative fractions: $A = -\\frac{9}{7}$, $B = -\\frac{14}{11}$, $C = -\\frac{23}{18}$. Use division to write them as decimals. Then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R).",
+      "answer_key": {
+        "accepted": ["A, C, B"]
+      },
+      "solution_md": "As decimals: $A = -1.2857...$, $B = -1.2727...$, $C = -1.2777...$ The numbers are negative, so the one furthest from zero is the smallest. The order is **A, C, B**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "decimals"]
+    },
+    {
+      "ref": "on25-hidden-card",
+      "type": "mcq",
+      "stem_md": "Three cards are in order of size, starting with the smallest: $-\\frac{17}{6}$, a card with a mark on it, $-\\frac{5}{2}$. Which number could be under the mark?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-\\frac{7}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-\\frac{8}{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-\\frac{9}{4}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "As decimals the two cards are $-2.8333...$ and $-2.5$. The hidden number must be between them. $-\\frac{8}{3} = -2.6666...$ is between them. The others are $-3$, $-2.3333...$ and $-2.25$, which are not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "problem solving"]
+    },
+    {
+      "ref": "on26-hidden-card",
+      "type": "mcq",
+      "stem_md": "Three cards are in order of size, starting with the smallest: $-\\frac{15}{4}$, a card with a mark on it, $-\\frac{7}{2}$. Which number could be under the mark?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-\\frac{23}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-\\frac{10}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-\\frac{11}{3}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "As decimals the two cards are $-3.75$ and $-3.5$. The hidden number must be between them. $-\\frac{11}{3} = -3.6666...$ is between them. The others are $-3.8333...$, $-3.3333...$ and $-4$, which are not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "problem solving"]
+    },
+    {
+      "ref": "on27-hidden-card",
+      "type": "mcq",
+      "stem_md": "Three cards are in order of size, starting with the smallest: $-\\frac{12}{5}$, a card with a mark on it, $-\\frac{11}{5}$. Which number could be under the mark?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-\\frac{9}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-\\frac{5}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-\\frac{21}{10}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "As decimals the two cards are $-2.4$ and $-2.2$. The hidden number must be between them. $-\\frac{9}{4} = -2.25$ is between them. The others are $-2.5$, $-2.1$ and $-2$, which are not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "problem solving"]
+    },
+    {
+      "ref": "on28-mistake",
+      "type": "mcq",
+      "stem_md": "Rehab knows that $\\frac{7}{4} > \\frac{5}{3}$ and writes $-\\frac{7}{4} > -\\frac{5}{3}$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rehab is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Rehab is wrong: $-\\frac{7}{4} < -\\frac{5}{3}$, because $-\\frac{7}{4}$ is further from zero."
+        },
+        {
+          "id": "c",
+          "text_md": "Rehab is wrong: the two numbers are equal."
+        },
+        {
+          "id": "d",
+          "text_md": "Rehab is wrong: negative fractions cannot be ordered."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Without the negative signs, $\\frac{7}{4} = \\frac{21}{12}$ is larger than $\\frac{5}{3} = \\frac{20}{12}$. With the negative signs the symbol turns round: $-\\frac{7}{4} < -\\frac{5}{3}$. On a number line $-\\frac{7}{4}$ is further to the left.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "find the mistake"]
+    },
+    {
+      "ref": "on29-mistake",
+      "type": "mcq",
+      "stem_md": "Hussein knows that $\\frac{9}{5} > \\frac{8}{5}$ and writes $-\\frac{9}{5} > -\\frac{8}{5}$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hussein is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Hussein is wrong: the two numbers are equal."
+        },
+        {
+          "id": "c",
+          "text_md": "Hussein is wrong: $-\\frac{9}{5} < -\\frac{8}{5}$, because $-\\frac{9}{5}$ is further from zero."
+        },
+        {
+          "id": "d",
+          "text_md": "Hussein is wrong: negative fractions cannot be ordered."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Without the negative signs, $\\frac{9}{5}$ is larger than $\\frac{8}{5}$. With the negative signs the symbol turns round: $-\\frac{9}{5} < -\\frac{8}{5}$. On a number line $-\\frac{9}{5}$ is further to the left.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "find the mistake"]
+    },
+    {
+      "ref": "on30-mistake",
+      "type": "mcq",
+      "stem_md": "Aya knows that $\\frac{10}{3} > \\frac{16}{5}$ and writes $-\\frac{10}{3} > -\\frac{16}{5}$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Aya is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Aya is wrong: the two numbers are equal."
+        },
+        {
+          "id": "c",
+          "text_md": "Aya is wrong: negative fractions cannot be ordered."
+        },
+        {
+          "id": "d",
+          "text_md": "Aya is wrong: $-\\frac{10}{3} < -\\frac{16}{5}$, because $-\\frac{10}{3}$ is further from zero."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Without the negative signs, $\\frac{10}{3} = \\frac{50}{15}$ is larger than $\\frac{16}{5} = \\frac{48}{15}$. With the negative signs the symbol turns round: $-\\frac{10}{3} < -\\frac{16}{5}$. On a number line $-\\frac{10}{3}$ is further to the left.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions", "find the mistake"]
+    },
+    {
+      "ref": "x07-on-order-1",
+      "type": "exact",
+      "stem_md": "Here are four fraction cards: $A = -\\frac{17}{5}$, $B = -3\\frac{7}{10}$, $C = -\\frac{7}{2}$, $D = -\\frac{3}{10}$. Write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R, S).",
+      "answer_key": {
+        "accepted": ["B, C, A, D"]
+      },
+      "solution_md": "Write them as mixed numbers with the denominator $10$: $A = -3\\frac{4}{10}$, $B = -3\\frac{7}{10}$, $C = -3\\frac{5}{10}$, $D = -\\frac{3}{10}$. The smallest is the one furthest from zero. The order is **B, C, A, D**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions"]
+    },
+    {
+      "ref": "x07-on-order-2",
+      "type": "exact",
+      "stem_md": "Here are four fraction cards: $A = -1\\frac{3}{4}$, $B = -\\frac{4}{9}$, $C = -\\frac{5}{3}$, $D = -\\frac{35}{18}$. Write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R, S).",
+      "answer_key": {
+        "accepted": ["D, A, C, B"]
+      },
+      "solution_md": "Write them as mixed numbers with the denominator $36$: $A = -1\\frac{27}{36}$, $B = -\\frac{16}{36}$, $C = -1\\frac{24}{36}$, $D = -1\\frac{34}{36}$. The smallest is the one furthest from zero. The order is **D, A, C, B**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "negative fractions"]
+    }
+  ],
+  "quiz": {
+    "title": "Ordering negative fractions: quiz",
+    "questions": [
+      {
+        "ref": "on01-number-line",
+        "slot": 1
+      },
+      {
+        "ref": "on02-number-line",
+        "slot": 1
+      },
+      {
+        "ref": "on03-number-line",
+        "slot": 1
+      },
+      {
+        "ref": "on04-equal-or-not",
+        "slot": 2
+      },
+      {
+        "ref": "on05-equal-or-not",
+        "slot": 2
+      },
+      {
+        "ref": "on06-equal-or-not",
+        "slot": 2
+      },
+      {
+        "ref": "on07-symbol",
+        "slot": 3
+      },
+      {
+        "ref": "on08-symbol",
+        "slot": 3
+      },
+      {
+        "ref": "on09-symbol",
+        "slot": 3
+      },
+      {
+        "ref": "on10-larger",
+        "slot": 4
+      },
+      {
+        "ref": "on11-larger",
+        "slot": 4
+      },
+      {
+        "ref": "on12-larger",
+        "slot": 4
+      },
+      {
+        "ref": "on13-turn-round",
+        "slot": 5
+      },
+      {
+        "ref": "on14-turn-round",
+        "slot": 5
+      },
+      {
+        "ref": "on15-turn-round",
+        "slot": 5
+      },
+      {
+        "ref": "on16-decimal",
+        "slot": 6
+      },
+      {
+        "ref": "on17-decimal",
+        "slot": 6
+      },
+      {
+        "ref": "on18-decimal",
+        "slot": 6
+      },
+      {
+        "ref": "on19-order-cards",
+        "slot": 7
+      },
+      {
+        "ref": "on20-order-cards",
+        "slot": 7
+      },
+      {
+        "ref": "on21-order-cards",
+        "slot": 7
+      },
+      {
+        "ref": "on22-order-decimals",
+        "slot": 8
+      },
+      {
+        "ref": "on23-order-decimals",
+        "slot": 8
+      },
+      {
+        "ref": "on24-order-decimals",
+        "slot": 8
+      },
+      {
+        "ref": "on25-hidden-card",
+        "slot": 9
+      },
+      {
+        "ref": "on26-hidden-card",
+        "slot": 9
+      },
+      {
+        "ref": "on27-hidden-card",
+        "slot": 9
+      },
+      {
+        "ref": "on28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "on29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "on30-mistake",
+        "slot": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,690 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Dividing by a fraction mentally",
+    "summary": "Divide an integer by a fraction in your head: times the denominator, divided by the numerator.",
+    "notes_md": "## Remember\n\nMultiply the integer by the **denominator**. Then divide by the **numerator**.\n\n$$9 \\div \\frac{3}{7}: \\quad 9 \\times 7 = 63, \\quad 63 \\div 3 = 21$$\n\n## Key points\n\n- It is the same as turning the fraction upside down and multiplying.\n- If the division is not exact, write an improper fraction, then a mixed number.\n- Write the answer in its simplest form.\n- Length of a rectangle is area ${\\div}$ width.\n\n## Example\n\n${5 \\div \\frac{2}{3}}$: ${5 \\times 3 = 15}$, and ${15 \\div 2 = \\frac{15}{2} = 7\\frac{1}{2}}$.\n\n## Watch out\n\nStart with the denominator. The answer must be larger than the integer you started with.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${12 \\div \\frac{3}{4}}$: ${12 \\times 3 = 36}$, then ${36 \\div 4 = 9}$.",
+        "why_md": "The numbers were used the wrong way round.",
+        "right_md": "${12 \\times 4 = 48}$, then ${48 \\div 3 = 16}$"
+      },
+      {
+        "wrong_md": "${6 \\div \\frac{2}{3} = 18}$",
+        "why_md": "The division by the numerator was forgotten.",
+        "right_md": "${18 \\div 2 = 9}$"
+      },
+      {
+        "wrong_md": "${10 \\div \\frac{6}{7} = 11\\frac{4}{6}}$ is the final answer.",
+        "why_md": "The fraction part can be simplified.",
+        "right_md": "${11\\frac{4}{6} = 11\\frac{2}{3}}$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "dm01-first-step",
+      "type": "mcq",
+      "stem_md": "To work out $9 \\div \\frac{3}{7}$ mentally, what can you do?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply $9$ by $3$, then divide by $7$."
+        },
+        {
+          "id": "b",
+          "text_md": "Divide $9$ by $7$, then divide by $3$."
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply $9$ by $7$, then divide by $3$."
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $9$ by $7$, then multiply by $3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "This is the same as turning the fraction upside down and multiplying by $9$. Multiply by the denominator: $9 \\times 7 = 63$. Divide by the numerator: $63 \\div 3 = 21$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm02-first-step",
+      "type": "mcq",
+      "stem_md": "To work out $12 \\div \\frac{4}{5}$ mentally, what can you do?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply $12$ by $4$, then divide by $5$."
+        },
+        {
+          "id": "b",
+          "text_md": "Divide $12$ by $5$, then divide by $4$."
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply $12$ by $5$, then multiply by $4$."
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $12$ by $5$, then divide by $4$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "This is the same as turning the fraction upside down and multiplying by $12$. Multiply by the denominator: $12 \\times 5 = 60$. Divide by the numerator: $60 \\div 4 = 15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm03-first-step",
+      "type": "mcq",
+      "stem_md": "To work out $10 \\div \\frac{2}{3}$ mentally, what can you do?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply $10$ by $3$, then divide by $2$."
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply $10$ by $2$, then divide by $3$."
+        },
+        {
+          "id": "c",
+          "text_md": "Divide $10$ by $3$, then divide by $2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $10$ by $3$, then multiply by $2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "This is the same as turning the fraction upside down and multiplying by $10$. Multiply by the denominator: $10 \\times 3 = 30$. Divide by the numerator: $30 \\div 2 = 15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm04-whole",
+      "type": "numeric",
+      "stem_md": "Work out $6 \\div \\frac{2}{3}$ mentally.",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "Multiply by the denominator: $6 \\times 3 = 18$. Divide by the numerator: $18 \\div 2 = 9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm05-whole",
+      "type": "numeric",
+      "stem_md": "Work out $8 \\div \\frac{4}{7}$ mentally.",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "Multiply by the denominator: $8 \\times 7 = 56$. Divide by the numerator: $56 \\div 4 = 14$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm06-whole",
+      "type": "numeric",
+      "stem_md": "Work out $9 \\div \\frac{3}{5}$ mentally.",
+      "answer_key": {
+        "value": 15
+      },
+      "solution_md": "Multiply by the denominator: $9 \\times 5 = 45$. Divide by the numerator: $45 \\div 3 = 15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm07-larger-whole",
+      "type": "numeric",
+      "stem_md": "Work out $15 \\div \\frac{3}{4}$ mentally.",
+      "answer_key": {
+        "value": 20
+      },
+      "solution_md": "Multiply by the denominator: $15 \\times 4 = 60$. Divide by the numerator: $60 \\div 3 = 20$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm08-larger-whole",
+      "type": "numeric",
+      "stem_md": "Work out $20 \\div \\frac{5}{6}$ mentally.",
+      "answer_key": {
+        "value": 24
+      },
+      "solution_md": "Multiply by the denominator: $20 \\times 6 = 120$. Divide by the numerator: $120 \\div 5 = 24$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm09-larger-whole",
+      "type": "numeric",
+      "stem_md": "Work out $21 \\div \\frac{7}{9}$ mentally.",
+      "answer_key": {
+        "value": 27
+      },
+      "solution_md": "Multiply by the denominator: $21 \\times 9 = 189$. Divide by the numerator: $189 \\div 7 = 27$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm10-mixed",
+      "type": "exact",
+      "stem_md": "Work out $5 \\div \\frac{2}{3}$ mentally. Give your answer as a mixed number.",
+      "answer_key": {
+        "accepted": ["7 1/2"]
+      },
+      "solution_md": "Multiply by the denominator: $5 \\times 3 = 15$. Divide by the numerator: $15 \\div 2 = \\frac{15}{2}$. As a mixed number this is $7\\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "mixed numbers"]
+    },
+    {
+      "ref": "dm11-mixed",
+      "type": "exact",
+      "stem_md": "Work out $7 \\div \\frac{3}{4}$ mentally. Give your answer as a mixed number.",
+      "answer_key": {
+        "accepted": ["9 1/3"]
+      },
+      "solution_md": "Multiply by the denominator: $7 \\times 4 = 28$. Divide by the numerator: $28 \\div 3 = \\frac{28}{3}$. As a mixed number this is $9\\frac{1}{3}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "mixed numbers"]
+    },
+    {
+      "ref": "dm12-mixed",
+      "type": "exact",
+      "stem_md": "Work out $4 \\div \\frac{5}{9}$ mentally. Give your answer as a mixed number.",
+      "answer_key": {
+        "accepted": ["7 1/5"]
+      },
+      "solution_md": "Multiply by the denominator: $4 \\times 9 = 36$. Divide by the numerator: $36 \\div 5 = \\frac{36}{5}$. As a mixed number this is $7\\frac{1}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "mixed numbers"]
+    },
+    {
+      "ref": "dm13-simplify",
+      "type": "exact",
+      "stem_md": "Work out $10 \\div \\frac{6}{7}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["11 2/3"]
+      },
+      "solution_md": "Multiply by the denominator: $10 \\times 7 = 70$. Divide by the numerator: $70 \\div 6 = \\frac{70}{6}$, which simplifies to $\\frac{35}{3}$. As a mixed number this is $11\\frac{2}{3}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "mixed numbers"]
+    },
+    {
+      "ref": "dm14-simplify",
+      "type": "exact",
+      "stem_md": "Work out $6 \\div \\frac{8}{9}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["6 3/4"]
+      },
+      "solution_md": "Multiply by the denominator: $6 \\times 9 = 54$. Divide by the numerator: $54 \\div 8 = \\frac{54}{8}$, which simplifies to $\\frac{27}{4}$. As a mixed number this is $6\\frac{3}{4}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "mixed numbers"]
+    },
+    {
+      "ref": "dm15-simplify",
+      "type": "exact",
+      "stem_md": "Work out $15 \\div \\frac{9}{11}$. Give your answer as a mixed number in its simplest form.",
+      "answer_key": {
+        "accepted": ["18 1/3"]
+      },
+      "solution_md": "Multiply by the denominator: $15 \\times 11 = 165$. Divide by the numerator: $165 \\div 9 = \\frac{165}{9}$, which simplifies to $\\frac{55}{3}$. As a mixed number this is $18\\frac{1}{3}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "mixed numbers"]
+    },
+    {
+      "ref": "dm16-improper",
+      "type": "exact",
+      "stem_md": "Work out $8 \\div \\frac{3}{5}$. Give your answer as an improper fraction.",
+      "answer_key": {
+        "accepted": ["40/3"]
+      },
+      "solution_md": "Multiply by the denominator to get the numerator: $8 \\times 5 = 40$. Divide by $3$: $\\frac{40}{3}$. As a mixed number it is $13\\frac{1}{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm17-improper",
+      "type": "exact",
+      "stem_md": "Work out $11 \\div \\frac{4}{7}$. Give your answer as an improper fraction.",
+      "answer_key": {
+        "accepted": ["77/4"]
+      },
+      "solution_md": "Multiply by the denominator to get the numerator: $11 \\times 7 = 77$. Divide by $4$: $\\frac{77}{4}$. As a mixed number it is $19\\frac{1}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm18-improper",
+      "type": "exact",
+      "stem_md": "Work out $13 \\div \\frac{2}{9}$. Give your answer as an improper fraction.",
+      "answer_key": {
+        "accepted": ["117/2"]
+      },
+      "solution_md": "Multiply by the denominator to get the numerator: $13 \\times 9 = 117$. Divide by $2$: $\\frac{117}{2}$. As a mixed number it is $58\\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm19-length",
+      "type": "numeric",
+      "stem_md": "A rectangular path has an area of $14$ m$^2$. It is $\\frac{7}{8}$ m wide. How long is it, in metres?",
+      "answer_key": {
+        "value": 16,
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "Length $=$ area $\\div$ width $= 14 \\div \\frac{7}{8}$. Multiply by the denominator: $14 \\times 8 = 112$. Divide by the numerator: $112 \\div 7 = 16$. Check: $16 \\times \\frac{7}{8} = 14$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "context", "area"]
+    },
+    {
+      "ref": "dm20-length",
+      "type": "numeric",
+      "stem_md": "A rectangular flower bed has an area of $9$ m$^2$. It is $\\frac{3}{4}$ m wide. How long is it, in metres?",
+      "answer_key": {
+        "value": 12,
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "Length $=$ area $\\div$ width $= 9 \\div \\frac{3}{4}$. Multiply by the denominator: $9 \\times 4 = 36$. Divide by the numerator: $36 \\div 3 = 12$. Check: $12 \\times \\frac{3}{4} = 9$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "context", "area"]
+    },
+    {
+      "ref": "dm21-length",
+      "type": "numeric",
+      "stem_md": "A rectangular strip of cloth has an area of $6$ m$^2$. It is $\\frac{2}{9}$ m wide. How long is it, in metres?",
+      "answer_key": {
+        "value": 27,
+        "units": ["m", "metres", "metre"]
+      },
+      "solution_md": "Length $=$ area $\\div$ width $= 6 \\div \\frac{2}{9}$. Multiply by the denominator: $6 \\times 9 = 54$. Divide by the numerator: $54 \\div 2 = 27$. Check: $27 \\times \\frac{2}{9} = 6$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "context", "area"]
+    },
+    {
+      "ref": "dm22-how-many",
+      "type": "numeric",
+      "stem_md": "A video is $9$ minutes long. Each clip lasts $\\frac{3}{10}$ of a minute. How many clips are in it?",
+      "answer_key": {
+        "value": 30
+      },
+      "solution_md": "The question is how many lots of $\\frac{3}{10}$ are in $9$. Multiply by the denominator: $9 \\times 10 = 90$. Divide by the numerator: $90 \\div 3 = 30$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "context"]
+    },
+    {
+      "ref": "dm23-how-many",
+      "type": "numeric",
+      "stem_md": "A tank holds $18$ litres. A bottle holds $\\frac{6}{7}$ of a litre. How many full bottles come from the full tank?",
+      "answer_key": {
+        "value": 21
+      },
+      "solution_md": "The question is how many lots of $\\frac{6}{7}$ are in $18$. Multiply by the denominator: $18 \\times 7 = 126$. Divide by the numerator: $126 \\div 6 = 21$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "context"]
+    },
+    {
+      "ref": "dm24-how-many",
+      "type": "numeric",
+      "stem_md": "A wall is $10$ m long. A poster is $\\frac{5}{8}$ m wide. How many posters fit side by side along the wall?",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "The question is how many lots of $\\frac{5}{8}$ are in $10$. Multiply by the denominator: $10 \\times 8 = 80$. Divide by the numerator: $80 \\div 5 = 16$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing", "context"]
+    },
+    {
+      "ref": "dm25-compare",
+      "type": "mcq",
+      "stem_md": "Work these out mentally. Which answer is larger?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6 \\div \\frac{3}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 \\div \\frac{2}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$6 \\div \\frac{3}{4} = 8$ and $5 \\div \\frac{2}{3} = 7\\frac{1}{2}$. So $6 \\div \\frac{3}{4}$ is larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm26-compare",
+      "type": "mcq",
+      "stem_md": "Work these out mentally. Which answer is larger?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9 \\div \\frac{3}{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8 \\div \\frac{4}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$9 \\div \\frac{3}{5} = 15$ and $8 \\div \\frac{4}{7} = 14$. So $9 \\div \\frac{3}{5}$ is larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm27-compare",
+      "type": "mcq",
+      "stem_md": "Work these out mentally. Which answer is larger?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4 \\div \\frac{2}{9}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6 \\div \\frac{3}{8}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$4 \\div \\frac{2}{9} = 18$ and $6 \\div \\frac{3}{8} = 16$. So $4 \\div \\frac{2}{9}$ is larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "dm28-mistake",
+      "type": "mcq",
+      "stem_md": "Youssef works out $12 \\div \\frac{3}{4}$: \"$12 \\times 3 = 36$, then $36 \\div 4 = 9$.\" What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "Youssef used the numbers the wrong way round. The answer is $16$."
+        },
+        {
+          "id": "c",
+          "text_md": "Youssef should not divide at the end. The answer is $36$."
+        },
+        {
+          "id": "d",
+          "text_md": "Youssef should divide first by $12$. The answer is $\\frac{3}{4}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "That works out $12 \\times \\frac{3}{4}$. Multiply by the denominator: $12 \\times 4 = 48$. Divide by the numerator: $48 \\div 3 = 16$. The answer must be larger than $12$, because $\\frac{3}{4}$ is less than $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "dividing", "find the mistake"]
+    },
+    {
+      "ref": "dm29-mistake",
+      "type": "mcq",
+      "stem_md": "Hana works out $8 \\div \\frac{2}{5}$: \"$8 \\times 2 = 16$, then $16 \\div 5 = 3\\frac{1}{5}$.\" What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana should not divide at the end. The answer is $16$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana used the numbers the wrong way round. The answer is $20$."
+        },
+        {
+          "id": "d",
+          "text_md": "Hana should divide first by $8$. The answer is $\\frac{2}{5}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "That works out $8 \\times \\frac{2}{5}$. Multiply by the denominator: $8 \\times 5 = 40$. Divide by the numerator: $40 \\div 2 = 20$. The answer must be larger than $8$, because $\\frac{2}{5}$ is less than $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "dividing", "find the mistake"]
+    },
+    {
+      "ref": "dm30-mistake",
+      "type": "mcq",
+      "stem_md": "Mahmoud works out $15 \\div \\frac{5}{6}$: \"$15 \\times 5 = 75$, then $75 \\div 6 = 12\\frac{1}{2}$.\" What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "Mahmoud should not divide at the end. The answer is $75$."
+        },
+        {
+          "id": "c",
+          "text_md": "Mahmoud should divide first by $15$. The answer is $\\frac{5}{6}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Mahmoud used the numbers the wrong way round. The answer is $18$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "That works out $15 \\times \\frac{5}{6}$. Multiply by the denominator: $15 \\times 6 = 90$. Divide by the numerator: $90 \\div 5 = 18$. The answer must be larger than $15$, because $\\frac{5}{6}$ is less than $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "fraction strategies", "dividing", "find the mistake"]
+    },
+    {
+      "ref": "x07-dm-divide-1",
+      "type": "exact",
+      "stem_md": "Work out $8 \\div \\frac{3}{4}$ mentally. Give your answer as a mixed number.",
+      "answer_key": {
+        "accepted": ["10 2/3"]
+      },
+      "solution_md": "Multiply by the denominator: $8 \\times 4 = 32$. Divide by the numerator: $32 \\div 3 = \\frac{32}{3}$. As a mixed number this is $10\\frac{2}{3}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing"]
+    },
+    {
+      "ref": "x07-dm-divide-2",
+      "type": "exact",
+      "stem_md": "Work out $11 \\div \\frac{5}{6}$ mentally. Give your answer as a mixed number.",
+      "answer_key": {
+        "accepted": ["13 1/5"]
+      },
+      "solution_md": "Multiply by the denominator: $11 \\times 6 = 66$. Divide by the numerator: $66 \\div 5 = \\frac{66}{5}$. As a mixed number this is $13\\frac{1}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fraction strategies", "dividing"]
+    }
+  ],
+  "quiz": {
+    "title": "Dividing by a fraction mentally: quiz",
+    "questions": [
+      {
+        "ref": "dm01-first-step",
+        "slot": 1
+      },
+      {
+        "ref": "dm02-first-step",
+        "slot": 1
+      },
+      {
+        "ref": "dm03-first-step",
+        "slot": 1
+      },
+      {
+        "ref": "dm04-whole",
+        "slot": 2
+      },
+      {
+        "ref": "dm05-whole",
+        "slot": 2
+      },
+      {
+        "ref": "dm06-whole",
+        "slot": 2
+      },
+      {
+        "ref": "dm07-larger-whole",
+        "slot": 3
+      },
+      {
+        "ref": "dm08-larger-whole",
+        "slot": 3
+      },
+      {
+        "ref": "dm09-larger-whole",
+        "slot": 3
+      },
+      {
+        "ref": "dm10-mixed",
+        "slot": 4
+      },
+      {
+        "ref": "dm11-mixed",
+        "slot": 4
+      },
+      {
+        "ref": "dm12-mixed",
+        "slot": 4
+      },
+      {
+        "ref": "dm13-simplify",
+        "slot": 5
+      },
+      {
+        "ref": "dm14-simplify",
+        "slot": 5
+      },
+      {
+        "ref": "dm15-simplify",
+        "slot": 5
+      },
+      {
+        "ref": "dm16-improper",
+        "slot": 6
+      },
+      {
+        "ref": "dm17-improper",
+        "slot": 6
+      },
+      {
+        "ref": "dm18-improper",
+        "slot": 6
+      },
+      {
+        "ref": "dm19-length",
+        "slot": 7
+      },
+      {
+        "ref": "dm20-length",
+        "slot": 7
+      },
+      {
+        "ref": "dm21-length",
+        "slot": 7
+      },
+      {
+        "ref": "dm22-how-many",
+        "slot": 8
+      },
+      {
+        "ref": "dm23-how-many",
+        "slot": 8
+      },
+      {
+        "ref": "dm24-how-many",
+        "slot": 8
+      },
+      {
+        "ref": "dm25-compare",
+        "slot": 9
+      },
+      {
+        "ref": "dm26-compare",
+        "slot": 9
+      },
+      {
+        "ref": "dm27-compare",
+        "slot": 9
+      },
+      {
+        "ref": "dm28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "dm29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "dm30-mistake",
+        "slot": 10
+      }
+    ]
+  }
+}

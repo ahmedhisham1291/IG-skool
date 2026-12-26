@@ -2,9 +2,758 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Dividing by a fraction",
-    "summary": "Divide an integer by a proper fraction.",
-    "coming_soon": true
+    "title": "Dividing by a unit fraction",
+    "summary": "Divide an integer by a unit fraction by asking how many fit.",
+    "notes_md": "## Remember\n\n${3 \\div \\frac{1}{4}}$ asks: how many quarters are in $3$?\n\n$$3 \\div \\frac{1}{4} = 3 \\times 4 = 12$$\n\n## Key points\n\n- Quick way for a unit fraction: multiply the integer by the denominator.\n- The **reciprocal** of a fraction is the fraction turned **upside down**. The reciprocal of ${\\frac{1}{4}}$ is ${\\frac{4}{1}}$.\n- The answer is larger than the integer, because the pieces are smaller than a whole.\n- Length is area ${\\div}$ width. Speed is distance ${\\div}$ time.\n\n## Example\n\n$18$ km in ${\\frac{1}{3}}$ of an hour: ${18 \\div \\frac{1}{3} = 18 \\times 3 = 54}$ km/h.\n\n## Watch out\n\n${12 \\div \\frac{1}{3}}$ is $36$, not $4$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${12 \\div \\frac{1}{3} = 4}$",
+        "why_md": "This is ${12 \\div 3}$. Ask how many thirds are in $12$.",
+        "right_md": "${12 \\times 3 = 36}$"
+      },
+      {
+        "wrong_md": "${8 \\div \\frac{1}{5} = \\frac{8}{5}}$",
+        "why_md": "This is ${8 \\times \\frac{1}{5}}$. Turn the fraction upside down first.",
+        "right_md": "${8 \\times 5 = 40}$"
+      },
+      {
+        "wrong_md": "Dividing always makes a number smaller.",
+        "why_md": "Not when you divide by a fraction less than $1$: more pieces fit.",
+        "right_md": "${3 \\div \\frac{1}{4} = 12}$"
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "du01-meaning",
+      "type": "mcq",
+      "stem_md": "What is $5 \\div \\frac{1}{3}$ asking?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many thirds are in $5$?"
+        },
+        {
+          "id": "b",
+          "text_md": "How many $5$s are in $\\frac{1}{3}$?"
+        },
+        {
+          "id": "c",
+          "text_md": "What is $\\frac{1}{3}$ of $5$?"
+        },
+        {
+          "id": "d",
+          "text_md": "How many wholes are in $5$?"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Dividing asks how many fit. Each whole has $3$ thirds, so $5$ wholes have $5 \\times 3 = 15$ of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction"]
+    },
+    {
+      "ref": "du02-meaning",
+      "type": "mcq",
+      "stem_md": "What is $4 \\div \\frac{1}{5}$ asking?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many $4$s are in $\\frac{1}{5}$?"
+        },
+        {
+          "id": "b",
+          "text_md": "How many fifths are in $4$?"
+        },
+        {
+          "id": "c",
+          "text_md": "What is $\\frac{1}{5}$ of $4$?"
+        },
+        {
+          "id": "d",
+          "text_md": "How many wholes are in $4$?"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Dividing asks how many fit. Each whole has $5$ fifths, so $4$ wholes have $4 \\times 5 = 20$ of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction"]
+    },
+    {
+      "ref": "du03-meaning",
+      "type": "mcq",
+      "stem_md": "What is $6 \\div \\frac{1}{2}$ asking?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many $6$s are in $\\frac{1}{2}$?"
+        },
+        {
+          "id": "b",
+          "text_md": "What is $\\frac{1}{2}$ of $6$?"
+        },
+        {
+          "id": "c",
+          "text_md": "How many halves are in $6$?"
+        },
+        {
+          "id": "d",
+          "text_md": "How many wholes are in $6$?"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Dividing asks how many fit. Each whole has $2$ halves, so $6$ wholes have $6 \\times 2 = 12$ of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction"]
+    },
+    {
+      "ref": "du04-small",
+      "type": "numeric",
+      "stem_md": "Work out $3 \\div \\frac{1}{5}$.",
+      "answer_key": {
+        "value": 15
+      },
+      "solution_md": "Each whole has $5$ fifths, so $3$ wholes have $3 \\times 5 = 15$. So $3 \\div \\frac{1}{5} = 15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction"]
+    },
+    {
+      "ref": "du05-small",
+      "type": "numeric",
+      "stem_md": "Work out $6 \\div \\frac{1}{3}$.",
+      "answer_key": {
+        "value": 18
+      },
+      "solution_md": "Each whole has $3$ thirds, so $6$ wholes have $6 \\times 3 = 18$. So $6 \\div \\frac{1}{3} = 18$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction"]
+    },
+    {
+      "ref": "du06-small",
+      "type": "numeric",
+      "stem_md": "Work out $7 \\div \\frac{1}{2}$.",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "Each whole has $2$ halves, so $7$ wholes have $7 \\times 2 = 14$. So $7 \\div \\frac{1}{2} = 14$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction"]
+    },
+    {
+      "ref": "du07-larger",
+      "type": "numeric",
+      "stem_md": "Work out $15 \\div \\frac{1}{4}$.",
+      "answer_key": {
+        "value": 60
+      },
+      "solution_md": "The quick way to divide by a unit fraction is to multiply by the denominator: $15 \\times 4 = 60$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction"]
+    },
+    {
+      "ref": "du08-larger",
+      "type": "numeric",
+      "stem_md": "Work out $22 \\div \\frac{1}{3}$.",
+      "answer_key": {
+        "value": 66
+      },
+      "solution_md": "The quick way to divide by a unit fraction is to multiply by the denominator: $22 \\times 3 = 66$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction"]
+    },
+    {
+      "ref": "du09-larger",
+      "type": "numeric",
+      "stem_md": "Work out $30 \\div \\frac{1}{8}$.",
+      "answer_key": {
+        "value": 240
+      },
+      "solution_md": "The quick way to divide by a unit fraction is to multiply by the denominator: $30 \\times 8 = 240$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction"]
+    },
+    {
+      "ref": "du10-quick-way",
+      "type": "mcq",
+      "stem_md": "Which calculation gives the same answer as $9 \\div \\frac{1}{4}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9 \\div 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9 \\times \\frac{1}{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9 + 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9 \\times 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The reciprocal of $\\frac{1}{4}$ is $\\frac{4}{1}$, which is $4$: the fraction turned upside down. Multiply by it: $9 \\times 4 = 36$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction", "reciprocal"]
+    },
+    {
+      "ref": "du11-quick-way",
+      "type": "mcq",
+      "stem_md": "Which calculation gives the same answer as $11 \\div \\frac{1}{5}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11 \\times 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$11 \\div 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$11 \\times \\frac{1}{5}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11 + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The reciprocal of $\\frac{1}{5}$ is $\\frac{5}{1}$, which is $5$: the fraction turned upside down. Multiply by it: $11 \\times 5 = 55$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction", "reciprocal"]
+    },
+    {
+      "ref": "du12-quick-way",
+      "type": "mcq",
+      "stem_md": "Which calculation gives the same answer as $8 \\div \\frac{1}{7}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 \\div 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8 \\times 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8 \\times \\frac{1}{7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8 + 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The reciprocal of $\\frac{1}{7}$ is $\\frac{7}{1}$, which is $7$: the fraction turned upside down. Multiply by it: $8 \\times 7 = 56$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction", "reciprocal"]
+    },
+    {
+      "ref": "du13-rectangle",
+      "type": "numeric",
+      "stem_md": "The area of a rectangle is $12$ m$^2$. Its width is $\\frac{1}{4}$ m. Work out its length in metres.",
+      "answer_key": {
+        "value": 48,
+        "units": ["m", "metres"]
+      },
+      "solution_md": "Length $=$ area $\\div$ width $= 12 \\div \\frac{1}{4} = 12 \\times 4 = 48$ m. Check: $48 \\times \\frac{1}{4} = 12$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "unit fraction", "area"]
+    },
+    {
+      "ref": "du14-rectangle",
+      "type": "numeric",
+      "stem_md": "The area of a rectangle is $9$ m$^2$. Its width is $\\frac{1}{2}$ m. Work out its length in metres.",
+      "answer_key": {
+        "value": 18,
+        "units": ["m", "metres"]
+      },
+      "solution_md": "Length $=$ area $\\div$ width $= 9 \\div \\frac{1}{2} = 9 \\times 2 = 18$ m. Check: $18 \\times \\frac{1}{2} = 9$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "unit fraction", "area"]
+    },
+    {
+      "ref": "du15-rectangle",
+      "type": "numeric",
+      "stem_md": "The area of a rectangle is $14$ m$^2$. Its width is $\\frac{1}{3}$ m. Work out its length in metres.",
+      "answer_key": {
+        "value": 42,
+        "units": ["m", "metres"]
+      },
+      "solution_md": "Length $=$ area $\\div$ width $= 14 \\div \\frac{1}{3} = 14 \\times 3 = 42$ m. Check: $42 \\times \\frac{1}{3} = 14$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "unit fraction", "area"]
+    },
+    {
+      "ref": "du16-speed",
+      "type": "numeric",
+      "stem_md": "A bus travels $18$ km in $\\frac{1}{3}$ of an hour. Work out the average speed in km/h.",
+      "answer_key": {
+        "value": 54,
+        "units": ["km/h"]
+      },
+      "solution_md": "Speed $=$ distance $\\div$ time $= 18 \\div \\frac{1}{3} = 18 \\times 3 = 54$ km/h.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "unit fraction", "speed", "context"]
+    },
+    {
+      "ref": "du17-speed",
+      "type": "numeric",
+      "stem_md": "A train travels $32$ km in $\\frac{1}{4}$ of an hour. Work out the average speed in km/h.",
+      "answer_key": {
+        "value": 128,
+        "units": ["km/h"]
+      },
+      "solution_md": "Speed $=$ distance $\\div$ time $= 32 \\div \\frac{1}{4} = 32 \\times 4 = 128$ km/h.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "unit fraction", "speed", "context"]
+    },
+    {
+      "ref": "du18-speed",
+      "type": "numeric",
+      "stem_md": "A cyclist rides $4$ km in $\\frac{1}{5}$ of an hour. Work out the average speed in km/h.",
+      "answer_key": {
+        "value": 20,
+        "units": ["km/h"]
+      },
+      "solution_md": "Speed $=$ distance $\\div$ time $= 4 \\div \\frac{1}{5} = 4 \\times 5 = 20$ km/h.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "unit fraction", "speed", "context"]
+    },
+    {
+      "ref": "du19-portions",
+      "type": "numeric",
+      "stem_md": "A baker has $6$ trays of basbousa. Each portion is $\\frac{1}{8}$ of a tray. How many portions are there?",
+      "answer_key": {
+        "value": 48
+      },
+      "solution_md": "The question asks how many lots of $\\frac{1}{8}$ are in $6$. Each whole has $8$ eighths, so $6$ wholes have $6 \\times 8 = 48$. So $6 \\div \\frac{1}{8} = 48$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction", "context"]
+    },
+    {
+      "ref": "du20-portions",
+      "type": "numeric",
+      "stem_md": "Talia has $5$ litres of juice. Each glass holds $\\frac{1}{4}$ of a litre. How many glasses can she fill?",
+      "answer_key": {
+        "value": 20
+      },
+      "solution_md": "The question asks how many lots of $\\frac{1}{4}$ are in $5$. Each whole has $4$ quarters, so $5$ wholes have $5 \\times 4 = 20$. So $5 \\div \\frac{1}{4} = 20$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction", "context"]
+    },
+    {
+      "ref": "du21-portions",
+      "type": "numeric",
+      "stem_md": "Yassin has $7$ m of string. Each bracelet needs $\\frac{1}{6}$ of a metre. How many bracelets can he make?",
+      "answer_key": {
+        "value": 42
+      },
+      "solution_md": "The question asks how many lots of $\\frac{1}{6}$ are in $7$. Each whole has $6$ sixths, so $7$ wholes have $7 \\times 6 = 42$. So $7 \\div \\frac{1}{6} = 42$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction", "context"]
+    },
+    {
+      "ref": "du22-sequence",
+      "type": "numeric",
+      "stem_md": "Here is a sequence of calculations: $1 \\div \\frac{1}{7}$, $2 \\div \\frac{1}{7}$, $3 \\div \\frac{1}{7}$, ... Work out the answer to the $6$th calculation.",
+      "answer_key": {
+        "value": 42
+      },
+      "solution_md": "The answers are $7$, $14$, $21$, ...: they go up by $7$ each time. The $6$th calculation is $6 \\div \\frac{1}{7} = 6 \\times 7 = 42$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "unit fraction", "sequence"]
+    },
+    {
+      "ref": "du23-sequence",
+      "type": "numeric",
+      "stem_md": "Here is a sequence of calculations: $1 \\div \\frac{1}{9}$, $2 \\div \\frac{1}{9}$, $3 \\div \\frac{1}{9}$, ... Work out the answer to the $6$th calculation.",
+      "answer_key": {
+        "value": 54
+      },
+      "solution_md": "The answers are $9$, $18$, $27$, ...: they go up by $9$ each time. The $6$th calculation is $6 \\div \\frac{1}{9} = 6 \\times 9 = 54$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "unit fraction", "sequence"]
+    },
+    {
+      "ref": "du24-sequence",
+      "type": "numeric",
+      "stem_md": "Here is a sequence of calculations: $1 \\div \\frac{1}{12}$, $2 \\div \\frac{1}{12}$, $3 \\div \\frac{1}{12}$, ... Work out the answer to the $6$th calculation.",
+      "answer_key": {
+        "value": 72
+      },
+      "solution_md": "The answers are $12$, $24$, $36$, ...: they go up by $12$ each time. The $6$th calculation is $6 \\div \\frac{1}{12} = 6 \\times 12 = 72$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "unit fraction", "sequence"]
+    },
+    {
+      "ref": "du25-why",
+      "type": "mcq",
+      "stem_md": "Why does $4 \\div \\frac{1}{6}$ give the same answer as $4 \\times 6$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Because $4$ and $6$ are both even."
+        },
+        {
+          "id": "b",
+          "text_md": "Because dividing always gives the same answer as multiplying."
+        },
+        {
+          "id": "c",
+          "text_md": "Each whole has $6$ sixths, so $4$ wholes have $4 \\times 6$ sixths."
+        },
+        {
+          "id": "d",
+          "text_md": "Because $\\frac{1}{6}$ is the same as $6$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$4 \\div \\frac{1}{6}$ asks how many sixths are in $4$. There are $6$ in each whole, so there are $4 \\times 6 = 24$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "unit fraction", "explain"]
+    },
+    {
+      "ref": "du26-larger-than",
+      "type": "mcq",
+      "stem_md": "Layla works out $8 \\div \\frac{1}{3} = 24$. Why is the answer larger than $8$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is a mistake: dividing always makes a number smaller."
+        },
+        {
+          "id": "b",
+          "text_md": "Because $8$ was multiplied by $\\frac{1}{3}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Because $24$ is a multiple of $8$."
+        },
+        {
+          "id": "d",
+          "text_md": "The pieces are smaller than a whole, so more than $8$ of them fit into $8$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$8 \\div \\frac{1}{3}$ asks how many thirds are in $8$. Three thirds fit into each whole, so $24$ fit into $8$ wholes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "unit fraction", "explain"]
+    },
+    {
+      "ref": "du27-bars",
+      "type": "mcq",
+      "stem_md": "Ahmed draws $5$ equal bars and cuts each bar into quarters. Which calculation does he find by counting all the pieces?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5 \\div \\frac{1}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 \\times \\frac{1}{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{4} \\div 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 \\div 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "He counts how many quarters are in $5$ wholes. That is $5 \\div \\frac{1}{4} = 5 \\times 4 = 20$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "dividing by a fraction", "unit fraction", "explain"]
+    },
+    {
+      "ref": "du28-mistake",
+      "type": "mcq",
+      "stem_md": "Hadeer writes $12 \\div \\frac{1}{3} = 4$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "Hadeer divided by $3$ instead of multiplying by $3$. The answer is $36$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hadeer should subtract. The answer is $11\\frac{2}{3}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Hadeer should add. The answer is $15$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each whole has $3$ thirds, so $12$ wholes have $12 \\times 3 = 36$. So $12 \\div \\frac{1}{3} = 36$. $4$ is $\\frac{1}{3}$ of $12$, which answers a different question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "unit fraction", "find the mistake"]
+    },
+    {
+      "ref": "du29-mistake",
+      "type": "mcq",
+      "stem_md": "Mohamed writes $10 \\div \\frac{1}{5} = 2$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "Mohamed should subtract. The answer is $9\\frac{4}{5}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Mohamed divided by $5$ instead of multiplying by $5$. The answer is $50$."
+        },
+        {
+          "id": "d",
+          "text_md": "Mohamed should add. The answer is $15$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Each whole has $5$ fifths, so $10$ wholes have $10 \\times 5 = 50$. So $10 \\div \\frac{1}{5} = 50$. $2$ is $\\frac{1}{5}$ of $10$, which answers a different question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "unit fraction", "find the mistake"]
+    },
+    {
+      "ref": "du30-mistake",
+      "type": "mcq",
+      "stem_md": "Hana writes $18 \\div \\frac{1}{6} = 3$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana should subtract. The answer is $17\\frac{5}{6}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana should add. The answer is $24$."
+        },
+        {
+          "id": "d",
+          "text_md": "Hana divided by $6$ instead of multiplying by $6$. The answer is $108$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Each whole has $6$ sixths, so $18$ wholes have $18 \\times 6 = 108$. So $18 \\div \\frac{1}{6} = 108$. $3$ is $\\frac{1}{6}$ of $18$, which answers a different question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "dividing by a fraction", "unit fraction", "find the mistake"]
+    },
+    {
+      "ref": "x07-du-pieces-1",
+      "type": "numeric",
+      "stem_md": "Mahmoud has $11$ m of ribbon. He cuts it into pieces that are each $\\frac{1}{4}$ of a metre long. How many pieces does he get?",
+      "answer_key": {
+        "value": 44
+      },
+      "solution_md": "The question asks how many lots of $\\frac{1}{4}$ are in $11$. Each whole has $4$ quarters, so $11$ wholes have $11 \\times 4 = 44$. So $11 \\div \\frac{1}{4} = 44$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction", "context"]
+    },
+    {
+      "ref": "x07-du-pieces-2",
+      "type": "numeric",
+      "stem_md": "A jug holds $3$ litres of water. A cup holds $\\frac{1}{9}$ of a litre. How many cups can be filled from the full jug?",
+      "answer_key": {
+        "value": 27
+      },
+      "solution_md": "The question asks how many lots of $\\frac{1}{9}$ are in $3$. Each whole has $9$ ninths, so $3$ wholes have $3 \\times 9 = 27$. So $3 \\div \\frac{1}{9} = 27$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "dividing by a fraction", "unit fraction", "context"]
+    }
+  ],
+  "quiz": {
+    "title": "Dividing by a unit fraction: quiz",
+    "questions": [
+      {
+        "ref": "du01-meaning",
+        "slot": 1
+      },
+      {
+        "ref": "du02-meaning",
+        "slot": 1
+      },
+      {
+        "ref": "du03-meaning",
+        "slot": 1
+      },
+      {
+        "ref": "du04-small",
+        "slot": 2
+      },
+      {
+        "ref": "du05-small",
+        "slot": 2
+      },
+      {
+        "ref": "du06-small",
+        "slot": 2
+      },
+      {
+        "ref": "du07-larger",
+        "slot": 3
+      },
+      {
+        "ref": "du08-larger",
+        "slot": 3
+      },
+      {
+        "ref": "du09-larger",
+        "slot": 3
+      },
+      {
+        "ref": "du10-quick-way",
+        "slot": 4
+      },
+      {
+        "ref": "du11-quick-way",
+        "slot": 4
+      },
+      {
+        "ref": "du12-quick-way",
+        "slot": 4
+      },
+      {
+        "ref": "du13-rectangle",
+        "slot": 5
+      },
+      {
+        "ref": "du14-rectangle",
+        "slot": 5
+      },
+      {
+        "ref": "du15-rectangle",
+        "slot": 5
+      },
+      {
+        "ref": "du16-speed",
+        "slot": 6
+      },
+      {
+        "ref": "du17-speed",
+        "slot": 6
+      },
+      {
+        "ref": "du18-speed",
+        "slot": 6
+      },
+      {
+        "ref": "du19-portions",
+        "slot": 7
+      },
+      {
+        "ref": "du20-portions",
+        "slot": 7
+      },
+      {
+        "ref": "du21-portions",
+        "slot": 7
+      },
+      {
+        "ref": "du22-sequence",
+        "slot": 8
+      },
+      {
+        "ref": "du23-sequence",
+        "slot": 8
+      },
+      {
+        "ref": "du24-sequence",
+        "slot": 8
+      },
+      {
+        "ref": "du25-why",
+        "slot": 9
+      },
+      {
+        "ref": "du26-larger-than",
+        "slot": 9
+      },
+      {
+        "ref": "du27-bars",
+        "slot": 9
+      },
+      {
+        "ref": "du28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "du29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "du30-mistake",
+        "slot": 10
+      }
+    ]
+  }
 }

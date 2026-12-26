@@ -1,0 +1,912 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Comparing fractions with decimals",
+    "summary": "Use division to write fractions as decimals or percentages, then compare them.",
+    "notes_md": "## Remember\n\nWrite each fraction as a decimal by dividing. Then compare the digits from the left.\n\n## Key points\n\n- Change an improper fraction to a mixed number first, then divide for the fraction part.\n- Three or four decimal places are usually enough.\n- This is quicker when a common denominator would be very large.\n- For a percentage, make the denominator $100$, or multiply the decimal by $100$.\n\n## Example\n\n${\\frac{7}{11} = 0.6363...}$ and ${\\frac{9}{14} = 0.6428...}$\n\nThe tenths are equal and ${3 < 4}$ in the hundredths, so ${\\frac{7}{11} < \\frac{9}{14}}$.\n\n## Watch out\n\nA longer decimal is not always larger: ${0.4545... < 0.46}$.\n",
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{5}{11} = 0.4545...}$ is larger than $0.46$, because it has more digits.",
+        "why_md": "The number of digits does not decide the size. Compare from the left.",
+        "right_md": "${0.4545... < 0.46}$"
+      },
+      {
+        "wrong_md": "${\\frac{17}{20} = 17\\%}$",
+        "why_md": "The denominator is $20$, not $100$.",
+        "right_md": "${\\frac{17}{20} = \\frac{85}{100} = 85\\%}$"
+      },
+      {
+        "wrong_md": "${\\frac{25}{11} = 2.3}$, because the remainder is $3$.",
+        "why_md": "The remainder must be divided by $11$ too.",
+        "right_md": "${3 \\div 11 = 0.2727...}$, so ${\\frac{25}{11} = 2.2727...}$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "od01-divide",
+      "type": "mcq",
+      "stem_md": "Use division to write $\\frac{3}{7}$ as a decimal. What are the first four decimal places?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2.3333...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.37$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.0428...$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.4285...$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Divide the numerator by the denominator: $3 \\div 7 = 0.4285...$ The other answers divide the wrong way round, copy the digits or put the decimal point in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "decimals", "short division"]
+    },
+    {
+      "ref": "od02-divide",
+      "type": "mcq",
+      "stem_md": "Use division to write $\\frac{5}{6}$ as a decimal. What are the first four decimal places?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.8333...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1.2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.56$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.0833...$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Divide the numerator by the denominator: $5 \\div 6 = 0.8333...$ The other answers divide the wrong way round, copy the digits or put the decimal point in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "decimals", "short division"]
+    },
+    {
+      "ref": "od03-divide",
+      "type": "mcq",
+      "stem_md": "Use division to write $\\frac{8}{9}$ as a decimal. What are the first four decimal places?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1.125$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.8888...$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.89$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.0888...$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Divide the numerator by the denominator: $8 \\div 9 = 0.8888...$ The other answers divide the wrong way round, copy the digits or put the decimal point in the wrong place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "decimals", "short division"]
+    },
+    {
+      "ref": "od04-improper",
+      "type": "mcq",
+      "stem_md": "Which decimal is equal to $\\frac{25}{11}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.2727...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2.3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2.2727...$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.44$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Write it as a mixed number: $\\frac{25}{11} = 2\\frac{3}{11}$. Divide for the fraction part: $3 \\div 11 = 0.2727...$ So $\\frac{25}{11} = 2.2727...$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals", "mixed numbers"]
+    },
+    {
+      "ref": "od05-improper",
+      "type": "mcq",
+      "stem_md": "Which decimal is equal to $\\frac{37}{12}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4.0833...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3.1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.3243...$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.0833...$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Write it as a mixed number: $\\frac{37}{12} = 3\\frac{1}{12}$. Divide for the fraction part: $1 \\div 12 = 0.0833...$ So $\\frac{37}{12} = 3.0833...$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals", "mixed numbers"]
+    },
+    {
+      "ref": "od06-improper",
+      "type": "mcq",
+      "stem_md": "Which decimal is equal to $\\frac{23}{7}$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.2857...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4.2857...$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.3043...$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Write it as a mixed number: $\\frac{23}{7} = 3\\frac{2}{7}$. Divide for the fraction part: $2 \\div 7 = 0.2857...$ So $\\frac{23}{7} = 3.2857...$",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals", "mixed numbers"]
+    },
+    {
+      "ref": "od07-compare",
+      "type": "mcq",
+      "stem_md": "Use division to compare $\\frac{7}{11}$ and $\\frac{9}{14}$. Which symbol goes between them?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$<$"
+        },
+        {
+          "id": "b",
+          "text_md": "$>$"
+        },
+        {
+          "id": "c",
+          "text_md": "$=$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$7 \\div 11 = 0.6363...$ and $9 \\div 14 = 0.6428...$ Compare the digits from the left. So $\\frac{7}{11} < \\frac{9}{14}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals"]
+    },
+    {
+      "ref": "od08-compare",
+      "type": "mcq",
+      "stem_md": "Use division to compare $\\frac{5}{13}$ and $\\frac{7}{18}$. Which symbol goes between them?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$<$"
+        },
+        {
+          "id": "b",
+          "text_md": "$>$"
+        },
+        {
+          "id": "c",
+          "text_md": "$=$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$5 \\div 13 = 0.3846...$ and $7 \\div 18 = 0.3888...$ Compare the digits from the left. So $\\frac{5}{13} < \\frac{7}{18}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals"]
+    },
+    {
+      "ref": "od09-compare",
+      "type": "mcq",
+      "stem_md": "Use division to compare $\\frac{11}{15}$ and $\\frac{8}{11}$. Which symbol goes between them?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$<$"
+        },
+        {
+          "id": "b",
+          "text_md": "$>$"
+        },
+        {
+          "id": "c",
+          "text_md": "$=$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$11 \\div 15 = 0.7333...$ and $8 \\div 11 = 0.7272...$ Compare the digits from the left. So $\\frac{11}{15} > \\frac{8}{11}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals"]
+    },
+    {
+      "ref": "od10-percentage",
+      "type": "numeric",
+      "stem_md": "Hana scores $17$ out of $20$ in a test. Write the score as a percentage.",
+      "answer_key": {
+        "value": 85,
+        "units": ["%"]
+      },
+      "solution_md": "Write an equivalent fraction with denominator $100$: $\\frac{17}{20} = \\frac{85}{100}$. So the score is $85\\%$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "percentage", "context"]
+    },
+    {
+      "ref": "od11-percentage",
+      "type": "numeric",
+      "stem_md": "Omar scores $19$ out of $25$ in a test. Write the score as a percentage.",
+      "answer_key": {
+        "value": 76,
+        "units": ["%"]
+      },
+      "solution_md": "Write an equivalent fraction with denominator $100$: $\\frac{19}{25} = \\frac{76}{100}$. So the score is $76\\%$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "percentage", "context"]
+    },
+    {
+      "ref": "od12-percentage",
+      "type": "numeric",
+      "stem_md": "Layla scores $37$ out of $50$ in a test. Write the score as a percentage.",
+      "answer_key": {
+        "value": 74,
+        "units": ["%"]
+      },
+      "solution_md": "Write an equivalent fraction with denominator $100$: $\\frac{37}{50} = \\frac{74}{100}$. So the score is $74\\%$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "percentage", "context"]
+    },
+    {
+      "ref": "od13-score",
+      "type": "mcq",
+      "stem_md": "In the same test Aya scores $\\frac{18}{25}$ and Yassin scores $70\\%$. Who has the higher score?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Aya"
+        },
+        {
+          "id": "b",
+          "text_md": "Yassin"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same score."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$\\frac{18}{25} = \\frac{72}{100} = 72\\%$. Compare with $70\\%$: **Aya** has the higher score.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "percentage", "context"]
+    },
+    {
+      "ref": "od14-score",
+      "type": "mcq",
+      "stem_md": "In the same test Hussein scores $\\frac{13}{20}$ and Rehab scores $68\\%$. Who has the higher score?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hussein"
+        },
+        {
+          "id": "b",
+          "text_md": "Rehab"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same score."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{13}{20} = \\frac{65}{100} = 65\\%$. Compare with $68\\%$: **Rehab** has the higher score.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "percentage", "context"]
+    },
+    {
+      "ref": "od15-score",
+      "type": "mcq",
+      "stem_md": "In the same test Nadeen scores $\\frac{41}{50}$ and Mohamed scores $85\\%$. Who has the higher score?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nadeen"
+        },
+        {
+          "id": "b",
+          "text_md": "Mohamed"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same score."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{41}{50} = \\frac{82}{100} = 82\\%$. Compare with $85\\%$: **Mohamed** has the higher score.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "ordering fractions", "percentage", "context"]
+    },
+    {
+      "ref": "od16-out-of",
+      "type": "mcq",
+      "stem_md": "A baker sells $53$ of $58$ loaves on Sunday. On Monday he sells $90\\%$ of his loaves. On which day does he sell the greater percentage?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sunday"
+        },
+        {
+          "id": "b",
+          "text_md": "Monday"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Change the fraction to a decimal and multiply by $100$: $53 \\div 58 = 0.9137...$, which is $91.4\\%$ to one decimal place. Compare with $90\\%$: **Sunday**.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "ordering fractions", "percentage", "context", "calculator"]
+    },
+    {
+      "ref": "od17-out-of",
+      "type": "mcq",
+      "stem_md": "Goalkeeper Hadeer saves $31$ of $43$ shots. Goalkeeper Talia saves $75\\%$ of her shots. Who saves the greater percentage?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hadeer"
+        },
+        {
+          "id": "b",
+          "text_md": "Talia"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Change the fraction to a decimal and multiply by $100$: $31 \\div 43 = 0.7209...$, which is $72.1\\%$ to one decimal place. Compare with $75\\%$: **Talia**.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "ordering fractions", "percentage", "context", "calculator"]
+    },
+    {
+      "ref": "od18-out-of",
+      "type": "mcq",
+      "stem_md": "In week 1 a shop repairs $47$ of $52$ phones. In week 2 it repairs $92\\%$ of the phones. In which week is the percentage greater?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Week 1"
+        },
+        {
+          "id": "b",
+          "text_md": "Week 2"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Change the fraction to a decimal and multiply by $100$: $47 \\div 52 = 0.9038...$, which is $90.4\\%$ to one decimal place. Compare with $92\\%$: **Week 2**.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "ordering fractions", "percentage", "context", "calculator"]
+    },
+    {
+      "ref": "od19-order",
+      "type": "exact",
+      "stem_md": "Here are three fractions: $A = \\frac{5}{8}$, $B = \\frac{7}{11}$, $C = \\frac{9}{14}$. Use division to write them as decimals. Then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R).",
+      "answer_key": {
+        "accepted": ["A, B, C"]
+      },
+      "solution_md": "As decimals: $A = 0.625$, $B = 0.6363...$, $C = 0.6428...$ Compare the digits from the left. The order is **A, B, C**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals"]
+    },
+    {
+      "ref": "od20-order",
+      "type": "exact",
+      "stem_md": "Here are three fractions: $A = \\frac{17}{7}$, $B = \\frac{22}{9}$, $C = \\frac{29}{12}$. Use division to write them as decimals. Then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R).",
+      "answer_key": {
+        "accepted": ["C, A, B"]
+      },
+      "solution_md": "As decimals: $A = 2.4285...$, $B = 2.4444...$, $C = 2.4166...$ Compare the digits from the left. The order is **C, A, B**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals"]
+    },
+    {
+      "ref": "od21-order",
+      "type": "exact",
+      "stem_md": "Here are three fractions: $A = \\frac{10}{3}$, $B = \\frac{37}{11}$, $C = \\frac{43}{13}$. Use division to write them as decimals. Then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R).",
+      "answer_key": {
+        "accepted": ["C, A, B"]
+      },
+      "solution_md": "As decimals: $A = 3.3333...$, $B = 3.3636...$, $C = 3.3076...$ Compare the digits from the left. The order is **C, A, B**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals"]
+    },
+    {
+      "ref": "od22-two-tests",
+      "type": "mcq",
+      "stem_md": "Eslam scores $\\frac{47}{54}$ in Test 1 and $\\frac{29}{34}$ in Test 2. In which test is the score better? Use a calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Test 1"
+        },
+        {
+          "id": "b",
+          "text_md": "Test 2"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A common denominator would be very large, so use decimals: $47 \\div 54 = 0.8703...$ and $29 \\div 34 = 0.8529...$ The score in **Test 1** is better.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "ordering fractions", "decimals", "context", "calculator"]
+    },
+    {
+      "ref": "od23-two-tests",
+      "type": "mcq",
+      "stem_md": "Noha scores $\\frac{61}{73}$ in Test 1 and $\\frac{38}{45}$ in Test 2. In which test is the score better? Use a calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Test 1"
+        },
+        {
+          "id": "b",
+          "text_md": "Test 2"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A common denominator would be very large, so use decimals: $61 \\div 73 = 0.8356...$ and $38 \\div 45 = 0.8444...$ The score in **Test 2** is better.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "ordering fractions", "decimals", "context", "calculator"]
+    },
+    {
+      "ref": "od24-two-tests",
+      "type": "mcq",
+      "stem_md": "Mahmoud scores $\\frac{23}{29}$ in Test 1 and $\\frac{46}{59}$ in Test 2. In which test is the score better? Use a calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Test 1"
+        },
+        {
+          "id": "b",
+          "text_md": "Test 2"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A common denominator would be very large, so use decimals: $23 \\div 29 = 0.7931...$ and $46 \\div 59 = 0.7796...$ The score in **Test 1** is better.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "ordering fractions", "decimals", "context", "calculator"]
+    },
+    {
+      "ref": "od25-groups",
+      "type": "mcq",
+      "stem_md": "Team Red scores $43$ goals from $65$ shots. Team Blue scores $58$ goals from $90$ shots. Which team is better at scoring from its shots?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Team Red"
+        },
+        {
+          "id": "b",
+          "text_md": "Team Blue"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Compare the fractions, not the totals: $43 \\div 65 = 0.6615...$ and $58 \\div 90 = 0.6444...$ So the answer is **Team Red**.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "ordering fractions", "decimals", "context", "calculator"]
+    },
+    {
+      "ref": "od26-groups",
+      "type": "mcq",
+      "stem_md": "In group A, $124$ of $150$ plants flower. In group B, $171$ of $205$ plants flower. In which group is the fraction that flowers larger?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group A"
+        },
+        {
+          "id": "b",
+          "text_md": "Group B"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Compare the fractions, not the totals: $124 \\div 150 = 0.8266...$ and $171 \\div 205 = 0.8341...$ So the answer is **Group B**.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "ordering fractions", "decimals", "context", "calculator"]
+    },
+    {
+      "ref": "od27-groups",
+      "type": "mcq",
+      "stem_md": "Van 1 is on time for $97$ of $112$ trips. Van 2 is on time for $139$ of $158$ trips. Which van is on time for the larger fraction of its trips?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Van 1"
+        },
+        {
+          "id": "b",
+          "text_md": "Van 2"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Compare the fractions, not the totals: $97 \\div 112 = 0.8660...$ and $139 \\div 158 = 0.8797...$ So the answer is **Van 2**.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "ordering fractions", "decimals", "context", "calculator"]
+    },
+    {
+      "ref": "od28-mistake",
+      "type": "mcq",
+      "stem_md": "Yassir says, \"$\\frac{4}{9} = 0.4444...$ and $\\frac{2}{5} = 0.4$, so $\\frac{2}{5}$ is larger, because it stops.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassir is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassir is wrong: comparing the digits from the left shows that $\\frac{4}{9}$ is larger."
+        },
+        {
+          "id": "c",
+          "text_md": "Yassir is wrong: the two fractions are equal."
+        },
+        {
+          "id": "d",
+          "text_md": "Yassir is wrong: a decimal that goes on for ever cannot be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The number of digits does not decide the size. Compare from the left, place by place: $\\frac{4}{9} = 0.4444...$ and $\\frac{2}{5} = 0.4$ So $\\frac{4}{9} > \\frac{2}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "decimals", "find the mistake"]
+    },
+    {
+      "ref": "od29-mistake",
+      "type": "mcq",
+      "stem_md": "Layla says, \"$\\frac{5}{11} = 0.4545...$ and $\\frac{9}{20} = 0.45$, so $\\frac{9}{20}$ is larger, because it stops.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Layla is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Layla is wrong: the two fractions are equal."
+        },
+        {
+          "id": "c",
+          "text_md": "Layla is wrong: comparing the digits from the left shows that $\\frac{5}{11}$ is larger."
+        },
+        {
+          "id": "d",
+          "text_md": "Layla is wrong: a decimal that goes on for ever cannot be compared."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The number of digits does not decide the size. Compare from the left, place by place: $\\frac{5}{11} = 0.4545...$ and $\\frac{9}{20} = 0.45$ So $\\frac{5}{11} > \\frac{9}{20}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "decimals", "find the mistake"]
+    },
+    {
+      "ref": "od30-mistake",
+      "type": "mcq",
+      "stem_md": "Ahmed says, \"$\\frac{7}{12} = 0.5833...$ and $\\frac{3}{5} = 0.6$, so $\\frac{7}{12}$ is larger, because it has more digits.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ahmed is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Ahmed is wrong: the two fractions are equal."
+        },
+        {
+          "id": "c",
+          "text_md": "Ahmed is wrong: a decimal that goes on for ever cannot be compared."
+        },
+        {
+          "id": "d",
+          "text_md": "Ahmed is wrong: comparing the digits from the left shows that $\\frac{3}{5}$ is larger."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The number of digits does not decide the size. Compare from the left, place by place: $\\frac{7}{12} = 0.5833...$ and $\\frac{3}{5} = 0.6$ So $\\frac{3}{5} > \\frac{7}{12}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "ordering fractions", "decimals", "find the mistake"]
+    },
+    {
+      "ref": "x07-od-order-1",
+      "type": "exact",
+      "stem_md": "Here are three fractions: $A = \\frac{4}{7}$, $B = \\frac{5}{9}$, $C = \\frac{6}{11}$. Use division to write them as decimals. Then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R).",
+      "answer_key": {
+        "accepted": ["C, B, A"]
+      },
+      "solution_md": "As decimals: $A = 0.5714...$, $B = 0.5555...$, $C = 0.5454...$ The order is **C, B, A**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals"]
+    },
+    {
+      "ref": "x07-od-order-2",
+      "type": "exact",
+      "stem_md": "Here are three fractions: $A = \\frac{13}{6}$, $B = \\frac{15}{7}$, $C = \\frac{19}{9}$. Use division to write them as decimals. Then write the letters in order of size, starting with the smallest, separated by commas (for example P, Q, R).",
+      "answer_key": {
+        "accepted": ["C, B, A"]
+      },
+      "solution_md": "As decimals: $A = 2.1666...$, $B = 2.1428...$, $C = 2.1111...$ The order is **C, B, A**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "ordering fractions", "decimals"]
+    }
+  ],
+  "quiz": {
+    "title": "Comparing fractions with decimals: quiz",
+    "questions": [
+      {
+        "ref": "od01-divide",
+        "slot": 1
+      },
+      {
+        "ref": "od02-divide",
+        "slot": 1
+      },
+      {
+        "ref": "od03-divide",
+        "slot": 1
+      },
+      {
+        "ref": "od04-improper",
+        "slot": 2
+      },
+      {
+        "ref": "od05-improper",
+        "slot": 2
+      },
+      {
+        "ref": "od06-improper",
+        "slot": 2
+      },
+      {
+        "ref": "od07-compare",
+        "slot": 3
+      },
+      {
+        "ref": "od08-compare",
+        "slot": 3
+      },
+      {
+        "ref": "od09-compare",
+        "slot": 3
+      },
+      {
+        "ref": "od10-percentage",
+        "slot": 4
+      },
+      {
+        "ref": "od11-percentage",
+        "slot": 4
+      },
+      {
+        "ref": "od12-percentage",
+        "slot": 4
+      },
+      {
+        "ref": "od13-score",
+        "slot": 5
+      },
+      {
+        "ref": "od14-score",
+        "slot": 5
+      },
+      {
+        "ref": "od15-score",
+        "slot": 5
+      },
+      {
+        "ref": "od16-out-of",
+        "slot": 6
+      },
+      {
+        "ref": "od17-out-of",
+        "slot": 6
+      },
+      {
+        "ref": "od18-out-of",
+        "slot": 6
+      },
+      {
+        "ref": "od19-order",
+        "slot": 7
+      },
+      {
+        "ref": "od20-order",
+        "slot": 7
+      },
+      {
+        "ref": "od21-order",
+        "slot": 7
+      },
+      {
+        "ref": "od22-two-tests",
+        "slot": 8
+      },
+      {
+        "ref": "od23-two-tests",
+        "slot": 8
+      },
+      {
+        "ref": "od24-two-tests",
+        "slot": 8
+      },
+      {
+        "ref": "od25-groups",
+        "slot": 9
+      },
+      {
+        "ref": "od26-groups",
+        "slot": 9
+      },
+      {
+        "ref": "od27-groups",
+        "slot": 9
+      },
+      {
+        "ref": "od28-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "od29-mistake",
+        "slot": 10
+      },
+      {
+        "ref": "od30-mistake",
+        "slot": 10
+      }
+    ]
+  }
+}

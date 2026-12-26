@@ -4,21 +4,21 @@
   "lesson": {
     "title": "Recurring decimals",
     "summary": "Write a recurring decimal with dot notation.",
-    "notes_md": "## Remember\n\nA **recurring** decimal repeats for ever. Put a dot over the **first and last digits** of the block that repeats.\n\n## Key points\n\n- ${0.333\\ldots = 0.\\dot{3}}$\n- ${0.636363\\ldots = 0.\\dot{6}\\dot{3}}$\n- ${0.1\\dot{6} = 0.1666\\ldots}$: only the $6$ repeats.\n- A decimal that stops is **terminating**.\n- A calculator rounds its last digit, so it does not show the exact value.\n\n## Example\n\n${0.252525\\ldots}$: the block $25$ repeats.\n\nSo it is ${0.\\dot{2}\\dot{5}}$.\n\n## Watch out\n\n${0.2\\dot{7}}$ means ${0.2777\\ldots}$. For ${0.2727\\ldots}$ write ${0.\\dot{2}\\dot{7}}$, with a dot on both digits.\n",
+    "notes_md": "## Remember\n\nA **recurring decimal** has digits that repeat for ever. Put a dot above the **first and last** digit that repeat.\n\n## Key points\n\n- One digit repeats, one dot: ${0.333... = 0.\\dot{3}}$.\n- A group repeats, two dots: ${0.636363... = 0.\\dot{6}\\dot{3}}$.\n- Digits before the repeating part get no dot: ${0.1666... = 0.1\\dot{6}}$.\n- In the division, a remainder that comes back means the digits repeat.\n- A calculator rounds the last digit it shows.\n\n## Example\n\n${7 \\div 11}$: the remainders are $4$, $7$, $4$, $7$, ... So the digits $6$ and $3$ repeat: ${0.\\dot{6}\\dot{3}}$.\n\n## Watch out\n\n${0.2\\dot{7} = 0.2777...}$, but ${0.\\dot{2}\\dot{7} = 0.272727...}$.\n",
     "mistakes": [
       {
-        "wrong_md": "${0.272727\\ldots = 0.2\\dot{7}}$",
-        "why_md": "${0.2\\dot{7}}$ means only the $7$ repeats: ${0.2777\\ldots}$.",
-        "right_md": "${0.272727\\ldots = 0.\\dot{2}\\dot{7}}$"
+        "wrong_md": "${0.272727... = 0.2\\dot{7}}$",
+        "why_md": "${0.2\\dot{7}}$ means that only the $7$ repeats.",
+        "right_md": "${0.272727... = 0.\\dot{2}\\dot{7}}$"
       },
       {
-        "wrong_md": "${0.1\\dot{2} = 0.121212\\ldots}$",
-        "why_md": "The dot is over the $2$ only, so only the $2$ repeats.",
-        "right_md": "${0.1\\dot{2} = 0.12222\\ldots}$"
+        "wrong_md": "${0.1\\dot{2} = 0.121212...}$",
+        "why_md": "The dot is above the $2$ only, so only the $2$ repeats.",
+        "right_md": "${0.1\\dot{2} = 0.12222...}$"
       },
       {
         "wrong_md": "${\\frac{2}{3} = 0.6666666667}$ exactly.",
-        "why_md": "The calculator rounds its last digit.",
+        "why_md": "The calculator rounds its last digit. The $6$ goes on for ever.",
         "right_md": "${\\frac{2}{3} = 0.\\dot{6}}$"
       }
     ]
@@ -737,43 +737,756 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "ordering", "recurring decimals"]
+    },
+    {
+      "ref": "rd01-which",
+      "type": "mcq",
+      "stem_md": "Which of these fractions is equal to a recurring decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{3}{8}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{7}{20}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{4}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{4}{25}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$\\frac{4}{9} = 0.444...$, where the digits repeat for ever. The others come to an end: $\\frac{3}{8} = 0.375$, $\\frac{7}{20} = 0.35$, $\\frac{4}{25} = 0.16$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "recurring decimals"]
+    },
+    {
+      "ref": "rd02-which",
+      "type": "mcq",
+      "stem_md": "Which of these fractions is equal to a recurring decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{5}{16}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{9}{40}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{11}{50}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{12}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$\\frac{7}{12} = 0.58333...$, where the digits repeat for ever. The others come to an end: $\\frac{5}{16} = 0.3125$, $\\frac{9}{40} = 0.225$, $\\frac{11}{50} = 0.22$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "recurring decimals"]
+    },
+    {
+      "ref": "rd03-to-dots",
+      "type": "mcq",
+      "stem_md": "How is $0.4141...$ written with dots?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{4}\\dot{1}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.4\\dot{1}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{4}1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.41$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The group $41$ repeats, so a dot goes above its first digit and above its last digit: $0.\\dot{4}\\dot{1}$. The form $0.4\\dot{1}$ means that only the $1$ repeats.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "recurring decimals", "dot notation"]
+    },
+    {
+      "ref": "rd04-to-dots",
+      "type": "mcq",
+      "stem_md": "How is $0.3737...$ written with dots?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.3\\dot{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.\\dot{3}\\dot{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{3}7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.37$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The group $37$ repeats, so a dot goes above its first digit and above its last digit: $0.\\dot{3}\\dot{7}$. The form $0.3\\dot{7}$ means that only the $7$ repeats.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "recurring decimals", "dot notation"]
+    },
+    {
+      "ref": "rd05-from-dots",
+      "type": "mcq",
+      "stem_md": "What does $0.4\\dot{7}$ mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.474747...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.47$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.4777...$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.7777...$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The dot is above the $7$ only, so only the $7$ repeats: $0.4777...$. A dot above two digits would mean that a group repeats.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "recurring decimals", "dot notation"]
+    },
+    {
+      "ref": "rd06-from-dots",
+      "type": "mcq",
+      "stem_md": "What does $0.05\\dot{8}$ mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.058058058...$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.058$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.8888...$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.05888...$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The dot is above the $8$ only, so only the $8$ repeats: $0.05888...$. A dot above two digits would mean that a group repeats.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "recurring decimals", "dot notation"]
+    },
+    {
+      "ref": "rd07-divide",
+      "type": "mcq",
+      "stem_md": "Use division to write $\\frac{4}{11}$ as a decimal. Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{3}\\dot{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.3\\dot{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.36$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.\\dot{3}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Divide $4$ by $11$: $11$ into $40$ is $3$ remainder $7$; $11$ into $70$ is $6$ remainder $4$. The remainder $4$ has come back, so the digits from there repeat for ever: $0.3636... = 0.\\dot{3}\\dot{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "recurring decimals", "dot notation", "short division"]
+    },
+    {
+      "ref": "rd08-divide",
+      "type": "mcq",
+      "stem_md": "Use division to write $\\frac{9}{11}$ as a decimal. Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.8\\dot{1}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.\\dot{8}\\dot{1}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.81$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.\\dot{8}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Divide $9$ by $11$: $11$ into $90$ is $8$ remainder $2$; $11$ into $20$ is $1$ remainder $9$. The remainder $9$ has come back, so the digits from there repeat for ever: $0.8181... = 0.\\dot{8}\\dot{1}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "recurring decimals", "dot notation", "short division"]
+    },
+    {
+      "ref": "rd09-divide",
+      "type": "mcq",
+      "stem_md": "Use division to write $\\frac{8}{15}$ as a decimal. Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{5}\\dot{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.53$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.5\\dot{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.\\dot{5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Divide $8$ by $15$: $15$ into $80$ is $5$ remainder $5$; $15$ into $50$ is $3$ remainder $5$. The remainder $5$ has come back, so the digits from there repeat for ever: $0.5333... = 0.5\\dot{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "dot notation", "short division"]
+    },
+    {
+      "ref": "rd10-divide",
+      "type": "mcq",
+      "stem_md": "Use division to write $\\frac{5}{18}$ as a decimal. Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{2}\\dot{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.27$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.2\\dot{7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Divide $5$ by $18$: $18$ into $50$ is $2$ remainder $14$; $18$ into $140$ is $7$ remainder $14$. The remainder $14$ has come back, so the digits from there repeat for ever: $0.2777... = 0.2\\dot{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "dot notation", "short division"]
+    },
+    {
+      "ref": "rd11-improper",
+      "type": "mcq",
+      "stem_md": "You know that $\\frac{1}{3} = 0.\\dot{3}$. Without a calculator, write $\\frac{14}{3}$ as a decimal.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4.\\dot{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4.2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5.\\dot{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.46$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Change it to a mixed number: $\\frac{14}{3} = 4\\frac{2}{3}$. Then $\\frac{2}{3} = 2 \\times 0.\\dot{3} = 0.\\dot{6}$. So $\\frac{14}{3} = 4.\\dot{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "dot notation", "mixed numbers"]
+    },
+    {
+      "ref": "rd12-improper",
+      "type": "mcq",
+      "stem_md": "You know that $\\frac{1}{9} = 0.\\dot{1}$. Without a calculator, write $\\frac{20}{9}$ as a decimal.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2.2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2.\\dot{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.\\dot{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.22$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Change it to a mixed number: $\\frac{20}{9} = 2\\frac{2}{9}$. Then $\\frac{2}{9} = 2 \\times 0.\\dot{1} = 0.\\dot{2}$. So $\\frac{20}{9} = 2.\\dot{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "dot notation", "mixed numbers"]
+    },
+    {
+      "ref": "rd13-improper",
+      "type": "mcq",
+      "stem_md": "You know that $\\frac{1}{6} = 0.1\\dot{6}$. Without a calculator, write $\\frac{23}{6}$ as a decimal.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4.8\\dot{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.8\\dot{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.383$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Change it to a mixed number: $\\frac{23}{6} = 3\\frac{5}{6}$. Then $\\frac{5}{6} = 5 \\times 0.1\\dot{6} = 0.8\\dot{3}$. So $\\frac{23}{6} = 3.8\\dot{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "dot notation", "mixed numbers"]
+    },
+    {
+      "ref": "rd14-time",
+      "type": "mcq",
+      "stem_md": "A bus trip takes $3$ hours $40$ minutes. What is this in hours, as a decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.40$ hours"
+        },
+        {
+          "id": "b",
+          "text_md": "$3.\\dot{4}\\dot{0}$ hours"
+        },
+        {
+          "id": "c",
+          "text_md": "$4.\\dot{6}$ hours"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.\\dot{6}$ hours"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$40$ minutes is $\\frac{40}{60} = \\frac{2}{3}$ of an hour, and $\\frac{2}{3} = 0.\\dot{6}$. So the trip takes $3.\\dot{6}$ hours. The answer $3.40$ treats an hour as $100$ minutes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "context"]
+    },
+    {
+      "ref": "rd15-time",
+      "type": "mcq",
+      "stem_md": "A bus trip takes $2$ hours $50$ minutes. What is this in hours, as a decimal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2.8\\dot{3}$ hours"
+        },
+        {
+          "id": "b",
+          "text_md": "$2.50$ hours"
+        },
+        {
+          "id": "c",
+          "text_md": "$2.\\dot{5}\\dot{0}$ hours"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.8\\dot{3}$ hours"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$50$ minutes is $\\frac{50}{60} = \\frac{5}{6}$ of an hour, and $\\frac{5}{6} = 0.8\\dot{3}$. So the trip takes $2.8\\dot{3}$ hours. The answer $2.50$ treats an hour as $100$ minutes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "context"]
+    },
+    {
+      "ref": "rd16-remainder",
+      "type": "mcq",
+      "stem_md": "Mohamed divides $7$ by $9$ and the remainder $7$ comes back. What does this mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The decimal is terminating, because the division has finished."
+        },
+        {
+          "id": "b",
+          "text_md": "The decimal is recurring, because the same steps repeat for ever."
+        },
+        {
+          "id": "c",
+          "text_md": "The division is wrong, because a remainder cannot come back."
+        },
+        {
+          "id": "d",
+          "text_md": "The decimal is $0$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$9$ into $70$ is $7$ remainder $7$. The same remainder gives the same steps again, so the digits repeat for ever: $\\frac{7}{9} = 0.\\dot{7}$. A division comes to an end only when the remainder is $0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "explain", "short division"]
+    },
+    {
+      "ref": "rd17-remainder",
+      "type": "mcq",
+      "stem_md": "Rehab divides $8$ by $11$ and the remainder $8$ comes back. What does this mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The decimal is terminating, because the division has finished."
+        },
+        {
+          "id": "b",
+          "text_md": "The division is wrong, because a remainder cannot come back."
+        },
+        {
+          "id": "c",
+          "text_md": "The decimal is recurring, because the same steps repeat for ever."
+        },
+        {
+          "id": "d",
+          "text_md": "The decimal is $0$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$11$ into $80$ is $7$ remainder $3$; $11$ into $30$ is $2$ remainder $8$. The same remainder gives the same steps again, so the digits repeat for ever: $\\frac{8}{11} = 0.\\dot{7}\\dot{2}$. A division comes to an end only when the remainder is $0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "explain", "short division"]
+    },
+    {
+      "ref": "rd18-mistake",
+      "type": "mcq",
+      "stem_md": "Layla works out $7 \\div 15 = 0.4666...$ and writes $0.\\dot{4}\\dot{6}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The decimal comes to an end, so it needs no dots."
+        },
+        {
+          "id": "b",
+          "text_md": "There should be a dot above every digit."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "d",
+          "text_md": "Only the $6$ repeats, so it is $0.4\\dot{6}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "In $0.4666...$ only the $6$ goes on for ever, so it is the only digit with a dot: $0.4\\dot{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "recurring decimals", "dot notation", "find the mistake"]
+    },
+    {
+      "ref": "rd19-mistake",
+      "type": "mcq",
+      "stem_md": "Hussein works out $5 \\div 12 = 0.41666...$ and writes $0.4\\dot{1}\\dot{6}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only the $6$ repeats, so it is $0.41\\dot{6}$."
+        },
+        {
+          "id": "b",
+          "text_md": "The decimal comes to an end, so it needs no dots."
+        },
+        {
+          "id": "c",
+          "text_md": "There should be a dot above every digit."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "In $0.41666...$ only the $6$ goes on for ever, so it is the only digit with a dot: $0.41\\dot{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "recurring decimals", "dot notation", "find the mistake"]
+    },
+    {
+      "ref": "rd20-larger",
+      "type": "mcq",
+      "stem_md": "Use decimals to decide which is larger, $\\frac{5}{9}$ or $\\frac{14}{25}$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{5}{9}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{14}{25}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{5}{9} = 0.555...$ and $\\frac{14}{25} = 0.56$. Compare the digits from the left: $\\frac{14}{25}$ is larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "ordering"]
+    },
+    {
+      "ref": "rd21-larger",
+      "type": "mcq",
+      "stem_md": "Use decimals to decide which is larger, $\\frac{7}{11}$ or $\\frac{16}{25}$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{7}{11}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{16}{25}$"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$\\frac{7}{11} = 0.6363...$ and $\\frac{16}{25} = 0.64$. Compare the digits from the left: $\\frac{16}{25}$ is larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "recurring decimals", "ordering"]
     }
   ],
   "quiz": {
     "title": "Recurring decimals: quiz",
     "questions": [
       {
-        "ref": "p04-which-recurs"
+        "ref": "p04-which-recurs",
+        "slot": 1
       },
       {
-        "ref": "p05-dot-two-digits"
+        "ref": "rd01-which",
+        "slot": 1
       },
       {
-        "ref": "p06-dot-meaning"
+        "ref": "rd02-which",
+        "slot": 1
       },
       {
-        "ref": "p10-compare-four-recurring"
+        "ref": "p05-dot-two-digits",
+        "slot": 2
       },
       {
-        "ref": "s05-order-list"
+        "ref": "rd03-to-dots",
+        "slot": 2
       },
       {
-        "ref": "p16-calculator-last-digit"
+        "ref": "rd04-to-dots",
+        "slot": 2
       },
       {
-        "ref": "r01-two-elevenths-dots"
+        "ref": "p06-dot-meaning",
+        "slot": 3
       },
       {
-        "ref": "r02-seven-thirtieths-dots"
+        "ref": "rd05-from-dots",
+        "slot": 3
       },
       {
-        "ref": "r03-improper-sixths-dots"
+        "ref": "rd06-from-dots",
+        "slot": 3
       },
       {
-        "ref": "r04-hour-and-twenty"
+        "ref": "r01-two-elevenths-dots",
+        "slot": 4
       },
       {
-        "ref": "r05-remainder-comes-back"
+        "ref": "rd07-divide",
+        "slot": 4
+      },
+      {
+        "ref": "rd08-divide",
+        "slot": 4
+      },
+      {
+        "ref": "r02-seven-thirtieths-dots",
+        "slot": 5
+      },
+      {
+        "ref": "rd09-divide",
+        "slot": 5
+      },
+      {
+        "ref": "rd10-divide",
+        "slot": 5
+      },
+      {
+        "ref": "r03-improper-sixths-dots",
+        "slot": 6
+      },
+      {
+        "ref": "rd11-improper",
+        "slot": 6
+      },
+      {
+        "ref": "rd12-improper",
+        "slot": 6
+      },
+      {
+        "ref": "rd13-improper",
+        "slot": 6
+      },
+      {
+        "ref": "r04-hour-and-twenty",
+        "slot": 7
+      },
+      {
+        "ref": "rd14-time",
+        "slot": 7
+      },
+      {
+        "ref": "rd15-time",
+        "slot": 7
+      },
+      {
+        "ref": "r05-remainder-comes-back",
+        "slot": 8
+      },
+      {
+        "ref": "rd16-remainder",
+        "slot": 8
+      },
+      {
+        "ref": "rd17-remainder",
+        "slot": 8
+      },
+      {
+        "ref": "p16-calculator-last-digit",
+        "slot": 9
+      },
+      {
+        "ref": "rd18-mistake",
+        "slot": 9
+      },
+      {
+        "ref": "rd19-mistake",
+        "slot": 9
+      },
+      {
+        "ref": "p10-compare-four-recurring",
+        "slot": 10
+      },
+      {
+        "ref": "rd20-larger",
+        "slot": 10
+      },
+      {
+        "ref": "rd21-larger",
+        "slot": 10
       }
     ]
   }
