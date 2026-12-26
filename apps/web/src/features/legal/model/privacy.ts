@@ -11,7 +11,7 @@ export const privacyPolicy: LegalDocument = {
   title: 'Privacy policy',
   summary:
     'What IG-Skool collects about parents and children, why, who helps us run the service, how long we keep it, and how to see, correct or delete it.',
-  version: '2026-12-27',
+  version: '2026-12-28',
   sections: [
     {
       id: 'about',
@@ -34,8 +34,8 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Who uses IG-Skool',
       blocks: [
         list(
-          'Parents and legal guardians, who create a family account and the accounts of their children.',
-          'Children aged about 11 to 18 (Year 7 to Year 12), who learn with the account their parent made for them. Children cannot create an account themselves.',
+          'Parents and legal guardians, who create a family account and the accounts of their children. An administrator may open a parent account by an invitation to the parent’s email address.',
+          'Children aged about 11 to 18 (Year 7 to Year 12), who learn with the account their parent made for them, or that an administrator added at the parent’s request. Children cannot create an account themselves.',
           'Our own staff, who prepare the lessons and look after accounts.',
         ),
       ],
@@ -50,7 +50,7 @@ export const privacyPolicy: LegalDocument = {
           'Name, to address you in the app and in emails.',
           'For the second sign-in step: the key your authenticator app shares with us, stored encrypted.',
           'If you sign in with Apple or Google: the account identifier, email address and name they share with us. Children never use these.',
-          'Your acceptance of the guardian consent, with its version and time, as a record that you agreed before a child account was made.',
+          'Your acceptance of the guardian consent, with its version and time, as a record that you agreed before a child account was made. When an administrator adds a child at your request, the record says that the administrator confirmed your agreement.',
           'Notification settings and, if you allow notifications, a push token for your phone.',
         ),
         p('From children, through the account the parent creates:'),
@@ -59,7 +59,7 @@ export const privacyPolicy: LegalDocument = {
           'Learning records: how much of each lesson video was watched, quiz and exam answers, scores, grades and completed lessons. These are the service itself: they show progress to the child and the parent.',
           'Files and links our staff add for that one child.',
           'A scrambled form of a random identifier that the app creates for the phone the child signs in on (not a hardware or advertising identifier), so that a child is signed in on one phone at a time.',
-          'The one-time sign-in codes the parent creates (8 digits, valid for 10 minutes, used once), kept only in a scrambled form.',
+          'The one-time sign-in codes that the parent, or an administrator helping them, creates (8 digits, valid for 10 minutes, used once), kept only in a scrambled form.',
           'Notifications in the app and, if allowed, a push token.',
         ),
         p(
@@ -97,7 +97,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Guardian consent',
       blocks: [
         p(
-          "A parent or legal guardian must accept the guardian consent before an account is made for a child. We store which version was accepted and when. When the consent words change in a way that matters, we ask the parent to accept them again. A parent can see and correct the child's details, see their progress, and delete the child's account at any time; deleting it withdraws the consent.",
+          "A parent or legal guardian must accept the guardian consent before an account is made for a child. We store which version was accepted and when. If you ask us to add a child for you, an administrator records your agreement, you are told at once by a notification and by email, and you can read the consent on the child’s page and delete the child’s account. When the consent words change in a way that matters, we ask the parent to accept them again. A parent can see and correct the child's details, see their progress, and delete the child's account at any time; deleting it withdraws the consent.",
         ),
         review(
           'For the lawyer: Law No. 151 of 2020 treats all data of children (under 18) as sensitive and asks for the written consent of the guardian. Confirm that the in-app acceptance, stored with its version and hash, counts as written consent, whether the consent must also be in Arabic, and whether the parent must be identified in a stronger way.',

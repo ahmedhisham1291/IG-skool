@@ -29,6 +29,8 @@ export const NOTIFICATION_KINDS = [
   'attachment_added',
   'exam_result',
   'kid_signed_in',
+  'kid_added',
+  'kid_code_made',
 ] as const;
 export const notificationKindSchema = z.enum(NOTIFICATION_KINDS);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;

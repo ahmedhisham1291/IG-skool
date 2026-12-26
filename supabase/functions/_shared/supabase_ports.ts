@@ -199,6 +199,11 @@ export class SupabaseStore implements Store {
     );
   }
 
+  async recordAdminKidCode(adminId: string, kidId: string): Promise<void> {
+    const res = await this.db.rpc('record_admin_kid_code', { p_admin: adminId, p_kid: kidId });
+    check(res, 'record_admin_kid_code');
+  }
+
   async sessionStrength(userId: string, sessionId: string): Promise<SessionStrength> {
     const res = await this.db.rpc('session_strength', {
       p_user: userId,
@@ -274,7 +279,12 @@ export class SupabaseAuthAdmin implements AuthAdmin {
     const res = await this.db.rpc('invite_target', { p_email: email });
     const row = (check(res, 'invite_target') as InviteTargetRow[] | null)?.[0];
     if (!row) return null;
-    return { id: row.user_id, role: isRole(row.role) ? row.role : null, confirmed: row.confirmed };
+    return {
+      id: row.user_id,
+      role: isRole(row.role) ? row.role : null,
+      confirmed: row.confirmed,
+      invited: row.invited,
+    };
   }
 }
 
@@ -282,6 +292,7 @@ interface InviteTargetRow {
   user_id: string;
   role: string | null;
   confirmed: boolean;
+  invited: boolean;
 }
 
 /** Verifies an access token with Supabase Auth and returns its claims. */

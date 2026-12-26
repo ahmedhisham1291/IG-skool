@@ -1,5 +1,6 @@
 // Inputs of the people actions. The actions parse them again on the server.
 
+import { firstNameSchema, schoolYearSchema, usernameSchema } from '@ig-skool/shared';
 import { z } from 'zod';
 
 import { strings } from '@/strings';
@@ -15,8 +16,8 @@ export type SetDeactivatedInput = z.infer<typeof setDeactivatedSchema>;
 
 const v = strings.people.invite.validation;
 
-/** "Invite a teacher" (review E-5). The limits are those of invite-teacher's own schema. */
-export const inviteTeacherSchema = z.strictObject({
+/** Inviting a teacher or a parent. The limits are those of the functions' own schema. */
+export const invitePersonSchema = z.strictObject({
   email: z
     .string()
     .trim()
@@ -26,4 +27,32 @@ export const inviteTeacherSchema = z.strictObject({
     .transform((e) => e.toLowerCase()),
   displayName: z.string().trim().min(1, v.nameRequired).max(80, v.nameLong),
 });
-export type InviteTeacherInput = z.input<typeof inviteTeacherSchema>;
+export type InvitePersonInput = z.input<typeof invitePersonSchema>;
+export const inviteParentSchema = invitePersonSchema;
+
+const c = strings.people.addChild.validation;
+
+/** The fields of "Add a child". The rules are those of create-kid's own schema. */
+export const addChildFormSchema = z.object({
+  firstName: z.string().refine((s) => firstNameSchema.safeParse(s).success, c.firstName),
+  username: z.string().refine((s) => usernameSchema.safeParse(s).success, c.username),
+  schoolYear: z.string().refine((s) => schoolYearSchema.safeParse(Number(s)).success, c.schoolYear),
+  agreed: z.boolean().refine((b) => b, c.agreed),
+});
+export type AddChildForm = z.infer<typeof addChildFormSchema>;
+
+export const addChildSchema = z.strictObject({
+  /** Null: the admin's own account. */
+  parentId: z.uuid().nullable(),
+  firstName: firstNameSchema,
+  username: usernameSchema,
+  schoolYear: schoolYearSchema,
+  consentVersion: z.string().min(1).max(40),
+  agreed: z.literal(true),
+});
+export type AddChildInput = Omit<z.input<typeof addChildSchema>, 'schoolYear'> & {
+  schoolYear: number;
+};
+
+export const childIdSchema = z.strictObject({ childId: z.uuid() });
+export type ChildIdInput = z.infer<typeof childIdSchema>;

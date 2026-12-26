@@ -21,38 +21,41 @@ import {
 import { TextField } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { useToast } from '@/ui/toast';
-import type { InviteTeacherAction } from '../model/actions';
-import { inviteTeacherSchema, type InviteTeacherInput } from '../model/schemas';
+import type { InvitePersonAction } from '../model/actions';
+import { invitePersonSchema, type InvitePersonInput } from '../model/schemas';
 
-// "Invite a teacher" on the People screen (review E-5): the address and the name, sent to
-// invite-teacher. Only the teacher role is given here; set-role has no screen (the owner's call).
+// "Invite a teacher" (review E-5) and "Invite a parent" (docs/adr/0128) on the People screen: the
+// address and the name, sent to the function of that role. No other role is given here.
 
 const t = strings.people.invite;
-const EMPTY: InviteTeacherInput = { email: '', displayName: '' };
+const WORDS = { teacher: strings.people.inviteTeacher, parent: strings.people.inviteParent };
+type Who = keyof typeof WORDS;
+const EMPTY: InvitePersonInput = { email: '', displayName: '' };
 
-function failureText(result: ActionResult<unknown> | null): string | null {
+function failureText(who: Who, result: ActionResult<unknown> | null): string | null {
   if (!result || result.ok) return null;
-  return t.failures[result.code] ?? strings.errors[result.code];
+  return WORDS[who].failures[result.code] ?? strings.errors[result.code];
 }
 
-interface InviteTeacherProps {
-  action: InviteTeacherAction;
+interface InvitePersonProps {
+  who: Who;
+  action: InvitePersonAction;
   variant?: 'primary' | 'secondary';
   /** For the gallery: the dialog open, filled in, and the answer of a failed try. */
-  initial?: { values: InviteTeacherInput; failure?: ActionResult<never> };
+  initial?: { values: InvitePersonInput; failure?: ActionResult<never> };
 }
 
-function InviteTeacher({ action, variant = 'primary', initial }: InviteTeacherProps) {
+function InvitePerson({ who, action, variant = 'primary', initial }: InvitePersonProps) {
   const [open, setOpen] = React.useState(Boolean(initial));
   return (
     <>
       <Button variant={variant} onClick={() => setOpen(true)}>
-        {t.open}
+        {WORDS[who].open}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           {open ? (
-            <InviteForm action={action} initial={initial} onDone={() => setOpen(false)} />
+            <InviteForm who={who} action={action} initial={initial} onDone={() => setOpen(false)} />
           ) : null}
         </DialogContent>
       </Dialog>
@@ -61,23 +64,24 @@ function InviteTeacher({ action, variant = 'primary', initial }: InviteTeacherPr
 }
 
 function InviteForm({
+  who,
   action,
   initial,
   onDone,
-}: Pick<InviteTeacherProps, 'action' | 'initial'> & { onDone: () => void }) {
+}: Pick<InvitePersonProps, 'who' | 'action' | 'initial'> & { onDone: () => void }) {
   const router = useRouter();
   const toast = useToast();
   const onThrow = React.useCallback(() => fail('network'), []);
   const { run, pending, result } = useServerAction(action, onThrow, { exclusive: true });
-  const form = useForm<InviteTeacherInput>({
-    resolver: zodResolver(inviteTeacherSchema),
+  const form = useForm<InvitePersonInput>({
+    resolver: zodResolver(invitePersonSchema),
     mode: 'onTouched',
     defaultValues: initial?.values ?? EMPTY,
   });
   const { errors } = form.formState;
-  const message = failureText(result ?? initial?.failure ?? null);
+  const message = failureText(who, result ?? initial?.failure ?? null);
 
-  const submit = async (values: InviteTeacherInput) => {
+  const submit = async (values: InvitePersonInput) => {
     const answer = await run(values);
     if (!answer?.ok) return;
     toast({ title: t.sent(values.email), tone: 'success' });
@@ -88,8 +92,8 @@ function InviteForm({
   return (
     <form noValidate onSubmit={form.handleSubmit(submit)}>
       <DialogHeader>
-        <DialogTitle>{t.title}</DialogTitle>
-        <DialogDescription>{t.body}</DialogDescription>
+        <DialogTitle>{WORDS[who].title}</DialogTitle>
+        <DialogDescription>{WORDS[who].body}</DialogDescription>
       </DialogHeader>
       {message ? (
         <Notice tone="error" className="mt-6">
@@ -109,7 +113,7 @@ function InviteForm({
         />
         <TextField
           label={t.name}
-          hint={t.nameHint}
+          hint={WORDS[who].nameHint}
           autoComplete="off"
           error={errors.displayName?.message}
           {...form.register('displayName')}
@@ -129,4 +133,4 @@ function InviteForm({
   );
 }
 
-export { InviteTeacher };
+export { InvitePerson };

@@ -59,6 +59,17 @@ beforeEach(() => {
   server.rpcs = {
     kid_section_progress: ({ p_kid }) => (p_kid === OMAR ? [mockSection()] : []),
     kid_lesson_placements: () => [],
+    kid_consent: ({ p_kid }) =>
+      p_kid === OMAR
+        ? [
+            {
+              version: 'v1',
+              words: 'Sample words.',
+              accepted_at: '2026-12-08T10:00:00Z',
+              recorded_by_admin: true,
+            },
+          ]
+        : [],
   };
 });
 
@@ -93,6 +104,7 @@ describe('getChildDetail', () => {
   it('reads the chapters and lessons of a child', async () => {
     const detail = await getChildDetail(OMAR, { tab: 'lessons', page: 1 });
     if (detail?.view.tab !== 'lessons') throw new Error('expected lessons');
+    expect(detail.consent?.recorded_by_admin).toBe(true);
     expect(detail.view.books[0]?.chapters[0]?.lessons.map((l) => l.lesson_id)).toEqual([
       mockId(30),
     ]);

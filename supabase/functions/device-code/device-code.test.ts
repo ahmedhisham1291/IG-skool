@@ -11,7 +11,7 @@ abuseTests({
   body: { kid_id: IDS.kid1 },
   goodToken: 'parent1:aal2',
   weakToken: 'parent1:aal1',
-  wrongRoleTokens: ['admin:aal2', 'teacher:aal2', 'editor:aal2', 'kid1:aal2'],
+  wrongRoleTokens: ['teacher:aal2', 'editor:aal2', 'kid1:aal2'],
 });
 
 const DEVICE = 'device-for-the-code-tests-01';
@@ -94,4 +94,44 @@ Deno.test('device-code: refuses a body with a channel or other fields', async ()
   const env = setup();
   const res = await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2, send_whatsapp: true });
   assert.equal(res.body.error?.code, 'bad_request');
+});
+
+Deno.test(
+  "device-code: an admin's code for a parent's kid works, is audited and tells the parent",
+  async () => {
+    const env = setup();
+    const res = await call(spec, env, 'admin:aal2', { kid_id: IDS.kid2 });
+    assert.equal(res.status, 200);
+    const code = res.body.data?.code as string;
+    const entry = env.world.auditLog.at(-1);
+    assert.equal(entry?.action, 'device_code.create_for_parent');
+    assert.equal(entry?.actor_id, IDS.admin);
+    assert.equal(entry?.entity_id, IDS.kid2);
+    assert.ok(!JSON.stringify(env.world.auditLog).includes(code));
+    assert.deepEqual(env.world.events, [{ kind: 'kid_code_made', entity_id: IDS.kid2 }]);
+    const signedIn = await callPublic(kidSignIn, env, { code, device_id: DEVICE });
+    assert.equal(signedIn.status, 200, JSON.stringify(signedIn.body));
+    assert.equal(env.world.events.at(-1)?.kind, 'kid_signed_in');
+  },
+);
+
+Deno.test("device-code: an admin's code replaces the parent's and shares its limit", async () => {
+  const env = setup();
+  const parents = await newCode(env);
+  await call(spec, env, 'admin:aal2', { kid_id: IDS.kid2 });
+  assert.equal(env.world.codes.length, 1);
+  const old = await callPublic(kidSignIn, env, { code: parents, device_id: DEVICE });
+  assert.equal(old.body.error?.code, 'code_invalid');
+  await newCode(env);
+  const fourth = await call(spec, env, 'admin:aal2', { kid_id: IDS.kid2 });
+  assert.equal(fourth.body.error?.code, 'rate_limited');
+});
+
+Deno.test('device-code: an admin gets no code for an adult or an unknown id', async () => {
+  for (const kid_id of [IDS.parent1, IDS.admin, '10000000-0000-4000-8000-0000000000ff']) {
+    const env = setup();
+    const res = await call(spec, env, 'admin:aal2', { kid_id });
+    assert.equal(res.body.error?.code, 'not_found');
+    assert.equal(env.world.events.length, 0);
+  }
 });

@@ -26,6 +26,10 @@ export interface Consent {
   kid_id: string | null;
   text_version: string;
   accepted_at: string;
+  /** `admin`: recorded by an administrator for the parent (adr 0128). */
+  method: 'parent' | 'admin';
+  /** The admin who recorded it; null when the parent accepted it. */
+  recorded_by: string | null;
 }
 
 export interface KidSession {
@@ -95,6 +99,7 @@ export interface Store {
 
   /** The version of the current guardian consent text (`consent.guardian`), or null if unset. */
   currentConsentVersion(): Promise<string | null>;
+  /** One recorded by an admin also raises the parent's `kid_added` notification (a trigger). */
   insertConsent(consent: Omit<Consent, 'id' | 'accepted_at'>): Promise<void>;
 
   getKidSession(kidId: string): Promise<KidSession | null>;
@@ -136,6 +141,8 @@ export interface Store {
   /** release_rate_limit(): gives back one call of a rateLimit key in its current window. */
   releaseRateLimit(key: string, windowS: number): Promise<void>;
   audit(entry: AuditEntry): Promise<void>;
+  /** record_admin_kid_code(): the audit row of an admin's code for a parent's kid, and the parent's notification. */
+  recordAdminKidCode(adminId: string, kidId: string): Promise<void>;
   /** session_strength(), the rule of strong_session(): null unless live and the user active. */
   sessionStrength(userId: string, sessionId: string): Promise<SessionStrength>;
   /** Removes Auth's own audit entries of deleted users (they hold emails). */
@@ -163,7 +170,7 @@ export interface AuthAdmin {
   getEmail(id: string): Promise<string | null>;
   /**
    * The account that has this email, if any: its role and whether the email is confirmed
-   * (invite_target() in SQL). invite-teacher asks before inviting.
+   * (invite_target() in SQL). invite-teacher and invite-parent ask before inviting.
    */
   inviteTarget(email: string): Promise<InviteTarget | null>;
 }
@@ -172,6 +179,8 @@ export interface InviteTarget {
   id: string;
   role: Role | null;
   confirmed: boolean;
+  /** Made by an invitation, not by a person's own sign-up. */
+  invited: boolean;
 }
 
 export interface NewSession {

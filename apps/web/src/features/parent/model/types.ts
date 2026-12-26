@@ -2,6 +2,7 @@
 // (@ig-skool/shared, progress.ts); these are the shapes the pages add around them.
 import type {
   AttemptHistoryRow,
+  KidConsent,
   LessonProgressRow,
   SectionProgressRow,
   SubjectProgressRow,
@@ -48,5 +49,7 @@ export type ChildView =
 
 export interface ChildDetail {
   child: ChildSummary;
+  /** The guardian consent kept for this child; null when none is on record. */
+  consent: KidConsent | null;
   view: ChildView;
 }

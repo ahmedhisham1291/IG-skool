@@ -1,7 +1,12 @@
 // Invented people for the gallery. No real people.
 
 import { galleryUid as uid } from '@/ui/gallery/mock-id';
-import { type PeopleState, type Person, type PersonDetail } from './types';
+import {
+  type GuardianConsentText,
+  type PeopleState,
+  type Person,
+  type PersonDetail,
+} from './types';
 
 export const MOCK_ADMIN_ID = uid(1);
 
@@ -102,3 +107,48 @@ export const mockKidDetail: PersonDetail = {
 };
 
 export const mockTeacherDetail: PersonDetail = { person: teacher, family: null };
+
+/** Made-up words; the real ones are the `consent.guardian` setting. */
+export const mockConsentText: GuardianConsentText = {
+  version: '2026-12-07',
+  text: 'Sample words: to give your child lessons, quizzes and exams, we keep only the first name, username and school year you choose, and their learning records.\n\nSample words: you can see this progress, correct the details and delete the account at any time.\n\nSample words: there is no advertising and no tracking, and we never sell data.',
+};
+
+const invited = person(17, {
+  role: 'parent',
+  displayName: 'Dina Sami',
+  email: 'dina.s@family.example',
+  invitePending: true,
+  lastSignInAt: null,
+  createdAt: '2026-12-07T08:00:00Z',
+});
+/** Invited by an admin and not signed in yet; a child can be added already (docs/adr/0128). */
+export const mockInvitedParentDetail: PersonDetail = {
+  person: invited,
+  family: { parent: invited, kids: [] },
+};
+
+const mona = person(1, {
+  role: 'admin',
+  displayName: 'Mona Adel',
+  email: 'mona@school.example',
+  secondSteps: ['totp'],
+  kidCount: 1,
+});
+/** The admin's own page, with a child of their own account. */
+export const mockOwnChildrenDetail: PersonDetail = {
+  person: mona,
+  family: {
+    parent: mona,
+    kids: [
+      person(18, {
+        role: 'kid',
+        displayName: 'Salma',
+        username: 'salma_a',
+        parentId: mona.id,
+        parentName: mona.displayName,
+        lastSignInAt: null,
+      }),
+    ],
+  },
+};

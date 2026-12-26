@@ -873,7 +873,9 @@ export type Database = {
           accepted_at: string;
           id: string;
           kid_id: string | null;
+          method: string;
           parent_id: string;
+          recorded_by: string | null;
           text_sha256: string | null;
           text_version: string;
         };
@@ -882,7 +884,9 @@ export type Database = {
           accepted_at?: string;
           id?: string;
           kid_id?: string | null;
+          method?: string;
           parent_id?: string;
+          recorded_by?: string | null;
           text_sha256?: string | null;
           text_version: string;
         };
@@ -890,7 +894,9 @@ export type Database = {
           accepted_at?: string;
           id?: string;
           kid_id?: string | null;
+          method?: string;
           parent_id?: string;
+          recorded_by?: string | null;
           text_sha256?: string | null;
           text_version?: string;
         };
@@ -961,6 +967,41 @@ export type Database = {
           {
             foreignKeyName: 'consents_parent_id_fkey';
             columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'consents_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'consents_recorded_by_fkey';
+            columns: ['recorded_by'];
             isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
@@ -3426,6 +3467,7 @@ export type Database = {
         Args: { p_email: string };
         Returns: {
           confirmed: boolean;
+          invited: boolean;
           role: string;
           user_id: string;
         }[];
@@ -3467,6 +3509,15 @@ export type Database = {
           isOneToOne: false;
           isSetofReturn: true;
         };
+      };
+      kid_consent: {
+        Args: { p_kid: string };
+        Returns: {
+          accepted_at: string;
+          recorded_by_admin: boolean;
+          version: string;
+          words: string;
+        }[];
       };
       kid_has_access: { Args: { kid: string }; Returns: boolean };
       kid_lesson_placements: {
@@ -3634,6 +3685,10 @@ export type Database = {
         };
       };
       mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number };
+      may_have_kids: {
+        Args: { p_role: Database['public']['Enums']['app_role'] };
+        Returns: boolean;
+      };
       my_access: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3693,6 +3748,7 @@ export type Database = {
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
       rate_limit_count: { Args: { p_key: string; p_window_s: number }; Returns: number };
       recompute_family_access: { Args: { parent: string }; Returns: number };
+      record_admin_kid_code: { Args: { p_admin: string; p_kid: string }; Returns: undefined };
       record_answers: {
         Args: {
           p_answers: Json;

@@ -1227,7 +1227,11 @@ export const strings = {
       never: 'Never',
       open: (name: string) => `Open ${name}`,
     },
-    status: { active: 'Active', deactivated: 'Deactivated', invited: 'Invited' },
+    status: {
+      active: 'Active',
+      deactivated: 'Deactivated',
+      invited: 'Invited, has not signed in yet',
+    },
     count: (shown: number, total: number) =>
       `${shown} of ${total} ${total === 1 ? 'person' : 'people'}`,
     page: (page: number, pages: number) => `Page ${page} of ${pages}`,
@@ -1235,27 +1239,100 @@ export const strings = {
     next: 'Next page',
     emptyTitle: 'Nobody here yet',
     emptyBody: 'Parents appear when they sign up in the app.',
-    // "Invite a teacher" (review E-5). Roles other than teacher are not given here.
+    ownChildren: 'My children',
+    // Inviting a person: what both dialogs share, then the words of each role.
     invite: {
-      open: 'Invite a teacher',
-      title: 'Invite a teacher',
-      body: 'We email them a link to choose a password. They add a second step at their first sign-in.',
       email: 'Email',
       name: 'Name',
-      nameHint: 'Shown to their classes and in the panel.',
       submit: 'Send invite',
       cancel: 'Cancel',
       sent: (email: string) => `Invite sent to ${email}`,
-      failures: {
-        conflict:
-          'This address already has an account. If it is a teacher who lost the link, they can use "Forgot password?" on the sign-in page.',
-      } as Partial<Record<ErrorCode, string>>,
       validation: {
         emailRequired: 'Enter their email.',
         emailInvalid: 'Enter an email like name@school.com.',
         nameRequired: 'Enter their name.',
         nameLong: 'Use 80 characters or fewer.',
       },
+    },
+    inviteTeacher: {
+      open: 'Invite a teacher',
+      title: 'Invite a teacher',
+      body: 'We email them a link to choose a password. They add a second step at their first sign-in.',
+      nameHint: 'Shown to their classes and in the panel.',
+      failures: {
+        conflict:
+          'This address already has an account. If it is a teacher who lost the link, they can use "Forgot password?" on the sign-in page.',
+      } as Partial<Record<ErrorCode, string>>,
+    },
+    inviteParent: {
+      open: 'Invite a parent',
+      title: 'Invite a parent',
+      body: 'The account is ready at once, so you can add children to it. We email them a link to choose their own password, and they set up their second step at the first sign-in.',
+      nameHint: 'Shown to them in the app and to you here.',
+      failures: {
+        conflict:
+          'This address already has an account, or somebody has started to sign up with it. A parent who lost the way in can use "Forgot password?" on the sign-in page.',
+      } as Partial<Record<ErrorCode, string>>,
+    },
+    // "Add a child", under a parent or to the admin's own account (docs/adr/0128).
+    addChild: {
+      openForParent: 'Add a child for this parent',
+      openOwn: 'Add a child',
+      titleForParent: (parent: string) => `Add a child for ${parent}`,
+      titleOwn: 'Add a child to your own account',
+      bodyForParent:
+        'The account works at once. The parent is told by a notification and an email, and can remove the child.',
+      bodyOwn: 'You are the parent of this child here. The account works at once.',
+      firstName: 'First name',
+      username: 'Username',
+      usernameHint: 'Shown over the lesson video. The child does not type it to sign in.',
+      schoolYear: 'School year',
+      chooseYear: 'Choose a year',
+      year: (year: number) => `Year ${year}`,
+      consentTitle: 'Guardian consent',
+      version: (version: string) => `Version ${version}`,
+      agreedForParent: (parent: string) =>
+        `${parent} asked me to add this child, has read this text and agreed to it.`,
+      agreedOwn: 'I am this child’s parent or legal guardian, and I agree to this text.',
+      noConsent: 'No consent text is published, so no child can be added. Add one in Settings.',
+      submit: 'Add child',
+      cancel: 'Cancel',
+      added: (name: string) => `${name} is added`,
+      failures: {
+        conflict:
+          'This parent already has the most children an account can have, or the account is deactivated.',
+        consent_outdated:
+          'The consent text has changed. Close this window, open it again and read the new text.',
+      } as Partial<Record<ErrorCode, string>>,
+      validation: {
+        firstName: 'Enter a first name: letters only, up to 40.',
+        username:
+          'Use 3 to 30 lowercase letters, digits, dots or underscores, starting with a letter or digit.',
+        schoolYear: 'Choose a school year.',
+        agreed: 'Tick this to go on. No child is added without the consent.',
+      },
+    },
+    child: {
+      code: 'Make a sign-in code',
+      codeHint: 'A code for support, used once within 10 minutes. The parent is told each time.',
+      codeHintOwn: 'The child types it in the phone app. It works once, within 10 minutes.',
+      codeTitle: (name: string) => `Sign-in code for ${name}`,
+      codeBody:
+        'Give it to this child or their parent only. It replaces any earlier code and is not shown again.',
+      codeLabel: 'Sign-in code',
+      codeUntil: 'It works until',
+      codeClose: 'Done',
+      codeFailed: 'No code was made',
+      signOut: 'Sign out device',
+      signOutHint: 'For a lost or shared phone. The child needs a new code to sign in again.',
+      signOutTitle: (name: string) => `Sign out the device of ${name}?`,
+      signOutBody: 'The child is signed out at once and needs a new code to sign in again.',
+      signedOut: 'Device signed out',
+      remove: 'Delete child',
+      removeHint: 'Deletes the sign-in, progress and grades of this child for good.',
+      removeTitle: (name: string) => `Delete ${name}?`,
+      removeBody: 'Their sign-in, progress and grades are deleted for good. This cannot be undone.',
+      removed: (name: string) => `${name} is deleted`,
     },
     noMatchTitle: 'No one matches',
     noMatchBody: 'Try another name, or search everyone.',
@@ -1287,6 +1364,8 @@ export const strings = {
       caption: 'Family members',
       kids: (n: number) => `${n} ${n === 1 ? 'student' : 'students'}`,
       noKids: 'No students added yet.',
+      ownTitle: 'My children',
+      ownDescription: 'The children you added to your own account.',
       you: 'this page',
     },
     actions: {
@@ -1689,6 +1768,15 @@ export const strings = {
       body: 'This page does not exist, or the child is not in your account.',
       action: 'Back to my children',
     },
+    consent: {
+      title: 'Guardian consent',
+      accepted: 'You accepted the guardian consent on',
+      recorded:
+        'IG-Skool added this child at your request and recorded your agreement to the guardian consent on',
+      remove: 'You can remove this child, with all their data, in the phone app.',
+      show: 'Read what you agreed to',
+      version: (version: string) => `Version ${version}`,
+    },
     summary: 'Summary',
     views: 'Parts of this page',
     tabs: { lessons: 'Lessons', attempts: 'Quizzes and exams' },
@@ -1834,6 +1922,12 @@ export const strings = {
       'people-empty': 'People, no match',
       'people-loading': 'People, loading',
       'people-invite': 'People, invite a teacher',
+      'people-invite-parent': 'People, invite a parent',
+      'people-add-child': 'People, add a child to your own account',
+      'person-parent-invited': 'Person, a parent who has not signed in yet',
+      'person-add-child': 'Person, add a child for a parent',
+      'person-kid-code': 'Person, a sign-in code for a child',
+      'person-own-children': 'Person, the children of an admin',
       'people-invite-taken': 'People, invite to an address with an account',
       'person-kid': 'Person, a student with their family',
       'person-teacher': 'Person, an invited teacher',

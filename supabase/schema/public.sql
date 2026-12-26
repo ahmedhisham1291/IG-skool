@@ -1129,8 +1129,13 @@ begin
     return new;
   end if;
   select p.role into v_parent_role from public.profiles p where p.id = new.parent_id for update;
-  if v_parent_role <> 'parent' then
-    raise exception 'a kid''s parent must be a parent' using errcode = '23514';
+  -- An admin's own kids are made there; a parent's kid is never moved under an admin.
+  if not coalesce(public.may_have_kids(v_parent_role), false)
+     or (v_parent_role = 'admin' and tg_op = 'UPDATE') then
+    raise exception 'a kid''s parent must be a parent or an admin' using errcode = '23514';
+  end if;
+  if v_parent_role = 'admin' then
+    return new;
   end if;
   if (select count(*) from public.profiles k
       where k.parent_id = new.parent_id and k.role = 'kid' and k.id <> new.id) >= v_max then
@@ -1263,7 +1268,7 @@ CREATE TABLE IF NOT EXISTS "public"."notification_events" (
     "tries" integer DEFAULT 0 NOT NULL,
     "processed_at" timestamp with time zone,
     "last_error" "text",
-    CONSTRAINT "notification_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson_published'::"text", 'attachment_added'::"text", 'exam_result'::"text", 'kid_signed_in'::"text"]))),
+    CONSTRAINT "notification_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson_published'::"text", 'attachment_added'::"text", 'exam_result'::"text", 'kid_signed_in'::"text", 'kid_added'::"text", 'kid_code_made'::"text"]))),
     CONSTRAINT "notification_events_last_error_check" CHECK (("char_length"("last_error") <= 300))
 );
 
@@ -1721,7 +1726,7 @@ begin
     select 1
     from public.device_codes d
     join public.profiles k on k.id = d.kid_id and k.role = 'kid' and k.deactivated_at is null
-    join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
+    join public.profiles p on p.id = k.parent_id and public.may_have_kids(p.role) and p.deactivated_at is null
     where d.id = p_code and d.kid_id = p_kid and d.used_at is not null
   ) then
     return false;
@@ -2002,8 +2007,9 @@ CREATE OR REPLACE FUNCTION "public"."find_kid_code"("p_hash" "text") RETURNS TAB
   select d.id, k.id, k.display_name, p.id
   from public.device_codes d
   join public.profiles k on k.id = d.kid_id and k.role = 'kid' and k.deactivated_at is null
-  join public.profiles p on p.id = k.parent_id and p.id = d.created_by
-    and p.role = 'parent' and p.deactivated_at is null
+  join public.profiles p on p.id = k.parent_id and public.may_have_kids(p.role) and p.deactivated_at is null
+  join public.profiles c on c.id = d.created_by and c.deactivated_at is null
+    and (c.id = p.id or c.role = 'admin')
   where d.code_hash = p_hash and d.used_at is null and d.expires_at > now()
   limit 1;
 $$;
@@ -2321,11 +2327,11 @@ $$;
 ALTER FUNCTION "public"."in_class"("class" "uuid") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."invite_target"("p_email" "text") RETURNS TABLE("user_id" "uuid", "role" "text", "confirmed" boolean)
+CREATE OR REPLACE FUNCTION "public"."invite_target"("p_email" "text") RETURNS TABLE("user_id" "uuid", "role" "text", "confirmed" boolean, "invited" boolean)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select u.id, p.role::text, u.email_confirmed_at is not null
+  select u.id, p.role::text, u.email_confirmed_at is not null, u.invited_at is not null
   from auth.users u
   left join public.profiles p on p.id = u.id
   where lower(u.email) = lower(btrim(p_email)) and btrim(p_email) <> ''
@@ -2483,6 +2489,28 @@ $$;
 
 
 ALTER FUNCTION "public"."kid_attempt_history"("p_kid" "uuid", "p_lesson" "uuid", "p_limit" integer, "p_before" timestamp with time zone) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."kid_consent"("p_kid" "uuid") RETURNS TABLE("version" "text", "words" "text", "accepted_at" timestamp with time zone, "recorded_by_admin" boolean)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not (public.strong_session() and (public.is_parent_of(p_kid) or public.is_admin())) then
+    raise exception 'not your child' using errcode = '42501';
+  end if;
+  return query
+  select c.text_version, t.text, c.accepted_at, c.method = 'admin'
+  from public.consents c
+  join public.consent_texts t on t.version = c.text_version
+  where c.kid_id = p_kid
+  order by c.accepted_at desc, c.id
+  limit 1;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."kid_consent"("p_kid" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."kid_has_access"("kid" "uuid") RETURNS boolean
@@ -3017,6 +3045,15 @@ $$;
 ALTER FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."may_have_kids"("p_role" "public"."app_role") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$ select p_role in ('parent', 'admin') $$;
+
+
+ALTER FUNCTION "public"."may_have_kids"("p_role" "public"."app_role") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."my_access"() RETURNS TABLE("role" "public"."app_role", "strong" boolean, "has_second_step" boolean)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -3117,7 +3154,16 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
   from public.device_codes d
   join public.profiles k on k.id = d.kid_id and k.role = 'kid' and k.deactivated_at is null
   join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
-  where p_kind = 'kid_signed_in' and d.id = p_entity and d.used_at is not null;
+  where p_kind = 'kid_signed_in' and d.id = p_entity and d.used_at is not null
+  union all
+  select p.id, 'parent', k.id, k.display_name
+  from public.profiles k
+  join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
+  where k.role = 'kid' and k.deactivated_at is null and (
+    (p_kind = 'kid_added' and k.id = p_entity)
+    or (p_kind = 'kid_code_made' and k.id::text = (
+      select a.entity_id from public.audit_log a
+      where a.id = p_entity and a.action = 'device_code.create_for_parent')));
 $$;
 
 
@@ -3631,6 +3677,24 @@ ALTER FUNCTION "public"."recompute_family_access"("parent" "uuid") OWNER TO "pos
 
 COMMENT ON FUNCTION "public"."recompute_family_access"("parent" "uuid") IS 'Rebuilds a family''s pro entitlements from its subscription and its kids in creation order (adr 0085). Service role only.';
 
+
+
+CREATE OR REPLACE FUNCTION "public"."record_admin_kid_code"("p_admin" "uuid", "p_kid" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_id uuid;
+begin
+  insert into public.audit_log (actor_id, action, entity, entity_id)
+  values (p_admin, 'device_code.create_for_parent', 'profiles', p_kid::text)
+  returning id into v_id;
+  perform public.raise_notification_event('kid_code_made', v_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."record_admin_kid_code"("p_admin" "uuid", "p_kid" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."record_answers"("p_attempt" "uuid", "p_answers" "jsonb", "p_close" "public"."attempt_status" DEFAULT NULL::"public"."attempt_status", "p_at" timestamp with time zone DEFAULT NULL::timestamp with time zone, "p_void" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS "public"."attempts"
@@ -4774,6 +4838,20 @@ $$;
 ALTER FUNCTION "public"."teaches_kid"("kid" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."tell_parent_of_kid"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.raise_notification_event('kid_added', new.kid_id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."tell_parent_of_kid"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."unread_notification_count"() RETURNS integer
     LANGUAGE "plpgsql" STABLE
     SET "search_path" TO ''
@@ -4821,7 +4899,7 @@ CREATE OR REPLACE FUNCTION "public"."use_kid_code"("p_code" "uuid", "p_kid" "uui
       and exists (
         select 1
         from public.profiles k
-        join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
+        join public.profiles p on p.id = k.parent_id and public.may_have_kids(p.role) and p.deactivated_at is null
         where k.id = p_kid and k.role = 'kid' and k.deactivated_at is null
       )
     returning d.id
@@ -5541,6 +5619,10 @@ CREATE TABLE IF NOT EXISTS "public"."consents" (
     "text_version" "text" NOT NULL,
     "accepted_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "text_sha256" "text",
+    "method" "text" DEFAULT 'parent'::"text" NOT NULL,
+    "recorded_by" "uuid",
+    CONSTRAINT "consents_method_check" CHECK (("method" = ANY (ARRAY['parent'::"text", 'admin'::"text"]))),
+    CONSTRAINT "consents_recorded_by_admin" CHECK ((("method" = 'admin'::"text") OR ("recorded_by" IS NULL))),
     CONSTRAINT "consents_text_version_check" CHECK ((("char_length"("text_version") >= 1) AND ("char_length"("text_version") <= 40)))
 );
 
@@ -5549,6 +5631,10 @@ ALTER TABLE "public"."consents" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."consents" IS 'Guardian consent acceptances. create-kid requires one.';
+
+
+
+COMMENT ON COLUMN "public"."consents"."method" IS 'parent: accepted by the parent in their own account. admin: recorded by an administrator who confirmed that the parent agreed (adr 0128).';
 
 
 
@@ -6450,6 +6536,10 @@ CREATE INDEX "consents_parent_id_idx" ON "public"."consents" USING "btree" ("par
 
 
 
+CREATE INDEX "consents_recorded_by_idx" ON "public"."consents" USING "btree" ("recorded_by") WHERE ("recorded_by" IS NOT NULL);
+
+
+
 CREATE INDEX "device_codes_created_by_idx" ON "public"."device_codes" USING "btree" ("created_by");
 
 
@@ -6706,6 +6796,10 @@ CREATE OR REPLACE TRIGGER "consents_hash" BEFORE INSERT OR UPDATE ON "public"."c
 
 
 
+CREATE OR REPLACE TRIGGER "consents_tell_parent" AFTER INSERT ON "public"."consents" FOR EACH ROW WHEN ((("new"."method" = 'admin'::"text") AND ("new"."kid_id" IS NOT NULL))) EXECUTE FUNCTION "public"."tell_parent_of_kid"();
+
+
+
 CREATE OR REPLACE TRIGGER "content_sources_updated_at" BEFORE UPDATE ON "public"."content_sources" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -6778,7 +6872,7 @@ CREATE OR REPLACE TRIGGER "profiles_family_kid_limit" BEFORE INSERT OR UPDATE OF
 
 
 
-CREATE OR REPLACE TRIGGER "profiles_parent_keeps_role" BEFORE UPDATE OF "role" ON "public"."profiles" FOR EACH ROW WHEN ((("old"."role" = 'parent'::"public"."app_role") AND ("new"."role" <> 'parent'::"public"."app_role"))) EXECUTE FUNCTION "public"."parent_keeps_role"();
+CREATE OR REPLACE TRIGGER "profiles_parent_keeps_role" BEFORE UPDATE OF "role" ON "public"."profiles" FOR EACH ROW WHEN ((("old"."role" = ANY (ARRAY['parent'::"public"."app_role", 'admin'::"public"."app_role"])) AND ("new"."role" IS DISTINCT FROM "old"."role"))) EXECUTE FUNCTION "public"."parent_keeps_role"();
 
 
 
@@ -6963,6 +7057,11 @@ ALTER TABLE ONLY "public"."consents"
 
 ALTER TABLE ONLY "public"."consents"
     ADD CONSTRAINT "consents_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."consents"
+    ADD CONSTRAINT "consents_recorded_by_fkey" FOREIGN KEY ("recorded_by") REFERENCES "public"."profiles"("id") ON DELETE SET NULL;
 
 
 
@@ -8327,6 +8426,12 @@ GRANT ALL ON FUNCTION "public"."kid_attempt_history"("p_kid" "uuid", "p_lesson" 
 
 
 
+REVOKE ALL ON FUNCTION "public"."kid_consent"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_consent"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."kid_consent"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."kid_has_access"("kid" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_has_access"("kid" "uuid") TO "service_role";
 
@@ -8415,6 +8520,11 @@ GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_s
 REVOKE ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."may_have_kids"("p_role" "public"."app_role") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."may_have_kids"("p_role" "public"."app_role") TO "service_role";
 
 
 
@@ -8530,6 +8640,11 @@ GRANT ALL ON FUNCTION "public"."rate_limit_count"("p_key" "text", "p_window_s" i
 
 REVOKE ALL ON FUNCTION "public"."recompute_family_access"("parent" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."recompute_family_access"("parent" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."record_admin_kid_code"("p_admin" "uuid", "p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."record_admin_kid_code"("p_admin" "uuid", "p_kid" "uuid") TO "service_role";
 
 
 
@@ -8744,6 +8859,11 @@ GRANT ALL ON FUNCTION "public"."teaches_class"("class" "uuid") TO "authenticated
 REVOKE ALL ON FUNCTION "public"."teaches_kid"("kid" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."teaches_kid"("kid" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."teaches_kid"("kid" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."tell_parent_of_kid"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."tell_parent_of_kid"() TO "service_role";
 
 
 

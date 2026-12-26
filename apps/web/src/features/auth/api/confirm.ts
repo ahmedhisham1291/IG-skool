@@ -5,7 +5,7 @@
 // scanner that fetches the link leaves the token unused (review E-2, adr 0059). The token is
 // never logged.
 
-import { ROUTES, isStaffRole } from '@/lib/access';
+import { ROUTES } from '@/lib/access';
 import { redirect } from 'next/navigation';
 
 import { emailLinkSchema, type EmailLink } from '../model/email-link';
@@ -25,8 +25,9 @@ export async function confirmEmailLink(input: EmailLink): Promise<never> {
   const userId = data?.user?.id;
   if (error || !userId) redirect(INVALID);
 
-  // Links are for staff only (parents get codes): a parent's or a kid's link opens nothing here.
-  if (!isStaffRole(await webRole(supabase, userId))) {
+  // Staff and parents an admin invited (docs/adr/0128). A kid, a disabled account, and a parent
+  // while the parent area is off (PARENT_WEB) are signed out again.
+  if (!(await webRole(supabase, userId))) {
     await supabase.auth.signOut({ scope: 'local' });
     redirect(REFUSED);
   }

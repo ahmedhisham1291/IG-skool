@@ -28,7 +28,7 @@ select set_eq(
     'in_class(class uuid)', 'can_see_kid(kid uuid)', 'can_see_attempt(attempt uuid)',
     'lesson_is_live(lesson uuid)', 'lesson_completable(p_lesson uuid)', 'assert_can_see_kid(p_kid uuid)',
     'kid_lesson_progress(p_kid uuid, p_subject uuid)', 'kid_section_progress(p_kid uuid, p_subject uuid)',
-    'kid_lesson_placements(p_kid uuid)', 'lesson_mistakes_ok(p jsonb)', 'chapter_exam_best_pct(p_kid uuid, p_section uuid)',
+    'kid_consent(p_kid uuid)', 'kid_lesson_placements(p_kid uuid)', 'lesson_mistakes_ok(p jsonb)', 'chapter_exam_best_pct(p_kid uuid, p_section uuid)',
     'chapter_exam_bests(p_kids uuid[])', 'chapter_grades(p_kids uuid[], p_subject uuid)',
     'completable(l lessons)',
     'fresh_question_assessments()',

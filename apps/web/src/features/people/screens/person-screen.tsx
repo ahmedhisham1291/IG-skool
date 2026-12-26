@@ -7,13 +7,15 @@ import { Button } from '@/ui/button';
 import { EmptyState } from '@/ui/empty-state';
 import { LocalTime } from '@/ui/local-time';
 import { PageHeader } from '@/ui/page-header';
+import { AddChild } from '../components/add-child';
 import { FamilyTable } from '../components/family-table';
 import { PersonActionsPanel } from '../components/person-actions';
 import { PersonStatus } from '../components/person-status';
-import type { PeopleActions } from '../model/actions';
+import type { ChildCode, PeopleActions } from '../model/actions';
 import { PEOPLE_PATH, personHref } from '../model/filters';
-import { personName } from '../model/person';
-import type { Family, Person, PersonDetail } from '../model/types';
+import { personName, type PeopleSwitches } from '../model/person';
+import type { AddChildForm } from '../model/schemas';
+import type { Family, GuardianConsentText, Person, PersonDetail } from '../model/types';
 
 const t = strings.people;
 
@@ -73,19 +75,53 @@ function Details({ person }: { person: Person }) {
   );
 }
 
-function FamilySection({ family, currentId }: { family: Family; currentId: string }) {
+/** Who may get a child here: a parent whose account works, or the admin who is looking. */
+function mayAddChild(person: Person, viewerId: string): boolean {
+  if (person.deactivatedAt) return false;
+  return person.role === 'parent' || (person.role === 'admin' && person.id === viewerId);
+}
+
+interface AddChildHere {
+  addChild: PeopleActions['addChild'];
+  consent: GuardianConsentText | null;
+  /** For the gallery: the dialog open and filled in. */
+  initial?: { values: AddChildForm };
+}
+
+function FamilySection({
+  family,
+  person,
+  own,
+  add,
+}: {
+  family: Family;
+  person: Person;
+  own: boolean;
+  add: AddChildHere | null;
+}) {
   const members = [...(family.parent ? [family.parent] : []), ...family.kids];
   return (
     <section aria-labelledby="family-heading" className="mt-8 flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h2 id="family-heading" className="text-ink type-heading">
-          {t.family.title}
-        </h2>
-        <p className="text-text-muted type-body">
-          {t.family.description} {family.kids.length === 0 ? t.family.noKids : null}
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-1">
+          <h2 id="family-heading" className="text-ink type-heading">
+            {own ? t.family.ownTitle : t.family.title}
+          </h2>
+          <p className="text-text-muted type-body">
+            {own ? t.family.ownDescription : t.family.description}{' '}
+            {family.kids.length === 0 ? t.family.noKids : null}
+          </p>
+        </div>
+        {add ? (
+          <AddChild
+            action={add.addChild}
+            consent={add.consent}
+            initial={add.initial}
+            parent={own ? undefined : { id: person.id, name: personName(person) }}
+          />
+        ) : null}
       </div>
-      <FamilyTable members={members} currentId={currentId} />
+      <FamilyTable members={members} currentId={person.id} />
     </section>
   );
 }
@@ -94,15 +130,26 @@ function FamilySection({ family, currentId }: { family: Family; currentId: strin
 function PersonScreen({
   detail,
   viewerId,
-  teachersOn,
+  switches,
+  consent,
   actions,
+  initialCode,
+  initialChild,
 }: {
   detail: PersonDetail;
   viewerId: string;
-  teachersOn?: boolean;
+  switches?: PeopleSwitches;
+  /** The consent text a new child needs; null when none is published. */
+  consent: GuardianConsentText | null;
   actions: PeopleActions;
+  /** For the gallery: a sign-in code shown, or "Add a child" open. */
+  initialCode?: ChildCode;
+  initialChild?: { values: AddChildForm };
 }) {
   const { person, family } = detail;
+  const own = person.role === 'admin' && person.id === viewerId;
+  // Another admin's page has a family only when they have children of their own.
+  const showFamily = family && (person.role !== 'admin' || own || family.kids.length > 0);
   return (
     <>
       <PageHeader
@@ -128,11 +175,23 @@ function PersonScreen({
         <PersonActionsPanel
           person={person}
           viewerId={viewerId}
-          teachersOn={teachersOn}
+          switches={switches}
           actions={actions}
+          initialCode={initialCode}
         />
       </div>
-      {family ? <FamilySection family={family} currentId={person.id} /> : null}
+      {showFamily ? (
+        <FamilySection
+          family={family}
+          person={person}
+          own={own}
+          add={
+            mayAddChild(person, viewerId)
+              ? { addChild: actions.addChild, consent, initial: initialChild }
+              : null
+          }
+        />
+      ) : null}
     </>
   );
 }

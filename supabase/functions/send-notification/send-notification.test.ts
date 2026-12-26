@@ -256,6 +256,25 @@ Deno.test('send-notification: a kid sign-in tells the parent only, by first name
   assert.doesNotMatch(JSON.stringify(row), /kid_one/, 'no username');
 });
 
+Deno.test('send-notification: the parent hears of a kid and a code an admin made', async () => {
+  const env = notifySetup();
+  const code = '10000000-0000-4000-8000-00000000c0de';
+  env.notify.adminCodes.set(code, IDS.kid1);
+  env.notify.addEvent('kid_added', IDS.kid1);
+  env.notify.addEvent('kid_code_made', code);
+  assert.equal((await run(env)).notifications, 2);
+  assert.equal(inbox(env, IDS.kid1).length, 0);
+  const rows = inbox(env, IDS.parent1);
+  assert.deepEqual(
+    rows.map((r) => r.body),
+    [
+      'IG-Skool added Laila to your account, as you asked.',
+      'IG-Skool support made a sign-in code for Laila.',
+    ],
+  );
+  assert.ok(rows.every((r) => JSON.stringify(r.data) === JSON.stringify({ kid_id: IDS.kid1 })));
+});
+
 Deno.test(
   'send-notification: with the notifications switch off, nothing is sent and the queue is closed',
   async () => {

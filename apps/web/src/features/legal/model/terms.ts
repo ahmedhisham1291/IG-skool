@@ -10,7 +10,7 @@ export const termsOfUse: LegalDocument = {
   slug: 'terms',
   title: 'Terms of use',
   summary: 'The agreement between families and the operator of IG-Skool for using IG-Skool.',
-  version: '2026-12-27',
+  version: '2026-12-28',
   sections: [
     {
       id: 'about',
@@ -43,8 +43,8 @@ export const termsOfUse: LegalDocument = {
       blocks: [
         list(
           'A family account is made by a parent or legal guardian who is an adult under Egyptian law.',
-          'The parent creates the accounts of their children, aged about 11 to 18 (Year 7 to Year 12), after accepting the guardian consent, and is responsible for how those accounts are used.',
-          'Keep your password and sign-in codes to yourself. Adults sign in with two steps. A child signs in only with a one-time code from the parent’s account; give it only to your own child.',
+          'The parent creates the accounts of their children, aged about 11 to 18 (Year 7 to Year 12), after accepting the guardian consent, and is responsible for how those accounts are used. At the parent’s request an administrator may add a child to the parent’s account; the parent is told at once and can remove the child.',
+          'Keep your password and sign-in codes to yourself. Adults sign in with two steps. A child signs in only with a one-time code from the parent’s account, or from our support at the parent’s request; give it only to your own child.',
           `Tell us at ${email} if you think someone else has used your account.`,
         ),
       ],

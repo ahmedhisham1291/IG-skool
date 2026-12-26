@@ -51,6 +51,16 @@ function textFor(ctx: EventContext, r: Recipient): { title: string; body: string
     }
     case 'kid_signed_in':
       return { title: 'New device', body: `${kidName(r)} signed in on a new device.` };
+    case 'kid_added':
+      return {
+        title: 'Child added',
+        body: `IG-Skool added ${kidName(r)} to your account, as you asked.`,
+      };
+    case 'kid_code_made':
+      return {
+        title: 'Sign-in code',
+        body: `IG-Skool support made a sign-in code for ${kidName(r)}.`,
+      };
   }
 }
 
@@ -68,6 +78,8 @@ function dataFor(ctx: EventContext, r: Recipient): NotificationData {
         ...kid,
       };
     case 'kid_signed_in':
+    case 'kid_added':
+    case 'kid_code_made':
       return { kid_id: ctx.kid_id };
   }
 }
