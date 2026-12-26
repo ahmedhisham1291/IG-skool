@@ -103,10 +103,14 @@ An incident is anything that stops kids from learning or exposes data: the panel
   (CLAUDE.md, "How to work"). After each merge that adds a migration, the workflow "Migration
   order" puts a failed check "migration order" on every open pull request that `main` has
   overtaken. If one slips through, the `checks` job of `main`, "Deploy test server", "Publish
-  lessons" and a production deploy all turn red until it is renamed. The deploys read the project's applied migrations first and change
-  nothing when the commit's do not follow them (`tooling/migration-order/deployable.mjs`). Fix it with a new pull request that gives that migration
-  a later name, the one rename of a merged migration that is allowed, since no hosted database
-  holds it (the deploy refused it), and never with `--include-all` (docs/adr/0091). Any other
+  lessons" and a production deploy all turn red until it is renamed. The deploys read the
+  project's applied migrations first and change nothing when the commit's do not follow them
+  (`tooling/migration-order/deployable.mjs`). Fix it at once (the guard reads only the last 50
+  commits of `main`) with a new pull request that gives that migration a later name, content
+  unchanged, and never with `--include-all` (docs/adr/0091). It is the one rename of a merged
+  migration that is allowed, since no hosted database holds the old name: the test server refused
+  it, and production deploys only a commit whose CI passed. Check first that "Deploy test server"
+  did refuse it: one deploy that carries both merges applies them in name order. Any other
   edit, deletion or rename of a merged migration fails the same check, on `main` too: the hosted
   databases would skip it without a word, so the change goes in a new migration.
 - Order: server first, then the app that depends on it (docs/APP_UPDATES.md, "Release order").

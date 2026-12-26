@@ -217,3 +217,50 @@ test('main fails while it holds a migration that arrived out of order, until it 
   // A branch cut from such a main can still be made green: only main's own run reports it.
   passes(branch({}, { [early]: sql }));
 });
+
+// The history of 26 December 2026 in small (docs/adr/0091, addendum): five migrations merged, then
+// one from a branch whose CI had run before them.
+const FIVE = Object.fromEntries(
+  ['000', '100', '200', '300', '400'].map((n) => [`20261226220${n}_n.sql`, `select ${n};\n`]),
+);
+const LATE = '20261226213000_free_lessons.sql';
+const OTHER = '20261226214000_other.sql';
+const SQL = 'create table free_lessons ();\n';
+
+/** Fails with one line for each of `files`, all of them "reached main after ...". */
+function misplaced(root, ...files) {
+  const { status, out } = guard(root);
+  assert.equal(status, 1, out);
+  const lines = out.trim().split('\n');
+  assert.equal(lines.length, files.length, out);
+  files.forEach((file, i) =>
+    assert.ok(lines[i].includes(`${DIR}/${file} reached main after`), out),
+  );
+}
+
+test('every migration out of order is named, until the last one is renamed or deleted', () => {
+  misplaced(repo(BASE, FIVE, { [LATE]: SQL }).root, LATE);
+  misplaced(repo(BASE, FIVE, { [LATE]: SQL, [OTHER]: 'select 2;\n' }).root, LATE, OTHER);
+  const renamed = { [LATE]: null, '20261226230000_free_lessons.sql': SQL };
+  const both = [BASE, FIVE, { [LATE]: SQL }, { [OTHER]: 'select 2;\n' }];
+  misplaced(repo(...both, renamed).root, OTHER);
+  passes(repo(...both, renamed, { [OTHER]: null }).root);
+});
+
+test("a merged commit's run fails too when main has moved on before it started", () => {
+  const r = repo(BASE, FIVE, { [LATE]: SQL }, {});
+  r.git('checkout', '-q', '--detach', 'HEAD~1');
+  misplaced(r.root, LATE);
+  // The commit before the arrival does not hold the file.
+  r.git('checkout', '-q', '--detach', 'HEAD~1');
+  passes(r.root);
+});
+
+test('a migration out of order and edited in place must be renamed, not restored', () => {
+  misplaced(repo(BASE, FIVE, { [LATE]: SQL }, { [LATE]: 'select 3;\n' }).root, LATE);
+});
+
+test('a migration that the oldest commit read already holds is not judged', () => {
+  // Also when more than 50 later commits hide its arrival: the guard cannot know any more.
+  passes(repo({ ...BASE, ...FIVE, [LATE]: SQL }, {}).root);
+});
