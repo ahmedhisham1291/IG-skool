@@ -3,8 +3,727 @@
   "version": 1,
   "lesson": {
     "title": "Simplifying ratios",
-    "summary": "Simplify and compare ratios.",
-    "coming_soon": true
+    "summary": "Simplify a ratio with two or three numbers.",
+    "notes_md": "## Remember\n\nTo **simplify** a ratio, divide every number in it by the **highest common factor**.\n\n$$14:21 = 2:3$$\n\n## Key points\n\n- A ratio compares two or more quantities.\n- Do the same division to every number, even when there are three.\n- Cannot see the highest common factor? Divide by common factors in stages.\n- Stop when you cannot divide any more.\n- Keep the order: red to blue is not blue to red.\n\n## Example\n\nSimplify ${16:40:24}$.\n\nThe highest common factor is $8$, so divide all three numbers by $8$.\n\nThe answer is ${2:5:3}$.\n\n## Watch out\n\nWith three numbers, divide all three, not only two of them.",
+    "mistakes": [
+      {
+        "wrong_md": "${10:15:4}$ simplifies to ${2:3:4}$.",
+        "why_md": "Only two of the numbers were divided by $5$. The third number was left as it was.",
+        "right_md": "No number bigger than $1$ divides $10$, $15$ and $4$, so ${10:15:4}$ is already in its simplest form."
+      },
+      {
+        "wrong_md": "${24:36}$ simplifies to ${12:18}$, and that is the end.",
+        "why_md": "$12$ and $18$ still have common factors, so the ratio is not finished.",
+        "right_md": "Keep going until you cannot divide any more: ${24:36 = 12:18 = 2:3}$."
+      },
+      {
+        "wrong_md": "A bag has $8$ red and $20$ green sweets, so green to red is ${2:5}$.",
+        "why_md": "${2:5}$ is red to green. The order of the words is the order of the numbers.",
+        "right_md": "Green to red is ${20:8 = 5:2}$."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "sr01-small-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${6:14}$.",
+      "answer_key": {
+        "accepted": ["3:7"]
+      },
+      "solution_md": "The highest common factor of the numbers is $2$, so divide both numbers by $2$.\n\n${6 \\div 2 = 3}$, ${14 \\div 2 = 7}$\n\n${6:14}$ simplifies to **${3:7}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr02-small-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${8:18}$.",
+      "answer_key": {
+        "accepted": ["4:9"]
+      },
+      "solution_md": "The highest common factor of the numbers is $2$, so divide both numbers by $2$.\n\n${8 \\div 2 = 4}$, ${18 \\div 2 = 9}$\n\n${8:18}$ simplifies to **${4:9}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr03-small-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${10:22}$.",
+      "answer_key": {
+        "accepted": ["5:11"]
+      },
+      "solution_md": "The highest common factor of the numbers is $2$, so divide both numbers by $2$.\n\n${10 \\div 2 = 5}$, ${22 \\div 2 = 11}$\n\n${10:22}$ simplifies to **${5:11}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr04-to-one-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${28:7}$.",
+      "answer_key": {
+        "accepted": ["4:1"]
+      },
+      "solution_md": "The highest common factor of the numbers is $7$, so divide both numbers by $7$.\n\n${28 \\div 7 = 4}$, ${7 \\div 7 = 1}$\n\n${28:7}$ simplifies to **${4:1}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr05-to-one-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${45:9}$.",
+      "answer_key": {
+        "accepted": ["5:1"]
+      },
+      "solution_md": "The highest common factor of the numbers is $9$, so divide both numbers by $9$.\n\n${45 \\div 9 = 5}$, ${9 \\div 9 = 1}$\n\n${45:9}$ simplifies to **${5:1}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr06-to-one-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${48:8}$.",
+      "answer_key": {
+        "accepted": ["6:1"]
+      },
+      "solution_md": "The highest common factor of the numbers is $8$, so divide both numbers by $8$.\n\n${48 \\div 8 = 6}$, ${8 \\div 8 = 1}$\n\n${48:8}$ simplifies to **${6:1}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr07-medium-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${24:40}$.",
+      "answer_key": {
+        "accepted": ["3:5"]
+      },
+      "solution_md": "The highest common factor of the numbers is $8$, so divide both numbers by $8$.\n\n${24 \\div 8 = 3}$, ${40 \\div 8 = 5}$\n\n${24:40}$ simplifies to **${3:5}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr08-medium-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${42:63}$.",
+      "answer_key": {
+        "accepted": ["2:3"]
+      },
+      "solution_md": "The highest common factor of the numbers is $21$, so divide both numbers by $21$.\n\n${42 \\div 21 = 2}$, ${63 \\div 21 = 3}$\n\n${42:63}$ simplifies to **${2:3}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr09-medium-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${54:36}$.",
+      "answer_key": {
+        "accepted": ["3:2"]
+      },
+      "solution_md": "The highest common factor of the numbers is $18$, so divide both numbers by $18$.\n\n${54 \\div 18 = 3}$, ${36 \\div 18 = 2}$\n\n${54:36}$ simplifies to **${3:2}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr10-large-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${150:210}$.",
+      "answer_key": {
+        "accepted": ["5:7"]
+      },
+      "solution_md": "The highest common factor of the numbers is $30$, so divide both numbers by $30$.\n\n${150 \\div 30 = 5}$, ${210 \\div 30 = 7}$\n\n${150:210}$ simplifies to **${5:7}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr11-large-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${144:96}$.",
+      "answer_key": {
+        "accepted": ["3:2"]
+      },
+      "solution_md": "The highest common factor of the numbers is $48$, so divide both numbers by $48$.\n\n${144 \\div 48 = 3}$, ${96 \\div 48 = 2}$\n\n${144:96}$ simplifies to **${3:2}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr12-large-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${135:225}$.",
+      "answer_key": {
+        "accepted": ["3:5"]
+      },
+      "solution_md": "The highest common factor of the numbers is $45$, so divide both numbers by $45$.\n\n${135 \\div 45 = 3}$, ${225 \\div 45 = 5}$\n\n${135:225}$ simplifies to **${3:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr13-three-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${6:10:14}$.",
+      "answer_key": {
+        "accepted": ["3:5:7"]
+      },
+      "solution_md": "The highest common factor of the numbers is $2$, so divide all three numbers by $2$.\n\n${6 \\div 2 = 3}$, ${10 \\div 2 = 5}$, ${14 \\div 2 = 7}$\n\n${6:10:14}$ simplifies to **${3:5:7}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr14-three-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${9:12:21}$.",
+      "answer_key": {
+        "accepted": ["3:4:7"]
+      },
+      "solution_md": "The highest common factor of the numbers is $3$, so divide all three numbers by $3$.\n\n${9 \\div 3 = 3}$, ${12 \\div 3 = 4}$, ${21 \\div 3 = 7}$\n\n${9:12:21}$ simplifies to **${3:4:7}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr15-three-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${8:20:12}$.",
+      "answer_key": {
+        "accepted": ["2:5:3"]
+      },
+      "solution_md": "The highest common factor of the numbers is $4$, so divide all three numbers by $4$.\n\n${8 \\div 4 = 2}$, ${20 \\div 4 = 5}$, ${12 \\div 4 = 3}$\n\n${8:20:12}$ simplifies to **${2:5:3}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr16-three-large-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${36:24:60}$.",
+      "answer_key": {
+        "accepted": ["3:2:5"]
+      },
+      "solution_md": "The highest common factor of the numbers is $12$, so divide all three numbers by $12$.\n\n${36 \\div 12 = 3}$, ${24 \\div 12 = 2}$, ${60 \\div 12 = 5}$\n\n${36:24:60}$ simplifies to **${3:2:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr17-three-large-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${48:80:16}$.",
+      "answer_key": {
+        "accepted": ["3:5:1"]
+      },
+      "solution_md": "The highest common factor of the numbers is $16$, so divide all three numbers by $16$.\n\n${48 \\div 16 = 3}$, ${80 \\div 16 = 5}$, ${16 \\div 16 = 1}$\n\n${48:80:16}$ simplifies to **${3:5:1}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr18-three-large-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${28:70:42}$.",
+      "answer_key": {
+        "accepted": ["2:5:3"]
+      },
+      "solution_md": "The highest common factor of the numbers is $14$, so divide all three numbers by $14$.\n\n${28 \\div 14 = 2}$, ${70 \\div 14 = 5}$, ${42 \\div 14 = 3}$\n\n${28:70:42}$ simplifies to **${2:5:3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr19-hcf-1",
+      "type": "numeric",
+      "stem_md": "You can simplify ${24:36:60}$ in one step. What number do you divide all three numbers by?",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "Divide by the highest common factor of the three numbers, which is **$12$**.\n\n${24 \\div 12 = 2}$, ${36 \\div 12 = 3}$, ${60 \\div 12 = 5}$\n\nThe ratio becomes ${2:3:5}$. A smaller common factor also works, but then you need more stages.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "highest common factor", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr20-hcf-2",
+      "type": "numeric",
+      "stem_md": "You can simplify ${18:45:27}$ in one step. What number do you divide all three numbers by?",
+      "answer_key": {
+        "value": 9
+      },
+      "solution_md": "Divide by the highest common factor of the three numbers, which is **$9$**.\n\n${18 \\div 9 = 2}$, ${45 \\div 9 = 5}$, ${27 \\div 9 = 3}$\n\nThe ratio becomes ${2:5:3}$. A smaller common factor also works, but then you need more stages.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "highest common factor", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr21-hcf-3",
+      "type": "numeric",
+      "stem_md": "You can simplify ${32:56:24}$ in one step. What number do you divide all three numbers by?",
+      "answer_key": {
+        "value": 8
+      },
+      "solution_md": "Divide by the highest common factor of the three numbers, which is **$8$**.\n\n${32 \\div 8 = 4}$, ${56 \\div 8 = 7}$, ${24 \\div 8 = 3}$\n\nThe ratio becomes ${4:7:3}$. A smaller common factor also works, but then you need more stages.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "highest common factor", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr22-beads",
+      "type": "exact",
+      "stem_md": "Talia makes a bracelet with $18$ red beads and $30$ blue beads. Write the ratio of blue beads to red beads in its simplest form.",
+      "answer_key": {
+        "accepted": ["5:3"]
+      },
+      "solution_md": "The question asks for blue to red, so write the numbers in that order: ${30:18}$.\n\nThe highest common factor of the numbers is $6$, so divide both numbers by $6$.\n\n${30 \\div 6 = 5}$, ${18 \\div 6 = 3}$\n\n${30:18}$ simplifies to **${5:3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr23-bus",
+      "type": "exact",
+      "stem_md": "There are $16$ adults and $36$ children on a bus. Write the ratio of children to adults in its simplest form.",
+      "answer_key": {
+        "accepted": ["9:4"]
+      },
+      "solution_md": "The question asks for children to adults, so write the numbers in that order: ${36:16}$.\n\nThe highest common factor of the numbers is $4$, so divide both numbers by $4$.\n\n${36 \\div 4 = 9}$, ${16 \\div 4 = 4}$\n\n${36:16}$ simplifies to **${9:4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr24-match",
+      "type": "exact",
+      "stem_md": "In one season Yassin's team scores $21$ goals and lets in $15$ goals. Write the ratio of goals let in to goals scored in its simplest form.",
+      "answer_key": {
+        "accepted": ["5:7"]
+      },
+      "solution_md": "The question asks for goals let in to goals scored, so write the numbers in that order: ${15:21}$.\n\nThe highest common factor of the numbers is $3$, so divide both numbers by $3$.\n\n${15 \\div 3 = 5}$, ${21 \\div 3 = 7}$\n\n${15:21}$ simplifies to **${5:7}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr25-mistake-1",
+      "type": "mcq",
+      "stem_md": "Ahmed simplifies the ratio ${8:24:4}$ and writes ${1:3:4}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers were written in the wrong order."
+        },
+        {
+          "id": "b",
+          "text_md": "Only the first two numbers were divided by $8$."
+        },
+        {
+          "id": "c",
+          "text_md": "The first two numbers should be divided by $2$, not by $8$."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Ahmed divided $8$ and $24$ by $8$ but left $4$ alone. The same division must be done to every number.\n\nThe highest common factor of the numbers is $4$, so divide all three numbers by $4$.\n\n${8 \\div 4 = 2}$, ${24 \\div 4 = 6}$, ${4 \\div 4 = 1}$\n\n${8:24:4}$ simplifies to **${2:6:1}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr26-mistake-2",
+      "type": "mcq",
+      "stem_md": "Noha simplifies the ratio ${10:30:5}$ and writes ${1:3:5}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers were written in the wrong order."
+        },
+        {
+          "id": "b",
+          "text_md": "The first two numbers should be divided by $2$, not by $10$."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "d",
+          "text_md": "Only the first two numbers were divided by $10$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Noha divided $10$ and $30$ by $10$ but left $5$ alone. The same division must be done to every number.\n\nThe highest common factor of the numbers is $5$, so divide all three numbers by $5$.\n\n${10 \\div 5 = 2}$, ${30 \\div 5 = 6}$, ${5 \\div 5 = 1}$\n\n${10:30:5}$ simplifies to **${2:6:1}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr27-mistake-3",
+      "type": "mcq",
+      "stem_md": "Eslam simplifies the ratio ${9:36:6}$ and writes ${1:4:6}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only the first two numbers were divided by $9$."
+        },
+        {
+          "id": "b",
+          "text_md": "The numbers were written in the wrong order."
+        },
+        {
+          "id": "c",
+          "text_md": "The first two numbers should be divided by $2$, not by $9$."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Eslam divided $9$ and $36$ by $9$ but left $6$ alone. The same division must be done to every number.\n\nThe highest common factor of the numbers is $3$, so divide all three numbers by $3$.\n\n${9 \\div 3 = 3}$, ${36 \\div 3 = 12}$, ${6 \\div 3 = 2}$\n\n${9:36:6}$ simplifies to **${3:12:2}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr28-stages-1",
+      "type": "exact",
+      "stem_md": "Rehab simplifies ${120:90}$ in stages. First, Rehab divides both numbers by $10$ and gets ${12:9}$. Finish the work: write the ratio in its simplest form.",
+      "answer_key": {
+        "accepted": ["4:3"]
+      },
+      "solution_md": "$12$ and $9$ still have a common factor. Divide both by $3$.\n\n${12:9}$ becomes **${4:3}$**.\n\nNo number bigger than $1$ divides both $4$ and $3$, so you can stop.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "in stages", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr29-stages-2",
+      "type": "exact",
+      "stem_md": "Hussein simplifies ${84:126}$ in stages. First, Hussein divides both numbers by $2$ and gets ${42:63}$. Finish the work: write the ratio in its simplest form.",
+      "answer_key": {
+        "accepted": ["2:3"]
+      },
+      "solution_md": "$42$ and $63$ still have a common factor. Divide both by $21$.\n\n${42:63}$ becomes **${2:3}$**.\n\nNo number bigger than $1$ divides both $2$ and $3$, so you can stop.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "in stages", "ratio", "simplifying"]
+    },
+    {
+      "ref": "sr30-stages-3",
+      "type": "exact",
+      "stem_md": "Aya simplifies ${180:240}$ in stages. First, Aya divides both numbers by $10$ and gets ${18:24}$. Finish the work: write the ratio in its simplest form.",
+      "answer_key": {
+        "accepted": ["3:4"]
+      },
+      "solution_md": "$18$ and $24$ still have a common factor. Divide both by $6$.\n\n${18:24}$ becomes **${3:4}$**.\n\nNo number bigger than $1$ divides both $3$ and $4$, so you can stop.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "in stages", "ratio", "simplifying"]
+    },
+    {
+      "ref": "x12-sr-simplify-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${27:63}$.",
+      "answer_key": {
+        "accepted": ["3:7"]
+      },
+      "solution_md": "The highest common factor of the numbers is $9$, so divide both numbers by $9$.\n\n${27 \\div 9 = 3}$, ${63 \\div 9 = 7}$\n\n${27:63}$ simplifies to **${3:7}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "x12-sr-simplify-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${32:72}$.",
+      "answer_key": {
+        "accepted": ["4:9"]
+      },
+      "solution_md": "The highest common factor of the numbers is $8$, so divide both numbers by $8$.\n\n${32 \\div 8 = 4}$, ${72 \\div 8 = 9}$\n\n${32:72}$ simplifies to **${4:9}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "x12-sr-three-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${21:56:35}$.",
+      "answer_key": {
+        "accepted": ["3:8:5"]
+      },
+      "solution_md": "The highest common factor of the numbers is $7$, so divide all three numbers by $7$.\n\n${21 \\div 7 = 3}$, ${56 \\div 7 = 8}$, ${35 \\div 7 = 5}$\n\n${21:56:35}$ simplifies to **${3:8:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "x12-sr-three-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${30:54:42}$.",
+      "answer_key": {
+        "accepted": ["5:9:7"]
+      },
+      "solution_md": "The highest common factor of the numbers is $6$, so divide all three numbers by $6$.\n\n${30 \\div 6 = 5}$, ${54 \\div 6 = 9}$, ${42 \\div 6 = 7}$\n\n${30:54:42}$ simplifies to **${5:9:7}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "simplifying"]
+    },
+    {
+      "ref": "x12-sr-cards",
+      "type": "exact",
+      "stem_md": "Hana has $28$ animal cards and $44$ football cards. Write the ratio of football cards to animal cards in its simplest form.",
+      "answer_key": {
+        "accepted": ["11:7"]
+      },
+      "solution_md": "The question asks for football to animal, so write the numbers in that order: ${44:28}$.\n\nThe highest common factor of the numbers is $4$, so divide both numbers by $4$.\n\n${44 \\div 4 = 11}$, ${28 \\div 4 = 7}$\n\n${44:28}$ simplifies to **${11:7}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "ratio", "simplifying"]
+    },
+    {
+      "ref": "x12-sr-trees",
+      "type": "exact",
+      "stem_md": "A garden has $32$ palm trees and $52$ lemon trees. Write the ratio of lemon trees to palm trees in its simplest form.",
+      "answer_key": {
+        "accepted": ["13:8"]
+      },
+      "solution_md": "The question asks for lemon to palm, so write the numbers in that order: ${52:32}$.\n\nThe highest common factor of the numbers is $4$, so divide both numbers by $4$.\n\n${52 \\div 4 = 13}$, ${32 \\div 4 = 8}$\n\n${52:32}$ simplifies to **${13:8}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "ratio", "simplifying"]
+    },
+    {
+      "ref": "x12-sr-mistake-1",
+      "type": "mcq",
+      "stem_md": "Yassir simplifies the ratio ${12:36:8}$ and writes ${1:3:8}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers were written in the wrong order."
+        },
+        {
+          "id": "b",
+          "text_md": "The first two numbers should be divided by $2$, not by $12$."
+        },
+        {
+          "id": "c",
+          "text_md": "Only the first two numbers were divided by $12$."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Yassir divided $12$ and $36$ by $12$ but left $8$ alone. The same division must be done to every number.\n\nThe highest common factor of the numbers is $4$, so divide all three numbers by $4$.\n\n${12 \\div 4 = 3}$, ${36 \\div 4 = 9}$, ${8 \\div 4 = 2}$\n\n${12:36:8}$ simplifies to **${3:9:2}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "simplifying"]
+    },
+    {
+      "ref": "x12-sr-mistake-2",
+      "type": "mcq",
+      "stem_md": "Layla simplifies the ratio ${14:42:4}$ and writes ${1:3:4}$. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers were written in the wrong order."
+        },
+        {
+          "id": "b",
+          "text_md": "Only the first two numbers were divided by $14$."
+        },
+        {
+          "id": "c",
+          "text_md": "The first two numbers should be divided by $2$, not by $14$."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Layla divided $14$ and $42$ by $14$ but left $4$ alone. The same division must be done to every number.\n\nThe highest common factor of the numbers is $2$, so divide all three numbers by $2$.\n\n${14 \\div 2 = 7}$, ${42 \\div 2 = 21}$, ${4 \\div 2 = 2}$\n\n${14:42:4}$ simplifies to **${7:21:2}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "simplifying"]
+    }
+  ],
+  "quiz": {
+    "title": "Simplifying ratios: practice",
+    "questions": [
+      {
+        "ref": "sr01-small-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sr02-small-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sr03-small-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sr04-to-one-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sr05-to-one-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sr06-to-one-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sr07-medium-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sr08-medium-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sr09-medium-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sr10-large-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "sr11-large-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "sr12-large-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "sr13-three-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sr14-three-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sr15-three-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sr16-three-large-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sr17-three-large-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sr18-three-large-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sr19-hcf-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sr20-hcf-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sr21-hcf-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sr22-beads",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "sr23-bus",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "sr24-match",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "sr25-mistake-1",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sr26-mistake-2",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sr27-mistake-3",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sr28-stages-1",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "sr29-stages-2",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "sr30-stages-3",
+        "marks": 1,
+        "slot": 10
+      }
+    ]
+  }
 }

@@ -1,0 +1,745 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Sharing in the same ratio",
+    "summary": "Write a ratio from what people paid, their ages or their hours, then share an amount in the same ratio.",
+    "notes_md": "## Remember\n\nTo share fairly, use the **same ratio** as the amounts paid.\n\n## Key points\n\n- Write the ratio in the order of the names.\n- Simplify it first, so the numbers are easier.\n- Then share: add the parts, find one part, multiply.\n- **Profit** is the amount you get when you sell, minus the amount you paid.\n- Check that the shares add up.\n\n## Example\n\nHana pays $40$ and Omar pays $60$ pounds for a game, so ${40:60 = 2:3}$.\n\nThey sell it for $150$ pounds: one part is $30$ pounds.\n\nHana gets $60$ and Omar gets $90$ pounds.\n\n## Watch out\n\nThe amount you get is not the profit. Subtract what you paid.",
+    "mistakes": [
+      {
+        "wrong_md": "Layla paid $80$ pounds and got $100$ pounds, so her profit is $100$ pounds.",
+        "why_md": "$100$ pounds is what she got. She paid $80$ of it herself.",
+        "right_md": "Profit is ${100 - 80 = 20}$ pounds."
+      },
+      {
+        "wrong_md": "Children aged $6$, $8$ and $10$ share money, so the ratio is ${1:2:3}$.",
+        "why_md": "${1:2:3}$ is only their order in age. The ratio must use the ages.",
+        "right_md": "${6:8:10 = 3:4:5}$"
+      },
+      {
+        "wrong_md": "In two years, ages in the ratio ${2:3}$ will still be in the ratio ${2:3}$.",
+        "why_md": "Adding the same number to both ages changes the ratio.",
+        "right_md": "Ages $4$ and $6$ become $6$ and $8$, and ${6:8 = 3:4}$."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "sm01-paid-ratio-1",
+      "type": "exact",
+      "stem_md": "Yassir, Layla and Omar buy a tent together. Yassir pays $150$ pounds, Layla pays $250$ pounds and Omar pays $100$ pounds. Write the ratio of the amounts they pay in its simplest form.",
+      "answer_key": {
+        "accepted": ["3:5:2"]
+      },
+      "solution_md": "Write the amounts in the order of the names: ${150:250:100}$.\n\nThe highest common factor of the numbers is $50$, so divide all three numbers by $50$.\n\n${150 \\div 50 = 3}$, ${250 \\div 50 = 5}$, ${100 \\div 50 = 2}$\n\n${150:250:100}$ simplifies to **${3:5:2}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm02-paid-ratio-2",
+      "type": "exact",
+      "stem_md": "Aya, Eslam and Noha buy a drum together. Aya pays $240$ pounds, Eslam pays $160$ pounds and Noha pays $80$ pounds. Write the ratio of the amounts they pay in its simplest form.",
+      "answer_key": {
+        "accepted": ["3:2:1"]
+      },
+      "solution_md": "Write the amounts in the order of the names: ${240:160:80}$.\n\nThe highest common factor of the numbers is $80$, so divide all three numbers by $80$.\n\n${240 \\div 80 = 3}$, ${160 \\div 80 = 2}$, ${80 \\div 80 = 1}$\n\n${240:160:80}$ simplifies to **${3:2:1}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm03-paid-ratio-3",
+      "type": "exact",
+      "stem_md": "Hana, Ahmed and Talia buy a telescope together. Hana pays $210$ pounds, Ahmed pays $140$ pounds and Talia pays $420$ pounds. Write the ratio of the amounts they pay in its simplest form.",
+      "answer_key": {
+        "accepted": ["3:2:6"]
+      },
+      "solution_md": "Write the amounts in the order of the names: ${210:140:420}$.\n\nThe highest common factor of the numbers is $70$, so divide all three numbers by $70$.\n\n${210 \\div 70 = 3}$, ${140 \\div 70 = 2}$, ${420 \\div 70 = 6}$\n\n${210:140:420}$ simplifies to **${3:2:6}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm04-sold-1",
+      "type": "numeric",
+      "stem_md": "Omar, Rehab and Yassin buy a table-football table together. Omar pays $120$ pounds, Rehab pays $80$ pounds and Yassin pays $200$ pounds. Later they sell it for $550$ pounds and share the money in the same ratio. How much does Yassin get?",
+      "answer_key": {
+        "value": 275,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${120:80:200}$, which simplifies to ${3:2:5}$.\n\nTotal number of parts: ${3 + 2 + 5 = 10}$\n\nValue of one part: ${550 \\div 10 = 55}$\n\nOmar gets: ${3 \\times 55 = 165}$\n\nRehab gets: ${2 \\times 55 = 110}$\n\nYassin gets: ${5 \\times 55 = 275}$\n\nCheck: ${165 + 110 + 275 = 550}$.\n\nYassin gets **$275$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm05-sold-2",
+      "type": "numeric",
+      "stem_md": "Hadeer, Mahmoud and Talia buy a skateboard together. Hadeer pays $90$ pounds, Mahmoud pays $60$ pounds and Talia pays $30$ pounds. Later they sell it for $240$ pounds and share the money in the same ratio. How much does Hadeer get?",
+      "answer_key": {
+        "value": 120,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${90:60:30}$, which simplifies to ${3:2:1}$.\n\nTotal number of parts: ${3 + 2 + 1 = 6}$\n\nValue of one part: ${240 \\div 6 = 40}$\n\nHadeer gets: ${3 \\times 40 = 120}$\n\nMahmoud gets: ${2 \\times 40 = 80}$\n\nTalia gets: ${1 \\times 40 = 40}$\n\nCheck: ${120 + 80 + 40 = 240}$.\n\nHadeer gets **$120$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm06-sold-3",
+      "type": "numeric",
+      "stem_md": "Noha, Hussein and Aya buy an old bike together. Noha pays $200$ pounds, Hussein pays $300$ pounds and Aya pays $250$ pounds. Later they sell it for $900$ pounds and share the money in the same ratio. How much does Hussein get?",
+      "answer_key": {
+        "value": 360,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${200:300:250}$, which simplifies to ${4:6:5}$.\n\nTotal number of parts: ${4 + 6 + 5 = 15}$\n\nValue of one part: ${900 \\div 15 = 60}$\n\nNoha gets: ${4 \\times 60 = 240}$\n\nHussein gets: ${6 \\times 60 = 360}$\n\nAya gets: ${5 \\times 60 = 300}$\n\nCheck: ${240 + 360 + 300 = 900}$.\n\nHussein gets **$360$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm07-ages-1",
+      "type": "numeric",
+      "stem_md": "A grandfather shares $360$ pounds among three children in the ratio of their ages. The children are $8$, $12$ and $16$ years old. How much does the $12$-year-old get?",
+      "answer_key": {
+        "value": 120,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${8:12:16}$, which simplifies to ${2:3:4}$.\n\nTotal number of parts: ${2 + 3 + 4 = 9}$\n\nValue of one part: ${360 \\div 9 = 40}$\n\n$8$-year-old: ${2 \\times 40 = 80}$\n\n$12$-year-old: ${3 \\times 40 = 120}$\n\n$16$-year-old: ${4 \\times 40 = 160}$\n\nCheck: ${80 + 120 + 160 = 360}$.\n\nThe $12$-year-old gets **$120$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm08-ages-2",
+      "type": "numeric",
+      "stem_md": "An aunt shares $450$ pounds among three children in the ratio of their ages. The children are $6$, $10$ and $14$ years old. How much does the $14$-year-old get?",
+      "answer_key": {
+        "value": 210,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${6:10:14}$, which simplifies to ${3:5:7}$.\n\nTotal number of parts: ${3 + 5 + 7 = 15}$\n\nValue of one part: ${450 \\div 15 = 30}$\n\n$6$-year-old: ${3 \\times 30 = 90}$\n\n$10$-year-old: ${5 \\times 30 = 150}$\n\n$14$-year-old: ${7 \\times 30 = 210}$\n\nCheck: ${90 + 150 + 210 = 450}$.\n\nThe $14$-year-old gets **$210$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm09-ages-3",
+      "type": "numeric",
+      "stem_md": "A grandmother shares $600$ pounds among three children in the ratio of their ages. The children are $9$, $12$ and $15$ years old. How much does the $9$-year-old get?",
+      "answer_key": {
+        "value": 150,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${9:12:15}$, which simplifies to ${3:4:5}$.\n\nTotal number of parts: ${3 + 4 + 5 = 12}$\n\nValue of one part: ${600 \\div 12 = 50}$\n\n$9$-year-old: ${3 \\times 50 = 150}$\n\n$12$-year-old: ${4 \\times 50 = 200}$\n\n$15$-year-old: ${5 \\times 50 = 250}$\n\nCheck: ${150 + 200 + 250 = 600}$.\n\nThe $9$-year-old gets **$150$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm10-hours-1",
+      "type": "numeric",
+      "stem_md": "Four friends paint a wall and earn $700$ pounds. They share the money in the ratio of the hours they worked.\n\n- Omar: $2$ hours\n- Hana: $6$ hours\n- Eslam: $4$ hours\n- Layla: $8$ hours\n\nHow much does Hana get?",
+      "answer_key": {
+        "value": 210,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${2:6:4:8}$, which simplifies to ${1:3:2:4}$.\n\nTotal number of parts: ${1 + 3 + 2 + 4 = 10}$\n\nValue of one part: ${700 \\div 10 = 70}$\n\nOmar gets: ${1 \\times 70 = 70}$\n\nHana gets: ${3 \\times 70 = 210}$\n\nEslam gets: ${2 \\times 70 = 140}$\n\nLayla gets: ${4 \\times 70 = 280}$\n\nCheck: ${70 + 210 + 140 + 280 = 700}$.\n\nHana gets **$210$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm11-hours-2",
+      "type": "numeric",
+      "stem_md": "Four friends run a cake stall and earn $480$ pounds. They share the money in the ratio of the hours they worked.\n\n- Yassir: $3$ hours\n- Rehab: $6$ hours\n- Ahmed: $9$ hours\n- Nadeen: $6$ hours\n\nHow much does Ahmed get?",
+      "answer_key": {
+        "value": 180,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${3:6:9:6}$, which simplifies to ${1:2:3:2}$.\n\nTotal number of parts: ${1 + 2 + 3 + 2 = 8}$\n\nValue of one part: ${480 \\div 8 = 60}$\n\nYassir gets: ${1 \\times 60 = 60}$\n\nRehab gets: ${2 \\times 60 = 120}$\n\nAhmed gets: ${3 \\times 60 = 180}$\n\nNadeen gets: ${2 \\times 60 = 120}$\n\nCheck: ${60 + 120 + 180 + 120 = 480}$.\n\nAhmed gets **$180$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm12-hours-3",
+      "type": "numeric",
+      "stem_md": "Four friends wash cars and earn $560$ pounds. They share the money in the ratio of the hours they worked.\n\n- Noha: $4$ hours\n- Mohamed: $10$ hours\n- Aya: $6$ hours\n- Yassin: $8$ hours\n\nHow much does Yassin get?",
+      "answer_key": {
+        "value": 160,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${4:10:6:8}$, which simplifies to ${2:5:3:4}$.\n\nTotal number of parts: ${2 + 5 + 3 + 4 = 14}$\n\nValue of one part: ${560 \\div 14 = 40}$\n\nNoha gets: ${2 \\times 40 = 80}$\n\nMohamed gets: ${5 \\times 40 = 200}$\n\nAya gets: ${3 \\times 40 = 120}$\n\nYassin gets: ${4 \\times 40 = 160}$\n\nCheck: ${80 + 200 + 120 + 160 = 560}$.\n\nYassin gets **$160$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm13-the-rest-1",
+      "type": "exact",
+      "stem_md": "Talia, Omar and Hadeer buy a camera for $900$ pounds. Talia pays $300$ pounds, Omar pays $450$ pounds and Hadeer pays the rest. Write the ratio of the amounts they pay in its simplest form.",
+      "answer_key": {
+        "accepted": ["2:3:1"]
+      },
+      "solution_md": "Hadeer pays ${900 - 300 - 450 = 150}$ pounds.\n\nThe ratio is ${300:450:150}$.\n\nThe highest common factor of the numbers is $150$, so divide all three numbers by $150$.\n\n${300 \\div 150 = 2}$, ${450 \\div 150 = 3}$, ${150 \\div 150 = 1}$\n\n${300:450:150}$ simplifies to **${2:3:1}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm14-the-rest-2",
+      "type": "exact",
+      "stem_md": "Mahmoud, Noha and Yassin buy a boat for $1200$ pounds. Mahmoud pays $400$ pounds, Noha pays $200$ pounds and Yassin pays the rest. Write the ratio of the amounts they pay in its simplest form.",
+      "answer_key": {
+        "accepted": ["2:1:3"]
+      },
+      "solution_md": "Yassin pays ${1200 - 400 - 200 = 600}$ pounds.\n\nThe ratio is ${400:200:600}$.\n\nThe highest common factor of the numbers is $200$, so divide all three numbers by $200$.\n\n${400 \\div 200 = 2}$, ${200 \\div 200 = 1}$, ${600 \\div 200 = 3}$\n\n${400:200:600}$ simplifies to **${2:1:3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm15-the-rest-3",
+      "type": "exact",
+      "stem_md": "Hana, Hussein and Aya buy a guitar for $640$ pounds. Hana pays $160$ pounds, Hussein pays $240$ pounds and Aya pays the rest. Write the ratio of the amounts they pay in its simplest form.",
+      "answer_key": {
+        "accepted": ["2:3:3"]
+      },
+      "solution_md": "Aya pays ${640 - 160 - 240 = 240}$ pounds.\n\nThe ratio is ${160:240:240}$.\n\nThe highest common factor of the numbers is $80$, so divide all three numbers by $80$.\n\n${160 \\div 80 = 2}$, ${240 \\div 80 = 3}$, ${240 \\div 80 = 3}$\n\n${160:240:240}$ simplifies to **${2:3:3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm16-profit-1",
+      "type": "numeric",
+      "stem_md": "Ahmed, Layla and Mohamed buy a scooter together. Ahmed pays $100$ pounds, Layla pays $150$ pounds and Mohamed pays $250$ pounds. They sell it for $650$ pounds and share the money in the same ratio. How much profit does Mohamed make?",
+      "answer_key": {
+        "value": 75,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${100:150:250}$, which simplifies to ${2:3:5}$.\n\nTotal number of parts: ${2 + 3 + 5 = 10}$\n\nValue of one part: ${650 \\div 10 = 65}$\n\nAhmed gets: ${2 \\times 65 = 130}$\n\nLayla gets: ${3 \\times 65 = 195}$\n\nMohamed gets: ${5 \\times 65 = 325}$\n\nCheck: ${130 + 195 + 325 = 650}$.\n\nProfit: ${325 - 250 = 75}$, so Mohamed makes **$75$ pounds** profit.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "profit", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm17-profit-2",
+      "type": "numeric",
+      "stem_md": "Yassir, Nadeen and Omar buy a piano together. Yassir pays $200$ pounds, Nadeen pays $400$ pounds and Omar pays $200$ pounds. They sell it for $1000$ pounds and share the money in the same ratio. How much profit does Nadeen make?",
+      "answer_key": {
+        "value": 100,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${200:400:200}$, which simplifies to ${1:2:1}$.\n\nTotal number of parts: ${1 + 2 + 1 = 4}$\n\nValue of one part: ${1000 \\div 4 = 250}$\n\nYassir gets: ${1 \\times 250 = 250}$\n\nNadeen gets: ${2 \\times 250 = 500}$\n\nOmar gets: ${1 \\times 250 = 250}$\n\nCheck: ${250 + 500 + 250 = 1000}$.\n\nProfit: ${500 - 400 = 100}$, so Nadeen makes **$100$ pounds** profit.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "profit", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm18-profit-3",
+      "type": "numeric",
+      "stem_md": "Rehab, Eslam and Hana buy a kayak together. Rehab pays $240$ pounds, Eslam pays $120$ pounds and Hana pays $240$ pounds. They sell it for $750$ pounds and share the money in the same ratio. How much profit does Rehab make?",
+      "answer_key": {
+        "value": 60,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${240:120:240}$, which simplifies to ${2:1:2}$.\n\nTotal number of parts: ${2 + 1 + 2 = 5}$\n\nValue of one part: ${750 \\div 5 = 150}$\n\nRehab gets: ${2 \\times 150 = 300}$\n\nEslam gets: ${1 \\times 150 = 150}$\n\nHana gets: ${2 \\times 150 = 300}$\n\nCheck: ${300 + 150 + 300 = 750}$.\n\nProfit: ${300 - 240 = 60}$, so Rehab makes **$60$ pounds** profit.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "profit", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm19-claim-1",
+      "type": "mcq",
+      "stem_md": "Hussein, Talia and Aya buy a sewing machine together. Hussein pays $180$ pounds, Talia pays $240$ pounds and Aya pays $300$ pounds. They sell it for $900$ pounds and share the money in the same ratio. Aya says, \"I made $375$ pounds profit.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Aya is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Aya is wrong: the profit is $75$ pounds."
+        },
+        {
+          "id": "c",
+          "text_md": "Aya is wrong: the profit is $180$ pounds."
+        },
+        {
+          "id": "d",
+          "text_md": "Aya is wrong: the profit is $300$ pounds."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The ratio is ${180:240:300}$, which simplifies to ${3:4:5}$.\n\nTotal number of parts: ${3 + 4 + 5 = 12}$\n\nValue of one part: ${900 \\div 12 = 75}$\n\nHussein gets: ${3 \\times 75 = 225}$\n\nTalia gets: ${4 \\times 75 = 300}$\n\nAya gets: ${5 \\times 75 = 375}$\n\nCheck: ${225 + 300 + 375 = 900}$.\n\nAya gets $375$ pounds but paid $300$ pounds. The profit is ${375 - 300 = 75}$ pounds.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "profit", "find the mistake", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm20-claim-2",
+      "type": "mcq",
+      "stem_md": "Hadeer, Yassin and Noha buy a fridge together. Hadeer pays $400$ pounds, Yassin pays $300$ pounds and Noha pays $100$ pounds. They sell it for $1000$ pounds and share the money in the same ratio. Hadeer says, \"I made $500$ pounds profit.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hadeer is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Hadeer is wrong: the profit is $200$ pounds."
+        },
+        {
+          "id": "c",
+          "text_md": "Hadeer is wrong: the profit is $400$ pounds."
+        },
+        {
+          "id": "d",
+          "text_md": "Hadeer is wrong: the profit is $100$ pounds."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The ratio is ${400:300:100}$, which simplifies to ${4:3:1}$.\n\nTotal number of parts: ${4 + 3 + 1 = 8}$\n\nValue of one part: ${1000 \\div 8 = 125}$\n\nHadeer gets: ${4 \\times 125 = 500}$\n\nYassin gets: ${3 \\times 125 = 375}$\n\nNoha gets: ${1 \\times 125 = 125}$\n\nCheck: ${500 + 375 + 125 = 1000}$.\n\nHadeer gets $500$ pounds but paid $400$ pounds. The profit is ${500 - 400 = 100}$ pounds.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "profit", "find the mistake", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm21-claim-3",
+      "type": "mcq",
+      "stem_md": "Omar, Rehab and Mahmoud buy a computer together. Omar pays $350$ pounds, Rehab pays $140$ pounds and Mahmoud pays $210$ pounds. They sell it for $900$ pounds and share the money in the same ratio. Mahmoud says, \"I made $270$ pounds profit.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mahmoud is wrong: the profit is $60$ pounds."
+        },
+        {
+          "id": "b",
+          "text_md": "Mahmoud is right."
+        },
+        {
+          "id": "c",
+          "text_md": "Mahmoud is wrong: the profit is $200$ pounds."
+        },
+        {
+          "id": "d",
+          "text_md": "Mahmoud is wrong: the profit is $210$ pounds."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The ratio is ${350:140:210}$, which simplifies to ${5:2:3}$.\n\nTotal number of parts: ${5 + 2 + 3 = 10}$\n\nValue of one part: ${900 \\div 10 = 90}$\n\nOmar gets: ${5 \\times 90 = 450}$\n\nRehab gets: ${2 \\times 90 = 180}$\n\nMahmoud gets: ${3 \\times 90 = 270}$\n\nCheck: ${450 + 180 + 270 = 900}$.\n\nMahmoud gets $270$ pounds but paid $210$ pounds. The profit is ${270 - 210 = 60}$ pounds.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "profit", "find the mistake", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm22-two-years-1",
+      "type": "numeric",
+      "stem_md": "Every year an uncle shares $240$ pounds among three children in the ratio of their ages. This year they are $5$, $8$ and $11$ years old. How many pounds less will the oldest child get in two years' time than this year?",
+      "answer_key": {
+        "value": 6,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "This year: ${5 + 8 + 11 = 24}$ parts, and one part is ${240 \\div 24 = 10}$ pounds. The oldest gets ${11 \\times 10 = 110}$ pounds.\n\nIn two years the ages are $7$, $10$ and $13$: ${7 + 10 + 13 = 30}$ parts, and one part is ${240 \\div 30 = 8}$ pounds. The oldest gets ${13 \\times 8 = 104}$ pounds.\n\n${110 - 104 = 6}$, so the oldest gets **$6$ pounds** less.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm23-two-years-2",
+      "type": "numeric",
+      "stem_md": "Every year a grandmother shares $140$ pounds among three children in the ratio of their ages. This year they are $2$, $5$ and $7$ years old. How many pounds less will the oldest child get in two years' time than this year?",
+      "answer_key": {
+        "value": 7,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "This year: ${2 + 5 + 7 = 14}$ parts, and one part is ${140 \\div 14 = 10}$ pounds. The oldest gets ${7 \\times 10 = 70}$ pounds.\n\nIn two years the ages are $4$, $7$ and $9$: ${4 + 7 + 9 = 20}$ parts, and one part is ${140 \\div 20 = 7}$ pounds. The oldest gets ${9 \\times 7 = 63}$ pounds.\n\n${70 - 63 = 7}$, so the oldest gets **$7$ pounds** less.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm24-two-years-3",
+      "type": "numeric",
+      "stem_md": "Every year a grandfather shares $680$ pounds among three children in the ratio of their ages. This year they are $8$, $12$ and $14$ years old. How many pounds less will the oldest child get in two years' time than this year?",
+      "answer_key": {
+        "value": 8,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "This year: ${8 + 12 + 14 = 34}$ parts, and one part is ${680 \\div 34 = 20}$ pounds. The oldest gets ${14 \\times 20 = 280}$ pounds.\n\nIn two years the ages are $10$, $14$ and $16$: ${10 + 14 + 16 = 40}$ parts, and one part is ${680 \\div 40 = 17}$ pounds. The oldest gets ${16 \\times 17 = 272}$ pounds.\n\n${280 - 272 = 8}$, so the oldest gets **$8$ pounds** less.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm25-easier-1",
+      "type": "mcq",
+      "stem_md": "Hadeer shares $1500$ pounds in the ratio ${8:12:20}$ and gets hard numbers. What can Hadeer do first to make the work easier and still get the right shares?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide $1500$ by $3$."
+        },
+        {
+          "id": "b",
+          "text_md": "Take $8$ away from every number in the ratio."
+        },
+        {
+          "id": "c",
+          "text_md": "Simplify the ratio to ${2:3:5}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Use the ratio ${1:2:3}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The highest common factor of the numbers is $4$, so ${8:12:20}$ is the same ratio as ${2:3:5}$. There are now $10$ parts, not $40$.\n\nTotal number of parts: ${2 + 3 + 5 = 10}$\n\nValue of one part: ${1500 \\div 10 = 150}$\n\nFirst share: ${2 \\times 150 = 300}$\n\nSecond share: ${3 \\times 150 = 450}$\n\nThird share: ${5 \\times 150 = 750}$\n\nCheck: ${300 + 450 + 750 = 1500}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm26-easier-2",
+      "type": "mcq",
+      "stem_md": "Mohamed shares $900$ pounds in the ratio ${15:35:25}$ and gets hard numbers. What can Mohamed do first to make the work easier and still get the right shares?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide $900$ by $3$."
+        },
+        {
+          "id": "b",
+          "text_md": "Simplify the ratio to ${3:7:5}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Take $15$ away from every number in the ratio."
+        },
+        {
+          "id": "d",
+          "text_md": "Use the ratio ${1:2:3}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The highest common factor of the numbers is $5$, so ${15:35:25}$ is the same ratio as ${3:7:5}$. There are now $15$ parts, not $75$.\n\nTotal number of parts: ${3 + 7 + 5 = 15}$\n\nValue of one part: ${900 \\div 15 = 60}$\n\nFirst share: ${3 \\times 60 = 180}$\n\nSecond share: ${7 \\times 60 = 420}$\n\nThird share: ${5 \\times 60 = 300}$\n\nCheck: ${180 + 420 + 300 = 900}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm27-easier-3",
+      "type": "mcq",
+      "stem_md": "Nadeen shares $1650$ pounds in the ratio ${14:21:42}$ and gets hard numbers. What can Nadeen do first to make the work easier and still get the right shares?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide $1650$ by $3$."
+        },
+        {
+          "id": "b",
+          "text_md": "Take $14$ away from every number in the ratio."
+        },
+        {
+          "id": "c",
+          "text_md": "Use the ratio ${1:2:3}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Simplify the ratio to ${2:3:6}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The highest common factor of the numbers is $7$, so ${14:21:42}$ is the same ratio as ${2:3:6}$. There are now $11$ parts, not $77$.\n\nTotal number of parts: ${2 + 3 + 6 = 11}$\n\nValue of one part: ${1650 \\div 11 = 150}$\n\nFirst share: ${2 \\times 150 = 300}$\n\nSecond share: ${3 \\times 150 = 450}$\n\nThird share: ${6 \\times 150 = 900}$\n\nCheck: ${300 + 450 + 900 = 1650}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm28-ages-or-heights-1",
+      "type": "numeric",
+      "stem_md": "Three cousins can share $480$ pounds in the ratio of their ages or in the ratio of their heights.\n\n- Aya: $20$ years old, $150$ cm tall\n- Omar: $24$ years old, $160$ cm tall\n- Rehab: $36$ years old, $170$ cm tall\n\nHow many more pounds does Omar get with the better choice than with the other one?",
+      "answer_key": {
+        "value": 16,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Ages: ${20:24:36}$ simplifies to ${5:6:9}$, $20$ parts of $24$ pounds. Omar gets ${6 \\times 24 = 144}$ pounds.\n\nHeights: ${150:160:170}$ simplifies to ${15:16:17}$, $48$ parts of $10$ pounds. Omar gets ${16 \\times 10 = 160}$ pounds.\n\nThe ratio of their heights is better for Omar, by **$16$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm29-ages-or-heights-2",
+      "type": "numeric",
+      "stem_md": "Three cousins can share $900$ pounds in the ratio of their ages or in the ratio of their heights.\n\n- Eslam: $10$ years old, $140$ cm tall\n- Hana: $15$ years old, $150$ cm tall\n- Mahmoud: $25$ years old, $160$ cm tall\n\nHow many more pounds does Eslam get with the better choice than with the other one?",
+      "answer_key": {
+        "value": 100,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Ages: ${10:15:25}$ simplifies to ${2:3:5}$, $10$ parts of $90$ pounds. Eslam gets ${2 \\times 90 = 180}$ pounds.\n\nHeights: ${140:150:160}$ simplifies to ${14:15:16}$, $45$ parts of $20$ pounds. Eslam gets ${14 \\times 20 = 280}$ pounds.\n\nThe ratio of their heights is better for Eslam, by **$100$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sm30-ages-or-heights-3",
+      "type": "numeric",
+      "stem_md": "Three cousins can share $1000$ pounds in the ratio of their ages or in the ratio of their heights.\n\n- Layla: $12$ years old, $150$ cm tall\n- Noha: $18$ years old, $170$ cm tall\n- Yassin: $30$ years old, $180$ cm tall\n\nHow many more pounds does Yassin get with the better choice than with the other one?",
+      "answer_key": {
+        "value": 140,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Ages: ${12:18:30}$ simplifies to ${2:3:5}$, $10$ parts of $100$ pounds. Yassin gets ${5 \\times 100 = 500}$ pounds.\n\nHeights: ${150:170:180}$ simplifies to ${15:17:18}$, $50$ parts of $20$ pounds. Yassin gets ${18 \\times 20 = 360}$ pounds.\n\nThe ratio of their ages is better for Yassin, by **$140$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sm-paid-ratio-1",
+      "type": "exact",
+      "stem_md": "Mohamed, Aya and Eslam buy a kite together. Mohamed pays $120$ pounds, Aya pays $180$ pounds and Eslam pays $300$ pounds. Write the ratio of the amounts they pay in its simplest form.",
+      "answer_key": {
+        "accepted": ["2:3:5"]
+      },
+      "solution_md": "Write the amounts in the order of the names: ${120:180:300}$.\n\nThe highest common factor of the numbers is $60$, so divide all three numbers by $60$.\n\n${120 \\div 60 = 2}$, ${180 \\div 60 = 3}$, ${300 \\div 60 = 5}$\n\n${120:180:300}$ simplifies to **${2:3:5}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sm-paid-ratio-2",
+      "type": "exact",
+      "stem_md": "Talia, Yassir and Rehab buy a radio together. Talia pays $160$ pounds, Yassir pays $400$ pounds and Rehab pays $240$ pounds. Write the ratio of the amounts they pay in its simplest form.",
+      "answer_key": {
+        "accepted": ["2:5:3"]
+      },
+      "solution_md": "Write the amounts in the order of the names: ${160:400:240}$.\n\nThe highest common factor of the numbers is $80$, so divide all three numbers by $80$.\n\n${160 \\div 80 = 2}$, ${400 \\div 80 = 5}$, ${240 \\div 80 = 3}$\n\n${160:400:240}$ simplifies to **${2:5:3}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sm-ages-1",
+      "type": "numeric",
+      "stem_md": "An uncle shares $520$ pounds among three children in the ratio of their ages. The children are $4$, $10$ and $12$ years old. How much does the $10$-year-old get?",
+      "answer_key": {
+        "value": 200,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${4:10:12}$, which simplifies to ${2:5:6}$.\n\nTotal number of parts: ${2 + 5 + 6 = 13}$\n\nValue of one part: ${520 \\div 13 = 40}$\n\n$4$-year-old: ${2 \\times 40 = 80}$\n\n$10$-year-old: ${5 \\times 40 = 200}$\n\n$12$-year-old: ${6 \\times 40 = 240}$\n\nCheck: ${80 + 200 + 240 = 520}$.\n\nThe $10$-year-old gets **$200$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sm-ages-2",
+      "type": "numeric",
+      "stem_md": "A grandfather shares $750$ pounds among three children in the ratio of their ages. The children are $6$, $8$ and $16$ years old. How much does the $16$-year-old get?",
+      "answer_key": {
+        "value": 400,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${6:8:16}$, which simplifies to ${3:4:8}$.\n\nTotal number of parts: ${3 + 4 + 8 = 15}$\n\nValue of one part: ${750 \\div 15 = 50}$\n\n$6$-year-old: ${3 \\times 50 = 150}$\n\n$8$-year-old: ${4 \\times 50 = 200}$\n\n$16$-year-old: ${8 \\times 50 = 400}$\n\nCheck: ${150 + 200 + 400 = 750}$.\n\nThe $16$-year-old gets **$400$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sm-profit-1",
+      "type": "numeric",
+      "stem_md": "Omar, Hadeer and Noha buy a canoe together. Omar pays $360$ pounds, Hadeer pays $240$ pounds and Noha pays $120$ pounds. They sell it for $900$ pounds and share the money in the same ratio. How much profit does Omar make?",
+      "answer_key": {
+        "value": 90,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${360:240:120}$, which simplifies to ${3:2:1}$.\n\nTotal number of parts: ${3 + 2 + 1 = 6}$\n\nValue of one part: ${900 \\div 6 = 150}$\n\nOmar gets: ${3 \\times 150 = 450}$\n\nHadeer gets: ${2 \\times 150 = 300}$\n\nNoha gets: ${1 \\times 150 = 150}$\n\nCheck: ${450 + 300 + 150 = 900}$.\n\nProfit: ${450 - 360 = 90}$, so Omar makes **$90$ pounds** profit.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "profit", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sm-profit-2",
+      "type": "numeric",
+      "stem_md": "Hana, Ahmed and Layla buy a pool table together. Hana pays $320$ pounds, Ahmed pays $480$ pounds and Layla pays $160$ pounds. They sell it for $1200$ pounds and share the money in the same ratio. How much profit does Ahmed make?",
+      "answer_key": {
+        "value": 120,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The ratio is ${320:480:160}$, which simplifies to ${2:3:1}$.\n\nTotal number of parts: ${2 + 3 + 1 = 6}$\n\nValue of one part: ${1200 \\div 6 = 200}$\n\nHana gets: ${2 \\times 200 = 400}$\n\nAhmed gets: ${3 \\times 200 = 600}$\n\nLayla gets: ${1 \\times 200 = 200}$\n\nCheck: ${400 + 600 + 200 = 1200}$.\n\nProfit: ${600 - 480 = 120}$, so Ahmed makes **$120$ pounds** profit.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "profit", "multi-step", "ratio", "sharing"]
+    }
+  ],
+  "quiz": {
+    "title": "Sharing in the same ratio: practice",
+    "questions": [
+      {
+        "ref": "sm01-paid-ratio-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sm02-paid-ratio-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sm03-paid-ratio-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sm04-sold-1",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "sm05-sold-2",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "sm06-sold-3",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "sm07-ages-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "sm08-ages-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "sm09-ages-3",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "sm10-hours-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "sm11-hours-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "sm12-hours-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "sm13-the-rest-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "sm14-the-rest-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "sm15-the-rest-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "sm16-profit-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sm17-profit-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sm18-profit-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sm19-claim-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sm20-claim-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sm21-claim-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sm22-two-years-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "sm23-two-years-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "sm24-two-years-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "sm25-easier-1",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sm26-easier-2",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sm27-easier-3",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sm28-ages-or-heights-1",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "sm29-ages-or-heights-2",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "sm30-ages-or-heights-3",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
+}

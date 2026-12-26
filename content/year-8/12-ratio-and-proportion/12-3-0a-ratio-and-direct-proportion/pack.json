@@ -2,9 +2,855 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Ratio and direct proportion",
-    "summary": "Use a ratio to solve a direct proportion problem.",
-    "coming_soon": true
+    "title": "Changing a ratio into a fraction",
+    "summary": "Change a ratio into fractions of the whole, find how many of each, and change a fraction back into a ratio.",
+    "notes_md": "## Remember\n\nEach **proportion** is a fraction of the whole: the parts of one kind over the total number of parts.\n\n## Key points\n\n- Add the numbers in the ratio to find the total number of parts.\n- To find how many, work out that fraction of the total.\n- The total number of things is a multiple of the total number of parts.\n- From a fraction to a ratio: ${1 - \\frac{4}{9} = \\frac{5}{9}}$, so the ratio is ${4:5}$.\n\n## Example\n\nCats and dogs are in the ratio ${3:8}$, with $55$ animals.\n\n${3 + 8 = 11}$ parts, so $\\frac{3}{11}$ are cats.\n\n${55 \\div 11 \\times 3 = 15}$ cats.\n\n## Watch out\n\nIn the ratio ${3:8}$ the fraction is $\\frac{3}{11}$, not $\\frac{3}{8}$.",
+    "mistakes": [
+      {
+        "wrong_md": "Red to blue is ${2:5}$, so $\\frac{2}{5}$ of the counters are red.",
+        "why_md": "$5$ counts only the blue parts. The whole has ${2 + 5 = 7}$ parts.",
+        "right_md": "$\\frac{2}{7}$ of the counters are red."
+      },
+      {
+        "wrong_md": "Boys to girls is ${4:5}$, so there could be $30$ children.",
+        "why_md": "There are ${4 + 5 = 9}$ parts, and $30$ is not a multiple of $9$.",
+        "right_md": "The total could be $9$, $18$, $27$, $36$ and so on."
+      },
+      {
+        "wrong_md": "$\\frac{3}{8}$ of the balls are tennis balls and the rest are footballs, so footballs to tennis balls is ${3:5}$.",
+        "why_md": "The numbers are in the wrong order.",
+        "right_md": "$\\frac{5}{8}$ are footballs, so footballs to tennis balls is ${5:3}$."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "fr01-first-kind-1",
+      "type": "numeric",
+      "stem_md": "A pencil case holds pens and pencils in the ratio ${4:7}$. What fraction are pens?",
+      "answer_key": {
+        "value": 0.36363636363636365,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${4 + 7 = 11}$\n\n$4$ of the $11$ parts are pens, so the fraction is **$\\frac{4}{11}$**.\n\nPut the part over the total, not over the other part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr02-first-kind-2",
+      "type": "numeric",
+      "stem_md": "A shelf holds comics and novels in the ratio ${5:6}$. What fraction are comics?",
+      "answer_key": {
+        "value": 0.45454545454545453,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${5 + 6 = 11}$\n\n$5$ of the $11$ parts are comics, so the fraction is **$\\frac{5}{11}$**.\n\nPut the part over the total, not over the other part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr03-first-kind-3",
+      "type": "numeric",
+      "stem_md": "A pond has frogs and fish in the ratio ${3:8}$. What fraction are frogs?",
+      "answer_key": {
+        "value": 0.2727272727272727,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${3 + 8 = 11}$\n\n$3$ of the $11$ parts are frogs, so the fraction is **$\\frac{3}{11}$**.\n\nPut the part over the total, not over the other part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr04-second-kind-1",
+      "type": "numeric",
+      "stem_md": "A box holds toffees and mints in the ratio ${2:9}$. What fraction are mints?",
+      "answer_key": {
+        "value": 0.8181818181818182,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${2 + 9 = 11}$\n\n$9$ of the $11$ parts are mints, so the fraction is **$\\frac{9}{11}$**.\n\nPut the part over the total, not over the other part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr05-second-kind-2",
+      "type": "numeric",
+      "stem_md": "A garden has roses and tulips in the ratio ${7:3}$. What fraction are tulips?",
+      "answer_key": {
+        "value": 0.3,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${7 + 3 = 10}$\n\n$3$ of the $10$ parts are tulips, so the fraction is **$\\frac{3}{10}$**.\n\nPut the part over the total, not over the other part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr06-second-kind-3",
+      "type": "numeric",
+      "stem_md": "A car park has vans and cars in the ratio ${5:8}$. What fraction are cars?",
+      "answer_key": {
+        "value": 0.6153846153846154,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${5 + 8 = 13}$\n\n$8$ of the $13$ parts are cars, so the fraction is **$\\frac{8}{13}$**.\n\nPut the part over the total, not over the other part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr07-how-many-1",
+      "type": "numeric",
+      "stem_md": "A zoo keeps parrots and owls in the ratio ${5:3}$. There are $64$ birds altogether. How many are parrots?",
+      "answer_key": {
+        "value": 40,
+        "units": ["parrots"]
+      },
+      "solution_md": "Total number of parts: ${5 + 3 = 8}$, so $\\frac{5}{8}$ of the birds are parrots.\n\n${\\frac{5}{8} \\times 64 = 64 \\div 8 \\times 5 = 40}$\n\nThere are **$40$ parrots**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr08-how-many-2",
+      "type": "numeric",
+      "stem_md": "A bag holds dice and marbles in the ratio ${2:9}$. There are $66$ things altogether. How many are dice?",
+      "answer_key": {
+        "value": 12,
+        "units": ["dice"]
+      },
+      "solution_md": "Total number of parts: ${2 + 9 = 11}$, so $\\frac{2}{11}$ of the things are dice.\n\n${\\frac{2}{11} \\times 66 = 66 \\div 11 \\times 2 = 12}$\n\nThere are **$12$ dice**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr09-how-many-3",
+      "type": "numeric",
+      "stem_md": "A bakery sells rolls and loaves in the ratio ${7:4}$. There are $88$ items altogether. How many are rolls?",
+      "answer_key": {
+        "value": 56,
+        "units": ["rolls"]
+      },
+      "solution_md": "Total number of parts: ${7 + 4 = 11}$, so $\\frac{7}{11}$ of the items are rolls.\n\n${\\frac{7}{11} \\times 88 = 88 \\div 11 \\times 7 = 56}$\n\nThere are **$56$ rolls**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr10-how-many-second-1",
+      "type": "numeric",
+      "stem_md": "A farm has hens and ducks in the ratio ${5:2}$. There are $84$ birds altogether. How many are ducks?",
+      "answer_key": {
+        "value": 24,
+        "units": ["ducks"]
+      },
+      "solution_md": "Total number of parts: ${5 + 2 = 7}$, so $\\frac{2}{7}$ of the birds are ducks.\n\n${\\frac{2}{7} \\times 84 = 84 \\div 7 \\times 2 = 24}$\n\nThere are **$24$ ducks**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr11-how-many-second-2",
+      "type": "numeric",
+      "stem_md": "A stall sells caps and scarves in the ratio ${3:8}$. There are $99$ items altogether. How many are scarves?",
+      "answer_key": {
+        "value": 72,
+        "units": ["scarves"]
+      },
+      "solution_md": "Total number of parts: ${3 + 8 = 11}$, so $\\frac{8}{11}$ of the items are scarves.\n\n${\\frac{8}{11} \\times 99 = 99 \\div 11 \\times 8 = 72}$\n\nThere are **$72$ scarves**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr12-how-many-second-3",
+      "type": "numeric",
+      "stem_md": "A library lends books and films in the ratio ${9:1}$. There are $120$ items altogether. How many are films?",
+      "answer_key": {
+        "value": 12,
+        "units": ["films"]
+      },
+      "solution_md": "Total number of parts: ${9 + 1 = 10}$, so $\\frac{1}{10}$ of the items are films.\n\n${\\frac{1}{10} \\times 120 = 120 \\div 10 \\times 1 = 12}$\n\nThere are **$12$ films**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr13-possible-1",
+      "type": "mcq",
+      "stem_md": "The ratio of boys to girls in a class is ${4:7}$. Which number could be the total?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$24$"
+        },
+        {
+          "id": "b",
+          "text_md": "$33$"
+        },
+        {
+          "id": "c",
+          "text_md": "$30$"
+        },
+        {
+          "id": "d",
+          "text_md": "$40$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "There are ${4 + 7 = 11}$ parts. Each part is the same whole number, so the total must be a multiple of $11$.\n\n${33 = 11 \\times 3}$, so **$33$** is possible. The other numbers are not multiples of $11$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "possible totals", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr14-possible-2",
+      "type": "mcq",
+      "stem_md": "The ratio of green to orange counters in a bag is ${5:8}$. Which number could be the total?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$25$"
+        },
+        {
+          "id": "b",
+          "text_md": "$42$"
+        },
+        {
+          "id": "c",
+          "text_md": "$48$"
+        },
+        {
+          "id": "d",
+          "text_md": "$39$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "There are ${5 + 8 = 13}$ parts. Each part is the same whole number, so the total must be a multiple of $13$.\n\n${39 = 13 \\times 3}$, so **$39$** is possible. The other numbers are not multiples of $13$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "possible totals", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr15-possible-3",
+      "type": "mcq",
+      "stem_md": "The ratio of adults to children on a trip is ${2:7}$. Which number could be the total?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$45$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20$"
+        },
+        {
+          "id": "c",
+          "text_md": "$32$"
+        },
+        {
+          "id": "d",
+          "text_md": "$51$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "There are ${2 + 7 = 9}$ parts. Each part is the same whole number, so the total must be a multiple of $9$.\n\n${45 = 9 \\times 5}$, so **$45$** is possible. The other numbers are not multiples of $9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "possible totals", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr16-between-1",
+      "type": "numeric",
+      "stem_md": "The ratio of boys to girls in a chess club is ${3:4}$. There are more than $30$ but fewer than $40$ children. How many children are there?",
+      "answer_key": {
+        "value": 35,
+        "units": ["children"]
+      },
+      "solution_md": "There are ${3 + 4 = 7}$ parts, so the total is a multiple of $7$.\n\nThe only multiple of $7$ between $30$ and $40$ is **$35$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "possible totals", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr17-between-2",
+      "type": "numeric",
+      "stem_md": "The ratio of red to white roses in a garden is ${5:6}$. There are more than $50$ but fewer than $60$ roses. How many roses are there?",
+      "answer_key": {
+        "value": 55,
+        "units": ["roses"]
+      },
+      "solution_md": "There are ${5 + 6 = 11}$ parts, so the total is a multiple of $11$.\n\nThe only multiple of $11$ between $50$ and $60$ is **$55$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "possible totals", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr18-between-3",
+      "type": "numeric",
+      "stem_md": "The ratio of small to large boxes in a shop is ${2:5}$. There are more than $38$ but fewer than $48$ boxes. How many boxes are there?",
+      "answer_key": {
+        "value": 42,
+        "units": ["boxes"]
+      },
+      "solution_md": "There are ${2 + 5 = 7}$ parts, so the total is a multiple of $7$.\n\nThe only multiple of $7$ between $38$ and $48$ is **$42$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "possible totals", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr19-to-ratio-1",
+      "type": "exact",
+      "stem_md": "A bag holds green counters and red counters. $\\frac{4}{15}$ of them are green counters. What is the ratio of green counters to red counters?",
+      "answer_key": {
+        "accepted": ["4:11"]
+      },
+      "solution_md": "$\\frac{4}{15}$ are green counters, so ${1 - \\frac{4}{15} = \\frac{11}{15}}$ are red counters.\n\nBoth fractions have the denominator $15$, so use the numerators. The ratio of green counters to red counters is **${4:11}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction to ratio", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr20-to-ratio-2",
+      "type": "exact",
+      "stem_md": "A tin holds plain biscuits and date biscuits. $\\frac{5}{12}$ of them are plain biscuits. What is the ratio of plain biscuits to date biscuits?",
+      "answer_key": {
+        "accepted": ["5:7"]
+      },
+      "solution_md": "$\\frac{5}{12}$ are plain biscuits, so ${1 - \\frac{5}{12} = \\frac{7}{12}}$ are date biscuits.\n\nBoth fractions have the denominator $12$, so use the numerators. The ratio of plain biscuits to date biscuits is **${5:7}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction to ratio", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr21-to-ratio-3",
+      "type": "exact",
+      "stem_md": "A shop sells kites and balls. $\\frac{2}{9}$ of them are kites. What is the ratio of kites to balls?",
+      "answer_key": {
+        "accepted": ["2:7"]
+      },
+      "solution_md": "$\\frac{2}{9}$ are kites, so ${1 - \\frac{2}{9} = \\frac{7}{9}}$ are balls.\n\nBoth fractions have the denominator $9$, so use the numerators. The ratio of kites to balls is **${2:7}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fraction to ratio", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr22-to-ratio-order-1",
+      "type": "exact",
+      "stem_md": "A tank holds gold fish and blue fish. $\\frac{3}{10}$ of them are gold fish. What is the ratio of blue fish to gold fish?",
+      "answer_key": {
+        "accepted": ["7:3"]
+      },
+      "solution_md": "$\\frac{3}{10}$ are gold fish, so ${1 - \\frac{3}{10} = \\frac{7}{10}}$ are blue fish.\n\nBoth fractions have the denominator $10$, so use the numerators. The ratio of blue fish to gold fish is **${7:3}$**.\n\nThe question asks for blue fish first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction to ratio", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr23-to-ratio-order-2",
+      "type": "exact",
+      "stem_md": "A team kit bag holds shirts and shorts. $\\frac{5}{8}$ of them are shirts. What is the ratio of shorts to shirts?",
+      "answer_key": {
+        "accepted": ["3:5"]
+      },
+      "solution_md": "$\\frac{5}{8}$ are shirts, so ${1 - \\frac{5}{8} = \\frac{3}{8}}$ are shorts.\n\nBoth fractions have the denominator $8$, so use the numerators. The ratio of shorts to shirts is **${3:5}$**.\n\nThe question asks for shorts first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction to ratio", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr24-to-ratio-order-3",
+      "type": "exact",
+      "stem_md": "A box holds stamps and coins. $\\frac{2}{13}$ of them are stamps. What is the ratio of coins to stamps?",
+      "answer_key": {
+        "accepted": ["11:2"]
+      },
+      "solution_md": "$\\frac{2}{13}$ are stamps, so ${1 - \\frac{2}{13} = \\frac{11}{13}}$ are coins.\n\nBoth fractions have the denominator $13$, so use the numerators. The ratio of coins to stamps is **${11:2}$**.\n\nThe question asks for coins first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction to ratio", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr25-mistake-1",
+      "type": "mcq",
+      "stem_md": "A drawer holds socks and gloves in the ratio ${3:4}$. Youssef says, \"$\\frac{3}{4}$ of them are socks.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Youssef is wrong: $\\frac{4}{7}$ of them are socks."
+        },
+        {
+          "id": "c",
+          "text_md": "Youssef is wrong: $\\frac{3}{7}$ of them are socks."
+        },
+        {
+          "id": "d",
+          "text_md": "Youssef is wrong: $\\frac{4}{3}$ of them are socks."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The whole has ${3 + 4 = 7}$ parts, and $3$ of them are socks. So $\\frac{3}{7}$ are socks.\n\nYoussef compared socks with gloves, not with the whole.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr26-mistake-2",
+      "type": "mcq",
+      "stem_md": "A park has swings and slides in the ratio ${2:3}$. Rehab says, \"$\\frac{2}{3}$ of them are swings.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rehab is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Rehab is wrong: $\\frac{2}{5}$ of them are swings."
+        },
+        {
+          "id": "c",
+          "text_md": "Rehab is wrong: $\\frac{3}{5}$ of them are swings."
+        },
+        {
+          "id": "d",
+          "text_md": "Rehab is wrong: $\\frac{3}{2}$ of them are swings."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The whole has ${2 + 3 = 5}$ parts, and $2$ of them are swings. So $\\frac{2}{5}$ are swings.\n\nRehab compared swings with slides, not with the whole.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr27-mistake-3",
+      "type": "mcq",
+      "stem_md": "A menu lists soups and salads in the ratio ${5:9}$. Ahmed says, \"$\\frac{5}{9}$ of them are soups.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ahmed is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Ahmed is wrong: $\\frac{9}{14}$ of them are soups."
+        },
+        {
+          "id": "c",
+          "text_md": "Ahmed is wrong: $\\frac{9}{5}$ of them are soups."
+        },
+        {
+          "id": "d",
+          "text_md": "Ahmed is wrong: $\\frac{5}{14}$ of them are soups."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The whole has ${5 + 9 = 14}$ parts, and $5$ of them are soups. So $\\frac{5}{14}$ are soups.\n\nAhmed compared soups with salads, not with the whole.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr28-method-1",
+      "type": "mcq",
+      "stem_md": "A drama group has boys and girls in the ratio ${3:5}$. There are $48$ altogether. Which calculation gives the number of girls?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "${48 \\div 8 \\times 5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "${48 \\div 5 \\times 8}$"
+        },
+        {
+          "id": "c",
+          "text_md": "${48 \\div 3 \\times 5}$"
+        },
+        {
+          "id": "d",
+          "text_md": "${48 \\div 8 \\times 3}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "There are ${3 + 5 = 8}$ parts, so $\\frac{5}{8}$ of them are girls.\n\n${48 \\div 8 \\times 5 = 30}$, so there are $30$ girls.\n\nIt is the same work as sharing in a ratio: ${48 \\div 8}$ is the value of one part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr29-method-2",
+      "type": "mcq",
+      "stem_md": "A bus carries tourists and students in the ratio ${4:9}$. There are $52$ altogether. Which calculation gives the number of students?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "${52 \\div 9 \\times 13}$"
+        },
+        {
+          "id": "b",
+          "text_md": "${52 \\div 4 \\times 9}$"
+        },
+        {
+          "id": "c",
+          "text_md": "${52 \\div 13 \\times 9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "${52 \\div 13 \\times 4}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "There are ${4 + 9 = 13}$ parts, so $\\frac{9}{13}$ of them are students.\n\n${52 \\div 13 \\times 9 = 36}$, so there are $36$ students.\n\nIt is the same work as sharing in a ratio: ${52 \\div 13}$ is the value of one part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "fr30-method-3",
+      "type": "mcq",
+      "stem_md": "A market stall sells lemons and limes in the ratio ${7:2}$. There are $72$ altogether. Which calculation gives the number of limes?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "${72 \\div 2 \\times 9}$"
+        },
+        {
+          "id": "b",
+          "text_md": "${72 \\div 9 \\times 2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "${72 \\div 7 \\times 2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "${72 \\div 9 \\times 7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "There are ${7 + 2 = 9}$ parts, so $\\frac{2}{9}$ of them are limes.\n\n${72 \\div 9 \\times 2 = 16}$, so there are $16$ limes.\n\nIt is the same work as sharing in a ratio: ${72 \\div 9}$ is the value of one part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "x12-fr-fraction-1",
+      "type": "numeric",
+      "stem_md": "A playlist has songs and podcasts in the ratio ${8:5}$. What fraction are podcasts?",
+      "answer_key": {
+        "value": 0.38461538461538464,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${8 + 5 = 13}$\n\n$5$ of the $13$ parts are podcasts, so the fraction is **$\\frac{5}{13}$**.\n\nPut the part over the total, not over the other part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "proportion"]
+    },
+    {
+      "ref": "x12-fr-fraction-2",
+      "type": "numeric",
+      "stem_md": "A harbour has sailing boats and motor boats in the ratio ${4:13}$. What fraction are sailing boats?",
+      "answer_key": {
+        "value": 0.23529411764705882,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${4 + 13 = 17}$\n\n$4$ of the $17$ parts are sailing boats, so the fraction is **$\\frac{4}{17}$**.\n\nPut the part over the total, not over the other part.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "proportion"]
+    },
+    {
+      "ref": "x12-fr-how-many-1",
+      "type": "numeric",
+      "stem_md": "A school orders notebooks and folders in the ratio ${7:5}$. There are $144$ items altogether. How many are notebooks?",
+      "answer_key": {
+        "value": 84,
+        "units": ["notebooks"]
+      },
+      "solution_md": "Total number of parts: ${7 + 5 = 12}$, so $\\frac{7}{12}$ of the items are notebooks.\n\n${\\frac{7}{12} \\times 144 = 144 \\div 12 \\times 7 = 84}$\n\nThere are **$84$ notebooks**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "x12-fr-how-many-2",
+      "type": "numeric",
+      "stem_md": "A field has camels and horses in the ratio ${3:10}$. There are $117$ animals altogether. How many are horses?",
+      "answer_key": {
+        "value": 90,
+        "units": ["horses"]
+      },
+      "solution_md": "Total number of parts: ${3 + 10 = 13}$, so $\\frac{10}{13}$ of the animals are horses.\n\n${\\frac{10}{13} \\times 117 = 117 \\div 13 \\times 10 = 90}$\n\nThere are **$90$ horses**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fraction of an amount", "ratio", "proportion"]
+    },
+    {
+      "ref": "x12-fr-possible-1",
+      "type": "mcq",
+      "stem_md": "The ratio of juniors to seniors in a swimming squad is ${3:7}$. Which number could be the total?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$27$"
+        },
+        {
+          "id": "b",
+          "text_md": "$34$"
+        },
+        {
+          "id": "c",
+          "text_md": "$63$"
+        },
+        {
+          "id": "d",
+          "text_md": "$50$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "There are ${3 + 7 = 10}$ parts. Each part is the same whole number, so the total must be a multiple of $10$.\n\n${50 = 10 \\times 5}$, so **$50$** is possible. The other numbers are not multiples of $10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "possible totals", "ratio", "proportion"]
+    },
+    {
+      "ref": "x12-fr-possible-2",
+      "type": "mcq",
+      "stem_md": "The ratio of silver to gold medals in a cupboard is ${7:5}$. Which number could be the total?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$48$"
+        },
+        {
+          "id": "b",
+          "text_md": "$35$"
+        },
+        {
+          "id": "c",
+          "text_md": "$40$"
+        },
+        {
+          "id": "d",
+          "text_md": "$57$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "There are ${7 + 5 = 12}$ parts. Each part is the same whole number, so the total must be a multiple of $12$.\n\n${48 = 12 \\times 4}$, so **$48$** is possible. The other numbers are not multiples of $12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "possible totals", "ratio", "proportion"]
+    },
+    {
+      "ref": "x12-fr-to-ratio-1",
+      "type": "exact",
+      "stem_md": "A jar holds almonds and dates. $\\frac{4}{11}$ of them are almonds. What is the ratio of dates to almonds?",
+      "answer_key": {
+        "accepted": ["7:4"]
+      },
+      "solution_md": "$\\frac{4}{11}$ are almonds, so ${1 - \\frac{4}{11} = \\frac{7}{11}}$ are dates.\n\nBoth fractions have the denominator $11$, so use the numerators. The ratio of dates to almonds is **${7:4}$**.\n\nThe question asks for dates first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction to ratio", "ratio", "proportion"]
+    },
+    {
+      "ref": "x12-fr-to-ratio-2",
+      "type": "exact",
+      "stem_md": "A chest holds ropes and flags. $\\frac{7}{16}$ of them are ropes. What is the ratio of flags to ropes?",
+      "answer_key": {
+        "accepted": ["9:7"]
+      },
+      "solution_md": "$\\frac{7}{16}$ are ropes, so ${1 - \\frac{7}{16} = \\frac{9}{16}}$ are flags.\n\nBoth fractions have the denominator $16$, so use the numerators. The ratio of flags to ropes is **${9:7}$**.\n\nThe question asks for flags first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fraction to ratio", "ratio", "proportion"]
+    }
+  ],
+  "quiz": {
+    "title": "Changing a ratio into a fraction: practice",
+    "questions": [
+      {
+        "ref": "fr01-first-kind-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "fr02-first-kind-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "fr03-first-kind-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "fr04-second-kind-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "fr05-second-kind-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "fr06-second-kind-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "fr07-how-many-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "fr08-how-many-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "fr09-how-many-3",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "fr10-how-many-second-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "fr11-how-many-second-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "fr12-how-many-second-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "fr13-possible-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fr14-possible-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fr15-possible-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fr16-between-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "fr17-between-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "fr18-between-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "fr19-to-ratio-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fr20-to-ratio-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fr21-to-ratio-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fr22-to-ratio-order-1",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "fr23-to-ratio-order-2",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "fr24-to-ratio-order-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "fr25-mistake-1",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "fr26-mistake-2",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "fr27-mistake-3",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "fr28-method-1",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "fr29-method-2",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "fr30-method-3",
+        "marks": 1,
+        "slot": 10
+      }
+    ]
+  }
 }

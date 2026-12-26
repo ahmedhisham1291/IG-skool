@@ -4,7 +4,756 @@
   "lesson": {
     "title": "Sharing in a ratio",
     "summary": "Share an amount in a given ratio.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nAdd the parts, find the value of **one part**, then multiply for each **share**.\n\n## Key points\n\n- Step 1: add all the numbers in the ratio to find the total number of parts.\n- Step 2: divide the amount by the total number of parts.\n- Step 3: multiply the value of one part by each number.\n- Write the name with each share.\n- Check: the shares add up to the amount.\n\n## Example\n\nShare $63$ pounds between Omar, Hana and Eslam in the ratio ${2:4:3}$.\n\n${2 + 4 + 3 = 9}$ parts, and ${63 \\div 9 = 7}$ pounds a part.\n\nOmar gets $14$, Hana $28$ and Eslam $21$ pounds.\n\n## Watch out\n\nDivide by the total number of parts, not by the number of people.",
+    "mistakes": [
+      {
+        "wrong_md": "Share $80$ pounds in the ratio ${1:3:4}$ between three friends: ${80 \\div 3}$.",
+        "why_md": "$3$ is the number of people. The ratio has ${1 + 3 + 4 = 8}$ parts.",
+        "right_md": "One part is ${80 \\div 8 = 10}$ pounds, so the shares are $10$, $30$ and $40$ pounds."
+      },
+      {
+        "wrong_md": "Share $45$ sweets in the ratio ${2:7}$: ${45 \\div 9 = 5}$, so each person gets $5$ sweets.",
+        "why_md": "$5$ is the value of one part, not a share.",
+        "right_md": "Multiply: ${2 \\times 5 = 10}$ and ${7 \\times 5 = 35}$ sweets."
+      },
+      {
+        "wrong_md": "Share $60$ in the ratio ${1:2:3}$: $10$, $20$ and $40$.",
+        "why_md": "The shares add up to $70$, not $60$, so one of them is wrong.",
+        "right_md": "One part is $10$, so the shares are $10$, $20$ and $30$. They add up to $60$."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "sh01-one-part-1",
+      "type": "numeric",
+      "stem_md": "Omar, Layla and Yassir share $96$ pounds in the ratio ${3:4:5}$. What is the value of one part?",
+      "answer_key": {
+        "value": 8,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${3 + 4 + 5 = 12}$\n\nValue of one part: ${96 \\div 12 = 8}$, so one part is **$8$ pounds**.\n\nDivide by the number of parts, not by the number of people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh02-one-part-2",
+      "type": "numeric",
+      "stem_md": "Hana, Mohamed and Talia share $110$ pounds in the ratio ${2:3:6}$. What is the value of one part?",
+      "answer_key": {
+        "value": 10,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${2 + 3 + 6 = 11}$\n\nValue of one part: ${110 \\div 11 = 10}$, so one part is **$10$ pounds**.\n\nDivide by the number of parts, not by the number of people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh03-one-part-3",
+      "type": "numeric",
+      "stem_md": "Aya, Ahmed and Noha share $135$ pounds in the ratio ${4:5:6}$. What is the value of one part?",
+      "answer_key": {
+        "value": 9,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${4 + 5 + 6 = 15}$\n\nValue of one part: ${135 \\div 15 = 9}$, so one part is **$9$ pounds**.\n\nDivide by the number of parts, not by the number of people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh04-two-people-1",
+      "type": "numeric",
+      "stem_md": "Youssef and Rehab share $56$ pounds in the ratio ${3:5}$. How much does Rehab get?",
+      "answer_key": {
+        "value": 35,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${3 + 5 = 8}$\n\nValue of one part: ${56 \\div 8 = 7}$\n\nYoussef gets: ${3 \\times 7 = 21}$\n\nRehab gets: ${5 \\times 7 = 35}$\n\nCheck: ${21 + 35 = 56}$.\n\nThe answer is **$35$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh05-two-people-2",
+      "type": "numeric",
+      "stem_md": "Nadeen and Eslam share $72$ pounds in the ratio ${7:2}$. How much does Eslam get?",
+      "answer_key": {
+        "value": 16,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${7 + 2 = 9}$\n\nValue of one part: ${72 \\div 9 = 8}$\n\nNadeen gets: ${7 \\times 8 = 56}$\n\nEslam gets: ${2 \\times 8 = 16}$\n\nCheck: ${56 + 16 = 72}$.\n\nThe answer is **$16$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh06-two-people-3",
+      "type": "numeric",
+      "stem_md": "Yassin and Hadeer share $91$ pounds in the ratio ${4:3}$. How much does Yassin get?",
+      "answer_key": {
+        "value": 52,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${4 + 3 = 7}$\n\nValue of one part: ${91 \\div 7 = 13}$\n\nYassin gets: ${4 \\times 13 = 52}$\n\nHadeer gets: ${3 \\times 13 = 39}$\n\nCheck: ${52 + 39 = 91}$.\n\nThe answer is **$52$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh07-three-people-1",
+      "type": "numeric",
+      "stem_md": "Mahmoud, Hana and Noha share $70$ pounds in the ratio ${2:1:4}$. How much does Noha get?",
+      "answer_key": {
+        "value": 40,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${2 + 1 + 4 = 7}$\n\nValue of one part: ${70 \\div 7 = 10}$\n\nMahmoud gets: ${2 \\times 10 = 20}$\n\nHana gets: ${1 \\times 10 = 10}$\n\nNoha gets: ${4 \\times 10 = 40}$\n\nCheck: ${20 + 10 + 40 = 70}$.\n\nThe answer is **$40$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh08-three-people-2",
+      "type": "numeric",
+      "stem_md": "Layla, Omar and Aya share $96$ pounds in the ratio ${5:1:2}$. How much does Layla get?",
+      "answer_key": {
+        "value": 60,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${5 + 1 + 2 = 8}$\n\nValue of one part: ${96 \\div 8 = 12}$\n\nLayla gets: ${5 \\times 12 = 60}$\n\nOmar gets: ${1 \\times 12 = 12}$\n\nAya gets: ${2 \\times 12 = 24}$\n\nCheck: ${60 + 12 + 24 = 96}$.\n\nThe answer is **$60$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh09-three-people-3",
+      "type": "numeric",
+      "stem_md": "Talia, Hussein and Ahmed share $120$ pounds in the ratio ${3:1:6}$. How much does Hussein get?",
+      "answer_key": {
+        "value": 12,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${3 + 1 + 6 = 10}$\n\nValue of one part: ${120 \\div 10 = 12}$\n\nTalia gets: ${3 \\times 12 = 36}$\n\nHussein gets: ${1 \\times 12 = 12}$\n\nAhmed gets: ${6 \\times 12 = 72}$\n\nCheck: ${36 + 12 + 72 = 120}$.\n\nThe answer is **$12$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh10-bill-1",
+      "type": "numeric",
+      "stem_md": "Hadeer, Rehab and Talia share a water bill of $150$ pounds in the ratio ${2:3:3}$. How much does Rehab pay?",
+      "answer_key": {
+        "value": 56.25,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${2 + 3 + 3 = 8}$\n\nValue of one part: ${150 \\div 8 = 18.75}$\n\nHadeer pays: ${2 \\times 18.75 = 37.5}$\n\nRehab pays: ${3 \\times 18.75 = 56.25}$\n\nTalia pays: ${3 \\times 18.75 = 56.25}$\n\nCheck: ${37.5 + 56.25 + 56.25 = 150}$.\n\nThe answer is **$56.25$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh11-bill-2",
+      "type": "numeric",
+      "stem_md": "Mohamed, Yassin and Omar share an internet bill of $214$ pounds in the ratio ${1:3:4}$. How much does Yassin pay?",
+      "answer_key": {
+        "value": 80.25,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${1 + 3 + 4 = 8}$\n\nValue of one part: ${214 \\div 8 = 26.75}$\n\nMohamed pays: ${1 \\times 26.75 = 26.75}$\n\nYassin pays: ${3 \\times 26.75 = 80.25}$\n\nOmar pays: ${4 \\times 26.75 = 107}$\n\nCheck: ${26.75 + 80.25 + 107 = 214}$.\n\nThe answer is **$80.25$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh12-bill-3",
+      "type": "numeric",
+      "stem_md": "Aya, Nadeen and Noha share a phone bill of $245$ pounds in the ratio ${2:5:3}$. How much does Noha pay?",
+      "answer_key": {
+        "value": 73.5,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${2 + 5 + 3 = 10}$\n\nValue of one part: ${245 \\div 10 = 24.5}$\n\nAya pays: ${2 \\times 24.5 = 49}$\n\nNadeen pays: ${5 \\times 24.5 = 122.5}$\n\nNoha pays: ${3 \\times 24.5 = 73.5}$\n\nCheck: ${49 + 122.5 + 73.5 = 245}$.\n\nThe answer is **$73.5$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh13-all-shares-1",
+      "type": "exact",
+      "stem_md": "Eslam, Hana and Yassir share $84$ stickers in the ratio ${3:2:7}$. Write the three shares in the same order as the names, with commas between them.",
+      "answer_key": {
+        "accepted": ["21, 14, 49"]
+      },
+      "solution_md": "Total number of parts: ${3 + 2 + 7 = 12}$\n\nValue of one part: ${84 \\div 12 = 7}$\n\nEslam gets: ${3 \\times 7 = 21}$\n\nHana gets: ${2 \\times 7 = 14}$\n\nYassir gets: ${7 \\times 7 = 49}$\n\nCheck: ${21 + 14 + 49 = 84}$.\n\nThe shares are **$21$, $14$, $49$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh14-all-shares-2",
+      "type": "exact",
+      "stem_md": "Ahmed, Layla and Mohamed share $108$ football cards in the ratio ${4:3:2}$. Write the three shares in the same order as the names, with commas between them.",
+      "answer_key": {
+        "accepted": ["48, 36, 24"]
+      },
+      "solution_md": "Total number of parts: ${4 + 3 + 2 = 9}$\n\nValue of one part: ${108 \\div 9 = 12}$\n\nAhmed gets: ${4 \\times 12 = 48}$\n\nLayla gets: ${3 \\times 12 = 36}$\n\nMohamed gets: ${2 \\times 12 = 24}$\n\nCheck: ${48 + 36 + 24 = 108}$.\n\nThe shares are **$48$, $36$, $24$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh15-all-shares-3",
+      "type": "exact",
+      "stem_md": "Youssef, Aya and Rehab share $130$ marbles in the ratio ${2:5:6}$. Write the three shares in the same order as the names, with commas between them.",
+      "answer_key": {
+        "accepted": ["20, 50, 60"]
+      },
+      "solution_md": "Total number of parts: ${2 + 5 + 6 = 13}$\n\nValue of one part: ${130 \\div 13 = 10}$\n\nYoussef gets: ${2 \\times 10 = 20}$\n\nAya gets: ${5 \\times 10 = 50}$\n\nRehab gets: ${6 \\times 10 = 60}$\n\nCheck: ${20 + 50 + 60 = 130}$.\n\nThe shares are **$20$, $50$, $60$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh16-how-many-more-1",
+      "type": "numeric",
+      "stem_md": "A drama club is made up of girls, boys and teachers in the ratio ${6:5:3}$. There are $168$ people in the club. How many more girls than teachers are there?",
+      "answer_key": {
+        "value": 36,
+        "units": ["girls"]
+      },
+      "solution_md": "Total number of parts: ${6 + 5 + 3 = 14}$\n\nValue of one part: ${168 \\div 14 = 12}$\n\nGirls: ${6 \\times 12 = 72}$\n\nBoys: ${5 \\times 12 = 60}$\n\nTeachers: ${3 \\times 12 = 36}$\n\nCheck: ${72 + 60 + 36 = 168}$.\n\n${72 - 36 = 36}$, so the answer is **$36$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh17-how-many-more-2",
+      "type": "numeric",
+      "stem_md": "A train carries adults, students and babies in the ratio ${7:3:2}$. There are $216$ people on the train. How many more adults than students are there?",
+      "answer_key": {
+        "value": 72,
+        "units": ["adults"]
+      },
+      "solution_md": "Total number of parts: ${7 + 3 + 2 = 12}$\n\nValue of one part: ${216 \\div 12 = 18}$\n\nAdults: ${7 \\times 18 = 126}$\n\nStudents: ${3 \\times 18 = 54}$\n\nBabies: ${2 \\times 18 = 36}$\n\nCheck: ${126 + 54 + 36 = 216}$.\n\n${126 - 54 = 72}$, so the answer is **$72$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh18-how-many-more-3",
+      "type": "numeric",
+      "stem_md": "A car park has white, silver and red cars in the ratio ${5:8:3}$. There are $240$ cars. How many more silver cars than white cars are there?",
+      "answer_key": {
+        "value": 45,
+        "units": ["cars"]
+      },
+      "solution_md": "Total number of parts: ${5 + 8 + 3 = 16}$\n\nValue of one part: ${240 \\div 16 = 15}$\n\nWhite: ${5 \\times 15 = 75}$\n\nSilver: ${8 \\times 15 = 120}$\n\nRed: ${3 \\times 15 = 45}$\n\nCheck: ${75 + 120 + 45 = 240}$.\n\n${120 - 75 = 45}$, so the answer is **$45$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh19-four-people-1",
+      "type": "numeric",
+      "stem_md": "Omar, Hana, Eslam and Noha share $200$ pounds in the ratio ${2:3:1:4}$. How much does Hana get?",
+      "answer_key": {
+        "value": 60,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${2 + 3 + 1 + 4 = 10}$\n\nValue of one part: ${200 \\div 10 = 20}$\n\nOmar gets: ${2 \\times 20 = 40}$\n\nHana gets: ${3 \\times 20 = 60}$\n\nEslam gets: ${1 \\times 20 = 20}$\n\nNoha gets: ${4 \\times 20 = 80}$\n\nCheck: ${40 + 60 + 20 + 80 = 200}$.\n\nThe answer is **$60$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh20-four-people-2",
+      "type": "numeric",
+      "stem_md": "Aya, Ahmed, Talia and Yassin share $180$ pounds in the ratio ${1:4:2:5}$. How much does Yassin get?",
+      "answer_key": {
+        "value": 75,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${1 + 4 + 2 + 5 = 12}$\n\nValue of one part: ${180 \\div 12 = 15}$\n\nAya gets: ${1 \\times 15 = 15}$\n\nAhmed gets: ${4 \\times 15 = 60}$\n\nTalia gets: ${2 \\times 15 = 30}$\n\nYassin gets: ${5 \\times 15 = 75}$\n\nCheck: ${15 + 60 + 30 + 75 = 180}$.\n\nThe answer is **$75$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh21-four-people-3",
+      "type": "numeric",
+      "stem_md": "Layla, Mahmoud, Rehab and Yassir share $210$ pounds in the ratio ${3:6:1:4}$. How much does Mahmoud get?",
+      "answer_key": {
+        "value": 90,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${3 + 6 + 1 + 4 = 14}$\n\nValue of one part: ${210 \\div 14 = 15}$\n\nLayla gets: ${3 \\times 15 = 45}$\n\nMahmoud gets: ${6 \\times 15 = 90}$\n\nRehab gets: ${1 \\times 15 = 15}$\n\nYassir gets: ${4 \\times 15 = 60}$\n\nCheck: ${45 + 90 + 15 + 60 = 210}$.\n\nThe answer is **$90$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh22-new-ratio-1",
+      "type": "numeric",
+      "stem_md": "A box holds blue, black and green pens in the ratio ${2:1:3}$. There are $60$ pens in the box. The ratio is changed to ${3:5:2}$, and there are still $60$ pens. How many blue pens are in the box now?",
+      "answer_key": {
+        "value": 18,
+        "units": ["pens"]
+      },
+      "solution_md": "Use the new ratio.\n\nTotal number of parts: ${3 + 5 + 2 = 10}$\n\nValue of one part: ${60 \\div 10 = 6}$\n\nBlue: ${3 \\times 6 = 18}$\n\nBlack: ${5 \\times 6 = 30}$\n\nGreen: ${2 \\times 6 = 12}$\n\nCheck: ${18 + 30 + 12 = 60}$.\n\nThere are now **$18$ blue pens**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh23-new-ratio-2",
+      "type": "numeric",
+      "stem_md": "A box holds red, yellow and white balloons in the ratio ${4:1:2}$. There are $56$ balloons in the box. The ratio is changed to ${1:5:2}$, and there are still $56$ balloons. How many yellow balloons are in the box now?",
+      "answer_key": {
+        "value": 35,
+        "units": ["balloons"]
+      },
+      "solution_md": "Use the new ratio.\n\nTotal number of parts: ${1 + 5 + 2 = 8}$\n\nValue of one part: ${56 \\div 8 = 7}$\n\nRed: ${1 \\times 7 = 7}$\n\nYellow: ${5 \\times 7 = 35}$\n\nWhite: ${2 \\times 7 = 14}$\n\nCheck: ${7 + 35 + 14 = 56}$.\n\nThere are now **$35$ yellow balloons**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh24-new-ratio-3",
+      "type": "numeric",
+      "stem_md": "A box holds gold, silver and brown beads in the ratio ${2:3:4}$. There are $90$ beads in the box. The ratio is changed to ${5:1:3}$, and there are still $90$ beads. How many brown beads are in the box now?",
+      "answer_key": {
+        "value": 30,
+        "units": ["beads"]
+      },
+      "solution_md": "Use the new ratio.\n\nTotal number of parts: ${5 + 1 + 3 = 9}$\n\nValue of one part: ${90 \\div 9 = 10}$\n\nGold: ${5 \\times 10 = 50}$\n\nSilver: ${1 \\times 10 = 10}$\n\nBrown: ${3 \\times 10 = 30}$\n\nCheck: ${50 + 10 + 30 = 90}$.\n\nThere are now **$30$ brown beads**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh25-triangle-1",
+      "type": "numeric",
+      "stem_md": "The angles in a triangle are in the ratio ${3:4:5}$. Work out the size of the largest angle, in degrees.",
+      "answer_key": {
+        "value": 75,
+        "units": ["°"]
+      },
+      "solution_md": "The angles in a triangle add up to $180$ degrees, so share $180$.\n\nTotal number of parts: ${3 + 4 + 5 = 12}$\n\nValue of one part: ${180 \\div 12 = 15}$\n\nFirst angle: ${3 \\times 15 = 45}$\n\nSecond angle: ${4 \\times 15 = 60}$\n\nThird angle: ${5 \\times 15 = 75}$\n\nCheck: ${45 + 60 + 75 = 180}$.\n\nThe largest angle is **$75$ degrees**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "angles", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh26-triangle-2",
+      "type": "numeric",
+      "stem_md": "The angles in a triangle are in the ratio ${4:5:9}$. Work out the size of the smallest angle, in degrees.",
+      "answer_key": {
+        "value": 40,
+        "units": ["°"]
+      },
+      "solution_md": "The angles in a triangle add up to $180$ degrees, so share $180$.\n\nTotal number of parts: ${4 + 5 + 9 = 18}$\n\nValue of one part: ${180 \\div 18 = 10}$\n\nFirst angle: ${4 \\times 10 = 40}$\n\nSecond angle: ${5 \\times 10 = 50}$\n\nThird angle: ${9 \\times 10 = 90}$\n\nCheck: ${40 + 50 + 90 = 180}$.\n\nThe smallest angle is **$40$ degrees**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "angles", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh27-triangle-3",
+      "type": "numeric",
+      "stem_md": "The angles in a triangle are in the ratio ${2:3:4}$. Work out the size of the largest angle, in degrees.",
+      "answer_key": {
+        "value": 80,
+        "units": ["°"]
+      },
+      "solution_md": "The angles in a triangle add up to $180$ degrees, so share $180$.\n\nTotal number of parts: ${2 + 3 + 4 = 9}$\n\nValue of one part: ${180 \\div 9 = 20}$\n\nFirst angle: ${2 \\times 20 = 40}$\n\nSecond angle: ${3 \\times 20 = 60}$\n\nThird angle: ${4 \\times 20 = 80}$\n\nCheck: ${40 + 60 + 80 = 180}$.\n\nThe largest angle is **$80$ degrees**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "angles", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh28-mistake-1",
+      "type": "mcq",
+      "stem_md": "Eslam shares $90$ pounds between three people in the ratio ${4:3:2}$. Eslam starts with ${90 \\div 3 = 30}$ and says one part is $30$ pounds. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Eslam should multiply $90$ by $3$ first."
+        },
+        {
+          "id": "b",
+          "text_md": "Eslam should divide by the total number of parts, $9$."
+        },
+        {
+          "id": "c",
+          "text_md": "Eslam should divide by the largest number in the ratio, $4$."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$3$ is the number of people. The ratio has ${4 + 3 + 2 = 9}$ parts.\n\nTotal number of parts: ${4 + 3 + 2 = 9}$\n\nValue of one part: ${90 \\div 9 = 10}$\n\nFirst person: ${4 \\times 10 = 40}$\n\nSecond person: ${3 \\times 10 = 30}$\n\nThird person: ${2 \\times 10 = 20}$\n\nCheck: ${40 + 30 + 20 = 90}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh29-mistake-2",
+      "type": "mcq",
+      "stem_md": "Nadeen shares $120$ pounds between three people in the ratio ${5:2:3}$. Nadeen starts with ${120 \\div 3 = 40}$ and says one part is $40$ pounds. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nadeen should multiply $120$ by $3$ first."
+        },
+        {
+          "id": "b",
+          "text_md": "Nadeen should divide by the largest number in the ratio, $5$."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no mistake."
+        },
+        {
+          "id": "d",
+          "text_md": "Nadeen should divide by the total number of parts, $10$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$3$ is the number of people. The ratio has ${5 + 2 + 3 = 10}$ parts.\n\nTotal number of parts: ${5 + 2 + 3 = 10}$\n\nValue of one part: ${120 \\div 10 = 12}$\n\nFirst person: ${5 \\times 12 = 60}$\n\nSecond person: ${2 \\times 12 = 24}$\n\nThird person: ${3 \\times 12 = 36}$\n\nCheck: ${60 + 24 + 36 = 120}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "sharing"]
+    },
+    {
+      "ref": "sh30-mistake-3",
+      "type": "mcq",
+      "stem_md": "Mohamed shares $72$ pounds between three people in the ratio ${1:2:5}$. Mohamed starts with ${72 \\div 3 = 24}$ and says one part is $24$ pounds. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mohamed should divide by the total number of parts, $8$."
+        },
+        {
+          "id": "b",
+          "text_md": "Mohamed should multiply $72$ by $3$ first."
+        },
+        {
+          "id": "c",
+          "text_md": "Mohamed should divide by the largest number in the ratio, $5$."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$3$ is the number of people. The ratio has ${1 + 2 + 5 = 8}$ parts.\n\nTotal number of parts: ${1 + 2 + 5 = 8}$\n\nValue of one part: ${72 \\div 8 = 9}$\n\nFirst person: ${1 \\times 9 = 9}$\n\nSecond person: ${2 \\times 9 = 18}$\n\nThird person: ${5 \\times 9 = 45}$\n\nCheck: ${9 + 18 + 45 = 72}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sh-three-people-1",
+      "type": "numeric",
+      "stem_md": "Rehab, Yassin and Hana share $144$ pounds in the ratio ${2:3:4}$. How much does Hana get?",
+      "answer_key": {
+        "value": 64,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${2 + 3 + 4 = 9}$\n\nValue of one part: ${144 \\div 9 = 16}$\n\nRehab gets: ${2 \\times 16 = 32}$\n\nYassin gets: ${3 \\times 16 = 48}$\n\nHana gets: ${4 \\times 16 = 64}$\n\nCheck: ${32 + 48 + 64 = 144}$.\n\nThe answer is **$64$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sh-three-people-2",
+      "type": "numeric",
+      "stem_md": "Omar, Talia and Mahmoud share $165$ pounds in the ratio ${5:2:4}$. How much does Omar get?",
+      "answer_key": {
+        "value": 75,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "Total number of parts: ${5 + 2 + 4 = 11}$\n\nValue of one part: ${165 \\div 11 = 15}$\n\nOmar gets: ${5 \\times 15 = 75}$\n\nTalia gets: ${2 \\times 15 = 30}$\n\nMahmoud gets: ${4 \\times 15 = 60}$\n\nCheck: ${75 + 30 + 60 = 165}$.\n\nThe answer is **$75$ pounds**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sh-how-many-more-1",
+      "type": "numeric",
+      "stem_md": "A choir has singers, drummers and helpers in the ratio ${9:2:4}$. There are $120$ people in the choir. How many more singers than helpers are there?",
+      "answer_key": {
+        "value": 40,
+        "units": ["singers"]
+      },
+      "solution_md": "Total number of parts: ${9 + 2 + 4 = 15}$\n\nValue of one part: ${120 \\div 15 = 8}$\n\nSingers: ${9 \\times 8 = 72}$\n\nDrummers: ${2 \\times 8 = 16}$\n\nHelpers: ${4 \\times 8 = 32}$\n\nCheck: ${72 + 16 + 32 = 120}$.\n\n${72 - 32 = 40}$, so the answer is **$40$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sh-how-many-more-2",
+      "type": "numeric",
+      "stem_md": "A farm has goats, sheep and cows in the ratio ${7:5:1}$. There are $156$ animals. How many more goats than sheep are there?",
+      "answer_key": {
+        "value": 24,
+        "units": ["goats"]
+      },
+      "solution_md": "Total number of parts: ${7 + 5 + 1 = 13}$\n\nValue of one part: ${156 \\div 13 = 12}$\n\nGoats: ${7 \\times 12 = 84}$\n\nSheep: ${5 \\times 12 = 60}$\n\nCows: ${1 \\times 12 = 12}$\n\nCheck: ${84 + 60 + 12 = 156}$.\n\n${84 - 60 = 24}$, so the answer is **$24$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "context", "multi-step", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sh-triangle-1",
+      "type": "numeric",
+      "stem_md": "The angles in a triangle are in the ratio ${2:5:8}$. Work out the size of the largest angle, in degrees.",
+      "answer_key": {
+        "value": 96,
+        "units": ["°"]
+      },
+      "solution_md": "The angles in a triangle add up to $180$ degrees, so share $180$.\n\nTotal number of parts: ${2 + 5 + 8 = 15}$\n\nValue of one part: ${180 \\div 15 = 12}$\n\nFirst angle: ${2 \\times 12 = 24}$\n\nSecond angle: ${5 \\times 12 = 60}$\n\nThird angle: ${8 \\times 12 = 96}$\n\nCheck: ${24 + 60 + 96 = 180}$.\n\nThe largest angle is **$96$ degrees**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "angles", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sh-triangle-2",
+      "type": "numeric",
+      "stem_md": "The angles in a triangle are in the ratio ${5:6:7}$. Work out the size of the largest angle, in degrees.",
+      "answer_key": {
+        "value": 70,
+        "units": ["°"]
+      },
+      "solution_md": "The angles in a triangle add up to $180$ degrees, so share $180$.\n\nTotal number of parts: ${5 + 6 + 7 = 18}$\n\nValue of one part: ${180 \\div 18 = 10}$\n\nFirst angle: ${5 \\times 10 = 50}$\n\nSecond angle: ${6 \\times 10 = 60}$\n\nThird angle: ${7 \\times 10 = 70}$\n\nCheck: ${50 + 60 + 70 = 180}$.\n\nThe largest angle is **$70$ degrees**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "angles", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sh-mistake-1",
+      "type": "mcq",
+      "stem_md": "Hussein shares $99$ pounds between three people in the ratio ${6:1:4}$. Hussein starts with ${99 \\div 3 = 33}$ and says one part is $33$ pounds. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hussein should multiply $99$ by $3$ first."
+        },
+        {
+          "id": "b",
+          "text_md": "Hussein should divide by the largest number in the ratio, $6$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hussein should divide by the total number of parts, $11$."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$3$ is the number of people. The ratio has ${6 + 1 + 4 = 11}$ parts.\n\nTotal number of parts: ${6 + 1 + 4 = 11}$\n\nValue of one part: ${99 \\div 11 = 9}$\n\nFirst person: ${6 \\times 9 = 54}$\n\nSecond person: ${1 \\times 9 = 9}$\n\nThird person: ${4 \\times 9 = 36}$\n\nCheck: ${54 + 9 + 36 = 99}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "sharing"]
+    },
+    {
+      "ref": "x12-sh-mistake-2",
+      "type": "mcq",
+      "stem_md": "Aya shares $84$ pounds between three people in the ratio ${5:3:4}$. Aya starts with ${84 \\div 3 = 28}$ and says one part is $28$ pounds. What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Aya should multiply $84$ by $3$ first."
+        },
+        {
+          "id": "b",
+          "text_md": "Aya should divide by the total number of parts, $12$."
+        },
+        {
+          "id": "c",
+          "text_md": "Aya should divide by the largest number in the ratio, $5$."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mistake."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$3$ is the number of people. The ratio has ${5 + 3 + 4 = 12}$ parts.\n\nTotal number of parts: ${5 + 3 + 4 = 12}$\n\nValue of one part: ${84 \\div 12 = 7}$\n\nFirst person: ${5 \\times 7 = 35}$\n\nSecond person: ${3 \\times 7 = 21}$\n\nThird person: ${4 \\times 7 = 28}$\n\nCheck: ${35 + 21 + 28 = 84}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "ratio", "sharing"]
+    }
+  ],
+  "quiz": {
+    "title": "Sharing in a ratio: practice",
+    "questions": [
+      {
+        "ref": "sh01-one-part-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sh02-one-part-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sh03-one-part-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sh04-two-people-1",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "sh05-two-people-2",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "sh06-two-people-3",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "sh07-three-people-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "sh08-three-people-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "sh09-three-people-3",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "sh10-bill-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "sh11-bill-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "sh12-bill-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "sh13-all-shares-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "sh14-all-shares-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "sh15-all-shares-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "sh16-how-many-more-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sh17-how-many-more-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sh18-how-many-more-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sh19-four-people-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "sh20-four-people-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "sh21-four-people-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "sh22-new-ratio-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "sh23-new-ratio-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "sh24-new-ratio-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "sh25-triangle-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "sh26-triangle-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "sh27-triangle-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "sh28-mistake-1",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "sh29-mistake-2",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "sh30-mistake-3",
+        "marks": 1,
+        "slot": 10
+      }
+    ]
+  }
 }
