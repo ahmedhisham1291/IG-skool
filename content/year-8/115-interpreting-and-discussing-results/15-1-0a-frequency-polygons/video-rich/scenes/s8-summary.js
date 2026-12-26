@@ -68,8 +68,8 @@
           B.string(G, M.points, K.prog(t, tTwo, 1.4), { col: W.BRASS_D }) +
             M.points.map(([m, v]) => B.pin(G, m, v, 1, { col: W.BRASS_D })).join(''),
         );
-        const sag = W.fadeIn(t, tRem, 0.5) * (1 - K.ease.io(K.prog(t, tPull, 0.7)));
-        a += B.string(G, T.points, K.prog(t, tJoin, 1.2), { bend: 60 * sag });
+        const pull = Math.sin(Math.PI * K.prog(t, tPull, 0.7));
+        a += B.string(G, T.points, K.prog(t, tJoin, 1.2), { w: 8 + 7 * pull });
         T.points.forEach(
           ([m, v], i) => (a += B.pin(G, m, v, K.pop(t, tAc + i * 0.3), { needle: box })),
         );

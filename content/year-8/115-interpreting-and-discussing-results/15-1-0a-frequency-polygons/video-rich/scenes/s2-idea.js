@@ -40,6 +40,7 @@
         tName = S.said('It is called a'),
         tIs = S.said('It is a line'),
         tKeep = S.said('It is a useful'),
+        tWatch = S.said('Watch'),
         tPin = S.said('Put a pin'),
         tTie = S.said('Tie a string'),
         tPull = S.said('and pull it'),
@@ -123,18 +124,11 @@
         1 - W.fadeIn(t, tSo, 0.6),
         B.stacks(G, D.mega, (i) => B.landing(t, tMg + 0.7 + i * 0.25, D.mega.freq[i], 0.9), B.MEGA),
       );
-      const glow = T.classes.flatMap(([p, q], i) => [
-        [p, T.freq[i]],
-        [q, T.freq[i]],
-      ]);
-      a += g(
-        1 - W.fadeIn(t, tPin - 0.3),
-        G.join([[10, 0], ...glow, [50, 0]], K.prog(t, tKeep, 1.4), W.BRASS, { w: 12 }),
-      );
-      const tight = K.ease.io(K.prog(t, tPull, 0.7));
-      a += B.string(G, T.points, K.prog(t, tTie + 0.2, tPull - tTie - 0.2), {
-        bend: 60 * (1 - tight),
-      });
+      // under the name: the line itself, straight from middle to middle, until it is built with pins
+      a += g(1 - W.fadeIn(t, tWatch, 0.5), B.string(G, T.points, K.prog(t, tName + 0.2, 1.4)));
+      // the string is straight from the first moment; it thickens for a beat as it is pulled tight
+      const pull = Math.sin(Math.PI * K.prog(t, tPull, 0.7));
+      a += B.string(G, T.points, K.prog(t, tTie + 0.2, tPull - tTie - 0.2), { w: 8 + 7 * pull });
       T.points.forEach(
         ([m, v], i) => (a += B.pin(G, m, v, K.pop(t, tPin + 0.5 + i * 0.4), { needle: boxes })),
       );
