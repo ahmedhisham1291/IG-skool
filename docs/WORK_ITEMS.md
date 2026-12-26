@@ -417,6 +417,10 @@ Content work for Year 8 ran in its own numbering (lessons 1.1 to 1.4 and the les
 
 Decided by the owner on 26 December 2026; ADR 0127. W242: the record, up to 10 kids per parent, no free week. W243: kids an admin adds to their own account or under a parent, and parents invited by an admin. W244: an admin makes a kid Pro. W247 (after W244): an admin disables an account. W245: free lessons and the access rules. W246: seats and the choice of kids on the website, up to the payment provider. Each depends on the one before.
 
+## W280 Learner 8 chapter 14 from the book
+
+Questions, notes and the chapter exam of chapter 14 written again from the book's section: what the book does not teach is out, its missing kinds are in, reflections and rotations are two lessons each. Videos, labs and questions with a figure follow in later items.
+
 ## Held until after launch
 
 Video DRM, written answers marked by teachers, and more subjects.

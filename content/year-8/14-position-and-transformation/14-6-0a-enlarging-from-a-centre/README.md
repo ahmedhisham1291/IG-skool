@@ -1,10 +1,10 @@
-# Enlarging from a centre
+# Enlarging shapes
 
-One-topic lesson L8-14.6a (docs/adr/0112): Enlarge a shape by a whole-number scale factor from a centre.
+One-topic lesson L8-14.6a (docs/adr/0112): Enlarge a shape by a positive whole-number scale factor from a centre of enlargement.
 
 - Notes: a revision card, and 3 common mistakes.
-- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 16 written for it; kept from this lesson: `q01-origin-k2`, `s01-origin-k2`, `q02-k-from-lengths`, `q03-length-k4`, `q04-angle-same`, `q15-invariant-point`, `q06-centre-1-2`, `s03-centre-2-3`.
-- Chapter exam: 8 bank questions of this lesson in 4 slots of the chapter's `unit-test.json` (4 written for it; kept: `e01-origin-k2`, `e19-two-enlargements`, `e08-centre-3-2`, `e09-vertex-c`).
+- Quiz: 10 slots of 3 alternatives (docs/adr/0115): 30 questions.
+- Chapter exam: 8 bank questions in 4 slots of the chapter's `unit-test.json`.
 - No video or lab yet: they come in a later work item.
 
-All questions, solutions and texts are our own work, written from the topic and standard facts.
+All questions, solutions and texts are our own work.

@@ -3,8 +3,8 @@
   "version": 1,
   "lesson": {
     "title": "Reflecting shapes",
-    "summary": "Reflect a shape in a line such as y = x.",
-    "notes_md": "## Remember\n\nReflect each vertex: its image is the same distance from the **mirror line**, on the other side. Then join the image vertices.\n\n## Key points\n\n- ${x = a}$ is a vertical line and ${y = b}$ a horizontal line.\n- In ${x = a}$ only the $x$-coordinate changes; in ${y = b}$ only the $y$-coordinate.\n- In ${y = x}$ swap the coordinates: ${(5, 2) \\to (2, 5)}$.\n- In ${y = -x}$ swap and change both signs: ${(3, 1) \\to (-1, -3)}$.\n- A point on the mirror line does not move.\n\n## Example\n\n$(2, 6)$ in ${x = 5}$: $3$ units left of the line, so the image is $3$ units right: $(8, 6)$.\n\n## Watch out\n\nCheck which way the line goes: ${y = -1}$ is horizontal, so points move up or down.",
+    "summary": "Reflect a shape in a vertical or horizontal mirror line, and find the mirror line.",
+    "notes_md": "## Remember\n\nDraw the **mirror line** first. Then **reflect** each vertex: its image is the same distance from the line, on the other side. Join the image vertices.\n\n## Key points\n\n- ${x = 3}$ is a vertical line and ${y = 3}$ is a horizontal line.\n- A vertex on the mirror line does not move.\n- The mirror line is halfway between a vertex and its image.\n- It also works when the mirror line goes through the shape.\n\n## Example\n\nReflect $(2, 6)$ in ${x = 5}$: it is $3$ units left of the line, so the image is $3$ units right, $(8, 6)$.\n\n## Watch out\n\n${y = -1}$ is a horizontal line, so the vertices move up or down.",
     "mistakes": [
       {
         "wrong_md": "$(4, 2)$ reflected in ${y = -1}$ is $(-6, 2)$.",
@@ -12,90 +12,18 @@
         "right_md": "$(4, 2)$ is $3$ units above the line, so the image is $3$ units below: $(4, -4)$."
       },
       {
-        "wrong_md": "$(4, -1)$ reflected in ${y = x}$ is $(-4, 1)$.",
-        "why_md": "In ${y = x}$ the coordinates swap places and keep their signs.",
-        "right_md": "$(-1, 4)$"
+        "wrong_md": "$(5, 1)$ reflected in ${x = 3}$ is $(-5, 1)$.",
+        "why_md": "That is the reflection in the $y$-axis.",
+        "right_md": "$(5, 1)$ is $2$ units right of ${x = 3}$, so the image is $2$ units left: $(1, 1)$."
       },
       {
-        "wrong_md": "$(5, 1)$ reflected in ${x = 3}$ is $(-5, 1)$.",
-        "why_md": "That is the reflection in the $y$-axis, ${x = 0}$.",
-        "right_md": "$(5, 1)$ is $2$ units right of ${x = 3}$, so the image is $2$ units left: $(1, 1)$."
+        "wrong_md": "$(1, 4)$ moves to $(7, 4)$, so the mirror line is ${x = 6}$.",
+        "why_md": "$6$ is the distance between the points, not the line.",
+        "right_md": "The line is halfway between them: ${x = 4}$."
       }
     ]
   },
   "questions": [
-    {
-      "ref": "rf01-vertical-a",
-      "type": "exact",
-      "stem_md": "The point $A(1, 5)$ is reflected in the line $x = 3$. Write the coordinates of its image, $A^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(5,5)", "5,5", "A'(5,5)", "A'=(5,5)"]
-      },
-      "solution_md": "The line $x = 3$ is vertical. $A$ is $2$ units left of the line, because $1 - 3 = -2$. The image is the same distance on the other side: $3 + 2 = 5$.\n\nThe $y$-coordinate does not change, so $A^{\\prime}$ is **$(5, 5)$**. Reflecting in $y = 3$ instead would give $(1, 1)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "rf02-vertical-b",
-      "type": "exact",
-      "stem_md": "The point $B(6, 2)$ is reflected in the line $x = 4$. Write the coordinates of its image, $B^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(2,2)", "2,2", "B'(2,2)", "B'=(2,2)"]
-      },
-      "solution_md": "The line $x = 4$ is vertical. $B$ is $2$ units right of the line, because $6 - 4 = 2$. The image is the same distance on the other side: $4 - 2 = 2$.\n\nThe $y$-coordinate does not change, so $B^{\\prime}$ is **$(2, 2)$**. Reflecting in $y = 4$ instead would give $(6, 6)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "rf03-vertical-c",
-      "type": "exact",
-      "stem_md": "The point $C(2, 7)$ is reflected in the line $x = -1$. Write the coordinates of its image, $C^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(-4,7)", "-4,7", "C'(-4,7)", "C'=(-4,7)"]
-      },
-      "solution_md": "The line $x = -1$ is vertical. $C$ is $3$ units right of the line, because $2 - (-1) = 3$. The image is the same distance on the other side: $-1 - 3 = -4$.\n\nThe $y$-coordinate does not change, so $C^{\\prime}$ is **$(-4, 7)$**. Reflecting in $y = -1$ instead would give $(2, -9)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "rf04-horizontal-a",
-      "type": "exact",
-      "stem_md": "The point $D(3, 1)$ is reflected in the line $y = 4$. Write the coordinates of its image, $D^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(3,7)", "3,7", "D'(3,7)", "D'=(3,7)"]
-      },
-      "solution_md": "The line $y = 4$ is horizontal. $D$ is $3$ units below the line, because $1 - 4 = -3$. The image is the same distance on the other side: $4 + 3 = 7$.\n\nThe $x$-coordinate does not change, so $D^{\\prime}$ is **$(3, 7)$**. Reflecting in $x = 4$ instead would give $(5, 1)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "rf05-horizontal-b",
-      "type": "exact",
-      "stem_md": "The point $E(5, 6)$ is reflected in the line $y = 3$. Write the coordinates of its image, $E^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(5,0)", "5,0", "E'(5,0)", "E'=(5,0)"]
-      },
-      "solution_md": "The line $y = 3$ is horizontal. $E$ is $3$ units above the line, because $6 - 3 = 3$. The image is the same distance on the other side: $3 - 3 = 0$.\n\nThe $x$-coordinate does not change, so $E^{\\prime}$ is **$(5, 0)$**. Reflecting in $x = 3$ instead would give $(1, 6)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "rf06-horizontal-c",
-      "type": "exact",
-      "stem_md": "The point $F(-2, 1)$ is reflected in the line $y = -1$. Write the coordinates of its image, $F^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(-2,-3)", "-2,-3", "F'(-2,-3)", "F'=(-2,-3)"]
-      },
-      "solution_md": "The line $y = -1$ is horizontal. $F$ is $2$ units above the line, because $1 - (-1) = 2$. The image is the same distance on the other side: $-1 - 2 = -3$.\n\nThe $x$-coordinate does not change, so $F^{\\prime}$ is **$(-2, -3)$**. Reflecting in $x = -1$ instead would give $(0, 1)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
-    },
     {
       "ref": "rf07-line-a",
       "type": "mcq",
@@ -187,76 +115,418 @@
       "tags": ["level-1", "fluency", "equation of a line", "reflection", "mirror lines"]
     },
     {
-      "ref": "rf10-y-equals-x-a",
+      "ref": "rf01-vertical-a",
       "type": "exact",
-      "stem_md": "The point $G(5, 2)$ is reflected in the line $y = x$. Write the coordinates of its image, $G^{\\prime}$.",
+      "stem_md": "The point $A(1, 5)$ is reflected in the line $x = 3$. Write the coordinates of its image, $A^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(2,5)", "2,5", "G'(2,5)", "G'=(2,5)"]
+        "accepted": ["(5,5)", "5,5", "A'(5,5)", "A'=(5,5)"]
       },
-      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(5, 2) \\to (2, 5)$.\n\n$G^{\\prime}$ is **$(2, 5)$**. Check: the midpoint of $(5, 2)$ and $(2, 5)$ has equal coordinates, so it lies on the line $y = x$.",
+      "solution_md": "The line $x = 3$ is vertical. $A$ is $2$ units left of the line, because $1 - 3 = -2$. The image is the same distance on the other side: $3 + 2 = 5$.\n\nThe $y$-coordinate does not change, so $A^{\\prime}$ is **$(5, 5)$**. Reflecting in $y = 3$ instead would give $(1, 1)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
     },
     {
-      "ref": "rf11-y-equals-x-b",
+      "ref": "rf02-vertical-b",
       "type": "exact",
-      "stem_md": "The point $H(-3, 4)$ is reflected in the line $y = x$. Write the coordinates of its image, $H^{\\prime}$.",
+      "stem_md": "The point $B(6, 2)$ is reflected in the line $x = 4$. Write the coordinates of its image, $B^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(4,-3)", "4,-3", "H'(4,-3)", "H'=(4,-3)"]
+        "accepted": ["(2,2)", "2,2", "B'(2,2)", "B'=(2,2)"]
       },
-      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(-3, 4) \\to (4, -3)$.\n\n$H^{\\prime}$ is **$(4, -3)$**. Check: the midpoint of $(-3, 4)$ and $(4, -3)$ has equal coordinates, so it lies on the line $y = x$.",
+      "solution_md": "The line $x = 4$ is vertical. $B$ is $2$ units right of the line, because $6 - 4 = 2$. The image is the same distance on the other side: $4 - 2 = 2$.\n\nThe $y$-coordinate does not change, so $B^{\\prime}$ is **$(2, 2)$**. Reflecting in $y = 4$ instead would give $(6, 6)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
     },
     {
-      "ref": "rf12-y-equals-x-c",
+      "ref": "rf03-vertical-c",
       "type": "exact",
-      "stem_md": "The point $J(1, -6)$ is reflected in the line $y = x$. Write the coordinates of its image, $J^{\\prime}$.",
+      "stem_md": "The point $C(2, 7)$ is reflected in the line $x = -1$. Write the coordinates of its image, $C^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(-6,1)", "-6,1", "J'(-6,1)", "J'=(-6,1)"]
+        "accepted": ["(-4,7)", "-4,7", "C'(-4,7)", "C'=(-4,7)"]
       },
-      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(1, -6) \\to (-6, 1)$.\n\n$J^{\\prime}$ is **$(-6, 1)$**. Check: the midpoint of $(1, -6)$ and $(-6, 1)$ has equal coordinates, so it lies on the line $y = x$.",
+      "solution_md": "The line $x = -1$ is vertical. $C$ is $3$ units right of the line, because $2 - (-1) = 3$. The image is the same distance on the other side: $-1 - 3 = -4$.\n\nThe $y$-coordinate does not change, so $C^{\\prime}$ is **$(-4, 7)$**. Reflecting in $y = -1$ instead would give $(2, -9)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
     },
     {
-      "ref": "rf13-y-minus-x-a",
+      "ref": "rf04-horizontal-a",
       "type": "exact",
-      "stem_md": "The point $K(3, 1)$ is reflected in the line $y = -x$. Write the coordinates of its image, $K^{\\prime}$.",
+      "stem_md": "The point $D(3, 1)$ is reflected in the line $y = 4$. Write the coordinates of its image, $D^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(-1,-3)", "-1,-3", "K'(-1,-3)", "K'=(-1,-3)"]
+        "accepted": ["(3,7)", "3,7", "D'(3,7)", "D'=(3,7)"]
       },
-      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(3, 1) \\to (-1, -3)$.\n\n$K^{\\prime}$ is **$(-1, -3)$**. Swapping without changing the signs, $(1, 3)$, is the reflection in $y = x$.",
+      "solution_md": "The line $y = 4$ is horizontal. $D$ is $3$ units below the line, because $1 - 4 = -3$. The image is the same distance on the other side: $4 + 3 = 7$.\n\nThe $x$-coordinate does not change, so $D^{\\prime}$ is **$(3, 7)$**. Reflecting in $x = 4$ instead would give $(5, 1)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
     },
     {
-      "ref": "rf14-y-minus-x-b",
+      "ref": "rf05-horizontal-b",
       "type": "exact",
-      "stem_md": "The point $L(-2, 5)$ is reflected in the line $y = -x$. Write the coordinates of its image, $L^{\\prime}$.",
+      "stem_md": "The point $E(5, 6)$ is reflected in the line $y = 3$. Write the coordinates of its image, $E^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(-5,2)", "-5,2", "L'(-5,2)", "L'=(-5,2)"]
+        "accepted": ["(5,0)", "5,0", "E'(5,0)", "E'=(5,0)"]
       },
-      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(-2, 5) \\to (-5, 2)$.\n\n$L^{\\prime}$ is **$(-5, 2)$**. Swapping without changing the signs, $(5, -2)$, is the reflection in $y = x$.",
+      "solution_md": "The line $y = 3$ is horizontal. $E$ is $3$ units above the line, because $6 - 3 = 3$. The image is the same distance on the other side: $3 - 3 = 0$.\n\nThe $x$-coordinate does not change, so $E^{\\prime}$ is **$(5, 0)$**. Reflecting in $x = 3$ instead would give $(1, 6)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
     },
     {
-      "ref": "rf15-y-minus-x-c",
+      "ref": "rf06-horizontal-c",
       "type": "exact",
-      "stem_md": "The point $M(4, -3)$ is reflected in the line $y = -x$. Write the coordinates of its image, $M^{\\prime}$.",
+      "stem_md": "The point $F(-2, 1)$ is reflected in the line $y = -1$. Write the coordinates of its image, $F^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(3,-4)", "3,-4", "M'(3,-4)", "M'=(3,-4)"]
+        "accepted": ["(-2,-3)", "-2,-3", "F'(-2,-3)", "F'=(-2,-3)"]
       },
-      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(4, -3) \\to (3, -4)$.\n\n$M^{\\prime}$ is **$(3, -4)$**. Swapping without changing the signs, $(-3, 4)$, is the reflection in $y = x$.",
+      "solution_md": "The line $y = -1$ is horizontal. $F$ is $2$ units above the line, because $1 - (-1) = 2$. The image is the same distance on the other side: $-1 - 2 = -3$.\n\nThe $x$-coordinate does not change, so $F^{\\prime}$ is **$(-2, -3)$**. Reflecting in $x = -1$ instead would give $(0, 1)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "k-on-line-a",
+      "type": "mcq",
+      "stem_md": "A triangle has vertices $(2, 1)$, $(5, 3)$, $(6, 7)$. It is reflected in the line $x = 5$. Which vertex does not move?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(5, 3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(6, 7)$"
+        },
+        {
+          "id": "d",
+          "text_md": "Every vertex moves"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A point on the mirror line is its own image. $(5, 3)$ is on the line $x = 5$, so it does not move. The other two vertices are not on the line, so they move.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-on-line-b",
+      "type": "mcq",
+      "stem_md": "A triangle has vertices $(1, 2)$, $(4, 6)$, $(7, 0)$. It is reflected in the line $y = 2$. Which vertex does not move?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(4, 6)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(7, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(1, 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "Every vertex moves"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A point on the mirror line is its own image. $(1, 2)$ is on the line $y = 2$, so it does not move. The other two vertices are not on the line, so they move.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-on-line-c",
+      "type": "mcq",
+      "stem_md": "A triangle has vertices $(-3, 1)$, $(0, 5)$, $(2, 4)$. It is reflected in the line $x = 2$. Which vertex does not move?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-3, 1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(0, 5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "Every vertex moves"
+        },
+        {
+          "id": "d",
+          "text_md": "$(2, 4)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A point on the mirror line is its own image. $(2, 4)$ is on the line $x = 2$, so it does not move. The other two vertices are not on the line, so they move.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "rf22-mistake-axis",
+      "type": "mcq",
+      "stem_md": "Youssef reflects the point $(2, 3)$ in the line $y = -1$. He writes the image as $(-4, 3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Youssef is wrong: he reflected in $x = -1$. The image is $(2, -5)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Youssef is wrong: the image is $(2, -3)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Youssef is wrong: the image is $(-2, -3)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The line $y = -1$ is **horizontal**, so the $x$-coordinate stays $2$. The point is $4$ units above the line ($3 - (-1) = 4$), so the image is $4$ units below it: $-1 - 4 = -5$.\n\nThe image is $(2, -5)$. Youssef moved the point across instead, as if the line were $x = -1$. $(2, -3)$ is the reflection in the $x$-axis.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "k-wrong-line-a",
+      "type": "mcq",
+      "stem_md": "Layla reflects $(5, 1)$ in the line $x = 2$ and writes $(5, 3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Layla is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Layla used the line $y = 2$. The image is $(-1, 1)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Layla used the line $y = 2$. The image is $(-5, -1)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Layla went the wrong distance. The image is $(-2, 1)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$x = 2$ is a vertical line, so only the $x$-coordinate changes. The image is $(-1, 1)$. $(5, 3)$ is the image in $y = 2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+    },
+    {
+      "ref": "k-wrong-line-b",
+      "type": "mcq",
+      "stem_md": "Yassin reflects $(1, 6)$ in the line $y = 4$ and writes $(7, 6)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassin is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassin used the line $x = 4$. The image is $(-1, -6)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yassin used the line $x = 4$. The image is $(1, 2)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Yassin went the wrong distance. The image is $(1, 1)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$y = 4$ is a horizontal line, so only the $y$-coordinate changes. The image is $(1, 2)$. $(7, 6)$ is the image in $x = 4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+    },
+    {
+      "ref": "rf19-half-a",
+      "type": "exact",
+      "stem_md": "The point $N(1, 4)$ is reflected in the line $x = 2.5$. Write the coordinates of its image, $N^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(4,4)", "4,4", "N'(4,4)", "N'=(4,4)"]
+      },
+      "solution_md": "The line $x = 2.5$ is vertical. $N$ is $1.5$ units left of the line, because $1 - 2.5 = -1.5$. The image is the same distance on the other side: $2.5 + 1.5 = 4$.\n\nThe $y$-coordinate does not change, so $N^{\\prime}$ is **$(4, 4)$**. Reflecting in $y = 2.5$ instead would give $(1, 1)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "rf20-half-b",
+      "type": "exact",
+      "stem_md": "The point $P(3, 1)$ is reflected in the line $y = 3.5$. Write the coordinates of its image, $P^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(3,6)", "3,6", "P'(3,6)", "P'=(3,6)"]
+      },
+      "solution_md": "The line $y = 3.5$ is horizontal. $P$ is $2.5$ units below the line, because $1 - 3.5 = -2.5$. The image is the same distance on the other side: $3.5 + 2.5 = 6$.\n\nThe $x$-coordinate does not change, so $P^{\\prime}$ is **$(3, 6)$**. Reflecting in $x = 3.5$ instead would give $(4, 1)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "rf21-half-c",
+      "type": "exact",
+      "stem_md": "The point $Q(-2, 3)$ is reflected in the line $y = -0.5$. Write the coordinates of its image, $Q^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-2,-4)", "-2,-4", "Q'(-2,-4)", "Q'=(-2,-4)"]
+      },
+      "solution_md": "The line $y = -0.5$ is horizontal. $Q$ is $3.5$ units above the line, because $3 - (-0.5) = 3.5$. The image is the same distance on the other side: $-0.5 - 3.5 = -4$.\n\nThe $x$-coordinate does not change, so $Q^{\\prime}$ is **$(-2, -4)$**. Reflecting in $x = -0.5$ instead would give $(1, 3)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "k-through-a",
+      "type": "exact",
+      "stem_md": "A triangle has vertices $(2, 5)$, $(6, 1)$, $(4, 7)$. The mirror line $x = 3$ goes through the triangle. Write the coordinates of the image of the vertex $(2, 5)$.",
+      "answer_key": {
+        "accepted": ["(4,5)", "4,5"]
+      },
+      "solution_md": "Take each vertex in turn, even when the mirror line goes through the shape. $(2, 5)$ is $1$ from the line, so its image is the same distance on the other side: **$(4, 5)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-through-b",
+      "type": "exact",
+      "stem_md": "A triangle has vertices $(1, 6)$, $(5, 5)$, $(3, 2)$. The mirror line $y = 4$ goes through the triangle. Write the coordinates of the image of the vertex $(1, 6)$.",
+      "answer_key": {
+        "accepted": ["(1,2)", "1,2"]
+      },
+      "solution_md": "Take each vertex in turn, even when the mirror line goes through the shape. $(1, 6)$ is $2$ from the line, so its image is the same distance on the other side: **$(1, 2)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-through-c",
+      "type": "exact",
+      "stem_md": "A triangle has vertices $(5, 0)$, $(2, 3)$, $(7, 6)$. The mirror line $x = 4$ goes through the triangle. Write the coordinates of the image of the vertex $(5, 0)$.",
+      "answer_key": {
+        "accepted": ["(3,0)", "3,0"]
+      },
+      "solution_md": "Take each vertex in turn, even when the mirror line goes through the shape. $(5, 0)$ is $1$ from the line, so its image is the same distance on the other side: **$(3, 0)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-mirror-line-a",
+      "type": "mcq",
+      "stem_md": "A shape is reflected in a vertical mirror line. Its vertex $(1, 3)$ moves to $(7, 3)$. What is the equation of the mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The mirror line is halfway between a vertex and its image. Halfway between $1$ and $7$ is $4$, so the line is $x = 4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-mirror-line-b",
+      "type": "mcq",
+      "stem_md": "A shape is reflected in a horizontal mirror line. Its vertex $(2, 7)$ moves to $(2, -1)$. What is the equation of the mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The mirror line is halfway between a vertex and its image. Halfway between $7$ and $-1$ is $3$, so the line is $y = 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-mirror-line-c",
+      "type": "mcq",
+      "stem_md": "A shape is reflected in a vertical mirror line. Its vertex $(-5, 2)$ moves to $(3, 2)$. What is the equation of the mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = -1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = -1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The mirror line is halfway between a vertex and its image. Halfway between $-5$ and $3$ is $-1$, so the line is $x = -1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
     },
     {
       "ref": "rf16-which-line-a",
@@ -319,151 +589,145 @@
       "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"]
     },
     {
-      "ref": "rf18-which-line-c",
+      "ref": "k-which-line-c",
       "type": "mcq",
-      "stem_md": "Triangle $A$ has vertices $(4, 1)$, $(6, 1)$, $(6, 2)$. Triangle $B$ has vertices $(1, 4)$, $(1, 6)$, $(2, 6)$, in the same order. $B$ is a reflection of $A$. What is the equation of the mirror line?",
+      "stem_md": "Triangle $A$ has vertices $(-4, 1)$, $(-2, 1)$, $(-2, 6)$. Triangle $B$ has vertices $(6, 1)$, $(4, 1)$, $(4, 6)$, in the same order. $B$ is a reflection of $A$. What is the equation of the mirror line?",
       "options": [
         {
           "id": "a",
-          "text_md": "$y = -x$"
-        },
-        {
-          "id": "b",
-          "text_md": "$y = x$"
-        },
-        {
-          "id": "c",
-          "text_md": "$x = 4$"
-        },
-        {
-          "id": "d",
           "text_md": "$y = 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Halfway between $(-2, 1)$ and $(4, 1)$ is $(1, 1)$. Halfway between $(-4, 1)$ and $(6, 1)$ is $(1, 1)$ too. The mirror line is vertical through $x = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-is-it-a",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(1, 5)$. Triangle $B$ has vertices $(7, 1)$, $(5, 1)$, $(7, 5)$, in the same order. Is $B$ a reflection of $A$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, it is a translation"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, in the line $x = 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, in the line $x = 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, in the line $y = 4$"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Each image vertex has the coordinates of its object vertex swapped: $(4, 1) \\to (1, 4)$. That is a reflection in **$y = x$**.",
+      "solution_md": "Matching vertices are the same distance from $x = 4$ on opposite sides: for example $(1, 1)$ and $(7, 1)$. So it is a reflection in $x = 4$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"]
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
     },
     {
-      "ref": "rf19-half-a",
-      "type": "exact",
-      "stem_md": "The point $N(1, 4)$ is reflected in the line $x = 2.5$. Write the coordinates of its image, $N^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(4,4)", "4,4", "N'(4,4)", "N'=(4,4)"]
-      },
-      "solution_md": "The line $x = 2.5$ is vertical. $N$ is $1.5$ units left of the line, because $1 - 2.5 = -1.5$. The image is the same distance on the other side: $2.5 + 1.5 = 4$.\n\nThe $y$-coordinate does not change, so $N^{\\prime}$ is **$(4, 4)$**. Reflecting in $y = 2.5$ instead would give $(1, 1)$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "rf20-half-b",
-      "type": "exact",
-      "stem_md": "The point $P(3, 1)$ is reflected in the line $y = 3.5$. Write the coordinates of its image, $P^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(3,6)", "3,6", "P'(3,6)", "P'=(3,6)"]
-      },
-      "solution_md": "The line $y = 3.5$ is horizontal. $P$ is $2.5$ units below the line, because $1 - 3.5 = -2.5$. The image is the same distance on the other side: $3.5 + 2.5 = 6$.\n\nThe $x$-coordinate does not change, so $P^{\\prime}$ is **$(3, 6)$**. Reflecting in $x = 3.5$ instead would give $(4, 1)$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "rf21-half-c",
-      "type": "exact",
-      "stem_md": "The point $Q(-2, 3)$ is reflected in the line $y = -0.5$. Write the coordinates of its image, $Q^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(-2,-4)", "-2,-4", "Q'(-2,-4)", "Q'=(-2,-4)"]
-      },
-      "solution_md": "The line $y = -0.5$ is horizontal. $Q$ is $3.5$ units above the line, because $3 - (-0.5) = 3.5$. The image is the same distance on the other side: $-0.5 - 3.5 = -4$.\n\nThe $x$-coordinate does not change, so $Q^{\\prime}$ is **$(-2, -4)$**. Reflecting in $x = -0.5$ instead would give $(1, 3)$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "rf22-mistake-axis",
+      "ref": "k-is-it-b",
       "type": "mcq",
-      "stem_md": "Kareem reflects the point $(2, 3)$ in the line $y = -1$. He writes the image as $(-4, 3)$. Which statement is correct?",
+      "stem_md": "Triangle $A$ has vertices $(2, 1)$, $(4, 1)$, $(2, 4)$. Triangle $B$ has vertices $(8, 1)$, $(10, 1)$, $(8, 4)$, in the same order. Is $B$ a reflection of $A$?",
       "options": [
         {
           "id": "a",
-          "text_md": "Kareem is right."
+          "text_md": "Yes, in the line $x = 5$"
         },
         {
           "id": "b",
-          "text_md": "Kareem is wrong: he reflected in $x = -1$. The image is $(2, -5)$."
+          "text_md": "Yes, in the line $y = 1$"
         },
         {
           "id": "c",
-          "text_md": "Kareem is wrong: the image is $(2, -3)$."
+          "text_md": "No, it is a translation"
         },
         {
           "id": "d",
-          "text_md": "Kareem is wrong: the image is $(-2, -3)$."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "The line $y = -1$ is **horizontal**, so the $x$-coordinate stays $2$. The point is $4$ units above the line ($3 - (-1) = 4$), so the image is $4$ units below it: $-1 - 4 = -5$.\n\nThe image is $(2, -5)$. Kareem moved the point across instead, as if the line were $x = -1$. $(2, -3)$ is the reflection in the $x$-axis.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "find the mistake", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "rf23-mistake-swap",
-      "type": "mcq",
-      "stem_md": "Nour reflects the point $(3, -2)$ in the line $y = x$. She writes the image as $(-3, 2)$. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Nour is right."
-        },
-        {
-          "id": "b",
-          "text_md": "Nour is wrong: the image is $(2, -3)$."
-        },
-        {
-          "id": "c",
-          "text_md": "Nour is wrong: she changed the signs. In $y = x$ the coordinates swap, so the image is $(-2, 3)$."
-        },
-        {
-          "id": "d",
-          "text_md": "Nour is wrong: the image is $(3, 2)$."
+          "text_md": "Yes, in the line $y = x$"
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "In the line $y = x$, the coordinates **swap places** and keep their signs: $(3, -2) \\to (-2, 3)$.\n\nNour changed both signs, which is a half turn about the origin, not this reflection. $(2, -3)$ is the reflection in $y = -x$.",
+      "solution_md": "Every vertex moves by the same column vector $\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}$, and the triangle still faces the same way. So it is a translation, not a reflection.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "reflection", "mirror lines"]
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
+    },
+    {
+      "ref": "k-is-it-c",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 5)$, $(4, 5)$, $(4, 7)$. Triangle $B$ has vertices $(1, 1)$, $(4, 1)$, $(4, -1)$, in the same order. Is $B$ a reflection of $A$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, it is a translation"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, in the line $y = 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, in the line $x = 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, in the line $y = 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Matching vertices are the same distance from $y = 3$ on opposite sides: for example $(1, 5)$ and $(1, 1)$. So it is a reflection in $y = 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
     },
     {
       "ref": "rf24-mistake-on-line",
       "type": "mcq",
-      "stem_md": "A triangle has vertices $(2, 3)$, $(6, 3)$ and $(4, 0)$. Sami reflects it in the line $y = 3$. He says every vertex moves. Which statement is correct?",
+      "stem_md": "A triangle has vertices $(2, 3)$, $(6, 3)$ and $(4, 0)$. Ahmed reflects it in the line $y = 3$. He says every vertex moves. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Sami is wrong: $(2, 3)$ and $(6, 3)$ are on the mirror line, so they stay where they are. Only $(4, 0)$ moves, to $(4, 6)$."
+          "text_md": "Ahmed is wrong: $(2, 3)$ and $(6, 3)$ are on the mirror line, so they stay where they are. Only $(4, 0)$ moves, to $(4, 6)$."
         },
         {
           "id": "b",
-          "text_md": "Sami is right: every vertex moves."
+          "text_md": "Ahmed is right: every vertex moves."
         },
         {
           "id": "c",
-          "text_md": "Sami is wrong: only $(4, 0)$ stays where it is."
+          "text_md": "Ahmed is wrong: only $(4, 0)$ stays where it is."
         },
         {
           "id": "d",
-          "text_md": "Sami is wrong: no vertex moves, because the triangle touches the mirror line."
+          "text_md": "Ahmed is wrong: no vertex moves, because the triangle touches the mirror line."
         }
       ],
       "answer_key": {
@@ -497,30 +761,6 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "x14-rf-y-minus-x-a",
-      "type": "exact",
-      "stem_md": "The point $T(-4, -1)$ is reflected in the line $y = -x$. Write the coordinates of its image, $T^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(1,4)", "1,4", "T'(1,4)", "T'=(1,4)"]
-      },
-      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(-4, -1) \\to (1, 4)$.\n\n$T^{\\prime}$ is **$(1, 4)$**. Swapping without changing the signs, $(-1, -4)$, is the reflection in $y = x$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "x14-rf-y-minus-x-b",
-      "type": "exact",
-      "stem_md": "The point $U(2, 6)$ is reflected in the line $y = -x$. Write the coordinates of its image, $U^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(-6,-2)", "-6,-2", "U'(-6,-2)", "U'=(-6,-2)"]
-      },
-      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(2, 6) \\to (-6, -2)$.\n\n$U^{\\prime}$ is **$(-6, -2)$**. Swapping without changing the signs, $(6, 2)$, is the reflection in $y = x$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
     },
     {
       "ref": "x14-rf-which-line-a",
@@ -583,6 +823,66 @@
       "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"]
     },
     {
+      "ref": "k-x-is-it-a",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(2, 2)$, $(4, 2)$, $(2, 6)$. Triangle $B$ has vertices $(8, 2)$, $(6, 2)$, $(8, 6)$, in the same order. Is $B$ a reflection of $A$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, in the line $x = 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "No, it is a translation"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, in the line $x = 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, in the line $y = 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Matching vertices are the same distance from $x = 5$ on opposite sides: for example $(2, 2)$ and $(8, 2)$. So it is a reflection in $x = 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
+    },
+    {
+      "ref": "k-x-is-it-b",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 6)$, $(3, 6)$, $(3, 9)$. Triangle $B$ has vertices $(1, 2)$, $(3, 2)$, $(3, -1)$, in the same order. Is $B$ a reflection of $A$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, it is a translation"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, in the line $y = 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, in the line $y = 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, in the line $x = 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Matching vertices are the same distance from $y = 4$ on opposite sides: for example $(1, 6)$ and $(1, 2)$. So it is a reflection in $y = 4$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
+    },
+    {
       "ref": "x14-rf-half-a",
       "type": "exact",
       "stem_md": "The point $V(6, 2)$ is reflected in the line $x = 4.5$. Write the coordinates of its image, $V^{\\prime}$.",
@@ -605,130 +905,130 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "x14-rf-y-equals-x-a",
-      "type": "exact",
-      "stem_md": "The point $X(-5, 2)$ is reflected in the line $y = x$. Write the coordinates of its image, $X^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(2,-5)", "2,-5", "X'(2,-5)", "X'=(2,-5)"]
-      },
-      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(-5, 2) \\to (2, -5)$.\n\n$X^{\\prime}$ is **$(2, -5)$**. Check: the midpoint of $(-5, 2)$ and $(2, -5)$ has equal coordinates, so it lies on the line $y = x$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
-    },
-    {
-      "ref": "x14-rf-y-equals-x-b",
-      "type": "exact",
-      "stem_md": "The point $Y(3, -7)$ is reflected in the line $y = x$. Write the coordinates of its image, $Y^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(-7,3)", "-7,3", "Y'(-7,3)", "Y'=(-7,3)"]
-      },
-      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(3, -7) \\to (-7, 3)$.\n\n$Y^{\\prime}$ is **$(-7, 3)$**. Check: the midpoint of $(3, -7)$ and $(-7, 3)$ has equal coordinates, so it lies on the line $y = x$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
     }
   ],
   "quiz": {
     "title": "Reflecting shapes: quiz",
     "questions": [
       {
-        "ref": "rf01-vertical-a",
-        "slot": 1
-      },
-      {
-        "ref": "rf02-vertical-b",
-        "slot": 1
-      },
-      {
-        "ref": "rf03-vertical-c",
-        "slot": 1
-      },
-      {
-        "ref": "rf04-horizontal-a",
-        "slot": 2
-      },
-      {
-        "ref": "rf05-horizontal-b",
-        "slot": 2
-      },
-      {
-        "ref": "rf06-horizontal-c",
-        "slot": 2
-      },
-      {
         "ref": "rf07-line-a",
-        "slot": 3
+        "slot": 1
       },
       {
         "ref": "rf08-line-b",
-        "slot": 3
+        "slot": 1
       },
       {
         "ref": "rf09-line-c",
+        "slot": 1
+      },
+      {
+        "ref": "rf01-vertical-a",
+        "slot": 2
+      },
+      {
+        "ref": "rf02-vertical-b",
+        "slot": 2
+      },
+      {
+        "ref": "rf03-vertical-c",
+        "slot": 2
+      },
+      {
+        "ref": "rf04-horizontal-a",
         "slot": 3
       },
       {
-        "ref": "rf10-y-equals-x-a",
+        "ref": "rf05-horizontal-b",
+        "slot": 3
+      },
+      {
+        "ref": "rf06-horizontal-c",
+        "slot": 3
+      },
+      {
+        "ref": "k-on-line-a",
         "slot": 4
       },
       {
-        "ref": "rf11-y-equals-x-b",
+        "ref": "k-on-line-b",
         "slot": 4
       },
       {
-        "ref": "rf12-y-equals-x-c",
+        "ref": "k-on-line-c",
         "slot": 4
-      },
-      {
-        "ref": "rf13-y-minus-x-a",
-        "slot": 5
-      },
-      {
-        "ref": "rf14-y-minus-x-b",
-        "slot": 5
-      },
-      {
-        "ref": "rf15-y-minus-x-c",
-        "slot": 5
-      },
-      {
-        "ref": "rf16-which-line-a",
-        "slot": 6
-      },
-      {
-        "ref": "rf17-which-line-b",
-        "slot": 6
-      },
-      {
-        "ref": "rf18-which-line-c",
-        "slot": 6
-      },
-      {
-        "ref": "rf19-half-a",
-        "slot": 7
-      },
-      {
-        "ref": "rf20-half-b",
-        "slot": 7
-      },
-      {
-        "ref": "rf21-half-c",
-        "slot": 7
       },
       {
         "ref": "rf22-mistake-axis",
+        "slot": 5
+      },
+      {
+        "ref": "k-wrong-line-a",
+        "slot": 5
+      },
+      {
+        "ref": "k-wrong-line-b",
+        "slot": 5
+      },
+      {
+        "ref": "rf19-half-a",
+        "slot": 6
+      },
+      {
+        "ref": "rf20-half-b",
+        "slot": 6
+      },
+      {
+        "ref": "rf21-half-c",
+        "slot": 6
+      },
+      {
+        "ref": "k-through-a",
+        "slot": 7
+      },
+      {
+        "ref": "k-through-b",
+        "slot": 7
+      },
+      {
+        "ref": "k-through-c",
+        "slot": 7
+      },
+      {
+        "ref": "k-mirror-line-a",
         "slot": 8
       },
       {
-        "ref": "rf23-mistake-swap",
+        "ref": "k-mirror-line-b",
         "slot": 8
       },
       {
-        "ref": "rf24-mistake-on-line",
+        "ref": "k-mirror-line-c",
         "slot": 8
+      },
+      {
+        "ref": "rf16-which-line-a",
+        "slot": 9
+      },
+      {
+        "ref": "rf17-which-line-b",
+        "slot": 9
+      },
+      {
+        "ref": "k-which-line-c",
+        "slot": 9
+      },
+      {
+        "ref": "k-is-it-a",
+        "slot": 10
+      },
+      {
+        "ref": "k-is-it-b",
+        "slot": 10
+      },
+      {
+        "ref": "k-is-it-c",
+        "slot": 10
       }
     ]
   }

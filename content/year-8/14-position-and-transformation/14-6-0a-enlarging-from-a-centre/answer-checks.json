@@ -1,79 +1,47 @@
 {
-  "q01-origin-k2": {
-    "right": ["(6, 2)", "(6,2)", "6, 2", "A'(6, 2)", "A′(6, 2)", "A' = (6, 2)"],
-    "wrong": ["(5, 3)", "(2, 6)", "(3, 1)"]
-  },
   "q02-k-from-lengths": {
     "right": ["3", "×3", "x3", "3x", "3 times", "scale factor 3", "SF = 3", "k = 3"],
     "wrong": ["8", "4", "48", "×8", "x4", "8 times", "scale factor 8", "1/3"]
+  },
+  "en14-k-from-lengths": {
+    "right": ["5", "×5", "scale factor 5"],
+    "wrong": ["32"]
+  },
+  "en01-k-from-lengths": {
+    "right": ["4", "×4", "scale factor 4"],
+    "wrong": ["18"]
   },
   "q03-length-k4": {
     "right": ["20", "20 cm", "20cm"],
     "wrong": ["9", "1.25", "80"]
   },
+  "en02-length-k3": {
+    "right": ["21", "21 cm"],
+    "wrong": ["10"]
+  },
+  "en03-length-k2": {
+    "right": ["18", "18 cm"],
+    "wrong": ["11"]
+  },
   "q04-angle-same": {
     "right": ["35", "35°", "35 degrees"],
     "wrong": ["105", "38", "70"]
   },
-  "q05-where-image": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
+  "en15-angle-same": {
+    "right": ["64", "64°", "64 degrees"],
+    "wrong": ["320", "69"]
   },
-  "q06-centre-1-2": {
-    "right": ["(4, 5)", "(4,5)", "4, 5", "P'(4, 5)", "P′(4, 5)", "P' = (4, 5)"],
-    "wrong": ["(6, 9)", "(5, 6)", "(3, 3)"]
+  "en04-angle-same": {
+    "right": ["118", "118°", "118 degrees"],
+    "wrong": ["472", "122"]
   },
-  "q13-centre-inside": {
-    "right": ["(2, 6)", "(2,6)", "2, 6"],
-    "wrong": ["(6, 10)", "(6, 6)", "(2, 5)"]
-  },
-  "e15-what-changes": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
+  "q01-origin-k2": {
+    "right": ["(6, 2)", "(6,2)", "6, 2", "A'(6, 2)", "A′(6, 2)", "A' = (6, 2)"],
+    "wrong": ["(5, 3)", "(2, 6)", "(3, 1)"]
   },
   "s01-origin-k2": {
     "right": ["(10, 4)", "(10,4)", "10, 4"],
     "wrong": ["(7, 4)", "(4, 10)", "(10, 2)"]
-  },
-  "s03-centre-2-3": {
-    "right": ["(5, 9)", "(5,9)", "5, 9"],
-    "wrong": ["(9, 15)", "(3, 6)", "(6, 11)"]
-  },
-  "q15-invariant-point": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "e01-origin-k2": {
-    "right": ["(8, 6)", "(8,6)", "8, 6", "A'(8, 6)", "A′(8, 6)", "A' = (8, 6)"],
-    "wrong": ["(6, 5)", "(6, 8)", "(4, 3)"]
-  },
-  "e02-k-from-lengths": {
-    "right": ["5", "×5", "x5", "5x", "5 times", "scale factor 5", "scale factor of 5"],
-    "wrong": ["12", "45", "3", "×12", "12 times", "x 1/5", "1/5"]
-  },
-  "e03-angle-same": {
-    "right": ["72", "72°", "72 degrees"],
-    "wrong": ["144", "74", "36"]
-  },
-  "e05-centre-2-1": {
-    "right": ["(6, 3)", "(6,3)", "6, 3"],
-    "wrong": ["(8, 4)", "(4, 2)", "(6, 4)"]
-  },
-  "e08-centre-3-2": {
-    "right": ["(6, 8)", "(6,8)", "6, 8", "B'(6, 8)", "B′(6, 8)", "B' = (6, 8)"],
-    "wrong": ["(12, 12)", "(7, 10)", "(3, 6)"]
-  },
-  "e09-vertex-c": {
-    "right": ["(7, 8)", "(7,8)", "7, 8", "C'(7, 8)", "C′(7, 8)", "C' = (7, 8)"],
-    "wrong": ["(9, 12)", "(9, 10)", "(8, 7)"]
-  },
-  "e11-k-from-coords": {
-    "right": ["3", "×3", "x 3", "3x", "3 times", "scale factor 3"],
-    "wrong": ["4", "2", "6", "×4", "x6", "6 times"]
-  },
-  "e19-two-enlargements": {
-    "right": ["6", "6 cm"],
-    "wrong": ["5", "3", "7"]
   },
   "en13-origin-k2": {
     "right": [
@@ -90,37 +58,9 @@
     ],
     "wrong": ["(8, 3)", "(2, 12)", "(-12, -2)"]
   },
-  "en14-k-from-lengths": {
-    "right": ["5", "×5", "scale factor 5"],
-    "wrong": ["32"]
-  },
-  "en01-k-from-lengths": {
-    "right": ["4", "×4", "scale factor 4"],
-    "wrong": ["18"]
-  },
-  "en02-length-k3": {
-    "right": ["21", "21 cm"],
-    "wrong": ["10"]
-  },
-  "en03-length-k2": {
-    "right": ["18", "18 cm"],
-    "wrong": ["11"]
-  },
-  "en15-angle-same": {
-    "right": ["64", "64°", "64 degrees"],
-    "wrong": ["320", "69"]
-  },
-  "en04-angle-same": {
-    "right": ["118", "118°", "118 degrees"],
-    "wrong": ["472", "122"]
-  },
-  "en09-no-invariant": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
-  "en05-invariant-vertex": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
+  "q06-centre-1-2": {
+    "right": ["(4, 5)", "(4,5)", "4, 5", "P'(4, 5)", "P′(4, 5)", "P' = (4, 5)"],
+    "wrong": ["(6, 9)", "(5, 6)", "(3, 3)"]
   },
   "en16-centre-2-1": {
     "right": [
@@ -152,6 +92,34 @@
     ],
     "wrong": ["(6, 8)", "(7, 8)", "(6, 5)", "(-5, -6)"]
   },
+  "k-distance-a": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "k-distance-b": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-distance-c": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "q15-invariant-point": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "en09-no-invariant": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "en05-invariant-vertex": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "s03-centre-2-3": {
+    "right": ["(5, 9)", "(5,9)", "5, 9"],
+    "wrong": ["(9, 15)", "(3, 6)", "(6, 11)"]
+  },
   "en17-centre-k3": {
     "right": [
       "(5,8)",
@@ -182,17 +150,49 @@
     ],
     "wrong": ["(10, 4)", "(7, 4)", "(13, 4)", "(3, 9)", "(-9, -3)"]
   },
-  "en10-find-centre-a": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
+  "k-centre-lines-a": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
   },
-  "en11-find-centre-b": {
+  "k-centre-lines-b": {
     "right": ["d"],
     "wrong": ["a", "b", "c"]
   },
-  "en12-find-centre-c": {
+  "k-centre-lines-c": {
     "right": ["a"],
     "wrong": ["b", "c", "d"]
+  },
+  "k-counter-a": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-counter-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "k-counter-c": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "e02-k-from-lengths": {
+    "right": ["5", "×5", "x5", "5x", "5 times", "scale factor 5", "scale factor of 5"],
+    "wrong": ["12", "45", "3", "×12", "12 times", "x 1/5", "1/5"]
+  },
+  "e03-angle-same": {
+    "right": ["72", "72°", "72 degrees"],
+    "wrong": ["144", "74", "36"]
+  },
+  "e05-centre-2-1": {
+    "right": ["(6, 3)", "(6,3)", "6, 3"],
+    "wrong": ["(8, 4)", "(4, 2)", "(6, 4)"]
+  },
+  "e11-k-from-coords": {
+    "right": ["3", "×3", "x 3", "3x", "3 times", "scale factor 3"],
+    "wrong": ["4", "2", "6", "×4", "x6", "6 times"]
+  },
+  "e01-origin-k2": {
+    "right": ["(8, 6)", "(8,6)", "8, 6", "A'(8, 6)", "A′(8, 6)", "A' = (8, 6)"],
+    "wrong": ["(6, 5)", "(6, 8)", "(4, 3)"]
   },
   "x14-en-origin-a": {
     "right": [
@@ -209,16 +209,28 @@
     ],
     "wrong": ["(5, 6)", "(9, 6)", "(-6, -9)"]
   },
-  "x14-en-two-forward": {
-    "right": ["12", "12 cm"],
-    "wrong": ["7", "10"]
+  "k-x-centre-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
-  "x14-en-find-centre-a": {
+  "k-x-centre-b": {
     "right": ["c"],
     "wrong": ["a", "b", "d"]
   },
-  "x14-en-find-centre-b": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
+  "k-x-counter-a": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "k-x-counter-b": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "e08-centre-3-2": {
+    "right": ["(6, 8)", "(6,8)", "6, 8", "B'(6, 8)", "B′(6, 8)", "B' = (6, 8)"],
+    "wrong": ["(12, 12)", "(7, 10)", "(3, 6)"]
+  },
+  "e09-vertex-c": {
+    "right": ["(7, 8)", "(7,8)", "7, 8", "C'(7, 8)", "C′(7, 8)", "C' = (7, 8)"],
+    "wrong": ["(9, 12)", "(9, 10)", "(8, 7)"]
   }
 }

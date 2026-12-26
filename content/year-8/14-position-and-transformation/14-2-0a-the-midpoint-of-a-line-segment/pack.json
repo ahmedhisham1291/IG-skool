@@ -3,8 +3,8 @@
   "version": 1,
   "lesson": {
     "title": "The midpoint of a line segment",
-    "summary": "Find the midpoint of a line segment from its end points.",
-    "notes_md": "## Remember\n\nThe **midpoint** of a line segment is halfway between its end points: add the coordinates and halve.\n\n$$\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$$\n\n## Key points\n\n- Work out the $x$-coordinate and the $y$-coordinate separately.\n- Each one is the mean of the two end coordinates.\n- Take care with the signs of negative coordinates.\n- A midpoint may have halves, such as $(6\\tfrac{1}{2}, 6)$.\n- The other end: repeat the move from one end to the midpoint.\n\n## Example\n\n$(9, 5)$ and $(-3, -1)$: ${\\frac{9 + (-3)}{2} = 3}$ and ${\\frac{5 + (-1)}{2} = 2}$, so the midpoint is $(3, 2)$.\n\n## Watch out\n\nHalving the differences gives the move to the midpoint, not the midpoint itself.",
+    "summary": "Work out the midpoint of a line segment, and one end from the other end and the midpoint.",
+    "notes_md": "## Remember\n\nThe **midpoint** of a line segment is halfway between its end points. Each coordinate is the **mean** of the two end coordinates.\n\n$$\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$$\n\n## Key points\n\n- On a grid: do half of the move across and half of the move up or down.\n- Add in any order; the mean is the same.\n- A midpoint may have halves, such as $(6\\tfrac{1}{2}, 6)$.\n- The other end: repeat the move from one end to the midpoint.\n\n## Example\n\n$(9, 5)$ and $(-3, -1)$: ${\\frac{9 + (-3)}{2} = 3}$ and ${\\frac{5 + (-1)}{2} = 2}$. The midpoint is $(3, 2)$.\n\n## Watch out\n\nHalf of the difference is only the move from one end, not the midpoint.",
     "mistakes": [
       {
         "wrong_md": "$(1, 2)$ and $(7, 10)$: the midpoint is $(3, 4)$.",
@@ -18,7 +18,7 @@
       },
       {
         "wrong_md": "Midpoint $(5, 2)$ and one end $(1, 4)$: the other end is $(3, 3)$.",
-        "why_md": "That is the midpoint of the end and the midpoint.",
+        "why_md": "That is halfway between the end and the midpoint.",
         "right_md": "From $(1, 4)$ to $(5, 2)$ is $4$ right and $2$ down. Again from $(5, 2)$: $(9, 0)$."
       }
     ]
@@ -59,6 +59,42 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "horizontal", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "k-half-the-move-a",
+      "type": "exact",
+      "stem_md": "To go from $P(1, 2)$ to $Q$ you go $6$ squares right and $4$ squares up. Write the coordinates of the midpoint of $PQ$.",
+      "answer_key": {
+        "accepted": ["(4,4)", "4,4"]
+      },
+      "solution_md": "Do half of each move from $P$: $3$ squares right and $2$ squares up. The midpoint is **$(4, 4)$**. The whole move would take you to $Q$, not to the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint"]
+    },
+    {
+      "ref": "k-half-the-move-b",
+      "type": "exact",
+      "stem_md": "To go from $P(-3, 5)$ to $Q$ you go $8$ squares right and $2$ squares down. Write the coordinates of the midpoint of $PQ$.",
+      "answer_key": {
+        "accepted": ["(1,4)", "1,4"]
+      },
+      "solution_md": "Do half of each move from $P$: $4$ squares right and $1$ squares down. The midpoint is **$(1, 4)$**. The whole move would take you to $Q$, not to the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint"]
+    },
+    {
+      "ref": "k-half-the-move-c",
+      "type": "exact",
+      "stem_md": "To go from $P(4, -1)$ to $Q$ you go $6$ squares left and $6$ squares up. Write the coordinates of the midpoint of $PQ$.",
+      "answer_key": {
+        "accepted": ["(1,2)", "1,2"]
+      },
+      "solution_md": "Do half of each move from $P$: $3$ squares left and $3$ squares up. The midpoint is **$(1, 2)$**. The whole move would take you to $Q$, not to the midpoint.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "midpoint"]
     },
     {
       "ref": "mp04-means-a",
@@ -220,31 +256,121 @@
       "tags": ["level-2", "fluency", "negative numbers", "midpoint", "coordinates"]
     },
     {
-      "ref": "mp13-mistake-a",
+      "ref": "k-order-a",
       "type": "mcq",
-      "stem_md": "Rania finds the midpoint of the line segment joining $(2, 3)$ and $(8, 9)$. Rania subtracts the coordinates and halves them: $\\frac{8 - 2}{2} = 3$ and $\\frac{9 - 3}{2} = 3$, so the midpoint is $(3, 3)$. Which statement is correct?",
+      "stem_md": "Talia and Ahmed work out the midpoint of the line segment joining $(-7, 2)$ and $(3, 6)$. For the $x$-coordinate, Talia adds $-7 + 3$ and Ahmed adds $3 + (-7)$. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Rania is right."
+          "text_md": "Only Talia is right: start with the first point."
         },
         {
           "id": "b",
-          "text_md": "Rania is wrong: the midpoint is $(5, 6)$."
+          "text_md": "Both get $-4$, so both midpoints have $x = -2$."
         },
         {
           "id": "c",
-          "text_md": "Rania is wrong: the midpoint is $(10, 12)$."
+          "text_md": "Only Ahmed is right: start with the second point."
         },
         {
           "id": "d",
-          "text_md": "Rania is wrong: the midpoint is $(6, 5)$."
+          "text_md": "Both are wrong: subtract the $x$-coordinates."
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Halving the differences gives the move from $(2, 3)$ to the midpoint, not the midpoint itself. Add the coordinates instead: $\\frac{2 + 8}{2} = \\frac{10}{2} = 5$ and $\\frac{3 + 9}{2} = \\frac{12}{2} = 6$.\n\nSo Rania is wrong and the midpoint is **$(5, 6)$**. Check: from $(2, 3)$, $3$ right and $3$ up reaches $(5, 6)$.",
+      "solution_md": "You can add in any order: the sum is $-4$ both ways. Divide by $2$ to get $-2$. The same is true for the $y$-coordinates, and the midpoint is $(-2, 4)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "midpoint"]
+    },
+    {
+      "ref": "k-order-b",
+      "type": "mcq",
+      "stem_md": "Talia and Mahmoud work out the midpoint of the line segment joining $(-4, 1)$ and $(-6, 9)$. For the $x$-coordinate, Talia adds $-4 + (-6)$ and Mahmoud adds $-6 + (-4)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only Talia is right: start with the first point."
+        },
+        {
+          "id": "b",
+          "text_md": "Only Mahmoud is right: start with the second point."
+        },
+        {
+          "id": "c",
+          "text_md": "Both get $-10$, so both midpoints have $x = -5$."
+        },
+        {
+          "id": "d",
+          "text_md": "Both are wrong: subtract the $x$-coordinates."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "You can add in any order: the sum is $-10$ both ways. Divide by $2$ to get $-5$. The same is true for the $y$-coordinates, and the midpoint is $(-5, 5)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "midpoint"]
+    },
+    {
+      "ref": "k-order-c",
+      "type": "mcq",
+      "stem_md": "Talia and Noha work out the midpoint of the line segment joining $(8, -3)$ and $(-2, 5)$. For the $x$-coordinate, Talia adds $8 + (-2)$ and Noha adds $-2 + 8$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only Talia is right: start with the first point."
+        },
+        {
+          "id": "b",
+          "text_md": "Only Noha is right: start with the second point."
+        },
+        {
+          "id": "c",
+          "text_md": "Both are wrong: subtract the $x$-coordinates."
+        },
+        {
+          "id": "d",
+          "text_md": "Both get $6$, so both midpoints have $x = 3$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "You can add in any order: the sum is $6$ both ways. Divide by $2$ to get $3$. The same is true for the $y$-coordinates, and the midpoint is $(3, 1)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "midpoint"]
+    },
+    {
+      "ref": "mp13-mistake-a",
+      "type": "mcq",
+      "stem_md": "Noha finds the midpoint of the line segment joining $(2, 3)$ and $(8, 9)$. Noha subtracts the coordinates and halves them: $\\frac{8 - 2}{2} = 3$ and $\\frac{9 - 3}{2} = 3$, so the midpoint is $(3, 3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Noha is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Noha is wrong: the midpoint is $(5, 6)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Noha is wrong: the midpoint is $(10, 12)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Noha is wrong: the midpoint is $(6, 5)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Halving the differences gives the move from $(2, 3)$ to the midpoint, not the midpoint itself. Add the coordinates instead: $\\frac{2 + 8}{2} = \\frac{10}{2} = 5$ and $\\frac{3 + 9}{2} = \\frac{12}{2} = 6$.\n\nSo Noha is wrong and the midpoint is **$(5, 6)$**. Check: from $(2, 3)$, $3$ right and $3$ up reaches $(5, 6)$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "find the mistake", "midpoint", "coordinates"]
@@ -252,29 +378,29 @@
     {
       "ref": "mp14-mistake-b",
       "type": "mcq",
-      "stem_md": "Adam finds the midpoint of the line segment joining $(1, 6)$ and $(9, 2)$. Adam subtracts the coordinates and halves them: $\\frac{9 - 1}{2} = 4$ and $\\frac{2 - 6}{2} = -2$, so the midpoint is $(4, -2)$. Which statement is correct?",
+      "stem_md": "Mahmoud finds the midpoint of the line segment joining $(1, 6)$ and $(9, 2)$. Mahmoud subtracts the coordinates and halves them: $\\frac{9 - 1}{2} = 4$ and $\\frac{2 - 6}{2} = -2$, so the midpoint is $(4, -2)$. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Adam is right."
+          "text_md": "Mahmoud is right."
         },
         {
           "id": "b",
-          "text_md": "Adam is wrong: the midpoint is $(10, 8)$."
+          "text_md": "Mahmoud is wrong: the midpoint is $(10, 8)$."
         },
         {
           "id": "c",
-          "text_md": "Adam is wrong: the midpoint is $(5, 4)$."
+          "text_md": "Mahmoud is wrong: the midpoint is $(5, 4)$."
         },
         {
           "id": "d",
-          "text_md": "Adam is wrong: the midpoint is $(4, 5)$."
+          "text_md": "Mahmoud is wrong: the midpoint is $(4, 5)$."
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "Halving the differences gives the move from $(1, 6)$ to the midpoint, not the midpoint itself. Add the coordinates instead: $\\frac{1 + 9}{2} = \\frac{10}{2} = 5$ and $\\frac{6 + 2}{2} = \\frac{8}{2} = 4$.\n\nSo Adam is wrong and the midpoint is **$(5, 4)$**. Check: from $(1, 6)$, $4$ right and $2$ down reaches $(5, 4)$.",
+      "solution_md": "Halving the differences gives the move from $(1, 6)$ to the midpoint, not the midpoint itself. Add the coordinates instead: $\\frac{1 + 9}{2} = \\frac{10}{2} = 5$ and $\\frac{6 + 2}{2} = \\frac{8}{2} = 4$.\n\nSo Mahmoud is wrong and the midpoint is **$(5, 4)$**. Check: from $(1, 6)$, $4$ right and $2$ down reaches $(5, 4)$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "find the mistake", "midpoint", "coordinates"]
@@ -282,32 +408,68 @@
     {
       "ref": "mp15-mistake-c",
       "type": "mcq",
-      "stem_md": "Laila finds the midpoint of the line segment joining $(-4, 1)$ and $(6, 5)$. Laila subtracts the coordinates and halves them: $\\frac{6 - (-4)}{2} = 5$ and $\\frac{5 - 1}{2} = 2$, so the midpoint is $(5, 2)$. Which statement is correct?",
+      "stem_md": "Layla finds the midpoint of the line segment joining $(-4, 1)$ and $(6, 5)$. Layla subtracts the coordinates and halves them: $\\frac{6 - (-4)}{2} = 5$ and $\\frac{5 - 1}{2} = 2$, so the midpoint is $(5, 2)$. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Laila is wrong: the midpoint is $(1, 3)$."
+          "text_md": "Layla is wrong: the midpoint is $(1, 3)$."
         },
         {
           "id": "b",
-          "text_md": "Laila is right."
+          "text_md": "Layla is right."
         },
         {
           "id": "c",
-          "text_md": "Laila is wrong: the midpoint is $(2, 6)$."
+          "text_md": "Layla is wrong: the midpoint is $(2, 6)$."
         },
         {
           "id": "d",
-          "text_md": "Laila is wrong: the midpoint is $(3, 1)$."
+          "text_md": "Layla is wrong: the midpoint is $(3, 1)$."
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Halving the differences gives the move from $(-4, 1)$ to the midpoint, not the midpoint itself. Add the coordinates instead: $\\frac{-4 + 6}{2} = \\frac{2}{2} = 1$ and $\\frac{1 + 5}{2} = \\frac{6}{2} = 3$.\n\nSo Laila is wrong and the midpoint is **$(1, 3)$**. Check: from $(-4, 1)$, $5$ right and $2$ up reaches $(1, 3)$.",
+      "solution_md": "Halving the differences gives the move from $(-4, 1)$ to the midpoint, not the midpoint itself. Add the coordinates instead: $\\frac{-4 + 6}{2} = \\frac{2}{2} = 1$ and $\\frac{1 + 5}{2} = \\frac{6}{2} = 3$.\n\nSo Layla is wrong and the midpoint is **$(1, 3)$**. Check: from $(-4, 1)$, $5$ right and $2$ up reaches $(1, 3)$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "find the mistake", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "k-triangle-a",
+      "type": "exact",
+      "stem_md": "A triangle has vertices $A(1, 1)$, $B(7, 3)$ and $C(3, 9)$. Work out the coordinates of the midpoint of the side $BC$.",
+      "answer_key": {
+        "accepted": ["(5,6)", "5,6"]
+      },
+      "solution_md": "Use only the ends of $BC$: $(7, 3)$ and $(3, 9)$. Add the $x$-coordinates and halve: $5$. Add the $y$-coordinates and halve: $6$. The midpoint is **$(5, 6)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "midpoint"]
+    },
+    {
+      "ref": "k-triangle-b",
+      "type": "exact",
+      "stem_md": "A triangle has vertices $A(-2, 4)$, $B(6, 8)$ and $C(0, -2)$. Work out the coordinates of the midpoint of the side $AC$.",
+      "answer_key": {
+        "accepted": ["(-1,1)", "-1,1"]
+      },
+      "solution_md": "Use only the ends of $AC$: $(-2, 4)$ and $(0, -2)$. Add the $x$-coordinates and halve: $-1$. Add the $y$-coordinates and halve: $1$. The midpoint is **$(-1, 1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "midpoint"]
+    },
+    {
+      "ref": "k-triangle-c",
+      "type": "exact",
+      "stem_md": "A triangle has vertices $A(-5, 0)$, $B(3, -6)$ and $C(1, 6)$. Work out the coordinates of the midpoint of the side $AB$.",
+      "answer_key": {
+        "accepted": ["(-1,-3)", "-1,-3"]
+      },
+      "solution_md": "Use only the ends of $AB$: $(-5, 0)$ and $(3, -6)$. Add the $x$-coordinates and halve: $-1$. Add the $y$-coordinates and halve: $-3$. The midpoint is **$(-1, -3)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "midpoint"]
     },
     {
       "ref": "mp16-other-end-a",
@@ -436,95 +598,94 @@
       "tags": ["level-2", "reasoning", "diagonals", "midpoint", "coordinates"]
     },
     {
-      "ref": "mp22-quarter-a",
-      "type": "exact",
-      "stem_md": "$A(2, 1)$ and $B(10, 7)$ are the ends of a line segment. $M$ is the midpoint of $AB$, and $N$ is the midpoint of $AM$. Work out the coordinates of $N$. Give halves as decimals or fractions.",
+      "ref": "k-pair-up-a",
+      "type": "mcq",
+      "stem_md": "One end of a line segment is $(3, -1)$ and its midpoint is $(1, 2)$. Which point is the other end?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 0.5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-1, 5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(5, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-1, 3)$"
+        }
+      ],
       "answer_key": {
-        "accepted": [
-          "(4,2.5)",
-          "4,2.5",
-          "N(4,2.5)",
-          "N=(4,2.5)",
-          "(4,2 1/2)",
-          "4,2 1/2",
-          "N(4,2 1/2)",
-          "N=(4,2 1/2)",
-          "(4,5/2)",
-          "4,5/2",
-          "N(4,5/2)",
-          "N=(4,5/2)",
-          "(4,2.50)",
-          "4,2.50",
-          "N(4,2.50)",
-          "N=(4,2.50)"
-        ]
+        "correct": "b"
       },
-      "solution_md": "First $M$: $\\frac{2 + 10}{2} = \\frac{12}{2} = 6$ and $\\frac{1 + 7}{2} = \\frac{8}{2} = 4$, so $M$ is $(6, 4)$.\n\nThen $N$, halfway from $A$ to $M$: $\\frac{2 + 6}{2} = \\frac{8}{2} = 4$ and $\\frac{1 + 4}{2} = \\frac{5}{2} = 2.5$.\n\n$N$ is **$(4, 2.5)$**, a quarter of the way from $A$ to $B$. $(6, 4)$ is $M$, only the first step.",
-      "marks": 2,
+      "solution_md": "From $(3, -1)$ to the midpoint, $x$ changes by $-2$ and $y$ by $3$. Make the same move again from the midpoint: $(-1, 5)$. Check: the mean of the ends is $(1, 2)$.",
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "midpoint", "coordinates"]
+      "tags": ["level-3", "problem solving", "midpoint"]
     },
     {
-      "ref": "mp23-quarter-b",
-      "type": "exact",
-      "stem_md": "$A(1, 8)$ and $B(5, 2)$ are the ends of a line segment. $M$ is the midpoint of $AB$, and $N$ is the midpoint of $AM$. Work out the coordinates of $N$. Give halves as decimals or fractions.",
+      "ref": "k-pair-up-b",
+      "type": "mcq",
+      "stem_md": "One end of a line segment is $(-4, 3)$ and its midpoint is $(0, 1)$. Which point is the other end?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-2, 2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(4, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(4, -1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-4, 4)$"
+        }
+      ],
       "answer_key": {
-        "accepted": [
-          "(2,6.5)",
-          "2,6.5",
-          "N(2,6.5)",
-          "N=(2,6.5)",
-          "(2,6 1/2)",
-          "2,6 1/2",
-          "N(2,6 1/2)",
-          "N=(2,6 1/2)",
-          "(2,13/2)",
-          "2,13/2",
-          "N(2,13/2)",
-          "N=(2,13/2)",
-          "(2,6.50)",
-          "2,6.50",
-          "N(2,6.50)",
-          "N=(2,6.50)"
-        ]
+        "correct": "c"
       },
-      "solution_md": "First $M$: $\\frac{1 + 5}{2} = \\frac{6}{2} = 3$ and $\\frac{8 + 2}{2} = \\frac{10}{2} = 5$, so $M$ is $(3, 5)$.\n\nThen $N$, halfway from $A$ to $M$: $\\frac{1 + 3}{2} = \\frac{4}{2} = 2$ and $\\frac{8 + 5}{2} = \\frac{13}{2} = 6.5$.\n\n$N$ is **$(2, 6.5)$**, a quarter of the way from $A$ to $B$. $(3, 5)$ is $M$, only the first step.",
-      "marks": 2,
+      "solution_md": "From $(-4, 3)$ to the midpoint, $x$ changes by $4$ and $y$ by $-2$. Make the same move again from the midpoint: $(4, -1)$. Check: the mean of the ends is $(0, 1)$.",
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "midpoint", "coordinates"]
+      "tags": ["level-3", "problem solving", "midpoint"]
     },
     {
-      "ref": "mp24-quarter-c",
-      "type": "exact",
-      "stem_md": "$A(-3, 2)$ and $B(7, 6)$ are the ends of a line segment. $M$ is the midpoint of $AB$, and $N$ is the midpoint of $AM$. Work out the coordinates of $N$. Give halves as decimals or fractions.",
+      "ref": "k-pair-up-c",
+      "type": "mcq",
+      "stem_md": "One end of a line segment is $(6, 5)$ and its midpoint is $(2, 1)$. Which point is the other end?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(4, 3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(4, 4)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-2, 3)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-2, -3)$"
+        }
+      ],
       "answer_key": {
-        "accepted": [
-          "(-0.5,3)",
-          "-0.5,3",
-          "N(-0.5,3)",
-          "N=(-0.5,3)",
-          "(-1/2,3)",
-          "-1/2,3",
-          "N(-1/2,3)",
-          "N=(-1/2,3)",
-          "(-(1/2),3)",
-          "-(1/2),3",
-          "N(-(1/2),3)",
-          "N=(-(1/2),3)",
-          "(-.5,3)",
-          "-.5,3",
-          "N(-.5,3)",
-          "N=(-.5,3)",
-          "(-0.50,3)",
-          "-0.50,3",
-          "N(-0.50,3)",
-          "N=(-0.50,3)"
-        ]
+        "correct": "d"
       },
-      "solution_md": "First $M$: $\\frac{-3 + 7}{2} = \\frac{4}{2} = 2$ and $\\frac{2 + 6}{2} = \\frac{8}{2} = 4$, so $M$ is $(2, 4)$.\n\nThen $N$, halfway from $A$ to $M$: $\\frac{-3 + 2}{2} = \\frac{-1}{2} = -0.5$ and $\\frac{2 + 4}{2} = \\frac{6}{2} = 3$.\n\n$N$ is **$(-0.5, 3)$**, a quarter of the way from $A$ to $B$. $(2, 4)$ is $M$, only the first step.",
-      "marks": 2,
+      "solution_md": "From $(6, 5)$ to the midpoint, $x$ changes by $-4$ and $y$ by $-4$. Make the same move again from the midpoint: $(-2, -3)$. Check: the mean of the ends is $(2, 1)$.",
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "midpoint", "coordinates"]
+      "tags": ["level-3", "problem solving", "midpoint"]
     },
     {
       "ref": "x14-mp-means-a",
@@ -657,6 +818,66 @@
       "tags": ["level-2", "fluency", "negative numbers", "halves", "midpoint", "coordinates"]
     },
     {
+      "ref": "k-x-pair-up-a",
+      "type": "mcq",
+      "stem_md": "One end of a line segment is $(-3, 4)$ and its midpoint is $(1, 1)$. Which point is the other end?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(5, -2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-1, 2.5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(4, -3)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-1, 5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "From $(-3, 4)$ to the midpoint, $x$ changes by $4$ and $y$ by $-3$. Make the same move again from the midpoint: $(5, -2)$. Check: the mean of the ends is $(1, 1)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "midpoint"]
+    },
+    {
+      "ref": "k-x-pair-up-b",
+      "type": "mcq",
+      "stem_md": "One end of a line segment is $(7, -2)$ and its midpoint is $(2, 3)$. Which point is the other end?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(4.5, 0.5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-3, 8)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(5, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-2, 7)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "From $(7, -2)$ to the midpoint, $x$ changes by $-5$ and $y$ by $5$. Make the same move again from the midpoint: $(-3, 8)$. Check: the mean of the ends is $(2, 3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "midpoint"]
+    },
+    {
       "ref": "x14-mp-other-end-a",
       "type": "exact",
       "stem_md": "The midpoint of the line segment $AB$ is $M(3, -1)$. One end is $A(7, 2)$. Work out the coordinates of $B$.",
@@ -679,30 +900,6 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "other end", "midpoint", "coordinates"]
-    },
-    {
-      "ref": "x14-mp-fourth-a",
-      "type": "exact",
-      "stem_md": "$PQRS$ is a parallelogram with $P(1, 1)$, $Q(5, 2)$ and $R(6, 5)$. The diagonals of a parallelogram have the same midpoint. Work out the coordinates of $S$.",
-      "answer_key": {
-        "accepted": ["(2,4)", "2,4", "S(2,4)", "S=(2,4)"]
-      },
-      "solution_md": "The midpoint of the diagonal $PR$: $\\frac{1 + 6}{2} = \\frac{7}{2} = 3.5$ and $\\frac{1 + 5}{2} = \\frac{6}{2} = 3$, so $(3.5, 3)$.\n\nThis is also the midpoint of $QS$. From $Q$ to the midpoint is $3.5 - 5 = -1.5$ across and $3 - 2 = 1$ up; the same move again reaches **$(2, 4)$**.\n\nCheck: the midpoint of $(5, 2)$ and $(2, 4)$ is $(3.5, 3)$. The point $(3.5, 3)$ is only the middle of the parallelogram.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "diagonals", "midpoint", "coordinates"]
-    },
-    {
-      "ref": "x14-mp-fourth-b",
-      "type": "exact",
-      "stem_md": "$PQRS$ is a parallelogram with $P(-2, 0)$, $Q(2, -1)$ and $R(4, 3)$. The diagonals of a parallelogram have the same midpoint. Work out the coordinates of $S$.",
-      "answer_key": {
-        "accepted": ["(0,4)", "0,4", "S(0,4)", "S=(0,4)"]
-      },
-      "solution_md": "The midpoint of the diagonal $PR$: $\\frac{-2 + 4}{2} = \\frac{2}{2} = 1$ and $\\frac{0 + 3}{2} = \\frac{3}{2} = 1.5$, so $(1, 1.5)$.\n\nThis is also the midpoint of $QS$. From $Q$ to the midpoint is $1 - 2 = -1$ across and $1.5 - (-1) = 2.5$ up; the same move again reaches **$(0, 4)$**.\n\nCheck: the midpoint of $(2, -1)$ and $(0, 4)$ is $(1, 1.5)$. The point $(1, 1.5)$ is only the middle of the parallelogram.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "diagonals", "midpoint", "coordinates"]
     }
   ],
   "quiz": {
@@ -721,88 +918,124 @@
         "slot": 1
       },
       {
-        "ref": "mp04-means-a",
+        "ref": "k-half-the-move-a",
         "slot": 2
+      },
+      {
+        "ref": "k-half-the-move-b",
+        "slot": 2
+      },
+      {
+        "ref": "k-half-the-move-c",
+        "slot": 2
+      },
+      {
+        "ref": "mp04-means-a",
+        "slot": 3
       },
       {
         "ref": "mp05-means-b",
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "mp06-means-c",
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "mp07-halves-a",
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "mp08-halves-b",
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "mp09-halves-c",
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "mp10-negative-a",
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "mp11-negative-b",
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "mp12-negative-c",
-        "slot": 4
+        "slot": 5
+      },
+      {
+        "ref": "k-order-a",
+        "slot": 6
+      },
+      {
+        "ref": "k-order-b",
+        "slot": 6
+      },
+      {
+        "ref": "k-order-c",
+        "slot": 6
       },
       {
         "ref": "mp13-mistake-a",
-        "slot": 5
+        "slot": 7
       },
       {
         "ref": "mp14-mistake-b",
-        "slot": 5
+        "slot": 7
       },
       {
         "ref": "mp15-mistake-c",
-        "slot": 5
+        "slot": 7
+      },
+      {
+        "ref": "k-triangle-a",
+        "slot": 8
+      },
+      {
+        "ref": "k-triangle-b",
+        "slot": 8
+      },
+      {
+        "ref": "k-triangle-c",
+        "slot": 8
       },
       {
         "ref": "mp16-other-end-a",
-        "slot": 6
+        "slot": 9
       },
       {
         "ref": "mp17-other-end-b",
-        "slot": 6
+        "slot": 9
       },
       {
         "ref": "mp18-other-end-c",
-        "slot": 6
+        "slot": 9
       },
       {
         "ref": "mp19-diagonals-a",
-        "slot": 7
+        "slot": 10
       },
       {
         "ref": "mp20-diagonals-b",
-        "slot": 7
+        "slot": 10
       },
       {
         "ref": "mp21-diagonals-c",
-        "slot": 7
+        "slot": 10
       },
       {
-        "ref": "mp22-quarter-a",
-        "slot": 8
+        "ref": "k-pair-up-a",
+        "slot": 11
       },
       {
-        "ref": "mp23-quarter-b",
-        "slot": 8
+        "ref": "k-pair-up-b",
+        "slot": 11
       },
       {
-        "ref": "mp24-quarter-c",
-        "slot": 8
+        "ref": "k-pair-up-c",
+        "slot": 11
       }
     ]
   }

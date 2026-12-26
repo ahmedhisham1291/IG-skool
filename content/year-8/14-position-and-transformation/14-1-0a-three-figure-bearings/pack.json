@@ -3,8 +3,8 @@
   "version": 1,
   "lesson": {
     "title": "Three-figure bearings",
-    "summary": "Measure and draw a bearing from north, clockwise, in three figures.",
-    "notes_md": "## Remember\n\nA **bearing** is measured from **north**, **clockwise**, and written with **three figures**: ${000^\\circ}$ to ${359^\\circ}$.\n\n## Key points\n\n- N ${000^\\circ}$, E ${090^\\circ}$, S ${180^\\circ}$, W ${270^\\circ}$.\n- NE ${045^\\circ}$, SE ${135^\\circ}$, SW ${225^\\circ}$, NW ${315^\\circ}$.\n- The bearing of $B$ from $A$ is measured at $A$: draw the north line there.\n- Over ${180^\\circ}$: measure the smaller angle and take it from ${360^\\circ}$.\n\n## Example\n\n$B$ is ${7^\\circ}$ clockwise from north at $A$.\n\nThe bearing of $B$ from $A$ is ${007^\\circ}$.\n\n## Watch out\n\nAlways turn clockwise: ${35^\\circ}$ anticlockwise from north is ${325^\\circ}$, not ${035^\\circ}$.\n",
+    "summary": "Use bearings as a measure of direction: from north, clockwise, in three figures.",
+    "notes_md": "## Remember\n\nA **bearing** gives a direction. It is an angle measured from **north**, **clockwise**, and always written with **three figures**.\n\n## Key points\n\n- The bearing of $B$ from $A$ starts at $A$.\n- Draw a north arrow at $A$, then join $A$ to $B$.\n- Measure clockwise from the arrow to the line.\n- \"From $A$ to $B$\" means the same as \"of $B$ from $A$\".\n\n## Example\n\nAt $A$, the angle clockwise from north to $AB$ is ${7^\\circ}$. The bearing of $B$ from $A$ is ${007^\\circ}$.\n\n## Watch out\n\nA line ${35^\\circ}$ anticlockwise from north has the bearing ${325^\\circ}$, not ${035^\\circ}$.",
     "mistakes": [
       {
         "wrong_md": "${35^\\circ}$ anticlockwise from north is a bearing of ${035^\\circ}$.",
@@ -12,66 +12,22 @@
         "right_md": "${360^\\circ - 35^\\circ = 325^\\circ}$"
       },
       {
-        "wrong_md": "A bearing of ${7^\\circ}$ is written ${070^\\circ}$ or ${7^\\circ}$.",
-        "why_md": "${070^\\circ}$ is ten times as big; ${7^\\circ}$ has only one figure.",
+        "wrong_md": "An angle of ${7^\\circ}$ is the bearing ${7^\\circ}$ or ${070^\\circ}$.",
+        "why_md": "${7^\\circ}$ has only one figure, and ${070^\\circ}$ is ten times as big.",
         "right_md": "${007^\\circ}$"
       },
       {
         "wrong_md": "The bearing of $B$ from $A$ is measured at $B$.",
-        "why_md": "Stand at the point after the word \"from\".",
-        "right_md": "Draw the north line at $A$ and measure there."
+        "why_md": "Measure at the point after the word \"from\".",
+        "right_md": "Draw the north arrow at $A$ and measure there."
       }
     ]
   },
   "questions": [
     {
-      "ref": "q01-east-bearing",
-      "type": "mcq",
-      "stem_md": "Which three-figure bearing points due east?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$090^\\circ$"
-        },
-        {
-          "id": "b",
-          "text_md": "$270^\\circ$"
-        },
-        {
-          "id": "c",
-          "text_md": "$045^\\circ$"
-        },
-        {
-          "id": "d",
-          "text_md": "$180^\\circ$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "East is a quarter turn clockwise from north: $90^\\circ$, written $090^\\circ$. $270^\\circ$ is west, a quarter turn the other way. $045^\\circ$ is north-east and $180^\\circ$ is south.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "compass points"]
-    },
-    {
-      "ref": "q02-south-west",
-      "type": "numeric",
-      "stem_md": "Write the compass direction south-west as a three-figure bearing, in degrees.",
-      "answer_key": {
-        "value": 225,
-        "units": ["°", "degrees", "deg", "degree"],
-        "kind": "bearing"
-      },
-      "solution_md": "South is $180^\\circ$ and west is $270^\\circ$. South-west is halfway between them: $180^\\circ + 45^\\circ = 225^\\circ$. $135^\\circ$ is south-east, which is halfway between east and south.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "compass points"]
-    },
-    {
       "ref": "q03-three-figures",
       "type": "mcq",
-      "stem_md": "In an accurate drawing, the line from $A$ to $B$ is $8^\\circ$ clockwise from the north line at $A$. How is the bearing of $B$ from $A$ written?",
+      "stem_md": "In an accurate drawing, the line from $A$ to $B$ is $8^\\circ$ clockwise from the north arrow at $A$. How is the bearing of $B$ from $A$ written?",
       "options": [
         {
           "id": "a",
@@ -99,488 +55,9 @@
       "tags": ["level-1", "fluency", "bearings", "three-figure bearing"]
     },
     {
-      "ref": "q04-clockwise-reading",
-      "type": "numeric",
-      "stem_md": "In an accurate drawing, the angle measured clockwise from the north line at $A$ to the line $AB$ is $117^\\circ$. What is the bearing of $B$ from $A$? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 117,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "A bearing is the angle clockwise from north, so the bearing is $117^\\circ$. Taking it from $360^\\circ$ to get $243^\\circ$ is wrong: that is for an angle measured anticlockwise.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "measuring"]
-    },
-    {
-      "ref": "q05-anticlockwise-reading",
-      "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $25^\\circ$ **anticlockwise** from the north line at $P$. What is the bearing of $Q$ from $P$? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 335,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Clockwise from north all the way round to $PQ$ is a full turn less $25^\\circ$: $360^\\circ - 25^\\circ = 335^\\circ$. The answer $025^\\circ$ measures the wrong way round.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "measuring"]
-    },
-    {
-      "ref": "q06-which-direction-315",
-      "type": "mcq",
-      "stem_md": "Which compass direction has a bearing of $315^\\circ$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "north-east"
-        },
-        {
-          "id": "b",
-          "text_md": "south-east"
-        },
-        {
-          "id": "c",
-          "text_md": "south-west"
-        },
-        {
-          "id": "d",
-          "text_md": "north-west"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      },
-      "solution_md": "West is $270^\\circ$ and north is $360^\\circ$. Halfway between is $270^\\circ + 45^\\circ = 315^\\circ$: north-west. North-east is $045^\\circ$, south-east $135^\\circ$, south-west $225^\\circ$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "compass points"]
-    },
-    {
-      "ref": "q09-co-interior",
-      "type": "numeric",
-      "stem_md": "The bearing of $B$ from $A$ is $052^\\circ$. The north lines at $A$ and $B$ are parallel. Find the angle at $B$ measured from north at $B$, anticlockwise round to the line $BA$, in degrees.",
-      "answer_key": {
-        "value": 128,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "The line $AB$ crosses two parallel north lines. The $52^\\circ$ at $A$ and the angle at $B$ are co-interior angles, so they add up to $180^\\circ$: $180^\\circ - 52^\\circ = 128^\\circ$. They are not alternate angles, so $52^\\circ$ is wrong.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "parallel lines", "co-interior angles"]
-    },
-    {
-      "ref": "q10-wrong-way-round",
-      "type": "numeric",
-      "stem_md": "Fathi wants to draw a bearing of $200^\\circ$. By mistake he measures $200^\\circ$ **anticlockwise** from north. What bearing has he drawn? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 160,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Turning $200^\\circ$ anticlockwise ends at the same place as turning $360^\\circ - 200^\\circ = 160^\\circ$ clockwise. So his line has bearing $160^\\circ$, in the south-east quarter, while $200^\\circ$ is in the south-west quarter.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "bearings", "measuring"]
-    },
-    {
-      "ref": "q11-angle-between",
-      "type": "numeric",
-      "stem_md": "From a point $A$, the bearing of $B$ is $030^\\circ$ and the bearing of $C$ is $095^\\circ$. Find the angle $BAC$, in degrees.",
-      "answer_key": {
-        "value": 65,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Both bearings are measured clockwise from the same north line at $A$. The angle between the lines is the difference: $95^\\circ - 30^\\circ = 65^\\circ$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "angles"]
-    },
-    {
-      "ref": "e15-west-plus",
-      "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $D$ to $E$ is $52^\\circ$ clockwise past the west direction at $D$. What is the bearing of $E$ from $D$? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 322,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "West is $270^\\circ$. Turning $52^\\circ$ more clockwise gives $270^\\circ + 52^\\circ = 322^\\circ$, between west and north.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "bearings", "measuring"]
-    },
-    {
-      "ref": "e16-turn-from-west",
-      "type": "numeric",
-      "stem_md": "Shahira faces west. She turns $135^\\circ$ clockwise. On what bearing is she now facing? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 45,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "West is $270^\\circ$. $270^\\circ + 135^\\circ = 405^\\circ$, which is more than a full turn. Take away $360^\\circ$: $405^\\circ - 360^\\circ = 45^\\circ$, so she faces $045^\\circ$, north-east.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "bearings", "compass points"]
-    },
-    {
-      "ref": "e18-due-south-angle",
-      "type": "numeric",
-      "stem_md": "Boat $A$ is due south of a lighthouse $L$. Boat $B$ is on a bearing of $220^\\circ$ from $L$. Find the angle $ALB$, in degrees.",
-      "answer_key": {
-        "value": 40,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Due south is $180^\\circ$. The angle between the bearings $180^\\circ$ and $220^\\circ$ is $220^\\circ - 180^\\circ = 40^\\circ$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "bearings", "angles"]
-    },
-    {
-      "ref": "s01-north-east",
-      "type": "numeric",
-      "stem_md": "Write the compass direction north-east as a three-figure bearing, in degrees.",
-      "answer_key": {
-        "value": 45,
-        "units": ["°", "degrees", "deg", "degree"],
-        "kind": "bearing"
-      },
-      "solution_md": "North-east is halfway between north, $000^\\circ$, and east, $090^\\circ$: $45^\\circ$, written with three figures as $045^\\circ$. $315^\\circ$ is north-west.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "compass points"]
-    },
-    {
-      "ref": "s03-anticlockwise-63",
-      "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $U$ to $V$ is $63^\\circ$ anticlockwise from the north line at $U$. What is the bearing of $V$ from $U$? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 297,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Clockwise round to $UV$ is $360^\\circ - 63^\\circ = 297^\\circ$. $063^\\circ$ measures the wrong way round.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "measuring"]
-    },
-    {
-      "ref": "s04-reflex-difference",
-      "type": "numeric",
-      "stem_md": "From a tower $T$, a mosque $M$ is on a bearing of $300^\\circ$ and a school $S$ is on a bearing of $055^\\circ$. Find the angle $MTS$ (the angle less than $180^\\circ$), in degrees.",
-      "answer_key": {
-        "value": 115,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "The difference is $300^\\circ - 55^\\circ = 245^\\circ$, the long way round. So angle $MTS = 360^\\circ - 245^\\circ = 115^\\circ$. Check: $60^\\circ$ from $300^\\circ$ up to north, then $55^\\circ$ more: $115^\\circ$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "bearings", "angles"]
-    },
-    {
-      "ref": "s06-triangle-south",
-      "type": "numeric",
-      "stem_md": "Village $C$ is due south of village $A$. Village $B$ is on a bearing of $125^\\circ$ from $A$ and on a bearing of $050^\\circ$ from $C$. Find the angle $ABC$, in degrees.",
-      "answer_key": {
-        "value": 75,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Angle $CAB$: south is $180^\\circ$, so the angle between $AC$ and $AB$ is $180^\\circ - 125^\\circ = 55^\\circ$. Angle $ACB$: $A$ is due north of $C$, so the angle between $CA$ and $CB$ is the bearing $50^\\circ$. Angle $ABC = 180^\\circ - 55^\\circ - 50^\\circ = 75^\\circ$.",
-      "marks": 3,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "angles", "triangle"]
-    },
-    {
-      "ref": "s07-isosceles-east",
-      "type": "numeric",
-      "stem_md": "A ship sails $6$ km from $P$ on a bearing of $045^\\circ$ to $Q$, then $6$ km on a bearing of $135^\\circ$ to $R$. Find the bearing of $R$ from $P$. Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 90,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "At $Q$, the bearing of $P$ is $45^\\circ + 180^\\circ = 225^\\circ$, so angle $PQR = 225^\\circ - 135^\\circ = 90^\\circ$. $PQ = QR$, so the base angles are $(180^\\circ - 90^\\circ) \\div 2 = 45^\\circ$. At $P$, $R$ is $45^\\circ$ clockwise from $PQ$, so the bearing of $R$ from $P$ is $45^\\circ + 45^\\circ = 90^\\circ$, written $090^\\circ$: $R$ is due east of $P$.",
-      "marks": 3,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "two legs", "isosceles"]
-    },
-    {
-      "ref": "e01-north-west",
-      "type": "numeric",
-      "stem_md": "Write the compass direction south-east as a three-figure bearing, in degrees.",
-      "answer_key": {
-        "value": 135,
-        "units": ["°", "degrees", "deg", "degree"],
-        "kind": "bearing"
-      },
-      "solution_md": "East is $090^\\circ$ and south is $180^\\circ$. South-east is halfway between them: $90^\\circ + 45^\\circ = 135^\\circ$. $225^\\circ$ is south-west, and $045^\\circ$ is north-east.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "compass points"]
-    },
-    {
-      "ref": "e02-due-west",
-      "type": "numeric",
-      "stem_md": "A boat sails due west. On what bearing does it sail? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 270,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "West is three quarter turns clockwise from north: $3 \\times 90^\\circ = 270^\\circ$. $090^\\circ$ is east.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "compass points"]
-    },
-    {
-      "ref": "e03-clockwise-84",
-      "type": "numeric",
-      "stem_md": "In an accurate drawing, the angle measured clockwise from the north line at $F$ to the line $FG$ is $84^\\circ$. What is the bearing of $G$ from $F$? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 84,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "The angle is clockwise from north, so it is the bearing: $084^\\circ$, with three figures.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "measuring"]
-    },
-    {
-      "ref": "e04-anticlockwise-72",
-      "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $H$ to $K$ is $72^\\circ$ anticlockwise from the north line at $H$. What is the bearing of $K$ from $H$? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 288,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Clockwise round to $HK$ is a full turn less $72^\\circ$: $360^\\circ - 72^\\circ = 288^\\circ$. $072^\\circ$ measures the wrong way round.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "measuring"]
-    },
-    {
-      "ref": "e05-between-south-west",
-      "type": "mcq",
-      "stem_md": "Which bearing points between south and west?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$160^\\circ$"
-        },
-        {
-          "id": "b",
-          "text_md": "$200^\\circ$"
-        },
-        {
-          "id": "c",
-          "text_md": "$290^\\circ$"
-        },
-        {
-          "id": "d",
-          "text_md": "$070^\\circ$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "South is $180^\\circ$ and west is $270^\\circ$, so a direction between them has a bearing between $180^\\circ$ and $270^\\circ$: $200^\\circ$. $160^\\circ$ is between east and south, $290^\\circ$ between west and north, $070^\\circ$ between north and east.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "compass points"]
-    },
-    {
-      "ref": "e08-angle-between-bearings",
-      "type": "numeric",
-      "stem_md": "From a point $A$, the bearing of $B$ is $018^\\circ$ and the bearing of $C$ is $143^\\circ$. Find the angle $BAC$, in degrees.",
-      "answer_key": {
-        "value": 125,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Both bearings start from the north line at $A$, so the angle between $AB$ and $AC$ is $143^\\circ - 18^\\circ = 125^\\circ$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "angles"]
-    },
-    {
-      "ref": "e10-past-south",
-      "type": "numeric",
-      "stem_md": "In an accurate drawing, the north line at $P$ is carried on downwards to point south. The line $PR$ is $40^\\circ$ clockwise past south. What is the bearing of $R$ from $P$? Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 220,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Clockwise from north to south is $180^\\circ$, then $40^\\circ$ more: $180^\\circ + 40^\\circ = 220^\\circ$. $140^\\circ$ would be $40^\\circ$ before south, on the east side.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "bearings", "measuring"]
-    },
-    {
-      "ref": "e11-co-interior-064",
-      "type": "numeric",
-      "stem_md": "The bearing of $B$ from $A$ is $064^\\circ$. The north lines at $A$ and $B$ are parallel. Find the angle at $B$ measured from north at $B$, anticlockwise round to the line $BA$, in degrees.",
-      "answer_key": {
-        "value": 116,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "The $64^\\circ$ at $A$ and the angle at $B$ are co-interior angles between the parallel north lines, so they add up to $180^\\circ$: $180^\\circ - 64^\\circ = 116^\\circ$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "parallel lines", "co-interior angles"]
-    },
-    {
-      "ref": "e13-describe-240",
-      "type": "mcq",
-      "stem_md": "Hatem draws a bearing of $240^\\circ$ from a point $K$. Which description of his line is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$60^\\circ$ clockwise past south"
-        },
-        {
-          "id": "b",
-          "text_md": "$60^\\circ$ anticlockwise from north"
-        },
-        {
-          "id": "c",
-          "text_md": "$30^\\circ$ clockwise past west"
-        },
-        {
-          "id": "d",
-          "text_md": "$240^\\circ$ anticlockwise from north"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "$240^\\circ = 180^\\circ + 60^\\circ$, so the line is $60^\\circ$ clockwise past south. $60^\\circ$ anticlockwise from north is $300^\\circ$. $30^\\circ$ past west is $300^\\circ$ too. $240^\\circ$ anticlockwise is $360^\\circ - 240^\\circ = 120^\\circ$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "bearings", "drawing"]
-    },
-    {
-      "ref": "e14-reflex-difference",
-      "type": "numeric",
-      "stem_md": "From a port $P$, ship $X$ is on a bearing of $035^\\circ$ and ship $Y$ is on a bearing of $290^\\circ$. Find the angle $XPY$ (the angle less than $180^\\circ$), in degrees.",
-      "answer_key": {
-        "value": 105,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "The difference is $290^\\circ - 35^\\circ = 255^\\circ$. That is the long way round, more than $180^\\circ$. The angle $XPY$ is $360^\\circ - 255^\\circ = 105^\\circ$. Check: from $290^\\circ$ to north is $70^\\circ$, then $35^\\circ$ more, and $70^\\circ + 35^\\circ = 105^\\circ$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "bearings", "angles"]
-    },
-    {
-      "ref": "e19-omar-alternate",
-      "type": "mcq",
-      "stem_md": "The bearing of $B$ from $A$ is $130^\\circ$. Tawfik says: \"The angle between the north line at $B$ and the line $BA$ is also $130^\\circ$, because they are alternate angles.\" Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Tawfik is right: the angle is $130^\\circ$."
-        },
-        {
-          "id": "b",
-          "text_md": "Tawfik is wrong: the angles are co-interior, so the angle is $50^\\circ$."
-        },
-        {
-          "id": "c",
-          "text_md": "Tawfik is wrong: the angle is $310^\\circ$, the back bearing."
-        },
-        {
-          "id": "d",
-          "text_md": "Tawfik is wrong: the angle is $230^\\circ$."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Both angles lie between the parallel north lines, on the same side of $AB$, so they are co-interior and add up to $180^\\circ$: $180^\\circ - 130^\\circ = 50^\\circ$. $310^\\circ$ is the back bearing, which is measured clockwise from north and is a different angle. $230^\\circ$ is a mix-up.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "find the mistake", "co-interior angles"]
-    },
-    {
-      "ref": "e20-triangle-east",
-      "type": "numeric",
-      "stem_md": "Town $C$ is due east of town $A$. Town $B$ is on a bearing of $040^\\circ$ from $A$ and on a bearing of $320^\\circ$ from $C$. Find the angle $ABC$, in degrees.",
-      "answer_key": {
-        "value": 80,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Angle $BAC$: east is $090^\\circ$, so the angle between $AB$ and $AC$ is $90^\\circ - 40^\\circ = 50^\\circ$. Angle $BCA$: from $C$, $A$ is due west, $270^\\circ$, so the angle between $CA$ and $CB$ is $320^\\circ - 270^\\circ = 50^\\circ$. The angles of a triangle add up to $180^\\circ$: angle $ABC = 180^\\circ - 50^\\circ - 50^\\circ = 80^\\circ$.",
-      "marks": 3,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "angles", "triangle"]
-    },
-    {
-      "ref": "e21-isosceles-return",
-      "type": "numeric",
-      "stem_md": "A ship sails $8$ km from $P$ on a bearing of $060^\\circ$ to $Q$. Then it sails $8$ km on a bearing of $150^\\circ$ to $R$. Find the bearing of $P$ from $R$. Give it as a three-figure bearing.",
-      "answer_key": {
-        "value": 285,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "At $Q$, the bearing of $P$ is $60^\\circ + 180^\\circ = 240^\\circ$, so angle $PQR = 240^\\circ - 150^\\circ = 90^\\circ$. $PQ = QR$, so triangle $PQR$ is isosceles and its base angles are equal: angle $QRP = (180^\\circ - 90^\\circ) \\div 2 = 45^\\circ$. At $R$, the bearing of $Q$ is $150^\\circ + 180^\\circ = 330^\\circ$. $P$ is $45^\\circ$ anticlockwise from $RQ$, so the bearing of $P$ from $R$ is $330^\\circ - 45^\\circ = 285^\\circ$.",
-      "marks": 3,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "two legs", "isosceles"]
-    },
-    {
-      "ref": "tb05-south",
-      "type": "numeric",
-      "stem_md": "Write the compass direction south as a three-figure bearing, in degrees.",
-      "answer_key": {
-        "value": 180,
-        "units": ["°"],
-        "kind": "bearing"
-      },
-      "solution_md": "Measure from north, clockwise. A quarter turn reaches east, $090^\\circ$; half a turn reaches south.\n\nSouth is **$180^\\circ$**. $090^\\circ$ is east and $270^\\circ$ is west.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "compass points", "bearings"]
-    },
-    {
-      "ref": "tb06-west",
-      "type": "numeric",
-      "stem_md": "Write the compass direction west as a three-figure bearing, in degrees.",
-      "answer_key": {
-        "value": 270,
-        "units": ["°"],
-        "kind": "bearing"
-      },
-      "solution_md": "Measure from north, clockwise: east is $090^\\circ$, south $180^\\circ$, west $270^\\circ$.\n\nWest is **$270^\\circ$**. Measuring anticlockwise would give $090^\\circ$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "compass points", "bearings"]
-    },
-    {
-      "ref": "tb07-between-north-east",
-      "type": "mcq",
-      "stem_md": "Which bearing points between north and east?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$070^\\circ$"
-        },
-        {
-          "id": "b",
-          "text_md": "$110^\\circ$"
-        },
-        {
-          "id": "c",
-          "text_md": "$250^\\circ$"
-        },
-        {
-          "id": "d",
-          "text_md": "$300^\\circ$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "North and east are $000^\\circ$ and $090^\\circ$, so a bearing between them lies between those angles: **$070^\\circ$**. The others point into other quarters.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "compass points", "bearings"]
-    },
-    {
       "ref": "tb01-written-5",
       "type": "mcq",
-      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $5^\\circ$ clockwise from the north line at $P$. How is the bearing of $Q$ from $P$ written?",
+      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $5^\\circ$ clockwise from the north arrow at $P$. How is the bearing of $Q$ from $P$ written?",
       "options": [
         {
           "id": "a",
@@ -610,7 +87,7 @@
     {
       "ref": "tb02-written-60",
       "type": "mcq",
-      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $60^\\circ$ clockwise from the north line at $P$. How is the bearing of $Q$ from $P$ written?",
+      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $60^\\circ$ clockwise from the north arrow at $P$. How is the bearing of $Q$ from $P$ written?",
       "options": [
         {
           "id": "a",
@@ -638,9 +115,344 @@
       "tags": ["level-1", "fluency", "three-figure bearing", "bearings"]
     },
     {
+      "ref": "q04-clockwise-reading",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the angle measured clockwise from the north arrow at $A$ to the line $AB$ is $117^\\circ$. What is the bearing of $B$ from $A$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 117,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "A bearing is the angle clockwise from north, so the bearing is $117^\\circ$. Taking it from $360^\\circ$ to get $243^\\circ$ is wrong: that is for an angle measured anticlockwise.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bearings", "measuring"]
+    },
+    {
+      "ref": "k-clockwise-a",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the angle measured clockwise from the north arrow at $K$ to the line $KL$ is $246^\\circ$. What is the bearing of $L$ from $K$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 246,
+        "units": ["°"]
+      },
+      "solution_md": "The angle is measured from north, clockwise, at $K$. That is the bearing: $246^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "measuring", "bearings"]
+    },
+    {
+      "ref": "k-clockwise-b",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the angle measured clockwise from the north arrow at $R$ to the line $RS$ is $303^\\circ$. What is the bearing of $S$ from $R$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 303,
+        "units": ["°"]
+      },
+      "solution_md": "The angle is measured from north, clockwise, at $R$. That is the bearing: $303^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "measuring", "bearings"]
+    },
+    {
+      "ref": "k-two-figures-a",
+      "type": "mcq",
+      "stem_md": "Yassin measures the angle from north, clockwise, to the line $AB$. It is $47^\\circ$. Yassin writes: \"The bearing of $B$ from $A$ is $47^\\circ$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassin is right: nothing changes."
+        },
+        {
+          "id": "b",
+          "text_md": "The angle is right, but the bearing is written $047^\\circ$."
+        },
+        {
+          "id": "c",
+          "text_md": "The bearing is written $313^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "The bearing is written $227^\\circ$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A bearing always has three figures. $47^\\circ$ has only two, so write $047^\\circ$. The angle itself does not change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "bearings"]
+    },
+    {
+      "ref": "k-two-figures-b",
+      "type": "mcq",
+      "stem_md": "Noha measures the angle from north, clockwise, to the line $AB$. It is $9^\\circ$. Noha writes: \"The bearing of $B$ from $A$ is $9^\\circ$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Noha is right: nothing changes."
+        },
+        {
+          "id": "b",
+          "text_md": "The bearing is written $090^\\circ$."
+        },
+        {
+          "id": "c",
+          "text_md": "The angle is right, but the bearing is written $009^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "The bearing is written $189^\\circ$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A bearing always has three figures. $9^\\circ$ has only one, so write $009^\\circ$. The angle itself does not change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "bearings"]
+    },
+    {
+      "ref": "k-two-figures-c",
+      "type": "mcq",
+      "stem_md": "Youssef measures the angle from north, clockwise, to the line $AB$. It is $71^\\circ$. Youssef writes: \"The bearing of $B$ from $A$ is $71^\\circ$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef is right: nothing changes."
+        },
+        {
+          "id": "b",
+          "text_md": "The bearing is written $289^\\circ$."
+        },
+        {
+          "id": "c",
+          "text_md": "The bearing is written $251^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "The angle is right, but the bearing is written $071^\\circ$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A bearing always has three figures. $71^\\circ$ has only two, so write $071^\\circ$. The angle itself does not change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "bearings"]
+    },
+    {
+      "ref": "k-measure-where-a",
+      "type": "mcq",
+      "stem_md": "You want the bearing of the library from the station. Where do you draw the north arrow and measure the angle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At the library"
+        },
+        {
+          "id": "b",
+          "text_md": "Halfway between the station and the library"
+        },
+        {
+          "id": "c",
+          "text_md": "At any point on the page"
+        },
+        {
+          "id": "d",
+          "text_md": "At the station"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Measure at the place after the word \"from\". The bearing of the library **from the station** is measured at the station. Measuring at the library gives the other bearing: the station from the library.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "north arrow", "bearings"]
+    },
+    {
+      "ref": "k-measure-where-b",
+      "type": "mcq",
+      "stem_md": "You want the bearing of the boat from the island. Where do you draw the north arrow and measure the angle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At the island"
+        },
+        {
+          "id": "b",
+          "text_md": "At the boat"
+        },
+        {
+          "id": "c",
+          "text_md": "Halfway between the island and the boat"
+        },
+        {
+          "id": "d",
+          "text_md": "At any point on the page"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Measure at the place after the word \"from\". The bearing of the boat **from the island** is measured at the island. Measuring at the boat gives the other bearing: the island from the boat.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "north arrow", "bearings"]
+    },
+    {
+      "ref": "k-measure-where-c",
+      "type": "mcq",
+      "stem_md": "You want the bearing of the kiosk from the gate. Where do you draw the north arrow and measure the angle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At the kiosk"
+        },
+        {
+          "id": "b",
+          "text_md": "At the gate"
+        },
+        {
+          "id": "c",
+          "text_md": "Halfway between the gate and the kiosk"
+        },
+        {
+          "id": "d",
+          "text_md": "At any point on the page"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Measure at the place after the word \"from\". The bearing of the kiosk **from the gate** is measured at the gate. Measuring at the kiosk gives the other bearing: the gate from the kiosk.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "north arrow", "bearings"]
+    },
+    {
+      "ref": "k-same-meaning-a",
+      "type": "mcq",
+      "stem_md": "The bearing from $A$ to $B$ is $074^\\circ$. Which sentence says the same thing?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The bearing of $A$ from $B$ is $074^\\circ$."
+        },
+        {
+          "id": "b",
+          "text_md": "The bearing from $B$ to $A$ is $074^\\circ$."
+        },
+        {
+          "id": "c",
+          "text_md": "The bearing of $B$ from $A$ is $286^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "The bearing of $B$ from $A$ is $074^\\circ$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Going from $A$ to $B$ you start at $A$, so the angle is measured at $A$. That is the bearing of $B$ **from** $A$, $074^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bearings"]
+    },
+    {
+      "ref": "k-same-meaning-b",
+      "type": "mcq",
+      "stem_md": "The bearing from $P$ to $Q$ is $152^\\circ$. Which sentence says the same thing?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The bearing of $Q$ from $P$ is $152^\\circ$."
+        },
+        {
+          "id": "b",
+          "text_md": "The bearing of $P$ from $Q$ is $152^\\circ$."
+        },
+        {
+          "id": "c",
+          "text_md": "The bearing from $Q$ to $P$ is $152^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "The bearing of $Q$ from $P$ is $208^\\circ$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Going from $P$ to $Q$ you start at $P$, so the angle is measured at $P$. That is the bearing of $Q$ **from** $P$, $152^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bearings"]
+    },
+    {
+      "ref": "k-same-meaning-c",
+      "type": "mcq",
+      "stem_md": "The bearing from $X$ to $Y$ is $218^\\circ$. Which sentence says the same thing?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The bearing of $X$ from $Y$ is $218^\\circ$."
+        },
+        {
+          "id": "b",
+          "text_md": "The bearing of $Y$ from $X$ is $218^\\circ$."
+        },
+        {
+          "id": "c",
+          "text_md": "The bearing from $Y$ to $X$ is $218^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "The bearing of $Y$ from $X$ is $142^\\circ$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Going from $X$ to $Y$ you start at $X$, so the angle is measured at $X$. That is the bearing of $Y$ **from** $X$, $218^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bearings"]
+    },
+    {
+      "ref": "q05-anticlockwise-reading",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the line from $P$ to $Q$ is $25^\\circ$ **anticlockwise** from the north arrow at $P$. What is the bearing of $Q$ from $P$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 335,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Clockwise from north all the way round to $PQ$ is a full turn less $25^\\circ$: $360^\\circ - 25^\\circ = 335^\\circ$. The answer $025^\\circ$ measures the wrong way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bearings", "measuring"]
+    },
+    {
+      "ref": "s03-anticlockwise-63",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the line from $U$ to $V$ is $63^\\circ$ anticlockwise from the north arrow at $U$. What is the bearing of $V$ from $U$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 297,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Clockwise round to $UV$ is $360^\\circ - 63^\\circ = 297^\\circ$. $063^\\circ$ measures the wrong way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bearings", "measuring"]
+    },
+    {
       "ref": "tb08-anticlockwise-48",
       "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $S$ to $T$ is $48^\\circ$ anticlockwise from the north line at $S$. What is the bearing of $T$ from $S$? Give it as a three-figure bearing.",
+      "stem_md": "In an accurate drawing, the line from $S$ to $T$ is $48^\\circ$ anticlockwise from the north arrow at $S$. What is the bearing of $T$ from $S$? Give it as a three-figure bearing.",
       "answer_key": {
         "value": 312,
         "units": ["°"]
@@ -651,195 +463,648 @@
       "tags": ["level-1", "fluency", "measuring", "bearings"]
     },
     {
-      "ref": "tb09-past-east",
-      "type": "numeric",
-      "stem_md": "In an accurate drawing, the line from $J$ to $K$ is $25^\\circ$ clockwise past the east direction at $J$. What is the bearing of $K$ from $J$? Give it as a three-figure bearing.",
+      "ref": "k-draw-a",
+      "type": "mcq",
+      "stem_md": "You draw a north arrow at $A$, then a line to show that $B$ is on a bearing of $140^\\circ$ from $A$. Which turn from the north arrow is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$140^\\circ$ anticlockwise, more than a right angle but less than half a turn"
+        },
+        {
+          "id": "b",
+          "text_md": "$140^\\circ$ clockwise, more than a right angle but less than half a turn"
+        },
+        {
+          "id": "c",
+          "text_md": "$40^\\circ$ clockwise, less than a right angle"
+        },
+        {
+          "id": "d",
+          "text_md": "$220^\\circ$ clockwise, more than half a turn but less than three right angles"
+        }
+      ],
       "answer_key": {
-        "value": 115,
-        "units": ["°"]
+        "correct": "b"
       },
-      "solution_md": "Due east is a bearing of $090^\\circ$. Turning a further $25^\\circ$ clockwise gives $90^\\circ + 25^\\circ = 115^\\circ$.\n\nThe bearing is **$115^\\circ$**. $25^\\circ$ alone is measured from east, not from north.",
+      "solution_md": "A bearing turns clockwise from north, so turn $140^\\circ$ clockwise: more than a right angle but less than half a turn.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "measuring", "bearings"]
+      "tags": ["level-2", "reasoning", "drawing", "bearings"]
     },
     {
-      "ref": "tb10-angle-between",
-      "type": "numeric",
-      "stem_md": "From a point $A$, the bearing of $B$ is $024^\\circ$ and the bearing of $C$ is $131^\\circ$. Find the angle $BAC$, in degrees.",
+      "ref": "k-draw-b",
+      "type": "mcq",
+      "stem_md": "You draw a north arrow at $A$, then a line to show that $B$ is on a bearing of $235^\\circ$ from $A$. Which turn from the north arrow is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$235^\\circ$ anticlockwise, more than half a turn but less than three right angles"
+        },
+        {
+          "id": "b",
+          "text_md": "$55^\\circ$ clockwise, less than a right angle"
+        },
+        {
+          "id": "c",
+          "text_md": "$235^\\circ$ clockwise, more than half a turn but less than three right angles"
+        },
+        {
+          "id": "d",
+          "text_md": "$125^\\circ$ clockwise, more than a right angle but less than half a turn"
+        }
+      ],
       "answer_key": {
-        "value": 107,
-        "units": ["°"]
+        "correct": "c"
       },
-      "solution_md": "Both bearings are measured clockwise from the same north line at $A$, so the angle between the two lines is the difference: $131^\\circ - 24^\\circ = 107^\\circ$.\n\nAngle $BAC$ is **$107^\\circ$**. Adding the bearings, $155^\\circ$, does not give the angle between the lines.",
+      "solution_md": "A bearing turns clockwise from north, so turn $235^\\circ$ clockwise: more than half a turn but less than three right angles.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "angles", "bearings"]
+      "tags": ["level-2", "reasoning", "drawing", "bearings"]
     },
     {
-      "ref": "tb03-angle-between",
-      "type": "numeric",
-      "stem_md": "From a point $A$, the bearing of $B$ is $052^\\circ$ and the bearing of $C$ is $160^\\circ$. Find the angle $BAC$, in degrees.",
+      "ref": "k-draw-c",
+      "type": "mcq",
+      "stem_md": "You draw a north arrow at $A$, then a line to show that $B$ is on a bearing of $310^\\circ$ from $A$. Which turn from the north arrow is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$310^\\circ$ anticlockwise, more than three right angles"
+        },
+        {
+          "id": "b",
+          "text_md": "$50^\\circ$ clockwise, less than a right angle"
+        },
+        {
+          "id": "c",
+          "text_md": "$130^\\circ$ clockwise, more than a right angle but less than half a turn"
+        },
+        {
+          "id": "d",
+          "text_md": "$310^\\circ$ clockwise, more than three right angles"
+        }
+      ],
       "answer_key": {
-        "value": 108,
-        "units": ["°"]
+        "correct": "d"
       },
-      "solution_md": "Both bearings are measured clockwise from the same north line at $A$, so the angle between the two lines is the difference: $160^\\circ - 52^\\circ = 108^\\circ$.\n\nAngle $BAC$ is **$108^\\circ$**. Adding the bearings, $212^\\circ$, does not give the angle between the lines.",
+      "solution_md": "A bearing turns clockwise from north, so turn $310^\\circ$ clockwise: more than three right angles.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "angles", "bearings"]
+      "tags": ["level-2", "reasoning", "drawing", "bearings"]
     },
     {
-      "ref": "tb11-across-north-b",
-      "type": "numeric",
-      "stem_md": "From a lighthouse, one landmark is on a bearing of $345^\\circ$ and another is on a bearing of $070^\\circ$. Find the angle between the two directions (the angle less than $180^\\circ$), in degrees.",
+      "ref": "k-first-walk-a",
+      "type": "mcq",
+      "stem_md": "The well is on a bearing of $068^\\circ$ from the tent. Hana walks north from the tent for a short distance. Then she walks straight to the well. Is this bearing larger or smaller than $068^\\circ$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Smaller: she has less of a turn to make from north."
+        },
+        {
+          "id": "b",
+          "text_md": "The same: the well has not moved."
+        },
+        {
+          "id": "c",
+          "text_md": "Smaller: every walk north makes a bearing smaller."
+        },
+        {
+          "id": "d",
+          "text_md": "Larger: she has more of a turn to make from north."
+        }
+      ],
       "answer_key": {
-        "value": 85,
-        "units": ["°"]
+        "correct": "d"
       },
-      "solution_md": "The two directions are on either side of north. From $345^\\circ$ round to north is $360^\\circ - 345^\\circ = 15^\\circ$, and from north on to $070^\\circ$ is $70^\\circ$.\n\nThe angle is $15^\\circ + 70^\\circ = 85^\\circ$, so **$85^\\circ$**. The difference $345^\\circ - 70^\\circ = 275^\\circ$ is the reflex angle the other way round.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "angles", "bearings"]
-    },
-    {
-      "ref": "tb04-across-north",
-      "type": "numeric",
-      "stem_md": "From a hilltop, one landmark is on a bearing of $330^\\circ$ and another is on a bearing of $065^\\circ$. Find the angle between the two directions (the angle less than $180^\\circ$), in degrees.",
-      "answer_key": {
-        "value": 95,
-        "units": ["°"]
-      },
-      "solution_md": "The two directions are on either side of north. From $330^\\circ$ round to north is $360^\\circ - 330^\\circ = 30^\\circ$, and from north on to $065^\\circ$ is $65^\\circ$.\n\nThe angle is $30^\\circ + 65^\\circ = 95^\\circ$, so **$95^\\circ$**. The difference $330^\\circ - 65^\\circ = 265^\\circ$ is the reflex angle the other way round.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "angles", "bearings"]
-    },
-    {
-      "ref": "x14-tb-between",
-      "type": "numeric",
-      "stem_md": "From a point $A$, the bearing of $B$ is $041^\\circ$ and the bearing of $C$ is $167^\\circ$. Find the angle $BAC$, in degrees.",
-      "answer_key": {
-        "value": 126,
-        "units": ["°"]
-      },
-      "solution_md": "Both bearings are measured clockwise from the same north line at $A$, so the angle between the two lines is the difference: $167^\\circ - 41^\\circ = 126^\\circ$.\n\nAngle $BAC$ is **$126^\\circ$**. Adding the bearings, $208^\\circ$, does not give the angle between the lines.",
+      "solution_md": "Sketch it, with a north arrow at each place. The well is on the right of the arrows. After walking north, the line to the well points further down, so the clockwise angle from north is **larger**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "angles", "bearings"]
+      "tags": ["level-3", "reasoning", "problem solving", "bearings"]
     },
     {
-      "ref": "x14-tb-equilateral",
-      "type": "numeric",
-      "stem_md": "A boat sails $4$ km from $P$ on a bearing of $020^\\circ$ to $Q$. Then it sails $4$ km on a bearing of $140^\\circ$ to $R$. Find the bearing of $R$ from $P$. Give it as a three-figure bearing.",
+      "ref": "k-first-walk-b",
+      "type": "mcq",
+      "stem_md": "The mosque is on a bearing of $084^\\circ$ from the house. Hana walks south from the house for a short distance. Then she walks straight to the mosque. Is this bearing larger or smaller than $084^\\circ$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Smaller: she has less of a turn to make from north."
+        },
+        {
+          "id": "b",
+          "text_md": "Larger: she has more of a turn to make from north."
+        },
+        {
+          "id": "c",
+          "text_md": "The same: the mosque has not moved."
+        },
+        {
+          "id": "d",
+          "text_md": "Larger: every walk makes a bearing larger."
+        }
+      ],
       "answer_key": {
-        "value": 80,
+        "correct": "a"
+      },
+      "solution_md": "Sketch it, with a north arrow at each place. The mosque is on the right of the arrows. After walking south, the line to the mosque points further up, so the clockwise angle from north is **smaller**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "problem solving", "bearings"]
+    },
+    {
+      "ref": "k-first-walk-c",
+      "type": "mcq",
+      "stem_md": "The fountain is on a bearing of $105^\\circ$ from the gate. Hana walks north from the gate for a short distance. Then she walks straight to the fountain. Is this bearing larger or smaller than $105^\\circ$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Smaller: she has less of a turn to make from north."
+        },
+        {
+          "id": "b",
+          "text_md": "Larger: she has more of a turn to make from north."
+        },
+        {
+          "id": "c",
+          "text_md": "The same: the fountain has not moved."
+        },
+        {
+          "id": "d",
+          "text_md": "Smaller: every walk north makes a bearing smaller."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Sketch it, with a north arrow at each place. The fountain is on the right of the arrows. After walking north, the line to the fountain points further down, so the clockwise angle from north is **larger**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "problem solving", "bearings"]
+    },
+    {
+      "ref": "k-route-a",
+      "type": "numeric",
+      "stem_md": "Talia draws a map of a walk: school to park to bakery to club. Talia draws a north arrow at each place and measures clockwise to the next line: $58^\\circ$ at the school, $131^\\circ$ at the park and $242^\\circ$ at the bakery. On what bearing does Talia walk from the park to the bakery? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 131,
         "units": ["°"]
       },
-      "solution_md": "At $Q$, the bearing back to $P$ is $20^\\circ + 180^\\circ = 200^\\circ$. The bearing of $R$ from $Q$ is $140^\\circ$, so angle $PQR = 200^\\circ - 140^\\circ = 60^\\circ$.\n\n$PQ = QR = 4$ km, so triangle $PQR$ is isosceles with a $60^\\circ$ angle between the equal sides: the other two angles are $(180^\\circ - 60^\\circ) \\div 2 = 60^\\circ$ each, so angle $QPR = 60^\\circ$.\n\n$R$ is clockwise from $Q$ as seen from $P$, so the bearing of $R$ from $P$ is $20^\\circ + 60^\\circ =$ **$080^\\circ$**. Subtracting instead gives $320^\\circ$, a direction to the west of $Q$.",
-      "marks": 3,
+      "solution_md": "The walk from the park starts at the park, so use the angle measured there: $131^\\circ$.",
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "two legs", "bearings"]
+      "tags": ["level-2", "reasoning", "context", "bearings"]
+    },
+    {
+      "ref": "k-route-b",
+      "type": "numeric",
+      "stem_md": "Mahmoud draws a map of a walk: tent to hill to river to bridge. Mahmoud draws a north arrow at each place and measures clockwise to the next line: $37^\\circ$ at the tent, $164^\\circ$ at the hill and $281^\\circ$ at the river. On what bearing does Mahmoud walk from the river to the bridge? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 281,
+        "units": ["°"]
+      },
+      "solution_md": "The walk from the river starts at the river, so use the angle measured there: $281^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "context", "bearings"]
+    },
+    {
+      "ref": "k-route-c",
+      "type": "numeric",
+      "stem_md": "Layla draws a map of a walk: gate to cafe to pool to garden. Layla draws a north arrow at each place and measures clockwise to the next line: $112^\\circ$ at the gate, $206^\\circ$ at the cafe and $319^\\circ$ at the pool. On what bearing does Layla walk from the gate to the cafe? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 112,
+        "units": ["°"]
+      },
+      "solution_md": "The walk from the gate starts at the gate, so use the angle measured there: $112^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "context", "bearings"]
+    },
+    {
+      "ref": "k-steps-a",
+      "type": "mcq",
+      "stem_md": "A map shows three places, $A$, $B$ and $C$. You want the bearing of $B$ from $C$. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw a north arrow at $B$."
+        },
+        {
+          "id": "b",
+          "text_md": "Draw a north arrow at $A$."
+        },
+        {
+          "id": "c",
+          "text_md": "Draw a north arrow at $C$."
+        },
+        {
+          "id": "d",
+          "text_md": "Measure the angle at $B$ between the lines to $A$ and $C$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Start at the place after \"from\": draw a north arrow at $C$. Then join $C$ to $B$ and measure clockwise from the arrow to the line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "method", "bearings"]
+    },
+    {
+      "ref": "k-steps-b",
+      "type": "mcq",
+      "stem_md": "A map shows three places, $P$, $Q$ and $R$. You want the bearing of $Q$ from $R$. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw a north arrow at $Q$."
+        },
+        {
+          "id": "b",
+          "text_md": "Draw a north arrow at $P$."
+        },
+        {
+          "id": "c",
+          "text_md": "Measure the angle at $Q$ between the lines to $P$ and $R$."
+        },
+        {
+          "id": "d",
+          "text_md": "Draw a north arrow at $R$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Start at the place after \"from\": draw a north arrow at $R$. Then join $R$ to $Q$ and measure clockwise from the arrow to the line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "method", "bearings"]
+    },
+    {
+      "ref": "k-steps-c",
+      "type": "mcq",
+      "stem_md": "A map shows three places, $D$, $E$ and $F$. You want the bearing of $E$ from $F$. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw a north arrow at $F$."
+        },
+        {
+          "id": "b",
+          "text_md": "Draw a north arrow at $E$."
+        },
+        {
+          "id": "c",
+          "text_md": "Draw a north arrow at $D$."
+        },
+        {
+          "id": "d",
+          "text_md": "Measure the angle at $E$ between the lines to $D$ and $F$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Start at the place after \"from\": draw a north arrow at $F$. Then join $F$ to $E$ and measure clockwise from the arrow to the line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "method", "bearings"]
+    },
+    {
+      "ref": "q10-wrong-way-round",
+      "type": "numeric",
+      "stem_md": "Hussein wants to draw a bearing of $200^\\circ$. By mistake he measures $200^\\circ$ **anticlockwise** from north. What bearing has he drawn? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 160,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Turning $200^\\circ$ anticlockwise ends at the same place as turning $360^\\circ - 200^\\circ = 160^\\circ$ clockwise. So his line has bearing $160^\\circ$, in the south-east quarter, while $200^\\circ$ is in the south-west quarter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "bearings", "measuring"]
+    },
+    {
+      "ref": "e04-anticlockwise-72",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the line from $H$ to $K$ is $72^\\circ$ anticlockwise from the north arrow at $H$. What is the bearing of $K$ from $H$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 288,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Clockwise round to $HK$ is a full turn less $72^\\circ$: $360^\\circ - 72^\\circ = 288^\\circ$. $072^\\circ$ measures the wrong way round.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bearings", "measuring"]
+    },
+    {
+      "ref": "k-x-anticlockwise-b",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the line from $C$ to $D$ is $58^\\circ$ anticlockwise from the north arrow at $C$. What is the bearing of $D$ from $C$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 302,
+        "units": ["°"]
+      },
+      "solution_md": "Clockwise from north all the way round is a full turn less $58^\\circ$: $360^\\circ - 58^\\circ = 302^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "measuring", "bearings"]
+    },
+    {
+      "ref": "e03-clockwise-84",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the angle measured clockwise from the north arrow at $F$ to the line $FG$ is $84^\\circ$. What is the bearing of $G$ from $F$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 84,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "The angle is clockwise from north, so it is the bearing: $084^\\circ$, with three figures.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bearings", "measuring"]
+    },
+    {
+      "ref": "k-clockwise-x",
+      "type": "numeric",
+      "stem_md": "In an accurate drawing, the angle measured clockwise from the north arrow at $V$ to the line $VW$ is $96^\\circ$. What is the bearing of $W$ from $V$? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 96,
+        "units": ["°"]
+      },
+      "solution_md": "The angle is measured from north, clockwise, at $V$. That is the bearing: $096^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "measuring", "bearings"]
+    },
+    {
+      "ref": "k-x-route-a",
+      "type": "numeric",
+      "stem_md": "Omar draws a map of a walk: club to market to station to school. Omar draws a north arrow at each place and measures clockwise to the next line: $73^\\circ$ at the club, $158^\\circ$ at the market and $264^\\circ$ at the station. On what bearing does Omar walk from the market to the station? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 158,
+        "units": ["°"]
+      },
+      "solution_md": "The walk from the market starts at the market, so use the angle measured there: $158^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "context", "bearings"]
+    },
+    {
+      "ref": "k-x-route-b",
+      "type": "numeric",
+      "stem_md": "Noha draws a map of a walk: farm to lake to hut to road. Noha draws a north arrow at each place and measures clockwise to the next line: $46^\\circ$ at the farm, $199^\\circ$ at the lake and $327^\\circ$ at the hut. On what bearing does Noha walk from the lake to the hut? Give it as a three-figure bearing.",
+      "answer_key": {
+        "value": 199,
+        "units": ["°"]
+      },
+      "solution_md": "The walk from the lake starts at the lake, so use the angle measured there: $199^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "context", "bearings"]
+    },
+    {
+      "ref": "k-first-walk-xa",
+      "type": "mcq",
+      "stem_md": "The island is on a bearing of $076^\\circ$ from the port. Hana walks south from the port for a short distance. Then she walks straight to the island. Is this bearing larger or smaller than $076^\\circ$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Larger: she has more of a turn to make from north."
+        },
+        {
+          "id": "b",
+          "text_md": "The same: the island has not moved."
+        },
+        {
+          "id": "c",
+          "text_md": "Larger: every walk makes a bearing larger."
+        },
+        {
+          "id": "d",
+          "text_md": "Smaller: she has less of a turn to make from north."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Sketch it, with a north arrow at each place. The island is on the right of the arrows. After walking south, the line to the island points further up, so the clockwise angle from north is **smaller**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "problem solving", "bearings"]
+    },
+    {
+      "ref": "k-first-walk-xb",
+      "type": "mcq",
+      "stem_md": "The cave is on a bearing of $097^\\circ$ from the camp. Hana walks south from the camp for a short distance. Then she walks straight to the cave. Is this bearing larger or smaller than $097^\\circ$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Smaller: she has less of a turn to make from north."
+        },
+        {
+          "id": "b",
+          "text_md": "Larger: she has more of a turn to make from north."
+        },
+        {
+          "id": "c",
+          "text_md": "The same: the cave has not moved."
+        },
+        {
+          "id": "d",
+          "text_md": "Larger: every walk makes a bearing larger."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Sketch it, with a north arrow at each place. The cave is on the right of the arrows. After walking south, the line to the cave points further up, so the clockwise angle from north is **smaller**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "problem solving", "bearings"]
+    },
+    {
+      "ref": "k-measure-where-xa",
+      "type": "mcq",
+      "stem_md": "You want the bearing of the tower from the bridge. Where do you draw the north arrow and measure the angle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At the tower"
+        },
+        {
+          "id": "b",
+          "text_md": "Halfway between the bridge and the tower"
+        },
+        {
+          "id": "c",
+          "text_md": "At any point on the page"
+        },
+        {
+          "id": "d",
+          "text_md": "At the bridge"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Measure at the place after the word \"from\". The bearing of the tower **from the bridge** is measured at the bridge. Measuring at the tower gives the other bearing: the bridge from the tower.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "north arrow", "bearings"]
+    },
+    {
+      "ref": "k-measure-where-xb",
+      "type": "mcq",
+      "stem_md": "You want the bearing of the shop from the museum. Where do you draw the north arrow and measure the angle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At the museum"
+        },
+        {
+          "id": "b",
+          "text_md": "At the shop"
+        },
+        {
+          "id": "c",
+          "text_md": "Halfway between the museum and the shop"
+        },
+        {
+          "id": "d",
+          "text_md": "At any point on the page"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Measure at the place after the word \"from\". The bearing of the shop **from the museum** is measured at the museum. Measuring at the shop gives the other bearing: the museum from the shop.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "north arrow", "bearings"]
     }
   ],
   "quiz": {
     "title": "Three-figure bearings: quiz",
     "questions": [
       {
-        "ref": "q02-south-west",
-        "slot": 1
-      },
-      {
-        "ref": "tb05-south",
-        "slot": 1
-      },
-      {
-        "ref": "tb06-west",
-        "slot": 1
-      },
-      {
-        "ref": "q01-east-bearing",
-        "slot": 2
-      },
-      {
-        "ref": "q06-which-direction-315",
-        "slot": 2
-      },
-      {
-        "ref": "tb07-between-north-east",
-        "slot": 2
-      },
-      {
         "ref": "q03-three-figures",
-        "slot": 3
+        "slot": 1
       },
       {
         "ref": "tb01-written-5",
-        "slot": 3
+        "slot": 1
       },
       {
         "ref": "tb02-written-60",
+        "slot": 1
+      },
+      {
+        "ref": "q04-clockwise-reading",
+        "slot": 2
+      },
+      {
+        "ref": "k-clockwise-a",
+        "slot": 2
+      },
+      {
+        "ref": "k-clockwise-b",
+        "slot": 2
+      },
+      {
+        "ref": "k-two-figures-a",
         "slot": 3
       },
       {
-        "ref": "q05-anticlockwise-reading",
+        "ref": "k-two-figures-b",
+        "slot": 3
+      },
+      {
+        "ref": "k-two-figures-c",
+        "slot": 3
+      },
+      {
+        "ref": "k-measure-where-a",
         "slot": 4
+      },
+      {
+        "ref": "k-measure-where-b",
+        "slot": 4
+      },
+      {
+        "ref": "k-measure-where-c",
+        "slot": 4
+      },
+      {
+        "ref": "k-same-meaning-a",
+        "slot": 5
+      },
+      {
+        "ref": "k-same-meaning-b",
+        "slot": 5
+      },
+      {
+        "ref": "k-same-meaning-c",
+        "slot": 5
+      },
+      {
+        "ref": "q05-anticlockwise-reading",
+        "slot": 6
       },
       {
         "ref": "s03-anticlockwise-63",
-        "slot": 4
+        "slot": 6
       },
       {
         "ref": "tb08-anticlockwise-48",
-        "slot": 4
-      },
-      {
-        "ref": "e15-west-plus",
-        "slot": 5
-      },
-      {
-        "ref": "tb09-past-east",
-        "slot": 5
-      },
-      {
-        "ref": "e16-turn-from-west",
-        "slot": 5
-      },
-      {
-        "ref": "q11-angle-between",
         "slot": 6
       },
       {
-        "ref": "tb10-angle-between",
-        "slot": 6
-      },
-      {
-        "ref": "tb03-angle-between",
-        "slot": 6
-      },
-      {
-        "ref": "s04-reflex-difference",
+        "ref": "k-draw-a",
         "slot": 7
       },
       {
-        "ref": "tb11-across-north-b",
+        "ref": "k-draw-b",
         "slot": 7
       },
       {
-        "ref": "tb04-across-north",
+        "ref": "k-draw-c",
         "slot": 7
       },
       {
-        "ref": "s06-triangle-south",
+        "ref": "k-first-walk-a",
         "slot": 8
       },
       {
-        "ref": "s07-isosceles-east",
+        "ref": "k-first-walk-b",
         "slot": 8
       },
       {
-        "ref": "e20-triangle-east",
+        "ref": "k-first-walk-c",
         "slot": 8
+      },
+      {
+        "ref": "k-route-a",
+        "slot": 9
+      },
+      {
+        "ref": "k-route-b",
+        "slot": 9
+      },
+      {
+        "ref": "k-route-c",
+        "slot": 9
+      },
+      {
+        "ref": "k-steps-a",
+        "slot": 10
+      },
+      {
+        "ref": "k-steps-b",
+        "slot": 10
+      },
+      {
+        "ref": "k-steps-c",
+        "slot": 10
       }
     ]
   }

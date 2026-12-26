@@ -1,0 +1,975 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Reflecting in diagonal lines",
+    "summary": "Reflect a shape in the lines y = x and y = minus x.",
+    "notes_md": "## Remember\n\nIn the line ${y = x}$, the coordinates **swap places**. In the line ${y = -x}$, they swap places and **both signs change**.\n\n## Key points\n\n- ${y = x}$ goes through $(1, 1)$, $(2, 2)$ and $(3, 3)$.\n- ${y = -x}$ goes through $(1, -1)$ and $(-2, 2)$.\n- Use the rule on every vertex, then join the image vertices.\n- A vertex on the mirror line does not move.\n\n## Example\n\n$(5, 2)$ in ${y = x}$: the image is $(2, 5)$.\n\n$(3, 1)$ in ${y = -x}$: the image is $(-1, -3)$.\n\n## Watch out\n\nIn ${y = x}$ the signs stay with their numbers: $(4, -1)$ becomes $(-1, 4)$.",
+    "mistakes": [
+      {
+        "wrong_md": "$(4, -1)$ reflected in ${y = x}$ is $(-4, 1)$.",
+        "why_md": "In ${y = x}$ the coordinates swap places and keep their signs.",
+        "right_md": "$(-1, 4)$"
+      },
+      {
+        "wrong_md": "$(2, 5)$ reflected in ${y = -x}$ is $(5, 2)$.",
+        "why_md": "That is the image in ${y = x}$. In ${y = -x}$ both signs change too.",
+        "right_md": "$(-5, -2)$"
+      },
+      {
+        "wrong_md": "$(6, 1)$ reflected in ${y = -x}$ is $(-6, -1)$.",
+        "why_md": "The signs changed, but the coordinates did not swap places.",
+        "right_md": "$(-1, -6)$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "rf10-y-equals-x-a",
+      "type": "exact",
+      "stem_md": "The point $G(5, 2)$ is reflected in the line $y = x$. Write the coordinates of its image, $G^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(2,5)", "2,5", "G'(2,5)", "G'=(2,5)"]
+      },
+      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(5, 2) \\to (2, 5)$.\n\n$G^{\\prime}$ is **$(2, 5)$**. Check: the midpoint of $(5, 2)$ and $(2, 5)$ has equal coordinates, so it lies on the line $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "k-yx-a",
+      "type": "exact",
+      "stem_md": "The point $A(1, 4)$ is reflected in the line $y = x$. Write the coordinates of its image, $A^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(4,1)", "4,1", "A'(4,1)", "A'=(4,1)"]
+      },
+      "solution_md": "In the line $y = x$ the coordinates swap places: **$(4, 1)$**. The signs do not change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "image", "reflection"]
+    },
+    {
+      "ref": "k-yx-b",
+      "type": "exact",
+      "stem_md": "The point $B(6, 3)$ is reflected in the line $y = x$. Write the coordinates of its image, $B^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(3,6)", "3,6", "B'(3,6)", "B'=(3,6)"]
+      },
+      "solution_md": "In the line $y = x$ the coordinates swap places: **$(3, 6)$**. The signs do not change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "image", "reflection"]
+    },
+    {
+      "ref": "rf11-y-equals-x-b",
+      "type": "exact",
+      "stem_md": "The point $H(-3, 4)$ is reflected in the line $y = x$. Write the coordinates of its image, $H^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(4,-3)", "4,-3", "H'(4,-3)", "H'=(4,-3)"]
+      },
+      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(-3, 4) \\to (4, -3)$.\n\n$H^{\\prime}$ is **$(4, -3)$**. Check: the midpoint of $(-3, 4)$ and $(4, -3)$ has equal coordinates, so it lies on the line $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "rf12-y-equals-x-c",
+      "type": "exact",
+      "stem_md": "The point $J(1, -6)$ is reflected in the line $y = x$. Write the coordinates of its image, $J^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-6,1)", "-6,1", "J'(-6,1)", "J'=(-6,1)"]
+      },
+      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(1, -6) \\to (-6, 1)$.\n\n$J^{\\prime}$ is **$(-6, 1)$**. Check: the midpoint of $(1, -6)$ and $(-6, 1)$ has equal coordinates, so it lies on the line $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "x14-rf-y-equals-x-a",
+      "type": "exact",
+      "stem_md": "The point $X(-5, 2)$ is reflected in the line $y = x$. Write the coordinates of its image, $X^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(2,-5)", "2,-5", "X'(2,-5)", "X'=(2,-5)"]
+      },
+      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(-5, 2) \\to (2, -5)$.\n\n$X^{\\prime}$ is **$(2, -5)$**. Check: the midpoint of $(-5, 2)$ and $(2, -5)$ has equal coordinates, so it lies on the line $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "rf13-y-minus-x-a",
+      "type": "exact",
+      "stem_md": "The point $K(3, 1)$ is reflected in the line $y = -x$. Write the coordinates of its image, $K^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-1,-3)", "-1,-3", "K'(-1,-3)", "K'=(-1,-3)"]
+      },
+      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(3, 1) \\to (-1, -3)$.\n\n$K^{\\prime}$ is **$(-1, -3)$**. Swapping without changing the signs, $(1, 3)$, is the reflection in $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "k-ymx-a",
+      "type": "exact",
+      "stem_md": "The point $A(5, 2)$ is reflected in the line $y = -x$. Write the coordinates of its image, $A^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-2,-5)", "-2,-5", "A'(-2,-5)", "A'=(-2,-5)"]
+      },
+      "solution_md": "In the line $y = -x$ the coordinates swap places and both signs change: **$(-2, -5)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "image", "reflection"]
+    },
+    {
+      "ref": "k-ymx-b",
+      "type": "exact",
+      "stem_md": "The point $B(1, 6)$ is reflected in the line $y = -x$. Write the coordinates of its image, $B^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-6,-1)", "-6,-1", "B'(-6,-1)", "B'=(-6,-1)"]
+      },
+      "solution_md": "In the line $y = -x$ the coordinates swap places and both signs change: **$(-6, -1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "image", "reflection"]
+    },
+    {
+      "ref": "rf14-y-minus-x-b",
+      "type": "exact",
+      "stem_md": "The point $L(-2, 5)$ is reflected in the line $y = -x$. Write the coordinates of its image, $L^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-5,2)", "-5,2", "L'(-5,2)", "L'=(-5,2)"]
+      },
+      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(-2, 5) \\to (-5, 2)$.\n\n$L^{\\prime}$ is **$(-5, 2)$**. Swapping without changing the signs, $(5, -2)$, is the reflection in $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "rf15-y-minus-x-c",
+      "type": "exact",
+      "stem_md": "The point $M(4, -3)$ is reflected in the line $y = -x$. Write the coordinates of its image, $M^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(3,-4)", "3,-4", "M'(3,-4)", "M'=(3,-4)"]
+      },
+      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(4, -3) \\to (3, -4)$.\n\n$M^{\\prime}$ is **$(3, -4)$**. Swapping without changing the signs, $(-3, 4)$, is the reflection in $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "x14-rf-y-minus-x-a",
+      "type": "exact",
+      "stem_md": "The point $T(-4, -1)$ is reflected in the line $y = -x$. Write the coordinates of its image, $T^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(1,4)", "1,4", "T'(1,4)", "T'=(1,4)"]
+      },
+      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(-4, -1) \\to (1, 4)$.\n\n$T^{\\prime}$ is **$(1, 4)$**. Swapping without changing the signs, $(-1, -4)$, is the reflection in $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "k-diagonal-rule-a",
+      "type": "mcq",
+      "stem_md": "A shape has a vertex at $(p, q)$. It is reflected in the line $y = x$. Which rule gives the image of this vertex?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-q, -p)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-p, -q)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(p, -q)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(q, p)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "In $y = x$ the coordinates swap places. Check with $(3, 1)$: its image is $(1, 3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rule", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-rule-b",
+      "type": "mcq",
+      "stem_md": "A shape has a vertex at $(a, b)$. It is reflected in the line $y = -x$. Which rule gives the image of this vertex?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-b, -a)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(b, a)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-a, -b)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(a, -b)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "In $y = -x$ the coordinates swap places and both signs change. Check with $(3, 1)$: its image is $(-1, -3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rule", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-rule-c",
+      "type": "mcq",
+      "stem_md": "A shape has a vertex at $(c, d)$. It is reflected in the line $y = x$. Which rule gives the image of this vertex?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-d, -c)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(d, c)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-c, -d)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(c, -d)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "In $y = x$ the coordinates swap places. Check with $(3, 1)$: its image is $(1, 3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rule", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-mistake-da",
+      "type": "mcq",
+      "stem_md": "Ahmed reflects $(4, 7)$ in the line $y = x$ and writes $(-7, -4)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ahmed is right."
+        },
+        {
+          "id": "b",
+          "text_md": "The image is $(-4, -7)$."
+        },
+        {
+          "id": "c",
+          "text_md": "The image is $(4, 7)$, because the point does not move."
+        },
+        {
+          "id": "d",
+          "text_md": "Ahmed used the other diagonal line. The image is $(7, 4)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$(-7, -4)$ is the image in $y = -x$. In $y = x$ the coordinates swap places and keep their signs: $(7, 4)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-mistake-db",
+      "type": "mcq",
+      "stem_md": "Hana reflects $(-2, 3)$ in the line $y = x$ and writes $(-3, 2)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana used the other diagonal line. The image is $(3, -2)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana is right."
+        },
+        {
+          "id": "c",
+          "text_md": "The image is $(2, -3)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The image is $(-2, 3)$, because the point does not move."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$(-3, 2)$ is the image in $y = -x$. In $y = x$ the coordinates swap places and keep their signs: $(3, -2)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-mistake-dc",
+      "type": "mcq",
+      "stem_md": "Omar reflects $(6, 1)$ in the line $y = x$ and writes $(-1, -6)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar used the other diagonal line. The image is $(1, 6)$."
+        },
+        {
+          "id": "c",
+          "text_md": "The image is $(-6, -1)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The image is $(6, 1)$, because the point does not move."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$(-1, -6)$ is the image in $y = -x$. In $y = x$ the coordinates swap places and keep their signs: $(1, 6)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-mistake-ea",
+      "type": "mcq",
+      "stem_md": "Mahmoud reflects $(2, 5)$ in the line $y = -x$ and writes $(5, 2)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mahmoud is right."
+        },
+        {
+          "id": "b",
+          "text_md": "The image is $(-2, -5)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Mahmoud used the other diagonal line. The image is $(-5, -2)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The image is $(2, 5)$, because the point does not move."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$(5, 2)$ is the image in $y = x$. In $y = -x$ the coordinates swap places and both signs change: $(-5, -2)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-mistake-eb",
+      "type": "mcq",
+      "stem_md": "Noha reflects $(-3, 1)$ in the line $y = -x$ and writes $(1, -3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Noha is right."
+        },
+        {
+          "id": "b",
+          "text_md": "The image is $(3, -1)$."
+        },
+        {
+          "id": "c",
+          "text_md": "The image is $(-3, 1)$, because the point does not move."
+        },
+        {
+          "id": "d",
+          "text_md": "Noha used the other diagonal line. The image is $(-1, 3)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$(1, -3)$ is the image in $y = x$. In $y = -x$ the coordinates swap places and both signs change: $(-1, 3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-mistake-ec",
+      "type": "mcq",
+      "stem_md": "Youssef reflects $(4, 6)$ in the line $y = -x$ and writes $(6, 4)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef used the other diagonal line. The image is $(-6, -4)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Youssef is right."
+        },
+        {
+          "id": "c",
+          "text_md": "The image is $(-4, -6)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The image is $(4, 6)$, because the point does not move."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$(6, 4)$ is the image in $y = x$. In $y = -x$ the coordinates swap places and both signs change: $(-6, -4)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-stay-a",
+      "type": "mcq",
+      "stem_md": "Which point does not move when it is reflected in the line $y = x$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(4, 4)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(4, -4)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(0, 4)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(4, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A point on the mirror line does not move. $(4, 4)$ is on $y = x$. Its two coordinates are equal, so swapping them changes nothing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-stay-b",
+      "type": "mcq",
+      "stem_md": "Which point does not move when it is reflected in the line $y = -x$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(3, 3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(3, -3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(0, 3)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-3, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A point on the mirror line does not move. $(3, -3)$ is on $y = -x$. Swapping its coordinates and changing both signs gives the same point.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-stay-c",
+      "type": "mcq",
+      "stem_md": "Which point does not move when it is reflected in the line $y = x$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, -2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-2, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-2, -2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A point on the mirror line does not move. $(-2, -2)$ is on $y = x$. Its two coordinates are equal, so swapping them changes nothing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "rf18-which-line-c",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(4, 1)$, $(6, 1)$, $(6, 2)$. Triangle $B$ has vertices $(1, 4)$, $(1, 6)$, $(2, 6)$, in the same order. $B$ is a reflection of $A$. What is the equation of the mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each image vertex has the coordinates of its object vertex swapped: $(4, 1) \\to (1, 4)$. That is a reflection in **$y = x$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "k-diagonal-line-a",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 2)$, $(4, 2)$, $(4, 3)$. Triangle $B$ has vertices $(-2, -1)$, $(-2, -4)$, $(-3, -4)$, in the same order. $B$ is a reflection of $A$. What is the equation of the mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Every vertex has its coordinates swapped and both signs changed, for example $(1, 2)$ and $(-2, -1)$. That is a reflection in $y = -x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-line-b",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(0, 3)$, $(2, 5)$, $(1, 6)$. Triangle $B$ has vertices $(3, 0)$, $(5, 2)$, $(6, 1)$, in the same order. $B$ is a reflection of $A$. What is the equation of the mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = -x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 0$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Every vertex has its coordinates swapped, for example $(0, 3)$ and $(3, 0)$. That is a reflection in $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-shape-a",
+      "type": "mcq",
+      "stem_md": "A triangle has vertices $(1, 3)$, $(2, 6)$, $(1, 5)$. It is reflected in the line $y = x$. What are the vertices of the image?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-3, -1)$, $(-6, -2)$, $(-5, -1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-1, -3)$, $(-2, -6)$, $(-1, -5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(3, 1)$, $(6, 2)$, $(5, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(1, -3)$, $(2, -6)$, $(1, -5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Swap the coordinates of each vertex: $(3, 1)$, $(6, 2)$, $(5, 1)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "image", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-shape-b",
+      "type": "mcq",
+      "stem_md": "A triangle has vertices $(1, 2)$, $(3, 2)$, $(3, 5)$. It is reflected in the line $y = -x$. What are the vertices of the image?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 1)$, $(2, 3)$, $(5, 3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-1, -2)$, $(-3, -2)$, $(-3, -5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(1, -2)$, $(3, -2)$, $(3, -5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-2, -1)$, $(-2, -3)$, $(-5, -3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Swap the coordinates of each vertex and change both signs: $(-2, -1)$, $(-2, -3)$, $(-5, -3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "image", "reflection"]
+    },
+    {
+      "ref": "k-diagonal-shape-c",
+      "type": "mcq",
+      "stem_md": "A triangle has vertices $(0, 2)$, $(1, 4)$, $(-1, 5)$. It is reflected in the line $y = x$. What are the vertices of the image?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 0)$, $(4, 1)$, $(5, -1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-2, 0)$, $(-4, -1)$, $(-5, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(0, -2)$, $(-1, -4)$, $(1, -5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0, -2)$, $(1, -4)$, $(-1, -5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Swap the coordinates of each vertex: $(2, 0)$, $(4, 1)$, $(5, -1)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "image", "reflection"]
+    },
+    {
+      "ref": "rf23-mistake-swap",
+      "type": "mcq",
+      "stem_md": "Talia reflects the point $(3, -2)$ in the line $y = x$. She writes the image as $(-3, 2)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Talia is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Talia is wrong: the image is $(2, -3)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Talia is wrong: she changed the signs. In $y = x$ the coordinates swap, so the image is $(-2, 3)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Talia is wrong: the image is $(3, 2)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "In the line $y = x$, the coordinates **swap places** and keep their signs: $(3, -2) \\to (-2, 3)$.\n\nNour changed both signs, which is a half turn about the origin, not this reflection. $(2, -3)$ is the reflection in $y = -x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "x14-rf-y-equals-x-b",
+      "type": "exact",
+      "stem_md": "The point $Y(3, -7)$ is reflected in the line $y = x$. Write the coordinates of its image, $Y^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-7,3)", "-7,3", "Y'(-7,3)", "Y'=(-7,3)"]
+      },
+      "solution_md": "In the line $y = x$, the $x$- and $y$-coordinates swap places: $(3, -7) \\to (-7, 3)$.\n\n$Y^{\\prime}$ is **$(-7, 3)$**. Check: the midpoint of $(3, -7)$ and $(-7, 3)$ has equal coordinates, so it lies on the line $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "line y equals x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "k-x-yx-b",
+      "type": "exact",
+      "stem_md": "The point $Z(-4, 6)$ is reflected in the line $y = x$. Write the coordinates of its image, $Z^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(6,-4)", "6,-4", "Z'(6,-4)", "Z'=(6,-4)"]
+      },
+      "solution_md": "In the line $y = x$ the coordinates swap places: **$(6, -4)$**. The signs do not change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "image", "reflection"]
+    },
+    {
+      "ref": "x14-rf-y-minus-x-b",
+      "type": "exact",
+      "stem_md": "The point $U(2, 6)$ is reflected in the line $y = -x$. Write the coordinates of its image, $U^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-6,-2)", "-6,-2", "U'(-6,-2)", "U'=(-6,-2)"]
+      },
+      "solution_md": "In the line $y = -x$, the coordinates swap places **and** both signs change: $(2, 6) \\to (-6, -2)$.\n\n$U^{\\prime}$ is **$(-6, -2)$**. Swapping without changing the signs, $(6, 2)$, is the reflection in $y = x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line y equals minus x", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "k-x-ymx-b",
+      "type": "exact",
+      "stem_md": "The point $S(7, 3)$ is reflected in the line $y = -x$. Write the coordinates of its image, $S^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(-3,-7)", "-3,-7", "S'(-3,-7)", "S'=(-3,-7)"]
+      },
+      "solution_md": "In the line $y = -x$ the coordinates swap places and both signs change: **$(-3, -7)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "image", "reflection"]
+    },
+    {
+      "ref": "k-x-diagonal-a",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(2, 1)$, $(5, 1)$, $(5, 3)$. Triangle $B$ has vertices $(-1, -2)$, $(-1, -5)$, $(-3, -5)$, in the same order. $B$ is a reflection of $A$. What is the equation of the mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Every vertex has its coordinates swapped and both signs changed, for example $(2, 1)$ and $(-1, -2)$. That is a reflection in $y = -x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    },
+    {
+      "ref": "k-x-diagonal-b",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 4)$, $(3, 4)$, $(3, 6)$. Triangle $B$ has vertices $(-4, -1)$, $(-4, -3)$, $(-6, -3)$, in the same order. $B$ is a reflection of $A$. What is the equation of the mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 0$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Every vertex has its coordinates swapped and both signs changed, for example $(1, 4)$ and $(-4, -1)$. That is a reflection in $y = -x$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+    }
+  ],
+  "quiz": {
+    "title": "Reflecting in diagonal lines: quiz",
+    "questions": [
+      {
+        "ref": "rf10-y-equals-x-a",
+        "slot": 1
+      },
+      {
+        "ref": "k-yx-a",
+        "slot": 1
+      },
+      {
+        "ref": "k-yx-b",
+        "slot": 1
+      },
+      {
+        "ref": "rf11-y-equals-x-b",
+        "slot": 2
+      },
+      {
+        "ref": "rf12-y-equals-x-c",
+        "slot": 2
+      },
+      {
+        "ref": "x14-rf-y-equals-x-a",
+        "slot": 2
+      },
+      {
+        "ref": "rf13-y-minus-x-a",
+        "slot": 3
+      },
+      {
+        "ref": "k-ymx-a",
+        "slot": 3
+      },
+      {
+        "ref": "k-ymx-b",
+        "slot": 3
+      },
+      {
+        "ref": "rf14-y-minus-x-b",
+        "slot": 4
+      },
+      {
+        "ref": "rf15-y-minus-x-c",
+        "slot": 4
+      },
+      {
+        "ref": "x14-rf-y-minus-x-a",
+        "slot": 4
+      },
+      {
+        "ref": "k-diagonal-rule-a",
+        "slot": 5
+      },
+      {
+        "ref": "k-diagonal-rule-b",
+        "slot": 5
+      },
+      {
+        "ref": "k-diagonal-rule-c",
+        "slot": 5
+      },
+      {
+        "ref": "k-diagonal-mistake-da",
+        "slot": 6
+      },
+      {
+        "ref": "k-diagonal-mistake-db",
+        "slot": 6
+      },
+      {
+        "ref": "k-diagonal-mistake-dc",
+        "slot": 6
+      },
+      {
+        "ref": "k-diagonal-mistake-ea",
+        "slot": 7
+      },
+      {
+        "ref": "k-diagonal-mistake-eb",
+        "slot": 7
+      },
+      {
+        "ref": "k-diagonal-mistake-ec",
+        "slot": 7
+      },
+      {
+        "ref": "k-diagonal-stay-a",
+        "slot": 8
+      },
+      {
+        "ref": "k-diagonal-stay-b",
+        "slot": 8
+      },
+      {
+        "ref": "k-diagonal-stay-c",
+        "slot": 8
+      },
+      {
+        "ref": "rf18-which-line-c",
+        "slot": 9
+      },
+      {
+        "ref": "k-diagonal-line-a",
+        "slot": 9
+      },
+      {
+        "ref": "k-diagonal-line-b",
+        "slot": 9
+      },
+      {
+        "ref": "k-diagonal-shape-a",
+        "slot": 10
+      },
+      {
+        "ref": "k-diagonal-shape-b",
+        "slot": 10
+      },
+      {
+        "ref": "k-diagonal-shape-c",
+        "slot": 10
+      }
+    ]
+  }
+}

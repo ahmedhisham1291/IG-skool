@@ -3,57 +3,17 @@
     "right": ["220", "220°", "220 degrees"],
     "wrong": ["320", "140", "40"]
   },
-  "q08-back-bearing-250": {
-    "right": ["70", "70°", "70 degrees", "070", "070°"],
-    "wrong": ["430", "110", "290"]
-  },
-  "q12-two-legs": {
-    "right": ["50", "50°", "50 degrees", "050", "050°"],
-    "wrong": ["130", "250", "310"]
-  },
-  "q13-mona-back-bearing": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
-  "e09-lighthouse-back": {
-    "right": ["270", "270°", "270 degrees"],
-    "wrong": ["90", "180", "360"]
-  },
   "s02-back-168": {
     "right": ["348", "348°", "348 degrees"],
     "wrong": ["12", "168", "192"]
   },
-  "s05-two-legs-60": {
-    "right": ["60", "60°", "60 degrees", "060", "060°"],
-    "wrong": ["120", "260", "300"]
-  },
-  "s08-two-lighthouses": {
-    "right": ["90", "90°", "90 degrees"],
-    "wrong": ["180", "45", "270", "135"]
-  },
-  "e06-back-115": {
-    "right": ["295", "295°", "295 degrees"],
-    "wrong": ["245", "65", "115"]
-  },
-  "e07-back-312": {
-    "right": ["132", "132°", "132 degrees"],
-    "wrong": ["492", "48", "312"]
-  },
-  "e12-two-legs-050-120": {
-    "right": ["110", "110°", "110 degrees"],
-    "wrong": ["70", "230", "250"]
-  },
-  "e17-two-legs-reflex": {
-    "right": ["120", "120°", "120 degrees"],
-    "wrong": ["240", "60", "290"]
-  },
-  "e22-back-is-four-times": {
-    "right": ["60", "60°", "60 degrees", "060", "060°"],
-    "wrong": ["45", "240", "36"]
-  },
   "bb13-back-072": {
     "right": ["252", "252°", "252 degrees"],
     "wrong": ["288", "72"]
+  },
+  "q08-back-bearing-250": {
+    "right": ["70", "70°", "70 degrees", "070", "070°"],
+    "wrong": ["430", "110", "290"]
   },
   "bb01-back-205": {
     "right": ["25", "25°", "25 degrees", "025°"],
@@ -63,6 +23,46 @@
     "right": ["150", "150°", "150 degrees"],
     "wrong": ["30", "510", "330"]
   },
+  "k-rule-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "k-rule-b": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "k-rule-c": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-alternate-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "k-alternate-b": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "k-alternate-c": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-add-or-subtract-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "k-add-or-subtract-b": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "k-add-or-subtract-c": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "e09-lighthouse-back": {
+    "right": ["270", "270°", "270 degrees"],
+    "wrong": ["90", "180", "360"]
+  },
   "bb02-farm-village": {
     "right": ["90", "90°", "90 degrees", "090°", "090"],
     "wrong": ["450", "270"]
@@ -70,6 +70,34 @@
   "bb03-tent-well": {
     "right": ["45", "45°", "45 degrees", "045°", "045"],
     "wrong": ["135", "405", "225"]
+  },
+  "k-small-a": {
+    "right": ["187", "187°"],
+    "wrong": ["353", "7"]
+  },
+  "k-small-b": {
+    "right": ["192", "192°"],
+    "wrong": ["348", "12"]
+  },
+  "k-small-c": {
+    "right": ["184", "184°"],
+    "wrong": ["356", "4"]
+  },
+  "k-nearly-full-a": {
+    "right": ["173", "173°"],
+    "wrong": ["7", "353"]
+  },
+  "k-nearly-full-b": {
+    "right": ["161", "161°"],
+    "wrong": ["19", "341"]
+  },
+  "k-nearly-full-c": {
+    "right": ["178", "178°"],
+    "wrong": ["2", "358"]
+  },
+  "q13-mona-back-bearing": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
   "bb04-mistake-tamer": {
     "right": ["a"],
@@ -79,48 +107,48 @@
     "right": ["c"],
     "wrong": ["a", "b", "d"]
   },
-  "bb12-legs-c": {
-    "right": ["45", "45°", "45 degrees", "045°"],
-    "wrong": ["135", "135"]
+  "k-pair-a": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   },
-  "bb15-legs-reflex-c": {
-    "right": ["60", "60°", "60 degrees", "060°"],
-    "wrong": ["120", "300", "120"]
+  "k-pair-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
-  "bb06-legs-reflex-a": {
-    "right": ["70", "70°", "70 degrees", "070°"],
-    "wrong": ["110", "290", "110"]
+  "k-pair-c": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
-  "bb07-legs-reflex-b": {
-    "right": ["80", "80°", "80 degrees", "080°"],
-    "wrong": ["100", "280", "100"]
+  "e06-back-115": {
+    "right": ["295", "295°", "295 degrees"],
+    "wrong": ["245", "65", "115"]
   },
-  "bb08-two-lighthouses-b": {
-    "right": ["50", "50°", "50 degrees", "050°"],
-    "wrong": ["130"]
+  "k-x-under-b": {
+    "right": ["337", "337°"],
+    "wrong": ["203", "157"]
   },
-  "bb09-two-ports": {
-    "right": ["60", "60°", "60 degrees", "060°"],
-    "wrong": ["120", "300"]
+  "e07-back-312": {
+    "right": ["132", "132°", "132 degrees"],
+    "wrong": ["492", "48", "312"]
   },
-  "bb16-back-five-times": {
-    "right": ["45", "45°", "45 degrees", "045°", "045"],
-    "wrong": ["225"]
+  "k-x-over-b": {
+    "right": ["56", "56°", "056"],
+    "wrong": ["124", "236"]
   },
-  "bb10-back-seven-times": {
-    "right": ["30", "30°", "30 degrees", "030°", "030"],
-    "wrong": ["210"]
+  "k-x-small-a": {
+    "right": ["188", "188°"],
+    "wrong": ["352", "8"]
   },
-  "bb11-back-ten-times": {
-    "right": ["20", "20°", "20 degrees", "020°", "020"],
-    "wrong": ["200"]
+  "k-x-small-b": {
+    "right": ["195", "195°"],
+    "wrong": ["345", "15"]
   },
-  "x14-bb-two-points-a": {
-    "right": ["70", "70°", "70 degrees", "070°"],
-    "wrong": ["110"]
+  "k-x-pair-a": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
-  "x14-bb-two-points-b": {
-    "right": ["110", "110°", "110 degrees"],
-    "wrong": ["70", "250"]
+  "k-x-pair-b": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   }
 }
