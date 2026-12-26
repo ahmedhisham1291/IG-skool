@@ -23,8 +23,8 @@
       const { b, h, l, area, volume } = Wl;
       const F = Beach.frame(90, 800, 15.6);
       let s = Beach.land(t, 400);
-      const kA = 1 - W.fadeIn(t, m2 - 0.4, 0.3),
-        kB = W.fadeIn(t, m2, 0.4);
+      const kA = 1 - W.fadeIn(t, m2 + 1.8, 0.3),
+        kB = W.fadeIn(t, m2 + 2.1, 0.4);
       const x = 1130;
       const L = (a, y, text, size, col = W.INK) => ink(t, a, x, y, text, J(size, col));
       let g = '';
@@ -119,7 +119,7 @@
         x: 985,
         y: 945,
         h: 210,
-        a: m2,
+        a: m2 + 2.1,
         out: tDiv,
       });
       return s;

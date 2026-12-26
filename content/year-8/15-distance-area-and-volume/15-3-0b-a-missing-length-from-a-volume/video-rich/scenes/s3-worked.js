@@ -83,9 +83,9 @@
       s += L(tFh, 600, `${b / 2} × h = ${area}`, 72);
       s += L(t6, 716, `h = ${h} cm`, 104, W.GREEN_D);
       s += L(tFive, 600, `½ × ${b} = ${b / 2}`, 50, W.INK2, 1520);
-      s += L(tC1, 830, `Check: ½ × ${b} × ${h} = ${area}`, 56, W.INK2);
-      s += L(tC2, 900, `${area} × ${l} = ${volume}`, 56, W.INK2, 1188);
-      s += L(tGood, 900, '✓', 64, W.GREEN_D, 1580);
+      s += L(tC1, 830, `Check: ½ × ${b} × ${h} = ${area} cm²`, 56, W.INK2);
+      s += L(tC2, 900, `${area} × ${l} = ${volume} cm³`, 56, W.INK2, 1188);
+      s += L(tGood, 900, '✓', 64, W.GREEN_D, 1660);
       s += Board.kid(t, 'hana', P('present', 'happy', -20), {
         x: 860,
         y: 942,

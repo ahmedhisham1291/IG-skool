@@ -2,7 +2,7 @@
 // seconds from the scene start. The scenes are timed by it: the picture follows the voice.
 window.VOICE = {
   s1: {
-    dur: 28.2,
+    dur: 29.1,
     words: [
       [0.8, 1.04, 'There'],
       [1.08, 1.12, 'is'],
@@ -94,7 +94,7 @@ window.VOICE = {
     ],
   },
   s2: {
-    dur: 48.733333333333334,
+    dur: 49.63333333333333,
     words: [
       [1.191, 1.391, 'Start'],
       [1.471, 1.551, 'with'],
@@ -240,7 +240,7 @@ window.VOICE = {
     ],
   },
   s3: {
-    dur: 50.6,
+    dur: 51.5,
     words: [
       [1.078, 1.131, 'The'],
       [1.251, 1.371, 'same'],
@@ -385,7 +385,7 @@ window.VOICE = {
     ],
   },
   s4: {
-    dur: 50.233333333333334,
+    dur: 51.13333333333333,
     words: [
       [1.087, 1.14, 'Your'],
       [1.22, 1.673, 'go,'],
@@ -532,7 +532,7 @@ window.VOICE = {
     ],
   },
   s5: {
-    dur: 39.2,
+    dur: 40.1,
     words: [
       [1.045, 1.285, 'Two'],
       [1.365, 1.605, 'common'],
@@ -638,7 +638,7 @@ window.VOICE = {
     ],
   },
   s6: {
-    dur: 81.7,
+    dur: 82.6,
     words: [
       [1.189, 1.269, 'Your'],
       [1.349, 2.069, 'turn.'],
@@ -863,7 +863,7 @@ window.VOICE = {
     ],
   },
   s7: {
-    dur: 33.166666666666664,
+    dur: 34.06666666666667,
     words: [
       [1.176, 1.256, 'To'],
       [1.336, 1.416, 'sum'],

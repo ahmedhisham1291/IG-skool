@@ -27,8 +27,8 @@
         sDv = S.said('Seven point five divided'),
         sAn = S.said('The base is five');
       let s = Board.board(t, { label: 'With me' });
-      const kA = 1 - W.fadeIn(t, n2 - 0.35, 0.3),
-        kB = W.fadeIn(t, n2, 0.4);
+      const kA = 1 - W.fadeIn(t, n2 + 1.8, 0.3),
+        kB = W.fadeIn(t, n2 + 2.1, 0.4);
       const X = 1040;
       const L = (at, y, text, size = 72, col = W.INK, x = X) =>
         ink(t, at, x, y, text, J(size, col));

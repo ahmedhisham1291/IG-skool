@@ -80,7 +80,7 @@
       const x = 1130;
       const L = (a, y, text, size, col = W.INK, out) =>
         ink(t, a, x, y, text, { ...J(size, col), out });
-      const out = tRule - 0.2;
+      const out = tRule + 1.9;
       s += L(tV, 116, 'V = area × length', 72, W.INK, out);
       s += L(t1, 214, 'Volume', 52, W.INK2, out);
       s += ink(t, tL1, 1350, 214, '1 litre = 1000 cm³', { ...J(50, W.BRASS_D), out });
@@ -91,13 +91,13 @@
       s += L(tMany, 700, 'How many centimetres?', 56, W.INK2, out);
       s += L(tDiv, 820, `${volume} ÷ ${area}`, 70, W.GREEN_D, out);
       s += ink(t, tIs, x + 402, 820, `= ${l} cm`, { ...J(70, W.GREEN_D), out });
-      s += L(tRule, 170, 'To find the length:', 68, W.INK2);
-      s += L(tRule + 1, 330, 'divide', 100, W.RED_D);
-      s += L(tRule + 1.6, 480, 'l = V ÷ A', 132, W.RED_D);
+      s += L(out + 0.3, 170, 'To find the length:', 68, W.INK2);
+      s += L(out + 0.6, 330, 'divide', 100, W.RED_D);
+      s += L(out + 1.2, 480, 'l = V ÷ A', 132, W.RED_D);
       s +=
-        L(tRule + 1.6, 620, 'volume ÷ area of', 60, W.INK2) +
-        L(tRule + 1.6, 690, 'the cross-section', 60, W.INK2);
-      s += L(tRule + 2.2, 830, `${volume} ÷ ${area} = ${l} cm`, 68, W.GREEN_D);
+        L(out + 1.2, 620, 'volume ÷ area of', 60, W.INK2) +
+        L(out + 1.2, 690, 'the cross-section', 60, W.INK2);
+      s += L(out + 1.8, 830, `${volume} ÷ ${area} = ${l} cm`, 68, W.GREEN_D);
       return s;
     },
   });
