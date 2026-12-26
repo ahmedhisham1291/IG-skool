@@ -8,124 +8,40 @@
   },
   "questions": [
     {
-      "ref": "fe-q08-best-estimate",
-      "type": "mcq",
-      "stem_md": "Which is the best estimate of $3\\frac{7}{8} \\times 2\\frac{1}{10}$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$6$"
-        },
-        {
-          "id": "b",
-          "text_md": "$8$"
-        },
-        {
-          "id": "c",
-          "text_md": "$12$"
-        },
-        {
-          "id": "d",
-          "text_md": "$4$"
-        }
-      ],
+      "ref": "fe-q09-split-mixed",
+      "type": "numeric",
+      "stem_md": "Work out $16 \\times 3\\frac{3}{4}$ by splitting the mixed number.",
       "answer_key": {
-        "correct": "b"
+        "value": 60
       },
-      "solution_md": "Round each number to the nearest whole number: $3\\frac{7}{8}$ is about $4$ and $2\\frac{1}{10}$ is about $2$, so $4 \\times 2 = 8$. The estimate $6$ rounds $3\\frac{7}{8}$ down to $3$, which is further away.",
-      "marks": 1,
+      "solution_md": "$16 \\times 3\\frac{3}{4} = 16 \\times 3 + 16 \\times \\frac{3}{4} = 48 + 12 = 60$. The answer $48\\frac{3}{4}$ multiplies only the whole part by $16$.",
+      "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "fraction strategies", "estimate"]
+      "tags": ["level-2", "multi-step", "fraction strategies", "partitioning", "mixed numbers"]
     },
     {
-      "ref": "fe-e06-best-estimate",
-      "type": "mcq",
-      "stem_md": "Which is the best estimate of $4\\frac{1}{8} \\times 5\\frac{6}{7}$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$20$"
-        },
-        {
-          "id": "b",
-          "text_md": "$24$"
-        },
-        {
-          "id": "c",
-          "text_md": "$30$"
-        },
-        {
-          "id": "d",
-          "text_md": "$10$"
-        }
-      ],
+      "ref": "fe-s04-split-mixed",
+      "type": "numeric",
+      "stem_md": "Work out $18 \\times 2\\frac{5}{6}$.",
       "answer_key": {
-        "correct": "b"
+        "value": 51
       },
-      "solution_md": "$4\\frac{1}{8}$ is about $4$ and $5\\frac{6}{7}$ is about $6$, so $4 \\times 6 = 24$. The estimate $20$ rounds $5\\frac{6}{7}$ down, and $10$ adds the numbers instead of multiplying.",
-      "marks": 1,
+      "solution_md": "$18 \\times 2 + 18 \\times \\frac{5}{6} = 36 + 15 = 51$. The answer $36\\frac{5}{6}$ multiplies only the whole part.",
+      "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "fraction strategies", "estimate"]
+      "tags": ["level-2", "multi-step", "fraction strategies", "partitioning", "mixed numbers"]
     },
     {
-      "ref": "fe-s05-best-estimate",
-      "type": "mcq",
-      "stem_md": "Which is the best estimate of $5\\frac{9}{10} \\times 3\\frac{1}{12}$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$18$"
-        },
-        {
-          "id": "b",
-          "text_md": "$15$"
-        },
-        {
-          "id": "c",
-          "text_md": "$24$"
-        },
-        {
-          "id": "d",
-          "text_md": "$9$"
-        }
-      ],
+      "ref": "fe-e09-split-mixed",
+      "type": "numeric",
+      "stem_md": "Work out $15 \\times 4\\frac{2}{5}$.",
       "answer_key": {
-        "correct": "a"
+        "value": 66
       },
-      "solution_md": "$5\\frac{9}{10}$ is about $6$ and $3\\frac{1}{12}$ is about $3$, so $6 \\times 3 = 18$. $15$ rounds $5\\frac{9}{10}$ down to $5$, and $9$ adds the rounded numbers.",
-      "marks": 1,
+      "solution_md": "Split the mixed number: $15 \\times 4 + 15 \\times \\frac{2}{5} = 60 + 6 = 66$. The answer $60\\frac{2}{5}$ multiplies only the whole part.",
+      "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "fraction strategies", "estimate"]
-    },
-    {
-      "ref": "fe-q11-mixed-product",
-      "type": "mcq",
-      "stem_md": "Marwan works out $3\\frac{1}{2} \\times 2\\frac{2}{3}$ and gets $6\\frac{1}{3}$. Estimate first, then choose the correct answer.",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$6\\frac{1}{3}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$9\\frac{1}{3}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$8\\frac{1}{3}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$6\\frac{1}{6}$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Estimate: $3\\frac{1}{2}$ is between $3$ and $4$, and $2\\frac{2}{3}$ is about $3$, so the answer is about $9$ to $12$: $6\\frac{1}{3}$ is far too small. Exactly: $\\frac{7}{2} \\times \\frac{8}{3} = \\frac{56}{6} = \\frac{28}{3} = 9\\frac{1}{3}$. Marwan multiplied only the whole parts, $3 \\times 2 = 6$, and the fraction parts, $\\frac{1}{2} \\times \\frac{2}{3} = \\frac{1}{3}$. He missed the other two parts, $3 \\times \\frac{2}{3} = 2$ and $\\frac{1}{2} \\times 2 = 1$: $6 + 2 + 1 + \\frac{1}{3} = 9\\frac{1}{3}$. $8\\frac{1}{3}$ misses one of those parts, and $6\\frac{1}{6}$ is the sum, not the product.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "fraction strategies", "estimate", "mixed numbers"]
+      "tags": ["level-2", "multi-step", "fraction strategies", "partitioning", "mixed numbers"]
     }
   ]
 }

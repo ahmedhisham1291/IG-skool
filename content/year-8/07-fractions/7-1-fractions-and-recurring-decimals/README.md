@@ -72,3 +72,6 @@ merged (docs/CONTENT_PIPELINE.md). Do not import it by hand in the web panel or 
   fonts (MIT).
 - Narration: the ElevenLabs voice "Sattar - Warm Egyptian explainer" (model eleven_v4), under the
   owner's ElevenLabs plan.
+
+W310: covers the two Learner 9 lessons only. Scenes 6, 7 and the answer in scene 8 are outside the
+Learner 8 section, which gets its own recap later.
