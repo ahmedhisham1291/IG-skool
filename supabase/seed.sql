@@ -98,7 +98,8 @@ insert into public.assessment_questions (assessment_id, question_id, position, m
   ('00000000-0000-4000-8500-000000000002', '00000000-0000-4000-8400-000000000003', 2, 2),
   ('00000000-0000-4000-8500-000000000002', '00000000-0000-4000-8400-000000000004', 3, 2);
 
--- A class with the demo teacher and the demo kid.
+-- A class with the demo teacher and the demo kid. Nobody sees them: feature.teachers is off
+-- (migration 20261226200000, docs/adr/0124).
 insert into public.classes (id, subject_id, name, teacher_id)
 values ('00000000-0000-4000-8600-000000000001', '00000000-0000-4000-8100-000000000001', 'Year 7 Maths',
   '00000000-0000-4000-8000-000000000003');

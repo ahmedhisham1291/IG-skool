@@ -9,10 +9,10 @@ import { PEOPLE_PATH, PEOPLE_SEARCH_MAX, peopleHref, type PeopleFilters } from '
 const t = strings.people;
 
 /** Role tabs (they keep the search) and the search box as a plain GET form. */
-function PeopleFiltersBar({ filters }: { filters: PeopleFilters }) {
+function PeopleFiltersBar({ filters, teachers }: { filters: PeopleFilters; teachers: boolean }) {
   const tabs = [
     { id: 'all', href: peopleHref({ q: filters.q }), label: t.roleTabs.all },
-    ...ROLES.map((role) => ({
+    ...ROLES.filter((role) => teachers || role !== 'teacher').map((role) => ({
       id: role,
       href: peopleHref({ q: filters.q, role }),
       label: t.roleTabs[role],

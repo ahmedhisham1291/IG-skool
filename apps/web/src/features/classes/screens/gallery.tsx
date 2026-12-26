@@ -6,7 +6,14 @@ import { ClassScreen } from './class-screen';
 import { ClassNotFound, ClassSkeleton } from './class-states';
 import { KidScreen } from './kid-screen';
 import { TeacherClassesScreen } from './teacher-classes-screen';
-import { PanelShell, allNavItems, mockSignOut, mockUsers, navFor } from '@/features/panel';
+import {
+  PanelShell,
+  TEACHERS_ON,
+  allNavItems,
+  mockSignOut,
+  mockUsers,
+  navFor,
+} from '@/features/panel';
 import { strings } from '@/strings';
 import { galleryEntry, type GalleryEntry } from '@/ui/gallery/entry';
 import { mockClassChange, mockClassCreate, mockFindKids } from '../api/mock-actions';
@@ -96,7 +103,11 @@ const ADMIN_IDS: ReadonlySet<ClassesGalleryId> = new Set(['classes-admin', 'clas
 function GalleryClasses({ id }: { id: ClassesGalleryId }) {
   const admin = ADMIN_IDS.has(id);
   const area = admin ? '/admin/' : '/teacher/';
-  const items = navFor(allNavItems(strings.panel.nav), (href) => href.startsWith(area));
+  const items = navFor(
+    allNavItems(strings.panel.nav),
+    (href) => href.startsWith(area),
+    TEACHERS_ON,
+  );
   return (
     <PanelShell
       items={items}

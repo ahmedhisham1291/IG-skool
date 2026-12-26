@@ -56,5 +56,5 @@ export interface StepStore {
   /** Deletes both methods and every verified session of the user (reset-two-step). */
   resetAll(userId: string): Promise<StepMethod[]>;
   /** The `feature.<name>` switch of app_settings, default off. */
-  featureOn(name: 'whatsapp_codes'): Promise<boolean>;
+  featureOn(name: 'whatsapp_codes' | 'teachers'): Promise<boolean>;
 }

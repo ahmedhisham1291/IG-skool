@@ -4,6 +4,7 @@
 // an admin, and writes under RLS with the admin's session. Triggers check the roles of the
 // teacher and the members and write every change to audit_log (migration classes_admin).
 
+import { AppError } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 
 import { fail, failureOf, fromDbError, ok, type ActionResult } from '@/lib/results';
@@ -17,7 +18,16 @@ import {
 } from '../model/schemas';
 import type { CreateClassInput, KidMatch, MemberInput, UpdateClassInput } from '../model/types';
 import { staffClient } from '@/lib/data/staff-client';
+import { getFeatureSwitches } from '@/lib/feature-switches';
 import { ADMIN_ROLES } from './roles';
+
+/** An admin's client for making or filling classes: refused while `feature.teachers` is off, as
+ * the database refuses the inserts (docs/adr/0124). Removing stays possible. */
+async function classWriter() {
+  const { supabase } = await staffClient(ADMIN_ROLES);
+  if (!(await getFeatureSwitches(supabase)).teachers) throw new AppError('feature_off');
+  return supabase;
+}
 
 function refresh() {
   revalidatePath(CLASS_ROUTES.admin, 'layout');
@@ -27,7 +37,7 @@ export async function createClass(input: CreateClassInput): Promise<ActionResult
   const parsed = createClassSchema.safeParse(input);
   if (!parsed.success) return fail('bad_request');
   try {
-    const { supabase } = await staffClient(ADMIN_ROLES);
+    const supabase = await classWriter();
     const { name, subjectId, teacherId } = parsed.data;
     const { data, error } = await supabase
       .from('classes')
@@ -46,7 +56,7 @@ export async function updateClass(input: UpdateClassInput): Promise<ActionResult
   const parsed = updateClassSchema.safeParse(input);
   if (!parsed.success) return fail('bad_request');
   try {
-    const { supabase } = await staffClient(ADMIN_ROLES);
+    const supabase = await classWriter();
     const { id, name, teacherId } = parsed.data;
     const { data, error } = await supabase
       .from('classes')
@@ -106,7 +116,7 @@ export async function addMember(input: MemberInput): Promise<ActionResult> {
   const parsed = memberSchema.safeParse(input);
   if (!parsed.success) return fail('bad_request');
   try {
-    const { supabase } = await staffClient(ADMIN_ROLES);
+    const supabase = await classWriter();
     const { classId, kidId } = parsed.data;
     const { error } = await supabase
       .from('class_members')

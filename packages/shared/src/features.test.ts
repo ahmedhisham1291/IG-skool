@@ -24,6 +24,11 @@ describe('feature switches', () => {
     expect(Object.keys(switches).sort()).toEqual(Object.keys(FEATURE_DEFAULTS).sort());
   });
 
+  it('keeps teachers and classes off by default (docs/adr/0124)', () => {
+    expect(readFeatureSwitches([]).teachers).toBe(false);
+    expect(readFeatureSwitches([{ key: 'feature.teachers', value: true }]).teachers).toBe(true);
+  });
+
   it('keeps notifications and the weekly email on by default', () => {
     expect(FEATURE_DEFAULTS.notifications).toBe(true);
     expect(FEATURE_DEFAULTS.weekly_email).toBe(true);

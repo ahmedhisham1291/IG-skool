@@ -65,3 +65,17 @@ Deno.test('set-role: a kid made after the check still keeps the parent a parent'
   assert.equal(env.world.appMetadata.get(IDS.parent1)?.role, undefined);
   assert.equal(env.world.auditLog.length, 0);
 });
+
+Deno.test('set-role: gives nobody the teacher role while teachers are switched off', async () => {
+  const env = setup();
+  const make = (role: string) => call(spec, env, 'admin:aal2', { user_id: IDS.editor, role });
+  env.world.settings.set('feature.teachers', false);
+  assert.equal((await make('teacher')).body.error?.code, 'feature_off');
+  assert.equal(env.world.profiles.get(IDS.editor)?.role, 'editor');
+  assert.equal(env.world.auditLog.length, 0);
+  env.world.settings.set('feature.teachers', true);
+  assert.deepEqual((await make('teacher')).body, { data: { ok: true } });
+  // Taking the role away works with the switch off.
+  env.world.settings.set('feature.teachers', false);
+  assert.deepEqual((await make('admin')).body, { data: { ok: true } });
+});

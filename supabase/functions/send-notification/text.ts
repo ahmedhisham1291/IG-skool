@@ -31,7 +31,7 @@ function textFor(ctx: EventContext, r: Recipient): { title: string; body: string
       return {
         title: 'New file',
         body: forParent
-          ? `A teacher added a file for ${kidName(r)} in ${quoted(ctx.lesson_title)}.`
+          ? `A file was added for ${kidName(r)} in ${quoted(ctx.lesson_title)}.`
           : `A file was added to ${quoted(ctx.lesson_title)}.`,
       };
     case 'exam_result': {

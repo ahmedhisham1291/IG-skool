@@ -8,6 +8,8 @@
  */
 export const FEATURE_DEFAULTS = {
   whatsapp_codes: false,
+  /** Teachers and classes (docs/adr/0124): off hides every entry point, and the server refuses. */
+  teachers: false,
   attachments: true,
   teacher_mode: true,
   mini_player: true,

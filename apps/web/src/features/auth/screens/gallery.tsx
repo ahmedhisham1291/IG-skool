@@ -3,6 +3,7 @@ import {
   GalleryPanelTable,
   PanelShell,
   allNavItems,
+  navFor,
   mockSignOut,
   mockUsers,
 } from '@/features/panel';
@@ -52,7 +53,7 @@ const actions: SecurityActions = {
 
 /** The Security page with mock data: both second steps, or one with a dialog open. */
 function GallerySecurity({ state }: { state: 'both' | 'remove' | 'one' }) {
-  const items = allNavItems(strings.panel.nav).filter((i) => i.area === 'admin');
+  const items = navFor(allNavItems(strings.panel.nav), (href) => href.startsWith('/admin/'));
   return (
     <PanelShell items={items} user={mockUsers.admin} signOut={mockSignOut} activeHref="">
       <SecurityScreen

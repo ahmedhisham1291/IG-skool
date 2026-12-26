@@ -9,6 +9,8 @@ import { scopeFields, toItems } from './model/items';
 
 vi.mock('server-only', () => ({}));
 vi.mock('next/cache', () => ({ revalidatePath: () => undefined }));
+// The teacher's pages need `feature.teachers` on (docs/adr/0124).
+vi.mock('@/lib/feature-switches', () => ({ featureOn: async () => true }));
 
 const MINE = '30000000-0000-4000-8000-000000000001';
 const OTHER = '30000000-0000-4000-8000-000000000002';

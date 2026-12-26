@@ -1,5 +1,6 @@
 // invite-teacher: an admin invites a teacher by email. Supabase Auth sends the invite link; the
 // teacher sets a password on the web panel and enrols the second step at first sign-in.
+// While `feature.teachers` is off (docs/adr/0124) nobody is invited.
 // An invitation never changes the role of an account that exists: only a fresh address, or a
 // teacher who has not opened the invite yet ("Resend invite"), is invited (review 14 Dec).
 import { AppError } from '@ig-skool/shared';
@@ -18,6 +19,7 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   rateLimit: [{ max: 30, windowS: 3600 }],
   async run(ctx, body) {
     const { store, auth, caller } = ctx;
+    if (!(await ctx.steps.featureOn('teachers'))) throw new AppError('feature_off');
     // Auth invites an unconfirmed address again (a parent who has not typed the email code, an
     // editor made elsewhere): look first, so such an account is neither emailed nor changed.
     const existing = await auth.inviteTarget(body.email);

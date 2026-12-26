@@ -20,7 +20,7 @@ export const sampleParentInbox: NotificationRow[] = [
     id: id(2),
     kind: 'attachment_added',
     title: 'A new file for Laila',
-    body: 'Her teacher added “Percentages practice sheet” to Percentages.',
+    body: '“Percentages practice sheet” was added to Percentages.',
     data: { kid_id: KID, lesson_id: '00000000-0000-4000-8000-000000000203' },
     read_at: null,
     created_at: '2026-12-05T09:30:00Z',

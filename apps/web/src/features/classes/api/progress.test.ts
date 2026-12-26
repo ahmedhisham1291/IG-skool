@@ -178,6 +178,8 @@ const fakeClient = {
 
 vi.mock('@/lib/supabase/server', () => ({ createSupabaseServerClient: async () => fakeClient }));
 vi.mock('@/lib/access', () => ({ getCurrentStaff: async () => staff.current }));
+const switches = vi.hoisted(() => ({ teachers: true }));
+vi.mock('@/lib/feature-switches', () => ({ featureOn: async () => switches.teachers }));
 
 const { getAttemptReview, getClassProgress, getKidDetail } = await import('./progress');
 const { exportClassCsv } = await import('./export');
@@ -234,6 +236,16 @@ describe('a teacher reaches only their own class by id', () => {
 });
 
 describe('the CSV export', () => {
+  it('is not found while teachers are off (docs/adr/0124)', async () => {
+    switches.teachers = false;
+    const response = await GET(new Request('http://panel.test/export'), {
+      params: Promise.resolve({ classId: C1 }),
+    });
+    switches.teachers = true;
+    expect(response.status).toBe(404);
+    expect(calls).toHaveLength(0);
+  });
+
   it('downloads the teacher’s own class, never cached', async () => {
     const response = await GET(new Request('http://panel.test'), exportParams(C1));
     expect(response.status).toBe(200);

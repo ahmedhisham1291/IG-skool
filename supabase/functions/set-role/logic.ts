@@ -1,5 +1,6 @@
 // set-role: an admin changes the role of an adult account. Kids keep their role, an admin cannot
-// change their own role, and a parent with kids stays a parent.
+// change their own role, and a parent with kids stays a parent. Nobody becomes a
+// teacher while `feature.teachers` is off (docs/adr/0124).
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
@@ -21,6 +22,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     if (!target) throw new AppError('not_found');
     if (target.role === 'kid') throw new AppError('forbidden', 'A kid account keeps its role.');
     if (target.role === body.role) return { ok: true };
+    if (body.role === 'teacher' && !(await ctx.steps.featureOn('teachers')))
+      throw new AppError('feature_off');
     if (target.role === 'parent' && (await store.listKids(target.id)).length > 0) {
       throw parentWithKids();
     }

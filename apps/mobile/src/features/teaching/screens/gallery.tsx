@@ -1,4 +1,5 @@
 // Teacher mode in the development gallery, with mock data only.
+import { AccountView } from '@/features/home';
 import { learnSamples } from '@/features/learn';
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
@@ -9,6 +10,7 @@ import { sampleAttempts, sampleClassDetail, sampleClassList, sampleId } from '..
 import { ClassView } from './ClassScreen';
 import { ClassesView } from './ClassesScreen';
 import { KidView } from './KidScreen';
+import { TeachersOffNotice } from './TeachersOff';
 
 const noop = () => undefined;
 const g = 'Teacher';
@@ -146,5 +148,15 @@ export const teachingGallery: GalleryEntry[] = [
     title: 'Kid, loading',
     group: g,
     render: () => kidView('lessons', true),
+  },
+  {
+    id: 'teachers-off',
+    title: 'Teachers switched off',
+    group: g,
+    render: () => (
+      <AccountView title={strings.home.account} name="Karim" onSignOut={noop} signingOut={false}>
+        <TeachersOffNotice />
+      </AccountView>
+    ),
   },
 ];

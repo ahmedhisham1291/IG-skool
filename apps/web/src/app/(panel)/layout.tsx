@@ -11,6 +11,7 @@ import {
 } from '@/lib/access';
 import { IdleGuard, NoticeToast, keepAlive, signOut } from '@/features/auth';
 import { PanelShell, allNavItems, navFor } from '@/features/panel';
+import { currentFeatureSwitches } from '@/lib/feature-switches';
 import { strings } from '@/strings';
 
 export default async function PanelLayout({ children }: LayoutProps<'/'>) {
@@ -18,7 +19,12 @@ export default async function PanelLayout({ children }: LayoutProps<'/'>) {
   const staff = await getCurrentStaff();
   if (!staff) redirect(ROUTES.signIn);
 
-  const items = navFor(allNavItems(strings.panel.nav), (href) => canReach(staff.role, href));
+  const switches = await currentFeatureSwitches();
+  const items = navFor(
+    allNavItems(strings.panel.nav),
+    (href) => canReach(staff.role, href),
+    switches,
+  );
   return (
     <PanelShell
       items={items}

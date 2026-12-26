@@ -109,3 +109,15 @@ Deno.test('invite-teacher: a removal that fails too is logged without details', 
   );
   assert.ok(!JSON.stringify(env.errors).includes('auth.deleteUser'), 'no raw error is logged');
 });
+
+Deno.test(
+  'invite-teacher: refuses while teachers are switched off, and invites nobody',
+  async () => {
+    const env = setup();
+    env.world.settings.set('feature.teachers', false);
+    const res = await call(spec, env, 'admin:aal2', body);
+    assert.equal(res.body.error?.code, 'feature_off');
+    assert.deepEqual(env.world.invited, []);
+    assert.equal(env.world.auditLog.length, 0);
+  },
+);

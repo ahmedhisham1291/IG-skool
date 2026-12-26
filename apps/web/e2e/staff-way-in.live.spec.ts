@@ -14,6 +14,7 @@ import {
   staffWithApp,
   submitUntil,
   toast,
+  turnTeachersOn,
   url,
 } from './live-helpers';
 
@@ -48,6 +49,7 @@ test(`an admin invites a teacher; a link scanner leaves the link working (Turnst
   page,
   browser,
 }) => {
+  await turnTeachersOn();
   const adminAddress = email('admin');
   const secret = await staffWithApp(adminAddress, 'admin');
   await signInWithApp(page, adminAddress, secret);

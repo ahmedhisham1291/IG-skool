@@ -5,6 +5,8 @@ create extension if not exists pgtap with schema extensions;
 select plan(14);
 
 select tests.make_world();
+-- Classes belong to feature.teachers, which is off by default (docs/adr/0124).
+update public.app_settings set value = 'true' where key = 'feature.teachers';
 
 select tests.authenticate_as(tests.uid('editor'));
 select isnt_empty($$ select 1 from public.question_keys where question_id = tests.uid('question1') $$, 'editor reads answer keys');

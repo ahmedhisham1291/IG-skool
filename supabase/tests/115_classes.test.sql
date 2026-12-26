@@ -6,6 +6,8 @@ create extension if not exists pgtap with schema extensions;
 select plan(32);
 
 select tests.make_world();
+-- Classes belong to feature.teachers, which is off by default (docs/adr/0124).
+update public.app_settings set value = 'true' where key = 'feature.teachers';
 
 -- A teacher reaches only their own class ------------------------------------------------------
 select tests.authenticate_as(tests.uid('teacher1'));

@@ -87,10 +87,14 @@ export const mockPeople: Person[] = [
   teacher,
 ];
 
-export const mockPeopleState: PeopleState = {
+const listed = (rows: Person[]): PeopleState => ({
   kind: 'ready',
-  page: { rows: mockPeople, total: mockPeople.length },
-};
+  page: { rows, total: rows.length },
+});
+
+/** With teachers off, as at launch, and on (docs/adr/0124). */
+export const mockPeopleState = listed(mockPeople.filter((p) => p.role !== 'teacher'));
+export const mockPeopleWithTeachers = listed(mockPeople);
 
 export const mockKidDetail: PersonDetail = {
   person: omar,

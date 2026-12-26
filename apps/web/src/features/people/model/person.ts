@@ -18,14 +18,15 @@ export function personStatus(person: Person): PersonStatus {
   return 'active';
 }
 
-export function personActions(person: Person, viewerId: string): PersonActions {
+export function personActions(person: Person, viewerId: string, teachersOn = false): PersonActions {
   const self = person.id === viewerId;
   const active = !person.deactivatedAt;
   const kid = person.role === 'kid';
   return {
     deactivate: !self && active,
     reactivate: !self && !active,
-    resendInvite: active && person.role === 'teacher' && person.invitePending && !!person.email,
+    resendInvite:
+      teachersOn && active && person.role === 'teacher' && person.invitePending && !!person.email,
     resetTwoStep: active && !self && !kid && person.secondSteps.length > 0,
   };
 }

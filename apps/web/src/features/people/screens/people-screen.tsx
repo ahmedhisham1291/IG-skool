@@ -20,7 +20,8 @@ const t = strings.people;
 interface PeopleScreenProps {
   state: PeopleState;
   filters: PeopleFilters;
-  /** "Invite a teacher" (review E-5); left out while the page is loading. */
+  /** "Invite a teacher" (review E-5); left out while the page is loading and while `feature.teachers` is off,
+   * which also hides the Teachers tab. */
   inviteTeacher?: InviteTeacherAction;
   /** For the gallery: the invite dialog open, filled in, after an answer. */
   initialInvite?: { values: InviteTeacherInput; failure?: ActionResult<never> };
@@ -57,7 +58,7 @@ function PeopleScreen({ state, filters, inviteTeacher, initialInvite }: PeopleSc
           inviteTeacher ? <InviteTeacher action={inviteTeacher} initial={initialInvite} /> : null
         }
       />
-      <PeopleFiltersBar filters={filters} />
+      <PeopleFiltersBar filters={filters} teachers={inviteTeacher !== undefined} />
       {state.kind === 'error' ? (
         <RetryError title={t.errorTitle} body={t.errorBody} />
       ) : (

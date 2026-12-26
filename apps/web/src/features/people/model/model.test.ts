@@ -52,10 +52,12 @@ describe('person actions', () => {
   });
 
   it('offers a pending teacher a new invite, and only then', () => {
-    expect(personActions({ ...base, invitePending: true }, admin).resendInvite).toBe(true);
-    expect(personActions(base, admin).resendInvite).toBe(false);
+    const pending = { ...base, invitePending: true };
+    expect(personActions(pending, admin, true).resendInvite).toBe(true);
+    expect(personActions(pending, admin, false).resendInvite).toBe(false);
+    expect(personActions(base, admin, true).resendInvite).toBe(false);
     expect(
-      personActions({ ...base, invitePending: true, deactivatedAt: '2026-12-02T00:00:00Z' }, admin)
+      personActions({ ...pending, deactivatedAt: '2026-12-02T00:00:00Z' }, admin, true)
         .resendInvite,
     ).toBe(false);
   });

@@ -23,6 +23,12 @@ const networkFailure = () => fail('network');
 const t = strings.settings;
 const FORM_ID = 'settings-form';
 
+/** While teachers are off, their switches are not listed: SQL turns them on (docs/adr/0124). */
+const shownSwitches = (settings: AdminSettings) =>
+  FEATURE_NAMES.filter(
+    (name) => settings.features.teachers || (name !== 'teachers' && name !== 'teacher_mode'),
+  );
+
 /**
  * Access, feature switches, exam defaults and the guardian consent. A save sends what the page
  * loaded with what the admin wants, so only the admin's own changes are written (docs/adr/0093).
@@ -99,7 +105,7 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
         </FormSection>
         <FormSection title={t.features.title} description={t.features.description}>
           <div className="flex flex-col gap-2">
-            {FEATURE_NAMES.map((name) => (
+            {shownSwitches(settings).map((name) => (
               <React.Fragment key={name}>
                 <CheckRow
                   label={t.features.switches[name].label}

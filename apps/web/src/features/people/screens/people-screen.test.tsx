@@ -49,6 +49,16 @@ async function fill(email: string, name: string) {
 }
 
 describe('Invite a teacher', () => {
+  it('is not offered, and no Teachers tab is shown, while teachers are off', () => {
+    render(
+      <ToastProvider>
+        <PeopleScreen state={state} filters={parsePeopleFilters({})} />
+      </ToastProvider>,
+    );
+    expect(document.body.textContent).toContain('Parents');
+    expect(document.body.textContent).not.toMatch(/teacher|class/i);
+  });
+
   it('sends the invite, says so and refreshes the list', async () => {
     const invite = vi.fn(async () => ({ ok: true as const, data: { userId: teacherId } }));
     open(invite);
