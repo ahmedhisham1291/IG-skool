@@ -146,11 +146,10 @@
       s +=
         J(tThree, 330, 642, `${N.more} more hours: `, 46, W.SKY_D) +
         J(tSum, 650, 642, `${Q.at(2)} + ${N.more * N.each} = ${Q.at(5)}`, 46, W.SKY_D);
-      s += ink(t, ac, 80, 770, '(c)', { size: 44, fill: W.INK2 });
-      s += J(ac + 0.5, 166, 772, '15 is outside the range of the', 48);
-      s +=
-        J(ac + 0.5, 166, 832, 'data, ', 48) +
-        J(tNotR, 290, 832, 'so it is not reliable.', 48, W.GREEN_D);
+      s += ink(t, ac, 80, 740, '(c)', { size: 44, fill: W.INK2 });
+      s += J(ac + 0.5, 166, 742, '15 hours is outside the data', 48);
+      s += J(ac + 0.5, 166, 804, `(${Q.lo} to ${Q.hi} hours),`, 48);
+      s += J(tNotR, 166, 866, 'so it is not reliable.', 48, W.GREEN_D);
       s += Board.kid(t, 'aya', by(t, [[0, H('clipboard', 'explaining', 25)]]), {
         x: 170,
         a: tGraph,
