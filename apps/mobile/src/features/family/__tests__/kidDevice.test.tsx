@@ -15,6 +15,7 @@ jest.mock('../api/kids', () => ({
   deleteKid: jest.fn(),
   signOutKidDevice: jest.fn(),
 }));
+jest.mock('../api/consent', () => ({ fetchKidConsent: jest.fn().mockResolvedValue(null) }));
 jest.mock('../api/progress', () => ({
   ATTEMPTS_PAGE: 20,
   fetchSections: jest.fn(),

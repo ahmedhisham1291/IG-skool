@@ -99,8 +99,25 @@ export const createKidRequest = z.strictObject({
   /** The version of the guardian consent text the parent accepted. Blank means not accepted. */
   consent_text_version: z.string().trim().max(40),
 });
+/** An admin adds a kid under a parent (adr 0130), confirming that the parent agreed. */
+export const adminCreateKidRequest = createKidRequest.extend({
+  parent_id: z.uuid(),
+  /** The admin's statement: the parent asked for this and agreed to the consent text. */
+  parent_agreed: z.literal(true),
+});
 export const kidSummary = z.object({ id: z.uuid(), username: z.string(), first_name: z.string() });
 export const createKidResponse = z.object({ kid: kidSummary });
+
+/** kid_consent() in SQL: the consent kept for one kid of the caller, with the words agreed to. */
+export const KID_CONSENT_RPC = 'kid_consent';
+export const kidConsentRow = z.object({
+  version: z.string(),
+  words: z.string(),
+  accepted_at: z.string(),
+  /** Recorded by an administrator who confirmed that the parent agreed (adr 0130). */
+  recorded_by_admin: z.boolean(),
+});
+export type KidConsent = z.infer<typeof kidConsentRow>;
 
 /** A new first name, a new school year, or both. */
 export const updateKidRequest = z
@@ -128,6 +145,9 @@ export const inviteTeacherRequest = z.strictObject({
 });
 export const inviteTeacherResponse = z.object({ ok, user_id: z.uuid() });
 
+export const inviteParentRequest = inviteTeacherRequest;
+export const inviteParentResponse = inviteTeacherResponse;
+
 export const setRoleRequest = z.strictObject({ user_id: z.uuid(), role: z.enum(ASSIGNABLE_ROLES) });
 export const setRoleResponse = z.object({ ok });
 
@@ -141,6 +161,7 @@ export type KidSignOutResponse = z.infer<typeof kidSignOutResponse>;
 export type DeviceCodeRequest = z.infer<typeof deviceCodeRequest>;
 export type DeviceCodeResponse = z.infer<typeof deviceCodeResponse>;
 export type CreateKidRequest = z.infer<typeof createKidRequest>;
+export type AdminCreateKidRequest = z.infer<typeof adminCreateKidRequest>;
 export type CreateKidResponse = z.infer<typeof createKidResponse>;
 export type UpdateKidRequest = z.infer<typeof updateKidRequest>;
 export type UpdateKidResponse = z.infer<typeof updateKidResponse>;

@@ -81,6 +81,16 @@ export class SupabaseNotifyStore implements NotifyStore {
         lesson_title: row.lessons.title,
       };
     }
+    if (event.kind === 'kid_added') return { kind: event.kind, kid_id: event.entity_id };
+    if (event.kind === 'kid_code_made') {
+      const res = await this.db
+        .from('audit_log')
+        .select('entity_id')
+        .eq('id', event.entity_id)
+        .maybeSingle();
+      const row = check(res, 'audit_log.select') as { entity_id: string | null } | null;
+      return row?.entity_id ? { kind: event.kind, kid_id: row.entity_id } : null;
+    }
     if (event.kind === 'kid_signed_in') {
       const res = await this.db
         .from('device_codes')

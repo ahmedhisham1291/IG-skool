@@ -1,4 +1,4 @@
-// kid-sign-out: a parent signs a child's device out, for a lost or shared device (adr 0025).
+// kid-sign-out: a parent (or an admin, for a kid of their own account) signs a child's device out, for a lost or shared device (adr 0025).
 // The registered session is forgotten, so strong_session() refuses it at once, and every
 // session of the kid is ended. The child's unused code is cancelled first; the child signs in
 // again with a code made after this.
@@ -10,7 +10,7 @@ import { input, type output } from './schema.ts';
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'kid-sign-out',
-  guard: { roles: ['parent'] },
+  guard: { roles: ['parent', 'admin'] },
   input,
   rateLimit: [{ max: 20, windowS: 3600 }],
   async run(ctx, body) {

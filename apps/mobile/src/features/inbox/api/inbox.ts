@@ -3,8 +3,9 @@
 import {
   DEFAULT_NOTIFICATIONS_PAGE,
   NOTIFICATIONS_RPC,
+  NOTIFICATION_KINDS,
+  notificationList,
   notificationPrefsRow,
-  notificationRow,
   type NotificationPrefs,
   type NotificationRow,
   type SetNotificationPrefsArgs,
@@ -19,13 +20,16 @@ export const INBOX_PAGE = DEFAULT_NOTIFICATIONS_PAGE;
 export async function fetchNotifications(before: string | undefined): Promise<NotificationRow[]> {
   const result = await db().rpc(NOTIFICATIONS_RPC.list, {
     p_limit: INBOX_PAGE,
+    p_kinds: [...NOTIFICATION_KINDS],
     ...(before ? { p_before: before } : {}),
   });
-  return parseResult(z.array(notificationRow), result, 'notifications');
+  return parseResult(notificationList, result, 'notifications');
 }
 
 export async function fetchUnreadCount(): Promise<number> {
-  const result = await db().rpc(NOTIFICATIONS_RPC.unreadCount);
+  const result = await db().rpc(NOTIFICATIONS_RPC.unreadCount, {
+    p_kinds: [...NOTIFICATION_KINDS],
+  });
   return parseResult(z.number().int().min(0), result, 'unread count');
 }
 

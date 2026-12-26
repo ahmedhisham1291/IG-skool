@@ -26,6 +26,18 @@ export interface Consent {
   kid_id: string | null;
   text_version: string;
   accepted_at: string;
+  /** `admin`: recorded by an administrator for the parent (adr 0130). */
+  method: 'parent' | 'admin';
+  /** The admin who recorded it; null when the parent accepted it. */
+  recorded_by: string | null;
+}
+
+/** A new kid account as record_new_kid() completes it; `by` is the parent or an admin. */
+export interface NewKidRecord {
+  kid_id: string;
+  by: string;
+  school_year: number;
+  consent_text_version: string;
 }
 
 export interface KidSession {
@@ -95,7 +107,9 @@ export interface Store {
 
   /** The version of the current guardian consent text (`consent.guardian`), or null if unset. */
   currentConsentVersion(): Promise<string | null>;
-  insertConsent(consent: Omit<Consent, 'id' | 'accepted_at'>): Promise<void>;
+  /** One recorded by an admin also raises the parent's `kid_added` notification (a trigger). */
+  /** record_new_kid(): the year, the consent, the audit row and, from an admin, the notice. */
+  recordNewKid(kid: NewKidRecord): Promise<void>;
 
   getKidSession(kidId: string): Promise<KidSession | null>;
   upsertKidSession(session: KidSession): Promise<void>;
@@ -103,10 +117,10 @@ export interface Store {
   deleteKidSession(kidId: string): Promise<void>;
 
   /**
-   * issue_device_code(): replaces the kid's unused codes with this one. Returns the expiry, or
-   * null when another unused code has the same hash (make a new code and try again).
+   * issue_kid_code(): replaces the kid's unused codes with this one, with the audit row and, for
+   * an admin's code, the parent's notice, all or nothing. Returns the expiry, or null when another unused code has the same hash (make a new code and try again).
    */
-  issueCode(kidId: string, parentId: string, codeHash: string): Promise<string | null>;
+  issueCode(kidId: string, by: string, codeHash: string): Promise<string | null>;
   /**
    * Deletes the kid's unused codes, as issue_device_code() does before it makes a new one. A
    * code already used (a sign-in in flight) is left to use_kid_code() and complete_kid_sign_in().
@@ -157,13 +171,18 @@ export interface AuthAdmin {
   /** Creates a confirmed user. Null when the email is taken. */
   createUser(user: NewAuthUser): Promise<{ id: string } | null>;
   /** Invites a user by email. Null when the email is taken. */
-  inviteUser(email: string, displayName: string): Promise<{ id: string } | null>;
+  inviteUser(
+    email: string,
+    displayName: string,
+    /** Marks the link, so that the website can hold it back while the parent area is closed. */
+    invitedAs?: 'parent',
+  ): Promise<{ id: string } | null>;
   updateUser(id: string, patch: { appMetadata: Record<string, string> }): Promise<void>;
   deleteUser(id: string): Promise<void>;
   getEmail(id: string): Promise<string | null>;
   /**
    * The account that has this email, if any: its role and whether the email is confirmed
-   * (invite_target() in SQL). invite-teacher asks before inviting.
+   * (invite_target() in SQL). invite-teacher and invite-parent ask before inviting.
    */
   inviteTarget(email: string): Promise<InviteTarget | null>;
 }
@@ -172,6 +191,8 @@ export interface InviteTarget {
   id: string;
   role: Role | null;
   confirmed: boolean;
+  /** Made by an invitation, not by a person's own sign-up. */
+  invited: boolean;
 }
 
 export interface NewSession {

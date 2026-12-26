@@ -6,40 +6,36 @@ import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { ConfirmDialog } from '@/ui/confirm-dialog';
 import { useAdminAction } from '../hooks/use-admin-action';
-import type { PeopleActions } from '../model/actions';
-import { personActions, personName } from '../model/person';
+import type { ChildCode, PeopleActions } from '../model/actions';
+import { personActions, personName, type PeopleSwitches } from '../model/person';
 import type { Person } from '../model/types';
+import { ActionRow } from './action-row';
+import { ChildActions } from './child-actions';
 
 const t = strings.people;
-// A teacher who opened the link (or whose mail scanner did) can no longer be invited again: Auth
+// Someone who opened the link (or whose mail scanner did) can no longer be invited again: Auth
 // refuses a confirmed user. "Forgot password?" is their way in (review E-2).
 const RESEND_MESSAGES = { conflict: t.actions.resendInviteUsed };
 type Open = 'deactivate' | 'reactivate' | 'twoStep' | null;
-
-function ActionRow({ hint, children }: { hint: string; children: React.ReactNode }) {
-  return (
-    <li className="flex flex-col gap-3 border-b border-line py-4 first:pt-0 last:border-b-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
-      <p className="max-w-[440px] text-text-muted type-body">{hint}</p>
-      {children}
-    </li>
-  );
-}
 
 /** What an admin can change about one account, each with its own confirmation. */
 function PersonActionsPanel({
   person,
   viewerId,
-  teachersOn = false,
+  switches,
   actions,
+  initialCode,
 }: {
   person: Person;
   viewerId: string;
-  /** `feature.teachers`: while off, no invite is sent again. */
-  teachersOn?: boolean;
+  /** An invite is sent again only while its switch is on. */
+  switches?: PeopleSwitches;
   actions: PeopleActions;
+  /** For the gallery: a child's sign-in code, shown. */
+  initialCode?: ChildCode;
 }) {
   const [open, setOpen] = React.useState<Open>(null);
-  const allowed = personActions(person, viewerId, teachersOn);
+  const allowed = personActions(person, viewerId, switches);
   const name = personName(person);
   const userId = person.id;
 
@@ -63,6 +59,14 @@ function PersonActionsPanel({
       </h2>
       {!any ? <p className="text-text-muted type-body">{t.actions.none}</p> : null}
       <ul className="flex flex-col">
+        {person.role === 'kid' ? (
+          <ChildActions
+            person={person}
+            allowed={allowed}
+            actions={actions}
+            initialCode={initialCode}
+          />
+        ) : null}
         {allowed.resendInvite ? (
           <ActionRow hint={t.actions.resendInviteHint}>
             <Button

@@ -1,6 +1,6 @@
 // Reads of the family feature as TanStack queries.
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { fetchGuardianConsent } from '../api/consent';
+import { fetchGuardianConsent, fetchKidConsent } from '../api/consent';
 import { familyKeys } from '../api/keys';
 import { fetchKidDevice, fetchKidSchoolYear, fetchKids } from '../api/kids';
 import {
@@ -24,6 +24,14 @@ export function useGuardianConsent() {
     queryFn: fetchGuardianConsent,
     staleTime: 0,
     gcTime: 0,
+  });
+}
+
+/** The consent kept for one child. */
+export function useKidConsent(kidId: string) {
+  return useQuery({
+    queryKey: familyKeys.kidConsent(kidId),
+    queryFn: () => fetchKidConsent(kidId),
   });
 }
 

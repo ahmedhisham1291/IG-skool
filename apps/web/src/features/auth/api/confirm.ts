@@ -5,7 +5,8 @@
 // scanner that fetches the link leaves the token unused (review E-2, adr 0059). The token is
 // never logged.
 
-import { ROUTES, isStaffRole } from '@/lib/access';
+import { ROUTES } from '@/lib/access';
+import { env } from '@/lib/env';
 import { redirect } from 'next/navigation';
 
 import { emailLinkSchema, type EmailLink } from '../model/email-link';
@@ -14,19 +15,23 @@ import { webRole } from './web-role';
 
 const INVALID = `${ROUTES.signIn}?reason=link_invalid`;
 const REFUSED = `${ROUTES.signIn}?reason=refused`;
+const NOT_OPEN = `${ROUTES.signIn}?reason=parents_closed`;
 
 export async function confirmEmailLink(input: EmailLink): Promise<never> {
   const parsed = emailLinkSchema.safeParse(input);
   const supabase = parsed.success ? await authClient() : null;
   if (!parsed.success || !supabase) redirect(INVALID);
 
-  const { type, tokenHash } = parsed.data;
+  const { type, tokenHash, forParent } = parsed.data;
+  // Before the token is spent: the same link works once the parent area is open.
+  if (forParent && !env.parentWeb) redirect(NOT_OPEN);
   const { data, error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
   const userId = data?.user?.id;
   if (error || !userId) redirect(INVALID);
 
-  // Links are for staff only (parents get codes): a parent's or a kid's link opens nothing here.
-  if (!isStaffRole(await webRole(supabase, userId))) {
+  // Staff and parents an admin invited (docs/adr/0130). A kid, a disabled account, and a parent
+  // while the parent area is off (PARENT_WEB) are signed out again.
+  if (!(await webRole(supabase, userId))) {
     await supabase.auth.signOut({ scope: 'local' });
     redirect(REFUSED);
   }

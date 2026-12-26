@@ -11,7 +11,7 @@ abuseTests({
   body: { kid_id: IDS.kid1 },
   goodToken: 'parent1:aal2',
   weakToken: 'parent1:aal1',
-  wrongRoleTokens: ['admin:aal2', 'teacher:aal2', 'editor:aal2', `kid1:session:${KID1_SESSION}`],
+  wrongRoleTokens: ['teacher:aal2', 'editor:aal2', `kid1:session:${KID1_SESSION}`],
 });
 
 Deno.test("kid-sign-out: forgets the child's device and ends every session", async () => {

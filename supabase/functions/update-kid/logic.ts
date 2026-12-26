@@ -1,4 +1,4 @@
-// update-kid: a parent changes a kid's first name, school year, or both. The year decides which
+// update-kid: a parent (or an admin, for a kid of their own account) changes a kid's first name, school year, or both. The year decides which
 // subjects the kid sees (adr 0033). Kids have no password (adr 0025): a lost device is answered
 // by kid-sign-out and a new code.
 import type { z } from 'zod';
@@ -10,7 +10,7 @@ import { input, type output } from './schema.ts';
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'update-kid',
-  guard: { roles: ['parent'] },
+  guard: { roles: ['parent', 'admin'] },
   input,
   rateLimit: [{ max: 20, windowS: 3600 }],
   async run(ctx, body) {

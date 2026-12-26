@@ -11,6 +11,7 @@ const REASON_TONE: Record<SignInReason, NoticeTone> = {
   signed_out: 'info',
   refused: 'error',
   link_invalid: 'error',
+  parents_closed: 'info',
   password_saved: 'success',
 };
 

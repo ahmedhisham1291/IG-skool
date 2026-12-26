@@ -5,15 +5,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // spent by the page's button (a POST), never by a mail scanner fetching the link.
 
 vi.mock('server-only', () => ({}));
-vi.mock('@/lib/env', () => ({
-  env: {
-    supabase: { url: 'https://abc.supabase.co', anonKey: 'anon value' },
-    turnstile: null,
-    sentry: null,
-    gallery: false,
-    appName: 'IG-Skool',
-  },
+const env = vi.hoisted(() => ({
+  supabase: { url: 'https://abc.supabase.co', anonKey: 'anon value' },
+  turnstile: null,
+  sentry: null,
+  gallery: false,
+  parentWeb: false,
+  appName: 'IG-Skool',
 }));
+vi.mock('@/lib/env', () => ({ env }));
 
 class Redirect extends Error {
   constructor(readonly to: string) {
@@ -56,6 +56,7 @@ const invalid = '/sign-in?reason=link_invalid';
 
 beforeEach(() => {
   role = 'teacher';
+  env.parentWeb = false;
   vi.clearAllMocks();
 });
 
@@ -144,7 +145,24 @@ describe('confirmEmailLink (the button)', () => {
     expect(verifyOtp).not.toHaveBeenCalled();
   });
 
-  it('lets no parent or kid into the panel through a link', async () => {
+  it('does not spend the link of an invited parent while the parent area is closed', async () => {
+    const input = { tokenHash: linkId, type: 'invite', forParent: true };
+    expect(await press(input)).toBe('/sign-in?reason=parents_closed');
+    expect(verifyOtp).not.toHaveBeenCalled();
+    env.parentWeb = true;
+    role = 'parent';
+    expect(await press(input)).toBe('/set-password');
+  });
+
+  it('takes an invited parent to their password while the parent area is on', async () => {
+    env.parentWeb = true;
+    role = 'parent';
+    expect(await press({ tokenHash: linkId, type: 'invite' })).toBe('/set-password');
+    role = 'kid';
+    expect(await press({ tokenHash: linkId, type: 'invite' })).toBe('/sign-in?reason=refused');
+  });
+
+  it('lets no parent or kid in through a link while it is off', async () => {
     for (const other of ['parent', 'kid']) {
       role = other;
       expect(await press({ tokenHash: linkId, type: 'recovery' })).toBe('/sign-in?reason=refused');

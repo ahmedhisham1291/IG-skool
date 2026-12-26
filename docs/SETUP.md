@@ -51,7 +51,7 @@ The production environment (W54) is set up by the "Production environment" workf
 
 The public front page, parent accounts and the parent area (docs/adr/0122) are off until you switch them on. In the web hosting (Vercel, Settings, Environment Variables, Production):
 
-1. Set `PARENT_WEB` to `on`, then redeploy the latest production deployment. To close it again, remove the variable and redeploy. Admins are not affected either way.
+1. Set `PARENT_WEB` to `on`, then redeploy the latest production deployment. To close it again, remove the variable and redeploy. Admins are not affected either way. To let admins invite parents (docs/adr/0130), also turn on "Parent invitations" in the panel's Settings after this step, and turn it off before you close the area.
 2. Optional, once the app is in a store: `APP_STORE_URL` (`https://apps.apple.com/...`) and `PLAY_STORE_URL` (`https://play.google.com/...`). Each shows its button on the front page; an address on another host stops the build.
 
 ## Web panel (W05)

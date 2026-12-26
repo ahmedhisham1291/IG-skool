@@ -240,8 +240,8 @@ begin
     (tests.uid('kid3'), tests.uid('lesson1'), 300, 50, null);
 
   insert into public.notifications (user_id, kind, title) values
-    (tests.uid('parent1'), 'test', 'For parent1'),
-    (tests.uid('kid1'), 'test', 'For kid1'),
+    (tests.uid('parent1'), 'kid_signed_in', 'For parent1'),
+    (tests.uid('kid1'), 'kid_signed_in', 'For kid1'),
     (tests.uid('kid3'), 'test', 'For kid3');
   insert into public.push_tokens (user_id, token, platform) values
     (tests.uid('parent1'), 'token-parent1', 'ios'),

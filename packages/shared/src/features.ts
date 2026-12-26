@@ -10,6 +10,8 @@ export const FEATURE_DEFAULTS = {
   whatsapp_codes: false,
   /** Teachers and classes (docs/adr/0124): off hides every entry point, and the server refuses. */
   teachers: false,
+  /** Parents an admin invites (docs/adr/0130): on once the website's parent area is open. */
+  parent_invites: false,
   attachments: true,
   teacher_mode: true,
   mini_player: true,
