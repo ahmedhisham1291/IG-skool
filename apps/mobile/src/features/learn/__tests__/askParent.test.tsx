@@ -13,7 +13,8 @@ let mockFreePeriod: unknown = true;
 
 /** An empty counted list that takes `.not()`, `.order()` and `.range()`, as the outline pages it. */
 function mockEmptyList(): object {
-  const list: object = Object.assign(Promise.resolve({ data: [], error: null, count: 0 }), {
+  const answer = { data: [], error: null, count: 0 };
+  const list: object = Object.assign(Promise.resolve(answer), {
     not: () => list,
     order: () => list,
     range: () => list,
@@ -28,7 +29,9 @@ jest.mock('@/lib/db', () => ({
       // The lesson labs and recap covers are read whole (a thenable); app_settings by key.
       select: () =>
         Object.assign(mockEmptyList(), {
+          // `is_free = true` is a list, app_settings by key one row.
           eq: () => ({
+            order: () => mockEmptyList(),
             maybeSingle: () => Promise.resolve({ data: { value: mockFreePeriod }, error: null }),
           }),
         }),
@@ -88,7 +91,10 @@ describe('the outline with the free period off', () => {
     billing.mockImplementation((_n, _b, { parse }) =>
       Promise.resolve(parse({ role: 'kid', access: 'ask_parent', ends_at: null })),
     );
-    await expect(fetchOutline('the kid', true)).resolves.toMatchObject({ open: false });
+    await expect(fetchOutline('the kid', true)).resolves.toMatchObject({
+      open: false,
+      someOpen: false,
+    });
     expect(billing).toHaveBeenCalledWith('billing-state', {}, expect.anything());
   });
 });

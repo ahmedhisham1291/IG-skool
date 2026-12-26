@@ -1748,6 +1748,7 @@ export type Database = {
         Row: {
           created_at: string;
           id: string;
+          is_free: boolean;
           kind: string;
           lab_slug: string | null;
           mistakes: NonNullable<Json>;
@@ -1765,6 +1766,7 @@ export type Database = {
         Insert: {
           created_at?: string;
           id?: string;
+          is_free?: boolean;
           kind?: string;
           lab_slug?: string | null;
           mistakes?: NonNullable<Json>;
@@ -1780,6 +1782,7 @@ export type Database = {
         Update: {
           created_at?: string;
           id?: string;
+          is_free?: boolean;
           kind?: string;
           lab_slug?: string | null;
           mistakes?: NonNullable<Json>;
@@ -3227,6 +3230,10 @@ export type Database = {
         }[];
       };
       admin_set_deactivated: { Args: { p_deactivated: boolean; p_user: string }; Returns: string };
+      admin_set_lessons_free: {
+        Args: { p_free: boolean; p_lesson?: string; p_section?: string };
+        Returns: number;
+      };
       admin_usage_summary: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3826,6 +3833,7 @@ export type Database = {
         Args: { p_method: string; p_user: string; p_valid: boolean };
         Returns: string;
       };
+      section_is_free: { Args: { p_section: string }; Returns: boolean };
       section_is_live: { Args: { section: string }; Returns: boolean };
       session_strength: { Args: { p_session: string; p_user: string }; Returns: string };
       set_notification_prefs: {

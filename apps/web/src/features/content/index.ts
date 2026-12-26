@@ -11,7 +11,8 @@ export {
   setPublished,
 } from './api/actions';
 export { signLessonImages, uploadLessonImage } from './api/images';
-export { getLesson, getSubjectTree, listSubjects } from './api/queries';
+export { setLessonsFree } from './api/lesson-access';
+export { getLesson, getLessonAccess, getSubjectTree, listSubjects } from './api/queries';
 export { LessonTabs } from './components/lesson-tabs';
 export { VideoStatus } from './components/video-status';
 export { knownBook } from './model/books';

@@ -10,15 +10,17 @@ import { Button } from '@/ui/button';
 import { EmptyState } from '@/ui/empty-state';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
+import { ChapterAccessDialog } from '../components/chapter-access-dialog';
 import { BookTabs } from '../components/book-tabs';
 import { DeleteDialog } from '../components/delete-dialog';
 import { SectionCard } from '../components/section-card';
 import { SortableList } from '../components/sortable-list';
 import { TitleDialog } from '../components/title-dialog';
 import { useContentAction } from '../hooks/use-content-action';
+import { useSetLessonsFree } from '../hooks/use-set-lessons-free';
 import { orderWithin } from '../model/books';
 import { contentPaths } from '../model/paths';
-import type { ContentActions, SectionWithLessons, SubjectTree } from '../model/types';
+import type { ContentActions, LessonAccess, SectionWithLessons, SubjectTree } from '../model/types';
 import { placedCount, seenElsewhere, unitList, unitName, unitsShowing } from '../model/units';
 
 const t = strings.content;
@@ -29,6 +31,7 @@ type DialogState =
   | { type: 'add-lesson'; section: SectionWithLessons }
   | { type: 'rename-section'; section: SectionWithLessons }
   | { type: 'delete-section'; section: SectionWithLessons }
+  | { type: 'chapter-access'; section: SectionWithLessons; free: boolean }
   | null;
 
 interface SubjectScreenProps {
@@ -36,10 +39,11 @@ interface SubjectScreenProps {
   /** Show only this book of the subject, one of its own (knownBook); null shows it whole. */
   book?: string | null;
   actions: Pick<ContentActions, 'create' | 'rename' | 'setPublished' | 'reorder' | 'remove'>;
+  access: LessonAccess;
 }
 
 /** One subject, or one book of it: its sections in order, each with its lessons in order. */
-function SubjectScreen({ subject, book = null, actions }: SubjectScreenProps) {
+function SubjectScreen({ subject, book = null, actions, access }: SubjectScreenProps) {
   const router = useRouter();
   const [dialog, setDialog] = React.useState<DialogState>(null);
   const close = () => setDialog(null);
@@ -49,6 +53,8 @@ function SubjectScreen({ subject, book = null, actions }: SubjectScreenProps) {
   const publish = useContentAction(actions.setPublished, { success: t.toasts.saved });
   const reorder = useContentAction(actions.reorder);
   const remove = useContentAction(actions.remove, { success: t.toasts.deleted });
+
+  const setFree = useSetLessonsFree(access);
 
   // Kept between renders: the list holds a new order for as long as its items are the same.
   const sections = React.useMemo(
@@ -115,6 +121,7 @@ function SubjectScreen({ subject, book = null, actions }: SubjectScreenProps) {
         <BookTabs subjectId={subject.id} books={books} current={book} />
       ) : null}
       {subject.published ? null : <Notice className="mb-6">{t.subject.hiddenNote}</Notice>}
+      {access.openToAll ? <Notice className="mb-6">{t.access.openToAll}</Notice> : null}
 
       {sections.length === 0 ? (
         <EmptyState
@@ -152,6 +159,16 @@ function SubjectScreen({ subject, book = null, actions }: SubjectScreenProps) {
               onDelete={() => setDialog({ type: 'delete-section', section })}
               onTogglePublished={() =>
                 void publish.run({ kind: 'section', id: section.id, published: !section.published })
+              }
+              onSetLessonFree={
+                setFree.allowed
+                  ? (id, free) => void setFree.run({ kind: 'lesson', id, free })
+                  : undefined
+              }
+              onSetAllFree={
+                setFree.allowed
+                  ? (free) => setDialog({ type: 'chapter-access', section, free })
+                  : undefined
               }
               onReorderLessons={async (ids) =>
                 (await reorder.run({ kind: 'lesson', parentId: section.id, ids }))?.ok ?? false
@@ -230,6 +247,20 @@ function SubjectScreen({ subject, book = null, actions }: SubjectScreenProps) {
             : false
         }
       />
+      {dialog?.type === 'chapter-access' ? (
+        <ChapterAccessDialog
+          onClose={close}
+          chapter={unitName(dialog.section)}
+          free={dialog.free}
+          lessons={dialog.section.lessons.length}
+          changes={dialog.section.lessons.filter((l) => (l.free === true) !== dialog.free).length}
+          pending={setFree.pending}
+          onConfirm={async () =>
+            (await setFree.run({ kind: 'section', id: dialog.section.id, free: dialog.free }))
+              ?.ok ?? false
+          }
+        />
+      ) : null}
       {dialog?.type === 'delete-section' ? (
         <DeleteDialog
           open

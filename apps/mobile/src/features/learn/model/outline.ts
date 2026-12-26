@@ -110,9 +110,11 @@ export interface Outline {
   subjects: OutlineSubject[];
   /** What the top level shows: each book once, in order, and nothing else (docs/adr/0118). */
   books: OutlineBook[];
-  /** Null when every open lesson is done, or when lessons are locked. */
+  /** Null when every open lesson is done, or when no lesson is open. */
   next: ContinueTarget | null;
+  /** Every lesson is open; when false, `someOpen` tells whether any is. */
   open: boolean;
+  someOpen: boolean;
   lessonCount: number;
 }
 
@@ -124,8 +126,10 @@ export interface OutlineInput {
   placements?: LessonPlacementRow[];
   /** Published unit tests of the kid's year (W66c); none when left out. */
   unitTests?: UnitTestProgressRow[];
-  /** The free period (or later a plan): when false every lesson is locked, as on the server. */
+  /** The free period or Pro: when false only the lessons in `free` are open, as on the server. */
   open: boolean;
+  /** The lessons open to every kid (docs/adr/0127); read only when `open` is false. */
+  free?: ReadonlySet<string>;
   /** The lab each lesson names, by lesson id (docs/adr/0112); a lesson not listed has none. */
   labs?: ReadonlyMap<string, string>;
   /** Which recap item covers which lesson; none when left out. */
@@ -139,12 +143,13 @@ export function lessonState(row: LessonProgressRow, open: boolean): LessonState 
 }
 
 interface Extras {
+  isOpen: (lessonId: string) => boolean;
   labs: ReadonlyMap<string, string>;
   recaps: ReadonlyMap<string, string>;
   counts: ReadonlyMap<string, number>;
 }
 
-function toLesson(row: LessonProgressRow, open: boolean, x: Extras): OutlineLesson {
+function toLesson(row: LessonProgressRow, x: Extras): OutlineLesson {
   // The row says its kind and whether it is coming soon (docs/adr/0117); a row from a server
   // before those columns is a lesson that counts (`isComingSoonLesson`).
   const kind = row.kind ?? 'lesson';
@@ -152,7 +157,7 @@ function toLesson(row: LessonProgressRow, open: boolean, x: Extras): OutlineLess
     id: row.lesson_id,
     title: row.lesson_title,
     sectionId: row.section_id,
-    state: lessonState(row, open),
+    state: lessonState(row, x.isOpen(row.lesson_id)),
     watchedPct: row.watched_pct,
     lastPositionS: row.last_position_s,
     gradePct: lessonGradePct(row),
@@ -181,12 +186,13 @@ function inCourseOrder(a: LessonProgressRow, b: LessonProgressRow): number {
 export function pickNext(
   lessons: LessonProgressRow[],
   sectionTitles: ReadonlyMap<string, string>,
-  open: boolean,
+  isOpen: (lessonId: string) => boolean,
 ): ContinueTarget | null {
-  if (!open) return null;
   // A recap item is optional viewing and a coming-soon lesson has nothing to do yet: the
   // Continue card leads to lessons with something to complete only (docs/adr/0112, 0117).
-  lessons = lessons.filter((l) => isTrackedLesson(l) && sectionTitles.has(l.section_id));
+  lessons = lessons.filter(
+    (l) => isOpen(l.lesson_id) && isTrackedLesson(l) && sectionTitles.has(l.section_id),
+  );
   const started = lessons
     .filter((l) => l.status === 'in_progress')
     .sort((a, b) => (b.last_activity_at ?? '').localeCompare(a.last_activity_at ?? ''));
@@ -210,10 +216,12 @@ export function buildOutline({
   placements = [],
   unitTests = [],
   open,
+  free = new Set(),
   labs = new Map(),
   covers = [],
 }: OutlineInput): Outline {
-  const extras: Extras = { labs, recaps: recapOf(covers), counts: coverCounts(covers) };
+  const isOpen = (lessonId: string) => open || free.has(lessonId);
+  const extras: Extras = { isOpen, labs, recaps: recapOf(covers), counts: coverCounts(covers) };
   const ordered = [...lessons].sort(inCourseOrder);
   const tests = new Map(unitTests.map((t) => [t.section_id, t]));
   const outlineSubjects = [...subjects]
@@ -227,7 +235,7 @@ export function buildOutline({
       sections: sections
         .filter((s) => s.subject_id === subject.subject_id)
         .sort((a, b) => a.section_position - b.section_position)
-        .map((s) => toSection(s, ordered, placements, tests, open, extras)),
+        .map((s) => toSection(s, ordered, placements, tests, extras)),
     }))
     .filter((subject) => subject.sections.length > 0);
   const books = toBooks(outlineSubjects.flatMap((subject) => subject.sections));
@@ -236,8 +244,9 @@ export function buildOutline({
   return {
     subjects: outlineSubjects,
     books,
-    next: pickNext(lessons, shown, open),
+    next: pickNext(lessons, shown, isOpen),
     open,
+    someOpen: lessons.some((l) => isOpen(l.lesson_id)),
     lessonCount: lessons.length,
   };
 }
@@ -263,12 +272,14 @@ function toSection(
   ordered: LessonProgressRow[],
   placements: LessonPlacementRow[],
   tests: ReadonlyMap<string, UnitTestProgressRow>,
-  open: boolean,
   extras: Extras,
 ): OutlineSection {
-  const lessons = lessonsOfSection(ordered, placements, s.section_id).map((l) =>
-    toLesson(l, open, extras),
-  );
+  const rows = lessonsOfSection(ordered, placements, s.section_id);
+  const lessons = rows.map((l) => toLesson(l, extras));
+  // The chapter's exam asks about all of it, so one lesson that is not open closes it, as
+  // can_access_section() does.
+  const needed = rows.filter(isTrackedLesson);
+  const testOpen = needed.length > 0 && needed.every((l) => extras.isOpen(l.lesson_id));
   return {
     id: s.section_id,
     title: s.section_title,
@@ -281,9 +292,9 @@ function toSection(
     lessonsCompleted: s.lessons_completed,
     lessonsPlanned: lessons.filter((l) => l.kind === 'lesson').length,
     avgGradePct: s.avg_best_exam_pct,
-    locked: !open,
+    locked: lessons.length > 0 && lessons.every((l) => l.state === 'locked'),
     lessons,
-    unitTest: unitTestOf(tests, s.section_id, open),
+    unitTest: unitTestOf(tests, s.section_id, testOpen),
   };
 }
 
@@ -302,6 +313,12 @@ export function findSection(outline: Outline, sectionId: string): OutlineSection
     if (found) return found;
   }
   return null;
+}
+
+/** A lesson that is not open for this kid; one the outline does not know is left to the server. */
+export function lessonLocked(outline: Outline | undefined, lessonId: string): boolean {
+  if (!outline || outline.open) return false;
+  return findLesson(outline, lessonId)?.lesson.state === 'locked';
 }
 
 export function findLesson(

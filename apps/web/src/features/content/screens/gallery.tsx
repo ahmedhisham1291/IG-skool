@@ -18,6 +18,7 @@ import {
   mockContentChange,
   mockContentCreate,
   mockSaveLesson,
+  mockSetLessonsFree,
   mockSignLessonImages,
   mockUploadLessonImage,
 } from '../api/mock-actions';
@@ -56,6 +57,8 @@ const actions = {
   signLessonImages: mockSignLessonImages,
 };
 
+const access = { openToAll: true, setFree: mockSetLessonsFree };
+
 function Body({ state }: { state: ContentState }) {
   switch (state) {
     case 'subjects':
@@ -65,16 +68,25 @@ function Body({ state }: { state: ContentState }) {
     case 'loading':
       return <ContentSkeleton />;
     case 'subject':
-      return <SubjectScreen subject={mockSubjectTree} actions={actions} />;
+      return <SubjectScreen subject={mockSubjectTree} actions={actions} access={access} />;
     case 'subject-books':
-      return <SubjectScreen subject={mockBooksTree} actions={actions} />;
+      return <SubjectScreen subject={mockBooksTree} actions={actions} access={access} />;
     case 'subject-book':
-      return <SubjectScreen subject={mockBooksTree} book="Learner 9" actions={actions} />;
+      // As an editor sees it once payments are on: the labels only.
+      return (
+        <SubjectScreen
+          subject={mockBooksTree}
+          book="Learner 9"
+          actions={actions}
+          access={{ openToAll: false, setFree: null }}
+        />
+      );
     case 'lesson':
       return (
         <LessonEditorScreen
           lesson={mockLesson}
           actions={actions}
+          access={access}
           tabs={<LessonTabs lessonId={mockLesson.id} current="overview" files exam={false} />}
         />
       );
@@ -83,6 +95,7 @@ function Body({ state }: { state: ContentState }) {
         <LessonEditorScreen
           lesson={mockPlacedLesson}
           actions={actions}
+          access={access}
           tabs={<LessonTabs lessonId={mockPlacedLesson.id} current="overview" files exam={false} />}
         />
       );

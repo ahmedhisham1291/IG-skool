@@ -10,6 +10,7 @@ import { Button } from '@/ui/button';
 import { contentPaths } from '../model/paths';
 import type { LessonSummary, SectionUnitTest, SectionWithLessons } from '../model/types';
 import { seenElsewhere, unitList, unitName, unitsShowing } from '../model/units';
+import { AccessMenu } from './access-menu';
 import { RowMenu } from './row-menu';
 import { SortableList } from './sortable-list';
 import { StatusBadge } from './status-badge';
@@ -26,6 +27,9 @@ interface SectionCardProps {
   onTogglePublished: () => void;
   onDelete: () => void;
   onReorderLessons: (ids: string[]) => Promise<boolean>;
+  /** For an admin only (docs/adr/0127): one lesson, or the whole chapter, Free or Pro. */
+  onSetLessonFree?: (lessonId: string, free: boolean) => void;
+  onSetAllFree?: (free: boolean) => void;
 }
 
 /** A section with its lessons: the section's own actions on top, its lessons as rows. */
@@ -38,6 +42,8 @@ function SectionCard({
   onTogglePublished,
   onDelete,
   onReorderLessons,
+  onSetLessonFree,
+  onSetAllFree,
 }: SectionCardProps) {
   const headingId = `section-${section.id}`;
   const name = unitName(section);
@@ -75,6 +81,12 @@ function SectionCard({
               onSelect: onTogglePublished,
               hint: hideHint,
             },
+            ...(onSetAllFree && section.lessons.length > 0
+              ? [true, false].map((free) => ({
+                  label: t.access.chapterAction(free),
+                  onSelect: () => onSetAllFree(free),
+                }))
+              : []),
             { label: t.section.delete, onSelect: onDelete, danger: true },
           ]}
         />
@@ -91,7 +103,9 @@ function SectionCard({
           label={t.section.lessonsLabel(name)}
           className="divide-y divide-line border-t border-line"
           onReorder={onReorderLessons}
-          renderItem={(lesson, lessonHandle) => <LessonRow lesson={lesson} handle={lessonHandle} />}
+          renderItem={(lesson, lessonHandle) => (
+            <LessonRow lesson={lesson} handle={lessonHandle} onSetFree={onSetLessonFree} />
+          )}
         />
       )}
       {section.unitTest ? <UnitTestRow test={section.unitTest} /> : null}
@@ -126,7 +140,13 @@ function UnitTestRow({ test }: { test: SectionUnitTest }) {
   );
 }
 
-function LessonRow({ lesson, handle }: { lesson: LessonSummary; handle: React.ReactNode }) {
+interface LessonRowProps {
+  lesson: LessonSummary;
+  handle: React.ReactNode;
+  onSetFree?: (lessonId: string, free: boolean) => void;
+}
+
+function LessonRow({ lesson, handle, onSetFree }: LessonRowProps) {
   const video = lesson.videoStatus ?? 'none';
   const VideoIcon = video === 'none' || video === 'errored' ? VideoOff : Video;
   return (
@@ -158,6 +178,11 @@ function LessonRow({ lesson, handle }: { lesson: LessonSummary; handle: React.Re
         <VideoIcon className="size-4" strokeWidth={1.5} aria-hidden />
         {video === 'none' ? t.lessonRow.noVideo : t.video.statusLabel[video]}
       </span>
+      <AccessMenu
+        title={lesson.title}
+        free={lesson.free === true}
+        onChange={onSetFree && ((free) => onSetFree(lesson.id, free))}
+      />
       <StatusBadge status={lesson.status} className="w-[92px] justify-center" />
     </div>
   );

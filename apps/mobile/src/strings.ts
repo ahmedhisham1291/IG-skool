@@ -468,6 +468,7 @@ export const strings = {
     },
     locked: 'Not included',
     lockedNotice: 'These lessons are not included for you.',
+    lockedSomeNotice: 'Some lessons are not included for you.',
     lockedLesson: 'Not included for you',
     lesson: {
       done: 'Done',

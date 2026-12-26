@@ -56,6 +56,22 @@ describe('LearnView', () => {
     expect(screen.queryByRole('button', { name: words.continue.resume })).toBeNull();
   });
 
+  it('offers Continue and one plain line when only some lessons are open', async () => {
+    const some = sampleOutline(false, undefined, new Set([sampleId(103)]));
+    await render(
+      <LearnView
+        title="Hi"
+        state={{ status: 'ready', data: some }}
+        onRetry={jest.fn()}
+        onOpenLesson={jest.fn()}
+        onOpenSection={jest.fn()}
+      />,
+    );
+    expect(screen.getByText(words.lockedSomeNotice)).toBeTruthy();
+    expect(screen.queryByText(words.lockedNotice)).toBeNull();
+    expect(some.next).not.toBeNull();
+  });
+
   it('offers Retry when offline', async () => {
     const onRetry = jest.fn();
     await render(

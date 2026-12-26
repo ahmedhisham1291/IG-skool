@@ -5,6 +5,7 @@ import type { Database } from '@ig-skool/shared';
 import type { ContentResult } from './result';
 import type {
   CreateInput,
+  LessonsFreeInput,
   PublishInput,
   RemoveInput,
   RenameInput,
@@ -58,6 +59,8 @@ export interface LessonSummary {
    * kids as coming soon: the server's lesson_completable() (docs/adr/0117).
    */
   comingSoon?: boolean;
+  /** Open to every kid, also without Pro (docs/adr/0127); a lesson is Pro until marked. */
+  free?: boolean;
 }
 
 /** The end-of-unit test of a section (W66c): an exam of the section, not of a lesson. */
@@ -116,6 +119,16 @@ export interface LessonDetail {
   /** The other units the lesson is also shown in (lesson_placements). */
   alsoIn: UnitRef[];
   video: LessonVideo | null;
+  /** Open to every kid, also without Pro (docs/adr/0127). */
+  free?: boolean;
+}
+
+/** What a screen needs for the Free and Pro labels (docs/adr/0127). */
+export interface LessonAccess {
+  /** Payments are off: every lesson is open to everyone, whatever its label says. */
+  openToAll: boolean;
+  /** Null for an editor, who sees the labels and cannot change them. */
+  setFree: ((input: LessonsFreeInput) => Promise<ContentResult<{ changed: number }>>) | null;
 }
 
 /** The content actions, passed to screens as props so the gallery can pass mocks. */

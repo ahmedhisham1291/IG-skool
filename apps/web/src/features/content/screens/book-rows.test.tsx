@@ -108,7 +108,14 @@ describe("a book's screen", () => {
       .map((r) => r.querySelector('h2')?.nextElementSibling?.textContent);
 
   it('lists only its own chapters, with links to the other book and the whole subject', () => {
-    wrap(<SubjectScreen subject={mockBooksTree} book="Learner 9" actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockBooksTree}
+        book="Learner 9"
+        actions={actions}
+      />,
+    );
     expect(screen.getByRole('heading', { level: 1, name: 'Learner 9' })).toBeTruthy();
     expect(screen.getByText('Mathematics, Year 8, 2 chapters')).toBeTruthy();
     expect(units()).toEqual(['Learner 9, 1 lesson', 'Learner 9, 0 lessons']);
@@ -122,7 +129,13 @@ describe("a book's screen", () => {
   });
 
   it('shows the whole subject, with its actions, when no book is chosen', () => {
-    wrap(<SubjectScreen subject={mockBooksTree} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockBooksTree}
+        actions={actions}
+      />,
+    );
     expect(units()).toHaveLength(4);
     expect(screen.getByRole('button', { name: t.subject.hide })).toBeTruthy();
   });
@@ -133,13 +146,27 @@ describe("a book's screen", () => {
       books: mockBooksTree.books.slice(0, 1),
       sections: mockBooksTree.sections.slice(0, 2),
     };
-    wrap(<SubjectScreen subject={one} book="Learner 8" actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={one}
+        book="Learner 8"
+        actions={actions}
+      />,
+    );
     expect(screen.getByRole('button', { name: t.subject.hide })).toBeTruthy();
     expect(screen.queryByRole('navigation', { name: t.subject.booksLabel })).toBeNull();
   });
 
   it('saves a new order of its chapters inside the order of the whole subject', async () => {
-    wrap(<SubjectScreen subject={mockBooksTree} book="Learner 9" actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockBooksTree}
+        book="Learner 9"
+        actions={actions}
+      />,
+    );
     fireEvent.keyDown(screen.getByRole('button', { name: t.order.handle('Learner 9 › Graphs') }), {
       key: 'ArrowUp',
     });
@@ -155,7 +182,14 @@ describe("a book's screen", () => {
   });
 
   it('opens the whole subject after adding a section, which has no book yet', async () => {
-    wrap(<SubjectScreen subject={mockBooksTree} book="Learner 9" actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockBooksTree}
+        book="Learner 9"
+        actions={actions}
+      />,
+    );
     fireEvent.click(screen.getByRole('button', { name: t.subject.addSection }));
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText(t.dialogs.createSectionNoBook)).toBeTruthy();
