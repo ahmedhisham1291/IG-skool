@@ -1,7 +1,8 @@
 -- Review of 21 December, night: an expired `trial_memory` row (12 months after a family's
--- deletion, docs/DATA_MAP.md) was removed only by the next remember_family_trials() call, so on a
--- project with few deletions it stayed for good. The daily prune_old_rows() now removes it too and
--- counts it under `trial_memory`. Everything else is as in 20261215120100.
+-- deletion, docs/DATA_MAP.md) was removed only by the next remember_family_trials() call. Since
+-- 20261226210000 (docs/adr/0127) that function does nothing, so no row would ever go. The daily
+-- prune_old_rows() now removes an expired row and counts it under `trial_memory`; nothing writes
+-- new ones. Everything else is as in 20261215120100.
 
 create or replace function public.prune_old_rows()
 returns jsonb

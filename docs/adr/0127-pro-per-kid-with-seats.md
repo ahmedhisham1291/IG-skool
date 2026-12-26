@@ -41,7 +41,7 @@ With `free_period` on: everyone sees everything, as today. With it off, a live l
 
 ### No free week
 
-`create-kid` grants none, `delete-family` remembers none, and `TRIAL_MEMORY_KEY` is not read any more. Nothing is deleted: the rows of `entitlements` (kind `trial`), `family_billing` and `trial_memory` stay. **A free week already given keeps opening lessons until its own end date**, also if `free_period` were turned off before it. It is a promise already made, none lasts more than 7 days after this change reaches production, and ignoring it would need a new rule to take something away. No user, store or consent text ever named the free week, so none changes and there is no new consent version.
+`create-kid` grants none, `delete-family` remembers none, and `TRIAL_MEMORY_KEY` is not read any more. Nothing is deleted: the rows of `entitlements` (kind `trial`), `family_billing` and `trial_memory` stay (a `trial_memory` row until its own `expires_at`, docs/DATA_MAP.md). **A free week already given keeps opening lessons until its own end date**, also if `free_period` were turned off before it. It is a promise already made, none lasts more than 7 days after this change reaches production, and ignoring it would need a new rule to take something away. No user, store or consent text ever named the free week, so none changes and there is no new consent version.
 
 ### An admin's grant
 

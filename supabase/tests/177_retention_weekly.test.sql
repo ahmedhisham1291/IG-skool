@@ -27,7 +27,7 @@ insert into public.push_tickets (ticket_id, user_id, token, created_at) values
 insert into public.audit_log (action, entity, created_at) values
   ('test.old', 'test', now() - interval '800 days'),
   ('test.kept', 'test', now() - interval '400 days');
--- The free-week memory of a deleted family: one row past its 12 months, one still kept.
+-- The old free-week memory of a deleted family (no longer written, adr 0127): one row past its 12 months, one still kept.
 insert into public.trial_memory (hash, used, expires_at) values
   (repeat('a', 64), 2, now() - interval '1 day'),
   (repeat('d', 64), 1, now() + interval '30 days');

@@ -307,18 +307,18 @@ pack, no quiz); they are not completable, so they are not counted and do not loc
   chapter grade, and `chapter_exam_best_pct()` stays for its callers. Timings (local) are in adr 0111.
 - The function's comment said "a published exam"; it reads a published quiz, and now says so.
 
-## Addendum, 21 December 2026: the school-year policies are dropped
+## Addendum, 26 December 2026: the school-year policies are dropped
 
 The year no longer limits content (W191 above). The six restrictive `school_year` select policies
 on `subjects`, `sections`, `lessons`, `lesson_videos`, `assessments` and `attachments` still called
 `year_allows_*()` with the caller's own id, which is true for every caller, so they decided nothing
 and cost a lookup in `sections` or `lessons` per row. Migration
-`20261221210000_school_year_policies_dropped.sql` drops them (review of 21 December, night). Measured
+`20261226220000_school_year_policies_dropped.sql` drops them (review of 21 December, night). Measured
 on a local database with the world of pgTAP 242 (303 lessons), as the kid: `kid_lesson_progress()`
 152 to 237 ms before and 26 to 35 ms after, `kid_section_progress()` and `kid_subject_progress()`
 about 150 ms before and 33 to 57 ms after. The rows a strong kid, a parent, a teacher, an editor,
 an admin and a weak adult session read from the six tables, and the answers of the three progress
 functions as the kid and the parent, were the same before and after (hashed and compared).
 `year_allows_subject()`, `year_allows_section()` and `year_allows_lesson()` stay, because
-`can_access_lesson()` and `can_access_section()` call them; pgTAP 246 checks that no policy named
+`can_access_lesson()` and `can_access_section()` call them; pgTAP 251 checks that no policy named
 `school_year` or calling them is left. A year limit, if it ever returns, needs new policies.

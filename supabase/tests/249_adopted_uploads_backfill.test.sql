@@ -1,4 +1,4 @@
--- Review of 21 December, night (migration 20261221210300): an upload already `uploading` with its
+-- Review of 21 December, night (migration 20261226220300): an upload already `uploading` with its
 -- asset adopted before upload_started_at existed kept a null start, so video_upload_waits() never
 -- saw it. The migration's statement, repeated here on fixture rows, gives it its last change as
 -- its start; rows that do not wait keep a null start.

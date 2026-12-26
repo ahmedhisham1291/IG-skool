@@ -42,9 +42,9 @@ Adding a year's course is adding a subject with that year. A kid moved to a new 
 year's content at once; their old attempts and progress stay stored but drop out of the progress
 views, and come back when the kid is moved back (W40, adr 0045, which also says what a parent sees). If a kid ever needs two years at once (catch-up work), this becomes a list of years per kid.
 
-## Addendum, 21 December 2026
+## Addendum, 26 December 2026
 
 Since W191 the year no longer limits content (docs/adr/0112), and the restrictive `school_year`
 select policies described above are dropped (migration
-`20261221210000_school_year_policies_dropped.sql`). `year_allows_*()` stay inside
+`20261226220000_school_year_policies_dropped.sql`). `year_allows_*()` stay inside
 `can_access_lesson()` and `can_access_section()`.
