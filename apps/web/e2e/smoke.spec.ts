@@ -49,7 +49,7 @@ test.describe('sign-in page', () => {
 });
 
 test.describe('route guards', () => {
-  for (const path of ['/admin/content', '/admin/people', '/teacher/classes']) {
+  for (const path of ['/admin/content', '/admin/people', '/teacher/classes', '/family']) {
     test(`${path} sends a visitor without a session to sign-in`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL(`/sign-in?next=${encodeURIComponent(path)}`);
@@ -57,7 +57,15 @@ test.describe('route guards', () => {
     });
   }
 
-  for (const path of ['/', '/sign-in/verify', '/sign-in/setup', '/set-password']) {
+  // The front page and parent accounts are off without PARENT_WEB (docs/adr/0122).
+  for (const path of [
+    '/',
+    '/sign-up',
+    '/sign-up/confirm',
+    '/sign-in/verify',
+    '/sign-in/setup',
+    '/set-password',
+  ]) {
     test(`${path} goes to plain sign-in without a session`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL('/sign-in');
@@ -108,6 +116,7 @@ test.describe('security headers everywhere', () => {
     '/sign-in/verify',
     '/privacy',
     '/terms',
+    '/support',
     '/no-such-page',
     '/admin',
   ];
@@ -120,10 +129,19 @@ test.describe('security headers everywhere', () => {
       expect(headers['x-frame-options']).toBe('DENY');
       expect(headers['x-content-type-options']).toBe('nosniff');
       expect(headers['strict-transport-security']).toContain('max-age=');
-      expect(headers['x-robots-tag']).toContain('noindex');
+      // The public pages leave indexing to their own metadata (src/lib/public-metadata.ts).
+      if (!['/', '/privacy', '/terms', '/support'].includes(path))
+        expect(headers['x-robots-tag']).toContain('noindex');
       expect(headers['x-powered-by']).toBeUndefined();
     });
   }
+
+  test('the public pages are not indexed while the web is closed to parents', async ({ page }) => {
+    for (const path of ['/privacy', '/terms', '/support']) {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    }
+  });
 
   test('static files carry the fixed headers too', async ({ request }) => {
     const res = await request.get('/favicon.ico');

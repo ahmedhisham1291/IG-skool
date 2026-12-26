@@ -9,6 +9,8 @@ describe('parseEnv', () => {
       sentry: null,
       appName: 'IG-Skool',
       gallery: false,
+      parentWeb: false,
+      stores: { apple: null, google: null },
     });
   });
 
@@ -27,6 +29,40 @@ describe('parseEnv', () => {
   it('turns the gallery on only with the exact value "on"', () => {
     expect(parseEnv({ WEB_GALLERY: 'on' }).gallery).toBe(true);
     expect(parseEnv({ WEB_GALLERY: 'yes' }).gallery).toBe(false);
+  });
+
+  it('opens the web to parents only with the exact value "on"', () => {
+    expect(parseEnv({ PARENT_WEB: 'on' }).parentWeb).toBe(true);
+    expect(parseEnv({ PARENT_WEB: 'true' }).parentWeb).toBe(false);
+  });
+
+  it("takes a store link only on that store's own host", () => {
+    const apple = 'https://apps.apple.com/eg/app/ig-skool/id1';
+    expect(parseEnv({ APP_STORE_URL: apple }).stores).toEqual({ apple, google: null });
+    const google = 'https://play.google.com/store/apps/details?id=com.igskool.app';
+    expect(parseEnv({ PLAY_STORE_URL: google }).stores).toEqual({ apple: null, google });
+    for (const bad of [
+      google,
+      'http://apps.apple.com/x',
+      'https://apps.apple.com.evil.test/x',
+      'https://evilapple.com/x',
+      'https://appsxapple.com/x',
+      'https://evil.apps.apple.com/x',
+      'https://apps.apple.com@evil.test/x',
+      'https://someone@apps.apple.com/x',
+      'https://apps.apple.com:8443/x',
+      'https://evil.test/?to=https://apps.apple.com/x',
+      'javascript:1',
+      'apps.apple.com/x',
+    ])
+      expect(() => parseEnv({ APP_STORE_URL: bad }), bad).toThrow('APP_STORE_URL');
+    for (const bad of [
+      apple,
+      'https://play.google.com@evil.test/x',
+      'https://play.google.com.evil.test/x',
+      'https://playxgoogle.com/x',
+    ])
+      expect(() => parseEnv({ PLAY_STORE_URL: bad }), bad).toThrow('PLAY_STORE_URL');
   });
 
   it('keeps a service off when only part of it is set', () => {

@@ -1,7 +1,7 @@
 'use server';
 
-// "Forgot password?" on the panel's sign-in page. Auth emails the same 6-digit reset code that
-// parents get in the app (supabase/templates/recovery.html); the code is typed on the page, so
+// "Forgot password?" on the sign-in page, for staff and parents. Auth emails the same 6-digit
+// reset code as the phone app (supabase/templates/recovery.html); the code is typed on the page, so
 // nothing is spent by a link scanner. The first answer is the same whether or not the address
 // has an account. After the code, set-password signs out every other session (adr 0059).
 
@@ -18,7 +18,7 @@ import {
   type ResetRequestInput,
 } from '../model/schemas';
 import { authClient } from './server-client';
-import { staffRole } from './staff-role';
+import { webRole } from './web-role';
 
 const SENT: AuthResult = { ok: true, data: undefined };
 
@@ -42,7 +42,7 @@ export async function requestPasswordReset(input: ResetRequestInput): Promise<Au
   return SENT;
 }
 
-/** Check the reset code: staff go on to set a password; anyone else is signed out again. */
+/** Check the reset code: staff and parents go on to set a password; anyone else is signed out again. */
 export async function verifyResetCode(input: ResetCodeInput): Promise<AuthResult> {
   const parsed = resetCodeSchema.safeParse(input);
   if (!parsed.success) return fail('code_wrong');
@@ -56,7 +56,7 @@ export async function verifyResetCode(input: ResetCodeInput): Promise<AuthResult
     const failure = error ? authFailureFrom(error) : 'internal';
     return fail(failure === 'rate_limited' || failure === 'network' ? failure : 'code_wrong');
   }
-  if (!(await staffRole(supabase, userId))) {
+  if (!(await webRole(supabase, userId))) {
     await supabase.auth.signOut({ scope: 'local' });
     redirect(`${ROUTES.signIn}?reason=refused`);
   }

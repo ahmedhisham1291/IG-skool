@@ -1,6 +1,6 @@
 // Helpers for the flows against the real local Supabase stack (the `live` Playwright project,
 // CI `e2e` job): staff accounts made with the service role, and authenticator app codes.
-import { createHmac } from 'node:crypto';
+import { createHmac, randomInt } from 'node:crypto';
 
 import { expect, type Page } from '@playwright/test';
 import { createClient } from '@supabase/supabase-js';
@@ -44,7 +44,7 @@ export function toast(page: Page, title: string) {
 }
 
 export function email(prefix: string): string {
-  return `${prefix}${Date.now().toString(36)}${Math.floor(Math.random() * 1e6)}@example.com`;
+  return `${prefix}${Date.now().toString(36)}${randomInt(1_000_000)}@example.com`;
 }
 
 /** A staff member with a password and an authenticator app; returns the app's secret. */
@@ -131,13 +131,17 @@ export async function inviteLink(to: string): Promise<string> {
   return href.replaceAll('&amp;', '&');
 }
 
-/** The 6-digit code of the newest password reset email to `to`, sent at `after` or later. */
-export async function resetCode(to: string, after: number): Promise<string> {
-  const html = await newestMail(to, /password reset/i, after - 1000);
+/** The 6-digit code of the newest email to `to` whose subject matches, sent at `after` or later. */
+async function emailedCode(to: string, subject: RegExp, after: number): Promise<string> {
+  const html = await newestMail(to, subject, after - 1000);
   const code = />\s*(\d{6})\s*</.exec(html)?.[1];
-  if (!code) throw new Error('no code in the reset email');
+  if (!code) throw new Error('no code in the email');
   return code;
 }
+
+export const resetCode = (to: string, after: number) => emailedCode(to, /password reset/i, after);
+export const signUpCode = (to: string, after: number) =>
+  emailedCode(to, /confirmation code/i, after);
 
 /** Fill a sign-in family form and press its button until the Turnstile pass lets it through. */
 export async function submitUntil(page: Page, button: string, done: () => Promise<void>) {

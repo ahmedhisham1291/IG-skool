@@ -6,6 +6,7 @@ import { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
+import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { TextField } from '@/ui/field';
@@ -15,6 +16,9 @@ import { Turnstile } from '@/ui/turnstile';
 import { fail, type AuthFailure, type AuthResult } from '../model/failures';
 import { signInSchema, type SignInInput } from '../model/schemas';
 import { FailureNotice } from './failure-notice';
+
+const linkClass =
+  'inline-flex min-h-11 items-center self-start text-sky-deep type-body underline-offset-4 hover:underline';
 
 export type SignInAction = (input: SignInInput) => Promise<AuthResult>;
 
@@ -27,9 +31,18 @@ interface SignInFormProps {
   initialFailure?: AuthFailure;
   /** "Forgot password?" (review E-2). */
   forgotHref: string;
+  /** A parent's new account, and a new code for one never confirmed; absent while parents are off. */
+  parentLinks?: { signUp: string; confirm: string };
 }
 
-function SignInForm({ action, next, siteKey = null, initialFailure, forgotHref }: SignInFormProps) {
+function SignInForm({
+  action,
+  next,
+  siteKey = null,
+  initialFailure,
+  forgotHref,
+  parentLinks,
+}: SignInFormProps) {
   const t = strings.auth.signIn;
   const onThrow = useCallback(() => fail('network'), []);
   const { run, pending, result } = useServerAction(action, onThrow);
@@ -57,6 +70,11 @@ function SignInForm({ action, next, siteKey = null, initialFailure, forgotHref }
   return (
     <form noValidate onSubmit={form.handleSubmit(submit)} className="flex flex-col">
       <FailureNotice failure={failure} />
+      {parentLinks && failure === 'email_unconfirmed' ? (
+        <Link href={parentLinks.confirm} className={cn(linkClass, '-mt-4 mb-4')}>
+          {t.confirmEmail}
+        </Link>
+      ) : null}
       <div className="flex flex-col gap-5">
         <TextField
           label={t.email}
@@ -75,10 +93,7 @@ function SignInForm({ action, next, siteKey = null, initialFailure, forgotHref }
           {...form.register('password')}
         />
       </div>
-      <Link
-        href={forgotHref}
-        className="mt-2 inline-flex min-h-11 items-center self-start text-sky-deep type-body underline-offset-4 hover:underline"
-      >
+      <Link href={forgotHref} className={cn(linkClass, 'mt-2')}>
         {t.forgot}
       </Link>
       {siteKey ? (
@@ -102,7 +117,12 @@ function SignInForm({ action, next, siteKey = null, initialFailure, forgotHref }
       <Button type="submit" size="lg" block loading={pending} className="mt-8">
         {t.submit}
       </Button>
-      <p className="mt-6 text-text-muted type-body">{t.help}</p>
+      {parentLinks ? (
+        <Link href={parentLinks.signUp} className={cn(linkClass, 'mt-4')}>
+          {t.signUp}
+        </Link>
+      ) : null}
+      <p className="mt-4 text-text-muted type-body">{t.help}</p>
     </form>
   );
 }

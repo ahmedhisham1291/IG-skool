@@ -84,19 +84,46 @@ export const strings = {
   auth: {
     frame: {
       brand: 'IG-Skool',
-      tagline: 'The staff panel for lessons, questions and classes.',
-      footnote: 'For teachers and the content team.',
+      tagline: 'Maths for Year 7 to Year\u00a012.',
+      footnote: 'One sign-in for parents and the IG-Skool team.',
     },
     signIn: {
       title: 'Sign in',
-      body: 'Use the email and password of your staff account.',
+      body: 'Use the email and password of your account.',
       email: 'Email',
       password: 'Password',
       submit: 'Sign in',
-      help: 'First time here? Open the invitation email an admin sent you.',
+      help: 'Invited to the team? Open the invitation email an admin sent you.',
+      signUp: 'Create a parent account',
+      confirmEmail: 'Get a new code to confirm your email',
       forgot: 'Forgot password?',
       captcha: 'Check that you are not a robot',
       captchaWait: 'Wait for the robot check to finish, then sign in.',
+    },
+    // A parent's new account (docs/adr/0122).
+    signUp: {
+      title: 'Create a parent account',
+      body: "Follow your children's progress here. Their accounts belong to yours.",
+      email: 'Email',
+      password: 'Password',
+      submit: 'Create account',
+      captchaWait: 'Wait for the robot check to finish, then create the account.',
+      agree: 'By creating an account you agree to the terms of use and the privacy policy.',
+      haveAccount: 'Already have an account? Sign in',
+    },
+    // The same words for every address: they never say whether it has an account.
+    emailCode: {
+      title: 'Check your email',
+      body: (email: string) =>
+        `Enter the 6-digit code we sent to ${email}. It works for 10 minutes.`,
+      submit: 'Confirm email',
+      resend: 'Send a new code',
+      resendIn: (time: string) => `Send a new code in ${time}`,
+      sent: 'New code sent.',
+      nothing:
+        'No email? Look in your spam folder. If you already have an account, sign in or reset your password.',
+      askTitle: 'Confirm your email',
+      askBody: 'Enter the email of your account. We will send it a new 6-digit code.',
     },
     captchaPage: {
       title: 'Robot check',
@@ -105,8 +132,7 @@ export const strings = {
     notices: {
       idle: 'You were signed out after 30 minutes without activity. Sign in to continue.',
       signed_out: 'You are signed out.',
-      refused:
-        'This panel is for teachers and the content team. Parents and students use the IG-Skool app.',
+      refused: 'This account cannot sign in here. Students use the IG-Skool app on their phone.',
       link_invalid:
         'That link has expired or was already used. Choose "Forgot password?" to get a code by email.',
       password_saved: 'Your password is saved. Sign in with it to continue.',
@@ -124,7 +150,7 @@ export const strings = {
       useTotp: 'Use your authenticator app instead',
       useWhatsapp: 'Get a code on WhatsApp instead',
       signOut: 'Sign out',
-      lost: 'Lost your phone or authenticator app? Ask an admin to reset your second step.',
+      lost: 'Lost your phone or authenticator app? Write to info@vehiclecoders.com to reset your second step. Staff can also ask an admin.',
     },
     setup: {
       title: 'Add a second step',
@@ -172,12 +198,12 @@ export const strings = {
     // "Forgot password?" (review E-2): a code by email, the same words for every address.
     reset: {
       title: 'Reset your password',
-      body: 'Enter the email of your staff account. We will email you a 6-digit code.',
+      body: 'Enter the email of your account. We will email you a 6-digit code.',
       email: 'Email',
       submit: 'Send code',
       captchaWait: 'Wait for the robot check to finish, then send the code.',
       codeTitle: 'Enter the code',
-      sent: 'If this address has a staff account, we have emailed it a 6-digit code. It works for 10 minutes.',
+      sent: 'If this address has an account, we have emailed it a 6-digit code. It works for 10 minutes.',
       codeSubmit: 'Continue',
       again: 'Send a new code',
       back: 'Back to sign in',
@@ -200,8 +226,9 @@ export const strings = {
     failures: {
       invalid_credentials: 'That email and password do not match. Check them and try again.',
       email_invalid: 'Enter an email like name@school.com.',
-      not_staff:
-        'This panel is for teachers and the content team. Parents and students use the IG-Skool app.',
+      no_web_access:
+        'This account cannot sign in here. Students use the IG-Skool app on their phone.',
+      email_unconfirmed: 'Confirm your email before you sign in.',
       code_wrong: 'That code is not right. Check it and try again.',
       code_expired: 'That code has expired. Send a new one.',
       code_locked:
@@ -1502,7 +1529,7 @@ export const strings = {
     notFound: {
       title: 'Page not found',
       body: 'This page does not exist or has moved.',
-      action: 'Go to the panel',
+      action: 'Go to the start page',
     },
     error: {
       title: 'This page did not load',
@@ -1530,6 +1557,143 @@ export const strings = {
     otherPages: 'Legal',
     privacy: 'Privacy policy',
     terms: 'Terms of use',
+    support: 'Support',
+  },
+
+  // The public support page (features/legal).
+  support: {
+    title: 'Support',
+    body: 'Write to us and we will answer by email.',
+    email: 'info@vehiclecoders.com',
+    questions: [
+      {
+        title: 'I did not get the code by email',
+        body: 'Look in your spam folder first. A code works for 10 minutes, and you can send a new one from the same page.',
+      },
+      {
+        title: 'I forgot my password',
+        body: 'Choose "Forgot password?" on the sign-in page. We email a code to your address, and you set a new password with it.',
+      },
+      {
+        title: 'I lost my phone or my authenticator app',
+        body: 'Write to us from the email address of your account. We check that it is you and then reset your second step.',
+      },
+      {
+        title: 'How does my child sign in?',
+        body: 'Children use the phone app and have no password. In your own app, open your child and make a code for their phone.',
+      },
+      {
+        title: 'I want to delete an account',
+        body: 'In the phone app, open Settings and choose "Delete family account", or remove one child from their page.',
+      },
+    ],
+  },
+
+  // The public front page (features/front, docs/adr/0122).
+  front: {
+    metaTitle: 'IG-Skool: maths for Year 7 to Year 12',
+    metaDescription:
+      "Maths for Year 7 to Year 12: video lessons, notes, quizzes and exams on the phone. Parents follow every child's progress.",
+    title: 'Maths for Year\u00a07 to Year\u00a012, one lesson at a time',
+    body: 'Your children learn in the IG-Skool phone app. You follow their progress here.',
+    signUp: 'Create a parent account',
+    signIn: 'Sign in',
+    appStore: 'Get it on the App Store',
+    playStore: 'Get it on Google Play',
+    parents: {
+      title: 'For parents',
+      items: [
+        {
+          title: 'All your children in one place',
+          body: "One account for the family. See each child's lessons, quizzes and exams as they finish them.",
+        },
+        {
+          title: 'You decide who signs in',
+          body: 'Children have no password. They sign in on their phone with a code that you make for them.',
+        },
+      ],
+    },
+    students: {
+      title: 'For students',
+      items: [
+        {
+          title: 'Lessons, one topic at a time',
+          body: 'Video lessons, notes, quizzes and exams, with new lessons added as they are ready.',
+        },
+        {
+          title: 'Quizzes with every solution',
+          body: 'Try as often as you like and read the full solution after each answer.',
+        },
+        {
+          title: 'Exams with a grade',
+          body: 'A timed chapter exam shows what is ready and what needs another look.',
+        },
+      ],
+    },
+  },
+
+  // The parent area (features/parent, docs/adr/0122).
+  parent: {
+    title: 'My children',
+    body: 'Lessons, quizzes and exams from the phone app.',
+    childTitle: 'Progress',
+    homeLink: 'IG-Skool, my children',
+    signOut: 'Sign out',
+    loading: 'Loading your children',
+    year: (year: number) => `Year ${year}`,
+    open: 'See progress',
+    openLabel: (name: string) => `See progress of ${name}`,
+    of: (done: number, total: number) => `${done} of ${total}`,
+    subject: (title: string, year: number) => `${title}, Year ${year}`,
+    arc: (percent: string) => `${percent} of the lessons completed`,
+    lessonsDone: 'Lessons completed',
+    averageExam: 'Average best exam',
+    noGrade: 'No grade yet',
+    lastActive: 'Last active',
+    neverActive: 'Not started yet',
+    noSubjects: 'No lessons are open for this child yet.',
+    empty: {
+      title: 'Add your child in the app',
+      body: 'Open the IG-Skool app on your phone, sign in with this same account and add your child. Their progress then shows here.',
+      refresh: 'Check again',
+    },
+    notFound: {
+      title: 'Child not found',
+      body: 'This page does not exist, or the child is not in your account.',
+      action: 'Back to my children',
+    },
+    summary: 'Summary',
+    views: 'Parts of this page',
+    tabs: { lessons: 'Lessons', attempts: 'Quizzes and exams' },
+    chapter: (number: number, title: string) => `Chapter ${number}: ${title}`,
+    chapterFacts: (lessons: string, exam: string | null) =>
+      exam ? `${lessons} lessons, chapter exam ${exam}` : `${lessons} lessons`,
+    noLessons: {
+      title: 'No lessons yet',
+      body: 'The lessons of this child will show here when they open.',
+    },
+    lesson: {
+      completed: 'Completed',
+      notStarted: 'Not started',
+      comingSoon: 'Coming soon',
+      watched: (percent: number) => `Video ${percent}% watched`,
+      quiz: (percent: number) => `Quiz ${percent}%`,
+    },
+    attempt: {
+      heading: 'Quizzes and exams',
+      kinds: { quiz: 'Quiz', exam: 'Exam' },
+      facts: (kind: string, number: number) => `${kind}, try ${number},`,
+      status: { in_progress: 'In progress', submitted: 'Finished', expired: 'Ran out of time' },
+      score: (score: number, max: number) => `${score} of ${max}`,
+      shown: (rows: number, total: number) => `${rows} of ${total}`,
+      page: (page: number, pages: number) => `Page ${page} of ${pages}`,
+      previous: 'Newer tries',
+      next: 'Older tries',
+      empty: {
+        title: 'No quizzes or exams yet',
+        body: 'The first try will show here as soon as your child starts one in the app.',
+      },
+    },
   },
 
   // Development gallery (src/gallery.ts lists each feature's entries).
@@ -1552,6 +1716,17 @@ export const strings = {
       'setup-phone-code': 'Add a second step, WhatsApp code',
       'set-password': 'Set password',
       'confirm-link': 'Emailed link, before the button',
+      'sign-up': 'Parent account, sign up',
+      'sign-up-code': 'Parent account, the code from the email',
+      'sign-up-code-wrong': 'Parent account, wrong code',
+      front: 'Front page',
+      'front-stores': 'Front page, with store links',
+      'parent-home': 'Parent, two children',
+      'parent-empty': 'Parent, no children yet',
+      'parent-loading': 'Parent, loading',
+      'parent-child': 'Parent, lessons of a child',
+      'parent-attempts': 'Parent, quizzes and exams of a child',
+      'parent-not-found': 'Parent, child not found',
       'reset-email': 'Forgot password, the address',
       'reset-code': 'Forgot password, the code',
       'reset-code-wrong': 'Forgot password, wrong code',

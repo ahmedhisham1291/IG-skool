@@ -6,7 +6,9 @@ import { attachmentsGallery } from '@/features/attachments';
 import { authGallery } from '@/features/auth';
 import { classesGallery } from '@/features/classes';
 import { contentGallery } from '@/features/content';
+import { frontGallery } from '@/features/front';
 import { panelGallery } from '@/features/panel';
+import { parentGallery } from '@/features/parent';
 import { peopleGallery } from '@/features/people';
 import { questionsGallery } from '@/features/questions';
 import { reportsGallery } from '@/features/reports';
@@ -15,7 +17,9 @@ import { videoGallery } from '@/features/video';
 import type { GalleryEntry } from '@/ui/gallery/entry';
 
 export const gallery: readonly GalleryEntry[] = [
+  ...frontGallery,
   ...authGallery,
+  ...parentGallery,
   ...panelGallery,
   ...contentGallery,
   ...questionsGallery,

@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // The guard decides idleness from the server's answer (panel_access(), adr 0049), never from a
 // cookie the browser holds.
 vi.mock('server-only', () => ({}));
+const switches = { parentWeb: false };
+vi.mock('@/lib/env', () => ({ env: switches }));
 vi.mock('@/lib/logger', () => ({ logger: { error: vi.fn() } }));
 
 interface Access {
@@ -76,6 +78,34 @@ describe('guardRequest and the idle sign-out', () => {
     answer.rows = [access({ strong: false, idle_expired: true })];
     const response = await guardRequest(request('/sign-in/verify'), {});
     expect(response.headers.get('location')).toBe('https://panel.test/sign-in?reason=idle');
+  });
+});
+
+describe('guardRequest and parents (PARENT_WEB, docs/adr/0122)', () => {
+  it('signs a parent out while the web is staff only, as before', async () => {
+    switches.parentWeb = false;
+    answer.rows = [access({ role: 'parent' })];
+    for (const path of ['/family', '/admin/content', '/']) {
+      signOut.mockClear();
+      const response = await guardRequest(request(path), {});
+      expect(response.headers.get('location')).toBe('https://panel.test/sign-in?reason=refused');
+      expect(signOut).toHaveBeenCalledWith({ scope: 'local' });
+    }
+  });
+
+  it('lets a parent into the parent area only, once it is on', async () => {
+    switches.parentWeb = true;
+    answer.rows = [access({ role: 'parent' })];
+    expect((await guardRequest(request('/family'), {})).headers.get('location')).toBeNull();
+    const refused = await guardRequest(request('/admin/people'), {});
+    expect(refused.headers.get('location')).toBe('https://panel.test/family');
+  });
+
+  it('never lets a kid in, whatever the switch', async () => {
+    switches.parentWeb = true;
+    answer.rows = [access({ role: 'kid' })];
+    const response = await guardRequest(request('/family'), {});
+    expect(response.headers.get('location')).toBe('https://panel.test/sign-in?reason=refused');
   });
 });
 

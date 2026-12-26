@@ -4,7 +4,7 @@
 import type { Role } from '@ig-skool/shared';
 
 import { safeNextPath, withNext } from './next-path';
-import { ROUTES, canReach, classifyPath, homeFor, isStaffRole, type StaffRole } from './routes';
+import { ROUTES, canReach, classifyPath, homeFor, isWebRole, type WebRole } from './routes';
 
 export interface SessionState {
   /** The server recorded this session as having passed the second step (strong_session()). */
@@ -33,7 +33,8 @@ export function decideAccess(path: string, search: string, session: SessionState
   if (kind === 'open') return allow();
 
   if (!session) {
-    if (kind === 'sign-in') return allow();
+    // The front page is public (docs/adr/0122).
+    if (kind === 'sign-in' || kind === 'root') return allow();
     if (kind === 'panel') return go(withNext(ROUTES.signIn, here));
     return go(ROUTES.signIn);
   }
@@ -41,7 +42,7 @@ export function decideAccess(path: string, search: string, session: SessionState
   if (session.idleExpired) return go(signInWith('idle'), true);
   // The role could not be read (a network fault): let the page load and show its error state.
   if (session.role === undefined) return allow();
-  if (!isStaffRole(session.role)) return go(signInWith('refused'), true);
+  if (!isWebRole(session.role)) return go(signInWith('refused'), true);
 
   const role = session.role;
 
@@ -65,7 +66,7 @@ export function decideAccess(path: string, search: string, session: SessionState
 }
 
 /** Where a fully signed-in user goes: the page they asked for if they may see it, else home. */
-export function destinationAfterSignIn(role: StaffRole, next: string | null | undefined): string {
+export function destinationAfterSignIn(role: WebRole, next: string | null | undefined): string {
   const safe = safeNextPath(next);
   if (safe && safe !== ROUTES.root && canReach(role, safe.split('?')[0] ?? safe)) return safe;
   return homeFor(role);

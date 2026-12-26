@@ -20,16 +20,19 @@ export type ResetRequestAction = (input: ResetRequestInput) => Promise<AuthResul
 interface ResetRequestFormProps {
   action: ResetRequestAction;
   siteKey: string | null;
+  /** The name Turnstile reports the check under. */
+  captchaAction?: string;
   defaultEmail: string;
   /** Called with the address once the server has answered; it never says if it is registered. */
   onSent: (email: string) => void;
   initialFailure?: AuthFailure;
 }
 
-/** The address for the reset code, with the robot check while Turnstile is on. */
+/** The address an emailed code goes to (a reset, a new sign-up code), with the robot check while Turnstile is on. */
 function ResetRequestForm({
   action,
   siteKey,
+  captchaAction = 'password-reset',
   defaultEmail,
   onSent,
   initialFailure,
@@ -73,7 +76,7 @@ function ResetRequestForm({
       {siteKey ? (
         <Turnstile
           siteKey={siteKey}
-          action="password-reset"
+          action={captchaAction}
           label={strings.auth.signIn.captcha}
           resetKey={captcha.round}
           onToken={(token) => {

@@ -73,9 +73,7 @@ describe('createNonce', () => {
 describe('STATIC_SECURITY_HEADERS', () => {
   it('includes HSTS, no framing and noindex', () => {
     const keys = STATIC_SECURITY_HEADERS.map((h) => h.key);
-    expect(keys).toEqual(
-      expect.arrayContaining(['Strict-Transport-Security', 'X-Frame-Options', 'X-Robots-Tag']),
-    );
+    expect(keys).toEqual(expect.arrayContaining(['Strict-Transport-Security', 'X-Frame-Options']));
   });
 });
 

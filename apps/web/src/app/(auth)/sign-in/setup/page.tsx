@@ -19,6 +19,7 @@ export default async function SetupPage({ searchParams }: PageProps<'/sign-in/se
     <SetupScreen
       whatsappOn={context.whatsappOn}
       totpOn={context.totpOn}
+      phoneFirst={context.phoneFirst}
       siteKey={getTurnstileSiteKey()}
       actions={{
         startTotp: startTotpEnrolment,

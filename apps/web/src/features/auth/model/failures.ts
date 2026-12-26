@@ -6,7 +6,8 @@ import { isAppError, type ErrorCode } from '@ig-skool/shared';
 export const AUTH_FAILURES = [
   'invalid_credentials',
   'email_invalid',
-  'not_staff',
+  'no_web_access',
+  'email_unconfirmed',
   'code_wrong',
   'code_expired',
   'code_locked',
@@ -62,7 +63,7 @@ const BY_APP_CODE: Partial<Record<ErrorCode, AuthFailure>> = {
   not_found: 'step_unavailable',
   weak_session: 'session_expired',
   unauthenticated: 'session_expired',
-  forbidden: 'not_staff',
+  forbidden: 'no_web_access',
   network: 'network',
 };
 
@@ -84,6 +85,7 @@ const BY_CODE: Record<string, AuthFailure> = {
   over_sms_send_rate_limit: 'rate_limited',
   over_email_send_rate_limit: 'rate_limited',
   weak_password: 'weak_password',
+  signup_disabled: 'not_configured',
   same_password: 'same_password',
   sms_send_failed: 'phone_invalid',
   phone_exists: 'phone_invalid',

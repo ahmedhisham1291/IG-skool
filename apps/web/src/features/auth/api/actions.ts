@@ -28,7 +28,7 @@ import {
 } from '../model/schemas';
 import { withNotice } from '../model/notices';
 import { authClient } from './server-client';
-import { staffRole } from './staff-role';
+import { webRole } from './web-role';
 import {
   appStart,
   confirmMethod,
@@ -53,11 +53,13 @@ export async function signIn(input: SignInInput): Promise<AuthResult> {
     password,
     options: { captchaToken },
   });
+  // Auth says this only after the right password, so it tells a stranger nothing.
+  if (error?.code === 'email_not_confirmed') return fail('email_unconfirmed');
   if (error || !data.user) return fail(error ? authFailureFrom(error) : 'internal');
 
-  if (!(await staffRole(supabase, data.user.id))) {
+  if (!(await webRole(supabase, data.user.id))) {
     await supabase.auth.signOut({ scope: 'local' });
-    return fail('not_staff');
+    return fail('no_web_access');
   }
   const access = await panelAccess(supabase);
   redirect(withNext(access?.has_second_step ? ROUTES.verify : ROUTES.setup, safeNextPath(next)));
@@ -87,16 +89,16 @@ async function verifyAndGo(input: VerifyInput, enrolment: boolean): Promise<Auth
   if (!checked.ok) return checked;
 
   const { data: claims } = await supabase.auth.getClaims();
-  const role = claims?.claims.sub ? await staffRole(supabase, claims.claims.sub) : null;
+  const role = claims?.claims.sub ? await webRole(supabase, claims.claims.sub) : null;
   if (!role) {
     await supabase.auth.signOut({ scope: 'local' });
-    return fail('not_staff');
+    return fail('no_web_access');
   }
   const destination = destinationAfterSignIn(role, next);
   redirect(enrolment ? withNotice(destination, 'two_step_on') : destination);
 }
 
-/** Step two: check the code and open the panel. */
+/** Step two: check the code and open the panel, or the parent's area. */
 export async function verifyCode(input: VerifyInput): Promise<AuthResult> {
   return verifyAndGo(input, false);
 }
@@ -128,7 +130,7 @@ export async function startPhoneEnrolment(input: PhoneInput): Promise<AuthResult
   return { ok: true, data: { maskedPhone: result.data.masked ?? '' } };
 }
 
-/** Set a password (an invited teacher, or after a reset link). Signs out every other session. */
+/** Set a password (an invited teacher, or after a reset code). Signs out every other session. */
 export async function setPassword(input: PasswordInput): Promise<AuthResult> {
   const supabase = await client();
   if (!supabase) return fail('not_configured');
@@ -154,7 +156,7 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
 
   const access = await panelAccess(supabase);
   if (access?.strong) {
-    const role = await staffRole(supabase, user.id);
+    const role = await webRole(supabase, user.id);
     redirect(
       role
         ? withNotice(destinationAfterSignIn(role, null), 'password_saved')

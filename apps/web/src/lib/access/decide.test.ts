@@ -22,8 +22,18 @@ describe('decideAccess without a session', () => {
     });
   });
 
-  it('sends the second step, set-password and the root to plain sign-in', () => {
-    for (const path of ['/sign-in/verify', '/sign-in/setup', '/set-password', '/']) {
+  it('shows the front page, sign-up and the public pages', () => {
+    for (const path of ['/', '/sign-up', '/sign-up/confirm', '/privacy', '/terms', '/support']) {
+      expect(decideAccess(path, '', null)).toEqual({ kind: 'allow' });
+    }
+  });
+
+  it('keeps the parent area behind sign-in', () => {
+    expect(decideAccess('/family', '', null)).toMatchObject({ to: '/sign-in?next=%2Ffamily' });
+  });
+
+  it('sends the second step and set-password to plain sign-in', () => {
+    for (const path of ['/sign-in/verify', '/sign-in/setup', '/set-password']) {
       expect(decideAccess(path, '', null)).toMatchObject({ kind: 'redirect', to: '/sign-in' });
     }
   });
@@ -142,6 +152,72 @@ describe('decideAccess with a strong session', () => {
   });
 });
 
+describe('decideAccess for a parent (docs/adr/0122)', () => {
+  const parent = (over: Partial<SessionState> = {}) => staff({ role: 'parent', ...over });
+  const kid = '10000000-0000-4000-8000-000000000007';
+
+  it('opens the parent area and nothing of the panel, typed in or deep', () => {
+    expect(decideAccess('/family', '', parent())).toEqual({ kind: 'allow' });
+    expect(decideAccess(`/family/${kid}`, '?show=attempts', parent())).toEqual({ kind: 'allow' });
+    const staffOnly = [
+      '/admin',
+      '/admin/content',
+      '/admin/people',
+      `/admin/people/${kid}`,
+      '/admin/settings',
+      '/admin/reports/export/usage',
+      '/admin/content/labs/some-lab',
+      '/teacher/classes',
+      `/teacher/classes/${kid}/kids/${kid}`,
+      '/account/security',
+      '/familyx',
+      '/a-page-added-later',
+    ];
+    for (const path of staffOnly) {
+      expect(decideAccess(path, '', parent())).toEqual({
+        kind: 'redirect',
+        to: '/family',
+        signOut: false,
+      });
+    }
+  });
+
+  it('keeps staff out of the parent area', () => {
+    expect(decideAccess('/family', '', staff())).toMatchObject({ to: '/admin/content' });
+    expect(decideAccess(`/family/${kid}`, '', staff({ role: 'editor' }))).toMatchObject({
+      to: '/admin/content',
+    });
+  });
+
+  it('asks for the second step first, and to add one when there is none', () => {
+    expect(decideAccess('/family', '', parent({ strong: false }))).toMatchObject({
+      to: '/sign-in/verify?next=%2Ffamily',
+    });
+    const fresh = parent({ strong: false, hasSecondStep: false });
+    expect(decideAccess('/family', '', fresh)).toMatchObject({
+      to: '/sign-in/setup?next=%2Ffamily',
+    });
+    expect(decideAccess('/sign-up', '', fresh)).toMatchObject({ to: '/sign-in/setup' });
+  });
+
+  it('goes home from the public and sign-in pages, and never to a staff page through next', () => {
+    for (const path of ['/', '/sign-in', '/sign-up']) {
+      expect(decideAccess(path, '', parent())).toMatchObject({ to: '/family' });
+    }
+    expect(decideAccess('/sign-in/verify', '?next=%2Fadmin%2Fpeople', parent())).toMatchObject({
+      to: '/family',
+    });
+    expect(destinationAfterSignIn('parent', `/family/${kid}`)).toBe(`/family/${kid}`);
+  });
+
+  it('signs out after the idle limit, like staff', () => {
+    expect(decideAccess('/family', '', parent({ idleExpired: true }))).toMatchObject({
+      to: '/sign-in?reason=idle',
+      signOut: true,
+    });
+  });
+});
+
 describe('decideAccess refusals', () => {
   it('signs out an idle session', () => {
     expect(decideAccess('/admin/content', '', staff({ idleExpired: true }))).toEqual({
@@ -151,8 +227,8 @@ describe('decideAccess refusals', () => {
     });
   });
 
-  it('signs out parents, kids and deactivated accounts', () => {
-    for (const role of ['parent', 'kid', null] as const) {
+  it('signs out kids and deactivated accounts', () => {
+    for (const role of ['kid', null] as const) {
       expect(decideAccess('/admin/content', '', staff({ role }))).toEqual({
         kind: 'redirect',
         to: '/sign-in?reason=refused',
@@ -161,16 +237,14 @@ describe('decideAccess refusals', () => {
     }
   });
 
-  it('signs out a parent or kid who opened a reset code or link, wherever they land', () => {
-    for (const role of ['parent', 'kid'] as const) {
-      for (const path of ['/set-password', '/sign-in/setup', '/sign-in/reset', '/auth/x']) {
-        const weak = staff({ role, strong: false, hasSecondStep: false });
-        expect(decideAccess(path, '', weak)).toEqual({
-          kind: 'redirect',
-          to: '/sign-in?reason=refused',
-          signOut: true,
-        });
-      }
+  it('signs out a kid who opened a reset code or link, wherever they land', () => {
+    for (const path of ['/set-password', '/sign-in/setup', '/sign-in/reset', '/auth/x', '/']) {
+      const weak = staff({ role: 'kid', strong: false, hasSecondStep: false });
+      expect(decideAccess(path, '', weak)).toEqual({
+        kind: 'redirect',
+        to: '/sign-in?reason=refused',
+        signOut: true,
+      });
     }
   });
 

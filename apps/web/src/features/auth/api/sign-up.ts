@@ -1,0 +1,79 @@
+'use server';
+
+// A parent's account on the web, by the phone app's rules (docs/adr/0122): email and password
+// under the shared policy, then the 6-digit code from the email, then a second step. No answer
+// tells whether an address is registered. Auth makes every self-made account a parent's: the role
+// is never read from the request (handle_new_user() trusts app_metadata only).
+
+import { ROUTES } from '@/lib/access';
+import { env } from '@/lib/env';
+import { redirect } from 'next/navigation';
+
+import { authFailureFrom, fail, type AuthResult } from '../model/failures';
+import {
+  emailCodeSchema,
+  resetRequestSchema,
+  signUpSchema,
+  type EmailCodeInput,
+  type ResetRequestInput,
+  type SignUpInput,
+} from '../model/schemas';
+import { codeRequestAnswer } from './code-request';
+import { authClient } from './server-client';
+import { panelAccess } from './steps';
+import { webRole } from './web-role';
+
+/** Creates the account; Auth emails the code. A registered address gets the same answer. */
+export async function signUp(input: SignUpInput): Promise<AuthResult> {
+  if (!env.parentWeb) return fail('not_configured');
+  const parsed = signUpSchema.safeParse(input);
+  if (!parsed.success) {
+    const onEmail = parsed.error.issues.some((issue) => issue.path[0] === 'email');
+    return fail(onEmail ? 'email_invalid' : 'weak_password');
+  }
+  const { email, password, captchaToken } = parsed.data;
+  if (env.turnstile && !captchaToken) return fail('captcha_failed');
+  const supabase = await authClient();
+  if (!supabase) return fail('not_configured');
+
+  const { error } = await supabase.auth.signUp({ email, password, options: { captchaToken } });
+  return codeRequestAnswer('Sign-up failed', error);
+}
+
+/** Emails a new code to an address that has not been confirmed yet. */
+export async function resendEmailCode(input: ResetRequestInput): Promise<AuthResult> {
+  if (!env.parentWeb) return fail('not_configured');
+  const parsed = resetRequestSchema.safeParse(input);
+  if (!parsed.success) return fail('email_invalid');
+  const { email, captchaToken } = parsed.data;
+  if (env.turnstile && !captchaToken) return fail('captcha_failed');
+  const supabase = await authClient();
+  if (!supabase) return fail('not_configured');
+
+  const options = { captchaToken };
+  const { error } = await supabase.auth.resend({ type: 'signup', email, options });
+  return codeRequestAnswer('A new email code failed', error);
+}
+
+/** Checks the code from the email: it starts a first-step session, and the second step follows. */
+export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResult> {
+  if (!env.parentWeb) return fail('not_configured');
+  const parsed = emailCodeSchema.safeParse(input);
+  if (!parsed.success) return fail('code_wrong');
+  const supabase = await authClient();
+  if (!supabase) return fail('not_configured');
+
+  const { email, code } = parsed.data;
+  const { data, error } = await supabase.auth.verifyOtp({ email, token: code, type: 'email' });
+  const userId = data?.user?.id;
+  if (error || !userId) {
+    const failure = error ? authFailureFrom(error) : 'internal';
+    return fail(failure === 'rate_limited' || failure === 'network' ? failure : 'code_wrong');
+  }
+  if (!(await webRole(supabase, userId))) {
+    await supabase.auth.signOut({ scope: 'local' });
+    return fail('no_web_access');
+  }
+  const access = await panelAccess(supabase);
+  redirect(access?.has_second_step ? ROUTES.verify : ROUTES.setup);
+}

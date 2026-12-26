@@ -27,6 +27,7 @@ import { ResetPasswordScreen } from './reset-password-screen';
 import { SetPasswordScreen } from './set-password-screen';
 import { SetupScreen } from './setup-screen';
 import { SignInScreen } from './sign-in-screen';
+import { SignUpScreen } from './sign-up-screen';
 import { VerifyScreen } from './verify-screen';
 import { mockPhoneEnrolment, mockTotpEnrolment } from '../model/gallery-mocks';
 
@@ -37,6 +38,8 @@ const whatsapp: Method = {
 };
 const resetActions = { request: mockSetPassword, verify: mockVerify };
 const sentTo = { step: 'code' as const, email: mockUsers.teacher.email };
+const signUpActions = { signUp: mockSetPassword, confirm: mockVerify, resend: mockSetPassword };
+const signUpSent = { step: 'code' as const, email: 'nadia@family.example' };
 const setupActions = { startTotp: mockStartTotp, startPhone: mockStartPhone, finish: mockVerify };
 
 const actions: SecurityActions = {
@@ -67,7 +70,7 @@ function GallerySecurity({ state }: { state: 'both' | 'remove' | 'one' }) {
 }
 
 export const authGallery: GalleryEntry[] = [
-  galleryEntry('sign-in', () => <SignInScreen action={mockSignIn} configured />),
+  galleryEntry('sign-in', () => <SignInScreen action={mockSignIn} configured parents />),
   galleryEntry('sign-in-failed', () => (
     <SignInScreen action={mockSignIn} configured initialFailure="invalid_credentials" />
   )),
@@ -146,6 +149,19 @@ export const authGallery: GalleryEntry[] = [
     <ConfirmLinkScreen
       link={{ tokenHash: 'gallery-invite-link', type: 'invite' }}
       action={mockConfirmLink}
+    />
+  )),
+  galleryEntry('sign-up', () => <SignUpScreen actions={signUpActions} configured siteKey={null} />),
+  galleryEntry('sign-up-code', () => (
+    <SignUpScreen actions={signUpActions} configured siteKey={null} initial={signUpSent} />
+  )),
+  galleryEntry('sign-up-code-wrong', () => (
+    <SignUpScreen
+      actions={signUpActions}
+      configured
+      siteKey={null}
+      initial={signUpSent}
+      initialFailure="code_wrong"
     />
   )),
   galleryEntry('reset-email', () => <ResetPasswordScreen actions={resetActions} configured />),
