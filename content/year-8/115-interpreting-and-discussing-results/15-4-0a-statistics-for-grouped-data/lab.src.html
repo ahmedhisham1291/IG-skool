@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Statistics for grouped data lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Statistics for grouped data<small>Year 9, Unit 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>When the single values are hidden</h1>
+      <p class="intro">
+        In a grouped table you know how many values are in each class, but not the values. You can
+        still find the modal class, the class of the median, and estimates for the range and the
+        mean.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="modal" aria-selected="true">
+          <span class="n">Step 1</span>Modal
+        </button>
+        <button class="tab" role="tab" data-tab="median" aria-selected="false">
+          <span class="n">Step 2</span>Median
+        </button>
+        <button class="tab" role="tab" data-tab="range" aria-selected="false">
+          <span class="n">Step 3</span>Range
+        </button>
+        <button class="tab" role="tab" data-tab="mean" aria-selected="false">
+          <span class="n">Step 4</span>Mean
+        </button>
+        <button class="tab" role="tab" data-tab="why" aria-selected="false">
+          <span class="n">Step 5</span>Why?
+        </button>
+        <button class="tab" role="tab" data-tab="comp" aria-selected="false">
+          <span class="n">Step 6</span>Compare
+        </button>
+      </div>
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 280"
+            role="group"
+            aria-label="A grouped frequency table or its values"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+        <section class="card" aria-label="Controls">
+          <div data-panel="modal">
+            <h2>Reading time</h2>
+            <p>The 25 students of 9M wrote down how long they read on Friday, <i>t</i> minutes.</p>
+          </div>
+          <div data-panel="median" hidden>
+            <h2>The middle student</h2>
+            <p>All 25 students stand in order, from the shortest time to the longest.</p>
+          </div>
+          <div data-panel="range" hidden>
+            <h2>Estimate the range</h2>
+            <p>Use the highest possible value and the lowest possible value.</p>
+          </div>
+          <div data-panel="mean" hidden>
+            <h2>Estimate the mean</h2>
+            <p>Let the midpoint stand for every value in its class.</p>
+          </div>
+          <div data-panel="why" hidden>
+            <h2>Move the hidden values</h2>
+            <p>
+              Each dot is a student. The dots can be anywhere inside their class: the table does not
+              say.
+            </p>
+          </div>
+          <div data-panel="comp" hidden>
+            <h2>9M and 9N</h2>
+            <p>9N also has 25 students. Now use the same steps for both classes.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Modal class interval</b><span class="f">The class with the greatest frequency</span>
+          </li>
+          <li><b>Median</b><span class="f">In the class that holds the middle value</span></li>
+          <li>
+            <b>Estimate of the range</b
+            ><span class="f">Highest possible minus lowest possible</span>
+          </li>
+          <li>
+            <b>Estimate of the mean</b
+            ><span class="f">Add midpoint × frequency, divide by the total frequency</span>
+          </li>
+          <li><b>Why estimates?</b><span class="f">The single values are not known</span></li>
+          <li><b>Watch out</b><span class="f">Do not divide by the number of classes</span></li>
+        </ul>
+      </section>
+    </main>
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var svg = $('scene');
+        var S = { tab: '', done: {}, cur: {} };
+
+        /* ---- Drawing helpers: numbers and escaped text are all that goes into markup ---- */
+        var INK = '#0f2542';
+        var MUTED = '#51607a';
+        var LINE = '#dce2ea';
+        var SKY = '#1c6fb7';
+        var BRASS = '#8a6a24';
+        var GREEN = '#0e7a5b';
+        function txt(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.at || 'middle') +
+            '" font-family="' +
+            (o.font || 'Inter') +
+            '" font-size="' +
+            (o.size || 12) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function line(d, colour, width, dash) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            colour +
+            '" stroke-width="' +
+            (width || 1) +
+            '" stroke-linejoin="round" stroke-linecap="round"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '/>'
+          );
+        }
+        function paint(h) {
+          svg.innerHTML = '<rect width="360" height="100%" fill="#ffffff"/>' + h;
+        }
+
+        /* ---- The answers under the drawing ---- */
+        function chips(label, options, fn, text) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o, i) {
+            box.appendChild(button(text ? text(o, i) : String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+        function ask(question, options, fn, text) {
+          var act = $('act');
+          act.textContent = '';
+          if (question) act.appendChild(Kit.make('p', {}, [question]));
+          if (options) act.appendChild(chips('Answers', options, fn, text));
+        }
+        function title(t, done) {
+          Kit.show($('eq'), done ? { cls: 'rel-ok', t: t } : t);
+        }
+        function rows(lines, check) {
+          Kit.work(
+            lines.map(function (l) {
+              return { row: l };
+            }),
+            check || '',
+          );
+        }
+
+        var DATA = Kit.data({
+          classes: [
+            [0, 10],
+            [10, 20],
+            [20, 30],
+            [30, 40],
+          ],
+          m: [4, 8, 7, 6],
+          n: [2, 5, 9, 9],
+          modal: 1,
+          middle: 13,
+          middles: [4, 12.5, 13, 25],
+          medianClass: 2,
+          range: 40,
+          ranges: [4, 30, 40, 70],
+          totals: { m: 525, n: 625 },
+          means: { m: 21, n: 25 },
+          divisors: [4, 25, 40],
+        });
+
+        /* ---- The maths: every statistic is computed from the table ---- */
+        var C = DATA.classes;
+        function midpoint(i) {
+          return (C[i][0] + C[i][1]) / 2;
+        }
+        function sum(v) {
+          return v.reduce(function (a, b) {
+            return a + b;
+          }, 0);
+        }
+        function products(f) {
+          return f.map(function (x, i) {
+            return x * midpoint(i);
+          });
+        }
+        function classOf(f, place) {
+          var seen = 0;
+          for (var i = 0; i < f.length; i += 1) {
+            seen += f[i];
+            if (place <= seen) return i;
+          }
+          return -1;
+        }
+        var N = sum(DATA.m);
+        var ok = [
+          DATA.m.indexOf(Math.max.apply(null, DATA.m)) === DATA.modal,
+          (N + 1) / 2 === DATA.middle && classOf(DATA.m, DATA.middle) === DATA.medianClass,
+          C[C.length - 1][1] - C[0][0] === DATA.range,
+          sum(products(DATA.m)) === DATA.totals.m && DATA.totals.m / N === DATA.means.m,
+          sum(DATA.n) === N &&
+            sum(products(DATA.n)) === DATA.totals.n &&
+            DATA.totals.n / N === DATA.means.n,
+        ];
+        if (!Kit.check('Statistics for grouped data lab', ok)) return;
+        var TASKS = ['modal', 'median', 'range', 'mid', 'mean', 'why', 'compare'];
+
+        function className(i) {
+          return C[i][0] + ' ≤ *t* < ' + C[i][1];
+        }
+        function plain(i) {
+          return className(i).replace(/\*/g, '');
+        }
+
+        /* ---- The table: one row for each class, 50 high so that a finger can tap it ---- */
+        var ROW = 50;
+        function table(o) {
+          var cols = o.mids ? [62, 156, 226, 304] : [130, 270];
+          var heads = o.mids
+            ? ['Time (min)', 'Frequency', 'Midpoint', 'Mid × freq.']
+            : ['Time, t (minutes)', 'Frequency'];
+          var h = heads
+            .map(function (t, i) {
+              return txt(cols[i], 24, t, { fill: MUTED, size: 12 });
+            })
+            .join('');
+          h += line('M8 36 H352', INK, 1.5);
+          var top = '';
+          C.forEach(function (c, i) {
+            var y = 38 + ROW * i;
+            var mark = o.marks && o.marks[i];
+            if (mark)
+              h +=
+                '<rect x="8" y="' +
+                (y + 2) +
+                '" width="344" height="' +
+                (ROW - 4) +
+                '" rx="10" fill="' +
+                (mark === 'good' ? '#e3f6ef' : '#f6eedc') +
+                '"/>';
+            var cells = [plain(i), DATA.m[i]];
+            if (o.mids)
+              cells = cells.concat(
+                i < o.mids.length ? [o.mids[i], o.mids[i] * DATA.m[i]] : ['', ''],
+              );
+            cells.forEach(function (v, k) {
+              h += txt(cols[k], y + 30, v, { font: 'Jost', size: o.mids ? 16 : 20 });
+            });
+            h += line('M8 ' + (y + ROW) + ' H352', LINE);
+            if (o.pick)
+              top +=
+                '<g' +
+                Kit.piece(
+                  'row',
+                  i,
+                  'The class ' + plain(i) + ', frequency ' + DATA.m[i] + '. Tap to choose it.',
+                ) +
+                '><rect class="ring" x="8" y="' +
+                (y + 1) +
+                '" width="344" height="' +
+                (ROW - 2) +
+                '" rx="10" fill="transparent"/></g>';
+          });
+          if (o.total) {
+            h +=
+              txt(cols[0], 260, 'Total', { font: 'Jost', size: 16 }) +
+              txt(cols[1], 260, N, { font: 'Jost', size: 16 });
+            if (o.mids && o.mids.length === C.length)
+              h += txt(cols[3], 260, DATA.totals.m, { font: 'Jost', size: 16 });
+          }
+          paint(h + top);
+        }
+        function only(i, look) {
+          var marks = {};
+          marks[i] = look || 'good';
+          return marks;
+        }
+
+        /* ---- Step 1: the modal class ---- */
+        function drawModal(st) {
+          table({ pick: !st.done, marks: st.done ? only(DATA.modal) : {}, total: true });
+          title(
+            st.done ? 'Modal class: ' + className(DATA.modal) : 'Which class is the modal class?',
+            st.done,
+          );
+          if (st.done) next();
+          else {
+            ask('');
+            $('hintline').textContent = 'Tap a row of the table.';
+          }
+          rows(
+            st.done ? ['Greatest frequency: ' + DATA.m[DATA.modal]] : [],
+            st.done ? 'The answer is the class, not the frequency ✓' : '',
+          );
+        }
+        function pickModal(i) {
+          var st = S.cur;
+          if (i !== DATA.modal) {
+            feedback(
+              i === C.length - 1
+                ? 'That class has the longest times, but only ' +
+                    DATA.m[i] +
+                    ' students. Look at the frequencies.'
+                : 'That class has ' + DATA.m[i] + ' students. Is there a greater frequency?',
+              'bad',
+            );
+            return;
+          }
+          st.done = true;
+          mark('modal');
+          feedback('Yes: 8 students, more than in any other class.', 'good');
+          say('omar', 'happy', 'We do not know the mode, only the class with the most students.');
+          drawModal(st);
+        }
+
+        /* ---- Step 2: the class of the median ---- */
+        var TINT = ['#dce9f5', '#a9cbe8', '#5f9fd3', '#1c6fb7'];
+        function queue(st) {
+          var h = txt(180, 20, '25 students in order of time', { font: 'Jost', size: 15 });
+          var place = 0;
+          DATA.m.forEach(function (f, c) {
+            for (var k = 0; k < f; k += 1) {
+              place += 1;
+              var x = 40 + ((place - 1) % 9) * 35;
+              var y = 58 + Math.floor((place - 1) / 9) * 44;
+              var mid = st.q > 0 && place === DATA.middle;
+              h +=
+                '<circle cx="' +
+                x +
+                '" cy="' +
+                y +
+                '" r="' +
+                (mid ? 17 : 14) +
+                '" fill="' +
+                (mid ? '#c9a35b' : TINT[c]) +
+                '" stroke="' +
+                INK +
+                '" stroke-width="' +
+                (mid ? 2.5 : 1) +
+                '"/>' +
+                txt(x, y + 4, place, { fill: c === 3 && !mid ? '#ffffff' : INK });
+            }
+          });
+          C.forEach(function (c, i) {
+            var x = i % 2 ? 196 : 36;
+            var y = 196 + Math.floor(i / 2) * 32;
+            h +=
+              '<circle cx="' +
+              x +
+              '" cy="' +
+              y +
+              '" r="8" fill="' +
+              TINT[i] +
+              '" stroke="' +
+              INK +
+              '"/>' +
+              txt(x + 16, y + 5, plain(i) + ': ' + DATA.m[i], { at: 'start', size: 13 });
+          });
+          paint(h);
+        }
+        function drawMedian(st) {
+          queue(st);
+          title(
+            st.q === 0
+              ? 'Which student is in the middle?'
+              : st.q === 1
+                ? 'The 13th student'
+                : 'Median in ' + className(DATA.medianClass),
+            st.q > 1,
+          );
+          if (st.q === 0)
+            ask('25 students. Choose the middle place.', DATA.middles, answerMiddle, function (o) {
+              return o === 12.5 ? '12.5' : o + 'th';
+            });
+          else if (st.q === 1)
+            ask(
+              'Count along. Which class is the 13th student in?',
+              [0, 1, 2, 3],
+              answerMedian,
+              plain,
+            );
+          else next();
+          rows(st.lines, st.q > 1 ? 'Add the frequencies until you pass the middle ✓' : '');
+        }
+        function answerMiddle(o) {
+          var st = S.cur;
+          if (o !== DATA.middle) {
+            feedback(
+              o === 12.5
+                ? 'There is no student at 12.5. With 25 students, 12 stand on each side of the middle one.'
+                : 'Leave the same number of students on each side: 12 before and 12 after.',
+              'bad',
+            );
+            return;
+          }
+          st.q = 1;
+          st.lines.push('(25 + 1) ÷ 2 = 13');
+          feedback('Yes: 12 before and 12 after.', 'good');
+          drawMedian(st);
+        }
+        function answerMedian(o) {
+          var st = S.cur;
+          if (o !== DATA.medianClass) {
+            feedback(
+              o === DATA.modal
+                ? 'That is the modal class. It ends at place 4 + 8 = 12.'
+                : 'Look at the colour of place 13: 4, then 4 + 8 = 12, then 12 + 7 = 19.',
+              'bad',
+            );
+            return;
+          }
+          st.q = 2;
+          st.lines.push('4, 12, 19: the 13th is in the third class');
+          mark('median');
+          feedback(
+            'Yes. The first two classes end at place 12, so the 13th is in the next one.',
+            'good',
+          );
+          say('omar', 'happy', 'The modal class and the median class can be different.');
+          drawMedian(st);
+        }
+
+        /* ---- Step 3: the range ---- */
+        function drawRange(st) {
+          var x = function (t) {
+            return 30 + 7.5 * t;
+          };
+          var h = txt(180, 24, 'Times of 9M (minutes)', { font: 'Jost', size: 15 });
+          C.forEach(function (c, i) {
+            h +=
+              '<rect x="' +
+              x(c[0]) +
+              '" y="100" width="75" height="44" fill="' +
+              (i % 2 ? '#ffffff' : '#f5f7fa') +
+              '" stroke="' +
+              LINE +
+              '"/>';
+            h += txt(x(midpoint(i)), 127, DATA.m[i] + ' students', { size: 12 });
+          });
+          h += line('M30 144 H330', INK, 1.5);
+          [0, 10, 20, 30, 40].forEach(function (t) {
+            h += line('M' + x(t) + ' 144 V151', INK, 1.5) + txt(x(t), 168, t);
+          });
+          if (st.done)
+            h +=
+              line('M30 82 H330 M36 76 L30 82 L36 88 M324 76 L330 82 L324 88', GREEN, 2) +
+              txt(180, 72, '40 − 0 = 40', { font: 'Jost', size: 16, fill: GREEN });
+          paint(h);
+          title(st.done ? 'Estimate of the range: 40' : 'How far apart can the times be?', st.done);
+          if (st.done) next();
+          else
+            ask('Choose the estimate of the range.', DATA.ranges, answerRange, function (o) {
+              return o + ' minutes';
+            });
+          rows(
+            st.done ? ['40 − 0 = 40 minutes'] : [],
+            st.done ? 'Highest possible minus lowest possible ✓' : '',
+          );
+        }
+        function answerRange(o) {
+          var st = S.cur;
+          if (o !== DATA.range) {
+            feedback(
+              {
+                4: 'That is 8 − 4, a difference of frequencies. Use the times.',
+                30: 'That is 35 − 5, from the midpoints. For the range use the ends: lowest and highest possible.',
+                70: 'That adds the ends of the last class. Subtract the lowest possible value from the highest.',
+              }[o],
+              'bad',
+            );
+            return;
+          }
+          st.done = true;
+          mark('range');
+          feedback(
+            'Yes. The real range is less than this, because nobody read for 40 full minutes.',
+            'good',
+          );
+          say('omar', 'happy', 'The start of the first class, the end of the last class.');
+          drawRange(st);
+        }
+
+        /* ---- Step 4: the mean ---- */
+        function drawMean(st) {
+          var n = st.mids.length;
+          table({ mids: st.mids, total: true, marks: n < C.length ? only(n, 'sel') : {} });
+          title(
+            n < C.length
+              ? ['Midpoint of ', className(n)]
+              : st.done
+                ? '525 ÷ 25 = 21 minutes'
+                : 'Total of the times: 525',
+            st.done,
+          );
+          if (n < C.length)
+            ask('Which number stands for this class?', [C[n][0], midpoint(n), C[n][1]], answerMid);
+          else if (!st.done)
+            ask('Divide 525 by what?', DATA.divisors, answerMean, function (o) {
+              return '÷ ' + o;
+            });
+          else next();
+          var lines = st.mids.map(function (m, i) {
+            return m + ' × ' + DATA.m[i] + ' = ' + m * DATA.m[i];
+          });
+          if (n === C.length) lines.push(products(DATA.m).join(' + ') + ' = 525');
+          if (st.done) lines.push('525 ÷ 25 = 21');
+          rows(lines, st.done ? 'Estimate of the mean: 21 minutes ✓' : '');
+        }
+        function answerMid(o) {
+          var st = S.cur;
+          var i = st.mids.length;
+          if (o !== midpoint(i)) {
+            feedback(
+              'That is the ' +
+                (o === C[i][0] ? 'start' : 'end') +
+                ' of the class. Take the middle.',
+              'bad',
+            );
+            return;
+          }
+          st.mids.push(o);
+          feedback(o + ' × ' + DATA.m[i] + ' = ' + o * DATA.m[i] + '.', 'good');
+          if (st.mids.length === C.length) mark('mid');
+          drawMean(st);
+        }
+        function answerMean(o) {
+          var st = S.cur;
+          if (o !== N) {
+            feedback(
+              o === C.length
+                ? 'There are 4 classes, but 525 is the time of all the students. How many students are there?'
+                : '40 is the end of the last class. 525 minutes are shared between all the students.',
+              'bad',
+            );
+            return;
+          }
+          st.done = true;
+          mark('mean');
+          feedback('Yes: 25 students, so 525 ÷ 25 = 21 minutes.', 'good');
+          say('omar', 'happy', 'About 21 minutes each. My little sister reads more than that.');
+          drawMean(st);
+        }
+
+        /* ---- Step 5: why it is an estimate ---- */
+        function meanAt(s) {
+          return (
+            sum(
+              DATA.m.map(function (f, i) {
+                return f * (C[i][0] + s);
+              }),
+            ) / N
+          );
+        }
+        var TRACK = { x0: 60, w: 26 };
+        function drawWhy(st) {
+          var x = function (t) {
+            return 30 + 7.5 * t;
+          };
+          var h = txt(180, 20, 'Where the hidden values could be', { font: 'Jost', size: 15 });
+          C.forEach(function (c, i) {
+            h +=
+              '<rect x="' +
+              x(c[0]) +
+              '" y="34" width="75" height="118" fill="' +
+              (i % 2 ? '#ffffff' : '#f5f7fa') +
+              '"/>';
+            for (var k = 0; k < DATA.m[i]; k += 1)
+              h +=
+                '<circle cx="' +
+                x(c[0] + st.s) +
+                '" cy="' +
+                (145 - 13 * k) +
+                '" r="5" fill="' +
+                SKY +
+                '"/>';
+          });
+          h += line('M30 152 H330', INK, 1.5);
+          [0, 10, 20, 30, 40].forEach(function (t) {
+            h += line('M' + x(t) + ' 152 V158', INK, 1.5) + txt(x(t), 174, t);
+          });
+          h += line('M' + x(meanAt(st.s)) + ' 34 V152', GREEN, 2, '5 4');
+          h += line('M' + TRACK.x0 + ' 226 H' + (TRACK.x0 + 9 * TRACK.w), LINE, 6);
+          h +=
+            txt(TRACK.x0, 266, 'Lowest', { fill: MUTED }) +
+            txt(TRACK.x0 + 9 * TRACK.w, 266, 'Highest', { fill: MUTED });
+          var hx = TRACK.x0 + st.s * TRACK.w;
+          h +=
+            '<g' +
+            Kit.piece(
+              'slide',
+              's',
+              'The slider: every value is ' +
+                st.s +
+                ' minutes after the start of its class. Drag it.',
+            ) +
+            '><circle cx="' +
+            hx +
+            '" cy="226" r="27" fill="transparent"/><circle class="ring" cx="' +
+            hx +
+            '" cy="226" r="11" fill="#c9a35b" stroke="' +
+            INK +
+            '" stroke-width="1.5"/></g>';
+          paint(h);
+          title('Exact mean here: ' + meanAt(st.s) + ' minutes', st.done);
+          $('hintline').textContent = st.done
+            ? ''
+            : 'Drag the gold slider all the way to each end. The green line is the mean.';
+          if (st.done) next();
+          else if (st.low && st.high)
+            ask('So why is 21 only an estimate?', WHY, answerWhy, function (o) {
+              return o.t;
+            });
+          else
+            ask('', ['Lower', 'Higher'], function (o) {
+              slide(st.s + (o === 'Lower' ? -1 : 1));
+            });
+          rows(
+            (st.low ? ['All at the start: mean ' + meanAt(0)] : []).concat(
+              st.high ? ['All near the end: mean ' + meanAt(9)] : [],
+              st.done ? ['Midpoints: estimate 21, in between'] : [],
+            ),
+            st.done ? 'Same table, different means ✓' : '',
+          );
+        }
+        var WHY = [
+          {
+            t: 'Because 525 ÷ 25 is not exact.',
+            why: '525 ÷ 25 is exactly 21. What did we not know when we started?',
+          },
+          { t: 'Because we do not know the single values.', ok: true },
+          {
+            t: 'Because the classes have different frequencies.',
+            why: 'The frequencies are exact. What does the table hide?',
+          },
+        ];
+        function slide(s) {
+          var st = S.cur;
+          st.s = Math.max(0, Math.min(9, Math.round(s)));
+          if (st.s === 0) st.low = true;
+          if (st.s === 9) st.high = true;
+          drawWhy(st);
+        }
+        function answerWhy(o) {
+          var st = S.cur;
+          if (!o.ok) {
+            feedback(o.why, 'bad');
+            return;
+          }
+          st.done = true;
+          st.s = 5;
+          mark('why');
+          feedback(
+            'Yes. With the values in the middle of each class the mean is 21, a sensible guess.',
+            'good',
+          );
+          say('omar', 'happy', 'The midpoint is not too low and not too high.');
+          drawWhy(st);
+        }
+
+        /* ---- Step 6: compare two classes ---- */
+        var FINAL = [
+          {
+            t: '9M read for longer: 8 students are in its modal class.',
+            why: 'The modal class of 9M is 10 to 20 minutes. Compare the means: 21 and 25.',
+          },
+          { t: '9N read for longer on average: 25 is more than 21.', ok: true },
+          {
+            t: 'They are the same: both have 25 students.',
+            why: 'The same number of students, but not the same times. Compare the means.',
+          },
+        ];
+        function drawComp(st) {
+          var h = txt(180, 20, 'Reading time', { font: 'Jost', size: 15 });
+          var X = [84, 176, 286];
+          ['Time (min)', '9M frequency', '9N frequency'].forEach(function (t, i) {
+            h += txt(X[i], 46, t, { fill: MUTED });
+          });
+          h += line('M8 56 H352', INK, 1.5);
+          C.forEach(function (c, i) {
+            var y = 84 + 36 * i;
+            h +=
+              txt(X[0], y, plain(i), { font: 'Jost', size: 17 }) +
+              txt(X[1], y, DATA.m[i], { font: 'Jost', size: 17 }) +
+              txt(X[2], y, DATA.n[i], { font: 'Jost', size: 17 });
+            h += line('M8 ' + (y + 12) + ' H352', LINE);
+          });
+          h +=
+            txt(X[0], 234, 'Mean', { font: 'Jost', size: 17 }) +
+            txt(X[1], 234, '21 minutes', { font: 'Jost', size: 17, fill: SKY });
+          h += txt(X[2], 234, st.q > 0 ? '25 minutes' : '?', {
+            font: 'Jost',
+            size: 17,
+            fill: BRASS,
+          });
+          paint(h);
+          title(
+            st.q === 0
+              ? '9N: total of the times 625'
+              : st.q === 1
+                ? 'Means: 21 and 25'
+                : '9N read for longer',
+            st.q > 1,
+          );
+          if (st.q === 0)
+            ask(
+              'Midpoint × frequency adds up to 625 for 9N. What is the estimate of the mean?',
+              [21, 25, 156.25],
+              answerOther,
+              function (o) {
+                return o + ' minutes';
+              },
+            );
+          else if (st.q === 1)
+            ask('Choose the best sentence.', FINAL, answerFinal, function (o) {
+              return o.t;
+            });
+          else next();
+          rows(
+            st.q > 0 ? [products(DATA.n).join(' + ') + ' = 625', '625 ÷ 25 = 25 minutes'] : [],
+            st.q > 1 ? 'Both ranges are estimated as 40, so compare the means ✓' : '',
+          );
+        }
+        function answerOther(o) {
+          var st = S.cur;
+          if (o !== DATA.means.n) {
+            feedback(
+              o === DATA.means.m
+                ? 'That is the mean of 9M. Work out 625 ÷ 25.'
+                : 'That is 625 ÷ 4. Divide by the 25 students, not by the 4 classes.',
+              'bad',
+            );
+            return;
+          }
+          st.q = 1;
+          feedback('Yes: 625 ÷ 25 = 25.', 'good');
+          drawComp(st);
+        }
+        function answerFinal(o) {
+          var st = S.cur;
+          if (!o.ok) {
+            feedback(o.why, 'bad');
+            return;
+          }
+          st.q = 2;
+          mark('compare');
+          feedback('Yes, about 4 minutes longer on average.', 'good');
+          say('omar', 'happy', 'My class wins. I will tell 9M gently.');
+          drawComp(st);
+        }
+
+        function simple() {
+          return { done: false };
+        }
+        var STEPS = {
+          modal: {
+            goal: 'Find the modal class interval.',
+            say: 'My friends in 9M gave us a table, not their single times.',
+            hint: 'Look down the frequency column for the greatest number, then read its class.',
+            init: simple,
+            draw: drawModal,
+          },
+          median: {
+            goal: 'Find the middle student, then the class.',
+            say: 'Everybody in a line, please.',
+            hint: 'With 25 students the middle is (25 + 1) ÷ 2. Then add the frequencies: 4, 12, 19.',
+            init: function () {
+              return { q: 0, lines: [] };
+            },
+            draw: drawMedian,
+          },
+          range: {
+            goal: 'Estimate the range of the times.',
+            say: 'We do not know the shortest time or the longest time.',
+            mood: 'think',
+            hint: 'The lowest possible time is 0. The highest possible time is just under 40, so use 40.',
+            init: simple,
+            draw: drawRange,
+          },
+          mean: {
+            goal: 'Fill the midpoints, then divide the total.',
+            say: 'Somebody read from 10 to 20 minutes. Let us say 15.',
+            hint: 'The midpoint is halfway between the two ends. At the end, share the total between all the students.',
+            init: function () {
+              return { mids: [], done: false };
+            },
+            draw: drawMean,
+          },
+          why: {
+            goal: 'Make the mean as low and as high as you can.',
+            say: 'Is it really 21? Move the dots and see.',
+            mood: 'think',
+            hint: 'Left end: everyone is at the start of the class. Right end: everyone is 9 minutes later.',
+            init: function () {
+              return { s: 5, low: false, high: false, done: false };
+            },
+            draw: drawWhy,
+          },
+          comp: {
+            goal: 'Find the mean of 9N, then compare.',
+            say: 'I am in 9N. Do we read more?',
+            hint: 'Divide the total time by the number of students, then compare the two means.',
+            init: function () {
+              return { q: 0 };
+            },
+            draw: drawComp,
+          },
+        };
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'row', {
+          tap: function (id) {
+            pickModal(Number(id));
+          },
+          drop: function () {},
+        });
+        function toSlide(p) {
+          if (!S.cur.done) slide((p.x - TRACK.x0) / TRACK.w);
+        }
+        Kit.pieces(svg, 'slide', {
+          tap: function () {},
+          move: toSlide,
+          drop: toSlide,
+          cancel: function () {
+            draw();
+          },
+        });
+
+        /* ---- Steps: the same shell for every one ---- */
+        var ORDER = Object.keys(STEPS);
+        var TOTAL = TASKS.length;
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function next() {
+          var act = $('act');
+          act.textContent = '';
+          $('hintline').textContent = '';
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function draw() {
+          STEPS[S.tab].draw(S.cur);
+          showCount();
+        }
+        function open() {
+          var step = STEPS[S.tab];
+          $('act').textContent = '';
+          $('hintline').textContent = '';
+          feedback('', '');
+          S.cur = step.init();
+          say('omar', step.mood || 'calm', step.say);
+          Kit.show($('goal'), step.goal);
+          draw();
+        }
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(STEPS[S.tab].hint, '');
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', open);
+        showTab(ORDER[0]);
+      })();
+    </script>
+  </body>
+</html>
