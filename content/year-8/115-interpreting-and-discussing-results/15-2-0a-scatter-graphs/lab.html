@@ -1019,7 +1019,7 @@
               { name: 'Ziad', at: [9, 17] },
             ],
           },
-          line: { c: 4, m: 1.5, near: 1 },
+          line: { c: 4, m: 1.5, near: 1, side: 2 },
           estimate: { x: 6, ans: 13, options: [6, 11, 13, 16] },
           graphs: [
             {
@@ -1526,6 +1526,16 @@
           var left = lineAt(st, 1) - onLine(1);
           var right = lineAt(st, 9) - onLine(9);
           if (Math.abs(left) <= B.near && Math.abs(right) <= B.near) {
+            var s = sides(st);
+            if (Math.min(s.up, s.down) < B.side) {
+              feedback(
+                'The slope is good, but nearly all the points are ' +
+                  (s.up > s.down ? 'above' : 'below') +
+                  ' the line. Move it to the middle of them.',
+                'bad',
+              );
+              return;
+            }
             st.done = true;
             mark('fit');
             feedback(

@@ -61,7 +61,10 @@ test('scatter graphs lab: plot, type, best fit, estimate, cause', async ({ page 
   await expect(fb(page)).toContainText('On the left side the line is too high');
   await touchDragTo(page, '[data-end="a"]', '#scene', at(0, 5));
   await press(page, 'Left end down');
-  await touchDragTo(page, '[data-end="b"]', '#scene', at(10, 19));
+  await touchDragTo(page, '[data-end="b"]', '#scene', at(10, 20));
+  await press(page, 'Check my line');
+  await expect(fb(page)).toContainText('nearly all the points are below the line');
+  await press(page, 'Right end down');
   expect(await smallTargets(page)).toEqual([]);
   await press(page, 'Check my line');
   await expect(eq(page)).toHaveText('A good line of best fit');

@@ -42,6 +42,25 @@ test('the line of best fit is close to the least squares line, with points on bo
   assert.ok(points.some(([x, y]) => y > drawn(x)) && points.some(([x, y]) => y < drawn(x)));
 });
 
+test('every line the lab accepts has points on both sides', () => {
+  const accepted = [];
+  for (let a = 0; a <= 20; a += 1)
+    for (let b = 0; b <= 20; b += 1) {
+      const at = (x) => a + ((b - a) * x) / 10;
+      const gaps = points.map(([x, y]) => y - at(x));
+      const near = [1, 9].every((x) => Math.abs(at(x) - drawn(x)) <= data.line.near);
+      const sides = [gaps.filter((g) => g > 0.01).length, gaps.filter((g) => g < -0.01).length];
+      if (near && Math.min(...sides) >= data.line.side) accepted.push([a, b]);
+    }
+  assert.deepEqual(accepted, [
+    [3, 19],
+    [3, 20],
+    [4, 18],
+    [4, 19],
+    [5, 18],
+  ]);
+});
+
 test('the estimate at 6 hours is 13, inside the data; 25 hours is outside', () => {
   assert.equal(drawn(6), 13);
   assert.equal(Math.round(fit(points).at(6)), 13);
