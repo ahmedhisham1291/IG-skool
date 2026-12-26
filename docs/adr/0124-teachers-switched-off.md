@@ -10,7 +10,7 @@ While it is off:
 
 - **Panel.** No Classes page or menu item, no "Invite a teacher" or "Resend invite", no Teachers tab on People, no class filter on Attachments. `/admin/classes` is not found; the `/teacher` area says that nothing is here.
 - **Phone.** The teacher area shows a neutral page with Sign out.
-- **Server.** `invite-teacher` and `set-role` (to `teacher`) answer `feature_off`. Restrictive policies refuse inserts into `classes` and `class_members` from any signed-in session, admins too; the panel's actions refuse first. Taking the role away, deleting a class and removing a kid from one still work.
+- **Server.** `invite-teacher` and `set-role` (to `teacher`) answer `feature_off`. Restrictive policies refuse inserts into `classes` and `class_members` from any signed-in session, admins too, and since `20261226231100` also an update of `class_members` and a new teacher in `classes.teacher_id`; the panel's actions refuse first. Taking the role away, renaming a class, deleting a class and removing a kid from one still work.
 - **Texts.** The words about teachers in shared screens, notifications, the invite email, the legal pages, the guardian consent (version `2026-12-26-3`, `20261226170100`) and the store texts are gone for good, not switched.
 
 `teacher_mode` (the phone's class list) stays a second switch that counts only when this one is on.

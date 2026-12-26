@@ -3873,6 +3873,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      teachers_on: { Args: Record<PropertyKey, never>; Returns: boolean };
       teaches_class: { Args: { class: string }; Returns: boolean };
       teaches_kid: { Args: { kid: string }; Returns: boolean };
       unread_notification_count: { Args: Record<PropertyKey, never>; Returns: number };
