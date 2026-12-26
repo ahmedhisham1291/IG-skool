@@ -1,6 +1,9 @@
 // All user-facing text of the web panel lives here (see CLAUDE.md).
 import type { ErrorCode } from '@ig-skool/shared';
 
+/** Where people write to us (docs/adr/0126). */
+const CONTACT_EMAIL = 'support@ig-skool.com';
+
 export const strings = {
   appName: 'IG-Skool',
   meta: {
@@ -150,7 +153,7 @@ export const strings = {
       useTotp: 'Use your authenticator app instead',
       useWhatsapp: 'Get a code on WhatsApp instead',
       signOut: 'Sign out',
-      lost: 'Lost your phone or authenticator app? Write to info@vehiclecoders.com to reset your second step. Staff can also ask an admin.',
+      lost: `Lost your phone or authenticator app? Write to ${CONTACT_EMAIL} to reset your second step. Staff can also ask an admin.`,
     },
     setup: {
       title: 'Add a second step',
@@ -1547,7 +1550,7 @@ export const strings = {
   // (docs/adr/0126). The guardian consent text holds the same words in the database.
   publisher: {
     operator: 'Ahmed Hisham, an individual based in Giza, Egypt',
-    email: 'support@ig-skool.com',
+    email: CONTACT_EMAIL,
   },
 
   // Public privacy policy and terms (features/legal); the documents' words are in its model.
@@ -1564,7 +1567,7 @@ export const strings = {
   support: {
     title: 'Support',
     body: 'Write to us and we will answer by email.',
-    email: 'info@vehiclecoders.com',
+    email: CONTACT_EMAIL,
     questions: [
       {
         title: 'I did not get the code by email',
