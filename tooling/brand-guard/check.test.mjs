@@ -115,3 +115,16 @@ test('checks the rich videos and the lab kit, whose words reach kids inside vide
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('refuses the former trade name in the apps, not in merged migrations', () => {
+  const root = mkdtempSync(join(tmpdir(), 'brand-guard-'));
+  try {
+    mkdirSync(join(root, 'docs', 'store'), { recursive: true });
+    mkdirSync(join(root, 'supabase', 'migrations'), { recursive: true });
+    writeFileSync(join(root, 'docs', 'store', 'listing.md'), 'by VehicleCoders\n');
+    writeFileSync(join(root, 'supabase', 'migrations', '1.sql'), "select 'vehiclecoders';\n");
+    assert.deepEqual(check(root), ['docs/store/listing.md:1: "VehicleCoders"']);
+  } finally {
+    rmSync(root, { recursive: true });
+  }
+});

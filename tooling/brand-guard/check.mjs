@@ -1,4 +1,4 @@
-// Fails when a name or code of an exam board's curriculum appears in anything a user, a parent,
+// Fails when a name or code of an exam board's curriculum, or the owner's former trade name, appears in anything a user, a parent,
 // a teacher or a store reviewer sees (CLAUDE.md, Product rules; W40). "IG" and "IG-Skool" are
 // allowed. Internal engineering documents (CLAUDE.md, docs/adr, docs/WORK_ITEMS.md,
 // docs/LESSON_PACK.md) may name the curriculum and are not checked. Everything under content/ is
@@ -24,6 +24,12 @@ export const FORBIDDEN = [
   /\b[1-9][a-z]{2,3}[.-]\d{2}\b/i,
   /\bStage [1-9]\b/,
 ];
+
+/**
+ * The owner's former trade name: IG-Skool is operated by a person (docs/adr/0126). Not looked for
+ * in the migrations, whose merged consent texts hold it and are never edited.
+ */
+export const FORMER_NAME = /vehicle ?coders/i;
 
 /**
  * Files and folders that hold user-facing or store-facing text: lesson packs, the video renderers
@@ -95,10 +101,10 @@ export function stripSqlComments(sql) {
 }
 
 /** The forbidden words found in a text, one entry per line and word. */
-export function findForbidden(text) {
+export function findForbidden(text, words = FORBIDDEN) {
   const found = [];
   text.split('\n').forEach((line, index) => {
-    for (const word of FORBIDDEN) {
+    for (const word of words) {
       const match = word.exec(line);
       if (match) found.push({ line: index + 1, word: match[0] });
     }
@@ -117,13 +123,21 @@ function files(path) {
 export function check(root) {
   const problems = [];
   const entries = [
-    ...CHECKED.map((entry) => ({ entry, read: (text) => text })),
-    ...CHECKED_WITHOUT_COMMENTS.map((entry) => ({ entry, read: stripSqlComments })),
+    ...CHECKED.map((entry) => ({
+      entry,
+      read: (text) => text,
+      words: [...FORBIDDEN, FORMER_NAME],
+    })),
+    ...CHECKED_WITHOUT_COMMENTS.map((entry) => ({
+      entry,
+      read: stripSqlComments,
+      words: FORBIDDEN,
+    })),
   ];
-  for (const { entry, read } of entries) {
+  for (const { entry, read, words } of entries) {
     for (const file of files(join(root, entry))) {
       if (!TEXT.test(file)) continue;
-      for (const hit of findForbidden(read(readFileSync(file, 'utf8'))))
+      for (const hit of findForbidden(read(readFileSync(file, 'utf8')), words))
         problems.push(`${relative(root, file)}:${hit.line}: "${hit.word}"`);
     }
   }
@@ -133,9 +147,9 @@ export function check(root) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const problems = check(resolve(import.meta.dirname, '..', '..'));
   if (problems.length > 0) {
-    console.error('Curriculum names in user-facing text (CLAUDE.md, Product rules):');
+    console.error('Names that must not be shown (CLAUDE.md, Product rules; docs/adr/0126):');
     for (const p of problems) console.error(`  ${p}`);
     process.exit(1);
   }
-  console.log('brand-guard: no curriculum names in user-facing text');
+  console.log('brand-guard: no curriculum names and no former trade name in user-facing text');
 }

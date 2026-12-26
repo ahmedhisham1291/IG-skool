@@ -1516,6 +1516,13 @@ export const strings = {
     },
   },
 
+  // Who runs IG-Skool and where to write to: the one place the legal pages take both from
+  // (docs/adr/0126). The guardian consent text holds the same words in the database.
+  publisher: {
+    operator: 'Ahmed Hisham, an individual based in Giza, Egypt',
+    email: 'support@ig-skool.com',
+  },
+
   // Public privacy policy and terms (features/legal); the documents' words are in its model.
   legal: {
     version: (version: string) => `Version ${version}`,

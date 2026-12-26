@@ -8,8 +8,8 @@ does the rest, and it is safe to run again. It shares nothing with the test proj
 other secrets, other app settings. Why it is built this way: [`adr/0060`](adr/0060-separate-production-environment.md).
 
 Each step below is marked **you** (only you can do it, signed in to your own accounts) or
-**automatic** (a workflow or script does it). The publisher is vehiclecoders (Giza, Egypt,
-info@vehiclecoders.com); emails go out from the domain ig-skool.com once you confirm it.
+**automatic** (a workflow or script does it). The publisher is Ahmed Hisham, an
+individual (Giza, Egypt, support@ig-skool.com); emails go out from the domain ig-skool.com once you confirm it.
 
 ## Accounts and plans
 
@@ -54,7 +54,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 
 ### B. The project and its secrets on GitHub
 
-2. **You.** Supabase dashboard, New organisation (for example `vehiclecoders`), choose the **paid
+2. **You.** Supabase dashboard, New organisation (for example `ig-skool`), choose the **paid
    plan** (check the current price). New project in it: name **`ig-skool-production`** exactly,
    region Frankfurt (Central EU), a strong database password kept in your password manager. Wait
    until it is active.
