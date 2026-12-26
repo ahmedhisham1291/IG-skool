@@ -75,6 +75,8 @@ export const main: Shot[] = [
   { name: '57-parent-invited', path: '/gallery/person-parent-invited' },
   { name: '58-child-code', path: '/gallery/person-kid-code' },
   { name: '59-own-children', path: '/gallery/person-own-children' },
+  { name: '60-child-pro', path: '/gallery/person-kid-pro' },
+  { name: '61-make-pro', path: '/gallery/person-make-pro' },
 ];
 
 export const states: Shot[] = [

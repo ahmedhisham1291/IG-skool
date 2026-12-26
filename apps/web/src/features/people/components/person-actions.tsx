@@ -8,9 +8,10 @@ import { ConfirmDialog } from '@/ui/confirm-dialog';
 import { useAdminAction } from '../hooks/use-admin-action';
 import type { ChildCode, PeopleActions } from '../model/actions';
 import { personActions, personName, type PeopleSwitches } from '../model/person';
-import type { Person } from '../model/types';
+import type { Person, ProGrant } from '../model/types';
 import { ActionRow } from './action-row';
 import { ChildActions } from './child-actions';
+import { ChildPro } from './child-pro';
 
 const t = strings.people;
 // Someone who opened the link (or whose mail scanner did) can no longer be invited again: Auth
@@ -24,15 +25,22 @@ function PersonActionsPanel({
   viewerId,
   switches,
   actions,
+  grant = null,
+  freePeriod = false,
   initialCode,
+  initialPro,
 }: {
   person: Person;
   viewerId: string;
   /** An invite is sent again only while its switch is on. */
   switches?: PeopleSwitches;
   actions: PeopleActions;
-  /** For the gallery: a child's sign-in code, shown. */
+  /** For a child: the Pro an admin gave, and whether every lesson is open to everyone now. */
+  grant?: ProGrant | null;
+  freePeriod?: boolean;
+  /** For the gallery: a child's sign-in code, shown, or the question about Pro. */
   initialCode?: ChildCode;
+  initialPro?: boolean;
 }) {
   const [open, setOpen] = React.useState<Open>(null);
   const allowed = personActions(person, viewerId, switches);
@@ -65,6 +73,15 @@ function PersonActionsPanel({
             allowed={allowed}
             actions={actions}
             initialCode={initialCode}
+          />
+        ) : null}
+        {allowed.setPro ? (
+          <ChildPro
+            person={person}
+            grant={grant}
+            freePeriod={freePeriod}
+            action={actions.setPro}
+            initialOpen={initialPro}
           />
         ) : null}
         {allowed.resendInvite ? (

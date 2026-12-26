@@ -13,6 +13,7 @@ import {
   resendInvite,
   resetTwoStep,
   setDeactivated,
+  setPro,
   signOutChild,
 } from '@/features/people';
 import { env } from '@/lib/env';
@@ -26,6 +27,7 @@ const actions = {
   resendInvite,
   resetTwoStep,
   addChild,
+  setPro,
   makeChildCode,
   signOutChild,
   deleteChild,

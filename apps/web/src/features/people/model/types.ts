@@ -10,6 +10,16 @@ export interface GuardianConsentText {
 
 export type SecondStep = 'totp' | 'phone';
 
+/** The Pro an admin gave a child: who, when and why, from the audit log. */
+export interface ProGrant {
+  by: string;
+  at: string;
+  reason: string | null;
+}
+
+/** What opens a child's Pro lessons now; null for an adult. */
+export type ChildAccessKind = 'grant' | 'pro' | 'trial' | 'none';
+
 export interface Person {
   id: string;
   role: Role;
@@ -27,6 +37,11 @@ export interface Person {
   invitePending: boolean;
   secondSteps: SecondStep[];
   kidCount: number;
+  access: ChildAccessKind | null;
+  /** Null: no end. */
+  accessEndsAt: string | null;
+  /** The family pays for this child. */
+  paid: boolean;
 }
 
 export interface PeoplePage {
@@ -41,6 +56,10 @@ export interface Family {
 }
 
 export interface PersonDetail {
+  /** The record of the Pro this child has from an admin. */
+  grant?: ProGrant | null;
+  /** `app_settings.free_period`: every lesson is open to everyone now, so Pro shows no effect. */
+  freePeriod?: boolean;
   person: Person;
   family: Family | null;
 }

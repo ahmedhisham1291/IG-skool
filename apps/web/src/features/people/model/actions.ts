@@ -8,6 +8,7 @@ import type {
   InvitePersonInput,
   PersonIdInput,
   SetDeactivatedInput,
+  SetProInput,
 } from './schemas';
 
 /** A sign-in code, answered once and kept nowhere. */
@@ -18,11 +19,14 @@ export interface ChildCode {
 
 export type AddChildAction = (input: AddChildInput) => Promise<ActionResult>;
 
+export type SetProAction = (input: SetProInput) => Promise<ActionResult>;
+
 export interface PeopleActions {
   setDeactivated: (input: SetDeactivatedInput) => Promise<ActionResult>;
   resendInvite: (input: PersonIdInput) => Promise<ActionResult>;
   resetTwoStep: (input: PersonIdInput) => Promise<ActionResult>;
   addChild: AddChildAction;
+  setPro: SetProAction;
   makeChildCode: (input: ChildIdInput) => Promise<ActionResult<ChildCode>>;
   signOutChild: (input: ChildIdInput) => Promise<ActionResult>;
   deleteChild: (input: ChildIdInput) => Promise<ActionResult>;

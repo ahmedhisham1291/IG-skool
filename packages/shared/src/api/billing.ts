@@ -51,6 +51,23 @@ export function levelNeeded(kids: number): number | null {
   return kids <= MAX_PRO_LEVEL ? kids : null;
 }
 
+// billing-grant ----------------------------------------------------------------------------------
+
+/** An admin makes one kid Pro, or takes that back; a paid subscription is never touched. */
+export const billingGrantRequest = z.strictObject({
+  kid_id: z.uuid(),
+  pro: z.boolean(),
+  /** When the grant ends; left out or null: until an admin removes it. Ignored on removal. */
+  ends_at: z.iso.datetime({ offset: true }).nullish(),
+  /** Kept in audit_log, which parents and kids cannot read. */
+  reason: z.string().trim().min(3).max(300),
+});
+export const billingGrantResponse = z.object({
+  ok: z.literal(true),
+  /** False when there was no grant to remove. */
+  changed: z.boolean(),
+});
+
 // billing-state ----------------------------------------------------------------------------------
 
 export const billingStateRequest = z.strictObject({});

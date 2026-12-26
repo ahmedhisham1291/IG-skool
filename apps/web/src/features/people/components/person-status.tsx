@@ -7,7 +7,13 @@ const TONE = { active: 'success', deactivated: 'danger', invited: 'info' } as co
 
 function PersonStatus({ person }: { person: Person }) {
   const status = personStatus(person);
-  return <Chip tone={TONE[status]}>{strings.people.status[status]}</Chip>;
+  const pro = person.access === 'grant' || person.access === 'pro';
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2">
+      <Chip tone={TONE[status]}>{strings.people.status[status]}</Chip>
+      {pro ? <Chip tone="info">{strings.people.pro.chip}</Chip> : null}
+    </span>
+  );
 }
 
 export { PersonStatus };

@@ -60,6 +60,7 @@ describe('families an admin adds', () => {
       () => family.makeChildCode({ childId }),
       () => family.signOutChild({ childId }),
       () => family.deleteChild({ childId }),
+      () => family.setPro({ childId, pro: true, reason: 'a good reason', endsAt: null }),
     ];
     for (const run of calls) {
       current.mockResolvedValue(staff('editor'));
@@ -116,5 +117,15 @@ describe('families an admin adds', () => {
       data: { code: '12345678', expiresAt: '2026-12-07T09:10:00Z' },
     });
     expect(invoke).toHaveBeenLastCalledWith('device-code', { body: { kid_id: childId } });
+  });
+
+  it('make a child Pro with a reason, and refuse one without', async () => {
+    const input = { childId, pro: true, reason: ' a good reason ', endsAt: null };
+    answers({ ok: true, changed: true });
+    expect(await family.setPro(input)).toEqual({ ok: true, data: undefined });
+    expect(invoke).toHaveBeenLastCalledWith('billing-grant', {
+      body: { kid_id: childId, pro: true, reason: 'a good reason', ends_at: null },
+    });
+    expect(await family.setPro({ ...input, reason: ' ' })).toMatchObject({ code: 'bad_request' });
   });
 });

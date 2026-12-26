@@ -10,6 +10,8 @@ export interface PersonActions {
   resetTwoStep: boolean;
   /** A child: a one-time code to sign in with. */
   signInCode: boolean;
+  /** A child: made Pro by an admin, or that taken back. */
+  setPro: boolean;
   /** A child of the admin's own account, whose device and account the admin looks after. */
   ownChild: boolean;
 }
@@ -44,6 +46,7 @@ export function personActions(
     resendInvite: invitable && active && person.invitePending && !!person.email,
     resetTwoStep: active && !self && !kid && person.secondSteps.length > 0,
     signInCode: kid && active,
+    setPro: kid,
     ownChild: kid && person.parentId === viewerId,
   };
 }

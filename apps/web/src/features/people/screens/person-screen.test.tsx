@@ -32,6 +32,9 @@ const kid: Person = {
   invitePending: false,
   secondSteps: [],
   kidCount: 0,
+  access: 'none',
+  accessEndsAt: null,
+  paid: false,
 };
 
 const ok = vi.fn(async () => ({ ok: true as const, data: undefined }));
@@ -40,6 +43,7 @@ const actionsMock = () => ({
   resendInvite: vi.fn(ok),
   resetTwoStep: vi.fn(ok),
   addChild: vi.fn(ok),
+  setPro: vi.fn(ok),
   makeChildCode: vi.fn(async () => ({
     ok: true as const,
     data: { code: '12121212', expiresAt: '2026-12-07T09:10:00Z' },

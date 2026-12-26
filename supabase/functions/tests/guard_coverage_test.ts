@@ -39,6 +39,7 @@ const SENSITIVE = [
   'delete-kid',
   'delete-family',
   'billing-intent',
+  'billing-grant',
   'web-checkout',
   'web-change-plan',
   'web-cancel',

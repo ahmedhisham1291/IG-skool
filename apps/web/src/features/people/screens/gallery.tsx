@@ -13,6 +13,7 @@ import {
   mockOwnChildrenDetail,
   mockPeopleState,
   mockPeopleWithTeachers,
+  mockProChildDetail,
   mockTeacherDetail,
 } from '../model/gallery-mocks';
 import {
@@ -31,6 +32,7 @@ const peopleActions = {
   resendInvite: mockDone,
   resetTwoStep: mockDone,
   addChild: mockDone,
+  setPro: mockDone,
   makeChildCode: mockChildCode,
   signOutChild: mockDone,
   deleteChild: mockDone,
@@ -183,6 +185,27 @@ export const peopleGallery: GalleryEntry[] = [
         viewerId={MOCK_ADMIN_ID}
         consent={mockConsentText}
         actions={peopleActions}
+      />
+    </Frame>
+  )),
+  galleryEntry('person-kid-pro', () => (
+    <Frame active={at}>
+      <PersonScreen
+        detail={mockProChildDetail}
+        viewerId={MOCK_ADMIN_ID}
+        consent={mockConsentText}
+        actions={peopleActions}
+      />
+    </Frame>
+  )),
+  galleryEntry('person-make-pro', () => (
+    <Frame active={at}>
+      <PersonScreen
+        detail={{ ...mockKidDetail, freePeriod: true }}
+        viewerId={MOCK_ADMIN_ID}
+        consent={mockConsentText}
+        actions={peopleActions}
+        initialPro
       />
     </Frame>
   )),

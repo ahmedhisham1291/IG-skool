@@ -1,7 +1,7 @@
 // The BillingStore in memory for the Deno tests, with the rules of the SQL functions
 // family_billing_state() and recompute_family_access() (adr 0085).
 import { type FamilyBillingFacts, MAX_KIDS_PER_FAMILY } from '@ig-skool/shared';
-import type { BillingStore } from '../billing_ports.ts';
+import type { BillingStore, GrantChange } from '../billing_ports.ts';
 import type { FakeWorld } from './fakes.ts';
 
 export interface FakeEntitlement {
@@ -89,5 +89,23 @@ export class FakeBilling implements BillingStore {
       this.entitlements.push({ kidId: k.id, kind: 'pro', startsAt: now, endsAt: sub.periodEnd });
     }
     return Promise.resolve(covered.length);
+  }
+
+  setGrant(change: GrantChange): Promise<boolean> {
+    const { kidId, adminId, on, endsAt, reason } = change;
+    const before = this.entitlements.length;
+    this.entitlements = this.entitlements.filter((e) => e.kidId !== kidId || e.kind !== 'grant');
+    if (!on && this.entitlements.length === before) return Promise.resolve(false);
+    if (on) {
+      this.entitlements.push({ kidId, kind: 'grant', startsAt: this.now().toISOString(), endsAt });
+    }
+    this.world.auditLog.push({
+      actor_id: adminId,
+      action: on ? 'kid.grant_pro' : 'kid.remove_pro',
+      entity: 'profiles',
+      entity_id: kidId,
+      data: { reason },
+    });
+    return Promise.resolve(true);
   }
 }
