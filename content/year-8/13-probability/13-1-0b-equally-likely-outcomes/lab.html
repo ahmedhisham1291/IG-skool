@@ -1,0 +1,1871 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Equally likely outcomes lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+    <style>
+      .answers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .answers .btn {
+        text-align: center;
+        font-size: 20px;
+      }
+      .camels .btn {
+        min-width: 48px;
+        text-align: center;
+      }
+      .run {
+        transition: transform 260ms ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Equally likely outcomes<small>Learner 8, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The camel race</h1>
+      <p class="intro">
+        Eleven camels, numbered 2 to 12. Throw two dice, add them, and the camel with that total
+        takes a step. Which camel would you pick? First learn to read the grid. Then run the race.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="grid" aria-selected="true">
+          <span class="n">Step 1</span>The grid
+        </button>
+        <button class="tab" role="tab" data-tab="loop" aria-selected="false">
+          <span class="n">Step 2</span>The loop
+        </button>
+        <button class="tab" role="tab" data-tab="totals" aria-selected="false">
+          <span class="n">Step 3</span>Totals
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="race" aria-selected="false">
+          <span class="n">Your turn</span>Race
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="board"
+            viewBox="0 0 360 352"
+            role="group"
+            aria-label="The grid"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="grid"><h2>Find the place of each throw</h2></div>
+          <div data-panel="loop" hidden><h2>Draw a loop round the outcomes</h2></div>
+          <div data-panel="totals" hidden><h2>Write the total in every place</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="race" hidden>
+            <h2>Pick your camel</h2>
+            <div class="chips camels" id="camels" role="group" aria-label="Choose a camel"></div>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Outcome</b><span class="f">One thing that can happen, such as (2, 5)</span></li>
+          <li>
+            <b>Equally likely</b
+            ><span class="f">With fair dice, every place in the grid is equally likely</span>
+          </li>
+          <li>
+            <b>Probability</b><span class="f">Outcomes in the loop, over all the outcomes</span>
+          </li>
+          <li><b>(2, 5) and (5, 2)</b><span class="f">Two different outcomes: count both</span></li>
+          <li>
+            <b>Labels</b><span class="f">Read them first: sometimes the two sides are swapped</span>
+          </li>
+          <li><b>Product</b><span class="f">The result of multiplying two numbers</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        /* across and up: the two objects, along the bottom and up the side. show: what a place
+           holds (cross, total, product, pair). ev: the event asked for, tested by HOLDS. */
+        var DATA = Kit.data({
+          throws: [
+            [2, 5],
+            [5, 2],
+            [4, 4],
+          ],
+          steps: {
+            grid: {
+              across: ['First dice', [1, 2, 3, 4, 5, 6]],
+              up: ['Second dice', [1, 2, 3, 4, 5, 6]],
+              show: 'cross',
+              firstIsUp: false,
+              options: [12, 36, 11, 30],
+            },
+            loop: {
+              across: ['First dice', [1, 2, 3, 4, 5, 6]],
+              up: ['Second dice', [1, 2, 3, 4, 5, 6]],
+              show: 'cross',
+              firstIsUp: false,
+              ev: ['one', 4],
+              ask: 'one 4 only',
+              goal: 'Find the probability that one dice shows a 4 and the other does not.',
+            },
+            totals: {
+              across: ['First dice', [1, 2, 3, 4, 5, 6]],
+              up: ['Second dice', [1, 2, 3, 4, 5, 6]],
+              show: 'total',
+              firstIsUp: false,
+              ev: ['is', 7],
+              ask: 'total of 7',
+              goal: 'How often does camel 7 take a step? Find the probability of a total of 7.',
+            },
+          },
+          practice: [
+            {
+              across: ['First dice', [1, 2, 3, 4, 5, 6]],
+              up: ['Second dice', [1, 2, 3, 4, 5, 6]],
+              show: 'total',
+              firstIsUp: false,
+              ev: ['atMost', 6],
+              ask: 'total of 6 or less',
+              goal: 'Two fair dice are added. Find the probability that the total is 6 or less.',
+            },
+            {
+              across: ['Dice', [1, 2, 3, 4, 5, 6]],
+              up: ['Coin', ['T', 'H']],
+              show: 'pair',
+              firstIsUp: true,
+              ev: ['tailOver', 4],
+              ask: 'tail and more than 4',
+              goal: 'A fair coin and a fair dice. T3 means a tail and a 3. Find the probability of a tail and a number more than 4.',
+            },
+            {
+              across: ['Second spinner', [1, 2, 3]],
+              up: ['First spinner', [1, 2, 3, 4, 5]],
+              show: 'cross',
+              firstIsUp: true,
+              ev: ['same', 0],
+              ask: 'same number',
+              goal: 'Read the labels: the first spinner goes up the side. Find the probability that both spinners show the same number.',
+            },
+            {
+              across: ['First spinner', [1, 2, 3, 4]],
+              up: ['Second spinner', [1, 2, 3]],
+              show: 'product',
+              firstIsUp: false,
+              ev: ['is', 6],
+              ask: 'product of 6',
+              goal: 'The two numbers are multiplied. Find the probability that the product is 6.',
+            },
+            {
+              across: ['First dice', [1, 2, 3, 4]],
+              up: ['Second dice', [1, 2, 3, 4]],
+              show: 'total',
+              firstIsUp: false,
+              ev: ['prime', 0],
+              ask: 'prime total',
+              goal: 'Two fair 4-sided dice are added. Find the probability that the total is a prime number.',
+            },
+          ],
+        });
+        var STEP_KEYS = ['grid', 'loop', 'totals'];
+        var TOTAL = STEP_KEYS.length + DATA.practice.length;
+
+        /* ---- Exact maths: every answer is counted from the places ---- */
+        function places(c) {
+          var out = [];
+          c.across[1].forEach(function (a, i) {
+            c.up[1].forEach(function (u, j) {
+              var first = c.firstIsUp ? u : a;
+              var second = c.firstIsUp ? a : u;
+              var v = null;
+              if (c.show === 'total') v = first + second;
+              if (c.show === 'product') v = first * second;
+              out.push({ id: i + '-' + j, i: i, j: j, first: first, second: second, v: v });
+            });
+          });
+          return out;
+        }
+        var HOLDS = {
+          one: function (p, n) {
+            return (p.first === n) !== (p.second === n);
+          },
+          same: function (p) {
+            return p.first === p.second;
+          },
+          is: function (p, n) {
+            return p.v === n;
+          },
+          atMost: function (p, n) {
+            return p.v <= n;
+          },
+          prime: function (p) {
+            for (var d = 2; d < p.v; d += 1) if (p.v % d === 0) return false;
+            return p.v > 1;
+          },
+          tailOver: function (p, n) {
+            return p.first === 'T' && p.second > n;
+          },
+        };
+        function wanted(c) {
+          return places(c).filter(function (p) {
+            return HOLDS[c.ev[0]](p, c.ev[1]);
+          });
+        }
+        function gcd(a, b) {
+          return b ? gcd(b, a % b) : a;
+        }
+        /* The right fraction and three real mistakes: over the others, one missed, over the number
+           of different totals (or one too many). */
+        function options(c) {
+          var k = wanted(c).length;
+          var n = places(c).length;
+          var kinds = {};
+          places(c).forEach(function (p) {
+            if (p.v !== null) kinds[p.v] = 1;
+          });
+          var m = Object.keys(kinds).length;
+          var list = [
+            k + '/' + (n - k),
+            k + '/' + n,
+            k - 1 + '/' + n,
+            m ? '1/' + m : k + 1 + '/' + n,
+          ];
+          return k % 2 ? list : list.reverse();
+        }
+        function sound(c) {
+          if (!c.ev) return c.options.indexOf(places(c).length) >= 0;
+          var o = options(c);
+          var k = wanted(c).length;
+          return (
+            k > 1 &&
+            k < places(c).length &&
+            o.every(function (x, i) {
+              var a = x.split('/').map(Number);
+              return o.every(function (y, j) {
+                var b = y.split('/').map(Number);
+                return i === j || a[0] * b[1] !== b[0] * a[1];
+              });
+            })
+          );
+        }
+        var ALL = STEP_KEYS.map(function (k) {
+          return DATA.steps[k];
+        }).concat(DATA.practice);
+        if (!Kit.check('Camel race lab', ALL.map(sound))) return;
+        function name(c, p) {
+          return c.show === 'pair'
+            ? String(p.first) + p.second
+            : '(' + p.first + ', ' + p.second + ')';
+        }
+
+        /* ---- State ---- */
+        var S;
+        function fresh() {
+          return { tab: 'grid', pi: 0, done: {}, cur: null, race: null, wins: {} };
+        }
+        S = fresh();
+        function challenge() {
+          return S.tab === 'practice' ? DATA.practice[S.pi] : DATA.steps[S.tab];
+        }
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function markDone() {
+          var before = doneCount();
+          S.done[S.tab === 'practice' ? 'p' + S.pi : S.tab] = true;
+          if (doneCount() > before) Kit.progress(doneCount(), TOTAL);
+        }
+
+        /* ---- The board: the first number along the bottom from the left, the other from the bottom up ---- */
+        var svg = $('board');
+        var CELL = 50;
+        var X0 = 54;
+        var Y0 = 306;
+        function text(x, y, size, str, fill, extra) {
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="middle" font-family="Jost" font-weight="500" font-size="' +
+            size +
+            '" fill="' +
+            (fill || '#0f2542') +
+            '"' +
+            (extra || '') +
+            '>' +
+            Kit.esc(str) +
+            '</text>'
+          );
+        }
+        function spot(c, i, j) {
+          var w = c.across[1].length * CELL;
+          return { x: X0 + (300 - w) / 2 + i * CELL, y: Y0 - (j + 1) * CELL };
+        }
+        function drawBoard() {
+          var s = S.cur;
+          var c = s.c;
+          var out = '<rect width="360" height="352" fill="#fff"/>';
+          var a0 = spot(c, 0, 0);
+          var w = c.across[1].length * CELL;
+          var h = c.up[1].length * CELL;
+          c.across[1].forEach(function (v, i) {
+            var p = spot(c, i, 0);
+            out += text(
+              p.x + CELL / 2,
+              Y0 + 20,
+              18,
+              v,
+              s.guide && s.guide.i === i ? '#c23b3b' : '',
+            );
+          });
+          c.up[1].forEach(function (v, j) {
+            var p = spot(c, 0, j);
+            out += text(
+              p.x - 14,
+              p.y + CELL / 2 + 6,
+              18,
+              v,
+              s.guide && s.guide.j === j ? '#c23b3b' : '',
+            );
+          });
+          out += text(a0.x + w / 2, Y0 + 42, 16, c.across[0], '#1c6fb7');
+          out += text(
+            a0.x - 36,
+            Y0 - h / 2,
+            16,
+            c.up[0],
+            '#8a6a24',
+            ' transform="rotate(-90 ' + (a0.x - 36) + ' ' + (Y0 - h / 2) + ')"',
+          );
+          places(c).forEach(function (p) {
+            var q = spot(c, p.i, p.j);
+            var on = s.on[p.id];
+            var shown = s.full || s.put[p.id];
+            var live = !s.solved && !s.right && !s.count;
+            var label =
+              c.across[0] +
+              ' ' +
+              c.across[1][p.i] +
+              ', ' +
+              c.up[0] +
+              ' ' +
+              c.up[1][p.j] +
+              (p.v !== null ? ', ' + c.show + ' ' + p.v : '') +
+              (on ? ', in the loop' : '');
+            out +=
+              '<g' +
+              (live ? Kit.piece('place', p.id, label) : ' aria-hidden="true"') +
+              '><rect class="ring" x="' +
+              q.x +
+              '" y="' +
+              q.y +
+              '" width="' +
+              CELL +
+              '" height="' +
+              CELL +
+              '" fill="' +
+              (on ? '#fbf0d9' : '#fff') +
+              '" stroke="#c3cedb" stroke-width="1"/>';
+            var mx = q.x + CELL / 2;
+            var my = q.y + CELL / 2;
+            if (shown && c.show === 'cross')
+              out +=
+                '<path d="M' +
+                (mx - 7) +
+                ' ' +
+                (my - 7) +
+                ' l14 14 m0 -14 l-14 14" stroke="' +
+                (on ? '#8a6a24' : '#0f2542') +
+                '" stroke-width="3" stroke-linecap="round"/>';
+            else if (shown)
+              out += text(mx, my + 7, 20, p.v !== null ? p.v : name(c, p), on ? '#8a6a24' : '');
+            out += '</g>';
+          });
+          /* The loop: a line round the chosen places, drawn where a chosen one meets another. */
+          var edge = '';
+          places(c).forEach(function (p) {
+            if (!s.on[p.id]) return;
+            var q = spot(c, p.i, p.j);
+            var has = function (di, dj) {
+              return s.on[p.i + di + '-' + (p.j + dj)];
+            };
+            if (!has(0, 1)) edge += 'M' + q.x + ' ' + q.y + ' h' + CELL;
+            if (!has(0, -1)) edge += 'M' + q.x + ' ' + (q.y + CELL) + ' h' + CELL;
+            if (!has(-1, 0)) edge += 'M' + q.x + ' ' + q.y + ' v' + CELL;
+            if (!has(1, 0)) edge += 'M' + (q.x + CELL) + ' ' + q.y + ' v' + CELL;
+          });
+          if (edge)
+            out +=
+              '<path d="' +
+              edge +
+              '" fill="none" stroke="' +
+              (s.solved || s.right ? '#0e7a5b' : '#c9a35b') +
+              '" stroke-width="4" stroke-linecap="round" pointer-events="none"/>';
+          svg.innerHTML = out;
+          svg.setAttribute(
+            'aria-label',
+            'A grid. ' +
+              c.across[0] +
+              ' along the bottom, ' +
+              c.up[0] +
+              ' up the side. ' +
+              Object.keys(s.on).length +
+              ' places in the loop.',
+          );
+        }
+
+        /* ---- A challenge ---- */
+        function start() {
+          var c = challenge();
+          S.cur = {
+            c: c,
+            on: {},
+            put: {},
+            full: !!c.ev,
+            n: 0,
+            right: false,
+            count: false,
+            solved: false,
+            guide: null,
+          };
+          feedback('', '');
+          if (S.tab === 'grid') askThrow();
+          else {
+            $('goal').textContent = c.goal;
+            if (S.tab === 'loop')
+              say('omar', 'think', 'Draw a finger over the crosses you want. One 4, not two!');
+            else if (S.tab === 'totals')
+              say('teta', 'happy', 'Now each place holds its total. Where are the sevens?');
+            else if (c.firstIsUp) say('cat', 'look', 'Meow. Read the two labels before you start.');
+            else say('omar', 'happy', 'Loop the places you want. Then count.');
+          }
+          draw();
+        }
+        function askThrow() {
+          var s = S.cur;
+          var t = DATA.throws[s.n];
+          $('goal').textContent =
+            'The first dice goes along the bottom. The second dice goes up the side.';
+          if (t)
+            say(
+              'omar',
+              'happy',
+              'I threw ' +
+                t[0] +
+                ' on the first dice and ' +
+                t[1] +
+                ' on the second. Tap its place.',
+            );
+        }
+        function place(id) {
+          var s = S.cur;
+          var c = s.c;
+          if (s.solved || s.right || s.count) return;
+          if (S.tab === 'grid') return placeThrow(id);
+          if (s.on[id]) delete s.on[id];
+          else s.on[id] = true;
+          feedback('', '');
+          draw();
+        }
+        function placeThrow(id) {
+          var s = S.cur;
+          var t = DATA.throws[s.n];
+          if (!t) return;
+          var p = places(s.c).filter(function (q) {
+            return q.id === id;
+          })[0];
+          if (p.first === t[0] && p.second === t[1]) {
+            s.put[id] = true;
+            s.guide = null;
+            s.n += 1;
+            feedback(
+              s.n === 2
+                ? 'Yes. (2, 5) and (5, 2) are in different places, so they are two different outcomes.'
+                : 'Yes. Along to ' + t[0] + ', up to ' + t[1] + ': (' + t[0] + ', ' + t[1] + ').',
+              'good',
+            );
+            if (DATA.throws[s.n]) askThrow();
+            else
+              say(
+                'teta',
+                'happy',
+                'You can read the grid. Now put a cross for every throw we could get.',
+              );
+          } else {
+            s.guide = { i: t[0] - 1, j: t[1] - 1 };
+            feedback(
+              'That place is ' +
+                p.first +
+                ' on the first dice and ' +
+                p.second +
+                ' on the second. Walk along the bottom to ' +
+                t[0] +
+                ', then climb up to ' +
+                t[1] +
+                '.',
+              'bad',
+            );
+          }
+          draw();
+        }
+        function fillAll() {
+          var s = S.cur;
+          s.full = true;
+          s.count = true;
+          feedback('', '');
+          say('omar', 'think', 'How many outcomes are there? Count one column at a time.');
+          draw();
+        }
+        function countIs(n) {
+          var s = S.cur;
+          var all = places(s.c).length;
+          if (n === all) {
+            s.solved = true;
+            say(
+              'teta',
+              'happy',
+              all + ' outcomes. The dice are fair, so each one is equally likely.',
+            );
+            feedback(
+              'Column by column: 6, 12, 18, 24, 30, 36. Every throw of two dice has one place here.',
+              'good',
+            );
+            markDone();
+          } else
+            feedback(
+              'Count the crosses in the grid. The first column has 6. With the second column that makes 12. Keep going.',
+              'bad',
+            );
+          draw();
+        }
+        function checkLoop() {
+          var s = S.cur;
+          var c = s.c;
+          var want = wanted(c);
+          var ids = want.map(function (p) {
+            return p.id;
+          });
+          var extra = places(c).filter(function (p) {
+            return s.on[p.id] && ids.indexOf(p.id) < 0;
+          });
+          var miss = want.filter(function (p) {
+            return !s.on[p.id];
+          });
+          if (extra.length) {
+            var e = extra[0];
+            feedback(
+              name(c, e) +
+                ' is in your loop. ' +
+                (e.v !== null ? 'Its ' + c.show + ' is ' + e.v + '.' : '') +
+                ' It does not belong to "' +
+                c.ask +
+                '".',
+              'bad',
+            );
+            say('omar', 'wow', 'One place in the loop is not right.');
+          } else if (miss.length) {
+            feedback(
+              'Everything in your loop is right. ' +
+                (miss.length === 1 ? 'One place is' : miss.length + ' places are') +
+                ' still missing.',
+              'bad',
+            );
+            say('omar', 'think', 'Look for the pair the other way round too.');
+          } else {
+            s.right = true;
+            feedback('', '');
+            say(
+              'omar',
+              'happy',
+              'The loop is right. Count it, and count all the places. What is the probability?',
+            );
+          }
+          draw();
+        }
+        function choose(x) {
+          var s = S.cur;
+          var c = s.c;
+          var k = wanted(c).length;
+          var n = places(c).length;
+          if (x === k + '/' + n) {
+            s.solved = true;
+            s.right = false;
+            var g = gcd(k, n);
+            feedback(
+              'Why it works: the ' +
+                n +
+                ' places are equally likely, and ' +
+                k +
+                ' are in the loop.' +
+                (g > 1 ? ' ' + k + '/' + n + ' is equivalent to ' + k / g + '/' + n / g + '.' : ''),
+              'good',
+            );
+            if (S.tab === 'totals')
+              say(
+                'teta',
+                'happy',
+                'Camel 7 steps on 6 of the 36 outcomes. Camel 12 steps on only one!',
+              );
+            else
+              say(
+                S.tab === 'practice' && doneCount() === TOTAL - 1 ? 'cat' : 'omar',
+                S.tab === 'practice' && doneCount() === TOTAL - 1 ? 'look' : 'happy',
+                doneCount() === TOTAL - 1
+                  ? 'All done. To the race!'
+                  : 'Right! The loop over all the places.',
+              );
+            markDone();
+          } else {
+            var a = x.split('/').map(Number);
+            feedback(
+              a[1] !== n
+                ? a[0] === 1 && a[0] !== k
+                  ? 'You counted the different ' +
+                    c.show +
+                    's. They do not come equally often. Count the places: there are ' +
+                    n +
+                    '.'
+                  : 'The bottom number is ALL the places, the ones in the loop too. Count every place: ' +
+                    n +
+                    '.'
+                : 'Count the places in the loop again, one by one.',
+              'bad',
+            );
+          }
+          draw();
+        }
+        function next() {
+          if (S.tab === 'practice') {
+            if (doneCount() === TOTAL) return open('race');
+            S.pi = (S.pi + 1) % DATA.practice.length;
+            start();
+          } else open({ grid: 'loop', loop: 'totals', totals: 'practice' }[S.tab]);
+        }
+        function chips(list, fn, label) {
+          var box = Kit.make('div', { cls: 'answers', role: 'group', 'aria-label': label });
+          list.forEach(function (v) {
+            box.appendChild(button(String(v), '', fn.bind(null, v)));
+          });
+          return box;
+        }
+        function draw() {
+          var s = S.cur;
+          var c = s.c;
+          var act = $('act');
+          var n = places(c).length;
+          drawBoard();
+          act.textContent = '';
+          var on = Object.keys(s.on).length;
+          if (S.tab === 'grid') {
+            var t = DATA.throws[s.n];
+            Kit.show(
+              $('eq'),
+              t
+                ? 'Throw: ' + t[0] + ', then ' + t[1]
+                : s.solved
+                  ? '36 outcomes'
+                  : 'How many outcomes?',
+            );
+            $('hintline').textContent = t ? 'Tap the place for this throw.' : '';
+            if (!t && !s.full)
+              act.appendChild(button('Put a cross for every throw', 'primary wide', fillAll));
+            if (s.count && !s.solved)
+              act.appendChild(chips(c.options, countIs, 'Choose the number of outcomes'));
+          } else {
+            var k = wanted(c).length;
+            Kit.show($('eq'), [
+              'P(' + c.ask + ') = ',
+              s.solved ? { cls: 'rel-ok', t: k + '/' + n } : '?',
+            ]);
+            $('hintline').textContent =
+              s.solved || s.right
+                ? ''
+                : 'In the loop: ' + on + '. Tap a place, or draw your finger over several.';
+            if (!s.solved && !s.right) {
+              var b = button('Check my loop', 'primary wide', checkLoop);
+              b.disabled = on === 0;
+              act.appendChild(b);
+            }
+            if (s.right) act.appendChild(chips(options(c), choose, 'Choose the probability'));
+            var g = gcd(k, n);
+            Kit.work(
+              s.right || s.solved
+                ? [
+                    { row: 'In the loop: ' + (s.solved ? k : '?') },
+                    { row: 'All the places: ' + (s.solved ? n : '?') },
+                    s.solved
+                      ? {
+                          row:
+                            'P(' +
+                            c.ask +
+                            ') = ' +
+                            k +
+                            '/' +
+                            n +
+                            (g > 1 ? ' = ' + k / g + '/' + n / g : ''),
+                          ans: true,
+                        }
+                      : { row: 'P(' + c.ask + ') = loop / all' },
+                  ]
+                : [],
+              '',
+            );
+          }
+          if (S.tab === 'grid')
+            Kit.work(
+              Object.keys(s.put).length
+                ? DATA.throws.slice(0, s.n).map(function (t) {
+                    return {
+                      row: 'First ' + t[0] + ', second ' + t[1] + ': (' + t[0] + ', ' + t[1] + ')',
+                    };
+                  })
+                : [],
+              s.solved ? '6, 12, 18, 24, 30, 36 outcomes' : '',
+            );
+          if (s.solved)
+            act.appendChild(
+              button(
+                S.tab === 'practice' && doneCount() === TOTAL
+                  ? 'Go to the race'
+                  : S.tab === 'practice'
+                    ? 'Next challenge'
+                    : 'Next step',
+                'primary wide',
+                next,
+              ),
+            );
+          drawPick();
+        }
+        function drawPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, i) {
+            var done = S.done['p' + i];
+            pick.appendChild(
+              button(
+                String(i + 1) + (done ? ' ✓' : ''),
+                i === S.pi ? 'chosen' : '',
+                function () {
+                  S.pi = i;
+                  start();
+                },
+                'Challenge ' + (i + 1) + (done ? ', done' : ''),
+              ),
+            );
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + DATA.practice.length;
+        }
+
+        /* ---- The race: honest throws of two fair dice ---- */
+        var GOAL = 8;
+        function camel(x, y, n, mine) {
+          var col = mine ? '#c9a35b' : '#e3b778';
+          return (
+            '<g class="run" style="transform:translate(' +
+            x +
+            'px,' +
+            y +
+            'px)"><path d="M-12 11 V0 q0 -4 4 -5 q2 -8 7 -8 q5 0 7 8 q4 1 5 -3 v-6 q0 -4 4 -4 h4 v5 h-4 q0 11 -4 13 V11 h-4 V4 h-11 V11 Z" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="' +
+            (mine ? 2 : 1.2) +
+            '" stroke-linejoin="round"/></g>' +
+            ''
+          );
+        }
+        function newRace() {
+          S.race = {
+            mine: S.race ? S.race.mine : null,
+            steps: {},
+            last: null,
+            winner: null,
+            auto: false,
+            throws: 0,
+          };
+          for (var n = 2; n <= 12; n += 1) S.race.steps[n] = 0;
+        }
+        function drawRace() {
+          var r = S.race;
+          var lane = 29;
+          var out =
+            '<rect width="360" height="352" fill="#f3e2c0"/><rect x="322" y="6" width="6" height="' +
+            lane * 11 +
+            '" fill="#0f2542"/>';
+          for (var n = 2; n <= 12; n += 1) {
+            var y = 6 + (n - 2) * lane;
+            var mine = r.mine === n;
+            out +=
+              '<rect x="0" y="' +
+              y +
+              '" width="360" height="' +
+              (lane - 2) +
+              '" fill="' +
+              (mine ? '#fbf0d9' : n % 2 ? '#ecd6ac' : '#f0dcb6') +
+              '"/>';
+            out += text(15, y + 20, 16, n, mine ? '#8a6a24' : '');
+            out += camel(46 + (r.steps[n] * 264) / GOAL, y + 14, n, mine);
+          }
+          out +=
+            '<path d="M325 6 V' +
+            (6 + lane * 11) +
+            '" stroke="#0f2542" stroke-width="5" stroke-dasharray="6 5"/>';
+          svg.innerHTML = out;
+          svg.setAttribute(
+            'aria-label',
+            'The race. ' +
+              Object.keys(r.steps)
+                .map(function (k) {
+                  return 'Camel ' + k + ': ' + r.steps[k];
+                })
+                .join(', ') +
+              '.',
+          );
+          Kit.show(
+            $('eq'),
+            r.last
+              ? r.last[0] + ' + ' + r.last[1] + ' = ' + (r.last[0] + r.last[1])
+              : 'First to ' + GOAL + ' steps',
+          );
+          $('hintline').textContent = r.throws
+            ? r.throws + (r.throws === 1 ? ' throw' : ' throws')
+            : '';
+          var act = $('act');
+          act.textContent = '';
+          if (r.winner)
+            act.appendChild(
+              button('Race again', 'primary wide', function () {
+                newRace();
+                startRace();
+              }),
+            );
+          else {
+            var one = button('Throw the dice', 'wide', throwOnce);
+            var all = button('Run to the finish', 'primary wide', auto);
+            one.disabled = all.disabled = !r.mine || r.auto;
+            act.appendChild(one);
+            act.appendChild(all);
+          }
+          var box = $('camels');
+          box.textContent = '';
+          for (var k = 2; k <= 12; k += 1) {
+            var b = button(
+              String(k),
+              r.mine === k ? 'chosen' : '',
+              pickCamel.bind(null, k),
+              'Camel ' + k,
+            );
+            b.disabled = r.throws > 0 && !r.winner;
+            box.appendChild(b);
+          }
+          var races = Object.keys(S.wins);
+          Kit.work(
+            races.length
+              ? [{ row: 'Races won' }].concat(
+                  races.map(function (w) {
+                    return { row: 'Camel ' + w + ': ' + S.wins[w] };
+                  }),
+                )
+              : [],
+            '',
+          );
+        }
+        function pickCamel(n) {
+          if (S.race.winner) newRace();
+          S.race.mine = n;
+          var k = wanted({
+            across: DATA.steps.totals.across,
+            up: DATA.steps.totals.up,
+            show: 'total',
+            firstIsUp: false,
+            ev: ['is', n],
+          }).length;
+          say('omar', 'happy', 'Camel ' + n + ' steps on ' + k + ' of the 36 outcomes. Go!');
+          drawRace();
+        }
+        function throwOnce() {
+          var r = S.race;
+          if (r.winner) return;
+          var a = 1 + Math.floor(Math.random() * 6);
+          var b = 1 + Math.floor(Math.random() * 6);
+          r.last = [a, b];
+          r.throws += 1;
+          r.steps[a + b] += 1;
+          if (r.steps[a + b] === GOAL) {
+            r.winner = a + b;
+            r.auto = false;
+            S.wins[r.winner] = (S.wins[r.winner] || 0) + 1;
+            say(
+              r.winner === r.mine ? 'teta' : 'cat',
+              r.winner === r.mine ? 'happy' : 'look',
+              r.winner === r.mine
+                ? 'Your camel wins!'
+                : 'Camel ' +
+                    r.winner +
+                    ' wins. ' +
+                    (r.winner === 7
+                      ? 'No surprise: 7 has the most outcomes.'
+                      : 'It is chance, so 7 does not win every time.'),
+            );
+          }
+          drawRace();
+        }
+        function auto() {
+          var r = S.race;
+          r.auto = true;
+          (function go() {
+            if (S.race !== r || S.tab !== 'race' || r.winner) return;
+            throwOnce();
+            if (!r.winner) setTimeout(go, Kit.reduced ? 0 : 280);
+          })();
+        }
+        function startRace() {
+          $('goal').textContent =
+            'Run a few races. Which camels win most often? Look back at the table of totals to see why.';
+          feedback('', '');
+          say(
+            'teta',
+            'happy',
+            S.race.mine ? 'Same camel, or a new one?' : 'Pick a camel from 2 to 12.',
+          );
+          drawRace();
+        }
+
+        /* ---- Touch: tap a place, or draw the loop with one finger ---- */
+        function under(p) {
+          var c = S.cur.c;
+          return places(c).filter(function (q) {
+            var a = spot(c, q.i, q.j);
+            return p.x >= a.x && p.x < a.x + CELL && p.y >= a.y && p.y < a.y + CELL;
+          })[0];
+        }
+        function paint(p) {
+          var s = S.cur;
+          if (S.tab === 'grid' || s.right || s.solved) return;
+          var q = under(p);
+          if (q && !s.on[q.id]) {
+            s.on[q.id] = true;
+            draw();
+          }
+        }
+        Kit.pieces(svg, 'place', {
+          tap: place,
+          move: function (p, id, from) {
+            paint(from);
+            paint(p);
+          },
+          drop: function (p, id, from) {
+            if (S.tab === 'grid') place(id);
+            else paint(p);
+          },
+        });
+
+        $('hint').addEventListener('click', function () {
+          if (S.tab === 'race')
+            return feedback(
+              'Count the outcomes in the table of totals: 7 comes six times, 6 and 8 come five times, 2 and 12 only once.',
+              '',
+            );
+          var s = S.cur;
+          var c = s.c;
+          if (s.solved) return feedback('Done. Go on when you are ready.', '');
+          if (S.tab === 'grid') {
+            var t = DATA.throws[s.n];
+            return feedback(
+              t
+                ? 'Along the bottom to ' + t[0] + ', then up to ' + t[1] + '.'
+                : 'Six crosses in each column. Add one column at a time.',
+              '',
+            );
+          }
+          if (s.right)
+            return feedback(
+              'Top number: the places in the loop. Bottom number: all the places.',
+              '',
+            );
+          var w = wanted(c)[0];
+          feedback(
+            'One of them is ' +
+              name(c, w) +
+              ': ' +
+              c.across[0].toLowerCase() +
+              ' ' +
+              c.across[1][w.i] +
+              ', ' +
+              c.up[0].toLowerCase() +
+              ' ' +
+              c.up[1][w.j] +
+              '.',
+            '',
+          );
+        });
+        $('again').addEventListener('click', function () {
+          if (S.tab !== 'race') return start();
+          newRace();
+          startRace();
+        });
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          if (tab !== 'race') return start();
+          newRace();
+          startRace();
+        });
+        $('reset').addEventListener('click', function () {
+          S = fresh();
+          Kit.progress(0, TOTAL);
+          open('grid');
+        });
+        open('grid');
+      })();
+    </script>
+  </body>
+</html>
