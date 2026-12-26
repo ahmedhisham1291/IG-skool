@@ -106,6 +106,8 @@ export const states: Shot[] = [
   { name: 'sign-in-idle', path: '/gallery/sign-in-idle' },
   { name: 'emailed-link-phone', path: '/gallery/confirm-link', viewport: phone },
   { name: 'forgot-password', path: '/gallery/reset-email' },
+  { name: 'forgot-password-whatsapp', path: '/gallery/reset-whatsapp' },
+  { name: 'sign-in-number', path: '/gallery/sign-in-number' },
   { name: 'forgot-password-wrong', path: '/gallery/reset-code-wrong' },
   { name: 'verify-whatsapp', path: '/gallery/verify-whatsapp' },
   { name: 'verify-wrong', path: '/gallery/verify-wrong' },

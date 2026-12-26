@@ -1,6 +1,6 @@
 // Builds the real dependencies of a function from the validated environment.
 import { captchaFromEnv } from './captcha.ts';
-import { codeSenderFromEnv } from './code_sender.ts';
+import { codeSenderFromEnv, resetCodeSenderFromEnv } from './code_sender.ts';
 import { emailSenderFromEnv } from './email.ts';
 import { loadEnv } from './env.ts';
 import { createLogger, reporterFromEnv } from './monitoring.ts';
@@ -68,6 +68,12 @@ export function liveDeps(): Deps {
       env.authForwardingKey,
     ),
     codeSender: codeSenderFromEnv(env.twilio, env.secondStep.mockCode),
+    resetCodeSender: resetCodeSenderFromEnv(
+      env.twilio,
+      env.twilioResetServiceSid,
+      env.turnstile !== null,
+      env.secondStep.mockCode,
+    ),
     captcha: captchaFromEnv(env.turnstile),
     email: emailSenderFromEnv(env.resend),
     // The key of the kid code hashes is derived from it (codes.ts); it is never stored.

@@ -5,8 +5,8 @@
 //   createWebhookHandler   mux-webhook and web-billing-webhook: the signature and timestamp
 //                          before anything is read
 //   createHealthHandler    health only: public for an uptime monitor, GET or HEAD, no input (W21)
-//   createPublicHandler    kid-sign-in only: no session (the code is the key), strict input, and
-//                          Turnstile and the per-address and per-device limits in its logic
+//   createPublicHandler    kid-sign-in, phone-sign-in and whatsapp-reset: no session yet, strict
+//                          input, and Turnstile and the limits in their logic
 //   createPipelineHandler  content-publish only: the key of one publishing run, a rate limit,
 //                          strict input (W48)
 import assert from 'node:assert/strict';
@@ -17,13 +17,14 @@ import { looseObjects } from './strict_schema.ts';
 const SCHEDULED = new Set(['send-notification', 'weekly-report', 'storage-cleanup']);
 const WEBHOOKS = new Set(['mux-webhook', 'web-billing-webhook']);
 const PUBLIC = new Set(['health']);
-const CODE_SIGN_IN = new Set(['kid-sign-in']);
+const CODE_SIGN_IN = new Set(['kid-sign-in', 'phone-sign-in', 'whatsapp-reset']);
 const PIPELINE = new Set(['content-publish']);
 /**
  * Functions that send a message, create an account, check a code or move money (CLAUDE.md, rate
  * limits).
  */
 const SENSITIVE = [
+  'change-email',
   'create-kid',
   'invite-teacher',
   'kid-sign-out',
@@ -184,7 +185,28 @@ Deno.test('content-publish, called with a run key, is strict and limited', async
   assert.ok(mod.spec.callsPerHour > 0 && mod.spec.callsPerHour <= 5000);
 });
 
-Deno.test('kid-sign-in, the one function without a session, is strict and limited', async () => {
+Deno.test('the functions of a signed-out parent are strict and limited per number', async () => {
+  const { PUBLIC_CALLS } = await import(new URL('_shared/public_limits.ts', root).href);
+  assert.ok(PUBLIC_CALLS.address.max <= 300 && PUBLIC_CALLS.address.windowS >= 3600);
+  const signIn = await import(new URL('phone-sign-in/logic.ts', root).href);
+  const reset = await import(new URL('whatsapp-reset/logic.ts', root).href);
+  assert.deepEqual(looseObjects(signIn.spec.input), []);
+  assert.deepEqual(looseObjects(reset.spec.input), []);
+  assert.ok(signIn.WRONG_PER_NUMBER.max <= 5 && signIn.WRONG_PER_NUMBER.windowS >= 900);
+  assert.ok(reset.TRIES_PER_TICKET.max <= 10);
+  for (const name of ['phone-sign-in', 'whatsapp-reset']) {
+    const logic = await Deno.readTextFile(new URL(`${name}/logic.ts`, root));
+    for (const call of ['openPublicCall(', 'requireCaptcha(', 'atLeast(']) {
+      assert.ok(logic.includes(call), `${name} must call ${call}`);
+    }
+    const [pass, count] = ['await requireCaptcha(', 'await countPublicCall('].map((c) =>
+      logic.indexOf(c),
+    );
+    assert.ok(pass! > 0 && pass! < count!, `${name} must check the robot pass before it counts`);
+  }
+});
+
+Deno.test('kid-sign-in is strict and limited', async () => {
   const mod = await import(new URL('kid-sign-in/logic.ts', root).href);
   assert.deepEqual(looseObjects(mod.spec.input), []);
   const limits = mod.KID_SIGN_IN_LIMITS as Record<string, { max: number; windowS: number }>;

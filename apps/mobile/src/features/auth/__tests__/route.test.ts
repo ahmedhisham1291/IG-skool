@@ -7,6 +7,7 @@ const noFactor: SecondStep = {
   hasPhone: false,
   hasTotp: false,
   maskedPhone: null,
+  canReplaceNumber: false,
   whatsappAvailable: true,
   totpAvailable: true,
 };
@@ -140,5 +141,15 @@ describe('a parent with WhatsApp codes off', () => {
     expect(whatsappOffered(held)).toBe(false);
     expect(whatsappNamed(held)).toBe(true);
     expect(whatsappNamed({ status: 'signedOut' })).toBe(false);
+  });
+});
+
+describe('a lost WhatsApp number (docs/adr/0130)', () => {
+  it('opens the number screen in place of the code only when the server allows it', () => {
+    const lost = signedIn({ role: 'parent', secondStep: { ...weak, canReplaceNumber: true } });
+    expect(routeFor(lost)).toBe(ROUTES.twoStep);
+    expect(isAllowedAuthRoute(ROUTES.verifyWhatsapp, lost)).toBe(true);
+    const usual = signedIn({ role: 'parent', secondStep: weak });
+    expect(isAllowedAuthRoute(ROUTES.verifyWhatsapp, usual)).toBe(false);
   });
 });

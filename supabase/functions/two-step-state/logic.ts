@@ -4,7 +4,12 @@
 import type { z } from 'zod';
 import { maskPhone } from '../_shared/codes.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
-import { ADULT_ROLES, availability, confirmedMethods } from '../_shared/second_step.ts';
+import {
+  ADULT_ROLES,
+  availability,
+  confirmedMethods,
+  mayReplaceNumber,
+} from '../_shared/second_step.ts';
 import { input, type output } from './schema.ts';
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
@@ -20,6 +25,7 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
         whatsapp: methods.whatsapp ? { masked: maskPhone(methods.whatsapp) } : null,
         totp: methods.totp,
       },
+      can_replace_number: await mayReplaceNumber(ctx, methods),
       whatsapp_available: offered.whatsapp,
       totp_available: offered.totp,
     };

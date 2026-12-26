@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Controller } from 'react-hook-form';
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
@@ -8,8 +8,10 @@ import { CaptchaView } from '../components/CaptchaView';
 import { CodeStep } from '../components/CodeStep';
 import { ResendButton } from '../components/ResendButton';
 import { useZodForm } from '../components/useZodForm';
+import { useAuthFlowStore } from '../hooks/sessionStore';
 import { useCaptcha } from '../hooks/useCaptcha';
 import { useConfirmWhatsapp } from '../hooks/useAuthActions';
+import { useSessionGate } from '../hooks/useSessionGate';
 import { useWhatsappSetup } from '../hooks/useWhatsappSetup';
 import { stepMessage } from '../model/messages';
 import { ROUTES } from '../model/route';
@@ -129,6 +131,16 @@ export function VerifyWhatsappScreen() {
   const captcha = useCaptcha();
   const setup = useWhatsappSetup(captcha);
   const verify = useConfirmWhatsapp();
+  const { gate } = useSessionGate();
+  const replacing = gate.status === 'signedIn' && gate.secondStep.hasPhone;
+  const pendingPhone = useAuthFlowStore((s) => s.pendingPhone);
+  const setPendingPhone = useAuthFlowStore((s) => s.setPendingPhone);
+  // The number typed at sign-up gets its code by itself, once.
+  useEffect(() => {
+    if (!pendingPhone || !captcha.ready) return;
+    setPendingPhone(null);
+    setup.send(pendingPhone);
+  });
   const error = setup.start.error ?? verify.error;
   return (
     <VerifyWhatsappView
@@ -145,6 +157,8 @@ export function VerifyWhatsappScreen() {
         verify.reset();
       }}
       onUseAuthenticator={() => router.replace(ROUTES.addAuthenticator)}
+      hideAuthenticator={replacing}
+      onBack={replacing ? () => router.replace(ROUTES.twoStep) : undefined}
       error={error ? stepMessage(error) : null}
       captcha={<CaptchaView captcha={captcha} />}
       captchaReady={captcha.ready}

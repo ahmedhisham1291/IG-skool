@@ -16,6 +16,7 @@ Deno.test('two-step-state: methods, strength and what is offered', async () => {
   assert.deepEqual(weak.body.data, {
     strong: false,
     methods: { whatsapp: { masked: '+20 ••• ••• 4821' }, totp: true },
+    can_replace_number: false,
     whatsapp_available: true,
     totp_available: true,
   });

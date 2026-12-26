@@ -1225,6 +1225,64 @@ export type Database = {
           },
         ];
       };
+      email_changes: {
+        Row: {
+          code_hash: string;
+          expires_at: string;
+          new_email: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code_hash: string;
+          expires_at: string;
+          new_email: string;
+          user_id: string;
+        };
+        Update: {
+          code_hash?: string;
+          expires_at?: string;
+          new_email?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'email_changes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'email_changes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'email_changes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'email_changes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'email_changes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
       entitlements: {
         Row: {
           created_at: string;
@@ -2041,6 +2099,61 @@ export type Database = {
             foreignKeyName: 'panel_sessions_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
+      password_resets: {
+        Row: {
+          expires_at: string;
+          ticket_hash: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          expires_at: string;
+          ticket_hash: string;
+          user_id: string;
+        };
+        Update: {
+          expires_at?: string;
+          ticket_hash?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'password_resets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'password_resets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'password_resets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'password_resets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'password_resets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['kid_id'];
           },
@@ -3403,6 +3516,7 @@ export type Database = {
           parent_id: string;
         }[];
       };
+      find_parent_by_phone: { Args: { p_phone: string }; Returns: string };
       fresh_question_assessments: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3668,6 +3782,10 @@ export type Database = {
           title: string;
         }[];
       };
+      note_account_change: {
+        Args: { p_data?: Json; p_kind: string; p_user: string };
+        Returns: undefined;
+      };
       notification_audience: {
         Args: { p_entity: string; p_kind: string };
         Returns: {
@@ -3835,6 +3953,7 @@ export type Database = {
       };
       section_is_free: { Args: { p_section: string }; Returns: boolean };
       section_is_live: { Args: { section: string }; Returns: boolean };
+      session_proved_email: { Args: { p_session: string; p_user: string }; Returns: boolean };
       session_strength: { Args: { p_session: string; p_user: string }; Returns: string };
       set_notification_prefs: {
         Args: { p_push?: boolean; p_weekly_email?: boolean };

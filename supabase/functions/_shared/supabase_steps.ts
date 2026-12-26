@@ -2,13 +2,21 @@
 // 20261210090000_own_second_step.sql.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
+  type AccountNoticeKind,
   AppError,
   type AppSettingRow,
   featureKey,
   isFeatureOn,
   readFeatureSwitches,
 } from '@ig-skool/shared';
-import type { StepMethod, StepStore, TotpStep, TryResult, WhatsappStep } from './step_ports.ts';
+import type {
+  EmailChange,
+  StepMethod,
+  StepStore,
+  TotpStep,
+  TryResult,
+  WhatsappStep,
+} from './step_ports.ts';
 
 /** Postgres unique_violation: here, whatsapp_steps_phone_key (one number per account). */
 const UNIQUE_VIOLATION = '23505';
@@ -106,6 +114,73 @@ export class SupabaseStepStore implements StepStore {
     });
     const value = check(res, 'second_step_try');
     return value === 'ok' || value === 'wrong' ? value : 'locked';
+  }
+
+  async findParentByPhone(phone: string): Promise<string | null> {
+    const res = await this.db.rpc('find_parent_by_phone', { p_phone: phone });
+    return (check(res, 'find_parent_by_phone') as string | null) ?? null;
+  }
+
+  async provedEmail(userId: string, sessionId: string): Promise<boolean> {
+    const res = await this.db.rpc('session_proved_email', {
+      p_user: userId,
+      p_session: sessionId,
+    });
+    return check(res, 'session_proved_email') === true;
+  }
+
+  async noteChange(
+    userId: string,
+    kind: AccountNoticeKind,
+    data: Record<string, unknown> = {},
+  ): Promise<void> {
+    const res = await this.db.rpc('note_account_change', {
+      p_user: userId,
+      p_kind: kind,
+      p_data: data,
+    });
+    check(res, 'note_account_change');
+  }
+
+  async saveResetTicket(userId: string, ticketHash: string, expiresAt: string): Promise<void> {
+    const res = await this.db
+      .from('password_resets')
+      .upsert({ user_id: userId, ticket_hash: ticketHash, expires_at: expiresAt });
+    check(res, 'password_resets.upsert');
+  }
+
+  async findResetTicket(ticketHash: string): Promise<string | null> {
+    const res = await this.db
+      .from('password_resets')
+      .select('user_id')
+      .eq('ticket_hash', ticketHash)
+      .gt('expires_at', new Date().toISOString())
+      .maybeSingle();
+    return (check(res, 'password_resets.select') as { user_id: string } | null)?.user_id ?? null;
+  }
+
+  async deleteResetTicket(userId: string): Promise<void> {
+    const res = await this.db.from('password_resets').delete().eq('user_id', userId);
+    check(res, 'password_resets.delete');
+  }
+
+  async saveEmailChange(userId: string, change: EmailChange): Promise<void> {
+    const res = await this.db.from('email_changes').upsert({ user_id: userId, ...change });
+    check(res, 'email_changes.upsert');
+  }
+
+  async getEmailChange(userId: string): Promise<EmailChange | null> {
+    const res = await this.db
+      .from('email_changes')
+      .select('new_email, code_hash, expires_at')
+      .eq('user_id', userId)
+      .maybeSingle();
+    return check(res, 'email_changes.select') as EmailChange | null;
+  }
+
+  async deleteEmailChange(userId: string): Promise<void> {
+    const res = await this.db.from('email_changes').delete().eq('user_id', userId);
+    check(res, 'email_changes.delete');
   }
 
   async markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void> {

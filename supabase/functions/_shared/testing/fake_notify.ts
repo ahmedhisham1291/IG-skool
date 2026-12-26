@@ -3,6 +3,7 @@
 // with kid3 Nour), a live lesson and a draft one, attachments of every scope, and exams.
 import assert from 'node:assert/strict';
 import type { z } from 'zod';
+import { isAccountNotice } from '@ig-skool/shared';
 import { MockEmailSender } from '../email.ts';
 import {
   type EventContext,
@@ -103,6 +104,8 @@ export class FakeNotify implements NotifyStore {
   tickets: PushTicketRow[] = [];
   weekly = new Map<string, number>();
   week = new Map<string, KidWeekData>();
+  /** audit_log rows of account changes: the person by the row's id. */
+  accountChanges = new Map<string, string>();
   /** Set to make eventContext throw. */
   brokenContext = false;
   constructor(private readonly clock: () => Date) {}
@@ -157,6 +160,7 @@ export class FakeNotify implements NotifyStore {
       const kidId = this.signIns.get(id);
       return Promise.resolve(kidId ? { kind: event.kind, kid_id: kidId } : null);
     }
+    if (isAccountNotice(event.kind)) return Promise.resolve({ kind: event.kind });
     const x = this.exams.get(id);
     return Promise.resolve(
       x
@@ -192,6 +196,9 @@ export class FakeNotify implements NotifyStore {
       picked = active.filter((k) => k.id === x?.kid_id).map((kid) => ({ kid, withParent: true }));
     }
     const out: Recipient[] = [];
+    const changed = this.accountChanges.get(event.entity_id);
+    if (isAccountNotice(event.kind) && changed)
+      out.push({ user_id: changed, recipient: 'self', kid_id: null, kid_first_name: null });
     if (event.kind === 'kid_signed_in') {
       const kid = active.find((k) => k.id === this.signIns.get(event.entity_id));
       if (kid && this.parents.get(kid.parent_id)?.active)

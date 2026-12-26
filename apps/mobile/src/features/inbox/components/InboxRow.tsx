@@ -4,6 +4,7 @@ import {
   BookOpen,
   ClipboardCheck,
   Paperclip,
+  ShieldCheck,
   Smartphone,
   type LucideIcon,
 } from 'lucide-react-native';
@@ -18,6 +19,9 @@ const KIND_ICON: Record<NotificationKind, LucideIcon> = {
   attachment_added: Paperclip,
   exam_result: ClipboardCheck,
   kid_signed_in: Smartphone,
+  password_changed: ShieldCheck,
+  number_changed: ShieldCheck,
+  email_changed: ShieldCheck,
 };
 
 export interface InboxRowProps {

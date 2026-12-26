@@ -29,7 +29,20 @@ export const NOTIFICATION_KINDS = [
   'attachment_added',
   'exam_result',
   'kid_signed_in',
+  'password_changed',
+  'number_changed',
+  'email_changed',
 ] as const;
+/** News about the person's own account, told by email as well (docs/adr/0130). */
+export const ACCOUNT_NOTICE_KINDS = [
+  'password_changed',
+  'number_changed',
+  'email_changed',
+] as const;
+export type AccountNoticeKind = (typeof ACCOUNT_NOTICE_KINDS)[number];
+export function isAccountNotice(kind: NotificationKind): kind is AccountNoticeKind {
+  return (ACCOUNT_NOTICE_KINDS as readonly string[]).includes(kind);
+}
 export const notificationKindSchema = z.enum(NOTIFICATION_KINDS);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
 

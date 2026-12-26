@@ -10,6 +10,10 @@ const env = vi.hoisted(() => ({
   parentWeb: true,
 }));
 vi.mock('@/lib/env', () => ({ env }));
+const offer = vi.hoisted(() => ({ whatsapp: false }));
+vi.mock('./queries', () => ({ isWhatsappOffered: async () => offer.whatsapp }));
+const keepSignUpPhone = vi.hoisted(() => vi.fn());
+vi.mock('./sign-up-phone', () => ({ keepSignUpPhone }));
 vi.mock('next/navigation', () => ({
   redirect: (to: string) => {
     throw new Error(`redirect:${to}`);
@@ -97,6 +101,27 @@ describe('signUp', () => {
       expect(answer).toEqual({ ok: false, failure: 'weak_password' });
     }
     expect(auth.signUp).not.toHaveBeenCalled();
+  });
+
+  it('lets the server, not the request, say whether a number is needed (docs/adr/0130)', async () => {
+    const phone = '+20 100 123 4821';
+    // Not offered: a number in the request is refused, not kept.
+    await expect(signUp({ ...account, phone })).resolves.toMatchObject({ ok: false });
+    offer.whatsapp = true;
+    try {
+      for (const missing of [account, { ...account, phone: '' }]) {
+        await expect(signUp(missing)).resolves.toEqual({ ok: false, failure: 'phone_invalid' });
+      }
+      expect(auth.signUp).not.toHaveBeenCalled();
+      // The number is kept for its own step alike for every address, so a cookie tells nothing.
+      for (const error of [null, { code: 'over_email_send_rate_limit', status: 429 }]) {
+        auth.signUp.mockResolvedValue({ data: {}, error });
+        await expect(signUp({ ...account, phone })).resolves.toEqual(SENT);
+      }
+      expect(keepSignUpPhone.mock.calls).toEqual([['+201001234821'], ['+201001234821']]);
+    } finally {
+      offer.whatsapp = false;
+    }
   });
 
   it('says so when the password is on a list of leaked ones', async () => {

@@ -1,6 +1,6 @@
 // The text of each notification. Parents read a kid's first name and numbers, never a username;
 // lesson and exam titles are content. Data holds ids only.
-import { type NotificationData, wholePercent } from '@ig-skool/shared';
+import { type AccountNoticeKind, type NotificationData, wholePercent } from '@ig-skool/shared';
 import type {
   EventContext,
   NewNotification,
@@ -20,6 +20,30 @@ function quoted(title: string): string {
 
 function kidName(r: Recipient): string {
   return r.kid_first_name?.trim() || 'Your child';
+}
+
+const NOT_YOU = 'If this was not you, reset your password now and contact us.';
+
+/** News about the person's own account: what happened, never a code or a link that acts. */
+const ACCOUNT_NOTICES: Record<AccountNoticeKind, { title: string; body: string }> = {
+  password_changed: {
+    title: 'Password changed',
+    body: `Your password was changed, and every other device was signed out. ${NOT_YOU}`,
+  },
+  number_changed: {
+    title: 'WhatsApp number changed',
+    body: `Your account has a new WhatsApp number. ${NOT_YOU}`,
+  },
+  email_changed: {
+    title: 'Email address changed',
+    body: `Your account has a new email address. ${NOT_YOU}`,
+  },
+};
+
+/** The same news as an email, sent whatever the notification switches say. */
+export function accountEmail(appName: string, kind: AccountNoticeKind) {
+  const { title, body } = ACCOUNT_NOTICES[kind];
+  return { subject: `${appName}: ${title.toLowerCase()}`, text: body };
 }
 
 function textFor(ctx: EventContext, r: Recipient): { title: string; body: string } {
@@ -51,11 +75,13 @@ function textFor(ctx: EventContext, r: Recipient): { title: string; body: string
     }
     case 'kid_signed_in':
       return { title: 'New device', body: `${kidName(r)} signed in on a new device.` };
+    default:
+      return ACCOUNT_NOTICES[ctx.kind];
   }
 }
 
 function dataFor(ctx: EventContext, r: Recipient): NotificationData {
-  const kid = r.recipient === 'parent' ? { kid_id: r.kid_id } : {};
+  const kid = r.recipient === 'parent' && r.kid_id ? { kid_id: r.kid_id } : {};
   switch (ctx.kind) {
     case 'lesson_published':
       return { lesson_id: ctx.lesson_id };
@@ -69,6 +95,8 @@ function dataFor(ctx: EventContext, r: Recipient): NotificationData {
       };
     case 'kid_signed_in':
       return { kid_id: ctx.kid_id };
+    default:
+      return {};
   }
 }
 

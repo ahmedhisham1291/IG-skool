@@ -1,7 +1,7 @@
 // Kid sign-in in the Deno tests: a fake of the session minter, and calls through the public
 // handler that kid-sign-in uses.
 import type { z } from 'zod';
-import type { NewSession, SessionMinter } from '../ports.ts';
+import type { NewSession, SessionMinter, SignInCall } from '../ports.ts';
 import { createPublicHandler, type PublicSpec } from '../public_handler.ts';
 import type { Answer, TestEnv } from './fakes.ts';
 
@@ -22,6 +22,25 @@ export class FakeSessions implements SessionMinter {
     };
     this.created.push({ email, session, clientIp });
     return Promise.resolve(session);
+  }
+
+  /** Email and password pairs Auth accepts; every try is kept. */
+  accounts = new Map<string, string>();
+  tries: ({ email: string } & SignInCall)[] = [];
+  /** Auth's own CAPTCHA is on: a call that names no checked pass needs this token. */
+  authCaptcha: string | null = null;
+
+  signIn(
+    email: string,
+    password: string,
+    call: SignInCall,
+  ): Promise<NewSession | 'refused' | 'captcha_failed'> {
+    if (this.failing) return Promise.reject(new Error('auth.signInWithPassword: failed'));
+    this.tries.push({ email, ...call });
+    if (this.authCaptcha && !call.captcha.checked && call.captcha.token !== this.authCaptcha)
+      return Promise.resolve('captcha_failed');
+    if (this.accounts.get(email) !== password) return Promise.resolve('refused');
+    return this.create(email, call.clientIp);
   }
 
   end(accessToken: string): Promise<void> {

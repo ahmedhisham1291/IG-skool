@@ -1299,7 +1299,7 @@ CREATE TABLE IF NOT EXISTS "public"."notification_events" (
     "tries" integer DEFAULT 0 NOT NULL,
     "processed_at" timestamp with time zone,
     "last_error" "text",
-    CONSTRAINT "notification_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson_published'::"text", 'attachment_added'::"text", 'exam_result'::"text", 'kid_signed_in'::"text"]))),
+    CONSTRAINT "notification_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson_published'::"text", 'attachment_added'::"text", 'exam_result'::"text", 'kid_signed_in'::"text", 'password_changed'::"text", 'number_changed'::"text", 'email_changed'::"text"]))),
     CONSTRAINT "notification_events_last_error_check" CHECK (("char_length"("last_error") <= 300))
 );
 
@@ -1726,6 +1726,20 @@ CREATE OR REPLACE FUNCTION "public"."clear_password_lock"() RETURNS "trigger"
 begin
   delete from public.rate_limits r
   where r.key in ('auth-lock:password:' || new.id::text, 'auth-fail:password:' || new.id::text);
+  if coalesce(old.encrypted_password, '') <> ''
+    or exists (
+      select 1 from public.whatsapp_steps w where w.user_id = new.id and w.verified_at is not null
+    )
+    or exists (
+      select 1 from public.totp_steps t where t.user_id = new.id and t.confirmed_at is not null
+    )
+  then
+    begin
+      perform public.note_account_change(new.id, 'password_changed');
+    exception when others then
+      raise warning 'note_account_change failed: %', sqlstate;
+    end;
+  end if;
   return null;
 end;
 $$;
@@ -1734,7 +1748,7 @@ $$;
 ALTER FUNCTION "public"."clear_password_lock"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."clear_password_lock"() IS 'A new password (a completed reset or a change by the signed-in owner) lifts the password lock (adr 0050).';
+COMMENT ON FUNCTION "public"."clear_password_lock"() IS 'A new password lifts the password lock (adr 0050) and is told to its owner (docs/adr/0130).';
 
 
 
@@ -2051,6 +2065,21 @@ $$;
 
 
 ALTER FUNCTION "public"."find_kid_code"("p_hash" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."find_parent_by_phone"("p_phone" "text") RETURNS "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select p.id
+  from public.whatsapp_steps w
+  join public.profiles p on p.id = w.user_id
+  where w.phone_e164 = p_phone and w.verified_at is not null
+    and p.role = 'parent' and p.deactivated_at is null
+$$;
+
+
+ALTER FUNCTION "public"."find_parent_by_phone"("p_phone" "text") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."fresh_question_assessments"() RETURNS TABLE("assessment_id" "uuid")
@@ -3133,6 +3162,32 @@ $$;
 ALTER FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" timestamp with time zone) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."note_account_change"("p_user" "uuid", "p_kind" "text", "p_data" "jsonb" DEFAULT '{}'::"jsonb") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_audit uuid;
+begin
+  if p_kind not in ('password_changed', 'number_changed', 'email_changed') then
+    raise exception 'unknown change' using errcode = '22023';
+  end if;
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (p_user, 'account.' || p_kind, 'profiles', p_user::text, p_data)
+  returning id into v_audit;
+  if exists (
+    select 1 from public.app_settings s
+    where s.key = 'feature.whatsapp_codes' and s.value = 'true'::jsonb
+  ) then
+    perform public.raise_notification_event(p_kind, v_audit);
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."note_account_change"("p_user" "uuid", "p_kind" "text", "p_data" "jsonb") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_entity" "uuid") RETURNS TABLE("user_id" "uuid", "recipient" "text", "kid_id" "uuid", "kid_first_name" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -3174,7 +3229,13 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
   from public.device_codes d
   join public.profiles k on k.id = d.kid_id and k.role = 'kid' and k.deactivated_at is null
   join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
-  where p_kind = 'kid_signed_in' and d.id = p_entity and d.used_at is not null;
+  where p_kind = 'kid_signed_in' and d.id = p_entity and d.used_at is not null
+  union all
+  select p.id, 'self', null::uuid, null::text
+  from public.audit_log a
+  join public.profiles p on p.id::text = a.entity_id and p.deactivated_at is null
+  where p_kind in ('password_changed', 'number_changed', 'email_changed')
+    and a.id = p_entity and a.action = 'account.' || p_kind;
 $$;
 
 
@@ -3437,6 +3498,8 @@ CREATE OR REPLACE FUNCTION "public"."prune_second_steps"() RETURNS "void"
   set pending_secret_enc = null, pending_expires_at = null, updated_at = now()
   where t.pending_expires_at < now();
   delete from public.totp_steps t where t.confirmed_at is null and t.pending_secret_enc is null;
+  delete from public.password_resets r where r.expires_at < now();
+  delete from public.email_changes e where e.expires_at < now();
 $$;
 
 
@@ -4428,6 +4491,24 @@ $$;
 
 
 ALTER FUNCTION "public"."section_is_live"("section" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."session_proved_email"("p_user" "uuid", "p_session" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1
+    from auth.sessions s
+    join auth.mfa_amr_claims a on a.session_id = s.id
+    where s.id = p_session and s.user_id = p_user
+      and a.authentication_method = 'otp'
+      and s.created_at > now() - interval '1 hour'
+  )
+$$;
+
+
+ALTER FUNCTION "public"."session_proved_email"("p_user" "uuid", "p_session" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") RETURNS "text"
@@ -5746,6 +5827,23 @@ COMMENT ON TABLE "public"."device_codes" IS 'One-time kid sign-in codes made by 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."email_changes" (
+    "user_id" "uuid" NOT NULL,
+    "new_email" "text" NOT NULL,
+    "code_hash" "text" NOT NULL,
+    "expires_at" timestamp with time zone NOT NULL,
+    CONSTRAINT "email_changes_code_hash_check" CHECK (("code_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "email_changes_new_email_check" CHECK ((("char_length"("new_email") >= 3) AND ("char_length"("new_email") <= 254)))
+);
+
+
+ALTER TABLE "public"."email_changes" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."email_changes" IS 'A new email waiting for its code; the account keeps the old one until then. Functions only.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."entitlements" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -5851,6 +5949,21 @@ ALTER TABLE "public"."panel_sessions" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."panel_sessions" IS 'Web panel sessions and their last activity. Written only by panel_access(); past panel_idle_limit() a session is dead.';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."password_resets" (
+    "user_id" "uuid" NOT NULL,
+    "ticket_hash" "text" NOT NULL,
+    "expires_at" timestamp with time zone NOT NULL,
+    CONSTRAINT "password_resets_ticket_hash_check" CHECK (("ticket_hash" ~ '^[0-9a-f]{64}$'::"text"))
+);
+
+
+ALTER TABLE "public"."password_resets" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."password_resets" IS 'A WhatsApp code was right: one new password may be set with the ticket. Functions only.';
 
 
 
@@ -6226,6 +6339,11 @@ ALTER TABLE ONLY "public"."device_codes"
 
 
 
+ALTER TABLE ONLY "public"."email_changes"
+    ADD CONSTRAINT "email_changes_pkey" PRIMARY KEY ("user_id");
+
+
+
 ALTER TABLE ONLY "public"."entitlements"
     ADD CONSTRAINT "entitlements_pkey" PRIMARY KEY ("id");
 
@@ -6313,6 +6431,16 @@ ALTER TABLE ONLY "public"."notifications"
 
 ALTER TABLE ONLY "public"."panel_sessions"
     ADD CONSTRAINT "panel_sessions_pkey" PRIMARY KEY ("session_id");
+
+
+
+ALTER TABLE ONLY "public"."password_resets"
+    ADD CONSTRAINT "password_resets_pkey" PRIMARY KEY ("user_id");
+
+
+
+ALTER TABLE ONLY "public"."password_resets"
+    ADD CONSTRAINT "password_resets_ticket_hash_key" UNIQUE ("ticket_hash");
 
 
 
@@ -7076,6 +7204,11 @@ ALTER TABLE ONLY "public"."device_codes"
 
 
 
+ALTER TABLE ONLY "public"."email_changes"
+    ADD CONSTRAINT "email_changes_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."entitlements"
     ADD CONSTRAINT "entitlements_subject_id_fkey" FOREIGN KEY ("subject_id") REFERENCES "public"."subjects"("id") ON DELETE CASCADE;
 
@@ -7153,6 +7286,11 @@ ALTER TABLE ONLY "public"."panel_sessions"
 
 ALTER TABLE ONLY "public"."panel_sessions"
     ADD CONSTRAINT "panel_sessions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."password_resets"
+    ADD CONSTRAINT "password_resets_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -7416,6 +7554,9 @@ ALTER TABLE "public"."content_unit_tests" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."device_codes" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."email_changes" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."entitlements" ENABLE ROW LEVEL SECURITY;
 
 
@@ -7546,6 +7687,9 @@ CREATE POLICY "notifications: own read" ON "public"."notifications" FOR SELECT T
 
 
 ALTER TABLE "public"."panel_sessions" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."password_resets" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."plans" ENABLE ROW LEVEL SECURITY;
@@ -7727,6 +7871,10 @@ CREATE POLICY "strong_session" ON "public"."device_codes" AS RESTRICTIVE TO "aut
 
 
 
+CREATE POLICY "strong_session" ON "public"."email_changes" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
 CREATE POLICY "strong_session" ON "public"."entitlements" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
@@ -7772,6 +7920,10 @@ CREATE POLICY "strong_session" ON "public"."notifications" AS RESTRICTIVE TO "au
 
 
 CREATE POLICY "strong_session" ON "public"."panel_sessions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."password_resets" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -8277,6 +8429,11 @@ GRANT ALL ON FUNCTION "public"."find_kid_code"("p_hash" "text") TO "service_role
 
 
 
+REVOKE ALL ON FUNCTION "public"."find_parent_by_phone"("p_phone" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."find_parent_by_phone"("p_phone" "text") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."fresh_question_assessments"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."fresh_question_assessments"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."fresh_question_assessments"() TO "service_role";
@@ -8492,6 +8649,11 @@ GRANT ALL ON FUNCTION "public"."my_notification_prefs"() TO "service_role";
 REVOKE ALL ON FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" timestamp with time zone) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" timestamp with time zone) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."note_account_change"("p_user" "uuid", "p_kind" "text", "p_data" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."note_account_change"("p_user" "uuid", "p_kind" "text", "p_data" "jsonb") TO "service_role";
 
 
 
@@ -8712,6 +8874,11 @@ GRANT ALL ON FUNCTION "public"."section_is_free"("p_section" "uuid") TO "service
 REVOKE ALL ON FUNCTION "public"."section_is_live"("section" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."section_is_live"("section" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."section_is_live"("section" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."session_proved_email"("p_user" "uuid", "p_session" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."session_proved_email"("p_user" "uuid", "p_session" "uuid") TO "service_role";
 
 
 
@@ -9032,6 +9199,10 @@ GRANT ALL ON TABLE "public"."device_codes" TO "service_role";
 
 
 
+GRANT ALL ON TABLE "public"."email_changes" TO "service_role";
+
+
+
 GRANT ALL ON TABLE "public"."entitlements" TO "service_role";
 GRANT SELECT ON TABLE "public"."entitlements" TO "authenticated";
 
@@ -9067,6 +9238,10 @@ GRANT UPDATE("read_at") ON TABLE "public"."notifications" TO "authenticated";
 
 
 GRANT ALL ON TABLE "public"."panel_sessions" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."password_resets" TO "service_role";
 
 
 

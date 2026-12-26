@@ -84,6 +84,7 @@ export function useSessionGate(): GateResult {
     hasPhone: false,
     hasTotp: false,
     maskedPhone: null,
+    canReplaceNumber: false,
     whatsappAvailable: false,
     totpAvailable: false,
   };

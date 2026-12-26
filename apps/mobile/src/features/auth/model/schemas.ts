@@ -1,7 +1,13 @@
 // Form schemas. Messages come from strings.ts; the rules from the policy in password.ts.
 import { z } from 'zod';
 import { strings } from '@/strings';
-import { kidCodeSchema, normalizeKidCode, oneTimeCodeSchema } from '@ig-skool/shared';
+import {
+  kidCodeSchema,
+  normalizeKidCode,
+  oneTimeCodeSchema,
+  readIdentifier,
+  type Identifier,
+} from '@ig-skool/shared';
 import { newPasswordRule } from './password';
 import { toE164 } from './phone';
 
@@ -25,14 +31,43 @@ export const kidSignInSchema = z.object({
   code: z.string().transform(normalizeKidCode).pipe(matches(kidCodeSchema, v.kidCode)),
 });
 
-export const adultSignInSchema = z.object({ email, password: currentPassword });
-export type AdultSignInValues = z.infer<typeof adultSignInSchema>;
+/** An email, or a WhatsApp number while WhatsApp is offered. */
+function identifier(whatsapp: boolean) {
+  return z.string().transform((value, ctx): Identifier => {
+    const read = readIdentifier(value);
+    if (read && (whatsapp || read.kind === 'email')) return read;
+    ctx.addIssue({ code: 'custom', message: whatsapp ? v.emailOrNumber : v.email });
+    return z.NEVER;
+  });
+}
+
+export function adultSignInSchema(whatsapp: boolean) {
+  return z.object({ identifier: identifier(whatsapp), password: currentPassword });
+}
+export type AdultSignInValues = z.output<ReturnType<typeof adultSignInSchema>>;
+
+const phoneField = z.string().transform((value, ctx) => {
+  const e164 = toE164(value);
+  if (!e164) {
+    ctx.addIssue({ code: 'custom', message: strings.auth.whatsapp.invalidNumber });
+    return z.NEVER;
+  }
+  return e164;
+});
 
 /** A new password, checked against the policy with the email as context. */
-export const signUpSchema = z
-  .object({ email, password: z.string(), confirm: z.string() })
-  .superRefine(newPasswordRule((values) => ({ email: values.email })));
-export type SignUpValues = z.infer<typeof signUpSchema>;
+export function signUpSchema(whatsapp: boolean) {
+  return z
+    .object({
+      email,
+      // Asked only while WhatsApp is offered; an empty field is then an error.
+      phone: whatsapp ? phoneField : z.string(),
+      password: z.string(),
+      confirm: z.string(),
+    })
+    .superRefine(newPasswordRule((values) => ({ email: values.email })));
+}
+export type SignUpValues = z.output<ReturnType<typeof signUpSchema>>;
 
 export const emailOnlySchema = z.object({ email });
 
@@ -43,14 +78,5 @@ export function newPasswordSchema(context: { email?: string }) {
 }
 export type NewPasswordValues = { code: string; password: string; confirm: string };
 
-export const phoneSchema = z.object({
-  phone: z.string().transform((value, ctx) => {
-    const e164 = toE164(value);
-    if (!e164) {
-      ctx.addIssue({ code: 'custom', message: strings.auth.whatsapp.invalidNumber });
-      return z.NEVER;
-    }
-    return e164;
-  }),
-});
+export const phoneSchema = z.object({ phone: phoneField });
 export type PhoneInput = z.input<typeof phoneSchema>;

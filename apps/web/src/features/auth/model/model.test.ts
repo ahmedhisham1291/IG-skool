@@ -6,7 +6,14 @@ import { allMethods, methodsFrom } from './factors';
 import { authFailureFrom, failureFromAppError } from './failures';
 import { formatCountdown, idlePhase } from './idle-timer';
 import { readNotice, readSignInReason, withNotice } from './notices';
-import { phoneSchema, sendSchema, signInSchema, verifySchema } from './schemas';
+import {
+  phoneSchema,
+  sendSchema,
+  signInFormSchema,
+  signInSchema,
+  signUpSchema,
+  verifySchema,
+} from './schemas';
 import { canRemove, changePasswordSchema, hasMethod } from './security';
 
 describe('authFailureFrom', () => {
@@ -31,6 +38,7 @@ describe('methodsFrom', () => {
   const state = {
     strong: false,
     methods: { whatsapp: { masked: '+20 ••• ••• 4821' }, totp: true },
+    can_replace_number: false,
     whatsapp_available: true,
     totp_available: true,
   };
@@ -86,6 +94,25 @@ describe('schemas', () => {
   it('trims and lowercases the email', () => {
     const parsed = signInSchema.parse({ email: '  Mona@School.Example ', password: 'x' });
     expect(parsed.email).toBe('mona@school.example');
+  });
+
+  it('reads a WhatsApp number only while WhatsApp is offered (docs/adr/0130)', () => {
+    const typed = { identifier: '0020 100 123 4821', password: 'x' };
+    expect(signInFormSchema(true).parse(typed).identifier).toEqual({
+      kind: 'phone',
+      phone: '+201001234821',
+    });
+    expect(signInFormSchema(false).safeParse(typed).success).toBe(false);
+    const account = {
+      email: 'mona@school.example',
+      password: 'A long new phrase!',
+      confirm: 'A long new phrase!',
+    };
+    expect(signUpSchema(false).safeParse(account).success).toBe(true);
+    expect(signUpSchema(true).safeParse({ ...account, phone: '' }).success).toBe(false);
+    expect(signUpSchema(true).parse({ ...account, phone: '+20 100 123 4821' }).phone).toBe(
+      '+201001234821',
+    );
   });
 
   it('refuses unknown fields', () => {

@@ -16,6 +16,7 @@ import type {
   Profile,
   ProfilePatch,
   SessionStrength,
+  SetPasswordResult,
   Store,
   TokenClaims,
   VerifyToken,
@@ -278,6 +279,24 @@ export class SupabaseAuthAdmin implements AuthAdmin {
     const { data, error } = await this.db.auth.admin.getUserById(id);
     failOnAuthError(error, 'auth.getUser');
     return data.user?.email ?? null;
+  }
+
+  async setPassword(id: string, password: string): Promise<SetPasswordResult> {
+    const { error } = await this.db.auth.admin.updateUserById(id, { password });
+    if (error?.code === 'weak_password') {
+      const reasons = (error as { reasons?: readonly string[] }).reasons;
+      return reasons?.includes('pwned') ? 'leaked' : 'weak';
+    }
+    if (error?.code === 'same_password') return 'same';
+    failOnAuthError(error, 'auth.setPassword');
+    return 'ok';
+  }
+
+  async changeEmail(id: string, email: string): Promise<boolean> {
+    const { error } = await this.db.auth.admin.updateUserById(id, { email, email_confirm: true });
+    if (error?.code && TAKEN.has(error.code)) return false;
+    failOnAuthError(error, 'auth.changeEmail');
+    return true;
   }
 
   async inviteTarget(email: string): Promise<InviteTarget | null> {

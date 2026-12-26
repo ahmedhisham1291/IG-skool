@@ -1,7 +1,7 @@
 // The data of the adults' second step (adr 0026), as one small interface. `supabase_steps.ts`
 // implements it with the service role on the SQL functions of migration 20261210090000;
 // `testing/fake_steps.ts` implements it in memory for the Deno tests.
-import type { SecondStepMethod } from '@ig-skool/shared';
+import type { AccountNoticeKind, SecondStepMethod } from '@ig-skool/shared';
 
 export type StepMethod = SecondStepMethod;
 
@@ -22,6 +22,12 @@ export interface TotpStep {
 
 /** What one checked code did to the lock: still fine, counted as wrong, or locked. */
 export type TryResult = 'ok' | 'wrong' | 'locked';
+
+export interface EmailChange {
+  new_email: string;
+  code_hash: string;
+  expires_at: string;
+}
 
 export interface StepStore {
   getWhatsapp(userId: string): Promise<WhatsappStep | null>;
@@ -49,6 +55,24 @@ export interface StepStore {
   locked(userId: string, method: StepMethod): Promise<boolean>;
   /** second_step_try(): counts a checked code; 5 wrong lock the method for 10 minutes. */
   tryCode(userId: string, method: StepMethod, valid: boolean): Promise<TryResult>;
+  /** find_parent_by_phone(): the active parent whose verified number this is. */
+  findParentByPhone(phone: string): Promise<string | null>;
+  /** session_proved_email(): this session began, in the last hour, with a code sent by email. */
+  provedEmail(userId: string, sessionId: string): Promise<boolean>;
+  /** note_account_change(): audit_log, and a notice to the person (inbox, push, email). */
+  noteChange(
+    userId: string,
+    kind: AccountNoticeKind,
+    data?: Record<string, unknown>,
+  ): Promise<void>;
+  /** Keeps a ticket's hash, replacing the account's older one. */
+  saveResetTicket(userId: string, ticketHash: string, expiresAt: string): Promise<void>;
+  /** The account of an unexpired ticket. */
+  findResetTicket(ticketHash: string): Promise<string | null>;
+  deleteResetTicket(userId: string): Promise<void>;
+  saveEmailChange(userId: string, change: EmailChange): Promise<void>;
+  getEmailChange(userId: string): Promise<EmailChange | null>;
+  deleteEmailChange(userId: string): Promise<void>;
   /** Records that this session passed the second step. */
   markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void>;
   /** end_session(): signs one session out. */

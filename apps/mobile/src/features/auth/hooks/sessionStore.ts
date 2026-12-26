@@ -10,6 +10,9 @@ interface FlowState {
   /** The email waiting for its sign-up code. Kept in memory only. */
   pendingEmail: string | null;
   setPendingEmail: (email: string | null) => void;
+  /** The WhatsApp number typed at sign-up, verified after the email. Kept in memory only. */
+  pendingPhone: string | null;
+  setPendingPhone: (phone: string | null) => void;
   /** A kid code handed over from the parent's "Use on this phone". Kept in memory only. */
   handoverCode: string | null;
   setHandoverCode: (code: string | null) => void;
@@ -21,6 +24,8 @@ interface FlowState {
 export const useAuthFlowStore = create<FlowState>((set) => ({
   pendingEmail: null,
   setPendingEmail: (pendingEmail) => set({ pendingEmail }),
+  pendingPhone: null,
+  setPendingPhone: (pendingPhone) => set({ pendingPhone }),
   handoverCode: null,
   setHandoverCode: (handoverCode) => set({ handoverCode }),
   notice: null,

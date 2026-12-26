@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { FixedCodeSender, MockCodeSender, TwilioVerifySender } from './code_sender.ts';
+import {
+  FixedCodeSender,
+  MockCodeSender,
+  resetCodeSenderFromEnv,
+  TwilioVerifySender,
+} from './code_sender.ts';
 import { generateKidCode, kidCodeHash, maskPhone, timingSafeEqual, toE164 } from './codes.ts';
 import { ResendSender } from './email.ts';
 import { parseEnv } from './env.ts';
@@ -32,6 +37,45 @@ Deno.test('env: required variables, and optional services off while incomplete',
   });
   assert.deepEqual(full.twilio, { accountSid: 'AC1', authToken: 't', verifyServiceSid: 'VA1' });
   assert.equal(full.resend?.from, 'IG-Skool <hello@example.com>');
+});
+
+Deno.test('env: resets need Turnstile, and say when they share the Verify service', async () => {
+  const raw = {
+    ...BASE_ENV,
+    TWILIO_ACCOUNT_SID: 'AC1',
+    TWILIO_AUTH_TOKEN: 't',
+    TWILIO_VERIFY_SERVICE_SID: 'VA1',
+  };
+  const bare = parseEnv(raw);
+  assert.ok(bare.warnings.includes('env.whatsapp_reset_off_without_turnstile'));
+  assert.ok(bare.warnings.includes('env.whatsapp_reset_shares_verify_service'));
+  assert.equal(resetCodeSenderFromEnv(bare.twilio, null, false, null), null);
+  const same = parseEnv({ ...raw, TWILIO_VERIFY_RESET_SERVICE_SID: 'VA1' });
+  assert.ok(same.warnings.includes('env.whatsapp_reset_shares_verify_service'));
+  const full = parseEnv({
+    ...raw,
+    TWILIO_VERIFY_RESET_SERVICE_SID: 'VA2',
+    TURNSTILE_SECRET_KEY: 'a turnstile secret',
+  });
+  assert.ok(!full.warnings.some((w) => w.startsWith('env.whatsapp_reset')));
+  const urls: string[] = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = ((url: string) => {
+    urls.push(url);
+    return Promise.resolve(Response.json({ status: 'pending' }, { status: 201 }));
+  }) as typeof fetch;
+  try {
+    for (const sid of [full.twilioResetServiceSid, null]) {
+      await resetCodeSenderFromEnv(full.twilio, sid, true, null)?.start('+201001234821');
+    }
+  } finally {
+    globalThis.fetch = real;
+  }
+  assert.deepEqual(
+    urls.map((u) => u.split('/').at(-2)),
+    ['VA2', 'VA1'],
+    'its own service, or the shared one while it is not set',
+  );
 });
 
 Deno.test('env: names a missing or bad variable without its value', () => {

@@ -11,6 +11,7 @@ interface SetupScreenProps {
   whatsappOn: boolean;
   totpOn?: boolean;
   phoneFirst?: boolean;
+  knownPhone?: string;
   siteKey?: string | null;
   signOut: () => Promise<void>;
   next?: string;

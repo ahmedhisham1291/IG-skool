@@ -1,7 +1,7 @@
 // The data the scheduled functions send-notification and weekly-report need (W18), as one small
 // interface. `supabase_notify.ts` implements it with the service role; `testing/fake_notify.ts`
 // in memory.
-import type { NotificationData, NotificationKind } from '@ig-skool/shared';
+import type { AccountNoticeKind, NotificationData, NotificationKind } from '@ig-skool/shared';
 
 /** claim_notification_events() in SQL takes only events with fewer tries than this. */
 export const MAX_EVENT_CLAIMS = 5;
@@ -14,11 +14,14 @@ export interface NotificationEvent {
   tries: number;
 }
 
-/** A recipient from notification_audience() in SQL: the kid, or the parent of the kid. */
+/**
+ * A recipient from notification_audience() in SQL: the kid, the parent of the kid, or for news
+ * about an account the person themself.
+ */
 export interface Recipient {
   user_id: string;
-  recipient: 'kid' | 'parent';
-  kid_id: string;
+  recipient: 'kid' | 'parent' | 'self';
+  kid_id: string | null;
   kid_first_name: string | null;
 }
 
@@ -34,7 +37,8 @@ export type EventContext =
       score: number | null;
       max_score: number | null;
     }
-  | { kind: 'kid_signed_in'; kid_id: string };
+  | { kind: 'kid_signed_in'; kid_id: string }
+  | { kind: AccountNoticeKind };
 
 export interface NewNotification {
   user_id: string;

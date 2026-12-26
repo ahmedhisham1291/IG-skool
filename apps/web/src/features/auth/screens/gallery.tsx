@@ -14,6 +14,7 @@ import {
   mockConfirmLink,
   mockRemoveMethod,
   mockSendCode,
+  mockProvePhone,
   mockSetPassword,
   mockSignIn,
   mockStartPhone,
@@ -36,6 +37,11 @@ const totp: Method = { kind: 'totp' };
 const whatsapp: Method = {
   kind: 'whatsapp',
   maskedPhone: mockPhoneEnrolment.maskedPhone,
+};
+const phoneReset = {
+  request: mockSetPassword,
+  verify: mockProvePhone,
+  finish: mockSetPassword,
 };
 const resetActions = { request: mockSetPassword, verify: mockVerify };
 const sentTo = { step: 'code' as const, email: mockUsers.teacher.email };
@@ -166,6 +172,16 @@ export const authGallery: GalleryEntry[] = [
     />
   )),
   galleryEntry('reset-email', () => <ResetPasswordScreen actions={resetActions} configured />),
+  galleryEntry('reset-whatsapp', () => (
+    <ResetPasswordScreen
+      actions={{ ...resetActions, phone: phoneReset }}
+      configured
+      initialChannel="whatsapp"
+    />
+  )),
+  galleryEntry('sign-in-number', () => (
+    <SignInScreen action={mockSignIn} configured numberAction={mockSignIn} />
+  )),
   galleryEntry('reset-code', () => (
     <ResetPasswordScreen actions={resetActions} configured initial={sentTo} />
   )),

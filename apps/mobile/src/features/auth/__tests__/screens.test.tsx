@@ -3,6 +3,7 @@ import { strings } from '@/strings';
 import { SignInView } from '../screens/SignInScreen';
 import { SignUpView } from '../screens/SignUpScreen';
 import { TwoStepView } from '../screens/TwoStepScreen';
+import { ResetPasswordView } from '../screens/ResetPasswordScreen';
 import { EmailCodeView } from '../screens/EmailCodeScreen';
 import { SAMPLE_EMAIL, SAMPLE_PASSPHRASE, SAMPLE_SHORT_PASSWORD } from '../model/samples';
 
@@ -58,6 +59,51 @@ describe('SignInView', () => {
     expect(screen.getByText(words.signIn.failedAdult)).toBeTruthy();
     await fireEvent.press(screen.getByRole('tab', { name: words.signIn.student }));
     expect(props.onWhoChange).toHaveBeenCalledWith('kid');
+  });
+});
+
+describe('ways by WhatsApp (docs/adr/0130)', () => {
+  const reset = {
+    sentTo: null,
+    onSendCode: jest.fn(),
+    sending: false,
+    onSave: jest.fn(),
+    saving: false,
+    resendIn: 0,
+    error: null,
+  };
+
+  it('names WhatsApp nowhere while it is not offered', async () => {
+    await render(<ResetPasswordView {...reset} />);
+    expect(screen.queryByRole('tab')).toBeNull();
+    expect(screen.getByLabelText(words.reset.email)).toBeTruthy();
+  });
+
+  it('sends the reset code where the parent chooses', async () => {
+    await render(<ResetPasswordView {...reset} whatsappOn />);
+    await fireEvent.press(screen.getByRole('tab', { name: words.reset.whatsapp }));
+    await fireEvent.changeText(screen.getByLabelText(words.whatsapp.number), '+20 100 123 4821');
+    await fireEvent.press(screen.getByRole('button', { name: words.reset.send }));
+    await waitFor(() =>
+      expect(reset.onSendCode).toHaveBeenCalledWith({ kind: 'phone', phone: '+201001234821' }),
+    );
+  });
+
+  it('signs in with a number in the one field', async () => {
+    const props = signInProps();
+    await render(<SignInView {...props} who="adult" whatsappOn />);
+    await fireEvent.changeText(
+      screen.getByLabelText(words.signIn.emailOrNumber),
+      '+20 100 123 4821',
+    );
+    await fireEvent.changeText(screen.getByLabelText(words.signIn.password), 'x');
+    await fireEvent.press(screen.getByRole('button', { name: words.signIn.submit }));
+    await waitFor(() =>
+      expect(props.onAdultSubmit.mock.calls[0]?.[0]).toEqual({
+        identifier: { kind: 'phone', phone: '+201001234821' },
+        password: 'x',
+      }),
+    );
   });
 });
 

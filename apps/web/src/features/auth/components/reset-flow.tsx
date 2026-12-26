@@ -10,12 +10,16 @@ import { Notice } from '@/ui/notice';
 import { fail, type AuthFailure, type AuthResult } from '../model/failures';
 import type { ResetCodeInput } from '../model/schemas';
 import { AuthHeading } from './auth-frame';
+import { ChannelChoice, type ResetChannel } from './channel-choice';
 import { CodeForm } from './code-form';
+import { PhoneReset, type PhoneResetActions } from './phone-reset';
 import { ResetRequestForm, type ResetRequestAction } from './reset-request-form';
 
 export type ResetCodeAction = (input: ResetCodeInput) => Promise<AuthResult>;
 
 export interface ResetActions {
+  /** The ways by WhatsApp; absent while it is not offered. */
+  phone?: PhoneResetActions;
   request: ResetRequestAction;
   verify: ResetCodeAction;
 }
@@ -31,6 +35,7 @@ interface ResetFlowProps {
   /** For the gallery: start at a given step, or after a failed try. */
   initial?: ResetStep;
   initialFailure?: AuthFailure;
+  initialChannel?: ResetChannel;
 }
 
 /** "Forgot password?": the address, then the 6-digit code from the email. */
@@ -41,8 +46,11 @@ function ResetFlow({
   signInHref,
   initial,
   initialFailure,
+  initialChannel = 'email',
 }: ResetFlowProps) {
   const t = strings.auth.reset;
+  const [channel, setChannel] = useState<ResetChannel>(initialChannel);
+  const choice = actions.phone ? <ChannelChoice value={channel} onChange={setChannel} /> : null;
   const [state, setState] = useState<ResetStep>(initial ?? { step: 'email' });
   const [email, setEmail] = useState(state.step === 'code' ? state.email : '');
   const onThrow = useCallback(() => fail('network'), []);
@@ -58,10 +66,20 @@ function ResetFlow({
     </Link>
   );
 
+  if (actions.phone && channel === 'whatsapp') {
+    return (
+      <div className="flex flex-col">
+        <PhoneReset actions={actions.phone} siteKey={siteKey} choice={choice} />
+        {back}
+      </div>
+    );
+  }
+
   if (state.step === 'email') {
     return (
       <div className="flex flex-col">
-        <AuthHeading title={t.title} body={t.body} />
+        <AuthHeading title={t.title} body={actions.phone ? t.bodyChoice : t.body} />
+        {choice}
         {configured ? null : (
           <Notice tone="error" className="mb-6">
             {strings.auth.failures.not_configured}
