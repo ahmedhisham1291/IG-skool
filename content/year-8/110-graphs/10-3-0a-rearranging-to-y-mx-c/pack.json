@@ -4,16 +4,16 @@
   "lesson": {
     "title": "Rearranging to y = mx + c",
     "summary": "Rearrange an equation to read its gradient and intercept.",
-    "notes_md": "## Remember\n\nMake $y$ the subject first: write the line as **${y = mx + c}$**, then read the gradient $m$ and the intercept $c$.\n\n## Key points\n\n- Move the $x$ term to the other side: its sign changes.\n- Divide **every** term by the number in front of $y$.\n- Parallel lines have the same gradient.\n\n## Example\n\n${2y = 6x + 5}$: divide every term by $2$.\n\n${y = 3x + \\frac{5}{2}}$, so the gradient is $3$.\n\n## Watch out\n\n${3x + y = 8}$ gives ${y = -3x + 8}$: the gradient is $-3$, not $3$.\n",
+    "notes_md": "## Remember\n\nMake $y$ the subject first: write the line as **${y = mx + c}$**, then read the gradient $m$ and the intercept $c$.\n\n## Key points\n\n- Subtract the $x$ term from both sides.\n- Divide both sides by the number in front of $y$: divide **every** term.\n- Parallel lines have the same gradient.\n\n## Example\n\n${2y = 6x + 5}$: divide both sides by $2$.\n\n${y = 3x + \\frac{5}{2}}$, so the gradient is $3$.\n\n## Watch out\n\n${3x + y = 8}$ gives ${y = -3x + 8}$: the gradient is $-3$, not $3$.\n",
     "mistakes": [
       {
         "wrong_md": "${3x + y = 8}$ has gradient $3$.",
-        "why_md": "Moving ${3x}$ to the other side changes its sign.",
+        "why_md": "Subtract ${3x}$ from both sides first.",
         "right_md": "${y = -3x + 8}$, gradient $-3$."
       },
       {
         "wrong_md": "${2y = 6x + 5}$ has gradient $6$.",
-        "why_md": "Divide every term by $2$ first.",
+        "why_md": "Divide both sides by $2$ first.",
         "right_md": "${y = 3x + \\frac{5}{2}}$, gradient $3$."
       },
       {
@@ -31,7 +31,7 @@
       "answer_key": {
         "value": -3
       },
-      "solution_md": "Subtract $3x$ from both sides: $y = -3x + 8$. The gradient is $-3$. The answer $3$ forgets that $3x$ changes sign when it moves to the other side.",
+      "solution_md": "Subtract $3x$ from both sides: $y = -3x + 8$. The gradient is $-3$. The answer $3$ reads the number in front of $x$ before $3x$ is subtracted from both sides.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "rearranging", "gradient"]
@@ -61,7 +61,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Divide every term by $2$: $y = 3x + \\frac{5}{2}$, so the gradient is $3$. The parallel line also has gradient $3$: $y = 3x - 4$. The line $y = 6x + 1$ uses the $6$ before dividing.",
+      "solution_md": "Divide both sides by $2$: $y = 3x + \\frac{5}{2}$, so the gradient is $3$. The parallel line also has gradient $3$: $y = 3x - 4$. The line $y = 6x + 1$ uses the $6$ before dividing.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "rearranging", "parallel lines", "gradient"]
@@ -74,7 +74,7 @@
         "value": 0.25,
         "allow_fraction": true
       },
-      "solution_md": "Subtract $x$ from both sides: $-4y = -x + 8$. Divide every term by $-4$: $y = \\frac{1}{4}x - 2$. The gradient is $\\frac{1}{4} = 0.25$. The answer $1$ reads the number in front of $x$ before rearranging, and $-\\frac{1}{4}$ loses track of the signs.",
+      "solution_md": "Subtract $x$ from both sides: $-4y = -x + 8$. Divide both sides by $-4$: $y = \\frac{1}{4}x - 2$. The gradient is $\\frac{1}{4} = 0.25$. The answer $1$ reads the number in front of $x$ before rearranging, and $-\\frac{1}{4}$ loses track of the signs.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "rearranging", "multi-step", "gradient"]
@@ -82,29 +82,29 @@
     {
       "ref": "gi46-spare-parallel-claim",
       "type": "mcq",
-      "stem_md": "Ayten says the lines $y = 2x + 3$ and $2y = x + 3$ are parallel, because both have a $2$ and an $x$. Which statement is correct?",
+      "stem_md": "Aya says the lines $y = 2x + 3$ and $2y = x + 3$ are parallel, because both have a $2$ and an $x$. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Salma is right: both gradients are $2$."
+          "text_md": "Aya is right: both gradients are $2$."
         },
         {
           "id": "b",
-          "text_md": "Salma is wrong: the second line is $y = \\frac{1}{2}x + \\frac{3}{2}$, with gradient $\\frac{1}{2}$."
+          "text_md": "Aya is wrong: the second line is $y = \\frac{1}{2}x + \\frac{3}{2}$, with gradient $\\frac{1}{2}$."
         },
         {
           "id": "c",
-          "text_md": "Salma is wrong: the second line has gradient $1$."
+          "text_md": "Aya is wrong: the second line has gradient $1$."
         },
         {
           "id": "d",
-          "text_md": "Salma is right: both lines cross the $y$-axis at $3$."
+          "text_md": "Aya is right: both lines cross the $y$-axis at $3$."
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Divide every term of $2y = x + 3$ by $2$: $y = \\frac{1}{2}x + \\frac{3}{2}$. Its gradient is $\\frac{1}{2}$, and the first line has gradient $2$, so they are not parallel: they meet. The second line crosses the $y$-axis at $\\frac{3}{2}$, not $3$.",
+      "solution_md": "Divide both sides of $2y = x + 3$ by $2$: $y = \\frac{1}{2}x + \\frac{3}{2}$. Its gradient is $\\frac{1}{2}$, and the first line has gradient $2$, so they are not parallel: they meet. The second line crosses the $y$-axis at $\\frac{3}{2}$, not $3$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "parallel lines", "rearranging"]
@@ -117,7 +117,7 @@
         "value": -1.5,
         "allow_fraction": true
       },
-      "solution_md": "Subtract $3x$ from both sides: $2y = -3x + 12$. Divide every term by $2$: $y = -\\frac{3}{2}x + 6$. The gradient is $-\\frac{3}{2} = -1.5$. The answer $3$ reads the number before rearranging, and $-3$ forgets to divide by $2$.",
+      "solution_md": "Subtract $3x$ from both sides: $2y = -3x + 12$. Divide both sides by $2$: $y = -\\frac{3}{2}x + 6$. The gradient is $-\\frac{3}{2} = -1.5$. The answer $3$ reads the number before rearranging, and $-3$ forgets to divide by $2$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "rearranging", "multi-step", "gradient"]
@@ -129,7 +129,7 @@
       "answer_key": {
         "accepted": ["y = 2x - 3"]
       },
-      "solution_md": "Subtract $6x$ from both sides: $-3y = -6x + 9$. Divide every term by $-3$: $y = 2x - 3$. Check with $x = 0$: $6 \\times 0 - 3y = 9$ gives $y = -3$. Dividing $9$ by $3$ instead of $-3$ gives $y = 2x + 3$, which is wrong.",
+      "solution_md": "Subtract $6x$ from both sides: $-3y = -6x + 9$. Divide both sides by $-3$: $y = 2x - 3$. Check with $x = 0$: $6 \\times 0 - 3y = 9$ gives $y = -3$. Dividing $9$ by $3$ instead of $-3$ gives $y = 2x + 3$, which is wrong.",
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "rearranging", "multi-step"]
