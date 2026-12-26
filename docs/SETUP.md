@@ -98,6 +98,17 @@ Since W28 the adults' second step runs in our own Edge Functions (docs/adr/0026-
    4. Web hosting: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build time).
    5. Phone app: `EXPO_PUBLIC_TURNSTILE_SITE_KEY` and `EXPO_PUBLIC_WEB_URL` (the panel address; the app shows `<panel>/captcha` in a WebView). Both are needed, or the app sends no pass.
    Turn CAPTCHA on in Supabase only after the panel and an app build with the site key are live, or sign-in fails with "could not check that you are not a robot".
+   The two widgets exist since 26 December 2026 (site keys are public; read each secret key in Cloudflare, Turnstile, the widget, and never write it in this repository):
+
+   | Widget | Site key | For |
+   |---|---|---|
+   | "IG-Skool test" | `0x4AAAAAAHChJSqx-UEk2c5z` | the test project, its panel, expo.dev **Preview** |
+   | "IG-Skool production" | `0x4AAAAAAHChJgqHWlqf2fvf` | the production project, its panel, expo.dev **Production** |
+
+   The order, for test first and then for production:
+   1. Site key into the panel (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, then redeploy) and into expo.dev (`EXPO_PUBLIC_TURNSTILE_SITE_KEY`, with `EXPO_PUBLIC_WEB_URL`), then a new app build, installed by everyone who signs in.
+   2. Secret key next. Test: the Edge Function secret `TURNSTILE_SECRET_KEY` in Supabase. Production: the secret `TURNSTILE_SECRET_KEY` of the GitHub environment `production`; the "Production environment" workflow copies it to the functions **and switches CAPTCHA on in the same run**, also when a merge starts that run. So add it only when step 1 is live for families. From this step the functions already ask for the check.
+   3. CAPTCHA on, last. Test: Supabase, Authentication, Attack protection. Production: done by that workflow run.
 7. Edge Functions import `packages/shared` through a copy under `supabase/functions/_vendor` that `pnpm functions:sync` makes (W23). Run it before `supabase functions serve`, and deploy with `pnpm functions:deploy` (W37), which runs it and checks the copy; wherever this file says `supabase functions deploy`, use `pnpm functions:deploy` with the same arguments. See "Deploying the Edge Functions" below.
 8. Locally: `SUPABASE_AUTH_CAPTCHA_ENABLED=true TURNSTILE_SECRET_KEY=<secret> supabase start`, and put `TURNSTILE_SECRET_KEY` in `supabase/functions/.env`. Cloudflare's test keys (site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`) always pass; CI uses them.
 
