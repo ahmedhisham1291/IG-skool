@@ -221,7 +221,7 @@ check_migrations() {
     false) ;;
     *) fail 'The migrations the project has applied could not be read, so nothing was changed.' ;;
   esac
-  APPLIED="$applied" node tooling/migration-order/deployable.mjs "$SERVER_TARGET"
+  APPLIED="$applied" node tooling/migration-order/deployable.mjs "${SERVER_TARGET:-test}"
 }
 
 push_schema() {
