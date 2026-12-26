@@ -42,11 +42,12 @@ describe('legal documents', () => {
     }
   });
 
-  it('names the publisher and its contact email', () => {
+  it('names the person who operates the app and the contact email, and no company', () => {
     for (const doc of docs) {
       const words = documentTexts(doc).join(' ');
-      expect(words).toContain('vehiclecoders, Giza, Egypt');
-      expect(words).toContain('info@vehiclecoders.com');
+      expect(words).toContain('operated by Ahmed Hisham, an individual based in Giza, Egypt');
+      expect(words).toContain('support@ig-skool.com');
+      expect(words).not.toMatch(/registration number|\b(?:Ltd|LLC)\b/);
     }
   });
 

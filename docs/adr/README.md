@@ -114,3 +114,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0121](0121-production-follows-test.md) | Lessons, videos, labs and app updates follow test to production by themselves: one follower decides from GitHub's state (green test run of a merge, green CI, server first), one try per commit, every start covers all that differs |
 | [0123](0123-parent-account-rules.md) | The owner's password policy (8 characters, a capital, a special character, only good or very good), typed twice, leaked ones refused by Auth; where each rule is enforced; one verified WhatsApp number per account |
 | [0125](0125-first-store-release.md) | What the first store release hides (Apple and Google sign-in, the Learner 7 book) and how to bring each back |
+| [0126](0126-operated-by-a-person.md) | IG-Skool is operated by a person, not a company: the words and `support@ig-skool.com` in one place, a new consent version, the old trade name refused by the brand guard |

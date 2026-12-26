@@ -17,7 +17,7 @@ Google changes the console. If a question below is worded differently, answer it
 ## Store settings and listing
 
 - **Category**: Education. **Tags**: up to five education tags the console offers that fit maths lessons (for example "Math", "Education"); none naming an exam board.
-- **Contact details**: email `info@vehiclecoders.com`; website: the web panel address (`https://ig-skool.vercel.app` until a vehiclecoders.com address exists); phone optional.
+- **Contact details**: email `support@ig-skool.com`; website: the web panel address (`https://ig-skool.vercel.app` until an ig-skool.com address exists); phone optional.
 - **Main store listing**: app name `IG-Skool`, short description and full description from [`listing.md`](listing.md); app icon 512 by 512 (`apps/mobile/assets/images/icon.png` scaled down); feature graphic 1024 by 500; phone and tablet screenshots ([`listing.md`](listing.md), "Screenshots"). Do not write "for kids" or show cartoon characters: the listing describes a maths course for school years.
 
 ## Countries
@@ -28,7 +28,7 @@ Production, Countries / regions: **Egypt only**. The closed test track: Egypt to
 
 | Section | Answer |
 | --- | --- |
-| Privacy policy | `https://ig-skool.vercel.app/privacy` (the vehiclecoders.com address later, if the panel moves) |
+| Privacy policy | `https://ig-skool.vercel.app/privacy` (the ig-skool.com address later, if the panel moves) |
 | Ads | **No, my app does not contain ads** |
 | App access | "All or some functionality is restricted". Add one set of instructions: name "Review parent", user name and password of the review parent, and in "Any other information" the text of [`review-notes.md`](review-notes.md) with the values filled in. The review switch must be on during review (docs/RELEASE.md, step 7). |
 | Content rating | Section "Content rating" below |
@@ -44,7 +44,7 @@ Production, Countries / regions: **Egypt only**. The closed test track: Egypt to
 
 ## Content rating (IARC questionnaire)
 
-Email: `info@vehiclecoders.com`. Category: **Reference, News, or Educational**.
+Email: `support@ig-skool.com`. Category: **Reference, News, or Educational**.
 
 | Question | Answer |
 | --- | --- |

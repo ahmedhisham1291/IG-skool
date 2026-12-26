@@ -1,24 +1,28 @@
 // Terms of use. In force without a lawyer's review (the owner's decision, W55; docs/adr/0059),
 // written on the safe side under Egyptian law (W173, docs/adr/0104).
 // The review(...) notes are internal questions for a later legal review: the page never shows them.
+import { strings } from '@/strings';
 import { list, p, review, type LegalDocument } from './document';
+
+const { operator, email } = strings.publisher;
 
 export const termsOfUse: LegalDocument = {
   slug: 'terms',
   title: 'Terms of use',
-  summary: 'The agreement between families, teachers and vehiclecoders for using IG-Skool.',
-  version: '2026-12-26',
+  summary:
+    'The agreement between families, teachers and the operator of IG-Skool for using IG-Skool.',
+  version: '2026-12-27',
   sections: [
     {
       id: 'about',
       heading: 'About these terms',
       blocks: [
         p(
-          'These terms are an agreement between you and vehiclecoders, Giza, Egypt, for the IG-Skool phone app and web panel. This version applies from the date shown at the top of this page. The privacy policy explains how we handle personal data.',
+          `These terms are an agreement between you and ${operator} ("we"), who operates IG-Skool, for the IG-Skool phone app and web panel. This version applies from the date shown at the top of this page. The privacy policy explains how we handle personal data.`,
         ),
         p('IG-Skool is offered in Egypt.'),
         review(
-          'For the lawyer: confirm that "vehiclecoders" is the full legal name of the publisher, and whether its legal form, commercial registration number and full street address must be stated here.',
+          'For the lawyer: IG-Skool is operated by an individual, not a company. Confirm that the name is the full legal name, that the limits of liability still hold for an individual, and whether a full street address must be stated here.',
         ),
       ],
     },
@@ -43,7 +47,7 @@ export const termsOfUse: LegalDocument = {
           'The parent creates the accounts of their children, aged about 11 to 18 (Year 7 to Year 12), after accepting the guardian consent, and is responsible for how those accounts are used.',
           'Teachers get an account by invitation only.',
           'Keep your password and sign-in codes to yourself. Adults sign in with two steps. A child signs in only with a one-time code from the parent’s account; give it only to your own child.',
-          'Tell us at info@vehiclecoders.com if you think someone else has used your account.',
+          `Tell us at ${email} if you think someone else has used your account.`,
         ),
       ],
     },
@@ -65,7 +69,7 @@ export const termsOfUse: LegalDocument = {
       heading: 'Lessons and other content',
       blocks: [
         p(
-          'The lessons, videos, notes and questions belong to vehiclecoders or to those who licensed them to us. You may use them for the personal study of the children in your family, or, for teachers, with the classes you teach in IG-Skool.',
+          'The lessons, videos, notes and questions belong to us or to those who licensed them to us. You may use them for the personal study of the children in your family, or, for teachers, with the classes you teach in IG-Skool.',
         ),
         review(
           "For the lawyer: check the app's name and listing, the rules for children under 13 (Years 7 and 8), and that every lesson, video and question is owned or licensed.",
@@ -107,7 +111,7 @@ export const termsOfUse: LegalDocument = {
       heading: 'Law and disputes',
       blocks: [
         p(
-          'These terms are governed by the laws of the Arab Republic of Egypt. Please write to info@vehiclecoders.com first, so that we can try to settle any problem together. A dispute that cannot be settled that way goes to the competent courts of Giza, Egypt, unless Egyptian law gives you the right to go to another court.',
+          `These terms are governed by the laws of the Arab Republic of Egypt. Please write to ${email} first, so that we can try to settle any problem together. A dispute that cannot be settled that way goes to the competent courts of Giza, Egypt, unless Egyptian law gives you the right to go to another court.`,
         ),
         review(
           'For the lawyer: confirm the governing law, the choice of the courts of Giza, and whether Arabic versions of the terms are required.',
@@ -126,7 +130,7 @@ export const termsOfUse: LegalDocument = {
     {
       id: 'contact',
       heading: 'Contact',
-      blocks: [p('vehiclecoders, Giza, Egypt. Email: info@vehiclecoders.com.')],
+      blocks: [p(`IG-Skool is operated by ${operator}. Email: ${email}.`)],
     },
   ],
 };

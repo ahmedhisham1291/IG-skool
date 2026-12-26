@@ -1,28 +1,31 @@
 // Privacy policy. In force without a lawyer's review (the owner's decision, W55; docs/adr/0059),
 // written on the safe side (W173, docs/adr/0104): it names only what the code collects at launch.
 // The review(...) notes are internal questions for a later legal review: the page never shows them.
+import { strings } from '@/strings';
 import { list, p, review, type LegalDocument } from './document';
+
+const { operator, email } = strings.publisher;
 
 export const privacyPolicy: LegalDocument = {
   slug: 'privacy',
   title: 'Privacy policy',
   summary:
     'What IG-Skool collects about parents, children and teachers, why, who helps us run the service, how long we keep it, and how to see, correct or delete it.',
-  version: '2026-12-26',
+  version: '2026-12-27',
   sections: [
     {
       id: 'about',
       heading: 'About this policy',
       blocks: [
         p(
-          'IG-Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by vehiclecoders, Giza, Egypt ("we"), which decides how the data described here is used. This policy applies to the IG-Skool phone app and web panel; its version and date are shown at the top of this page.',
+          `IG-Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. IG-Skool is operated by ${operator} ("we"), who decides how the data described here is used. This policy applies to the IG-Skool phone app and web panel; its version and date are shown at the top of this page.`,
         ),
         p(
           'IG-Skool is offered in Egypt. Many of its users are children, so we collect as little as we can: only what the lessons, the progress and the safety of accounts need.',
         ),
-        p('Questions about privacy go to info@vehiclecoders.com.'),
+        p(`Questions about privacy go to ${email}.`),
         review(
-          'For the lawyer: confirm that "vehiclecoders" is the full legal name of the publisher, and whether its legal form, commercial registration number, full street address and a data protection officer must be stated here.',
+          'For the lawyer: IG-Skool is operated by an individual, not a company. Confirm that the name is the full legal name, that an individual may be the data controller on these words, and whether a full street address or a data protection officer must be stated here.',
         ),
       ],
     },
@@ -165,7 +168,7 @@ export const privacyPolicy: LegalDocument = {
           'Delete one child: in the app, open the child, then Remove under Manage. Their sign-in, progress and grades are deleted at once.',
           'See and correct: a parent sees each child’s details, progress and exam answers in the app, and changes names, the school year and the sign-in steps at any time.',
           'Turn push notifications and the weekly email off in Settings.',
-          'Without the app: write to info@vehiclecoders.com from the email address of the account to ask for a copy of your data, a correction, or the deletion of the account. We check that the request comes from the account holder before we act on it.',
+          `Without the app: write to ${email} from the email address of the account to ask for a copy of your data, a correction, or the deletion of the account. We check that the request comes from the account holder before we act on it.`,
         ),
         p(
           'After a deletion, the data is removed from the live service at once and from our backups when they expire, within 30 days. We keep only the record of important actions, which holds account identifiers that no longer lead to any person, and request counts for up to two days.',
@@ -186,7 +189,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Laws and your rights',
       blocks: [
         p(
-          "Egypt's Personal Data Protection Law (Law No. 151 of 2020) gives you rights over your data and your children's data: to know what we hold, to get a copy, to have it corrected or deleted, to withdraw your consent, and to object. Write to info@vehiclecoders.com to use them. We confirm that we received your request within six working days and then answer it as soon as we can.",
+          `Egypt's Personal Data Protection Law (Law No. 151 of 2020) gives you rights over your data and your children's data: to know what we hold, to get a copy, to have it corrected or deleted, to withdraw your consent, and to object. Write to ${email} to use them. We confirm that we received your request within six working days and then answer it as soon as we can.`,
         ),
         review(
           "For the lawyer: confirm the legal basis for each use of data, the licence or permit from the Personal Data Protection Center that processing children's data needs (the grace period of the executive regulations, Decree No. 816 of 2025, ended on 31 October 2026), whether a data protection officer must be appointed, the deadline for answering requests, and whether this policy must also be published in Arabic.",
@@ -205,7 +208,7 @@ export const privacyPolicy: LegalDocument = {
     {
       id: 'contact',
       heading: 'Contact',
-      blocks: [p('vehiclecoders, Giza, Egypt. Email: info@vehiclecoders.com.')],
+      blocks: [p(`IG-Skool is operated by ${operator}. Email: ${email}.`)],
     },
   ],
 };

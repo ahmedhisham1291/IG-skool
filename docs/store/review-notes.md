@@ -31,6 +31,6 @@ SCREENSHOTS
 The app blocks screenshots and screen recording to protect the lessons, so screenshots taken during review show a blank screen. This is intended.
 
 The app is free, has no purchases, no advertising and no tracking. Privacy policy: https://ig-skool.vercel.app/privacy
-Publisher: vehiclecoders, Giza, Egypt.
-Contact during review: <contact name>, <phone number>, info@vehiclecoders.com
+IG-Skool is operated by Ahmed Hisham, an individual based in Giza, Egypt.
+Contact during review: <contact name>, <phone number>, support@ig-skool.com
 ```

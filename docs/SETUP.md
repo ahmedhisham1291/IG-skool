@@ -279,7 +279,7 @@ The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (
 
 Follow [`store/app-store-checklist.md`](store/app-store-checklist.md) in App Store Connect; it pastes the texts and uploads the pictures from `docs/store/`. What only you can do:
 
-1. Decide the open items at the top of the checklist: seller name (personal or company account), the web addresses, the copyright line, the review contact phone and the review account email.
+1. Decide the open items at the top of the checklist: the web addresses, the copyright line, the review contact phone and the review account email.
 2. iPad support is on (docs/adr/0106): upload the iPad pictures too. Submit only a production build of version 1.0.0, never a 0.1.0 one.
 3. In production: `SECOND_STEP_KEY` set, the Twilio variables unset (no WhatsApp codes at launch), then the review switch secrets above, then create the review family (RELEASE.md, step 7).
 4. Resend: move to the **Pro** plan (resend.com, Settings, Billing; $20 a month for 50,000 emails in December 2026) before the public launch. The free plan stops at 100 emails a day, and every email sign-up and password reset is one email. The production script allows 500 sign-in emails an hour.
@@ -288,7 +288,7 @@ Follow [`store/app-store-checklist.md`](store/app-store-checklist.md) in App Sto
 
 ## Legal pages (W22)
 
-`/privacy` and `/terms` on the web panel are the texts the app launches with: the owner decided that no lawyer reviews them now (W55, [ADR 0059](adr/0059-legal-pages-in-force-without-review.md)). The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`; the publisher is vehiclecoders, Giza, Egypt, info@vehiclecoders.com. Make sure that inbox is read: it receives privacy and deletion requests. The `review(...)` notes in those files are internal and never shown; the open legal questions are listed in [`RELEASE.md`](RELEASE.md), step 1.
+`/privacy` and `/terms` on the web panel are the texts the app launches with: the owner decided that no lawyer reviews them now (W55, [ADR 0059](adr/0059-legal-pages-in-force-without-review.md)). The words are in `apps/web/src/features/legal/model/privacy.ts` and `terms.ts`; the operator is Ahmed Hisham, an individual based in Giza, Egypt, and the address is `support@ig-skool.com`; both are in `publisher` in `apps/web/src/strings.ts` (docs/adr/0126). **Before launch, make that address receive mail** (Email Routing is already on for ig-skool.com in Cloudflare: under Email, Email Routing, Routing rules, check that `support@ig-skool.com` forwards to a confirmed inbox you read), then send it a test email. It receives privacy and deletion requests. The `review(...)` notes in those files are internal and never shown; the open legal questions are listed in [`RELEASE.md`](RELEASE.md), step 1.
 
 No placeholder is left: W173 filled the governing law (Egypt, the courts of Giza) on the owner's decision of 16 December 2026 (ADR 0104). The tests fail if a placeholder comes back without being listed in `PLACEHOLDERS`.
 

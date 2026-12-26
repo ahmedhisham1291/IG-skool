@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(53);
+select plan(54);
 
 select tests.make_world();
 
@@ -170,7 +170,7 @@ select throws_ok($$ select * from public.admin_usage_summary() $$, '42501', null
 select tests.authenticate_as(tests.uid('parent1'));
 select is(
   (select value ->> 'version' from public.app_settings where key = 'consent.guardian'),
-  '2026-12-26-3',
+  '2026-12-26-4',
   'parents read the guardian consent text and version'
 );
 select tests.clear_authentication();
@@ -195,6 +195,12 @@ select isnt_empty(
        and text like '%every child can open every book%' and text like '%You can see this progress.%'
        and text not like '%of their school year%' and text not like '%teachers%' $$,
   'the consent of the first store release (W236) says every book and names no teachers'
+);
+select isnt_empty(
+  $$ select 1 from public.consent_texts where version = '2026-12-26-4' and text_sha256 is not null
+       and text like 'IG-Skool is operated by Ahmed Hisham, an individual based in Giza, Egypt. To give%'
+       and text like '%we keep only%' and text not ilike '%coders%' $$,
+  'the consent names the person who operates the app and no company (W237)'
 );
 select tests.authenticate_as(tests.uid('parent1'));
 select is_empty(
@@ -249,7 +255,7 @@ select tests.clear_authentication();
 select results_eq(
   $$ select action, actor_id, data #>> '{new,version}', data #>> '{new,length}', data ? 'text'
      from public.audit_log where entity = 'app_settings' and entity_id = 'consent.guardian'
-       and data #>> '{new,version}' not in ('2026-12-13', '2026-12-16', '2026-12-20', '2026-12-26', '2026-12-26-3') $$,
+       and data #>> '{new,version}' not in ('2026-12-13', '2026-12-16', '2026-12-20', '2026-12-26', '2026-12-26-3', '2026-12-26-4') $$,
   $$ values ('settings.update', tests.uid('admin'), 'v2', '9', false) $$,
   'a consent change is audited with its version and length, not its words'
 );

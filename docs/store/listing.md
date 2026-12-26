@@ -2,7 +2,7 @@
 
 Texts for the App Store and Google Play. Plain and honest: every line describes something the app does today. Compare the "Lessons today" line with the production panel (Content) before pasting: it must name only what is published there. Character counts are given where a store sets a limit.
 
-Publisher: vehiclecoders, Giza, Egypt, info@vehiclecoders.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
+Publisher: Ahmed Hisham, an individual, Giza, Egypt, support@ig-skool.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
 
 What is published: two books, for Years 8 and 9 (the Year 7 book is hidden until it has more lessons, docs/adr/0125). Finished lessons have notes and a quiz; only some have a video or an interactive lab yet, and lessons still being made are shown as "Coming soon", so the texts never promise a video or a lab in every lesson. A chapter may end with a timed chapter exam that opens when its lessons are completed. The app can hold Years 7 to 12, but the texts below promise only what is published; update the "Lessons today" line when other books are published. Adults' second step at launch is an authenticator app (no WhatsApp codes until Twilio is set up).
 

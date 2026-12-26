@@ -10,15 +10,15 @@ Launch configuration this checklist is written for: no WhatsApp codes (the Twili
 
 These are still open. Everything else below is decided.
 
-1. **Seller name.** The App Store shows the seller as the name of the Apple Developer account. Today that is your personal account, so your own legal name is shown, not "vehiclecoders". To show "vehiclecoders" you need an organisation account (company, D-U-N-S number: docs/RELEASE.md, steps 2 and 3) and to transfer the app. Decide: launch under your personal name now, or wait for a company account.
-2. **Web addresses.** Use now: privacy policy `https://ig-skool.vercel.app/privacy`, support `https://ig-skool.vercel.app/privacy#contact`, marketing: leave empty. If you set up the web panel on a vehiclecoders.com address, switch all three (for example `https://<that address>/privacy`) in App Information and in the version page; no new build is needed for that, but the phone app's own links follow `EXPO_PUBLIC_WEB_URL` and change only with a new build or update.
-3. **Copyright line.** Proposed: `2026 vehiclecoders` (Apple adds the © sign itself). Confirm it.
+1. **Seller name.** Decided: there is no company (docs/adr/0126), so the app goes out from your personal account and the App Store shows your own legal name as the seller. If it is spelled differently from "Ahmed Hisham" on the legal pages, tell the team.
+2. **Web addresses.** Use now: privacy policy `https://ig-skool.vercel.app/privacy`, support `https://ig-skool.vercel.app/privacy#contact`, marketing: leave empty. If you move the web panel to an ig-skool.com address, switch all three (for example `https://<that address>/privacy`) in App Information and in the version page; no new build is needed for that, but the phone app's own links follow `EXPO_PUBLIC_WEB_URL` and change only with a new build or update.
+3. **Copyright line.** Proposed: `2026 Ahmed Hisham` (Apple adds the © sign itself). Confirm it.
 4. **Review contact phone.** A phone number in international form (`+20 ...`) that you answer while the app is in review.
-5. **Review account email.** An address you read, used only for the review family, for example `review@vehiclecoders.com` if you can create it; otherwise any other address of yours.
+5. **Review account email.** An address you read, used only for the review family, for example `review@ig-skool.com` if you can create it; otherwise any other address of yours.
 
 Risk noted: no lawyer has reviewed the legal texts, the consent text or the store answers (your decision, 14 December 2026).
 
-Publisher details (given by you): name **vehiclecoders**, email **info@vehiclecoders.com**, address **Giza, Egypt**.
+Publisher details (given by you): **Ahmed Hisham**, an individual, email **support@ig-skool.com**, address **Giza, Egypt**. The address must receive mail before you submit (docs/SETUP.md, "Legal pages").
 
 ## Before you start
 
@@ -114,10 +114,10 @@ Where this comes from: docs/DATA_MAP.md, the app's code (`apps/mobile/src/lib/de
 | Promotional text (170 at most, optional) | listing.md, "App Store promotional text" |
 | Description (4000 at most) | listing.md, "Full description" |
 | Keywords (100 bytes at most) | listing.md, "App Store keywords" |
-| Support URL | `https://ig-skool.vercel.app/privacy#contact` (needs the owner, item 2). Apple requires that it leads to contact details: the privacy page's "Contact" section with info@vehiclecoders.com. |
+| Support URL | `https://ig-skool.vercel.app/privacy#contact` (needs the owner, item 2). Apple requires that it leads to contact details: the privacy page's "Contact" section with support@ig-skool.com. |
 | Marketing URL (optional) | Leave empty (needs the owner, item 2) |
 | Version | 1.0.0 (from the build) |
-| Copyright | `2026 vehiclecoders` (needs the owner, item 3) |
+| Copyright | `2026 Ahmed Hisham` (needs the owner, item 3) |
 | Routing app coverage file | None |
 | Build | Section 7 |
 | Game Center | Off |
@@ -129,7 +129,7 @@ Where this comes from: docs/DATA_MAP.md, the app's code (`apps/mobile/src/lib/de
 - **Sign-in required**: ticked.
 - **User name**: the review parent's email (needs the owner, item 5).
 - **Password**: the review parent's password.
-- **Contact**: first and last name: yours. Phone: needs the owner, item 4 (international form, with +). Email: `info@vehiclecoders.com`.
+- **Contact**: first and last name: yours. Phone: needs the owner, item 4 (international form, with +). Email: `support@ig-skool.com`.
 - **Notes** (4000 bytes at most): the text of `docs/store/review-notes.md`, with the values in angle brackets filled in. The fixed code is the `REVIEW_ACCOUNT_CODE` secret.
 - **Attachment**: none.
 

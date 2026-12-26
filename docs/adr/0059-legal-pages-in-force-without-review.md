@@ -6,7 +6,7 @@
 
 ## Context
 
-ADR 0022 made `/privacy` and `/terms` drafts until a lawyer reviewed them. The owner decided that no lawyer reviews them now and that the current texts, with the publisher's details (vehiclecoders, Giza, Egypt, info@vehiclecoders.com), are the ones the app launches with.
+ADR 0022 made `/privacy` and `/terms` drafts until a lawyer reviewed them. The owner decided that no lawyer reviews them now and that the current texts, with the publisher's details (since 26 December 2026 the ones of docs/adr/0126), are the ones the app launches with.
 
 ## Decision
 
