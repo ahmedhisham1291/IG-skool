@@ -38,6 +38,7 @@ A daily job (`prune-old-rows`, 02:41 UTC, W36) deletes rows past the period in a
 | `push_tickets` | `retention.push_tickets_days` | 2 | 1 |
 | `audit_log` | `retention.audit_log_days` | 730 | 365 |
 | `trial_memory` (old free-week memory of deleted families, no longer written: adr 0127) | none: its own `expires_at`, 12 months after the deletion | | |
+| `cron.job_run_details` (pg_cron's log of runs, counted as `cron_run_details`) | none: 7 days after the run ended | | |
 
 `rate_limits` windows older than two days go every 10 minutes with housekeeping. `audit_log` keeps at least a year so that second-step resets, deletions and role changes stay traceable; nothing in the functions reads it back. A value that is not a whole number falls back to the default.
 
