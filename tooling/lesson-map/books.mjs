@@ -2303,7 +2303,6 @@ export const BOOKS = [
                 'a',
                 'Bearings on a scale drawing',
                 'Use bearings and a scale to draw a journey and find a position.',
-                { from: P1 },
               ),
               L(
                 'b',
@@ -2355,13 +2354,11 @@ export const BOOKS = [
                 'a',
                 'Describing an enlargement',
                 'Find the scale factor and the centre of an enlargement.',
-                { from: P9 },
               ),
               L(
                 'b',
                 'Perimeter and area after enlarging',
                 'Say how perimeter and area change when a shape is enlarged.',
-                { from: P9 },
               ),
             ],
           },
