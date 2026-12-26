@@ -93,25 +93,3 @@ Deno.test(
     assert.ok(env.world.purgedAuthAudit.length > 0, 'the kids deleted so far are purged');
   },
 );
-
-Deno.test('delete-family: keeps the free weeks used under keyed hashes, no raw value', async () => {
-  const env = setup({ trialMemory: true });
-  env.billing.trialsUsed.set(IDS.parent1, 2);
-  env.world.identities.set(IDS.parent1, [{ provider: 'apple', subject: 'apple subject one' }]);
-  assert.equal((await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' })).status, 200);
-  const stored = [...env.billing.memory];
-  // The email, the Apple subject and the verified WhatsApp number.
-  assert.equal(stored.length, 3);
-  for (const [hash, row] of stored) {
-    assert.match(hash, /^[0-9a-f]{64}$/);
-    assert.equal(row.used, 2);
-  }
-  assert.doesNotMatch(JSON.stringify(stored), /parent1|example|apple subject|1001234821/);
-});
-
-Deno.test('delete-family: without TRIAL_MEMORY_KEY nothing is remembered', async () => {
-  const env = setup();
-  env.billing.trialsUsed.set(IDS.parent1, 2);
-  assert.equal((await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' })).status, 200);
-  assert.equal(env.billing.memory.size, 0);
-});

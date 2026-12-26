@@ -14,7 +14,6 @@ import { FakeLearning } from './fake_learning.ts';
 import { FakeBilling } from './fake_billing.ts';
 import { FakeWebBilling } from './fake_web_billing.ts';
 import { MockWebPaymentProvider } from '../web_payment_mock.ts';
-import { importTrialMemoryKey } from '../trial_memory.ts';
 import type {
   AuditEntry,
   AuthAdmin,
@@ -70,8 +69,6 @@ const PARENT1_TOTP_SEALED = await sealSecret(
   '10000000-0000-4000-8000-000000000005',
   PARENT1_TOTP_SECRET,
 );
-/** TRIAL_MEMORY_KEY of the tests: 32 bytes of plain words, not a real key. */
-export const TEST_TRIAL_MEMORY_KEY_B64 = btoa('a fixed memory key for the tests');
 /** The mock provider's webhook key in the tests: a phrase, not a secret. */
 export const MOCK_PROVIDER_SECRET = 'the mock provider signs with this phrase';
 export const PANEL_ORIGIN = 'https://panel.example.test';
@@ -90,8 +87,6 @@ function newId(): string {
 export class FakeWorld implements Store, AuthAdmin {
   profiles = new Map<string, Profile>();
   emails = new Map<string, string>();
-  /** Apple or Google identities by user. */
-  identities = new Map<string, { provider: string; subject: string }[]>();
   appMetadata = new Map<string, Record<string, string>>();
   /** `${user}|${session}` of verified_sessions rows. */
   verified = new Set<string>();
@@ -402,12 +397,6 @@ export class FakeWorld implements Store, AuthAdmin {
   getEmail(id: string) {
     return Promise.resolve(this.emails.get(id) ?? null);
   }
-  getSignInFacts(id: string) {
-    return Promise.resolve({
-      email: this.emails.get(id) ?? null,
-      identities: this.identities.get(id) ?? [],
-    });
-  }
   inviteTarget(email: string) {
     const id = [...this.emails].find(([, e]) => e.toLowerCase() === email.toLowerCase())?.[0];
     if (!id) return Promise.resolve(null);
@@ -456,8 +445,6 @@ export function setup(
     totp?: boolean;
     countryCodes?: string[];
     review?: { email: string; code: string };
-    /** Sets TRIAL_MEMORY_KEY. */
-    trialMemory?: boolean;
     /** Sets up the web payment route with the mock provider. */
     webPayments?: boolean;
   } = {},
@@ -501,8 +488,6 @@ export function setup(
     webPayments: options.webPayments
       ? { provider, environment: 'sandbox', returnOrigin: PANEL_ORIGIN }
       : null,
-    trialMemoryKey:
-      options.trialMemory === true ? importTrialMemoryKey(TEST_TRIAL_MEMORY_KEY_B64) : null,
     auth: world,
     verifyToken: world.verifyToken,
     sessions,

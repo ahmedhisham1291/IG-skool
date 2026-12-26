@@ -1022,9 +1022,9 @@ begin
       raise exception 'exam.default_max_attempts must be a whole number from 1 to 10' using errcode = '23514';
     end if;
   elsif new.key = 'family.max_kids' then
-    if jsonb_typeof(v) <> 'number' or (v #>> '{}')::numeric not between 1 and 8
+    if jsonb_typeof(v) <> 'number' or (v #>> '{}')::numeric not between 1 and 10
        or (v #>> '{}')::numeric <> trunc((v #>> '{}')::numeric) then
-      raise exception 'family.max_kids must be a whole number from 1 to 8' using errcode = '23514';
+      raise exception 'family.max_kids must be a whole number from 1 to 10' using errcode = '23514';
     end if;
   elsif new.key = 'consent.guardian' then
     if jsonb_typeof(v) <> 'object'
@@ -1988,7 +1988,7 @@ CREATE OR REPLACE FUNCTION "public"."family_max_kids"() RETURNS integer
   select coalesce(
     (select (s.value #>> '{}')::integer from public.app_settings s
      where s.key = 'family.max_kids' and jsonb_typeof(s.value) = 'number'),
-    8)
+    10)
 $$;
 
 
@@ -2052,9 +2052,6 @@ CREATE OR REPLACE FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-declare
-  v_used smallint;
-  v_until timestamptz := now() + interval '7 days';
 begin
   if not exists (
     select 1 from public.profiles k
@@ -2063,22 +2060,8 @@ begin
   ) then
     raise exception 'not a kid of this parent' using errcode = '22023';
   end if;
-  perform 1 from public.profiles p where p.id = p_parent for update;
-  insert into public.family_billing (parent_id, trials_used)
-  values (p_parent, coalesce((
-    select max(m.used) from public.trial_memory m
-    where m.hash = any(coalesce(p_memory, '{}')) and m.expires_at > now()), 0))
-  on conflict (parent_id) do nothing;
-  select f.trials_used into v_used from public.family_billing f where f.parent_id = p_parent for update;
-  if v_used >= 3 or exists (select 1 from public.entitlements e where e.user_id = p_kid and e.kind = 'trial') then
-    v_until := null;
-  else
-    update public.family_billing set trials_used = v_used + 1 where parent_id = p_parent;
-    insert into public.entitlements (user_id, subject_id, source, kind, starts_at, ends_at)
-    values (p_kid, null, 'free_week', 'trial', now(), v_until);
-  end if;
   perform public.recompute_family_access(p_parent);
-  return v_until;
+  return null;
 end;
 $$;
 
@@ -2086,7 +2069,7 @@ $$;
 ALTER FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) IS 'create-kid: the kid''s free week while the family has used fewer than 3, then the family''s paid places (adr 0085). Service role only.';
+COMMENT ON FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) IS 'Cancelled (adr 0127): gives nothing, only settles the family''s paid places. Service role only.';
 
 
 
@@ -3787,33 +3770,15 @@ ALTER FUNCTION "public"."release_rate_limit"("p_key" "text", "p_window_s" intege
 
 
 CREATE OR REPLACE FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_memory" "text"[]) RETURNS integer
-    LANGUAGE "plpgsql" SECURITY DEFINER
+    LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
-    AS $_$
-declare
-  v_used smallint := coalesce((select f.trials_used from public.family_billing f where f.parent_id = p_parent), 0);
-  v_count integer := 0;
-begin
-  delete from public.trial_memory m where m.expires_at <= now();
-  if v_used = 0 then
-    return 0;
-  end if;
-  insert into public.trial_memory (hash, used, expires_at)
-  select distinct h, v_used, now() + interval '12 months'
-  from unnest(coalesce(p_memory, '{}')) as h
-  where h ~ '^[0-9a-f]{64}$'
-  on conflict (hash) do update
-    set used = greatest(public.trial_memory.used, excluded.used), expires_at = excluded.expires_at;
-  get diagnostics v_count = row_count;
-  return v_count;
-end;
-$_$;
+    AS $$ select 0 $$;
 
 
 ALTER FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_memory" "text"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_memory" "text"[]) IS 'delete-family: keeps the family''s free weeks used under keyed hashes for 12 months (adr 0085). Service role only.';
+COMMENT ON FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_memory" "text"[]) IS 'Cancelled (adr 0127): remembers nothing. Service role only.';
 
 
 
@@ -3965,42 +3930,6 @@ $$;
 
 
 ALTER FUNCTION "public"."restore_kid_code"("p_code" "uuid") OWNER TO "postgres";
-
-
-CREATE OR REPLACE FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") RETURNS boolean
-    LANGUAGE "plpgsql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-declare
-  v_removed integer;
-begin
-  if not exists (
-    select 1 from public.profiles k
-    join public.profiles p on p.id = k.parent_id and p.role = 'parent'
-    where k.id = p_kid and k.role = 'kid' and k.parent_id = p_parent
-  ) then
-    raise exception 'not a kid of this parent' using errcode = '22023';
-  end if;
-  perform 1 from public.profiles p where p.id = p_parent for update;
-  perform 1 from public.family_billing f where f.parent_id = p_parent for update;
-  delete from public.entitlements e
-  where e.user_id = p_kid and e.kind = 'trial' and e.source = 'free_week';
-  get diagnostics v_removed = row_count;
-  if v_removed = 0 then
-    return false;
-  end if;
-  update public.family_billing f set trials_used = greatest(f.trials_used - 1, 0)
-  where f.parent_id = p_parent;
-  return true;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") IS 'create-kid, before it deletes a kid it could not finish: gives the kid''s free week back to the family (adr 0085). Service role only.';
-
 
 
 CREATE OR REPLACE FUNCTION "public"."revoke_sessions"("p_user" "uuid", "p_keep" "uuid" DEFAULT NULL::"uuid") RETURNS integer
@@ -8664,11 +8593,6 @@ GRANT ALL ON FUNCTION "public"."require_admin"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."restore_kid_code"("p_code" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."restore_kid_code"("p_code" "uuid") TO "service_role";
-
-
-
-REVOKE ALL ON FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."revoke_free_week"("p_parent" "uuid", "p_kid" "uuid") TO "service_role";
 
 
 

@@ -102,12 +102,12 @@ select isnt(
 -- Family kid limit --------------------------------------------------------------------------------
 select lives_ok(
   $$ select tests.create_user(gen_random_uuid(), 'kid', 't_fill_' || n, tests.uid('parent1'))
-     from generate_series(1, 6) as n $$,
-  'a family fills up to 8 kids'
+     from generate_series(1, 8) as n $$,
+  'a family fills up to 10 kids'
 );
 select throws_ok(
-  $$ select tests.create_user(gen_random_uuid(), 'kid', 't_fill_9', tests.uid('parent1')) $$,
-  '23514', null, 'a ninth kid is refused by the database'
+  $$ select tests.create_user(gen_random_uuid(), 'kid', 't_fill_11', tests.uid('parent1')) $$,
+  '23514', null, 'an eleventh kid is refused by the database'
 );
 select throws_ok(
   $$ update public.profiles set parent_id = tests.uid('parent1') where id = tests.uid('kid3') $$,

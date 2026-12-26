@@ -361,18 +361,18 @@ Deno.test('abuse: two create-kid calls at once at the family limit make one kid'
       school_year: 7,
       consent_text_version: version,
     });
-  for (let i = 0; i < 6; i++) assert.equal((await add(`fill${i}`)).status, 200);
+  for (let i = 0; i < 8; i++) assert.equal((await add(`fill${i}`)).status, 200);
   const both = await Promise.all([add('race_a'), add('race_b')]);
   assert.deepEqual(both.map((r) => r.status).sort(), [200, 409]);
   assert.equal(
     await sql(`select count(*) from public.profiles where parent_id = '${parent.id}'`),
-    '8',
+    '10',
   );
   assert.equal(
     await sql(
       `select count(*) from auth.users where raw_app_meta_data ->> 'parent_id' = '${parent.id}'`,
     ),
-    '8',
+    '10',
     'the refused call left no Auth user behind',
   );
 });

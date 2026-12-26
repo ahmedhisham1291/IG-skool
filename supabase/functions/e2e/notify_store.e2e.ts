@@ -63,10 +63,10 @@ Deno.test('notify store: closeAbandonedEvents closes only events at their last t
 
 const SEED_LESSON = '00000000-0000-4000-8300-000000000001';
 
-/** The family kid limit (family.max_kids, 8) holds for SQL inserts too: a trigger keeps it. */
-const KIDS_PER_FAMILY = 8;
+/** The family kid limit (family.max_kids, 10) holds for SQL inserts too: a trigger keeps it. */
+const KIDS_PER_FAMILY = 10;
 
-/** `kids` kids in families of eight, made by SQL as the database owner (no function, no email). */
+/** `kids` kids in families of ten, made by SQL as the database owner (no function, no email). */
 async function manyKids(kids: number): Promise<string> {
   const tag = unique('aud');
   const users = (rows: string) =>

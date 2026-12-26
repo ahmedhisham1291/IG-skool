@@ -55,7 +55,7 @@ A parent creates the family account and adds each child with a username, a first
 Private by design
 No advertising and no tracking. A child's account holds only a username, a first name and a school year. You can delete the whole family account, with all its data, from Settings in the app.
 
-Free during the launch period. If paid plans are added later, parents are told in advance and nothing is charged unless they choose a plan.
+IG-Skool is free to use.
 
 IG-Skool is an independent study aid. It is not made, approved or endorsed by any exam board, school or curriculum body.
 ```

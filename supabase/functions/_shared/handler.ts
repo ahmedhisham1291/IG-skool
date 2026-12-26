@@ -42,14 +42,12 @@ export interface Deps {
   secondStep: SecondStepDeps;
   /** Assessments, attempts and progress (W11). */
   learning: LearningStore;
-  /** Free weeks and family billing facts (adr 0085). */
+  /** Family billing facts and paid places (adr 0085). */
   billing: BillingStore;
   /** Plans, intents, subscriptions and payments of the web route (adr 0085). */
   webBilling: WebBillingStore;
   /** The web payment provider; null while WEB_PAYMENT_PROVIDER is not set up (feature off). */
   webPayments: WebPayments | null;
-  /** HMAC key of the free-week memory; null while TRIAL_MEMORY_KEY is not set (feature off). */
-  trialMemoryKey: Promise<CryptoKey> | null;
   auth: AuthAdmin;
   verifyToken: VerifyToken;
   /** Creates and ends sessions from the server (kid-sign-in). */

@@ -29,7 +29,6 @@ export const strings = {
     code_locked: 'Too many wrong tries. Ask for a new code.',
     last_step: 'Keep at least one second step. Add another one before removing this one.',
     unit_test_locked: 'Finish all the lessons in this unit to open the test.',
-    upgrade_required: 'Adding another child needs the next plan level. Move up in Plans first.',
     level_too_low: 'Choose a plan level that covers all your children.',
     too_many_kids: 'A plan covers up to 3 children. Remove a child first.',
     plan_elsewhere: 'Your plan is paid through Apple. Change it on the iPhone.',

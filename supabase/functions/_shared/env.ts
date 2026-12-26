@@ -96,11 +96,6 @@ export interface FunctionsEnv {
   muxUploadCorsOrigin: string;
   secondStep: SecondStepEnv;
   /**
-   * TRIAL_MEMORY_KEY, base64 of 32 bytes: the HMAC key of the free-week memory of deleted
-   * families (adr 0085). Null: nothing is remembered or looked up; everything else runs.
-   */
-  trialMemoryKey: string | null;
-  /**
    * The web payment route (adr 0085): WEB_PAYMENT_PROVIDER with its variables. Null while unset
    * or incomplete: billing-intent (web), web-checkout, web-change-plan, web-cancel and
    * web-billing-webhook then answer not_configured.
@@ -209,18 +204,6 @@ function webPaymentEnv(
   return { provider: 'mock', mockSecret, returnOrigin, environment: 'sandbox' };
 }
 
-function trialMemoryKey(
-  raw: Record<string, string | undefined>,
-  warnings: string[],
-): string | null {
-  const key = presentValue(raw.TRIAL_MEMORY_KEY)?.trim() ?? null;
-  if (key && !isKey32(key)) {
-    warnings.push('env.trial_memory_key_invalid');
-    return null;
-  }
-  return key;
-}
-
 /** The `default` key of SUPABASE_SECRET_KEYS, the JSON object of secret keys Supabase provides. */
 function platformSecretKey(value: string | undefined): string | undefined {
   const raw = presentValue(value);
@@ -269,7 +252,6 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
   const secondStep = parseSecondStep(raw, result.data.SUPABASE_URL, twilio !== null, warnings);
   return {
     secondStep,
-    trialMemoryKey: trialMemoryKey(raw, warnings),
     webPayment: webPaymentEnv(raw, result.data.SUPABASE_URL, warnings),
     warnings,
     supabaseUrl: result.data.SUPABASE_URL,
