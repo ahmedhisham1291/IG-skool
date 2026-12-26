@@ -87,7 +87,7 @@
       s += ink(t, aa + 0.6, 180, 608, 'Add the ends, then halve', { j: 1, size: 56 });
       Q.classes.forEach(([p, q], i) => {
         const o = { j: 1, size: 68, out: ab - 0.2 };
-        const y = 250 + i * 140;
+        const y = 220 + i * 125;
         s += ink(
           t,
           i ? tM[i] - 0.5 : aa + 0.6,
