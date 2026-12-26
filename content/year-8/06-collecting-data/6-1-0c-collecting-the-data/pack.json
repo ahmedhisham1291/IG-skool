@@ -3,246 +3,27 @@
   "version": 1,
   "lesson": {
     "title": "Collecting the data",
-    "summary": "Choose a method and design a data collection sheet or a fair question.",
-    "notes_md": "## Remember\n\nChoose a method, design a **data collection sheet** with a column for everything you need, ask **fair** questions, and **trial** it first.\n\n## Key points\n\n- Methods: questionnaire, interview, observation, measurement, or secondary data.\n- In a tally, each group of five marks is $5$.\n- A fair question does not push people to an answer.\n- Answer boxes must not overlap and must leave no gaps.\n\n## Example\n\nTally for bicycle: two groups of five and three single marks.\n\nFrequency: ${5 + 5 + 3 = 13}$.\n\n## Watch out\n\nCheck the total: the frequencies must add up to the number of people asked.\n",
+    "summary": "Choose a method and design a data collection sheet.",
+    "notes_md": "## Remember\n\nChoose a **method**, then make a **data collection sheet** with one column for each thing you need.\n\n## Key points\n\n- Questionnaire: people fill it in by themselves.\n- Interview: you ask the questions and write the answers.\n- Observations: you watch, count or time, and record it on a sheet.\n- Always say why your method is the best one.\n\n## Example\n\nQuestion: do boys or girls run faster?\n\nColumns: **boy or girl**, **time (s)**. One row for each runner.\n\n## Watch out\n\nIf a column is missing, one of your questions has no answer. If a column answers no question, leave it out.\n",
     "mistakes": [
       {
-        "wrong_md": "Count a tally group of five as $4$ marks.",
-        "why_md": "The crossing mark is the fifth mark.",
-        "right_md": "Each group is $5$: two groups and $3$ marks make $13$."
+        "wrong_md": "Use a questionnaire to find how many birds visit a garden.",
+        "why_md": "People would only guess. You need to watch and count.",
+        "right_md": "Make **observations** and record them on a sheet."
       },
       {
-        "wrong_md": "\"Everyone agrees school starts too early. Do you agree?\"",
-        "why_md": "It tells people what others think, so it is a leading question.",
-        "right_md": "\"What time do you think school should start?\""
+        "wrong_md": "A sheet with \"Name\" and \"Time\" to compare boys with girls.",
+        "why_md": "The name answers no question, and boy or girl is missing.",
+        "right_md": "Use the columns \"Boy or girl\" and \"Time\"."
       },
       {
-        "wrong_md": "Answer boxes \"$0$ to $2$\" and \"$2$ to $4$\" hours.",
-        "why_md": "An answer of $2$ fits both boxes.",
-        "right_md": "Use classes that do not overlap: ${0 \\le t < 2}$ and ${2 \\le t < 4}$."
+        "wrong_md": "\"I will use interviews.\"",
+        "why_md": "A choice needs a reason.",
+        "right_md": "\"I will use interviews, because I will get an answer from everyone.\""
       }
     ]
   },
   "questions": [
-    {
-      "ref": "q06-read-tally",
-      "type": "numeric",
-      "stem_md": "In a tally chart, the row for \"bicycle\" shows two groups of five marks and three single marks. What is the frequency for bicycle?",
-      "answer_key": {
-        "value": 13,
-        "units": ["pupils", "people", "children", "students"]
-      },
-      "solution_md": "Each group of five is $5$ marks: $5 + 5 = 10$. Then add the $3$ single marks: $10 + 3 = 13$. Counting each group as $4$ marks gives $11$, which is wrong: the crossing mark is the fifth.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "tally charts"]
-    },
-    {
-      "ref": "q07-total",
-      "type": "numeric",
-      "stem_md": "A data collection sheet for favourite fruit shows these frequencies: mango $7$, banana $9$, orange $5$, guava $3$. How many people were asked?",
-      "answer_key": {
-        "value": 24,
-        "units": ["pupils", "people", "children", "students"]
-      },
-      "solution_md": "Every person gives one answer, so add the frequencies: $7 + 9 + 5 + 3 = 24$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "tally charts"]
-    },
-    {
-      "ref": "q08-leading",
-      "type": "mcq",
-      "stem_md": "Which question is a leading question?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "How many hours did you sleep last night?"
-        },
-        {
-          "id": "b",
-          "text_md": "Which month is your birthday in?"
-        },
-        {
-          "id": "c",
-          "text_md": "Everyone agrees that homework is useful. Do you agree?"
-        },
-        {
-          "id": "d",
-          "text_md": "Which of these drinks do you like best: tea, juice or water?"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "Option c tells people what \"everyone\" thinks, which pushes them to agree: it is **leading**. The other questions are fair: they do not suggest an answer.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "questionnaires"]
-    },
-    {
-      "ref": "q09-overlap",
-      "type": "mcq",
-      "stem_md": "A question asks \"How many minutes do you spend reading each day?\" with the answer boxes $0$ to $15$, $15$ to $30$, $30$ to $45$, $45$ or more. What is the main problem?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The boxes overlap: an answer of $15$ or $30$ fits two boxes"
-        },
-        {
-          "id": "b",
-          "text_md": "There is a gap between the boxes"
-        },
-        {
-          "id": "c",
-          "text_md": "There is no box for more than $45$ minutes"
-        },
-        {
-          "id": "d",
-          "text_md": "The boxes are all the same width"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "The first box ends at $15$ and the next starts at $15$, so $15$ minutes fits both; so do $30$ and $45$. There is no gap, and \"$45$ or more\" covers long times. Equal widths are fine. Better boxes: less than $15$; $15$ or more but less than $30$; and so on.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "questionnaires"]
-    },
-    {
-      "ref": "q12-method",
-      "type": "mcq",
-      "stem_md": "Habiba wants to know how many cars pass her school gate between 7 and 8 in the morning. Which method is best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A questionnaire asking pupils how many cars they think pass"
-        },
-        {
-          "id": "b",
-          "text_md": "Observation: stand at the gate and tally each car that passes"
-        },
-        {
-          "id": "c",
-          "text_md": "Measure the length of the road"
-        },
-        {
-          "id": "d",
-          "text_md": "Look up the number of cars in Egypt on a website"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "To count cars at one place and time, watch and tally them: **observation**. Pupils' guesses are not reliable, the road's length does not count cars, and a figure for all of Egypt does not answer a question about one gate.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "methods", "context"]
-    },
-    {
-      "ref": "s03-tally-total",
-      "type": "numeric",
-      "stem_md": "A tally chart has three rows. Row one shows three groups of five and one mark. Row two shows one group of five and four marks. Row three shows two groups of five. How many answers are recorded altogether?",
-      "answer_key": {
-        "value": 35,
-        "units": ["answers", "pupils", "people"]
-      },
-      "solution_md": "Row one: $15 + 1 = 16$. Row two: $5 + 4 = 9$. Row three: $10$. Total: $16 + 9 + 10 = 35$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "tally charts", "multi-step"]
-    },
-    {
-      "ref": "s04-improve-question",
-      "type": "mcq",
-      "stem_md": "Which is the best way to improve the question \"Do you watch a lot of television?\"",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "\"You watch too much television, don't you?\""
-        },
-        {
-          "id": "b",
-          "text_md": "\"How many hours of television did you watch yesterday?\" with the boxes: less than $1$; $1$ or more but less than $2$; $2$ or more"
-        },
-        {
-          "id": "c",
-          "text_md": "\"How many hours of television did you watch yesterday?\" with the boxes: $0$ to $1$, $1$ to $2$, $2$ to $3$"
-        },
-        {
-          "id": "d",
-          "text_md": "\"Do you watch television?\""
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "The original is vague. Option b asks about a clear amount with boxes that do not overlap and cover every answer. Option a is leading, option c's boxes overlap at $1$ and $2$ and miss more than $3$ hours, and option d gives almost no information.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "questionnaires"]
-    },
-    {
-      "ref": "s06-will-it-answer",
-      "type": "mcq",
-      "stem_md": "Lina wants to know whether pupils in her school who play a sport sleep longer than pupils who do not. She asks $30$ pupils one question: \"Do you sleep well?\" (yes or no). Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Her data will answer the question, because $30$ pupils is enough"
-        },
-        {
-          "id": "b",
-          "text_md": "Her data cannot answer the question: she does not ask about sport, and \"sleep well\" does not give how long they sleep"
-        },
-        {
-          "id": "c",
-          "text_md": "Her data cannot answer the question, because yes or no answers are numerical"
-        },
-        {
-          "id": "d",
-          "text_md": "Her data will answer the question, because it is primary data"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "To compare the two groups she needs to know who plays a sport and how long each pupil sleeps. Her question gives neither: \"sleep well\" is vague. Asking more pupils or using primary data does not fix a question that collects the wrong data.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "reasoning", "methods", "explain"]
-    },
-    {
-      "ref": "q15-trial-purpose",
-      "type": "mcq",
-      "stem_md": "Before the real survey, Hazem tries his questionnaire on four pupils. Why is this a good idea?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "To find problems with his questions and improve them before he collects the real data"
-        },
-        {
-          "id": "b",
-          "text_md": "So that four answers are all he needs"
-        },
-        {
-          "id": "c",
-          "text_md": "To make his sample bigger"
-        },
-        {
-          "id": "d",
-          "text_md": "Because a trial gives secondary data"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "A small **trial** shows problems early, such as a question people read in different ways or answer boxes that overlap, so he can fix them before the real collection. Four pupils are far too few for the real results, a trial does not enlarge the sample, and data he collects himself are primary, not secondary.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "reasoning", "trial", "planning"]
-    },
     {
       "ref": "q16-interview",
       "type": "mcq",
@@ -250,252 +31,457 @@
       "options": [
         {
           "id": "a",
-          "text_md": "People read the questions and answer them by themselves"
+          "text_md": "People read the questions and fill in the answers by themselves"
         },
         {
           "id": "b",
-          "text_md": "You ask each person the questions and write down the answers"
-        },
-        {
-          "id": "c",
           "text_md": "You watch and count, without asking anyone"
         },
         {
-          "id": "d",
-          "text_md": "You use data that someone else has collected"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "In an interview **you** ask and write the answers. Option a is a questionnaire, c is an observation, and d is secondary data.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "methods"]
-    },
-    {
-      "ref": "e05-read-tally",
-      "type": "numeric",
-      "stem_md": "A tally in a data collection sheet shows four groups of five marks and two single marks. What is the frequency?",
-      "answer_key": {
-        "value": 22,
-        "units": ["pupils", "people", "children", "students"]
-      },
-      "solution_md": "Four groups of five: $4 \\times 5 = 20$. Add the $2$ single marks: $20 + 2 = 22$. Reading each group as $4$ marks gives $18$, which is wrong.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "tally charts"]
-    },
-    {
-      "ref": "e06-vague",
-      "type": "mcq",
-      "stem_md": "Which question is too vague to give useful answers?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "How many books did you read last month?"
-        },
-        {
-          "id": "b",
-          "text_md": "Do you read a lot?"
-        },
-        {
           "id": "c",
-          "text_md": "Which of these do you read most: books, comics or news?"
+          "text_md": "You ask each person the questions and write down the answers"
         },
         {
           "id": "d",
-          "text_md": "Did you visit the library last week?"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "\"A lot\" means different things to different people, so the answers cannot be compared: the question is **vague**. The other questions ask about a clear amount or a clear choice.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "questionnaires"]
-    },
-    {
-      "ref": "e08-count-tea",
-      "type": "numeric",
-      "stem_md": "Sixteen pupils were asked for their favourite drink. Their answers were: tea, juice, water, tea, tea, water, juice, tea, milk, water, tea, juice, tea, water, tea, milk. What is the frequency for tea?",
-      "answer_key": {
-        "value": 7,
-        "units": ["pupils", "people", "children", "students"]
-      },
-      "solution_md": "Tally each answer in order: tea gets a group of five and two more, so $7$. Check the total: tea $7$, juice $3$, water $4$, milk $2$, and $7 + 3 + 4 + 2 = 16$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "tally charts"]
-    },
-    {
-      "ref": "e11-tally-compare",
-      "type": "numeric",
-      "stem_md": "A data collection sheet shows how pupils come to school. Walk: two groups of five and one mark. Bus: one group of five and three marks. Car: one group of five. Metro: three marks. How many more pupils walk than come by car?",
-      "answer_key": {
-        "value": 6,
-        "units": ["pupils", "people", "children", "students"]
-      },
-      "solution_md": "Walk: $5 + 5 + 1 = 11$. Car: $5$. Difference: $11 - 5 = 6$. Bus ($8$) and metro ($3$) are not needed.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "tally charts", "multi-step"]
-    },
-    {
-      "ref": "e12-good-boxes",
-      "type": "mcq",
-      "stem_md": "Which set of answer boxes is best for the question \"How many hours did you sleep last night?\"",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$0$ to $6$, $6$ to $8$, $8$ to $10$"
-        },
-        {
-          "id": "b",
-          "text_md": "less than $6$, $7$ to $8$, $9$ to $10$, more than $10$"
-        },
-        {
-          "id": "c",
-          "text_md": "less than $6$; $6$ or more but less than $8$; $8$ or more but less than $10$; $10$ or more"
-        },
-        {
-          "id": "d",
-          "text_md": "less than $6$; $6$ or more but less than $8$; $8$ or more but less than $10$"
+          "text_md": "You try your questions on a few friends first"
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "In c every amount of sleep fits exactly one box. Option a overlaps at $6$ and $8$ and has no box above $10$. Option b leaves gaps, such as $6.5$ hours. Option d has no box for $10$ hours or more.",
+      "solution_md": "In an interview **you** ask and **you** write. When people fill in the answers by themselves it is a questionnaire, and watching and counting is making observations.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "questionnaires"]
+      "tags": ["level-1", "fluency", "methods"]
     },
     {
-      "ref": "e14-leading-day",
+      "ref": "cd01-questionnaire",
       "type": "mcq",
-      "stem_md": "Rahma writes: \"You agree that the school day is too long, don't you?\" What is wrong with this question?",
+      "stem_md": "Which of these describes a **questionnaire**?",
       "options": [
         {
           "id": "a",
-          "text_md": "It is leading: it pushes people to say yes"
+          "text_md": "You ask each person the questions and write down the answers"
         },
         {
           "id": "b",
-          "text_md": "It has overlapping answer boxes"
+          "text_md": "You watch and count, without asking anyone"
         },
         {
           "id": "c",
-          "text_md": "It asks for secondary data"
+          "text_md": "You time people with a stopwatch"
         },
         {
           "id": "d",
-          "text_md": "It asks for continuous data"
+          "text_md": "People read the questions and fill in the answers by themselves"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A questionnaire is filled in by the people **themselves**. When you ask and write it is an interview, and watching, counting or timing is making observations.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "cd02-observation",
+      "type": "mcq",
+      "stem_md": "Which of these describes making **observations**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "You watch and record what happens on a sheet"
+        },
+        {
+          "id": "b",
+          "text_md": "You ask each person what happened"
+        },
+        {
+          "id": "c",
+          "text_md": "People fill in a form about what happened"
+        },
+        {
+          "id": "d",
+          "text_md": "You ask a group of people to talk about what happened"
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "\"You agree..., don't you?\" tells people which answer is expected, so the question is **leading**. A fair version: \"Is the school day too long, too short or about right?\" It has no answer boxes, and opinions are not secondary or continuous data.",
+      "solution_md": "To observe is to **watch** and record: you count or time things yourself. In the other three, people tell you.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "questionnaires"]
+      "tags": ["level-1", "fluency", "methods"]
     },
     {
-      "ref": "e15-method-sleep",
+      "ref": "cd03-best-birds",
       "type": "mcq",
-      "stem_md": "Shahd wants to find out whether Year 8 pupils at her school eat breakfast before school. Which plan will best answer her question?",
+      "stem_md": "Yassin wants to know how many birds visit the school garden between $7$ and $8$ in the morning. Which method is best?",
       "options": [
         {
           "id": "a",
-          "text_md": "Ask her five best friends whether they like breakfast"
+          "text_md": "A questionnaire: ask students how many birds they think come"
         },
         {
           "id": "b",
-          "text_md": "Give a short questionnaire to pupils from every Year 8 class, asking what they ate before school last Monday"
+          "text_md": "Observations: watch the garden and count the birds"
         },
         {
           "id": "c",
-          "text_md": "Use a website about what adults eat for breakfast"
+          "text_md": "An interview: ask the gardener if he likes birds"
         },
         {
           "id": "d",
-          "text_md": "Ask Year 12 pupils what they ate before school last Monday"
+          "text_md": "A questionnaire: ask students to name their favourite bird"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Plan b asks the right people (a mix of Year 8 pupils from every class), about a normal school day (Monday), for a clear fact (what they ate). Five friends are too few and do not stand for the year group, and \"whether they like breakfast\" is not whether they eat it. Data about adults or about Year 12 do not answer a question about Year 8.",
+      "solution_md": "He needs a count at one place and time, so he should **watch and count**. Students can only guess, and liking birds does not give a number.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "methods", "context"]
+      "tags": ["level-1", "fluency", "methods"]
     },
     {
-      "ref": "e17-missing-frequency",
-      "type": "numeric",
-      "stem_md": "Twenty-five pupils chose a club. The frequencies were: chess $6$, art $9$, football unknown, music $4$. What is the frequency for football?",
-      "answer_key": {
-        "value": 6,
-        "units": ["pupils", "people", "children", "students"]
-      },
-      "solution_md": "The frequencies add up to the number of pupils, $25$. The known ones add to $6 + 9 + 4 = 19$. So football is $25 - 19 = 6$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "tally charts", "multi-step"]
-    },
-    {
-      "ref": "e22-two-boxes",
-      "type": "numeric",
-      "stem_md": "A questionnaire asks \"How many hours did you spend on games yesterday?\" with the boxes $0$ to $1$, $1$ to $2$, $2$ to $3$, $3$ or more. Ten pupils answered: $0.5$, $1$, $1.5$, $2$, $2$, $2.5$, $3$, $4$, $1$, $0$ hours. How many of these answers could be ticked in two different boxes?",
-      "answer_key": {
-        "value": 5,
-        "units": ["answers", "pupils"]
-      },
-      "solution_md": "An answer fits two boxes when it is where two boxes meet: $1$, $2$ or $3$. In the list: $1$, $2$, $2$, $3$, $1$. That is $5$ answers. $0$ fits only $0$ to $1$, and $4$ fits only $3$ or more. Better boxes would be: less than $1$; $1$ or more but less than $2$; and so on.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-3", "find the mistake", "questionnaires", "multi-step"]
-    },
-    {
-      "ref": "e23-gym",
+      "ref": "cd04-best-steps",
       "type": "mcq",
-      "stem_md": "Sherif wants to know how often adults in his town exercise. He asks $40$ people at a gym, and $38$ say they exercise every week. He says: \"So almost every adult in my town exercises every week.\" What is the main problem with his method?",
+      "stem_md": "Hadeer wants to know how long the lights at a crossing stay green. Which method is best?",
       "options": [
         {
           "id": "a",
-          "text_md": "He asked too many people"
+          "text_md": "A questionnaire: ask drivers how long they think it is"
         },
         {
           "id": "b",
-          "text_md": "People at a gym are likely to exercise, so they do not stand for all adults in the town"
+          "text_md": "An interview: ask people if the lights are too slow"
         },
         {
           "id": "c",
-          "text_md": "He should have used secondary data, because primary data are always wrong"
+          "text_md": "Observations: time the lights with a stopwatch"
         },
         {
           "id": "d",
-          "text_md": "The data are continuous, so he cannot count them"
+          "text_md": "A questionnaire: ask students how they travel"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "She needs times, so she should **observe** the lights and time them. People would only guess, or tell her what they feel.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "cd05-best-bin",
+      "type": "mcq",
+      "stem_md": "Ahmed wants to know how many students use the recycling bin at break. Which method is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A questionnaire: ask students if recycling is good"
+        },
+        {
+          "id": "b",
+          "text_md": "An interview: ask the cleaner what the bin is made of"
+        },
+        {
+          "id": "c",
+          "text_md": "A questionnaire: ask teachers how big the bin should be"
+        },
+        {
+          "id": "d",
+          "text_md": "Observations: stand near the bin and count"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "He needs to know what students **do**, so he should watch and count. The other plans collect opinions or facts about the bin, not the number of students who use it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "cd06-ask-opinion",
+      "type": "mcq",
+      "stem_md": "Talia wants to know what students think of the new playground. Which method can give her this data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Interview some of the students"
+        },
+        {
+          "id": "b",
+          "text_md": "Count the students in the playground"
+        },
+        {
+          "id": "c",
+          "text_md": "Measure the length of the playground"
+        },
+        {
+          "id": "d",
+          "text_md": "Time how long the break lasts"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "An **opinion** is in a person's head, so she has to question people, in an interview or with a questionnaire. Counting, measuring and timing do not tell her what anyone thinks.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "cd07-ask-dream-trip",
+      "type": "mcq",
+      "stem_md": "Yassir wants to know where families would like to go on holiday. Which method can give him this data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Count the cars outside each house"
+        },
+        {
+          "id": "b",
+          "text_md": "Give some families a short questionnaire"
+        },
+        {
+          "id": "c",
+          "text_md": "Measure how far the sea is"
+        },
+        {
+          "id": "d",
+          "text_md": "Time how long people wait for a bus"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "His data come only from people at a gym, who are more likely than others to exercise. The people asked must fit the question: adults across the town. $40$ people is not too many, primary data are not always wrong, and \"how often\" here is counted, not continuous.",
+      "solution_md": "He needs to know what people **want**, so he must question them. A questionnaire does this. Counting, measuring and timing give other data.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "methods", "find the mistake"]
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "cd08-ask-story",
+      "type": "mcq",
+      "stem_md": "Noha wants to know which story children liked best at a reading day. Which method can give her this data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Time how long each story takes"
+        },
+        {
+          "id": "b",
+          "text_md": "Count the pages of each story"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask each child which story they liked best"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure the height of each book"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Only the children know which story they **liked**, so she must ask them. Times, pages and heights say nothing about what they liked.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "cd09-adv-interview",
+      "type": "mcq",
+      "stem_md": "Omar can use interviews or a questionnaire to ask $40$ students about sport. Which is an **advantage** of interviews?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They take less time than a questionnaire"
+        },
+        {
+          "id": "b",
+          "text_md": "He does not have to speak to anyone"
+        },
+        {
+          "id": "c",
+          "text_md": "He does not have to choose a sample"
+        },
+        {
+          "id": "d",
+          "text_md": "He is more likely to get an answer from everyone"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "In an interview he asks each student himself, so he can **get an answer from everyone**. Interviews usually take longer, not less time, and he still needs a sample.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cd10-adv-questionnaire",
+      "type": "mcq",
+      "stem_md": "Layla can use interviews or a questionnaire to ask $80$ parents about school trips. Which is an **advantage** of a questionnaire?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It takes less of her time than $80$ interviews"
+        },
+        {
+          "id": "b",
+          "text_md": "She is sure to get an answer from everyone"
+        },
+        {
+          "id": "c",
+          "text_md": "She can ask each parent to explain an answer"
+        },
+        {
+          "id": "d",
+          "text_md": "She does not need to write any questions"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Parents fill in a questionnaire **by themselves**, so she saves the time of $80$ interviews. Some parents may not answer, and she is not there to ask for more. She still has to write the questions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cd11-adv-interview-explain",
+      "type": "mcq",
+      "stem_md": "Eslam wants to know why students like or do not like the school shop. Which is an **advantage** of interviews here?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They are the quickest way to ask many students"
+        },
+        {
+          "id": "b",
+          "text_md": "He can ask students to explain their answers"
+        },
+        {
+          "id": "c",
+          "text_md": "Students can answer them at home on paper"
+        },
+        {
+          "id": "d",
+          "text_md": "He can finish without asking any questions"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "He is with each student, so when an answer is not clear he can **ask for more**. Interviews are slower than a questionnaire, and answering at home on paper describes a questionnaire.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cd12-dis-interview",
+      "type": "mcq",
+      "stem_md": "Aya plans to interview $100$ students, one at a time. Which is a **disadvantage** of her method?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She will not hear what students think"
+        },
+        {
+          "id": "b",
+          "text_md": "The students must write the answers"
+        },
+        {
+          "id": "c",
+          "text_md": "It will take a long time"
+        },
+        {
+          "id": "d",
+          "text_md": "She will get no answers at all"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A hundred interviews, one at a time, **take long**. She does hear what students think, and she writes the answers herself.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cd13-dis-questionnaire",
+      "type": "mcq",
+      "stem_md": "Hussein sends a questionnaire home to $100$ families. Which is a **disadvantage** of his method?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He has to visit every home to ask"
+        },
+        {
+          "id": "b",
+          "text_md": "Every family must answer at the same time"
+        },
+        {
+          "id": "c",
+          "text_md": "He cannot use more than one question"
+        },
+        {
+          "id": "d",
+          "text_md": "Some families may not send it back"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "People fill it in by themselves, so some may **not answer**. He does not have to visit anyone, and a questionnaire can have several questions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cd14-dis-questionnaire-clear",
+      "type": "mcq",
+      "stem_md": "Rehab gives young children a questionnaire to fill in alone. Which is a **disadvantage** of her method?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nobody is there to explain a question"
+        },
+        {
+          "id": "b",
+          "text_md": "She has to write down every answer herself"
+        },
+        {
+          "id": "c",
+          "text_md": "It takes longer than interviewing each child"
+        },
+        {
+          "id": "d",
+          "text_md": "She will hear only what one child thinks"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "With a questionnaire people work **by themselves**, so nobody explains a question they do not understand. For young children an interview may be better. The children write the answers, not Rehab.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "advantages and disadvantages"]
     },
     {
       "ref": "e25-missing-column",
       "type": "mcq",
-      "stem_md": "Dina predicts: \"Girls spend more time on homework than boys.\" Her data collection sheet has two columns: \"Year group\" and \"Minutes of homework last night\". What must she add so that her data can test the prediction?",
+      "stem_md": "Nadeen wants to know: \"Do girls spend more time drawing than boys?\" Her data collection sheet has two columns: \"Year group\" and \"Minutes of drawing last week\". What must she add?",
       "options": [
         {
           "id": "a",
-          "text_md": "A column for each pupil's name"
+          "text_md": "A column for each student's name"
         },
         {
           "id": "b",
@@ -503,54 +489,780 @@
         },
         {
           "id": "c",
-          "text_md": "A column for each pupil's favourite subject"
+          "text_md": "A column for each student's favourite colour"
         },
         {
           "id": "d",
-          "text_md": "Nothing: the sheet can already test the prediction"
+          "text_md": "Nothing: the sheet has all she needs"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The prediction compares **girls and boys**, so each row must say whether the pupil is a boy or a girl. Without it she cannot split the minutes into the two groups. Names are not needed, favourite subject is not in the prediction, and as it is the sheet cannot compare boys and girls.",
+      "solution_md": "She compares **girls with boys**, so the sheet must show who is a boy and who is a girl. A name or a favourite colour does not answer her question.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "data collection sheet", "planning"]
+      "tags": ["level-2", "reasoning", "data collection sheet"]
+    },
+    {
+      "ref": "cd15-missing-age",
+      "type": "mcq",
+      "stem_md": "Mahmoud wants to know: \"Do older people buy more fruit than younger people?\" His sheet has two columns: \"Type of fruit\" and \"Number of pieces\". What must he add?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A column for the price of the fruit"
+        },
+        {
+          "id": "b",
+          "text_md": "A column for the name of the buyer"
+        },
+        {
+          "id": "c",
+          "text_md": "A column for age"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the sheet has all he needs"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "He compares **older with younger** people, so he needs a column for age. A price or a name does not help him compare ages.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet"]
+    },
+    {
+      "ref": "cd16-missing-day",
+      "type": "mcq",
+      "stem_md": "Hana wants to know: \"Is the pool busier on Friday than on Sunday?\" Her sheet has one column: \"Number of swimmers\". What must she add?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A column for the name of each swimmer"
+        },
+        {
+          "id": "b",
+          "text_md": "A column for the depth of the pool"
+        },
+        {
+          "id": "c",
+          "text_md": "Nothing: the sheet has all she needs"
+        },
+        {
+          "id": "d",
+          "text_md": "A column for the day"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Without **the day** she cannot tell which numbers belong to Friday and which to Sunday. Names and depths do not answer her question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet"]
+    },
+    {
+      "ref": "cd17-extra-column-name",
+      "type": "mcq",
+      "stem_md": "Youssef wants to know how often students visit the museum, and whether it changes with age. His sheet has the columns \"Name\", \"Age\" and \"Visits last year\". Which column does he not need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Name"
+        },
+        {
+          "id": "b",
+          "text_md": "Age"
+        },
+        {
+          "id": "c",
+          "text_md": "Visits last year"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "He needs the visits for the first question and the age for the second. The **name** answers neither, so he can leave it out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "data collection sheet"]
+    },
+    {
+      "ref": "cd18-extra-column-phone",
+      "type": "mcq",
+      "stem_md": "Hadeer wants to know how far students throw a ball, and whether boys throw further than girls. Her sheet has the columns \"Boy or girl\", \"Distance (m)\" and \"Phone number\". Which column does she not need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Boy or girl"
+        },
+        {
+          "id": "b",
+          "text_md": "Phone number"
+        },
+        {
+          "id": "c",
+          "text_md": "Distance (m)"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The distance answers the first question, and boy or girl lets her compare. The **phone number** answers neither, so she should leave it out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "data collection sheet"]
+    },
+    {
+      "ref": "cd19-extra-column-shirt",
+      "type": "mcq",
+      "stem_md": "Mohamed wants to know how long customers wait at a juice shop, and whether they wait longer in the evening. His sheet has the columns \"Time of day\", \"Waiting time (min)\" and \"Colour of shirt\". Which column does he not need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Time of day"
+        },
+        {
+          "id": "b",
+          "text_md": "Waiting time (min)"
+        },
+        {
+          "id": "c",
+          "text_md": "Colour of shirt"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The waiting time answers the first question, and the time of day lets him compare the evening with other times. The **colour of the shirt** answers neither.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "data collection sheet"]
+    },
+    {
+      "ref": "cd20-better-sheet-swim",
+      "type": "mcq",
+      "stem_md": "Ahmed asks: \"How many lengths do swimmers swim?\", \"Do women swim more than men?\" and \"Do people swim more in the morning?\" Which columns make the best data collection sheet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Lengths; name; time of day"
+        },
+        {
+          "id": "b",
+          "text_md": "Lengths; man or woman; name"
+        },
+        {
+          "id": "c",
+          "text_md": "Name; age; favourite stroke"
+        },
+        {
+          "id": "d",
+          "text_md": "Lengths; man or woman; time of day"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "One column for each thing the questions need: the **lengths**, **man or woman**, and the **time of day**. A name answers none of the questions, and each of the other sheets leaves one question with no answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "linked questions"]
+    },
+    {
+      "ref": "cd21-better-sheet-read",
+      "type": "mcq",
+      "stem_md": "Talia asks: \"How many pages do students read in a week?\", \"Do older students read more?\" and \"Do they read on paper or on a screen?\" Which columns make the best data collection sheet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Pages; age; paper or screen"
+        },
+        {
+          "id": "b",
+          "text_md": "Pages; name; paper or screen"
+        },
+        {
+          "id": "c",
+          "text_md": "Pages; age; title of the book"
+        },
+        {
+          "id": "d",
+          "text_md": "Name; age; favourite writer"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The three questions need the **pages**, the **age**, and **paper or screen**. A name, a title or a favourite writer answers none of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "linked questions"]
+    },
+    {
+      "ref": "cd22-better-sheet-bus",
+      "type": "mcq",
+      "stem_md": "Yassir watches buses at a stop. He asks: \"How many people get on each bus?\", \"Are the buses fuller in the morning?\" and \"Which bus number is the busiest?\" Which columns make the best data collection sheet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "People getting on; colour of bus; bus number"
+        },
+        {
+          "id": "b",
+          "text_md": "People getting on; time of day; bus number"
+        },
+        {
+          "id": "c",
+          "text_md": "People getting on; time of day; driver's name"
+        },
+        {
+          "id": "d",
+          "text_md": "Bus number; colour of bus; weather"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The questions need the **people getting on**, the **time of day** and the **bus number**. The colour, the driver and the weather answer none of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "linked questions"]
+    },
+    {
+      "ref": "cd23-test-sheet-unit",
+      "type": "mcq",
+      "stem_md": "Omar tests his sheet on three friends. In the column \"Time on phone\" one writes $2$, one writes $90$ and one writes \"a lot\". How should he improve the column?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add a column for the name of each friend"
+        },
+        {
+          "id": "b",
+          "text_md": "Take the column out of the sheet"
+        },
+        {
+          "id": "c",
+          "text_md": "Change the heading to \"Time on phone (minutes)\""
+        },
+        {
+          "id": "d",
+          "text_md": "Ask more friends to fill in the same column"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The friends did not know the **unit**: $2$ hours, $90$ minutes and \"a lot\" cannot be compared. With \"(minutes)\" in the heading everyone writes the same kind of answer. The same column with more friends gives the same trouble.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "trial"]
+    },
+    {
+      "ref": "cd24-test-sheet-other",
+      "type": "mcq",
+      "stem_md": "Noha tests her sheet. The column \"How do you come to the club?\" lets people tick only \"walk\" or \"car\". Her cousin comes by metro. How should she improve the sheet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask her cousin to tick \"car\" on the sheet"
+        },
+        {
+          "id": "b",
+          "text_md": "Leave her cousin out of the test"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask only people who walk or come by car"
+        },
+        {
+          "id": "d",
+          "text_md": "Add \"metro\", \"bus\" and \"other\" as choices"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Every answer needs a place on the sheet, so she should **add the missing choices**. Ticking a wrong answer or leaving people out gives data that is not true.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "trial"]
+    },
+    {
+      "ref": "cd25-test-sheet-fast",
+      "type": "mcq",
+      "stem_md": "Eslam tests his plan to record the colour, the number and the speed of every bike that passes. The bikes pass too fast and he misses most of them. How should he improve his plan?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Get friends to record one thing each"
+        },
+        {
+          "id": "b",
+          "text_md": "Write down guesses for the bikes he misses"
+        },
+        {
+          "id": "c",
+          "text_md": "Record only the slow bikes"
+        },
+        {
+          "id": "d",
+          "text_md": "Carry on in the same way for longer"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The test shows that one person cannot record everything in time. With **helpers**, each one watches for one thing. Guesses are not data, and recording only slow bikes leaves out the fast ones.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "trial"]
+    },
+    {
+      "ref": "cd26-method-type-plants",
+      "type": "mcq",
+      "stem_md": "How would you collect data to answer \"How much do bean plants grow in a week?\", and what type of data is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Measure the plants on a sheet each week: discrete"
+        },
+        {
+          "id": "b",
+          "text_md": "Measure the plants on a sheet each week: continuous"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask people with a questionnaire: categorical"
+        },
+        {
+          "id": "d",
+          "text_md": "Count the plants in the garden: discrete"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Growth is a length, so you **measure** it yourself and record it on a sheet. A length is measured, so it is **continuous**. The number of plants does not say how much they grow.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "types of data"]
+    },
+    {
+      "ref": "cd27-method-type-dice",
+      "type": "mcq",
+      "stem_md": "How would you collect data to answer \"How many friends come to each student's birthday party?\", and what type of data is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask students with a questionnaire: continuous"
+        },
+        {
+          "id": "b",
+          "text_md": "Watch every party and time it: continuous"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask students with a questionnaire: discrete"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask students for their favourite cake: categorical"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Each student knows the number, so **ask** them, for example with a questionnaire. Friends are counted, so the data are **discrete**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "types of data"]
+    },
+    {
+      "ref": "cd28-method-type-kite",
+      "type": "mcq",
+      "stem_md": "How would you collect data to answer \"Which seat do people choose first on an empty bus: front, middle or back?\", and what type of data is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Watch and record the seat each person chooses: continuous"
+        },
+        {
+          "id": "b",
+          "text_md": "Measure the length of the bus: continuous"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask the driver how many seats there are: discrete"
+        },
+        {
+          "id": "d",
+          "text_md": "Watch and record the seat each person chooses: categorical"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "You can **observe** what people do and write front, middle or back. These are words, so the data are **categorical**. The length of the bus and the number of seats do not answer the question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "types of data"]
+    },
+    {
+      "ref": "e15-method-sleep",
+      "type": "mcq",
+      "stem_md": "Hadeer wants to find out whether Year 8 students at her school eat breakfast before school. Which plan will best answer her question?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Give a short questionnaire to students from every Year 8 class"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask her five best friends whether they like breakfast"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask Year 12 students what they eat before school"
+        },
+        {
+          "id": "d",
+          "text_md": "Count the students who arrive at school early"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The question is about **Year 8**, so students from every Year 8 class should answer it. Five friends are too few, Year 12 is a different group, and arriving early does not show who ate breakfast.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "x6-cd-lift",
+      "type": "mcq",
+      "stem_md": "Omar wants to find out how long people wait for the lift in a tall building. Which plan will best answer his question?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask his five best friends whether they like lifts"
+        },
+        {
+          "id": "b",
+          "text_md": "Time the wait of different people and record it on a sheet"
+        },
+        {
+          "id": "c",
+          "text_md": "Count the floors of the building"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask people which floor they live on"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The question asks **how long**, so he should observe and time the waits. Liking lifts, the number of floors and where people live do not give a waiting time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "x6-cd-sheet-goals",
+      "type": "mcq",
+      "stem_md": "Layla asks: \"How many goals do players score?\" and \"Do players who train more score more goals?\" Which columns should her data collection sheet have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Goals; name"
+        },
+        {
+          "id": "b",
+          "text_md": "Hours of training; shirt number"
+        },
+        {
+          "id": "c",
+          "text_md": "Goals; hours of training"
+        },
+        {
+          "id": "d",
+          "text_md": "Goals; favourite team"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The questions need the **goals** and the **hours of training** of each player. A name, a shirt number or a favourite team answers neither question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "linked questions"]
+    },
+    {
+      "ref": "x6-cd-sheet-cafe",
+      "type": "mcq",
+      "stem_md": "Youssef asks: \"How much do customers spend at a café?\" and \"Do groups spend more than people on their own?\" Which columns should his data collection sheet have?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Money spent; name"
+        },
+        {
+          "id": "b",
+          "text_md": "Number of people; table colour"
+        },
+        {
+          "id": "c",
+          "text_md": "Money spent; day of birth"
+        },
+        {
+          "id": "d",
+          "text_md": "Money spent; number of people"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The questions need the **money spent** and the **number of people** together. A name, a colour or a birthday answers neither question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "linked questions"]
+    },
+    {
+      "ref": "x6-cd-observe-lunch",
+      "type": "mcq",
+      "stem_md": "Which data should be collected by making **observations**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many people use a crossing in an hour"
+        },
+        {
+          "id": "b",
+          "text_md": "What people think of a new crossing"
+        },
+        {
+          "id": "c",
+          "text_md": "Why people like to walk to a crossing"
+        },
+        {
+          "id": "d",
+          "text_md": "Where people would like a new crossing"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "You can **watch** the crossing and count the people. What people think, like or want has to be asked, with a questionnaire or in an interview.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "x6-cd-observe-ducks",
+      "type": "mcq",
+      "stem_md": "Which data should be collected by making **observations**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "What visitors think of the ducks"
+        },
+        {
+          "id": "b",
+          "text_md": "The time ducks spend under the water"
+        },
+        {
+          "id": "c",
+          "text_md": "Which duck children would like as a pet"
+        },
+        {
+          "id": "d",
+          "text_md": "Why people come to see the ducks"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "You can **watch** the ducks and time them. What people think or want has to be asked, with a questionnaire or in an interview.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "methods"]
+    },
+    {
+      "ref": "x6-cd-why-interview",
+      "type": "exact",
+      "stem_md": "Rehab wants to know why some students do not join any club. She wants an answer from every student in her small sample, and she wants to ask for more when an answer is not clear.\n\nWhich method should she choose, and why?\n\n**Method**\n\n- A: observations\n- B: a questionnaire\n- C: interviews\n\n**Why**\n\n- P: it is the quickest way to ask hundreds of people\n- Q: she asks each student herself\n- R: she does not have to talk to anyone\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["CQ", "C,Q", "C and Q", "Q,C"]
+      },
+      "solution_md": "**Interviews** (C) fit best: she **asks each student herself** (Q), so she gets an answer from everyone and can ask for more. A questionnaire is filled in alone, and you cannot see a reason by watching.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "explain"]
+    },
+    {
+      "ref": "x6-cd-why-questionnaire",
+      "type": "exact",
+      "stem_md": "Hussein wants the opinions of $300$ parents by the end of the week. He works alone.\n\nWhich method should he choose, and why?\n\n**Method**\n\n- A: a questionnaire\n- B: observations\n- C: interviews\n\n**Why**\n\n- P: every parent is sure to answer\n- Q: he can see what parents think by watching\n- R: parents fill it in by themselves, so it saves him time\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["AR", "A,R", "A and R", "R,A"]
+      },
+      "solution_md": "A **questionnaire** (A) fits best: parents **fill it in by themselves** (R), so he does not need the time for $300$ interviews. He cannot be sure that everyone answers, and he cannot see an opinion.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "methods", "explain"]
+    },
+    {
+      "ref": "x6-cd-fix-sheet-horse",
+      "type": "exact",
+      "stem_md": "Hana wants to know how long people stay at a playground, and whether families stay longer than people on their own. Her sheet has the columns \"Name\" and \"Time stayed (min)\".\n\nWhat should she change, and why?\n\n**Change**\n\n- A: replace \"Time stayed\" with \"Age\"\n- B: replace \"Name\" with \"Family or alone\"\n- C: add \"Phone number\"\n\n**Why**\n\n- P: then she can compare the two groups\n- Q: then she needs fewer people\n- R: then she knows who everyone is\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["BP", "B,P", "B and P", "P,B"]
+      },
+      "solution_md": "The name answers no question, and **family or alone** is missing. She should put it in place of the name (B), so that she can **compare the two groups** (P). She must keep the time.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "explain"]
+    },
+    {
+      "ref": "x6-cd-fix-sheet-taxi",
+      "type": "exact",
+      "stem_md": "Yassin wants to know how long pizza orders take to arrive, and whether they take longer at the weekend. His sheet has the columns \"Name of driver\" and \"Time to arrive (min)\".\n\nWhat should he change, and why?\n\n**Change**\n\n- A: replace \"Time to arrive\" with \"Price\"\n- B: add \"Size of pizza\"\n- C: replace \"Name of driver\" with \"Day\"\n\n**Why**\n\n- P: then the orders arrive faster\n- Q: then he does not need a sample\n- R: then he can compare the weekend with other days\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["CR", "C,R", "C and R", "R,C"]
+      },
+      "solution_md": "The driver's name answers no question, and the **day** is missing. He should put it in place of the name (C), so that he can **compare the weekend with other days** (R). He must keep the time.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "data collection sheet", "explain"]
     }
   ],
   "quiz": {
     "title": "Collecting the data: quiz",
     "questions": [
       {
-        "ref": "q06-read-tally"
+        "ref": "q16-interview",
+        "slot": 1
       },
       {
-        "ref": "q07-total"
+        "ref": "cd01-questionnaire",
+        "slot": 1
       },
       {
-        "ref": "q08-leading"
+        "ref": "cd02-observation",
+        "slot": 1
       },
       {
-        "ref": "q09-overlap"
+        "ref": "cd03-best-birds",
+        "slot": 2
       },
       {
-        "ref": "q12-method"
+        "ref": "cd04-best-steps",
+        "slot": 2
       },
       {
-        "ref": "s03-tally-total"
+        "ref": "cd05-best-bin",
+        "slot": 2
       },
       {
-        "ref": "s04-improve-question"
+        "ref": "cd06-ask-opinion",
+        "slot": 3
       },
       {
-        "ref": "s06-will-it-answer"
+        "ref": "cd07-ask-dream-trip",
+        "slot": 3
       },
       {
-        "ref": "q15-trial-purpose"
+        "ref": "cd08-ask-story",
+        "slot": 3
       },
       {
-        "ref": "q16-interview"
+        "ref": "cd09-adv-interview",
+        "slot": 4
+      },
+      {
+        "ref": "cd10-adv-questionnaire",
+        "slot": 4
+      },
+      {
+        "ref": "cd11-adv-interview-explain",
+        "slot": 4
+      },
+      {
+        "ref": "cd12-dis-interview",
+        "slot": 5
+      },
+      {
+        "ref": "cd13-dis-questionnaire",
+        "slot": 5
+      },
+      {
+        "ref": "cd14-dis-questionnaire-clear",
+        "slot": 5
+      },
+      {
+        "ref": "e25-missing-column",
+        "slot": 6
+      },
+      {
+        "ref": "cd15-missing-age",
+        "slot": 6
+      },
+      {
+        "ref": "cd16-missing-day",
+        "slot": 6
+      },
+      {
+        "ref": "cd17-extra-column-name",
+        "slot": 7
+      },
+      {
+        "ref": "cd18-extra-column-phone",
+        "slot": 7
+      },
+      {
+        "ref": "cd19-extra-column-shirt",
+        "slot": 7
+      },
+      {
+        "ref": "cd20-better-sheet-swim",
+        "slot": 8
+      },
+      {
+        "ref": "cd21-better-sheet-read",
+        "slot": 8
+      },
+      {
+        "ref": "cd22-better-sheet-bus",
+        "slot": 8
+      },
+      {
+        "ref": "cd23-test-sheet-unit",
+        "slot": 9
+      },
+      {
+        "ref": "cd24-test-sheet-other",
+        "slot": 9
+      },
+      {
+        "ref": "cd25-test-sheet-fast",
+        "slot": 9
+      },
+      {
+        "ref": "cd26-method-type-plants",
+        "slot": 10
+      },
+      {
+        "ref": "cd27-method-type-dice",
+        "slot": 10
+      },
+      {
+        "ref": "cd28-method-type-kite",
+        "slot": 10
       }
     ]
   }
