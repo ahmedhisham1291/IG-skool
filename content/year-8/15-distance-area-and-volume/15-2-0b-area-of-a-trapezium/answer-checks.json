@@ -47,18 +47,6 @@
     "right": ["32"],
     "wrong": ["40", "64"]
   },
-  "tz13-height": {
-    "right": ["6"],
-    "wrong": ["3", "2400"]
-  },
-  "tz14-height-two": {
-    "right": ["12"],
-    "wrong": ["6", "2352"]
-  },
-  "tz15-height-m": {
-    "right": ["7"],
-    "wrong": ["3.5", "700"]
-  },
   "tz16-mistake": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
@@ -70,34 +58,6 @@
   "tz18-mistake-m": {
     "right": ["d"],
     "wrong": ["a", "b", "c"]
-  },
-  "tz19-cost-lawn": {
-    "right": [
-      "3000",
-      "3000 pounds",
-      "£3000",
-      "3000 EGP",
-      "3000 LE",
-      "3000 L.E.",
-      "3000 egyptian pounds"
-    ],
-    "wrong": ["6000", "50"]
-  },
-  "tz20-cost-patio": {
-    "right": [
-      "1200",
-      "1200 pounds",
-      "£1200",
-      "1200 EGP",
-      "1200 LE",
-      "1200 L.E.",
-      "1200 egyptian pounds"
-    ],
-    "wrong": ["2400", "8"]
-  },
-  "tz21-cost-wall": {
-    "right": ["600", "600 pounds", "£600", "600 EGP", "600 LE", "600 L.E.", "600 egyptian pounds"],
-    "wrong": ["1200", "15"]
   },
   "tz22-two-make": {
     "right": ["c"],
@@ -119,36 +79,68 @@
     "right": ["33"],
     "wrong": ["66", "168"]
   },
-  "x15-tz-height-a": {
-    "right": ["11"],
-    "wrong": ["5.5", "2156"]
+  "tz25-one-of-two": {
+    "right": ["45"],
+    "wrong": ["90"]
   },
-  "x15-tz-height-b": {
+  "tz26-one-of-two-m": {
+    "right": ["33"],
+    "wrong": ["66"]
+  },
+  "tz27-one-of-two-cm": {
+    "right": ["84"],
+    "wrong": ["168"]
+  },
+  "tz28-difference": {
+    "right": ["14"],
+    "wrong": ["64", "50"]
+  },
+  "tz29-difference-m": {
     "right": ["8"],
-    "wrong": ["4", "1352"]
+    "wrong": ["20", "28"]
   },
-  "x15-tz-cost-a": {
-    "right": [
-      "1800",
-      "1800 pounds",
-      "£1800",
-      "1800 EGP",
-      "1800 LE",
-      "1800 L.E.",
-      "1800 egyptian pounds"
-    ],
-    "wrong": ["3600", "72"]
+  "tz30-difference-cm": {
+    "right": ["2"],
+    "wrong": ["52", "54"]
   },
-  "x15-tz-cost-b": {
-    "right": [
-      "1400",
-      "1400 pounds",
-      "£1400",
-      "1400 EGP",
-      "1400 LE",
-      "1400 L.E.",
-      "1400 egyptian pounds"
-    ],
-    "wrong": ["2800", "40"]
+  "tz31-next-line": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "tz32-next-line-m": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "tz33-next-line-mm": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "tz34-four-numbers": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "tz35-four-numbers-m": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "tz36-four-numbers-cm": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "x15-tz-diff-a": {
+    "right": ["24"],
+    "wrong": ["108", "84"]
+  },
+  "x15-tz-diff-b": {
+    "right": ["12"],
+    "wrong": ["84", "72"]
+  },
+  "x15-tz-one-a": {
+    "right": ["63"],
+    "wrong": ["126"]
+  },
+  "x15-tz-one-b": {
+    "right": ["40"],
+    "wrong": ["80"]
   }
 }
