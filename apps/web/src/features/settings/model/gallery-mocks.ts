@@ -16,6 +16,6 @@ export const mockSettings: AdminSettings = {
   exam_max_attempts: 2,
   guardian_consent: {
     version: '2026-12-07',
-    text: 'I am the parent or legal guardian of this child. I agree that IG Skoool may keep a username, a first name and the learning progress of my child, only to provide the lessons, quizzes and exams, and to show my child’s progress to me and to their teachers.\n\nI can delete my child’s account and data at any time in the app.',
+    text: 'I am the parent or legal guardian of this child. I agree that IG-Skool may keep a username, a first name and the learning progress of my child, only to provide the lessons, quizzes and exams, and to show my child’s progress to me and to their teachers.\n\nI can delete my child’s account and data at any time in the app.',
   },
 };

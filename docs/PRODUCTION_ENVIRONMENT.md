@@ -9,7 +9,7 @@ other secrets, other app settings. Why it is built this way: [`adr/0060`](adr/00
 
 Each step below is marked **you** (only you can do it, signed in to your own accounts) or
 **automatic** (a workflow or script does it). The publisher is vehiclecoders (Giza, Egypt,
-info@vehiclecoders.com); emails go out from the domain vehiclecoders.com once you confirm it.
+info@vehiclecoders.com); emails go out from the domain ig-skool.com once you confirm it.
 
 ## Accounts and plans
 
@@ -19,7 +19,7 @@ bought by the repository or by the workflows.
 | Account | Needed for | Plan |
 | --- | --- | --- |
 | Supabase | The production project | **Paid plan (Pro or above), check the current price.** Production refuses to finish on the free plan: leaked password protection needs a paid plan, free projects pause after a week without use and have no daily backups. Point-in-time recovery is a paid add-on. The password lock hook needs the Team plan (optional). Billing is per organisation: a separate organisation for production keeps the free test project free. |
-| Resend | The emails: sign-up codes, password reset, teacher invitations, weekly reports | Free tier to start, paid plan when the emails grow; check the current limits. Needs the domain vehiclecoders.com (you add DNS records where the domain is registered). |
+| Resend | The emails: sign-up codes, password reset, teacher invitations, weekly reports | Free tier to start, paid plan when the emails grow; check the current limits. Needs the domain ig-skool.com (you add DNS records where the domain is registered). |
 | Vercel | The web panel | Vercel's free Hobby plan is for personal, non-commercial use; a business app needs a paid plan. Check the current terms and price. |
 | Cloudflare | Turnstile, the robot check | Free plan. |
 | Mux | Lesson videos | Pay as you go; check the current price (docs/CONTENT_PIPELINE.md, "What it costs", has the figures read in December 2026). |
@@ -47,10 +47,10 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 
 ### A. Email first
 
-1. **You.** resend.com: sign up, Domains, Add domain, `vehiclecoders.com`. Resend shows DNS records
-   (SPF, DKIM): add them where vehiclecoders.com is registered, then wait for "Verified". API Keys,
-   Create API key, permission "Sending access", domain vehiclecoders.com. Copy the key. Choose the
-   sender, for example `IG Skoool <no-reply@vehiclecoders.com>`.
+1. **You.** resend.com: sign up, Domains, Add domain, `ig-skool.com`. Resend shows DNS records
+   (SPF, DKIM): add them where the DNS of ig-skool.com is kept, then wait for "Verified". API Keys,
+   Create API key, permission "Sending access", domain ig-skool.com. Copy the key. Choose the
+   sender, for example `IG-Skool <no-reply@ig-skool.com>`.
 
 ### B. The project and its secrets on GitHub
 
@@ -69,13 +69,13 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
      automatic deploys" below says why).
    - **Environment secrets**, Add environment secret, one by one:
      `SUPABASE_PRODUCTION_ACCESS_TOKEN` (step 3), `RESEND_API_KEY` (step 1).
-   - **Environment variables**, Add environment variable: `EMAIL_FROM` = `IG Skoool <no-reply@vehiclecoders.com>`.
+   - **Environment variables**, Add environment variable: `EMAIL_FROM` = `IG-Skool <no-reply@ig-skool.com>`.
    - Only if the project is not named `ig-skool-production`: the variable
      `SUPABASE_PRODUCTION_PROJECT_REF` = the reference id (Project Settings, General).
 
 ### C. The robot check and the web panel
 
-5. **You.** dash.cloudflare.com, Turnstile, Add widget: name "IG Skoool", hostname
+5. **You.** dash.cloudflare.com, Turnstile, Add widget: name "IG-Skool", hostname
    `ig-skool.vercel.app`, mode "Managed". Copy the site key and the secret key. Add the secret key
    to the GitHub environment `production` as the secret `TURNSTILE_SECRET_KEY`.
 6. **You.** Vercel, the panel at https://ig-skool.vercel.app.
@@ -158,7 +158,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
     environment `production`, and builds the profile `production` (update channel `production`)
     and sends it to TestFlight. The app is the same App Store app as the test builds:
     bundle id **`com.igskool.app`** (the default in `apps/mobile/app.config.ts`, fixed by the first
-    TestFlight upload). Test builds are named "IG Skoool Test" on the phone: never submit those for
+    TestFlight upload). Test builds are named "IG-Skool Test" on the phone: never submit those for
     review. Instead of the Mac, the "App build" workflow (target `production`, confirm `production`) can
     make this build once its one-time steps are done. JavaScript-only fixes later go out by
     themselves once automatic deploys are on, or with "App update" by hand, target `production` ([`APP_UPDATES.md`](APP_UPDATES.md), "How app fixes reach phones").
@@ -300,7 +300,7 @@ Everything the test project relaxes is strict in production:
 | Lesson publishing | On every merge; `PUBLISH_WITHOUT_VIDEO` may publish without video | By itself after a green test run and CI once automatic deploys are on, or by hand with a typed confirmation; never without a ready video |
 | Who can run it | Anyone who can run workflows, any branch | `main` only (environment rules); after the one-time steps for automatic deploys also, by itself, every merge that changes server code once CI has passed for that commit |
 | Web panel goes live | On every merge | On every merge, once the production server holds its server code (Vercel Deployment Checks) |
-| Phone app | EAS `preview`, profile `test`, channel `test`, "IG Skoool Test" | EAS `production`, profile `production`, channel `production`, "IG Skoool" |
+| Phone app | EAS `preview`, profile `test`, channel `test`, "IG-Skool Test" | EAS `production`, profile `production`, channel `production`, "IG-Skool" |
 | Web panel | `ig-skool-test` on Vercel | `ig-skool` on Vercel, https://ig-skool.vercel.app |
 
 ## Before you invite real families

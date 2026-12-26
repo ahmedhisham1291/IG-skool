@@ -1,6 +1,6 @@
 # Data map
 
-What personal data IG Skoool stores, where, why, for how long, and who can read it. Written for the
+What personal data IG-Skool stores, where, why, for how long, and who can read it. Written for the
 W20 security pass; keep it current when a table, a bucket or an outside service changes. The
 access rules themselves are in the migrations (RLS) and the functions; this page says what they
 protect. "Admin" always means an admin on a strong (two-step) session.

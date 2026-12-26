@@ -12,7 +12,7 @@ No exam board, curriculum body or syllabus is named anywhere in the listing, the
 
 ## Name
 
-`IG Skoool` (9 characters, three letters o), on both stores: the owner's decision of 20 December 2026, replacing "IG Skool" (16 December 2026). App Store name and Google Play title allow 30 characters. The installed app shows the same name (`apps/mobile/app.config.ts`, `DEFAULTS.name`); test builds keep their own names ("IG Skoool Test", "IG Skoool (dev)", "IG Skoool (preview)"). The owner approved "IG Skoool" and the letters "IG" (W40).
+`IG-Skool` (8 characters, with the hyphen and two letters o), on both stores: the owner's decision of 26 December 2026, replacing "IG Skoool" (20 December 2026). App Store name and Google Play title allow 30 characters. The installed app shows the same name (`apps/mobile/app.config.ts`, `DEFAULTS.name`); test builds keep their own names ("IG-Skool Test", "IG-Skool (dev)", "IG-Skool (preview)"). The owner approved "IG-Skool" and the letters "IG" (W40).
 
 Countries: **Egypt only** on both stores at launch.
 
@@ -32,7 +32,7 @@ Countries: **Egypt only** on both stores at launch.
 ## Full description (App Store and Google Play, 4000 at most)
 
 ```
-IG Skoool helps students learn maths, one lesson at a time. Every child can open every published lesson, whatever their school year.
+IG-Skool helps students learn maths, one lesson at a time. Every child can open every published lesson, whatever their school year.
 
 Lessons today: Year 8 maths, unit by unit, with more lessons added as they are ready.
 
@@ -51,14 +51,14 @@ For parents
 A parent creates the family account and adds each child with a username, a first name and their school year; children need no email, phone number or password. A child signs in with a one-time code from the parent's app, on one phone at a time. In the parent's area you see each child's progress, grades and exam answers. Adults sign in with two steps, using an authenticator app.
 
 For teachers
-Teachers invited to IG Skoool see the children in their classes, their progress and their exam results, and can add files and links to a lesson.
+Teachers invited to IG-Skool see the children in their classes, their progress and their exam results, and can add files and links to a lesson.
 
 Private by design
 No advertising and no tracking. A child's account holds only a username, a first name and a school year. You can delete the whole family account, with all its data, from Settings in the app.
 
 Free during the launch period. If paid plans are added later, parents are told in advance and nothing is charged unless they choose a plan.
 
-IG Skoool is an independent study aid. It is not made, approved or endorsed by any exam board, school or curriculum body.
+IG-Skool is an independent study aid. It is not made, approved or endorsed by any exam board, school or curriculum body.
 ```
 
 About 1,800 characters. The weekly email summary is left out until Resend is set up in production; add "and can choose a weekly email summary" after "exam answers" once it sends.
@@ -79,7 +79,7 @@ Do not add other companies', exam boards' or apps' names (App Review Guideline 2
 First release:
 
 ```
-First release of IG Skoool: Year 8 maths lessons with video, notes, labs, quizzes with worked solutions and timed exams, progress and grades, and a parent area with two-step sign-in.
+First release of IG-Skool: Year 8 maths lessons with video, notes, labs, quizzes with worked solutions and timed exams, progress and grades, and a parent area with two-step sign-in.
 ```
 
 Later releases: one or two plain sentences on what changed for the user, for example "Lessons now remember where you stopped in the video." No marketing words, no emoji.

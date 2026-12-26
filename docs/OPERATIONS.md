@@ -1,6 +1,6 @@
 # Operations
 
-How to keep IG Skoool running: what is watched, how data is backed up and restored, what to do when something breaks, how to change keys, and how to turn a feature off. Accounts and first set-up are in [`SETUP.md`](SETUP.md).
+How to keep IG-Skool running: what is watched, how data is backed up and restored, what to do when something breaks, how to change keys, and how to turn a feature off. Accounts and first set-up are in [`SETUP.md`](SETUP.md).
 
 ## What is watched
 

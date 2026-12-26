@@ -39,7 +39,7 @@ function sampleQr(): string {
 const totp = {
   qrSvg: sampleQr(),
   secret: SAMPLE_SETUP_KEY,
-  uri: 'otpauth://totp/IG%20Skoool:sample',
+  uri: 'otpauth://totp/IG-Skool:sample',
 };
 
 const signIn = {

@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 
 const COMMON = ['EAS_PROJECT_ID', 'EXPO_PUBLIC_SUPABASE_URL', 'EXPO_PUBLIC_SUPABASE_ANON_KEY'];
 export const REQUIRED = {
-  // The test build is named "IG Skoool Test" on the phone (docs/adr/0060).
+  // The test build is named "IG-Skool Test" on the phone (docs/adr/0060).
   test: [...COMMON, 'APP_NAME'],
   // The stores need the privacy page of the web panel. Without the Turnstile site key the app
   // sends no pass, and nobody can sign in from the day CAPTCHA is on (docs/SETUP.md, W24 step 6).

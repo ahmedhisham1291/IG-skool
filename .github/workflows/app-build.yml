@@ -4,7 +4,7 @@
 # says in the run summary where to find it; it needs no ASC_APP_ID, and the first Android build
 # makes the Android keystore on EAS by itself.
 # Started by hand only, from main. Needed after a native change, or to install the
-# first "IG Skoool Test" build. Uses the iOS credentials already stored in the EAS project and its
+# first "IG-Skool Test" build. Uses the iOS credentials already stored in the EAS project and its
 # App Store Connect API key; production also needs the word production and the owner's approval
 # (GitHub environment "production"). Off (a notice, nothing fails) while EXPO_TOKEN or the
 # variable ASC_APP_ID is missing. The Mac script (scripts/test-env/iphone-testflight.sh) still works.
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: test ("IG Skoool Test", channel test) or production ("IG Skoool"; waits for approval only while the environment production has a required reviewer)
+        description: test ("IG-Skool Test", channel test) or production ("IG-Skool"; waits for approval only while the environment production has a required reviewer)
         required: true
         type: choice
         options: [test, production]

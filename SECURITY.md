@@ -1,6 +1,6 @@
 # Security policy
 
-IG Skoool is used by children, so we take reports seriously and answer quickly.
+IG-Skool is used by children, so we take reports seriously and answer quickly.
 
 ## Report a vulnerability
 

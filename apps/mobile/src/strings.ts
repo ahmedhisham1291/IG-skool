@@ -3,7 +3,7 @@
 import type { ErrorCode, PasswordProblem } from '@ig-skool/shared';
 
 export const strings = {
-  appName: 'IG Skoool',
+  appName: 'IG-Skool',
   errors: {
     bad_request: 'Something in the form is not right. Check it and try again.',
     unauthenticated: 'Please sign in again.',
@@ -74,7 +74,7 @@ export const strings = {
   },
   integrity: {
     title: 'This phone may not be safe',
-    body: 'It looks rooted or jailbroken, so other apps could read what IG Skoool keeps on it. Your account still works, but use a phone without these changes if you can.',
+    body: 'It looks rooted or jailbroken, so other apps could read what IG-Skool keeps on it. Your account still works, but use a phone without these changes if you can.',
     ok: 'I understand',
   },
   auth: {
@@ -96,7 +96,7 @@ export const strings = {
       adult: 'Parent or teacher',
       kidCode: 'Code from your parent',
       kidCodeHelp:
-        'Ask your parent for a code. They find it in their IG Skoool app: your name, then “Code for a new device”.',
+        'Ask your parent for a code. They find it in their IG-Skool app: your name, then “Code for a new device”.',
       email: 'Email',
       password: 'Password',
       submit: 'Sign in',
@@ -151,7 +151,7 @@ export const strings = {
       title: 'Add an authenticator app',
       subtitle:
         'An app such as Google Authenticator or 1Password makes a new 6-digit code every 30 seconds.',
-      stepOne: '1. Add IG Skoool to your authenticator app',
+      stepOne: '1. Add IG-Skool to your authenticator app',
       open: 'Open authenticator app',
       keyLabel: 'Setup key',
       keyHint: 'Or type this key into the app by hand.',
@@ -173,7 +173,7 @@ export const strings = {
       app: 'Authenticator app',
       whatsappBody: (masked: string) => `We will send a 6-digit code to ${masked} on WhatsApp.`,
       whatsappSent: (masked: string) => `We sent a 6-digit code to ${masked}.`,
-      appBody: 'Open your authenticator app and enter the 6-digit code for IG Skoool.',
+      appBody: 'Open your authenticator app and enter the 6-digit code for IG-Skool.',
       send: 'Send code',
       resend: 'Send a new code',
       code: '6-digit code',
@@ -242,7 +242,7 @@ export const strings = {
     account: 'Account',
     security: 'Security',
     signOut: 'Sign out',
-    signOutConfirm: 'Sign out of IG Skoool on this device?',
+    signOutConfirm: 'Sign out of IG-Skool on this device?',
     signOutCancel: 'Stay signed in',
     kidSignOutConfirm: 'Sign out?',
     kidSignOutBody: "You'll need a new code from your parent to sign in again.",
@@ -786,7 +786,7 @@ export const strings = {
         `The code works once, for ${name} only, for 10 minutes. Signing in on a new device signs the old one out.`,
       share: 'Share code',
       shareMessage: (name: string, code: string) =>
-        `${name}, your IG Skoool sign-in code is ${code}. It works once, for 10 minutes.`,
+        `${name}, your IG-Skool sign-in code is ${code}. It works once, for 10 minutes.`,
       useHere: 'Use on this phone',
       useHereTitle: 'Use the code on this phone?',
       useHereBody: (name: string) =>
@@ -858,7 +858,7 @@ export const strings = {
         `Hear when ${name} finishes an exam or gets a new file. No marketing, ever.`,
       turnOn: 'Turn on',
       notNow: 'Not now',
-      blocked: 'Notifications are off for IG Skoool in your phone settings.',
+      blocked: 'Notifications are off for IG-Skool in your phone settings.',
       openSettings: 'Open settings',
     },
     prefs: {

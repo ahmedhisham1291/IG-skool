@@ -7,9 +7,9 @@
 # Both builds are the store app (bundle id com.igskool.app, fixed by the first TestFlight upload)
 # and differ only in where they point (docs/adr/0060):
 #   test        reads ig-skool-test.env, EAS environment "preview", profile "test", update
-#               channel "test", name "IG Skoool Test" on the phone. Never submit it for review.
+#               channel "test", name "IG-Skool Test" on the phone. Never submit it for review.
 #   production  reads ig-skool-production.env, EAS environment "production", profile
-#               "production", update channel "production", name "IG Skoool".
+#               "production", update channel "production", name "IG-Skool".
 # The env file (next to this script or in ~/Downloads/ig-skool-<target>/) holds public values
 # only: EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY, EXPO_PUBLIC_WEB_URL, optional
 # EXPO_PUBLIC_TURNSTILE_SITE_KEY, EXPO_PUBLIC_SENTRY_DSN and EAS_PROJECT_ID (written back after
@@ -18,8 +18,8 @@ set -euo pipefail
 
 target="${1:-test}"
 case "$target" in
-  test) easenv=preview profile=test app_name='IG Skoool Test' ;;
-  production) easenv=production profile=production app_name='IG Skoool' ;;
+  test) easenv=preview profile=test app_name='IG-Skool Test' ;;
+  production) easenv=production profile=production app_name='IG-Skool' ;;
   *) echo "Use: bash iphone-testflight.sh [test|production]"; exit 1 ;;
 esac
 

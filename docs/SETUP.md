@@ -25,7 +25,7 @@ Accounts, keys and settings that coding agents cannot create. Each feature is sw
 | Web hosting (e.g. Vercel) | Host the web panel. | The `NEXT_PUBLIC_*` variables above. |
 | A domain | Web panel address and email sending domain. | `EMAIL_FROM` |
 
-Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID`); "IG Skoool" and `com.igskool.app` are working values.
+Also choose the final app name and bundle identifier (`APP_NAME`, `APP_BUNDLE_ID`); "IG-Skool" and `com.igskool.app` are working values.
 
 The full path to the stores, in order, with the time each step takes, is in [`RELEASE.md`](RELEASE.md).
 
@@ -66,7 +66,7 @@ Do these in order. Until each is done, the part it switches stays off and everyt
 Since W28 the adults' second step runs in our own Edge Functions (docs/adr/0026-own-second-step.md). Supabase phone MFA and its paid add-on are not used; Twilio Verify is paid per verification only.
 
 1. Create a Twilio account (a paid account: trial accounts only send to verified numbers). Note the Account SID and Auth Token (Console, Account info).
-2. Verify, Services, Create: name it "IG Skoool", code length 6, code expiry 10 minutes. Keep Fraud Guard on. Note the Service SID (`VA...`).
+2. Verify, Services, Create: name it "IG-Skool", code length 6, code expiry 10 minutes. Keep Fraud Guard on. Note the Service SID (`VA...`).
 3. Channels of the service: turn **SMS off** and leave only WhatsApp on. Our functions ask only for `Channel=whatsapp`, but Twilio documents that a WhatsApp verification falls back to SMS when the SMS channel is enabled. With SMS off no SMS can be sent. Turn SMS on only if the owner decides to pay for SMS codes.
 4. Geo permissions (Verify, Settings, Geo permissions): allow only the countries you serve. Our function secret `WHATSAPP_COUNTRY_CODES` (step 3 below) refuses other numbers before Twilio is asked.
 5. Our own limits come first (one code a minute, 3 in 15 minutes and 10 a day per number, plus per user and per client address, and the lock after 5 wrong codes); Twilio's own per-number limits and its 5 checks per code stay behind them.
@@ -74,7 +74,7 @@ Since W28 the adults' second step runs in our own Edge Functions (docs/adr/0026-
 ### 2. The WhatsApp sender and its approval by Meta
 
 1. You need a Meta Business account (business.facebook.com) with the business verified: legal name, address and a document. Meta's review takes from a day to a few weeks: start first.
-2. Twilio Console, Messaging, Senders, WhatsApp senders: connect the Meta Business account with Twilio's embedded sign-up and register a phone number that is not already on WhatsApp. Pick the display name "IG Skoool" (Meta reviews it too).
+2. Twilio Console, Messaging, Senders, WhatsApp senders: connect the Meta Business account with Twilio's embedded sign-up and register a phone number that is not already on WhatsApp. Pick the display name "IG-Skool" (Meta reviews it too).
 3. When the sender is approved, open the Verify service, WhatsApp channel, and select this sender. Verify uses its own pre-approved authentication template; no template of ours is needed.
 4. Test: Verify, Services, the service, "Try it": send to your own WhatsApp.
 
@@ -92,7 +92,7 @@ Since W28 the adults' second step runs in our own Edge Functions (docs/adr/0026-
 4. Email: one email per minute per address (rate limits, and Email "Minimum interval" 60 seconds); OTP expiry 600 seconds (codes last 10 minutes). Templates as in `supabase/templates/` (confirmation, recovery, invite).
 5. Locks: wrong second-step codes are counted by our own functions (5 wrong codes lock that method for 10 minutes and sign the session out) and need no plan. Wrong passwords still need Auth's hook (Team plan or above): Auth Hooks, add a Postgres "Password verification attempt" hook on `public.hook_password_verification_attempt`; it locks a password after 10 wrong tries for 15 minutes, and a completed password reset by email lifts the lock at once (a database trigger, adr 0050; nothing to set up). On the Pro plan this hook is not offered; Supabase's own per-IP limits and Turnstile then carry the load. The old "MFA verification attempt" hook is gone (W28): remove it if it was added.
 6. CAPTCHA (Cloudflare Turnstile):
-   1. Cloudflare dashboard, Turnstile, Add widget: name "IG Skoool", hostname the web panel's domain (the phone app's widget is served from the panel too), mode "Managed". Note the site key and the secret key.
+   1. Cloudflare dashboard, Turnstile, Add widget: name "IG-Skool", hostname the web panel's domain (the phone app's widget is served from the panel too), mode "Managed". Note the site key and the secret key.
    2. Supabase, Authentication, Attack protection: CAPTCHA on, provider Turnstile, the secret key.
    3. Edge Function secret `TURNSTILE_SECRET_KEY` (kid sign-in and every WhatsApp code send of the second step).
    4. Web hosting: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build time).
@@ -156,8 +156,8 @@ Inbox rows are written as soon as the schedule below runs; pushes and emails nee
 
 Without these steps the Android app still builds and works; only push on Android is off (a parent may allow notifications, but nothing arrives). Nothing here is ever committed: the repository is public, and `google-services.json` and the service account key stay out of it (`.gitignore` covers both).
 
-1. Firebase: open console.firebase.google.com with the Google account kept for the business, **Create a project**, name it `IG Skoool`. Turn Google Analytics **off** (the app has no analytics; children use it).
-2. In the project: the Android icon (**Add app**, Android). Android package name: `com.igskool.app` (the store app and the Android test app use the same one; if you ever change `APP_BUNDLE_ID`, add that package too). Nickname `IG Skoool`. Leave the SHA-1 empty. **Register app**, then **Download google-services.json** and keep the file on your computer. Skip the remaining steps of the wizard (the build does them).
+1. Firebase: open console.firebase.google.com with the Google account kept for the business, **Create a project**, name it `IG-Skool`. Turn Google Analytics **off** (the app has no analytics; children use it).
+2. In the project: the Android icon (**Add app**, Android). Android package name: `com.igskool.app` (the store app and the Android test app use the same one; if you ever change `APP_BUNDLE_ID`, add that package too). Nickname `IG-Skool`. Leave the SHA-1 empty. **Register app**, then **Download google-services.json** and keep the file on your computer. Skip the remaining steps of the wizard (the build does them).
 3. The key Expo sends pushes with: the gear, **Project settings**, **Service accounts**, **Generate new private key**, **Generate key**. A JSON file downloads. It is a secret: never email it or put it in the repository.
 4. expo.dev, the project, **Project settings**, **Credentials**, **Android**, `com.igskool.app`, **Service credentials**, **FCM V1 service account key**, **Add a service account key**, upload the JSON from step 3, **Save**. Then delete that file from your computer (Expo keeps it; a new one can be made in step 3).
 5. expo.dev, the project, **Environment variables**, **Add variables**: name `GOOGLE_SERVICES_JSON`, type **File**, upload the `google-services.json` from step 2, visibility **Secret**, environments **production** and **preview** (the test app). Save. (With the command line instead: `eas env:set --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --visibility secret --environment production`, and again with `--environment preview`.)
@@ -255,7 +255,7 @@ The steps, in order, are in [`RELEASE.md`](RELEASE.md). The values it needs:
 
 | Value | Where it goes |
 | --- | --- |
-| `APP_NAME`, `APP_BUNDLE_ID` | `apps/mobile/.env` and the EAS environment variables of `preview` and `production`. Blank means "IG Skoool" and `com.igskool.app`. The bundle id cannot change after the first store upload. |
+| `APP_NAME`, `APP_BUNDLE_ID` | `apps/mobile/.env` and the EAS environment variables of `preview` and `production`. Blank means "IG-Skool" and `com.igskool.app`. The bundle id cannot change after the first store upload. |
 | `EAS_PROJECT_ID` | Printed by `eas init`. `apps/mobile/.env` and the EAS environment variables of every environment. Without it updates are off and push is unavailable. |
 | `APP_VARIANT` | Set by each profile in `apps/mobile/eas.json`; leave it out of `.env` (blank means `production`). |
 | `EXPO_PUBLIC_*` | The EAS environment variables of each environment (the build does not read `.env` files from the computer). |
@@ -343,11 +343,12 @@ The app runs on iPads and Android tablets (owner's decision, 16 December 2026; A
 - Screenshots and screen recording are blocked, and push notifications arrive.
 - Android: `screenOrientation="portrait"` is ignored on tablets by Android 16 for apps that target API 36, so the app also turns there.
 
-## The name "IG Skoool" (W196)
+## The name "IG-Skool" (W222)
 
-The app is now called "IG Skoool" (owner's decision, 20 December 2026). The steps and what each one changes are in [`RELEASE.md`](RELEASE.md), "The rename to IG Skoool". In short:
+The app is now called "IG-Skool" (owner's decision, 26 December 2026; before that "IG Skoool"). The steps and what each one changes are in [`RELEASE.md`](RELEASE.md), "The rename to IG-Skool". In short:
 
-1. expo.dev, project `ig-skool`, Environment variables: `APP_NAME` = `IG Skoool Test` in Preview; in Production `IG Skoool` or deleted.
-2. GitHub, Settings, Environments, `production`, variable `EMAIL_FROM` = `IG Skoool <no-reply@vehiclecoders.com>` (if set), then run the "Production environment" workflow once, and the "Test environment" workflow once.
+1. expo.dev, project `ig-skool`, Environment variables: `APP_NAME` = `IG-Skool Test` in Preview; in Production `IG-Skool` or deleted. Change it just before the next build: builds with the old name get no more app updates after it.
+2. GitHub, Settings, Environments, `production`, variable `EMAIL_FROM` = `IG-Skool <no-reply@ig-skool.com>` (ig-skool.com "Verified" in Resend first), then run the "Production environment" workflow once, and the "Test environment" workflow once.
 3. The next "App build" carries the new name under the home-screen icon; an app update cannot change it.
-4. Type the name `IG Skoool` in App Store Connect (App Information, Name) and Play Console (Main store listing, App name).
+4. Supabase, the test project, wherever its sender was typed by hand: Edge Functions, Secrets, `EMAIL_FROM`, and Authentication, Emails, SMTP settings (sender email `no-reply@ig-skool.com`, sender name `IG-Skool`).
+5. Type the name `IG-Skool` in App Store Connect (App Information, Name) and Play Console (Main store listing, App name).

@@ -1,5 +1,5 @@
 // Fails when a name or code of an exam board's curriculum appears in anything a user, a parent,
-// a teacher or a store reviewer sees (CLAUDE.md, Product rules; W40). "IG" and "IG Skoool" are
+// a teacher or a store reviewer sees (CLAUDE.md, Product rules; W40). "IG" and "IG-Skool" are
 // allowed. Internal engineering documents (CLAUDE.md, docs/adr, docs/WORK_ITEMS.md,
 // docs/LESSON_PACK.md) may name the curriculum and are not checked. Everything under content/ is
 // checked, its READMEs included (W44): lesson packs, notes, video scripts, captions and diagrams.

@@ -33,7 +33,7 @@ Publisher details (given by you): name **vehiclecoders**, email **info@vehicleco
 
 | Field | What to enter | Where it comes from |
 | --- | --- | --- |
-| Name (30 characters at most) | `IG Skoool` | The owner's decision (20 December 2026, replacing "IG Skool" of 16 December): exactly "IG Skoool", three letters o. The production build's display name is the same (`apps/mobile/app.config.ts`, `DEFAULTS.name`; leave `APP_NAME` unset or "IG Skoool" in the EAS `production` environment). |
+| Name (30 characters at most) | `IG-Skool` | The owner's decision (26 December 2026, replacing "IG Skoool" of 20 December): exactly "IG-Skool", with the hyphen and two letters o. The production build's display name is the same (`apps/mobile/app.config.ts`, `DEFAULTS.name`; leave `APP_NAME` unset or "IG-Skool" in the EAS `production` environment). |
 | Subtitle (30 at most) | `Lessons, quizzes and exams` | listing.md |
 | Primary category | Education | listing.md |
 | Secondary category | None | |
@@ -72,9 +72,9 @@ Expected result: **4+**. Do not override it: the terms set no minimum age above 
 
 ### Kids Category: recommendation **do not choose it**
 
-"Made for Kids" is offered only when the rating is 4+ or 9+, and you then pick an age range. What it would mean for IG Skoool:
+"Made for Kids" is offered only when the rating is 4+ or 9+, and you then pick an age range. What it would mean for IG-Skool:
 
-- **If you choose it**: the choice cannot be changed after Apple approves the app, and every later update must keep to the Kids Category rules even if you leave the category (Guideline 1.3). Those rules forbid links out of the app or other distractions unless behind a parental gate, and forbid sending personal or device information to third parties and third-party analytics. IG Skoool sends IP addresses and an installation id to Expo (push and updates), Mux and Cloudflare Turnstile (sign-in), opens teacher links in Safari and opens Apple and Google sign-in: each would need removing or a parental gate first (docs/store/families-audit.md). And the Kids Category is for young children, while most IG Skoool users are 11 to 18.
+- **If you choose it**: the choice cannot be changed after Apple approves the app, and every later update must keep to the Kids Category rules even if you leave the category (Guideline 1.3). Those rules forbid links out of the app or other distractions unless behind a parental gate, and forbid sending personal or device information to third parties and third-party analytics. IG-Skool sends IP addresses and an installation id to Expo (push and updates), Mux and Cloudflare Turnstile (sign-in), opens teacher links in Safari and opens Apple and Google sign-in: each would need removing or a parental gate first (docs/store/families-audit.md). And the Kids Category is for young children, while most IG-Skool users are 11 to 18.
 - **If you do not choose it**: the app is an ordinary Education app rated 4+, which children can still download and Screen Time still allows. The words "For Kids" and "For Children" cannot be used in the name, subtitle or description (Guideline 2.3.8); the texts in listing.md do not use them. The children's privacy rules (Guideline 5.1.4) apply either way: the app has no advertising, no tracking and, since W174, no third-party analytics (Expo Observe off, no error reports from children's sessions).
 
 Recommendation: **Not applicable**. The app's users are mostly teenagers, accounts are owned by parents, and choosing the category would lock the app into rules it does not meet today, for no gain.
@@ -86,7 +86,7 @@ Privacy policy URL as in section 1. Then "Get started":
 1. Do you or your third-party partners collect data from this app? **Yes.**
 2. Tick these data types, and for each answer the three questions as shown. Used for tracking: **No** for every type.
 
-| Data type | What it is in IG Skoool | Purposes | Linked to the user |
+| Data type | What it is in IG-Skool | Purposes | Linked to the user |
 | --- | --- | --- | --- |
 | Contact info: Name | Parent's and teacher's name, child's first name | App functionality | Yes |
 | Contact info: Email address | Parent's and teacher's sign-in email (children have none) | App functionality | Yes |

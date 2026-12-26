@@ -7,18 +7,18 @@ export const privacyPolicy: LegalDocument = {
   slug: 'privacy',
   title: 'Privacy policy',
   summary:
-    'What IG Skoool collects about parents, children and teachers, why, who helps us run the service, how long we keep it, and how to see, correct or delete it.',
-  version: '2026-12-20',
+    'What IG-Skool collects about parents, children and teachers, why, who helps us run the service, how long we keep it, and how to see, correct or delete it.',
+  version: '2026-12-26',
   sections: [
     {
       id: 'about',
       heading: 'About this policy',
       blocks: [
         p(
-          'IG Skoool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by vehiclecoders, Giza, Egypt ("we"), which decides how the data described here is used. This policy applies to the IG Skoool phone app and web panel; its version and date are shown at the top of this page.',
+          'IG-Skool is an app for learning maths from Year 7 to Year 12, with lesson videos, notes, quizzes and exams. It is run by vehiclecoders, Giza, Egypt ("we"), which decides how the data described here is used. This policy applies to the IG-Skool phone app and web panel; its version and date are shown at the top of this page.',
         ),
         p(
-          'IG Skoool is offered in Egypt. Many of its users are children, so we collect as little as we can: only what the lessons, the progress and the safety of accounts need.',
+          'IG-Skool is offered in Egypt. Many of its users are children, so we collect as little as we can: only what the lessons, the progress and the safety of accounts need.',
         ),
         p('Questions about privacy go to info@vehiclecoders.com.'),
         review(
@@ -28,7 +28,7 @@ export const privacyPolicy: LegalDocument = {
     },
     {
       id: 'who',
-      heading: 'Who uses IG Skoool',
+      heading: 'Who uses IG-Skool',
       blocks: [
         list(
           'Parents and legal guardians, who create a family account and the accounts of their children.',
@@ -84,7 +84,7 @@ export const privacyPolicy: LegalDocument = {
         list(
           'No advertising, and no advertising or behavioural tracking: we do not follow anyone across other apps or websites or build profiles for marketing.',
           'We do not sell personal data, rent it, or share it for marketing.',
-          'We do not use children’s data for anything other than their learning in IG Skoool.',
+          'We do not use children’s data for anything other than their learning in IG-Skool.',
           'No public profiles, no chat and no messages between users.',
           'Expo Observe, a performance and crash monitoring service of Expo, is switched off in the phone app. We will update this policy before we switch it on.',
         ),

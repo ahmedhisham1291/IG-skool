@@ -1,6 +1,6 @@
 # Google Play Console answers
 
-Every answer to type or tick in Play Console for the first release, from the app as it is built at launch (W174, 16 December 2026). Owner's decisions: store name **IG Skoool** (renamed from IG Skool on 20 December 2026), Egypt only, phones and tablets, all school-age children may download it (so an age group under 13 is chosen and the Families policy applies), no WhatsApp codes, no ads. The App Store answers are in [`app-store-checklist.md`](app-store-checklist.md); the families-policy audit behind these answers is [`families-audit.md`](families-audit.md). Keep the three in step with `docs/DATA_MAP.md` and the privacy policy.
+Every answer to type or tick in Play Console for the first release, from the app as it is built at launch (W174, 16 December 2026). Owner's decisions: store name **IG-Skool** (renamed from IG Skoool on 26 December 2026), Egypt only, phones and tablets, all school-age children may download it (so an age group under 13 is chosen and the Families policy applies), no WhatsApp codes, no ads. The App Store answers are in [`app-store-checklist.md`](app-store-checklist.md); the families-policy audit behind these answers is [`families-audit.md`](families-audit.md). Keep the three in step with `docs/DATA_MAP.md` and the privacy policy.
 
 Google changes the console. If a question below is worded differently, answer it from the facts in this file, and tell the team.
 
@@ -8,7 +8,7 @@ Google changes the console. If a question below is worded differently, answer it
 
 | Field | Answer |
 | --- | --- |
-| App name | `IG Skoool` |
+| App name | `IG-Skool` |
 | Default language | English (United Kingdom) – en-GB |
 | App or game | App |
 | Free or paid | Free |
@@ -18,7 +18,7 @@ Google changes the console. If a question below is worded differently, answer it
 
 - **Category**: Education. **Tags**: up to five education tags the console offers that fit maths lessons (for example "Math", "Education"); none naming an exam board.
 - **Contact details**: email `info@vehiclecoders.com`; website: the web panel address (`https://ig-skool.vercel.app` until a vehiclecoders.com address exists); phone optional.
-- **Main store listing**: app name `IG Skoool`, short description and full description from [`listing.md`](listing.md); app icon 512 by 512 (`apps/mobile/assets/images/icon.png` scaled down); feature graphic 1024 by 500; phone and tablet screenshots ([`listing.md`](listing.md), "Screenshots"). Do not write "for kids" or show cartoon characters: the listing describes a maths course for school years.
+- **Main store listing**: app name `IG-Skool`, short description and full description from [`listing.md`](listing.md); app icon 512 by 512 (`apps/mobile/assets/images/icon.png` scaled down); feature graphic 1024 by 500; phone and tablet screenshots ([`listing.md`](listing.md), "Screenshots"). Do not write "for kids" or show cartoon characters: the listing describes a maths course for school years.
 
 ## Countries
 
@@ -93,7 +93,7 @@ Shared: **No** for every type: every outside service is a service provider actin
 
 Tick these types; for each: Collected yes, Shared no, Ephemeral no, and the "Required" and purposes as shown.
 
-| Google data type | What it is in IG Skoool | Required or optional | Purposes |
+| Google data type | What it is in IG-Skool | Required or optional | Purposes |
 | --- | --- | --- | --- |
 | Personal info, Name | Parent's and teacher's name; child's first name | Required | App functionality, Account management |
 | Personal info, Email address | Parent's and teacher's email (children have none) | Required | App functionality, Account management, Developer communications (the weekly report, which parents can turn off) |
