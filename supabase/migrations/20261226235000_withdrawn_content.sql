@@ -294,7 +294,7 @@ as $$
 $$;
 
 -- Notifications: a kid's or parent's list and its count leave out the ones that lead to a
--- withdrawn lesson; the rows stay.
+-- withdrawn lesson; the rows stay. The helper answers only ids, and none to a weak session.
 create function public.withdrawn_lesson_ids()
 returns text[]
 language sql
@@ -302,7 +302,8 @@ stable
 security definer
 set search_path = ''
 as $$
-  select array(select l.id::text from public.lessons l where l.withdrawn_on is not null)
+  select array(select l.id::text from public.lessons l
+    where l.withdrawn_on is not null and public.strong_session())
 $$;
 revoke all on function public.withdrawn_lesson_ids() from public, anon;
 grant execute on function public.withdrawn_lesson_ids() to authenticated, service_role;

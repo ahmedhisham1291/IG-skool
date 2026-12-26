@@ -46,6 +46,12 @@ change of its pack published it again (0057). Production must follow test with n
   uses its questions, or a file of another lesson names its folder
   (`tooling/content-check/withdrawn.mjs`). The function refuses such an exam too.
 
+- **Whole items here, single questions in `removed.json`.** `tooling/lesson-map/removed.json` (W270)
+  names the questions of the lesson map that left their packs, with the page that decides. A
+  withdrawn item keeps all its questions in its pack, so it needs no line there, and the lesson map
+  test holds as it is. The two stay apart because a question that left its pack is gone from the
+  content, while a withdrawn item must be told to the servers and may come back.
+
 ## Options considered
 
 - `status = 'withdrawn'`: a new value of `lesson_status` would need every rule that asks for

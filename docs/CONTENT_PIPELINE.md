@@ -338,6 +338,21 @@ The merge starts "Publish lessons": the item is a draft on test within that run
 change, and the panel shows it as "Withdrawn" with the reason and cannot publish it. Nothing is
 deleted: questions, video, attempts and progress are kept and not shown.
 
+**A single question** has no marker. Take it out of the `questions` and the quiz of its pack and, when
+an exam uses it, out of `unit-test.json`; the next run takes it out of the quiz and the exam and
+keeps the old answers. A question of the lesson map is also named in
+`tooling/lesson-map/removed.json`, under its lesson's key, with the page that decides (`p. 12` or
+`pp. 12-14`), or the lesson map test fails:
+
+```json
+"year-8/07-fractions/7-6-0a-adding-and-subtracting-fractions": {
+  "<ref>": "Not a question kind of section 7.6, pp. 159-164"
+}
+```
+
+A whole item goes by its marker, a single question by `removed.json`: the questions of a withdrawn
+lesson stay in its pack and are not named there.
+
 **To bring it back**, remove the marker: the next run imports the pack and publishes it by the
 normal rules.
 

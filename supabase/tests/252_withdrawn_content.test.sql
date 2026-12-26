@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(44);
+select plan(47);
 
 select tests.make_world();
 create temporary table saved (name text primary key, j jsonb) on commit drop;
@@ -118,6 +118,11 @@ select is((select count(*) from public.my_notifications() where kind = 'lesson_p
   'nor the notification that leads to it');
 select is(public.unread_notification_count(), (select (j #>> '{}')::integer - 1 from saved where name = 'unread'),
   'which is not counted as unread');
+select is(public.withdrawn_lesson_ids(), array[tests.uid('lesson1')::text], 'only its id can be asked for');
+select tests.authenticate_as(tests.uid('parent1'), 'aal1');
+select is(public.withdrawn_lesson_ids(), '{}'::text[], 'and a weak session is told nothing');
+select tests.authenticate_anon();
+select throws_ok($$ select public.withdrawn_lesson_ids() $$, '42501', null, 'nor can a visitor ask');
 select tests.authenticate_as(tests.uid('parent1'));
 select is_empty($$ select 1 from public.kid_lesson_progress(tests.uid('kid1')) where lesson_id = tests.uid('lesson1') $$,
   'a parent does not see it either');
