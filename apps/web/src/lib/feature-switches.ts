@@ -25,7 +25,12 @@ export async function getFeatureSwitches(supabase: ServerSupabase): Promise<Feat
   return readFeatureSwitches(data ?? []);
 }
 
+/** Every switch, for a server component such as the panel's layout. */
+export async function currentFeatureSwitches(): Promise<FeatureSwitches> {
+  return getFeatureSwitches(await createSupabaseServerClient());
+}
+
 /** Whether one switch is on, for a page that hides its entry point when it is off. */
 export async function featureOn(name: FeatureName): Promise<boolean> {
-  return isFeatureOn(await getFeatureSwitches(await createSupabaseServerClient()), name);
+  return isFeatureOn(await currentFeatureSwitches(), name);
 }

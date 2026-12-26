@@ -7338,6 +7338,12 @@ CREATE POLICY "class_members: admin update" ON "public"."class_members" FOR UPDA
 
 
 
+CREATE POLICY "class_members: insert while teachers are on" ON "public"."class_members" AS RESTRICTIVE FOR INSERT TO "authenticated" WITH CHECK (COALESCE(( SELECT ("s"."value" = 'true'::"jsonb")
+   FROM "public"."app_settings" "s"
+  WHERE ("s"."key" = 'feature.teachers'::"text")), false));
+
+
+
 CREATE POLICY "class_members: kid, parent, teacher, admin read" ON "public"."class_members" FOR SELECT TO "authenticated" USING ((( SELECT "public"."can_see_kid"("class_members"."kid_id") AS "can_see_kid") OR ( SELECT "public"."teaches_class"("class_members"."class_id") AS "teaches_class")));
 
 
@@ -7354,6 +7360,12 @@ CREATE POLICY "classes: admin insert" ON "public"."classes" FOR INSERT TO "authe
 
 
 CREATE POLICY "classes: admin update" ON "public"."classes" FOR UPDATE TO "authenticated" USING (( SELECT "public"."is_admin"() AS "is_admin")) WITH CHECK (( SELECT "public"."is_admin"() AS "is_admin"));
+
+
+
+CREATE POLICY "classes: insert while teachers are on" ON "public"."classes" AS RESTRICTIVE FOR INSERT TO "authenticated" WITH CHECK (COALESCE(( SELECT ("s"."value" = 'true'::"jsonb")
+   FROM "public"."app_settings" "s"
+  WHERE ("s"."key" = 'feature.teachers'::"text")), false));
 
 
 

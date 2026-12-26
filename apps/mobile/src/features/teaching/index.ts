@@ -5,4 +5,5 @@ export { ClassesScreen } from './screens/ClassesScreen';
 export { ClassScreen } from './screens/ClassScreen';
 export { KidScreen } from './screens/KidScreen';
 export { TeacherReviewRoute } from './screens/ReviewRoute';
+export { TeachersOff } from './screens/TeachersOff';
 export { teachingGallery } from './screens/gallery';

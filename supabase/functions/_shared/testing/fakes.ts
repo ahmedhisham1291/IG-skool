@@ -101,6 +101,7 @@ export class FakeWorld implements Store, AuthAdmin {
   settings = new Map<string, unknown>([
     ['free_period', true],
     ['feature.whatsapp_codes', true],
+    ['feature.teachers', true],
     ['consent.guardian', { version: 'v1', text: 'I am the guardian and I agree.' }],
   ]);
   consents: Consent[] = [];

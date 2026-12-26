@@ -57,8 +57,8 @@ App Information, Age Rating, Edit. Answer the app as it is:
 | --- | --- | --- |
 | In-app controls | Parental controls | **Yes**: the parent creates and manages each child's account, chooses the school year, sees progress and can sign the child's phone out. |
 | | Age assurance | No |
-| Capabilities | Unrestricted web access | No. The app opens only its own privacy and terms pages, files in a viewer, and links a teacher adds for a class (these open in Safari, outside the app). |
-| | User-generated content | No. Students and parents publish nothing that others see; only teachers the admin invites add files or links for their own classes. (Answering Yes would keep the rating at 4+ but brings Apple's rules for reporting and blocking content.) |
+| Capabilities | Unrestricted web access | No. The app opens only its own privacy and terms pages, files in a viewer, and links our staff add to a lesson (these open in Safari, outside the app). |
+| | User-generated content | No. Students and parents publish nothing that others see; only our own staff add files or links to lessons. (Answering Yes would keep the rating at 4+ but brings Apple's rules for reporting and blocking content.) |
 | | Social media, Messaging and chat, Shared location, Advertising | No to each |
 | Mature themes | Profanity or crude humour; Horror or fear; Alcohol, tobacco or drugs; Dating and relationships | None to each |
 | Medical or wellness | Medical or treatment information; Health or wellness topics | None to each |
@@ -74,7 +74,7 @@ Expected result: **4+**. Do not override it: the terms set no minimum age above 
 
 "Made for Kids" is offered only when the rating is 4+ or 9+, and you then pick an age range. What it would mean for IG-Skool:
 
-- **If you choose it**: the choice cannot be changed after Apple approves the app, and every later update must keep to the Kids Category rules even if you leave the category (Guideline 1.3). Those rules forbid links out of the app or other distractions unless behind a parental gate, and forbid sending personal or device information to third parties and third-party analytics. IG-Skool sends IP addresses and an installation id to Expo (push and updates), Mux and Cloudflare Turnstile (sign-in), opens teacher links in Safari and opens Apple and Google sign-in: each would need removing or a parental gate first (docs/store/families-audit.md). And the Kids Category is for young children, while most IG-Skool users are 11 to 18.
+- **If you choose it**: the choice cannot be changed after Apple approves the app, and every later update must keep to the Kids Category rules even if you leave the category (Guideline 1.3). Those rules forbid links out of the app or other distractions unless behind a parental gate, and forbid sending personal or device information to third parties and third-party analytics. IG-Skool sends IP addresses and an installation id to Expo (push and updates), Mux and Cloudflare Turnstile (sign-in), opens links added to lessons in Safari and opens Apple and Google sign-in: each would need removing or a parental gate first (docs/store/families-audit.md). And the Kids Category is for young children, while most IG-Skool users are 11 to 18.
 - **If you do not choose it**: the app is an ordinary Education app rated 4+, which children can still download and Screen Time still allows. The words "For Kids" and "For Children" cannot be used in the name, subtitle or description (Guideline 2.3.8); the texts in listing.md do not use them. The children's privacy rules (Guideline 5.1.4) apply either way: the app has no advertising, no tracking and, since W174, no third-party analytics (Expo Observe off, no error reports from children's sessions).
 
 Recommendation: **Not applicable**. The app's users are mostly teenagers, accounts are owned by parents, and choosing the category would lock the app into rules it does not meet today, for no gain.
@@ -88,9 +88,9 @@ Privacy policy URL as in section 1. Then "Get started":
 
 | Data type | What it is in IG-Skool | Purposes | Linked to the user |
 | --- | --- | --- | --- |
-| Contact info: Name | Parent's and teacher's name, child's first name | App functionality | Yes |
-| Contact info: Email address | Parent's and teacher's sign-in email (children have none) | App functionality | Yes |
-| User content: Other user content | Quiz and exam answers; files and links teachers add | App functionality | Yes |
+| Contact info: Name | Parent's name, child's first name | App functionality | Yes |
+| Contact info: Email address | Parent's sign-in email (children have none) | App functionality | Yes |
+| User content: Other user content | Quiz and exam answers; files and links our staff add | App functionality | Yes |
 | Identifiers: User ID | Account id and the child's username | App functionality | Yes |
 | Identifiers: Device ID | Random installation id of the phone a child signs in on (stored hashed); push token; the random installation id Expo's update service receives | App functionality, Analytics | Yes |
 | Usage data: Product interaction | Video progress, completed lessons | App functionality | Yes |

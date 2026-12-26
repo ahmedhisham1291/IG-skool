@@ -36,6 +36,23 @@ function setup() {
 }
 
 describe('SettingsScreen', () => {
+  it('lists the switches about teachers only while teachers are on', () => {
+    const { teachers, teacher_mode: mode } = t.features.switches;
+    setup();
+    expect(screen.queryByText(teachers.label)).toBeNull();
+    expect(screen.queryByText(mode.label)).toBeNull();
+    expect(document.body.textContent).not.toMatch(/teacher|class/i);
+    cleanup();
+    const on = { ...settings, features: { ...settings.features, teachers: true } };
+    render(
+      <ToastProvider>
+        <SettingsScreen settings={on} save={vi.fn<SaveSettings>()} />
+      </ToastProvider>,
+    );
+    expect(screen.getByText(teachers.label)).toBeTruthy();
+    expect(screen.getByText(mode.label)).toBeTruthy();
+  });
+
   it('saves the exam defaults in seconds', async () => {
     const save = setup();
     fireEvent.change(screen.getByLabelText(t.exams.minutes), { target: { value: '30' } });
@@ -105,9 +122,10 @@ describe('SettingsScreen', () => {
     );
   });
 
-  it('shows one switch per feature and warns next to WhatsApp codes', () => {
+  it('shows one switch per feature (without the hidden ones) and warns next to WhatsApp codes', () => {
     setup();
     for (const name of Object.keys(FEATURE_DEFAULTS) as (keyof typeof FEATURE_DEFAULTS)[]) {
+      if (name === 'teachers' || name === 'teacher_mode') continue;
       expect(screen.getByText(t.features.switches[name].label)).toBeTruthy();
     }
     expect(screen.getByText(t.features.whatsappWarning)).toBeTruthy();

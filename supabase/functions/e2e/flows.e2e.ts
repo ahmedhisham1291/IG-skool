@@ -4,6 +4,7 @@
 // phone's outline reads rely on.
 import assert from 'node:assert/strict';
 import {
+  admin,
   addTotp,
   addWhatsapp,
   ANON,
@@ -250,6 +251,11 @@ Deno.test('admin reset: a lost second step is removed, audited and enrolled agai
 Deno.test('invite: the email links to the panel set-password page with a token hash', async () => {
   const adminUser = await makeUser('admin');
   await addTotp(adminUser.client);
+  // Teachers are off by default (docs/adr/0124).
+  const on = await admin
+    .from('app_settings')
+    .upsert({ key: 'feature.teachers', value: true, is_public: true });
+  assert.equal(on.error, null);
   const email = testEmail('invited');
   const invited = await callFn(adminUser.client, 'invite-teacher', {
     email,

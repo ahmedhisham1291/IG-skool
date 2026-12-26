@@ -2,9 +2,10 @@
 // the class page: a teacher gets only their own class (any other id is 404), and the file holds
 // kids' names and grades, so it is never cached.
 
-import { toAppError } from '@ig-skool/shared';
+import { AppError, toAppError } from '@ig-skool/shared';
 
 import { exportClassCsv } from '@/features/classes';
+import { featureOn } from '@/lib/feature-switches';
 
 export async function GET(
   _request: Request,
@@ -12,6 +13,7 @@ export async function GET(
 ) {
   const { classId } = await params;
   try {
+    if (!(await featureOn('teachers'))) throw new AppError('not_found');
     const file = await exportClassCsv(classId);
     return new Response(file.body, {
       headers: {

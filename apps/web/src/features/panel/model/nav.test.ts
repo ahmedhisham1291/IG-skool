@@ -1,3 +1,4 @@
+import { FEATURE_DEFAULTS } from '@ig-skool/shared';
 import { describe, expect, it } from 'vitest';
 import { activeItem, allNavItems, initials, navFor } from './nav';
 
@@ -13,8 +14,17 @@ const labels = {
 
 describe('nav', () => {
   it('keeps only what the role may reach', () => {
-    const items = navFor(allNavItems(labels), (href) => href.startsWith('/teacher'));
+    const items = navFor(allNavItems(labels), (href) => href.startsWith('/teacher'), {
+      ...FEATURE_DEFAULTS,
+      teachers: true,
+    });
     expect(items.map((i) => i.href)).toEqual(['/teacher/classes']);
+  });
+
+  it('shows no classes to anyone while teachers are off', () => {
+    const icons = navFor(allNavItems(labels), () => true).map((i) => i.icon);
+    expect(icons).not.toContain('classes');
+    expect(icons).toHaveLength(6);
   });
 
   it('marks the item of the current path, including its sub-pages', () => {

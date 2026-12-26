@@ -29,14 +29,17 @@ function ActionRow({ hint, children }: { hint: string; children: React.ReactNode
 function PersonActionsPanel({
   person,
   viewerId,
+  teachersOn = false,
   actions,
 }: {
   person: Person;
   viewerId: string;
+  /** `feature.teachers`: while off, no invite is sent again. */
+  teachersOn?: boolean;
   actions: PeopleActions;
 }) {
   const [open, setOpen] = React.useState<Open>(null);
-  const allowed = personActions(person, viewerId);
+  const allowed = personActions(person, viewerId, teachersOn);
   const name = personName(person);
   const userId = person.id;
 

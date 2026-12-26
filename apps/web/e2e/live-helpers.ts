@@ -16,6 +16,14 @@ export const options = { auth: { persistSession: false, autoRefreshToken: false 
 const mailpit = process.env.E2E_MAILPIT_URL ?? 'http://127.0.0.1:54324';
 export const admin = createClient(url, serviceKey, options);
 
+/** Teachers and classes are off by default (docs/adr/0124): a flow about them turns them on. */
+export async function turnTeachersOn() {
+  const { error } = await admin
+    .from('app_settings')
+    .upsert({ key: 'feature.teachers', value: true, is_public: true });
+  expect(error).toBeNull();
+}
+
 function base32(secret: string): Buffer {
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
   const bits = [...secret.replace(/[\s=]/g, '').toUpperCase()]

@@ -51,18 +51,18 @@ Email: `support@ig-skool.com`. Category: **Reference, News, or Educational**.
 | Violence, blood, fear, sexuality, nudity, crude humour, bad language | No to each |
 | Controlled substances (drugs, alcohol, tobacco) | No |
 | Gambling, simulated gambling, real-money items | No |
-| Does the app allow users to interact or exchange content with each other? | **No.** Students and parents publish nothing that others see; there is no chat. Only teachers invited by the publisher add files or links for their own classes or one child. |
+| Does the app allow users to interact or exchange content with each other? | **No.** Students and parents publish nothing that others see; there is no chat. Only the publisher's own staff add files or links to lessons. |
 | Does the app share the user's current physical location with other users? | No |
 | Does the app allow users to purchase digital goods? | No |
 | Is the app a web browser or search engine? | No |
-| Does the app contain "unrestricted internet" access? | No (it opens only its own pages; a link a teacher adds opens in the phone's browser) |
+| Does the app contain "unrestricted internet" access? | No (it opens only its own pages; a link our staff add to a lesson opens in the phone's browser) |
 | Is the app primarily a news or educational product? | Educational |
 
 Expected result: the lowest rating in each system (for example PEGI 3, ESRB Everyone, USK 0). Apply it.
 
 ## Target audience
 
-**Target age groups**: tick **9–12**, **13–15**, **16–17** and **18 and over**. Year 7 starts at about 11; parents and teachers are adults. Do not tick 5 and under or 6–8.
+**Target age groups**: tick **9–12**, **13–15**, **16–17** and **18 and over**. Year 7 starts at about 11; parents are adults. Do not tick 5 and under or 6–8.
 
 Because 9–12 is ticked, the app must meet the Families policy (https://support.google.com/googleplay/android-developer/answer/9893335) and the console asks more questions. Answers:
 
@@ -95,12 +95,12 @@ Tick these types; for each: Collected yes, Shared no, Ephemeral no, and the "Req
 
 | Google data type | What it is in IG-Skool | Required or optional | Purposes |
 | --- | --- | --- | --- |
-| Personal info, Name | Parent's and teacher's name; child's first name | Required | App functionality, Account management |
-| Personal info, Email address | Parent's and teacher's email (children have none) | Required | App functionality, Account management, Developer communications (the weekly report, which parents can turn off) |
+| Personal info, Name | Parent's name; child's first name | Required | App functionality, Account management |
+| Personal info, Email address | Parent's email (children have none) | Required | App functionality, Account management, Developer communications (the weekly report, which parents can turn off) |
 | Personal info, User IDs | Account id; child's username | Required | App functionality, Account management |
 | Personal info, Other info | The child's school year; the guardian consent record | Required | App functionality, Account management |
 | App activity, App interactions | Video progress, completed lessons, grades | Required | App functionality |
-| App activity, Other user-generated content | Quiz and exam answers; files and links teachers add | Required | App functionality |
+| App activity, Other user-generated content | Quiz and exam answers; files and links our staff add | Required | App functionality |
 | App info and performance, Crash logs | Error reports from adult sessions (Sentry, when switched on: event name, code, app version, role); a failed app update's id and launch error (Expo updates) | Required | App functionality, Analytics |
 | App info and performance, Diagnostics | Same Sentry events (event name and code) | Required | App functionality |
 | Device or other IDs | A hash of the random installation id of a child's phone (one phone per child); the push token; the random installation id that Expo's update service receives (`EAS-Client-ID`) | Required | App functionality, Fraud prevention, security and compliance, Analytics |

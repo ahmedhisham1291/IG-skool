@@ -9,6 +9,7 @@ import {
   MOCK_ADMIN_ID,
   mockKidDetail,
   mockPeopleState,
+  mockPeopleWithTeachers,
   mockTeacherDetail,
 } from '../model/gallery-mocks';
 import {
@@ -42,17 +43,13 @@ const at = '/admin/people';
 export const peopleGallery: GalleryEntry[] = [
   galleryEntry('people', () => (
     <Frame active={at}>
-      <PeopleScreen
-        state={mockPeopleState}
-        filters={parsePeopleFilters({})}
-        inviteTeacher={mockInviteTeacher}
-      />
+      <PeopleScreen state={mockPeopleState} filters={parsePeopleFilters({})} />
     </Frame>
   )),
   galleryEntry('people-invite', () => (
     <Frame active={at}>
       <PeopleScreen
-        state={mockPeopleState}
+        state={mockPeopleWithTeachers}
         filters={parsePeopleFilters({})}
         inviteTeacher={mockInviteTeacher}
         initialInvite={{ values: { email: 'karim.f@school.example', displayName: 'Karim Fahmy' } }}
@@ -62,7 +59,7 @@ export const peopleGallery: GalleryEntry[] = [
   galleryEntry('people-invite-taken', () => (
     <Frame active={at}>
       <PeopleScreen
-        state={mockPeopleState}
+        state={mockPeopleWithTeachers}
         filters={parsePeopleFilters({})}
         inviteTeacher={mockInviteTeacher}
         initialInvite={{
@@ -76,7 +73,7 @@ export const peopleGallery: GalleryEntry[] = [
     <Frame active={at}>
       <PeopleScreen
         state={{ kind: 'ready', page: { rows: [], total: 0 } }}
-        filters={parsePeopleFilters({ q: 'zainab', role: 'teacher' })}
+        filters={parsePeopleFilters({ q: 'zainab', role: 'parent' })}
       />
     </Frame>
   )),
@@ -92,7 +89,12 @@ export const peopleGallery: GalleryEntry[] = [
   )),
   galleryEntry('person-teacher', () => (
     <Frame active={at}>
-      <PersonScreen detail={mockTeacherDetail} viewerId={MOCK_ADMIN_ID} actions={peopleActions} />
+      <PersonScreen
+        detail={mockTeacherDetail}
+        viewerId={MOCK_ADMIN_ID}
+        teachersOn
+        actions={peopleActions}
+      />
     </Frame>
   )),
 ];

@@ -47,8 +47,11 @@ function Choice({
 function AdminAttachmentFilters({
   filters,
   options,
+  classes,
 }: {
   filters: AdminFilters;
+  /** The class filter, only while `feature.teachers` is on. */
+  classes: boolean;
   options: Pick<AdminAttachmentsPage, 'lessons' | 'classes' | 'kids'> | null;
 }) {
   return (
@@ -67,13 +70,15 @@ function AdminAttachmentFilters({
           options={options?.lessons ?? []}
           value={filters.lesson}
         />
-        <Choice
-          label={t.class}
-          name="class"
-          any={t.anyClass}
-          options={options?.classes ?? []}
-          value={filters.class}
-        />
+        {classes ? (
+          <Choice
+            label={t.class}
+            name="class"
+            any={t.anyClass}
+            options={options?.classes ?? []}
+            value={filters.class}
+          />
+        ) : null}
         <Choice
           label={t.kid}
           name="kid"

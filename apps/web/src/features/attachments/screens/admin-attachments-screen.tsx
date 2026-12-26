@@ -13,11 +13,17 @@ const t = strings.attachments.admin;
 
 interface AdminAttachmentsScreenProps {
   state: AdminAttachmentsState;
+  /** `feature.teachers`: offer the class filter. */
+  teachersOn?: boolean;
   remove: (input: { attachmentId: string }) => Promise<ActionResult>;
 }
 
 /** Every attachment for admins: filter by lesson, class and student, and remove. */
-function AdminAttachmentsScreen({ state, remove }: AdminAttachmentsScreenProps) {
+function AdminAttachmentsScreen({
+  state,
+  teachersOn = false,
+  remove,
+}: AdminAttachmentsScreenProps) {
   const filters = state.kind === 'ready' ? state.page.filters : state.filters;
   const filtered = hasAdminFilters(filters);
 
@@ -26,6 +32,7 @@ function AdminAttachmentsScreen({ state, remove }: AdminAttachmentsScreenProps) 
       <PageHeader title={t.title} description={t.description} />
       <AdminAttachmentFilters
         filters={filters}
+        classes={teachersOn}
         options={state.kind === 'ready' ? state.page : null}
       />
       {state.kind === 'error' ? (

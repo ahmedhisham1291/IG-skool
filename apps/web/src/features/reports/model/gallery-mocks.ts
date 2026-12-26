@@ -78,7 +78,7 @@ export const mockAudit: AuditEntry[] = [
   entry(4, '2026-12-06T16:02:00Z', nour, 'video.upload_created', 'lesson_videos', uid(70), {
     replacing: false,
   }),
-  entry(5, '2026-12-06T11:40:00Z', mona, 'teacher.invite', 'profiles', uid(13), {}),
+  entry(5, '2026-12-06T11:40:00Z', mona, 'user.set_role', 'profiles', uid(13), {}),
   entry(6, '2026-12-05T19:31:00Z', [uid(10), 'Hana Mostafa'], 'kid.create', 'profiles', uid(12), {
     consent_text_version: '2026-12-01',
   }),

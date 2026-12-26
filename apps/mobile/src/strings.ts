@@ -96,7 +96,7 @@ export const strings = {
       title: 'Sign in',
       who: 'Who is signing in',
       student: 'Student',
-      adult: 'Parent or teacher',
+      adult: 'Parent',
       kidCode: 'Code from your parent',
       kidCodeHelp:
         'Ask your parent for a code. They find it in their IG-Skool app: your name, then “Code for a new device”.',
@@ -521,7 +521,7 @@ export const strings = {
     },
     files: {
       title: 'No files yet',
-      body: 'Worksheets and links from your teacher for this lesson appear here.',
+      body: 'Worksheets and links for this lesson appear here.',
     },
     quiz: {
       none: { title: 'No quiz yet', body: 'The quiz for this lesson is on its way.' },
@@ -696,10 +696,9 @@ export const strings = {
     },
     form: {
       addTitle: 'Add a child',
-      addSubtitle:
-        'Your child signs in with a code from your app. The username is shown to teachers.',
+      addSubtitle: 'Your child signs in with a code from your app.',
       firstName: 'First name',
-      firstNameHint: 'Shown to your child and their teachers.',
+      firstNameHint: 'Shown to you and your child.',
       username: 'Username',
       usernameHint: '3 to 30 lowercase letters, digits, dots or underscores.',
       schoolYear: 'School year',
@@ -947,7 +946,7 @@ export const strings = {
     empty: {
       kid: {
         title: 'No files yet',
-        body: 'Files and links sent to this kid or their class appear here.',
+        body: 'Files and links sent to this kid appear here.',
       },
       class: {
         title: 'No files for this class yet',
@@ -1008,6 +1007,10 @@ export const strings = {
       empty: {
         title: 'No classes yet',
         body: 'An admin adds you to your classes. They appear here.',
+      },
+      hidden: {
+        title: 'Nothing here for this account',
+        body: 'This app is for parents and students.',
       },
       off: { title: 'Teacher mode is off', body: 'Use the web panel to see your classes for now.' },
       heading: 'Your classes',

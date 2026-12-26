@@ -94,10 +94,12 @@ function FamilySection({ family, currentId }: { family: Family; currentId: strin
 function PersonScreen({
   detail,
   viewerId,
+  teachersOn,
   actions,
 }: {
   detail: PersonDetail;
   viewerId: string;
+  teachersOn?: boolean;
   actions: PeopleActions;
 }) {
   const { person, family } = detail;
@@ -123,7 +125,12 @@ function PersonScreen({
       />
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <Details person={person} />
-        <PersonActionsPanel person={person} viewerId={viewerId} actions={actions} />
+        <PersonActionsPanel
+          person={person}
+          viewerId={viewerId}
+          teachersOn={teachersOn}
+          actions={actions}
+        />
       </div>
       {family ? <FamilySection family={family} currentId={person.id} /> : null}
     </>

@@ -9,8 +9,7 @@ const { operator, email } = strings.publisher;
 export const termsOfUse: LegalDocument = {
   slug: 'terms',
   title: 'Terms of use',
-  summary:
-    'The agreement between families, teachers and the operator of IG-Skool for using IG-Skool.',
+  summary: 'The agreement between families and the operator of IG-Skool for using IG-Skool.',
   version: '2026-12-27',
   sections: [
     {
@@ -45,7 +44,6 @@ export const termsOfUse: LegalDocument = {
         list(
           'A family account is made by a parent or legal guardian who is an adult under Egyptian law.',
           'The parent creates the accounts of their children, aged about 11 to 18 (Year 7 to Year 12), after accepting the guardian consent, and is responsible for how those accounts are used.',
-          'Teachers get an account by invitation only.',
           'Keep your password and sign-in codes to yourself. Adults sign in with two steps. A child signs in only with a one-time code from the parent’s account; give it only to your own child.',
           `Tell us at ${email} if you think someone else has used your account.`,
         ),
@@ -69,7 +67,7 @@ export const termsOfUse: LegalDocument = {
       heading: 'Lessons and other content',
       blocks: [
         p(
-          'The lessons, videos, notes and questions belong to us or to those who licensed them to us. You may use them for the personal study of the children in your family, or, for teachers, with the classes you teach in IG-Skool.',
+          'The lessons, videos, notes and questions belong to us or to those who licensed them to us. You may use them for the personal study of the children in your family.',
         ),
         review(
           "For the lawyer: check the app's name and listing, the rules for children under 13 (Years 7 and 8), and that every lesson, video and question is owned or licensed.",

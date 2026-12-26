@@ -90,7 +90,7 @@ describe('PersonActionsPanel', () => {
       email: 'karim@school.example',
       invitePending: true,
     };
-    wrap(<PersonActionsPanel person={teacher} viewerId={admin} actions={actions} />);
+    wrap(<PersonActionsPanel person={teacher} viewerId={admin} teachersOn actions={actions} />);
     fireEvent.click(screen.getByRole('button', { name: t.actions.resendInvite }));
     expect(await screen.findByText(/Forgot password\?/)).toBeTruthy();
     expect(refresh).not.toHaveBeenCalled();

@@ -87,7 +87,7 @@ export const mockAdminAttachments: AdminAttachmentsPage = {
       name: 'ratio-worksheet.pdf',
       sizeBytes: 1_240_000,
       lesson: 'Number › Ratio and proportion',
-      forWhom: { kind: 'class', name: 'Year 10 Blue' },
+      forWhom: { kind: 'everyone' },
       author: 'Mona Adel',
       createdAt: '2026-12-06T16:20:00Z',
     },

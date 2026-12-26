@@ -153,7 +153,7 @@ export class SupabaseStepStore implements StepStore {
     return removed;
   }
 
-  async featureOn(name: 'whatsapp_codes'): Promise<boolean> {
+  async featureOn(name: 'whatsapp_codes' | 'teachers'): Promise<boolean> {
     const res = await this.db.from('app_settings').select('key, value').eq('key', featureKey(name));
     const rows = (check(res, 'app_settings.select') ?? []) as AppSettingRow[];
     return isFeatureOn(readFeatureSwitches(rows), name);

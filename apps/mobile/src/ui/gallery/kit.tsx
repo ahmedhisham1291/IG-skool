@@ -226,7 +226,7 @@ function StatesPage() {
       <EmptyState
         icon={Inbox}
         title="Nothing new"
-        body="Messages from your teacher appear here."
+        body="Your messages appear here."
         actionLabel="Open lessons"
         onAction={noop}
       />

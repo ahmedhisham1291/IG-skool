@@ -10,7 +10,7 @@ export const privacyPolicy: LegalDocument = {
   slug: 'privacy',
   title: 'Privacy policy',
   summary:
-    'What IG-Skool collects about parents, children and teachers, why, who helps us run the service, how long we keep it, and how to see, correct or delete it.',
+    'What IG-Skool collects about parents and children, why, who helps us run the service, how long we keep it, and how to see, correct or delete it.',
   version: '2026-12-27',
   sections: [
     {
@@ -36,7 +36,6 @@ export const privacyPolicy: LegalDocument = {
         list(
           'Parents and legal guardians, who create a family account and the accounts of their children.',
           'Children aged about 11 to 18 (Year 7 to Year 12), who learn with the account their parent made for them. Children cannot create an account themselves.',
-          'Teachers, who are invited by us and see only the children in their classes.',
           'Our own staff, who prepare the lessons and look after accounts.',
         ),
       ],
@@ -56,15 +55,15 @@ export const privacyPolicy: LegalDocument = {
         ),
         p('From children, through the account the parent creates:'),
         list(
-          'A username, a first name and the school year the parent chooses. The username is shown over the lesson video and to the teachers of the child’s classes. We do not ask a child for an email address, a phone number, a password, a photo or a date of birth.',
-          'Learning records: how much of each lesson video was watched, quiz and exam answers, scores, grades and completed lessons. These are the service itself: they show progress to the child, the parent and the teacher.',
-          'Files and links a teacher adds for that one child.',
+          'A username, a first name and the school year the parent chooses. The username is shown over the lesson video. We do not ask a child for an email address, a phone number, a password, a photo or a date of birth.',
+          'Learning records: how much of each lesson video was watched, quiz and exam answers, scores, grades and completed lessons. These are the service itself: they show progress to the child and the parent.',
+          'Files and links our staff add for that one child.',
           'A scrambled form of a random identifier that the app creates for the phone the child signs in on (not a hardware or advertising identifier), so that a child is signed in on one phone at a time.',
           'The one-time sign-in codes the parent creates (8 digits, valid for 10 minutes, used once), kept only in a scrambled form.',
           'Notifications in the app and, if allowed, a push token.',
         ),
         p(
-          'From teachers and staff: name, email address, second sign-in step, classes, and a record of important actions (such as changing a role) for security.',
+          'From our staff: name, email address, second sign-in step, and a record of important actions (such as changing a role) for security.',
         ),
         p(
           'From everyone, technical data that any online service handles: when the app or the panel talks to our servers, they receive the IP address and the type of app or browser (the user agent). We keep them with each signed-in session, so that you can stay signed in and sign other devices out, and in a security log of sign-ins. We also count requests per account, per phone and per IP address, to stop people guessing codes and passwords.',
@@ -112,7 +111,6 @@ export const privacyPolicy: LegalDocument = {
         list(
           'The child.',
           "The child's parent.",
-          "Teachers of the child's classes, for the children in those classes only.",
           'Our administrators, when needed to run the service and answer support requests.',
         ),
         p('Our content editors manage lessons and questions and do not see children.'),
@@ -129,7 +127,7 @@ export const privacyPolicy: LegalDocument = {
           'Supabase: database, sign-in, file storage and server functions. Our database is in Frankfurt, Germany (European Union).',
           'Mux: lesson video streaming. It receives the IP address and the playback requests; we do not use its viewer analytics and send it no names or account identifiers.',
           'Cloudflare Turnstile: the bot check on sign-up, sign-in and code requests, also when a child types a sign-in code. It receives the IP address and browser and device signals, only to tell people from bots.',
-          'Resend: emails such as the email confirmation code, the weekly progress report and teacher invitations. It receives the email address and the text of each email; the weekly report names each child by first name, with their grades.',
+          'Resend: emails such as the email confirmation code, the weekly progress report and staff invitations. It receives the email address and the text of each email; the weekly report names each child by first name, with their grades.',
           'Expo: push notifications and app updates. For notifications it receives the push token and the title and text of each notification, and Apple and Google deliver them to phones. For updates it receives the phone’s request: the IP address, the operating system and the app version.',
           'Sentry: error reports, as described above.',
           'Vercel: hosting of the web panel and of the page with the bot check that the phone app shows. It receives the requests, with the IP address and, for the panel, the sign-in cookies.',

@@ -87,7 +87,7 @@ describe('AdminAttachmentsScreen', () => {
   it('lists attachments with who they are for, and filters by lesson, class and student', () => {
     render(
       <ToastProvider>
-        <AdminAttachmentsScreen state={{ kind: 'ready', page }} remove={vi.fn()} />
+        <AdminAttachmentsScreen state={{ kind: 'ready', page }} teachersOn remove={vi.fn()} />
       </ToastProvider>,
     );
     const table = screen.getByRole('table');
@@ -98,6 +98,16 @@ describe('AdminAttachmentsScreen', () => {
     expect(within(form).getByLabelText(t.class)).toBeTruthy();
     expect(within(form).getByLabelText(t.kid)).toBeTruthy();
     expect(screen.getByText(t.more(1))).toBeTruthy();
+  });
+
+  it('offers no class filter while teachers are off', () => {
+    render(
+      <ToastProvider>
+        <AdminAttachmentsScreen state={{ kind: 'ready', page }} remove={vi.fn()} />
+      </ToastProvider>,
+    );
+    expect(screen.queryByLabelText(t.class)).toBeNull();
+    expect(screen.getByLabelText(t.kid)).toBeTruthy();
   });
 
   it('removes after one confirmation', async () => {

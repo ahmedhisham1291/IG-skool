@@ -9,6 +9,7 @@ import { mockAttachmentChange, mockRequestUpload } from '../api/mock-actions';
 import { mockAdminAttachments, mockAttachmentsPage } from '../model/gallery-mocks';
 import {
   PanelShell,
+  TEACHERS_ON,
   allNavItems,
   mockDone,
   mockSignOut,
@@ -26,7 +27,11 @@ const attachmentActions = {
 };
 
 function Teacher({ children }: { children: React.ReactNode }) {
-  const items = navFor(allNavItems(strings.panel.nav), (href) => href.startsWith('/teacher/'));
+  const items = navFor(
+    allNavItems(strings.panel.nav),
+    (href) => href.startsWith('/teacher/'),
+    TEACHERS_ON,
+  );
   return (
     <PanelShell
       items={items}

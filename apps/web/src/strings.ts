@@ -337,6 +337,11 @@ export const strings = {
       classes: 'Classes',
       attachments: 'Attachments',
     },
+    // A staff account whose area is switched off (feature.teachers).
+    noArea: {
+      title: 'Nothing here for this account',
+      body: 'Ask an admin if you expected to see something here.',
+    },
   },
 
   // Content tools: subjects, sections and lessons (features/content).
@@ -1138,7 +1143,7 @@ export const strings = {
     },
     lessonFiles: {
       description:
-        'Files and links on this lesson, newest first. Add one here for everyone on the lesson; teachers add them for their classes from their class pages.',
+        'Files and links on this lesson, newest first. Add one here for everyone on the lesson.',
       add: 'Add file',
       addTitle: 'Add a file or a link',
       addBody: (lesson: string) =>
@@ -1152,7 +1157,7 @@ export const strings = {
     },
     admin: {
       title: 'Attachments',
-      description: 'Every file and link that teachers added, newest first.',
+      description: 'Every file and link on the lessons, newest first.',
       filtersLabel: 'Filter the attachments',
       lesson: 'Lesson',
       anyLesson: 'Every lesson',
@@ -1171,9 +1176,9 @@ export const strings = {
       onlyKid: (name: string) => `Only ${name || 'a removed student'}`,
       more: (n: number) => `Showing the newest ${n}. Filter to see older ones.`,
       emptyTitle: 'No attachments yet',
-      emptyBody: 'Files and links appear here once teachers add them to lessons.',
+      emptyBody: 'Files and links appear here once they are added to lessons.',
       emptyFilteredTitle: 'No attachments match',
-      emptyFilteredBody: 'Try another lesson, class or student, or clear the filters.',
+      emptyFilteredBody: 'Try another lesson or student, or clear the filters.',
       errorTitle: 'Attachments did not load',
       errorBody: 'Something went wrong on our side. Try again in a moment.',
     },
@@ -1215,7 +1220,7 @@ export const strings = {
     previous: 'Previous page',
     next: 'Next page',
     emptyTitle: 'Nobody here yet',
-    emptyBody: 'Parents appear when they sign up in the app; teachers when an admin invites them.',
+    emptyBody: 'Parents appear when they sign up in the app.',
     // "Invite a teacher" (review E-5). Roles other than teacher are not given here.
     invite: {
       open: 'Invite a teacher',
@@ -1418,7 +1423,11 @@ export const strings = {
         },
         attachments: {
           label: 'Files',
-          hint: 'When off, the phone app hides the files of lessons, classes and students.',
+          hint: 'When off, the phone app hides the files of lessons and students.',
+        },
+        teachers: {
+          label: 'Teachers and classes',
+          hint: 'When off, nobody can invite a teacher or make a class, and every page about them is hidden.',
         },
         teacher_mode: {
           label: 'Teaching in the phone app',

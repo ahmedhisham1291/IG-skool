@@ -61,6 +61,7 @@ The aim: a feature can be added, changed or removed without touching the others,
 
 ## Product rules
 
+- Only parents, kids and admins use the product (owner's decision, docs/adr/0124): `feature.teachers` is off, which hides teachers and classes everywhere and makes the server refuse new ones. Everything below about teachers holds only when it is on; no user text names teachers outside those screens.
 - Roles: `parent`, `kid`, `teacher`, `editor`, `admin`. A parent owns the family account and creates the kid accounts. Teachers are invited by an admin and see only the kids in their classes. An editor manages content but not people.
 - Kids have no password. A kid signs in by typing a one-time code that a parent makes for that child in the parent's account. `create-kid` makes the auth user with the internal address `kid-<32 random hex>@kids.igskool.invalid` (never derived from the username, which is not secret), which is never shown and never emailed, and with no password. A kid profile holds a username, a first name and a school year only; the username is the name shown over the video and in class lists.
 - A kid account can be created only after the parent accepts the guardian consent text; the acceptance is stored in `consents`.

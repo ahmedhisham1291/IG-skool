@@ -1,6 +1,13 @@
 // The panel's navigation. Each item belongs to an area; the route layout keeps only the items
 // the signed-in role may reach (the rules live in src/lib/access).
 
+import {
+  FEATURE_DEFAULTS,
+  isFeatureOn,
+  type FeatureName,
+  type FeatureSwitches,
+} from '@ig-skool/shared';
+
 export type NavIcon =
   'content' | 'questions' | 'people' | 'reports' | 'settings' | 'classes' | 'attachments';
 export type NavArea = 'admin' | 'teacher';
@@ -10,6 +17,8 @@ export interface NavItem {
   label: string;
   icon: NavIcon;
   area: NavArea;
+  /** The feature switch the page belongs to; it shows no item while the switch is off. */
+  feature?: FeatureName;
 }
 
 export interface NavLabels {
@@ -28,16 +37,34 @@ export function allNavItems(labels: NavLabels): NavItem[] {
     { href: '/admin/content', label: labels.content, icon: 'content', area: 'admin' },
     { href: '/admin/questions', label: labels.questions, icon: 'questions', area: 'admin' },
     { href: '/admin/people', label: labels.people, icon: 'people', area: 'admin' },
-    { href: '/admin/classes', label: labels.classes, icon: 'classes', area: 'admin' },
+    {
+      href: '/admin/classes',
+      label: labels.classes,
+      icon: 'classes',
+      area: 'admin',
+      feature: 'teachers',
+    },
     { href: '/admin/attachments', label: labels.attachments, icon: 'attachments', area: 'admin' },
     { href: '/admin/reports', label: labels.reports, icon: 'reports', area: 'admin' },
     { href: '/admin/settings', label: labels.settings, icon: 'settings', area: 'admin' },
-    { href: '/teacher/classes', label: labels.classes, icon: 'classes', area: 'teacher' },
+    {
+      href: '/teacher/classes',
+      label: labels.classes,
+      icon: 'classes',
+      area: 'teacher',
+      feature: 'teachers',
+    },
   ];
 }
 
-export function navFor(items: NavItem[], canReach: (href: string) => boolean): NavItem[] {
-  return items.filter((item) => canReach(item.href));
+export function navFor(
+  items: NavItem[],
+  canReach: (href: string) => boolean,
+  switches: FeatureSwitches = FEATURE_DEFAULTS,
+): NavItem[] {
+  return items.filter(
+    (item) => canReach(item.href) && (!item.feature || isFeatureOn(switches, item.feature)),
+  );
 }
 
 /** The item a path belongs to: the longest matching href. */
