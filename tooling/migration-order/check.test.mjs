@@ -193,12 +193,27 @@ test('changedMigrations reads each file at its first content on main', () => {
     edited: [A],
     missing: [],
     renamed: [],
+    misplaced: [],
   });
   // A file of main after every migration here is not deleted on a branch that may be behind.
   assert.deepEqual(check.changedMigrations({ [A]: '1' }, history, { headIsMainTip: false }), {
     edited: [],
     missing: [],
     renamed: [],
+    misplaced: [],
   });
   assert.equal(check.blobId(Buffer.from('create table a ();\n')).length, 40);
+});
+
+test('main fails while it holds a migration that arrived out of order, until it is renamed', () => {
+  const early = '20261215110000_x.sql';
+  const sql = 'create table x ();\n';
+  const later = { '20261215130000_c.sql': 'create table c ();\n' };
+  const { status, out } = guard(repo(BASE, { [early]: sql }).root);
+  assert.equal(status, 1, out);
+  assert.ok(out.includes(`${DIR}/${early} reached main after a migration with a greater number`));
+  assert.equal(guard(repo(BASE, { [early]: sql }, later).root).status, 1, 'also after more merges');
+  passes(repo(BASE, { [early]: sql }, { [early]: null, '20261215140000_x.sql': sql }).root);
+  // A branch cut from such a main can still be made green: only main's own run reports it.
+  passes(branch({}, { [early]: sql }));
 });

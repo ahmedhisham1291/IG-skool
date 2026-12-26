@@ -1,0 +1,28 @@
+# After a merge that adds a migration, the open pull requests whose own migration no longer sorts
+# after main get a failed check "migration order" on their head commit: their CI ran against an
+# older main and stays green (docs/OPERATIONS.md, "Migration order"). Changes nothing else.
+name: Migration order
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/migrations/**']
+
+permissions:
+  contents: read
+
+jobs:
+  recheck:
+    name: recheck open pull requests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: node tooling/migration-order/recheck.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

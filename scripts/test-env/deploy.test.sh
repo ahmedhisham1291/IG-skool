@@ -28,6 +28,9 @@ latest=$(line_of 'dry-run: server-check deployable test' || true)
 check 'checks the deployed server code before the migrations' test -n "$latest" -a "${latest:-99999}" -lt "${push:-0}"
 older=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 DRY_SERVER_STATE=superseded bash scripts/test-env/deploy.sh 2>&1) && code=0 || code=$?
 check 'refuses when the server runs newer server code, changing nothing' bash -c '[ "$1" != 0 ] && grep -q "already runs newer server code" <<<"$2" && ! grep -q "db push" <<<"$2"' _ "$code" "$older"
+# The commit's migrations must follow the project's: nothing is pushed and no function deployed.
+order=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 'DRY_APPLIED=[{"version":"20991231000000"}]' bash scripts/test-env/deploy.sh 2>&1) && code=0 || code=$?
+check 'refuses migrations that do not follow the project, changing nothing' bash -c '[ "$1" != 0 ] && grep -q "sorts before 20991231000000" <<<"$2" && ! grep -qE "db push|functions deploy" <<<"$2"' _ "$code" "$order"
 # GitHub unreadable: a warning, and the deploy goes on (test only; production refuses).
 unread=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 DRY_SERVER_STATE=unreadable bash scripts/test-env/deploy.sh 2>&1) && code=0 || code=$?
 check 'deploys with a warning when GitHub cannot be read' bash -c '[ "$1" = 0 ] && grep -q "warning" <<<"$2" && grep -q "db push" <<<"$2"' _ "$code" "$unread"

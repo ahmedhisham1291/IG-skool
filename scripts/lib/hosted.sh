@@ -44,7 +44,7 @@ dry_answer() {
 
 # The dry run's database (tests): DRY_PROJECT=empty is a new project, where a query on a table
 # of public fails (as Supabase answers) until the migrations ran; DRY_MARK is the project's mark,
-# DRY_DEMO_USERS the number of demo users.
+# DRY_DEMO_USERS the number of demo users, DRY_APPLIED the rows of its applied migrations.
 dry_sql() {
   local fresh=''
   [ "${DRY_PROJECT:-}" != empty ] || [ -n "${DRY_MIGRATED:-}" ] || fresh=1
@@ -54,6 +54,7 @@ dry_sql() {
   fi
   case "$1" in
     *to_regclass*) if [ -n "$fresh" ]; then echo '[{"n": false}]'; else echo '[{"n": true}]'; fi ;;
+    *schema_migrations*) echo "${DRY_APPLIED:-[]}" ;;
     *deployment.environment*) jq -cn --arg m "${DRY_MARK:-none}" '[{n: $m}]' ;;
     *@example.com*) echo "[{\"n\": ${DRY_DEMO_USERS:-0}}]" ;;
     *) echo '[{"n": 0}]' ;;
@@ -209,7 +210,22 @@ refuse_older_server_code() {
   esac
 }
 
+# Nothing is pushed when a new migration does not sort after the last one the project has applied, or
+# when the project has applied one this checkout does not hold (docs/OPERATIONS.md, "Migration order").
+check_migrations() {
+  step 'migration order' 'Read the lines above: the migrations of this commit do not follow those of the project. Nothing was changed. Report it to the developers.'
+  local table applied='[]'
+  table=$(sql "select to_regclass('supabase_migrations.schema_migrations') is not null as n" | jq -r '.[0].n | tostring')
+  case "$table" in
+    true) applied=$(sql 'select version from supabase_migrations.schema_migrations order by version') ;;
+    false) ;;
+    *) fail 'The migrations the project has applied could not be read, so nothing was changed.' ;;
+  esac
+  APPLIED="$applied" node tooling/migration-order/deployable.mjs "$SERVER_TARGET"
+}
+
 push_schema() {
+  check_migrations
   step migrations 'Read the lines above: a migration was refused by the project. Report it to the developers.'
   # --remote=<ref> finds the IPv4 pooler through the token (GitHub runners have no IPv6).
   # --yes: the CLI asks before changing a hosted project and cannot ask on a runner.
