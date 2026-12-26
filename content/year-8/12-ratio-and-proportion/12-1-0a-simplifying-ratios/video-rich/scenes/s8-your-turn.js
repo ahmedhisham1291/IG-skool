@@ -35,7 +35,7 @@
         y: 270,
         gap: 245,
         rh: 230,
-        size: 136,
+        size: 122,
         divSize: 56,
         names: beads.names,
         nameSize: 46,

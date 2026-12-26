@@ -46,7 +46,7 @@
           [1700, 580, 'toffees'],
           [1660, 640, 'toffees'],
           [1780, 620, 'chocolates'],
-          [1850, 660, 'toffees'],
+          [1815, 655, 'toffees'],
         ]
           .map(([x, y, kd]) =>
             Party.thing(kd, 1735 + (x - 1735) * ko, 700 + (y - 700) * ko, 30, Math.min(1, ko)),

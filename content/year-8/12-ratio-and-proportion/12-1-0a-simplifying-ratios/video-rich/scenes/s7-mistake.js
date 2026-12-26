@@ -93,7 +93,7 @@
           [tHad, P('stand', 'surprised', 30)],
           [tNeed, P('stand', 'oops', 30)],
         ]),
-        { x: 1300, a: tHas, out: tFix + 0.6 },
+        { x: 1470, a: tHas, out: tFix + 0.6 },
       );
       s += Board.kid(
         t,
@@ -102,7 +102,7 @@
           [0, P('think', 'thinking', -25)],
           [tNeed, P('point', 'explaining', -25)],
         ]),
-        { x: 1690, a: tHad, out: tFix + 0.6 },
+        { x: 1740, a: tHad, out: tFix + 0.6 },
       );
       return s;
     },

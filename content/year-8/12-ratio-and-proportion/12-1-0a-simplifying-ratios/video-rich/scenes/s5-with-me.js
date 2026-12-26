@@ -17,7 +17,7 @@
       let s = Board.board(t, { label: 'Do it with me: three numbers' });
       s += Party.ladder(t, {
         x: 640,
-        y: 250,
+        y: 262,
         gap: 330,
         rh: 190,
         size: 120,
