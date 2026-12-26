@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
@@ -24,19 +24,28 @@ interface SignUpFormProps {
   /** Called with the address once the server has answered; it never says if it is registered. */
   onSent: (email: string) => void;
   initialFailure?: AuthFailure;
+  /** WhatsApp is offered: the number is asked here and verified after the email. */
+  whatsappOn?: boolean;
 }
 
 /** Email and a new password typed twice, checked by the shared policy with the email as context. */
-function SignUpForm({ action, siteKey, onSent, initialFailure }: SignUpFormProps) {
+function SignUpForm({
+  action,
+  siteKey,
+  onSent,
+  initialFailure,
+  whatsappOn = false,
+}: SignUpFormProps) {
   const t = strings.auth.signUp;
   const onThrow = useCallback(() => fail('network'), []);
   const { run, pending, result } = useServerAction(action, onThrow, { exclusive: true });
   const captcha = useStepCaptcha(siteKey);
   const [waiting, setWaiting] = useState(false);
+  const schema = useMemo(() => signUpSchema(whatsappOn), [whatsappOn]);
   const form = useForm<SignUpInput>({
-    resolver: zodResolver(signUpSchema),
+    resolver: zodResolver(schema, undefined, { raw: true }),
     mode: 'onTouched',
-    defaultValues: { email: '', password: '', confirm: '' },
+    defaultValues: { email: '', password: '', confirm: '', ...(whatsappOn ? { phone: '' } : {}) },
   });
   const [email = '', password = ''] = useWatch({
     control: form.control,
@@ -70,6 +79,17 @@ function SignUpForm({ action, siteKey, onSent, initialFailure }: SignUpFormProps
           error={errors.email?.message}
           {...form.register('email')}
         />
+        {whatsappOn ? (
+          <TextField
+            label={strings.auth.setup.phone}
+            hint={strings.auth.setup.phoneHint}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            error={errors.phone?.message}
+            {...form.register('phone')}
+          />
+        ) : null}
         <PasswordInput
           label={t.password}
           hint={strings.auth.password.hint}

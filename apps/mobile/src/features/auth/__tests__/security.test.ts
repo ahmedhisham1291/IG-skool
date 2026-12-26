@@ -75,6 +75,7 @@ describe('security', () => {
         hasPhone: false,
         hasTotp: true,
         maskedPhone: null,
+        canReplaceNumber: false,
         whatsappAvailable: false,
         totpAvailable: true,
       },

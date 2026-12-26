@@ -29,6 +29,7 @@ interface SignUpFlowProps {
   configured: boolean;
   siteKey: string | null;
   signInHref: string;
+  whatsappOn?: boolean;
   initial?: SignUpStep;
   /** For the gallery: the page after a failed try. */
   initialFailure?: AuthFailure;
@@ -39,6 +40,7 @@ function SignUpFlow({
   configured,
   siteKey,
   signInHref,
+  whatsappOn,
   initial,
   initialFailure,
 }: SignUpFlowProps) {
@@ -77,7 +79,7 @@ function SignUpFlow({
               {...shared}
             />
           ) : (
-            <SignUpForm action={actions.signUp} {...shared} />
+            <SignUpForm action={actions.signUp} whatsappOn={whatsappOn} {...shared} />
           )}
         </>
       )}

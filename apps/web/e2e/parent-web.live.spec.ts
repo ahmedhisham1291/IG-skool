@@ -22,11 +22,15 @@ const WHATSAPP_CODE = process.env.E2E_WHATSAPP_CODE ?? '';
 const field = (page: Page, label: string) =>
   page.getByLabel(label, { exact: true }).filter({ visible: true });
 
-async function signUp(page: Page, address: string): Promise<number> {
+const newNumber = () => `+2010${String(randomInt(100_000_000)).padStart(8, '0')}`;
+
+/** A new account. While WhatsApp is on, as here, the number is part of it (docs/adr/0130). */
+async function signUp(page: Page, address: string, phone = newNumber()): Promise<number> {
   await page.goto('/');
   await page.getByRole('link', { name: 'Create a parent account' }).click();
   await expect(page).toHaveURL(/\/sign-up$/);
   await field(page, 'Email').fill(address);
+  await field(page, 'WhatsApp number').fill(phone);
   await field(page, 'Password').fill(PASSWORD);
   await field(page, 'Repeat password').fill(PASSWORD);
   const asked = Date.now();
@@ -39,15 +43,16 @@ async function signUp(page: Page, address: string): Promise<number> {
 /** A new parent, signed in with the second step just set up. */
 async function newParent(page: Page): Promise<string> {
   const address = email('webparent');
-  const asked = await signUp(page, address);
+  const phone = newNumber();
+  const asked = await signUp(page, address, phone);
   await page
     .getByLabel('6-digit code')
     .filter({ visible: true })
     .fill(await signUpCode(address, asked));
   // The WhatsApp number comes first while it is offered, as in the phone app.
   await expect(page).toHaveURL(/\/sign-in\/setup/);
-  const digits = String(randomInt(100_000_000)).padStart(8, '0');
-  await field(page, 'WhatsApp number').fill(`+2010${digits}`);
+  // The number typed at sign-up is there already.
+  await expect(field(page, 'WhatsApp number')).toHaveValue(phone);
   await submitUntil(page, 'Send code', () =>
     expect(page.getByLabel('6-digit code')).toBeVisible({ timeout: 3000 }),
   );

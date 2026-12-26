@@ -2,7 +2,7 @@ import { ROUTES } from '@/lib/access/routes';
 import { strings } from '@/strings';
 import { Notice, type NoticeTone } from '@/ui/notice';
 import { AuthFrame, AuthHeading } from '../components/auth-frame';
-import { SignInForm, type SignInAction } from '../components/sign-in-form';
+import { SignInForm, type NumberSignInAction, type SignInAction } from '../components/sign-in-form';
 import type { AuthFailure } from '../model/failures';
 import type { SignInReason } from '../model/notices';
 
@@ -26,6 +26,8 @@ interface SignInScreenProps {
   initialFailure?: AuthFailure;
   /** Parents may use the web (PARENT_WEB): the page offers a new account. */
   parents?: boolean;
+  /** Sign-in by WhatsApp number, while WhatsApp is offered. */
+  numberAction?: NumberSignInAction;
 }
 
 function SignInScreen({
@@ -36,6 +38,7 @@ function SignInScreen({
   turnstileSiteKey,
   initialFailure,
   parents = false,
+  numberAction,
 }: SignInScreenProps) {
   const t = strings.auth.signIn;
   return (
@@ -54,6 +57,7 @@ function SignInScreen({
       <SignInForm
         action={action}
         next={next}
+        numberAction={numberAction}
         siteKey={turnstileSiteKey ?? null}
         initialFailure={initialFailure}
         forgotHref={ROUTES.resetPassword}

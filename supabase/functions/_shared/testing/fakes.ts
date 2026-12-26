@@ -28,6 +28,7 @@ import type {
   Profile,
   ProfilePatch,
   SessionStrength,
+  SetPasswordResult,
   Store,
   TokenClaims,
 } from '../ports.ts';
@@ -437,6 +438,21 @@ export class FakeWorld implements Store, AuthAdmin {
   getEmail(id: string) {
     return Promise.resolve(this.emails.get(id) ?? null);
   }
+  /** Passwords set by a function, by user. */
+  passwords = new Map<string, string>();
+  /** What Auth answers for a password it refuses. */
+  refusedPasswords = new Map<string, SetPasswordResult>();
+  setPassword(id: string, password: string): Promise<SetPasswordResult> {
+    const refused = this.refusedPasswords.get(password);
+    if (!refused) this.passwords.set(id, password);
+    return Promise.resolve(refused ?? 'ok');
+  }
+  changeEmail(id: string, email: string) {
+    if ([...this.emails].some(([other, e]) => other !== id && e === email))
+      return Promise.resolve(false);
+    this.emails.set(id, email);
+    return Promise.resolve(true);
+  }
   inviteTarget(email: string) {
     const id = [...this.emails].find(([, e]) => e.toLowerCase() === email.toLowerCase())?.[0];
     if (!id) return Promise.resolve(null);
@@ -476,6 +492,8 @@ export interface TestEnv {
   provider: MockWebPaymentProvider;
   deps: Deps;
   whatsapp: MockCodeSender;
+  /** The Verify service of reset codes. */
+  resetCodes: MockCodeSender;
   email: MockEmailSender;
   captcha: MockCaptchaVerifier;
   sessions: FakeSessions;
@@ -515,6 +533,7 @@ export function setup(
   const webBilling = new FakeWebBilling(world);
   const provider = new MockWebPaymentProvider(MOCK_PROVIDER_SECRET, () => new Date(world.clock));
   const whatsapp = new MockCodeSender('246810');
+  const resetCodes = new MockCodeSender('135790');
   const email = new MockEmailSender();
   const captcha = new MockCaptchaVerifier();
   const errors: TestEnv['errors'] = [];
@@ -537,6 +556,7 @@ export function setup(
     verifyToken: world.verifyToken,
     sessions,
     codeSender: options.whatsapp === false ? null : whatsapp,
+    resetCodeSender: options.whatsapp === false ? null : resetCodes,
     captcha: options.captcha === true ? captcha : null,
     email: options.email === false ? null : email,
     codeSecret: 'test-secret',
@@ -553,6 +573,7 @@ export function setup(
     provider,
     deps,
     whatsapp,
+    resetCodes,
     email,
     captcha,
     sessions,

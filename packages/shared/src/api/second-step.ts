@@ -32,6 +32,11 @@ export const twoStepStateResponse = z.object({
     whatsapp: z.object({ masked: z.string() }).nullable(),
     totp: z.boolean(),
   }),
+  /**
+   * This session began with a code sent to the account's email, and the WhatsApp number is the
+   * only second step: a parent who lost the phone may prove a new number (docs/adr/0130).
+   */
+  can_replace_number: z.boolean().default(false),
   whatsapp_available: z.boolean(),
   totp_available: z.boolean(),
 });

@@ -2,38 +2,78 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
+import type { Identifier } from '@ig-skool/shared';
 import { strings } from '@/strings';
-import { Button, CodeInput, Input, Notice, Screen, space, toast } from '@/ui';
+import {
+  Button,
+  CodeInput,
+  Input,
+  Notice,
+  Screen,
+  Segmented,
+  space,
+  toast,
+  type InputProps,
+} from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
 import { NewPasswordFields } from '../components/NewPasswordFields';
 import { ResendButton } from '../components/ResendButton';
 import { useZodForm } from '../components/useZodForm';
 import { useCaptcha } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
-import { useResetPassword, useSendResetCode } from '../hooks/useAuthActions';
+import { useResetPassword, useSendResetCode, useWhatsappSignIn } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
 import { ROUTES } from '../model/route';
-import { emailOnlySchema, newPasswordSchema, type NewPasswordValues } from '../model/schemas';
+import {
+  emailOnlySchema,
+  newPasswordSchema,
+  phoneSchema,
+  type NewPasswordValues,
+} from '../model/schemas';
+
+export type ResetChannel = Identifier['kind'];
 
 export interface ResetPasswordViewProps {
-  /** Null until a code was sent. */
-  email: string | null;
-  onSendCode: (email: string) => void;
+  /** Where the code was sent, as the parent typed it; null until then. */
+  sentTo: Identifier | null;
+  onSendCode: (to: Identifier) => void;
   sending: boolean;
   onSave: (values: NewPasswordValues) => void;
   saving: boolean;
   resendIn: number;
   error: string | null;
   onBack?: () => void;
-  initialEmail?: string;
+  /** WhatsApp is offered: the parent chooses where the code goes (docs/adr/0130). */
+  whatsappOn?: boolean;
+  initialChannel?: ResetChannel;
   /** The Turnstile widget while Turnstile is on (W24). */
   captcha?: ReactNode;
 }
 
-function EmailStep(props: ResetPasswordViewProps) {
+interface AddressStepProps {
+  submitting: boolean;
+  onSubmit: (to: Identifier) => void;
+  captcha?: ReactNode;
+}
+
+const EMAIL_FIELD = {
+  keyboardType: 'email-address',
+  autoCapitalize: 'none',
+  autoCorrect: false,
+  autoComplete: 'email',
+  textContentType: 'username',
+} as const satisfies Partial<InputProps>;
+const PHONE_FIELD = {
+  keyboardType: 'phone-pad',
+  autoComplete: 'tel',
+  textContentType: 'telephoneNumber',
+} as const satisfies Partial<InputProps>;
+
+function EmailStep(props: AddressStepProps) {
   const words = strings.auth.reset;
-  const form = useZodForm(emailOnlySchema, { email: props.initialEmail ?? '' });
-  const submit = () => void form.handleSubmit((values) => props.onSendCode(values.email))();
+  const form = useZodForm(emailOnlySchema, { email: '' });
+  const submit = () =>
+    void form.handleSubmit(({ email }) => props.onSubmit({ kind: 'email', email }))();
   return (
     <View style={styles.form}>
       <Controller
@@ -41,30 +81,78 @@ function EmailStep(props: ResetPasswordViewProps) {
         name="email"
         render={({ field }) => (
           <Input
+            {...EMAIL_FIELD}
             label={words.email}
             value={field.value}
             onChangeText={field.onChange}
             onBlur={field.onBlur}
             error={form.formState.errors.email?.message}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="email"
-            textContentType="username"
             returnKeyType="send"
             onSubmitEditing={submit}
           />
         )}
       />
       {props.captcha}
-      <Button label={words.send} onPress={submit} loading={props.sending} />
+      <Button label={words.send} onPress={submit} loading={props.submitting} />
     </View>
   );
 }
 
-function NewPasswordStep(props: ResetPasswordViewProps & { email: string }) {
+function PhoneStep(props: AddressStepProps) {
+  const words = strings.auth.whatsapp;
+  const form = useZodForm(phoneSchema, { phone: '+20 ' });
+  const submit = () =>
+    void form.handleSubmit(({ phone }) => props.onSubmit({ kind: 'phone', phone }))();
+  return (
+    <View style={styles.form}>
+      <Controller
+        control={form.control}
+        name="phone"
+        render={({ field }) => (
+          <Input
+            {...PHONE_FIELD}
+            label={words.number}
+            hint={words.numberHint}
+            value={field.value}
+            onChangeText={field.onChange}
+            onBlur={field.onBlur}
+            error={form.formState.errors.phone?.message}
+            returnKeyType="send"
+            onSubmitEditing={submit}
+          />
+        )}
+      />
+      {props.captcha}
+      <Button label={strings.auth.reset.send} onPress={submit} loading={props.submitting} />
+    </View>
+  );
+}
+
+function AddressStep(props: ResetPasswordViewProps) {
   const words = strings.auth.reset;
-  const schema = useMemo(() => newPasswordSchema({ email: props.email }), [props.email]);
+  const [channel, setChannel] = useState<ResetChannel>(props.initialChannel ?? 'email');
+  const step = { submitting: props.sending, onSubmit: props.onSendCode, captcha: props.captcha };
+  if (!props.whatsappOn) return <EmailStep {...step} />;
+  return (
+    <>
+      <Segmented
+        accessibilityLabel={words.channel}
+        value={channel}
+        onChange={setChannel}
+        options={[
+          { value: 'email', label: words.email },
+          { value: 'phone', label: words.whatsapp },
+        ]}
+      />
+      {channel === 'email' ? <EmailStep {...step} /> : <PhoneStep {...step} />}
+    </>
+  );
+}
+
+function NewPasswordStep(props: ResetPasswordViewProps & { to: Identifier }) {
+  const words = strings.auth.reset;
+  const email = props.to.kind === 'email' ? props.to.email : undefined;
+  const schema = useMemo(() => newPasswordSchema({ email }), [email]);
   const form = useZodForm(schema, { code: '', password: '', confirm: '' });
   const errors = form.formState.errors;
   const submit = () => void form.handleSubmit(props.onSave)();
@@ -75,7 +163,7 @@ function NewPasswordStep(props: ResetPasswordViewProps & { email: string }) {
         name="code"
         render={({ field }) => (
           <CodeInput
-            label={words.code}
+            label={email ? words.code : words.codeWhatsapp}
             value={field.value}
             onChangeText={field.onChange}
             error={errors.code?.message}
@@ -86,7 +174,7 @@ function NewPasswordStep(props: ResetPasswordViewProps & { email: string }) {
       <NewPasswordFields
         control={form.control}
         label={words.password}
-        context={{ email: props.email }}
+        context={{ email }}
         errors={errors}
         onSubmit={submit}
       />
@@ -94,62 +182,73 @@ function NewPasswordStep(props: ResetPasswordViewProps & { email: string }) {
       {props.captcha}
       <ResendButton
         secondsLeft={props.resendIn}
-        onPress={() => props.onSendCode(props.email)}
+        onPress={() => props.onSendCode(props.to)}
         loading={props.sending}
       />
     </View>
   );
 }
 
+const typed = (to: Identifier) => (to.kind === 'email' ? to.email : to.phone);
+
 export function ResetPasswordView(props: ResetPasswordViewProps) {
   const words = strings.auth.reset;
-  const { email } = props;
+  const { sentTo } = props;
   return (
     <Screen
       testID="reset-password"
-      title={email ? words.codeTitle : words.title}
-      subtitle={email ? words.codeSubtitle(email) : words.subtitle}
+      title={sentTo ? words.codeTitle : words.title}
+      subtitle={
+        sentTo
+          ? words.codeSubtitle(typed(sentTo))
+          : props.whatsappOn
+            ? words.subtitleChoice
+            : words.subtitle
+      }
       onBack={props.onBack}
     >
       {props.error ? <Notice tone="danger" message={props.error} /> : null}
-      {email ? <NewPasswordStep {...props} email={email} /> : <EmailStep {...props} />}
+      {sentTo ? <NewPasswordStep {...props} to={sentTo} /> : <AddressStep {...props} />}
     </Screen>
   );
 }
 
 export function ResetPasswordScreen() {
   const router = useRouter();
-  const [email, setEmail] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState<Identifier | null>(null);
   const send = useSendResetCode();
   const reset = useResetPassword();
   const cooldown = useCooldown();
   const error = send.error ?? reset.error;
   const captcha = useCaptcha();
+  const words = strings.auth.reset;
   return (
     <ResetPasswordView
-      email={email}
-      onSendCode={(address) =>
+      sentTo={sentTo}
+      whatsappOn={useWhatsappSignIn()}
+      onSendCode={(to) =>
         captcha.ready &&
         send.mutate(
-          { email: address, captchaToken: captcha.token },
+          { to, captchaToken: captcha.token },
           {
             onSettled: captcha.renew,
             onSuccess: () => {
-              setEmail(address);
+              setSentTo(to);
               cooldown.start();
-              toast.show(strings.auth.reset.sentNeutral);
+              toast.show(to.kind === 'email' ? words.sentNeutral : words.sentNeutralWhatsapp);
             },
           },
         )
       }
       sending={send.isPending}
       onSave={(values) =>
-        email &&
+        sentTo &&
         reset.mutate(
-          { email, ...values },
+          { to: sentTo, ...values },
           {
             onSuccess: () => {
-              toast.show(strings.auth.reset.done, 'success');
+              // The email way ends signed in; the WhatsApp way ends every session.
+              toast.show(sentTo.kind === 'email' ? words.done : words.doneSignIn, 'success');
               router.replace(ROUTES.signIn);
             },
           },
@@ -158,7 +257,7 @@ export function ResetPasswordScreen() {
       saving={reset.isPending}
       resendIn={cooldown.left}
       error={error ? authMessage(error) : null}
-      onBack={() => (email ? setEmail(null) : router.back())}
+      onBack={() => (sentTo ? setSentTo(null) : router.back())}
       captcha={<CaptchaView captcha={captcha} />}
     />
   );

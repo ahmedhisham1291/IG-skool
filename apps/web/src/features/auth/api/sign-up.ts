@@ -19,24 +19,30 @@ import {
   type SignUpInput,
 } from '../model/schemas';
 import { codeRequestAnswer } from './code-request';
+import { isWhatsappOffered } from './queries';
 import { authClient } from './server-client';
+import { keepSignUpPhone } from './sign-up-phone';
 import { panelAccess } from './steps';
 import { webRole } from './web-role';
 
 /** Creates the account; Auth emails the code. A registered address gets the same answer. */
 export async function signUp(input: SignUpInput): Promise<AuthResult> {
   if (!env.parentWeb) return fail('not_configured');
-  const parsed = signUpSchema.safeParse(input);
+  // The server, not the form, says whether a number belongs to a sign-up now.
+  const parsed = signUpSchema(await isWhatsappOffered()).safeParse(input);
   if (!parsed.success) {
     const onEmail = parsed.error.issues.some((issue) => issue.path[0] === 'email');
-    return fail(onEmail ? 'email_invalid' : 'weak_password');
+    const onPhone = parsed.error.issues.some((issue) => issue.path[0] === 'phone');
+    return fail(onEmail ? 'email_invalid' : onPhone ? 'phone_invalid' : 'weak_password');
   }
-  const { email, password, captchaToken } = parsed.data;
+  const { email, phone, password, captchaToken } = parsed.data;
   if (env.turnstile && !captchaToken) return fail('captcha_failed');
   const supabase = await authClient();
   if (!supabase) return fail('not_configured');
 
   const { error } = await supabase.auth.signUp({ email, password, options: { captchaToken } });
+  // Also after an error: a cookie set for some addresses only would tell them apart.
+  if (phone) await keepSignUpPhone(phone);
   return codeRequestAnswer('Sign-up failed', error);
 }
 

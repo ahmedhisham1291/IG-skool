@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { KeyRound, LogOut, MessageCircle, Smartphone } from 'lucide-react-native';
+import { KeyRound, LogOut, Mail, MessageCircle, Smartphone } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
@@ -56,6 +56,8 @@ export interface SecurityViewProps {
   passwordError: string | null;
   passwordSaved: boolean;
   onAddTotp: () => void;
+  /** Offered to parents while WhatsApp is (docs/adr/0130). */
+  onChangeEmail?: () => void;
   onWhatsapp: () => void;
   onRemove: (method: Method, done: () => void) => void;
   removing: boolean;
@@ -173,6 +175,15 @@ export function SecurityView(props: SecurityViewProps) {
   return (
     <Screen testID="security" title={words.title} subtitle={words.subtitle} onBack={props.onBack}>
       <PasswordSection {...props} />
+      {props.onChangeEmail ? (
+        <View style={styles.section}>
+          <Text variant="heading">{words.email.title}</Text>
+          <Text variant="body" tone="textMuted">
+            {words.email.body}
+          </Text>
+          <Row icon={Mail} title={words.email.change} onPress={props.onChangeEmail} last />
+        </View>
+      ) : null}
       <MethodsSection {...props} onAskRemove={setConfirm} />
       <View style={styles.section}>
         <Text variant="heading">{words.sessions.title}</Text>
@@ -252,6 +263,11 @@ export function SecurityScreen() {
       changing={change.isPending}
       passwordError={change.error ? authMessage(change.error) : null}
       passwordSaved={change.isSuccess}
+      onChangeEmail={
+        whatsappOn && gate.status === 'signedIn' && gate.role === 'parent'
+          ? () => router.push(SECURITY_ROUTES.email)
+          : undefined
+      }
       onAddTotp={() => router.push(SECURITY_ROUTES.addAuthenticator)}
       onWhatsapp={() => router.push(SECURITY_ROUTES.whatsapp)}
       onRemove={(method, done) => remove.mutate(method.kind, { onSuccess: done })}

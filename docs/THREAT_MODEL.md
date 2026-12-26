@@ -64,6 +64,7 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 | Threat | Control | Test |
 | --- | --- | --- |
 | Finding out which emails are registered | The apps answer alike for every address; bot check and Auth limits on the endpoint. Open: Supabase's raw sign-up answer leaves two fields empty for a registered email (docs/adr/0123) | `e2e/no_enumeration.e2e.ts` |
+| Taking an account through one recovery channel | Codes limited and locked per number, reset codes apart from sign-in codes and by their own Verify service; no reset message without Turnstile; secure email change on and phone provider off (`configure.test.sh`); every session signed out; notices by inbox, push and email; audit log. Accepted: the holder of a parent's WhatsApp, or of the mailbox, can take the account (docs/adr/0130) | `whatsapp-reset`, `two-step-whatsapp` and `change-email` tests; `e2e/recovery.e2e.ts` |
 | Password guessing and stuffing | Turnstile, Auth rate limits, lock after 10 wrong passwords (Auth hook), leaked-password check, hard new passwords (docs/adr/0123) | `e2e/locks.e2e.ts`, `e2e/captcha.e2e.ts` |
 | Learning whether an email, username or number exists | Identical answers | `e2e/no_enumeration.e2e.ts` |
 | Second-step code guessing | Our functions count wrong codes per user and method: the 5th locks that method for 10 minutes and signs the session out (`second_step_try()`); Twilio's cap is a second line only | `two-step-verify`, `two-step-whatsapp` tests, `110_sign_in_locks`; `e2e/locks.e2e.ts` |

@@ -5,6 +5,7 @@ import {
   ClipboardCheck,
   KeyRound,
   Paperclip,
+  ShieldCheck,
   Smartphone,
   UserPlus,
   type LucideIcon,
@@ -22,6 +23,9 @@ const KIND_ICON: Record<NotificationKind, LucideIcon> = {
   kid_signed_in: Smartphone,
   kid_added: UserPlus,
   kid_code_made: KeyRound,
+  password_changed: ShieldCheck,
+  number_changed: ShieldCheck,
+  email_changed: ShieldCheck,
 };
 
 export interface InboxRowProps {

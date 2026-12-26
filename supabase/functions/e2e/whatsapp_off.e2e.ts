@@ -41,6 +41,7 @@ Deno.test(
     assert.deepEqual(state.body.data, {
       strong: false,
       methods: { whatsapp: null, totp: false },
+      can_replace_number: false,
       whatsapp_available: false,
       totp_available: true,
     });

@@ -8,6 +8,8 @@ export interface SecondStep {
   hasTotp: boolean;
   /** The verified WhatsApp number, masked by the server, for "We sent a code to ...". */
   maskedPhone: string | null;
+  /** This session began with a code by email: a lost number may be replaced (docs/adr/0130). */
+  canReplaceNumber: boolean;
   /** WhatsApp codes are set up on the server and switched on. */
   whatsappAvailable: boolean;
   /** The authenticator app is set up on the server. */

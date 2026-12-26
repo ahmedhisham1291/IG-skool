@@ -157,6 +157,38 @@ export const authGallery: GalleryEntry[] = [
     ),
   },
   {
+    id: 'sign-in-adult-number',
+    title: 'Sign in, adult, email or WhatsApp number',
+    group: g,
+    render: () => (
+      <SignInView {...signIn} who="adult" whatsappOn initial={{ email: '+20 100 123 4821' }} />
+    ),
+  },
+  {
+    id: 'sign-up-number',
+    title: 'Create a parent account, with a WhatsApp number',
+    group: g,
+    render: () => (
+      <SignUpView
+        onSubmit={noop}
+        onProvider={noop}
+        submitting={false}
+        providerBusy={null}
+        error={null}
+        onSignIn={noop}
+        onBack={noop}
+        showApple={false}
+        whatsappOn
+        initial={{
+          email: SAMPLE_EMAIL,
+          phone: '+20 100 123 4821',
+          password: SAMPLE_PASSPHRASE,
+          confirm: SAMPLE_PASSPHRASE,
+        }}
+      />
+    ),
+  },
+  {
     id: 'sign-up',
     title: 'Create a parent account',
     group: g,
@@ -323,6 +355,21 @@ export const authGallery: GalleryEntry[] = [
     render: () => <TwoStepView {...twoStep} method="whatsapp" codeSent={false} />,
   },
   {
+    id: 'two-step-lost-number',
+    title: 'Second step after an email code, the number is lost',
+    group: g,
+    render: () => (
+      <TwoStepView
+        {...twoStep}
+        methods={['whatsapp']}
+        method="whatsapp"
+        codeSent={false}
+        numberOnly
+        onReplaceNumber={noop}
+      />
+    ),
+  },
+  {
     id: 'two-step-app',
     title: 'Second step, authenticator app',
     group: g,
@@ -360,13 +407,21 @@ export const authGallery: GalleryEntry[] = [
     id: 'reset-email',
     title: 'Reset password, email',
     group: g,
-    render: () => <ResetPasswordView {...reset} email={null} />,
+    render: () => <ResetPasswordView {...reset} sentTo={null} />,
   },
   {
     id: 'reset-new-password',
     title: 'Reset password, new password',
     group: g,
-    render: () => <ResetPasswordView {...reset} email={SAMPLE_EMAIL} resendIn={51} />,
+    render: () => (
+      <ResetPasswordView {...reset} sentTo={{ kind: 'email', email: SAMPLE_EMAIL }} resendIn={51} />
+    ),
+  },
+  {
+    id: 'reset-whatsapp',
+    title: 'Reset password, code by WhatsApp',
+    group: g,
+    render: () => <ResetPasswordView {...reset} sentTo={null} whatsappOn initialChannel="phone" />,
   },
   {
     id: 'web-only',

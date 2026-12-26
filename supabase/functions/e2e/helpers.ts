@@ -59,6 +59,9 @@ export const NUMBERS = {
   securityNew: '+15555550104',
   locks: '+15555550105',
   enumeration: '+15555550106',
+  recovery: '+15555550107',
+  recoveryNew: '+15555550108',
+  unknown: '+15555550109',
 } as const;
 
 /** The fixed WhatsApp code of the local stack (WHATSAPP_MOCK_CODE of the functions). */

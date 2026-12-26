@@ -12,6 +12,7 @@ export * from './attachments.ts';
 export * from './settings.ts';
 export * from './captcha.ts';
 export * from './second-step.ts';
+export * from './account-recovery.ts';
 export * from './images.ts';
 export * from './solutions.ts';
 export * from './exam-attempts.ts';

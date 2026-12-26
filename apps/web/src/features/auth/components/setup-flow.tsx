@@ -34,6 +34,8 @@ interface SetupFlowProps {
   totpOn?: boolean;
   /** A parent starts at the WhatsApp number while it is offered, as in the phone app. */
   phoneFirst?: boolean;
+  /** The number typed at sign-up, to fill the field. */
+  knownPhone?: string;
   /** Turnstile site key for WhatsApp sends; null while Turnstile is off. */
   siteKey?: string | null;
   next?: string;
@@ -55,6 +57,7 @@ function SetupFlow({
   whatsappOn,
   totpOn = true,
   phoneFirst = false,
+  knownPhone,
   siteKey = null,
   next,
   submitLabel,
@@ -168,6 +171,7 @@ function SetupFlow({
     <PhoneStep
       startPhone={actions.startPhone}
       siteKey={siteKey}
+      knownPhone={knownPhone}
       initialFailure={failure}
       onSent={(enrolment) => {
         setPhone(enrolment);
@@ -181,12 +185,14 @@ function SetupFlow({
 function PhoneStep({
   startPhone,
   siteKey,
+  knownPhone = '',
   initialFailure,
   onSent,
   back,
 }: {
   startPhone: SetupActions['startPhone'];
   siteKey: string | null;
+  knownPhone?: string;
   initialFailure: AuthFailure | null;
   onSent: (enrolment: PhoneEnrolment) => void;
   back: React.ReactNode;
@@ -198,7 +204,7 @@ function PhoneStep({
   const form = useForm<PhoneInput>({
     resolver: zodResolver(phoneSchema),
     mode: 'onTouched',
-    defaultValues: { phone: '' },
+    defaultValues: { phone: knownPhone },
   });
 
   return (

@@ -36,4 +36,13 @@ for environment in test prod; do
     else echo "not ok - $environment sends $setting"; failures=$((failures + 1)); fi
   done
 done
+# Account recovery (docs/adr/0130) rests on these two: with either one wrong, a password alone would
+# be enough to take an account. Checked by themselves, whatever becomes of the list above.
+for environment in test prod; do
+  if [ "$environment" = test ]; then out=$test_out; else out=$prod_out; fi
+  if sed -n 's/^dry-run body: //p' <<<"$out" | grep -F '"site_url"' | jq -se 'length > 0 and
+    all(.[]; .mailer_secure_email_change_enabled == true and .external_phone_enabled == false)' >/dev/null
+  then echo "ok - $environment keeps secure email change on and the phone provider off"
+  else echo "not ok - $environment keeps secure email change on and the phone provider off"; failures=$((failures + 1)); fi
+done
 [ "$failures" = 0 ] || { echo "$failures check(s) failed"; exit 1; }

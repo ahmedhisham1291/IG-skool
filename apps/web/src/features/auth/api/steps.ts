@@ -6,9 +6,12 @@ import {
   twoStepAppResponse,
   twoStepStateResponse,
   twoStepVerifyResponse,
+  phoneSignInResponse,
   twoStepWhatsappResponse,
+  whatsappResetResponse,
   type SecondStepMethod,
   type TwoStepStateResponse,
+  type WhatsappResetRequest,
 } from '@ig-skool/shared';
 import type { z } from 'zod';
 
@@ -33,6 +36,30 @@ const pass = (captchaToken?: string) => (captchaToken ? { turnstile_token: captc
 
 export function stepState(supabase: ServerSupabase): Promise<AuthResult<TwoStepStateResponse>> {
   return step(supabase, 'two-step-state', {}, twoStepStateResponse);
+}
+
+/** The first step by WhatsApp number (docs/adr/0130): the tokens of a first-step session. */
+export function phoneSignIn(
+  supabase: ServerSupabase,
+  phone: string,
+  password: string,
+  captchaToken?: string,
+) {
+  const body = { phone, password, ...pass(captchaToken) };
+  return step(supabase, 'phone-sign-in', body, phoneSignInResponse);
+}
+
+export function whatsappReset(
+  supabase: ServerSupabase,
+  body: WhatsappResetRequest,
+  captchaToken?: string,
+) {
+  return step(
+    supabase,
+    'whatsapp-reset',
+    { ...body, ...pass(captchaToken) },
+    whatsappResetResponse,
+  );
 }
 
 export function whatsappStart(supabase: ServerSupabase, phone: string, captchaToken?: string) {

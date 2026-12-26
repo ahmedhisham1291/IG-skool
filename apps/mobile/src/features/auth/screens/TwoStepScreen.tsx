@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
@@ -10,6 +11,7 @@ import { useCooldown } from '../hooks/useCooldown';
 import { useSendSignInCode, useSignOut, useVerifyStep } from '../hooks/useAuthActions';
 import { useSessionGate } from '../hooks/useSessionGate';
 import { stepLocked, stepMessage } from '../model/messages';
+import { ROUTES } from '../model/route';
 
 export type TwoStepMethod = 'whatsapp' | 'app';
 
@@ -29,6 +31,10 @@ export interface TwoStepViewProps {
   /** Too many wrong codes: the method is locked and the session is gone, so only the way back is offered. */
   locked?: boolean;
   onSignOut: () => void;
+  /** A lost number may be replaced from this session. */
+  onReplaceNumber?: () => void;
+  /** The WhatsApp number is the only second step: how to come back without it. */
+  numberOnly?: boolean;
   /** The Turnstile widget for a WhatsApp send while Turnstile is on. */
   captcha?: ReactNode;
   captchaReady?: boolean;
@@ -96,14 +102,19 @@ export function TwoStepView(props: TwoStepViewProps) {
           ) : null}
         </View>
       )}
-      <Text variant="caption" tone="textMuted">
-        {words.lost}
-      </Text>
+      {props.onReplaceNumber && !props.locked ? (
+        <Button label={words.replaceNumber} variant="text" onPress={props.onReplaceNumber} />
+      ) : (
+        <Text variant="caption" tone="textMuted">
+          {props.numberOnly ? words.lostNumber : words.lost}
+        </Text>
+      )}
     </Screen>
   );
 }
 
 export function TwoStepScreen() {
+  const router = useRouter();
   const { gate } = useSessionGate();
   const step = gate.status === 'signedIn' ? gate.secondStep : null;
   const methods: TwoStepMethod[] = [];
@@ -150,6 +161,12 @@ export function TwoStepScreen() {
       error={error ? stepMessage(error, methods.length > 1) : null}
       locked={stepLocked(error)}
       onSignOut={() => signOut.mutate()}
+      onReplaceNumber={
+        step?.canReplaceNumber ? () => router.push(ROUTES.verifyWhatsapp) : undefined
+      }
+      numberOnly={
+        gate.status === 'signedIn' && gate.role === 'parent' && !!step?.hasPhone && !step.hasTotp
+      }
       captcha={<CaptchaView captcha={captcha} />}
       captchaReady={captcha.ready}
     />

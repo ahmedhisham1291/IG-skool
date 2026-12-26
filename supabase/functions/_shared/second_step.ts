@@ -33,6 +33,16 @@ export const SEND_LIMITS: Record<'number' | 'user' | 'address' | 'network', read
   ],
 };
 
+/**
+ * Reset codes per number (whatsapp-reset), counted apart from SEND_LIMITS and fewer: they need no
+ * account, only the number.
+ */
+export const RESET_SEND_LIMITS: readonly Limit[] = [
+  { max: 1, windowS: 60 },
+  { max: 3, windowS: 15 * 60 },
+  { max: 5, windowS: 24 * 60 * 60 },
+];
+
 /** Roles that only an admin can give (an invite or set-role); nobody signs up into them. */
 const INVITED_ROLES: readonly Role[] = ['teacher', 'editor', 'admin'];
 
@@ -98,6 +108,32 @@ export async function confirmedMethods(
     ctx.steps.getTotp(ctx.caller.id),
   ]);
   return { whatsapp: verifiedNumber(wa), totp: totp?.confirmed_at != null };
+}
+
+/**
+ * A parent who lost the phone (docs/adr/0130): this first-step session began with a code sent to
+ * the account's email, and the WhatsApp number is the only second step. Such a session may prove a
+ * new number, which replaces the lost one. An account with an authenticator app uses that.
+ */
+export async function mayReplaceNumber(
+  ctx: Ctx,
+  methods: { whatsapp: string | null; totp: boolean },
+): Promise<boolean> {
+  if (ctx.caller.strong || ctx.caller.role !== 'parent') return false;
+  if (!methods.whatsapp || methods.totp || !(await whatsappChannelOn(ctx))) return false;
+  return ctx.steps.provedEmail(ctx.caller.id, ctx.caller.sessionId);
+}
+
+/** first: the first method; replace: a lost number (mayReplaceNumber); change: a strong session. */
+export type SetupMode = 'first' | 'replace' | 'change';
+
+/** How this session may set up a WhatsApp number: as setupMode(), or as a parent who lost it. */
+export async function whatsappSetupMode(ctx: Ctx): Promise<SetupMode> {
+  if (ctx.caller.strong) return 'change';
+  const methods = await confirmedMethods(ctx);
+  if (!methods.whatsapp && !methods.totp) return 'first';
+  if (await mayReplaceNumber(ctx, methods)) return 'replace';
+  throw new AppError('weak_session');
 }
 
 /**
@@ -175,7 +211,7 @@ export async function checkWhatsappCode(ctx: Ctx, phone: string, code: string): 
   );
 }
 
-async function numberKey(phone: string, secret: string): Promise<string> {
+export async function numberKey(phone: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(secret),
