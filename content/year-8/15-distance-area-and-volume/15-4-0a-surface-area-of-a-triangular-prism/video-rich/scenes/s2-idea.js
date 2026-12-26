@@ -62,8 +62,10 @@
       const x = 1156;
       const L = (a, y, text, size, col = W.INK, o2) =>
         ink(t, a, x, y, text, { ...J(size, col), out: o2 });
-      s += L(tOpen, 130, 'Open it, lay it flat', 62, W.INK2);
-      s += L(tNet, 240, 'The net', 100, W.SKY_D);
+      s += L(tOpen, 104, 'Open it, lay it flat', 62, W.INK2);
+      s +=
+        L(tNet, 200, 'The net', 96, W.SKY_D) +
+        L(tNet + 0.8, 264, 'the solid, opened out flat', 50, W.INK2);
       s += L(tTwo, 370, '2 triangles', 76) + L(tThree, 470, '3 rectangles', 76);
       s += L(tFive, 590, '5 faces', 100, W.RED_D);
       s += `<path d="M ${x} 640 H 1834" stroke="${W.LINE}" stroke-width="4" opacity="${W.fadeIn(t, tSA).toFixed(3)}"/>`;
