@@ -92,7 +92,7 @@ test('every lesson that was made has its quiz of at least the minimum, and no ex
 // docs/adr/0117: every chapter and lesson of the map is shown, the empty ones as coming soon.
 test('every lesson of the map has its folder, books.json lists every chapter', () => {
   const { lessons, missing, stale, twice } = fill(map, { write: false });
-  assert.equal(lessons.length, 72 + 123 + 85);
+  assert.equal(lessons.length, 72 + 124 + 85);
   assert.deepEqual(missing, [], 'run node tooling/lesson-map/fill.mjs');
   assert.deepEqual(stale, [], 'books.json is behind the map: run node tooling/lesson-map/fill.mjs');
   assert.deepEqual(twice, []);

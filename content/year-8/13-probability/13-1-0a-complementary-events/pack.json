@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Complementary events",
     "summary": "Find the probability that an event does not happen.",
-    "notes_md": "## Remember\n\nTwo events are **complementary** when one of them must happen and they cannot both happen.\n\n$$P(A^{\\prime}) = 1 - P(A)$$\n\n## Key points\n\n- $A^{\\prime}$ means \"not $A$\".\n- The probabilities of all the outcomes add up to $1$, or $100\\%$.\n- For a percentage, take it away from $100\\%$.\n- For a fraction, write $1$ as a fraction first: ${1 - \\frac{2}{7} = \\frac{5}{7}}$.\n- With three outcomes, \"not win\" is not the same as \"lose\".\n\n## Example\n\nThe probability that a phone call is answered is $0.72$, so the probability that it is not answered is ${1 - 0.72 = 0.28}$.\n\n## Watch out\n\nA probability is never more than $1$: take a decimal away from $1$, not from $100$.",
+    "notes_md": "## Remember\n\nTwo events are **complementary** when one of them must happen and they cannot both happen.\n\n$$P(A^{\\prime}) = 1 - P(A)$$\n\n## Key points\n\n- $P(\\text{red})$ means \"the probability of red\"; $A^{\\prime}$ means \"not $A$\".\n- The probabilities of all the outcomes add up to $1$, or $100\\%$.\n- It works backwards too: ${P(\\text{rain}) = 1 - P(\\text{not rain})}$.\n- With three outcomes, \"not win\" is not the same as \"lose\".\n\n## Example\n\nThe probability that a train is not late is $85\\%$, so ${P(\\text{late}) = 100\\% - 85\\% = 15\\%}$.\n\n## Watch out\n\nA probability is never more than $1$: take a decimal away from $1$, not from $100$.",
     "mistakes": [
       {
         "wrong_md": "A team wins with probability $0.32$ and draws with probability $0.13$, so it loses with probability $0.68$.",
@@ -32,7 +32,7 @@
         "value": 0.19,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${1 - 0.81 = 0.19}$\n\nThe probability is **$0.19$**. Taking $0.81$ from $100$ gives $99.19$, which is not a probability: a probability is never more than $1$.",
+      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${P(\\text{does not grow}) = 1 - 0.81 = 0.19}$\n\nThe probability is **$0.19$**. Taking $0.81$ from $100$ gives $99.19$, which is not a probability: a probability is never more than $1$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "decimals", "probability", "complementary events"]
@@ -40,12 +40,12 @@
     {
       "ref": "ce02-spinner-orange",
       "type": "numeric",
-      "stem_md": "The probability that Omar's spinner lands on orange is $0.42$. Find the probability that it does not land on orange. Give your answer as a decimal.",
+      "stem_md": "Omar's spinner has six colours. ${P(\\text{orange}) = 0.42}$. Find $P(\\text{not orange})$. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.58,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${1 - 0.42 = 0.58}$\n\nThe probability is **$0.58$**. Taking $0.42$ from $100$ gives $99.58$, which is not a probability: a probability is never more than $1$.",
+      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${P(\\text{not orange}) = 1 - 0.42 = 0.58}$\n\nThe probability is **$0.58$**. Taking $0.42$ from $100$ gives $99.58$, which is not a probability: a probability is never more than $1$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "decimals", "probability", "complementary events"]
@@ -58,7 +58,7 @@
         "value": 0.24,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${1 - 0.76 = 0.24}$\n\nThe probability is **$0.24$**. Taking $0.76$ from $100$ gives $99.24$, which is not a probability: a probability is never more than $1$.",
+      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${P(\\text{does not score}) = 1 - 0.76 = 0.24}$\n\nThe probability is **$0.24$**. Taking $0.76$ from $100$ gives $99.24$, which is not a probability: a probability is never more than $1$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "decimals", "probability", "complementary events"]
@@ -71,7 +71,7 @@
         "value": 82,
         "units": ["%"]
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${100\\% - 18\\% = 82\\%}$\n\nThe probability is **$82\\%$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${P(\\text{not rain}) = 100\\% - 18\\% = 82\\%}$\n\nThe probability is **$82\\%$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
@@ -84,7 +84,7 @@
         "value": 93,
         "units": ["%"]
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${100\\% - 7\\% = 93\\%}$\n\nThe probability is **$93\\%$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${P(\\text{not faulty}) = 100\\% - 7\\% = 93\\%}$\n\nThe probability is **$93\\%$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
@@ -97,7 +97,7 @@
         "value": 36,
         "units": ["%"]
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${100\\% - 64\\% = 36\\%}$\n\nThe probability is **$36\\%$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${P(\\text{not win}) = 100\\% - 64\\% = 36\\%}$\n\nThe probability is **$36\\%$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
@@ -110,7 +110,7 @@
         "value": 0.625,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{8}{8}$.\n\n${1 - \\frac{3}{8} = \\frac{8}{8} - \\frac{3}{8} = \\frac{5}{8}}$\n\nThe probability is **$\\frac{5}{8}$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{8}{8}$.\n\n${P(\\text{not red}) = 1 - \\frac{3}{8} = \\frac{8}{8} - \\frac{3}{8} = \\frac{5}{8}}$\n\nThe probability is **$\\frac{5}{8}$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "fractions", "probability", "complementary events"]
@@ -123,7 +123,7 @@
         "value": 0.4166666666666667,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{12}{12}$.\n\n${1 - \\frac{7}{12} = \\frac{12}{12} - \\frac{7}{12} = \\frac{5}{12}}$\n\nThe probability is **$\\frac{5}{12}$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{12}{12}$.\n\n${P(\\text{not win}) = 1 - \\frac{7}{12} = \\frac{12}{12} - \\frac{7}{12} = \\frac{5}{12}}$\n\nThe probability is **$\\frac{5}{12}$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "fractions", "probability", "complementary events"]
@@ -131,12 +131,12 @@
     {
       "ref": "ce09-star-card",
       "type": "numeric",
-      "stem_md": "The probability that a card taken at random shows a star is $\\frac{4}{9}$. Find the probability that it does not show a star. Give your answer as a fraction.",
+      "stem_md": "A card is taken at random from a pack. ${P(\\text{star}) = \\frac{4}{9}}$. Find $P(\\text{not a star})$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.5555555555555556,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{9}{9}$.\n\n${1 - \\frac{4}{9} = \\frac{9}{9} - \\frac{4}{9} = \\frac{5}{9}}$\n\nThe probability is **$\\frac{5}{9}$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{9}{9}$.\n\n${P(\\text{not a star}) = 1 - \\frac{4}{9} = \\frac{9}{9} - \\frac{4}{9} = \\frac{5}{9}}$\n\nThe probability is **$\\frac{5}{9}$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "fractions", "probability", "complementary events"]
@@ -170,7 +170,7 @@
     {
       "ref": "ce12-spinner-green",
       "type": "numeric",
-      "stem_md": "A spinner can land on red, blue or green. The probability of red is $0.38$ and the probability of blue is $0.27$. Find the probability of green. Give your answer as a decimal.",
+      "stem_md": "A spinner can land on red, blue or green. ${P(\\text{red}) = 0.38}$ and ${P(\\text{blue}) = 0.27}$. Find $P(\\text{green})$. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.35,
         "allow_fraction": true
@@ -183,7 +183,7 @@
     {
       "ref": "ce13-not-lose",
       "type": "numeric",
-      "stem_md": "A handball team can win, draw or lose its next match. The probability that it wins is $0.55$ and the probability that it draws is $0.15$. Find the probability that the team does not lose. Give your answer as a decimal.",
+      "stem_md": "A handball team can win, draw or lose its next match. ${P(\\text{win}) = 0.55}$ and ${P(\\text{draw}) = 0.15}$. Find $P(\\text{not lose})$. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.7,
         "allow_fraction": true
@@ -312,29 +312,29 @@
     {
       "ref": "ce19-mistake-kiosk",
       "type": "mcq",
-      "stem_md": "Each customer at a kiosk buys water, juice or tea. The probability that the next customer buys water is $0.4$. Karim says: \"The probability that the next customer buys juice is $0.6$.\" Which statement is correct?",
+      "stem_md": "Each customer at a kiosk buys water, juice or tea. The probability that the next customer buys water is $0.4$. Ahmed says: \"The probability that the next customer buys juice is $0.6$.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Karim is right, because ${1 - 0.4 = 0.6}$."
+          "text_md": "Ahmed is right, because ${1 - 0.4 = 0.6}$."
         },
         {
           "id": "b",
-          "text_md": "Karim is wrong: $0.6$ is the probability that the next customer buys juice or tea."
+          "text_md": "Ahmed is wrong: $0.6$ is the probability that the next customer buys juice or tea."
         },
         {
           "id": "c",
-          "text_md": "Karim is wrong: the probability that the next customer buys juice is $0.4$."
+          "text_md": "Ahmed is wrong: the probability that the next customer buys juice is $0.4$."
         },
         {
           "id": "d",
-          "text_md": "Karim is wrong: the probability that the next customer buys juice is $1.4$."
+          "text_md": "Ahmed is wrong: the probability that the next customer buys juice is $1.4$."
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "There are three outcomes, not two. $0.6$ ${= 1 - 0.4}$ is the probability that the first outcome does not happen, which means the next customer buys juice or tea.\n\nSo **Karim is wrong**: the probability that the next customer buys juice is less than $0.6$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.4$ is impossible.",
+      "solution_md": "There are three outcomes, not two. $0.6$ ${= 1 - 0.4}$ is the probability that the first outcome does not happen, which means the next customer buys juice or tea.\n\nSo **Ahmed is wrong**: the probability that the next customer buys juice is less than $0.6$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.4$ is impossible.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -348,29 +348,29 @@
     {
       "ref": "ce20-mistake-parcel",
       "type": "mcq",
-      "stem_md": "A parcel can arrive in the morning, in the afternoon or in the evening. The probability that the parcel arrives in the morning is $0.22$. Salma says: \"The probability that the parcel arrives in the evening is $0.78$.\" Which statement is correct?",
+      "stem_md": "A parcel can arrive in the morning, in the afternoon or in the evening. The probability that the parcel arrives in the morning is $0.22$. Noha says: \"The probability that the parcel arrives in the evening is $0.78$.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Salma is wrong: $0.78$ is the probability that the parcel arrives in the afternoon or in the evening."
+          "text_md": "Noha is wrong: $0.78$ is the probability that the parcel arrives in the afternoon or in the evening."
         },
         {
           "id": "b",
-          "text_md": "Salma is right, because ${1 - 0.22 = 0.78}$."
+          "text_md": "Noha is right, because ${1 - 0.22 = 0.78}$."
         },
         {
           "id": "c",
-          "text_md": "Salma is wrong: the probability that the parcel arrives in the evening is $0.22$."
+          "text_md": "Noha is wrong: the probability that the parcel arrives in the evening is $0.22$."
         },
         {
           "id": "d",
-          "text_md": "Salma is wrong: the probability that the parcel arrives in the evening is $1.22$."
+          "text_md": "Noha is wrong: the probability that the parcel arrives in the evening is $1.22$."
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "There are three outcomes, not two. $0.78$ ${= 1 - 0.22}$ is the probability that the first outcome does not happen, which means the parcel arrives in the afternoon or in the evening.\n\nSo **Salma is wrong**: the probability that the parcel arrives in the evening is less than $0.78$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.22$ is impossible.",
+      "solution_md": "There are three outcomes, not two. $0.78$ ${= 1 - 0.22}$ is the probability that the first outcome does not happen, which means the parcel arrives in the afternoon or in the evening.\n\nSo **Noha is wrong**: the probability that the parcel arrives in the evening is less than $0.78$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.22$ is impossible.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -384,92 +384,35 @@
     {
       "ref": "ce21-mistake-weather",
       "type": "mcq",
-      "stem_md": "Tomorrow can be hotter than today, colder than today or the same temperature as today. The probability that tomorrow is hotter is $0.35$. Mona says: \"The probability that tomorrow is colder is $0.65$.\" Which statement is correct?",
+      "stem_md": "Tomorrow can be hotter than today, colder than today or the same temperature as today. The probability that tomorrow is hotter is $0.35$. Talia says: \"The probability that tomorrow is colder is $0.65$.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Mona is right, because ${1 - 0.35 = 0.65}$."
+          "text_md": "Talia is right, because ${1 - 0.35 = 0.65}$."
         },
         {
           "id": "b",
-          "text_md": "Mona is wrong: the probability that tomorrow is colder is $0.35$."
+          "text_md": "Talia is wrong: the probability that tomorrow is colder is $0.35$."
         },
         {
           "id": "c",
-          "text_md": "Mona is wrong: $0.65$ is the probability that tomorrow is colder or the same temperature."
+          "text_md": "Talia is wrong: $0.65$ is the probability that tomorrow is colder or the same temperature."
         },
         {
           "id": "d",
-          "text_md": "Mona is wrong: the probability that tomorrow is colder is $1.35$."
+          "text_md": "Talia is wrong: the probability that tomorrow is colder is $1.35$."
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "There are three outcomes, not two. $0.65$ ${= 1 - 0.35}$ is the probability that the first outcome does not happen, which means tomorrow is colder or the same temperature.\n\nSo **Mona is wrong**: the probability that tomorrow is colder is less than $0.65$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.35$ is impossible.",
+      "solution_md": "There are three outcomes, not two. $0.65$ ${= 1 - 0.35}$ is the probability that the first outcome does not happen, which means tomorrow is colder or the same temperature.\n\nSo **Talia is wrong**: the probability that tomorrow is colder is less than $0.65$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.35$ is impossible.",
       "marks": 2,
       "calculator": false,
       "tags": [
         "level-2",
         "find the mistake",
         "three outcomes",
-        "probability",
-        "complementary events"
-      ]
-    },
-    {
-      "ref": "ce22-share-counters",
-      "type": "numeric",
-      "stem_md": "A bag holds red, blue and green counters only. One counter is taken at random. The probability that it is red is $0.36$. A blue counter and a green counter are equally likely. Find the probability that the counter is green. Give your answer as a decimal.",
-      "answer_key": {
-        "value": 0.32,
-        "allow_fraction": true
-      },
-      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.36 = 0.64}$.\n\nThis is shared equally between $2$ outcomes: ${0.64 \\div 2 = 0.32}$.\n\nThe probability is **$0.32$**. $0.64$ is the probability of both of them together.",
-      "marks": 2,
-      "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "equally likely",
-        "probability",
-        "complementary events"
-      ]
-    },
-    {
-      "ref": "ce23-share-spinner",
-      "type": "numeric",
-      "stem_md": "A spinner lands on pink, grey, white or black. $P(\\text{pink}) = 0.15$ and $P(\\text{grey}) = 0.25$. White and black are equally likely. Find $P(\\text{black})$. Give your answer as a decimal.",
-      "answer_key": {
-        "value": 0.3,
-        "allow_fraction": true
-      },
-      "solution_md": "All the probabilities add up to $1$. The given probabilities leave ${1 - (0.15 + 0.25) = 0.6}$.\n\nThis is shared equally between $2$ outcomes: ${0.6 \\div 2 = 0.3}$.\n\nThe probability is **$0.3$**. $0.6$ is the probability of both of them together.",
-      "marks": 2,
-      "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "equally likely",
-        "probability",
-        "complementary events"
-      ]
-    },
-    {
-      "ref": "ce24-share-dice",
-      "type": "numeric",
-      "stem_md": "A 6-sided dice is biased. The probability of getting a $6$ is $0.2$. The other five numbers are equally likely. Find the probability of getting a $2$. Give your answer as a decimal.",
-      "answer_key": {
-        "value": 0.16,
-        "allow_fraction": true
-      },
-      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.2 = 0.8}$.\n\nThis is shared equally between $5$ outcomes: ${0.8 \\div 5 = 0.16}$.\n\nThe probability is **$0.16$**. $0.8$ is the probability of all $5$ of them together.",
-      "marks": 2,
-      "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "equally likely",
         "probability",
         "complementary events"
       ]
@@ -482,7 +425,7 @@
         "value": 0.23,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${1 - 0.77 = 0.23}$\n\nThe probability is **$0.23$**. Taking $0.77$ from $100$ gives $99.23$, which is not a probability: a probability is never more than $1$.",
+      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${P(\\text{not on time}) = 1 - 0.77 = 0.23}$\n\nThe probability is **$0.23$**. Taking $0.77$ from $100$ gives $99.23$, which is not a probability: a probability is never more than $1$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "decimals", "probability", "complementary events"]
@@ -490,12 +433,12 @@
     {
       "ref": "x13-ce-arrow",
       "type": "numeric",
-      "stem_md": "The probability that Nour's arrow hits the target is $0.61$. Find the probability that it does not hit the target. Give your answer as a decimal.",
+      "stem_md": "Rehab shoots an arrow at a target. ${P(\\text{hit}) = 0.61}$. Find $P(\\text{not hit})$. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.39,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${1 - 0.61 = 0.39}$\n\nThe probability is **$0.39$**. Taking $0.61$ from $100$ gives $99.39$, which is not a probability: a probability is never more than $1$.",
+      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${P(\\text{not hit}) = 1 - 0.61 = 0.39}$\n\nThe probability is **$0.39$**. Taking $0.61$ from $100$ gives $99.39$, which is not a probability: a probability is never more than $1$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "decimals", "probability", "complementary events"]
@@ -508,7 +451,7 @@
         "value": 88,
         "units": ["%"]
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${100\\% - 12\\% = 88\\%}$\n\nThe probability is **$88\\%$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${P(\\text{not late}) = 100\\% - 12\\% = 88\\%}$\n\nThe probability is **$88\\%$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
@@ -521,7 +464,7 @@
         "value": 71,
         "units": ["%"]
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${100\\% - 29\\% = 71\\%}$\n\nThe probability is **$71\\%$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $100\\%$.\n\n${P(\\text{does not run out}) = 100\\% - 29\\% = 71\\%}$\n\nThe probability is **$71\\%$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
@@ -534,7 +477,7 @@
         "value": 0.8181818181818182,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{11}{11}$.\n\n${1 - \\frac{2}{11} = \\frac{11}{11} - \\frac{2}{11} = \\frac{9}{11}}$\n\nThe probability is **$\\frac{9}{11}$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{11}{11}$.\n\n${P(\\text{no prize}) = 1 - \\frac{2}{11} = \\frac{11}{11} - \\frac{2}{11} = \\frac{9}{11}}$\n\nThe probability is **$\\frac{9}{11}$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "fractions", "probability", "complementary events"]
@@ -547,7 +490,7 @@
         "value": 0.6153846153846154,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{13}{13}$.\n\n${1 - \\frac{5}{13} = \\frac{13}{13} - \\frac{5}{13} = \\frac{8}{13}}$\n\nThe probability is **$\\frac{8}{13}$**.",
+      "solution_md": "The two events are complementary, so their probabilities add up to $1$. Write $1$ as $\\frac{13}{13}$.\n\n${P(\\text{not a toffee}) = 1 - \\frac{5}{13} = \\frac{13}{13} - \\frac{5}{13} = \\frac{8}{13}}$\n\nThe probability is **$\\frac{8}{13}$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "fractions", "probability", "complementary events"]
@@ -555,7 +498,7 @@
     {
       "ref": "x13-ce-chess-third",
       "type": "numeric",
-      "stem_md": "A game of chess between Tarek and Ziad can end in a win for Tarek, a draw, or a win for Ziad. The probability that Tarek wins is $0.52$ and the probability of a draw is $0.18$. Find the probability that Ziad wins. Give your answer as a decimal.",
+      "stem_md": "A game of chess between Eslam and Yassir can end in a win for Eslam, a draw, or a win for Yassir. The probability that Eslam wins is $0.52$ and the probability of a draw is $0.18$. Find the probability that Yassir wins. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.3,
         "allow_fraction": true
@@ -607,29 +550,29 @@
     {
       "ref": "x13-ce-mistake-spinner",
       "type": "mcq",
-      "stem_md": "A spinner can land on red, white or blue. The probability of red is $0.45$. Dina says: \"The probability of blue is $0.55$.\" Which statement is correct?",
+      "stem_md": "A spinner can land on red, white or blue. The probability of red is $0.45$. Nadeen says: \"The probability of blue is $0.55$.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Dina is right, because ${1 - 0.45 = 0.55}$."
+          "text_md": "Nadeen is right, because ${1 - 0.45 = 0.55}$."
         },
         {
           "id": "b",
-          "text_md": "Dina is wrong: the probability of blue is $0.45$."
+          "text_md": "Nadeen is wrong: the probability of blue is $0.45$."
         },
         {
           "id": "c",
-          "text_md": "Dina is wrong: the probability of blue is $1.45$."
+          "text_md": "Nadeen is wrong: the probability of blue is $1.45$."
         },
         {
           "id": "d",
-          "text_md": "Dina is wrong: $0.55$ is the probability that the spinner lands on white or blue."
+          "text_md": "Nadeen is wrong: $0.55$ is the probability that the spinner lands on white or blue."
         }
       ],
       "answer_key": {
         "correct": "d"
       },
-      "solution_md": "There are three outcomes, not two. $0.55$ ${= 1 - 0.45}$ is the probability that the first outcome does not happen, which means the spinner lands on white or blue.\n\nSo **Dina is wrong**: the probability of blue is less than $0.55$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.45$ is impossible.",
+      "solution_md": "There are three outcomes, not two. $0.55$ ${= 1 - 0.45}$ is the probability that the first outcome does not happen, which means the spinner lands on white or blue.\n\nSo **Nadeen is wrong**: the probability of blue is less than $0.55$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.45$ is impossible.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -643,73 +586,35 @@
     {
       "ref": "x13-ce-mistake-race",
       "type": "mcq",
-      "stem_md": "In a running race, Adham can come first, second or third. The probability that Adham comes first is $0.3$. Farah says: \"The probability that Adham comes third is $0.7$.\" Which statement is correct?",
+      "stem_md": "In a running race, Mohamed can come first, second or third. The probability that Mohamed comes first is $0.3$. Aya says: \"The probability that Mohamed comes third is $0.7$.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Farah is right, because ${1 - 0.3 = 0.7}$."
+          "text_md": "Aya is right, because ${1 - 0.3 = 0.7}$."
         },
         {
           "id": "b",
-          "text_md": "Farah is wrong: $0.7$ is the probability that Adham comes second or third."
+          "text_md": "Aya is wrong: $0.7$ is the probability that Mohamed comes second or third."
         },
         {
           "id": "c",
-          "text_md": "Farah is wrong: the probability that Adham comes third is $0.3$."
+          "text_md": "Aya is wrong: the probability that Mohamed comes third is $0.3$."
         },
         {
           "id": "d",
-          "text_md": "Farah is wrong: the probability that Adham comes third is $1.3$."
+          "text_md": "Aya is wrong: the probability that Mohamed comes third is $1.3$."
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "There are three outcomes, not two. $0.7$ ${= 1 - 0.3}$ is the probability that the first outcome does not happen, which means Adham comes second or third.\n\nSo **Farah is wrong**: the probability that Adham comes third is less than $0.7$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.3$ is impossible.",
+      "solution_md": "There are three outcomes, not two. $0.7$ ${= 1 - 0.3}$ is the probability that the first outcome does not happen, which means Mohamed comes second or third.\n\nSo **Aya is wrong**: the probability that Mohamed comes third is less than $0.7$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.3$ is impossible.",
       "marks": 2,
       "calculator": false,
       "tags": [
         "level-2",
         "find the mistake",
         "three outcomes",
-        "probability",
-        "complementary events"
-      ]
-    },
-    {
-      "ref": "x13-ce-share-bag",
-      "type": "numeric",
-      "stem_md": "A bag holds red, blue and green balls only. One ball is taken at random. The probability that it is red is $0.28$. A blue ball and a green ball are equally likely. Find the probability that the ball is blue. Give your answer as a decimal.",
-      "answer_key": {
-        "value": 0.36,
-        "allow_fraction": true
-      },
-      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.28 = 0.72}$.\n\nThis is shared equally between $2$ outcomes: ${0.72 \\div 2 = 0.36}$.\n\nThe probability is **$0.36$**. $0.72$ is the probability of both of them together.",
-      "marks": 2,
-      "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "equally likely",
-        "probability",
-        "complementary events"
-      ]
-    },
-    {
-      "ref": "x13-ce-share-dice",
-      "type": "numeric",
-      "stem_md": "A 6-sided dice is biased. The probability of getting a $1$ is $0.4$. The other five numbers are equally likely. Find the probability of getting a $4$. Give your answer as a decimal.",
-      "answer_key": {
-        "value": 0.12,
-        "allow_fraction": true
-      },
-      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.4 = 0.6}$.\n\nThis is shared equally between $5$ outcomes: ${0.6 \\div 5 = 0.12}$.\n\nThe probability is **$0.12$**. $0.6$ is the probability of all $5$ of them together.",
-      "marks": 2,
-      "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "equally likely",
         "probability",
         "complementary events"
       ]
@@ -773,6 +678,350 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "complementary", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce25-back-bus",
+      "type": "numeric",
+      "stem_md": "The probability that the school bus is not late tomorrow is $88\\%$. Find the probability that it is late. Give your answer as a percentage.",
+      "answer_key": {
+        "value": 12,
+        "units": ["%"]
+      },
+      "solution_md": "\"Late\" and \"not late\" are complementary events: one of them must happen, and they cannot both happen.\n\n${P(\\text{late}) = 1 - P(\\text{not late}) = 100\\% - 88\\% = 12\\%}$\n\nThe probability is **$12\\%$**. The rule works in both directions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce26-back-match",
+      "type": "numeric",
+      "stem_md": "The probability that a match is not cancelled is $97\\%$. Find the probability that it is cancelled. Give your answer as a percentage.",
+      "answer_key": {
+        "value": 3,
+        "units": ["%"]
+      },
+      "solution_md": "\"Cancelled\" and \"not cancelled\" are complementary events: one of them must happen, and they cannot both happen.\n\n${P(\\text{cancelled}) = 1 - P(\\text{not cancelled}) = 100\\% - 97\\% = 3\\%}$\n\nThe probability is **$3\\%$**. The rule works in both directions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce27-back-tickets",
+      "type": "numeric",
+      "stem_md": "The probability that a visitor to a museum does not buy a ticket online is $35\\%$. Find the probability that the visitor buys a ticket online. Give your answer as a percentage.",
+      "answer_key": {
+        "value": 65,
+        "units": ["%"]
+      },
+      "solution_md": "\"Online\" and \"not online\" are complementary events: one of them must happen, and they cannot both happen.\n\n${P(\\text{online}) = 1 - P(\\text{not online}) = 100\\% - 35\\% = 65\\%}$\n\nThe probability is **$65\\%$**. The rule works in both directions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
+    },
+    {
+      "ref": "x13-ce-back-phone",
+      "type": "numeric",
+      "stem_md": "The probability that Layla's phone does not need charging tonight is $26\\%$. Find the probability that it needs charging tonight. Give your answer as a percentage.",
+      "answer_key": {
+        "value": 74,
+        "units": ["%"]
+      },
+      "solution_md": "\"Needs charging\" and \"does not need charging\" are complementary events: one of them must happen, and they cannot both happen.\n\n${P(\\text{needs charging}) = 1 - P(\\text{does not need charging}) = 100\\% - 26\\% = 74\\%}$\n\nThe probability is **$74\\%$**. The rule works in both directions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
+    },
+    {
+      "ref": "x13-ce-back-library",
+      "type": "numeric",
+      "stem_md": "The probability that a library book is not returned on time is $9\\%$. Find the probability that it is returned on time. Give your answer as a percentage.",
+      "answer_key": {
+        "value": 91,
+        "units": ["%"]
+      },
+      "solution_md": "\"On time\" and \"not on time\" are complementary events: one of them must happen, and they cannot both happen.\n\n${P(\\text{on time}) = 1 - P(\\text{not on time}) = 100\\% - 9\\% = 91\\%}$\n\nThe probability is **$91\\%$**. The rule works in both directions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce28-why-caps",
+      "type": "mcq",
+      "stem_md": "A shop has a large box of caps. Here are the percentages of some of the colours.\n\n- Black: $35\\%$\n- White: $20\\%$\n- Navy: $25\\%$\n\nWhy do the percentages add up to less than $100\\%$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The caps are not taken at random."
+        },
+        {
+          "id": "b",
+          "text_md": "There are caps of other colours in the box."
+        },
+        {
+          "id": "c",
+          "text_md": "Percentages of colours always add up to less than $100\\%$."
+        },
+        {
+          "id": "d",
+          "text_md": "Each colour has fewer than $100$ caps."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "${35\\% + 20\\% + 25\\% = 80\\%}$. The probabilities of **all** the outcomes add up to $100\\%$, so the missing $20\\%$ belongs to outcomes that are not listed. **There are caps of other colours in the box.**",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "percentages", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce29-why-lunch",
+      "type": "mcq",
+      "stem_md": "Here are the percentages of students who chose some of the lunches at school.\n\n- Koshari: $30\\%$\n- Chicken: $25\\%$\n- Fish: $15\\%$\n\nWhy do the percentages add up to less than $100\\%$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Some students chose other lunches."
+        },
+        {
+          "id": "b",
+          "text_md": "There are fewer than $100$ students in the school."
+        },
+        {
+          "id": "c",
+          "text_md": "The three lunches are not equally likely."
+        },
+        {
+          "id": "d",
+          "text_md": "Every student chose more than one lunch."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "${30\\% + 25\\% + 15\\% = 70\\%}$. The probabilities of **all** the outcomes add up to $100\\%$, so the missing $30\\%$ belongs to outcomes that are not listed. **Some students chose other lunches.**",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "percentages", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce30-why-sport",
+      "type": "mcq",
+      "stem_md": "A club asked its members for their favourite sport. Here are the percentages for some of the sports.\n\n- Football: $45\\%$\n- Padel: $20\\%$\n- Swimming: $10\\%$\n\nWhy do the percentages add up to less than $100\\%$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The club has fewer than $100$ members."
+        },
+        {
+          "id": "b",
+          "text_md": "Football is more popular than the other two sports."
+        },
+        {
+          "id": "c",
+          "text_md": "Favourite sports cannot be written as percentages."
+        },
+        {
+          "id": "d",
+          "text_md": "Some members chose other sports."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "${45\\% + 20\\% + 10\\% = 75\\%}$. The probabilities of **all** the outcomes add up to $100\\%$, so the missing $25\\%$ belongs to outcomes that are not listed. **Some members chose other sports.**",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "percentages", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce31-table-marbles",
+      "type": "numeric",
+      "stem_md": "A jar holds a lot of marbles. Here are the percentages of some of the colours.\n\n- Blue: $22\\%$\n- Green: $18\\%$\n- Pink: $35\\%$\n\nHana takes a marble at random. Find the probability that it is not pink. Give your answer as a percentage.",
+      "answer_key": {
+        "value": 65,
+        "units": ["%"]
+      },
+      "solution_md": "${P(\\text{not pink}) = 100\\% - 35\\% = 65\\%}$\n\nThe probability is **$65\\%$**. Adding the other two, $40\\%$, is not enough: the list shows only some of the outcomes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "table", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce32-table-keyrings",
+      "type": "numeric",
+      "stem_md": "A machine gives a key ring at random. Here are the percentages of some of the colours.\n\n- Red: $28\\%$\n- Silver: $16\\%$\n- Purple: $24\\%$\n\nFind the probability that the key ring is not silver. Give your answer as a percentage.",
+      "answer_key": {
+        "value": 84,
+        "units": ["%"]
+      },
+      "solution_md": "${P(\\text{not silver}) = 100\\% - 16\\% = 84\\%}$\n\nThe probability is **$84\\%$**. Adding the other two, $52\\%$, is not enough: the list shows only some of the outcomes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "table", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce33-table-snacks",
+      "type": "numeric",
+      "stem_md": "A big party bag is full of small snacks. Here are the percentages of some of them.\n\n- Dates: $14\\%$\n- Crisps: $33\\%$\n- Biscuits: $27\\%$\n\nYassin takes a snack at random. Find the probability that it is not crisps. Give your answer as a percentage.",
+      "answer_key": {
+        "value": 67,
+        "units": ["%"]
+      },
+      "solution_md": "${P(\\text{not crisps}) = 100\\% - 33\\% = 67\\%}$\n\nThe probability is **$67\\%$**. Adding the other two, $41\\%$, is not enough: the list shows only some of the outcomes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "table", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce34-all-four-futsal",
+      "type": "mcq",
+      "stem_md": "A futsal team can win, draw or lose its next match. ${P(\\text{win}) = 0.55}$ and ${P(\\text{draw}) = 0.2}$. Which list of probabilities is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Not win $0.45$, not draw $0.8$, lose $0.45$, not lose $0.55$"
+        },
+        {
+          "id": "b",
+          "text_md": "Not win $0.45$, not draw $0.8$, lose $0.75$, not lose $0.25$"
+        },
+        {
+          "id": "c",
+          "text_md": "Not win $0.45$, not draw $0.8$, lose $0.25$, not lose $0.75$"
+        },
+        {
+          "id": "d",
+          "text_md": "Not win $0.8$, not draw $0.45$, lose $0.25$, not lose $0.75$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "- ${P(\\text{not win}) = 1 - 0.55 = 0.45}$\n- ${P(\\text{not draw}) = 1 - 0.2 = 0.8}$\n- ${P(\\text{lose}) = 1 - 0.55 - 0.2 = 0.25}$\n- ${P(\\text{not lose}) = 1 - 0.25 = 0.75}$\n\n\"Not win\" is not the same as \"lose\": a draw is also \"not win\".",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "three outcomes", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce35-all-four-handball",
+      "type": "mcq",
+      "stem_md": "A handball team can win, draw or lose its next match. ${P(\\text{win}) = 0.35}$ and ${P(\\text{draw}) = 0.25}$. Which list of probabilities is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Not win $0.65$, not draw $0.75$, lose $0.4$, not lose $0.6$"
+        },
+        {
+          "id": "b",
+          "text_md": "Not win $0.65$, not draw $0.75$, lose $0.65$, not lose $0.35$"
+        },
+        {
+          "id": "c",
+          "text_md": "Not win $0.65$, not draw $0.75$, lose $0.6$, not lose $0.4$"
+        },
+        {
+          "id": "d",
+          "text_md": "Not win $0.75$, not draw $0.65$, lose $0.4$, not lose $0.6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "- ${P(\\text{not win}) = 1 - 0.35 = 0.65}$\n- ${P(\\text{not draw}) = 1 - 0.25 = 0.75}$\n- ${P(\\text{lose}) = 1 - 0.35 - 0.25 = 0.4}$\n- ${P(\\text{not lose}) = 1 - 0.4 = 0.6}$\n\n\"Not win\" is not the same as \"lose\": a draw is also \"not win\".",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "three outcomes", "probability", "complementary events"]
+    },
+    {
+      "ref": "ce36-all-four-hockey",
+      "type": "mcq",
+      "stem_md": "A hockey team can win, draw or lose its next match. ${P(\\text{win}) = 0.6}$ and ${P(\\text{draw}) = 0.1}$. Which list of probabilities is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Not win $0.4$, not draw $0.9$, lose $0.4$, not lose $0.6$"
+        },
+        {
+          "id": "b",
+          "text_md": "Not win $0.4$, not draw $0.9$, lose $0.7$, not lose $0.3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Not win $0.9$, not draw $0.4$, lose $0.3$, not lose $0.7$"
+        },
+        {
+          "id": "d",
+          "text_md": "Not win $0.4$, not draw $0.9$, lose $0.3$, not lose $0.7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "- ${P(\\text{not win}) = 1 - 0.6 = 0.4}$\n- ${P(\\text{not draw}) = 1 - 0.1 = 0.9}$\n- ${P(\\text{lose}) = 1 - 0.6 - 0.1 = 0.3}$\n- ${P(\\text{not lose}) = 1 - 0.3 = 0.7}$\n\n\"Not win\" is not the same as \"lose\": a draw is also \"not win\".",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "three outcomes", "probability", "complementary events"]
+    },
+    {
+      "ref": "x13-ce-all-four-school",
+      "type": "mcq",
+      "stem_md": "A school football team can win, draw or lose its next match. ${P(\\text{win}) = 0.45}$ and ${P(\\text{draw}) = 0.3}$. Which list of probabilities is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Not win $0.55$, not draw $0.7$, lose $0.55$, not lose $0.45$"
+        },
+        {
+          "id": "b",
+          "text_md": "Not win $0.55$, not draw $0.7$, lose $0.25$, not lose $0.75$"
+        },
+        {
+          "id": "c",
+          "text_md": "Not win $0.55$, not draw $0.7$, lose $0.75$, not lose $0.25$"
+        },
+        {
+          "id": "d",
+          "text_md": "Not win $0.7$, not draw $0.55$, lose $0.25$, not lose $0.75$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "- ${P(\\text{not win}) = 1 - 0.45 = 0.55}$\n- ${P(\\text{not draw}) = 1 - 0.3 = 0.7}$\n- ${P(\\text{lose}) = 1 - 0.45 - 0.3 = 0.25}$\n- ${P(\\text{not lose}) = 1 - 0.25 = 0.75}$\n\n\"Not win\" is not the same as \"lose\": a draw is also \"not win\".",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "three outcomes", "probability", "complementary events"]
+    },
+    {
+      "ref": "x13-ce-all-four-volleyball",
+      "type": "mcq",
+      "stem_md": "A volleyball team in a friendly tournament can win, draw or lose its next match. ${P(\\text{win}) = 0.4}$ and ${P(\\text{draw}) = 0.15}$. Which list of probabilities is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Not win $0.6$, not draw $0.85$, lose $0.6$, not lose $0.4$"
+        },
+        {
+          "id": "b",
+          "text_md": "Not win $0.6$, not draw $0.85$, lose $0.55$, not lose $0.45$"
+        },
+        {
+          "id": "c",
+          "text_md": "Not win $0.85$, not draw $0.6$, lose $0.45$, not lose $0.55$"
+        },
+        {
+          "id": "d",
+          "text_md": "Not win $0.6$, not draw $0.85$, lose $0.45$, not lose $0.55$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "- ${P(\\text{not win}) = 1 - 0.4 = 0.6}$\n- ${P(\\text{not draw}) = 1 - 0.15 = 0.85}$\n- ${P(\\text{lose}) = 1 - 0.4 - 0.15 = 0.45}$\n- ${P(\\text{not lose}) = 1 - 0.45 = 0.55}$\n\n\"Not win\" is not the same as \"lose\": a draw is also \"not win\".",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "three outcomes", "probability", "complementary events"]
     }
   ],
   "quiz": {
@@ -803,76 +1052,112 @@
         "slot": 2
       },
       {
-        "ref": "ce07-counter-red",
+        "ref": "ce25-back-bus",
         "slot": 3
+      },
+      {
+        "ref": "ce26-back-match",
+        "slot": 3
+      },
+      {
+        "ref": "ce27-back-tickets",
+        "slot": 3
+      },
+      {
+        "ref": "ce07-counter-red",
+        "slot": 4
       },
       {
         "ref": "ce08-chess",
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "ce09-star-card",
-        "slot": 3
-      },
-      {
-        "ref": "ce10-team-lose",
         "slot": 4
-      },
-      {
-        "ref": "ce11-train-late",
-        "slot": 4
-      },
-      {
-        "ref": "ce12-spinner-green",
-        "slot": 4
-      },
-      {
-        "ref": "ce13-not-lose",
-        "slot": 5
-      },
-      {
-        "ref": "ce14-not-on-time",
-        "slot": 5
-      },
-      {
-        "ref": "ce15-not-white",
-        "slot": 5
       },
       {
         "ref": "ce16-pair-dice",
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "ce17-pair-cards",
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "ce18-pair-colours",
+        "slot": 5
+      },
+      {
+        "ref": "ce28-why-caps",
         "slot": 6
       },
       {
-        "ref": "ce19-mistake-kiosk",
+        "ref": "ce29-why-lunch",
+        "slot": 6
+      },
+      {
+        "ref": "ce30-why-sport",
+        "slot": 6
+      },
+      {
+        "ref": "ce31-table-marbles",
         "slot": 7
+      },
+      {
+        "ref": "ce32-table-keyrings",
+        "slot": 7
+      },
+      {
+        "ref": "ce33-table-snacks",
+        "slot": 7
+      },
+      {
+        "ref": "ce10-team-lose",
+        "slot": 8
+      },
+      {
+        "ref": "ce11-train-late",
+        "slot": 8
+      },
+      {
+        "ref": "ce12-spinner-green",
+        "slot": 8
+      },
+      {
+        "ref": "ce13-not-lose",
+        "slot": 9
+      },
+      {
+        "ref": "ce14-not-on-time",
+        "slot": 9
+      },
+      {
+        "ref": "ce15-not-white",
+        "slot": 9
+      },
+      {
+        "ref": "ce19-mistake-kiosk",
+        "slot": 10
       },
       {
         "ref": "ce20-mistake-parcel",
-        "slot": 7
+        "slot": 10
       },
       {
         "ref": "ce21-mistake-weather",
-        "slot": 7
+        "slot": 10
       },
       {
-        "ref": "ce22-share-counters",
-        "slot": 8
+        "ref": "ce34-all-four-futsal",
+        "slot": 11
       },
       {
-        "ref": "ce23-share-spinner",
-        "slot": 8
+        "ref": "ce35-all-four-handball",
+        "slot": 11
       },
       {
-        "ref": "ce24-share-dice",
-        "slot": 8
+        "ref": "ce36-all-four-hockey",
+        "slot": 11
       }
     ]
   }

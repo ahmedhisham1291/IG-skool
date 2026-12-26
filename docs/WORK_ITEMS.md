@@ -420,3 +420,7 @@ Decided by the owner on 26 December 2026; ADR 0127. W242: the record, up to 10 k
 ## Held until after launch
 
 Video DRM, written answers marked by teachers, and more subjects.
+
+## W300 Learner 8 chapter 13, Probability, from the book
+
+Text content matched to the book's chapter: question kinds and methods the book does not use are out, the missing kinds are in, quizzes show 10 or 11 questions a try, and "Equally likely outcomes" is split so that lists and tree diagrams are a lesson of their own (L8-13.1c). Videos and labs follow, one work item a lesson.

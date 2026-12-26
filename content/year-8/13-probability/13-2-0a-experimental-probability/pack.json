@@ -4,21 +4,21 @@
   "lesson": {
     "title": "Experimental probability",
     "summary": "Work out an experimental probability and compare it with the theoretical one.",
-    "notes_md": "## Remember\n\nDo an experiment and count how often the event happens.\n\n$$\\text{experimental probability} = \\frac{\\text{frequency}}{\\text{number of trials}}$$\n\n## Key points\n\n- The theoretical probability comes from equally likely outcomes.\n- More trials usually give a more reliable experimental probability.\n- To combine results, add the frequencies and add the trials.\n- Close to the theoretical probability: the object seems fair. Far from it: it may be biased.\n\n## Example\n\nA cup is thrown $90$ times and lands on its side $36$ times: ${\\frac{36}{90} = 0.4}$.\n\n## Watch out\n\nDo not take the mean of two experimental probabilities: add the frequencies and the trials.",
+    "notes_md": "## Remember\n\nDo an experiment and count. The **experimental probability** is the frequency of the event over the total number of throws or spins.\n\n## Key points\n\n- The **theoretical probability** comes from equally likely outcomes.\n- For an event with several scores, add their frequencies.\n- To combine results, add the frequencies and add the numbers of throws.\n- A large number of throws is better: the experimental probability usually settles near the theoretical one.\n- Not similar? The object may be biased.\n\n## Example\n\nA cup is thrown $90$ times and lands on its side $36$ times: ${\\frac{36}{90} = 0.4}$.\n\n## Watch out\n\nA few throws can mislead: $7$ heads in $10$ throws does not show that a coin is biased.",
     "mistakes": [
       {
         "wrong_md": "$7$ heads in $10$ throws, so the coin is biased.",
-        "why_md": "$10$ trials are too few to tell.",
-        "right_md": "Do many more trials, then compare the result with $0.5$."
+        "why_md": "$10$ throws are too few to tell.",
+        "right_md": "Throw it many more times, then compare the result with $0.5$."
       },
       {
-        "wrong_md": "$8$ out of $20$ and $34$ out of $80$: ${(0.4 + 0.425) \\div 2 = 0.4125}$.",
-        "why_md": "The two experiments have different numbers of trials.",
-        "right_md": "${(8 + 34) \\div (20 + 80) = 0.42}$"
+        "wrong_md": "In $100$ throws of a dice, $2$ came $18$ times, $4$ came $21$ times and $6$ came $15$ times, so the experimental probability of an even number is ${\\frac{18}{100} = 0.18}$.",
+        "why_md": "An even number is $2$, $4$ or $6$, so all three frequencies count.",
+        "right_md": "${\\frac{18 + 21 + 15}{100} = \\frac{54}{100} = 0.54}$"
       },
       {
         "wrong_md": "$18$ heads and $22$ tails, so ${P(\\text{head}) = \\frac{18}{22}}$.",
-        "why_md": "Divide by all the trials, not by the other outcomes.",
+        "why_md": "Divide by all the throws, not by the number of tails.",
         "right_md": "${\\frac{18}{40} = 0.45}$"
       }
     ]
@@ -32,16 +32,10 @@
         "value": 0.65,
         "allow_fraction": true
       },
-      "solution_md": "Experimental probability $=$ frequency $\\div$ number of trials.\n\n${\\frac{52}{80} = 0.65}$\n\nThe experimental probability is **$0.65$**. Dividing by the number of times it did not happen, $28$, is a common mistake.",
+      "solution_md": "Write the frequency over the total number of throws.\n\n${\\frac{52}{80} = 0.65}$\n\nThe experimental probability is **$0.65$**. Dividing by the number of times it did not happen, $28$, is a common mistake.",
       "marks": 1,
       "calculator": false,
-      "tags": [
-        "level-1",
-        "fluency",
-        "experimental probability",
-        "probability",
-        "experimental probability"
-      ]
+      "tags": ["level-1", "fluency", "experimental probability", "probability"]
     },
     {
       "ref": "ep02-bottle-top",
@@ -51,40 +45,28 @@
         "value": 0.36,
         "allow_fraction": true
       },
-      "solution_md": "Experimental probability $=$ frequency $\\div$ number of trials.\n\n${\\frac{18}{50} = 0.36}$\n\nThe experimental probability is **$0.36$**. Dividing by the number of times it did not happen, $32$, is a common mistake.",
+      "solution_md": "Write the frequency over the total number of flips.\n\n${\\frac{18}{50} = 0.36}$\n\nThe experimental probability is **$0.36$**. Dividing by the number of times it did not happen, $32$, is a common mistake.",
       "marks": 1,
       "calculator": false,
-      "tags": [
-        "level-1",
-        "fluency",
-        "experimental probability",
-        "probability",
-        "experimental probability"
-      ]
+      "tags": ["level-1", "fluency", "experimental probability", "probability"]
     },
     {
       "ref": "ep03-spun-coin",
       "type": "numeric",
-      "stem_md": "Amr spins a coin on a table $40$ times. It falls heads up $22$ times. Find the experimental probability that it falls heads up. Give your answer as a decimal.",
+      "stem_md": "Mahmoud spins a coin on a table $40$ times. It falls heads up $22$ times. Find the experimental probability that it falls heads up. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.55,
         "allow_fraction": true
       },
-      "solution_md": "Experimental probability $=$ frequency $\\div$ number of trials.\n\n${\\frac{22}{40} = 0.55}$\n\nThe experimental probability is **$0.55$**. Dividing by the number of times it did not happen, $18$, is a common mistake.",
+      "solution_md": "Write the frequency over the total number of spins.\n\n${\\frac{22}{40} = 0.55}$\n\nThe experimental probability is **$0.55$**. Dividing by the number of times it did not happen, $18$, is a common mistake.",
       "marks": 1,
       "calculator": false,
-      "tags": [
-        "level-1",
-        "fluency",
-        "experimental probability",
-        "probability",
-        "experimental probability"
-      ]
+      "tags": ["level-1", "fluency", "experimental probability", "probability"]
     },
     {
       "ref": "ep04-spinner-rest",
       "type": "numeric",
-      "stem_md": "Nour spins a spinner coloured red, blue and white $200$ times. It lands on red $86$ times and on blue $64$ times, and on white the rest of the times. Find the experimental probability of white. Give your answer as a decimal.",
+      "stem_md": "Rehab spins a spinner coloured red, blue and white $200$ times. It lands on red $86$ times and on blue $64$ times, and on white the rest of the times. Find the experimental probability of white. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.25,
         "allow_fraction": true
@@ -97,7 +79,7 @@
     {
       "ref": "ep05-counters-rest",
       "type": "numeric",
-      "stem_md": "Tarek takes a counter from a bag, writes its colour and puts it back. He does this $150$ times. He gets yellow $63$ times and green $42$ times, and purple the rest of the times. Find the experimental probability of purple. Give your answer as a decimal.",
+      "stem_md": "Eslam takes a counter from a bag, writes its colour and puts it back. He does this $150$ times. He gets yellow $63$ times and green $42$ times, and purple the rest of the times. Find the experimental probability of purple. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.3,
         "allow_fraction": true
@@ -123,12 +105,12 @@
     {
       "ref": "ep07-dice-over-4",
       "type": "numeric",
-      "stem_md": "Farah throws a 6-sided dice $250$ times. Here are the results.\n\n- Score $1$: $38$ times\n- Score $2$: $45$ times\n- Score $3$: $41$ times\n- Score $4$: $44$ times\n- Score $5$: $40$ times\n- Score $6$: $42$ times\n\nFind the experimental probability of a score more than $4$. Give your answer as a decimal.",
+      "stem_md": "Aya throws a 6-sided dice $250$ times. Here are the results.\n\n- Score $1$: $38$ times\n- Score $2$: $45$ times\n- Score $3$: $41$ times\n- Score $4$: $44$ times\n- Score $5$: $40$ times\n- Score $6$: $42$ times\n\nFind the experimental probability of a score more than $4$. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.328,
         "allow_fraction": true
       },
-      "solution_md": "The number of trials is the total of the frequencies: $250$.\n\nAdd the frequencies of a score more than $4$: ${40 + 42 = 82}$.\n\n${\\frac{82}{250} = 0.328}$, so the experimental probability is **$0.328$**.",
+      "solution_md": "The total number of throws is the total of the frequencies: $250$.\n\nAdd the frequencies of a score more than $4$: ${40 + 42 = 82}$.\n\n${\\frac{82}{250} = 0.328}$, so the experimental probability is **$0.328$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency table", "probability", "experimental probability"]
@@ -136,12 +118,12 @@
     {
       "ref": "ep08-spinner-not-green",
       "type": "numeric",
-      "stem_md": "Karim spins a spinner with four colours $250$ times. Here are the results.\n\n- Red: $68$ times\n- Blue: $59$ times\n- Green: $57$ times\n- Yellow: $66$ times\n\nFind the experimental probability of not landing on green. Give your answer as a decimal.",
+      "stem_md": "Ahmed spins a spinner with four colours $250$ times. Here are the results.\n\n- Red: $68$ times\n- Blue: $59$ times\n- Green: $57$ times\n- Yellow: $66$ times\n\nFind the experimental probability of not landing on green. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.772,
         "allow_fraction": true
       },
-      "solution_md": "The number of trials is the total of the frequencies: $250$.\n\nAdd the frequencies of not landing on green: ${68 + 59 + 66 = 193}$.\n\n${\\frac{193}{250} = 0.772}$, so the experimental probability is **$0.772$**.",
+      "solution_md": "The total number of spins is the total of the frequencies: $250$.\n\nAdd the frequencies of not landing on green: ${68 + 59 + 66 = 193}$.\n\n${\\frac{193}{250} = 0.772}$, so the experimental probability is **$0.772$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency table", "probability", "experimental probability"]
@@ -149,12 +131,12 @@
     {
       "ref": "ep09-four-sided-odd",
       "type": "numeric",
-      "stem_md": "Malak throws a 4-sided dice (numbered $1$ to $4$) $250$ times. Here are the results.\n\n- Score $1$: $61$ times\n- Score $2$: $64$ times\n- Score $3$: $66$ times\n- Score $4$: $59$ times\n\nFind the experimental probability of an odd number. Give your answer as a decimal.",
+      "stem_md": "Aya throws a 4-sided dice (numbered $1$ to $4$) $250$ times. Here are the results.\n\n- Score $1$: $61$ times\n- Score $2$: $64$ times\n- Score $3$: $66$ times\n- Score $4$: $59$ times\n\nFind the experimental probability of an odd number. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.508,
         "allow_fraction": true
       },
-      "solution_md": "The number of trials is the total of the frequencies: $250$.\n\nAdd the frequencies of an odd number: ${61 + 66 = 127}$.\n\n${\\frac{127}{250} = 0.508}$, so the experimental probability is **$0.508$**.",
+      "solution_md": "The total number of throws is the total of the frequencies: $250$.\n\nAdd the frequencies of an odd number: ${61 + 66 = 127}$.\n\n${\\frac{127}{250} = 0.508}$, so the experimental probability is **$0.508$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency table", "probability", "experimental probability"]
@@ -232,7 +214,7 @@
     {
       "ref": "ep14-spinner-list",
       "type": "numeric",
-      "stem_md": "Salma spins a spinner coloured red (R), blue (B) and green (G) $25$ times. Here are the results.\n\nR B G R R G B R G R B R R G B R R B G R B R G R R\n\nFind the experimental probability of green. Give your answer as a decimal.",
+      "stem_md": "Noha spins a spinner coloured red (R), blue (B) and green (G) $25$ times. Here are the results.\n\nR B G R R G B R G R B R R G B R R B G R B R G R R\n\nFind the experimental probability of green. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.24,
         "allow_fraction": true
@@ -245,7 +227,7 @@
     {
       "ref": "ep15-dice-list",
       "type": "numeric",
-      "stem_md": "Ziad throws a 6-sided dice $20$ times. Here are the results.\n\n$3$ $6$ $1$ $4$ $6$ $2$ $5$ $6$ $3$ $1$ $4$ $6$ $2$ $2$ $5$ $6$ $1$ $3$ $4$ $5$\n\nFind the experimental probability of a $6$. Give your answer as a decimal.",
+      "stem_md": "Yassir throws a 6-sided dice $20$ times. Here are the results.\n\n$3$ $6$ $1$ $4$ $6$ $2$ $5$ $6$ $3$ $1$ $4$ $6$ $2$ $2$ $5$ $6$ $1$ $3$ $4$ $5$\n\nFind the experimental probability of a $6$. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.25,
         "allow_fraction": true
@@ -258,12 +240,12 @@
     {
       "ref": "ep16-combine-cup",
       "type": "numeric",
-      "stem_md": "Hana and Mazen throw the same paper cup and count how often it lands on its side. Here are their results.\n\n- Hana: $40$ throws, on its side $14$ times\n- Mazen: $60$ throws, on its side $27$ times\n\nUse all their results to find an experimental probability that the cup lands on its side. Give your answer as a decimal.",
+      "stem_md": "Hana and Mohamed throw the same paper cup and count how often it lands on its side. Here are their results.\n\n- Hana: $40$ throws, on its side $14$ times\n- Mohamed: $60$ throws, on its side $27$ times\n\nUse all their results to find an experimental probability that the cup lands on its side. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.41,
         "allow_fraction": true
       },
-      "solution_md": "Put the results together: ${14 + 27 = 41}$ times out of ${40 + 60 = 100}$ throws.\n\n${\\frac{41}{100} = 0.41}$\n\nThe experimental probability is **$0.41$**. The mean of the two experimental probabilities, $0.4$, is wrong: the two experiments have different numbers of throws.",
+      "solution_md": "Put the results together: ${14 + 27 = 41}$ times out of ${40 + 60 = 100}$ throws.\n\n${\\frac{41}{100} = 0.41}$\n\nThe experimental probability is **$0.41$**.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -277,12 +259,12 @@
     {
       "ref": "ep17-combine-spinner",
       "type": "numeric",
-      "stem_md": "Dina and Sherif spin the same spinner and count how often it lands on blue. Here are their results.\n\n- Dina: $30$ spins, blue $12$ times\n- Sherif: $70$ spins, blue $25$ times\n\nUse all their results to find an experimental probability of blue. Give your answer as a decimal.",
+      "stem_md": "Nadeen and Hussein spin the same spinner and count how often it lands on blue. Here are their results.\n\n- Nadeen: $30$ spins, blue $12$ times\n- Hussein: $70$ spins, blue $25$ times\n\nUse all their results to find an experimental probability of blue. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.37,
         "allow_fraction": true
       },
-      "solution_md": "Put the results together: ${12 + 25 = 37}$ times out of ${30 + 70 = 100}$ spins.\n\n${\\frac{37}{100} = 0.37}$\n\nThe experimental probability is **$0.37$**. The mean of the two experimental probabilities, $0.378571$, is wrong: the two experiments have different numbers of spins.",
+      "solution_md": "Put the results together: ${12 + 25 = 37}$ times out of ${30 + 70 = 100}$ spins.\n\n${\\frac{37}{100} = 0.37}$\n\nThe experimental probability is **$0.37$**.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -296,12 +278,12 @@
     {
       "ref": "ep18-combine-dice",
       "type": "numeric",
-      "stem_md": "Malak and Ziad throw the same dice and count the sixes. Here are their results.\n\n- Malak: $75$ throws, a six $21$ times\n- Ziad: $125$ throws, a six $33$ times\n\nUse all their results to find an experimental probability of a six. Give your answer as a decimal.",
+      "stem_md": "Aya and Yassir throw the same dice and count the sixes. Here are their results.\n\n- Aya: $75$ throws, a six $21$ times\n- Yassir: $125$ throws, a six $33$ times\n\nUse all their results to find an experimental probability of a six. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.27,
         "allow_fraction": true
       },
-      "solution_md": "Put the results together: ${21 + 33 = 54}$ times out of ${75 + 125 = 200}$ throws.\n\n${\\frac{54}{200} = 0.27}$\n\nThe experimental probability is **$0.27$**. The mean of the two experimental probabilities, $0.272$, is wrong: the two experiments have different numbers of throws.",
+      "solution_md": "Put the results together: ${21 + 33 = 54}$ times out of ${75 + 125 = 200}$ throws.\n\n${\\frac{54}{200} = 0.27}$\n\nThe experimental probability is **$0.27$**.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -315,19 +297,19 @@
     {
       "ref": "ep19-reliable-top",
       "type": "mcq",
-      "stem_md": "Four friends each flip the same bottle top and work out an experimental probability that it lands top up.\n\n- Rana: $20$ trials, experimental probability $0.45$\n- Tarek: $50$ trials, experimental probability $0.38$\n- Mona: $400$ trials, experimental probability $0.355$\n- Adham: $100$ trials, experimental probability $0.33$\n\nWhose experimental probability is the most reliable?",
+      "stem_md": "Four friends each flip the same bottle top and work out an experimental probability that it lands top up.\n\n- Hadeer: $20$ flips, experimental probability $0.45$\n- Eslam: $50$ flips, experimental probability $0.38$\n- Talia: $400$ flips, experimental probability $0.355$\n- Mohamed: $100$ flips, experimental probability $0.33$\n\nWhose experimental probability is the most reliable?",
       "options": [
         {
           "id": "a",
-          "text_md": "Mona's, because Mona did the most trials."
+          "text_md": "Talia's, because Talia did the most flips."
         },
         {
           "id": "b",
-          "text_md": "Tarek's, because Tarek did neither the most nor the fewest trials."
+          "text_md": "Eslam's, because Eslam did neither the most nor the fewest flips."
         },
         {
           "id": "c",
-          "text_md": "Rana's, because fewer trials make fewer mistakes."
+          "text_md": "Hadeer's, because fewer flips make fewer mistakes."
         },
         {
           "id": "d",
@@ -337,7 +319,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The more trials, the more reliable an experimental probability is. **Mona** did $400$ trials, the most, so Mona's result is the most reliable.",
+      "solution_md": "It is better to use a large number of flips to work out an experimental probability. **Talia** did $400$ flips, the most, so Talia's result is the most reliable.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "reliability", "probability", "experimental probability"]
@@ -345,19 +327,19 @@
     {
       "ref": "ep20-reliable-cup",
       "type": "mcq",
-      "stem_md": "Four friends each throw the same paper cup and work out an experimental probability that it lands on its side.\n\n- Farah: $30$ trials, experimental probability $0.6$\n- Hazem: $250$ trials, experimental probability $0.684$\n- Nour: $10$ trials, experimental probability $0.5$\n- Amr: $80$ trials, experimental probability $0.7$\n\nWhose experimental probability is the most reliable?",
+      "stem_md": "Four friends each throw the same paper cup and work out an experimental probability that it lands on its side.\n\n- Aya: $30$ throws, experimental probability $0.6$\n- Eslam: $250$ throws, experimental probability $0.684$\n- Rehab: $10$ throws, experimental probability $0.5$\n- Mahmoud: $80$ throws, experimental probability $0.7$\n\nWhose experimental probability is the most reliable?",
       "options": [
         {
           "id": "a",
-          "text_md": "Amr's, because Amr did neither the most nor the fewest trials."
+          "text_md": "Mahmoud's, because Mahmoud did neither the most nor the fewest throws."
         },
         {
           "id": "b",
-          "text_md": "Nour's, because fewer trials make fewer mistakes."
+          "text_md": "Rehab's, because fewer throws make fewer mistakes."
         },
         {
           "id": "c",
-          "text_md": "Hazem's, because Hazem did the most trials."
+          "text_md": "Eslam's, because Eslam did the most throws."
         },
         {
           "id": "d",
@@ -367,7 +349,7 @@
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "The more trials, the more reliable an experimental probability is. **Hazem** did $250$ trials, the most, so Hazem's result is the most reliable.",
+      "solution_md": "It is better to use a large number of throws to work out an experimental probability. **Eslam** did $250$ throws, the most, so Eslam's result is the most reliable.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "reliability", "probability", "experimental probability"]
@@ -375,19 +357,19 @@
     {
       "ref": "ep21-reliable-spoon",
       "type": "mcq",
-      "stem_md": "Four friends each drop the same plastic spoon and work out an experimental probability that it lands face up.\n\n- Sherif: $60$ trials, experimental probability $0.25$\n- Layla: $15$ trials, experimental probability $0.4$\n- Karim: $120$ trials, experimental probability $0.3$\n- Salma: $500$ trials, experimental probability $0.282$\n\nWhose experimental probability is the most reliable?",
+      "stem_md": "Four friends each drop the same plastic spoon and work out an experimental probability that it lands face up.\n\n- Hussein: $60$ drops, experimental probability $0.25$\n- Layla: $15$ drops, experimental probability $0.4$\n- Ahmed: $120$ drops, experimental probability $0.3$\n- Noha: $500$ drops, experimental probability $0.282$\n\nWhose experimental probability is the most reliable?",
       "options": [
         {
           "id": "a",
-          "text_md": "Karim's, because Karim did neither the most nor the fewest trials."
+          "text_md": "Ahmed's, because Ahmed did neither the most nor the fewest drops."
         },
         {
           "id": "b",
-          "text_md": "Salma's, because Salma did the most trials."
+          "text_md": "Noha's, because Noha did the most drops."
         },
         {
           "id": "c",
-          "text_md": "Layla's, because fewer trials make fewer mistakes."
+          "text_md": "Layla's, because fewer drops make fewer mistakes."
         },
         {
           "id": "d",
@@ -397,7 +379,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The more trials, the more reliable an experimental probability is. **Salma** did $500$ trials, the most, so Salma's result is the most reliable.",
+      "solution_md": "It is better to use a large number of drops to work out an experimental probability. **Noha** did $500$ drops, the most, so Noha's result is the most reliable.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "reliability", "probability", "experimental probability"]
@@ -409,15 +391,15 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The dice seems fair: $0.31$ is close to the theoretical $0.167$."
+          "text_md": "The dice seems unbiased: $0.31$ is similar to the theoretical $0.167$."
         },
         {
           "id": "b",
-          "text_md": "The dice may be biased: $0.31$ is far from the theoretical $0.167$."
+          "text_md": "The dice may be biased: $0.31$ is not similar to the theoretical $0.167$."
         },
         {
           "id": "c",
-          "text_md": "The dice must be fair, because the experimental and theoretical probabilities are the same."
+          "text_md": "The dice must be unbiased, because the experimental and theoretical probabilities are the same."
         },
         {
           "id": "d",
@@ -427,7 +409,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Experimental probability: ${\\frac{93}{300} = 0.31}$. Theoretical probability: $0.167$ to $3$ decimal places.\n\nThey are far apart, and $300$ is a large number of trials, so **the dice may be biased**.",
+      "solution_md": "Experimental probability: ${\\frac{93}{300} = 0.31}$. Theoretical probability: $0.167$ to $3$ decimal places.\n\nThey are not similar, and $300$ is a large number of throws, so **the dice may be biased**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "comparing", "probability", "experimental probability"]
@@ -439,15 +421,15 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The coin seems fair: $0.518$ is close to the theoretical $0.5$."
+          "text_md": "The coin seems unbiased: $0.518$ is similar to the theoretical $0.5$."
         },
         {
           "id": "b",
-          "text_md": "The coin may be biased: $0.518$ is far from the theoretical $0.5$."
+          "text_md": "The coin may be biased: $0.518$ is not similar to the theoretical $0.5$."
         },
         {
           "id": "c",
-          "text_md": "The coin must be fair, because the experimental and theoretical probabilities are the same."
+          "text_md": "The coin must be unbiased, because the experimental and theoretical probabilities are the same."
         },
         {
           "id": "d",
@@ -457,7 +439,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Experimental probability: ${\\frac{207}{400} = 0.5175}$, about $0.518$. Theoretical probability: $0.5$.\n\nThey are very close, and $400$ is a large number of trials, so **the coin seems fair**.",
+      "solution_md": "Experimental probability: ${\\frac{207}{400} = 0.5175}$, which is $0.518$ to $3$ decimal places. Theoretical probability: $0.5$.\n\nThey are very similar, and $400$ is a large number of throws, so **the coin seems unbiased**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "comparing", "probability", "experimental probability"]
@@ -469,15 +451,15 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The spinner may be biased: $0.245$ is far from the theoretical $0.25$."
+          "text_md": "The spinner may be biased: $0.245$ is not similar to the theoretical $0.25$."
         },
         {
           "id": "b",
-          "text_md": "The spinner must be fair, because the experimental and theoretical probabilities are the same."
+          "text_md": "The spinner must be unbiased, because the experimental and theoretical probabilities are the same."
         },
         {
           "id": "c",
-          "text_md": "The spinner seems fair: $0.245$ is close to the theoretical $0.25$."
+          "text_md": "The spinner seems unbiased: $0.245$ is similar to the theoretical $0.25$."
         },
         {
           "id": "d",
@@ -487,7 +469,7 @@
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "Experimental probability: ${\\frac{49}{200} = 0.245}$. Theoretical probability: $0.25$.\n\nThey are very close, and $200$ is a large number of trials, so **the spinner seems fair**.",
+      "solution_md": "Experimental probability: ${\\frac{49}{200} = 0.245}$. Theoretical probability: $0.25$.\n\nThey are very similar, and $200$ is a large number of spins, so **the spinner seems unbiased**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "comparing", "probability", "experimental probability"]
@@ -495,21 +477,15 @@
     {
       "ref": "x13-ep-cup",
       "type": "numeric",
-      "stem_md": "Mariam throws a paper cup $200$ times. It lands on its side $124$ times. Find the experimental probability that it lands on its side. Give your answer as a decimal.",
+      "stem_md": "Talia throws a paper cup $200$ times. It lands on its side $124$ times. Find the experimental probability that it lands on its side. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.62,
         "allow_fraction": true
       },
-      "solution_md": "Experimental probability $=$ frequency $\\div$ number of trials.\n\n${\\frac{124}{200} = 0.62}$\n\nThe experimental probability is **$0.62$**. Dividing by the number of times it did not happen, $76$, is a common mistake.",
+      "solution_md": "Write the frequency over the total number of throws.\n\n${\\frac{124}{200} = 0.62}$\n\nThe experimental probability is **$0.62$**. Dividing by the number of times it did not happen, $76$, is a common mistake.",
       "marks": 1,
       "calculator": false,
-      "tags": [
-        "level-1",
-        "fluency",
-        "experimental probability",
-        "probability",
-        "experimental probability"
-      ]
+      "tags": ["level-1", "fluency", "experimental probability", "probability"]
     },
     {
       "ref": "x13-ep-shell",
@@ -519,26 +495,20 @@
         "value": 0.38,
         "allow_fraction": true
       },
-      "solution_md": "Experimental probability $=$ frequency $\\div$ number of trials.\n\n${\\frac{19}{50} = 0.38}$\n\nThe experimental probability is **$0.38$**. Dividing by the number of times it did not happen, $31$, is a common mistake.",
+      "solution_md": "Write the frequency over the total number of drops.\n\n${\\frac{19}{50} = 0.38}$\n\nThe experimental probability is **$0.38$**. Dividing by the number of times it did not happen, $31$, is a common mistake.",
       "marks": 1,
       "calculator": false,
-      "tags": [
-        "level-1",
-        "fluency",
-        "experimental probability",
-        "probability",
-        "experimental probability"
-      ]
+      "tags": ["level-1", "fluency", "experimental probability", "probability"]
     },
     {
       "ref": "x13-ep-dice-under-3",
       "type": "numeric",
-      "stem_md": "Rana throws a 6-sided dice $500$ times. Here are the results.\n\n- Score $1$: $82$ times\n- Score $2$: $85$ times\n- Score $3$: $80$ times\n- Score $4$: $88$ times\n- Score $5$: $79$ times\n- Score $6$: $86$ times\n\nFind the experimental probability of a score less than $3$. Give your answer as a decimal.",
+      "stem_md": "Hadeer throws a 6-sided dice $500$ times. Here are the results.\n\n- Score $1$: $82$ times\n- Score $2$: $85$ times\n- Score $3$: $80$ times\n- Score $4$: $88$ times\n- Score $5$: $79$ times\n- Score $6$: $86$ times\n\nFind the experimental probability of a score less than $3$. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.334,
         "allow_fraction": true
       },
-      "solution_md": "The number of trials is the total of the frequencies: $500$.\n\nAdd the frequencies of a score less than $3$: ${82 + 85 = 167}$.\n\n${\\frac{167}{500} = 0.334}$, so the experimental probability is **$0.334$**.",
+      "solution_md": "The total number of throws is the total of the frequencies: $500$.\n\nAdd the frequencies of a score less than $3$: ${82 + 85 = 167}$.\n\n${\\frac{167}{500} = 0.334}$, so the experimental probability is **$0.334$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency table", "probability", "experimental probability"]
@@ -546,12 +516,12 @@
     {
       "ref": "x13-ep-spinner-not-green",
       "type": "numeric",
-      "stem_md": "Adham spins a spinner with four colours $200$ times. Here are the results.\n\n- Red: $51$ times\n- Blue: $46$ times\n- Green: $55$ times\n- Yellow: $48$ times\n\nFind the experimental probability of not landing on green. Give your answer as a decimal.",
+      "stem_md": "Mohamed spins a spinner with four colours $200$ times. Here are the results.\n\n- Red: $51$ times\n- Blue: $46$ times\n- Green: $55$ times\n- Yellow: $48$ times\n\nFind the experimental probability of not landing on green. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.725,
         "allow_fraction": true
       },
-      "solution_md": "The number of trials is the total of the frequencies: $200$.\n\nAdd the frequencies of not landing on green: ${51 + 46 + 48 = 145}$.\n\n${\\frac{145}{200} = 0.725}$, so the experimental probability is **$0.725$**.",
+      "solution_md": "The total number of spins is the total of the frequencies: $200$.\n\nAdd the frequencies of not landing on green: ${51 + 46 + 48 = 145}$.\n\n${\\frac{145}{200} = 0.725}$, so the experimental probability is **$0.725$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency table", "probability", "experimental probability"]
@@ -585,12 +555,12 @@
     {
       "ref": "x13-ep-combine-top",
       "type": "numeric",
-      "stem_md": "Rana and Amr flip the same bottle top and count how often it lands top up. Here are their results.\n\n- Rana: $50$ flips, top up $18$ times\n- Amr: $150$ flips, top up $62$ times\n\nUse all their results to find an experimental probability that the bottle top lands top up. Give your answer as a decimal.",
+      "stem_md": "Hadeer and Mahmoud flip the same bottle top and count how often it lands top up. Here are their results.\n\n- Hadeer: $50$ flips, top up $18$ times\n- Mahmoud: $150$ flips, top up $62$ times\n\nUse all their results to find an experimental probability that the bottle top lands top up. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.4,
         "allow_fraction": true
       },
-      "solution_md": "Put the results together: ${18 + 62 = 80}$ times out of ${50 + 150 = 200}$ flips.\n\n${\\frac{80}{200} = 0.4}$\n\nThe experimental probability is **$0.4$**. The mean of the two experimental probabilities, $0.386667$, is wrong: the two experiments have different numbers of flips.",
+      "solution_md": "Put the results together: ${18 + 62 = 80}$ times out of ${50 + 150 = 200}$ flips.\n\n${\\frac{80}{200} = 0.4}$\n\nThe experimental probability is **$0.4$**.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -604,12 +574,12 @@
     {
       "ref": "x13-ep-combine-red",
       "type": "numeric",
-      "stem_md": "Mariam and Adham spin the same spinner and count how often it lands on red. Here are their results.\n\n- Mariam: $80$ spins, red $26$ times\n- Adham: $120$ spins, red $44$ times\n\nUse all their results to find an experimental probability of red. Give your answer as a decimal.",
+      "stem_md": "Talia and Mohamed spin the same spinner and count how often it lands on red. Here are their results.\n\n- Talia: $80$ spins, red $26$ times\n- Mohamed: $120$ spins, red $44$ times\n\nUse all their results to find an experimental probability of red. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.35,
         "allow_fraction": true
       },
-      "solution_md": "Put the results together: ${26 + 44 = 70}$ times out of ${80 + 120 = 200}$ spins.\n\n${\\frac{70}{200} = 0.35}$\n\nThe experimental probability is **$0.35$**. The mean of the two experimental probabilities, $0.345833$, is wrong: the two experiments have different numbers of spins.",
+      "solution_md": "Put the results together: ${26 + 44 = 70}$ times out of ${80 + 120 = 200}$ spins.\n\n${\\frac{70}{200} = 0.35}$\n\nThe experimental probability is **$0.35$**.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -665,11 +635,11 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The coin seems fair: $0.655$ is close to the theoretical $0.5$."
+          "text_md": "The coin seems unbiased: $0.655$ is similar to the theoretical $0.5$."
         },
         {
           "id": "b",
-          "text_md": "The coin must be fair, because the experimental and theoretical probabilities are the same."
+          "text_md": "The coin must be unbiased, because the experimental and theoretical probabilities are the same."
         },
         {
           "id": "c",
@@ -677,13 +647,13 @@
         },
         {
           "id": "d",
-          "text_md": "The coin may be biased: $0.655$ is far from the theoretical $0.5$."
+          "text_md": "The coin may be biased: $0.655$ is not similar to the theoretical $0.5$."
         }
       ],
       "answer_key": {
         "correct": "d"
       },
-      "solution_md": "Experimental probability: ${\\frac{131}{200} = 0.655}$. Theoretical probability: $0.5$.\n\nThey are far apart, and $200$ is a large number of trials, so **the coin may be biased**.",
+      "solution_md": "Experimental probability: ${\\frac{131}{200} = 0.655}$. Theoretical probability: $0.5$.\n\nThey are not similar, and $200$ is a large number of throws, so **the coin may be biased**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "comparing", "probability", "experimental probability"]
@@ -695,15 +665,15 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The dice seems fair: $0.162$ is close to the theoretical $0.167$."
+          "text_md": "The dice seems unbiased: $0.162$ is similar to the theoretical $0.167$."
         },
         {
           "id": "b",
-          "text_md": "The dice may be biased: $0.162$ is far from the theoretical $0.167$."
+          "text_md": "The dice may be biased: $0.162$ is not similar to the theoretical $0.167$."
         },
         {
           "id": "c",
-          "text_md": "The dice must be fair, because the experimental and theoretical probabilities are the same."
+          "text_md": "The dice must be unbiased, because the experimental and theoretical probabilities are the same."
         },
         {
           "id": "d",
@@ -713,7 +683,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Experimental probability: ${\\frac{97}{600} = 0.1616666667}$, about $0.162$. Theoretical probability: $0.167$ to $3$ decimal places.\n\nThey are very close, and $600$ is a large number of trials, so **the dice seems fair**.",
+      "solution_md": "Experimental probability: ${\\frac{97}{600} = 0.162}$ to $3$ decimal places. Theoretical probability: $0.167$ to $3$ decimal places.\n\nThey are very similar, and $600$ is a large number of throws, so **the dice seems unbiased**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "comparing", "probability", "experimental probability"]
@@ -721,19 +691,19 @@
     {
       "ref": "x13-ep-reliable-dice",
       "type": "mcq",
-      "stem_md": "Four friends each throw the same dice and work out an experimental probability of a six.\n\n- Ziad: $12$ trials, experimental probability $0.25$\n- Dina: $600$ trials, experimental probability $0.17$\n- Hana: $90$ trials, experimental probability $0.2$\n- Karim: $36$ trials, experimental probability $0.139$\n\nWhose experimental probability is the most reliable?",
+      "stem_md": "Four friends each throw the same dice and work out an experimental probability of a six.\n\n- Yassir: $12$ throws, experimental probability $0.25$\n- Nadeen: $600$ throws, experimental probability $0.17$\n- Hana: $90$ throws, experimental probability $0.2$\n- Ahmed: $36$ throws, experimental probability $0.139$\n\nWhose experimental probability is the most reliable?",
       "options": [
         {
           "id": "a",
-          "text_md": "Hana's, because Hana did neither the most nor the fewest trials."
+          "text_md": "Hana's, because Hana did neither the most nor the fewest throws."
         },
         {
           "id": "b",
-          "text_md": "Dina's, because Dina did the most trials."
+          "text_md": "Nadeen's, because Nadeen did the most throws."
         },
         {
           "id": "c",
-          "text_md": "Ziad's, because fewer trials make fewer mistakes."
+          "text_md": "Yassir's, because fewer throws make fewer mistakes."
         },
         {
           "id": "d",
@@ -743,7 +713,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The more trials, the more reliable an experimental probability is. **Dina** did $600$ trials, the most, so Dina's result is the most reliable.",
+      "solution_md": "It is better to use a large number of throws to work out an experimental probability. **Nadeen** did $600$ throws, the most, so Nadeen's result is the most reliable.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "reliability", "probability", "experimental probability"]
@@ -751,15 +721,15 @@
     {
       "ref": "x13-ep-reliable-spinner",
       "type": "mcq",
-      "stem_md": "Four friends each spin the same spinner and work out an experimental probability of red.\n\n- Mona: $25$ trials, experimental probability $0.48$\n- Tarek: $75$ trials, experimental probability $0.4$\n- Farah: $300$ trials, experimental probability $0.42$\n- Youssef: $5$ trials, experimental probability $0.6$\n\nWhose experimental probability is the most reliable?",
+      "stem_md": "Four friends each spin the same spinner and work out an experimental probability of red.\n\n- Talia: $25$ spins, experimental probability $0.48$\n- Eslam: $75$ spins, experimental probability $0.4$\n- Aya: $300$ spins, experimental probability $0.42$\n- Youssef: $5$ spins, experimental probability $0.6$\n\nWhose experimental probability is the most reliable?",
       "options": [
         {
           "id": "a",
-          "text_md": "Mona's, because it is closest to $0.5$."
+          "text_md": "Talia's, because it is closest to $0.5$."
         },
         {
           "id": "b",
-          "text_md": "Youssef's, because fewer trials make fewer mistakes."
+          "text_md": "Youssef's, because fewer spins make fewer mistakes."
         },
         {
           "id": "c",
@@ -767,13 +737,13 @@
         },
         {
           "id": "d",
-          "text_md": "Farah's, because Farah did the most trials."
+          "text_md": "Aya's, because Aya did the most spins."
         }
       ],
       "answer_key": {
         "correct": "d"
       },
-      "solution_md": "The more trials, the more reliable an experimental probability is. **Farah** did $300$ trials, the most, so Farah's result is the most reliable. Being close to $0.5$ says nothing: the true probability need not be $0.5$.",
+      "solution_md": "It is better to use a large number of spins to work out an experimental probability. **Aya** did $300$ spins, the most, so Aya's result is the most reliable. Being close to $0.5$ says nothing: the true probability need not be $0.5$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "reliability", "probability", "experimental probability"]
@@ -781,7 +751,7 @@
     {
       "ref": "x13-ep-spinner-rest",
       "type": "numeric",
-      "stem_md": "Sherif spins a spinner coloured red, green and white $300$ times. It lands on red $117$ times and on green $93$ times, and on white the rest of the times. Find the experimental probability of white. Give your answer as a decimal.",
+      "stem_md": "Hussein spins a spinner coloured red, green and white $300$ times. It lands on red $117$ times and on green $93$ times, and on white the rest of the times. Find the experimental probability of white. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.3,
         "allow_fraction": true
@@ -794,7 +764,7 @@
     {
       "ref": "x13-ep-cup-rest",
       "type": "numeric",
-      "stem_md": "A plastic cup can land up, down or on its side. Salma throws it $250$ times. It lands up $40$ times and down $85$ times, and on its side the rest of the times. Find the experimental probability of landing on its side. Give your answer as a decimal.",
+      "stem_md": "A plastic cup can land up, down or on its side. Noha throws it $250$ times. It lands up $40$ times and down $85$ times, and on its side the rest of the times. Find the experimental probability of landing on its side. Give your answer as a decimal.",
       "answer_key": {
         "value": 0.5,
         "allow_fraction": true
@@ -803,6 +773,242 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency", "probability", "experimental probability"]
+    },
+    {
+      "ref": "ep25-running-20",
+      "type": "numeric",
+      "stem_md": "Eslam throws a coin $30$ times. Here are the results, ten throws in each row.\n\n- Row $1$: H T T H T T T H T T\n- Row $2$: T H H T H T H H T H\n- Row $3$: H T H T T H T H H T\n\nUse the first two rows to find the experimental probability of a head based on $20$ throws. Give your answer as a decimal.",
+      "answer_key": {
+        "value": 0.45,
+        "allow_fraction": true
+      },
+      "solution_md": "Count the heads in each row you need: $3$, $6$.\n\n${3 + 6 = 9}$ heads in $20$ throws, and ${\\frac{9}{20} = 0.45}$.\n\nThe experimental probability is **$0.45$**. After only the first row it was $0.3$; the theoretical probability is $0.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "results grid", "probability", "experimental probability"]
+    },
+    {
+      "ref": "ep26-running-30",
+      "type": "numeric",
+      "stem_md": "Nadeen throws a coin $40$ times. Here are the results, ten throws in each row.\n\n- Row $1$: T H H H T H H H T H\n- Row $2$: H T T T H T H T T H\n- Row $3$: T H T H H T T H T T\n- Row $4$: H T H H T T H T H T\n\nUse the first three rows to find the experimental probability of a head based on $30$ throws. Give your answer as a decimal.",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      },
+      "solution_md": "Count the heads in each row you need: $7$, $4$, $4$.\n\n${7 + 4 + 4 = 15}$ heads in $30$ throws, and ${\\frac{15}{30} = 0.5}$.\n\nThe experimental probability is **$0.5$**. After only the first row it was $0.7$; the theoretical probability is $0.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "results grid", "probability", "experimental probability"]
+    },
+    {
+      "ref": "ep27-running-40",
+      "type": "numeric",
+      "stem_md": "Mohamed throws a coin $50$ times. Here are the results, ten throws in each row.\n\n- Row $1$: H T H T T H T H H T\n- Row $2$: H T T T H T H T T H\n- Row $3$: H T T H T T T H T T\n- Row $4$: T T H H T H H T H T\n- Row $5$: T H H H T H H H T H\n\nUse the first four rows to find the experimental probability of a head based on $40$ throws. Give your answer as a decimal.",
+      "answer_key": {
+        "value": 0.425,
+        "allow_fraction": true
+      },
+      "solution_md": "Count the heads in each row you need: $5$, $4$, $3$, $5$.\n\n${5 + 4 + 3 + 5 = 17}$ heads in $40$ throws, and ${\\frac{17}{40} = 0.425}$.\n\nThe experimental probability is **$0.425$**. After only the first row it was $0.5$; the theoretical probability is $0.5$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "results grid", "probability", "experimental probability"]
+    },
+    {
+      "ref": "ep28-made-up-100",
+      "type": "mcq",
+      "stem_md": "Yassir says: \"I threw $2$ coins $100$ times. Here are my results.\"\n\n- $2$ heads: $41$ times\n- $2$ tails: $38$ times\n- $1$ head and $1$ tail: $21$ times\n\nCompare the experimental and theoretical probabilities. Which conclusion has the best reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The probabilities are similar, so the results do not look made up."
+        },
+        {
+          "id": "b",
+          "text_md": "The probabilities are not similar, so it looks as if Yassir may have made up the results."
+        },
+        {
+          "id": "c",
+          "text_md": "The results must be real, because the frequencies add up to the number of throws."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot compare them, because two coins have no theoretical probability."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Experimental probabilities:\n\n- $2$ heads: ${\\frac{41}{100} = 0.41}$\n- $2$ tails: ${\\frac{38}{100} = 0.38}$\n- $1$ head and $1$ tail: ${\\frac{21}{100} = 0.21}$\n\nThe four equally likely outcomes are HH, HT, TH and TT, so the theoretical probabilities are $0.25$, $0.25$ and $0.5$.\n\n**The probabilities are not similar, so it looks as if Yassir may have made up the results.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "compare", "probability", "experimental probability"]
+    },
+    {
+      "ref": "ep29-made-up-200",
+      "type": "mcq",
+      "stem_md": "Rehab says: \"I threw $2$ coins $200$ times. Here are my results.\"\n\n- $2$ heads: $52$ times\n- $2$ tails: $47$ times\n- $1$ head and $1$ tail: $101$ times\n\nCompare the experimental and theoretical probabilities. Which conclusion has the best reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The probabilities are similar, so the results do not look made up."
+        },
+        {
+          "id": "b",
+          "text_md": "The probabilities are not similar, so it looks as if Rehab may have made up the results."
+        },
+        {
+          "id": "c",
+          "text_md": "The results must be made up, because they are not exactly the same as the theoretical probabilities."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot compare them, because two coins have no theoretical probability."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Experimental probabilities:\n\n- $2$ heads: ${\\frac{52}{200} = 0.26}$\n- $2$ tails: ${\\frac{47}{200} = 0.235}$\n- $1$ head and $1$ tail: ${\\frac{101}{200} = 0.505}$\n\nThe four equally likely outcomes are HH, HT, TH and TT, so the theoretical probabilities are $0.25$, $0.25$ and $0.5$.\n\n**The probabilities are similar, so the results do not look made up.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "compare", "probability", "experimental probability"]
+    },
+    {
+      "ref": "ep30-made-up-50",
+      "type": "mcq",
+      "stem_md": "Hussein says: \"I threw $2$ coins $50$ times. Here are my results.\"\n\n- $2$ heads: $20$ times\n- $2$ tails: $19$ times\n- $1$ head and $1$ tail: $11$ times\n\nCompare the experimental and theoretical probabilities. Which conclusion has the best reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The probabilities are similar, so the results do not look made up."
+        },
+        {
+          "id": "b",
+          "text_md": "The results must be real, because the frequencies add up to the number of throws."
+        },
+        {
+          "id": "c",
+          "text_md": "You cannot compare them, because two coins have no theoretical probability."
+        },
+        {
+          "id": "d",
+          "text_md": "The probabilities are not similar, so it looks as if Hussein may have made up the results."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Experimental probabilities:\n\n- $2$ heads: ${\\frac{20}{50} = 0.4}$\n- $2$ tails: ${\\frac{19}{50} = 0.38}$\n- $1$ head and $1$ tail: ${\\frac{11}{50} = 0.22}$\n\nThe four equally likely outcomes are HH, HT, TH and TT, so the theoretical probabilities are $0.25$, $0.25$ and $0.5$.\n\n**The probabilities are not similar, so it looks as if Hussein may have made up the results.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "compare", "probability", "experimental probability"]
+    },
+    {
+      "ref": "ep31-six-dice-a",
+      "type": "numeric",
+      "stem_md": "Four friends each throw six dice together and see if there is at least one $6$. Here are their results.\n\n- Hana: $20$ throws, at least one $6$ in $14$ of them\n- Omar: $30$ throws, at least one $6$ in $19$ of them\n- Noha: $50$ throws, at least one $6$ in $35$ of them\n- Ahmed: $100$ throws, at least one $6$ in $64$ of them\n\nCombine the four sets of results to find an experimental probability of at least one $6$. Give your answer as a decimal.",
+      "answer_key": {
+        "value": 0.66,
+        "allow_fraction": true
+      },
+      "solution_md": "Add the frequencies: ${14 + 19 + 35 + 64 = 132}$.\n\nAdd the numbers of throws: ${20 + 30 + 50 + 100 = 200}$.\n\n${\\frac{132}{200} = 0.66}$\n\nThe experimental probability is **$0.66$**. The theoretical probability is $0.665$ to $3$ decimal places, so the two are very similar.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combine results",
+        "probability",
+        "experimental probability"
+      ]
+    },
+    {
+      "ref": "ep32-six-dice-b",
+      "type": "numeric",
+      "stem_md": "Four friends each throw six dice together and see if there is at least one $6$. Here are their results.\n\n- Aya: $25$ throws, at least one $6$ in $17$ of them\n- Eslam: $15$ throws, at least one $6$ in $9$ of them\n- Talia: $40$ throws, at least one $6$ in $28$ of them\n- Yassin: $20$ throws, at least one $6$ in $13$ of them\n\nCombine the four sets of results to find an experimental probability of at least one $6$. Give your answer as a decimal.",
+      "answer_key": {
+        "value": 0.67,
+        "allow_fraction": true
+      },
+      "solution_md": "Add the frequencies: ${17 + 9 + 28 + 13 = 67}$.\n\nAdd the numbers of throws: ${25 + 15 + 40 + 20 = 100}$.\n\n${\\frac{67}{100} = 0.67}$\n\nThe experimental probability is **$0.67$**. The theoretical probability is $0.665$ to $3$ decimal places, so the two are very similar.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combine results",
+        "probability",
+        "experimental probability"
+      ]
+    },
+    {
+      "ref": "ep33-six-dice-c",
+      "type": "numeric",
+      "stem_md": "Four friends each throw six dice together and see if there is at least one $6$. Here are their results.\n\n- Layla: $10$ throws, at least one $6$ in $6$ of them\n- Mahmoud: $40$ throws, at least one $6$ in $27$ of them\n- Hadeer: $70$ throws, at least one $6$ in $48$ of them\n- Mohamed: $80$ throws, at least one $6$ in $55$ of them\n\nCombine the four sets of results to find an experimental probability of at least one $6$. Give your answer as a decimal.",
+      "answer_key": {
+        "value": 0.68,
+        "allow_fraction": true
+      },
+      "solution_md": "Add the frequencies: ${6 + 27 + 48 + 55 = 136}$.\n\nAdd the numbers of throws: ${10 + 40 + 70 + 80 = 200}$.\n\n${\\frac{136}{200} = 0.68}$\n\nThe experimental probability is **$0.68$**. The theoretical probability is $0.665$ to $3$ decimal places, so the two are very similar.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "multi-step",
+        "combine results",
+        "probability",
+        "experimental probability"
+      ]
+    },
+    {
+      "ref": "ep34-compare-given",
+      "type": "mcq",
+      "stem_md": "A spinner has three sectors that are not equal. ${P(\\text{green}) = 0.35}$. In $10$ spins it lands on green $6$ times. In $400$ spins it lands on green $138$ times. Which is the best conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The spinner does not agree with $0.35$, because $0.6$ is not similar to $0.35$."
+        },
+        {
+          "id": "b",
+          "text_md": "The spinner agrees with $0.35$: with $400$ spins the experimental probability, $0.345$, is very similar."
+        },
+        {
+          "id": "c",
+          "text_md": "You need equal sectors to find an experimental probability."
+        },
+        {
+          "id": "d",
+          "text_md": "The first $10$ spins are better, because $6$ is more than half of $10$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "After $10$ spins: ${\\frac{6}{10} = 0.6}$. After $400$ spins: ${\\frac{138}{400} = 0.345}$.\n\nIt is better to use a large number of spins, and $0.345$ is very similar to $0.35$. **The spinner agrees with $0.35$.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "compare", "probability", "experimental probability"]
+    },
+    {
+      "ref": "ep35-theory-3dp",
+      "type": "numeric",
+      "stem_md": "A fair 6-sided dice is thrown. Find the theoretical probability of a score less than $3$. Give your answer as a decimal to $3$ decimal places.",
+      "answer_key": {
+        "value": 0.333,
+        "decimal_places": 3
+      },
+      "solution_md": "The $6$ outcomes are equally likely. $2$ of them are less than $3$: $1$ and $2$.\n\nThe probability is $\\frac{2}{6}$, which is equivalent to $\\frac{1}{3}$.\n\nAs a decimal this is **$0.333$** to $3$ decimal places.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "theoretical",
+        "decimals",
+        "probability",
+        "experimental probability"
+      ]
     }
   ],
   "quiz": {
@@ -857,6 +1063,10 @@
         "slot": 4
       },
       {
+        "ref": "ep35-theory-3dp",
+        "slot": 4
+      },
+      {
         "ref": "ep13-coin-list",
         "slot": 5
       },
@@ -869,40 +1079,80 @@
         "slot": 5
       },
       {
-        "ref": "ep16-combine-cup",
+        "ref": "ep25-running-20",
         "slot": 6
+      },
+      {
+        "ref": "ep26-running-30",
+        "slot": 6
+      },
+      {
+        "ref": "ep27-running-40",
+        "slot": 6
+      },
+      {
+        "ref": "ep16-combine-cup",
+        "slot": 7
       },
       {
         "ref": "ep17-combine-spinner",
-        "slot": 6
+        "slot": 7
       },
       {
         "ref": "ep18-combine-dice",
-        "slot": 6
+        "slot": 7
+      },
+      {
+        "ref": "ep31-six-dice-a",
+        "slot": 8
+      },
+      {
+        "ref": "ep32-six-dice-b",
+        "slot": 8
+      },
+      {
+        "ref": "ep33-six-dice-c",
+        "slot": 8
       },
       {
         "ref": "ep19-reliable-top",
-        "slot": 7
+        "slot": 9
       },
       {
         "ref": "ep20-reliable-cup",
-        "slot": 7
+        "slot": 9
       },
       {
         "ref": "ep21-reliable-spoon",
-        "slot": 7
+        "slot": 9
       },
       {
         "ref": "ep22-compare-dice",
-        "slot": 8
+        "slot": 10
       },
       {
         "ref": "ep23-compare-coin",
-        "slot": 8
+        "slot": 10
       },
       {
         "ref": "ep24-compare-spinner",
-        "slot": 8
+        "slot": 10
+      },
+      {
+        "ref": "ep34-compare-given",
+        "slot": 10
+      },
+      {
+        "ref": "ep28-made-up-100",
+        "slot": 11
+      },
+      {
+        "ref": "ep29-made-up-200",
+        "slot": 11
+      },
+      {
+        "ref": "ep30-made-up-50",
+        "slot": 11
       }
     ]
   }

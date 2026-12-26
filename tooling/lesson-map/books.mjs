@@ -1520,7 +1520,12 @@ export const BOOKS = [
               L(
                 'b',
                 'Equally likely outcomes',
-                'List outcomes in a list or diagram and find probabilities.',
+                'Show the outcomes of two objects in a grid or a table and find probabilities.',
+              ),
+              L(
+                'c',
+                'Lists and tree diagrams',
+                'List all the outcomes in order, or draw a tree diagram, and find probabilities.',
               ),
             ],
           },
