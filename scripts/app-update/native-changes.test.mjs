@@ -115,6 +115,7 @@ test('the EAS environment check names what is missing and hides the address', ()
     'EXPO_PUBLIC_SUPABASE_URL',
     'EXPO_PUBLIC_SUPABASE_ANON_KEY',
     'EXPO_PUBLIC_WEB_URL',
+    'EXPO_PUBLIC_TURNSTILE_SITE_KEY',
   ]);
   assert.throws(() => checkEnvironment('staging', {}));
 });
