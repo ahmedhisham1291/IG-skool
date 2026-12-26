@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Comparing two sets of data lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Comparing two sets of data<small>Year 9, Unit 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Numbers or proportions?</h1>
+      <p class="intro">
+        To compare two groups, first look at the question. Does it ask how many, or what share? Then
+        choose the chart that answers it.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="dual" aria-selected="true">
+          <span class="n">Step 1</span>Numbers
+        </button>
+        <button class="tab" role="tab" data-tab="pct" aria-selected="false">
+          <span class="n">Step 2</span>Shares
+        </button>
+        <button class="tab" role="tab" data-tab="comp" aria-selected="false">
+          <span class="n">Step 3</span>Compare
+        </button>
+        <button class="tab" role="tab" data-tab="sort" aria-selected="false">
+          <span class="n">Step 4</span>Sort
+        </button>
+        <button class="tab" role="tab" data-tab="chart" aria-selected="false">
+          <span class="n">Step 5</span>Choose
+        </button>
+      </div>
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A chart that compares two classes"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+        <section class="card" aria-label="Controls">
+          <div data-panel="dual">
+            <h2>Favourite sport</h2>
+            <p>
+              9A has 20 students and 9B has 40. Each student chose one sport. In 9B: football 16,
+              tennis 14, swimming 10.
+            </p>
+          </div>
+          <div data-panel="pct" hidden>
+            <h2>The same data in percent</h2>
+            <p>
+              Each bar is 100% of a class. 9B has 40 students: football 16, tennis 14, swimming 10.
+            </p>
+          </div>
+          <div data-panel="comp" hidden>
+            <h2>Two questions</h2>
+            <p>Switch between the two charts. Each one answers a different question.</p>
+          </div>
+          <div data-panel="sort" hidden>
+            <h2>Read the question</h2>
+            <p>
+              “How many” is about numbers. “What share” or “what percentage” is about proportions.
+            </p>
+          </div>
+          <div data-panel="chart" hidden>
+            <h2>Choose the chart</h2>
+            <p>Five jobs, five charts for two sets of data.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Dual bar chart</b><span class="f">Compare numbers, one category at a time</span>
+          </li>
+          <li>
+            <b>Percentage compound bar chart</b
+            ><span class="f">Compare proportions of groups of different sizes</span>
+          </li>
+          <li>
+            <b>Compound bar chart</b><span class="f">Each part and the total in one bar</span>
+          </li>
+          <li><b>Two frequency polygons</b><span class="f">Grouped data on one grid</span></li>
+          <li><b>Back-to-back stem-and-leaf</b><span class="f">Keeps every single value</span></li>
+          <li>
+            <b>Scatter graph, time series</b
+            ><span class="f">Two measurements; change over time</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var svg = $('scene');
+        var S = { tab: '', done: {}, cur: {} };
+
+        /* ---- Drawing helpers: numbers and escaped text are all that goes into markup ---- */
+        var INK = '#0f2542';
+        var MUTED = '#51607a';
+        var LINE = '#dce2ea';
+        var SKY = '#1c6fb7';
+        var BRASS = '#8a6a24';
+        var GREEN = '#0e7a5b';
+        function txt(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.at || 'middle') +
+            '" font-family="' +
+            (o.font || 'Inter') +
+            '" font-size="' +
+            (o.size || 12) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function line(d, colour, width, dash) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            colour +
+            '" stroke-width="' +
+            (width || 1) +
+            '" stroke-linejoin="round" stroke-linecap="round"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '/>'
+          );
+        }
+        function paint(h) {
+          svg.innerHTML = '<rect width="360" height="100%" fill="#ffffff"/>' + h;
+        }
+
+        /* ---- The answers under the drawing ---- */
+        function chips(label, options, fn, text) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o, i) {
+            box.appendChild(button(text ? text(o, i) : String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+        function ask(question, options, fn, text) {
+          var act = $('act');
+          act.textContent = '';
+          if (question) act.appendChild(Kit.make('p', {}, [question]));
+          if (options) act.appendChild(chips('Answers', options, fn, text));
+        }
+        function title(t, done) {
+          Kit.show($('eq'), done ? { cls: 'rel-ok', t: t } : t);
+        }
+        function rows(lines, check) {
+          Kit.work(
+            lines.map(function (l) {
+              return { row: l };
+            }),
+            check || '',
+          );
+        }
+
+        var DATA = Kit.data({
+          sports: ['Football', 'Tennis', 'Swimming'],
+          a: [10, 6, 4],
+          b: [16, 14, 10],
+          pa: [50, 30, 20],
+          pb: [40, 35, 25],
+          more: 'b',
+          share: 'a',
+          sort: [
+            { t: 'Which class has more swimmers?', ans: 'num' },
+            { t: 'In which class is tennis the choice of a bigger percentage?', ans: 'prop' },
+            { t: 'How many more football shirts does 9B need than 9A?', ans: 'num' },
+            {
+              t: 'A school has 300 students, another has 900. In which one does a bigger share walk?',
+              ans: 'prop',
+            },
+          ],
+          jobs: [
+            { t: 'Journey times of two classes, grouped in 10-minute classes.', ans: 'poly' },
+            { t: 'The test marks of two small classes. Keep every single mark.', ans: 'stem' },
+            { t: 'The height and the arm span of each student in a class.', ans: 'scatter' },
+            { t: 'The temperature in Cairo and in Aswan, every month for a year.', ans: 'time' },
+            {
+              t: 'Boys, girls and the total number of students in two clubs, in one bar for each club.',
+              ans: 'comp',
+            },
+          ],
+        });
+
+        /* ---- The maths: percentages and both comparisons are computed from the numbers ---- */
+        function sum(v) {
+          return v.reduce(function (x, y) {
+            return x + y;
+          }, 0);
+        }
+        function percents(v) {
+          return v.map(function (x) {
+            return (x * 100) / sum(v);
+          });
+        }
+        var NA = sum(DATA.a);
+        var NB = sum(DATA.b);
+        var KINDS = ['time', 'scatter', 'poly', 'comp', 'stem'];
+        var ok = [
+          percents(DATA.a).join() === DATA.pa.join() && percents(DATA.b).join() === DATA.pb.join(),
+          (DATA.a[0] > DATA.b[0] ? 'a' : 'b') === DATA.more,
+          (DATA.pa[0] > DATA.pb[0] ? 'a' : 'b') === DATA.share,
+          DATA.jobs.every(function (j) {
+            return KINDS.indexOf(j.ans) >= 0;
+          }),
+        ];
+        if (!Kit.check('Comparing two sets of data lab', ok)) return;
+        var TASKS = ['dual', 'percent', 'number', 'share', 'sort', 'chart'];
+
+        /* ---- The two charts of the sports ---- */
+        var TOP = 48;
+        var BASE = 236;
+        var MAX = 20;
+        function yOf(v) {
+          return BASE - ((BASE - TOP) * v) / MAX;
+        }
+        function yPct(v) {
+          return BASE - ((BASE - TOP) * v) / 100;
+        }
+        function axes(name, top, step, unit, scale) {
+          var h = txt(196, 20, name, { font: 'Jost', size: 15 });
+          for (var v = 0; v <= top; v += step)
+            h +=
+              line('M50 ' + scale(v) + ' H344', LINE) +
+              txt(43, scale(v) + 4, v + unit, { at: 'end', fill: MUTED, size: 11 });
+          return h;
+        }
+        function frame() {
+          return line('M50 ' + TOP + ' V' + BASE + ' H344', INK, 1.5);
+        }
+        function grip(name, id, label, x, y) {
+          return (
+            '<g' +
+            Kit.piece(name, id, label) +
+            '><circle cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="25" fill="transparent"/><circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="8" fill="#c9a35b" stroke="' +
+            INK +
+            '" stroke-width="1.5"/></g>'
+          );
+        }
+        function dual(b, drag) {
+          var h = axes('Favourite sport: number of students', MAX, 2, '', yOf);
+          var top = '';
+          DATA.sports.forEach(function (s, i) {
+            var x = 62 + i * 96;
+            h +=
+              '<rect x="' +
+              x +
+              '" y="' +
+              yOf(DATA.a[i]) +
+              '" width="36" height="' +
+              (BASE - yOf(DATA.a[i])) +
+              '" fill="' +
+              SKY +
+              '"/>';
+            h +=
+              '<rect x="' +
+              (x + 36) +
+              '" y="' +
+              yOf(b[i]) +
+              '" width="36" height="' +
+              (BASE - yOf(b[i])) +
+              '" fill="' +
+              BRASS +
+              '"/>';
+            h += txt(x + 18, yOf(DATA.a[i]) - 6, DATA.a[i]);
+            if (!drag) h += txt(x + 54, yOf(b[i]) - 6, b[i]);
+            h += txt(x + 36, BASE + 18, s, { size: 13 });
+            if (drag)
+              top += grip(
+                'bar',
+                i,
+                'The 9B bar for ' + s + ', at ' + b[i] + '. Drag it up or down.',
+                x + 54,
+                yOf(b[i]),
+              );
+          });
+          h +=
+            '<rect x="110" y="266" width="12" height="12" fill="' +
+            SKY +
+            '"/>' +
+            txt(128, 277, '9A', { at: 'start', size: 13 });
+          h +=
+            '<rect x="200" y="266" width="12" height="12" fill="' +
+            BRASS +
+            '"/>' +
+            txt(218, 277, '9B', { at: 'start', size: 13 });
+          return h + frame() + top;
+        }
+        var PARTS = [SKY, '#c9a35b', '#dce9f5'];
+        function stack(x, pct, name) {
+          var at = 0;
+          var h = '';
+          pct.forEach(function (p, i) {
+            var y = yPct(at + p);
+            h +=
+              '<rect x="' +
+              x +
+              '" y="' +
+              y +
+              '" width="74" height="' +
+              (yPct(at) - y) +
+              '" fill="' +
+              PARTS[i] +
+              '" stroke="#ffffff"/>';
+            if (p >= 10)
+              h += txt(x + 37, (y + yPct(at)) / 2 + 4, p + '%', {
+                size: 13,
+                fill: i === 0 ? '#ffffff' : INK,
+              });
+            at += p;
+          });
+          return h + txt(x + 37, BASE + 18, name, { size: 13 });
+        }
+        function shares(st, drag) {
+          var b = [st.cut1, st.cut2 - st.cut1, 100 - st.cut2];
+          var h = axes('Favourite sport: share of each class', 100, 20, '%', yPct);
+          h += stack(76, DATA.pa, '9A (20 students)') + stack(222, b, '9B (40 students)');
+          DATA.sports.forEach(function (s, i) {
+            var x = 62 + i * 100;
+            h +=
+              '<rect x="' +
+              x +
+              '" y="266" width="12" height="12" fill="' +
+              PARTS[i] +
+              '" stroke="' +
+              INK +
+              '" stroke-width="0.5"/>' +
+              txt(x + 18, 277, s, { at: 'start', size: 13 });
+          });
+          h += frame();
+          if (drag)
+            h +=
+              grip(
+                'cut',
+                'cut1',
+                'The top of football for 9B, at ' + st.cut1 + ' percent. Drag it.',
+                296,
+                yPct(st.cut1),
+              ) +
+              grip(
+                'cut',
+                'cut2',
+                'The top of tennis for 9B, at ' + st.cut2 + ' percent. Drag it.',
+                222,
+                yPct(st.cut2),
+              );
+          return h;
+        }
+        var FULL = { cut1: DATA.pb[0], cut2: DATA.pb[0] + DATA.pb[1] };
+
+        /* ---- Step 1: the dual bar chart ---- */
+        function drawDual(st) {
+          paint(dual(st.b, !st.done));
+          title(
+            st.done ? 'A dual bar chart' : DATA.sports[st.sel] + ' in 9B: ' + st.b[st.sel],
+            st.done,
+          );
+          if (st.done) next();
+          else {
+            $('hintline').textContent = 'Drag the gold dots: 16, 14 and 10.';
+            ask(
+              'Fine-tune ' + DATA.sports[st.sel].toLowerCase() + ':',
+              ['− 1', '+ 1'],
+              function (o) {
+                setBar(st.sel, st.b[st.sel] + (o === '+ 1' ? 1 : -1));
+                settle();
+              },
+            );
+          }
+          rows(
+            DATA.sports.map(function (s, i) {
+              return s + ': ' + DATA.a[i] + ' and ' + st.b[i] + (st.b[i] === DATA.b[i] ? ' ✓' : '');
+            }),
+            st.done ? 'Two bars side by side for each sport ✓' : '',
+          );
+        }
+        function setBar(i, v) {
+          var st = S.cur;
+          st.sel = i;
+          st.b[i] = Math.max(0, Math.min(MAX, Math.round(v)));
+        }
+        function settle() {
+          var st = S.cur;
+          if (st.b.join() === DATA.b.join()) {
+            st.done = true;
+            mark('dual');
+            feedback('Every bar is right. Now you can compare the numbers.', 'good');
+            say('omar', 'happy', 'The 9B bar is taller every time. Of course: 9B is bigger.');
+          }
+          drawDual(st);
+        }
+
+        /* ---- Step 2: the percentage compound bar chart ---- */
+        function drawPct(st) {
+          var b = [st.cut1, st.cut2 - st.cut1, 100 - st.cut2];
+          paint(shares(st, !st.done));
+          title(st.done ? 'Every bar is 100%' : '9B: ' + b.join('%, ') + '%', st.done);
+          if (st.done) next();
+          else {
+            $('hintline').textContent = 'Drag the two gold dots to split the 9B bar. Steps of 5%.';
+            ask('', ['Football −', 'Football +', 'Swimming −', 'Swimming +'], function (o) {
+              var up = o.indexOf('+') > 0;
+              if (o.indexOf('Foot') === 0) setCut('cut1', st.cut1 + (up ? 5 : -5));
+              else setCut('cut2', st.cut2 + (up ? -5 : 5));
+              drawPct(st);
+            });
+            $('act').appendChild(button('Check the bar', 'primary wide', checkPct));
+          }
+          rows(
+            ['9A football: 10 ÷ 20 = 50%'].concat(
+              st.done
+                ? DATA.sports.map(function (s, i) {
+                    return (
+                      '9B ' + s.toLowerCase() + ': ' + DATA.b[i] + ' ÷ 40 = ' + DATA.pb[i] + '%'
+                    );
+                  })
+                : [],
+            ),
+            st.done ? '40% + 35% + 25% = 100% ✓' : '',
+          );
+        }
+        function setCut(id, v) {
+          var st = S.cur;
+          v = Math.round(v / 5) * 5;
+          if (id === 'cut1') st.cut1 = Math.max(5, Math.min(st.cut2 - 5, v));
+          else st.cut2 = Math.max(st.cut1 + 5, Math.min(95, v));
+        }
+        function checkPct() {
+          var st = S.cur;
+          var b = [st.cut1, st.cut2 - st.cut1, 100 - st.cut2];
+          var bad = b.findIndex(function (p, i) {
+            return p !== DATA.pb[i];
+          });
+          if (bad >= 0) {
+            feedback(
+              b[bad] === DATA.b[bad]
+                ? DATA.b[bad] +
+                    ' is the number of students, not the percentage. Work out ' +
+                    DATA.b[bad] +
+                    ' ÷ 40.'
+                : DATA.sports[bad] +
+                    ' is not right yet: ' +
+                    DATA.b[bad] +
+                    ' out of 40 is not ' +
+                    b[bad] +
+                    '%.',
+              'bad',
+            );
+            return;
+          }
+          st.done = true;
+          mark('percent');
+          feedback('Yes: 40%, 35% and 25%.', 'good');
+          say('omar', 'happy', 'Now both bars have the same height, so the comparison is fair.');
+          drawPct(st);
+        }
+
+        /* ---- Step 3: two questions, two charts ---- */
+        var ASKS = [
+          {
+            id: 'number',
+            t: 'Which class has more football players?',
+            want: 'more',
+            chart: 'dual',
+            line: 'Number: 16 > 10, so 9B has more players',
+          },
+          {
+            id: 'share',
+            t: 'In which class is football more popular, for its size?',
+            want: 'share',
+            chart: 'pct',
+            line: 'Share: 50% > 40%, so football is more popular in 9A',
+          },
+        ];
+        function drawComp(st) {
+          var q = ASKS[st.q];
+          paint(st.view === 'dual' ? dual(DATA.b, false) : shares(FULL, false));
+          title(q ? 'Question ' + (st.q + 1) + ' of 2' : 'More players, smaller share', !q);
+          if (q) {
+            ask(q.t, ['a', 'b'], answerComp, function (o) {
+              return o === 'a' ? '9A' : '9B';
+            });
+          } else next();
+          $('act').appendChild(
+            button(
+              st.view === 'dual' ? 'Show the percentages' : 'Show the numbers',
+              'wide',
+              function () {
+                st.view = st.view === 'dual' ? 'pct' : 'dual';
+                drawComp(st);
+              },
+            ),
+          );
+          rows(st.lines, q ? '' : 'Different questions, different answers ✓');
+        }
+        function answerComp(o) {
+          var st = S.cur;
+          var q = ASKS[st.q];
+          if (o !== DATA[q.want]) {
+            feedback(
+              q.id === 'number'
+                ? 'The question asks for the number of players. Compare 10 and 16.'
+                : '9B has more players because it has more students. Show the percentages and compare the shares.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push(q.line);
+          st.view = q.chart;
+          st.q += 1;
+          mark(q.id);
+          feedback(
+            q.id === 'number' ? 'Yes: 16 is more than 10.' : 'Yes: half of 9A, but only 40% of 9B.',
+            'good',
+          );
+          if (st.q === ASKS.length)
+            say('omar', 'happy', 'Both sentences are true. It depends on the question.');
+          drawComp(st);
+        }
+
+        /* ---- Step 4: sort the questions ---- */
+        function drawSort(st) {
+          var q = DATA.sort[st.q];
+          var last = DATA.sort[Math.max(0, st.q - 1)].ans;
+          paint(
+            st.view === 'prop' || (!q && last === 'prop')
+              ? shares(FULL, false)
+              : dual(DATA.b, false),
+          );
+          title(
+            q ? 'Question ' + (st.q + 1) + ' of ' + DATA.sort.length : 'The question decides',
+            !q,
+          );
+          if (q)
+            ask(q.t, ['num', 'prop'], answerSort, function (o) {
+              return o === 'num' ? 'Numbers: dual bars' : 'Proportions: percentage bars';
+            });
+          else next();
+          rows(st.lines);
+        }
+        function answerSort(o) {
+          var st = S.cur;
+          var q = DATA.sort[st.q];
+          if (o !== q.ans) {
+            feedback(
+              q.ans === 'num'
+                ? 'This one asks how many. You need to read the numbers.'
+                : 'This one asks for a share of the group. The groups have different sizes.',
+              'bad',
+            );
+            return;
+          }
+          st.q += 1;
+          st.view = o;
+          st.lines.push('Question ' + st.q + ': ' + (o === 'num' ? 'numbers' : 'proportions'));
+          feedback(
+            o === 'num'
+              ? 'Yes, numbers: a dual bar chart.'
+              : 'Yes, proportions: a percentage compound bar chart.',
+            'good',
+          );
+          if (st.q === DATA.sort.length) {
+            mark('sort');
+            say('omar', 'happy', 'Read the question first, then draw.');
+          }
+          drawSort(st);
+        }
+
+        /* ---- Step 5: choose the chart ---- */
+        var CHARTS = {
+          poly: {
+            t: 'Two frequency polygons',
+            why: 'Frequency polygons are for data grouped in class intervals.',
+          },
+          stem: {
+            t: 'Back-to-back stem-and-leaf',
+            why: 'A stem-and-leaf diagram shows single values of two sets, in order.',
+          },
+          scatter: {
+            t: 'Scatter graph',
+            why: 'A scatter graph needs two measurements for each person or thing.',
+          },
+          time: {
+            t: 'Two time series graphs',
+            why: 'A time series graph shows how something changes over time.',
+          },
+          comp: {
+            t: 'Compound bar chart',
+            why: 'A compound bar shows parts and their total in one bar.',
+          },
+        };
+        function path2(a, b) {
+          return line(a, SKY, 2.5) + line(b, BRASS, 2.5, '7 5');
+        }
+        /** A sketch of the chart: the shape only, so it has no scale. */
+        function sketch(kind) {
+          var h = kind === 'stem' ? '' : line('M50 60 V236 H330', INK, 1.5);
+          if (kind === 'poly')
+            h += path2('M85 190 L155 120 L225 90 L295 180', 'M85 210 L155 170 L225 110 L295 95');
+          if (kind === 'time')
+            h += path2(
+              'M60 190 L100 180 L140 140 L180 110 L220 105 L260 140 L310 185',
+              'M60 165 L100 150 L140 110 L180 80 L220 78 L260 105 L310 160',
+            );
+          if (kind === 'scatter')
+            [
+              [80, 205],
+              [105, 190],
+              [130, 195],
+              [160, 160],
+              [185, 150],
+              [215, 140],
+              [240, 110],
+              [270, 105],
+              [300, 80],
+            ].forEach(function (p) {
+              h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="' + SKY + '"/>';
+            });
+          if (kind === 'comp')
+            [
+              [100, 80, 60],
+              [220, 60, 90],
+            ].forEach(function (b, i) {
+              h +=
+                '<rect x="' +
+                b[0] +
+                '" y="' +
+                (236 - b[1]) +
+                '" width="60" height="' +
+                b[1] +
+                '" fill="' +
+                SKY +
+                '"/>';
+              h +=
+                '<rect x="' +
+                b[0] +
+                '" y="' +
+                (236 - b[1] - b[2]) +
+                '" width="60" height="' +
+                b[2] +
+                '" fill="#c9a35b"/>';
+              h += txt(b[0] + 30, 256, 'Club ' + (i + 1), { size: 13 });
+            });
+          if (kind === 'stem') {
+            h += line('M160 70 V226 M200 70 V226', INK, 1.5);
+            [
+              ['9 6 2', 1, '3 5 8'],
+              ['7 4 4 1', 2, '0 2 6 9'],
+              ['5 3', 3, '1 1 7'],
+            ].forEach(function (r, i) {
+              var y = 105 + i * 48;
+              h +=
+                txt(150, y, r[0], { at: 'end', font: 'Jost', size: 22 }) +
+                txt(180, y, r[1], { font: 'Jost', size: 22 }) +
+                txt(210, y, r[2], { at: 'start', font: 'Jost', size: 22 });
+            });
+          }
+          return h;
+        }
+        function drawChart(st) {
+          var j = DATA.jobs[st.q];
+          paint(
+            st.show
+              ? txt(180, 28, CHARTS[st.show].t, { font: 'Jost', size: 17 }) + sketch(st.show)
+              : txt(180, 130, 'Choose a chart', { font: 'Jost', size: 20, fill: MUTED }) +
+                  txt(180, 156, 'Its sketch appears here.', { size: 13, fill: MUTED }),
+          );
+          title(j ? 'Job ' + (st.q + 1) + ' of ' + DATA.jobs.length : 'Five jobs, five charts', !j);
+          if (j)
+            ask(
+              j.t,
+              KINDS.filter(function (k) {
+                return st.used.indexOf(k) < 0;
+              }),
+              answerChart,
+              function (o) {
+                return CHARTS[o].t;
+              },
+            );
+          else next();
+          rows(st.lines);
+        }
+        function answerChart(o) {
+          var st = S.cur;
+          var j = DATA.jobs[st.q];
+          st.show = o;
+          if (o !== j.ans) feedback(CHARTS[o].why + ' Does that fit this job?', 'bad');
+          else {
+            st.used.push(o);
+            st.q += 1;
+            st.lines.push('Job ' + st.q + ': ' + CHARTS[o].t.toLowerCase());
+            feedback('Yes. ' + CHARTS[o].why, 'good');
+            if (st.q === DATA.jobs.length) {
+              mark('chart');
+              say(
+                'omar',
+                'happy',
+                'Same idea every time: what do I have, and what do I want to show?',
+              );
+            }
+          }
+          drawChart(st);
+        }
+
+        var STEPS = {
+          dual: {
+            goal: 'Finish the brown 9B bars. The blue 9A bars are done.',
+            say: 'Two classes chose a sport. Draw the bars of 9B.',
+            hint: 'Each grid line is 2 students. For 16 stop on the line marked 16.',
+            init: function () {
+              return { b: [6, 6, 6], sel: 0, done: false };
+            },
+            draw: drawDual,
+          },
+          pct: {
+            goal: 'Split the 9B bar into the right percentages.',
+            say: '9B has twice as many students. Is that fair?',
+            mood: 'think',
+            hint: 'Football: 16 out of 40. 4 out of 40 is 10%, so 16 out of 40 is 40%.',
+            init: function () {
+              return { cut1: 20, cut2: 60, done: false };
+            },
+            draw: drawPct,
+          },
+          comp: {
+            goal: 'Answer both questions about football.',
+            say: '9B says football is their sport. 9A says the same!',
+            mood: 'think',
+            hint: 'More players: compare the numbers. More popular for its size: compare the percentages.',
+            init: function () {
+              return { q: 0, view: 'dual', lines: [] };
+            },
+            draw: drawComp,
+          },
+          sort: {
+            goal: 'Numbers or proportions? Choose for each question.',
+            say: 'Do not draw yet. Read the question first.',
+            hint: '“More”, “how many”: numbers. “Percentage”, “share”: proportions.',
+            init: function () {
+              return { q: 0, lines: [] };
+            },
+            draw: drawSort,
+          },
+          chart: {
+            goal: 'Give each job its chart.',
+            say: 'Bars are not the only way to compare two sets.',
+            hint: 'Ask: is it grouped, every value, two measurements, or change over time?',
+            init: function () {
+              return { q: 0, used: [], lines: [] };
+            },
+            draw: drawChart,
+          },
+        };
+
+        /* ---- Hands ---- */
+        function redraw() {
+          draw();
+        }
+        Kit.pieces(svg, 'bar', {
+          tap: function (id) {
+            S.cur.sel = Number(id);
+            drawDual(S.cur);
+          },
+          move: function (p, id) {
+            setBar(Number(id), ((BASE - p.y) / (BASE - TOP)) * MAX);
+            drawDual(S.cur);
+          },
+          drop: function (p, id) {
+            setBar(Number(id), ((BASE - p.y) / (BASE - TOP)) * MAX);
+            settle();
+          },
+          cancel: redraw,
+        });
+        function dragCut(p, id) {
+          setCut(id, ((BASE - p.y) / (BASE - TOP)) * 100);
+          drawPct(S.cur);
+        }
+        Kit.pieces(svg, 'cut', {
+          tap: function () {},
+          move: dragCut,
+          drop: dragCut,
+          cancel: redraw,
+        });
+
+        /* ---- Steps: the same shell for every one ---- */
+        var ORDER = Object.keys(STEPS);
+        var TOTAL = TASKS.length;
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function next() {
+          var act = $('act');
+          act.textContent = '';
+          $('hintline').textContent = '';
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function draw() {
+          STEPS[S.tab].draw(S.cur);
+          showCount();
+        }
+        function open() {
+          var step = STEPS[S.tab];
+          $('act').textContent = '';
+          $('hintline').textContent = '';
+          feedback('', '');
+          S.cur = step.init();
+          say('omar', step.mood || 'calm', step.say);
+          Kit.show($('goal'), step.goal);
+          draw();
+        }
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(STEPS[S.tab].hint, '');
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', open);
+        showTab(ORDER[0]);
+      })();
+    </script>
+  </body>
+</html>
