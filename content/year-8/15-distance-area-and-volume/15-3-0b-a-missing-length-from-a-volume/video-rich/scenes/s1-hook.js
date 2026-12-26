@@ -43,7 +43,7 @@
       const kb = Work.fadeIn(t, tNine, 0.4);
       s += `<g opacity="${kb.toFixed(3)}">${Beach.bucket(1180, 560, 170)}</g>`;
       s += Beach.pill(t, tNine + 0.3, 1440, 490, `${Wl.litres} litres`, 'dark', 60);
-      const kid = (id, x, list) => Board.kid(t, id, by(t, list), { x, y: 942, h: 290, a: 0.2 });
+      const kid = (id, x, list) => Board.kid(t, id, by(t, list), { x, y: 942, h: 230, a: 0.2 });
       s += kid('yassir', 1260, [
         [0, P('stand', 'happy', 20)],
         [tYas, P('think', 'thinking', -20)],
