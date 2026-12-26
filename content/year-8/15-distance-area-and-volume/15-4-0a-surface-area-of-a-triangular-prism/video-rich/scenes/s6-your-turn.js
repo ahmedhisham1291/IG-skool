@@ -92,27 +92,27 @@
       });
       s += at(bH, FB, [B.b / 2, 0.8], 10, 0, `${B.h} cm`, 'start');
       s += q(cW, 2, 238, 'Surface area?');
-      const FC = Wrap.frame(X[2] + 70, 510, 16.5);
+      const FC = Wrap.frame(X[2] + 122, 510, 14.8);
       s += show(
         c0 + 0.6,
         Wrap.prism(FC, Wrap.tri(C.q, C.p, 0), 0, C.l, { front: '#D9ECF8', side: '#A9CFEA', sw: 4 }),
       );
       s += Wrap.right(t, cS, FC, 0, 0, { size: 22, sw: 4 });
-      s += at(cS + 0.4, FC, [0, C.p / 2], -10, 12, `${C.p}`, 'end');
-      s += at(cS + 1, FC, [C.q / 2, 0], 0, 42, `${C.q}`);
-      s += at(cS + 1.8, FC, [C.q / 2, C.p / 2], -24, 34, `${C.e}`);
+      s += at(cS + 0.4, FC, [0, C.p / 2], -6, 12, `${C.p} cm`, 'end');
+      s += at(cS + 1, FC, [C.q / 2, 0], 0, 42, `${C.q} cm`);
+      s += at(cS + 1.8, FC, [C.q / 2, C.p / 2], -40, 40, `${C.e} cm`);
       s += at(cL, FC, [C.q, 0, C.l], 0, 40, `${C.l} cm`, 'middle');
       s += `<path d="${X.map((x) => `M ${x + 28} 594 H ${x + CW - 28}`).join(' ')}" stroke="${W.LINE}" stroke-width="3" opacity="${W.fadeIn(t, a1).toFixed(3)}"/>`;
       s +=
         w(a1, 0, 710, `${A.side} × ${A.l}`, W.SKY_D, 68) +
         w(a1 + 1.4, 0, 850, `= ${A.area} cm²`, G, 80);
-      s += w(b1, 1, 690, `½ × ${B.b} × ${B.h} = ${B.end}`);
+      s += w(b1, 1, 690, `½ × ${B.b} × ${B.h} = ${B.end} cm²`, W.INK, 52);
       s += w(b2, 1, 780, `2 × ${B.end}`, W.SKY_D) + w(b2 + 1, 1, 880, `= ${B.ends} cm²`, G, 74);
-      s += w(c1, 2, 652, `½ × ${C.p} × ${C.q} = ${C.end}`, W.INK, 48);
-      s += w(c2, 2, 712, `2 × ${C.end} = ${C.ends}`, W.INK, 48);
+      s += w(c1, 2, 652, `½ × ${C.p} × ${C.q} = ${C.end} cm²`, W.INK, 48);
+      s += w(c2, 2, 712, `2 × ${C.end} = ${C.ends} cm²`, W.INK, 48);
       s +=
-        w(c3, 2, 776, `${C.rects.join(' + ')}`, W.SKY_D, 48) +
-        ink(t, c4, X[2] + 330, 776, `= ${C.sum}`, J(48, W.SKY_D));
+        w(c3, 2, 776, `${C.rects.join(' + ')}`, W.SKY_D, 44) +
+        ink(t, c4, X[2] + 308, 776, `= ${C.sum} cm²`, J(44, W.SKY_D));
       s += w(c5, 2, 836, `${C.ends} + ${C.sum}`, W.INK, 48);
       s += w(c5 + 1, 2, 906, `= ${C.total} cm²`, G, 66);
       s += HUD.pauseCard(t, tPause, 5, 960, 760);

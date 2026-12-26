@@ -64,17 +64,17 @@
         Wrap.pill(t, a, N.x + x * N.u, N.y - y * N.u, text, 'plain', 38);
       if (t > tTri + 0.9) {
         s += `<path d="M ${N.x + 8 * N.u} ${N.y} v ${15 * N.u}" stroke="${Wrap.OUT}" stroke-width="6" stroke-dasharray="14 11"/>`;
-        s += edge(tTri + 0.9, 8, 0, `${b}`) + edge(tTri + 1.1, 8, -11.6, `${h}`);
-        s += edge(tBase, 0, 10, `${l}`);
-        s += edge(tSl, -8.5, 0, `${e}`) + edge(tSl, 24.5, 0, `${e}`);
+        s += edge(tTri + 0.9, 8, 0, `${b} cm`) + edge(tTri + 1.1, 8, -11.6, `${h} cm`);
+        s += edge(tBase, b + e, 16.5, `${l} cm`);
+        s += edge(tSl, -8.5, 0, `${e} cm`) + edge(tSl, 24.5, 0, `${e} cm`);
       }
       s +=
-        at('front', tHalf + 2.4, `${Bx.end}`, 0, 50, 'sky') +
-        at('back', t2, `${Bx.end}`, 0, 50, 'sky');
-      s += at('base', tBase2 + 1.4, `${Bx.base}`, 0, 56, 'brass');
+        at('front', tHalf + 2.4, `${Bx.end} cm²`, 0, 38, 'sky') +
+        at('back', t2, `${Bx.end} cm²`, 0, 38, 'sky');
+      s += at('base', tBase2 + 1.4, `${Bx.base} cm²`, 0, 46, 'brass');
       s +=
-        at('left', tSl2 + 1.6, `${Bx.side}`, 0, 56, 'brass') +
-        at('right', tSl3, `${Bx.side}`, 0, 56, 'brass');
+        at('left', tSl2 + 1.6, `${Bx.side} cm²`, 0, 46, 'brass') +
+        at('right', tSl3, `${Bx.side} cm²`, 0, 46, 'brass');
       s += Wrap.card(1, 1110, 30, 770, 890);
       const x = 1150;
       const L = (a, y, text, size, col = W.INK, xx = x, o2) =>
@@ -84,13 +84,13 @@
       s += M(tB, 200, 'base', b) + M(tH, 330, 'height', h);
       s += M(tE, 460, 'sloping sides', e) + M(tL, 590, 'length', l);
       s += L(tTri, 104, '2 triangles', 50, W.SKY_D);
-      s += L(tHalf, 184, `½ × ${b} × ${h} = ${Bx.end}`, 62);
-      s += L(t2 + 0.6, 262, `2 × ${Bx.end} = ${Bx.ends}`, 62);
+      s += L(tHalf, 184, `½ × ${b} × ${h} = ${Bx.end} cm²`, 62);
+      s += L(t2 + 0.6, 262, `2 × ${Bx.end} = ${Bx.ends} cm²`, 62);
       s += L(tBase, 344, '1 rectangle on the base', 50, W.BRASS_D);
-      s += L(tBase2, 422, `${b} × ${l} = ${Bx.base}`, 62);
+      s += L(tBase2, 422, `${b} × ${l} = ${Bx.base} cm²`, 62);
       s += L(tSl, 504, '2 sloping rectangles', 50, W.BRASS_D);
-      s += L(tSl2, 582, `${e} × ${l} = ${Bx.side}`, 62);
-      s += L(tSl3 + 0.6, 660, `2 × ${Bx.side} = ${Bx.sides}`, 62);
+      s += L(tSl2, 582, `${e} × ${l} = ${Bx.side} cm²`, 62);
+      s += L(tSl3 + 0.6, 660, `2 × ${Bx.side} = ${Bx.sides} cm²`, 62);
       s += `<path d="M ${x} 690 H 1840" stroke="${W.LINE}" stroke-width="4" opacity="${W.fadeIn(t, tAdd).toFixed(3)}"/>`;
       s += L(tAdd, 762, `${Bx.ends} + ${Bx.base} + ${Bx.sides}`, 62);
       s += L(tSum, 872, `= ${Bx.total} cm²`, 98, W.GREEN_D);

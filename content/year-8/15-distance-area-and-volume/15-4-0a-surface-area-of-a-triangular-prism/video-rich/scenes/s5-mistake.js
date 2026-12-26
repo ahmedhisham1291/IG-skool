@@ -42,22 +42,22 @@
         return HUD.timedPill(t, x, y + dy, text, a, { size, tone, out });
       };
       s +=
-        at('left', 0.3, `${Bx.side}`) +
-        at('right', 0.3, `${Bx.side}`) +
-        at('base', 0.3, `${Bx.base}`);
-      s += at('front', 0.3, `${Bx.end}`, 'plain', 48, -20, m2);
+        at('left', 0.3, `${Bx.side} cm²`, 'plain', 44) +
+        at('right', 0.3, `${Bx.side} cm²`, 'plain', 44) +
+        at('base', 0.3, `${Bx.base} cm²`, 'plain', 44);
+      s += at('front', 0.3, `${Bx.end} cm²`, 'plain', 38, 0, m2);
       s +=
         at('back', tOne + 0.6, '?', 'red', 60, 0, tAdd - 0.1) +
-        at('back', tAdd, `${Bx.end}`, 'green', 50);
+        at('back', tAdd, `${Bx.end} cm²`, 'green', 38);
       if (kB > 0) {
         const r = W.fadeIn(t, tWr, 0.4) * (1 - 0.6 * W.fadeIn(t, tHalf, 0.4));
         const [x0, y0] = Q.front[0];
         s += `<rect x="${x0}" y="${y0}" width="${b * N.u}" height="${h * N.u}" fill="#FF8585" fill-opacity="0.4" stroke="#C23B3B" stroke-width="9" stroke-dasharray="20 14" opacity="${r.toFixed(3)}"/>`;
-        s += Wrap.pill(t, tWr, x0 + (b * N.u) / 2, y0, `${b}`, 'plain', 42);
-        s += Wrap.pill(t, tWr + 0.4, x0 + b * N.u + 10, y0 + (h * N.u) / 2, `${h}`, 'plain', 42);
+        s += Wrap.pill(t, tWr, x0 + (b * N.u) / 2, y0, `${b} cm`, 'plain', 38);
+        s += Wrap.pill(t, tWr + 0.4, x0 + b * N.u + 58, y0 + (h * N.u) / 2, `${h} cm`, 'plain', 38);
         s +=
-          at('front', tBut, `${noHalf}`, 'red', 52, 6, t120 - 0.1) +
-          at('front', t120, `${Bx.end}`, 'green', 56, 6);
+          at('front', tBut, `${noHalf} cm²`, 'red', 42, 6, t120 - 0.1) +
+          at('front', t120, `${Bx.end} cm²`, 'green', 40, 6);
       }
       s += Wrap.card(1, 1110, 30, 770, 890);
       const x = 1156;
@@ -74,8 +74,8 @@
       if (kB > 0) {
         let c = L(m2, 130, 'Mistake 2: no half', 58, W.INK2);
         c +=
-          L(tWr, 240, `✗  ${b} × ${h}`, 76, W.RED_D) +
-          ink(t, t240, x + 374, 240, `= ${noHalf}`, J(76, W.RED_D));
+          L(tWr, 240, `✗  ${b} × ${h}`, 66, W.RED_D) +
+          ink(t, t240, x + 326, 240, `= ${noHalf} cm²`, J(66, W.RED_D));
         c += L(tBut, 330, 'That is a rectangle.', 60, W.RED_D);
         c += L(tHalf, 470, `✓  ½ × ${b} × ${h}`, 78, W.GREEN_D);
         c += L(t120, 570, `= ${Bx.end} cm²`, 86, W.GREEN_D);

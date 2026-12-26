@@ -69,18 +69,18 @@
         a += lit(r2, r3, [F.P(0, 0), F.P(q, 0), F.P(q, 0, l), F.P(0, 0, l)]);
         a += lit(r3, tAdd, [F.P(q, 0), F.P(0, p), F.P(0, p, l), F.P(q, 0, l)]);
         a += Wrap.right(t, tEnds, F, 0, 0, { size: 36 });
-        a += Wrap.label(t, tP + 0.6, F, [0, p / 2], -20, 0, `${p}`, 'plain', 56);
-        a += Wrap.label(t, tP + 1.1, F, [q / 2, 0], 0, 58, `${q}`, 'plain', 56);
-        a += Wrap.label(t, tP + 1.6, F, [q / 2, p / 2], -36, 14, `${e}`, 'plain', 56);
+        a += Wrap.label(t, tP + 0.6, F, [0, p / 2], -6, 0, `${p} cm`, 'plain', 56);
+        a += Wrap.label(t, tP + 1.1, F, [q / 2, 0], 0, 58, `${q} cm`, 'plain', 56);
+        a += Wrap.label(t, tP + 1.6, F, [q / 2, p / 2], -24, 14, `${e} cm`, 'plain', 56);
         a += Wrap.label(t, tL, F, [q, 0, l / 2], 6, 66, `${l} cm`, 'plain', 56);
         a += L(t1, 120, '2 triangles', 50, W.SKY_D);
         a +=
-          L(t1a, 200, `½ × ${p} × ${q} = ${Ch.end}`, 66) +
-          L(t1b, 286, `2 × ${Ch.end} = ${Ch.ends}`, 66);
+          L(t1a, 200, `½ × ${p} × ${q} = ${Ch.end} cm²`, 66) +
+          L(t1b, 286, `2 × ${Ch.end} = ${Ch.ends} cm²`, 66);
         a += L(t2, 380, '3 different rectangles', 50, W.BRASS_D);
-        a += L(r1, 460, `${p} × ${l} = ${Ch.rects[0]}`, 66);
-        a += L(r2, 542, `${q} × ${l} = ${Ch.rects[1]}`, 66);
-        a += L(r3, 624, `${e} × ${l} = ${Ch.rects[2]}`, 66);
+        a += L(r1, 460, `${p} × ${l} = ${Ch.rects[0]} cm²`, 66);
+        a += L(r2, 542, `${q} × ${l} = ${Ch.rects[1]} cm²`, 66);
+        a += L(r3, 624, `${e} × ${l} = ${Ch.rects[2]} cm²`, 66);
         a += L(tAdd, 740, `${Ch.ends} + ${Ch.rects.join(' + ')}`, 66);
         a += L(tSA, 870, `= ${Ch.total} cm²`, 112, W.GREEN_D);
         s += `<g opacity="${kA.toFixed(3)}">${a}</g>`;
@@ -113,8 +113,8 @@
         a += Wrap.label(t, tTl, F, [b, 0, l / 2], 80, 50, `${l} m`, 'plain', 56);
         a += Wrap.pill(t, q3 + 0.3, 560, 900, 'no floor  ✗', 'red', 50);
         a += L(tHow, 130, 'How much fabric?', 60, W.INK2);
-        a += L(q1, 250, `2 × ½ × ${b} × ${h} = ${Tn.ends}`, 72);
-        a += L(q2, 390, `2 × ${e} × ${l} = ${Tn.sides}`, 72);
+        a += L(q1, 250, `2 × ½ × ${b} × ${h} = ${Tn.ends} m²`, 72);
+        a += L(q2, 390, `2 × ${e} × ${l} = ${Tn.sides} m²`, 72);
         a += L(q3, 530, `floor ${b} × ${l}: leave it out`, 62, W.RED_D);
         a += L(q4, 690, `${Tn.ends} + ${Tn.sides}`, 84);
         a += L(q4 + 1, 840, `= ${Tn.fabric} m²`, 124, W.GREEN_D);
