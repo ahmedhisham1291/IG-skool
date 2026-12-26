@@ -8827,8 +8827,8 @@ GRANT ALL ON FUNCTION "public"."sync_unit_test"("p_unit_key" "text", "p_section_
 
 
 REVOKE ALL ON FUNCTION "public"."teachers_on"() FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."teachers_on"() TO "service_role";
 GRANT ALL ON FUNCTION "public"."teachers_on"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."teachers_on"() TO "service_role";
 
 
 
