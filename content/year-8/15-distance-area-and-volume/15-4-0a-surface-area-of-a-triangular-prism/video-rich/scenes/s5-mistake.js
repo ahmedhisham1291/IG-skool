@@ -27,8 +27,8 @@
       const { b, h } = Bx;
       const F = Wrap.frame(110, 790, 27);
       let s = Wrap.table();
-      const kA = 1 - W.fadeIn(t, m2 - 0.4, 0.3),
-        kB = W.fadeIn(t, m2, 0.4);
+      const kA = 1 - W.fadeIn(t, m2 + 1.7, 0.3),
+        kB = W.fadeIn(t, m2 + 2, 0.4);
       const back = t > tAdd;
       s += Wrap.box(F, Bx, N, 1, {
         hide: back ? [] : ['back'],
@@ -53,7 +53,7 @@
         const r = W.fadeIn(t, tWr, 0.4) * (1 - 0.6 * W.fadeIn(t, tHalf, 0.4));
         const [x0, y0] = Q.front[0];
         s += `<rect x="${x0}" y="${y0}" width="${b * N.u}" height="${h * N.u}" fill="#FF8585" fill-opacity="0.4" stroke="#C23B3B" stroke-width="9" stroke-dasharray="20 14" opacity="${r.toFixed(3)}"/>`;
-        s += Wrap.pill(t, tWr, x0 + (b * N.u) / 2, y0, `${b} cm`, 'plain', 38);
+        s += Wrap.pill(t, m2 + 2, x0 + (b * N.u) / 2, y0, `${b} cm`, 'plain', 38);
         s += Wrap.pill(t, tWr + 0.4, x0 + b * N.u + 58, y0 + (h * N.u) / 2, `${h} cm`, 'plain', 38);
         s +=
           at('front', tBut, `${noHalf} cm²`, 'red', 42, 6, t120 - 0.1) +
@@ -96,7 +96,7 @@
         x: 1015,
         y: 945,
         h: 210,
-        a: m2,
+        a: m2 + 2,
         out: tHalf,
       });
       return s;

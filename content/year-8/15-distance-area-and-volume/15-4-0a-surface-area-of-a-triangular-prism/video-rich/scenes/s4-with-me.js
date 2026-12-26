@@ -32,8 +32,8 @@
         q3 = S.said('There is no floor'),
         q4 = S.said('Six plus twenty');
       let s = Board.board(t, { label: 'With me' });
-      const kA = 1 - W.fadeIn(t, n2 - 0.35, 0.3),
-        kB = W.fadeIn(t, n2, 0.4);
+      const kA = 1 - W.fadeIn(t, n2 + 1.8, 0.3),
+        kB = W.fadeIn(t, n2 + 2.1, 0.4);
       const X = 960;
       const L = (at, y, text, size = 64, col = W.INK, x = X) =>
         ink(t, at, x, y, text, J(size, col));

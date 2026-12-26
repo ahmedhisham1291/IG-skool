@@ -55,7 +55,7 @@
         out: tBox + 2.4,
       });
       s += Wrap.pill(t, t1120, 1420, 632, `${missed} cm²`, 'plain', 56);
-      s += top(tEn, `${missed} < ${sheet}: one sheet?`, 'brass', tTurn - 0.1);
+      s += top(tEn, `${missed} cm² < ${sheet} cm²: one sheet?`, 'brass', tTurn - 0.1);
       s += top(tHow, 'How much paper, really?', 'dark');
       return s;
     },
