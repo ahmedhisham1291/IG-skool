@@ -12036,9 +12036,12 @@
      "number": 13,
      "title": "Position and transformation",
      "chapter_exam": {
-      "pool_questions": 15,
-      "pool_marks": 23,
-      "status": "hidden_until_enough_questions"
+      "pool_questions": 56,
+      "pool_marks": 80,
+      "marks": 40,
+      "time_limit_s": 2700,
+      "max_attempts": 2,
+      "status": "build"
      },
      "items": [
       {
@@ -12047,8 +12050,8 @@
        "section": "13.1",
        "section_title": "Bearings and scale drawings",
        "title": "Bearings on a scale drawing",
-       "idea": "Use bearings and a scale to find a position on a map.",
-       "state": "not_yet",
+       "idea": "Use bearings and a scale to draw a journey and find a position.",
+       "state": "publish",
        "video": null,
        "notes": "none yet",
        "common_mistakes": "none yet",
@@ -12084,6 +12087,40 @@
        "by_default": 0
       },
       {
+       "kind": "lesson",
+       "id": "L9-13.1b",
+       "section": "13.1",
+       "section_title": "Bearings and scale drawings",
+       "title": "Finding a position from two bearings",
+       "idea": "Use a bearing from each of two places to find a position on a scale drawing.",
+       "state": "publish",
+       "video": null,
+       "notes": "none yet",
+       "common_mistakes": "none yet",
+       "lab": "none yet",
+       "recap_source": null,
+       "quiz": [],
+       "chapter_exam_pool": [],
+       "by_default": 0
+      },
+      {
+       "kind": "lesson",
+       "id": "L9-13.1c",
+       "section": "13.1",
+       "section_title": "Bearings and scale drawings",
+       "title": "The return journey",
+       "idea": "Find the distance and the bearing of the straight way back by measuring a scale drawing.",
+       "state": "publish",
+       "video": null,
+       "notes": "none yet",
+       "common_mistakes": "none yet",
+       "lab": "none yet",
+       "recap_source": null,
+       "quiz": [],
+       "chapter_exam_pool": [],
+       "by_default": 0
+      },
+      {
        "kind": "recap",
        "source": "year-8/14-position-and-transformation/14-1-bearings",
        "title": "Recap: Bearings"
@@ -12095,7 +12132,7 @@
        "section_title": "Points on a line segment",
        "title": "Points on a line segment",
        "idea": "Find a point a given fraction along a line segment.",
-       "state": "not_yet",
+       "state": "publish",
        "video": null,
        "notes": "none yet",
        "common_mistakes": "none yet",
@@ -12111,8 +12148,8 @@
        "section": "13.3",
        "section_title": "Transformations",
        "title": "Combining transformations",
-       "idea": "Describe the result of two transformations together.",
-       "state": "not_yet",
+       "idea": "Transform shapes by a combination of reflections, translations and rotations.",
+       "state": "publish",
        "video": null,
        "notes": "none yet",
        "common_mistakes": "none yet",
@@ -12124,11 +12161,51 @@
       },
       {
        "kind": "lesson",
+       "id": "L9-13.3b",
+       "section": "13.3",
+       "section_title": "Transformations",
+       "title": "Describing transformations",
+       "idea": "Identify a transformation and describe it fully.",
+       "state": "publish",
+       "video": null,
+       "notes": "none yet",
+       "common_mistakes": "none yet",
+       "lab": "none yet",
+       "recap_source": null,
+       "quiz": [],
+       "chapter_exam_pool": [],
+       "by_default": 0
+      },
+      {
+       "kind": "lesson",
+       "id": "L9-13.4c",
+       "section": "13.4",
+       "section_title": "Enlarging shapes",
+       "title": "Enlarging from a centre inside a shape",
+       "idea": "Enlarge a shape with a whole number scale factor from a centre inside it.",
+       "state": "publish",
+       "video": null,
+       "notes": "none yet",
+       "common_mistakes": "none yet",
+       "lab": "none yet",
+       "recap_source": null,
+       "quiz": [],
+       "chapter_exam_pool": [
+        {
+         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
+         "ref": "e21-origin-shortcut",
+         "marks": 1
+        }
+       ],
+       "by_default": 0
+      },
+      {
+       "kind": "lesson",
        "id": "L9-13.4a",
        "section": "13.4",
        "section_title": "Enlarging shapes",
        "title": "Describing an enlargement",
-       "idea": "Find the centre and scale factor of an enlargement.",
+       "idea": "Find the scale factor and the centre of an enlargement.",
        "state": "publish",
        "video": null,
        "notes": "none yet",
@@ -12138,67 +12215,13 @@
        "quiz": [
         {
          "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "q07-half-length"
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "q08-third-origin"
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "q09-half-meaning"
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
          "ref": "q12-describe"
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "q14-find-centre"
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "s02-k-third"
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "s04-which-centre"
         }
        ],
        "chapter_exam_pool": [
         {
          "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "e04-third-length",
-         "marks": 1
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
          "ref": "e06-full-description",
-         "marks": 1
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "e10-find-centre",
-         "marks": 2
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "e13-half-centre-2-0",
-         "marks": 2
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "e14-centre-on-vertex",
-         "marks": 1
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "e18-find-mistake",
-         "marks": 2
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "e21-origin-shortcut",
          "marks": 1
         }
        ],
@@ -12228,10 +12251,6 @@
         },
         {
          "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "s05-original-area"
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
          "ref": "s06-karim-claim"
         },
         {
@@ -12249,21 +12268,6 @@
          "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
          "ref": "e12-area-k3",
          "marks": 2
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "e16-triangle-area-third",
-         "marks": 3
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "e17-k-from-area",
-         "marks": 2
-        },
-        {
-         "source": "year-8/14-position-and-transformation/14-9-enlarging-shapes",
-         "ref": "e20-perimeter-half",
-         "marks": 1
         }
        ],
        "by_default": 0
@@ -13664,6 +13668,13 @@
   "L9-14.2b": "year-8/114-volume-surface-area-and-symmetry/14-2-0b-surface-area-of-a-triangular-prism",
   "L9-14.2c": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid",
   "L9-14.3a": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry",
-  "L9-15.5a": "year-8/115-interpreting-and-discussing-results/15-5-0a-comparing-two-sets-of-data"
+  "L9-15.5a": "year-8/115-interpreting-and-discussing-results/15-5-0a-comparing-two-sets-of-data",
+  "L9-13.1a": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing",
+  "L9-13.1b": "year-8/113-position-and-transformation/13-1-0b-finding-a-position-from-two-bearings",
+  "L9-13.1c": "year-8/113-position-and-transformation/13-1-0c-the-return-journey",
+  "L9-13.2a": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment",
+  "L9-13.3a": "year-8/113-position-and-transformation/13-3-0a-combining-transformations",
+  "L9-13.3b": "year-8/113-position-and-transformation/13-3-0b-describing-transformations",
+  "L9-13.4c": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
  }
 }

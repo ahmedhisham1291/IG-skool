@@ -2,9 +2,13 @@
 
 One-topic lesson L9-13.2a (docs/adr/0112): Find a point a given fraction along a line segment.
 
+- Written from the learner's book pages 278 to 283: every question kind of the exercise that can be asked without a printed picture has a slot.
 - Notes: a revision card, and 3 common mistakes.
-- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 24 written for it.
-- Chapter exam: 10 bank questions of this lesson in 5 slots of the chapter's `unit-test.json` (10 written for it).
+- Quiz: 13 slots of 3 alternatives (docs/adr/0115), 39 questions.
+- Chapter exam: 10 bank questions of this lesson in the chapter's `unit-test.json`.
+- Waiting for a figure (tag `needs figure`, in no quiz and no exam):
+  - `fg07-read-grid`: Grid 0 to 9 on both axes; segment from A(1, 2) to B(7, 8), ends labelled with letters only.
+  - `fg08-which-cross`: Grid 0 to 10; segment from A(1, 1) to B(9, 5); crosses P(3, 2), Q(5, 3), R(7, 4), S(8, 4.5).
 - No video or lab yet: they come in a later work item.
 
-All questions, solutions and texts are our own work, written from the topic and standard facts.
+All questions, solutions and texts are our own work.
