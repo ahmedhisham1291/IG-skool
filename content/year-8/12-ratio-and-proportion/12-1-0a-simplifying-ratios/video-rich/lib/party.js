@@ -212,7 +212,7 @@ window.Party = (() => {
     if (o.names)
       o.names.forEach((nm, k) => {
         const kk = fi(t, o.namesAt ?? o.rows[0].a, 0.4);
-        s += `<g opacity="${kk.toFixed(3)}">${T(cx(k), o.y - size * 0.98, nm, { fam: 'Inter', weight: 600, size: o.nameSize || 34, fill: W.INK2 })}</g>`;
+        s += `<g opacity="${kk.toFixed(3)}">${T(cx(k), o.y - size * 1.08, nm, { fam: 'Inter', weight: 600, size: o.nameSize || 34, fill: W.INK2 })}</g>`;
       });
     o.rows.forEach((row, i) => {
       if (t < row.a) return;
