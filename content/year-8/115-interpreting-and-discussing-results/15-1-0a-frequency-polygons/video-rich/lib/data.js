@@ -35,7 +35,7 @@
   const turbo = grouped('Turbo Grill', 't', 10, 10, [8, 16, 10, 6]);
   const mega = grouped('Mega Grill', 't', 10, 10, [3, 8, 11, 18]);
   const dogs = grouped('Dogs', 'm', 5, 5, [4, 8, 11, 7]);
-  const messages = { from: 10, to: 19, sum: 10 + 19, mid: mid(10, 19) };
+  const goals = { from: 10, to: 19, sum: 10 + 19, mid: mid(10, 19) };
   const arrived = 41; // minutes, Thursday's order from Turbo Grill
 
   eq(turbo.total, 40, 'Turbo orders');
@@ -49,10 +49,10 @@
   // "generally take longer": the estimated means agree with the peaks
   const est = (s) => s.points.reduce((a, [m, f]) => a + m * f, 0) / s.total;
   eq(est(mega) > est(turbo), true, 'Mega longer on average');
-  eq([messages.sum, messages.mid], [29, 14.5], 'counted data midpoint');
+  eq([goals.sum, goals.mid], [29, 14.5], 'counted data midpoint');
   eq(dogs.total, 30, 'dogs');
   eq(dogs.mids, [7.5, 12.5, 17.5, 22.5], 'dog midpoints');
   eq(dogs.below(15), { n: 12, simple: [2, 5] }, 'dogs under 15 kg');
   eq(arrived >= 40 && arrived < 50, true, 'the order is in the last class');
-  root.D = { turbo, mega, dogs, messages, arrived, est };
+  root.D = { turbo, mega, dogs, goals, arrived, est };
 })(typeof window !== 'undefined' ? window : globalThis);
