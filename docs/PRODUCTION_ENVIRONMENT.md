@@ -136,8 +136,9 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
     - imports each pack, renders the video (reused from the cache when the test run already made
       it), uploads it to the production Mux, and publishes each lesson once its video is ready.
     Untick "copy narration" to skip the copy (the test token is then not used); lessons without a
-    recording get a video with captions and no voice. Later lesson changes reach production only
-    when you run this workflow again: merging never publishes to production.
+    recording get a video with captions and no voice. Later lesson changes reach production by
+    themselves once automatic deploys are on ("What follows test by itself" below); before that,
+    run this workflow again.
 
 ### G. The phone app
 
@@ -159,8 +160,8 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
     bundle id **`com.igskool.app`** (the default in `apps/mobile/app.config.ts`, fixed by the first
     TestFlight upload). Test builds are named "IG Skoool Test" on the phone: never submit those for
     review. Instead of the Mac, the "App build" workflow (target `production`, confirm `production`) can
-    make this build once its one-time steps are done. JavaScript-only fixes later: the "App update"
-    workflow by hand, target `production` ([`APP_UPDATES.md`](APP_UPDATES.md), "How app fixes reach phones").
+    make this build once its one-time steps are done. JavaScript-only fixes later go out by
+    themselves once automatic deploys are on, or with "App update" by hand, target `production` ([`APP_UPDATES.md`](APP_UPDATES.md), "How app fixes reach phones").
 
 ### H. Sign-in with Apple and Google, and the store review
 
@@ -180,11 +181,29 @@ passed on the newest commit of `main` and that commit holds server code producti
 yet, "Production follows CI" starts "Production environment", which updates the production server
 (migrations, then functions, the same script as a run by hand), and the panel at
 https://ig-skool.vercel.app switches to the new version only after that, so the panel never runs
-ahead of its server. A merge that changes only the panel or lessons goes live within a few
-minutes. Lessons and the phone app are not part of this: "Publish lessons to production",
-"App update" and "App build" stay by hand. Why it is built this way:
-[`adr/0083`](adr/0083-production-follows-main.md) and
+ahead of its server. A merge that changes only the panel goes live within a few minutes. Why it is
+built this way: [`adr/0083`](adr/0083-production-follows-main.md) and
 [`adr/0091`](adr/0091-production-deploys-only-after-ci.md).
+
+**What follows test by itself.** The same switch also covers lessons (with their videos and labs)
+and app updates ([`adr/0121`](adr/0121-production-follows-test.md)). "Production follows test"
+starts the production run once all of this is true for the newest commit of `main`: the newest
+test run after a merge is green and holds every change, CI passed, and the production server holds
+the commit.
+
+| | Test | Production |
+| --- | --- | --- |
+| Server, settings, panel | By itself | By itself, after CI |
+| Lessons, videos, labs | By itself | By itself, after a green "Publish lessons" and CI |
+| App fixes (JavaScript) | By itself | By itself, after a green "App update" and CI; nothing is sent until a production build exists that can run them |
+| App builds, TestFlight, store submissions | By hand | By hand (they cost money or need a store review) |
+| ElevenLabs voice API | By hand | By hand (it spends credits) |
+
+When "Publish lessons" (test) is red, production gets no lessons until a later test run is green;
+that run then brings everything that is missing. When the production run itself is red, it is not
+repeated for the same commit: the next merge whose CI passes tries again, or start it by hand. Each
+"Production follows test" run says in its summary what it started, or why it started nothing.
+After you undo a production app update by hand, it is not sent again until the app changes again.
 
 **What this means, in plain words.** After the last step, every change to the database that is
 merged into `main` reaches the production database by itself, with real families' data in it, and
@@ -257,8 +276,8 @@ server (families see no broken pages). A failed CI that holds a server change ba
 "Production follows CI" run red; a failed deploy makes the "Production environment" run red with
 one line saying what to do. The morning and night reviews read both. The next merge whose CI
 passes tries again, or start "Production environment" by hand (branch `main`). **To turn
-automatic deploys off**, delete the variable `PRODUCTION_PANEL_URL` (step 6): merges then deploy
-nothing to the server, and the panel check passes at once, so the panel follows `main` as before.
+automatic deploys off**, delete the variable `PRODUCTION_PANEL_URL` (step 6): merges then send
+nothing to the server, no lessons and no app updates, and the panel check passes at once, so the panel follows `main` as before.
 
 ## Test and production
 
@@ -278,7 +297,7 @@ Everything the test project relaxes is strict in production:
 | `WHATSAPP_MOCK_CODE` | Never set | Removed if present |
 | Mux upload origin | `*` | The panel's address only |
 | Sentry environment | n/a | `production` |
-| Lesson publishing | On every merge; `PUBLISH_WITHOUT_VIDEO` may publish without video | By hand only, typed confirmation; never without a ready video |
+| Lesson publishing | On every merge; `PUBLISH_WITHOUT_VIDEO` may publish without video | By itself after a green test run and CI once automatic deploys are on, or by hand with a typed confirmation; never without a ready video |
 | Who can run it | Anyone who can run workflows, any branch | `main` only (environment rules); after the one-time steps for automatic deploys also, by itself, every merge that changes server code once CI has passed for that commit |
 | Web panel goes live | On every merge | On every merge, once the production server holds its server code (Vercel Deployment Checks) |
 | Phone app | EAS `preview`, profile `test`, channel `test`, "IG Skoool Test" | EAS `production`, profile `production`, channel `production`, "IG Skoool" |
@@ -335,7 +354,7 @@ When server code changed, the server goes first, then the app: a production "App
 "App build" refuses while the production server is behind (docs/APP_UPDATES.md, "Release order").
 It keeps the generated secrets, the admin and every setting an admin changed in the panel
 (`free_period` and the feature switches, docs/OPERATIONS.md "Turn a feature off").
-Run "Publish lessons to production" when lessons changed; it waits while a production deploy is
+Without automatic deploys, run "Publish lessons to production" when lessons changed; it waits while a production deploy is
 running, and refuses while the production server is behind the lessons' commit and says to run
 "Production environment" first.
 

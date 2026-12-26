@@ -32,8 +32,9 @@ Never break these. The full rules are in the sections named.
 1. Add or change files under `content/` on a branch. Open a pull request. Get CI green.
 2. When the pull request merges into `main`, the **Publish lessons** workflow imports the lesson
    into the **test** project, records the video with the narration, and publishes it.
-3. Production gets lessons only from **Publish lessons to production**, started by hand by the
-   owner. Never start it.
+3. Production gets lessons only from **Publish lessons to production**, which starts by itself after
+   a green **Publish lessons** and a green CI (docs/adr/0121): a merged lesson reaches real families
+   with nobody in between. Never start it by hand.
 
 Never:
 

@@ -5,8 +5,8 @@ steps below are done.
 
 | What changed | How it reaches the phones | When |
 | --- | --- | --- |
-| **Lessons** (`content/`) | The "Publish lessons" workflow puts them on the server. | At once after the merge (test); production by hand. |
-| **The app's JavaScript** (screens, texts, fixes in `apps/mobile/src`, `packages/shared`, the bundled lesson labs) | The **"App update"** workflow sends an over-the-air update (EAS Update). | Test: by itself after every merge. Production: by hand; your approval is asked only while the environment `production` has a required reviewer (see "One-time steps"). |
+| **Lessons** (`content/`) | The "Publish lessons" workflow puts them on the server. | Test: at once after the merge. Production: by itself after a green test run and CI (docs/adr/0121). |
+| **The app's JavaScript** (screens, texts, fixes in `apps/mobile/src`, `packages/shared`, the bundled lesson labs) | The **"App update"** workflow sends an over-the-air update (EAS Update). | Test: by itself after every merge. Production: by itself after a green test update and CI, while automatic deploys are on (docs/adr/0121), or by hand; your approval is asked only while the environment `production` has a required reviewer (see "One-time steps"). |
 | **The app's native side** (a new native library, `app.config.ts`: plugins, permissions, name, icon; an Expo SDK upgrade; `eas.json`) | Only a **new build** can carry it: the **"App build"** workflow (or the Mac script). | By hand. The "App update" run says when a build is needed and why. |
 
 A phone checks for an update when the app starts, downloads it, and uses it from the next start.
@@ -63,7 +63,9 @@ When GitHub cannot be read the run stops and says so: start it again.
     can never reach a build it does not fit (docs/adr/0064).
 - The update is built with the values of the EAS environment `preview` (the test server) and named
   after the merged pull request's title.
-- **Production**: Actions, "App update", Run workflow, branch `main`, action `update`, target
+- **Production**: "Production follows test" starts it by itself while automatic deploys are on
+  ([`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md), "What follows test by itself"); while no
+  production build can run the code it sends nothing and says so. By hand: Actions, "App update", Run workflow, branch `main`, action `update`, target
   `production`, confirm `production`. While the environment `production` has you as required
   reviewer, GitHub then waits for your "Approve and deploy"; without it the update goes out at once. It checks the
   same fingerprint rule against production builds, and refuses if the EAS environment `production`
@@ -130,8 +132,8 @@ Production needs nothing more: the production job runs in the GitHub environment
 and uses the same `EXPO_TOKEN`. While that environment has you as required reviewer
 ([`PRODUCTION_ENVIRONMENT.md`](PRODUCTION_ENVIRONMENT.md) step 4), it asks for your approval.
 Once the one-time steps for automatic deploys are done (they untick Required reviewers), nothing
-asks: a production app update goes out as soon as someone starts the workflow from `main` with
-target `production` and types `production`. `EXPO_TOKEN` is a repository secret, so any workflow
+asks: a production app update goes out by itself after a green test update and CI, or as soon as
+someone starts the workflow from `main` with target `production` and types `production`. `EXPO_TOKEN` is a repository secret, so any workflow
 in this repository can read it, and updates are not code-signed. Open, for you to decide
 ([`SECURITY_REVIEW.md`](SECURITY_REVIEW.md), "Before launch"): on expo.dev protect the channel
 `production` (`eas channel:protect production`; the robot then needs the role **Release
