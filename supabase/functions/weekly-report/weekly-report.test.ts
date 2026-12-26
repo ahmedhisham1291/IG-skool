@@ -7,7 +7,14 @@ import {
   notifySetup,
   scheduledAbuseTests,
 } from '../_shared/testing/fake_notify.ts';
-import { DEFAULT_MAX_PARENTS, EMAIL_PAUSE_MS, MAX_BATCH, RUN_BUDGET_MS, spec } from './logic.ts';
+import {
+  DEFAULT_MAX_PARENTS,
+  EMAIL_PAUSE_MS,
+  MAX_BATCH,
+  RUN_BUDGET_MS,
+  spec,
+  weeklyEmailKey,
+} from './logic.ts';
 import { cairoClock, inReportWindow, weekEnding } from './week.ts';
 
 // Sunday 6 December 2026, 18:05 in Cairo (UTC+2 in winter).
@@ -129,6 +136,30 @@ Deno.test('weekly-report: a failed send is released and retried by the next run'
   );
   fail = false;
   assert.equal((await run(env)).sent, 2);
+});
+
+Deno.test('weekly-report: each email carries one idempotency key per parent and week', async () => {
+  const env = notifySetup({ now: SUNDAY_EVENING });
+  const send = env.email.send.bind(env.email);
+  const failedKeys: (string | undefined)[] = [];
+  let fail = true;
+  env.email.send = (m) => {
+    if (!fail) return send(m);
+    failedKeys.push(m.idempotencyKey);
+    return Promise.reject(new TypeError('fetch: no answer within 10000 ms'));
+  };
+  await run(env);
+  fail = false;
+  await run(env);
+  const key1 = await weeklyEmailKey(IDS.parent1, '2026-12-06');
+  const toParent1 = env.email.sent.find((m) => m.to === 'parent1@example.com')!;
+  assert.equal(toParent1.idempotencyKey, key1);
+  assert.ok(failedKeys.includes(key1), 'the retry of a timed-out send reuses its key');
+  const toParent2 = env.email.sent.find((m) => m.to === 'parent2@example.com')!;
+  assert.notEqual(toParent2.idempotencyKey, key1);
+  assert.notEqual(await weeklyEmailKey(IDS.parent1, '2026-12-13'), key1, 'a new week, a new key');
+  assert.match(key1, /^weekly-report\/[0-9a-f]{64}$/);
+  assert.ok(!key1.includes(IDS.parent1), 'no parent id in the clear');
 });
 
 Deno.test('weekly-report: max_parents limits a run and says there is more', async () => {

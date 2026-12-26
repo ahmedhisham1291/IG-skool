@@ -14,7 +14,7 @@ let cached: PublishDeps | null = null;
 function deps(): PublishDeps {
   if (cached) return cached;
   const env = loadEnv();
-  const db = serviceClient(env.supabaseUrl, env.serviceRoleKey);
+  const db = serviceClient(env.supabaseUrl, env.serviceRoleKey, { tier: 'job' });
   const content = new SupabaseContentStore(db);
   const store = new SupabaseStore(db);
   cached = {

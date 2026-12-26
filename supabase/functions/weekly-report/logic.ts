@@ -31,6 +31,17 @@ export const RUN_BUDGET_MS = 110_000;
 export const EMAIL_PAUSE_MS = 250;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
+/**
+ * The idempotency key of a parent's weekly email: the same for every try in that week, so a send
+ * that Resend accepted but whose answer was lost is not delivered again when the released claim
+ * is retried. A hash, so the parent's id is not sent in the clear.
+ */
+export async function weeklyEmailKey(parentId: string, week: string): Promise<string> {
+  const data = new TextEncoder().encode(`weekly-report|${parentId}|${week}`);
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+  return `weekly-report/${Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
+
 export const spec: ScheduledSpec<typeof input, Result> = {
   name: 'weekly-report',
   input,
@@ -76,7 +87,11 @@ export const spec: ScheduledSpec<typeof input, Result> = {
         );
         const byKid = new Map(data.map((d) => [d.kid_id, d]));
         const summaries = kids.map((k) => summariseKid(k, byKid.get(k.id)));
-        await deps.email.send({ to, ...weeklyEmail(deps.appName, since, now, summaries) });
+        await deps.email.send({
+          to,
+          ...weeklyEmail(deps.appName, since, now, summaries),
+          idempotencyKey: await weeklyEmailKey(parentId, week),
+        });
         result.sent++;
       } catch (error) {
         result.failed++;
