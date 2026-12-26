@@ -6,16 +6,19 @@ import { LEGAL_LINKS } from '@/features/legal';
 import { strings } from '@/strings';
 import { BrandMark } from '@/ui/brand-mark';
 import { PARENT_ROUTES } from '../model/routes';
+import { ParentNav } from './parent-nav';
 
 interface ParentShellProps {
   /** Who is signed in: the name, or the email while there is none. */
   user: string;
   signOut: () => Promise<void>;
+  /** For the gallery: the path to mark as current. */
+  activeHref?: string;
   children: ReactNode;
 }
 
 /** The frame of the parent area: the ink header, one column of content, the public pages below. */
-function ParentShell({ user, signOut, children }: ParentShellProps) {
+function ParentShell({ user, signOut, activeHref, children }: ParentShellProps) {
   const t = strings.parent;
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
@@ -39,6 +42,7 @@ function ParentShell({ user, signOut, children }: ParentShellProps) {
             <SignOutButton action={signOut} label={t.signOut} variant="ghostOnInk" />
           </div>
         </div>
+        <ParentNav activeHref={activeHref} />
       </header>
       <main
         id="main"

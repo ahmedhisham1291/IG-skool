@@ -4,6 +4,7 @@
 // here (W37). Served only when WEB_GALLERY=on.
 import { attachmentsGallery } from '@/features/attachments';
 import { authGallery } from '@/features/auth';
+import { billingGallery } from '@/features/billing';
 import { classesGallery } from '@/features/classes';
 import { contentGallery } from '@/features/content';
 import { frontGallery } from '@/features/front';
@@ -20,6 +21,7 @@ export const gallery: readonly GalleryEntry[] = [
   ...frontGallery,
   ...authGallery,
   ...parentGallery,
+  ...billingGallery,
   ...panelGallery,
   ...contentGallery,
   ...questionsGallery,

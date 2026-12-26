@@ -1641,6 +1641,7 @@ export const strings = {
     body: 'Lessons, quizzes and exams from the phone app.',
     childTitle: 'Progress',
     homeLink: 'IG-Skool, my children',
+    nav: { label: 'Your account', children: 'My children', plan: 'Plan' },
     signOut: 'Sign out',
     loading: 'Loading your children',
     year: (year: number) => `Year ${year}`,
@@ -1699,6 +1700,19 @@ export const strings = {
     },
   },
 
+  // The parent's Plan page (features/billing, docs/adr/0122).
+  billing: {
+    title: 'Plan',
+    free: {
+      title: 'IG-Skool is free for now',
+      body: 'There is nothing to pay. Every lesson, quiz and exam that is ready is open to all your children.',
+    },
+    closed: {
+      title: 'Subscribing is not open yet',
+      body: 'You cannot subscribe on the website yet. The IG-Skool app shows your children what is open to them.',
+    },
+  },
+
   // Development gallery (src/gallery.ts lists each feature's entries).
   gallery: {
     title: 'Gallery',
@@ -1730,6 +1744,8 @@ export const strings = {
       'parent-child': 'Parent, lessons of a child',
       'parent-attempts': 'Parent, quizzes and exams of a child',
       'parent-not-found': 'Parent, child not found',
+      'plan-free': 'Plan, free for now',
+      'plan-closed': 'Plan, payments not open',
       'reset-email': 'Forgot password, the address',
       'reset-code': 'Forgot password, the code',
       'reset-code-wrong': 'Forgot password, wrong code',

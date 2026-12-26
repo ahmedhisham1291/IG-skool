@@ -97,6 +97,12 @@ test(`a parent signs up and sees only their own children (Turnstile ${captchaOn 
   await page.getByRole('link', { name: 'Quizzes and exams' }).click();
   await expect(page.getByText('No quizzes or exams yet')).toBeVisible();
 
+  // Nothing is for sale: the free period is on and no provider is set up.
+  await page.getByRole('link', { name: 'Plan', exact: true }).click();
+  await expect(page).toHaveURL(/\/family\/plan$/);
+  await expect(page.getByRole('heading', { name: 'IG-Skool is free for now' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Subscribe/ })).toHaveCount(0);
+
   // Another family's child reads exactly like one that does not exist.
   for (const id of [theirs, randomUUID(), 'x']) {
     await page.goto(`/family/${id}`);

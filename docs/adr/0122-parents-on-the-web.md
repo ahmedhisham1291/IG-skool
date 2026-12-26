@@ -18,6 +18,10 @@ The web was the staff panel only: every guard read "signed in on the web" as "st
 - **The switch is `PARENT_WEB=on`, an environment variable**, not an `app_settings` key: the front page is shown to visitors without a session, and `app_settings` is readable by signed-in users only. It is read in one place for people (`admittedRole()`) and by the pages it opens. Off, the web behaves as before: `/` leads to sign-in and a parent is refused.
 - **Indexing.** `/`, `/privacy`, `/terms` and `/support` may be indexed while the switch is on, by their own metadata. Everything else keeps `X-Robots-Tag: noindex`.
 
+## The Plan page (W240)
+
+`/family/plan` says that IG-Skool is free for now while `billing-state` answers `free_period`, and that subscribing is not open yet otherwise. It names no plan and no price and has no pay button. On 26 December the owner chose a new model (Pro for each child, free lessons, payment on the website only), whose rules get their own record; the page is built on them once they exist.
+
 ## Options considered
 
 - A second app or domain for parents: two deployments, two sets of headers and guards to keep equal, for a handful of pages.
