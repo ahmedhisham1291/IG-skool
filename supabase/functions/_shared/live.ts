@@ -14,12 +14,8 @@ import { MockWebPaymentProvider } from './web_payment_mock.ts';
 import { SupabaseSessionMinter } from './supabase_sessions.ts';
 import { importStepKey } from './step_crypto.ts';
 import { SupabaseStepStore } from './supabase_steps.ts';
-import {
-  serviceClient,
-  SupabaseAuthAdmin,
-  SupabaseStore,
-  tokenVerifier,
-} from './supabase_ports.ts';
+import { serviceClient, SupabaseAuthAdmin, SupabaseStore } from './supabase_ports.ts';
+import { tokenVerifier } from './token_verifier.ts';
 
 let cached: Deps | null = null;
 

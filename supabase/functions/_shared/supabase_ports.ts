@@ -1,4 +1,4 @@
-// The real Store, AuthAdmin and token check, on supabase-js with the service role.
+// The real Store and AuthAdmin, on supabase-js with the service role.
 // The service role key exists only here, inside the functions.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppError, SETTING_KEYS, guardianConsentSchema, isRole, type Role } from '@ig-skool/shared';
@@ -17,8 +17,6 @@ import type {
   ProfilePatch,
   SessionStrength,
   Store,
-  TokenClaims,
-  VerifyToken,
 } from './ports.ts';
 import { type ServiceLimits, type ServiceTier, serviceFetch } from './service_limit.ts';
 import type { FetchFn } from './time_limit.ts';
@@ -237,6 +235,8 @@ function failOnAuthError(error: AuthErr, what: string): void {
   throw new Error(`${what}: ${error.code ?? error.message}`);
 }
 
+/** Auth's answer (404) for an id it has no user for. */
+const USER_GONE = 'user_not_found';
 const TAKEN = new Set(['email_exists', 'user_already_exists', 'phone_exists']);
 
 export class SupabaseAuthAdmin implements AuthAdmin {
@@ -271,6 +271,8 @@ export class SupabaseAuthAdmin implements AuthAdmin {
 
   async deleteUser(id: string): Promise<void> {
     const { error } = await this.db.auth.admin.deleteUser(id);
+    // Every caller wants the user gone, so a user an earlier or parallel call deleted is a success.
+    if (error?.code === USER_GONE) return;
     failOnAuthError(error, 'auth.deleteUser');
   }
 
@@ -292,18 +294,4 @@ interface InviteTargetRow {
   user_id: string;
   role: string | null;
   confirmed: boolean;
-}
-
-/** Verifies an access token with Supabase Auth and returns its claims. */
-export function tokenVerifier(db: SupabaseClient): VerifyToken {
-  return async (token: string): Promise<TokenClaims | null> => {
-    const { data, error } = await db.auth.getClaims(token);
-    if (error || !data?.claims?.sub) return null;
-    const c = data.claims as Record<string, unknown>;
-    return {
-      sub: String(c.sub),
-      sessionId: typeof c.session_id === 'string' ? c.session_id : null,
-      isAnonymous: c.is_anonymous === true,
-    };
-  };
 }
