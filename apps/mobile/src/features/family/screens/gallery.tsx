@@ -1,9 +1,10 @@
 // Screen states of the parent's area for the development gallery, with mock data only.
 import { MAX_KIDS_PER_FAMILY } from '@ig-skool/shared';
 import { strings } from '@/strings';
-import { Slot, type GalleryEntry } from '@/ui';
+import { Screen, Slot, type GalleryEntry } from '@/ui';
 import { ConsentStep } from '../components/ConsentStep';
 import { KidDetailsStep } from '../components/KidDetailsStep';
+import { KidConsent } from '../components/KidConsent';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
 import type { KidTabState } from '../components/KidTabBody';
 import {
@@ -11,6 +12,7 @@ import {
   SAMPLE_NOW,
   sampleAttempts,
   sampleConsent,
+  sampleKidConsent,
   sampleKids,
   sampleLessons,
   sampleNewKid,
@@ -109,6 +111,7 @@ function kidPage(overrides: Partial<KidViewProps>) {
       onTab={noop}
       body={progressBody}
       timeSpent={{ status: 'ready', data: { video_s: 4_260, exam_s: 1_470, exams: 2 } }}
+      consent={sampleKidConsent}
       onDeviceCode={noop}
       onEdit={noop}
       device={deviceSection({ status: 'ready', startedAt: '2026-12-06T14:05:00Z' })}
@@ -188,6 +191,16 @@ export const familyGallery: GalleryEntry[] = [
     title: 'Add a child, consent',
     group: g,
     render: () => <ConsentStep {...consentStep} accepted state={consentReady} />,
+  },
+  {
+    id: 'kid-consent-recorded',
+    title: 'Child, consent recorded by IG-Skool',
+    group: g,
+    render: () => (
+      <Screen title="Laila" onBack={noop}>
+        <KidConsent consent={sampleKidConsent} open />
+      </Screen>
+    ),
   },
   {
     id: 'add-kid-consent-changed',

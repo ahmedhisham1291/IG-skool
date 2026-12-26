@@ -4,8 +4,10 @@
 
 import 'server-only';
 import {
+  KID_CONSENT_RPC,
   PROGRESS_RPC,
   attemptHistoryRow,
+  kidConsentRow,
   lessonPlacementRow,
   lessonProgressRow,
   sectionProgressRow,
@@ -157,6 +159,12 @@ async function attemptsFor(
   return { rows, total, page, pages: Math.max(1, Math.ceil(total / ATTEMPTS_PER_PAGE)) };
 }
 
+/** What the parent agreed to for this child, and who recorded it (docs/adr/0130). */
+async function consentFor(supabase: ServerSupabase, kidId: string) {
+  const { data, error } = await supabase.rpc(KID_CONSENT_RPC, { p_kid: kidId });
+  return rowsOf('parent.consent', kidConsentRow, { data, error })[0] ?? null;
+}
+
 /** One child with the part of their page that was asked for; null when not the caller's. */
 export async function getChildDetail(
   kidId: string,
@@ -167,12 +175,13 @@ export async function getChildDetail(
   const [found] = await childrenOf(client, kidId);
   if (!found) return null;
   const { supabase } = client;
-  const [children, view] = await Promise.all([
+  const [children, consent, view] = await Promise.all([
     withSubjects(client, [found]),
+    consentFor(supabase, kidId),
     tab === 'attempts'
       ? attemptsFor(supabase, kidId, page).then((attempts) => ({ tab, attempts }) as const)
       : booksFor(supabase, kidId).then((books) => ({ tab, books }) as const),
   ]);
   const child = children[0];
-  return child ? { child, view } : null;
+  return child ? { child, consent, view } : null;
 }

@@ -29,9 +29,17 @@ export const NOTIFICATION_KINDS = [
   'attachment_added',
   'exam_result',
   'kid_signed_in',
+  'kid_added',
+  'kid_code_made',
 ] as const;
 export const notificationKindSchema = z.enum(NOTIFICATION_KINDS);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
+
+/**
+ * The kinds this build can show, for `p_kinds`: the server then sends no other. Without it the
+ * server sends the kinds of the first builds only (docs/adr/0130).
+ */
+const knownKinds = z.array(z.string().max(40)).max(50).optional();
 
 /** Same rule as register_push_token() in SQL. */
 export const expoPushTokenSchema = z
@@ -50,6 +58,7 @@ export const listNotificationsArgs = z.strictObject({
   p_limit: z.number().int().min(1).max(MAX_NOTIFICATIONS_PAGE).optional(),
   /** Pages back: pass the created_at of the last row of the previous page. */
   p_before: z.iso.datetime({ offset: true }).optional(),
+  p_kinds: knownKinds,
 });
 export const markNotificationsReadArgs = z.strictObject({
   /** Leave out to mark every notification read. */
@@ -89,6 +98,23 @@ export const notificationRow = z.object({
   created_at: z.string(),
 });
 export type NotificationRow = z.infer<typeof notificationRow>;
+
+const anyKind = z.object({ kind: z.string() });
+
+/**
+ * A page of the inbox. A row of a kind this build does not know is left out instead of failing
+ * the page, so a new kind can never close the inbox of an older app; a known kind stays strict.
+ */
+export const notificationList = z.array(z.unknown()).transform((rows, ctx): NotificationRow[] => {
+  const known = rows.filter((row) => {
+    const named = anyKind.safeParse(row);
+    return !named.success || notificationKindSchema.safeParse(named.data.kind).success;
+  });
+  const parsed = z.array(notificationRow).safeParse(known);
+  if (parsed.success) return parsed.data;
+  ctx.addIssue({ code: 'custom', message: 'Not an inbox row.' });
+  return z.NEVER;
+});
 
 /** my_notification_prefs and set_notification_prefs: one row. */
 export const notificationPrefsRow = z.object({ push: z.boolean(), weekly_email: z.boolean() });

@@ -170,7 +170,7 @@ select throws_ok($$ select * from public.admin_usage_summary() $$, '42501', null
 select tests.authenticate_as(tests.uid('parent1'));
 select is(
   (select value ->> 'version' from public.app_settings where key = 'consent.guardian'),
-  '2026-12-26-4',
+  '2026-12-26-5',
   'parents read the guardian consent text and version'
 );
 select tests.clear_authentication();
@@ -255,7 +255,7 @@ select tests.clear_authentication();
 select results_eq(
   $$ select action, actor_id, data #>> '{new,version}', data #>> '{new,length}', data ? 'text'
      from public.audit_log where entity = 'app_settings' and entity_id = 'consent.guardian'
-       and data #>> '{new,version}' not in ('2026-12-13', '2026-12-16', '2026-12-20', '2026-12-26', '2026-12-26-3', '2026-12-26-4') $$,
+       and data #>> '{new,version}' not in ('2026-12-13', '2026-12-16', '2026-12-20', '2026-12-26', '2026-12-26-3', '2026-12-26-4', '2026-12-26-5') $$,
   $$ values ('settings.update', tests.uid('admin'), 'v2', '9', false) $$,
   'a consent change is audited with its version and length, not its words'
 );

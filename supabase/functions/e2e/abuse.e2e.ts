@@ -113,7 +113,6 @@ Deno.test(
       ['attempts', 'kid_id'],
       ['lesson_progress', 'kid_id'],
       ['kid_sessions', 'kid_id'],
-      ['consents', 'kid_id'],
       ['v_attempt_history', 'kid_id'],
       ['v_lesson_grades', 'kid_id'],
     ]) {
@@ -121,6 +120,18 @@ Deno.test(
       assert.equal(error, null, table);
       assert.deepEqual(data, [], `${table} of another family`);
     }
+    // Not `*` here: recorded_by, the id of the administrator who recorded a consent, is refused to
+    // everyone who signs in (adr 0130). The other columns are readable, and only for the own family.
+    const consents = (columns: string, kid: string) =>
+      a.parent.client.from('consents').select(columns).eq('kid_id', kid);
+    assert.equal((await consents('*', a.kidId)).error?.code, '42501', 'recorded_by is refused');
+    const columns = 'id, parent_id, kid_id, text_version, accepted_at, text_sha256, method';
+    const own = await consents(columns, a.kidId);
+    assert.equal(own.error, null, 'a parent reads their own consent');
+    assert.equal(own.data?.length, 1);
+    const theirs = await consents(columns, b.kidId);
+    assert.equal(theirs.error, null);
+    assert.deepEqual(theirs.data, [], 'consents of another family');
     const rpc = await a.parent.client.rpc('kid_attempt_history', { p_kid: b.kidId });
     assert.equal(rpc.error?.code, '42501');
     for (const [name, body] of [

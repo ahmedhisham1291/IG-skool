@@ -2,6 +2,12 @@
 
 import type { Role } from '@ig-skool/shared';
 
+/** The published guardian consent (`consent.guardian`). */
+export interface GuardianConsentText {
+  version: string;
+  text: string;
+}
+
 export type SecondStep = 'totp' | 'phone';
 
 export interface Person {

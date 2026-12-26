@@ -1,7 +1,7 @@
 // The data of the adults' second step (adr 0026), as one small interface. `supabase_steps.ts`
 // implements it with the service role on the SQL functions of migration 20261210090000;
 // `testing/fake_steps.ts` implements it in memory for the Deno tests.
-import type { SecondStepMethod } from '@ig-skool/shared';
+import type { FeatureName, SecondStepMethod } from '@ig-skool/shared';
 
 export type StepMethod = SecondStepMethod;
 
@@ -56,5 +56,5 @@ export interface StepStore {
   /** Deletes both methods and every verified session of the user (reset-two-step). */
   resetAll(userId: string): Promise<StepMethod[]>;
   /** The `feature.<name>` switch of app_settings, default off. */
-  featureOn(name: 'whatsapp_codes' | 'teachers'): Promise<boolean>;
+  featureOn(name: FeatureName): Promise<boolean>;
 }
