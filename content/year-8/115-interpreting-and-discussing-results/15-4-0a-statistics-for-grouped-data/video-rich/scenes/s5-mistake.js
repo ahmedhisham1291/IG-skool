@@ -164,7 +164,7 @@
           [0, P('armsFolded', 'smug', -25)],
           [tSmall, P('puzzled', 'puzzled', -25)],
         ]),
-        { x: 1262, h: 270, y: 930, a: 0.2, out: m2 - 0.2 },
+        { x: 1262, h: 260, y: 930, a: 0.2, out: m2 - 0.2 },
       );
       s += Board.kid(
         t,
@@ -173,7 +173,7 @@
           [0, P('count', 'smug', -25)],
           [tNever, P('oops', 'oops', -25)],
         ]),
-        { x: 1560, h: 330, y: 900, a: m2 + 0.3, out: m3 - 0.3 },
+        { x: 1560, h: 260, y: 900, a: m2 + 0.3, out: m3 - 0.3 },
       );
       return s;
     },

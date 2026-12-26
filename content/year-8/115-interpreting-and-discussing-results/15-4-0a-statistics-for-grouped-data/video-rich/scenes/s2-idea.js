@@ -126,7 +126,7 @@
       }
       s += Board.kid(t, 'nadeen', H('clipboard', 'explaining', 25), {
         x: 1500,
-        h: 300,
+        h: 260,
         y: 900,
         a: 0.2,
         out: tMode - 0.4,

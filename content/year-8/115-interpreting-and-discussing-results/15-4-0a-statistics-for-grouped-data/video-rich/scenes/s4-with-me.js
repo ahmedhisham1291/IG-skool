@@ -52,7 +52,7 @@
           s +
           Board.kid(t, 'nadeen', H('clipboard', 'happy', 0), {
             x: 960,
-            h: 300,
+            h: 260,
             a: 0.3,
             out: tRoute + 1.2,
           })
@@ -165,7 +165,7 @@
       }
       s += Board.kid(t, 'mohamed', P('count', 'determined', -20), {
         x: 1640,
-        h: 300,
+        h: 260,
         y: 640,
         a: tMode,
         out: tMid - 0.4,
