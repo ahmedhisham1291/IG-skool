@@ -75,9 +75,12 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 
 ### C. The robot check and the web panel
 
-5. **You.** dash.cloudflare.com, Turnstile, Add widget: name "IG-Skool", hostname
-   `ig-skool.vercel.app`, mode "Managed". Copy the site key and the secret key. Add the secret key
-   to the GitHub environment `production` as the secret `TURNSTILE_SECRET_KEY`.
+5. **You.** dash.cloudflare.com, Turnstile, the widget "IG-Skool production"
+   (it exists since 26 December 2026; its site key is in [`SETUP.md`](SETUP.md), "CAPTCHA"), the
+   panel's domain among its hostnames, mode "Managed". Once the panel and an app build carry the
+   site key, add the secret key to the GitHub environment `production` as the secret
+   `TURNSTILE_SECRET_KEY`: the next run of the workflow, an automatic one included, switches the
+   check on.
 6. **You.** Vercel, the panel at https://ig-skool.vercel.app.
    - If that project today points at the **test** project, first give test its own panel: Add New,
      Project, import `ig-skool` again, name `ig-skool-test`, Root Directory `apps/web`, the test
