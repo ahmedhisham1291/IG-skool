@@ -9,3 +9,6 @@ One-topic lesson L8-7.6a (docs/adr/0112): Add or subtract fractions quickly with
   to L8-7.4a's bank, and `fe-q16-brackets-first` (brackets, then a multiplication) to this lesson's
   bank. The other bank questions are for the chapter exam.
 - Notes are a revision card with common mistakes; no video or lab yet.
+
+W310: `x08` to `x14` are chapter exam questions on the section's strategies a, b and d (book pp. 165
+to 169). Strategy c, an integer divided by a fraction, still has no lesson.

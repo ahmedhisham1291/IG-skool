@@ -214,8 +214,7 @@ test('L9-1.3b promises what its quiz asks: powers of negative numbers', () => {
 });
 
 // L8-7.6a's quiz is 8 slots on adding and subtracting fractions; the commutative law went to 7.6b
-// (reordering), the estimates of mixed-number products to 7.4a's bank, the brackets question to
-// 7.6a's bank.
+// (reordering), the brackets question to 7.6a's bank, an integer times a mixed number to 7.4a's bank.
 test('L8-7.6a quiz holds its own topic; moved questions live in their lessons', () => {
   const p = packs();
   const quizRefs = (id) => p.get(map.applied[id]).quiz.questions.map((q) => q.ref);
@@ -231,7 +230,6 @@ test('L8-7.6a quiz holds its own topic; moved questions live in their lessons', 
   assert.ok(quizRefs('L8-7.6b').includes('fe-e02-which-law'));
   const l74a = p.get('year-8/07-fractions/7-4-0a-multiplying-by-a-mixed-number');
   const bank = l74a.questions.map((q) => q.ref);
-  for (const ref of ['fe-q08-best-estimate', 'fe-e06-best-estimate', 'fe-s05-best-estimate'])
-    assert.ok(bank.includes(ref), ref);
-  assert.ok(bank.includes('fe-q11-mixed-product'));
+  // Section 7.4 multiplies an integer by a mixed number, so the products of two mixed numbers left.
+  assert.deepEqual(bank, ['fe-q09-split-mixed', 'fe-s04-split-mixed', 'fe-e09-split-mixed']);
 });
