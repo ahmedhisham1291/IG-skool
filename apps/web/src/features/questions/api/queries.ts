@@ -5,6 +5,7 @@ import 'server-only';
 import type { QuestionType } from '@ig-skool/shared';
 
 import { readAllRows } from '@/lib/data/all-rows';
+import { withdrawnOf } from '@/lib/data/withdrawn';
 import { fromDbError } from '@/lib/results';
 import { pathText } from '@/lib/utils';
 
@@ -156,7 +157,7 @@ export async function listAssessments(): Promise<AssessmentListRow[]> {
 }
 
 const ASSESSMENT_COLUMNS =
-  'id, kind, title, lesson_id, section_id, time_limit_s, max_attempts, published, updated_at, assessment_questions(position, marks, slot, questions(id, type, stem_md))';
+  'id, kind, title, lesson_id, section_id, time_limit_s, max_attempts, published, updated_at, withdrawn_reason, withdrawn_on, assessment_questions(position, marks, slot, questions(id, type, stem_md))';
 
 export async function getAssessment(id: string): Promise<AssessmentDetail | null> {
   const supabase = await editorClient();
@@ -210,6 +211,8 @@ interface AssessmentRow {
   max_attempts: number | null;
   published: boolean;
   updated_at: string;
+  withdrawn_reason: string | null;
+  withdrawn_on: string | null;
   assessment_questions: Array<{
     position: number;
     marks: number;
@@ -250,6 +253,7 @@ function toDetail(data: AssessmentRow): AssessmentDetail {
       items,
     },
     updatedAt: data.updated_at,
+    withdrawn: withdrawnOf(data),
   };
 }
 

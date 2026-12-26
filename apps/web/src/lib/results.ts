@@ -37,6 +37,8 @@ const BY_SQLSTATE: Record<string, ErrorCode> = {
   // A list that changed meanwhile (reorder_content), a row saved since it was loaded (IG002).
   PT409: 'conflict',
   IG002: 'conflict',
+  // Content withdrawn by its file in the repository (docs/adr/0129).
+  IG004: 'conflict',
   PT429: 'rate_limited',
   PGRST116: 'not_found',
   PGRST301: 'unauthenticated',

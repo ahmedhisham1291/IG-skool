@@ -28,6 +28,7 @@ import {
   mockCardLesson,
   mockRecapCardLesson,
   mockPlacedLesson,
+  mockWithdrawnLesson,
   mockSubjects,
   mockSubjectTree,
 } from '../model/gallery-mocks';
@@ -41,6 +42,7 @@ export type ContentState =
   | 'subject-book'
   | 'lesson'
   | 'lesson-placed'
+  | 'lesson-withdrawn'
   | 'lesson-loading'
   | 'preview'
   | 'preview-card'
@@ -97,6 +99,17 @@ function Body({ state }: { state: ContentState }) {
           actions={actions}
           access={access}
           tabs={<LessonTabs lessonId={mockPlacedLesson.id} current="overview" files exam={false} />}
+        />
+      );
+    case 'lesson-withdrawn':
+      return (
+        <LessonEditorScreen
+          lesson={mockWithdrawnLesson}
+          actions={actions}
+          access={access}
+          tabs={
+            <LessonTabs lessonId={mockWithdrawnLesson.id} current="overview" files exam={false} />
+          }
         />
       );
     case 'lesson-loading':
@@ -172,6 +185,7 @@ export const contentGallery: GalleryEntry[] = [
   galleryEntry('content-subject-book', () => <GalleryContent state="subject-book" />),
   galleryEntry('content-lesson', () => <GalleryContent state="lesson" />),
   galleryEntry('content-lesson-placed', () => <GalleryContent state="lesson-placed" />),
+  galleryEntry('content-lesson-withdrawn', () => <GalleryContent state="lesson-withdrawn" />),
   galleryEntry('content-preview', () => <GalleryContent state="preview" />),
   galleryEntry('content-preview-card', () => <GalleryContent state="preview-card" />),
   galleryEntry('content-preview-recap-card', () => <GalleryContent state="preview-recap-card" />),

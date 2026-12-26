@@ -4,6 +4,7 @@ import type * as React from 'react';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { PageHeader } from '@/ui/page-header';
+import { WithdrawnNotice } from '@/ui/withdrawn-notice';
 import { LessonEyebrow } from '../components/lesson-eyebrow';
 import { LessonTabs } from '../components/lesson-tabs';
 import { StatusBadge } from '../components/status-badge';
@@ -31,7 +32,7 @@ function LessonHubScreen({ lesson, current, files, exam, children }: LessonHubSc
       <PageHeader
         eyebrow={<LessonEyebrow lesson={lesson} />}
         title={lesson.title}
-        description={<StatusBadge status={lesson.status} />}
+        description={<StatusBadge status={lesson.withdrawn ? 'withdrawn' : lesson.status} />}
         actions={
           <Button asChild variant="tertiary">
             <Link href={contentPaths.preview(lesson.id)}>{t.editor.preview_}</Link>
@@ -39,6 +40,9 @@ function LessonHubScreen({ lesson, current, files, exam, children }: LessonHubSc
         }
       />
       <LessonTabs lessonId={lesson.id} current={current} files={files} exam={exam} />
+      {lesson.withdrawn ? (
+        <WithdrawnNotice withdrawn={lesson.withdrawn} note={t.withdrawn.lessonNote} />
+      ) : null}
       <section aria-label={t.hub.tabs[current]} className="flex max-w-[880px] flex-col gap-6">
         {children}
       </section>

@@ -8,6 +8,7 @@ import { labSlugSchema } from '../labs/index.ts';
 import { POOL_SLOT_MAX, unevenSlots } from '../pools/index.ts';
 import { lessonMistakesSchema } from './mistakes.ts';
 import { authoredQuestionSchema } from './question.ts';
+import { withdrawnSchema } from './withdrawn.ts';
 
 export const LESSON_PACK_FORMAT = 'ig-skool/lesson-pack';
 export const LESSON_PACK_VERSION = 1;
@@ -110,6 +111,8 @@ export const lessonPackSchema = z
        * questions, and it has no quiz or exam until the flag is removed.
        */
       coming_soon: z.boolean().optional(),
+      /** Taken out of what kids see, by the books (docs/adr/0129). */
+      withdrawn: withdrawnSchema.optional(),
     }),
     questions: packQuestionsSchema,
     quiz: packQuizSchema.optional(),

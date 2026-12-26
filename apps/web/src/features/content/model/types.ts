@@ -1,6 +1,6 @@
 // The content tree as the panel shows it. Rows come from api/queries.ts.
 
-import type { Database } from '@ig-skool/shared';
+import type { Database, Withdrawn } from '@ig-skool/shared';
 
 import type { ContentResult } from './result';
 import type {
@@ -61,6 +61,8 @@ export interface LessonSummary {
   comingSoon?: boolean;
   /** Open to every kid, also without Pro (docs/adr/0127); a lesson is Pro until marked. */
   free?: boolean;
+  /** Why and when its file in the repository took it out (docs/adr/0129); null when it is not. */
+  withdrawn?: Withdrawn | null;
 }
 
 /** The end-of-unit test of a section (W66c): an exam of the section, not of a lesson. */
@@ -69,6 +71,8 @@ export interface SectionUnitTest {
   title: string;
   published: boolean;
   questionCount: number;
+  /** As for a lesson (docs/adr/0129). */
+  withdrawn?: Withdrawn | null;
   /** The exam in the builder; set by the route (docs/adr/0053), null when it has no link. */
   href: string | null;
 }
@@ -121,6 +125,8 @@ export interface LessonDetail {
   video: LessonVideo | null;
   /** Open to every kid, also without Pro (docs/adr/0127). */
   free?: boolean;
+  /** Why and when its file in the repository took it out (docs/adr/0129). */
+  withdrawn?: Withdrawn | null;
 }
 
 /** What a screen needs for the Free and Pro labels (docs/adr/0127). */

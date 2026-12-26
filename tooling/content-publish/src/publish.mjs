@@ -8,6 +8,8 @@
 //      frame and keeps no English track, adr 0052)
 //   6. publish the lessons whose every part is in place (only with --publish); a lesson staff set
 //      back to draft stays hidden until its pack or video changes (the server decides, adr 0057)
+//      A lesson whose pack carries `withdrawn` (adr 0129) is only withdrawn: a draft nobody can
+//      publish, with no import and no video, until a run finds its pack without the marker
 //   7. import each unit's unit-test.json; published once all its lessons are (adr 0067)
 // A lesson that fails is reported and left as it was; the others go on. Running again is safe:
 // unchanged parts are skipped by their hashes.
@@ -83,6 +85,40 @@ export async function readLesson(lesson, config) {
   return request;
 }
 
+/** The `withdrawn` marker of a lesson's request (adr 0129), or null. */
+export function withdrawnOf(request) {
+  return JSON.parse(request.pack_text).lesson.withdrawn ?? null;
+}
+
+/** True when the project holds exactly this marker. */
+export const sameMarker = (held, marker) =>
+  Boolean(held) && held.reason === marker.reason && held.date === marker.date;
+
+/**
+ * Withdraws the lessons whose packs carry the marker, first of all, and answers them. One the
+ * project does not hold is left out of it. Repeating it changes nothing.
+ */
+async function withdrawLessons(lessons, { requests, state, project, options, note, fail, log }) {
+  const withdrawn = lessons.filter((l) => withdrawnOf(requests.get(l.key)));
+  for (const l of withdrawn) {
+    const marker = withdrawnOf(requests.get(l.key));
+    const held = state.get(l.key);
+    log(`publish.withdrawn ${l.key} date=${marker.date} reason=${JSON.stringify(marker.reason)}`);
+    if (!held) note(l, 'lesson=withdrawn(not_on_this_project)');
+    else if (sameMarker(held.withdrawn, marker)) note(l, 'lesson=withdrawn');
+    else if (options.plan || !options.publish) note(l, 'lesson=would_withdraw');
+    else {
+      try {
+        await project.call({ kind: 'withdraw', source_key: l.key, withdrawn: marker });
+        note(l, 'lesson=withdrawn_now');
+      } catch (e) {
+        fail(l, 'withdraw', e);
+      }
+    }
+  }
+  return new Set(withdrawn.map((l) => l.key));
+}
+
 /** The covers of a recap request (adr 0112), or null for a one-topic lesson. */
 export function coversOf(request) {
   const lesson = JSON.parse(request.pack_text).lesson;
@@ -149,7 +185,9 @@ export async function run(lessons, deps, options) {
     log(`publish.failed ${l.key} ${r.failed}`);
   };
   const live = lessons.filter((l) => !report.get(l.key).failed);
-  const ok = () => live.filter((l) => !report.get(l.key).failed);
+  let out = new Set();
+  /** The lessons that go on: not failed, and not withdrawn. */
+  const ok = () => live.filter((l) => !report.get(l.key).failed && !out.has(l.key));
 
   // 1. Read
   const requests = new Map();
@@ -172,6 +210,8 @@ export async function run(lessons, deps, options) {
 
   for (const line of courseLines(lessons, deps.config)) log(line);
 
+  out = await withdrawLessons(ok(), { requests, state, project, options, note, fail, log });
+
   // 3. Import. Recap items go last, and a recap's hash names which of its lessons exist, so a
   //    lesson imported later sends its recap again and the covers follow (adr 0112).
   const imported = new Set();
@@ -180,7 +220,9 @@ export async function run(lessons, deps, options) {
       requests.get(l.key),
       (key) => Boolean(state.get(key)) || imported.has(key),
     );
-    if (state.get(l.key)?.pack_hash === request.pack_hash) {
+    const held = state.get(l.key);
+    // A lesson that was withdrawn and whose pack has no marker now is imported again, which ends it.
+    if (held?.pack_hash === request.pack_hash && !held.withdrawn) {
       note(l, 'pack=unchanged');
       continue;
     }
@@ -441,6 +483,11 @@ async function uploadVideo(l, file, hash, { project }, note, options) {
 export function summaryNotes(report) {
   const keys = (step) => report.filter((r) => r.steps.includes(step)).map((r) => r.key);
   const notes = [];
+  const withdrawn = [...keys('lesson=withdrawn_now'), ...keys('test=withdrawn_now')];
+  if (withdrawn.length > 0)
+    notes.push(
+      `Withdrawn by this run: ${withdrawn.join(', ')}. Kids and parents no longer see ${withdrawn.length === 1 ? 'it' : 'them'}; nothing was deleted. The reason is in the log and in the panel. Removing the withdrawn marker from the file publishes it again.`,
+    );
   const hidden = keys('lesson=kept_hidden');
   if (hidden.length > 0)
     notes.push(

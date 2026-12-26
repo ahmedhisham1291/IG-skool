@@ -2,12 +2,14 @@
 // unit-test.json` becomes one exam of the unit's section. A unit is named by its folder key.
 import { z } from 'zod';
 import { LESSON_PACK_MAX_BYTES } from '../lesson-pack/pack.ts';
+import { withdrawnSchema } from '../lesson-pack/withdrawn.ts';
 import { schoolYearSchema } from '../school-year.ts';
 import {
   publishSectionSchema,
   publishSubjectSchema,
   sha256Hex,
   SLUG_SOURCE,
+  withdrawnState,
 } from './content-publish-parts.ts';
 
 /** Most units one unit_test_state request may ask about. */
@@ -38,6 +40,12 @@ export const unitTestRequests = [
     test_text: z.string().min(1).max(LESSON_PACK_MAX_BYTES),
     publish: z.boolean(),
   }),
+  /** The unit's test carries `withdrawn` (docs/adr/0129): off until it is imported without it. */
+  z.strictObject({
+    kind: z.literal('unit_test_withdraw'),
+    unit_key: contentUnitKeySchema,
+    withdrawn: withdrawnSchema,
+  }),
 ] as const;
 
 export const unitTestState = z.object({
@@ -46,6 +54,7 @@ export const unitTestState = z.object({
   /** Null while an import has not finished. */
   test_hash: sha256Hex.nullable(),
   published: z.boolean(),
+  withdrawn: withdrawnState,
 });
 export type UnitTestState = z.infer<typeof unitTestState>;
 
@@ -65,5 +74,10 @@ export const unitTestResponses = [
      * file changes (adr 0074). Absent from a function deployed before that.
      */
     kept_hidden: z.boolean().default(false),
+  }),
+  z.object({
+    kind: z.literal('unit_test_withdraw'),
+    assessment_id: z.uuid(),
+    changed: z.boolean(),
   }),
 ] as const;

@@ -131,6 +131,7 @@ export const states: Shot[] = [
   { name: 'content-subjects-phone', path: '/gallery/content-subjects', viewport: phone },
   { name: 'content-subject-book-phone', path: '/gallery/content-subject-book', viewport: phone },
   { name: 'content-lesson-placed', path: '/gallery/content-lesson-placed' },
+  { name: 'content-lesson-withdrawn', path: '/gallery/content-lesson-withdrawn' },
   { name: 'classes-teacher-empty', path: '/gallery/classes-teacher-empty' },
   { name: 'class-progress-empty', path: '/gallery/class-progress-empty' },
   { name: 'class-loading', path: '/gallery/class-loading' },

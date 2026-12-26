@@ -1,6 +1,6 @@
 // The data content-publish needs for unit tests (W66c, docs/adr/0067). `supabase_unit_tests.ts`
 // implements it with the service role; `testing/fake_unit_tests.ts` in memory.
-import type { Json } from '@ig-skool/shared';
+import type { Json, Withdrawn } from '@ig-skool/shared';
 
 /** A content_unit_tests row with its exam's published flag. */
 export interface UnitTestRow {
@@ -8,6 +8,8 @@ export interface UnitTestRow {
   assessment_id: string;
   test_hash: string | null;
   published: boolean;
+  /** The marker of adr 0129, or null. */
+  withdrawn: Withdrawn | null;
 }
 
 /** One item of a unit test as sync_unit_test takes it. */
@@ -32,4 +34,8 @@ export interface UnitTestStore {
    * the test still unpublished: staff hid it and its file is the one last live (adr 0074).
    */
   publishUnitTest(assessmentId: string): Promise<number>;
+  /** withdraw_unit_test: off with this marker, logged; false when it already had it (adr 0129). */
+  withdraw(assessmentId: string, withdrawn: Withdrawn): Promise<boolean>;
+  /** restore_unit_test: the marker taken off and logged; false when there was none. */
+  endWithdrawal(assessmentId: string): Promise<boolean>;
 }

@@ -5,6 +5,7 @@ import 'server-only';
 import { AppError, groupSlots } from '@ig-skool/shared';
 
 import { getCurrentStaff } from '@/lib/access';
+import { withdrawnOf } from '@/lib/data/withdrawn';
 import { freePeriodOn } from '@/lib/free-period';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { countBooks } from '../model/books';
@@ -22,10 +23,18 @@ import { groupByBook } from '../model/units';
 
 function fail(error: { code?: string }): never {
   const failure = failureFrom(error);
-  throw new AppError(failure === 'slug_taken' ? 'conflict' : failure, 'Content read failed');
+  throw new AppError(
+    failure === 'slug_taken' || failure === 'withdrawn' ? 'conflict' : failure,
+    'Content read failed',
+  );
 }
 
 const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
+
+/** The sections with the lessons that count: not a withdrawn one (docs/adr/0129). */
+const counted = <L extends { withdrawn_on: string | null }, S extends { lessons: L[] }>(
+  sections: S[],
+) => sections.map((s) => ({ ...s, lessons: s.lessons.filter((l) => !l.withdrawn_on) }));
 
 /** Every subject in order, with its books and how many sections and lessons it holds. */
 export async function listSubjects(): Promise<SubjectSummary[]> {
@@ -33,7 +42,7 @@ export async function listSubjects(): Promise<SubjectSummary[]> {
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, school_year, position, published, sections(title, book, position, lessons(id))',
+      'id, slug, title, school_year, position, published, sections(title, book, position, lessons(id, withdrawn_on))',
     )
     .order('position')
     .order('created_at');
@@ -45,8 +54,8 @@ export async function listSubjects(): Promise<SubjectSummary[]> {
     schoolYear: s.school_year,
     published: s.published,
     sectionCount: s.sections.length,
-    lessonCount: s.sections.reduce((sum, section) => sum + section.lessons.length, 0),
-    books: countBooks(s.sections),
+    lessonCount: counted(s.sections).reduce((sum, section) => sum + section.lessons.length, 0),
+    books: countBooks(counted(s.sections)),
   }));
 }
 
@@ -58,6 +67,8 @@ function unitTestOf(
     kind: string;
     lesson_id: string | null;
     published: boolean;
+    withdrawn_reason: string | null;
+    withdrawn_on: string | null;
     assessment_questions: {
       question_id: string;
       position: number;
@@ -76,6 +87,7 @@ function unitTestOf(
     questionCount: groupSlots(row.assessment_questions.map((q) => ({ ...q, id: q.question_id })))
       .length,
     href: null,
+    withdrawn: withdrawnOf(row),
   };
 }
 
@@ -85,7 +97,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, is_free, updated_at, kind, completable, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, assessment_questions(question_id, position, marks, slot)))',
+      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, is_free, updated_at, kind, withdrawn_reason, withdrawn_on, completable, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, withdrawn_reason, withdrawn_on, assessment_questions(question_id, position, marks, slot)))',
     )
     .eq('id', id)
     .maybeSingle();
@@ -117,6 +129,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
       alsoIn: alsoIn(lesson.lesson_placements),
       free: lesson.is_free,
       comingSoon: lesson.kind === 'lesson' && lesson.completable === false,
+      withdrawn: withdrawnOf(lesson),
     })),
     unitTest: unitTestOf(section.assessments),
   }));
@@ -126,7 +139,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
     title: data.title,
     schoolYear: data.school_year,
     published: data.published,
-    books: countBooks(data.sections),
+    books: countBooks(counted(data.sections)),
     sections,
   };
 }
@@ -143,7 +156,7 @@ export async function getLesson(id: string): Promise<LessonDetail | null> {
   const { data, error } = await supabase
     .from('lessons')
     .select(
-      'id, title, summary, notes_md, kind, lab_slug, status, is_free, published_at, updated_at, sections(id, title, book, published, subjects(id, title, published)), lesson_placements(sections(id, title, book, position, published)), lesson_videos(status, duration_s)',
+      'id, title, summary, notes_md, kind, lab_slug, status, is_free, withdrawn_reason, withdrawn_on, published_at, updated_at, sections(id, title, book, published, subjects(id, title, published)), lesson_placements(sections(id, title, book, position, published)), lesson_videos(status, duration_s)',
     )
     .eq('id', id)
     .maybeSingle();
@@ -162,6 +175,7 @@ export async function getLesson(id: string): Promise<LessonDetail | null> {
     labSlug: data.lab_slug,
     status: data.status,
     free: data.is_free,
+    withdrawn: withdrawnOf(data),
     publishedAt: data.published_at,
     updatedAt: data.updated_at,
     parentsPublished: section.published && subject.published,

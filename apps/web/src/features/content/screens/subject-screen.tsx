@@ -65,7 +65,10 @@ function SubjectScreen({ subject, book = null, actions, access }: SubjectScreenP
   // Only a part of the subject is on screen: the actions of the whole subject are kept off it.
   const partial = sections.length < subject.sections.length;
   const year = t.forms.year(subject.schoolYear);
-  const lessonCount = sections.reduce((sum, s) => sum + s.lessons.length, 0);
+  const lessonCount = sections.reduce(
+    (sum, s) => sum + s.lessons.filter((l) => !l.withdrawn).length,
+    0,
+  );
   const openAddSection = () => setDialog({ type: 'add-section' });
 
   return (

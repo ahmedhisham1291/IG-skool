@@ -28,6 +28,8 @@ const lesson = (id: string, position: number, placedIn: string[] = []) => ({
   status: 'published',
   updated_at: '2026-12-19T10:00:00Z',
   lesson_videos: null,
+  withdrawn_reason: null as string | null,
+  withdrawn_on: null as string | null,
   lesson_placements: placedIn.map((section_id) => ({ section_id })),
 });
 const unit = (
@@ -71,6 +73,23 @@ describe('listSubjects', () => {
       { title: 'Learner 9', sectionCount: 1, lessonCount: 1 },
     ]);
     expect(plain).toMatchObject({ sectionCount: 1, lessonCount: 1, books: [] });
+  });
+
+  it('does not count a withdrawn lesson, which the tree still lists with its reason', async () => {
+    const reason = 'Learner 8, 7.6, page 160';
+    const gone = { ...lesson('c', 2), withdrawn_reason: reason, withdrawn_on: '2026-12-26' };
+    const one = subject([unit('f', 'Fractions', 'Learner 8', 1, [lesson('b', 1), gone])]);
+    rows = [one];
+    row = one;
+    const [counted] = await listSubjects();
+    expect(counted?.lessonCount).toBe(1);
+    expect(counted?.books[0]?.lessonCount).toBe(1);
+    const tree = await getSubjectTree('subject');
+    expect(tree?.books[0]?.lessonCount).toBe(1);
+    expect(tree?.sections[0]?.lessons.map((l) => l.withdrawn)).toEqual([
+      null,
+      { reason, date: '2026-12-26' },
+    ]);
   });
 });
 

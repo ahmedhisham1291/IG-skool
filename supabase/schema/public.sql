@@ -230,7 +230,9 @@ begin
     from public.attempt_answers aa
     join public.attempts a on a.id = aa.attempt_id
     join public.profiles k on k.id = a.kid_id and k.role = 'kid' and k.deactivated_at is null
-    where aa.is_correct is not null
+    join public.assessments t on t.id = a.assessment_id and t.withdrawn_on is null
+    left join public.lessons tl on tl.id = t.lesson_id
+    where aa.is_correct is not null and tl.withdrawn_on is null
   ),
   counts as (
     select m.question_id, count(*) as answers, count(*) filter (where not m.is_correct) as wrong
@@ -439,8 +441,10 @@ begin
     (select count(distinct x.kid_id) from activity x join kids on kids.id = x.kid_id
       where x.at >= now() - interval '30 days'),
     (select count(*) from public.lesson_progress lp join kids on kids.id = lp.kid_id
+      join public.lessons l on l.id = lp.lesson_id and l.withdrawn_on is null
       where lp.completed_at is not null),
     (select count(*) from public.lesson_progress lp join kids on kids.id = lp.kid_id
+      join public.lessons l on l.id = lp.lesson_id and l.withdrawn_on is null
       where lp.completed_at >= now() - interval '30 days'),
     (select round(avg(b.pct), 1) from best b);
 end;
@@ -1369,12 +1373,17 @@ CREATE TABLE IF NOT EXISTS "public"."assessments" (
     "published" boolean DEFAULT false NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "withdrawn_reason" "text",
+    "withdrawn_on" "date",
     CONSTRAINT "assessments_exam_limits" CHECK ((("kind" = 'quiz'::"public"."assessment_kind") OR (("time_limit_s" IS NOT NULL) AND ("max_attempts" IS NOT NULL)))),
     CONSTRAINT "assessments_max_attempts_check" CHECK (("max_attempts" > 0)),
     CONSTRAINT "assessments_one_parent" CHECK (("num_nonnulls"("lesson_id", "section_id") <= 1)),
     CONSTRAINT "assessments_quiz_unlimited" CHECK ((("kind" = 'exam'::"public"."assessment_kind") OR ("max_attempts" IS NULL))),
     CONSTRAINT "assessments_time_limit_s_check" CHECK (("time_limit_s" > 0)),
-    CONSTRAINT "assessments_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 160)))
+    CONSTRAINT "assessments_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 160))),
+    CONSTRAINT "assessments_withdrawn_is_hidden" CHECK ((("withdrawn_on" IS NULL) OR (NOT "published"))),
+    CONSTRAINT "assessments_withdrawn_reason_length" CHECK ((("char_length"("withdrawn_reason") >= 1) AND ("char_length"("withdrawn_reason") <= 300))),
+    CONSTRAINT "assessments_withdrawn_whole" CHECK ((("withdrawn_on" IS NULL) = ("withdrawn_reason" IS NULL)))
 );
 
 
@@ -1382,6 +1391,10 @@ ALTER TABLE "public"."assessments" OWNER TO "postgres";
 
 
 COMMENT ON COLUMN "public"."assessments"."max_attempts" IS 'Exams only; quizzes have unlimited tries (null).';
+
+
+
+COMMENT ON COLUMN "public"."assessments"."withdrawn_on" IS 'Set while the unit''s unit-test.json carries `withdrawn` (adr 0129): the exam stays unpublished. Written only by content-publish.';
 
 
 
@@ -1488,11 +1501,16 @@ CREATE TABLE IF NOT EXISTS "public"."lessons" (
     "kind" "text" DEFAULT 'lesson'::"text" NOT NULL,
     "mistakes" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
     "is_free" boolean DEFAULT false NOT NULL,
+    "withdrawn_reason" "text",
+    "withdrawn_on" "date",
     CONSTRAINT "lessons_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'recap'::"text"]))),
     CONSTRAINT "lessons_lab_slug_format" CHECK ((("char_length"("lab_slug") <= 80) AND ("lab_slug" ~ '^y(7|8|9|10|11|12)-[a-z0-9]+(-[a-z0-9]+)*$'::"text"))),
     CONSTRAINT "lessons_mistakes_check" CHECK ("public"."lesson_mistakes_ok"("mistakes")),
     CONSTRAINT "lessons_recap_title_check" CHECK ((("kind" <> 'recap'::"text") OR ("title" ~~ 'Recap: %'::"text"))),
-    CONSTRAINT "lessons_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 160)))
+    CONSTRAINT "lessons_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 160))),
+    CONSTRAINT "lessons_withdrawn_is_draft" CHECK ((("withdrawn_on" IS NULL) OR ("status" = 'draft'::"public"."lesson_status"))),
+    CONSTRAINT "lessons_withdrawn_reason_length" CHECK ((("char_length"("withdrawn_reason") >= 1) AND ("char_length"("withdrawn_reason") <= 300))),
+    CONSTRAINT "lessons_withdrawn_whole" CHECK ((("withdrawn_on" IS NULL) = ("withdrawn_reason" IS NULL)))
 );
 
 
@@ -1512,6 +1530,10 @@ COMMENT ON COLUMN "public"."lessons"."mistakes" IS 'Common mistakes of the lesso
 
 
 COMMENT ON COLUMN "public"."lessons"."is_free" IS 'Open to every kid without Pro once free_period is off (adr 0127). Set by an admin only.';
+
+
+
+COMMENT ON COLUMN "public"."lessons"."withdrawn_on" IS 'Set while the lesson''s pack.json carries `withdrawn` (adr 0129): the lesson stays a draft. Written only by content-publish.';
 
 
 
@@ -2211,6 +2233,32 @@ $_$;
 
 
 ALTER FUNCTION "public"."guard_kid_auth_user"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."guard_withdrawn"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_old jsonb := case when tg_op = 'UPDATE' then to_jsonb(old) else '{}'::jsonb end;
+  v_new jsonb := to_jsonb(new);
+begin
+  if current_user in ('authenticated', 'anon') then
+    if (v_new ->> 'withdrawn_on') is distinct from (v_old ->> 'withdrawn_on')
+      or (v_new ->> 'withdrawn_reason') is distinct from (v_old ->> 'withdrawn_reason') then
+      raise exception 'only the publishing pipeline withdraws content' using errcode = '42501';
+    end if;
+    if new.withdrawn_on is not null
+      and (v_new ->> 'status' = 'published' or v_new ->> 'published' = 'true') then
+      raise exception 'this content is withdrawn in the repository' using errcode = 'IG004';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."guard_withdrawn"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."handle_new_user"() RETURNS "trigger"
@@ -3124,6 +3172,7 @@ CREATE OR REPLACE FUNCTION "public"."my_notifications"("p_limit" integer DEFAULT
 #variable_conflict use_column
 declare
   v_user uuid := public.assert_strong_user();
+  v_withdrawn text[] := public.withdrawn_lesson_ids();
 begin
   if p_limit is null or p_limit < 1 or p_limit > 100 then
     raise exception 'p_limit must be between 1 and 100' using errcode = '22023';
@@ -3132,6 +3181,7 @@ begin
     select n.id, n.kind, n.title, n.body, n.data, n.read_at, n.created_at
     from public.notifications n
     where n.user_id = v_user and (p_before is null or n.created_at < p_before)
+      and coalesce(n.data ->> 'lesson_id', '') <> all (v_withdrawn)
     order by n.created_at desc, n.id desc
     limit p_limit;
 end;
@@ -3472,6 +3522,9 @@ begin
   if not found then
     raise exception 'content source not found' using errcode = 'P0002';
   end if;
+  if exists (select 1 from public.lessons l where l.id = p_lesson_id and l.withdrawn_on is not null) then
+    return 'withdrawn';
+  end if;
   if v_source.pack_hash is null then
     raise exception 'the import of this lesson has not finished' using errcode = '55000';
   end if;
@@ -3533,11 +3586,14 @@ begin
   end if;
   select u.* into v_known from public.content_unit_tests u
   where u.assessment_id = p_assessment_id for update;
+  if exists (select 1 from public.assessments a where a.id = p_assessment_id and a.withdrawn_on is not null) then
+    return 0;
+  end if;
   select count(*) filter (where l.status <> 'published') + case when count(*) = 0 then 1 else 0 end
   into v_waiting
   from public.lessons l
-  where l.section_id = v_section
-    or l.id in (select p.lesson_id from public.lesson_placements p where p.section_id = v_section);
+  where l.withdrawn_on is null and (l.section_id = v_section
+    or l.id in (select p.lesson_id from public.lesson_placements p where p.section_id = v_section));
   if v_waiting = 0 then
     if not v_published and v_known.published_test_hash is not null
       and v_known.published_test_hash = v_known.test_hash then
@@ -3984,6 +4040,29 @@ $$;
 ALTER FUNCTION "public"."require_admin"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_lesson public.lessons;
+begin
+  select l.* into v_lesson from public.lessons l where l.id = p_lesson_id for update;
+  if v_lesson.withdrawn_on is null then
+    return false;
+  end if;
+  update public.lessons set withdrawn_reason = null, withdrawn_on = null where id = p_lesson_id;
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (null, 'content.lesson_withdrawal_ended', 'lesson', p_lesson_id::text, jsonb_build_object(
+    'reason', v_lesson.withdrawn_reason, 'date', v_lesson.withdrawn_on));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."restore_kid_code"("p_code" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -4005,6 +4084,30 @@ $$;
 
 
 ALTER FUNCTION "public"."restore_kid_code"("p_code" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."restore_unit_test"("p_assessment_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_test public.assessments;
+begin
+  select a.* into v_test from public.assessments a
+  where a.id = p_assessment_id and a.kind = 'exam' and a.lesson_id is null for update;
+  if v_test.withdrawn_on is null then
+    return false;
+  end if;
+  update public.assessments set withdrawn_reason = null, withdrawn_on = null where id = p_assessment_id;
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (null, 'content.unit_test_withdrawal_ended', 'assessment', p_assessment_id::text,
+    jsonb_build_object('reason', v_test.withdrawn_reason, 'date', v_test.withdrawn_on));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."restore_unit_test"("p_assessment_id" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."revoke_sessions"("p_user" "uuid", "p_keep" "uuid" DEFAULT NULL::"uuid") RETURNS integer
@@ -4419,8 +4522,8 @@ CREATE OR REPLACE FUNCTION "public"."section_is_free"("p_section" "uuid") RETURN
   select coalesce(bool_and(l.is_free), false)
   from public.lessons l
   join public.v_completable_lessons c on c.lesson_id = l.id
-  where l.section_id = p_section
-    or exists (select 1 from public.lesson_placements lp where lp.lesson_id = l.id and lp.section_id = p_section)
+  where l.withdrawn_on is null and (l.section_id = p_section
+    or exists (select 1 from public.lesson_placements lp where lp.lesson_id = l.id and lp.section_id = p_section))
 $$;
 
 
@@ -4882,8 +4985,11 @@ CREATE OR REPLACE FUNCTION "public"."unread_notification_count"() RETURNS intege
     AS $$
 declare
   v_user uuid := public.assert_strong_user();
+  v_withdrawn text[] := public.withdrawn_lesson_ids();
 begin
-  return (select count(*)::integer from public.notifications n where n.user_id = v_user and n.read_at is null);
+  return (select count(*)::integer from public.notifications n
+    where n.user_id = v_user and n.read_at is null
+      and coalesce(n.data ->> 'lesson_id', '') <> all (v_withdrawn));
 end;
 $$;
 
@@ -5356,6 +5462,88 @@ $$;
 
 
 ALTER FUNCTION "public"."weekly_report_candidates"("p_week" "date", "p_limit" integer) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."withdraw_content_lesson"("p_lesson_id" "uuid", "p_reason" "text", "p_on" "date") RETURNS boolean
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_lesson public.lessons;
+  v_key text;
+begin
+  select l.* into v_lesson from public.lessons l where l.id = p_lesson_id for update;
+  select s.source_key into v_key from public.content_sources s
+  where s.lesson_id = p_lesson_id for update;
+  if v_key is null then
+    raise exception 'content source not found' using errcode = 'P0002';
+  end if;
+  if p_reason is null or p_on is null then
+    raise exception 'a withdrawal needs a reason and a date' using errcode = '22023';
+  end if;
+  if v_lesson.withdrawn_on = p_on and v_lesson.withdrawn_reason = p_reason then
+    return false;
+  end if;
+  update public.lessons set status = 'draft', withdrawn_reason = p_reason, withdrawn_on = p_on
+  where id = p_lesson_id;
+  update public.content_sources set published_pack_hash = null, published_video_hash = null
+  where source_key = v_key;
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (null, 'content.lesson_withdrawn', 'lesson', p_lesson_id::text, jsonb_build_object(
+    'source', v_key, 'reason', p_reason, 'date', p_on, 'was', v_lesson.status));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."withdraw_content_lesson"("p_lesson_id" "uuid", "p_reason" "text", "p_on" "date") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."withdraw_unit_test"("p_assessment_id" "uuid", "p_reason" "text", "p_on" "date") RETURNS boolean
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_test public.assessments;
+  v_key text;
+begin
+  select a.* into v_test from public.assessments a
+  where a.id = p_assessment_id and a.kind = 'exam' and a.lesson_id is null for update;
+  select u.unit_key into v_key from public.content_unit_tests u
+  where u.assessment_id = v_test.id for update;
+  if v_key is null then
+    raise exception 'not a unit test' using errcode = 'P0002';
+  end if;
+  if p_reason is null or p_on is null then
+    raise exception 'a withdrawal needs a reason and a date' using errcode = '22023';
+  end if;
+  if v_test.withdrawn_on = p_on and v_test.withdrawn_reason = p_reason then
+    return false;
+  end if;
+  update public.assessments set published = false, withdrawn_reason = p_reason, withdrawn_on = p_on
+  where id = p_assessment_id;
+  update public.content_unit_tests set published_test_hash = null where unit_key = v_key;
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (null, 'content.unit_test_withdrawn', 'assessment', p_assessment_id::text, jsonb_build_object(
+    'source', v_key, 'reason', p_reason, 'date', p_on, 'was_published', v_test.published));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."withdraw_unit_test"("p_assessment_id" "uuid", "p_reason" "text", "p_on" "date") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."withdrawn_lesson_ids"() RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select array(select l.id::text from public.lessons l
+    where l.withdrawn_on is not null and public.strong_session())
+$$;
+
+
+ALTER FUNCTION "public"."withdrawn_lesson_ids"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."year_allows_lesson"("user" "uuid", "lesson" "uuid") RETURNS boolean
@@ -6748,6 +6936,10 @@ CREATE OR REPLACE TRIGGER "assessments_exam_defaults" BEFORE INSERT OR UPDATE ON
 
 
 
+CREATE OR REPLACE TRIGGER "assessments_guard_withdrawn" BEFORE INSERT OR UPDATE ON "public"."assessments" FOR EACH ROW EXECUTE FUNCTION "public"."guard_withdrawn"();
+
+
+
 CREATE CONSTRAINT TRIGGER "assessments_key_revealed" AFTER INSERT OR UPDATE OF "published", "kind" ON "public"."assessments" DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION "public"."check_exam_key_revealed"();
 
 
@@ -6849,6 +7041,10 @@ CREATE OR REPLACE TRIGGER "lessons_free_by_admin_insert" BEFORE INSERT ON "publi
 
 
 CREATE OR REPLACE TRIGGER "lessons_free_by_admin_update" BEFORE UPDATE OF "is_free" ON "public"."lessons" FOR EACH ROW WHEN (("new"."is_free" IS DISTINCT FROM "old"."is_free")) EXECUTE FUNCTION "public"."lesson_free_by_admin"();
+
+
+
+CREATE OR REPLACE TRIGGER "lessons_guard_withdrawn" BEFORE INSERT OR UPDATE ON "public"."lessons" FOR EACH ROW EXECUTE FUNCTION "public"."guard_withdrawn"();
 
 
 
@@ -8325,6 +8521,11 @@ GRANT ALL ON FUNCTION "public"."guard_kid_auth_user"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."guard_withdrawn"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."guard_withdrawn"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."handle_new_user"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "service_role";
 
@@ -8677,8 +8878,18 @@ GRANT ALL ON FUNCTION "public"."require_admin"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."restore_kid_code"("p_code" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."restore_kid_code"("p_code" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."restore_unit_test"("p_assessment_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."restore_unit_test"("p_assessment_id" "uuid") TO "service_role";
 
 
 
@@ -8919,6 +9130,22 @@ GRANT ALL ON FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_since"
 
 REVOKE ALL ON FUNCTION "public"."weekly_report_candidates"("p_week" "date", "p_limit" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."weekly_report_candidates"("p_week" "date", "p_limit" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."withdraw_content_lesson"("p_lesson_id" "uuid", "p_reason" "text", "p_on" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."withdraw_content_lesson"("p_lesson_id" "uuid", "p_reason" "text", "p_on" "date") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."withdraw_unit_test"("p_assessment_id" "uuid", "p_reason" "text", "p_on" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."withdraw_unit_test"("p_assessment_id" "uuid", "p_reason" "text", "p_on" "date") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."withdrawn_lesson_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."withdrawn_lesson_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."withdrawn_lesson_ids"() TO "service_role";
 
 
 

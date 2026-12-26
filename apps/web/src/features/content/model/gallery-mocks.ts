@@ -189,6 +189,11 @@ const lessonOf = (n: number, title: string, alsoIn: (typeof l9Fractions)[]) => (
   alsoIn,
 });
 
+const mockWithdrawn = {
+  reason: 'Learner 8, section 7.6, page 160: the book does not teach this.',
+  date: '2026-12-26',
+};
+
 export const mockBooksTree: SubjectTree = {
   id: id(2),
   slug: 'mathematics-year-8',
@@ -205,6 +210,11 @@ export const mockBooksTree: SubjectTree = {
       lessons: [
         lessonOf(50, 'Adding and subtracting fractions', [l9Fractions]),
         lessonOf(51, 'Multiplying a fraction by an integer', []),
+        {
+          ...lessonOf(54, 'Reordering to make wholes', []),
+          status: 'draft',
+          withdrawn: mockWithdrawn,
+        },
       ],
       unitTest: null,
     },
@@ -231,6 +241,17 @@ export const mockPlacedLesson: LessonDetail = {
   publishedAt: at,
   section: l8Fractions,
   alsoIn: [l9Fractions],
+};
+
+/** A lesson its file in the repository withdrew (docs/adr/0129). */
+export const mockWithdrawnLesson: LessonDetail = {
+  ...mockPlacedLesson,
+  id: id(54),
+  title: 'Reordering to make wholes',
+  status: 'draft',
+  publishedAt: null,
+  alsoIn: [],
+  withdrawn: mockWithdrawn,
 };
 
 /** A lesson whose notes are a revision card (docs/adr/0112): formula box and watch out. */
