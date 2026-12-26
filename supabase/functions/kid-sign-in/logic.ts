@@ -122,6 +122,15 @@ async function afterSignIn(
   );
 }
 
+/** Ends a session whose tokens the kid never gets; a failure is logged, the token never. */
+async function endUnused(ctx: PublicCtx, accessToken: string): Promise<void> {
+  try {
+    await ctx.sessions.end(accessToken);
+  } catch (error) {
+    ctx.log.error('kid-sign-in.end_session_failed', { ...safeFailure(error) });
+  }
+}
+
 function invalid(): AppError {
   return new AppError('code_invalid');
 }
@@ -156,12 +165,21 @@ export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
       await store.restoreKidCode(match.code_id);
       throw error;
     }
-    const registered = await store.completeKidSignIn({
-      codeId: match.code_id,
-      kidId: match.kid_id,
-      deviceId: device,
-      sessionId: session.sessionId,
-    });
+    let registered;
+    try {
+      registered = await store.completeKidSignIn({
+        codeId: match.code_id,
+        kidId: match.kid_id,
+        deviceId: device,
+        sessionId: session.sessionId,
+      });
+    } catch (error) {
+      // The kid never gets these tokens: end the session and give the code back for the next try.
+      // restore_kid_code() keeps the code used when the registration did commit (its event exists).
+      await endUnused(ctx, session.accessToken);
+      await store.restoreKidCode(match.code_id);
+      throw error;
+    }
     if (!registered) {
       // The family changed while the session was made.
       await ctx.sessions.end(session.accessToken);

@@ -347,3 +347,65 @@ for (const step of ['revoke_sessions', 'audit'] as const) {
     },
   );
 }
+
+Deno.test(
+  'kid-sign-in: a failing registration ends the session and gives the code back',
+  async () => {
+    const env = setup();
+    const code = await codeFor(env);
+    const complete = env.world.completeKidSignIn.bind(env.world);
+    env.world.completeKidSignIn = () => Promise.reject(new Error('a recognisable failure phrase'));
+    const res = await signIn(env, { code, device_id: DEVICE });
+    assert.deepEqual(res.body, { error: { code: 'internal', message: 'internal' } });
+    const made = env.sessions.created[0]!.session;
+    assert.deepEqual(env.sessions.ended, [made.accessToken], 'the session made is ended');
+    assert.equal(env.world.codes[0]?.used_at, null, 'the code still works');
+    assert.equal(env.world.kidSessions.has(IDS.kid2), false);
+    assert.ok(!JSON.stringify(env.errors).includes('recognisable'), 'no message is logged');
+    assertNothingSecretLogged(env, [code, made.accessToken, made.refreshToken]);
+
+    env.world.completeKidSignIn = complete;
+    const again = await signIn(env, { code, device_id: DEVICE });
+    assert.equal(again.status, 200, JSON.stringify(again.body));
+    const second = env.sessions.created[1]!.session;
+    assert.equal(env.world.kidSessions.get(IDS.kid2)?.session_id, second.sessionId);
+  },
+);
+
+Deno.test(
+  'kid-sign-in: a failing registration whose end fails too logs a code, not the token',
+  async () => {
+    const env = setup();
+    const code = await codeFor(env);
+    env.world.completeKidSignIn = () => Promise.reject(new Error('a recognisable failure phrase'));
+    env.sessions.end = () => Promise.reject(new Error('another recognisable phrase'));
+    const res = await signIn(env, { code, device_id: DEVICE });
+    assert.deepEqual(res.body, { error: { code: 'internal', message: 'internal' } });
+    assert.equal(env.world.codes[0]?.used_at, null, 'the code still works');
+    assert.deepEqual(env.errors[0], {
+      event: 'kid-sign-in.end_session_failed',
+      data: { name: 'Error', where: 'unknown' },
+    });
+    assert.equal(env.errors[1]?.event, 'kid-sign-in.failed');
+    const made = env.sessions.created[0]!.session;
+    assert.ok(!JSON.stringify(env.errors).includes('recognisable'), 'no message is logged');
+    assertNothingSecretLogged(env, [code, made.accessToken, made.refreshToken]);
+  },
+);
+
+Deno.test(
+  'kid-sign-in: a registration that committed but lost its answer keeps the code used',
+  async () => {
+    const env = setup();
+    const code = await codeFor(env);
+    const complete = env.world.completeKidSignIn.bind(env.world);
+    env.world.completeKidSignIn = async (record) => {
+      await complete(record);
+      throw new Error('a recognisable failure phrase');
+    };
+    const res = await signIn(env, { code, device_id: DEVICE });
+    assert.equal(res.body.error?.code, 'internal');
+    assert.ok(env.world.codes[0]?.used_at, 'the parent was told; the code is not handed back');
+    assert.equal(env.sessions.ended.length, 1);
+  },
+);

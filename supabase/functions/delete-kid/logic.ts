@@ -18,7 +18,12 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     const kid = await requireOwnKid(store, caller.id, body.kid_id);
     await audit(store, caller, 'kid.delete', 'profiles', kid.id);
     await auth.deleteUser(kid.id);
-    await store.purgeAuthAudit([kid.id]);
+    try {
+      // Auth's audit trail of the kid: the deletion stands without it, and the prune removes it.
+      await store.purgeAuthAudit([kid.id]);
+    } catch (error) {
+      ctx.log.error('delete-kid.purge_failed', { ...safeFailure(error) });
+    }
     try {
       await ctx.billing.recomputeFamily(caller.id);
     } catch (error) {

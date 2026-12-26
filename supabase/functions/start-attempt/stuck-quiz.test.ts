@@ -82,3 +82,37 @@ Deno.test(
     assert.equal(progress()?.completed_at, env.world.clock.toISOString());
   },
 );
+
+// Review of 21 December night: a publish that replaced every drawn question of an open quiz
+// leaves nothing to answer; the attempt counts for nothing and a new one opens.
+for (const answered of [false, true]) {
+  Deno.test(
+    `start-attempt: an open quiz with no drawn question left (${answered ? 'one answer' : 'no answers'}) counts for nothing`,
+    async () => {
+      const env = setup();
+      env.learning.videos.delete(LEARN.lesson1);
+      const first = startAttemptResponse.parse(await start(env, LEARN.quiz1));
+      if (answered) {
+        const res = await answer(env, first.attempt.id, LEARN.qMcq, RIGHT[LEARN.qMcq]);
+        assert.equal(res.status, 200, JSON.stringify(res.body));
+      }
+      env.learning.links.set(LEARN.quiz1, [{ question_id: LEARN.qExact, position: 1, marks: 3 }]);
+
+      const data = startAttemptResponse.parse(await start(env, LEARN.quiz1));
+      const old = env.learning.attempts.find((a) => a.id === first.attempt.id);
+      assert.equal(old?.status, 'expired', 'the empty attempt is no try');
+      assert.ok(!env.learning.attempts.some((a) => a.status === 'submitted'));
+      const progress = env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`);
+      assert.equal(progress?.completed_at ?? null, null, 'the lesson is not completed');
+
+      assert.notEqual(data.attempt.id, first.attempt.id, 'a new attempt is opened');
+      assert.equal(data.resumed, false);
+      assert.equal(data.attempt.status, 'in_progress');
+      assert.deepEqual(
+        data.questions.map((q) => q.question_id),
+        [LEARN.qExact],
+      );
+      assert.deepEqual(data.answered, []);
+    },
+  );
+}

@@ -42,3 +42,18 @@ codes worked. Now `issue_device_code()` and `restore_kid_code()` lock the child'
 (`for no key update`) first, a unique index `device_codes_one_unused_per_kid` holds the rule (the
 migration first keeps each child's newest unused code), and `restore_kid_code()` leaves a code used
 when the child has a newer unused one: the code the parent made last is the one that works.
+
+## Addendum, 21 December 2026 (night): a registration that fails
+
+- When `complete_kid_sign_in()` throws (a database error or a timeout), `kid-sign-in` ends the
+  session it just made (best effort: a failure is logged as `kid-sign-in.end_session_failed` with
+  the error's class and step, never the token), gives the code back with `restore_kid_code()` and
+  answers `internal`, as after an Auth failure. The same code then works on the next try within its
+  10 minutes. As in that branch, the wrong-code slots claimed for the call are not given back: they
+  are released only when a sign-in succeeds.
+- If the registration committed and only its answer was lost, `restore_kid_code()` leaves the code
+  used: the `kid_signed_in` event of that code exists (it is written in the same transaction and
+  kept at least 7 days, far longer than a code lives). It also never hands back a code the parent
+  replaced (a newer unused code exists). A code the parent cancelled while the call was in flight
+  is given back only when the registration did not commit, exactly as after an Auth failure;
+  `kid_sessions` then names no session of this call, and the ended session reaches nothing.
