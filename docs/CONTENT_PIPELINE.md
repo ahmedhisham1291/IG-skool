@@ -258,7 +258,8 @@ repository.
 
 "Publish lessons" only ever writes to the test project. The production project gets lessons from
 **"Publish lessons to production"** (`.github/workflows/publish-lessons-production.yml`,
-docs/adr/0060): started by hand from `main`, with `production` typed in its `confirm` box, in the
+docs/adr/0060): started by "Production follows test" once test has the lessons from a green run and
+CI passed (docs/adr/0121), or by hand from `main` with `production` typed in its `confirm` box, in the
 GitHub environment `production` (its own token, `SUPABASE_PRODUCTION_ACCESS_TOKEN`). Both
 workflows run the same steps (`.github/actions/publish-lessons`) and share the narration and render
 cache. Differences:
@@ -278,7 +279,8 @@ cache. Differences:
   environment" run lacks a server change of that commit): run **"Production environment"**
   (branch `main`, confirm `production`), wait until it is green, then run this workflow again.
   When GitHub could not be read it refuses too, and says so: start the run again.
-- Merges never start it: run it after lessons change.
+- It starts by itself only while the repository variable `PRODUCTION_PANEL_URL` is set, always for
+  every lesson and never with the voice API; otherwise run it after lessons change.
 
 The production Mux keys go into the GitHub environment `production` and reach the project through
 the "Production environment" workflow (docs/PRODUCTION_ENVIRONMENT.md); use a separate Mux

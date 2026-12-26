@@ -1,9 +1,11 @@
 # Puts the lessons of content/ on the PRODUCTION project (docs/CONTENT_PIPELINE.md, "Production";
-# docs/adr/0060). Started by hand only, from main, after typing "production": a merge never
-# publishes to production. It first copies the kept narration recordings from the test project
-# (read only), so production videos get the same voice without spending ElevenLabs credits.
-# Lessons are never published here without a ready video.
+# docs/adr/0060). Started by "Production follows test" once the lessons reached test and CI passed
+# (docs/adr/0121), or by hand from main after typing "production". It first copies the kept
+# narration recordings from the test project (read only), so production videos get the same voice
+# without spending ElevenLabs credits. Lessons are never published here without a ready video.
 name: Publish lessons to production
+# "Production follows test" reads this title to know which runs sent every lesson.
+run-name: "Publish lessons to production: ${{ inputs.confirm == 'production' && inputs.lessons == '' && !inputs.dry_run && 'every lesson' || 'some lessons, or a dry run' }}"
 
 on:
   workflow_dispatch:
@@ -31,6 +33,10 @@ on:
         required: false
         type: boolean
         default: false
+      commit:
+        description: Leave empty (filled by the automatic runs, which stop when main has moved past it)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -43,7 +49,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (inputs.commit == '' || inputs.commit == github.sha)
     runs-on: ubuntu-24.04
     # A rich video takes about an hour to draw on the runner (docs/adr/0116). The run key
     # lasts 180 minutes, the longest the database allows (content_publish_tokens_short).

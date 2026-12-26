@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { discover } from '../src/lessons.mjs';
 import { MockProject } from '../src/project.mjs';
-import { run, summaryNotes, tracksNote, voiceLabel } from '../src/publish.mjs';
+import { run, summaryNotes, tracksNote, unfinishedVideos, voiceLabel } from '../src/publish.mjs';
 import { judge } from '../src/video.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -59,6 +59,49 @@ test('a first run imports, uploads and publishes; a second run changes nothing',
   assert.deepEqual(steps(second), ['pack=unchanged', 'video=unchanged', 'lesson=published']);
   assert.equal(renders.length, 1, 'rendered once');
   assert.equal(deps.project.calls.filter((k) => k === 'import').length, imported, 'imported once');
+});
+
+test('production catches up after missed runs, with the videos the test runs drew', async () => {
+  const { dir, lessons: first, deps, renders } = await setup();
+  const other = 'content/year-8/01-integers/1-4-indices';
+  await cp(path.join(repo, other), path.join(dir, other), { recursive: true });
+  const lessons = discover(path.join(dir, 'content'));
+  assert.equal(lessons.length, 2);
+  const production = { ...deps, project: new MockProject() };
+  // Test got both lessons, then a change of each in its own merge; production had only the first.
+  await run(first, production, { publish: true });
+  await run(lessons, deps, { publish: true });
+  for (const [i, lesson] of lessons.entries()) {
+    const file = path.join(lesson.dir, i === 0 ? 'pack.json' : 'video/script.md');
+    const text = await readFile(file, 'utf8');
+    if (i === 0) {
+      const pack = JSON.parse(text);
+      pack.lesson.summary = 'A corrected summary.';
+      await writeFile(file, JSON.stringify(pack));
+    } else await writeFile(file, `${text}\n`);
+    await run(lessons, deps, { publish: true });
+  }
+  const drawn = renders.length;
+  const caught = await run(lessons, production, { publish: true });
+  const by = caught.map((r) => r.steps.filter((s) => !s.startsWith('quality=')));
+  assert.deepEqual(by, [
+    ['pack=updated', 'video=unchanged', 'lesson=published'],
+    ['pack=imported', 'video=uploaded', 'lesson=published_now'],
+  ]);
+  assert.equal(renders.length, drawn, 'nothing drawn again for production');
+  assert.equal(production.project.uploads.length, 2, 'each video uploaded once');
+});
+
+test('a video Mux still prepares counts as unfinished; an errored or a ready one does not', () => {
+  const lesson = (key, ...steps) => ({ key, steps, failed: null });
+  const report = [
+    lesson('a', 'video=uploaded', 'video=waiting_for_mux(uploading)'),
+    lesson('b', 'video=replaced', 'video=waiting_for_mux(ready)'),
+    lesson('c', 'video=waiting_for_mux(errored)'),
+    lesson('d', 'video=unchanged', 'lesson=published'),
+    lesson('e', 'video=waiting_for_voice'),
+  ];
+  assert.deepEqual(unfinishedVideos(report), ['a', 'b']);
 });
 
 test('a lesson staff set back to draft stays hidden until its pack changes', async () => {

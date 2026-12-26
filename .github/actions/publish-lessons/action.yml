@@ -118,12 +118,14 @@ runs:
         DRY_RUN: ${{ inputs.dry-run }}
         VOICE_API: ${{ inputs.voice-api }}
         PUBLISH_WITHOUT_VIDEO: ${{ inputs.without-video }}
+        PUBLISH_ENV: ${{ inputs.publish-env }}
         CHROMIUM_PATH: /usr/bin/google-chrome
       run: |
         args=(--publish)
         [ "$DRY_RUN" = true ] && args+=(--plan)
         [ "$VOICE_API" = true ] && args+=(--voice-api)
         [ "$PUBLISH_WITHOUT_VIDEO" = true ] && args+=(--allow-no-video)
+        [ "$PUBLISH_ENV" = production ] && args+=(--videos-must-finish)
         if [ -n "$LESSONS" ]; then
           read -ra chosen <<<"$LESSONS"
           for folder in "${chosen[@]}"; do

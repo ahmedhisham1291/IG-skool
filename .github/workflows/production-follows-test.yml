@@ -1,0 +1,76 @@
+# Lessons (with their videos and labs) and phone app updates follow test to production by
+# themselves (docs/adr/0121). Runs each time a run on main ends that may have changed the answer.
+# While the repository variable PRODUCTION_PANEL_URL is not set (automatic production deploys
+# off) it ends green with a notice. Otherwise scripts/app-update/production-follows-test.mjs
+# decides, for the newest commit of main: test has it from a green run, CI passed, and the
+# production server holds it. Then it starts "Publish lessons to production" (every lesson,
+# recordings copied from test, never the paid voice API) or "App update" for production (which
+# sends nothing while no production build can run the code). It never starts an app build. It
+# holds no secret and runs main's own code.
+name: Production follows test
+
+on:
+  workflow_run:
+    workflows: [Publish lessons, App update, CI, Production environment]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  follow:
+    name: Follow test (${{ matrix.kind }})
+    if: github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [lessons, app]
+    # A newer event sees everything an older one saw, so it takes its place.
+    concurrency:
+      group: production-follows-test-${{ matrix.kind }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      actions: write # starts the production run (workflow_dispatch) and reads the runs
+    steps:
+      - name: Are automatic deploys on
+        id: gate
+        env:
+          AUTO_PANEL_URL: ${{ vars.PRODUCTION_PANEL_URL }}
+        run: |
+          if [ -n "$AUTO_PANEL_URL" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
+          echo "::notice title=Production follows test::Automatic production deploys are off: the repository variable PRODUCTION_PANEL_URL is not set, so nothing was started (docs/PRODUCTION_ENVIRONMENT.md)."
+          echo "Nothing started: automatic production deploys are off until the repository variable PRODUCTION_PANEL_URL is set (docs/PRODUCTION_ENVIRONMENT.md)." >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        if: steps.gate.outputs.on == 'true'
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Decide
+        id: decide
+        if: steps.gate.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIND: ${{ matrix.kind }}
+          WAIT_S: '2700' # while a production server deploy is on its way
+        run: node scripts/app-update/production-follows-test.mjs "$KIND"
+      # The started run does nothing when main has moved past this commit in the meantime.
+      - name: Start the lessons run
+        if: steps.decide.outputs.start == 'true' && matrix.kind == 'lessons'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.decide.outputs.commit }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/publish-lessons-production.yml/dispatches" -f ref=main -f 'inputs[confirm]=production' -f 'inputs[copy_narration]=true' -f 'inputs[voice_api]=false' -f "inputs[commit]=$COMMIT" >/dev/null
+      - name: Start the app update
+        if: steps.decide.outputs.start == 'true' && matrix.kind == 'app'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.decide.outputs.commit }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/app-update.yml/dispatches" -f ref=main -f 'inputs[action]=update' -f 'inputs[target]=production' -f 'inputs[confirm]=production' -f "inputs[commit]=$COMMIT" >/dev/null

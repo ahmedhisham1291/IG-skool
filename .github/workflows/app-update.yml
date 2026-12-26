@@ -2,13 +2,17 @@
 # (docs/APP_UPDATES.md, docs/adr/0064). After every merge to main that changes what ships in the
 # app, it publishes to the TEST channel, but only for builds whose native side (fingerprint)
 # matches; a native change is never sent: the run summary says a new build is needed and why.
-# Production is never automatic: a manual run from main, the word production typed, and the
-# owner's approval in the GitHub environment "production". The same manual run can undo the
+# Production follows once test has the update and CI passed: "Production follows test" starts this
+# workflow with target production (docs/adr/0121); it sends nothing while no production build can
+# run the code. By hand: from main, with the word production typed. A run by hand can undo the
 # latest update of a channel, or only check that the token works (action check, sends nothing).
 # Off (a notice, nothing fails) while the secret EXPO_TOKEN is missing. The test job reads the
 # REPOSITORY secret EXPO_TOKEN; the production job reads the same one (an environment secret of
 # the same name in "production" would take its place there).
 name: App update
+# "Production follows test" reads this title to know which runs sent an update to production; a
+# run after a merge keeps the merge's own title.
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('App update: {0} {1}', inputs.action, inputs.target) || '' }}"
 
 on:
   push:
@@ -40,6 +44,10 @@ on:
         type: string
       group:
         description: Rollback only, optional - the update group to undo (empty for the latest one)
+        required: false
+        type: string
+      commit:
+        description: Leave empty (filled by the automatic runs, which stop when main has moved past it)
         required: false
         type: string
 
@@ -99,7 +107,7 @@ jobs:
         run: bash scripts/app-update/release.sh "$ACTION" test
 
   production:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.target == 'production'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.target == 'production' && (inputs.commit == '' || inputs.commit == github.sha)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: production

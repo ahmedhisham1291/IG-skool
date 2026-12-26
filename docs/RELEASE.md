@@ -97,7 +97,7 @@ From `apps/mobile`:
 - `eas build --profile test --platform ios`: the store app pointed at the test project (EAS environment `preview`, channel `test`, named "IG Skoool Test"; W54). For TestFlight testing only; never submit it for review.
 - `eas build --profile test-apk --platform android`: the same test app as an Android APK, installed from its expo.dev build page (GitHub: "App build", target `test`, platform `android`; docs/APP_UPDATES.md).
 - `eas build --profile production --platform all`, then `eas submit --profile production --platform ios` (goes to TestFlight) and `--platform android` (goes to the internal track as a draft).
-- Fixes in JavaScript only go out as updates through the "App update" workflow (test after every merge, production by hand; [`APP_UPDATES.md`](APP_UPDATES.md)). They reach only builds with the same fingerprint. Anything native (a new library, a permission, the icon) needs a new build ("App build" workflow or the Mac script); raise `version` in `app.config.ts` for a store release.
+- Fixes in JavaScript only go out as updates through the "App update" workflow (test after every merge, production by itself after test and CI once automatic deploys are on; [`APP_UPDATES.md`](APP_UPDATES.md)). They reach only builds with the same fingerprint. Anything native (a new library, a permission, the icon) needs a new build ("App build" workflow or the Mac script); raise `version` in `app.config.ts` for a store release.
 
 ### The Android store build and its first upload to Google Play (W172)
 
