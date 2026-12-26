@@ -72,7 +72,7 @@ Because 9–12 is ticked, the app must meet the Families policy (https://support
 | Could the store listing unintentionally appeal to children (if asked) | Not applicable: children are a target audience. |
 | Ads | The app has no ads, so no ads SDK and no neutral age screen for ads. |
 | Does the app collect personal or sensitive information from children? | Yes, the minimum the service needs, all declared in Data safety: a username, a first name and a school year entered by the parent; learning records; a random installation id; push token. No email, phone number, photo, location or advertising id from a child. |
-| APIs and SDKs | No SDK that is not allowed in child-directed services is used from a child's session: no ads, no analytics, no Expo Observe (off), no Sentry reports from children (adults only). Apple and Google sign-in are offered to parents only, are optional and not required to use the app. See [`families-audit.md`](families-audit.md). |
+| APIs and SDKs | No SDK that is not allowed in child-directed services is used from a child's session: no ads, no analytics, no Expo Observe (off), no Sentry reports from children (adults only). No Apple, Google or other third-party sign-in is offered in the first release (docs/adr/0125). See [`families-audit.md`](families-audit.md). |
 | Location, Bluetooth, augmented reality | None |
 | Families Policy declaration | Tick that the app complies with the Families Policy Requirements, after reading [`families-audit.md`](families-audit.md), "Open points", and deciding on them. |
 | Teacher Approved | Optional. Leave it unticked for the soft launch; consider it once real-phone checks are done. |
@@ -86,7 +86,7 @@ Overview:
 | --- | --- |
 | Does your app collect or share any of the required user data types? | Yes |
 | Is all of the user data collected by your app encrypted in transit? | Yes (HTTPS only) |
-| Which of the following methods of account creation does your app support? | Username and password; OAuth (Sign in with Apple, Sign in with Google: parents only); Other: a child's account is made by the parent, and the child signs in with a one-time code from the parent |
+| Which of the following methods of account creation does your app support? | Username and password; Other: a child's account is made by the parent, and the child signs in with a one-time code from the parent |
 | Do you provide a way for users to request that their data is deleted? | Yes (in the app, and by email; URL above) |
 
 Shared: **No** for every type: every outside service is a service provider acting for us, which Google does not count as sharing (https://support.google.com/googleplay/android-developer/answer/10787469). Processed ephemerally: **No** for every type.

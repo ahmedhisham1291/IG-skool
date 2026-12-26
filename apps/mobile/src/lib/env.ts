@@ -19,6 +19,14 @@ const optionalDsn = z.preprocess(
     .optional(),
 );
 
+/** Sign-in providers of another company; a name not listed here is a build mistake. */
+export type SignInProvider = 'apple' | 'google';
+const providerList = z.preprocess(
+  (value) =>
+    typeof value === 'string' && value.trim() ? value.split(',').map((name) => name.trim()) : [],
+  z.array(z.enum(['apple', 'google'])).optional(),
+);
+
 const schema = z.object({
   EXPO_PUBLIC_SUPABASE_URL: optionalUrl,
   EXPO_PUBLIC_SUPABASE_ANON_KEY: optionalText,
@@ -26,6 +34,7 @@ const schema = z.object({
   EXPO_PUBLIC_WEB_URL: optionalUrl,
   EXPO_PUBLIC_GALLERY: optionalText,
   EXPO_PUBLIC_SENTRY_DSN: optionalDsn,
+  EXPO_PUBLIC_SIGN_IN_PROVIDERS: providerList,
 });
 
 export type RawEnv = z.input<typeof schema>;
@@ -41,6 +50,8 @@ export interface Env {
   gallery: boolean;
   /** Sentry, as a sink of the logger; null means errors stay on the device (docs/adr/0024). */
   sentry: { dsn: string } | null;
+  /** Apple and Google sign-in, once their keys are set up in Supabase; empty hides the buttons. */
+  signInProviders: readonly SignInProvider[];
 }
 
 export function parseEnv(raw: RawEnv, isDev = false): Env {
@@ -62,6 +73,7 @@ export function parseEnv(raw: RawEnv, isDev = false): Env {
     webUrl: vars.EXPO_PUBLIC_WEB_URL ?? null,
     gallery,
     sentry: serviceConfig({ dsn: vars.EXPO_PUBLIC_SENTRY_DSN }),
+    signInProviders: vars.EXPO_PUBLIC_SIGN_IN_PROVIDERS ?? [],
   };
 }
 
@@ -73,6 +85,7 @@ export const env: Env = parseEnv(
     EXPO_PUBLIC_WEB_URL: process.env.EXPO_PUBLIC_WEB_URL,
     EXPO_PUBLIC_GALLERY: process.env.EXPO_PUBLIC_GALLERY,
     EXPO_PUBLIC_SENTRY_DSN: process.env.EXPO_PUBLIC_SENTRY_DSN,
+    EXPO_PUBLIC_SIGN_IN_PROVIDERS: process.env.EXPO_PUBLIC_SIGN_IN_PROVIDERS,
   },
   __DEV__,
 );

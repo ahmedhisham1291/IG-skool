@@ -104,6 +104,7 @@ jobs:
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
           TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
           SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+          SIGN_IN_PROVIDERS: ${{ vars.SIGN_IN_PROVIDERS }}
           EXPO_ACCESS_TOKEN: ${{ secrets.EXPO_ACCESS_TOKEN }}
           MUX_TOKEN_ID: ${{ secrets.MUX_TOKEN_ID }}
           MUX_TOKEN_SECRET: ${{ secrets.MUX_TOKEN_SECRET }}

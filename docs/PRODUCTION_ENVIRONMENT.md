@@ -19,7 +19,7 @@ bought by the repository or by the workflows.
 | Account | Needed for | Plan |
 | --- | --- | --- |
 | Supabase | The production project | **Paid plan (Pro or above), check the current price.** Production refuses to finish on the free plan: leaked password protection needs a paid plan, free projects pause after a week without use and have no daily backups. Point-in-time recovery is a paid add-on. The password lock hook needs the Team plan (optional). Billing is per organisation: a separate organisation for production keeps the free test project free. |
-| Resend | The emails: sign-up codes, password reset, teacher invitations, weekly reports | Free tier to start, paid plan when the emails grow; check the current limits. Needs the domain ig-skool.com (you add DNS records where the domain is registered). |
+| Resend | The emails: sign-up codes, password reset, teacher invitations, weekly reports | **Pro ($20 a month for 50,000 emails in December 2026) before the public launch**: the free plan stops at 100 emails a day, so the 101st parent of a day gets no code. Needs the domain ig-skool.com (you add DNS records where the domain is registered). |
 | Vercel | The web panel | Vercel's free Hobby plan is for personal, non-commercial use; a business app needs a paid plan. Check the current terms and price. |
 | Cloudflare | Turnstile, the robot check | Free plan. |
 | Mux | Lesson videos | Pay as you go; check the current price (docs/CONTENT_PIPELINE.md, "What it costs", has the figures read in December 2026). |
@@ -170,7 +170,8 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 
 15. **You.** Supabase, production project, Authentication, Sign In / Providers: Apple and Google
     with their keys ([`RELEASE.md`](RELEASE.md), step 5). The App Store requires Sign in with
-    Apple wherever Google is offered. Until they are on, those buttons answer with an error.
+    Apple wherever Google is offered. Optional: the first release hides both buttons and keeps both
+    providers off; turn them on together as [`adr/0125`](adr/0125-first-store-release.md) says.
 16. **You.** The review family and the review switch: [`RELEASE.md`](RELEASE.md), step 7. With no
     Twilio, the review parent passes the WhatsApp step only through the switch: Supabase,
     Edge Functions, Secrets, add `REVIEW_ACCOUNT_EMAIL` and `REVIEW_ACCOUNT_CODE` while the app is

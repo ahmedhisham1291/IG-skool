@@ -8,6 +8,7 @@ describe('parseEnv', () => {
       webUrl: null,
       gallery: false,
       sentry: null,
+      signInProviders: [],
     });
   });
 
@@ -39,6 +40,17 @@ describe('parseEnv', () => {
   it('refuses a malformed value and names the variable only', () => {
     expect(() => parseEnv({ EXPO_PUBLIC_SUPABASE_URL: 'not a url' })).toThrow(
       'Invalid environment variables: EXPO_PUBLIC_SUPABASE_URL',
+    );
+  });
+
+  it('offers Apple and Google sign-in only when they are named', () => {
+    expect(parseEnv({ EXPO_PUBLIC_SIGN_IN_PROVIDERS: ' ' }).signInProviders).toEqual([]);
+    expect(parseEnv({ EXPO_PUBLIC_SIGN_IN_PROVIDERS: 'apple, google' }).signInProviders).toEqual([
+      'apple',
+      'google',
+    ]);
+    expect(() => parseEnv({ EXPO_PUBLIC_SIGN_IN_PROVIDERS: 'facebook' })).toThrow(
+      'EXPO_PUBLIC_SIGN_IN_PROVIDERS',
     );
   });
 

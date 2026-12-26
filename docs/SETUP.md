@@ -280,9 +280,11 @@ The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (
 Follow [`store/app-store-checklist.md`](store/app-store-checklist.md) in App Store Connect; it pastes the texts and uploads the pictures from `docs/store/`. What only you can do:
 
 1. Decide the open items at the top of the checklist: seller name (personal or company account), the web addresses, the copyright line, the review contact phone and the review account email.
-2. Decide iPad support: the checklist recommends `supportsTablet: false` in `apps/mobile/app.config.ts` and a new build (0.1.0, build 2) before submitting; if you keep build 1, upload the iPad pictures too.
+2. iPad support is on (docs/adr/0106): upload the iPad pictures too. Submit only a production build of version 1.0.0, never a 0.1.0 one.
 3. In production: `SECOND_STEP_KEY` set, the Twilio variables unset (no WhatsApp codes at launch), then the review switch secrets above, then create the review family (RELEASE.md, step 7).
-4. If the screens change, make new pictures with `pnpm --filter @ig-skool/mobile screenshots --store` (written to `docs/store/screenshots/ios/`).
+4. Resend: move to the **Pro** plan (resend.com, Settings, Billing; $20 a month for 50,000 emails in December 2026) before the public launch. The free plan stops at 100 emails a day, and every email sign-up and password reset is one email. The production script allows 500 sign-in emails an hour.
+5. Later, only if you want "Continue with Apple" and "Continue with Google", or the Learner 7 book, back: the steps are in [`adr/0125`](adr/0125-first-store-release.md).
+6. If the screens change, make new pictures with `pnpm --filter @ig-skool/mobile screenshots --store` (written to `docs/store/screenshots/ios/`).
 
 ## Legal pages (W22)
 

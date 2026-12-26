@@ -42,6 +42,9 @@ check 'IP forwarding on' ok '"security_sb_forwarded_for_enabled":true' -- "${all
 check 'token refreshes sized for a school behind one address' ok '"rate_limit_token_refresh":1800' -- "${all[@]}"
 check 'leaked password protection on' ok '"password_hibp_enabled":true' -- "${all[@]}"
 check 'Resend as the auth email' ok '"smtp_host":"smtp.resend.com".*"smtp_pass":"\(hidden\)","smtp_admin_email":"no-reply@ig-skool.com","smtp_sender_name":"IG-Skool"' -- "${all[@]}"
+check 'emails an hour sized for a public launch' ok '"rate_limit_email_sent":500' -- "${all[@]}"
+check 'Apple and Google sign-in off by default' ok '"external_apple_enabled":false,"external_google_enabled":false' -- "${all[@]}"
+check 'Apple and Google sign-in on when named' ok '"external_apple_enabled":true,"external_google_enabled":true' -- "${all[@]}" SIGN_IN_PROVIDERS='apple, google'
 check 'CAPTCHA with Turnstile' ok '"security_captcha_enabled":true,"security_captcha_provider":"turnstile","security_captcha_secret":"\(hidden\)"' -- "${all[@]}"
 check 'authenticator key made on the runner' ok 'dry-run body: \["SECOND_STEP_KEY"\]' -- "${all[@]}"
 check 'service keys passed on, Sentry marked production' ok '"SENTRY_ENVIRONMENT","MUX_UPLOAD_CORS_ORIGIN","RESEND_API_KEY","EMAIL_FROM","TURNSTILE_SECRET_KEY"' -- "${all[@]}"
