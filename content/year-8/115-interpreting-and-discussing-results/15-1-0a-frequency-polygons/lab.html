@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Frequency polygons lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Frequency polygons<small>Year 9, Unit 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Points at the midpoints</h1>
+      <p class="intro">
+        A frequency polygon shows grouped data with one point for each class. Find the midpoint of
+        the class, go up to the frequency, and join the points with straight lines.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="mid" aria-selected="true">
+          <span class="n">Step 1</span>Midpoints
+        </button>
+        <button class="tab" role="tab" data-tab="plot" aria-selected="false">
+          <span class="n">Step 2</span>Plot
+        </button>
+        <button class="tab" role="tab" data-tab="read" aria-selected="false">
+          <span class="n">Step 3</span>Read
+        </button>
+        <button class="tab" role="tab" data-tab="comp" aria-selected="false">
+          <span class="n">Step 4</span>Compare
+        </button>
+        <button class="tab" role="tab" data-tab="claims" aria-selected="false">
+          <span class="n">Step 5</span>True?
+        </button>
+      </div>
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A frequency polygon"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+        <section class="card" aria-label="Controls">
+          <div data-panel="mid">
+            <h2>Class 9M</h2>
+            <p>The 30 students of 9M timed their journey to school, <i>t</i> minutes.</p>
+          </div>
+          <div data-panel="plot" hidden>
+            <h2>Plot 9M</h2>
+            <p>Drag the gold point to the midpoint across and the frequency up, then plot it.</p>
+          </div>
+          <div data-panel="read" hidden>
+            <h2>Class 9N</h2>
+            <p>This polygon shows the journeys of the 30 students of 9N.</p>
+          </div>
+          <div data-panel="comp" hidden>
+            <h2>Two classes, one grid</h2>
+            <p>9M is the solid blue line. 9N is the dashed brown line.</p>
+          </div>
+          <div data-panel="claims" hidden>
+            <h2>What can you say?</h2>
+            <p>The points show how many are in each class, not the single times.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Midpoint</b><span class="f">Add the two ends of the class and halve</span></li>
+          <li><b>Each point</b><span class="f">Midpoint across, frequency up</span></li>
+          <li><b>Joining</b><span class="f">Straight lines from point to point</span></li>
+          <li><b>Comparing</b><span class="f">Draw both polygons on one grid</span></li>
+          <li><b>Single values</b><span class="f">The points do not show them</span></li>
+          <li><b>Watch out</b><span class="f">Not at the start or the end of the class</span></li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var svg = $('scene');
+        var S = { tab: '', done: {}, cur: {} };
+
+        /* ---- Drawing helpers: numbers and escaped text are all that goes into markup ---- */
+        var INK = '#0f2542';
+        var MUTED = '#51607a';
+        var LINE = '#dce2ea';
+        var SKY = '#1c6fb7';
+        var BRASS = '#8a6a24';
+        var GREEN = '#0e7a5b';
+        function txt(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.at || 'middle') +
+            '" font-family="' +
+            (o.font || 'Inter') +
+            '" font-size="' +
+            (o.size || 12) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function line(d, colour, width, dash) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            colour +
+            '" stroke-width="' +
+            (width || 1) +
+            '" stroke-linejoin="round" stroke-linecap="round"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '/>'
+          );
+        }
+        function paint(h) {
+          svg.innerHTML = '<rect width="360" height="100%" fill="#ffffff"/>' + h;
+        }
+
+        /* ---- The answers under the drawing ---- */
+        function chips(label, options, fn, text) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o, i) {
+            box.appendChild(button(text ? text(o, i) : String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+        function ask(question, options, fn, text) {
+          var act = $('act');
+          act.textContent = '';
+          if (question) act.appendChild(Kit.make('p', {}, [question]));
+          if (options) act.appendChild(chips('Answers', options, fn, text));
+        }
+        function title(t, done) {
+          Kit.show($('eq'), done ? { cls: 'rel-ok', t: t } : t);
+        }
+        function rows(lines, check) {
+          Kit.work(
+            lines.map(function (l) {
+              return { row: l };
+            }),
+            check || '',
+          );
+        }
+
+        var DATA = Kit.data({
+          classes: [
+            [0, 10],
+            [10, 20],
+            [20, 30],
+            [30, 40],
+          ],
+          max: 14,
+          students: 30,
+          m: [4, 9, 12, 5],
+          n: [2, 6, 10, 12],
+          reads: [
+            {
+              q: 'How many students of 9N took at least 30 minutes?',
+              lo: 30,
+              hi: 40,
+              ans: 12,
+              options: [10, 12, 35, 40],
+            },
+            {
+              q: 'How many students of 9N took less than 20 minutes?',
+              lo: 0,
+              hi: 20,
+              ans: 8,
+              options: [2, 6, 8, 15],
+            },
+          ],
+          peaks: { m: 2, n: 3 },
+          claims: [
+            {
+              t: '9 students of 9M took at least 10 but less than 20 minutes.',
+              set: 'm',
+              lo: 10,
+              hi: 20,
+              op: 'is',
+              v: 9,
+              ans: 'true',
+            },
+            {
+              t: '8 students of 9M took less than 20 minutes.',
+              set: 'm',
+              lo: 0,
+              hi: 20,
+              op: 'is',
+              v: 8,
+              ans: 'false',
+            },
+            {
+              t: 'The slowest student of 9N took exactly 35 minutes.',
+              set: 'n',
+              lo: 30,
+              hi: 40,
+              op: 'single',
+              v: 35,
+              ans: 'tell',
+            },
+            {
+              t: 'More than half of 9N took 20 minutes or more.',
+              set: 'n',
+              lo: 20,
+              hi: 40,
+              op: 'over',
+              v: 15,
+              ans: 'true',
+            },
+          ],
+        });
+
+        /* ---- The maths: midpoints, totals and claims are computed from the classes ---- */
+        var C = DATA.classes;
+        function midpoint(c) {
+          return (c[0] + c[1]) / 2;
+        }
+        function between(f, lo, hi) {
+          return f.reduce(function (sum, x, i) {
+            return sum + (C[i][0] >= lo && C[i][1] <= hi ? x : 0);
+          }, 0);
+        }
+        function truth(c) {
+          if (c.op === 'single') return 'tell';
+          var n = between(DATA[c.set], c.lo, c.hi);
+          return (c.op === 'is' ? n === c.v : n > c.v) ? 'true' : 'false';
+        }
+        function peak(f) {
+          return f.indexOf(Math.max.apply(null, f));
+        }
+        var ok = [
+          between(DATA.m, 0, 40) === DATA.students && between(DATA.n, 0, 40) === DATA.students,
+          peak(DATA.m) === DATA.peaks.m && peak(DATA.n) === DATA.peaks.n,
+        ]
+          .concat(
+            DATA.reads.map(function (r) {
+              return between(DATA.n, r.lo, r.hi) === r.ans && r.options.indexOf(r.ans) >= 0;
+            }),
+          )
+          .concat(
+            DATA.claims.map(function (c) {
+              return truth(c) === c.ans;
+            }),
+          );
+        if (!Kit.check('Frequency polygons lab', ok)) return;
+        var TASKS = ['mid', 'plot', 'read1', 'read2', 'peaks', 'compare', 'claims'];
+
+        /* ---- The grid: minutes across (0 to 40), frequency up ---- */
+        var BOX = { x0: 48, x1: 344, top: 40, base: 236 };
+        function px(t) {
+          return BOX.x0 + ((BOX.x1 - BOX.x0) * t) / 40;
+        }
+        function py(f) {
+          return BOX.base - ((BOX.base - BOX.top) * f) / DATA.max;
+        }
+        function className(i) {
+          return C[i][0] + ' ≤ *t* < ' + C[i][1];
+        }
+        function plain(i) {
+          return className(i).replace(/\*/g, '');
+        }
+        function grid(name, shade) {
+          var h = txt(196, 22, name, { font: 'Jost', size: 15 });
+          if (shade)
+            h += shade
+              .map(function (i) {
+                return (
+                  '<rect x="' +
+                  px(C[i][0]) +
+                  '" y="' +
+                  BOX.top +
+                  '" width="' +
+                  (px(10) - px(0)) +
+                  '" height="' +
+                  (BOX.base - BOX.top) +
+                  '" fill="#f6eedc"/>'
+                );
+              })
+              .join('');
+          for (var f = 0; f <= DATA.max; f += 2)
+            h +=
+              line('M' + BOX.x0 + ' ' + py(f) + ' H' + BOX.x1, LINE) +
+              txt(BOX.x0 - 8, py(f) + 4, f, { at: 'end', fill: MUTED });
+          for (var t = 0; t <= 40; t += 5) {
+            h += line('M' + px(t) + ' ' + BOX.top + ' V' + BOX.base, LINE);
+            h += txt(px(t), BOX.base + 17, t, { fill: t % 10 ? MUTED : INK });
+          }
+          h += line('M' + BOX.x0 + ' ' + BOX.top + ' V' + BOX.base + ' H' + BOX.x1, INK, 1.5);
+          h += txt(196, BOX.base + 40, 'Time (minutes)', { size: 13 });
+          return (
+            h +
+            '<g transform="translate(14 138) rotate(-90)">' +
+            txt(0, 0, 'Frequency', { size: 13 }) +
+            '</g>'
+          );
+        }
+        function polygon(f, count, colour, dash) {
+          var pts = f.slice(0, count).map(function (v, i) {
+            return px(midpoint(C[i])) + ' ' + py(v);
+          });
+          return (
+            (pts.length > 1 ? line('M' + pts.join(' L'), colour, 2.5, dash) : '') +
+            pts
+              .map(function (p) {
+                var at = p.split(' ');
+                return (
+                  '<circle cx="' + at[0] + '" cy="' + at[1] + '" r="4.5" fill="' + colour + '"/>'
+                );
+              })
+              .join('')
+          );
+        }
+
+        /* ---- Step 1: the midpoint of each class ---- */
+        function drawMid(st) {
+          var n = st.found;
+          var end = n === C.length;
+          var h = grid('Journey times of 9M', end ? [] : [n]);
+          for (var i = 0; i < n; i += 1) {
+            var x = px(midpoint(C[i]));
+            h += line('M' + x + ' ' + BOX.top + ' V' + BOX.base, BRASS, 2, '5 4');
+            h +=
+              '<circle cx="' +
+              x +
+              '" cy="' +
+              BOX.base +
+              '" r="6" fill="#c9a35b" stroke="' +
+              INK +
+              '"/>';
+          }
+          paint(h);
+          title(end ? 'Midpoints: 5, 15, 25, 35' : className(n), end);
+          if (end) next();
+          else
+            ask(
+              'Where is the middle of this class?',
+              [C[n][0], midpoint(C[n]), C[n][1]],
+              answerMid,
+            );
+          rows(
+            C.slice(0, n).map(function (c, j) {
+              return className(j) + ': (' + c[0] + ' + ' + c[1] + ') ÷ 2 = ' + midpoint(c);
+            }),
+            end ? 'Every point goes above a midpoint ✓' : '',
+          );
+        }
+        function answerMid(o) {
+          var st = S.cur;
+          var c = C[st.found];
+          if (o !== midpoint(c)) {
+            feedback(
+              'That is the ' +
+                (o === c[0] ? 'start' : 'end') +
+                ' of the class. Add the two ends and halve.',
+              'bad',
+            );
+            return;
+          }
+          st.found += 1;
+          feedback('Yes: the middle of the shaded class is ' + o + '.', 'good');
+          if (st.found === C.length) {
+            mark('mid');
+            say('omar', 'happy', 'The midpoint stands for everyone in the class.');
+          }
+          drawMid(st);
+        }
+
+        /* ---- Step 2: plot the points ---- */
+        function drawPlot(st) {
+          var end = st.i === C.length;
+          var h = grid('Journey times of 9M') + polygon(DATA.m, st.i, SKY);
+          if (!end)
+            h +=
+              line(
+                'M' + px(st.x) + ' ' + BOX.base + ' V' + py(st.y) + ' H' + BOX.x0,
+                BRASS,
+                1.5,
+                '5 4',
+              ) +
+              '<g' +
+              Kit.piece(
+                'pt',
+                'p',
+                'The point, at ' + st.x + ' across and ' + st.y + ' up. Drag it on the grid.',
+              ) +
+              '><circle cx="' +
+              px(st.x) +
+              '" cy="' +
+              py(st.y) +
+              '" r="27" fill="transparent"/><circle class="ring" cx="' +
+              px(st.x) +
+              '" cy="' +
+              py(st.y) +
+              '" r="9" fill="#c9a35b" stroke="' +
+              INK +
+              '" stroke-width="1.5"/></g>';
+          paint(h);
+          title(
+            end ? 'The frequency polygon of 9M' : [className(st.i), ', frequency ' + DATA.m[st.i]],
+            end,
+          );
+          if (end) next();
+          else {
+            $('hintline').textContent = 'The point is at (' + st.x + ', ' + st.y + ').';
+            ask('', ['Left', 'Right', 'Up', 'Down'], function (o) {
+              var d = { Left: [-5, 0], Right: [5, 0], Up: [0, 1], Down: [0, -1] }[o];
+              place(st.x + d[0], st.y + d[1]);
+            });
+            $('act').appendChild(button('Plot it here', 'primary wide', plotIt));
+          }
+          rows(
+            C.slice(0, st.i).map(function (c, i) {
+              return className(i) + ': plot (' + midpoint(c) + ', ' + DATA.m[i] + ')';
+            }),
+            end ? 'Four points, joined with straight lines ✓' : '',
+          );
+        }
+        function place(x, y) {
+          var st = S.cur;
+          if (st.i === C.length) return;
+          st.x = Math.max(0, Math.min(40, Math.round(x / 5) * 5));
+          st.y = Math.max(0, Math.min(DATA.max, Math.round(y)));
+          drawPlot(st);
+        }
+        function plotIt() {
+          var st = S.cur;
+          var c = C[st.i];
+          var f = DATA.m[st.i];
+          if (st.x !== midpoint(c)) {
+            feedback(
+              st.x === c[0] || st.x === c[1]
+                ? 'That is the ' +
+                    (st.x === c[0] ? 'start' : 'end') +
+                    ' of the class. Use the midpoint, ' +
+                    midpoint(c) +
+                    '.'
+                : 'Look across first: the middle of ' + className(st.i) + ' is not ' + st.x + '.',
+              'bad',
+            );
+            return;
+          }
+          if (st.y !== f) {
+            feedback('Right place across. Now go up to the frequency, ' + f + '.', 'bad');
+            return;
+          }
+          st.i += 1;
+          feedback('Plotted: (' + st.x + ', ' + f + ').', 'good');
+          if (st.i === C.length) {
+            mark('plot');
+            say('omar', 'happy', 'Up, up, then down: most of 9M are in the middle.');
+          }
+          drawPlot(st);
+        }
+
+        /* ---- Step 3: read a polygon ---- */
+        function classesIn(lo, hi) {
+          return C.map(function (c, i) {
+            return i;
+          }).filter(function (i) {
+            return C[i][0] >= lo && C[i][1] <= hi;
+          });
+        }
+        function drawRead(st) {
+          var r = DATA.reads[st.q];
+          var last = DATA.reads[DATA.reads.length - 1];
+          paint(
+            grid('Journey times of 9N', r ? [] : classesIn(last.lo, last.hi)) +
+              polygon(DATA.n, 4, BRASS, '7 5'),
+          );
+          title(
+            r ? 'Question ' + (st.q + 1) + ' of ' + DATA.reads.length : 'Read from the points',
+            !r,
+          );
+          if (r) ask(r.q, r.options, answerRead);
+          else next();
+          rows(st.lines, r ? '' : 'Find the class, read its point, add if you need two ✓');
+        }
+        function answerRead(o) {
+          var st = S.cur;
+          var r = DATA.reads[st.q];
+          var parts = classesIn(r.lo, r.hi).map(function (i) {
+            return DATA.n[i];
+          });
+          if (o !== r.ans) {
+            feedback(
+              parts.length > 1
+                ? parts.indexOf(o) >= 0
+                  ? 'That is only one of the classes. Two classes are below 20 minutes.'
+                  : 'Read the frequency of each class below 20 minutes and add them.'
+                : 'Find the point above 35, the midpoint of the last class, and read its height.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push(
+            className(classesIn(r.lo, r.hi)[0]).replace(/^\d+/, r.lo).replace(/\d+$/, r.hi) +
+              ': ' +
+              (parts.length > 1 ? parts.join(' + ') + ' = ' : '') +
+              o +
+              ' students',
+          );
+          st.q += 1;
+          mark('read' + st.q);
+          feedback('Yes, ' + o + ' students.', 'good');
+          if (st.q === DATA.reads.length) say('omar', 'happy', 'Only 8 of them have a short trip.');
+          drawRead(st);
+        }
+
+        /* ---- Step 4: compare two polygons ---- */
+        var SAY = [
+          { t: '9N usually takes longer: its highest point is further to the right.', ok: true },
+          {
+            t: '9N has more students: its line ends higher.',
+            why: 'Both classes have 30 students. The line shows where they are, not how many there are.',
+          },
+          {
+            t: '9M usually takes longer: 9 students are in the second class.',
+            why: 'The second class is under 20 minutes. More students there means shorter journeys.',
+          },
+        ];
+        function drawComp(st) {
+          var h = grid('Journey times of 9M and 9N', st.q > 0 ? [DATA.peaks.m, DATA.peaks.n] : []);
+          h += polygon(DATA.m, 4, SKY) + polygon(DATA.n, 4, BRASS, '7 5');
+          h += line('M60 54 H84', SKY, 2.5) + txt(90, 58, '9M', { at: 'start' });
+          h += line('M60 72 H84', BRASS, 2.5, '7 5') + txt(90, 76, '9N', { at: 'start' });
+          if (st.q < 2)
+            C.forEach(function (c, i) {
+              h +=
+                '<g' +
+                Kit.piece('col', i, 'The class ' + plain(i) + '. Tap to choose it.') +
+                '><rect class="ring" x="' +
+                (px(c[0]) + 2) +
+                '" y="' +
+                (BOX.top + 2) +
+                '" width="' +
+                (px(10) - px(0) - 4) +
+                '" height="' +
+                (BOX.base - BOX.top - 4) +
+                '" rx="10" fill="transparent"/></g>';
+            });
+          paint(h);
+          title(
+            st.q < 2
+              ? 'Highest point of ' + ['9M', '9N'][st.q]
+              : st.q === 2
+                ? 'So which class travels longer?'
+                : '9N usually takes longer',
+            st.q > 2,
+          );
+          $('hintline').textContent =
+            st.q < 2
+              ? 'Tap the class where ' + ['9M (blue)', '9N (brown)'][st.q] + ' is highest.'
+              : '';
+          if (st.q < 2) ask('');
+          else if (st.q === 2)
+            ask('Choose the sentence that the graph shows.', SAY, answerComp, function (o) {
+              return o.t;
+            });
+          else next();
+          rows(st.lines, st.q > 2 ? 'Same number of students, different shape ✓' : '');
+        }
+        function pickCol(i) {
+          var st = S.cur;
+          var set = ['m', 'n'][st.q];
+          var name = ['9M', '9N'][st.q];
+          if (i !== DATA.peaks[set]) {
+            feedback(
+              name +
+                ' has ' +
+                DATA[set][i] +
+                ' students there. Is there a higher point on its line?',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push(name + ': most in ' + className(i));
+          st.q += 1;
+          feedback('Yes: ' + DATA[set][i] + ' students of ' + name + '.', 'good');
+          if (st.q === 2) mark('peaks');
+          drawComp(st);
+        }
+        function answerComp(o) {
+          var st = S.cur;
+          if (!o.ok) {
+            feedback(o.why, 'bad');
+            return;
+          }
+          st.q = 3;
+          mark('compare');
+          feedback('Yes. Further right means more minutes.', 'good');
+          say('omar', 'happy', 'I am in 9N, so now you know why I leave early.');
+          drawComp(st);
+        }
+
+        /* ---- Step 5: true, false or can't tell ---- */
+        var WORDS = { true: 'True', false: 'False', tell: 'Can’t tell' };
+        function drawClaims(st) {
+          var c = DATA.claims[st.q];
+          var set = c ? c.set : 'n';
+          paint(
+            grid('Journey times of ' + (set === 'm' ? '9M' : '9N')) +
+              polygon(DATA[set], 4, set === 'm' ? SKY : BRASS, set === 'm' ? '' : '7 5'),
+          );
+          title(c ? 'Claim ' + (st.q + 1) + ' of ' + DATA.claims.length : 'All four checked', !c);
+          if (c)
+            ask(c.t, ['true', 'false', 'tell'], answerClaim, function (o) {
+              return WORDS[o];
+            });
+          else next();
+          rows(st.lines);
+        }
+        function answerClaim(o) {
+          var st = S.cur;
+          var c = DATA.claims[st.q];
+          var n = between(DATA[c.set], c.lo, c.hi);
+          if (o !== c.ans) {
+            feedback(
+              c.op === 'single'
+                ? '35 is only the midpoint. Does the graph show any single time?'
+                : 'Read each class from ' +
+                    c.lo +
+                    ' to ' +
+                    c.hi +
+                    ' minutes, then add if there is more than one.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push(
+            c.op === 'single'
+              ? 'Slowest of 9N: from 30 up to 40, not known'
+              : (c.set === 'm' ? '9M' : '9N') +
+                  ', ' +
+                  c.lo +
+                  ' to ' +
+                  c.hi +
+                  ' minutes: ' +
+                  n +
+                  ' students',
+          );
+          st.q += 1;
+          feedback(
+            c.op === 'single'
+              ? 'Right: a point shows how many are in the class, not each time.'
+              : WORDS[o] + ': the graph shows ' + n + ' students.',
+            'good',
+          );
+          if (st.q === DATA.claims.length) {
+            mark('claims');
+            say('omar', 'happy', 'Counts, yes. Single times, no.');
+          }
+          drawClaims(st);
+        }
+
+        var STEPS = {
+          mid: {
+            goal: 'Find the midpoint of every class.',
+            say: 'First we need the middle of each class.',
+            hint: 'For 10 to 20: 10 + 20 = 30, and half of 30 is 15.',
+            init: function () {
+              return { found: 0 };
+            },
+            draw: drawMid,
+          },
+          plot: {
+            goal: 'Plot four points: midpoint across, frequency up.',
+            say: 'Now build the polygon for my friends in 9M.',
+            hint: 'The first class is 0 to 10 with frequency 4. Its midpoint is 5, so the point is 5 across and 4 up.',
+            init: function () {
+              return { i: 0, x: 20, y: 7 };
+            },
+            draw: drawPlot,
+          },
+          read: {
+            goal: 'Answer two questions from the points.',
+            say: 'This is my class. Read it for me.',
+            hint: 'Go to the midpoint of the class, up to the point, then across to the frequency.',
+            init: function () {
+              return { q: 0, lines: [] };
+            },
+            draw: drawRead,
+          },
+          comp: {
+            goal: 'Find each highest point, then compare the classes.',
+            say: 'Which class has the longer journeys?',
+            mood: 'think',
+            hint: 'The highest point shows the class with the most students. Further right means longer journeys.',
+            init: function () {
+              return { q: 0, lines: [] };
+            },
+            draw: drawComp,
+          },
+          claims: {
+            goal: 'True, false, or can’t tell from the graph?',
+            say: 'My friends say things about the graphs. Check them.',
+            mood: 'think',
+            hint: 'You can add frequencies of whole classes. You cannot see a single time.',
+            init: function () {
+              return { q: 0, lines: [] };
+            },
+            draw: drawClaims,
+          },
+        };
+
+        /* ---- Hands ---- */
+        function drop(p) {
+          place(
+            ((p.x - BOX.x0) / (BOX.x1 - BOX.x0)) * 40,
+            ((BOX.base - p.y) / (BOX.base - BOX.top)) * DATA.max,
+          );
+        }
+        Kit.pieces(svg, 'pt', {
+          tap: function () {},
+          move: drop,
+          drop: drop,
+          cancel: function () {
+            draw();
+          },
+        });
+        Kit.pieces(svg, 'col', {
+          tap: function (id) {
+            pickCol(Number(id));
+          },
+          drop: function () {},
+        });
+
+        /* ---- Steps: the same shell for every one ---- */
+        var ORDER = Object.keys(STEPS);
+        var TOTAL = TASKS.length;
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function next() {
+          var act = $('act');
+          act.textContent = '';
+          $('hintline').textContent = '';
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function draw() {
+          STEPS[S.tab].draw(S.cur);
+          showCount();
+        }
+        function open() {
+          var step = STEPS[S.tab];
+          $('act').textContent = '';
+          $('hintline').textContent = '';
+          feedback('', '');
+          S.cur = step.init();
+          say('omar', step.mood || 'calm', step.say);
+          Kit.show($('goal'), step.goal);
+          draw();
+        }
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(STEPS[S.tab].hint, '');
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', open);
+        showTab(ORDER[0]);
+      })();
+    </script>
+  </body>
+</html>

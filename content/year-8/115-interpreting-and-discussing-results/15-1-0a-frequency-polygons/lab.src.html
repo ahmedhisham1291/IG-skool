@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Frequency polygons lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Frequency polygons<small>Year 9, Unit 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Points at the midpoints</h1>
+      <p class="intro">
+        A frequency polygon shows grouped data with one point for each class. Find the midpoint of
+        the class, go up to the frequency, and join the points with straight lines.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="mid" aria-selected="true">
+          <span class="n">Step 1</span>Midpoints
+        </button>
+        <button class="tab" role="tab" data-tab="plot" aria-selected="false">
+          <span class="n">Step 2</span>Plot
+        </button>
+        <button class="tab" role="tab" data-tab="read" aria-selected="false">
+          <span class="n">Step 3</span>Read
+        </button>
+        <button class="tab" role="tab" data-tab="comp" aria-selected="false">
+          <span class="n">Step 4</span>Compare
+        </button>
+        <button class="tab" role="tab" data-tab="claims" aria-selected="false">
+          <span class="n">Step 5</span>True?
+        </button>
+      </div>
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A frequency polygon"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+        <section class="card" aria-label="Controls">
+          <div data-panel="mid">
+            <h2>Class 9M</h2>
+            <p>The 30 students of 9M timed their journey to school, <i>t</i> minutes.</p>
+          </div>
+          <div data-panel="plot" hidden>
+            <h2>Plot 9M</h2>
+            <p>Drag the gold point to the midpoint across and the frequency up, then plot it.</p>
+          </div>
+          <div data-panel="read" hidden>
+            <h2>Class 9N</h2>
+            <p>This polygon shows the journeys of the 30 students of 9N.</p>
+          </div>
+          <div data-panel="comp" hidden>
+            <h2>Two classes, one grid</h2>
+            <p>9M is the solid blue line. 9N is the dashed brown line.</p>
+          </div>
+          <div data-panel="claims" hidden>
+            <h2>What can you say?</h2>
+            <p>The points show how many are in each class, not the single times.</p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Midpoint</b><span class="f">Add the two ends of the class and halve</span></li>
+          <li><b>Each point</b><span class="f">Midpoint across, frequency up</span></li>
+          <li><b>Joining</b><span class="f">Straight lines from point to point</span></li>
+          <li><b>Comparing</b><span class="f">Draw both polygons on one grid</span></li>
+          <li><b>Single values</b><span class="f">The points do not show them</span></li>
+          <li><b>Watch out</b><span class="f">Not at the start or the end of the class</span></li>
+        </ul>
+      </section>
+    </main>
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var svg = $('scene');
+        var S = { tab: '', done: {}, cur: {} };
+
+        /* ---- Drawing helpers: numbers and escaped text are all that goes into markup ---- */
+        var INK = '#0f2542';
+        var MUTED = '#51607a';
+        var LINE = '#dce2ea';
+        var SKY = '#1c6fb7';
+        var BRASS = '#8a6a24';
+        var GREEN = '#0e7a5b';
+        function txt(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.at || 'middle') +
+            '" font-family="' +
+            (o.font || 'Inter') +
+            '" font-size="' +
+            (o.size || 12) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function line(d, colour, width, dash) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            colour +
+            '" stroke-width="' +
+            (width || 1) +
+            '" stroke-linejoin="round" stroke-linecap="round"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '/>'
+          );
+        }
+        function paint(h) {
+          svg.innerHTML = '<rect width="360" height="100%" fill="#ffffff"/>' + h;
+        }
+
+        /* ---- The answers under the drawing ---- */
+        function chips(label, options, fn, text) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o, i) {
+            box.appendChild(button(text ? text(o, i) : String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+        function ask(question, options, fn, text) {
+          var act = $('act');
+          act.textContent = '';
+          if (question) act.appendChild(Kit.make('p', {}, [question]));
+          if (options) act.appendChild(chips('Answers', options, fn, text));
+        }
+        function title(t, done) {
+          Kit.show($('eq'), done ? { cls: 'rel-ok', t: t } : t);
+        }
+        function rows(lines, check) {
+          Kit.work(
+            lines.map(function (l) {
+              return { row: l };
+            }),
+            check || '',
+          );
+        }
+
+        var DATA = Kit.data({
+          classes: [
+            [0, 10],
+            [10, 20],
+            [20, 30],
+            [30, 40],
+          ],
+          max: 14,
+          students: 30,
+          m: [4, 9, 12, 5],
+          n: [2, 6, 10, 12],
+          reads: [
+            {
+              q: 'How many students of 9N took at least 30 minutes?',
+              lo: 30,
+              hi: 40,
+              ans: 12,
+              options: [10, 12, 35, 40],
+            },
+            {
+              q: 'How many students of 9N took less than 20 minutes?',
+              lo: 0,
+              hi: 20,
+              ans: 8,
+              options: [2, 6, 8, 15],
+            },
+          ],
+          peaks: { m: 2, n: 3 },
+          claims: [
+            {
+              t: '9 students of 9M took at least 10 but less than 20 minutes.',
+              set: 'm',
+              lo: 10,
+              hi: 20,
+              op: 'is',
+              v: 9,
+              ans: 'true',
+            },
+            {
+              t: '8 students of 9M took less than 20 minutes.',
+              set: 'm',
+              lo: 0,
+              hi: 20,
+              op: 'is',
+              v: 8,
+              ans: 'false',
+            },
+            {
+              t: 'The slowest student of 9N took exactly 35 minutes.',
+              set: 'n',
+              lo: 30,
+              hi: 40,
+              op: 'single',
+              v: 35,
+              ans: 'tell',
+            },
+            {
+              t: 'More than half of 9N took 20 minutes or more.',
+              set: 'n',
+              lo: 20,
+              hi: 40,
+              op: 'over',
+              v: 15,
+              ans: 'true',
+            },
+          ],
+        });
+
+        /* ---- The maths: midpoints, totals and claims are computed from the classes ---- */
+        var C = DATA.classes;
+        function midpoint(c) {
+          return (c[0] + c[1]) / 2;
+        }
+        function between(f, lo, hi) {
+          return f.reduce(function (sum, x, i) {
+            return sum + (C[i][0] >= lo && C[i][1] <= hi ? x : 0);
+          }, 0);
+        }
+        function truth(c) {
+          if (c.op === 'single') return 'tell';
+          var n = between(DATA[c.set], c.lo, c.hi);
+          return (c.op === 'is' ? n === c.v : n > c.v) ? 'true' : 'false';
+        }
+        function peak(f) {
+          return f.indexOf(Math.max.apply(null, f));
+        }
+        var ok = [
+          between(DATA.m, 0, 40) === DATA.students && between(DATA.n, 0, 40) === DATA.students,
+          peak(DATA.m) === DATA.peaks.m && peak(DATA.n) === DATA.peaks.n,
+        ]
+          .concat(
+            DATA.reads.map(function (r) {
+              return between(DATA.n, r.lo, r.hi) === r.ans && r.options.indexOf(r.ans) >= 0;
+            }),
+          )
+          .concat(
+            DATA.claims.map(function (c) {
+              return truth(c) === c.ans;
+            }),
+          );
+        if (!Kit.check('Frequency polygons lab', ok)) return;
+        var TASKS = ['mid', 'plot', 'read1', 'read2', 'peaks', 'compare', 'claims'];
+
+        /* ---- The grid: minutes across (0 to 40), frequency up ---- */
+        var BOX = { x0: 48, x1: 344, top: 40, base: 236 };
+        function px(t) {
+          return BOX.x0 + ((BOX.x1 - BOX.x0) * t) / 40;
+        }
+        function py(f) {
+          return BOX.base - ((BOX.base - BOX.top) * f) / DATA.max;
+        }
+        function className(i) {
+          return C[i][0] + ' ≤ *t* < ' + C[i][1];
+        }
+        function plain(i) {
+          return className(i).replace(/\*/g, '');
+        }
+        function grid(name, shade) {
+          var h = txt(196, 22, name, { font: 'Jost', size: 15 });
+          if (shade)
+            h += shade
+              .map(function (i) {
+                return (
+                  '<rect x="' +
+                  px(C[i][0]) +
+                  '" y="' +
+                  BOX.top +
+                  '" width="' +
+                  (px(10) - px(0)) +
+                  '" height="' +
+                  (BOX.base - BOX.top) +
+                  '" fill="#f6eedc"/>'
+                );
+              })
+              .join('');
+          for (var f = 0; f <= DATA.max; f += 2)
+            h +=
+              line('M' + BOX.x0 + ' ' + py(f) + ' H' + BOX.x1, LINE) +
+              txt(BOX.x0 - 8, py(f) + 4, f, { at: 'end', fill: MUTED });
+          for (var t = 0; t <= 40; t += 5) {
+            h += line('M' + px(t) + ' ' + BOX.top + ' V' + BOX.base, LINE);
+            h += txt(px(t), BOX.base + 17, t, { fill: t % 10 ? MUTED : INK });
+          }
+          h += line('M' + BOX.x0 + ' ' + BOX.top + ' V' + BOX.base + ' H' + BOX.x1, INK, 1.5);
+          h += txt(196, BOX.base + 40, 'Time (minutes)', { size: 13 });
+          return (
+            h +
+            '<g transform="translate(14 138) rotate(-90)">' +
+            txt(0, 0, 'Frequency', { size: 13 }) +
+            '</g>'
+          );
+        }
+        function polygon(f, count, colour, dash) {
+          var pts = f.slice(0, count).map(function (v, i) {
+            return px(midpoint(C[i])) + ' ' + py(v);
+          });
+          return (
+            (pts.length > 1 ? line('M' + pts.join(' L'), colour, 2.5, dash) : '') +
+            pts
+              .map(function (p) {
+                var at = p.split(' ');
+                return (
+                  '<circle cx="' + at[0] + '" cy="' + at[1] + '" r="4.5" fill="' + colour + '"/>'
+                );
+              })
+              .join('')
+          );
+        }
+
+        /* ---- Step 1: the midpoint of each class ---- */
+        function drawMid(st) {
+          var n = st.found;
+          var end = n === C.length;
+          var h = grid('Journey times of 9M', end ? [] : [n]);
+          for (var i = 0; i < n; i += 1) {
+            var x = px(midpoint(C[i]));
+            h += line('M' + x + ' ' + BOX.top + ' V' + BOX.base, BRASS, 2, '5 4');
+            h +=
+              '<circle cx="' +
+              x +
+              '" cy="' +
+              BOX.base +
+              '" r="6" fill="#c9a35b" stroke="' +
+              INK +
+              '"/>';
+          }
+          paint(h);
+          title(end ? 'Midpoints: 5, 15, 25, 35' : className(n), end);
+          if (end) next();
+          else
+            ask(
+              'Where is the middle of this class?',
+              [C[n][0], midpoint(C[n]), C[n][1]],
+              answerMid,
+            );
+          rows(
+            C.slice(0, n).map(function (c, j) {
+              return className(j) + ': (' + c[0] + ' + ' + c[1] + ') ÷ 2 = ' + midpoint(c);
+            }),
+            end ? 'Every point goes above a midpoint ✓' : '',
+          );
+        }
+        function answerMid(o) {
+          var st = S.cur;
+          var c = C[st.found];
+          if (o !== midpoint(c)) {
+            feedback(
+              'That is the ' +
+                (o === c[0] ? 'start' : 'end') +
+                ' of the class. Add the two ends and halve.',
+              'bad',
+            );
+            return;
+          }
+          st.found += 1;
+          feedback('Yes: the middle of the shaded class is ' + o + '.', 'good');
+          if (st.found === C.length) {
+            mark('mid');
+            say('omar', 'happy', 'The midpoint stands for everyone in the class.');
+          }
+          drawMid(st);
+        }
+
+        /* ---- Step 2: plot the points ---- */
+        function drawPlot(st) {
+          var end = st.i === C.length;
+          var h = grid('Journey times of 9M') + polygon(DATA.m, st.i, SKY);
+          if (!end)
+            h +=
+              line(
+                'M' + px(st.x) + ' ' + BOX.base + ' V' + py(st.y) + ' H' + BOX.x0,
+                BRASS,
+                1.5,
+                '5 4',
+              ) +
+              '<g' +
+              Kit.piece(
+                'pt',
+                'p',
+                'The point, at ' + st.x + ' across and ' + st.y + ' up. Drag it on the grid.',
+              ) +
+              '><circle cx="' +
+              px(st.x) +
+              '" cy="' +
+              py(st.y) +
+              '" r="27" fill="transparent"/><circle class="ring" cx="' +
+              px(st.x) +
+              '" cy="' +
+              py(st.y) +
+              '" r="9" fill="#c9a35b" stroke="' +
+              INK +
+              '" stroke-width="1.5"/></g>';
+          paint(h);
+          title(
+            end ? 'The frequency polygon of 9M' : [className(st.i), ', frequency ' + DATA.m[st.i]],
+            end,
+          );
+          if (end) next();
+          else {
+            $('hintline').textContent = 'The point is at (' + st.x + ', ' + st.y + ').';
+            ask('', ['Left', 'Right', 'Up', 'Down'], function (o) {
+              var d = { Left: [-5, 0], Right: [5, 0], Up: [0, 1], Down: [0, -1] }[o];
+              place(st.x + d[0], st.y + d[1]);
+            });
+            $('act').appendChild(button('Plot it here', 'primary wide', plotIt));
+          }
+          rows(
+            C.slice(0, st.i).map(function (c, i) {
+              return className(i) + ': plot (' + midpoint(c) + ', ' + DATA.m[i] + ')';
+            }),
+            end ? 'Four points, joined with straight lines ✓' : '',
+          );
+        }
+        function place(x, y) {
+          var st = S.cur;
+          if (st.i === C.length) return;
+          st.x = Math.max(0, Math.min(40, Math.round(x / 5) * 5));
+          st.y = Math.max(0, Math.min(DATA.max, Math.round(y)));
+          drawPlot(st);
+        }
+        function plotIt() {
+          var st = S.cur;
+          var c = C[st.i];
+          var f = DATA.m[st.i];
+          if (st.x !== midpoint(c)) {
+            feedback(
+              st.x === c[0] || st.x === c[1]
+                ? 'That is the ' +
+                    (st.x === c[0] ? 'start' : 'end') +
+                    ' of the class. Use the midpoint, ' +
+                    midpoint(c) +
+                    '.'
+                : 'Look across first: the middle of ' + className(st.i) + ' is not ' + st.x + '.',
+              'bad',
+            );
+            return;
+          }
+          if (st.y !== f) {
+            feedback('Right place across. Now go up to the frequency, ' + f + '.', 'bad');
+            return;
+          }
+          st.i += 1;
+          feedback('Plotted: (' + st.x + ', ' + f + ').', 'good');
+          if (st.i === C.length) {
+            mark('plot');
+            say('omar', 'happy', 'Up, up, then down: most of 9M are in the middle.');
+          }
+          drawPlot(st);
+        }
+
+        /* ---- Step 3: read a polygon ---- */
+        function classesIn(lo, hi) {
+          return C.map(function (c, i) {
+            return i;
+          }).filter(function (i) {
+            return C[i][0] >= lo && C[i][1] <= hi;
+          });
+        }
+        function drawRead(st) {
+          var r = DATA.reads[st.q];
+          var last = DATA.reads[DATA.reads.length - 1];
+          paint(
+            grid('Journey times of 9N', r ? [] : classesIn(last.lo, last.hi)) +
+              polygon(DATA.n, 4, BRASS, '7 5'),
+          );
+          title(
+            r ? 'Question ' + (st.q + 1) + ' of ' + DATA.reads.length : 'Read from the points',
+            !r,
+          );
+          if (r) ask(r.q, r.options, answerRead);
+          else next();
+          rows(st.lines, r ? '' : 'Find the class, read its point, add if you need two ✓');
+        }
+        function answerRead(o) {
+          var st = S.cur;
+          var r = DATA.reads[st.q];
+          var parts = classesIn(r.lo, r.hi).map(function (i) {
+            return DATA.n[i];
+          });
+          if (o !== r.ans) {
+            feedback(
+              parts.length > 1
+                ? parts.indexOf(o) >= 0
+                  ? 'That is only one of the classes. Two classes are below 20 minutes.'
+                  : 'Read the frequency of each class below 20 minutes and add them.'
+                : 'Find the point above 35, the midpoint of the last class, and read its height.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push(
+            className(classesIn(r.lo, r.hi)[0]).replace(/^\d+/, r.lo).replace(/\d+$/, r.hi) +
+              ': ' +
+              (parts.length > 1 ? parts.join(' + ') + ' = ' : '') +
+              o +
+              ' students',
+          );
+          st.q += 1;
+          mark('read' + st.q);
+          feedback('Yes, ' + o + ' students.', 'good');
+          if (st.q === DATA.reads.length) say('omar', 'happy', 'Only 8 of them have a short trip.');
+          drawRead(st);
+        }
+
+        /* ---- Step 4: compare two polygons ---- */
+        var SAY = [
+          { t: '9N usually takes longer: its highest point is further to the right.', ok: true },
+          {
+            t: '9N has more students: its line ends higher.',
+            why: 'Both classes have 30 students. The line shows where they are, not how many there are.',
+          },
+          {
+            t: '9M usually takes longer: 9 students are in the second class.',
+            why: 'The second class is under 20 minutes. More students there means shorter journeys.',
+          },
+        ];
+        function drawComp(st) {
+          var h = grid('Journey times of 9M and 9N', st.q > 0 ? [DATA.peaks.m, DATA.peaks.n] : []);
+          h += polygon(DATA.m, 4, SKY) + polygon(DATA.n, 4, BRASS, '7 5');
+          h += line('M60 54 H84', SKY, 2.5) + txt(90, 58, '9M', { at: 'start' });
+          h += line('M60 72 H84', BRASS, 2.5, '7 5') + txt(90, 76, '9N', { at: 'start' });
+          if (st.q < 2)
+            C.forEach(function (c, i) {
+              h +=
+                '<g' +
+                Kit.piece('col', i, 'The class ' + plain(i) + '. Tap to choose it.') +
+                '><rect class="ring" x="' +
+                (px(c[0]) + 2) +
+                '" y="' +
+                (BOX.top + 2) +
+                '" width="' +
+                (px(10) - px(0) - 4) +
+                '" height="' +
+                (BOX.base - BOX.top - 4) +
+                '" rx="10" fill="transparent"/></g>';
+            });
+          paint(h);
+          title(
+            st.q < 2
+              ? 'Highest point of ' + ['9M', '9N'][st.q]
+              : st.q === 2
+                ? 'So which class travels longer?'
+                : '9N usually takes longer',
+            st.q > 2,
+          );
+          $('hintline').textContent =
+            st.q < 2
+              ? 'Tap the class where ' + ['9M (blue)', '9N (brown)'][st.q] + ' is highest.'
+              : '';
+          if (st.q < 2) ask('');
+          else if (st.q === 2)
+            ask('Choose the sentence that the graph shows.', SAY, answerComp, function (o) {
+              return o.t;
+            });
+          else next();
+          rows(st.lines, st.q > 2 ? 'Same number of students, different shape ✓' : '');
+        }
+        function pickCol(i) {
+          var st = S.cur;
+          var set = ['m', 'n'][st.q];
+          var name = ['9M', '9N'][st.q];
+          if (i !== DATA.peaks[set]) {
+            feedback(
+              name +
+                ' has ' +
+                DATA[set][i] +
+                ' students there. Is there a higher point on its line?',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push(name + ': most in ' + className(i));
+          st.q += 1;
+          feedback('Yes: ' + DATA[set][i] + ' students of ' + name + '.', 'good');
+          if (st.q === 2) mark('peaks');
+          drawComp(st);
+        }
+        function answerComp(o) {
+          var st = S.cur;
+          if (!o.ok) {
+            feedback(o.why, 'bad');
+            return;
+          }
+          st.q = 3;
+          mark('compare');
+          feedback('Yes. Further right means more minutes.', 'good');
+          say('omar', 'happy', 'I am in 9N, so now you know why I leave early.');
+          drawComp(st);
+        }
+
+        /* ---- Step 5: true, false or can't tell ---- */
+        var WORDS = { true: 'True', false: 'False', tell: 'Can’t tell' };
+        function drawClaims(st) {
+          var c = DATA.claims[st.q];
+          var set = c ? c.set : 'n';
+          paint(
+            grid('Journey times of ' + (set === 'm' ? '9M' : '9N')) +
+              polygon(DATA[set], 4, set === 'm' ? SKY : BRASS, set === 'm' ? '' : '7 5'),
+          );
+          title(c ? 'Claim ' + (st.q + 1) + ' of ' + DATA.claims.length : 'All four checked', !c);
+          if (c)
+            ask(c.t, ['true', 'false', 'tell'], answerClaim, function (o) {
+              return WORDS[o];
+            });
+          else next();
+          rows(st.lines);
+        }
+        function answerClaim(o) {
+          var st = S.cur;
+          var c = DATA.claims[st.q];
+          var n = between(DATA[c.set], c.lo, c.hi);
+          if (o !== c.ans) {
+            feedback(
+              c.op === 'single'
+                ? '35 is only the midpoint. Does the graph show any single time?'
+                : 'Read each class from ' +
+                    c.lo +
+                    ' to ' +
+                    c.hi +
+                    ' minutes, then add if there is more than one.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push(
+            c.op === 'single'
+              ? 'Slowest of 9N: from 30 up to 40, not known'
+              : (c.set === 'm' ? '9M' : '9N') +
+                  ', ' +
+                  c.lo +
+                  ' to ' +
+                  c.hi +
+                  ' minutes: ' +
+                  n +
+                  ' students',
+          );
+          st.q += 1;
+          feedback(
+            c.op === 'single'
+              ? 'Right: a point shows how many are in the class, not each time.'
+              : WORDS[o] + ': the graph shows ' + n + ' students.',
+            'good',
+          );
+          if (st.q === DATA.claims.length) {
+            mark('claims');
+            say('omar', 'happy', 'Counts, yes. Single times, no.');
+          }
+          drawClaims(st);
+        }
+
+        var STEPS = {
+          mid: {
+            goal: 'Find the midpoint of every class.',
+            say: 'First we need the middle of each class.',
+            hint: 'For 10 to 20: 10 + 20 = 30, and half of 30 is 15.',
+            init: function () {
+              return { found: 0 };
+            },
+            draw: drawMid,
+          },
+          plot: {
+            goal: 'Plot four points: midpoint across, frequency up.',
+            say: 'Now build the polygon for my friends in 9M.',
+            hint: 'The first class is 0 to 10 with frequency 4. Its midpoint is 5, so the point is 5 across and 4 up.',
+            init: function () {
+              return { i: 0, x: 20, y: 7 };
+            },
+            draw: drawPlot,
+          },
+          read: {
+            goal: 'Answer two questions from the points.',
+            say: 'This is my class. Read it for me.',
+            hint: 'Go to the midpoint of the class, up to the point, then across to the frequency.',
+            init: function () {
+              return { q: 0, lines: [] };
+            },
+            draw: drawRead,
+          },
+          comp: {
+            goal: 'Find each highest point, then compare the classes.',
+            say: 'Which class has the longer journeys?',
+            mood: 'think',
+            hint: 'The highest point shows the class with the most students. Further right means longer journeys.',
+            init: function () {
+              return { q: 0, lines: [] };
+            },
+            draw: drawComp,
+          },
+          claims: {
+            goal: 'True, false, or can’t tell from the graph?',
+            say: 'My friends say things about the graphs. Check them.',
+            mood: 'think',
+            hint: 'You can add frequencies of whole classes. You cannot see a single time.',
+            init: function () {
+              return { q: 0, lines: [] };
+            },
+            draw: drawClaims,
+          },
+        };
+
+        /* ---- Hands ---- */
+        function drop(p) {
+          place(
+            ((p.x - BOX.x0) / (BOX.x1 - BOX.x0)) * 40,
+            ((BOX.base - p.y) / (BOX.base - BOX.top)) * DATA.max,
+          );
+        }
+        Kit.pieces(svg, 'pt', {
+          tap: function () {},
+          move: drop,
+          drop: drop,
+          cancel: function () {
+            draw();
+          },
+        });
+        Kit.pieces(svg, 'col', {
+          tap: function (id) {
+            pickCol(Number(id));
+          },
+          drop: function () {},
+        });
+
+        /* ---- Steps: the same shell for every one ---- */
+        var ORDER = Object.keys(STEPS);
+        var TOTAL = TASKS.length;
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function next() {
+          var act = $('act');
+          act.textContent = '';
+          $('hintline').textContent = '';
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function draw() {
+          STEPS[S.tab].draw(S.cur);
+          showCount();
+        }
+        function open() {
+          var step = STEPS[S.tab];
+          $('act').textContent = '';
+          $('hintline').textContent = '';
+          feedback('', '');
+          S.cur = step.init();
+          say('omar', step.mood || 'calm', step.say);
+          Kit.show($('goal'), step.goal);
+          draw();
+        }
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(STEPS[S.tab].hint, '');
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', open);
+        showTab(ORDER[0]);
+      })();
+    </script>
+  </body>
+</html>
