@@ -17,9 +17,8 @@ import { input, type output } from './schema.ts';
  * Tells the parent before the code exists, so that none is made in silence. An admin whose own
  * kid it is has no inbox, and the notification switch can be off: then only the email counts.
  */
-async function tellParent(ctx: Ctx, kid: Profile): Promise<void> {
-  const parent = kid.parent_id ? await ctx.store.getProfile(kid.parent_id) : null;
-  if (!parent || parent.deactivated_at) throw new AppError('conflict', 'No active parent.');
+async function tellParent(ctx: Ctx, kid: Profile, parent: Profile | null): Promise<void> {
+  if (!parent) throw new AppError('conflict', 'No parent to tell.');
   const mailed = await mailParent(ctx, parent.id, 'kid_code_made', kid.display_name ?? '');
   if (mailed) return;
   if (parent.role === 'parent' && (await ctx.steps.featureOn('notifications'))) return;
@@ -33,8 +32,11 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   rateLimit: [{ max: 30, windowS: 3600 }],
   async run(ctx, body) {
     const { kid, own } = await requireReachableKid(ctx.store, ctx.caller, body.kid_id);
+    // No code for a disabled kid, or for a kid of a disabled parent (adr 0131).
+    const parent = own ? null : await ctx.store.getProfile(kid.parent_id ?? '');
+    if (kid.deactivated_at || parent?.deactivated_at) throw new AppError('account_disabled');
     await limitKidCodes(ctx, kid.id, own ? 'family' : 'support');
-    if (!own) await tellParent(ctx, kid);
+    if (!own) await tellParent(ctx, kid, parent);
     const { code, expiresAt } = await issueKidCode(ctx, kid.id, ctx.caller.id);
     return { code, expires_at: expiresAt };
   },

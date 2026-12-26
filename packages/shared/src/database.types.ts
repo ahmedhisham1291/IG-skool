@@ -3202,6 +3202,7 @@ export type Database = {
       };
     };
     Functions: {
+      account_active: { Args: { p_user: string }; Returns: boolean };
       admin_attachment_kids: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3240,6 +3241,7 @@ export type Database = {
           kid_count: number;
           last_sign_in_at: string;
           paid: boolean;
+          parent_disabled: boolean;
           parent_id: string;
           parent_name: string;
           role: Database['public']['Enums']['app_role'];
@@ -3273,7 +3275,10 @@ export type Database = {
           subject_title: string;
         }[];
       };
-      admin_set_deactivated: { Args: { p_deactivated: boolean; p_user: string }; Returns: string };
+      admin_set_deactivated: {
+        Args: { p_deactivated: boolean; p_reason?: string; p_user: string };
+        Returns: string;
+      };
       admin_set_lessons_free: {
         Args: { p_free: boolean; p_lesson?: string; p_section?: string };
         Returns: number;

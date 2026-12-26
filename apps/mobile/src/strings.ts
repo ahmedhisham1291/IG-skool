@@ -8,6 +8,7 @@ export const strings = {
     bad_request: 'Something in the form is not right. Check it and try again.',
     unauthenticated: 'Please sign in again.',
     forbidden: 'You do not have access to this.',
+    account_disabled: 'This account is not available. Please contact us at support@ig-skool.com.',
     weak_session: 'Finish signing in to continue.',
     not_found: 'We could not find this. It may have been removed.',
     conflict: 'This changed while you were working. Refresh and try again.',

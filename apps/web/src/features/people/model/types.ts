@@ -10,8 +10,8 @@ export interface GuardianConsentText {
 
 export type SecondStep = 'totp' | 'phone';
 
-/** The Pro an admin gave a child: who, when and why, from the audit log. */
-export interface ProGrant {
+/** What an admin did to an account: who, when and why, from the audit log. */
+export interface AdminRecord {
   by: string;
   at: string;
   reason: string | null;
@@ -42,6 +42,8 @@ export interface Person {
   accessEndsAt: string | null;
   /** The family pays for this child. */
   paid: boolean;
+  /** A child who is stopped because the parent's account is disabled. */
+  parentDisabled: boolean;
 }
 
 export interface PeoplePage {
@@ -57,7 +59,9 @@ export interface Family {
 
 export interface PersonDetail {
   /** The record of the Pro this child has from an admin. */
-  grant?: ProGrant | null;
+  grant?: AdminRecord | null;
+  /** Who disabled this account, when and why. */
+  disabled?: AdminRecord | null;
   /** `app_settings.free_period`: every lesson is open to everyone now, so Pro shows no effect. */
   freePeriod?: boolean;
   person: Person;

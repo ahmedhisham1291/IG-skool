@@ -48,7 +48,7 @@ select is(
 );
 
 update public.profiles set deactivated_at = now() where id = tests.uid('kid1');
-select is(pg_temp.guard('kid1', '90000000-0000-4000-8000-000000000003', '{kid}'), 'unauthenticated', 'a deactivated user is refused');
+select is(pg_temp.guard('kid1', '90000000-0000-4000-8000-000000000003', '{kid}'), 'account_disabled', 'a deactivated user is refused');
 
 select ok(
   not has_function_privilege('authenticated', 'public.guard_call(uuid, uuid, public.app_role[], boolean, text, jsonb)', 'execute')

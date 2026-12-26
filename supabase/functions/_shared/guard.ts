@@ -33,7 +33,7 @@ export function bearerToken(req: Request): string | null {
 /**
  * Who is calling, checked in one round trip (guard_call() in SQL): a valid token of a live session
  * of an active user, the role, the session strength the function needs, and its rate limits.
- * The error codes: unauthenticated, forbidden, weak_session, rate_limited.
+ * The error codes: unauthenticated, account_disabled, forbidden, weak_session, rate_limited.
  */
 export async function guardCall(
   token: string | null,

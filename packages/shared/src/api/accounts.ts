@@ -135,6 +135,11 @@ export const deleteKidRequest = z.strictObject({ kid_id: z.uuid() });
 export const deleteKidResponse = z.object({ ok });
 
 export const deleteFamilyRequest = z.strictObject({ confirm: z.literal('DELETE') });
+/** For a disabled parent who asked for the deletion by email (adr 0129). */
+export const adminDeleteFamilyRequest = z.strictObject({
+  parent_id: z.uuid(),
+  confirm: z.literal('DELETE'),
+});
 export const deleteFamilyResponse = z.object({ ok });
 
 // Staff ----------------------------------------------------------------------------------------

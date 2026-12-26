@@ -11,22 +11,13 @@ import { useAdminAction } from '../hooks/use-admin-action';
 import type { SetProAction } from '../model/actions';
 import { personName } from '../model/person';
 import { endOfDay } from '../model/pro';
-import type { Person, ProGrant } from '../model/types';
+import type { Person, AdminRecord } from '../model/types';
 import { ActionRow } from './action-row';
+import { RecordNote } from './record-note';
 
 // An admin makes one child Pro, or takes that back (docs/adr/0127). It never touches a paid plan.
 
 const t = strings.people.pro;
-
-/** Who gave the grant, when and why, for admins only. */
-function GrantNote({ grant }: { grant: ProGrant }) {
-  return (
-    <p className="mt-1 text-text-muted type-caption">
-      {t.givenBy(grant.by)} <LocalTime iso={grant.at} />
-      {grant.reason ? `. ${t.reasonWas(grant.reason)}` : null}
-    </p>
-  );
-}
 
 function ChildPro({
   person,
@@ -37,7 +28,7 @@ function ChildPro({
 }: {
   person: Person;
   /** The record of the grant this child has now. */
-  grant: ProGrant | null;
+  grant: AdminRecord | null;
   freePeriod: boolean;
   action: SetProAction;
   /** For the gallery: the question open. */
@@ -89,7 +80,7 @@ function ChildPro({
         onConfirm={submit}
       >
         <div className="mt-6 flex flex-col gap-5">
-          {granted && grant ? <GrantNote grant={grant} /> : null}
+          {granted && grant ? <RecordNote record={grant} /> : null}
           {granted ? null : (
             <TextField
               label={t.lastDay}
@@ -123,7 +114,7 @@ function ChildAccess({
   freePeriod,
 }: {
   person: Person;
-  grant: ProGrant | null;
+  grant: AdminRecord | null;
   freePeriod: boolean;
 }) {
   const access = person.access ?? 'none';
@@ -137,7 +128,7 @@ function ChildAccess({
         </>
       ) : null}
       {access === 'grant' && person.paid ? `. ${t.alsoPaid}` : null}
-      {access === 'grant' && grant ? <GrantNote grant={grant} /> : null}
+      {access === 'grant' && grant ? <RecordNote record={grant} /> : null}
       {freePeriod ? <p className="mt-1 text-text-muted type-caption">{t.freeNow}</p> : null}
     </>
   );

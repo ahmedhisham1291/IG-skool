@@ -101,14 +101,14 @@ select throws_ok(
 
 select tests.authenticate_as(tests.uid('admin'));
 select throws_ok(
-  $$ select public.admin_set_deactivated(tests.uid('admin'), true) $$, '22023', null,
+  $$ select public.admin_set_deactivated(tests.uid('admin'), true, 'a good reason') $$, '22023', null,
   'an admin cannot deactivate themselves'
 );
 select throws_ok(
-  $$ select public.admin_set_deactivated('30000000-0000-4000-8000-00000000dead', true) $$, 'P0002', null,
+  $$ select public.admin_set_deactivated('30000000-0000-4000-8000-00000000dead', true, 'a good reason') $$, 'P0002', null,
   'an unknown user is not found'
 );
-select isnt(public.admin_set_deactivated(tests.uid('teacher2'), true), null, 'admin deactivates a teacher');
+select isnt(public.admin_set_deactivated(tests.uid('teacher2'), true, 'a good reason'), null, 'admin deactivates a teacher');
 select isnt(
   (select deactivated_at from public.admin_people(p_id => tests.uid('teacher2'))), null,
   'the teacher shows as deactivated'
@@ -138,7 +138,7 @@ select results_eq(
 -- so the two changes above and these 58 make 60.
 select tests.authenticate_as(tests.uid('admin'));
 select lives_ok(
-  $$ select public.admin_set_deactivated(tests.uid('kid3'), (n % 2 = 1)) from generate_series(1, 58) n $$,
+  $$ select public.admin_set_deactivated(tests.uid('kid3'), (n % 2 = 1), 'a good reason') from generate_series(1, 58) n $$,
   'up to 60 changes an hour are fine'
 );
 select throws_ok(

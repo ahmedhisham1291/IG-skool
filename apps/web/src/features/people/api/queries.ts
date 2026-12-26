@@ -19,7 +19,7 @@ import type {
   PeoplePage,
   Person,
   PersonDetail,
-  ProGrant,
+  AdminRecord,
   SecondStep,
 } from '../model/types';
 
@@ -49,6 +49,7 @@ export function toPerson(row: Row): Person {
     access: isAccess(row.access) ? row.access : null,
     accessEndsAt: row.access_ends_at,
     paid: row.paid,
+    parentDisabled: row.parent_disabled,
   };
 }
 
@@ -85,25 +86,28 @@ async function familyOf(supabase: ServerSupabase, person: Person): Promise<Famil
   return { parent, kids };
 }
 
-/** Who made this child Pro, when and why: the last such entry of the audit log. */
-async function grantOf(supabase: ServerSupabase, person: Person): Promise<ProGrant | null> {
-  if (person.access !== 'grant') return null;
+/** Which admin did this to the account last, when and why, from the audit log. */
+async function lastRecord(
+  supabase: ServerSupabase,
+  person: Person,
+  action: 'kid.grant_pro' | 'user.deactivate',
+): Promise<AdminRecord | null> {
   const { data, error } = await supabase
     .from('audit_log')
     .select('actor_id, created_at, data')
-    .eq('action', 'kid.grant_pro')
+    .eq('action', action)
     .eq('entity_id', person.id)
     .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle();
-  if (error) throw fromDbError('people: grant', error);
+  if (error) throw fromDbError('people: record', error);
   if (!data) return null;
   const actor = data.actor_id
     ? await people(supabase, { p_id: data.actor_id }).then(({ rows }) => rows[0])
     : undefined;
   const note = z.object({ reason: z.string() }).safeParse(data.data);
   return {
-    by: actor?.display_name || actor?.email || strings.people.pro.someAdmin,
+    by: actor?.display_name || actor?.email || strings.people.record.someAdmin,
     at: data.created_at,
     reason: note.data?.reason ?? null,
   };
@@ -116,12 +120,13 @@ export async function getPerson(id: string): Promise<PersonDetail | null> {
   const row = rows[0];
   if (!row) return null;
   const person = toPerson(row);
-  const [family, grant, freePeriod] = await Promise.all([
+  const [family, grant, disabled, freePeriod] = await Promise.all([
     familyOf(supabase, person),
-    grantOf(supabase, person),
+    person.access === 'grant' ? lastRecord(supabase, person, 'kid.grant_pro') : null,
+    person.deactivatedAt ? lastRecord(supabase, person, 'user.deactivate') : null,
     person.role === 'kid' ? freePeriodOn(supabase) : false,
   ]);
-  return { person, family, grant, freePeriod };
+  return { person, family, grant, disabled, freePeriod };
 }
 
 /** The consent text a new child needs, or null when none is published. */

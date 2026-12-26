@@ -8,10 +8,15 @@ import { strings } from '@/strings';
 export const personIdSchema = z.strictObject({ userId: z.uuid() });
 export type PersonIdInput = z.infer<typeof personIdSchema>;
 
-export const setDeactivatedSchema = z.strictObject({
-  userId: z.uuid(),
-  deactivated: z.boolean(),
-});
+/** Disabling needs a reason; enabling does not. */
+export const setDeactivatedSchema = z.union([
+  z.strictObject({
+    userId: z.uuid(),
+    deactivated: z.literal(true),
+    reason: z.string().trim().min(3).max(300),
+  }),
+  z.strictObject({ userId: z.uuid(), deactivated: z.literal(false) }),
+]);
 export type SetDeactivatedInput = z.infer<typeof setDeactivatedSchema>;
 
 const v = strings.people.invite.validation;
