@@ -629,7 +629,11 @@ begin
         else 'class.member_update' end,
       'class_members',
       v_row ->> 'class_id',
-      jsonb_build_object('kid_id', v_row ->> 'kid_id')
+      jsonb_strip_nulls(jsonb_build_object(
+        'kid_id', v_row ->> 'kid_id',
+        'old_kid_id', case when tg_op = 'UPDATE' then v_old ->> 'kid_id' end,
+        'old_class_id', case when tg_op = 'UPDATE' then v_old ->> 'class_id' end
+      ))
     );
   end if;
   return null;
@@ -1092,6 +1096,10 @@ CREATE OR REPLACE FUNCTION "public"."check_class_roles"() RETURNS "trigger"
     AS $$
 begin
   if tg_table_name = 'classes' then
+    if tg_op = 'UPDATE' and new.teacher_id is not null
+      and new.teacher_id is distinct from old.teacher_id and not public.teachers_on() then
+      raise exception 'teachers are switched off' using errcode = '42501';
+    end if;
     if new.teacher_id is not null and not exists (
       select 1 from public.profiles p where p.id = new.teacher_id and p.role = 'teacher'
     ) then
@@ -3380,6 +3388,7 @@ declare
   v_codes bigint;
   v_auth_audit bigint;
   v_trial_memory bigint;
+  v_cron_runs bigint;
 begin
   delete from public.notifications n
   where n.created_at < now() - make_interval(days => public.setting_int('retention.notifications_days', 180, 30, 3650));
@@ -3407,6 +3416,9 @@ begin
   delete from public.trial_memory m where m.expires_at <= now();
   get diagnostics v_trial_memory = row_count;
 
+  delete from cron.job_run_details r where coalesce(r.end_time, r.start_time) < now() - interval '7 days';
+  get diagnostics v_cron_runs = row_count;
+
   return jsonb_build_object(
     'notifications', v_notifications,
     'notification_events', v_events,
@@ -3414,7 +3426,8 @@ begin
     'audit_log', v_audit,
     'device_codes', v_codes,
     'auth_audit_log', v_auth_audit,
-    'trial_memory', v_trial_memory
+    'trial_memory', v_trial_memory,
+    'cron_run_details', v_cron_runs
   );
 end;
 $$;
@@ -4820,6 +4833,18 @@ $$;
 
 
 ALTER FUNCTION "public"."sync_unit_test"("p_unit_key" "text", "p_section_id" "uuid", "p_test" "jsonb", "p_items" "jsonb", "p_test_hash" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."teachers_on"() RETURNS boolean
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    (select s.value = 'true'::jsonb from public.app_settings s where s.key = 'feature.teachers'), false)
+$$;
+
+
+ALTER FUNCTION "public"."teachers_on"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."teaches_class"("class" "uuid") RETURNS boolean
@@ -7306,7 +7331,9 @@ CREATE POLICY "attachments: staff add links" ON "public"."attachments" FOR INSER
 ALTER TABLE "public"."attempt_answers" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "attempt_answers: kid, parent, teacher, admin read" ON "public"."attempt_answers" FOR SELECT TO "authenticated" USING (( SELECT "public"."can_see_attempt"("attempt_answers"."attempt_id") AS "can_see_attempt"));
+CREATE POLICY "attempt_answers: kid, parent, teacher, admin read" ON "public"."attempt_answers" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_admin"() AS "is_admin") OR ("attempt_id" IN ( SELECT "a"."id"
+   FROM "public"."attempts" "a"
+  WHERE ("a"."kid_id" = ANY (( SELECT "public"."visible_kid_ids"() AS "visible_kid_ids")::"uuid"[]))))));
 
 
 
@@ -7352,13 +7379,15 @@ CREATE POLICY "class_members: admin update" ON "public"."class_members" FOR UPDA
 
 
 
-CREATE POLICY "class_members: insert while teachers are on" ON "public"."class_members" AS RESTRICTIVE FOR INSERT TO "authenticated" WITH CHECK (COALESCE(( SELECT ("s"."value" = 'true'::"jsonb")
-   FROM "public"."app_settings" "s"
-  WHERE ("s"."key" = 'feature.teachers'::"text")), false));
+CREATE POLICY "class_members: insert while teachers are on" ON "public"."class_members" AS RESTRICTIVE FOR INSERT TO "authenticated" WITH CHECK (( SELECT "public"."teachers_on"() AS "teachers_on"));
 
 
 
 CREATE POLICY "class_members: kid, parent, teacher, admin read" ON "public"."class_members" FOR SELECT TO "authenticated" USING ((( SELECT "public"."can_see_kid"("class_members"."kid_id") AS "can_see_kid") OR ( SELECT "public"."teaches_class"("class_members"."class_id") AS "teaches_class")));
+
+
+
+CREATE POLICY "class_members: update while teachers are on" ON "public"."class_members" AS RESTRICTIVE FOR UPDATE TO "authenticated" USING (true) WITH CHECK (( SELECT "public"."teachers_on"() AS "teachers_on"));
 
 
 
@@ -7377,9 +7406,7 @@ CREATE POLICY "classes: admin update" ON "public"."classes" FOR UPDATE TO "authe
 
 
 
-CREATE POLICY "classes: insert while teachers are on" ON "public"."classes" AS RESTRICTIVE FOR INSERT TO "authenticated" WITH CHECK (COALESCE(( SELECT ("s"."value" = 'true'::"jsonb")
-   FROM "public"."app_settings" "s"
-  WHERE ("s"."key" = 'feature.teachers'::"text")), false));
+CREATE POLICY "classes: insert while teachers are on" ON "public"."classes" AS RESTRICTIVE FOR INSERT TO "authenticated" WITH CHECK (( SELECT "public"."teachers_on"() AS "teachers_on"));
 
 
 
@@ -8796,6 +8823,12 @@ GRANT ALL ON FUNCTION "public"."sync_lesson_pack"("p_lesson_id" "uuid", "p_pack"
 
 REVOKE ALL ON FUNCTION "public"."sync_unit_test"("p_unit_key" "text", "p_section_id" "uuid", "p_test" "jsonb", "p_items" "jsonb", "p_test_hash" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."sync_unit_test"("p_unit_key" "text", "p_section_id" "uuid", "p_test" "jsonb", "p_items" "jsonb", "p_test_hash" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."teachers_on"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."teachers_on"() TO "service_role";
+GRANT ALL ON FUNCTION "public"."teachers_on"() TO "authenticated";
 
 
 

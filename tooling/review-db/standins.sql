@@ -80,11 +80,15 @@ alter table storage.objects enable row level security;
 grant usage on schema storage to anon, authenticated, service_role;
 grant all on all tables in schema storage to anon, authenticated, service_role;
 
--- pg_cron: the job table that cron.schedule() fills; nothing runs.
+-- pg_cron: the job table that cron.schedule() fills, and the log of runs; nothing runs.
 create schema if not exists cron;
 create table if not exists cron.job (
   jobid bigserial primary key, jobname text unique, schedule text not null, command text not null,
   active boolean default true
+);
+create table if not exists cron.job_run_details (
+  jobid bigint, runid bigserial primary key, job_pid integer, database text, username text,
+  command text, status text, return_message text, start_time timestamptz, end_time timestamptz
 );
 create or replace function cron.schedule(job_name text, schedule text, command text)
   returns bigint language sql as $f$
