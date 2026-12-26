@@ -82,13 +82,16 @@ export type GuardOutcome =
       display_name: string | null;
       username: string | null;
     }
-  | { outcome: 'unauthenticated' | 'forbidden' | 'weak_session' | 'rate_limited' };
+  | {
+      outcome:
+        'unauthenticated' | 'account_disabled' | 'forbidden' | 'weak_session' | 'rate_limited';
+    };
 
 export interface Store {
   /**
    * guard_call() in SQL, one round trip: an active profile, a live session and its strength, the
    * role, a strong session unless allowed weak, then the rate-limit windows. Stops at the first
-   * failed check, so a refused call is not counted.
+   * failed check, so a refused call is not counted. `account_disabled` only for a live session.
    */
   guard(request: GuardRequest): Promise<GuardOutcome>;
   getProfile(id: string): Promise<Profile | null>;

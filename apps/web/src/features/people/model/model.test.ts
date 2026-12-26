@@ -21,6 +21,7 @@ const base: Person = {
   access: null,
   accessEndsAt: null,
   paid: false,
+  parentDisabled: false,
 };
 const admin = '10000000-0000-4000-8000-000000000001';
 
@@ -94,6 +95,8 @@ describe('person actions', () => {
     const off = { ...base, deactivatedAt: '2026-12-02T00:00:00Z' };
     expect(personActions(off, admin)).toMatchObject({ deactivate: false, reactivate: true });
     expect(personStatus(off)).toBe('deactivated');
+    expect(personActions({ ...base, role: 'admin' }, admin).deactivate).toBe(false);
+    expect(personStatus({ ...base, role: 'kid', parentDisabled: true })).toBe('withParent');
     expect(personStatus({ ...base, invitePending: true })).toBe('invited');
   });
 

@@ -3,6 +3,7 @@
 // is stored; the code itself is answered once and never logged.
 // An admin may make one for any kid, for support (adr 0128): the same limits per kid, its own
 // audit entry, and a notification to the kid's parent each time.
+import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import { issueKidCode } from '../_shared/device_codes.ts';
@@ -17,6 +18,9 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   rateLimit: [{ max: 30, windowS: 3600 }],
   async run(ctx, body) {
     const { kid, own } = await requireReachableKid(ctx.store, ctx.caller, body.kid_id);
+    // No code for a disabled kid, or for a kid of a disabled parent (adr 0129).
+    const parent = own ? null : await ctx.store.getProfile(kid.parent_id ?? '');
+    if (kid.deactivated_at || parent?.deactivated_at) throw new AppError('account_disabled');
     const { code, expiresAt } = await issueKidCode(ctx, kid.id, ctx.caller.id);
     if (own) await audit(ctx.store, ctx.caller, 'device_code.create', 'profiles', kid.id);
     else await ctx.store.recordAdminKidCode(ctx.caller.id, kid.id);

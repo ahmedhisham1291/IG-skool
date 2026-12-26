@@ -216,5 +216,5 @@ Deno.test('guard: no token, an unknown token and a deactivated user are refused'
   await assert.rejects(() => who(world, null), { code: 'unauthenticated' });
   await assert.rejects(() => who(world, 'nobody:aal2'), { code: 'unauthenticated' });
   world.profiles.get(IDS.parent1)!.deactivated_at = '2026-01-01T00:00:00Z';
-  await assert.rejects(() => who(world, 'parent1:aal2'), { code: 'unauthenticated' });
+  await assert.rejects(() => who(world, 'parent1:aal2'), { code: 'account_disabled' });
 });

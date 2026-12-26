@@ -26,6 +26,7 @@ function person(n: number, fields: Partial<Person> & Pick<Person, 'role' | 'disp
     access: fields.role === 'kid' ? 'none' : null,
     accessEndsAt: null,
     paid: false,
+    parentDisabled: false,
     ...fields,
   };
 }
@@ -162,4 +163,19 @@ export const mockProChildDetail: PersonDetail = {
   family: mockKidDetail.family,
   grant: { by: 'Mona Adel', at: '2026-12-07T08:15:00Z', reason: 'Helped us test the new lessons' },
   freePeriod: true,
+};
+
+const disabledParent = { ...parent, deactivatedAt: '2026-12-07T08:20:00Z' };
+/** Disabled for abuse: the children are stopped with the parent (docs/adr/0129). */
+export const mockDisabledParentDetail: PersonDetail = {
+  person: disabledParent,
+  family: {
+    parent: disabledParent,
+    kids: [omar, laila].map((kid) => ({ ...kid, parentDisabled: true })),
+  },
+  disabled: { by: 'Mona Adel', at: '2026-12-07T08:20:00Z', reason: 'Codes shared in a group' },
+};
+export const mockParentDetail: PersonDetail = {
+  person: parent,
+  family: { parent, kids: [omar, laila] },
 };

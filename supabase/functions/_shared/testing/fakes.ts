@@ -164,10 +164,18 @@ export class FakeWorld implements Store, AuthAdmin {
   };
 
   // Store
+  /** account_active(): not disabled, and for a kid the parent not disabled either. */
+  private accountActive(p: Profile): boolean {
+    return !p.deactivated_at && !this.profiles.get(p.parent_id ?? '')?.deactivated_at;
+  }
   /** guard_call(): the same checks in the same order, on the fakes below. */
   async guard(r: GuardRequest): Promise<GuardOutcome> {
     const p = this.profiles.get(r.userId);
-    if (!p || p.deactivated_at) return { outcome: 'unauthenticated' };
+    if (!p) return { outcome: 'unauthenticated' };
+    if (!this.accountActive(p))
+      return {
+        outcome: this.endedSessions.has(r.sessionId) ? 'unauthenticated' : 'account_disabled',
+      };
     const strength = await this.sessionStrength(r.userId, r.sessionId);
     if (strength === null) return { outcome: 'unauthenticated' };
     if (!r.roles.includes(p.role)) return { outcome: 'forbidden' };
@@ -330,7 +338,8 @@ export class FakeWorld implements Store, AuthAdmin {
   }
   sessionStrength(userId: string, sessionId: string): Promise<SessionStrength> {
     const p = this.profiles.get(userId);
-    if (!p || p.deactivated_at || this.endedSessions.has(sessionId)) return Promise.resolve(null);
+    if (!p || !this.accountActive(p) || this.endedSessions.has(sessionId))
+      return Promise.resolve(null);
     if (p.role === 'kid') {
       const registered = this.kidSessions.get(userId)?.session_id === sessionId;
       return Promise.resolve(registered ? 'strong' : 'weak');

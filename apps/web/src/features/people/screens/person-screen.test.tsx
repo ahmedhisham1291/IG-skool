@@ -35,6 +35,7 @@ const kid: Person = {
   access: 'none',
   accessEndsAt: null,
   paid: false,
+  parentDisabled: false,
 };
 
 const ok = vi.fn(async () => ({ ok: true as const, data: undefined }));
@@ -42,6 +43,7 @@ const actionsMock = () => ({
   setDeactivated: vi.fn(ok),
   resendInvite: vi.fn(ok),
   resetTwoStep: vi.fn(ok),
+  deleteFamily: vi.fn(ok),
   addChild: vi.fn(ok),
   setPro: vi.fn(ok),
   makeChildCode: vi.fn(async () => ({
@@ -59,22 +61,52 @@ describe('PersonActionsPanel', () => {
     wrap(<PersonActionsPanel person={kid} viewerId={admin} actions={actions} />);
     expect(screen.queryByRole('button', { name: t.actions.resetTwoStep })).toBeNull();
     expect(screen.queryByRole('button', { name: /password/i })).toBeNull();
-    expect(screen.getByRole('button', { name: t.actions.deactivate })).toBeTruthy();
+    expect(screen.getByRole('button', { name: t.disable.disable })).toBeTruthy();
   });
 
-  it('deactivates after asking once, and shows a refusal from the server', async () => {
+  it('disables after asking once for a reason, and shows a refusal from the server', async () => {
     const actions = actionsMock();
     actions.setDeactivated.mockResolvedValueOnce({ ok: false, code: 'forbidden' } as never);
     wrap(<PersonActionsPanel person={kid} viewerId={admin} actions={actions} />);
-    fireEvent.click(screen.getByRole('button', { name: t.actions.deactivate }));
-    expect(await screen.findByText(t.dialogs.deactivateTitle('Omar'))).toBeTruthy();
-    const confirm = screen.getAllByRole('button', { name: t.actions.deactivate });
+    fireEvent.click(screen.getByRole('button', { name: t.disable.disable }));
+    expect(await screen.findByText(t.disable.disableTitle('Omar'))).toBeTruthy();
+    const confirm = screen.getAllByRole('button', { name: t.disable.disable });
+    fireEvent.click(confirm[confirm.length - 1]!);
+    expect(await screen.findByText(t.disable.reasonMissing)).toBeTruthy();
+    expect(actions.setDeactivated).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText(t.disable.reason), {
+      target: { value: 'a good reason' },
+    });
     fireEvent.click(confirm[confirm.length - 1]!);
     await waitFor(() =>
-      expect(actions.setDeactivated).toHaveBeenCalledWith({ userId: kid.id, deactivated: true }),
+      expect(actions.setDeactivated).toHaveBeenCalledWith({
+        userId: kid.id,
+        deactivated: true,
+        reason: 'a good reason',
+      }),
     );
     expect(await screen.findByText(strings.errors.forbidden)).toBeTruthy();
     expect(refresh).not.toHaveBeenCalled();
+  });
+
+  it('deletes the family of a disabled parent only after the word is typed', async () => {
+    const actions = actionsMock();
+    const parent: Person = { ...kid, role: 'parent', username: null, parentId: null, kidCount: 2 };
+    wrap(<PersonActionsPanel person={parent} viewerId={admin} actions={actions} />);
+    expect(screen.queryByRole('button', { name: t.disable.delete })).toBeNull();
+    cleanup();
+    const off = { ...parent, deactivatedAt: '2026-12-02T00:00:00Z' };
+    wrap(<PersonActionsPanel person={off} viewerId={admin} actions={actions} />);
+    fireEvent.click(screen.getByRole('button', { name: t.disable.delete }));
+    const confirm = () =>
+      fireEvent.click(screen.getAllByRole('button', { name: t.disable.delete }).at(-1)!);
+    const field = await screen.findByLabelText(t.disable.deleteConfirm);
+    confirm();
+    expect(await screen.findByText(t.disable.deleteWordMissing)).toBeTruthy();
+    expect(actions.deleteFamily).not.toHaveBeenCalled();
+    fireEvent.change(field, { target: { value: 'DELETE' } });
+    confirm();
+    await waitFor(() => expect(actions.deleteFamily).toHaveBeenCalledWith({ userId: off.id }));
   });
 
   it("offers nothing for the admin's own account", () => {

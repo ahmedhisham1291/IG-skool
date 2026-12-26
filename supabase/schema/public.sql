@@ -101,6 +101,20 @@ CREATE TYPE "public"."video_status" AS ENUM (
 ALTER TYPE "public"."video_status" OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."account_active"("p_user" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.profiles p
+    left join public.profiles parent on parent.id = p.parent_id
+    where p.id = p_user and p.deactivated_at is null and parent.deactivated_at is null)
+$$;
+
+
+ALTER FUNCTION "public"."account_active"("p_user" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_attachment_kids"() RETURNS TABLE("kid_id" "uuid", "display_name" "text", "username" "text")
     LANGUAGE "plpgsql" STABLE
     SET "search_path" TO ''
@@ -165,7 +179,7 @@ COMMENT ON FUNCTION "public"."admin_find_kids"("p_query" "text") IS 'Admins: kid
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_people"("p_search" "text" DEFAULT NULL::"text", "p_role" "public"."app_role" DEFAULT NULL::"public"."app_role", "p_id" "uuid" DEFAULT NULL::"uuid", "p_parent" "uuid" DEFAULT NULL::"uuid", "p_limit" integer DEFAULT 25, "p_offset" integer DEFAULT 0) RETURNS TABLE("id" "uuid", "role" "public"."app_role", "display_name" "text", "username" "text", "parent_id" "uuid", "parent_name" "text", "deactivated_at" timestamp with time zone, "created_at" timestamp with time zone, "email" "text", "last_sign_in_at" timestamp with time zone, "invite_pending" boolean, "second_steps" "text"[], "kid_count" integer, "access" "text", "access_ends_at" timestamp with time zone, "paid" boolean, "total_count" bigint)
+CREATE OR REPLACE FUNCTION "public"."admin_people"("p_search" "text" DEFAULT NULL::"text", "p_role" "public"."app_role" DEFAULT NULL::"public"."app_role", "p_id" "uuid" DEFAULT NULL::"uuid", "p_parent" "uuid" DEFAULT NULL::"uuid", "p_limit" integer DEFAULT 25, "p_offset" integer DEFAULT 0) RETURNS TABLE("id" "uuid", "role" "public"."app_role", "display_name" "text", "username" "text", "parent_id" "uuid", "parent_name" "text", "deactivated_at" timestamp with time zone, "created_at" timestamp with time zone, "email" "text", "last_sign_in_at" timestamp with time zone, "invite_pending" boolean, "second_steps" "text"[], "kid_count" integer, "access" "text", "access_ends_at" timestamp with time zone, "paid" boolean, "parent_disabled" boolean, "total_count" bigint)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -201,6 +215,7 @@ begin
       select 1 from public.entitlements e
       where e.user_id = p.id and e.kind = 'pro' and e.subject_id is null and e.starts_at <= now()
         and (e.ends_at is null or e.ends_at > now())),
+    parent.deactivated_at is not null,
     count(*) over ()
   from public.profiles p
   join auth.users u on u.id = p.id
@@ -344,13 +359,15 @@ $$;
 ALTER FUNCTION "public"."admin_section_usage"() OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean) RETURNS timestamp with time zone
+CREATE OR REPLACE FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean, "p_reason" "text" DEFAULT NULL::"text") RETURNS timestamp with time zone
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
-  v_role public.app_role;
+  v_before public.profiles;
   v_at timestamptz;
+  v_reason text := nullif(btrim(coalesce(p_reason, '')), '');
+  v_member uuid;
 begin
   perform public.require_admin();
   if not public.check_rate_limit('admin_set_deactivated:' || auth.uid()::text, 60, 3600) then
@@ -359,20 +376,36 @@ begin
   if p_user is null or p_deactivated is null then
     raise exception 'user and state are required' using errcode = '22023';
   end if;
+  if char_length(v_reason) > 300 or (p_deactivated and coalesce(char_length(v_reason), 0) < 3) then
+    raise exception 'a reason of 3 to 300 characters is required' using errcode = '22023';
+  end if;
   if p_user = auth.uid() then
     raise exception 'an admin cannot deactivate their own account' using errcode = '22023';
   end if;
-
-  update public.profiles p
-  set deactivated_at = case when p_deactivated then coalesce(p.deactivated_at, now()) else null end
-  where p.id = p_user
-  returning p.role, p.deactivated_at into v_role, v_at;
+  select * into v_before from public.profiles p where p.id = p_user for update;
   if not found then
     raise exception 'no such user' using errcode = 'P0002';
   end if;
+  if v_before.role = 'admin' then
+    raise exception 'an admin account cannot be disabled here' using errcode = '22023';
+  end if;
+  -- A repeat changes nothing: the first time, reason and admin stay on record.
+  if (v_before.deactivated_at is not null) = p_deactivated then
+    return v_before.deactivated_at;
+  end if;
 
+  update public.profiles p set deactivated_at = case when p_deactivated then now() end
+  where p.id = p_user
+  returning p.deactivated_at into v_at;
   if p_deactivated then
-    perform public.revoke_sessions(p_user, null);
+    -- The person and, for a parent, the kids: signed out now, and no code waits for them.
+    for v_member in
+      select p.id from public.profiles p where p.id = p_user or p.parent_id = p_user order by p.id
+    loop
+      perform public.revoke_sessions(v_member, null);
+      delete from public.kid_sessions ks where ks.kid_id = v_member;
+      delete from public.device_codes d where d.kid_id = v_member and d.used_at is null;
+    end loop;
   end if;
   insert into public.audit_log (actor_id, action, entity, entity_id, data)
   values (
@@ -380,14 +413,14 @@ begin
     case when p_deactivated then 'user.deactivate' else 'user.reactivate' end,
     'profiles',
     p_user::text,
-    jsonb_build_object('role', v_role)
+    jsonb_strip_nulls(jsonb_build_object('role', v_before.role, 'reason', v_reason))
   );
   return v_at;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean) OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean, "p_reason" "text") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."admin_usage_summary"() RETURNS TABLE("kids_total" bigint, "active_7d" bigint, "active_30d" bigint, "lessons_completed" bigint, "lessons_completed_30d" bigint, "avg_exam_pct" numeric)
@@ -1847,7 +1880,7 @@ CREATE OR REPLACE FUNCTION "public"."current_app_role"() RETURNS "public"."app_r
     AS $$
   select p.role
   from public.profiles p
-  where p.id = (select auth.uid()) and p.deactivated_at is null
+  where p.id = (select auth.uid()) and public.account_active(p.id)
 $$;
 
 
@@ -2105,8 +2138,14 @@ begin
     raise exception 'p_limits must be an array of at most 5 windows' using errcode = '22023';
   end if;
   select * into v_profile from public.profiles p where p.id = p_user;
-  if not found or v_profile.deactivated_at is not null then
+  if not found then
     return jsonb_build_object('outcome', 'unauthenticated');
+  end if;
+  if not public.account_active(p_user) then
+    return jsonb_build_object('outcome', case when exists (
+      select 1 from auth.sessions s where s.id = p_session and s.user_id = p_user
+        and (s.not_after is null or s.not_after > now())
+    ) then 'account_disabled' else 'unauthenticated' end);
   end if;
   v_strength := public.session_strength(p_user, p_session);
   if v_strength is null then
@@ -3076,7 +3115,7 @@ CREATE OR REPLACE FUNCTION "public"."my_access"() RETURNS TABLE("role" "public".
     exists (select 1 from public.whatsapp_steps w where w.user_id = p.id and w.verified_at is not null)
       or exists (select 1 from public.totp_steps t where t.user_id = p.id and t.confirmed_at is not null)
   from public.profiles p
-  where p.id = (select auth.uid()) and p.deactivated_at is null
+  where p.id = (select auth.uid()) and public.account_active(p.id)
 $$;
 
 
@@ -3134,13 +3173,13 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
     select k.id, k.display_name, k.parent_id, false as with_parent
     from public.profiles k
     where p_kind = 'lesson_published'
-      and k.role = 'kid' and k.deactivated_at is null
+      and k.role = 'kid' and public.account_active(k.id)
       and public.lesson_completable(p_entity)
       and public.can_access_lesson(k.id, p_entity)
     union all
     select k.id, k.display_name, k.parent_id, a.kid_id is not null
     from public.attachments a
-    join public.profiles k on k.role = 'kid' and k.deactivated_at is null
+    join public.profiles k on k.role = 'kid' and public.account_active(k.id)
     where p_kind = 'attachment_added' and a.id = p_entity
       and public.can_access_lesson(k.id, a.lesson_id)
       and (
@@ -3153,7 +3192,7 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
     select k.id, k.display_name, k.parent_id, true
     from public.attempts t
     join public.assessments s on s.id = t.assessment_id and s.kind = 'exam'
-    join public.profiles k on k.id = t.kid_id and k.role = 'kid' and k.deactivated_at is null
+    join public.profiles k on k.id = t.kid_id and k.role = 'kid' and public.account_active(k.id)
     where p_kind = 'exam_result' and t.id = p_entity and t.status = 'submitted'
   )
   select kids.id, 'kid', kids.id, kids.display_name from kids
@@ -3165,14 +3204,14 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
   union all
   select p.id, 'parent', k.id, k.display_name
   from public.device_codes d
-  join public.profiles k on k.id = d.kid_id and k.role = 'kid' and k.deactivated_at is null
+  join public.profiles k on k.id = d.kid_id and k.role = 'kid' and public.account_active(k.id)
   join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
   where p_kind = 'kid_signed_in' and d.id = p_entity and d.used_at is not null
   union all
   select p.id, 'parent', k.id, k.display_name
   from public.profiles k
   join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
-  where k.role = 'kid' and k.deactivated_at is null and (
+  where k.role = 'kid' and public.account_active(k.id) and (
     (p_kind = 'kid_added' and k.id = p_entity)
     or (p_kind = 'kid_code_made' and k.id::text = (
       select a.entity_id from public.audit_log a
@@ -4455,7 +4494,7 @@ CREATE OR REPLACE FUNCTION "public"."session_strength"("p_user" "uuid", "p_sessi
       ) then 'strong' else 'weak' end
   end
   from (
-    select (select pr.role from public.profiles pr where pr.id = p_user and pr.deactivated_at is null) as role
+    select (select pr.role from public.profiles pr where pr.id = p_user and public.account_active(pr.id)) as role
   ) p
 $$;
 
@@ -8023,6 +8062,11 @@ GRANT USAGE ON SCHEMA "public" TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."account_active"("p_user" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."account_active"("p_user" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_attachment_kids"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_attachment_kids"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."admin_attachment_kids"() TO "service_role";
@@ -8053,9 +8097,9 @@ GRANT ALL ON FUNCTION "public"."admin_section_usage"() TO "service_role";
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean) FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean) TO "authenticated";
-GRANT ALL ON FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean) TO "service_role";
+REVOKE ALL ON FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean, "p_reason" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean, "p_reason" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean, "p_reason" "text") TO "service_role";
 
 
 

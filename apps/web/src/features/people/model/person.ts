@@ -6,6 +6,8 @@ import type { Person } from './types';
 export interface PersonActions {
   deactivate: boolean;
   reactivate: boolean;
+  /** A disabled parent who asked by email: the family is deleted for them. */
+  deleteFamily: boolean;
   resendInvite: boolean;
   resetTwoStep: boolean;
   /** A child: a one-time code to sign in with. */
@@ -16,10 +18,11 @@ export interface PersonActions {
   ownChild: boolean;
 }
 
-export type PersonStatus = 'active' | 'deactivated' | 'invited';
+export type PersonStatus = 'active' | 'deactivated' | 'withParent' | 'invited';
 
 export function personStatus(person: Person): PersonStatus {
   if (person.deactivatedAt) return 'deactivated';
+  if (person.parentDisabled) return 'withParent';
   if (person.invitePending) return 'invited';
   return 'active';
 }
@@ -41,11 +44,13 @@ export function personActions(
   const invitable =
     (person.role === 'teacher' && teachersOn) || (person.role === 'parent' && parentWebOn);
   return {
-    deactivate: !self && active,
+    // The server refuses an admin as the target (docs/adr/0129).
+    deactivate: person.role !== 'admin' && active,
     reactivate: !self && !active,
+    deleteFamily: person.role === 'parent' && !active,
     resendInvite: invitable && active && person.invitePending && !!person.email,
     resetTwoStep: active && !self && !kid && person.secondSteps.length > 0,
-    signInCode: kid && active,
+    signInCode: kid && active && !person.parentDisabled,
     setPro: kid,
     ownChild: kid && person.parentId === viewerId,
   };

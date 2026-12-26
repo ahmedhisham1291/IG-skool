@@ -8,9 +8,11 @@ import { PersonScreen } from './person-screen';
 import {
   MOCK_ADMIN_ID,
   mockConsentText,
+  mockDisabledParentDetail,
   mockInvitedParentDetail,
   mockKidDetail,
   mockOwnChildrenDetail,
+  mockParentDetail,
   mockPeopleState,
   mockPeopleWithTeachers,
   mockProChildDetail,
@@ -31,6 +33,7 @@ const peopleActions = {
   setDeactivated: mockDone,
   resendInvite: mockDone,
   resetTwoStep: mockDone,
+  deleteFamily: mockDone,
   addChild: mockDone,
   setPro: mockDone,
   makeChildCode: mockChildCode,
@@ -206,6 +209,27 @@ export const peopleGallery: GalleryEntry[] = [
         consent={mockConsentText}
         actions={peopleActions}
         initialPro
+      />
+    </Frame>
+  )),
+  galleryEntry('person-parent-disabled', () => (
+    <Frame active={at}>
+      <PersonScreen
+        detail={mockDisabledParentDetail}
+        viewerId={MOCK_ADMIN_ID}
+        consent={mockConsentText}
+        actions={peopleActions}
+      />
+    </Frame>
+  )),
+  galleryEntry('person-disable', () => (
+    <Frame active={at}>
+      <PersonScreen
+        detail={mockParentDetail}
+        viewerId={MOCK_ADMIN_ID}
+        consent={mockConsentText}
+        actions={peopleActions}
+        initialDisable
       />
     </Frame>
   )),

@@ -38,6 +38,7 @@ const SENSITIVE = [
   'set-role',
   'delete-kid',
   'delete-family',
+  'admin-delete-family',
   'billing-intent',
   'billing-grant',
   'web-checkout',

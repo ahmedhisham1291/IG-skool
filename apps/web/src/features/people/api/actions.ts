@@ -5,6 +5,7 @@
 // writes audit_log.
 
 import {
+  deleteFamilyResponse,
   inviteParentResponse,
   inviteTeacherResponse,
   resetTwoStepResponse,
@@ -29,7 +30,7 @@ import { toPerson } from './queries';
 const refresh = () => revalidatePath(PEOPLE_PATH, 'layout');
 const badRequest = { ok: false as const, code: 'bad_request' as const };
 
-/** Deactivate or reactivate a user; deactivating signs them out everywhere. */
+/** Disable or enable an account; disabling signs the person, and a parent's children, out. */
 export async function setDeactivated(input: SetDeactivatedInput): Promise<ActionResult> {
   const parsed = setDeactivatedSchema.safeParse(input);
   if (!parsed.success) return badRequest;
@@ -38,6 +39,7 @@ export async function setDeactivated(input: SetDeactivatedInput): Promise<Action
     const { error } = await supabase.rpc('admin_set_deactivated', {
       p_user: parsed.data.userId,
       p_deactivated: parsed.data.deactivated,
+      ...(parsed.data.deactivated ? { p_reason: parsed.data.reason } : {}),
     });
     if (error) throw fromDbError('people: admin_set_deactivated', error);
     refresh();
@@ -105,6 +107,21 @@ export async function resetTwoStep(input: PersonIdInput): Promise<ActionResult> 
       { user_id: parsed.data.userId },
       resetTwoStepResponse,
     );
+    refresh();
+    return ok(undefined);
+  } catch (error) {
+    return failureOf(error);
+  }
+}
+
+/** Delete the family of a disabled parent who asked for it by email (docs/adr/0129). */
+export async function deleteFamily(input: PersonIdInput): Promise<ActionResult> {
+  const parsed = personIdSchema.safeParse(input);
+  if (!parsed.success) return badRequest;
+  try {
+    const { supabase } = await staffClient(['admin']);
+    const body = { parent_id: parsed.data.userId, confirm: 'DELETE' };
+    await callFunction(supabase, 'admin-delete-family', body, deleteFamilyResponse);
     refresh();
     return ok(undefined);
   } catch (error) {

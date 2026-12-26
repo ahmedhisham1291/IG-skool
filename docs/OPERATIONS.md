@@ -172,3 +172,11 @@ CI prints a coverage table in the job summary of `checks` (shared package, web p
 ## CI and the local stack's ports
 
 The local Supabase stack uses ports 54320 to 54329, which are inside Linux's ephemeral port range. The `db` and `e2e` jobs reserve them (`net.ipv4.ip_local_reserved_ports`) before `supabase start`, so no outgoing connection can take one of them as its source port while the containers start. If a job still fails with "address already in use", look for a second `supabase start` or a stack left running in the same job, not for a rerun. On a Linux computer that shows the same error, run the same `sysctl` once.
+
+## Disabling an account
+
+People, open the person, "Disable account" (docs/adr/0129). It stops the person, and a parent's children, at once and deletes nothing.
+
+- **A paid plan runs on.** Disabling does not cancel or refund it. Decide by hand: cancel the plan and refund the last payment in the payment provider's dashboard, and write to the parent.
+- **The parent asks to have the data deleted.** Check that the email comes from the address of the account, then "Delete family" on the same page. The button is there only while the parent is disabled.
+- **It was a mistake.** "Enable account". Children need a new sign-in code.

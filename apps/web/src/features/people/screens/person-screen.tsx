@@ -11,6 +11,7 @@ import { AddChild } from '../components/add-child';
 import { ChildAccess } from '../components/child-pro';
 import { FamilyTable } from '../components/family-table';
 import { PersonActionsPanel } from '../components/person-actions';
+import { RecordNote } from '../components/record-note';
 import { PersonStatus } from '../components/person-status';
 import type { ChildCode, PeopleActions } from '../model/actions';
 import { PEOPLE_PATH, personHref } from '../model/filters';
@@ -36,7 +37,7 @@ function secondStepText(person: Person): string {
 }
 
 function Details({ detail }: { detail: PersonDetail }) {
-  const { person, grant = null, freePeriod = false } = detail;
+  const { person, grant = null, disabled = null, freePeriod = false } = detail;
   return (
     <section
       aria-labelledby="person-details-heading"
@@ -65,6 +66,12 @@ function Details({ detail }: { detail: PersonDetail }) {
         <Detail label={t.person.lastSignIn}>
           {person.lastSignInAt ? <LocalTime iso={person.lastSignInAt} /> : t.table.never}
         </Detail>
+        {person.deactivatedAt ? (
+          <Detail label={t.disable.label}>
+            <LocalTime iso={person.deactivatedAt} />
+            {disabled ? <RecordNote record={disabled} /> : null}
+          </Detail>
+        ) : null}
         {person.role === 'kid' ? (
           <Detail label={t.pro.label}>
             <ChildAccess person={person} grant={grant} freePeriod={freePeriod} />
@@ -142,6 +149,7 @@ function PersonScreen({
   actions,
   initialCode,
   initialPro,
+  initialDisable,
   initialChild,
 }: {
   detail: PersonDetail;
@@ -153,6 +161,7 @@ function PersonScreen({
   /** For the gallery: a sign-in code shown, the question about Pro, or "Add a child" open. */
   initialCode?: ChildCode;
   initialPro?: boolean;
+  initialDisable?: boolean;
   initialChild?: { values: AddChildForm };
 }) {
   const { person, family } = detail;
@@ -190,6 +199,7 @@ function PersonScreen({
           freePeriod={detail.freePeriod}
           initialCode={initialCode}
           initialPro={initialPro}
+          initialDisable={initialDisable}
         />
       </div>
       {showFamily ? (

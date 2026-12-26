@@ -58,7 +58,9 @@ describe('admin-only actions and reads', () => {
   it('refuse an editor and a teacher before calling the server', async () => {
     for (const role of ['editor', 'teacher'] as const) {
       current.mockResolvedValue(staff(role));
-      expect(await people.setDeactivated({ userId: kidId, deactivated: true })).toEqual({
+      expect(
+        await people.setDeactivated({ userId: kidId, deactivated: true, reason: 'a good reason' }),
+      ).toEqual({
         ok: false,
         code: 'forbidden',
       });
@@ -82,21 +84,33 @@ describe('admin-only actions and reads', () => {
 
   it('refuse bad input before anything else', async () => {
     current.mockResolvedValue(staff('admin'));
-    expect(await people.setDeactivated({ userId: 'nope', deactivated: true })).toMatchObject({
+    expect(await people.setDeactivated({ userId: 'nope', deactivated: false })).toMatchObject({
       code: 'bad_request',
     });
+    // No account is disabled without a reason.
+    for (const reason of [undefined, ' ', 'x'.repeat(301)]) {
+      const input = { userId: kidId, deactivated: true, reason } as never;
+      expect(await people.setDeactivated(input)).toMatchObject({ code: 'bad_request' });
+    }
     expect(rpc).not.toHaveBeenCalled();
   });
 
   it('let an admin through to the SQL function and the Edge Function', async () => {
     current.mockResolvedValue(staff('admin'));
-    expect(await people.setDeactivated({ userId: kidId, deactivated: true })).toEqual({
+    expect(
+      await people.setDeactivated({ userId: kidId, deactivated: true, reason: 'a good reason' }),
+    ).toEqual({
       ok: true,
       data: undefined,
     });
     expect(rpc).toHaveBeenCalledWith('admin_set_deactivated', {
       p_user: kidId,
       p_deactivated: true,
+      p_reason: 'a good reason',
+    });
+    expect(await people.deleteFamily({ userId: kidId })).toMatchObject({ ok: true });
+    expect(invoke).toHaveBeenCalledWith('admin-delete-family', {
+      body: { parent_id: kidId, confirm: 'DELETE' },
     });
     expect(await people.resetTwoStep({ userId: kidId })).toMatchObject({ ok: true });
     expect(invoke).toHaveBeenCalledWith('reset-two-step', { body: { user_id: kidId } });

@@ -25,6 +25,7 @@ export interface PeopleActions {
   setDeactivated: (input: SetDeactivatedInput) => Promise<ActionResult>;
   resendInvite: (input: PersonIdInput) => Promise<ActionResult>;
   resetTwoStep: (input: PersonIdInput) => Promise<ActionResult>;
+  deleteFamily: (input: PersonIdInput) => Promise<ActionResult>;
   addChild: AddChildAction;
   setPro: SetProAction;
   makeChildCode: (input: ChildIdInput) => Promise<ActionResult<ChildCode>>;

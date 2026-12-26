@@ -14,6 +14,7 @@ export const strings = {
     bad_request: 'Something in the form is not right. Check it and try again.',
     unauthenticated: 'Please sign in again.',
     forbidden: 'You do not have access to this.',
+    account_disabled: `This account is not available. Please contact us at ${CONTACT_EMAIL}.`,
     weak_session: 'Finish signing in to continue.',
     not_found: 'We could not find this. It may have been removed.',
     conflict: 'This changed while you were working. Refresh and try again.',
@@ -134,7 +135,7 @@ export const strings = {
     notices: {
       idle: 'You were signed out after 30 minutes without activity. Sign in to continue.',
       signed_out: 'You are signed out.',
-      refused: 'This account cannot sign in here. Students use the IG-Skool app on their phone.',
+      refused: `This account is not available here. Children use the IG-Skool app on their phone. For help, contact ${CONTACT_EMAIL}.`,
       link_invalid:
         'That link has expired or was already used. Choose "Forgot password?" to get a code by email.',
       password_saved: 'Your password is saved. Sign in with it to continue.',
@@ -228,8 +229,7 @@ export const strings = {
     failures: {
       invalid_credentials: 'That email and password do not match. Check them and try again.',
       email_invalid: 'Enter an email like name@school.com.',
-      no_web_access:
-        'This account cannot sign in here. Students use the IG-Skool app on their phone.',
+      no_web_access: `This account is not available here. Children use the IG-Skool app on their phone. For help, contact ${CONTACT_EMAIL}.`,
       email_unconfirmed: 'Confirm your email before you sign in.',
       code_wrong: 'That code is not right. Check it and try again.',
       code_expired: 'That code has expired. Send a new one.',
@@ -1229,7 +1229,8 @@ export const strings = {
     },
     status: {
       active: 'Active',
-      deactivated: 'Deactivated',
+      deactivated: 'Disabled',
+      withParent: 'Stopped with the parent',
       invited: 'Invited, has not signed in yet',
     },
     count: (shown: number, total: number) =>
@@ -1300,7 +1301,7 @@ export const strings = {
       added: (name: string) => `${name} is added`,
       failures: {
         conflict:
-          'This parent already has the most children an account can have, or the account is deactivated.',
+          'This parent already has the most children an account can have, or the account is disabled.',
         consent_outdated:
           'The consent text has changed. Close this window, open it again and read the new text.',
       } as Partial<Record<ErrorCode, string>>,
@@ -1311,6 +1312,47 @@ export const strings = {
         schoolYear: 'Choose a school year.',
         agreed: 'Tick this to go on. No child is added without the consent.',
       },
+    },
+    // Which admin did something to an account, when and why.
+    record: {
+      by: (name: string) => `By ${name},`,
+      reason: (reason: string) => `Reason: ${reason}`,
+      someAdmin: 'an admin',
+    },
+    disable: {
+      label: 'Disabled',
+      disable: 'Disable account',
+      disableHint: 'For abuse. Signs them out at once and stops every sign-in. Nothing is deleted.',
+      disableHintParent:
+        'For abuse. Signs the parent and all their children out at once and stops every sign-in. Nothing is deleted.',
+      disableTitle: (name: string) => `Disable the account of ${name}?`,
+      disableBody:
+        'They are signed out at once and cannot sign in until an admin enables the account. Everything they did is kept.',
+      disableBodyParent:
+        'The parent and all their children are signed out at once and cannot sign in until an admin enables this account. Everything is kept. A paid plan is not cancelled or refunded.',
+      reason: 'Reason',
+      reasonHint:
+        'Kept with your name in the audit log. The person is told only that the account is not available.',
+      reasonMissing: 'Write a short reason, at least 3 characters.',
+      disabled: (name: string) => `The account of ${name} is disabled`,
+      enable: 'Enable account',
+      enableHint: 'They can sign in again. Children need a new sign-in code.',
+      enableTitle: (name: string) => `Enable the account of ${name}?`,
+      enableBody:
+        'They can sign in again straight away with their password and second step. A child who was disabled on their own stays disabled.',
+      enableBodyKid: 'The child can sign in again with a new code.',
+      enabled: (name: string) => `The account of ${name} is enabled`,
+      delete: 'Delete family',
+      deleteHint:
+        'Only when this parent asked for it by email. They cannot do it themselves while the account is disabled.',
+      deleteTitle: (name: string) => `Delete the family of ${name}?`,
+      deleteBody: (children: number) =>
+        `The parent${children === 0 ? '' : children === 1 ? ', 1 child' : `, ${children} children`} and all their progress and grades are deleted for good. This cannot be undone.`,
+      deleteConfirm: 'Type DELETE to confirm',
+      deleteConfirmHint: 'In capital letters.',
+      deleteWord: 'DELETE',
+      deleteWordMissing: 'Type DELETE in capital letters.',
+      familyDeleted: 'The family is deleted',
     },
     pro: {
       label: 'Lessons',
@@ -1324,9 +1366,6 @@ export const strings = {
       until: 'until',
       alsoPaid: 'The family pays for Pro as well',
       freeNow: 'All lessons are open to everyone now. Pro counts once payments are switched on.',
-      givenBy: (name: string) => `Given by ${name},`,
-      reasonWas: (reason: string) => `Reason: ${reason}`,
-      someAdmin: 'an admin',
       give: 'Make Pro',
       giveHint: 'Opens every lesson for this child without a payment.',
       giveTitle: (name: string) => `Make ${name} Pro?`,
@@ -1405,10 +1444,6 @@ export const strings = {
     },
     actions: {
       title: 'Access',
-      deactivate: 'Deactivate account',
-      deactivateHint: 'Signs them out everywhere and refuses every sign-in until reactivated.',
-      reactivate: 'Reactivate account',
-      reactivateHint: 'They can sign in again with their password and second step.',
       resendInvite: 'Resend invite',
       resendInviteHint: 'Emails a new invitation link. The old link stops working.',
       resendInviteUsed:
@@ -1419,18 +1454,11 @@ export const strings = {
       none: 'There is nothing to change for your own account here.',
     },
     dialogs: {
-      deactivateTitle: (name: string) => `Deactivate ${name}?`,
-      deactivateBody:
-        'They are signed out at once and cannot sign in until an admin reactivates the account. Nothing is deleted.',
-      reactivateTitle: (name: string) => `Reactivate ${name}?`,
-      reactivateBody: 'They can sign in again straight away.',
       resetTwoStepTitle: (name: string) => `Reset the second step of ${name}?`,
       resetTwoStepBody:
         'Every second step they set up is removed and they are signed out everywhere. Do this only after checking who they are.',
     },
     toasts: {
-      deactivated: 'Account deactivated',
-      reactivated: 'Account reactivated',
       inviteSent: 'Invite sent',
       twoStepReset: 'Second step reset',
       failed: 'That did not work',
@@ -1962,6 +1990,8 @@ export const strings = {
       'person-parent-invited': 'Person, a parent who has not signed in yet',
       'person-add-child': 'Person, add a child for a parent',
       'person-kid-code': 'Person, a sign-in code for a child',
+      'person-parent-disabled': 'Person, a disabled parent',
+      'person-disable': 'Person, disable a parent',
       'person-kid-pro': 'Person, a child made Pro by an admin',
       'person-make-pro': 'Person, make a child Pro',
       'person-own-children': 'Person, the children of an admin',

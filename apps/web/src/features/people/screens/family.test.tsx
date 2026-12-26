@@ -30,6 +30,7 @@ const actionsMock = () => ({
   setDeactivated: vi.fn(ok),
   resendInvite: vi.fn(ok),
   resetTwoStep: vi.fn(ok),
+  deleteFamily: vi.fn(ok),
   addChild: vi.fn(ok),
   setPro: vi.fn(ok),
   makeChildCode: vi.fn(async () => ({

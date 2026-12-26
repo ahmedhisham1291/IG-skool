@@ -3,7 +3,12 @@ import { Chip } from '@/ui/chip';
 import { personStatus } from '../model/person';
 import type { Person } from '../model/types';
 
-const TONE = { active: 'success', deactivated: 'danger', invited: 'info' } as const;
+const TONE = {
+  active: 'success',
+  deactivated: 'danger',
+  withParent: 'danger',
+  invited: 'info',
+} as const;
 
 function PersonStatus({ person }: { person: Person }) {
   const status = personStatus(person);
