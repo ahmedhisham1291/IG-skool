@@ -4,12 +4,12 @@
   "lesson": {
     "title": "Miles and kilometres",
     "summary": "Convert between miles and kilometres.",
-    "notes_md": "## Remember\n\nA mile is longer than a kilometre: **$5$ miles is about $8$ km**.\n\n## Key points\n\n- Kilometres to miles: multiply by ${\\frac{5}{8}}$ (divide by $8$, then multiply by $5$).\n- Miles to kilometres: multiply by ${\\frac{8}{5}}$ (divide by $5$, then multiply by $8$).\n- The number of kilometres is always the bigger number.\n- $1$ km is about ${\\frac{5}{8}}$ of a mile.\n- To compare, use the same unit. Change the distance that divides exactly: miles by $5$, km by $8$.\n\n## Example\n\n${32\\text{ km}}$: ${32 \\div 8 = 4}$ and ${4 \\times 5 = 20}$, so about $20$ miles.\n\n## Watch out\n\nCheck the size: changing miles into kilometres must give a bigger number.",
+    "notes_md": "## Remember\n\nA mile is longer than a kilometre: **$5$ miles is about $8$ km**. Call this **one group**.\n\n## Key points\n\n- Miles to kilometres: groups of $5$ miles, each $8$ km. Divide by $5$, then multiply by $8$.\n- Kilometres to miles: groups of $8$ km, each $5$ miles. Divide by $8$, then multiply by $5$.\n- In one step: miles to km ${\\times \\frac{8}{5}}$, km to miles ${\\times \\frac{5}{8}}$.\n- $1$ km is about ${\\frac{5}{8}}$ of a mile.\n- To compare, use the same unit. Change the distance that divides exactly.\n\n## Example\n\n${32\\text{ km}}$: ${32 \\div 8 = 4}$ groups, ${4 \\times 5 = 20}$, so about $20$ miles.\n\n## Watch out\n\nSame road, more kilometres: the number of km is always bigger.",
     "mistakes": [
       {
         "wrong_md": "${40 \\times \\frac{5}{8} = 25}$, so $40$ miles is $25$ km.",
-        "why_md": "That is the rule for kilometres to miles.",
-        "right_md": "Miles to kilometres: ${40 \\times \\frac{8}{5} = 64}$ km."
+        "why_md": "That is the rule for kilometres. Miles go in groups of $5$, not $8$.",
+        "right_md": "${40 \\div 5 = 8}$ groups, ${8 \\times 8 = 64}$, so $40$ miles is about $64$ km."
       },
       {
         "wrong_md": "$1$ km is longer than $1$ mile.",
