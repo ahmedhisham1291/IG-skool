@@ -12,6 +12,7 @@ import {
 } from '@ig-skool/shared';
 import type {
   EmailChange,
+  ParentClaim,
   StepMethod,
   StepStore,
   TotpStep,
@@ -227,6 +228,24 @@ export class SupabaseStepStore implements StepStore {
       'verified_sessions.delete',
     );
     return removed;
+  }
+
+  async parentSessionProven(parentId: string, sessionId: string): Promise<boolean> {
+    const res = await this.db.rpc('parent_session_proven', {
+      p_parent: parentId,
+      p_session: sessionId,
+    });
+    return check(res, 'parent_session_proven') === true;
+  }
+
+  async claimParentSession(claim: ParentClaim): Promise<boolean> {
+    const res = await this.db.rpc('claim_parent_session', {
+      p_parent: claim.parentId,
+      p_session: claim.sessionId,
+      p_device: claim.device,
+      p_platform: claim.platform,
+    });
+    return check(res, 'claim_parent_session') === true;
   }
 
   async featureOn(name: FeatureName): Promise<boolean> {

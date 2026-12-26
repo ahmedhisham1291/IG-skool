@@ -1,11 +1,11 @@
-// What the functions a signed-out parent calls with a WhatsApp number share (docs/adr/0130): the
+// What the functions a signed-out parent calls with a WhatsApp number share (docs/adr/0131): the
 // switch, the bot check, the limits per client address, and answers that take the same time
 // whether or not the number belongs to an account.
 import { AppError } from '@ig-skool/shared';
 import { addressNetwork } from './client_address.ts';
 import type { PublicCtx } from './public_handler.ts';
 import { enforceRateLimit } from './rate_limit.ts';
-import { whatsappChannelOn } from './second_step.ts';
+import { parentWhatsappOn } from './second_step.ts';
 
 /**
  * Calls per client address and network. Wide, because the website calls from its own server and
@@ -18,7 +18,7 @@ export const PUBLIC_CALLS = {
 
 /** Refuses while WhatsApp is not offered. */
 export async function openPublicCall(ctx: PublicCtx): Promise<void> {
-  if (!(await whatsappChannelOn(ctx))) throw new AppError('not_configured');
+  if (!(await parentWhatsappOn(ctx))) throw new AppError('not_configured');
 }
 
 /**

@@ -15,7 +15,10 @@ function ConfirmLinkScreen({ link, action }: ConfirmLinkScreenProps) {
   const t = strings.auth.confirm;
   return (
     <AuthFrame>
-      <AuthHeading title={t.title} body={t.body} />
+      <AuthHeading
+        title={link.forParent ? t.parentTitle : t.title}
+        body={link.forParent ? t.parentBody : t.body}
+      />
       <ConfirmLinkForm link={link} action={action} />
       <p className="mt-6 text-text-muted type-body">{t.note}</p>
     </AuthFrame>

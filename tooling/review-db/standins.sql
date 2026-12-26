@@ -42,6 +42,13 @@ create table if not exists auth.sessions (
   created_at timestamptz default now(), updated_at timestamptz, not_after timestamptz,
   aal text, ip inet, user_agent text
 );
+-- How a session began (session_proved_email()).
+create table if not exists auth.mfa_amr_claims (
+  id uuid primary key default gen_random_uuid(),
+  session_id uuid not null references auth.sessions (id) on delete cascade,
+  created_at timestamptz default now(), updated_at timestamptz default now(),
+  authentication_method text not null
+);
 create table if not exists auth.audit_log_entries (
   id uuid primary key default gen_random_uuid(), payload json, created_at timestamptz default now()
 );

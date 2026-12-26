@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// The number typed at sign-up reaches the set-up page (docs/adr/0130).
+// The number typed at sign-up reaches the set-up page (docs/adr/0131).
 vi.mock('server-only', () => ({}));
 type Options = { path: string; httpOnly: boolean; maxAge: number };
 const jar = vi.hoisted(() => new Map<string, { value: string; options: Options }>());

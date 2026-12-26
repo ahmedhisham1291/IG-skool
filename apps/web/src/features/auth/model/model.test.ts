@@ -39,6 +39,8 @@ describe('methodsFrom', () => {
     strong: false,
     methods: { whatsapp: { masked: '+20 ••• ••• 4821' }, totp: true },
     can_replace_number: false,
+    second_step_required: true,
+    can_claim: false,
     whatsapp_available: true,
     totp_available: true,
   };
@@ -96,7 +98,7 @@ describe('schemas', () => {
     expect(parsed.email).toBe('mona@school.example');
   });
 
-  it('reads a WhatsApp number only while WhatsApp is offered (docs/adr/0130)', () => {
+  it('reads a WhatsApp number only while WhatsApp is offered (docs/adr/0131)', () => {
     const typed = { identifier: '0020 100 123 4821', password: 'x' };
     expect(signInFormSchema(true).parse(typed).identifier).toEqual({
       kind: 'phone',

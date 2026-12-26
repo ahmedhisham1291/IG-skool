@@ -5,6 +5,7 @@ export const SIGN_IN_REASONS = [
   'idle',
   'signed_out',
   'refused',
+  'replaced',
   'link_invalid',
   'parents_closed',
   'password_saved',

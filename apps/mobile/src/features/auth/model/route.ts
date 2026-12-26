@@ -67,6 +67,9 @@ export function routeFor(gate: Gate): AppRoute | null {
   // registered one is signed out by the gate (useSessionGate).
   if (role === 'kid') return ROUTES.kidHome;
 
+  // A parent without a second step is let in by the session itself (docs/adr/0132).
+  if (!secondStep.required) return secondStep.strong ? ROUTES.parentHome : null;
+
   const enrolled = secondStep.hasPhone || secondStep.hasTotp;
   if (!enrolled) {
     // Parents enrol right after sign-up, staff at their first sign-in. WhatsApp first for

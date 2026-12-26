@@ -138,6 +138,7 @@ export const strings = {
       idle: 'You were signed out after 30 minutes without activity. Sign in to continue.',
       signed_out: 'You are signed out.',
       refused: 'This account cannot sign in here. Students use the IG-Skool app on their phone.',
+      replaced: 'You were signed out because this account was opened on another device.',
       link_invalid:
         'That link has expired or was already used. Choose "Forgot password?" to get a code by email.',
       parents_closed:
@@ -202,6 +203,9 @@ export const strings = {
     confirm: {
       title: 'Your staff account',
       body: 'Continue to choose a password. You then add a second step for signing in.',
+      // The invitation of a parent (docs/adr/0130): true whether or not parents have a second step.
+      parentTitle: 'Your parent account',
+      parentBody: 'Continue to confirm your email address and choose a password.',
       submit: 'Choose a password',
       note: 'This link works once and for a limited time.',
     },
@@ -1318,7 +1322,7 @@ export const strings = {
     inviteParent: {
       open: 'Invite a parent',
       title: 'Invite a parent',
-      body: 'The account is ready at once, so you can add children to it. We email them a link to choose their own password, and they set up their second step at the first sign-in.',
+      body: 'The account is ready at once, so you can add children to it. We email them a link. Opening it confirms their address, and they choose their own password there. Nobody else sees it.',
       nameHint: 'Shown to them in the app and to you here.',
       failures: {
         conflict:
@@ -1566,6 +1570,10 @@ export const strings = {
         whatsapp_codes: {
           label: 'WhatsApp codes',
           hint: 'When off, WhatsApp codes are not offered as the second sign-in step.',
+        },
+        parent_second_step: {
+          label: 'Second step for parents',
+          hint: 'When off, parents sign in with email and password only. Turn it on together with WhatsApp codes.',
         },
         attachments: {
           label: 'Files',

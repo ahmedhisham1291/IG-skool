@@ -1,5 +1,5 @@
 // whatsapp-reset: a parent who forgot the password, or lost the email, chooses the code on
-// WhatsApp (docs/adr/0130).
+// WhatsApp (docs/adr/0131).
 //   offered                     whether this server offers WhatsApp at all
 //   start  { phone }            sends a code when the number is a parent's verified one
 //   verify { phone, code }      the right code gives a ticket for one new password
@@ -26,7 +26,7 @@ import {
   numberKey,
   PENDING_MS,
   RESET_SEND_LIMITS,
-  whatsappChannelOn,
+  parentWhatsappOn,
 } from '../_shared/second_step.ts';
 import { input, type output } from './schema.ts';
 
@@ -54,7 +54,7 @@ function newTicket(): string {
 /** One switch read, for the sign-in screens. Its own limit, so that it cannot use up a reset's. */
 async function offered(ctx: PublicCtx): Promise<Output> {
   await enforceRateLimit(ctx.store, `whatsapp-offered:addr:${ctx.clientAddress}`, [OFFERED_CALLS]);
-  return { ok: true, offered: await whatsappChannelOn(ctx) };
+  return { ok: true, offered: await parentWhatsappOn(ctx) };
 }
 
 async function start(

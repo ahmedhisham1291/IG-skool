@@ -398,7 +398,7 @@ jobs:
           supabase status -o env | sed -nE 's/^([A-Z_]+)="?([^"]*)"?$/E2E_\1=\2/p' >> "$GITHUB_ENV"
       - name: Switch WhatsApp codes on
         run: |
-          psql "$E2E_DB_URL" -c "insert into public.app_settings (key, value) values ('feature.whatsapp_codes', 'true') on conflict (key) do update set value = excluded.value"
+          psql "$E2E_DB_URL" -c "insert into public.app_settings (key, value) values ('feature.whatsapp_codes', 'true'), ('feature.parent_second_step', 'true') on conflict (key) do update set value = excluded.value"
       - name: Flow tests (Deno)
         working-directory: supabase/functions
         run: deno test --allow-all e2e/flows.e2e.ts e2e/locks.e2e.ts e2e/no_enumeration.e2e.ts e2e/captcha.e2e.ts e2e/abuse.e2e.ts e2e/admin_family.e2e.ts e2e/notify_store.e2e.ts e2e/recovery.e2e.ts
@@ -414,9 +414,9 @@ jobs:
       - name: Web panel flows (Playwright)
         working-directory: apps/web
         run: pnpm e2e:live
-      # W170: WhatsApp codes off, as at the soft launch. The functions are served again without
-      # the mock sender (and, as everywhere here, without Twilio), and a parent signs up with the
-      # authenticator app alone. The old server is stopped and gone before the new one starts.
+      # W170: WhatsApp codes off, as at the launch. The functions are served again without the
+      # mock sender (and, as everywhere here, without Twilio), and a parent signs up and signs in
+      # with email and password alone (docs/adr/0132). The old server is stopped and gone before the new one starts.
       - name: Serve the Edge Functions without WhatsApp
         run: |
           pkill -f "supabase functions serve" || true
@@ -438,6 +438,10 @@ jobs:
       - name: Flow tests with WhatsApp off (Deno)
         working-directory: supabase/functions
         run: deno test --allow-all e2e/whatsapp_off.e2e.ts
+      # The same state on the website: email and password, one session in total (docs/adr/0132).
+      - name: Web panel flows as at launch (Playwright)
+        working-directory: apps/web
+        run: E2E_LAUNCH=on pnpm e2e:live launch.live.spec.ts
       - name: Auth and function logs on failure
         if: failure()
         run: |

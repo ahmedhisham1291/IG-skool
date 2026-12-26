@@ -15,9 +15,13 @@ export interface SessionState {
   role: Role | null | undefined;
   /** The server found the session quiet past the limit (panel_access(), adr 0049). */
   idleExpired: boolean;
+  /** False for a parent while parents have no second step (docs/adr/0132). */
+  secondStepRequired: boolean;
+  /** A parent's session that a sign-in somewhere else has ended. */
+  replaced: boolean;
 }
 
-export type SignInReason = 'idle' | 'refused';
+export type SignInReason = 'idle' | 'refused' | 'replaced';
 
 export type Decision = { kind: 'allow' } | { kind: 'redirect'; to: string; signOut: boolean };
 
@@ -47,6 +51,11 @@ export function decideAccess(path: string, search: string, session: SessionState
   const role = session.role;
 
   if (!session.strong) {
+    if (session.replaced) return go(signInWith('replaced'), true);
+    // Nothing more can be asked of this parent: a session that never became the one session
+    // (parent-session failed) signs in again. After a reset code the new password comes first.
+    if (!session.secondStepRequired)
+      return kind === 'set-password' ? allow() : go(withNext(ROUTES.signIn, nextParam), true);
     if (session.hasSecondStep) {
       if (path === ROUTES.verify) return allow();
       return go(

@@ -4,7 +4,7 @@ import { create } from 'zustand';
 export { useSessionStore } from '@/lib/session';
 
 /** Why the app signed a person out by itself, to say on the sign-in screen. */
-export type SignOutNotice = 'kid_replaced';
+export type SignOutNotice = 'kid_replaced' | 'parent_replaced' | 'ended';
 
 interface FlowState {
   /** The email waiting for its sign-up code. Kept in memory only. */

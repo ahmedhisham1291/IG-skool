@@ -9,6 +9,7 @@ import {
   availability,
   confirmedMethods,
   mayReplaceNumber,
+  secondStepRequired,
 } from '../_shared/second_step.ts';
 import { input, type output } from './schema.ts';
 
@@ -18,14 +19,22 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   input,
   rateLimit: [{ max: 120, windowS: 3600 }],
   async run(ctx) {
-    const [methods, offered] = await Promise.all([confirmedMethods(ctx), availability(ctx)]);
+    const { role, strong, id, sessionId } = ctx.caller;
+    const [methods, offered, required] = await Promise.all([
+      confirmedMethods(ctx),
+      availability(ctx),
+      secondStepRequired(ctx),
+    ]);
     return {
-      strong: ctx.caller.strong,
+      strong,
       methods: {
         whatsapp: methods.whatsapp ? { masked: maskPhone(methods.whatsapp) } : null,
         totp: methods.totp,
       },
       can_replace_number: await mayReplaceNumber(ctx, methods),
+      second_step_required: required,
+      can_claim:
+        role === 'parent' && !strong && (await ctx.steps.parentSessionProven(id, sessionId)),
       whatsapp_available: offered.whatsapp,
       totp_available: offered.totp,
     };

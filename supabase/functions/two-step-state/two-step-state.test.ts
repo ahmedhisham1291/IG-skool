@@ -17,6 +17,8 @@ Deno.test('two-step-state: methods, strength and what is offered', async () => {
     strong: false,
     methods: { whatsapp: { masked: '+20 ••• ••• 4821' }, totp: true },
     can_replace_number: false,
+    second_step_required: true,
+    can_claim: false,
     whatsapp_available: true,
     totp_available: true,
   });
@@ -24,6 +26,20 @@ Deno.test('two-step-state: methods, strength and what is offered', async () => {
   const fresh = await call(spec, env, 'teacher:aal1', {});
   assert.deepEqual(fresh.body.data?.methods, { whatsapp: null, totp: false });
   assert.ok(!JSON.stringify(weak.body).includes('1001234821'), 'never the full number');
+});
+
+Deno.test('two-step-state: the switch of parents changes the answer for parents only', async () => {
+  const env = setup();
+  env.world.settings.set('feature.parent_second_step', false);
+  const parent = (await call(spec, env, 'parent1:aal1', {})).body.data;
+  assert.equal(parent?.second_step_required, false);
+  assert.equal(parent?.whatsapp_available, false);
+  assert.equal(parent?.totp_available, false);
+  for (const who of ['teacher', 'editor', 'admin']) {
+    const staff = (await call(spec, env, `${who}:aal1`, {})).body.data;
+    assert.deepEqual([staff?.second_step_required, staff?.can_claim], [true, false], who);
+    assert.equal(staff?.totp_available, true, who);
+  }
 });
 
 Deno.test('two-step-state: nothing offered without Twilio, the switch or the key', async () => {

@@ -1316,7 +1316,7 @@ CREATE TABLE IF NOT EXISTS "public"."notification_events" (
     "tries" integer DEFAULT 0 NOT NULL,
     "processed_at" timestamp with time zone,
     "last_error" "text",
-    CONSTRAINT "notification_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson_published'::"text", 'attachment_added'::"text", 'exam_result'::"text", 'kid_signed_in'::"text", 'kid_added'::"text", 'kid_code_made'::"text", 'password_changed'::"text", 'number_changed'::"text", 'email_changed'::"text"]))),
+    CONSTRAINT "notification_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson_published'::"text", 'attachment_added'::"text", 'exam_result'::"text", 'kid_signed_in'::"text", 'kid_added'::"text", 'kid_code_made'::"text", 'password_changed'::"text", 'number_changed'::"text", 'email_changed'::"text", 'new_device'::"text"]))),
     CONSTRAINT "notification_events_last_error_check" CHECK (("char_length"("last_error") <= 300))
 );
 
@@ -1343,6 +1343,81 @@ $$;
 
 
 ALTER FUNCTION "public"."claim_notification_events"("p_limit" integer) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."claim_parent_session"("p_parent" "uuid", "p_session" "uuid", "p_device" "text", "p_platform" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_created timestamptz;
+  v_old public.parent_sessions;
+  v_known text;
+  v_audit uuid;
+begin
+  if p_platform is null or p_platform not in ('app', 'web') then
+    raise exception 'unknown platform' using errcode = '22023';
+  end if;
+  perform 1 from public.profiles p
+  where p.id = p_parent and p.role = 'parent' and p.deactivated_at is null
+  for no key update;
+  if not found or not public.parent_session_proven(p_parent, p_session) then
+    return false;
+  end if;
+  select s.created_at into v_created from auth.sessions s
+  where s.id = p_session and s.user_id = p_parent and (s.not_after is null or s.not_after > now());
+  if not found then
+    return false;
+  end if;
+  select * into v_old from public.parent_sessions ps where ps.parent_id = p_parent;
+  if v_old.session_id = p_session then
+    return true;
+  end if;
+  if exists (
+    select 1 from auth.sessions s
+    where s.id = v_old.session_id and s.user_id = p_parent and (s.created_at, s.id) > (v_created, p_session)
+  ) then
+    perform public.end_session(p_parent, p_session);
+    return false;
+  end if;
+
+  v_known := case p_platform when 'app' then v_old.app_device else v_old.web_device end;
+  insert into public.parent_sessions as ps
+    (parent_id, device_id, session_id, platform, started_at, app_device, web_device)
+  values (p_parent, p_device, p_session, p_platform, now(),
+    case p_platform when 'app' then p_device end, case p_platform when 'web' then p_device end)
+  on conflict (parent_id) do update set
+    device_id = excluded.device_id, session_id = excluded.session_id,
+    platform = excluded.platform, started_at = excluded.started_at,
+    app_device = coalesce(excluded.app_device, ps.app_device),
+    web_device = coalesce(excluded.web_device, ps.web_device);
+
+  -- A newer sign-in that has not claimed yet is left alone: it takes over when it does.
+  delete from public.verified_sessions v using auth.sessions s
+  where s.id = v.session_id and s.user_id = p_parent and (s.created_at, s.id) < (v_created, p_session);
+  delete from auth.sessions s
+  where s.user_id = p_parent and (s.created_at, s.id) < (v_created, p_session);
+  -- The older phone gets no more pushes about the children; the app registers again after sign-in.
+  delete from public.push_tokens t where t.user_id = p_parent;
+
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (p_parent, 'account.new_device', 'profiles', p_parent::text,
+    jsonb_build_object('platform', p_platform, 'known', v_known is not distinct from p_device))
+  returning id into v_audit;
+  -- The very first sign-in of an account is no news.
+  if v_old.parent_id is not null and v_known is distinct from p_device then
+    perform public.raise_notification_event('new_device', v_audit);
+  end if;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."claim_parent_session"("p_parent" "uuid", "p_session" "uuid", "p_device" "text", "p_platform" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."claim_parent_session"("p_parent" "uuid", "p_session" "uuid", "p_device" "text", "p_platform" "text") IS 'parent-session: the parent''s one live session, app and website together; older ones end at once (docs/adr/0132).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."lesson_mistakes_ok"("p" "jsonb") RETURNS boolean
@@ -1783,7 +1858,7 @@ $$;
 ALTER FUNCTION "public"."clear_password_lock"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."clear_password_lock"() IS 'A new password lifts the password lock (adr 0050) and is told to its owner (docs/adr/0130).';
+COMMENT ON FUNCTION "public"."clear_password_lock"() IS 'A new password lifts the password lock (adr 0050) and is told to its owner (docs/adr/0131).';
 
 
 
@@ -3242,14 +3317,16 @@ CREATE OR REPLACE FUNCTION "public"."may_have_kids"("p_role" "public"."app_role"
 ALTER FUNCTION "public"."may_have_kids"("p_role" "public"."app_role") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."my_access"() RETURNS TABLE("role" "public"."app_role", "strong" boolean, "has_second_step" boolean)
+CREATE OR REPLACE FUNCTION "public"."my_access"() RETURNS TABLE("role" "public"."app_role", "strong" boolean, "has_second_step" boolean, "second_step_required" boolean, "replaced" boolean)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
   select p.role,
     public.strong_session(),
     exists (select 1 from public.whatsapp_steps w where w.user_id = p.id and w.verified_at is not null)
-      or exists (select 1 from public.totp_steps t where t.user_id = p.id and t.confirmed_at is not null)
+      or exists (select 1 from public.totp_steps t where t.user_id = p.id and t.confirmed_at is not null),
+    p.role <> 'parent' or public.parent_second_step(),
+    public.my_session_replaced()
   from public.profiles p
   where p.id = (select auth.uid()) and p.deactivated_at is null
 $$;
@@ -3305,6 +3382,25 @@ $$;
 
 
 ALTER FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" timestamp with time zone, "p_kinds" "text"[]) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."my_session_replaced"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.parent_sessions ps
+    join auth.sessions live on live.id = ps.session_id
+    where ps.parent_id = (select auth.uid())
+      and ps.session_id::text <> coalesce(auth.jwt() ->> 'session_id', '')
+      and not exists (
+        select 1 from auth.sessions s where s.id::text = coalesce(auth.jwt() ->> 'session_id', '')
+      )
+  )
+$$;
+
+
+ALTER FUNCTION "public"."my_session_replaced"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."note_account_change"("p_user" "uuid", "p_kind" "text", "p_data" "jsonb" DEFAULT '{}'::"jsonb") RETURNS "void"
@@ -3388,7 +3484,7 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
   select p.id, 'self', null::uuid, null::text
   from public.audit_log a
   join public.profiles p on p.id::text = a.entity_id and p.deactivated_at is null
-  where p_kind in ('password_changed', 'number_changed', 'email_changed')
+  where p_kind in ('password_changed', 'number_changed', 'email_changed', 'new_device')
     and a.id = p_entity and a.action = 'account.' || p_kind;
 $$;
 
@@ -3466,7 +3562,7 @@ $$;
 ALTER FUNCTION "public"."pack_assessment_items"("p_pack" "jsonb", "p_kind" "text", "p_refs" "jsonb") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."panel_access"("p_touch" boolean DEFAULT true) RETURNS TABLE("role" "public"."app_role", "strong" boolean, "has_second_step" boolean, "idle_expired" boolean, "idle_limit_s" integer)
+CREATE OR REPLACE FUNCTION "public"."panel_access"("p_touch" boolean DEFAULT true) RETURNS TABLE("role" "public"."app_role", "strong" boolean, "has_second_step" boolean, "idle_expired" boolean, "idle_limit_s" integer, "second_step_required" boolean, "replaced" boolean)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $_$
@@ -3499,7 +3595,8 @@ begin
   return query
   select a.role, a.strong, a.has_second_step,
     coalesce(v_seen <= now() - public.panel_idle_limit(), false),
-    extract(epoch from public.panel_idle_limit())::integer
+    extract(epoch from public.panel_idle_limit())::integer,
+    a.second_step_required, a.replaced
   from public.my_access() a;
 end;
 $_$;
@@ -3508,7 +3605,7 @@ $_$;
 ALTER FUNCTION "public"."panel_access"("p_touch" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."panel_access"("p_touch" boolean) IS 'The web panel guard: role, strength, second step, and idle_expired for this session (refreshes it at most once a minute, never past panel_idle_limit()).';
+COMMENT ON FUNCTION "public"."panel_access"("p_touch" boolean) IS 'The web panel guard: role, strength, second step, whether one is required, whether the session was replaced, and idle_expired for this session (refreshes it at most once a minute, never past panel_idle_limit()).';
 
 
 
@@ -3538,6 +3635,34 @@ $$;
 
 
 ALTER FUNCTION "public"."parent_keeps_role"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."parent_second_step"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    (select s.value <> 'false'::jsonb from public.app_settings s where s.key = 'feature.parent_second_step'),
+    true)
+$$;
+
+
+ALTER FUNCTION "public"."parent_second_step"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."parent_session_proven"("p_parent" "uuid", "p_session" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case when public.parent_second_step() then exists (
+    select 1 from public.verified_sessions v where v.session_id = p_session and v.user_id = p_parent
+  ) else exists (
+    select 1 from auth.users u where u.id = p_parent and u.email_confirmed_at is not null
+  ) end
+$$;
+
+
+ALTER FUNCTION "public"."parent_session_proven"("p_parent" "uuid", "p_session" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."profiles_school_year"() RETURNS "trigger"
@@ -4772,6 +4897,10 @@ CREATE OR REPLACE FUNCTION "public"."session_strength"("p_user" "uuid", "p_sessi
       case when exists (
         select 1 from public.kid_sessions ks where ks.kid_id = p_user and ks.session_id = p_session
       ) then 'strong' else 'weak' end
+    when p.role = 'parent' then
+      case when exists (
+        select 1 from public.parent_sessions ps where ps.parent_id = p_user and ps.session_id = p_session
+      ) and public.parent_session_proven(p_user, p_session) then 'strong' else 'weak' end
     else
       case when exists (
         select 1 from public.verified_sessions v where v.session_id = p_session and v.user_id = p_user
@@ -4786,7 +4915,7 @@ $$;
 ALTER FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") IS 'null: no live session of an active user (signed out, revoked, past its time box, or a panel session idle past panel_idle_limit()); strong: registered kid session or verified adult session; else weak.';
+COMMENT ON FUNCTION "public"."session_strength"("p_user" "uuid", "p_session" "uuid") IS 'null: no live session of an active user (signed out, revoked, past its time box, or a panel session idle past panel_idle_limit()); strong: a registered kid session, a parent''s one proven session (docs/adr/0132) or a verified staff session; else weak.';
 
 
 
@@ -5038,7 +5167,7 @@ $_$;
 ALTER FUNCTION "public"."strong_session"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."strong_session"() IS 'True for a live session that is in verified_sessions for adults, or registered in kid_sessions for a kid. The aal claim is not used.';
+COMMENT ON FUNCTION "public"."strong_session"() IS 'True for a live session that is in verified_sessions for staff, the one of parent_sessions and proven for a parent, or registered in kid_sessions for a kid. The aal claim is not used.';
 
 
 
@@ -6316,6 +6445,28 @@ COMMENT ON TABLE "public"."panel_sessions" IS 'Web panel sessions and their last
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."parent_sessions" (
+    "parent_id" "uuid" NOT NULL,
+    "device_id" "text" NOT NULL,
+    "session_id" "uuid" NOT NULL,
+    "platform" "text" NOT NULL,
+    "started_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "app_device" "text",
+    "web_device" "text",
+    CONSTRAINT "parent_sessions_app_device_check" CHECK ((("char_length"("app_device") >= 1) AND ("char_length"("app_device") <= 200))),
+    CONSTRAINT "parent_sessions_device_id_check" CHECK ((("char_length"("device_id") >= 1) AND ("char_length"("device_id") <= 200))),
+    CONSTRAINT "parent_sessions_platform_check" CHECK (("platform" = ANY (ARRAY['app'::"text", 'web'::"text"]))),
+    CONSTRAINT "parent_sessions_web_device_check" CHECK ((("char_length"("web_device") >= 1) AND ("char_length"("web_device") <= 200)))
+);
+
+
+ALTER TABLE "public"."parent_sessions" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."parent_sessions" IS 'The one live session of each parent, app and website together. Written by parent-session only.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."password_resets" (
     "user_id" "uuid" NOT NULL,
     "ticket_hash" "text" NOT NULL,
@@ -6795,6 +6946,11 @@ ALTER TABLE ONLY "public"."notifications"
 
 ALTER TABLE ONLY "public"."panel_sessions"
     ADD CONSTRAINT "panel_sessions_pkey" PRIMARY KEY ("session_id");
+
+
+
+ALTER TABLE ONLY "public"."parent_sessions"
+    ADD CONSTRAINT "parent_sessions_pkey" PRIMARY KEY ("parent_id");
 
 
 
@@ -7674,6 +7830,11 @@ ALTER TABLE ONLY "public"."panel_sessions"
 
 
 
+ALTER TABLE ONLY "public"."parent_sessions"
+    ADD CONSTRAINT "parent_sessions_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."password_resets"
     ADD CONSTRAINT "password_resets_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
@@ -8076,6 +8237,9 @@ CREATE POLICY "notifications: own read" ON "public"."notifications" FOR SELECT T
 ALTER TABLE "public"."panel_sessions" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."parent_sessions" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."password_resets" ENABLE ROW LEVEL SECURITY;
 
 
@@ -8307,6 +8471,10 @@ CREATE POLICY "strong_session" ON "public"."notifications" AS RESTRICTIVE TO "au
 
 
 CREATE POLICY "strong_session" ON "public"."panel_sessions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."parent_sessions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -8668,6 +8836,11 @@ GRANT ALL ON TABLE "public"."notification_events" TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."claim_notification_events"("p_limit" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."claim_notification_events"("p_limit" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."claim_parent_session"("p_parent" "uuid", "p_session" "uuid", "p_device" "text", "p_platform" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."claim_parent_session"("p_parent" "uuid", "p_session" "uuid", "p_device" "text", "p_platform" "text") TO "service_role";
 
 
 
@@ -9066,6 +9239,12 @@ GRANT ALL ON FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" 
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_session_replaced"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_session_replaced"() TO "service_role";
+GRANT ALL ON FUNCTION "public"."my_session_replaced"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."note_account_change"("p_user" "uuid", "p_kind" "text", "p_data" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."note_account_change"("p_user" "uuid", "p_kind" "text", "p_data" "jsonb") TO "service_role";
 
@@ -9110,6 +9289,16 @@ GRANT ALL ON FUNCTION "public"."panel_idle_limit"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."parent_keeps_role"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."parent_keeps_role"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."parent_second_step"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."parent_second_step"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."parent_session_proven"("p_parent" "uuid", "p_session" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."parent_session_proven"("p_parent" "uuid", "p_session" "uuid") TO "service_role";
 
 
 
@@ -9721,6 +9910,10 @@ GRANT UPDATE("read_at") ON TABLE "public"."notifications" TO "authenticated";
 
 
 GRANT ALL ON TABLE "public"."panel_sessions" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."parent_sessions" TO "service_role";
 
 
 

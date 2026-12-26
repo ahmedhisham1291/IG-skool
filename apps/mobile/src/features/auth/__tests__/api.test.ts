@@ -108,6 +108,7 @@ describe('second step (adr 0026)', () => {
     });
     await expect(fetchSecondStep()).resolves.toEqual({
       strong: false,
+      required: true,
       hasPhone: true,
       hasTotp: false,
       maskedPhone: '+20 ••• ••• 4821',
@@ -116,6 +117,34 @@ describe('second step (adr 0026)', () => {
       totpAvailable: false,
     });
     expect(mockCallFunction).toHaveBeenCalledWith('two-step-state', {}, expect.anything());
+  });
+
+  it('makes a parent session the one session, then reads it as strong (docs/adr/0132)', async () => {
+    const state = {
+      strong: false,
+      methods: { whatsapp: null, totp: false },
+      second_step_required: false,
+      can_claim: true,
+      whatsapp_available: false,
+      totp_available: false,
+    };
+    const calls: string[] = [];
+    mockCallFunction.mockImplementation(
+      async (name: string, body: Record<string, unknown>, o: { parse: Parse }) => {
+        calls.push(name);
+        if (name === 'parent-session') {
+          expect(body).toEqual({ device_id: expect.any(String), platform: 'app' });
+          return o.parse({ ok: true });
+        }
+        const claimed = calls.includes('parent-session');
+        return o.parse({ ...state, strong: claimed, can_claim: !claimed });
+      },
+    );
+    await expect(fetchSecondStep()).resolves.toMatchObject({ strong: true, required: false });
+    expect(calls).toEqual(['two-step-state', 'parent-session', 'two-step-state']);
+    // Neither strong nor able to become so: an error with a way out, never a waiting screen.
+    answer({ ...state, can_claim: false });
+    await expect(fetchSecondStep()).rejects.toMatchObject({ code: 'weak_session' });
   });
 
   it('sends a sign-in code without a number, with the pass while Turnstile is on', async () => {
@@ -153,7 +182,7 @@ describe('second step (adr 0026)', () => {
   });
 });
 
-describe('reset by WhatsApp (docs/adr/0130)', () => {
+describe('reset by WhatsApp (docs/adr/0131)', () => {
   it('spends the code once and keeps its ticket while the password is refused', async () => {
     mockCallFunction.mockReset();
     const ticket = 'a1'.repeat(32);

@@ -528,7 +528,8 @@
     "kid-sign-out": { "import_map": "./functions/deno.json" },
     "mux-upload-url": { "import_map": "./functions/deno.json" },
     "mux-webhook": { "import_map": "./functions/deno.json", "verify_jwt": false },
-    // phone-sign-in and whatsapp-reset are called by a signed-out parent (docs/adr/0130).
+    // phone-sign-in and whatsapp-reset are called by a signed-out parent (docs/adr/0131).
+    "parent-session": { "import_map": "./functions/deno.json" },
     "phone-sign-in": { "import_map": "./functions/deno.json", "verify_jwt": false },
     "playback-token": { "import_map": "./functions/deno.json" },
     "reset-two-step": { "import_map": "./functions/deno.json" },

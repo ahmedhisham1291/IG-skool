@@ -5,6 +5,14 @@ import type { AccountNoticeKind, FeatureName, SecondStepMethod } from '@ig-skool
 
 export type StepMethod = SecondStepMethod;
 
+export interface ParentClaim {
+  parentId: string;
+  sessionId: string;
+  /** The hash of the device id, as kid_sessions keeps it. */
+  device: string;
+  platform: 'app' | 'web';
+}
+
 export interface WhatsappStep {
   phone_e164: string | null;
   verified_at: string | null;
@@ -79,6 +87,10 @@ export interface StepStore {
   endSession(userId: string, sessionId: string): Promise<void>;
   /** Deletes both methods and every verified session of the user (reset-two-step). */
   resetAll(userId: string): Promise<StepMethod[]>;
-  /** The `feature.<name>` switch of app_settings, default off. */
+  /** The `feature.<name>` switch of app_settings, with its default (FEATURE_DEFAULTS). */
   featureOn(name: FeatureName): Promise<boolean>;
+  /** parent_session_proven(): this parent's session proved who it is. */
+  parentSessionProven(parentId: string, sessionId: string): Promise<boolean>;
+  /** claim_parent_session(): it becomes the parent's one session. False when it may not. */
+  claimParentSession(claim: ParentClaim): Promise<boolean>;
 }

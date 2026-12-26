@@ -197,7 +197,34 @@ export async function addTotp(client: SupabaseClient): Promise<{ secret: string;
     code: await totp(secret, at),
   });
   if (confirmed.status !== 200) throw new Error(`two-step-app confirm: ${confirmed.status}`);
+  await claimIfParent(client);
   return { secret, at };
+}
+
+/**
+ * The apps' last step of a parent's sign-in (docs/adr/0132): this session becomes the one session.
+ * Staff have no such step, and a session that proved nothing yet is refused.
+ */
+export function claimSession(
+  client: SupabaseClient,
+  platform: 'app' | 'web' = 'app',
+  device_id = `the device of ${platform}`,
+): Promise<FnAnswer> {
+  return callFn(client, 'parent-session', { device_id, platform });
+}
+
+async function claimIfParent(client: SupabaseClient): Promise<void> {
+  const claimed = await claimSession(client);
+  if (claimed.status !== 200 && claimed.body.error?.code !== 'forbidden')
+    throw new Error(`parent-session: ${claimed.status} ${claimed.body.error?.code}`);
+}
+
+/** The second step of parents, on or off (docs/adr/0132). */
+export async function parentSecondStep(on: boolean): Promise<void> {
+  await psql(
+    `insert into public.app_settings (key, value, is_public) values ('feature.parent_second_step', '${on}', true)
+     on conflict (key) do update set value = excluded.value`,
+  );
 }
 
 /** Sets up a WhatsApp number through two-step-whatsapp with the local stack's fixed code. */
@@ -213,6 +240,7 @@ export async function addWhatsapp(client: SupabaseClient, phone: string): Promis
     code: WHATSAPP_CODE,
   });
   if (confirmed.status !== 200) throw new Error(`two-step-whatsapp confirm: ${confirmed.status}`);
+  await claimIfParent(client);
 }
 
 /** Asks for a sign-in code on WhatsApp (to the stored number). */
@@ -221,12 +249,14 @@ export function sendWhatsapp(client: SupabaseClient): Promise<FnAnswer> {
 }
 
 /** The second step at sign-in. */
-export function verifyStep(
+export async function verifyStep(
   client: SupabaseClient,
   method: 'whatsapp' | 'totp',
   code: string,
 ): Promise<FnAnswer> {
-  return callFn(client, 'two-step-verify', { method, code });
+  const answer = await callFn(client, 'two-step-verify', { method, code });
+  if (answer.status === 200) await claimIfParent(client);
+  return answer;
 }
 
 /**

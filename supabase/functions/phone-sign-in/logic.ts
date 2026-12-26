@@ -1,5 +1,5 @@
 // phone-sign-in: the first step of a parent who types the WhatsApp number in place of the email
-// (docs/adr/0130). The number stands for the account's email here on the server; Supabase Auth then
+// (docs/adr/0131). The number stands for the account's email here on the server; Supabase Auth then
 // checks the password as it does for an email sign-in, with its own locks. The session it answers
 // is a first-step one: the second step follows as always.
 //

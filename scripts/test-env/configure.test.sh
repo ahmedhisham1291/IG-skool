@@ -36,7 +36,7 @@ for environment in test prod; do
     else echo "not ok - $environment sends $setting"; failures=$((failures + 1)); fi
   done
 done
-# Account recovery (docs/adr/0130) rests on these two: with either one wrong, a password alone would
+# Account recovery (docs/adr/0131) rests on these two: with either one wrong, a password alone would
 # be enough to take an account. Checked by themselves, whatever becomes of the list above.
 for environment in test prod; do
   if [ "$environment" = test ]; then out=$test_out; else out=$prod_out; fi

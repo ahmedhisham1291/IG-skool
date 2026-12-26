@@ -12,6 +12,7 @@ import {
 } from '@ig-skool/shared';
 import type {
   EmailChange,
+  ParentClaim,
   StepMethod,
   StepStore,
   TotpStep,
@@ -31,6 +32,8 @@ export interface StepWorld {
   forgotten: Set<string>;
   endedSessions: Set<string>;
   settings: Map<string, unknown>;
+  /** The one session of a parent (parent_sessions). */
+  parentSessions: Map<string, string>;
   profiles: Map<string, { id: string; role: Role; deactivated_at: string | null }>;
 }
 
@@ -254,5 +257,22 @@ export class FakeSteps implements StepStore {
   featureOn(name: FeatureName) {
     const rows = [{ key: featureKey(name), value: this.world.settings.get(featureKey(name)) }];
     return Promise.resolve(isFeatureOn(readFeatureSwitches(rows), name));
+  }
+
+  /** Parents whose email is not confirmed. */
+  unconfirmed = new Set<string>();
+  claims: ParentClaim[] = [];
+
+  async parentSessionProven(parentId: string, sessionId: string) {
+    if (await this.featureOn('parent_second_step'))
+      return this.world.verified.has(`${parentId}|${sessionId}`);
+    return !this.unconfirmed.has(parentId);
+  }
+
+  async claimParentSession(claim: ParentClaim) {
+    if (!(await this.parentSessionProven(claim.parentId, claim.sessionId))) return false;
+    this.claims.push(claim);
+    this.world.parentSessions.set(claim.parentId, claim.sessionId);
+    return true;
   }
 }

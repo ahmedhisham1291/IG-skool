@@ -5,7 +5,7 @@ import { Button } from '@/ui/button';
 
 export type ResetChannel = 'email' | 'whatsapp';
 
-/** Where the reset code goes (docs/adr/0130). Shown only while WhatsApp is offered. */
+/** Where the reset code goes (docs/adr/0131). Shown only while WhatsApp is offered. */
 function ChannelChoice({
   value,
   onChange,

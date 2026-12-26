@@ -109,6 +109,9 @@ export const strings = {
       forgot: 'Forgot password',
       replaced:
         'This account was opened on another device, so this one was signed out. Ask your parent for a new code.',
+      parentReplaced: 'You were signed out because this account was opened on another device.',
+      ended:
+        'You were signed out. This happens when the account is opened on another device or its password changes.',
       noAccount: 'New here? Create a parent account',
       codeInvalid:
         "That code didn't work. Codes last 10 minutes and work once. Ask your parent for a new one.",
@@ -832,10 +835,12 @@ export const strings = {
     profile: 'Profile',
     security: 'Security',
     /** WhatsApp is named only while it is offered or the parent still has a number (W170). */
-    securityHint: (whatsapp: boolean) =>
-      whatsapp
-        ? 'Password, WhatsApp number and authenticator app'
-        : 'Password and authenticator app',
+    securityHint: (whatsapp: boolean, secondStep: boolean) =>
+      !secondStep
+        ? 'Your password and where you are signed in'
+        : whatsapp
+          ? 'Password, WhatsApp number and authenticator app'
+          : 'Password and authenticator app',
     children: 'Children',
     notifications: 'Notifications',
     legal: 'Legal',
@@ -846,11 +851,13 @@ export const strings = {
     delete: {
       title: 'Delete family account',
       subtitle: 'This deletes your account and every child in it.',
-      points: (whatsapp: boolean) => [
+      points: (whatsapp: boolean, secondStep: boolean) => [
         'Every child’s sign-in, progress, answers and grades',
         whatsapp
           ? 'Your sign-in, WhatsApp number and notification settings'
-          : 'Your sign-in, second step and notification settings',
+          : secondStep
+            ? 'Your sign-in, second step and notification settings'
+            : 'Your sign-in and notification settings',
       ],
       lose: 'What is deleted',
       cannotUndo: 'This cannot be undone. Nothing can be recovered afterwards.',
@@ -883,6 +890,7 @@ export const strings = {
       password_changed: 'Your account',
       number_changed: 'Your account',
       email_changed: 'Your account',
+      new_device: 'Your account',
     },
     push: {
       askTitle: 'Turn on notifications',
@@ -911,6 +919,7 @@ export const strings = {
   security: {
     title: 'Security',
     subtitle: 'Your password, your second step and where you are signed in.',
+    subtitlePassword: 'Your password and where you are signed in.',
     cancel: 'Cancel',
     currentWrong: 'Your current password is not right. Check it and try again.',
     reauthenticate: 'For safety, sign out and sign in again, then change your password.',

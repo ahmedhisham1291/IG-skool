@@ -28,7 +28,7 @@ const emailField = z
 
 const signInPassword = z.string().min(1, v.passwordRequired).max(200, v.passwordLong);
 
-/** The email, or a parent's WhatsApp number while WhatsApp is offered (docs/adr/0130). */
+/** The email, or a parent's WhatsApp number while WhatsApp is offered (docs/adr/0131). */
 function identifierField(whatsapp: boolean) {
   return z
     .string()
@@ -108,7 +108,7 @@ const phoneField = z
 export const phoneSchema = z.strictObject({ phone: phoneField, captchaToken });
 export type PhoneInput = z.input<typeof phoneSchema>;
 
-/** Sign-in by a parent's WhatsApp number (docs/adr/0130). */
+/** Sign-in by a parent's WhatsApp number (docs/adr/0131). */
 export const numberSignInSchema = z.strictObject({ phone: phoneField, ...firstStep });
 export type NumberSignInInput = z.input<typeof numberSignInSchema>;
 
@@ -158,7 +158,7 @@ export type SignUpInput = PasswordInput & {
 
 /**
  * A parent's new account: the shared rule with the email typed in the same form. The number is
- * needed while WhatsApp is offered (docs/adr/0130) and refused as an unknown field while it is not.
+ * needed while WhatsApp is offered (docs/adr/0131) and refused as an unknown field while it is not.
  */
 export function signUpSchema(whatsapp: boolean): z.ZodType<SignUpInput, SignUpInput> {
   const account = newPasswordFields.extend({ email: emailField, captchaToken });

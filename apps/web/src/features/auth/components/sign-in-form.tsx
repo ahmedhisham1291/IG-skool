@@ -36,7 +36,7 @@ interface SignInFormProps {
   siteKey?: string | null;
   /** For the gallery: show the form as it looks after a failed try. */
   initialFailure?: AuthFailure;
-  /** Sign-in by a parent's WhatsApp number; absent while WhatsApp is not offered (docs/adr/0130). */
+  /** Sign-in by a parent's WhatsApp number; absent while WhatsApp is not offered (docs/adr/0131). */
   numberAction?: NumberSignInAction;
   /** "Forgot password?" (review E-2). */
   forgotHref: string;

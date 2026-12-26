@@ -1,5 +1,5 @@
 // The WhatsApp number a parent types at sign-up, kept until its own step after the email code
-// (docs/adr/0130): a first-party cookie the browser cannot read, for 15 minutes. It only fills the
+// (docs/adr/0131): a first-party cookie the browser cannot read, for 15 minutes. It only fills the
 // number field of the set-up page; the number counts after its code. It goes with every path: the
 // code's action redirects to the set-up page, and Next renders that page inside the action's own
 // request, which comes from the sign-up page. A cookie for the set-up path alone is not in it.

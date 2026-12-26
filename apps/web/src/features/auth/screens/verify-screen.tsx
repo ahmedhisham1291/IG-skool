@@ -21,7 +21,7 @@ interface VerifyScreenProps {
   initialFailure?: AuthFailure;
   autoSend?: boolean;
   siteKey?: string | null;
-  /** A parent who lost the phone proves a new number in place of the code (docs/adr/0130). */
+  /** A parent who lost the phone proves a new number in place of the code (docs/adr/0131). */
   replaceNumber?: SetupActions;
   numberOnly?: boolean;
 }

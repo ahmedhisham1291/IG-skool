@@ -47,6 +47,8 @@ type Confirm = null | 'everywhere' | Method;
 
 export interface SecurityViewProps {
   methods: MethodsState;
+  /** False for a parent while parents have no second step (docs/adr/0132): nothing names one. */
+  secondStep?: boolean;
   whatsappOn: boolean;
   /** The authenticator app is offered by the server (SECOND_STEP_KEY is set); default on. */
   totpOn?: boolean;
@@ -56,7 +58,7 @@ export interface SecurityViewProps {
   passwordError: string | null;
   passwordSaved: boolean;
   onAddTotp: () => void;
-  /** Offered to parents while WhatsApp is (docs/adr/0130). */
+  /** Offered to parents while WhatsApp is (docs/adr/0131). */
   onChangeEmail?: () => void;
   onWhatsapp: () => void;
   onRemove: (method: Method, done: () => void) => void;
@@ -170,10 +172,16 @@ function MethodsSection(props: SecurityViewProps & { onAskRemove: (m: Method) =>
 
 export function SecurityView(props: SecurityViewProps) {
   const words = strings.security;
+  const secondStep = props.secondStep !== false;
   const [confirm, setConfirm] = useState<Confirm>(props.initialConfirm ?? null);
   const removing = confirm && confirm !== 'everywhere' ? confirm : null;
   return (
-    <Screen testID="security" title={words.title} subtitle={words.subtitle} onBack={props.onBack}>
+    <Screen
+      testID="security"
+      title={words.title}
+      subtitle={secondStep ? words.subtitle : words.subtitlePassword}
+      onBack={props.onBack}
+    >
       <PasswordSection {...props} />
       {props.onChangeEmail ? (
         <View style={styles.section}>
@@ -184,7 +192,7 @@ export function SecurityView(props: SecurityViewProps) {
           <Row icon={Mail} title={words.email.change} onPress={props.onChangeEmail} last />
         </View>
       ) : null}
-      <MethodsSection {...props} onAskRemove={setConfirm} />
+      {secondStep ? <MethodsSection {...props} onAskRemove={setConfirm} /> : null}
       <View style={styles.section}>
         <Text variant="heading">{words.sessions.title}</Text>
         <Text variant="body" tone="textMuted">
@@ -256,6 +264,7 @@ export function SecurityScreen() {
   return (
     <SecurityView
       methods={state}
+      secondStep={gate.status !== 'signedIn' || gate.secondStep.required}
       whatsappOn={whatsappOn}
       totpOn={totpOn}
       context={{ firstName: displayName ?? undefined }}

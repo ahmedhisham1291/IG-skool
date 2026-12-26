@@ -90,6 +90,8 @@ export class FakeWorld implements Store, AuthAdmin {
   profiles = new Map<string, Profile>();
   emails = new Map<string, string>();
   appMetadata = new Map<string, Record<string, string>>();
+  /** parent_sessions; a parent without a row is on the session the test signs in with. */
+  parentSessions = new Map<string, string>();
   /** `${user}|${session}` of verified_sessions rows. */
   verified = new Set<string>();
   /** Adults whose `aal2` test session was signed out or reset; every other one is verified. */
@@ -364,6 +366,12 @@ export class FakeWorld implements Store, AuthAdmin {
     const verified =
       this.verified.has(`${userId}|${sessionId}`) ||
       (sessionId === STRONG_SESSION && !this.forgotten.has(userId));
+    if (p.role === 'parent') {
+      const mine = this.parentSessions.get(userId);
+      if (mine !== undefined && mine !== sessionId) return Promise.resolve('weak');
+      if (this.settings.get('feature.parent_second_step') === false && mine === sessionId)
+        return Promise.resolve('strong');
+    }
     return Promise.resolve(verified ? 'strong' : 'weak');
   }
   purgeAuthAudit(userIds: string[]) {

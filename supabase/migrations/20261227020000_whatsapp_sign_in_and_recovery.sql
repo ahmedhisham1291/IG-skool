@@ -1,5 +1,5 @@
 -- Sign-in by WhatsApp number, recovery by either channel and the notices of an account change
--- (docs/adr/0130). The tables and helpers are reached by the functions only. While
+-- (docs/adr/0131). The tables and helpers are reached by the functions only. While
 -- feature.whatsapp_codes is off nobody is told of a change, but every changed password is
 -- already written to audit_log.
 
@@ -131,7 +131,7 @@ begin
 end;
 $$;
 comment on function public.clear_password_lock() is
-  'A new password lifts the password lock (adr 0050) and is told to its owner (docs/adr/0130).';
+  'A new password lifts the password lock (adr 0050) and is told to its owner (docs/adr/0131).';
 
 -- Who a notification is for: as before, and for an account change the person themself.
 create or replace function public.notification_audience(p_kind text, p_entity uuid) returns table(user_id uuid, recipient text, kid_id uuid, kid_first_name text)

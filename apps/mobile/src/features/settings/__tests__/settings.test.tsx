@@ -39,7 +39,7 @@ describe('SettingsView', () => {
     await render(<SettingsView {...props} />);
     expect(screen.queryByText(words.legal)).toBeNull();
     await fireEvent.press(
-      screen.getByRole('button', { name: `${words.security}, ${words.securityHint(false)}` }),
+      screen.getByRole('button', { name: `${words.security}, ${words.securityHint(false, true)}` }),
     );
     expect(props.onSecurity).toHaveBeenCalled();
     await fireEvent.press(screen.getByRole('button', { name: words.children }));

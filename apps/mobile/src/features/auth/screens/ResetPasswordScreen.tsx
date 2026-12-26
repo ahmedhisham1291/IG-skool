@@ -43,7 +43,7 @@ export interface ResetPasswordViewProps {
   resendIn: number;
   error: string | null;
   onBack?: () => void;
-  /** WhatsApp is offered: the parent chooses where the code goes (docs/adr/0130). */
+  /** WhatsApp is offered: the parent chooses where the code goes (docs/adr/0131). */
   whatsappOn?: boolean;
   initialChannel?: ResetChannel;
   /** The Turnstile widget while Turnstile is on (W24). */

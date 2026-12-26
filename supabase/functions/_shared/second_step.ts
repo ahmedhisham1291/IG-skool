@@ -87,7 +87,26 @@ export async function whatsappChannelOn(ctx: Pick<Deps, 'codeSender' | 'steps'>)
   return ctx.codeSender !== null && (await ctx.steps.featureOn('whatsapp_codes'));
 }
 
+/**
+ * Whether parents have a second step (docs/adr/0132): off for the launch, when email and password
+ * are enough for them. Staff always have one.
+ */
+export function parentSecondStepOn(ctx: Pick<Deps, 'steps'>): Promise<boolean> {
+  return ctx.steps.featureOn('parent_second_step');
+}
+
+export async function secondStepRequired(ctx: Ctx): Promise<boolean> {
+  return ctx.caller.role !== 'parent' || (await parentSecondStepOn(ctx));
+}
+
+/** The parents' ways by WhatsApp: sign-in, reset, a new email. They rest on the second step. */
+export async function parentWhatsappOn(ctx: Pick<Deps, 'codeSender' | 'steps'>): Promise<boolean> {
+  return (await whatsappChannelOn(ctx)) && (await parentSecondStepOn(ctx));
+}
+
 export async function availability(ctx: Ctx): Promise<Availability> {
+  // A parent without a second step is offered none, so nothing asks for one.
+  if (!(await secondStepRequired(ctx))) return { whatsapp: false, totp: false };
   const whatsapp = (await whatsappChannelOn(ctx)) || (await isReviewAccount(ctx));
   return { whatsapp, totp: ctx.secondStep.key !== null };
 }
@@ -111,7 +130,7 @@ export async function confirmedMethods(
 }
 
 /**
- * A parent who lost the phone (docs/adr/0130): this first-step session began with a code sent to
+ * A parent who lost the phone (docs/adr/0131): this first-step session began with a code sent to
  * the account's email, and the WhatsApp number is the only second step. Such a session may prove a
  * new number, which replaces the lost one. An account with an authenticator app uses that.
  */
@@ -120,7 +139,7 @@ export async function mayReplaceNumber(
   methods: { whatsapp: string | null; totp: boolean },
 ): Promise<boolean> {
   if (ctx.caller.strong || ctx.caller.role !== 'parent') return false;
-  if (!methods.whatsapp || methods.totp || !(await whatsappChannelOn(ctx))) return false;
+  if (!methods.whatsapp || methods.totp || !(await parentWhatsappOn(ctx))) return false;
   return ctx.steps.provedEmail(ctx.caller.id, ctx.caller.sessionId);
 }
 

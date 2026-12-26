@@ -6,7 +6,8 @@
 --   select tests.make_world();                        -- fixture users and content, as postgres
 --   select tests.authenticate_as(tests.uid('parent1'));            -- strong adult session
 --   select tests.authenticate_as(tests.uid('parent1'), 'aal1');    -- weak adult session (first step)
--- 'aal2' records the session in verified_sessions, as two-step-verify does (W28); the token's
+-- 'aal2' records the session in verified_sessions, as two-step-verify does (W28), and for a parent
+-- as the parent's one session, as parent-session does (docs/adr/0132); the token's
 -- aal claim is always aal1, because strong_session() no longer reads it.
 --   select tests.authenticate_kid(tests.uid('kid1'));              -- registered kid session
 --   select tests.authenticate_as(tests.uid('kid1'), 'aal1', gen_random_uuid()); -- unregistered
@@ -47,7 +48,12 @@ as $$
   insert into public.verified_sessions (session_id, user_id, method)
   select p_session, p_user, 'totp'
   where exists (select 1 from public.profiles p where p.id = p_user)
-  on conflict (session_id) do nothing
+  on conflict (session_id) do nothing;
+  -- A parent has one session in total (docs/adr/0132): this one.
+  insert into public.parent_sessions as ps (parent_id, device_id, session_id, platform)
+  select p_user, 'test-device', p_session, 'app'
+  where exists (select 1 from public.profiles p where p.id = p_user and p.role = 'parent')
+  on conflict (parent_id) do update set session_id = excluded.session_id
 $$;
 
 -- Signs the current session out: its auth.sessions row goes, as at sign-out; the token stays.
@@ -129,13 +135,13 @@ create or replace function tests.create_user(
 returns uuid
 language sql
 as $$
-  insert into auth.users (instance_id, id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
+  insert into auth.users (instance_id, id, aud, role, email, raw_app_meta_data, raw_user_meta_data, email_confirmed_at, created_at, updated_at)
   values (
     '00000000-0000-0000-0000-000000000000', p_id, 'authenticated', 'authenticated',
     coalesce(p_username, replace(p_id::text, '-', '')) || '@test.invalid',
     jsonb_strip_nulls(jsonb_build_object('role', p_role, 'username', p_username, 'parent_id', p_parent,
       'display_name', initcap(coalesce(p_username, p_role::text)))),
-    '{}'::jsonb, now(), now()
+    '{}'::jsonb, now(), now(), now()
   )
   returning id
 $$;

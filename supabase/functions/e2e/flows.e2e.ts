@@ -11,6 +11,7 @@ import {
   anonClient,
   callFn,
   captchaToken,
+  claimSession,
   clearSendLimits,
   emailCode,
   kidCode,
@@ -19,6 +20,7 @@ import {
   makeKid,
   makeUser,
   NUMBERS,
+  parentSecondStep,
   PASSWORD,
   sendWhatsapp,
   sql,
@@ -31,8 +33,9 @@ import {
   wrongCode,
 } from './helpers.ts';
 
-Deno.test('sign-up: email code, WhatsApp number, then a strong session', async () => {
-  const email = testEmail('newparent');
+/** A new parent up to the code from the email: the first session, before anything is asked of it. */
+async function signUpParent(prefix: string) {
+  const email = testEmail(prefix);
   const client = anonClient();
   const signUp = await client.auth.signUp({ email, password: PASSWORD, options: { captchaToken } });
   assert.equal(signUp.error, null);
@@ -45,30 +48,77 @@ Deno.test('sign-up: email code, WhatsApp number, then a strong session', async (
   });
   assert.equal(verified.error, null);
   assert.equal(await strong(client), false, 'a first-step session is weak');
-  const state = await callFn(client, 'two-step-state', {});
-  assert.deepEqual(state.body.data, {
-    strong: false,
-    methods: { whatsapp: null, totp: false },
-    can_replace_number: false,
-    whatsapp_available: true,
-    totp_available: true,
-  });
-  const { data: weakRows } = await client.from('app_settings').select('key').eq('is_public', false);
-  assert.deepEqual(weakRows, []);
+  return { email, client };
+}
 
-  await addWhatsapp(client, NUMBERS.signUp);
-  assert.equal(await strong(client), true, 'the WhatsApp code makes the session strong');
-  const after = await callFn(client, 'two-step-state', {});
-  assert.deepEqual(after.body.data?.methods, {
-    whatsapp: { masked: '+1 ••• ••• 0100' },
-    totp: false,
-  });
-  // Supabase's own MFA is off: no Auth factor can be added behind our functions' back.
-  const enrol = await client.auth.mfa.enroll({ factorType: 'totp' });
-  assert.notEqual(enrol.error, null, 'Supabase MFA enrolment is refused');
-  const { data: profile } = await client.from('profiles').select('role').single();
-  assert.equal(profile?.role, 'parent');
+// The other state of the switch: at launch, with parents' second step off (docs/adr/0132). WhatsApp
+// itself is on in this run, so it is the switch alone that keeps it away from parents.
+Deno.test('sign-up, second step of parents off: strong after the email code alone', async () => {
+  await parentSecondStep(false);
+  try {
+    const { email, client } = await signUpParent('passwordparent');
+    const state = await callFn(client, 'two-step-state', {});
+    assert.deepEqual(state.body.data, {
+      strong: false,
+      methods: { whatsapp: null, totp: false },
+      can_replace_number: false,
+      second_step_required: false,
+      can_claim: true,
+      whatsapp_available: false,
+      totp_available: false,
+    });
+    assert.equal((await claimSession(client, 'app')).status, 200);
+    assert.equal(await strong(client), true, 'nothing more is asked');
+    const offered = await callFn(anonClient(), 'whatsapp-reset', { action: 'offered' });
+    assert.equal(offered.body.data?.offered, false, 'the signed-out pages name no WhatsApp');
+
+    // And the next sign-in: email and password, nothing else.
+    const again = await makeUserSession(email);
+    assert.equal((await claimSession(again, 'web')).status, 200);
+    assert.equal(await strong(again), true);
+    assert.equal(await strong(client), false, 'one live session in total');
+  } finally {
+    await parentSecondStep(true);
+  }
 });
+
+Deno.test(
+  'sign-up, second step of parents on: email code, WhatsApp number, then strong',
+  async () => {
+    await parentSecondStep(true);
+    const { client } = await signUpParent('newparent');
+    const state = await callFn(client, 'two-step-state', {});
+    assert.deepEqual(state.body.data, {
+      strong: false,
+      methods: { whatsapp: null, totp: false },
+      can_replace_number: false,
+      second_step_required: true,
+      can_claim: false,
+      whatsapp_available: true,
+      totp_available: true,
+    });
+    const { data: weakRows } = await client
+      .from('app_settings')
+      .select('key')
+      .eq('is_public', false);
+    assert.deepEqual(weakRows, []);
+
+    // The email code alone is not enough here, and cannot end another session of the account.
+    assert.equal((await claimSession(client, 'app')).body.error?.code, 'weak_session');
+    await addWhatsapp(client, NUMBERS.signUp);
+    assert.equal(await strong(client), true, 'the WhatsApp code makes the session strong');
+    const after = await callFn(client, 'two-step-state', {});
+    assert.deepEqual(after.body.data?.methods, {
+      whatsapp: { masked: '+1 ••• ••• 0100' },
+      totp: false,
+    });
+    // Supabase's own MFA is off: no Auth factor can be added behind our functions' back.
+    const enrol = await client.auth.mfa.enroll({ factorType: 'totp' });
+    assert.notEqual(enrol.error, null, 'Supabase MFA enrolment is refused');
+    const { data: profile } = await client.from('profiles').select('role').single();
+    assert.equal(profile?.role, 'parent');
+  },
+);
 
 Deno.test('sign-up and sign-in with the authenticator app', async () => {
   const teacher = await makeUser('teacher');

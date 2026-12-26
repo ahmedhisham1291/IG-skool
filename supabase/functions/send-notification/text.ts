@@ -38,6 +38,10 @@ const ACCOUNT_NOTICES: Record<AccountNoticeKind, { title: string; body: string }
     title: 'Email address changed',
     body: `Your account has a new email address. ${NOT_YOU}`,
   },
+  new_device: {
+    title: 'Signed in on a new device',
+    body: `Your account was opened on a device we have not seen before, and signed out everywhere else. ${NOT_YOU}`,
+  },
 };
 
 /** The same news as an email, sent whatever the notification switches say. */

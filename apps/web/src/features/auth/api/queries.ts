@@ -35,7 +35,7 @@ const OFFER_WAIT_MS = 1500;
 let offer: { value: boolean; until: number } | null = null;
 
 /**
- * Whether signed-out pages name WhatsApp (docs/adr/0130). Asked at most once a minute per server
+ * Whether signed-out pages name WhatsApp (docs/adr/0131). Asked at most once a minute per server
  * process; no answer in time reads as "no", so a slow function never holds the sign-in page.
  */
 export async function isWhatsappOffered(): Promise<boolean> {

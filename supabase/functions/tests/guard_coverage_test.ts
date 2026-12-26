@@ -30,6 +30,7 @@ const SENSITIVE = [
   'invite-parent',
   'invite-teacher',
   'kid-sign-out',
+  'parent-session',
   'device-code',
   'reset-two-step',
   'two-step-whatsapp',

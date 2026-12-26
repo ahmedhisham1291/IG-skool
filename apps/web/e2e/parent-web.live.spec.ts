@@ -24,7 +24,7 @@ const field = (page: Page, label: string) =>
 
 const newNumber = () => `+2010${String(randomInt(100_000_000)).padStart(8, '0')}`;
 
-/** A new account. While WhatsApp is on, as here, the number is part of it (docs/adr/0130). */
+/** A new account. While WhatsApp is on, as here, the number is part of it (docs/adr/0131). */
 async function signUp(page: Page, address: string, phone = newNumber()): Promise<number> {
   await page.goto('/');
   await page.getByRole('link', { name: 'Create a parent account' }).click();

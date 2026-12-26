@@ -7,6 +7,7 @@ export const mockSettings: AdminSettings = {
   features: {
     whatsapp_codes: false,
     attachments: true,
+    parent_second_step: false,
     teachers: false,
     parent_invites: false,
     teacher_mode: true,

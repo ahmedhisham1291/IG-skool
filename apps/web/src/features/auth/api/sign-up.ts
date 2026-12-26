@@ -5,9 +5,7 @@
 // tells whether an address is registered. Auth makes every self-made account a parent's: the role
 // is never read from the request (handle_new_user() trusts app_metadata only).
 
-import { ROUTES } from '@/lib/access';
 import { env } from '@/lib/env';
-import { redirect } from 'next/navigation';
 
 import { authFailureFrom, fail, type AuthResult } from '../model/failures';
 import {
@@ -19,10 +17,10 @@ import {
   type SignUpInput,
 } from '../model/schemas';
 import { codeRequestAnswer } from './code-request';
+import { onward } from './first-step';
 import { isWhatsappOffered } from './queries';
 import { authClient } from './server-client';
 import { keepSignUpPhone } from './sign-up-phone';
-import { panelAccess } from './steps';
 import { webRole } from './web-role';
 
 /** Creates the account; Auth emails the code. A registered address gets the same answer. */
@@ -61,7 +59,7 @@ export async function resendEmailCode(input: ResetRequestInput): Promise<AuthRes
   return codeRequestAnswer('A new email code failed', error);
 }
 
-/** Checks the code from the email: it starts a first-step session, and the second step follows. */
+/** Checks the code from the email: it starts a session, and the second step follows if there is one. */
 export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResult> {
   if (!env.parentWeb) return fail('not_configured');
   const parsed = emailCodeSchema.safeParse(input);
@@ -80,6 +78,5 @@ export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResul
     await supabase.auth.signOut({ scope: 'local' });
     return fail('no_web_access');
   }
-  const access = await panelAccess(supabase);
-  redirect(access?.has_second_step ? ROUTES.verify : ROUTES.setup);
+  return onward(supabase, null);
 }

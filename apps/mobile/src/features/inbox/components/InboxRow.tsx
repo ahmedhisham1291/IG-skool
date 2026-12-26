@@ -26,6 +26,7 @@ const KIND_ICON: Record<NotificationKind, LucideIcon> = {
   password_changed: ShieldCheck,
   number_changed: ShieldCheck,
   email_changed: ShieldCheck,
+  new_device: ShieldCheck,
 };
 
 export interface InboxRowProps {

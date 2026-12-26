@@ -20,7 +20,7 @@ import {
 import { CaptchaView } from '../components/CaptchaView';
 import { useZodForm } from '../components/useZodForm';
 import { useCaptcha } from '../hooks/useCaptcha';
-import { useAuthFlowStore } from '../hooks/sessionStore';
+import { useAuthFlowStore, type SignOutNotice } from '../hooks/sessionStore';
 import { useAdultSignIn, useKidSignIn, useWhatsappSignIn } from '../hooks/useAuthActions';
 import { authMessage, authReason } from '../model/messages';
 import { ROUTES } from '../model/route';
@@ -42,7 +42,7 @@ export interface SignInViewProps {
   onBack?: () => void;
   initial?: { code?: string; email?: string };
   validateOnMount?: boolean;
-  /** A parent may type the WhatsApp number in place of the email (docs/adr/0130). */
+  /** A parent may type the WhatsApp number in place of the email (docs/adr/0131). */
   whatsappOn?: boolean;
   /** The Turnstile widget while Turnstile is on, and whether its pass is ready. */
   captcha?: ReactNode;
@@ -276,7 +276,7 @@ export function SignInScreen() {
       }
       submitting={active.isPending}
       error={active.error ? authMessage(active.error, who) : null}
-      notice={notice === 'kid_replaced' ? strings.auth.signIn.replaced : null}
+      notice={notice ? NOTICES[notice] : null}
       onForgot={() => router.push(ROUTES.resetPassword)}
       onCreateAccount={() => router.replace(ROUTES.signUp)}
       onBack={router.canGoBack() ? () => router.back() : undefined}
@@ -287,6 +287,13 @@ export function SignInScreen() {
     />
   );
 }
+
+/** Why this device was signed out by itself. */
+const NOTICES: Record<SignOutNotice, string> = {
+  kid_replaced: strings.auth.signIn.replaced,
+  parent_replaced: strings.auth.signIn.parentReplaced,
+  ended: strings.auth.signIn.ended,
+};
 
 const styles = StyleSheet.create({
   form: { gap: space(5) },

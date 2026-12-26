@@ -1,5 +1,5 @@
 // change-email: a parent gives the account another email, for one who lost the old mailbox
-// (docs/adr/0130). Supabase's own change asks both addresses, which that parent cannot answer, so
+// (docs/adr/0131). Supabase's own change asks both addresses, which that parent cannot answer, so
 // the proof is a strong session plus a code sent to the new address:
 //   start   { email }  sends a 6-digit code to the new address
 //   confirm { code }   the new address replaces the old one, and the old one is told
@@ -11,7 +11,7 @@ import type { EmailSender } from '../_shared/email.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
 import { enforceRateLimit } from '../_shared/rate_limit.ts';
-import { PENDING_MS, whatsappChannelOn } from '../_shared/second_step.ts';
+import { PENDING_MS, parentWhatsappOn } from '../_shared/second_step.ts';
 import { input, type output } from './schema.ts';
 
 type Output = z.infer<typeof output>;
@@ -124,7 +124,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
     { max: 40, windowS: 3600 },
   ],
   async run(ctx, body) {
-    if (!ctx.email || !(await whatsappChannelOn(ctx))) throw new AppError('not_configured');
+    if (!ctx.email || !(await parentWhatsappOn(ctx))) throw new AppError('not_configured');
     return body.action === 'start'
       ? start(ctx, ctx.email, body.email)
       : confirm(ctx, ctx.email, body.code);

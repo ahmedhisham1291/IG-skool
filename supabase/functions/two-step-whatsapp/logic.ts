@@ -7,7 +7,7 @@
 //   send               a sign-in code to the verified number
 //   remove             drops the number while an authenticator app stays
 // A first-step session may only set up the first method, or replace a lost number after a code sent
-// to the account's email (docs/adr/0130); anything else needs a strong session.
+// to the account's email (docs/adr/0131); anything else needs a strong session.
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';

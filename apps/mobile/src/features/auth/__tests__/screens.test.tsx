@@ -62,7 +62,7 @@ describe('SignInView', () => {
   });
 });
 
-describe('ways by WhatsApp (docs/adr/0130)', () => {
+describe('ways by WhatsApp (docs/adr/0131)', () => {
   const reset = {
     sentTo: null,
     onSendCode: jest.fn(),
@@ -77,6 +77,20 @@ describe('ways by WhatsApp (docs/adr/0130)', () => {
     await render(<ResetPasswordView {...reset} />);
     expect(screen.queryByRole('tab')).toBeNull();
     expect(screen.getByLabelText(words.reset.email)).toBeTruthy();
+  });
+
+  it('signs up and signs in by email alone while it is not offered', async () => {
+    const props = { submitting: false, providerBusy: null, error: null, onSignIn: jest.fn() };
+    const view = await render(
+      <SignUpView {...props} onSubmit={jest.fn()} onProvider={jest.fn()} />,
+    );
+    expect(screen.getByLabelText(words.signUp.email)).toBeTruthy();
+    expect(screen.queryByLabelText(words.whatsapp.number)).toBeNull();
+    expect(screen.queryByText(/whatsapp/i)).toBeNull();
+    await view.unmount();
+    await render(<SignInView {...signInProps()} who="adult" />);
+    expect(screen.getByLabelText(words.signIn.email)).toBeTruthy();
+    expect(screen.queryByText(/whatsapp/i)).toBeNull();
   });
 
   it('sends the reset code where the parent chooses', async () => {

@@ -1,3 +1,4 @@
+import { AppError } from '@ig-skool/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // A parent's new account on the web (docs/adr/0122): the shared password policy, the robot
@@ -13,7 +14,7 @@ vi.mock('@/lib/env', () => ({ env }));
 const offer = vi.hoisted(() => ({ whatsapp: false }));
 vi.mock('./queries', () => ({ isWhatsappOffered: async () => offer.whatsapp }));
 const keepSignUpPhone = vi.hoisted(() => vi.fn());
-vi.mock('./sign-up-phone', () => ({ keepSignUpPhone }));
+vi.mock('./sign-up-phone', () => ({ keepSignUpPhone, forgetSignUpPhone: vi.fn() }));
 vi.mock('next/navigation', () => ({
   redirect: (to: string) => {
     throw new Error(`redirect:${to}`);
@@ -29,6 +30,10 @@ const auth = {
 };
 let role = 'parent';
 let hasSecondStep = false;
+let required = true;
+const callFunction = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/supabase/functions', () => ({ callFunction }));
+vi.mock('./browser-id', () => ({ browserId: async () => 'the id of this browser' }));
 vi.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: async () => ({
     auth,
@@ -40,7 +45,9 @@ vi.mock('@/lib/supabase/server', () => ({
       }),
     }),
     rpc: async () => ({
-      data: [{ role, strong: false, has_second_step: hasSecondStep }],
+      data: [
+        { role, strong: false, has_second_step: hasSecondStep, second_step_required: required },
+      ],
       error: null,
     }),
   }),
@@ -58,6 +65,7 @@ beforeEach(() => {
   Object.assign(env, { turnstile: null, parentWeb: true });
   role = 'parent';
   hasSecondStep = false;
+  required = true;
   for (const call of [auth.signUp, auth.resend]) call.mockResolvedValue({ data: {}, error: null });
   auth.verifyOtp.mockResolvedValue({ data: { user: { id: 'someone' } }, error: null });
 });
@@ -103,7 +111,7 @@ describe('signUp', () => {
     expect(auth.signUp).not.toHaveBeenCalled();
   });
 
-  it('lets the server, not the request, say whether a number is needed (docs/adr/0130)', async () => {
+  it('lets the server, not the request, say whether a number is needed (docs/adr/0131)', async () => {
     const phone = '+20 100 123 4821';
     // Not offered: a number in the request is refused, not kept.
     await expect(signUp({ ...account, phone })).resolves.toMatchObject({ ok: false });
@@ -167,6 +175,23 @@ describe('the code from the email', () => {
     await expect(confirmEmailCode({ email, code: '123456' })).rejects.toThrow(
       'redirect:/sign-in/verify',
     );
+  });
+
+  it('leads straight in while parents have no second step, on the one session', async () => {
+    required = false;
+    callFunction.mockResolvedValueOnce({ ok: true });
+    await expect(confirmEmailCode({ email, code: '123456' })).rejects.toThrow('redirect:/family');
+    expect(callFunction.mock.calls[0]?.slice(1, 3)).toEqual([
+      'parent-session',
+      { device_id: 'the id of this browser', platform: 'web' },
+    ]);
+    // It could not become the one session: signed out, never left half in.
+    callFunction.mockRejectedValueOnce(new AppError('weak_session'));
+    await expect(confirmEmailCode({ email, code: '123456' })).resolves.toEqual({
+      ok: false,
+      failure: 'session_expired',
+    });
+    expect(auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
   });
 
   it('answers one thing for a wrong, used or expired code and for an unknown address', async () => {

@@ -27,7 +27,7 @@ import {
   type VerifyInput,
 } from '../model/schemas';
 import { withNotice } from '../model/notices';
-import { afterFirstStep, missesRobotCheck } from './first-step';
+import { afterFirstStep, enterAsParent, missesRobotCheck, onward } from './first-step';
 import { authClient } from './server-client';
 import { forgetSignUpPhone } from './sign-up-phone';
 import { webRole } from './web-role';
@@ -95,6 +95,9 @@ async function verifyAndGo(input: VerifyInput, enrolment: boolean): Promise<Auth
     return fail('no_web_access');
   }
   if (enrolment) await forgetSignUpPhone();
+  if (role === 'parent') {
+    return enterAsParent(supabase, next, enrolment ? 'two_step_on' : undefined);
+  }
   const destination = destinationAfterSignIn(role, next);
   redirect(enrolment ? withNotice(destination, 'two_step_on') : destination);
 }
@@ -164,7 +167,7 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
         : `${ROUTES.signIn}?reason=password_saved`,
     );
   }
-  redirect(access?.has_second_step ? ROUTES.verify : ROUTES.setup);
+  return onward(supabase, null, 'password_saved');
 }
 
 /**

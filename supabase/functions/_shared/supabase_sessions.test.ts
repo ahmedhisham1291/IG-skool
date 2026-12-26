@@ -3,7 +3,7 @@ import type { SignInCall } from './ports.ts';
 import { SupabaseSessionMinter } from './supabase_sessions.ts';
 import type { FetchFn } from './time_limit.ts';
 
-// Which key a sign-in by number reaches Auth with (docs/adr/0130): Auth skips its own CAPTCHA for
+// Which key a sign-in by number reaches Auth with (docs/adr/0131): Auth skips its own CAPTCHA for
 // the service role, so that key goes out only after our function has checked the pass.
 async function asked(call: SignInCall, code = 'invalid_credentials') {
   const seen: { key: string | null; body: Record<string, unknown> }[] = [];

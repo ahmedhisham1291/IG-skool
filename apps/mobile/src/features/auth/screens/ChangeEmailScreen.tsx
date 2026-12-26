@@ -1,4 +1,4 @@
-// Another email for the account, from the Security screen (docs/adr/0130): a parent who came back
+// Another email for the account, from the Security screen (docs/adr/0131): a parent who came back
 // by WhatsApp because the old mailbox is lost. The new address is proven before it counts.
 import { useRouter } from 'expo-router';
 import { useState } from 'react';

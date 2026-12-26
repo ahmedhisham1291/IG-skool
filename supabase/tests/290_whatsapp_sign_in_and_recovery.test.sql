@@ -1,4 +1,4 @@
--- Sign-in by WhatsApp number and recovery by either channel (docs/adr/0130).
+-- Sign-in by WhatsApp number and recovery by either channel (docs/adr/0131).
 begin;
 create extension if not exists pgtap with schema extensions;
 

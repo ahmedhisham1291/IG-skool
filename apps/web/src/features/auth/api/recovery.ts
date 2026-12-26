@@ -1,6 +1,6 @@
 'use server';
 
-// Sign-in by WhatsApp number and the reset by a WhatsApp code (docs/adr/0130), on our own
+// Sign-in by WhatsApp number and the reset by a WhatsApp code (docs/adr/0131), on our own
 // functions, called from the panel's server. The answers say nothing about whether a number has an
 // account; that a password is refused is said only after the code.
 

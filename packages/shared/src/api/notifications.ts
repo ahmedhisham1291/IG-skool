@@ -34,12 +34,14 @@ export const NOTIFICATION_KINDS = [
   'password_changed',
   'number_changed',
   'email_changed',
+  'new_device',
 ] as const;
-/** News about the person's own account, told by email as well (docs/adr/0130). */
+/** News about the person's own account, told by email as well (docs/adr/0131). */
 export const ACCOUNT_NOTICE_KINDS = [
   'password_changed',
   'number_changed',
   'email_changed',
+  'new_device',
 ] as const;
 export type AccountNoticeKind = (typeof ACCOUNT_NOTICE_KINDS)[number];
 export function isAccountNotice(kind: NotificationKind): kind is AccountNoticeKind {

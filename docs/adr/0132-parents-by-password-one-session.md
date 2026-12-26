@@ -1,0 +1,33 @@
+# 0132 At launch parents sign in with email and password, on one live session in total
+
+- Status: accepted, until WhatsApp codes are set up
+- Date: 2026-12-26
+- Work item: W236 (pull request 389)
+- Changes: 0026 (parents have no second step for now), 0025's one-device rule now has a parent's counterpart
+
+## Context
+
+The owner's decisions for the launch, in his words: "Keep parents register using email only, till setup the twilio", "The email code should sent only in sign up, for sign in the parent can sign in using email and password only", and one sign-in in total: "want one sign-in in total across app and website". Without Twilio the only second step left was an authenticator app, which parents did not want.
+
+## Decision
+
+- **One switch**, `feature.parent_second_step` (`FEATURE_DEFAULTS`, `parent_second_step()` in SQL), off at launch. Off: a parent's session is proven by the password (or a code by email) of an account whose **email is confirmed**. Nothing asks for or offers a second step, `two-step-app` and `two-step-whatsapp` refuse a parent, and the parents' ways by WhatsApp of ADR 0131 are off too. A missing row reads as **on**, so losing it never opens an account. Staff are not touched by it: without a second step they get their own profile row and nothing else.
+- **One live session per parent, app and website together**, whatever the switch says. After sign-in the app or the website calls `parent-session`; `claim_parent_session()` makes that session the one in `parent_sessions` and deletes the older ones, so their tokens stop working at once and cannot be renewed. Until it is claimed a session is weak.
+- **`session_strength()` stays the one check** for RLS and for the functions' guard: a parent is strong when the session is live, is the one of `parent_sessions`, and is proven.
+- **Two sign-ins at once**: the claims take the parent's profile row in turn, and the newer session wins whichever claims first. An older one that comes later is ended and refused. Exactly one is left.
+- **What the older device sees**: "You were signed out because this account was opened on another device." It asks `my_session_replaced()`, the one question an ended session's token still answers. The server refuses at once; the phone's screen follows within a minute or when the app comes back to the front, the website at the next page. When the token had already run out, the phone says that the account may have been opened elsewhere or its password changed, and the website shows the plain sign-in page.
+- **The parent is told** by inbox and email of a sign-in on a device not seen before (`new_device`). The app sends its install id and the website a random id from an httpOnly cookie; the server keeps the hash of the last one of each. The older phone's push tokens are deleted with its session.
+- **Those signed in today** stay in: the migration makes each parent's newest verified session the one session.
+- The website keeps its 30 idle minutes and its cookies as they were.
+
+## The trade-off
+
+**A stolen or guessed password is enough to read a family's data** (children's first names, usernames, school years and progress), to change what a parent can change, and to delete the family account. This is the owner's decision for the launch. What stands in front: the password policy and the list of leaked passwords (0123), Turnstile and Auth's limits per address, the notice of a new device, the one session (the parent is signed out, so a stranger's sign-in does not go unseen), and the end of every other session when the password changes. **The lock of an account after 10 wrong passwords is not among them on production**: it needs an Auth hook of Supabase's Team plan, and production refuses it today. That makes Turnstile the main guard against guessing one account's password from many addresses; it must be on before parents are let in.
+
+The second step comes back with WhatsApp: set up Twilio (docs/SETUP.md, "Sign-in hardening"), then turn on `whatsapp_codes` and `parent_second_step` together. Parents without a number are then asked for one in the session they have, and lose nothing. A parent who still has an authenticator app from before is asked for that.
+
+## Considered
+
+- A code by email at every sign-in: first asked for, then replaced by the owner. It would add little against someone who holds the mailbox, which already resets the password.
+- Ending the older session at the password itself, by a trigger on Auth's tables: it would also end a session for a sign-in that never passed the rest, and could not say why.
+- One session on the app and one on the website: built that way first, changed by the owner.

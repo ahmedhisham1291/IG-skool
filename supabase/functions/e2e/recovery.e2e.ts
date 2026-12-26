@@ -1,5 +1,5 @@
 // A parent signs in by email or WhatsApp number and recovers the account by either
-// (docs/adr/0130), against real Auth: the password grant, the admin password change, the session a
+// (docs/adr/0131), against real Auth: the password grant, the admin password change, the session a
 // code by email starts, and the notices of the database.
 import assert from 'node:assert/strict';
 import {

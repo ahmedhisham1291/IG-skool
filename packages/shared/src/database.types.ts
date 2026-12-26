@@ -2157,6 +2157,73 @@ export type Database = {
           },
         ];
       };
+      parent_sessions: {
+        Row: {
+          app_device: string | null;
+          device_id: string;
+          parent_id: string;
+          platform: string;
+          session_id: string;
+          started_at: string;
+          web_device: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          app_device?: string | null;
+          device_id: string;
+          parent_id: string;
+          platform: string;
+          session_id: string;
+          started_at?: string;
+          web_device?: string | null;
+        };
+        Update: {
+          app_device?: string | null;
+          device_id?: string;
+          parent_id?: string;
+          platform?: string;
+          session_id?: string;
+          started_at?: string;
+          web_device?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'parent_sessions_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'parent_sessions_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'parent_sessions_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'parent_sessions_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'parent_sessions_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
       password_resets: {
         Row: {
           expires_at: string;
@@ -3487,6 +3554,10 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      claim_parent_session: {
+        Args: { p_device: string; p_parent: string; p_platform: string; p_session: string };
+        Returns: boolean;
+      };
       class_lesson_progress: {
         Args: { p_class: string };
         Returns: {
@@ -3828,7 +3899,9 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: {
           has_second_step: boolean;
+          replaced: boolean;
           role: Database['public']['Enums']['app_role'];
+          second_step_required: boolean;
           strong: boolean;
         }[];
       };
@@ -3851,6 +3924,7 @@ export type Database = {
           title: string;
         }[];
       };
+      my_session_replaced: { Args: Record<PropertyKey, never>; Returns: boolean };
       note_account_change: {
         Args: { p_data?: Json; p_kind: string; p_user: string };
         Returns: undefined;
@@ -3874,11 +3948,15 @@ export type Database = {
           has_second_step: boolean;
           idle_expired: boolean;
           idle_limit_s: number;
+          replaced: boolean;
           role: Database['public']['Enums']['app_role'];
+          second_step_required: boolean;
           strong: boolean;
         }[];
       };
       panel_idle_limit: { Args: Record<PropertyKey, never>; Returns: string };
+      parent_second_step: { Args: Record<PropertyKey, never>; Returns: boolean };
+      parent_session_proven: { Args: { p_parent: string; p_session: string }; Returns: boolean };
       prune_old_rows: { Args: Record<PropertyKey, never>; Returns: Json };
       prune_second_steps: { Args: Record<PropertyKey, never>; Returns: undefined };
       publish_content_lesson: { Args: { p_lesson_id: string }; Returns: string };

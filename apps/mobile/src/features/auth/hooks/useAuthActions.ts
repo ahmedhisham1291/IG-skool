@@ -42,7 +42,9 @@ export function useHandOverToKid() {
 }
 
 export function useAdultSignIn() {
+  const setNotice = useAuthFlowStore((s) => s.setNotice);
   return useMutation({
+    onMutate: () => setNotice(null),
     mutationFn: (v: { identifier: Identifier; password: string; captchaToken?: string }) =>
       v.identifier.kind === 'phone'
         ? recovery.signInByPhone(v.identifier.phone, v.password, v.captchaToken)
@@ -92,7 +94,7 @@ export function useResetPassword() {
   });
 }
 
-/** Whether signed-out screens name WhatsApp: false until the server says so (docs/adr/0130). */
+/** Whether signed-out screens name WhatsApp: false until the server says so (docs/adr/0131). */
 export function useWhatsappSignIn(): boolean {
   const offered = useQuery({
     queryKey: authKeys.whatsappOffered,

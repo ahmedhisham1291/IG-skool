@@ -1,5 +1,5 @@
 // Sign-in by email or WhatsApp number, the reset of a forgotten password by a WhatsApp code and
-// the change of the account's email (docs/adr/0130). Request objects are strict.
+// the change of the account's email (docs/adr/0131). Request objects are strict.
 import { z } from 'zod';
 import { toAsciiDigits } from '../digits.ts';
 import { oneTimeCodeSchema } from './accounts.ts';

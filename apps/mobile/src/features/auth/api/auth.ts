@@ -109,13 +109,32 @@ export async function changePassword(current: string, password: string): Promise
   check(await auth.signOut({ scope: 'others' }));
 }
 
+/** Sign-outs this app is doing itself; one that comes at any other time was done by the server. */
+let signingOut = 0;
+export function isSigningOut(): boolean {
+  return signingOut > 0;
+}
+
+async function leaving(work: () => Promise<void>): Promise<void> {
+  signingOut += 1;
+  try {
+    await work();
+  } finally {
+    signingOut -= 1;
+  }
+}
+
 /** Ends every session of this person, this device's included. */
 export async function signOutEverywhere(): Promise<void> {
-  await runBeforeSignOut();
-  check(await client().auth.signOut({ scope: 'global' }));
+  await leaving(async () => {
+    await runBeforeSignOut();
+    check(await client().auth.signOut({ scope: 'global' }));
+  });
 }
 
 export async function signOut(): Promise<void> {
-  await runBeforeSignOut();
-  check(await client().auth.signOut({ scope: 'local' }));
+  await leaving(async () => {
+    await runBeforeSignOut();
+    check(await client().auth.signOut({ scope: 'local' }));
+  });
 }

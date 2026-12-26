@@ -1,7 +1,7 @@
 import { AppError } from '@ig-skool/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Sign-in by WhatsApp number and the reset by a WhatsApp code (docs/adr/0130), as server actions.
+// Sign-in by WhatsApp number and the reset by a WhatsApp code (docs/adr/0131), as server actions.
 vi.mock('server-only', () => ({}));
 const env = vi.hoisted(() => ({
   supabase: { url: 'https://abc.supabase.co', anonKey: 'anon value' },

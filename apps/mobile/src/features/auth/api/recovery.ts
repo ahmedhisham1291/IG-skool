@@ -1,5 +1,5 @@
 // Sign-in by WhatsApp number, the reset by a WhatsApp code and the change of the account's email
-// (docs/adr/0130): our own functions. Supabase Auth keeps the email ways (auth.ts).
+// (docs/adr/0131): our own functions. Supabase Auth keeps the email ways (auth.ts).
 import {
   AppError,
   changeEmailRequest,
