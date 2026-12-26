@@ -1490,21 +1490,47 @@ export const BOOKS = [
           {
             number: '12.1',
             title: 'Simplifying ratios',
-            lessons: one('a', 'Simplifying ratios', 'Simplify and compare ratios.'),
+            lessons: [
+              L('a', 'Simplifying ratios', 'Simplify a ratio with two or three numbers.', {}),
+              L(
+                'b',
+                'Ratios with different units',
+                'Simplify and compare ratios when the quantities have different units.',
+                {},
+              ),
+              L('c', 'Ratios with decimal numbers', 'Simplify a ratio with decimal numbers.', {}),
+            ],
           },
           {
             number: '12.2',
             title: 'Sharing in a ratio',
-            lessons: one('a', 'Sharing in a ratio', 'Share an amount in a given ratio.'),
+            lessons: [
+              L('a', 'Sharing in a ratio', 'Share an amount in a given ratio.', {}),
+              L(
+                'b',
+                'Sharing in the same ratio',
+                'Write a ratio from what people paid, their ages or their hours, then share an amount in the same ratio.',
+                {},
+              ),
+            ],
           },
           {
             number: '12.3',
             title: 'Ratio and direct proportion',
-            lessons: one(
-              'a',
-              'Ratio and direct proportion',
-              'Use a ratio to solve a direct proportion problem.',
-            ),
+            lessons: [
+              L(
+                'a',
+                'Changing a ratio into a fraction',
+                'Change a ratio into fractions of the whole, find how many of each, and change a fraction back into a ratio.',
+                {},
+              ),
+              L(
+                'b',
+                'Comparing proportions',
+                'Compare the proportions in two mixes or groups and justify the choice.',
+                {},
+              ),
+            ],
           },
         ],
       },
