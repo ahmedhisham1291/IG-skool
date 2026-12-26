@@ -86,7 +86,7 @@
       s += ink(t, aa, 90, 606, '(a)', { size: 44, fill: W.INK2 });
       s += ink(t, aa + 0.6, 180, 608, 'Add the ends, then halve', { j: 1, size: 56 });
       Q.classes.forEach(([p, q], i) => {
-        const o = { j: 1, size: 76, out: ab - 0.2 };
+        const o = { j: 1, size: 68, out: ab - 0.2 };
         const y = 250 + i * 140;
         s += ink(
           t,
@@ -96,17 +96,23 @@
           i ? `(${p} + ${q}) ÷ 2` : `(${p} + ${q})`,
           o,
         );
-        if (!i) s += ink(t, tHalf, 1010 + HUD.tw(`(${p} + ${q})`, 76), y, '\u00a0÷ 2', o);
-        s += ink(t, tM[i], 1450, y, `= ${Q.mids[i]} kg`, { ...o, fill: W.BRASS_D });
+        if (!i) s += ink(t, tHalf, 1010 + HUD.tw(`(${p} + ${q})`, 68), y, '\u00a0÷ 2', o);
+        s += ink(t, tM[i], 1034 + HUD.tw('(20 + 25) ÷ 2', 68), y, `= ${Q.mids[i]} kg`, {
+          ...o,
+          fill: W.BRASS_D,
+        });
       });
       s += ink(t, ab, 90, 696, '(b)', { size: 44, fill: W.INK2 });
       s += ink(t, ab + 0.6, 180, 698, 'Plot, then join in order', { j: 1, size: 56 });
       s += ink(t, ac, 90, 812, '(c)', { size: 44, fill: W.INK2 });
-      s += ink(t, tSum, 180, 814, `${Q.freq[0]} + ${Q.freq[1]}`, { j: 1, size: 60 });
-      s += ink(t, S.said('is twelve', tSum), 320, 814, `= ${U.n} dogs`, { j: 1, size: 60 });
-      s += frac(t, tFr, 620, 812, U.n, Q.total, { size: 64 });
-      s += ink(t, tFr2, 680, 814, '=', { j: 1, size: 64 });
-      s += frac(t, tFr2, 770, 812, U.simple[0], U.simple[1], { size: 64, fill: W.GREEN_D });
+      s += ink(t, tSum, 180, 814, `${Q.freq[0]} + ${Q.freq[1]}`, { j: 1, size: 52 });
+      s += ink(t, S.said('is twelve', tSum), 180 + HUD.tw('4 + 8 ', 52), 814, `= ${U.n} dogs`, {
+        j: 1,
+        size: 52,
+      });
+      s += frac(t, tFr, 640, 812, U.n, Q.total, { size: 64 });
+      s += ink(t, tFr2, 700, 814, '=', { j: 1, size: 64 });
+      s += frac(t, tFr2, 790, 812, U.simple[0], U.simple[1], { size: 64, fill: W.GREEN_D });
       s += ink(t, tFr2, 180, 900, 'of the dogs', { j: 1, size: 52, fill: W.GREEN_D });
       let a = G.band(5, 15, W.fadeIn(t, tFirst)) + G.axes(W.fadeIn(t, ab));
       a += Boxes.string(G, Q.points, K.prog(t, tJoin + 0.2, 1.8));

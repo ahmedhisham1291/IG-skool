@@ -167,7 +167,7 @@
           [tPin, H('pencil', 'determined', 25)],
           [tAway, P('point', 'happy', 25)],
         ]),
-        { x: 170, a: tTh },
+        { x: 130, a: tTh },
       );
       return s;
     },

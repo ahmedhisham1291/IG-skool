@@ -50,8 +50,8 @@
           L(tUp, 446, 'Up ↑  the frequency', { fill: W.SKY_D }) +
           L(tJoin, 522, 'Join: straight lines', { fill: W.INK }) +
           B.key(90, 628, [
-            [W.fadeIn(t, tTwo), T.name, W.SKY_D],
-            [W.fadeIn(t, tTwo + 0.3), M.name, W.BRASS_D],
+            [W.fadeIn(t, tTwo) * (1 - W.fadeIn(t, tRem)), T.name, W.SKY_D],
+            [W.fadeIn(t, tTwo + 0.3) * (1 - W.fadeIn(t, tRem)), M.name, W.BRASS_D],
           ]) +
           HUD.timedPill(t, 640, 800, 'Pin the middle,', tPin, { tone: 'dark', size: 60 }) +
           HUD.timedPill(t, 640, 896, 'pull the string tight.', tPull, { tone: 'dark', size: 60 }),

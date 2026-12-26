@@ -86,12 +86,12 @@
         a += L(tPuts, 190, 'The last point: above 40?', { out: tCurve });
         a += L(tEdge, 310, '✗  The pin is on the edge', { fill: W.RED_D, out: tCurve });
         a += L(tEdge + 0.8, 382, 'of the stack.', { fill: W.RED_D, out: tCurve });
-        a += L(tStart, 500, `${start} is only the start of ${M.labels[3]}`, {
+        a += L(tStart, 470, `${start} is only the start of ${M.labels[3]}`, {
           size: 50,
           out: tCurve,
         });
-        a += L(tMove, 620, '✓  Put it in the middle:', { fill: W.GREEN_D, out: tCurve });
-        a += L(t45, 700, `${M.mids[3]} minutes`, { fill: W.GREEN_D, size: 72, out: tCurve });
+        a += L(tMove, 555, '✓  Put it in the middle:', { fill: W.GREEN_D, out: tCurve });
+        a += L(t45, 640, `${M.mids[3]} minutes`, { fill: W.GREEN_D, size: 72, out: tCurve });
         a += L(tCurve, 190, 'Join with a curve?', { out: tNow });
         a += L(tBut, 310, 'The string is pulled tight.', { out: tNow });
         a += L(tUse, 430, '✓  Straight lines', { fill: W.GREEN_D, size: 72, out: tNow });
@@ -136,6 +136,12 @@
           anchor: 'middle',
           j: 1,
           size: 76,
+        });
+        a += ink(t, tOne + 0.2, 960, 420, 'One extra: data that is counted', {
+          anchor: 'middle',
+          j: 1,
+          size: 84,
+          out: tMsg - 0.1,
         });
         for (let v = C.from; v <= C.to; v++) {
           const on = t > tFor && (v === C.from || v === C.to);
