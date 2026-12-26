@@ -81,5 +81,16 @@ window.St = (() => {
         `<path d="M ${(x - w / 2).toFixed(1)} ${my.toFixed(1)} h ${w.toFixed(1)}" stroke="${c.fill}" stroke-width="5"/>`,
     );
   }
-  return { P, H, by, ink, op, g, table, frac };
+  // A line of working in parts, each shown when the voice says it: parts [[time, text], ...].
+  function sum(t, x, y, parts, o = {}) {
+    let at = x;
+    return parts
+      .map(([a, txt, fill]) => {
+        const q = ink(t, a, at, y, txt, { j: 1, ...o, fill: fill || o.fill });
+        at += HUD.tw(txt + ' ', o.size || 40);
+        return q;
+      })
+      .join('');
+  }
+  return { P, H, by, ink, op, g, table, frac, sum };
 })();

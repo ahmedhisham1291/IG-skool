@@ -9,19 +9,26 @@ window.Plot = (o) => {
   const X = (v) => x + ((v - x0) / (x1 - x0)) * w;
   const Y = (v) => y - ((v - y0) / (y1 - y0)) * h;
   const lab = { fam: 'Inter', weight: 500, size: 32, fill: W.INK2 };
-  function axes(k = 1) {
-    let s = '';
+  // The parts come one at a time when the caller times them: kx the axis that goes across, ky the
+  // axis that goes up, kn the scale that goes up and its grid.
+  function axes(k = 1, { kx = 1, ky = 1, kn = 1 } = {}) {
+    let up = '',
+      across = '';
     for (let v = y0; v <= y1 + 1e-9; v += yt) {
-      s += `<path d="M ${x} ${f(Y(v))} H ${x + w}" stroke="${W.LINE}" stroke-width="2"/>`;
-      s += HUD.T(x - 16, Y(v) + 11, String(v), { ...lab, anchor: 'end' });
+      up += `<path d="M ${x} ${f(Y(v))} H ${x + w}" stroke="${W.LINE}" stroke-width="2"/>`;
+      up += HUD.T(x - 16, Y(v) + 11, String(v), { ...lab, anchor: 'end' });
     }
     for (let v = x0; v <= x1 + 1e-9; v += xt) {
-      s += `<path d="M ${f(X(v))} ${y - h} V ${y}" stroke="${W.LINE}" stroke-width="2"/>`;
-      s += HUD.T(X(v), y + 42, String(v), lab);
+      across += `<path d="M ${f(X(v))} ${y - h} V ${y}" stroke="${W.LINE}" stroke-width="2"/>`;
+      across += HUD.T(X(v), y + 42, String(v), lab);
     }
-    s += `<path d="M ${x} ${y - h - 8} V ${y} H ${x + w + 8}" fill="none" stroke="${W.INK}" stroke-width="4"/>`;
-    s += HUD.T(x + w / 2, y + 92, o.xTitle, { ...lab, size: 36, fill: W.INK });
-    s += `<g transform="translate(${x - 84} ${y - h / 2}) rotate(-90)">${HUD.T(0, 0, o.yTitle, { ...lab, size: 36, fill: W.INK })}</g>`;
+    const line = (d) => `<path d="${d}" fill="none" stroke="${W.INK}" stroke-width="4"/>`;
+    const title = { ...lab, size: 36, fill: W.INK };
+    across += line(`M ${x} ${y} H ${x + w + 8}`) + HUD.T(x + w / 2, y + 92, o.xTitle, title);
+    const left =
+      line(`M ${x} ${y - h - 8} V ${y}`) +
+      `<g transform="translate(${x - 84} ${y - h / 2}) rotate(-90)">${HUD.T(0, 0, o.yTitle, title)}</g>`;
+    let s = St.g(kn, up) + St.g(kx, across) + St.g(ky, left);
     if (o.title) s += HUD.T(x + w / 2, y - h - 28, o.title, { size: 42, fill: W.INK });
     return St.g(k, s);
   }

@@ -54,5 +54,14 @@ window.Draw = (() => {
       <path d="M -48 -160 Q -10 -140 32 -164" fill="none" stroke="#1C6FB7" stroke-width="14"/>`,
     );
   }
-  return { tv, burger, bag, dog };
+  // An old phone, 200 wide, centred at (x, y), its battery nearly empty.
+  function phone(x, y, z) {
+    return at(
+      x,
+      y,
+      z,
+      `<rect x="-100" y="-180" width="200" height="360" rx="28" fill="#5B6F8C" ${st}/><rect x="-82" y="-150" width="164" height="300" rx="8" fill="#F5F7FA"/><rect x="-52" y="-34" width="96" height="56" rx="10" fill="none" ${st}/><rect x="46" y="-18" width="12" height="24" rx="4" fill="${OUT}"/><rect x="-44" y="-26" width="16" height="40" rx="4" fill="#C23B3B"/>`,
+    );
+  }
+  return { tv, burger, bag, dog, phone };
 })();
