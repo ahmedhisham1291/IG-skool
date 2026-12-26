@@ -4,7 +4,7 @@
 // screen and the facts are written on its display board as they are said.
 (() => {
   const W = Work;
-  const { P, by, ink } = St;
+  const { P, ink } = St;
   const { J } = Cp;
   const { north: N, south: Z } = D;
   Lesson.add({
@@ -26,63 +26,44 @@
         tProp = S.said('proportions?'),
         tTo = S.said('To compare two groups'),
         tThen = S.said('Then choose the chart');
-      const { C, svg } = Pl.hall();
-      const lx = 560,
-        rx = 1360;
-      let s = svg;
-      const mid = { anchor: 'middle' };
-      s += ink(t, tWall, 960, 460, 'Open day: Thursday', {
+      const lx = 510,
+        rx = 1410,
+        mid = { anchor: 'middle' };
+      let s = Pl.hall();
+      s += ink(t, tWall, 960, 560, 'Open day: Thursday', {
         ...mid,
-        ...J(64, W.INK2),
+        ...J(96, W.INK2),
         out: tReh - 0.2,
       });
-      s += HUD.banner(t, 0.2, 'Comparing two sets of data', { size: 72, y: 270, out: tReh - 0.2 });
+      s += HUD.banner(t, 0.2, 'Comparing two sets of data', { size: 100, y: 320, out: tReh - 0.2 });
       // the two campuses and what Omar and Rehab say
       const k = 1 - W.fadeIn(t, tWho - 0.2, 0.5);
       if (k > 0) {
-        let a = ink(t, tReh, lx, 190, 'North campus', { ...mid, ...J(64, Cp.NC) });
-        a += ink(t, tOma, rx, 190, 'South campus', { ...mid, ...J(64, Cp.ST) });
-        a += `<path d="M 960 130 V 500" stroke="${W.LINE}" stroke-width="4" opacity="${W.fadeIn(t, tReh).toFixed(3)}"/>`;
-        a += ink(t, t24, rx, 325, `${Z.freq[0]} walk`, { ...mid, ...J(110) });
-        a += ink(t, t20, lx, 325, `${N.freq[0]} walk`, { ...mid, ...J(110) });
-        a += ink(t, tMore, rx, 440, 'South walks more', { ...mid, ...J(56, Cp.ST), out: tAsks });
-        a += ink(t, t80, rx, 450, `${Z.n} students asked`, { ...mid, ...J(66, W.RED_D) });
-        a += ink(t, t50, lx, 450, `${N.n} students asked`, { ...mid, ...J(66, W.RED_D) });
+        let a = ink(t, tReh, lx, 190, 'North campus', { ...mid, ...J(90, Cp.NC) });
+        a += ink(t, tOma, rx, 190, 'South campus', { ...mid, ...J(90, Cp.ST) });
+        a += `<path d="M 960 100 V 704" stroke="${W.LINE}" stroke-width="5" opacity="${W.fadeIn(t, tReh).toFixed(3)}"/>`;
+        a += ink(t, t24, rx, 420, `${Z.freq[0]} walk`, { ...mid, ...J(180) });
+        a += ink(t, t20, lx, 420, `${N.freq[0]} walk`, { ...mid, ...J(180) });
+        a += ink(t, tMore, rx, 610, 'South walks more', { ...mid, ...J(88, Cp.ST), out: tAsks });
+        a += ink(t, t80, rx, 610, `${Z.n} students asked`, { ...mid, ...J(94, W.RED_D) });
+        a += ink(t, t50, lx, 610, `${N.n} students asked`, { ...mid, ...J(94, W.RED_D) });
         s += `<g opacity="${k.toFixed(3)}">${a}</g>`;
       }
-      s += ink(t, tWho, 960, 190, 'Who really walks more?', { ...mid, ...J(70) });
-      s += ink(t, tNum, 620, 320, 'numbers', { ...mid, ...J(84, W.SKY_D) });
-      s += ink(t, tProp - 0.3, 960, 320, 'or', { ...mid, size: 50, fill: W.INK2 });
-      s += ink(t, tProp, 1330, 320, 'proportions?', { ...mid, ...J(84, W.BRASS_D) });
-      s += ink(t, tTo, 620, 460, '1  The question', { ...mid, ...J(68, W.GREEN_D) });
-      s += ink(t, tThen, 1330, 460, '2  The chart', { ...mid, ...J(68, W.GREEN_D) });
-      s += Pl.kids(C, t, {
-        rehab: by(t, [
-          [0, P('stand', 'happy', 25)],
-          [tReh, P('wave', 'happy', 20)],
-          [tOma, P('stand', 'listening', 35)],
-          [tMore, P('armsFolded', 'deadpan', 35)],
-          [tAsks, P('present', 'explaining', 35)],
-          [t80, P('armsFolded', 'smug', 30)],
-          [tWho, P('think', 'thinking', 20)],
-        ]),
-        hussein: by(t, [
-          [0, P('stand', 'thinking', 0)],
-          [tHus, P('present', 'excited', 0)],
-          [tFirst, P('stand', 'listening', -25)],
-          [tAsks, P('stand', 'listening', 25)],
-          [tTo, P('thumbsUp', 'determined', 0)],
-        ]),
-        omar: by(t, [
-          [0, P('stand', 'happy', -25)],
-          [tOma, P('wave', 'happy', -20)],
-          [tHus, P('stand', 'listening', -30)],
-          [tFirst, P('pointUp', 'smug', -30)],
-          [tMore, P('armsFolded', 'proud', -30)],
-          [t80, P('oops', 'oops', -25)],
-          [tTo, P('stand', 'listening', -30)],
-        ]),
-      });
+      s += ink(t, tWho, 960, 210, 'Who really walks more?', { ...mid, ...J(112) });
+      s += ink(t, tNum, lx, 420, 'numbers', { ...mid, ...J(130, W.SKY_D) });
+      s += ink(t, tProp - 0.3, 897, 418, 'or', { ...mid, size: 76, fill: W.INK2 });
+      s += ink(t, tProp, rx, 420, 'proportions?', { ...mid, ...J(130, W.BRASS_D) });
+      s += ink(t, tTo, lx, 620, '1  The question', { ...mid, ...J(100, W.GREEN_D) });
+      s += ink(t, tThen, rx, 620, '2  The chart', { ...mid, ...J(100, W.GREEN_D) });
+      s += Pl.kids(t, [
+        [tReh, tOma, 'rehab', P('wave', 'happy', 20)],
+        [tOma, tHus, 'omar', P('wave', 'happy', -20)],
+        [tHus, tFirst, 'hussein', P('present', 'excited', 0)],
+        [tFirst, tAsks, 'omar', P('pointUp', 'smug', -30)],
+        [tAsks, t80, 'rehab', P('present', 'explaining', 35)],
+        [t80, t50, 'omar', P('oops', 'oops', -25)],
+        [t50, tWho, 'rehab', P('present', 'explaining', 35)],
+      ]);
       return s;
     },
   });

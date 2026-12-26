@@ -3,7 +3,7 @@
 // 30%), and both are right.
 (() => {
   const W = Work;
-  const { P, by, ink } = St;
+  const { P, ink } = St;
   const { J } = Cp;
   const { north: N, south: Z } = D;
   Lesson.add({
@@ -55,58 +55,42 @@
       }
       const k = Board.fi(t, tThu - 0.1, 0.5);
       if (k <= 0) return s;
-      const { C, svg } = Pl.hall();
-      let a = svg;
+      let a = Pl.hall();
       // two charts on the wall: the walkers as numbers and as proportions
       const chart = (x, title, vals, max, unit, at, to) => {
         const lit = t > at && t < to;
-        let c = `<rect x="${x}" y="122" width="700" height="388" rx="8" fill="${lit ? '#FBF4E6' : '#F5F7FA'}" stroke="${lit ? W.BRASS : '#B8C5D4'}" stroke-width="${lit ? 6 : 3}"/>`;
-        c += HUD.T(x + 350, 182, title, { size: 50, fill: W.INK });
+        let c = `<rect x="${x}" y="84" width="850" height="506" rx="8" fill="${lit ? '#FBF4E6' : '#F5F7FA'}" stroke="${lit ? W.BRASS : '#B8C5D4'}" stroke-width="${lit ? 6 : 3}"/>`;
+        c += HUD.T(x + 425, 174, title, { size: 74, fill: W.INK });
         vals.forEach((v, i) => {
-          const y = 262 + i * 112,
-            w = (330 * v) / max;
-          c += HUD.T(x + 176, y + 20, i ? 'South' : 'North', {
+          const y = 292 + i * 172,
+            w = (362 * v) / max;
+          c += HUD.T(x + 212, y + 24, i ? 'South' : 'North', {
             anchor: 'end',
-            size: 48,
+            size: 70,
             fill: i ? Cp.ST : Cp.NC,
           });
-          c += `<rect x="${x + 196}" y="${y - 38}" width="${w.toFixed(1)}" height="84" fill="${i ? Cp.SC : Cp.NC}" stroke="${W.INK}" stroke-width="3"/>`;
-          c += HUD.T(x + 214 + w, y + 24, `${v}${unit}`, {
+          c += `<rect x="${x + 236}" y="${y - 62}" width="${w.toFixed(1)}" height="128" fill="${i ? Cp.SC : Cp.NC}" stroke="${W.INK}" stroke-width="3"/>`;
+          c += HUD.T(x + 256 + w, y + 32, `${v}${unit}`, {
             anchor: 'start',
-            size: 60,
+            size: 92,
             fill: W.INK,
           });
         });
         return c;
       };
-      a += chart(236, 'Walkers: numbers', [N.freq[0], Z.freq[0]], 24, '', tMore, tNext);
-      a += chart(984, 'Walkers: proportions', [N.pct[0], Z.pct[0]], 40, '%', tNext, tBoth);
-      a += Pl.kids(C, t, {
-        rehab: by(t, [
-          [0, P('stand', 'happy', 20)],
-          [tNext, P('present', 'proud', 25)],
-          [tReads, P('stand', 'listening', 35)],
-          [tCar, P('stand', 'laughing', 30)],
-        ]),
-        hussein: by(t, [
-          [0, P('handsOnHips', 'proud', 0)],
-          [tAsks, P('stand', 'listening', 25)],
-          [tCar, P('shrug', 'oops', 0)],
-        ]),
-        omar: by(t, [
-          [0, P('stand', 'happy', -25)],
-          [tMore, P('pointUp', 'smug', -25)],
-          [tReads, P('think', 'thinking', -30)],
-          [tAsks, P('present', 'explaining', -35)],
-          [tCar, P('armsFolded', 'smug', -30)],
-        ]),
-      });
-      a += HUD.timedPill(t, 960, 536, 'Both are right', tBoth, {
-        tone: 'green',
-        size: 50,
+      a += chart(94, 'Walkers: numbers', [N.freq[0], Z.freq[0]], 24, '', tMore, tNext);
+      a += chart(976, 'Walkers: proportions', [N.pct[0], Z.pct[0]], 40, '%', tNext, tBoth);
+      a += ink(t, tBoth, 960, 698, '✓  Both are right', {
+        anchor: 'middle',
+        ...J(96, W.GREEN_D),
         out: tCar - 0.2,
       });
-      a += HUD.timedPill(t, 960, 536, 'By car', tCar + 0.2, { tone: 'plain', size: 50 });
+      a += ink(t, tCar + 0.2, 960, 698, 'Hussein: by car', { anchor: 'middle', ...J(96) });
+      a += Pl.kids(t, [
+        [tReads, tAsks, 'omar', P('think', 'thinking', -30)],
+        [tAsks, tCar, 'omar', P('present', 'explaining', -35)],
+        [tCar, S.dur ?? 1e3, 'hussein', P('shrug', 'oops', 0)],
+      ]);
       return s + `<g opacity="${k.toFixed(3)}">${a}</g>`;
     },
   });
