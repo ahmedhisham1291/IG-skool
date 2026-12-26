@@ -38,7 +38,8 @@ jobs:
       # A new migration must sort after the newest one on main: the deploys refuse one that does
       # not, while the db job below stays green (docs/OPERATIONS.md, "Deploying server code").
       # A merged migration is never edited, deleted or renamed: `db push` would skip the edit. The
-      # last 50 commits of main tell what main holds, also on main itself (docs/adr/0091).
+      # last 50 commits of main tell what main holds, also on main itself (docs/adr/0091). One that
+      # reached main out of order keeps main red until it is renamed, so production waits.
       - name: New migrations sort after main
         run: |
           git fetch --no-tags --depth=50 origin +refs/heads/main:refs/remotes/origin/main

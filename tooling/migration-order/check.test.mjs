@@ -186,6 +186,106 @@ test('on main, a merged edit fails on every later run until it is reverted', () 
   passes(repo(BASE, later).root);
 });
 
+// A migration that reached main out of order fails main itself, so that production, which needs a
+// green CI, cannot apply it before it is renamed. The history of 26 December 2026 in small: five
+// migrations merged, then one from a branch whose CI had run before them.
+const FIVE = Object.fromEntries(
+  ['000', '100', '200', '300', '400'].map((n) => [`20261226220${n}_n.sql`, `select ${n};\n`]),
+);
+const NEWEST = '20261226220400_n.sql';
+const LATE = '20261226213000_free_lessons.sql';
+const RENAMED = '20261226230000_free_lessons.sql';
+const SQL = 'create table free_lessons ();\n';
+
+/** Fails for each of `files` as out of order, once each, and with nothing else. */
+function outOfOrder(root, files, after = NEWEST) {
+  const { status, out } = guard(root);
+  assert.equal(status, 1, out);
+  const lines = out.trim().split('\n');
+  assert.equal(lines.length, files.length, out);
+  files.forEach((file, i) => {
+    assert.ok(lines[i].startsWith('::error title=Migration reached main out of order::'), out);
+    assert.ok(lines[i].includes(`${DIR}/${file} `), out);
+    assert.ok(lines[i].includes(`before ${after}`), out);
+    assert.ok(lines[i].includes('Rename it, content unchanged'), out);
+  });
+}
+
+test('a migration that reached main out of order fails main and every later run there', () => {
+  outOfOrder(repo(BASE, FIVE, { [LATE]: SQL }).root, [LATE]);
+  // Later merges, with and without a migration, do not hide it.
+  const later = { '20261226231000_later.sql': 'select 1;\n' };
+  outOfOrder(repo(BASE, FIVE, { [LATE]: SQL }, {}, later).root, [LATE]);
+});
+
+test('a branch cut from such a main fails until it carries the rename', () => {
+  const r = repo(BASE, FIVE, { [LATE]: SQL });
+  r.git('checkout', '-q', '-b', 'topic');
+  r.commit({ '20261226231000_mine.sql': 'select 1;\n' });
+  outOfOrder(r.root, [LATE]);
+  r.commit({ [LATE]: null, [RENAMED]: SQL });
+  passes(r.root);
+});
+
+test('main passes once the file is renamed or deleted; a branch cut before that must rebase', () => {
+  passes(repo(BASE, FIVE, { [LATE]: SQL }, { [LATE]: null }).root);
+  const r = repo(BASE, FIVE, { [LATE]: SQL }, { [LATE]: null, [RENAMED]: SQL });
+  passes(r.root);
+  r.git('checkout', '-q', '-b', 'topic', 'HEAD~1');
+  r.commit({});
+  outOfOrder(r.root, [LATE]);
+  assert.ok(guard(r.root).out.includes('rebase this branch on origin/main'));
+});
+
+test('renamed to a name that still sorts early, it fails', () => {
+  const r = repo(BASE, FIVE, { [LATE]: SQL });
+  r.git('checkout', '-q', '-b', 'topic');
+  const still = '20261226220350_free_lessons.sql';
+  r.commit({ [LATE]: null, [still]: SQL });
+  assert.ok(guard(r.root).out.includes(`title=Migration order::${DIR}/${still}`));
+  // Merged all the same, it reached main out of order under its new name.
+  r.git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  outOfOrder(r.root, [still]);
+});
+
+test('edited in place it is told to be renamed, not to be restored', () => {
+  const edit = { [LATE]: 'create table free_lessons (x int);\n' };
+  outOfOrder(repo(BASE, FIVE, { [LATE]: SQL }, edit).root, [LATE]);
+});
+
+test('two migrations out of order are both named, merged together or one by one', () => {
+  const other = '20261226214000_other.sql';
+  outOfOrder(repo(BASE, FIVE, { [LATE]: SQL, [other]: 'select 2;\n' }).root, [LATE, other]);
+  const r = repo(BASE, FIVE, { [LATE]: SQL }, { [other]: 'select 2;\n' });
+  outOfOrder(r.root, [LATE, other]);
+  r.commit({ [LATE]: null, [RENAMED]: SQL });
+  r.git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  outOfOrder(r.root, [other]);
+});
+
+test('a branch behind main that lacks the misordered migration passes', () => {
+  const r = repo(BASE, FIVE, { [LATE]: SQL });
+  r.git('checkout', '-q', '-b', 'topic', 'HEAD~1');
+  r.commit({ '20261226231000_mine.sql': 'select 1;\n' });
+  passes(r.root);
+});
+
+test('misorderedMigrations judges only the arrivals the history shows', () => {
+  const [one, both] = [
+    { [A]: '1', [B]: '2' },
+    { [A]: '1', [B]: '2', '20261215110000_x.sql': '3' },
+  ];
+  assert.deepEqual([...check.misorderedMigrations([one, both])], [['20261215110000_x.sql', B]]);
+  // The oldest commit read already holds it (also when more than 50 commits hide its arrival).
+  assert.deepEqual([...check.misorderedMigrations([both, both])], []);
+  // Main's first migrations, in one commit, and an arrival in order.
+  assert.deepEqual([...check.misorderedMigrations([{}, one])], []);
+  assert.deepEqual([...check.misorderedMigrations([{ [A]: '1' }, one])], []);
+  // The same version twice: `db push` cannot hold both.
+  const same = '20261215120000_c.sql';
+  assert.deepEqual([...check.misorderedMigrations([one, { ...one, [same]: '3' }])], [[same, B]]);
+});
+
 test('changedMigrations reads each file at its first content on main', () => {
   const history = [{ [A]: '1' }, { [A]: '1', [B]: '2' }, { [A]: '3', [B]: '2' }];
   const here = { [A]: '3', [B]: '2', 'README.md': '9' };
