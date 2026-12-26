@@ -76,6 +76,11 @@
         s += HUD.pill(x + 90, y + 56, `${Math.floor(len)} cm`, 1, { size: 54 });
       }
       s += Beach.label(t, t60, F, [b, 0, l / 2], 90, 56, `${l} cm`, 'green', 64);
+      s += HUD.timedPill(t, 540, 90, 'Cross-section: the shape of every slice', tV + 1.4, {
+        size: 44,
+        tone: 'dark',
+        out: tEach - 0.2,
+      });
       s += Beach.card(1);
       const x = 1130;
       const L = (a, y, text, size, col = W.INK, out) =>

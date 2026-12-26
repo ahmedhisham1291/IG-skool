@@ -70,7 +70,7 @@
       const top = (a, text, tone, out) =>
         HUD.timedPill(t, 960, 110, text, a, { size: 62, tone, out });
       s += top(tWins, 'The longest wall wins', 'dark', tV - 0.2);
-      s += top(tV, 'Volume: known', 'green', tL - 0.1);
+      s += top(tV, 'Volume (the space inside): known', 'green', tL - 0.1);
       s += top(tL, 'Length: not known', 'red', tCan - 0.1);
       s += top(tCan, 'Work backwards?', 'dark');
       return s;
