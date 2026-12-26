@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { TwilioVerifySender } from '../_shared/code_sender.ts';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import {
   advance,
@@ -65,6 +66,29 @@ Deno.test(
     const late = await call(spec, env, 'parent2:aal1', { action: 'start', phone: NEW_PHONE });
     assert.equal(late.body.error?.code, 'weak_session');
     assert.equal(env.world.auditLog.length, 0);
+  },
+);
+
+Deno.test(
+  'two-step-whatsapp: a busy code service while confirming counts no wrong try',
+  async () => {
+    const env = setup();
+    await call(spec, env, 'teacher:aal1', { action: 'start', phone: NEW_PHONE });
+    const working = env.deps.codeSender;
+    // Verify's rate limit of the service (60207), not of this verification: not the user's fault.
+    env.deps.codeSender = new TwilioVerifySender(
+      { accountSid: 'AC1', authToken: 'a test phrase', verifyServiceSid: 'VA1' },
+      () => Promise.resolve(new Response(JSON.stringify({ code: 60207 }), { status: 429 })),
+    );
+    const busy = await call(spec, env, 'teacher:aal1', { action: 'confirm', code: '246810' });
+    assert.equal(busy.body.error?.code, 'internal');
+    assert.equal(env.steps.wrong.size, 0, 'no wrong try counted');
+    assert.ok(!env.world.endedSessions.has(WEAK_SESSION), 'the session is not signed out');
+    assert.equal(env.steps.whatsapp.get(IDS.teacher)?.verified_at, null);
+    // The number is still pending, so the same code works once the service answers again.
+    env.deps.codeSender = working;
+    const ok = await call(spec, env, 'teacher:aal1', { action: 'confirm', code: '246810' });
+    assert.equal(ok.status, 200);
   },
 );
 
