@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Miles and kilometres",
     "summary": "Convert between miles and kilometres.",
-    "notes_md": "## Remember\n\nA mile is longer than a kilometre: **$5$ miles is about $8$ km**.\n\n## Key points\n\n- Kilometres to miles: multiply by ${\\frac{5}{8}}$ (divide by $8$, then multiply by $5$).\n- Miles to kilometres: multiply by ${\\frac{8}{5}}$ (divide by $5$, then multiply by $8$).\n- The number of kilometres is always the bigger number.\n- To compare two distances, change one so that both use the same unit.\n\n## Example\n\n${32\\text{ km}}$: ${32 \\div 8 = 4}$ and ${4 \\times 5 = 20}$, so about $20$ miles.\n\n## Watch out\n\nCheck the size: changing miles into kilometres must give a bigger number.",
+    "notes_md": "## Remember\n\nA mile is longer than a kilometre: **$5$ miles is about $8$ km**.\n\n## Key points\n\n- Kilometres to miles: multiply by ${\\frac{5}{8}}$ (divide by $8$, then multiply by $5$).\n- Miles to kilometres: multiply by ${\\frac{8}{5}}$ (divide by $5$, then multiply by $8$).\n- The number of kilometres is always the bigger number.\n- $1$ km is about ${\\frac{5}{8}}$ of a mile.\n- To compare, use the same unit. Change the distance that divides exactly: miles by $5$, km by $8$.\n\n## Example\n\n${32\\text{ km}}$: ${32 \\div 8 = 4}$ and ${4 \\times 5 = 20}$, so about $20$ miles.\n\n## Watch out\n\nCheck the size: changing miles into kilometres must give a bigger number.",
     "mistakes": [
       {
         "wrong_md": "${40 \\times \\frac{5}{8} = 25}$, so $40$ miles is $25$ km.",
@@ -79,15 +79,15 @@
     {
       "ref": "mk03-same-number-speed",
       "type": "mcq",
-      "stem_md": "In one hour, a car at $70$ km per hour travels $70$ km and a car at $70$ miles per hour travels $70$ miles. Which distance is further?",
+      "stem_md": "In one hour, a car at $50$ km per hour travels $50$ km and a car at $50$ miles per hour travels $50$ miles. Which distance is further?",
       "options": [
         {
           "id": "a",
-          "text_md": "$70$ km"
+          "text_md": "$50$ km"
         },
         {
           "id": "b",
-          "text_md": "$70$ miles"
+          "text_md": "$50$ miles"
         },
         {
           "id": "c",
@@ -97,7 +97,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "A mile is longer than a kilometre ($1$ km is about $\\frac{5}{8}$ of a mile). So $70$ miles is further than $70$ km: the answer is **$70$ miles**.\n\nThe numbers are the same, but the units are not, so the distances are not the same.",
+      "solution_md": "A mile is longer than a kilometre ($1$ km is about $\\frac{5}{8}$ of a mile). So $50$ miles is further than $50$ km: the answer is **$50$ miles**.\n\nThe numbers are the same, but the units are not, so the distances are not the same.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "comparing", "miles and kilometres"]
@@ -195,12 +195,12 @@
     {
       "ref": "mk07-km-to-miles",
       "type": "numeric",
-      "stem_md": "Convert $48$ km into miles. Use $5$ miles $\\approx 8$ km.",
+      "stem_md": "Convert $128$ km into miles. Use $5$ miles $\\approx 8$ km.",
       "answer_key": {
-        "value": 30,
+        "value": 80,
         "units": ["miles"]
       },
-      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$. Divide by $8$ first, then multiply by $5$: $48 \\div 8 = 6$ and $6 \\times 5 = 30$.\n\nSo $48$ km is about **$30$ miles**. A mile is longer than a kilometre, so the number of miles is smaller. Multiplying by $\\frac{8}{5}$ gives $76.8$, which is too big.",
+      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$. Divide by $8$ first, then multiply by $5$: $128 \\div 8 = 16$ and $16 \\times 5 = 80$.\n\nSo $128$ km is about **$80$ miles**. A mile is longer than a kilometre, so the number of miles is smaller. Multiplying by the other fraction gives $204.8$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "converting", "miles and kilometres"]
@@ -208,12 +208,12 @@
     {
       "ref": "mk08-km-to-miles-trip",
       "type": "numeric",
-      "stem_md": "A school trip is $64$ km each way. Convert $64$ km into miles. Use $5$ miles $\\approx 8$ km.",
+      "stem_md": "A school trip is $144$ km each way. Convert $144$ km into miles. Use $5$ miles $\\approx 8$ km.",
       "answer_key": {
-        "value": 40,
+        "value": 90,
         "units": ["miles"]
       },
-      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$. Divide by $8$ first, then multiply by $5$: $64 \\div 8 = 8$ and $8 \\times 5 = 40$.\n\nSo $64$ km is about **$40$ miles**. A mile is longer than a kilometre, so the number of miles is smaller. Multiplying by $\\frac{8}{5}$ gives $102.4$, which is too big.",
+      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$. Divide by $8$ first, then multiply by $5$: $144 \\div 8 = 18$ and $18 \\times 5 = 90$.\n\nSo $144$ km is about **$90$ miles**. A mile is longer than a kilometre, so the number of miles is smaller. Multiplying by the other fraction gives $230.4$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "converting", "miles and kilometres"]
@@ -273,13 +273,13 @@
     {
       "ref": "mk13-mixed-miles",
       "type": "numeric",
-      "stem_md": "Convert $17$ miles into kilometres. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
+      "stem_md": "Convert $18$ miles into kilometres. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
       "answer_key": {
-        "value": 27.2,
+        "value": 28.8,
         "units": ["km"],
         "allow_fraction": true
       },
-      "solution_md": "Miles to kilometres: multiply by $\\frac{8}{5}$.\n\n$17 \\div 5 = 3.4$, then $3.4 \\times 8 = 27.2$.\n\nSo $17$ miles is about **$27.2$** km, which is $27\\frac{1}{5}$. Using the other fraction gives $10.625$, the wrong way round.",
+      "solution_md": "Miles to kilometres: multiply by $\\frac{8}{5}$.\n\n$18 \\div 5 = 3\\frac{3}{5}$, then $3\\frac{3}{5} \\times 8 = 28\\frac{4}{5}$.\n\nSo $18$ miles is about **$28\\frac{4}{5}$ km**, which is $28.8$. Using the other fraction gives $11.25$, the wrong way round.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "converting", "miles and kilometres"]
@@ -287,13 +287,13 @@
     {
       "ref": "mk14-mixed-km",
       "type": "numeric",
-      "stem_md": "Convert $28$ km into miles. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
+      "stem_md": "Convert $36$ km into miles. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
       "answer_key": {
-        "value": 17.5,
+        "value": 22.5,
         "units": ["miles"],
         "allow_fraction": true
       },
-      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$.\n\n$28 \\div 8 = 3.5$, then $3.5 \\times 5 = 17.5$.\n\nSo $28$ km is about **$17.5$** miles, which is $17\\frac{1}{2}$. Using the other fraction gives $44.8$, the wrong way round.",
+      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$.\n\n$36 \\div 8 = 4\\frac{1}{2}$, then $4\\frac{1}{2} \\times 5 = 22\\frac{1}{2}$.\n\nSo $36$ km is about **$22\\frac{1}{2}$ miles**, which is $22.5$. Using the other fraction gives $57.6$, the wrong way round.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "converting", "miles and kilometres"]
@@ -301,13 +301,13 @@
     {
       "ref": "mk15-mixed-miles-two",
       "type": "numeric",
-      "stem_md": "Convert $33$ miles into kilometres. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
+      "stem_md": "Convert $37$ miles into kilometres. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
       "answer_key": {
-        "value": 52.8,
+        "value": 59.2,
         "units": ["km"],
         "allow_fraction": true
       },
-      "solution_md": "Miles to kilometres: multiply by $\\frac{8}{5}$.\n\n$33 \\div 5 = 6.6$, then $6.6 \\times 8 = 52.8$.\n\nSo $33$ miles is about **$52.8$** km, which is $52\\frac{4}{5}$. Using the other fraction gives $20.625$, the wrong way round.",
+      "solution_md": "Miles to kilometres: multiply by $\\frac{8}{5}$.\n\n$37 \\div 5 = 7\\frac{2}{5}$, then $7\\frac{2}{5} \\times 8 = 59\\frac{1}{5}$.\n\nSo $37$ miles is about **$59\\frac{1}{5}$ km**, which is $59.2$. Using the other fraction gives $23.125$, the wrong way round.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "converting", "miles and kilometres"]
@@ -315,15 +315,15 @@
     {
       "ref": "mk16-compare-km",
       "type": "mcq",
-      "stem_md": "Which is further, $150$ km or $90$ miles? Use $5$ miles $\\approx 8$ km.",
+      "stem_md": "Which is further, $160$ km or $95$ miles? Use $5$ miles $\\approx 8$ km.",
       "options": [
         {
           "id": "a",
-          "text_md": "$150$ km"
+          "text_md": "$160$ km"
         },
         {
           "id": "b",
-          "text_md": "$90$ miles"
+          "text_md": "$95$ miles"
         },
         {
           "id": "c",
@@ -333,7 +333,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Change one distance so that both are in the same unit. $150 \\div 8 = 18.75$ and $18.75 \\times 5 = 93.75$, so $150$ km is about $93.75$ miles.\n\nCompare $93.75$ miles with $90$ miles: **$150$ km** is further. Comparing $150$ with $90$ without converting does not work, because the units are different.",
+      "solution_md": "Change one distance so that both are in the same unit. $160 \\div 8 = 20$ and $20 \\times 5 = 100$, so $160$ km is about $100$ miles.\n\nCompare $100$ miles with $95$ miles: **$160$ km** is further. Comparing $160$ with $95$ without converting does not work, because the units are different.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "comparing", "miles and kilometres"]
@@ -520,6 +520,225 @@
       "tags": ["level-3", "find the mistake", "converting", "miles and kilometres"]
     },
     {
+      "ref": "mk25-easier-miles",
+      "type": "mcq",
+      "stem_md": "You want to know which is further, $85$ km or $55$ miles, without a calculator. Use $5$ miles $\\approx 8$ km. Which distance is easier to change, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$85$ km, because $85$ is the bigger number"
+        },
+        {
+          "id": "b",
+          "text_md": "$85$ km, because $85 \\div 8$ is a whole number"
+        },
+        {
+          "id": "c",
+          "text_md": "$55$ miles, because $55 \\div 5$ is a whole number"
+        },
+        {
+          "id": "d",
+          "text_md": "No change is needed: just compare $85$ and $55$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$55 \\div 5 = 11$ exactly, but $85 \\div 8$ is not a whole number. So it is easier to **change $55$ miles**.\n\n$11 \\times 8 = 88$, so $55$ miles is about $88$ km, and $55$ miles is further.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "comparing", "miles and kilometres"]
+    },
+    {
+      "ref": "mk26-easier-km",
+      "type": "mcq",
+      "stem_md": "You want to know which is further, $128$ km or $78$ miles, without a calculator. Use $5$ miles $\\approx 8$ km. Which distance is easier to change, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$128$ km, because $128 \\div 8$ is a whole number"
+        },
+        {
+          "id": "b",
+          "text_md": "$78$ miles, because $78 \\div 5$ is a whole number"
+        },
+        {
+          "id": "c",
+          "text_md": "$78$ miles, because $78$ is the smaller number"
+        },
+        {
+          "id": "d",
+          "text_md": "No change is needed: just compare $128$ and $78$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$128 \\div 8 = 16$ exactly, but $78 \\div 5$ is not a whole number. So it is easier to **change $128$ km**.\n\n$16 \\times 5 = 80$, so $128$ km is about $80$ miles, and $128$ km is further.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "comparing", "miles and kilometres"]
+    },
+    {
+      "ref": "mk27-easier-miles-two",
+      "type": "mcq",
+      "stem_md": "You want to know which is further, $102$ km or $65$ miles, without a calculator. Use $5$ miles $\\approx 8$ km. Which distance is easier to change, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$102$ km, because $102 \\div 8$ is a whole number"
+        },
+        {
+          "id": "b",
+          "text_md": "$65$ miles, because $65 \\div 5$ is a whole number"
+        },
+        {
+          "id": "c",
+          "text_md": "$102$ km, because $102$ is the bigger number"
+        },
+        {
+          "id": "d",
+          "text_md": "No change is needed: just compare $102$ and $65$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$65 \\div 5 = 13$ exactly, but $102 \\div 8$ is not a whole number. So it is easier to **change $65$ miles**.\n\n$13 \\times 8 = 104$, so $65$ miles is about $104$ km, and $65$ miles is further.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "comparing", "miles and kilometres"]
+    },
+    {
+      "ref": "mk28-milometer-pay",
+      "type": "numeric",
+      "stem_md": "Tarek drives a delivery van. The milometer reads $1\\,240$ miles at the start and $1\\,290$ miles at the end. He is paid $3$ EGP for each kilometre. Use $5$ miles $\\approx 8$ km. Work out the total, in Egyptian pounds.",
+      "answer_key": {
+        "value": 240,
+        "units": ["EGP", "pounds", "LE", "£", "L.E."]
+      },
+      "solution_md": "Distance in miles: $1\\,290 - 1\\,240 = 50$.\n\nIn kilometres: $50 \\div 5 = 10$ and $10 \\times 8 = 80$.\n\nMoney: $80 \\times 3 = 240$, so the total is **$240$ EGP**. The money is for each kilometre, so convert the miles first.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "context", "miles and kilometres"]
+    },
+    {
+      "ref": "mk29-milometer-fuel",
+      "type": "numeric",
+      "stem_md": "Salma drives a taxi. The milometer reads $45\\,210$ miles at the start and $45\\,285$ miles at the end. Her fuel costs $4$ EGP for each kilometre. Use $5$ miles $\\approx 8$ km. Work out the total, in Egyptian pounds.",
+      "answer_key": {
+        "value": 480,
+        "units": ["EGP", "pounds", "LE", "£", "L.E."]
+      },
+      "solution_md": "Distance in miles: $45\\,285 - 45\\,210 = 75$.\n\nIn kilometres: $75 \\div 5 = 15$ and $15 \\times 8 = 120$.\n\nMoney: $120 \\times 4 = 480$, so the total is **$480$ EGP**. The money is for each kilometre, so convert the miles first.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "context", "miles and kilometres"]
+    },
+    {
+      "ref": "mk30-milometer-hire",
+      "type": "numeric",
+      "stem_md": "A family hires a car. The milometer reads $8\\,305$ miles at the start and $8\\,340$ miles at the end. The hire costs $5$ EGP for each kilometre. Use $5$ miles $\\approx 8$ km. Work out the total, in Egyptian pounds.",
+      "answer_key": {
+        "value": 280,
+        "units": ["EGP", "pounds", "LE", "£", "L.E."]
+      },
+      "solution_md": "Distance in miles: $8\\,340 - 8\\,305 = 35$.\n\nIn kilometres: $35 \\div 5 = 7$ and $7 \\times 8 = 56$.\n\nMoney: $56 \\times 5 = 280$, so the total is **$280$ EGP**. The money is for each kilometre, so convert the miles first.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "context", "miles and kilometres"]
+    },
+    {
+      "ref": "mk31-fit-miles",
+      "type": "mcq",
+      "stem_md": "Choose two of the numbers $15$, $24$, $30$ and $56$ to make this true: $\\square$ miles $\\approx \\square$ km. Use $5$ miles $\\approx 8$ km.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$24$ miles $\\approx 15$ km"
+        },
+        {
+          "id": "b",
+          "text_md": "$15$ miles $\\approx 30$ km"
+        },
+        {
+          "id": "c",
+          "text_md": "$15$ miles $\\approx 24$ km"
+        },
+        {
+          "id": "d",
+          "text_md": "$30$ miles $\\approx 56$ km"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Try each pair. Miles to kilometres: divide by $5$, then multiply by $8$.\n\n$15 \\div 5 = 3$ and $3 \\times 8 = 24$, so **$15$ miles $\\approx 24$ km**. The number of kilometres must be the bigger one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "converting", "miles and kilometres"]
+    },
+    {
+      "ref": "mk32-fit-km",
+      "type": "mcq",
+      "stem_md": "Choose two of the numbers $50$, $65$, $80$ and $96$ to make this true: $\\square$ km $\\approx \\square$ miles. Use $5$ miles $\\approx 8$ km.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$50$ km $\\approx 80$ miles"
+        },
+        {
+          "id": "b",
+          "text_md": "$80$ km $\\approx 50$ miles"
+        },
+        {
+          "id": "c",
+          "text_md": "$96$ km $\\approx 65$ miles"
+        },
+        {
+          "id": "d",
+          "text_md": "$96$ km $\\approx 80$ miles"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Try each pair. Kilometres to miles: divide by $8$, then multiply by $5$.\n\n$80 \\div 8 = 10$ and $10 \\times 5 = 50$, so **$80$ km $\\approx 50$ miles**. The number of kilometres must be the bigger one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "converting", "miles and kilometres"]
+    },
+    {
+      "ref": "mk33-fit-miles-two",
+      "type": "mcq",
+      "stem_md": "Choose two of the numbers $40$, $45$, $56$ and $72$ to make this true: $\\square$ miles $\\approx \\square$ km. Use $5$ miles $\\approx 8$ km.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$40$ miles $\\approx 56$ km"
+        },
+        {
+          "id": "b",
+          "text_md": "$72$ miles $\\approx 45$ km"
+        },
+        {
+          "id": "c",
+          "text_md": "$56$ miles $\\approx 72$ km"
+        },
+        {
+          "id": "d",
+          "text_md": "$45$ miles $\\approx 72$ km"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Try each pair. Miles to kilometres: divide by $5$, then multiply by $8$.\n\n$45 \\div 5 = 9$ and $9 \\times 8 = 72$, so **$45$ miles $\\approx 72$ km**. The number of kilometres must be the bigger one.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "converting", "miles and kilometres"]
+    },
+    {
       "ref": "x15-mk-km-miles-a",
       "type": "numeric",
       "stem_md": "Convert $104$ km into miles. Use $5$ miles $\\approx 8$ km.",
@@ -535,12 +754,12 @@
     {
       "ref": "x15-mk-km-miles-b",
       "type": "numeric",
-      "stem_md": "A cycle race is $96$ km long. Convert $96$ km into miles. Use $5$ miles $\\approx 8$ km.",
+      "stem_md": "A cycle race is $160$ km long. Convert $160$ km into miles. Use $5$ miles $\\approx 8$ km.",
       "answer_key": {
-        "value": 60,
+        "value": 100,
         "units": ["miles"]
       },
-      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$. Divide by $8$ first, then multiply by $5$: $96 \\div 8 = 12$ and $12 \\times 5 = 60$.\n\nSo $96$ km is about **$60$ miles**. A mile is longer than a kilometre, so the number of miles is smaller. Multiplying by $\\frac{8}{5}$ gives $153.6$, which is too big.",
+      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$. Divide by $8$ first, then multiply by $5$: $160 \\div 8 = 20$ and $20 \\times 5 = 100$.\n\nSo $160$ km is about **$100$ miles**. A mile is longer than a kilometre, so the number of miles is smaller. Multiplying by the other fraction gives $256$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "converting", "miles and kilometres"]
@@ -561,12 +780,12 @@
     {
       "ref": "x15-mk-miles-km-b",
       "type": "numeric",
-      "stem_md": "A coach trip is $55$ miles long. Convert $55$ miles into kilometres. Use $5$ miles $\\approx 8$ km.",
+      "stem_md": "A coach trip is $75$ miles long. Convert $75$ miles into kilometres. Use $5$ miles $\\approx 8$ km.",
       "answer_key": {
-        "value": 88,
+        "value": 120,
         "units": ["km"]
       },
-      "solution_md": "Miles to kilometres: multiply by $\\frac{8}{5}$. Divide by $5$ first, then multiply by $8$: $55 \\div 5 = 11$ and $11 \\times 8 = 88$.\n\nSo $55$ miles is about **$88$ km**. A kilometre is shorter, so the number of kilometres is bigger. Multiplying by $\\frac{5}{8}$ gives $34.375$, which is too small.",
+      "solution_md": "Miles to kilometres: multiply by $\\frac{8}{5}$. Divide by $5$ first, then multiply by $8$: $75 \\div 5 = 15$ and $15 \\times 8 = 120$.\n\nSo $75$ miles is about **$120$ km**. A kilometre is shorter than a mile, so the number of kilometres is bigger. Multiplying by the other fraction gives $46.875$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "converting", "miles and kilometres"]
@@ -574,13 +793,13 @@
     {
       "ref": "x15-mk-mixed-a",
       "type": "numeric",
-      "stem_md": "Convert $42$ km into miles. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
+      "stem_md": "Convert $44$ km into miles. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
       "answer_key": {
-        "value": 26.25,
+        "value": 27.5,
         "units": ["miles"],
         "allow_fraction": true
       },
-      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$.\n\n$42 \\div 8 = 5.25$, then $5.25 \\times 5 = 26.25$.\n\nSo $42$ km is about **$26.25$** miles, which is $26\\frac{1}{4}$. Using the other fraction gives $67.2$, the wrong way round.",
+      "solution_md": "Kilometres to miles: multiply by $\\frac{5}{8}$.\n\n$44 \\div 8 = 5\\frac{1}{2}$, then $5\\frac{1}{2} \\times 5 = 27\\frac{1}{2}$.\n\nSo $44$ km is about **$27\\frac{1}{2}$ miles**, which is $27.5$. Using the other fraction gives $70.4$, the wrong way round.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "converting", "miles and kilometres"]
@@ -588,13 +807,13 @@
     {
       "ref": "x15-mk-mixed-b",
       "type": "numeric",
-      "stem_md": "Convert $23$ miles into kilometres. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
+      "stem_md": "Convert $26$ miles into kilometres. Use $5$ miles $\\approx 8$ km. Give your answer as a mixed number or a decimal.",
       "answer_key": {
-        "value": 36.8,
+        "value": 41.6,
         "units": ["km"],
         "allow_fraction": true
       },
-      "solution_md": "Miles to kilometres: multiply by $\\frac{8}{5}$.\n\n$23 \\div 5 = 4.6$, then $4.6 \\times 8 = 36.8$.\n\nSo $23$ miles is about **$36.8$** km, which is $36\\frac{4}{5}$. Using the other fraction gives $14.375$, the wrong way round.",
+      "solution_md": "Miles to kilometres: multiply by $\\frac{8}{5}$.\n\n$26 \\div 5 = 5\\frac{1}{5}$, then $5\\frac{1}{5} \\times 8 = 41\\frac{3}{5}$.\n\nSo $26$ miles is about **$41\\frac{3}{5}$ km**, which is $41.6$. Using the other fraction gives $16.25$, the wrong way round.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "converting", "miles and kilometres"]
@@ -724,6 +943,42 @@
       {
         "ref": "mk24-mistake-trip",
         "slot": 8
+      },
+      {
+        "ref": "mk25-easier-miles",
+        "slot": 9
+      },
+      {
+        "ref": "mk26-easier-km",
+        "slot": 9
+      },
+      {
+        "ref": "mk27-easier-miles-two",
+        "slot": 9
+      },
+      {
+        "ref": "mk28-milometer-pay",
+        "slot": 10
+      },
+      {
+        "ref": "mk29-milometer-fuel",
+        "slot": 10
+      },
+      {
+        "ref": "mk30-milometer-hire",
+        "slot": 10
+      },
+      {
+        "ref": "mk31-fit-miles",
+        "slot": 11
+      },
+      {
+        "ref": "mk32-fit-km",
+        "slot": 11
+      },
+      {
+        "ref": "mk33-fit-miles-two",
+        "slot": 11
       }
     ]
   }

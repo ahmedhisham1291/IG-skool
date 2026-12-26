@@ -155,6 +155,48 @@ window.Rd = (() => {
       `<path d="M ${x - size * 0.4} ${y + 2} H ${x + size * 0.4}" stroke="${fill}" stroke-width="5" opacity="${W.fadeIn(t, at).toFixed(3)}"/>`
     );
   }
+  // One line of working: strings and fractions [n, d], laid out from x. Fractions stand on the line.
+  function math(t, at, x, y, parts, size, fill = W.INK, o = {}) {
+    let k = W.fadeIn(t, at);
+    if (o.out != null) k *= 1 - W.fadeIn(t, o.out, 0.35);
+    if (k <= 0) return '';
+    let s = '',
+      cx = x;
+    for (const p of parts) {
+      if (typeof p === 'string') {
+        const q = p.replace(/ /g, '\u00a0');
+        s += HUD.T(cx, y, q, { anchor: 'start', size, fill });
+        cx += HUD.tw(q, size);
+        continue;
+      }
+      const z = size * 0.62,
+        w = Math.max(...p.map((n) => HUD.tw(String(n), z))) + 8,
+        m = cx + w / 2 + 4;
+      s += HUD.T(m, y - size * 0.44, String(p[0]), { size: z, fill });
+      s += HUD.T(m, y + size * 0.24, String(p[1]), { size: z, fill });
+      s += `<path d="M ${f(cx + 4)} ${f(y - size * 0.34)} h ${f(w)}" stroke="${fill}" stroke-width="${f(size * 0.07)}"/>`;
+      cx += w + 10;
+    }
+    return `<g opacity="${k.toFixed(3)}">${s}</g>`;
+  }
+  // One piece in a lane: starts at pixel x, w wide, lands at `at`.
+  function piece(t, lane, x, w, at, text, o = {}) {
+    const k = K.ease.out(K.prog(t, at, 0.35));
+    if (k <= 0) return '';
+    const y = LANE[lane] - (1 - k) * 60;
+    let s = `<rect x="${f(x + 2)}" y="${f(y)}" width="${f(w - 4)}" height="${LANE.h}" rx="10" fill="${o.fill || COL[lane]}" stroke="${OUT}" stroke-width="3"/>`;
+    const col = o.ink || (lane === 'miles' ? '#FFFFFF' : OUT);
+    if (text) s += HUD.T(x + w / 2, y + 58, text, { size: o.size ?? 48, fill: col });
+    return `<g opacity="${k.toFixed(3)}">${s}</g>`;
+  }
+  // The names of the two lanes, at the left edge of the road.
+  const names = (t, at, k = 1) =>
+    `<g opacity="${(k * W.fadeIn(t, at)).toFixed(3)}">${HUD.T(56, LANE.miles + 54, 'miles', { size: 36, fill: '#BFE3F7' })}${HUD.T(56, LANE.km + 54, 'km', { size: 36, fill: '#F6DDA6' })}</g>`;
+  // The box round one group (or more): x and w in pixels.
+  const box = (x, w, k) =>
+    k <= 0
+      ? ''
+      : `<rect x="${f(x - 3)}" y="${LANE.miles - 10}" width="${f(w + 6)}" height="${LANE.km + LANE.h - LANE.miles + 20}" rx="16" fill="none" stroke="#FFE08A" stroke-width="10" opacity="${k.toFixed(3)}"/>`;
   // A flag on the road's far edge, at x.
   const flag = (x, text, k, tone = '#FFFFFF') =>
     k <= 0
@@ -176,6 +218,10 @@ window.Rd = (() => {
     bar,
     card,
     frac,
+    math,
+    piece,
+    names,
+    box,
     flag,
   };
 })();
