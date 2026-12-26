@@ -1,5 +1,5 @@
 // A graph drawn from its numbers: axes with an even scale, a grid, titles, and the parts the
-// caller times: points, crosses, joining lines drawn on, guide lines and shaded classes.
+// caller times: points, joining lines drawn on, guide lines and shaded classes.
 window.Plot = (o) => {
   const W = Work;
   const f = (n) => n.toFixed(1);
@@ -8,20 +8,20 @@ window.Plot = (o) => {
     [y0, y1, yt] = o.ys;
   const X = (v) => x + ((v - x0) / (x1 - x0)) * w;
   const Y = (v) => y - ((v - y0) / (y1 - y0)) * h;
-  const lab = { fam: 'Inter', weight: 500, size: o.ts || 32, fill: W.INK2 };
+  const lab = { fam: 'Inter', weight: 500, size: 32, fill: W.INK2 };
   function axes(k = 1) {
     let s = '';
     for (let v = y0; v <= y1 + 1e-9; v += yt) {
       s += `<path d="M ${x} ${f(Y(v))} H ${x + w}" stroke="${W.LINE}" stroke-width="2"/>`;
-      s += HUD.T(x - 16, Y(v) + 11, String(v).replace('-', '−'), { ...lab, anchor: 'end' });
+      s += HUD.T(x - 16, Y(v) + 11, String(v), { ...lab, anchor: 'end' });
     }
     for (let v = x0; v <= x1 + 1e-9; v += xt) {
       s += `<path d="M ${f(X(v))} ${y - h} V ${y}" stroke="${W.LINE}" stroke-width="2"/>`;
-      s += HUD.T(X(v), (o.xlab || y) + 42, String(v), lab);
+      s += HUD.T(X(v), y + 42, String(v), lab);
     }
-    s += `<path d="M ${x} ${y - h - 8} V ${y} M ${x} ${f(o.xlab ? Y(0) : y)} H ${x + w + 8}" fill="none" stroke="${W.INK}" stroke-width="4"/>`;
+    s += `<path d="M ${x} ${y - h - 8} V ${y} H ${x + w + 8}" fill="none" stroke="${W.INK}" stroke-width="4"/>`;
     s += HUD.T(x + w / 2, y + 92, o.xTitle, { ...lab, size: 36, fill: W.INK });
-    s += `<g transform="translate(${x - (o.yo || 84)} ${y - h / 2}) rotate(-90)">${HUD.T(0, 0, o.yTitle, { ...lab, size: 36, fill: W.INK })}</g>`;
+    s += `<g transform="translate(${x - 84} ${y - h / 2}) rotate(-90)">${HUD.T(0, 0, o.yTitle, { ...lab, size: 36, fill: W.INK })}</g>`;
     if (o.title) s += HUD.T(x + w / 2, y - h - 28, o.title, { size: 42, fill: W.INK });
     return St.g(k, s);
   }
@@ -29,10 +29,6 @@ window.Plot = (o) => {
     k <= 0
       ? ''
       : `<circle cx="${f(X(px))}" cy="${f(Y(py))}" r="${f(r * k)}" fill="${col}" stroke="#FFFFFF" stroke-width="3"/>`;
-  const cross = (px, py, k = 1, col = W.SKY_D, r = 13) =>
-    k <= 0
-      ? ''
-      : `<path transform="translate(${f(X(px))} ${f(Y(py))}) scale(${f(k)})" d="M ${-r} ${-r} L ${r} ${r} M ${-r} ${r} L ${r} ${-r}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`;
   // Straight lines through pts, drawn on from the first to the last as u goes 0 to 1.
   function join(pts, u = 1, col = W.SKY_D, p = {}) {
     if (u <= 0) return '';
@@ -59,5 +55,5 @@ window.Plot = (o) => {
     k <= 0
       ? ''
       : `<rect x="${f(X(xa))}" y="${f(y - (y - Y(v)) * k)}" width="${f(X(xb) - X(xa))}" height="${f((y - Y(v)) * k)}" fill="${col}" stroke="${W.INK}" stroke-width="3"/>`;
-  return { X, Y, axes, dot, cross, join, ring, band, bar };
+  return { X, Y, axes, dot, join, ring, band, bar };
 };
