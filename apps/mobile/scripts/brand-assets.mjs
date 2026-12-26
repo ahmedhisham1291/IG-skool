@@ -1,6 +1,7 @@
 // Draws the app icon and splash from the arc mark (docs/DESIGN.md, "The signature: the arc"):
 // a brass arc at three quarters on a fine track, starting at 12 o'clock, with a dot at its end,
-// and faint construction lines on ink. Writes SVG sources and PNGs to assets/images.
+// and faint construction lines on ink. Writes SVG sources and PNGs to assets/images, and the two
+// pictures Google Play asks for beside the screenshots to docs/store/graphics.
 // Run with `pnpm --filter @ig-skool/mobile brand-assets`; needs rsvg-convert (librsvg:
 // `brew install librsvg` on a Mac, `apt install librsvg2-bin` on Linux).
 
@@ -9,6 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const OUT = join(import.meta.dirname, '..', 'assets', 'images');
+const STORE_OUT = join(import.meta.dirname, '..', '..', '..', 'docs', 'store', 'graphics');
 const INK = '#0F2542';
 const BRASS = '#C9A35B';
 const SIZE = 1024;
@@ -69,4 +71,18 @@ for (const [name, source] of Object.entries(files)) {
     svgPath,
   ]);
 }
+
+// Google Play: the feature graphic (1024 by 500, opaque, no words, so a new name never dates it)
+// and the 512 by 512 store icon (the kept file has an alpha channel, the 32-bit PNG Google names).
+const FEATURE = { width: 1024, height: 500 };
+const featureGraphic = `<svg xmlns="http://www.w3.org/2000/svg" width="${FEATURE.width}" height="${FEATURE.height}" viewBox="0 ${C - FEATURE.height / 2} ${FEATURE.width} ${FEATURE.height}"><rect y="${C - FEATURE.height / 2}" width="${FEATURE.width}" height="${FEATURE.height}" fill="${INK}"/>${mark({ r: 150, arc: BRASS, track: trackOnInk, dot: BRASS, guides: faint })}</svg>\n`;
+mkdirSync(STORE_OUT, { recursive: true });
+const png = (name, width, height, input) =>
+  execFileSync(
+    'rsvg-convert',
+    ['-w', String(width), '-h', String(height), '-o', join(STORE_OUT, name)],
+    { input },
+  );
+png('play-feature-graphic.png', FEATURE.width, FEATURE.height, featureGraphic);
+png('play-icon-512.png', 512, 512, files.icon);
 console.log(`Wrote ${Object.keys(files).length} icons to ${OUT}`);

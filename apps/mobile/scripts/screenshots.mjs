@@ -25,15 +25,16 @@ const only = args.filter((a) => !a.startsWith('--'));
 const store = args.includes('--store');
 const tablet = args.includes('--tablet');
 
-// The App Store pictures (docs/store/app-store-checklist.md): gallery ids in store order, and
-// Apple's portrait sizes in points with the scale that gives the accepted pixel size.
-const STORE_IDS = [
-  'learn-home',
-  'lesson-notes',
-  'quiz-correct',
-  'exam-question',
-  'lab-ready',
-  'kid-page',
+// The store pictures (docs/store/app-store-checklist.md) in store order: the file's name and the
+// gallery page it shows, then Apple's portrait sizes in points with the scale that gives the
+// accepted pixel size.
+const STORE_PAGES = [
+  { file: 'learn-home', id: 'learn-chapter-open' },
+  { file: 'lesson-notes', id: 'lesson-notes-card' },
+  { file: 'quiz-correct', id: 'quiz-correct' },
+  { file: 'exam-question', id: 'exam-question' },
+  { file: 'lab-ready', id: 'lab-ready' },
+  { file: 'kid-page', id: 'kid-page' },
 ];
 // Google Play: 9:16, each side 1,080 to 3,840 px (docs/store/listing.md, "Screenshots").
 const STORE_SIZES = [
@@ -122,9 +123,9 @@ if (store) {
     const dir = join(storeDir, size.dir);
     mkdirSync(dir, { recursive: true });
     const page = await newPage(size.width, size.height, size.scale);
-    for (const [index, id] of STORE_IDS.entries()) {
+    for (const [index, { file, id }] of STORE_PAGES.entries()) {
       await open(page, id);
-      const name = `${String(index + 1).padStart(2, '0')}-${id}.jpg`;
+      const name = `${String(index + 1).padStart(2, '0')}-${file}.jpg`;
       await page.screenshot({ path: join(dir, name), type: 'jpeg', quality: 92 });
       console.log(`captured ${size.dir}/${name}`);
     }
@@ -135,7 +136,7 @@ if (store) {
     const dir = join(root, '.screenshots', 'tablet', size.dir);
     mkdirSync(dir, { recursive: true });
     const page = await newPage(size.width, size.height, 1);
-    for (const id of only.length > 0 ? only : STORE_IDS) {
+    for (const id of only.length > 0 ? only : STORE_PAGES.map((p) => p.id)) {
       await open(page, id);
       await page.screenshot({ path: join(dir, `${id}.png`) });
       console.log(`captured tablet/${size.dir}/${id}`);
