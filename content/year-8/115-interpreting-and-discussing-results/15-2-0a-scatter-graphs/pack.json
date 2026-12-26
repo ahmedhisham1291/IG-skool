@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Scatter graphs",
     "summary": "Draw a scatter graph and describe the correlation.",
-    "notes_md": "## Remember\n\nA **scatter graph** has one point for each person or thing. **Positive** correlation: as one value increases, so does the other. **Negative**: as one increases, the other decreases.\n\n## Key points\n\n- No correlation: no relationship between the two values.\n- Strong: most points close to the line of best fit; weak: most are not.\n- Draw the line of best fit through the middle of the points.\n- Estimate from the line only inside the range of the data.\n- A correlation does not show that one value causes the other.\n\n## Example\n\nA line of best fit passes through ${(0, 10)}$ and ${(10, 30)}$. At $5$ across it reads $20$.\n\n## Watch out\n\nA point ${(3, 45)}$ is $3$ across and $45$ up: read across first.",
+    "notes_md": "## Remember\n\nA **scatter graph** has one cross for each person or thing. **Positive** correlation: as one value increases, so does the other. **Negative**: as one increases, the other decreases.\n\n## Key points\n\n- No correlation: no relationship between the two values.\n- Strong: most points close to the line of best fit; weak: most are not.\n- Draw the line of best fit approximately through the middle of all the crosses.\n- Estimate from the line only inside the range of the data.\n- A correlation does not show that one value causes the other.\n\n## Example\n\nTo estimate at $6$ across: go up to the line of best fit, then across. It reads ${29.7}$, so about $30$ marks.\n\n## Watch out\n\nA point ${(3, 45)}$ is $3$ across and $45$ up: read across first.",
     "mistakes": [
       {
         "wrong_md": "The graph shows correlation, so one value causes the other.",
@@ -17,9 +17,9 @@
         "right_md": "Estimate only inside the range of the data."
       },
       {
-        "wrong_md": "A line of best fit must go through the origin.",
-        "why_md": "It follows the trend of the points.",
-        "right_md": "Draw it through the middle of the points, with about as many on each side."
+        "wrong_md": "Join the first cross to the last cross for the line of best fit.",
+        "why_md": "Those two crosses may be far from the middle of the others.",
+        "right_md": "Draw it approximately through the middle of all the crosses."
       }
     ]
   },
@@ -117,7 +117,7 @@
     {
       "ref": "rd14-negative-correlation",
       "type": "mcq",
-      "stem_md": "A café records the outside temperature and the number of cups of hot tea it sells each day. On warmer days it tends to sell fewer cups. What does a scatter graph of this data show?",
+      "stem_md": "A shop records the outside temperature and the number of scarves it sells each day. On warmer days it tends to sell fewer scarves. What does a scatter graph of this data show?",
       "options": [
         {
           "id": "a",
@@ -139,7 +139,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "As the temperature goes up, the number of cups tends to go down, so the points go down from left to right: negative correlation. Positive would mean both tend to rise together, and no correlation would mean no pattern at all. The description already tells you the pattern, so you do not need the data.",
+      "solution_md": "As the temperature goes up, the number of scarves tends to go down, so the points go down from left to right: negative correlation. Positive would mean both tend to rise together, and no correlation would mean no pattern at all. The description already tells you the pattern, so you do not need the data.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "scatter graph", "correlation", "reasoning"]
@@ -207,7 +207,7 @@
     {
       "ref": "sg05-data-temp-drinks",
       "type": "mcq",
-      "stem_md": "A shop records the noon temperature (°C) and the cold drinks it sells on six days.\n\n- Temperature: $24$, $27$, $30$, $33$, $35$, $38$\n- Drinks sold: $41$, $47$, $52$, $60$, $63$, $70$\n\nWhat type of correlation does a scatter graph of this data show?",
+      "stem_md": "A coach records the minutes six players practised and the free throws they scored.\n\n- Practice: $10$, $15$, $20$, $30$, $35$, $40$\n- Free throws: $3$, $4$, $6$, $9$, $11$, $12$\n\nWhat type of correlation does a scatter graph of this data show?",
       "options": [
         {
           "id": "a",
@@ -215,21 +215,21 @@
         },
         {
           "id": "b",
-          "text_md": "Negative correlation"
+          "text_md": "Positive and negative at the same time"
         },
         {
           "id": "c",
-          "text_md": "No correlation"
+          "text_md": "Negative correlation"
         },
         {
           "id": "d",
-          "text_md": "Positive and negative at the same time"
+          "text_md": "No correlation"
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Plot one point for each pair. Larger values of \"Temperature\" tend to go with larger values of \"Drinks sold\": the points go up from left to right.\n\nSo **positive correlation**.",
+      "solution_md": "Plot one cross for each pair. As \"Practice\" increases, \"Free throws\" increases too.\n\nSo **positive correlation**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
@@ -361,7 +361,7 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The line of best fit is steep"
+          "text_md": "The values are large"
         },
         {
           "id": "b",
@@ -369,17 +369,17 @@
         },
         {
           "id": "c",
-          "text_md": "The values are large"
+          "text_md": "The line of best fit is steep"
         },
         {
           "id": "d",
-          "text_md": "The line goes through the origin"
+          "text_md": "There are many points on the graph"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "**Strong** means most points lie **close to the line of best fit**. A steep line or large values say nothing about the strength.",
+      "solution_md": "Correlation is **strong** when most of the points are close to the line of best fit, and **weak** when most of them are not. It does not matter how steep the line is or how many points there are.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
@@ -387,12 +387,12 @@
     {
       "ref": "sg11-est-revision",
       "type": "numeric",
-      "stem_md": "A scatter graph shows hours of revision (across) and test mark out of $50$ (up) for a class. The line of best fit passes through $(2, 18)$ and $(10, 42)$. Use the line to estimate the mark when the number of hours is $6$.",
+      "stem_md": "A scatter graph shows hours of revision (across) and test mark out of $50$ (up). The line of best fit passes through $(2, 17.9)$, $(4, 23.8)$, $(6, 29.7)$, $(8, 35.6)$.\n\nUse the line to estimate the mark of a student who revised for $6$ hours. Give your answer to the nearest whole number.",
       "answer_key": {
         "value": 30,
         "units": ["marks"]
       },
-      "solution_md": "Along the line, each step of $1$ across changes the value by $(42 - 18) \\div (10 - 2) = 3$.\n\nFrom $2$ to $6$ is $4$ steps: $18 + 4 \\times 3 = 30$.\n\nThe estimate is **$30$** marks. It is an estimate: the real values are scattered about the line.",
+      "solution_md": "Start at $6$ on the horizontal axis. Go up to the line, then across to the vertical axis: it reads $29.7$.\n\nTo the nearest whole number the estimate is **$30$**. It is an estimate, because the real points are not all on the line.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
@@ -400,12 +400,12 @@
     {
       "ref": "sg12-est-temp",
       "type": "numeric",
-      "stem_md": "A scatter graph shows the noon temperature in °C (across) and the bottles of water a kiosk sells (up). The line of best fit passes through $(20, 30)$ and $(36, 78)$. Use the line to estimate the number of bottles when the temperature is $28$.",
+      "stem_md": "A scatter graph shows hours of screen time (across) and the percentage of battery left (up) for some phones. The line of best fit passes through $(1, 87.6)$, $(3, 63.9)$, $(5, 40.2)$, $(7, 16.5)$.\n\nUse the line to estimate the percentage left after $5$ hours of screen time. Give your answer to the nearest whole number.",
       "answer_key": {
-        "value": 54,
-        "units": ["bottles"]
+        "value": 40,
+        "units": ["%"]
       },
-      "solution_md": "Along the line, each step of $1$ across changes the value by $(78 - 30) \\div (36 - 20) = 3$.\n\nFrom $20$ to $28$ is $8$ steps: $30 + 8 \\times 3 = 54$.\n\nThe estimate is **$54$** bottles. It is an estimate: the real values are scattered about the line.",
+      "solution_md": "Start at $5$ on the horizontal axis. Go up to the line, then across to the vertical axis: it reads $40.2$.\n\nTo the nearest whole number the estimate is **$40$**. It is an estimate, because the real points are not all on the line.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
@@ -413,11 +413,11 @@
     {
       "ref": "sg13-est-scooter",
       "type": "numeric",
-      "stem_md": "A scatter graph shows the age in years (across) and the price in thousand EGP (up) of used scooters. The line of best fit passes through $(1, 50)$ and $(9, 18)$. Use the line to estimate the price in thousand EGP when the age is $5$. Give the number of thousands only.",
+      "stem_md": "A scatter graph shows the age of used scooters in years (across) and their price in thousands of pounds (up). The line of best fit passes through $(1, 46.2)$, $(3, 38.4)$, $(5, 30.6)$, $(7, 22.8)$.\n\nUse the line to estimate the price, in thousands of pounds, of a scooter $3$ years old. Give your answer to the nearest whole number, without \"thousand\".",
       "answer_key": {
-        "value": 34
+        "value": 38
       },
-      "solution_md": "Along the line, each step of $1$ across changes the value by $(18 - 50) \\div (9 - 1) = -4$.\n\nFrom $1$ to $5$ is $4$ steps: $50 + 4 \\times (-4) = 34$.\n\nThe estimate is **$34$**. It is an estimate: the real values are scattered about the line.",
+      "solution_md": "Start at $3$ on the horizontal axis. Go up to the line, then across to the vertical axis: it reads $38.4$.\n\nTo the nearest whole number the estimate is **$38$**. It is an estimate, because the real points are not all on the line.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
@@ -429,101 +429,101 @@
       "options": [
         {
           "id": "a",
-          "text_md": "Through the first and the last point"
+          "text_md": "Through as many crosses as possible, even if all the others are below it"
         },
         {
           "id": "b",
-          "text_md": "Through the origin, always"
+          "text_md": "Approximately through the middle of all the crosses"
         },
         {
           "id": "c",
-          "text_md": "Approximately through the middle of all the points, following their trend"
+          "text_md": "Through the first cross and the last cross"
         },
         {
           "id": "d",
-          "text_md": "Through as many points as possible, even if the rest are on one side"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "A line of best fit is a straight line drawn **approximately through the middle of all the points**, with about as many points on each side, following their trend. It does not have to pass through the origin or through any particular point.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
-    },
-    {
-      "ref": "sg15-line-first-last",
-      "type": "mcq",
-      "stem_md": "Hamza draws a line of best fit by joining the first point to the last point. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "He is right: a line of best fit joins the first and last points."
-        },
-        {
-          "id": "b",
-          "text_md": "He is wrong: it must go through the origin."
-        },
-        {
-          "id": "c",
-          "text_md": "He is wrong: it must pass through every point."
-        },
-        {
-          "id": "d",
-          "text_md": "He is wrong: it goes approximately through the middle of all the points, following their trend."
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      },
-      "solution_md": "The first and last points may be far from the trend. A line of best fit is drawn **approximately through the middle of all the points**, with about as many on each side. It need not pass through the origin or through any particular point.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
-    },
-    {
-      "ref": "sg16-line-sides",
-      "type": "mcq",
-      "stem_md": "A scatter graph has $14$ points with positive correlation. Which line of best fit is drawn well?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A line through the two highest points"
-        },
-        {
-          "id": "b",
-          "text_md": "A line following the trend with $7$ points above it and $7$ below"
-        },
-        {
-          "id": "c",
-          "text_md": "A line from the origin with $12$ points above it"
-        },
-        {
-          "id": "d",
-          "text_md": "A line through the first point with every other point below it"
+          "text_md": "Along the top of all the crosses"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "A line of best fit follows the trend **through the middle of the points**, with about as many on each side: **$7$ above and $7$ below** fits. A line with most points on one side does not follow the middle of the data.",
+      "solution_md": "A line of best fit goes approximately through the **middle of all the crosses**, so that it shows the relationship between the two sets of data. It does not have to pass through any one cross.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "scatter graphs", "correlation"]
+      "tags": ["level-1", "fluency", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg15-line-first-last",
+      "type": "mcq",
+      "stem_md": "Hussein draws a line of best fit by joining the first cross to the last cross. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He is wrong: it goes approximately through the middle of all the crosses."
+        },
+        {
+          "id": "b",
+          "text_md": "He is wrong: it must join the highest cross to the lowest cross."
+        },
+        {
+          "id": "c",
+          "text_md": "He is right: a line of best fit joins the first and last crosses."
+        },
+        {
+          "id": "d",
+          "text_md": "He is wrong: it must pass through every cross."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The first and the last cross may both be far from the middle of the others. The line of best fit uses **all** the crosses: it goes approximately through the **middle** of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg16-line-sides",
+      "type": "mcq",
+      "stem_md": "Two students draw a line of best fit on the same scatter graph of $12$ crosses. Ahmed's line follows the direction of the crosses, but $11$ of them are above it. Noha's line goes through the middle of all the crosses. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both are good: they have the same direction."
+        },
+        {
+          "id": "b",
+          "text_md": "Neither is good: a line of best fit goes through every cross."
+        },
+        {
+          "id": "c",
+          "text_md": "Noha's line is better: it goes through the middle of the crosses."
+        },
+        {
+          "id": "d",
+          "text_md": "Ahmed's line is better: most of the crosses are above it."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A line of best fit goes approximately through the **middle** of all the crosses, so **Noha's** line is better. Ahmed's line is too low: it would give estimates that are too small.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
     },
     {
       "ref": "sg17-outside-fish",
       "type": "mcq",
-      "stem_md": "A scatter graph shows the sea temperature from $19$ °C to $28$ °C and the number of fish seen. Tamer uses the line of best fit to predict the number of fish at $35$ °C. Which statement is correct?",
+      "stem_md": "A scatter graph shows the age, from $1$ week to $8$ weeks, and the height of some bean plants. Yassin uses the line of best fit to predict the height after $40$ weeks. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Tamer is right: carry the line on to $35$ °C."
+          "text_md": "Yassin is right: carry the line on to $40$ weeks."
         },
         {
           "id": "b",
-          "text_md": "The prediction is not reliable: $35$ °C is outside the range of the data, and the relationship may not continue."
+          "text_md": "A line of best fit can never be used to predict."
         },
         {
           "id": "c",
@@ -531,13 +531,13 @@
         },
         {
           "id": "d",
-          "text_md": "You can never use a line of best fit."
+          "text_md": "The prediction is not reliable: $40$ weeks is outside the range of the data."
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "d"
       },
-      "solution_md": "The line describes the data **inside its range**, here $19$ °C to $28$ °C. Outside it, the relationship may change, so a prediction at $35$ °C is **not reliable**.",
+      "solution_md": "The data stops at $8$ weeks. After that the plants may grow more slowly, or stop, so the relationship may not continue. Use the line only **inside the range of the data**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
@@ -545,29 +545,29 @@
     {
       "ref": "sg18-outside-bird",
       "type": "mcq",
-      "stem_md": "A scatter graph shows the body lengths of birds from $35$ cm to $60$ cm and their wingspans. Should the line of best fit be used to estimate the wingspan of a bird $90$ cm long?",
+      "stem_md": "A scatter graph shows the ages of children, from $6$ to $14$ years, and their heights. Should the line of best fit be used to estimate the height of a person aged $45$?",
       "options": [
         {
           "id": "a",
-          "text_md": "Yes, the line works for any length."
+          "text_md": "No: $45$ years is outside the range of the data, and people stop growing."
         },
         {
           "id": "b",
-          "text_md": "Yes, because the correlation is positive."
+          "text_md": "No: a line of best fit cannot be used for estimates at all."
         },
         {
           "id": "c",
-          "text_md": "No: $90$ cm is outside the range of the data, so the estimate may be far out."
+          "text_md": "Yes, the line works for any age."
         },
         {
           "id": "d",
-          "text_md": "No: a line of best fit cannot be used for estimates at all."
+          "text_md": "Yes, because the correlation is positive."
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "a"
       },
-      "solution_md": "Use a line of best fit only **inside the range of the data**. $90$ cm is far outside $35$ to $60$ cm, so the estimate may be badly wrong.",
+      "solution_md": "The line describes children from $6$ to $14$ years. **$45$ is outside the range of the data**, and adults do not keep growing, so the estimate would be much too tall.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
@@ -575,29 +575,29 @@
     {
       "ref": "sg19-outside-cars",
       "type": "mcq",
-      "stem_md": "A scatter graph shows the age of used cars, from $1$ to $12$ years, and their value. Nour uses the line of best fit to find the value of a car $25$ years old, and gets a negative number. Why?",
+      "stem_md": "A scatter graph shows the age of used laptops, from $1$ to $7$ years, and their price. Aya uses the line of best fit for a laptop $20$ years old, and gets a negative price. Why?",
       "options": [
         {
           "id": "a",
-          "text_md": "She read the axes the wrong way round."
+          "text_md": "$20$ years is outside the range of the data, so the line does not describe it."
         },
         {
           "id": "b",
-          "text_md": "Old cars are worth less than nothing."
+          "text_md": "The correlation must be positive."
         },
         {
           "id": "c",
-          "text_md": "$25$ years is outside the range of the data, so the line does not describe it."
+          "text_md": "She read the axes the wrong way round."
         },
         {
           "id": "d",
-          "text_md": "The correlation must be positive."
+          "text_md": "Old laptops cost less than nothing."
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "a"
       },
-      "solution_md": "The line only describes the data **inside its range**, $1$ to $12$ years. Carried on to $25$ years it gives an impossible value. Never predict far outside the data.",
+      "solution_md": "The data stops at $7$ years. The price cannot keep going down for ever, so the line does **not** describe a laptop $20$ years old. Estimate only inside the range of the data.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
@@ -605,19 +605,19 @@
     {
       "ref": "sg20-cause-foot",
       "type": "mcq",
-      "stem_md": "A scatter graph of foot length and maths test result for some learners shows a positive correlation. Which conclusion is correct?",
+      "stem_md": "In a primary school, taller children tend to know more words, so a scatter graph of height and number of words shows a positive correlation. Which conclusion is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Longer feet make you better at maths."
+          "text_md": "Learning new words makes you taller."
         },
         {
           "id": "b",
-          "text_md": "Being good at maths makes your feet grow."
+          "text_md": "Growing taller teaches you new words."
         },
         {
           "id": "c",
-          "text_md": "The correlation does not mean one causes the other; something else, such as age, may link them."
+          "text_md": "Being tall does not make you know more words; older children are taller and know more words."
         },
         {
           "id": "d",
@@ -627,7 +627,7 @@
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "A correlation shows that two values tend to go together, **not that one causes the other**. Older learners tend to have longer feet and to know more maths, so age can link the two.",
+      "solution_md": "The correlation is real, but one does **not** cause the other. Both increase with **age**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
@@ -755,55 +755,68 @@
     {
       "ref": "x15-sg-est-run",
       "type": "numeric",
-      "stem_md": "A scatter graph shows the age in years (across) and the time in minutes to run $5$ km (up) of some adult runners. The line of best fit passes through $(20, 22)$ and $(60, 34)$. Use the line to estimate the time in minutes when the age is $45$.",
+      "stem_md": "A scatter graph shows the age in years (across) and the time in minutes to run $5$ km (up) of some adult runners. The line of best fit passes through $(20, 22)$, $(30, 25)$, $(40, 28)$, $(50, 31)$, $(60, 34)$.\n\nUse the line to estimate how many minutes longer a runner aged $50$ takes than a runner aged $30$.",
       "answer_key": {
-        "value": 29.5,
-        "units": ["minutes"],
-        "allow_fraction": true
+        "value": 6,
+        "units": ["minutes"]
       },
-      "solution_md": "Along the line, each step of $1$ across changes the value by $(34 - 22) \\div (60 - 20) = 0.3$.\n\nFrom $20$ to $45$ is $25$ steps: $22 + 25 \\times 0.3 = 29.5$.\n\nThe estimate is **$29.5$** minutes. It is an estimate: the real values are scattered about the line.",
+      "solution_md": "Read up to the line and across, twice: at $50$ the line reads $31$ and at $30$ it reads $25$.\n\n$31 - 25 = 6$, so the estimate is **$6$** minutes.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "line of best fit", "scatter graphs", "correlation"]
+      "tags": [
+        "level-3",
+        "reasoning",
+        "line of best fit",
+        "multi-step",
+        "scatter graphs",
+        "correlation"
+      ]
     },
     {
       "ref": "x15-sg-est-phone",
       "type": "numeric",
-      "stem_md": "A scatter graph shows the screen size in cm (across) and the price in thousand EGP (up) of some phones. The line of best fit passes through $(12, 8)$ and $(18, 20)$. Use the line to estimate the price in thousand EGP when the screen size is $16$. Give the number of thousands only.",
+      "stem_md": "A scatter graph shows the screen size in cm (across) and the price in thousands of pounds (up) of some phones. The line of best fit passes through $(12, 8)$, $(14, 12)$, $(16, 16)$, $(18, 20)$.\n\nUse the line to estimate how many thousand pounds more a phone with an $18$ cm screen costs than one with a $14$ cm screen. Give the number of thousands only.",
       "answer_key": {
-        "value": 16
+        "value": 8
       },
-      "solution_md": "Along the line, each step of $1$ across changes the value by $(20 - 8) \\div (18 - 12) = 2$.\n\nFrom $12$ to $16$ is $4$ steps: $8 + 4 \\times 2 = 16$.\n\nThe estimate is **$16$**. It is an estimate: the real values are scattered about the line.",
+      "solution_md": "Read up to the line and across, twice: at $18$ the line reads $20$ and at $14$ it reads $12$.\n\n$20 - 12 = 8$, so the estimate is **$8$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "line of best fit", "scatter graphs", "correlation"]
+      "tags": [
+        "level-3",
+        "reasoning",
+        "line of best fit",
+        "multi-step",
+        "scatter graphs",
+        "correlation"
+      ]
     },
     {
       "ref": "x15-sg-outlier-taxi",
       "type": "mcq",
-      "stem_md": "A taxi driver records the distance in km and the time in minutes of six journeys.\n\n- distance $2$, time $6$\n- distance $5$, time $12$\n- distance $8$, time $18$\n- distance $10$, time $41$\n- distance $13$, time $28$\n- distance $16$, time $34$\n\nOne point does not fit the correlation. Which one?",
+      "stem_md": "A librarian records the number of pages and the mass in grams of six books.\n\n- pages $90$, mass $130$\n- pages $150$, mass $210$\n- pages $210$, mass $290$\n- pages $270$, mass $640$\n- pages $330$, mass $450$\n- pages $400$, mass $540$\n\nOne point does not fit the correlation. Which one?",
       "options": [
         {
           "id": "a",
-          "text_md": "$(2, 6)$"
+          "text_md": "$(90, 130)$"
         },
         {
           "id": "b",
-          "text_md": "$(8, 18)$"
+          "text_md": "$(400, 540)$"
         },
         {
           "id": "c",
-          "text_md": "$(10, 41)$"
+          "text_md": "$(270, 640)$"
         },
         {
           "id": "d",
-          "text_md": "$(13, 28)$"
+          "text_md": "$(210, 290)$"
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "Plot the points. All but one follow the trend: as one value increases, the other increases. The point **$(10, 41)$** is far from that pattern.",
+      "solution_md": "For the other five, as \"pages\" increases, \"mass\" increases: the crosses are close to a line. **$(270, 640)$** is far away from it.\n\nThere may be a reason why this one is different from the others.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
@@ -931,7 +944,7 @@
     {
       "ref": "x15-sg-strength-b",
       "type": "mcq",
-      "stem_md": "On a scatter graph of $15$ used cars, the points fall from the top left to the bottom right, but they are spread widely: only $3$ of them are close to the line of best fit. Which describes the correlation?",
+      "stem_md": "On a scatter graph of $15$ used laptops, the points fall from the top left to the bottom right, but they are spread widely: only $3$ of them are close to the line of best fit. Which describes the correlation?",
       "options": [
         {
           "id": "a",
@@ -1077,6 +1090,264 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg23-back-puzzle",
+      "type": "numeric",
+      "stem_md": "A scatter graph shows hours of music practice a week (across) and the number of mistakes in a concert (up). The line of best fit passes through $(2, 18)$, $(4, 14)$, $(6, 10)$, $(8, 6)$.\n\nUse the line to estimate the hours of practice of a student who made $14$ mistakes.",
+      "answer_key": {
+        "value": 4,
+        "units": ["hours"]
+      },
+      "solution_md": "This time the value you know is on the **vertical** axis. Start at $14$ there, go across to the line, then down to the horizontal axis: it reads $4$.\n\nThe estimate is **$4$** hours.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg24-back-dog",
+      "type": "numeric",
+      "stem_md": "A scatter graph shows the mass of some dogs in kg (across) and the food they eat in a day in grams (up). The line of best fit passes through $(5, 110)$, $(10, 190)$, $(15, 270)$, $(20, 350)$.\n\nUse the line to estimate the mass of a dog that eats $270$ g a day.",
+      "answer_key": {
+        "value": 15,
+        "units": ["kg"]
+      },
+      "solution_md": "This time the value you know is on the **vertical** axis. Start at $270$ there, go across to the line, then down to the horizontal axis: it reads $15$.\n\nThe estimate is **$15$** kg.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg25-back-stall",
+      "type": "numeric",
+      "stem_md": "A scatter graph shows the price of a sandwich in pounds (across) and the number sold in a day (up). The line of best fit passes through $(20, 85)$, $(30, 70)$, $(40, 55)$, $(50, 40)$.\n\nUse the line to estimate the price when $55$ sandwiches are sold.",
+      "answer_key": {
+        "value": 40,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "This time the value you know is on the **vertical** axis. Start at $55$ there, go across to the line, then down to the horizontal axis: it reads $40$.\n\nThe estimate is **$40$** pounds.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg26-odd-dog",
+      "type": "mcq",
+      "stem_md": "A vet records the mass in kg and the food eaten in a day, in grams, of six dogs.\n\n- mass $4$, food $95$\n- mass $8$, food $160$\n- mass $12$, food $220$\n- mass $16$, food $60$\n- mass $20$, food $345$\n- mass $25$, food $425$\n\nOne point does not fit the correlation. Which one?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(25, 425)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(4, 95)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(16, 60)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(12, 220)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "For the other five, as \"mass\" increases, \"food\" increases: the crosses are close to a line. **$(16, 60)$** is far away from it.\n\nThere may be a reason why this one is different from the others.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg27-odd-candle",
+      "type": "mcq",
+      "stem_md": "A science club burns six candles of the same kind. It records the time in hours and the height left in cm.\n\n- time $1$, height $19$\n- time $2$, height $17$\n- time $3$, height $15$\n- time $4$, height $3$\n- time $6$, height $9$\n- time $7$, height $7$\n\nOne point does not fit the correlation. Which one?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(1, 19)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(7, 7)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(4, 3)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(3, 15)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "For the other five, as \"time\" increases, \"height\" decreases: the crosses are close to a line. **$(4, 3)$** is far away from it.\n\nThere may be a reason why this one is different from the others.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg28-odd-piano",
+      "type": "mcq",
+      "stem_md": "Six students record the pages they read and the time it took in minutes.\n\n- pages $5$, time $9$\n- pages $10$, time $17$\n- pages $15$, time $64$\n- pages $20$, time $33$\n- pages $25$, time $41$\n- pages $30$, time $50$\n\nOne point does not fit the correlation. Which one?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(30, 50)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(5, 9)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(20, 33)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(15, 64)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "For the other five, as \"pages\" increases, \"time\" increases: the crosses are close to a line. **$(15, 64)$** is far away from it.\n\nThere may be a reason why this one is different from the others.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg29-crosses-class",
+      "type": "numeric",
+      "stem_md": "A table shows the height and the arm span of $14$ swimmers. How many crosses should there be on the scatter graph?",
+      "answer_key": {
+        "value": 14,
+        "units": ["crosses"]
+      },
+      "solution_md": "Each swimmer has two values, but gets only **one** cross: one value tells you how far across, the other how far up.\n\nThere are $14$ of them, so there are **$14$** crosses. Counting the crosses is a good check that none is missing. $28$ is the number of values.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg30-crosses-films",
+      "type": "numeric",
+      "stem_md": "A table shows the length and the review score of $18$ films. How many crosses should there be on the scatter graph?",
+      "answer_key": {
+        "value": 18,
+        "units": ["crosses"]
+      },
+      "solution_md": "Each film has two values, but gets only **one** cross: one value tells you how far across, the other how far up.\n\nThere are $18$ of them, so there are **$18$** crosses. Counting the crosses is a good check that none is missing. $36$ is the number of values.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg31-crosses-shops",
+      "type": "numeric",
+      "stem_md": "A table has two rows of $16$ values: the number of staff and the number of customers in $16$ shops. How many crosses should there be on the scatter graph?",
+      "answer_key": {
+        "value": 16,
+        "units": ["crosses"]
+      },
+      "solution_md": "Each shop has two values, but gets only **one** cross: one value tells you how far across, the other how far up.\n\nThere are $16$ of them, so there are **$16$** crosses. Counting the crosses is a good check that none is missing. $32$ is the number of values.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg32-enough-data",
+      "type": "mcq",
+      "stem_md": "Hana has the hours of sleep and the reaction times of only $4$ students. The line of best fit goes down. She wants to predict reaction times for her whole year group. What would make her more confident in her prediction?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Make the scale on the axes bigger"
+        },
+        {
+          "id": "b",
+          "text_md": "Use only the two points closest to the line"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw the line of best fit thicker"
+        },
+        {
+          "id": "d",
+          "text_md": "Collect data from more students"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Four students are very few: one unusual student could change the line. **More data** shows better whether the correlation is really there. The way the graph is drawn does not change what the data says.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg33-enough-lights",
+      "type": "mcq",
+      "stem_md": "Mohamed records the number of people and the noise level in a café on $3$ mornings. He says: \"This proves that the café is noisier when it is full.\" What is the best reply?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He is right, because the three crosses are in a line."
+        },
+        {
+          "id": "b",
+          "text_md": "He is right, because noise can be measured."
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph can never help with this question."
+        },
+        {
+          "id": "d",
+          "text_md": "Three mornings are too few to be sure; collect more data."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "With only three crosses, a pattern can happen by chance. **More data** is needed before he can be confident. A scatter graph is still the right graph for the question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "sg34-enough-plants",
+      "type": "mcq",
+      "stem_md": "Two students predict the time it takes to walk to school from the distance. Aya has a scatter graph of $6$ students; Omar has one of $60$ students. Both show the same type of correlation. Whose prediction would you be more confident in?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both the same, because the correlation is the same type"
+        },
+        {
+          "id": "b",
+          "text_md": "Aya's, because fewer crosses are easier to read"
+        },
+        {
+          "id": "c",
+          "text_md": "Omar's, because it is based on more data"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither, because a line of best fit cannot be used to predict"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The more data, the better the line of best fit shows the real relationship. So **Omar's** prediction is the one to be more confident in.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
     }
   ],
   "quiz": {
@@ -1095,51 +1366,51 @@
         "slot": 1
       },
       {
-        "ref": "rd14-negative-correlation",
+        "ref": "sg29-crosses-class",
         "slot": 2
+      },
+      {
+        "ref": "sg30-crosses-films",
+        "slot": 2
+      },
+      {
+        "ref": "sg31-crosses-shops",
+        "slot": 2
+      },
+      {
+        "ref": "rd14-negative-correlation",
+        "slot": 3
       },
       {
         "ref": "sg03-describe-revision",
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "sg04-describe-shoe",
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "sg05-data-temp-drinks",
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "sg06-data-age-value",
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "sg07-data-height-score",
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "sg08-strong",
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "sg09-weak",
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "sg10-strength-meaning",
-        "slot": 4
-      },
-      {
-        "ref": "sg11-est-revision",
-        "slot": 5
-      },
-      {
-        "ref": "sg12-est-temp",
-        "slot": 5
-      },
-      {
-        "ref": "sg13-est-scooter",
         "slot": 5
       },
       {
@@ -1155,28 +1426,76 @@
         "slot": 6
       },
       {
-        "ref": "sg17-outside-fish",
+        "ref": "sg11-est-revision",
         "slot": 7
+      },
+      {
+        "ref": "sg12-est-temp",
+        "slot": 7
+      },
+      {
+        "ref": "sg13-est-scooter",
+        "slot": 7
+      },
+      {
+        "ref": "sg23-back-puzzle",
+        "slot": 8
+      },
+      {
+        "ref": "sg24-back-dog",
+        "slot": 8
+      },
+      {
+        "ref": "sg25-back-stall",
+        "slot": 8
+      },
+      {
+        "ref": "sg26-odd-dog",
+        "slot": 9
+      },
+      {
+        "ref": "sg27-odd-candle",
+        "slot": 9
+      },
+      {
+        "ref": "sg28-odd-piano",
+        "slot": 9
+      },
+      {
+        "ref": "sg17-outside-fish",
+        "slot": 10
       },
       {
         "ref": "sg18-outside-bird",
-        "slot": 7
+        "slot": 10
       },
       {
         "ref": "sg19-outside-cars",
-        "slot": 7
+        "slot": 10
       },
       {
         "ref": "sg20-cause-foot",
-        "slot": 8
+        "slot": 11
       },
       {
         "ref": "sg21-cause-icecream",
-        "slot": 8
+        "slot": 11
       },
       {
         "ref": "sg22-cause-phones",
-        "slot": 8
+        "slot": 11
+      },
+      {
+        "ref": "sg32-enough-data",
+        "slot": 12
+      },
+      {
+        "ref": "sg33-enough-lights",
+        "slot": 12
+      },
+      {
+        "ref": "sg34-enough-plants",
+        "slot": 12
       }
     ]
   }

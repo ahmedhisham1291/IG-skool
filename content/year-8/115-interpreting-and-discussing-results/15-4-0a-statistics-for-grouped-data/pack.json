@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Statistics for grouped data",
     "summary": "Estimate the mean and find the modal class of grouped data.",
-    "notes_md": "## Remember\n\nFor grouped data, estimate the mean with the **midpoints**: add each midpoint times its frequency, then divide by the total frequency.\n\n## Key points\n\n- Modal class interval: the class with the greatest frequency.\n- The median is in the class that holds the middle value.\n- Estimate of the range: highest possible value minus lowest possible value.\n- These are estimates, because the single values are not known.\n\n## Example\n\n${0 \\le t < 10}$: $4$ and ${10 \\le t < 20}$: $6$. Midpoints $5$ and $15$: ${(5 \\times 4 + 15 \\times 6) \\div 10 = 11}$.\n\n## Watch out\n\nDivide by the total frequency, not by the number of classes.",
+    "notes_md": "## Remember\n\nFor grouped data, estimate the mean with the **midpoints**: add each midpoint times its frequency, then divide by the total frequency.\n\n## Key points\n\n- Modal class interval: the class with the greatest frequency.\n- The median is in the class that holds the middle value.\n- Estimate of the range: highest possible value minus lowest possible value.\n- They are estimates: the single values are not known.\n- To compare two sets, use the mean and the range.\n\n## Example\n\n${0 \\le t < 10}$: $4$ and ${10 \\le t < 20}$: $6$. Midpoints $5$ and $15$: ${(5 \\times 4 + 15 \\times 6) \\div 10 = 11}$.\n\n## Watch out\n\nDivide by the total frequency, not by the number of classes.",
     "mistakes": [
       {
         "wrong_md": "Use the start of each class: ${0 \\times 4 + 10 \\times 6}$.",
@@ -57,29 +57,29 @@
     {
       "ref": "gd02-modal-mass",
       "type": "mcq",
-      "stem_md": "The frequency table shows the masses, $m$ kg, of the members of a rowing club.\n\n- $50 \\le m < 60$: $6$\n- $60 \\le m < 70$: $10$\n- $70 \\le m < 80$: $18$\n- $80 \\le m < 90$: $6$\n\nWhich is the modal class interval?",
+      "stem_md": "The frequency table shows the masses, $m$ kg, of the members of a rowing club.\n\n- $50 < m \\le 60$: $6$\n- $60 < m \\le 70$: $10$\n- $70 < m \\le 80$: $18$\n- $80 < m \\le 90$: $6$\n\nWhich is the modal class interval?",
       "options": [
         {
           "id": "a",
-          "text_md": "$50 \\le m < 60$"
+          "text_md": "$50 < m \\le 60$"
         },
         {
           "id": "b",
-          "text_md": "$60 \\le m < 70$"
+          "text_md": "$60 < m \\le 70$"
         },
         {
           "id": "c",
-          "text_md": "$70 \\le m < 80$"
+          "text_md": "$70 < m \\le 80$"
         },
         {
           "id": "d",
-          "text_md": "$80 \\le m < 90$"
+          "text_md": "$80 < m \\le 90$"
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "The modal class interval is the class with the **greatest frequency**: $70 \\le m < 80$, with $18$.",
+      "solution_md": "The modal class interval is the class with the **greatest frequency**: $70 < m \\le 80$, with $18$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "mode", "grouped data", "averages"]
@@ -147,7 +147,7 @@
     {
       "ref": "gd05-median-travel",
       "type": "mcq",
-      "stem_md": "The frequency table shows how long, $t$ minutes, students took to get to school.\n\n- $0 \\le t < 15$: $12$\n- $15 \\le t < 30$: $10$\n- $30 \\le t < 45$: $5$\n- $45 \\le t < 60$: $3$\n\nWhich class interval holds the median?",
+      "stem_md": "The frequency table shows how long, $t$ minutes, students took to finish a crossword.\n\n- $0 \\le t < 15$: $12$\n- $15 \\le t < 30$: $10$\n- $30 \\le t < 45$: $5$\n- $45 \\le t < 60$: $3$\n\nWhich class interval holds the median?",
       "options": [
         {
           "id": "a",
@@ -177,29 +177,29 @@
     {
       "ref": "gd06-median-bags",
       "type": "mcq",
-      "stem_md": "The frequency table shows the masses, $m$ kg, of the school bags in a class.\n\n- $2 \\le m < 4$: $4$\n- $4 \\le m < 6$: $11$\n- $6 \\le m < 8$: $8$\n- $8 \\le m < 10$: $2$\n\nWhich class interval holds the median?",
+      "stem_md": "The frequency table shows the masses, $m$ kg, of the school bags in a class.\n\n- $2 < m \\le 4$: $4$\n- $4 < m \\le 6$: $11$\n- $6 < m \\le 8$: $8$\n- $8 < m \\le 10$: $2$\n\nWhich class interval holds the median?",
       "options": [
         {
           "id": "a",
-          "text_md": "$2 \\le m < 4$"
+          "text_md": "$2 < m \\le 4$"
         },
         {
           "id": "b",
-          "text_md": "$4 \\le m < 6$"
+          "text_md": "$4 < m \\le 6$"
         },
         {
           "id": "c",
-          "text_md": "$6 \\le m < 8$"
+          "text_md": "$6 < m \\le 8$"
         },
         {
           "id": "d",
-          "text_md": "$8 \\le m < 10$"
+          "text_md": "$8 < m \\le 10$"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "There are $25$ values, so the median is the $13$th value.\n\nRunning totals of the frequencies: $4$, $15$, $23$, $25$. The $13$th value is in **$4 \\le m < 6$**.",
+      "solution_md": "There are $25$ values, so the median is the $13$th value.\n\nRunning totals of the frequencies: $4$, $15$, $23$, $25$. The $13$th value is in **$4 < m \\le 6$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "multi-step", "median", "grouped data", "averages"]
@@ -246,21 +246,20 @@
     {
       "ref": "gd10-mean-wait",
       "type": "numeric",
-      "stem_md": "The frequency table shows how long, $t$ minutes, customers waited at a phone shop.\n\n- $0 \\le t < 10$: $6$\n- $10 \\le t < 20$: $15$\n- $20 \\le t < 30$: $11$\n- $30 \\le t < 40$: $8$\n\nWork out an estimate of the mean. Give the exact value; do not round.",
+      "stem_md": "The frequency table shows how long, $t$ minutes, customers waited at a phone shop.\n\n- $0 \\le t < 10$: $6$\n- $10 \\le t < 20$: $15$\n- $20 \\le t < 30$: $11$\n- $30 \\le t < 40$: $8$\n\nWork out an estimate of the mean. Give your answer correct to the nearest minute.",
       "answer_key": {
-        "value": 20.25,
-        "units": ["minutes"],
-        "allow_fraction": true
+        "value": 20,
+        "units": ["minutes"]
       },
-      "solution_md": "Use the midpoint of each class: $5$, $15$, $25$, $35$.\n\nMultiply each midpoint by its frequency and add: $5 \\times 6 + 15 \\times 15 + 25 \\times 11 + 35 \\times 8 = 810$.\n\nDivide by the total frequency, $40$: $810 \\div 40 = 20.25$. The estimate of the mean is **$20.25$** minutes.\n\nDividing by the number of classes ($4$) is the usual mistake.",
+      "solution_md": "The midpoints are $5$, $15$, $25$, $35$.\n\nMultiply each midpoint by its frequency and add: $5 \\times 6 + 15 \\times 15 + 25 \\times 11 + 35 \\times 8 = 810$.\n\nDivide by the total frequency, $40$: $810 \\div 40 = 20.25$. Correct to the nearest minute, the estimate of the mean is **$20$** minutes.\n\nDividing by the number of classes ($4$) is the usual mistake.",
       "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "mean", "grouped data", "averages"]
+      "calculator": true,
+      "tags": ["level-2", "reasoning", "mean", "multi-step", "grouped data", "averages"]
     },
     {
       "ref": "gd11-mean-mass",
       "type": "numeric",
-      "stem_md": "The frequency table shows the masses, $m$ kg, of the members of a rowing club.\n\n- $50 \\le m < 60$: $6$\n- $60 \\le m < 70$: $10$\n- $70 \\le m < 80$: $18$\n- $80 \\le m < 90$: $6$\n\nWork out an estimate of the mean.",
+      "stem_md": "The frequency table shows the masses, $m$ kg, of the members of a rowing club.\n\n- $50 < m \\le 60$: $6$\n- $60 < m \\le 70$: $10$\n- $70 < m \\le 80$: $18$\n- $80 < m \\le 90$: $6$\n\nWork out an estimate of the mean.",
       "answer_key": {
         "value": 71,
         "units": ["kg"]
@@ -273,16 +272,15 @@
     {
       "ref": "gd12-mean-phone",
       "type": "numeric",
-      "stem_md": "The frequency table shows the hours, $t$, that some students spent on their phones on Saturday.\n\n- $0 \\le t < 2$: $3$\n- $2 \\le t < 4$: $7$\n- $4 \\le t < 6$: $10$\n- $6 \\le t < 8$: $5$\n\nWork out an estimate of the mean. Give the exact value; do not round.",
+      "stem_md": "The frequency table shows the hours, $t$, that some students spent on their phones on Saturday.\n\n- $0 \\le t < 2$: $3$\n- $2 \\le t < 4$: $7$\n- $4 \\le t < 6$: $10$\n- $6 \\le t < 8$: $5$\n\nWork out an estimate of the mean. Give your answer correct to one decimal place.",
       "answer_key": {
-        "value": 4.36,
-        "units": ["hours"],
-        "allow_fraction": true
+        "value": 4.4,
+        "units": ["hours"]
       },
-      "solution_md": "Use the midpoint of each class: $1$, $3$, $5$, $7$.\n\nMultiply each midpoint by its frequency and add: $1 \\times 3 + 3 \\times 7 + 5 \\times 10 + 7 \\times 5 = 109$.\n\nDivide by the total frequency, $25$: $109 \\div 25 = 4.36$. The estimate of the mean is **$4.36$** hours.\n\nDividing by the number of classes ($4$) is the usual mistake.",
+      "solution_md": "The midpoints are $1$, $3$, $5$, $7$.\n\nMultiply each midpoint by its frequency and add: $1 \\times 3 + 3 \\times 7 + 5 \\times 10 + 7 \\times 5 = 109$.\n\nDivide by the total frequency, $25$: $109 \\div 25 = 4.36$. Correct to one decimal place, the estimate of the mean is **$4.4$** hours.\n\nDividing by the number of classes ($4$) is the usual mistake.",
       "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "mean", "grouped data", "averages"]
+      "calculator": true,
+      "tags": ["level-2", "reasoning", "mean", "multi-step", "grouped data", "averages"]
     },
     {
       "ref": "gd13-range-height",
@@ -300,7 +298,7 @@
     {
       "ref": "gd14-range-travel",
       "type": "numeric",
-      "stem_md": "The frequency table shows how long, $t$ minutes, students took to get to school.\n\n- $0 \\le t < 15$: $12$\n- $15 \\le t < 30$: $10$\n- $30 \\le t < 45$: $5$\n- $45 \\le t < 60$: $3$\n\nWork out an estimate of the range, in minutes.",
+      "stem_md": "The frequency table shows how long, $t$ minutes, students took to finish a crossword.\n\n- $0 \\le t < 15$: $12$\n- $15 \\le t < 30$: $10$\n- $30 \\le t < 45$: $5$\n- $45 \\le t < 60$: $3$\n\nWork out an estimate of the range, in minutes.",
       "answer_key": {
         "value": 60,
         "units": ["minutes"]
@@ -313,7 +311,7 @@
     {
       "ref": "gd15-range-bags",
       "type": "numeric",
-      "stem_md": "The frequency table shows the masses, $m$ kg, of the school bags in a class.\n\n- $2 \\le m < 4$: $4$\n- $4 \\le m < 6$: $11$\n- $6 \\le m < 8$: $8$\n- $8 \\le m < 10$: $2$\n\nWork out an estimate of the range, in kg.",
+      "stem_md": "The frequency table shows the masses, $m$ kg, of the school bags in a class.\n\n- $2 < m \\le 4$: $4$\n- $4 < m \\le 6$: $11$\n- $6 < m \\le 8$: $8$\n- $8 < m \\le 10$: $2$\n\nWork out an estimate of the range, in kg.",
       "answer_key": {
         "value": 8,
         "units": ["kg"]
@@ -386,51 +384,50 @@
     {
       "ref": "gd18-midpoint-stands",
       "type": "mcq",
-      "stem_md": "To estimate the mean of grouped data, you multiply each midpoint by its frequency. What does this take each value in a class to be?",
+      "stem_md": "Why can you only write the class interval where the median lies, and not its exact value, for grouped data?",
       "options": [
         {
           "id": "a",
-          "text_md": "The start of its class"
+          "text_md": "Because the single values in the class are not known"
         },
         {
           "id": "b",
-          "text_md": "The end of its class"
+          "text_md": "Because the median is always a midpoint"
         },
         {
           "id": "c",
-          "text_md": "The midpoint of its class"
+          "text_md": "Because the frequencies are rounded"
         },
         {
           "id": "d",
-          "text_md": "The modal class"
+          "text_md": "Because the total frequency is not known"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "a"
       },
-      "solution_md": "Each value in a class is taken to be the **midpoint** of its class, because the real values are not known. That is why the result is an **estimate** of the mean.",
+      "solution_md": "The table says how many values are in each class, but not what they are. So you can find the class that holds the middle value, not the value itself: **the single values are not known**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "grouped data", "averages"]
+      "tags": ["level-1", "fluency", "median", "explain", "grouped data", "averages"]
     },
     {
       "ref": "gd19-mean-height",
       "type": "numeric",
-      "stem_md": "The frequency table shows the heights, $h$ cm, of the players at a volleyball trial.\n\n- $150 \\le h < 160$: $5$\n- $160 \\le h < 170$: $12$\n- $170 \\le h < 180$: $16$\n- $180 \\le h < 190$: $7$\n\nWork out an estimate of the mean. Give the exact value; do not round.",
+      "stem_md": "The frequency table shows the heights, $h$ cm, of the players at a volleyball trial.\n\n- $150 \\le h < 160$: $5$\n- $160 \\le h < 170$: $12$\n- $170 \\le h < 180$: $16$\n- $180 \\le h < 190$: $7$\n\nWork out an estimate of the mean. Give your answer correct to the nearest centimetre.",
       "answer_key": {
-        "value": 171.25,
-        "units": ["cm"],
-        "allow_fraction": true
+        "value": 171,
+        "units": ["cm"]
       },
-      "solution_md": "Use the midpoint of each class: $155$, $165$, $175$, $185$.\n\nMultiply each midpoint by its frequency and add: $155 \\times 5 + 165 \\times 12 + 175 \\times 16 + 185 \\times 7 = 6850$.\n\nDivide by the total frequency, $40$: $6850 \\div 40 = 171.25$. The estimate of the mean is **$171.25$** cm.\n\nDividing by the number of classes ($4$) is the usual mistake.",
+      "solution_md": "The midpoints are $155$, $165$, $175$, $185$.\n\nMultiply each midpoint by its frequency and add: $155 \\times 5 + 165 \\times 12 + 175 \\times 16 + 185 \\times 7 = 6850$.\n\nDivide by the total frequency, $40$: $6850 \\div 40 = 171.25$. Correct to the nearest centimetre, the estimate of the mean is **$171$** cm.\n\nDividing by the number of classes ($4$) is the usual mistake.",
       "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "mean", "grouped data", "averages"]
+      "calculator": true,
+      "tags": ["level-2", "reasoning", "mean", "multi-step", "grouped data", "averages"]
     },
     {
       "ref": "gd20-mean-travel",
       "type": "numeric",
-      "stem_md": "The frequency table shows how long, $t$ minutes, students took to get to school.\n\n- $0 \\le t < 15$: $12$\n- $15 \\le t < 30$: $10$\n- $30 \\le t < 45$: $5$\n- $45 \\le t < 60$: $3$\n\nWork out an estimate of the mean.",
+      "stem_md": "The frequency table shows how long, $t$ minutes, students took to finish a crossword.\n\n- $0 \\le t < 15$: $12$\n- $15 \\le t < 30$: $10$\n- $30 \\le t < 45$: $5$\n- $45 \\le t < 60$: $3$\n\nWork out an estimate of the mean.",
       "answer_key": {
         "value": 22,
         "units": ["minutes"]
@@ -443,37 +440,36 @@
     {
       "ref": "gd21-mean-bags",
       "type": "numeric",
-      "stem_md": "The frequency table shows the masses, $m$ kg, of the school bags in a class.\n\n- $2 \\le m < 4$: $4$\n- $4 \\le m < 6$: $11$\n- $6 \\le m < 8$: $8$\n- $8 \\le m < 10$: $2$\n\nWork out an estimate of the mean. Give the exact value; do not round.",
+      "stem_md": "The frequency table shows the masses, $m$ kg, of the school bags in a class.\n\n- $2 < m \\le 4$: $4$\n- $4 < m \\le 6$: $11$\n- $6 < m \\le 8$: $8$\n- $8 < m \\le 10$: $2$\n\nWork out an estimate of the mean. Give your answer correct to one decimal place.",
       "answer_key": {
-        "value": 5.64,
-        "units": ["kg"],
-        "allow_fraction": true
+        "value": 5.6,
+        "units": ["kg"]
       },
-      "solution_md": "Use the midpoint of each class: $3$, $5$, $7$, $9$.\n\nMultiply each midpoint by its frequency and add: $3 \\times 4 + 5 \\times 11 + 7 \\times 8 + 9 \\times 2 = 141$.\n\nDivide by the total frequency, $25$: $141 \\div 25 = 5.64$. The estimate of the mean is **$5.64$** kg.\n\nDividing by the number of classes ($4$) is the usual mistake.",
+      "solution_md": "The midpoints are $3$, $5$, $7$, $9$.\n\nMultiply each midpoint by its frequency and add: $3 \\times 4 + 5 \\times 11 + 7 \\times 8 + 9 \\times 2 = 141$.\n\nDivide by the total frequency, $25$: $141 \\div 25 = 5.64$. Correct to one decimal place, the estimate of the mean is **$5.6$** kg.\n\nDividing by the number of classes ($4$) is the usual mistake.",
       "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "mean", "grouped data", "averages"]
+      "calculator": true,
+      "tags": ["level-2", "reasoning", "mean", "multi-step", "grouped data", "averages"]
     },
     {
       "ref": "gd22-mistake-start",
       "type": "mcq",
-      "stem_md": "The frequency table shows the masses, $m$ kg, of the members of a judo club.\n\n- $40 \\le m < 50$: $4$\n- $50 \\le m < 60$: $9$\n- $60 \\le m < 70$: $12$\n- $70 \\le m < 80$: $5$\n\nMona estimates the mean as $56$ kg. She multiplied the start of each class by its frequency. Which statement is correct?",
+      "stem_md": "The frequency table shows the masses, $m$ kg, of the members of a judo club.\n\n- $40 \\le m < 50$: $4$\n- $50 \\le m < 60$: $9$\n- $60 \\le m < 70$: $12$\n- $70 \\le m < 80$: $5$\n\nNoha estimates the mean as $56$ kg. She multiplied the start of each class by its frequency. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Mona is right."
+          "text_md": "Noha is right."
         },
         {
           "id": "b",
-          "text_md": "Mona is wrong: use the midpoint of each class; the estimate is $61$ kg."
+          "text_md": "Noha is wrong: use the midpoint of each class; the estimate is $61$ kg."
         },
         {
           "id": "c",
-          "text_md": "Mona is wrong: the mean of grouped data cannot be estimated."
+          "text_md": "Noha is wrong: the mean of grouped data cannot be estimated."
         },
         {
           "id": "d",
-          "text_md": "Mona is wrong: the estimate is the midpoint of the modal class."
+          "text_md": "Noha is wrong: the estimate is the midpoint of the modal class."
         }
       ],
       "answer_key": {
@@ -487,23 +483,23 @@
     {
       "ref": "gd23-mistake-classes",
       "type": "mcq",
-      "stem_md": "The frequency table shows how long, $t$ minutes, people queued at a ticket office.\n\n- $0 \\le t < 5$: $7$\n- $5 \\le t < 10$: $12$\n- $10 \\le t < 15$: $9$\n- $15 \\le t < 20$: $2$\n\nAli estimates the mean as $63.75$ minutes. He divided the total by the number of classes. Which statement is correct?",
+      "stem_md": "The frequency table shows how long, $t$ minutes, people queued at a ticket office.\n\n- $0 \\le t < 5$: $7$\n- $5 \\le t < 10$: $12$\n- $10 \\le t < 15$: $9$\n- $15 \\le t < 20$: $2$\n\nEslam estimates the mean as $63.75$ minutes. He divided the total by the number of classes. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Ali is right."
+          "text_md": "Eslam is right."
         },
         {
           "id": "b",
-          "text_md": "Ali is wrong: divide by the total frequency; the estimate is $8.5$ minutes."
+          "text_md": "Eslam is wrong: divide by the total frequency; the estimate is $8.5$ minutes."
         },
         {
           "id": "c",
-          "text_md": "Ali is wrong: the mean of grouped data cannot be estimated."
+          "text_md": "Eslam is wrong: the mean of grouped data cannot be estimated."
         },
         {
           "id": "d",
-          "text_md": "Ali is wrong: the estimate is the midpoint of the modal class."
+          "text_md": "Eslam is wrong: the estimate is the midpoint of the modal class."
         }
       ],
       "answer_key": {
@@ -517,32 +513,32 @@
     {
       "ref": "gd24-mistake-start-b",
       "type": "mcq",
-      "stem_md": "The frequency table shows the heights, $h$ cm, of the students in a dance group.\n\n- $140 \\le h < 150$: $3$\n- $150 \\le h < 160$: $8$\n- $160 \\le h < 170$: $10$\n- $170 \\le h < 180$: $4$\n\nSalma estimates the mean as $156$ cm. She multiplied the start of each class by its frequency. Which statement is correct?",
+      "stem_md": "The frequency table shows the lengths, $l$ cm, of the scarves on a market stall.\n\n- $100 \\le l < 110$: $3$\n- $110 \\le l < 120$: $8$\n- $120 \\le l < 130$: $10$\n- $130 \\le l < 140$: $4$\n\nTalia estimates the mean as $116$ cm. She multiplied the start of each class by its frequency. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Salma is right."
+          "text_md": "Talia is wrong: the mean of grouped data cannot be estimated."
         },
         {
           "id": "b",
-          "text_md": "Salma is wrong: use the midpoint of each class; the estimate is $161$ cm."
+          "text_md": "Talia is wrong: use the midpoint of each class; the estimate is $121$ cm."
         },
         {
           "id": "c",
-          "text_md": "Salma is wrong: the mean of grouped data cannot be estimated."
+          "text_md": "Talia is wrong: the estimate is the midpoint of the modal class."
         },
         {
           "id": "d",
-          "text_md": "Salma is wrong: the estimate is the midpoint of the modal class."
+          "text_md": "Talia is right."
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The start of a class is its smallest possible value, so using it makes the estimate too small. Use the **midpoints** $145$, $155$, $165$, $175$.\n\n$4025 \\div 25 = 161$, so the estimate is **$161$** cm.",
+      "solution_md": "The start of a class is its smallest possible value, so using it makes the estimate too small. Use the **midpoints** $105$, $115$, $125$, $135$.\n\n$3025 \\div 25 = 121$, so the estimate is **$121$** cm.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "mean", "grouped data", "averages"]
+      "tags": ["level-3", "reasoning", "find the mistake", "mean", "grouped data", "averages"]
     },
     {
       "ref": "x15-gd-modal-gym",
@@ -680,7 +676,7 @@
     {
       "ref": "x15-gd-mean-calls",
       "type": "numeric",
-      "stem_md": "The frequency table shows how long, $t$ minutes, calls to a help line lasted.\n\n- $0 \\le t < 4$: $10$\n- $4 \\le t < 8$: $16$\n- $8 \\le t < 12$: $9$\n- $12 \\le t < 16$: $5$\n\nWork out an estimate of the mean. Give the exact value; do not round.",
+      "stem_md": "The frequency table shows how long, $t$ minutes, calls to a help line lasted.\n\n- $0 \\le t < 4$: $10$\n- $4 \\le t < 8$: $16$\n- $8 \\le t < 12$: $9$\n- $12 \\le t < 16$: $5$\n\nWork out an estimate of the mean.",
       "answer_key": {
         "value": 6.9,
         "units": ["minutes"],
@@ -718,41 +714,15 @@
       "tags": ["level-1", "fluency", "range", "grouped data", "averages"]
     },
     {
-      "ref": "x15-gd-total-pool",
-      "type": "numeric",
-      "stem_md": "The frequency table shows the minutes, $t$, that people spent at a swimming pool on one visit.\n\n- $0 \\le t < 30$: $4$\n- $30 \\le t < 60$: $11$\n- $60 \\le t < 90$: $9$\n- $90 \\le t < 120$: $6$\n\nUsing the midpoints, estimate the total of all the values, in minutes.",
-      "answer_key": {
-        "value": 1860,
-        "units": ["minutes"]
-      },
-      "solution_md": "Each class's values are taken to be at its midpoint: $15$, $45$, $75$, $105$.\n\n$15 \\times 4 + 45 \\times 11 + 75 \\times 9 + 105 \\times 6 = 1860$, so about **$1860$** minutes.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "mean", "grouped data", "averages"]
-    },
-    {
-      "ref": "x15-gd-total-family",
-      "type": "numeric",
-      "stem_md": "The frequency table shows how long, $t$ minutes, the calls a family made in one month lasted.\n\n- $0 \\le t < 6$: $8$\n- $6 \\le t < 12$: $12$\n- $12 \\le t < 18$: $5$\n- $18 \\le t < 24$: $3$\n\nUsing the midpoints, estimate the total of all the values, in minutes.",
-      "answer_key": {
-        "value": 270,
-        "units": ["minutes"]
-      },
-      "solution_md": "Each class's values are taken to be at its midpoint: $3$, $9$, $15$, $21$.\n\n$3 \\times 8 + 9 \\times 12 + 15 \\times 5 + 21 \\times 3 = 270$, so about **$270$** minutes.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "mean", "grouped data", "averages"]
-    },
-    {
       "ref": "x15-gd-meandiff-hospitals",
       "type": "numeric",
-      "stem_md": "Two hospitals recorded how long, $t$ minutes, patients waited.\n\n- Hospital A: $0 \\le t < 10$: $5$; $10 \\le t < 20$: $20$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n- Hospital B: $0 \\le t < 10$: $15$; $10 \\le t < 20$: $10$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n\nUsing estimates of the means, how many minutes longer is the average at one than at the other?",
+      "stem_md": "Two ferry stations recorded how long, $t$ minutes, passengers waited.\n\n- Station A: $0 \\le t < 10$: $5$; $10 \\le t < 20$: $20$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n- Station B: $0 \\le t < 10$: $15$; $10 \\le t < 20$: $10$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n\nUsing estimates of the means, how many minutes longer is the average at one than at the other?",
       "answer_key": {
         "value": 2.5,
         "units": ["minutes", "more", "more minutes", "minutes more", "longer", "minutes longer"],
         "allow_fraction": true
       },
-      "solution_md": "Estimate each mean with the midpoints $5$, $15$, $25$, $35$.\n\nHospital A: $750 \\div 40 = 18.75$. Hospital B: $650 \\div 40 = 16.25$.\n\n$18.75 - 16.25 = 2.5$, so about **$2.5$** minutes.",
+      "solution_md": "Estimate each mean with the midpoints $5$, $15$, $25$, $35$.\n\nStation A: $750 \\div 40 = 18.75$. Station B: $650 \\div 40 = 16.25$.\n\n$18.75 - 16.25 = 2.5$, so about **$2.5$** minutes.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "two sets of data", "grouped data", "averages"]
@@ -774,23 +744,23 @@
     {
       "ref": "x15-gd-mistake-fish",
       "type": "mcq",
-      "stem_md": "The frequency table shows the lengths, $l$ cm, of fish caught on a fishing trip.\n\n- $10 \\le l < 15$: $9$\n- $15 \\le l < 20$: $14$\n- $20 \\le l < 25$: $6$\n- $25 \\le l < 30$: $3$\n- $30 \\le l < 35$: $2$\n- $35 \\le l < 40$: $1$\n\nKareem estimates the mean as $112.92$ cm. He divided the total by the number of classes. Which statement is correct?",
+      "stem_md": "The frequency table shows the lengths, $l$ cm, of fish caught on a fishing trip.\n\n- $10 \\le l < 15$: $9$\n- $15 \\le l < 20$: $14$\n- $20 \\le l < 25$: $6$\n- $25 \\le l < 30$: $3$\n- $30 \\le l < 35$: $2$\n- $35 \\le l < 40$: $1$\n\nYassir estimates the mean as $112.92$ cm. He divided the total by the number of classes. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Kareem is right."
+          "text_md": "Yassir is right."
         },
         {
           "id": "b",
-          "text_md": "Kareem is wrong: divide by the total frequency; the estimate is $19.36$ cm."
+          "text_md": "Yassir is wrong: divide by the total frequency; the estimate is $19.36$ cm."
         },
         {
           "id": "c",
-          "text_md": "Kareem is wrong: the mean of grouped data cannot be estimated."
+          "text_md": "Yassir is wrong: the mean of grouped data cannot be estimated."
         },
         {
           "id": "d",
-          "text_md": "Kareem is wrong: the estimate is the midpoint of the modal class."
+          "text_md": "Yassir is wrong: the estimate is the midpoint of the modal class."
         }
       ],
       "answer_key": {
@@ -830,6 +800,349 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "mean", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd25-mean-music",
+      "type": "numeric",
+      "stem_md": "The frequency table shows how long, $t$ minutes, some students practised music one evening.\n\n- $0 < t \\le 20$: $4$\n- $20 < t \\le 40$: $9$\n- $40 < t \\le 60$: $5$\n- $60 < t \\le 80$: $2$\n\nWork out an estimate of the mean.",
+      "answer_key": {
+        "value": 35,
+        "units": ["minutes"]
+      },
+      "solution_md": "The midpoints are $10$, $30$, $50$, $70$.\n\nMultiply each midpoint by its frequency and add: $10 \\times 4 + 30 \\times 9 + 50 \\times 5 + 70 \\times 2 = 700$.\n\nDivide by the total frequency, $20$: $700 \\div 20 = 35$. The estimate of the mean is **$35$** minutes.\n\nDividing by the number of classes ($4$) is the usual mistake.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mean", "multi-step", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd26-smallest-value",
+      "type": "mcq",
+      "stem_md": "To estimate a mean, Hussein multiplies the **smallest** value in each class interval by its frequency, instead of the midpoint. What happens to his estimate?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is better, because the smallest value is exact."
+        },
+        {
+          "id": "b",
+          "text_md": "It is too large, because the classes are wide."
+        },
+        {
+          "id": "c",
+          "text_md": "It is too small, because most values in a class are greater than its smallest value."
+        },
+        {
+          "id": "d",
+          "text_md": "It does not change, because the frequencies are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The values in a class are spread from its smallest to its greatest value. Taking every one of them to be the smallest makes the total, and so the mean, **too small**. The midpoint is fair to the whole class.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "mean", "explain", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd27-greatest-value",
+      "type": "mcq",
+      "stem_md": "To estimate a mean, Hadeer multiplies the **greatest** value in each class interval by its frequency, instead of the midpoint. What happens to her estimate?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is too large, because most values in a class are less than its greatest value."
+        },
+        {
+          "id": "b",
+          "text_md": "It is too small, because the last class is left out."
+        },
+        {
+          "id": "c",
+          "text_md": "It is better, because it counts every value."
+        },
+        {
+          "id": "d",
+          "text_md": "It does not change, because the frequencies are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The values in a class are spread from its smallest to its greatest value. Taking every one of them to be the greatest makes the total, and so the mean, **too large**. The midpoint is fair to the whole class.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "mean", "explain", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd28-both-ends",
+      "type": "mcq",
+      "stem_md": "Youssef estimates the mean of a grouped frequency table in three ways and gets $18$, $23$ and $28$ minutes. He used the smallest value, the midpoint and the greatest value of each class interval. Which is the best estimate, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$18$ minutes: the smallest value is the safest."
+        },
+        {
+          "id": "b",
+          "text_md": "None of them: grouped data has no mean."
+        },
+        {
+          "id": "c",
+          "text_md": "$28$ minutes: the greatest value counts everything."
+        },
+        {
+          "id": "d",
+          "text_md": "$23$ minutes: the midpoint is in the middle of the values each class can hold."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The smallest values give the smallest estimate, $18$ minutes, which is too small. The greatest values give $28$ minutes, which is too large.\n\nThe midpoints give **$23$ minutes**, in between: the best of the three.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "mean", "explain", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd29-compare-jumps",
+      "type": "mcq",
+      "stem_md": "Two schools recorded how far, $d$ m, their students threw a ball.\n\n- School P: $10 \\le d < 15$: $4$; $15 \\le d < 20$: $10$; $20 \\le d < 25$: $4$; $25 \\le d < 30$: $2$\n- School Q: $5 \\le d < 10$: $5$; $10 \\le d < 15$: $7$; $15 \\le d < 20$: $5$; $20 \\le d < 25$: $2$; $25 \\le d < 30$: $1$\n\nUse estimates of the mean and of the range to compare them. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "On average, School P has the longer throws, and School Q has more variation."
+        },
+        {
+          "id": "b",
+          "text_md": "On average, School Q has the longer throws, and School P has more variation."
+        },
+        {
+          "id": "c",
+          "text_md": "On average, School P has the longer throws, and School P has more variation."
+        },
+        {
+          "id": "d",
+          "text_md": "On average, School Q has the longer throws, and School Q has more variation."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "School P: modal class interval $15 \\le d < 20$; the median lies in $15 \\le d < 20$; estimate of the mean $370 \\div 20 = 18.5$ m; estimate of the range $30 - 10 = 20$ m.\n\nSchool Q: modal class interval $10 \\le d < 15$; the median lies in $10 \\le d < 15$; estimate of the mean $285 \\div 20 = 14.25$ m; estimate of the range $30 - 5 = 25$ m.\n\nSchool P has the higher mean, and School Q has the larger range, so: **on average, School P has the longer throws, and School Q has more variation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "multi-step", "two sets of data", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd30-compare-batteries",
+      "type": "mcq",
+      "stem_md": "A magazine tested how long, $t$ hours, the batteries of two brands of headphones lasted.\n\n- Brand V: $10 \\le t < 14$: $3$; $14 \\le t < 18$: $5$; $18 \\le t < 22$: $8$; $22 \\le t < 26$: $4$\n- Brand W: $10 \\le t < 14$: $2$; $14 \\le t < 18$: $5$; $18 \\le t < 22$: $7$; $22 \\le t < 26$: $4$; $26 \\le t < 30$: $2$\n\nUse estimates of the mean and of the range to compare them. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "On average, Brand W has the longer battery life, and Brand W has more variation."
+        },
+        {
+          "id": "b",
+          "text_md": "On average, Brand W has the longer battery life, and Brand V has more variation."
+        },
+        {
+          "id": "c",
+          "text_md": "On average, Brand V has the longer battery life, and Brand W has more variation."
+        },
+        {
+          "id": "d",
+          "text_md": "On average, Brand V has the longer battery life, and Brand V has more variation."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Brand V: modal class interval $18 \\le t < 22$; the median lies in $18 \\le t < 22$; estimate of the mean $372 \\div 20 = 18.6$ hours; estimate of the range $26 - 10 = 16$ hours.\n\nBrand W: modal class interval $18 \\le t < 22$; the median lies in $18 \\le t < 22$; estimate of the mean $396 \\div 20 = 19.8$ hours; estimate of the range $30 - 10 = 20$ hours.\n\nBrand W has the higher mean and the larger range, so: **on average, Brand W has the longer battery life, and Brand W has more variation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "multi-step", "two sets of data", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd31-compare-steps",
+      "type": "mcq",
+      "stem_md": "Two groups recorded how long, $t$ minutes, they walked in a day.\n\n- Group R: $0 \\le t < 10$: $6$; $10 \\le t < 20$: $9$; $20 \\le t < 30$: $3$; $30 \\le t < 40$: $1$; $40 \\le t < 50$: $1$\n- Group S: $10 \\le t < 20$: $2$; $20 \\le t < 30$: $9$; $30 \\le t < 40$: $6$; $40 \\le t < 50$: $3$\n\nUse estimates of the mean and of the range to compare them. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "On average, Group R has the longer walks, and Group R has more variation."
+        },
+        {
+          "id": "b",
+          "text_md": "On average, Group S has the longer walks, and Group S has more variation."
+        },
+        {
+          "id": "c",
+          "text_md": "On average, Group S has the longer walks, and Group R has more variation."
+        },
+        {
+          "id": "d",
+          "text_md": "On average, Group R has the longer walks, and Group S has more variation."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Group R: modal class interval $10 \\le t < 20$; the median lies in $10 \\le t < 20$; estimate of the mean $320 \\div 20 = 16$ minutes; estimate of the range $50 - 0 = 50$ minutes.\n\nGroup S: modal class interval $20 \\le t < 30$; the median lies in $20 \\le t < 30$; estimate of the mean $600 \\div 20 = 30$ minutes; estimate of the range $50 - 10 = 40$ minutes.\n\nGroup S has the higher mean, and Group R has the larger range, so: **on average, Group S has the longer walks, and Group R has more variation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "multi-step", "two sets of data", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd32-prefer-barber",
+      "type": "mcq",
+      "stem_md": "Two barbers recorded how long, $t$ minutes, customers waited.\n\n- Barber M: $0 \\le t < 6$: $14$; $6 \\le t < 12$: $5$; $12 \\le t < 18$: $9$; $18 \\le t < 24$: $12$\n- Barber N: $0 \\le t < 6$: $4$; $6 \\le t < 12$: $22$; $12 \\le t < 18$: $12$; $18 \\le t < 24$: $2$\n\nWhich has the shorter waiting time on average, using estimates of the mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Barber M: about $10.8$ minutes, against about $11.85$ minutes."
+        },
+        {
+          "id": "b",
+          "text_md": "They are the same: both tables have the same classes."
+        },
+        {
+          "id": "c",
+          "text_md": "Barber N: about $10.8$ minutes, against about $11.85$ minutes."
+        },
+        {
+          "id": "d",
+          "text_md": "Barber M: its modal class interval comes first, so its mean must be smaller."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "With the midpoints $3$, $9$, $15$, $21$:\n\n- Barber M: $474 \\div 40 = 11.85$ minutes\n- Barber N: $432 \\div 40 = 10.8$ minutes\n\nSo **Barber N** has the shorter wait on average. Barber M has the lower modal class interval, but it also has many long waits, and these make its mean larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "multi-step", "two sets of data", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd33-prefer-bakery",
+      "type": "mcq",
+      "stem_md": "Two bakeries recorded how long, $t$ minutes, customers waited.\n\n- Bakery J: $0 \\le t < 4$: $2$; $4 \\le t < 8$: $12$; $8 \\le t < 12$: $5$; $12 \\le t < 16$: $1$\n- Bakery K: $0 \\le t < 4$: $8$; $4 \\le t < 8$: $2$; $8 \\le t < 12$: $4$; $12 \\le t < 16$: $6$\n\nWhich has the shorter waiting time on average, using estimates of the mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Bakery K: its modal class interval comes first, so its mean must be smaller."
+        },
+        {
+          "id": "b",
+          "text_md": "Bakery J: about $7$ minutes, against about $7.6$ minutes."
+        },
+        {
+          "id": "c",
+          "text_md": "Bakery K: about $7$ minutes, against about $7.6$ minutes."
+        },
+        {
+          "id": "d",
+          "text_md": "They are the same: both tables have the same classes."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "With the midpoints $2$, $6$, $10$, $14$:\n\n- Bakery J: $140 \\div 20 = 7$ minutes\n- Bakery K: $152 \\div 20 = 7.6$ minutes\n\nSo **Bakery J** has the shorter wait on average. Bakery K has the lower modal class interval, but it also has many long waits, and these make its mean larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "multi-step", "two sets of data", "grouped data", "averages"]
+    },
+    {
+      "ref": "gd34-prefer-ride",
+      "type": "mcq",
+      "stem_md": "Two rides at a theme park recorded how long, $t$ minutes, people queued.\n\n- The Rocket: $0 \\le t < 20$: $18$; $20 \\le t < 40$: $4$; $40 \\le t < 60$: $8$; $60 \\le t < 80$: $10$\n- The Wave: $0 \\le t < 20$: $10$; $20 \\le t < 40$: $20$; $40 \\le t < 60$: $8$; $60 \\le t < 80$: $2$\n\nWhich has the shorter waiting time on average, using estimates of the mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The Rocket: its modal class interval comes first, so its mean must be smaller."
+        },
+        {
+          "id": "b",
+          "text_md": "They are the same: both tables have the same classes."
+        },
+        {
+          "id": "c",
+          "text_md": "The Rocket: about $31$ minutes, against about $35$ minutes."
+        },
+        {
+          "id": "d",
+          "text_md": "The Wave: about $31$ minutes, against about $35$ minutes."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "With the midpoints $10$, $30$, $50$, $70$:\n\n- The Rocket: $1400 \\div 40 = 35$ minutes\n- The Wave: $1240 \\div 40 = 31$ minutes\n\nSo **The Wave** has the shorter wait on average. The Rocket has the lower modal class interval, but it also has many long waits, and these make its mean larger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "multi-step", "two sets of data", "grouped data", "averages"]
+    },
+    {
+      "ref": "x15-gd-compare-planes",
+      "type": "mcq",
+      "stem_md": "Two teams recorded how far, $d$ m, their paper planes flew.\n\n- Team K: $0 \\le d < 4$: $3$; $4 \\le d < 8$: $8$; $8 \\le d < 12$: $6$; $12 \\le d < 16$: $3$\n- Team L: $0 \\le d < 4$: $2$; $4 \\le d < 8$: $5$; $8 \\le d < 12$: $6$; $12 \\le d < 16$: $5$; $16 \\le d < 20$: $2$\n\nUse estimates of the mean and of the range to compare them. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "On average, Team L has the longer flights, and Team K has more variation."
+        },
+        {
+          "id": "b",
+          "text_md": "On average, Team K has the longer flights, and Team L has more variation."
+        },
+        {
+          "id": "c",
+          "text_md": "On average, Team K has the longer flights, and Team K has more variation."
+        },
+        {
+          "id": "d",
+          "text_md": "On average, Team L has the longer flights, and Team L has more variation."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Team K: modal class interval $4 \\le d < 8$; the median lies in $4 \\le d < 8$; estimate of the mean $156 \\div 20 = 7.8$ m; estimate of the range $16 - 0 = 16$ m.\n\nTeam L: modal class interval $8 \\le d < 12$; the median lies in $8 \\le d < 12$; estimate of the mean $200 \\div 20 = 10$ m; estimate of the range $20 - 0 = 20$ m.\n\nTeam L has the higher mean and the larger range, so: **on average, Team L has the longer flights, and Team L has more variation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "multi-step", "two sets of data", "grouped data", "averages"]
+    },
+    {
+      "ref": "x15-gd-compare-calls",
+      "type": "mcq",
+      "stem_md": "Two families recorded how long, $t$ minutes, their phone calls lasted.\n\n- Family E: $0 \\le t < 6$: $3$; $6 \\le t < 12$: $8$; $12 \\le t < 18$: $5$; $18 \\le t < 24$: $3$; $24 \\le t < 30$: $1$\n- Family F: $0 \\le t < 6$: $9$; $6 \\le t < 12$: $7$; $12 \\le t < 18$: $3$; $18 \\le t < 24$: $1$\n\nUse estimates of the mean and of the range to compare them. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "On average, Family F has the longer calls, and Family F has more variation."
+        },
+        {
+          "id": "b",
+          "text_md": "On average, Family E has the longer calls, and Family E has more variation."
+        },
+        {
+          "id": "c",
+          "text_md": "On average, Family F has the longer calls, and Family E has more variation."
+        },
+        {
+          "id": "d",
+          "text_md": "On average, Family E has the longer calls, and Family F has more variation."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Family E: modal class interval $6 \\le t < 12$; the median lies in $6 \\le t < 12$; estimate of the mean $246 \\div 20 = 12.3$ minutes; estimate of the range $30 - 0 = 30$ minutes.\n\nFamily F: modal class interval $0 \\le t < 6$; the median lies in $6 \\le t < 12$; estimate of the mean $156 \\div 20 = 7.8$ minutes; estimate of the range $24 - 0 = 24$ minutes.\n\nFamily E has the higher mean and the larger range, so: **on average, Family E has the longer calls, and Family E has more variation**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "multi-step", "two sets of data", "grouped data", "averages"]
     }
   ],
   "quiz": {
@@ -860,76 +1173,116 @@
         "slot": 2
       },
       {
-        "ref": "gd07-total-planes",
+        "ref": "gd13-range-height",
         "slot": 3
+      },
+      {
+        "ref": "gd14-range-travel",
+        "slot": 3
+      },
+      {
+        "ref": "gd15-range-bags",
+        "slot": 3
+      },
+      {
+        "ref": "gd07-total-planes",
+        "slot": 4
       },
       {
         "ref": "gd08-total-homework",
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "gd09-total-books",
-        "slot": 3
-      },
-      {
-        "ref": "gd10-mean-wait",
         "slot": 4
       },
       {
         "ref": "gd11-mean-mass",
-        "slot": 4
+        "slot": 5
+      },
+      {
+        "ref": "gd20-mean-travel",
+        "slot": 5
+      },
+      {
+        "ref": "gd25-mean-music",
+        "slot": 5
+      },
+      {
+        "ref": "gd10-mean-wait",
+        "slot": 6
       },
       {
         "ref": "gd12-mean-phone",
-        "slot": 4
-      },
-      {
-        "ref": "gd13-range-height",
-        "slot": 5
-      },
-      {
-        "ref": "gd14-range-travel",
-        "slot": 5
-      },
-      {
-        "ref": "gd15-range-bags",
-        "slot": 5
-      },
-      {
-        "ref": "gd16-why-estimate",
-        "slot": 6
-      },
-      {
-        "ref": "gd17-why-not-sure",
-        "slot": 6
-      },
-      {
-        "ref": "gd18-midpoint-stands",
         "slot": 6
       },
       {
         "ref": "gd19-mean-height",
-        "slot": 7
-      },
-      {
-        "ref": "gd20-mean-travel",
-        "slot": 7
+        "slot": 6
       },
       {
         "ref": "gd21-mean-bags",
+        "slot": 6
+      },
+      {
+        "ref": "gd16-why-estimate",
         "slot": 7
       },
       {
-        "ref": "gd22-mistake-start",
+        "ref": "gd17-why-not-sure",
+        "slot": 7
+      },
+      {
+        "ref": "gd18-midpoint-stands",
+        "slot": 7
+      },
+      {
+        "ref": "gd26-smallest-value",
         "slot": 8
+      },
+      {
+        "ref": "gd27-greatest-value",
+        "slot": 8
+      },
+      {
+        "ref": "gd28-both-ends",
+        "slot": 8
+      },
+      {
+        "ref": "gd22-mistake-start",
+        "slot": 9
       },
       {
         "ref": "gd23-mistake-classes",
-        "slot": 8
+        "slot": 9
       },
       {
         "ref": "gd24-mistake-start-b",
-        "slot": 8
+        "slot": 9
+      },
+      {
+        "ref": "gd29-compare-jumps",
+        "slot": 10
+      },
+      {
+        "ref": "gd30-compare-batteries",
+        "slot": 10
+      },
+      {
+        "ref": "gd31-compare-steps",
+        "slot": 10
+      },
+      {
+        "ref": "gd32-prefer-barber",
+        "slot": 11
+      },
+      {
+        "ref": "gd33-prefer-bakery",
+        "slot": 11
+      },
+      {
+        "ref": "gd34-prefer-ride",
+        "slot": 11
       }
     ]
   }
