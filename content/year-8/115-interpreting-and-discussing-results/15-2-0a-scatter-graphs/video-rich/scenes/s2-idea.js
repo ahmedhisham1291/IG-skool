@@ -95,9 +95,9 @@
       const card = (at, end, yr, hrs, up) =>
         g(
           W.fadeIn(t, at) * (1 - W.fadeIn(t, end)),
-          `<rect x="330" y="450" width="500" height="250" rx="24" fill="#F5F7FA" stroke="${W.LINE}" stroke-width="4"/>` +
-            HUD.T(370, 540, yr, { anchor: 'start', size: 62, fill: W.BRASS_D }) +
-            g(W.fadeIn(t, up), HUD.T(370, 640, hrs, { anchor: 'start', size: 62, fill: W.SKY_D })),
+          `<rect x="90" y="450" width="560" height="236" rx="24" fill="#F5F7FA" stroke="${W.LINE}" stroke-width="4"/>` +
+            HUD.T(134, 540, yr, { anchor: 'start', size: 62, fill: W.BRASS_D }) +
+            g(W.fadeIn(t, up), HUD.T(134, 636, hrs, { anchor: 'start', size: 62, fill: W.SKY_D })),
         );
       s += g(
         k1,
@@ -108,8 +108,8 @@
         size: 42,
         out: tPlot,
       });
-      s += ink(t, tPlot, 330, 500, '10 phones, 10 crosses', { j: 1, size: 60, out: tLook });
-      s += ink(t, tNoJoin, 330, 590, 'Do not join them.', {
+      s += ink(t, tPlot, 90, 500, '10 phones, 10 crosses', { j: 1, size: 60, out: tLook });
+      s += ink(t, tNoJoin, 90, 590, 'Do not join them.', {
         j: 1,
         size: 60,
         fill: W.RED_D,
