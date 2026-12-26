@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Complementary events lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .turn {
+        transition: transform 2.4s cubic-bezier(0.12, 0.7, 0.2, 1);
+        transform-box: view-box;
+        transform-origin: 180px 164px;
+      }
+      .answers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .answers .btn {
+        text-align: center;
+        font-size: 20px;
+      }
+      .tally {
+        text-align: center;
+        font-family: var(--font);
+        font-size: 18px;
+      }
+      .shelf-title {
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Complementary events<small>Year 8, Unit 13</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The prize wheel</h1>
+      <p class="intro">
+        Teta has a prize wheel at the Eid fair. The whole wheel is 1. Lift a slice off, and what is
+        left is "not" that slice. Fill the shelf with eight prizes. The last one is the giant camel!
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="slice" aria-selected="true">
+          <span class="n">Step 1</span>Lift
+        </button>
+        <button class="tab" role="tab" data-tab="lose" aria-selected="false">
+          <span class="n">Step 2</span>Not win
+        </button>
+        <button class="tab" role="tab" data-tab="gap" aria-selected="false">
+          <span class="n">Step 3</span>The gap
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free play
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="wheel"
+            viewBox="0 0 360 328"
+            role="group"
+            aria-label="The wheel"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="slice"><h2>Lift a slice off the wheel</h2></div>
+          <div data-panel="lose" hidden><h2>Omar lifted only one slice</h2></div>
+          <div data-panel="gap" hidden><h2>Some slices are not in the table</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden>
+            <h2>Make your own wheel</h2>
+            <p>Drag the round handle on the edge of the wheel. Then spin the arrow.</p>
+            <div id="setup"></div>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+          <h2 class="shelf-title">Prize shelf <span class="count" id="prizes"></span></h2>
+          <svg
+            class="scene"
+            id="shelf"
+            viewBox="0 0 360 66"
+            role="img"
+            aria-label="The prize shelf"
+          ></svg>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Complementary events</b
+            ><span class="f">One of them must happen, and they cannot both happen</span>
+          </li>
+          <li><b>P(gold)</b><span class="f">The probability of gold</span></li>
+          <li><b>A′</b><span class="f">Not A: everything on the wheel except A</span></li>
+          <li><b>The rule</b><span class="f">P(A′) = 1 − P(A)</span></li>
+          <li><b>Percentages</b><span class="f">The whole wheel is 100%</span></li>
+          <li>
+            <b>Three outcomes</b><span class="f">"Not win" is "draw or lose", not only "lose"</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var MINUS = Kit.MINUS;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        /* Every probability is a whole number of hundredths: [name, size, number shown].
+           `lift` is what the kid takes off; what stays on the wheel is the event asked for. */
+        var DATA = Kit.data({
+          steps: {
+            slice: {
+              unit: 'dec',
+              slices: [
+                ['gold', 15, 1],
+                ['green', 30, 1],
+                ['blue', 25, 0],
+                ['red', 20, 0],
+                ['purple', 10, 0],
+              ],
+              lift: ['gold'],
+              ask: 'not gold',
+              options: [15, 85, 95, 75],
+              goal: 'The arrow must stop somewhere, so the whole wheel is 1. Find the probability of not gold.',
+            },
+            lose: {
+              unit: 'dec',
+              slices: [
+                ['win', 50, 1],
+                ['draw', 20, 1],
+                ['lose', 30, 0],
+              ],
+              lift: ['win', 'draw'],
+              start: ['win'],
+              ask: 'lose',
+              options: [50, 70, 30, 40],
+              goal: 'The team can win, draw or lose. Omar lifted "win" and said: we lose with probability 0.5. Put him right.',
+            },
+            gap: {
+              unit: 'pct',
+              slices: [
+                ['red', 35, 1],
+                ['yellow', 15, 1],
+                ['pink', 30, 1],
+                ['others', 20, 0],
+              ],
+              lift: ['yellow'],
+              ask: 'not yellow',
+              options: [65, 85, 15, 95],
+              goal: 'The table shows only some balloons: red 35%, yellow 15%, pink 30%. They add up to 80%, so other colours fill the gap. Find the probability of not yellow.',
+            },
+          },
+          practice: [
+            {
+              unit: 'pct',
+              slices: [
+                ['not full', 62, 1],
+                ['full', 38, 0],
+              ],
+              lift: ['not full'],
+              ask: 'full',
+              options: [62, 48, 38, 28],
+              goal: 'The probability that the swing boat is not full is 62%. Find the probability that it is full.',
+            },
+            {
+              unit: 'dec',
+              slices: [
+                ['red', 31, 1],
+                ['blue', 24, 1],
+                ['green', 19, 0],
+                ['white', 26, 0],
+              ],
+              lift: ['blue'],
+              ask: 'not blue',
+              options: [76, 31, 86, 24],
+              goal: 'A new wheel with four colours. Find the probability of not blue.',
+            },
+            {
+              unit: 'dec',
+              slices: [
+                ['win', 45, 1],
+                ['draw', 15, 1],
+                ['lose', 40, 0],
+              ],
+              lift: ['win', 'draw'],
+              ask: 'lose',
+              options: [55, 40, 60, 85],
+              goal: 'A table football match: win, draw or lose. Find the probability of lose.',
+            },
+            {
+              unit: 'dec',
+              slices: [
+                ['win', 45, 1],
+                ['draw', 15, 1],
+                ['lose', 40, 1],
+              ],
+              lift: ['lose'],
+              ask: 'not lose',
+              options: [45, 40, 50, 60],
+              goal: 'The same match. You know "lose" now. Find the probability of not lose.',
+            },
+            {
+              unit: 'pct',
+              slices: [
+                ['stars', 28, 1],
+                ['moons', 12, 1],
+                ['hearts', 25, 1],
+                ['others', 35, 0],
+              ],
+              lift: ['stars'],
+              ask: 'not stars',
+              options: [37, 72, 82, 65],
+              goal: 'A box of stickers. The table shows stars 28%, moons 12% and hearts 25%. Find the probability of not stars.',
+            },
+          ],
+        });
+        var STEP_KEYS = ['slice', 'lose', 'gap'];
+        var ALL = STEP_KEYS.map(function (k) {
+          return DATA.steps[k];
+        }).concat(DATA.practice);
+        var TOTAL = STEP_KEYS.length + DATA.practice.length;
+
+        /* ---- Exact maths, in hundredths ---- */
+        function part(c, names) {
+          return c.slices.reduce(function (s, x) {
+            return s + (names.indexOf(x[0]) >= 0 ? x[1] : 0);
+          }, 0);
+        }
+        function answer(c) {
+          return 100 - part(c, c.lift);
+        }
+        function sound(c) {
+          var all = c.slices.reduce(function (s, x) {
+            return s + x[1];
+          }, 0);
+          var known = c.slices.every(function (x) {
+            return c.lift.indexOf(x[0]) < 0 || x[2] === 1;
+          });
+          var twice = c.options.some(function (v, i) {
+            return c.options.indexOf(v) !== i;
+          });
+          return all === 100 && known && !twice && c.options.indexOf(answer(c)) >= 0;
+        }
+        if (!Kit.check('Prize wheel lab', ALL.map(sound))) return;
+        function num(v, unit) {
+          return unit === 'pct' ? v + '%' : String(v / 100);
+        }
+        function list(names) {
+          return names.join(' and ');
+        }
+
+        /* ---- State ---- */
+        var S;
+        function fresh() {
+          return {
+            tab: 'slice',
+            pi: 0,
+            done: {},
+            cur: null,
+            free: { p: 30, unit: 'dec', turn: 0, yes: 0, no: 0 },
+          };
+        }
+        S = fresh();
+        function challenge() {
+          return S.tab === 'practice' ? DATA.practice[S.pi] : DATA.steps[S.tab];
+        }
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+
+        /* ---- Drawing the wheel ---- */
+        var C = { x: 180, y: 164, r: 120 };
+        var LIFT = 30;
+        var svg = $('wheel');
+        var FILL = {
+          gold: '#e6c25a',
+          'not gold': '#cfe3f3',
+          green: '#93d1b0',
+          blue: '#93c3ea',
+          red: '#f0a8a2',
+          purple: '#c7b6ea',
+          white: '#ffffff',
+          yellow: '#f3df83',
+          pink: '#f6bfd6',
+          win: '#93d1b0',
+          draw: '#f3df83',
+          lose: '#f0a8a2',
+          full: '#93c3ea',
+          'not full': '#f3df83',
+          stars: '#f3df83',
+          moons: '#93c3ea',
+          hearts: '#f6bfd6',
+          others: '#e4e8ee',
+        };
+        /* The point v hundredths clockwise from the top, r from the centre. */
+        function at(v, r) {
+          var a = (v / 100) * 2 * Math.PI - Math.PI / 2;
+          return { x: C.x + r * Math.cos(a), y: C.y + r * Math.sin(a) };
+        }
+        function f(n) {
+          return n.toFixed(2);
+        }
+        function sector(from, size) {
+          var a = at(from, C.r);
+          var b = at(from + size, C.r);
+          return (
+            'M' +
+            C.x +
+            ' ' +
+            C.y +
+            ' L' +
+            f(a.x) +
+            ' ' +
+            f(a.y) +
+            ' A' +
+            C.r +
+            ' ' +
+            C.r +
+            ' 0 ' +
+            (size > 50 ? 1 : 0) +
+            ' 1 ' +
+            f(b.x) +
+            ' ' +
+            f(b.y) +
+            ' Z'
+          );
+        }
+        function text(x, y, size, str, weight, fill) {
+          return (
+            '<text x="' +
+            f(x) +
+            '" y="' +
+            f(y) +
+            '" text-anchor="middle" font-family="Jost" font-size="' +
+            size +
+            '" font-weight="' +
+            (weight || 500) +
+            '" fill="' +
+            (fill || '#0f2542') +
+            '">' +
+            Kit.esc(str) +
+            '</text>'
+          );
+        }
+        function backdrop() {
+          var flags = '';
+          for (var i = 0; i < 12; i += 1)
+            flags +=
+              '<path d="M' +
+              i * 30 +
+              ' 0 h30 l-15 20 Z" fill="' +
+              ['#c9a35b', '#1c6fb7', '#0e7a5b'][i % 3] +
+              '" opacity="0.75"/>';
+          return (
+            '<rect width="360" height="328" fill="#eaf1f8"/>' +
+            flags +
+            '<circle cx="180" cy="164" r="' +
+            (C.r + 6) +
+            '" fill="#fff" stroke="#c9a35b" stroke-width="5"/>'
+          );
+        }
+        function hub(top, bottom) {
+          return (
+            '<g pointer-events="none"><circle cx="180" cy="164" r="38" fill="#fff" stroke="#0f2542" stroke-width="2"/>' +
+            text(180, 160, top.length > 8 ? 13 : 16, top) +
+            text(180, 181, 18, bottom, 600, '#0e7a5b') +
+            '</g>'
+          );
+        }
+        function arrow(turn) {
+          return (
+            '<g pointer-events="none" class="turn" id="arrow" style="transform:rotate(' +
+            turn +
+            'deg)"><path d="M180 98 L169 132 H191 Z" fill="#c23b3b" stroke="#0f2542" stroke-width="1.5" stroke-linejoin="round"/></g>'
+          );
+        }
+        function drawWheel() {
+          var s = S.cur;
+          var c = s.c;
+          var out = backdrop();
+          var from = 0;
+          c.slices.forEach(function (x) {
+            var up = s.off.indexOf(x[0]) >= 0;
+            var mid = at(from + x[1] / 2, LIFT);
+            var dx = up ? mid.x - C.x : 0;
+            var dy = up ? mid.y - C.y : 0;
+            var label = at(from + x[1] / 2, x[1] < 13 ? 94 : 82);
+            var shown = x[2] === 1 || (s.solved && c.ask === x[0]);
+            var attrs =
+              s.right || s.solved
+                ? ' aria-hidden="true"'
+                : Kit.piece(
+                    'slice',
+                    x[0],
+                    x[0] +
+                      (shown ? ', ' + num(x[1], c.unit) : ', no number') +
+                      (up
+                        ? '. Lifted off. Tap to put it back.'
+                        : '. On the wheel. Tap to lift it off.'),
+                  );
+            out +=
+              '<g' +
+              attrs +
+              '><g class="slide" style="transform:translate(' +
+              f(dx) +
+              'px,' +
+              f(dy) +
+              'px)"><path class="ring" d="' +
+              sector(from, x[1]) +
+              '" fill="' +
+              FILL[x[0]] +
+              '" stroke="#0f2542" stroke-width="1.5" stroke-linejoin="round"/>' +
+              text(label.x, label.y + (shown ? -2 : 5), 14, x[0]) +
+              (shown ? text(label.x, label.y + 15, 15, num(x[1], c.unit), 600) : '') +
+              '</g></g>';
+            from += x[1];
+          });
+          if (s.solved) out += arrow(s.turn) + hub(c.ask, num(answer(c), c.unit));
+          else if (s.right) out += hub(c.ask, '?');
+          else if (!s.off.length) out += hub('whole', num(100, c.unit));
+          svg.innerHTML = out;
+          var on = c.slices
+            .map(function (x) {
+              return x[0];
+            })
+            .filter(function (n) {
+              return s.off.indexOf(n) < 0;
+            });
+          svg.setAttribute(
+            'aria-label',
+            'A wheel. On it: ' +
+              on.join(', ') +
+              '. Lifted off: ' +
+              (s.off.join(', ') || 'nothing') +
+              '.',
+          );
+        }
+
+        /* ---- One challenge ---- */
+        function start() {
+          var c = challenge();
+          S.cur = {
+            c: c,
+            off: (c.start || []).slice(),
+            right: false,
+            solved: false,
+            turn: 0,
+            yes: 0,
+            no: 0,
+          };
+          feedback('', '');
+          $('goal').textContent = c.goal;
+          if (S.tab === 'slice')
+            say(
+              'teta',
+              'happy',
+              'Welcome! Gold wins the camel. Lift the gold slice off. What is left?',
+            );
+          else if (S.tab === 'lose')
+            say('omar', 'think', 'I lifted "win". So all the rest is "lose"... or is it?');
+          else if (S.tab === 'gap')
+            say(
+              'teta',
+              'calm',
+              'My table is not finished. Some colours are missing. Can you still do it?',
+            );
+          else say('cat', 'look', 'Meow. I am guarding the next prize.');
+          draw();
+        }
+        function toggle(name) {
+          var s = S.cur;
+          var c = s.c;
+          if (s.right || s.solved) return;
+          var i = s.off.indexOf(name);
+          if (i >= 0) s.off.splice(i, 1);
+          else s.off.push(name);
+          var wrong = s.off.filter(function (n) {
+            return c.lift.indexOf(n) < 0;
+          });
+          var missing = c.lift.filter(function (n) {
+            return s.off.indexOf(n) < 0;
+          });
+          feedback('', '');
+          if (wrong.length)
+            say(
+              'omar',
+              'wow',
+              '"' +
+                wrong[0] +
+                '" is part of "' +
+                c.ask +
+                '", so it must stay on the wheel. Put it back.',
+            );
+          else if (!missing.length) {
+            s.right = true;
+            say(
+              'omar',
+              'happy',
+              'Now everything left on the wheel is "' + c.ask + '". How big is it?',
+            );
+          } else if (s.off.length)
+            say(
+              'omar',
+              'think',
+              '"' + missing[0] + '" is still on the wheel. Is that "' + c.ask + '"?',
+            );
+          else say('omar', 'calm', 'The wheel is full again: ' + num(100, c.unit) + '.');
+          draw();
+        }
+        function choose(v) {
+          var s = S.cur;
+          var c = s.c;
+          var off = part(c, c.lift);
+          if (v === answer(c)) {
+            s.solved = true;
+            s.off = [];
+            feedback(
+              'Why it works: put the lifted part back and the wheel is full. ' +
+                num(off, c.unit) +
+                ' + ' +
+                num(v, c.unit) +
+                ' = ' +
+                num(100, c.unit) +
+                '.',
+              'good',
+            );
+            win();
+          } else {
+            var sum = off + v;
+            feedback(
+              'Put the lifted part back: ' +
+                num(off, c.unit) +
+                ' + ' +
+                num(v, c.unit) +
+                ' = ' +
+                num(sum, c.unit) +
+                '. ' +
+                (sum > 100
+                  ? 'That is more than the whole wheel, so the slices would not fit.'
+                  : 'That is less than the whole wheel, so there would be a hole of ' +
+                    num(100 - sum, c.unit) +
+                    '.'),
+              'bad',
+            );
+          }
+          draw();
+        }
+        function win() {
+          var before = doneCount();
+          S.done[S.tab === 'practice' ? 'p' + S.pi : S.tab] = true;
+          if (doneCount() > before) Kit.progress(doneCount(), TOTAL);
+          if (doneCount() === TOTAL)
+            say(
+              'teta',
+              'happy',
+              'The shelf is full. The giant camel is yours! The cat would like a ride.',
+            );
+          else if (S.tab === 'lose')
+            say('omar', 'happy', 'I see it now. "Not win" was draw and lose together.');
+          else say('teta', 'happy', 'Right! A prize for your shelf. Spin the arrow, if you like.');
+        }
+        /* An honest spin: any point of the wheel is equally likely. */
+        function turnTo(w, v, then) {
+          w.spinning = true;
+          w.turn = Math.ceil(w.turn / 360) * 360 + 1080 + v * 3.6;
+          var a = $('arrow');
+          if (a) a.style.transform = 'rotate(' + w.turn + 'deg)';
+          setTimeout(
+            function () {
+              w.spinning = false;
+              then();
+            },
+            Kit.reduced ? 0 : 2500,
+          );
+        }
+        function spin() {
+          var s = S.cur;
+          if (s.spinning) return;
+          var c = s.c;
+          var v = Math.random() * 100;
+          var from = 0;
+          var hit = c.slices.filter(function (x) {
+            from += x[1];
+            return v < from;
+          })[0][0];
+          turnTo(s, v, function () {
+            if (S.cur !== s || S.tab === 'free') return;
+            var yes = c.lift.indexOf(hit) < 0;
+            if (yes) s.yes += 1;
+            else s.no += 1;
+            say(
+              'cat',
+              'look',
+              'It stopped on "' +
+                hit +
+                '".' +
+                (hit === c.ask
+                  ? ''
+                  : yes
+                    ? ' That is "' + c.ask + '".'
+                    : ' That is not "' + c.ask + '".'),
+            );
+            draw();
+          });
+        }
+        function next() {
+          if (S.tab === 'practice') {
+            S.pi = (S.pi + 1) % DATA.practice.length;
+            start();
+          } else open({ slice: 'lose', lose: 'gap', gap: 'practice' }[S.tab]);
+        }
+
+        function draw() {
+          var s = S.cur;
+          var c = s.c;
+          var off = part(c, c.lift);
+          var whole = num(100, c.unit);
+          drawWheel();
+          Kit.show($('eq'), [
+            'P(' + c.ask + ') = ',
+            s.solved ? { cls: 'rel-ok', t: num(answer(c), c.unit) } : '?',
+          ]);
+          $('hintline').textContent = s.solved
+            ? 'The wheel is full again.'
+            : s.right
+              ? 'How much is left on the wheel?'
+              : 'Drag a slice off the wheel, or tap it. Do the same to put it back.';
+          var act = $('act');
+          act.textContent = '';
+          if (s.right && !s.solved) {
+            var box = Kit.make('div', {
+              cls: 'answers',
+              role: 'group',
+              'aria-label': 'Choose the probability of ' + c.ask,
+            });
+            c.options.forEach(function (v) {
+              box.appendChild(button(num(v, c.unit), '', choose.bind(null, v)));
+            });
+            act.appendChild(box);
+          }
+          if (s.solved) {
+            if (s.yes + s.no)
+              act.appendChild(
+                Kit.make('p', { cls: 'tally' }, [
+                  c.ask + ': ' + s.yes + ', ' + list(c.lift) + ': ' + s.no,
+                ]),
+              );
+            act.appendChild(button('Spin the arrow', 'wide', spin));
+            act.appendChild(
+              button(
+                doneCount() === TOTAL ? 'Play another one' : 'Next prize',
+                'primary wide',
+                next,
+              ),
+            );
+          }
+          var lines = [];
+          if (s.right) {
+            lines.push({ row: 'P(' + c.ask + ')' });
+            lines.push({
+              row:
+                '= ' +
+                whole +
+                c.lift
+                  .map(function (n) {
+                    return ' ' + MINUS + ' ' + num(part(c, [n]), c.unit);
+                  })
+                  .join(''),
+            });
+          }
+          if (s.solved) lines.push({ row: '= ' + num(answer(c), c.unit), ans: true });
+          Kit.work(
+            lines,
+            s.solved
+              ? 'Check: ' + num(off, c.unit) + ' + ' + num(answer(c), c.unit) + ' = ' + whole + ' ✓'
+              : '',
+          );
+          drawPick();
+          drawShelf();
+        }
+        function drawPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, i) {
+            var done = S.done['p' + i];
+            pick.appendChild(
+              button(
+                String(i + 1) + (done ? ' ✓' : ''),
+                i === S.pi ? 'chosen' : '',
+                function () {
+                  S.pi = i;
+                  start();
+                },
+                'Challenge ' + (i + 1) + (done ? ', done' : ''),
+              ),
+            );
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + DATA.practice.length;
+        }
+
+        /* ---- The prize shelf: one prize for each challenge, the camel last ---- */
+        var LINE =
+          ' stroke="#0f2542" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
+        var PRIZES = [
+          '<circle cx="0" cy="-28" r="12" fill="#f0a8a2"' +
+            LINE +
+            '/><path d="M0 -16 V0" fill="none"' +
+            LINE +
+            '/>',
+          '<path d="M0 -40 L12 -23 L0 -3 L-12 -23 Z" fill="#93c3ea"' +
+            LINE +
+            '/><path d="M0 -40 V-3 M-12 -23 H12" fill="none"' +
+            LINE +
+            '/>',
+          '<rect x="-12" y="-22" width="24" height="22" rx="3" fill="#c23b3b"' +
+            LINE +
+            '/><ellipse cx="0" cy="-22" rx="12" ry="5" fill="#fff"' +
+            LINE +
+            '/>',
+          '<circle cx="0" cy="-13" r="13" fill="#fff"' +
+            LINE +
+            '/><path d="M0 -19 l6 4 l-2 7 h-8 l-2 -7 Z" fill="#0f2542"/>',
+          '<path d="M-10 0 L-7 -24 H7 L10 0 Z" fill="#e6c25a"' +
+            LINE +
+            '/><path d="M-4 -24 q4 -12 8 0" fill="none"' +
+            LINE +
+            '/>',
+          '<path d="M0 -34 l4 11 h11 l-9 7 l4 12 l-10 -7 l-10 7 l4 -12 l-9 -7 h11 Z" fill="#f3df83"' +
+            LINE +
+            '/>',
+          '<path d="M-14 -9 H14 L9 0 H-9 Z" fill="#93d1b0"' +
+            LINE +
+            '/><path d="M0 -9 V-34 L13 -14 H0" fill="#fff"' +
+            LINE +
+            '/>',
+          '<path d="M-18 0 V-18 q0 -6 5 -7 q3 -14 10 -14 q7 0 9 14 q6 2 8 -4 v-12 q0 -6 6 -7 h7 v8 h-7 q1 18 -7 22 V0 h-5 V-11 h-15 V0 Z" fill="#d9a05b"' +
+            LINE +
+            '/><circle cx="21" cy="-39" r="1.4" fill="#0f2542"/>',
+        ];
+        function drawShelf() {
+          var n = doneCount();
+          var out = '<rect width="360" height="66" fill="#f3e8d6"/>';
+          PRIZES.forEach(function (p, i) {
+            var x = 26 + i * 43;
+            out +=
+              i < n
+                ? '<g transform="translate(' + x + ' 55)">' + p + '</g>'
+                : '<circle cx="' +
+                  x +
+                  '" cy="35" r="13" fill="none" stroke="#a58b5f" stroke-width="1.5" stroke-dasharray="3 4"/>';
+          });
+          $('shelf').innerHTML = out + '<rect y="55" width="360" height="11" fill="#b98a4a"/>';
+          $('shelf').setAttribute(
+            'aria-label',
+            'The prize shelf: ' + n + ' of ' + TOTAL + ' prizes',
+          );
+          $('prizes').textContent = n + ' of ' + TOTAL;
+        }
+
+        /* ---- Free play: the edge of the gold slice moves with the finger ---- */
+        function drawFree() {
+          var g = S.free;
+          var h = at(g.p, C.r);
+          var a = at(g.p / 2, 82);
+          var b = at(g.p + (100 - g.p) / 2, 82);
+          var edge = '<circle cx="' + f(h.x) + '" cy="' + f(h.y) + '"';
+          svg.innerHTML =
+            backdrop() +
+            '<path d="' +
+            sector(0, g.p) +
+            '" fill="' +
+            FILL.gold +
+            '" stroke="#0f2542" stroke-width="1.5"/>' +
+            '<path d="' +
+            sector(g.p, 100 - g.p) +
+            '" fill="' +
+            FILL['not gold'] +
+            '" stroke="#0f2542" stroke-width="1.5"/>' +
+            (g.p >= 10
+              ? text(a.x, a.y - 2, 15, 'gold') + text(a.x, a.y + 15, 15, num(g.p, g.unit), 600)
+              : '') +
+            (g.p <= 85
+              ? text(b.x, b.y - 2, 15, 'not gold') +
+                text(b.x, b.y + 15, 15, num(100 - g.p, g.unit), 600)
+              : '') +
+            arrow(g.turn) +
+            hub('whole', num(100, g.unit)) +
+            '<g' +
+            Kit.piece(
+              'edge',
+              'edge',
+              'The edge of the gold slice. Gold is ' +
+                num(g.p, g.unit) +
+                '. The buttons change it too.',
+            ) +
+            '>' +
+            edge +
+            ' r="28" fill="transparent"/>' +
+            edge +
+            ' r="13" fill="#fff" stroke="#1c6fb7" stroke-width="3" class="ring"/>' +
+            edge +
+            ' r="4" fill="#1c6fb7"/></g>';
+          svg.setAttribute(
+            'aria-label',
+            'A wheel with gold ' +
+              num(g.p, g.unit) +
+              ' and not gold ' +
+              num(100 - g.p, g.unit) +
+              '.',
+          );
+          Kit.show($('eq'), ['P(gold) = ' + num(g.p, g.unit)]);
+          $('hintline').textContent =
+            'When gold grows, not gold shrinks. Together they always fill the wheel.';
+          Kit.work(
+            [
+              { row: 'P(not gold)' },
+              { row: '= ' + num(100, g.unit) + ' ' + MINUS + ' ' + num(g.p, g.unit) },
+              { row: '= ' + num(100 - g.p, g.unit), ans: true },
+            ],
+            '',
+          );
+          var act = $('act');
+          act.textContent = '';
+          if (g.yes + g.no)
+            act.appendChild(
+              Kit.make('p', { cls: 'tally' }, ['gold: ' + g.yes + ', not gold: ' + g.no]),
+            );
+          act.appendChild(button('Spin the arrow', 'primary wide', spinFree));
+          if ($('gold-now')) $('gold-now').textContent = num(g.p, g.unit);
+          drawShelf();
+        }
+        function setFree(p) {
+          var g = S.free;
+          if (g.spinning) return;
+          g.p = Math.max(1, Math.min(99, p));
+          g.yes = 0;
+          g.no = 0;
+          if (g.p === 25)
+            feedback(
+              'Yes! Gold is one part and not gold is three parts. Four equal parts fill the wheel.',
+              'good',
+            );
+          else feedback('', '');
+          drawFree();
+        }
+        function spinFree() {
+          var g = S.free;
+          if (g.spinning) return;
+          var v = Math.random() * 100;
+          turnTo(g, v, function () {
+            if (S.free !== g) return;
+            if (v < g.p) g.yes += 1;
+            else g.no += 1;
+            if (S.tab !== 'free') return;
+            say('cat', 'look', v < g.p ? 'Gold! Purr.' : 'Not gold. One of the two must happen.');
+            drawFree();
+          });
+        }
+        function startFree() {
+          var box = $('setup');
+          box.textContent = '';
+          var row = Kit.make('div', { cls: 'stepper' }, [Kit.make('span', {}, ['P(gold)'])]);
+          var step = function (d) {
+            return function () {
+              setFree(S.free.p + d);
+            };
+          };
+          row.appendChild(button(MINUS, '', step(-1), 'Make gold smaller'));
+          row.appendChild(Kit.make('output', { id: 'gold-now' }));
+          row.appendChild(button('+', '', step(1), 'Make gold bigger'));
+          box.appendChild(row);
+          box.appendChild(
+            button(
+              S.free.unit === 'dec' ? 'Show percentages' : 'Show decimals',
+              'wide',
+              function () {
+                S.free.unit = S.free.unit === 'dec' ? 'pct' : 'dec';
+                startFree();
+              },
+            ),
+          );
+          $('goal').textContent = 'Can you make "not gold" exactly three times as big as "gold"?';
+          feedback('', '');
+          say('teta', 'happy', 'Your wheel, your rules. How big will you make the gold slice?');
+          drawFree();
+        }
+
+        /* ---- Touch ---- */
+        Kit.pieces(svg, 'slice', {
+          tap: toggle,
+          move: function (p, id, from) {
+            var g = svg.querySelector('[data-slice="' + id + '"] .slide');
+            if (!g || S.cur.off.indexOf(id) >= 0) return;
+            g.style.transform = 'translate(' + f(p.x - from.x) + 'px,' + f(p.y - from.y) + 'px)';
+          },
+          drop: function (p, id, from) {
+            if (Math.abs(p.x - from.x) + Math.abs(p.y - from.y) > 24) toggle(id);
+            else draw();
+          },
+          cancel: function () {
+            draw();
+          },
+        });
+        Kit.pieces(svg, 'edge', {
+          tap: function () {},
+          move: function (p) {
+            var a = Math.atan2(p.y - C.y, p.x - C.x) + Math.PI / 2;
+            var v = Math.round((((a + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI)) * 100);
+            /* The edge stops at the top: it never jumps from nearly all gold to nearly none. */
+            if (Math.abs(v - S.free.p) < 50) setFree(v);
+          },
+          drop: function () {},
+        });
+
+        $('hint').addEventListener('click', function () {
+          if (S.tab === 'free')
+            return feedback('Think of four equal parts: one part gold, three parts not gold.', '');
+          var s = S.cur;
+          var c = s.c;
+          if (s.solved) feedback('Done. Take the next prize, or spin the arrow.', '');
+          else if (!s.right)
+            feedback('What is not "' + c.ask + '"? Lift that off: ' + list(c.lift) + '.', '');
+          else
+            feedback(
+              'Start with the whole wheel, ' + num(100, c.unit) + '. Take away what you lifted.',
+              '',
+            );
+        });
+        $('again').addEventListener('click', function () {
+          if (S.tab !== 'free') return start();
+          S.free = fresh().free;
+          startFree();
+        });
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          if (tab === 'free') startFree();
+          else start();
+        });
+        $('reset').addEventListener('click', function () {
+          S = fresh();
+          Kit.progress(0, TOTAL);
+          open('slice');
+        });
+        open('slice');
+      })();
+    </script>
+  </body>
+</html>
