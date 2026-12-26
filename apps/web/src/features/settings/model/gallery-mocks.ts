@@ -11,7 +11,6 @@ export const mockSettings: AdminSettings = {
     mini_player: true,
     notifications: true,
     weekly_email: true,
-    payments: false,
   },
   exam_time_limit_s: 1800,
   exam_max_attempts: 2,

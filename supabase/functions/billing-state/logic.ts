@@ -1,5 +1,5 @@
 // billing-state (adr 0085): read-only. A parent gets the own family's level, route, renewal,
-// free weeks left, each kid's access and whether the web can take a payment; a kid gets only `open` or `ask_parent` and when its
+// free weeks left and each kid's access; a kid gets only `open` or `ask_parent` and when its
 // access ends (never a price, a level or a sibling). The family comes from the session, never
 // from the request, which takes no field.
 import { AppError, kidStateFrom, parentStateFrom } from '@ig-skool/shared';
@@ -17,7 +17,7 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     if (caller.role === 'parent') {
       const facts = await billing.familyFacts(caller.id);
       if (!facts) throw new AppError('forbidden');
-      return { ...parentStateFrom(facts), web_payments: ctx.webPayments !== null };
+      return parentStateFrom(facts);
     }
     const parentId = (await store.getProfile(caller.id))?.parent_id;
     const facts = parentId ? await billing.familyFacts(parentId) : null;

@@ -1436,10 +1436,6 @@ export const strings = {
           label: 'Weekly email',
           hint: 'When off, parents get no weekly progress email, and the phone hides its setting.',
         },
-        payments: {
-          label: 'Payments',
-          hint: 'When on, parents can subscribe on the website once the free period is off and a payment provider is set up.',
-        },
       },
       whatsappWarning:
         'Careful: while WhatsApp codes are off, a parent or staff member whose only second step is WhatsApp cannot sign in.',
@@ -1704,52 +1700,17 @@ export const strings = {
     },
   },
 
-  // The parent's plan (features/billing, docs/adr/0085 and 0122).
+  // The parent's Plan page (features/billing, docs/adr/0122).
   billing: {
     title: 'Plan',
-    loading: 'Loading your plan',
     free: {
       title: 'IG-Skool is free for now',
-      body: 'Every lesson, quiz and exam is open to all your children. There is nothing to pay.',
+      body: 'There is nothing to pay. Every lesson, quiz and exam that is ready is open to all your children.',
     },
     closed: {
-      title: 'You cannot subscribe here yet',
-      body: 'Subscribing on the website is not open yet. Below is what each child has now.',
+      title: 'Subscribing is not open yet',
+      body: 'You cannot subscribe on the website yet. The IG-Skool app shows your children what is open to them.',
     },
-    plan: (level: number) => `Pro ${level}`,
-    covers: (kids: number) => (kids === 1 ? 'Covers 1 child' : `Covers up to ${kids} children`),
-    current: {
-      renews: 'Renews on',
-      renewalDue: 'We could not take the last payment. Your plan stays open until',
-      pending: (level: number) => `Moves to Pro ${level} at the renewal.`,
-      apple: 'This plan is paid through Apple. Change it on the iPhone.',
-      ends: 'Your plan is cancelled and stays open until',
-    },
-    choose: 'Choose a plan',
-    chooseBody: (kids: number) =>
-      kids === 1
-        ? 'The plan covers your whole family. You have 1 child.'
-        : `The plan covers your whole family. You have ${kids} children.`,
-    price: {
-      month: (price: string) => `${price} a month`,
-      year: (price: string) => `${price} a year`,
-    },
-    subscribe: 'Subscribe',
-    subscribeLabel: (plan: string, price: string) => `Subscribe to ${plan}, ${price}`,
-    tooSmall: 'Too small for your family',
-    tooManyKids: 'A plan covers up to 3 children. Remove a child in the phone app first.',
-    children: 'Your children',
-    access: {
-      open: 'Open',
-      trial: 'Free week until',
-      pro: 'Covered by your plan',
-      grant: 'Open, given by IG-Skool',
-      none: 'Not covered',
-    },
-    noChildren: 'No children yet. Add your child in the phone app first.',
-    returned: 'Thank you. The payment can take a minute to show here.',
-    refresh: 'Check again',
-    conflict: 'Your family already has a plan, or something changed. Load the page again.',
   },
 
   // Development gallery (src/gallery.ts lists each feature's entries).
@@ -1784,8 +1745,6 @@ export const strings = {
       'parent-attempts': 'Parent, quizzes and exams of a child',
       'parent-not-found': 'Parent, child not found',
       'plan-free': 'Plan, free for now',
-      'plan-choose': 'Plan, choose one',
-      'plan-current': 'Plan, a family that pays',
       'plan-closed': 'Plan, payments not open',
       'reset-email': 'Forgot password, the address',
       'reset-code': 'Forgot password, the code',

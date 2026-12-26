@@ -18,13 +18,9 @@ The web was the staff panel only: every guard read "signed in on the web" as "st
 - **The switch is `PARENT_WEB=on`, an environment variable**, not an `app_settings` key: the front page is shown to visitors without a session, and `app_settings` is readable by signed-in users only. It is read in one place for people (`admittedRole()`) and by the pages it opens. Off, the web behaves as before: `/` leads to sign-in and a parent is refused.
 - **Indexing.** `/`, `/privacy`, `/terms` and `/support` may be indexed while the switch is on, by their own metadata. Everything else keeps `X-Robots-Tag: noindex`.
 
-## The Plan page (W240, stage P4 of ADR 0085)
+## The Plan page (W240)
 
-- `features/billing` shows what `billing-state` answers and the active rows of `plans`. The code holds no price and no plan.
-- A Subscribe button needs every lock open: `feature.payments` on (new, off by default), `free_period` off, an active plan, and `web_payments` in the answer of `billing-state`, which says that a payment provider is set up. Otherwise the page says that IG-Skool is free for now, or that subscribing is not open yet. The functions check their own locks again.
-- Subscribe makes an intent and a checkout and sends the browser to the provider's page. Our site never sees a card.
-- A cancelled plan that still runs has no level in `billing-state`, but its children keep `pro` access. The page reads that, so it does not offer a second purchase that the server would refuse.
-- Not built: changing, cancelling and refunding a plan on the page. The functions exist, but ADR 0085 lists open problems with charges there that come first.
+`/family/plan` says that IG-Skool is free for now while `billing-state` answers `free_period`, and that subscribing is not open yet otherwise. It names no plan and no price and has no pay button. On 26 December the owner chose a new model (Pro for each child, free lessons, payment on the website only), whose rules get their own record; the page is built on them once they exist.
 
 ## Options considered
 

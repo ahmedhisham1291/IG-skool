@@ -98,16 +98,3 @@ Deno.test('billing-state: a repeated call answers the same and writes nothing', 
   assert.equal(env.world.auditLog.length, 0);
   assert.equal(env.billing.trialsUsed.size, 0);
 });
-
-Deno.test(
-  'billing-state: a parent learns whether the web can take a payment, a kid does not',
-  async () => {
-    const off = await call(spec, setup(), 'parent1:aal2', {});
-    assert.equal(off.body.data?.web_payments, false);
-    const env = setup({ webPayments: true });
-    const on = await call(spec, env, 'parent1:aal2', {});
-    assert.equal(on.body.data?.web_payments, true);
-    const kid = await call(spec, env, KID1, {});
-    assert.deepEqual(kid.body.data, { role: 'kid', access: 'open', ends_at: null });
-  },
-);
