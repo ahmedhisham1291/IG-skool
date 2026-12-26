@@ -99,7 +99,7 @@
       s += mid(tSo, 122, 'Area of a parallelogram', 58, W.INK2);
       s += mid(tBh, 226, 'Area = base × height', 92, W.INK);
       s += mid(tLet, 344, 'A = b × h', 100, W.RED_D, tWarn + 1.6);
-      s += mid(tWarn + 1.9, 344, 'height: perpendicular to the base', 68, W.RED_D);
+      s += mid(tWarn + 1.9, 344, 'perpendicular = at a right angle (90°)', 68, W.RED_D);
       return s;
     },
   });

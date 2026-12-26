@@ -63,6 +63,10 @@
         out: tHow - 0.2,
       });
       s += HUD.banner(t, 0.2, 'Area of a parallelogram', { size: 72, y: 120, out: tYas - 0.2 });
+      s += HUD.timedPill(t, 960, 545, 'Parallelogram: 2 pairs of parallel sides', tPar + 0.3, {
+        size: 42,
+        out: tSlope - 0.2,
+      });
       s += HUD.timedPill(t, 960, 105, 'Too much paint?', tHad, {
         size: 62,
         tone: 'red',
