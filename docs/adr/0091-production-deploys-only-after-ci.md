@@ -114,3 +114,22 @@ December). Review finding C-W1.
 - Merging this record's pull request starts no "Production environment" run; with the switch
   unset, the "Production follows CI" run after its CI ends green with the notice.
 - The follower holds `actions: write` (to start the deploy workflow), the only write it has.
+
+## Addendum, 26 December 2026: a migration out of order keeps `main` red (finding C-14)
+
+- **What happened.** #361 merged the migrations `20261226220000` to `20261226220400` and the test
+  server applied them. Eight minutes later #394 merged `20261226213000_free_lessons.sql`; its CI had
+  passed against an older `main` and did not run again. "Deploy test server" refused the file, but
+  CI on `main` stayed green: the guard compared new files with `origin/main`, and on `main` nothing
+  is new. Production had applied none of these migrations, so its next deploy would have applied
+  them all in name order, the refused one included, and the rename (#396) would then have stopped
+  its deploys on a version the files no longer hold. The rename landed first, by luck.
+- **The rule (#398, completed by #399).** A migration whose version was not after the newest one
+  `main` held when it arrived fails the guard on every commit of `main` that holds it, edited in
+  place or not, until it is renamed or deleted. Production needs a green CI, so it cannot apply the
+  file under that name: that, and the refusal of the test server, is what "no hosted database holds
+  it" above rests on.
+- **Limits.** The arrival is read from the last 50 commits of `main`; after that the guard cannot
+  know and passes. The test server does not wait for CI, and its newest waiting deploy replaces an
+  older one, so one deploy can carry both merges and apply the file in name order: look at that run
+  before the rename.

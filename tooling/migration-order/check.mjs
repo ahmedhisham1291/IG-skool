@@ -6,7 +6,8 @@
 //    server code"). New means: in supabase/migrations here, not on origin/main. It cannot see a
 //    migration that lands on main after this run: check again before merging. When that happens
 //    all the same, recheck.mjs marks the open pull requests that main has overtaken, and main's
-//    own run fails while it holds a migration that arrived out of order.
+//    own run fails while it holds a migration that arrived out of order. Its arrival is read from
+//    the fetched history: once that commit is older than the 50 fetched, the guard cannot know.
 // 2. Merged migrations are never edited. Fails when a migration that main holds has different
 //    content here (white space included), was deleted or was renamed: the hosted databases have
 //    applied that name, so `db push` would skip an edit without a word. What main holds is read
@@ -47,9 +48,11 @@ export function earlyMigrations(here, onMain) {
  * landed on main after the branch was cut. One exception: a migration that reached main
  * sorting before a migration main already held may be renamed or deleted, since the deploys
  * refused it and no hosted database holds it (docs/OPERATIONS.md, "Migration order"). While main
- * still holds such a file it is `misplaced`: every deploy and every publishing run refuses it.
+ * still holds such a file it is `misplaced`, edited in place or not: every deploy and every
+ * publishing run refuses it. Only a commit of main (`headOnMain`) reports it, main's tip or one
+ * that main has passed since. The files of the oldest tree read are never called misordered.
  */
-export function changedMigrations(here, history, { headIsMainTip }) {
+export function changedMigrations(here, history, { headIsMainTip, headOnMain = headIsMainTip }) {
   const merged = new Map();
   const misordered = new Set();
   let newestBefore;
@@ -69,13 +72,14 @@ export function changedMigrations(here, history, { headIsMainTip }) {
     .map(version)
     .sort()
     .at(-1);
+  const misplaced = headOnMain ? files.filter((f) => misordered.has(f)).sort() : [];
   const edited = [];
   const missing = [];
   const renamed = [];
   for (const file of [...merged.keys()].sort()) {
     const id = merged.get(file);
     if (Object.hasOwn(here, file)) {
-      if (here[file] !== id) edited.push(file);
+      if (here[file] !== id && !misplaced.includes(file)) edited.push(file);
       continue;
     }
     if (misordered.has(file)) continue;
@@ -85,7 +89,6 @@ export function changedMigrations(here, history, { headIsMainTip }) {
       missing.push(file);
     }
   }
-  const misplaced = headIsMainTip ? files.filter((f) => misordered.has(f)).sort() : [];
   return { edited, missing, renamed, misplaced };
 }
 
@@ -114,9 +117,11 @@ function hereTree() {
 
 function readMain() {
   const commits = git('rev-list', '--first-parent', '--reverse', 'origin/main').split('\n');
+  const head = git('rev-parse', 'HEAD');
   return {
     history: commits.filter(Boolean).map(treeAt),
-    headIsMainTip: git('rev-parse', 'HEAD') === git('rev-parse', 'origin/main'),
+    headIsMainTip: head === git('rev-parse', 'origin/main'),
+    headOnMain: commits.includes(head),
   };
 }
 
