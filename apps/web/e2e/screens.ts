@@ -69,6 +69,8 @@ export const main: Shot[] = [
   { name: '50-parent-child', path: '/gallery/parent-child' },
   { name: '51-parent-attempts', path: '/gallery/parent-attempts' },
   { name: '52-parent-empty', path: '/gallery/parent-empty' },
+  { name: '53-parent-plan', path: '/gallery/plan-free' },
+  { name: '54-parent-plan-choose', path: '/gallery/plan-choose' },
 ];
 
 export const states: Shot[] = [
@@ -89,6 +91,15 @@ export const states: Shot[] = [
     viewport: phone,
     fullPage: true,
   },
+  { name: 'parent-plan-phone', path: '/gallery/plan-free', viewport: phone, fullPage: true },
+  {
+    name: 'parent-plan-choose-phone',
+    path: '/gallery/plan-choose',
+    viewport: phone,
+    fullPage: true,
+  },
+  { name: 'parent-plan-current', path: '/gallery/plan-current' },
+  { name: 'parent-plan-closed', path: '/gallery/plan-closed' },
   { name: 'parent-loading', path: '/gallery/parent-loading' },
   { name: 'parent-empty-phone', path: '/gallery/parent-empty', viewport: phone },
   { name: 'parent-child-phone', path: '/gallery/parent-child', viewport: phone, fullPage: true },

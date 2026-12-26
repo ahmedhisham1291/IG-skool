@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest';
 // id. Every staff feature must therefore reach the database through staffClient(), which refuses
 // a parent (web-user.test.ts), and never make its own client (docs/adr/0122).
 const root = join(import.meta.dirname, '../../features');
-/** Sign-in actions run before anyone is known; the parent area has its own client. */
-const NOT_STAFF = ['auth', 'parent', 'front', 'legal'];
+/** Sign-in actions run before anyone is known; the parent area (its Plan page too) has its own client. */
+const NOT_STAFF = ['auth', 'parent', 'billing', 'front', 'legal'];
 
 function sources(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

@@ -95,6 +95,8 @@ export const parentBillingState = z.object({
   level_needed: z.number().int().min(0).max(MAX_PRO_LEVEL).nullable(),
   free_weeks_left: z.number().int().min(0).max(FREE_WEEKS_PER_FAMILY),
   max_kids: z.number().int().min(1),
+  /** A web payment provider is set up; missing from a server before it, read as no. */
+  web_payments: z.boolean().optional(),
   kids: z.array(
     z.object({
       id: z.uuid(),
