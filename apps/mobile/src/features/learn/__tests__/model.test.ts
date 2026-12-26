@@ -2,7 +2,7 @@ import { COMPLETION_WATCHED_PCT, MAX_VIDEO_SECONDS, PLAYBACK_SPEEDS } from '@ig-
 import { strings } from '@/strings';
 import { lessonLine } from '../components/OutlineRows';
 import { completionSteps, lessonTabs, type LessonDetail } from '../model/lesson';
-import { buildOutline, findLesson, findSection, pickNext } from '../model/outline';
+import { buildOutline, findLesson, findSection, lessonLocked, pickNext } from '../model/outline';
 import {
   TOKEN_REFRESH_MARGIN_MS,
   needsRefresh,
@@ -22,6 +22,7 @@ import {
   sampleRecapLesson,
   sampleSectionRows,
   sampleSubjectRows,
+  sampleUnitTestRow,
 } from '../model/samples';
 import { changedSince, heartbeatBody, startWatch, tick } from '../model/watch';
 
@@ -37,7 +38,7 @@ describe('outline', () => {
   });
 
   it('continues the started lesson touched last', () => {
-    const next = pickNext(sampleLessonRows, titles, true);
+    const next = pickNext(sampleLessonRows, titles, () => true);
     expect(next).toMatchObject({
       lessonTitle: 'Ratio and proportion',
       sectionTitle: 'Number',
@@ -49,7 +50,7 @@ describe('outline', () => {
 
   it('starts the first new lesson when none is started', () => {
     const rows = sampleLessonRows.filter((l) => l.status !== 'in_progress');
-    expect(pickNext(rows, titles, true)).toMatchObject({
+    expect(pickNext(rows, titles, () => true)).toMatchObject({
       lessonTitle: 'Upper and lower bounds',
       mode: 'start',
       positionS: 0,
@@ -59,8 +60,8 @@ describe('outline', () => {
 
   it('has nothing to continue when every lesson is done or lessons are locked', () => {
     const done = sampleLessonRows.map((l) => ({ ...l, status: 'completed' as const }));
-    expect(pickNext(done, titles, true)).toBeNull();
-    expect(pickNext(sampleLessonRows, titles, false)).toBeNull();
+    expect(pickNext(done, titles, () => true)).toBeNull();
+    expect(pickNext(sampleLessonRows, titles, () => false)).toBeNull();
   });
 
   it('locks every lesson and section when lessons are closed, as the server does', () => {
@@ -68,6 +69,29 @@ describe('outline', () => {
     const sections = outline.subjects.flatMap((s) => s.sections);
     expect(sections.every((s) => s.locked)).toBe(true);
     expect(sections.flatMap((s) => s.lessons).every((l) => l.state === 'locked')).toBe(true);
+  });
+
+  it('opens only the free lessons when lessons are closed, as the server does', () => {
+    const outline = sampleOutline(false, undefined, new Set([sampleId(103)]));
+    const lessons = outline.subjects.flatMap((s) => s.sections).flatMap((s) => s.lessons);
+    expect(lessons.filter((l) => l.state !== 'locked').map((l) => l.id)).toEqual([sampleId(103)]);
+    expect(findSection(outline, sampleId(10))?.locked).toBe(false);
+    expect(outline.someOpen).toBe(true);
+    expect(outline.next?.lessonId).toBe(sampleId(103));
+    expect(lessonLocked(outline, sampleId(103))).toBe(false);
+    expect(lessonLocked(outline, sampleId(101))).toBe(true);
+    expect(sampleOutline(false).someOpen).toBe(false);
+  });
+
+  it('opens the exam of a chapter only when all its lessons are free', () => {
+    const section = findSection(sampleOutline(), sampleUnitTestRow().section_id);
+    const ids = section?.lessons.map((l) => l.id) ?? [];
+    const state = (free: string[]) =>
+      findSection(sampleOutline(false, undefined, new Set(free)), section?.id ?? '')?.unitTest
+        ?.state;
+    expect(ids.length).toBeGreaterThan(1);
+    expect(state(ids.slice(1))).toBe('locked');
+    expect(state(ids)).toBe(section?.unitTest?.state);
   });
 
   it('maps statuses to states and finds sections and lessons', () => {

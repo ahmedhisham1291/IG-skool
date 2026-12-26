@@ -5,11 +5,13 @@ import {
   ContentNotFound,
   SubjectScreen,
   createContent,
+  getLessonAccess,
   getSubjectTree,
   knownBook,
   removeContent,
   renameContent,
   reorderContent,
+  setLessonsFree,
   setPublished,
 } from '@/features/content';
 import { QUESTION_ROUTES } from '@/features/questions';
@@ -31,7 +33,10 @@ export default async function SubjectPage({
 }: PageProps<'/admin/content/[subjectId]'>) {
   const [{ subjectId }, query] = await Promise.all([params, searchParams]);
   const id = z.uuid().safeParse(subjectId);
-  const tree = id.success ? await getSubjectTree(id.data) : null;
+  const [tree, { openToAll, canChange }] = await Promise.all([
+    id.success ? getSubjectTree(id.data) : null,
+    getLessonAccess(),
+  ]);
   if (!tree) return <ContentNotFound />;
   // A section's unit test opens in the questions feature's builder (composed here, adr 0053).
   const subject = {
@@ -42,5 +47,12 @@ export default async function SubjectPage({
         : s,
     ),
   };
-  return <SubjectScreen subject={subject} book={knownBook(tree, query.book)} actions={actions} />;
+  return (
+    <SubjectScreen
+      subject={subject}
+      book={knownBook(tree, query.book)}
+      actions={actions}
+      access={{ openToAll, setFree: canChange ? setLessonsFree : null }}
+    />
+  );
 }

@@ -415,6 +415,26 @@ export const strings = {
       comingSoon: 'Coming soon: no video or quiz yet',
       alsoIn: (units: string) => `Also in ${units}`,
     },
+    /** Which lessons are free (docs/adr/0127). */
+    access: {
+      label: (free: boolean) => (free ? 'Free' : 'Pro'),
+      meaning: (free: boolean) => (free ? 'Open to every child' : 'Only for children who have Pro'),
+      change: (title: string, free: boolean) =>
+        `${free ? 'Free' : 'Pro'}: change who can open ${title}`,
+      openToAll:
+        'All lessons are currently open to everyone. Free and Pro take effect when payments are switched on.',
+      chapterAction: (free: boolean) => `Make all lessons ${free ? 'Free' : 'Pro'}`,
+      chapterTitle: (free: boolean, chapter: string) =>
+        `Make every lesson of ${chapter} ${free ? 'Free' : 'Pro'}?`,
+      chapterBody: (free: boolean, lessons: number, changes: number) => {
+        const all = `This chapter has ${lessons} ${lessons === 1 ? 'lesson' : 'lessons'}; ${changes} will change.`;
+        return free
+          ? `${all} The chapter's exam is free too while every lesson in it is free.`
+          : `${all} Only children who have Pro will open them, and the chapter's exam.`;
+      },
+      chapterConfirm: (free: boolean, lessons: number) =>
+        `Make ${lessons} ${lessons === 1 ? 'lesson' : 'lessons'} ${free ? 'Free' : 'Pro'}`,
+    },
     order: {
       handle: (title: string) => `Reorder ${title}`,
       instructions: 'Drag to reorder, or focus the handle and press the up and down arrow keys.',

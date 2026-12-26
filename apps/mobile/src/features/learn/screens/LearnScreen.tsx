@@ -109,10 +109,11 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
   }
   return (
     <>
-      {outline.open ? (
+      {outline.open || outline.next ? (
         <ContinueCard target={outline.next} onOpen={onOpenLesson} />
-      ) : (
-        <Notice message={words.lockedNotice} />
+      ) : null}
+      {outline.open ? null : (
+        <Notice message={outline.someOpen ? words.lockedSomeNotice : words.lockedNotice} />
       )}
       {outline.books.map((book) => {
         const counts = sumCounts(book.sections.map(sectionCounts));

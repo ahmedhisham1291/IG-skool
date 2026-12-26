@@ -187,7 +187,13 @@ const tree: SubjectTree = {
 
 describe('SubjectScreen', () => {
   it('shows the section unit test after its lessons, linked to the builder (W66c)', () => {
-    wrap(<SubjectScreen subject={tree} actions={actionsMock()} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={tree}
+        actions={actionsMock()}
+      />,
+    );
     const link = screen.getByRole('link', { name: t.section.unitTestOpen('Algebra test') });
     expect(link.getAttribute('href')).toBe('/admin/questions/assessments/x');
     expect(screen.getByText(t.section.unitTestLine(12))).toBeTruthy();
@@ -195,7 +201,13 @@ describe('SubjectScreen', () => {
 
   it('reorders lessons inside their section', async () => {
     const actions = actionsMock();
-    wrap(<SubjectScreen subject={tree} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={tree}
+        actions={actions}
+      />,
+    );
     fireEvent.keyDown(screen.getByRole('button', { name: t.order.handle('Quadratics') }), {
       key: 'ArrowUp',
     });
@@ -210,7 +222,13 @@ describe('SubjectScreen', () => {
 
   it('adds a lesson to a section and opens it in the editor', async () => {
     const actions = actionsMock();
-    wrap(<SubjectScreen subject={tree} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={tree}
+        actions={actions}
+      />,
+    );
     fireEvent.click(screen.getByRole('button', { name: t.section.addLesson }));
     const dialog = await screen.findByRole('dialog');
     fireEvent.change(within(dialog).getByLabelText(t.forms.title), {
@@ -229,7 +247,13 @@ describe('SubjectScreen', () => {
 
   it('publishes the subject', async () => {
     const actions = actionsMock();
-    wrap(<SubjectScreen subject={{ ...tree, published: false }} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={{ ...tree, published: false }}
+        actions={actions}
+      />,
+    );
     expect(screen.getByText(t.subject.hiddenNote)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: t.subject.publish }));
     await waitFor(() =>
@@ -261,7 +285,14 @@ const lesson: LessonDetail = {
 
 describe('LessonEditorScreen', () => {
   it('shows the notes in a live preview', () => {
-    wrap(<LessonEditorScreen lesson={lesson} actions={actionsMock()} tabs={null} />);
+    wrap(
+      <LessonEditorScreen
+        access={{ openToAll: false, setFree: null }}
+        lesson={lesson}
+        actions={actionsMock()}
+        tabs={null}
+      />,
+    );
     const notes = screen.getByLabelText(t.forms.notes);
     fireEvent.change(notes, { target: { value: '## Circles\n\n$A = \\pi r^2$' } });
     const preview = screen.getByRole('region', { name: t.editor.previewLabel });
@@ -271,7 +302,14 @@ describe('LessonEditorScreen', () => {
 
   it('publishes the lesson with its edited notes', async () => {
     const actions = actionsMock();
-    wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={<p>Lesson sections</p>} />);
+    wrap(
+      <LessonEditorScreen
+        access={{ openToAll: false, setFree: null }}
+        lesson={lesson}
+        actions={actions}
+        tabs={<p>Lesson sections</p>}
+      />,
+    );
     expect(screen.getByText('Lesson sections')).toBeTruthy();
     fireEvent.change(screen.getByLabelText(t.forms.notes), { target: { value: 'New notes' } });
     fireEvent.click(screen.getByRole('button', { name: t.editor.publish }));
@@ -297,6 +335,7 @@ describe('LessonEditorScreen', () => {
     const actions = actionsMock();
     wrap(
       <LessonEditorScreen
+        access={{ openToAll: false, setFree: null }}
         lesson={{ ...lesson, status: 'published' }}
         actions={actions}
         tabs={null}
@@ -310,7 +349,14 @@ describe('LessonEditorScreen', () => {
 
   it('saves over the version it was loaded with, then over the one the save answered', async () => {
     const actions = actionsMock();
-    wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={null} />);
+    wrap(
+      <LessonEditorScreen
+        access={{ openToAll: false, setFree: null }}
+        lesson={lesson}
+        actions={actions}
+        tabs={null}
+      />,
+    );
     const button = screen.getByRole('button', { name: t.editor.saveDraft });
     fireEvent.click(button);
     await waitFor(() => expect(actions.saveLesson).toHaveBeenCalledTimes(1));
@@ -329,7 +375,14 @@ describe('LessonEditorScreen', () => {
     actions.saveLesson.mockImplementationOnce(() =>
       Promise.resolve({ ok: false, failure: 'conflict' } as never),
     );
-    wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={null} />);
+    wrap(
+      <LessonEditorScreen
+        access={{ openToAll: false, setFree: null }}
+        lesson={lesson}
+        actions={actions}
+        tabs={null}
+      />,
+    );
     const notes = screen.getByLabelText(t.forms.notes);
     fireEvent.change(notes, { target: { value: 'Notes typed meanwhile' } });
     fireEvent.click(screen.getByRole('button', { name: t.editor.publish }));
@@ -343,7 +396,14 @@ describe('LessonEditorScreen', () => {
 
   it('does not save without a title', async () => {
     const actions = actionsMock();
-    wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={null} />);
+    wrap(
+      <LessonEditorScreen
+        access={{ openToAll: false, setFree: null }}
+        lesson={lesson}
+        actions={actions}
+        tabs={null}
+      />,
+    );
     fireEvent.change(screen.getByLabelText(t.forms.title), { target: { value: '' } });
     fireEvent.click(screen.getByRole('button', { name: t.editor.publish }));
     expect(await screen.findByText(t.forms.titleRequired)).toBeTruthy();

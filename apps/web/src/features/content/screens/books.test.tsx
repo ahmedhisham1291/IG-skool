@@ -78,7 +78,13 @@ function openDelete(name: string) {
 
 describe('the subject tree of a year with two books', () => {
   it("names each unit's book beside its title", () => {
-    wrap(<SubjectScreen subject={mockBooksTree} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockBooksTree}
+        actions={actions}
+      />,
+    );
     const fractions = screen.getAllByRole('region', { name: 'Fractions' });
     expect(fractions).toHaveLength(2);
     expect(
@@ -95,19 +101,37 @@ describe('the subject tree of a year with two books', () => {
   });
 
   it('says on a lesson row which other unit also shows it', () => {
-    wrap(<SubjectScreen subject={mockBooksTree} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockBooksTree}
+        actions={actions}
+      />,
+    );
     expect(screen.getByText(t.lessonRow.alsoIn(L9_FRACTIONS))).toBeTruthy();
     expect(screen.getAllByText(/^Also in /)).toHaveLength(2);
   });
 
   it('says that hiding a unit hides its lessons in the other book too', () => {
-    wrap(<SubjectScreen subject={mockBooksTree} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockBooksTree}
+        actions={actions}
+      />,
+    );
     openMenu(L8_FRACTIONS);
     expect(menuItem(t.section.hideAlsoHides('1 lesson', L9_FRACTIONS))).toBeTruthy();
   });
 
   it('adds no note to hiding a unit whose lessons are shown nowhere else', () => {
-    wrap(<SubjectScreen subject={mockBooksTree} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockBooksTree}
+        actions={actions}
+      />,
+    );
     openMenu(L9_FRACTIONS);
     expect(screen.getByRole('menuitem', { name: t.section.hide })).toBeTruthy();
   });
@@ -115,6 +139,7 @@ describe('the subject tree of a year with two books', () => {
   it('adds no "also hides" line when the placed lessons are all drafts', () => {
     wrap(
       <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
         subject={withHome({ lessons: [{ ...placed, status: 'draft' }] })}
         actions={actions}
       />,
@@ -125,13 +150,25 @@ describe('the subject tree of a year with two books', () => {
 
   it('adds no "also hides" line when the other unit is hidden', () => {
     const hiddenThere = { ...placed, alsoIn: [{ ...placed.alsoIn[0]!, published: false }] };
-    wrap(<SubjectScreen subject={withHome({ lessons: [hiddenThere] })} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={withHome({ lessons: [hiddenThere] })}
+        actions={actions}
+      />,
+    );
     openMenu(L8_FRACTIONS);
     expect(screen.getByRole('menuitem', { name: t.section.hide })).toBeTruthy();
   });
 
   it('says in the delete dialog which other units lose the lessons, and that students see them', () => {
-    wrap(<SubjectScreen subject={mockBooksTree} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockBooksTree}
+        actions={actions}
+      />,
+    );
     const dialog = openDelete(L8_FRACTIONS);
     expect(within(dialog).getByText(t.dialogs.deleteTitle(L8_FRACTIONS))).toBeTruthy();
     expect(
@@ -147,7 +184,13 @@ describe('the subject tree of a year with two books', () => {
       withHome({ lessons: [{ ...placed, status: 'draft' }] }),
       { ...mockBooksTree, published: false },
     ]) {
-      wrap(<SubjectScreen subject={tree} actions={actions} />);
+      wrap(
+        <SubjectScreen
+          access={{ openToAll: false, setFree: null }}
+          subject={tree}
+          actions={actions}
+        />,
+      );
       const dialog = openDelete(L8_FRACTIONS);
       expect(within(dialog).getByText(t.dialogs.deleteSectionPlaced(1, L9_FRACTIONS))).toBeTruthy();
       expect(within(dialog).queryByText(/Students/)).toBeNull();
@@ -158,7 +201,13 @@ describe('the subject tree of a year with two books', () => {
 
 describe('a year without books', () => {
   it('shows units and dialogs as before: no book, no note', () => {
-    wrap(<SubjectScreen subject={mockSubjectTree} actions={actions} />);
+    wrap(
+      <SubjectScreen
+        access={{ openToAll: false, setFree: null }}
+        subject={mockSubjectTree}
+        actions={actions}
+      />,
+    );
     const unit = screen.getByRole('region', { name: 'Mensuration' });
     expect(within(unit).getByText(t.counts.lessons(4))).toBeTruthy();
     expect(screen.queryByText(/^Also in /)).toBeNull();
@@ -172,7 +221,14 @@ describe('a year without books', () => {
 
 describe('a lesson also shown in a unit of the other book', () => {
   const editor = (lesson: typeof mockLesson) =>
-    wrap(<LessonEditorScreen lesson={lesson} actions={actions} tabs={null} />);
+    wrap(
+      <LessonEditorScreen
+        access={{ openToAll: false, setFree: null }}
+        lesson={lesson}
+        actions={actions}
+        tabs={null}
+      />,
+    );
   const deleteNote = () => {
     fireEvent.click(screen.getByRole('button', { name: t.editor.delete }));
     return screen.getByRole('alertdialog');

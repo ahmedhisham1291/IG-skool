@@ -66,7 +66,12 @@ function setup(...answers: ContentResult<{ updatedAt: string }>[]) {
   };
   const page = (detail: LessonDetail) => (
     <ToastProvider>
-      <LessonEditorScreen lesson={detail} actions={actions} tabs={null} />
+      <LessonEditorScreen
+        access={{ openToAll: false, setFree: null }}
+        lesson={detail}
+        actions={actions}
+        tabs={null}
+      />
     </ToastProvider>
   );
   const view = render(page(lesson));

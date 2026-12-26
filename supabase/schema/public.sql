@@ -377,6 +377,40 @@ $$;
 ALTER FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deactivated" boolean) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_set_lessons_free"("p_free" boolean, "p_lesson" "uuid" DEFAULT NULL::"uuid", "p_section" "uuid" DEFAULT NULL::"uuid") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_count integer;
+begin
+  perform public.require_admin();
+  if not public.check_rate_limit('admin_set_lessons_free:' || auth.uid()::text, 300, 3600) then
+    raise exception 'rate limited' using errcode = 'PT429';
+  end if;
+  if p_free is null or (p_lesson is null) = (p_section is null) then
+    raise exception 'one lesson or one chapter, and free or not' using errcode = '22023';
+  end if;
+  if not exists (select 1 from public.lessons l where l.id = p_lesson)
+     and not exists (select 1 from public.sections s where s.id = p_section) then
+    raise exception 'no such lesson or chapter' using errcode = 'P0002';
+  end if;
+  update public.lessons l set is_free = p_free
+  where (l.id = p_lesson or l.section_id = p_section) and l.is_free <> p_free;
+  get diagnostics v_count = row_count;
+  if p_section is not null then
+    insert into public.audit_log (actor_id, action, entity, entity_id, data)
+    values (auth.uid(), 'content.set_free', 'sections', p_section::text,
+      jsonb_build_object('free', p_free, 'lessons', v_count));
+  end if;
+  return v_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_lessons_free"("p_free" boolean, "p_lesson" "uuid", "p_section" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_usage_summary"() RETURNS TABLE("kids_total" bigint, "active_7d" bigint, "active_30d" bigint, "lessons_completed" bigint, "lessons_completed_30d" bigint, "avg_exam_pct" numeric)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -843,7 +877,8 @@ CREATE OR REPLACE FUNCTION "public"."can_access_lesson"("user" "uuid", "lesson" 
         or (
           public.lesson_is_live(can_access_lesson.lesson)
           and public.year_allows_lesson(can_access_lesson."user", can_access_lesson.lesson)
-          and public.content_open_for(can_access_lesson."user")
+          and (public.content_open_for(can_access_lesson."user")
+            or exists (select 1 from public.lessons f where f.id = can_access_lesson.lesson and f.is_free))
         )
       )
   )
@@ -866,7 +901,8 @@ CREATE OR REPLACE FUNCTION "public"."can_access_section"("user" "uuid", "section
         or (
           public.section_is_live(can_access_section.section)
           and public.year_allows_section(can_access_section."user", can_access_section.section)
-          and public.content_open_for(can_access_section."user")
+          and (public.content_open_for(can_access_section."user")
+            or public.section_is_free(can_access_section.section))
         )
       )
   )
@@ -1443,6 +1479,7 @@ CREATE TABLE IF NOT EXISTS "public"."lessons" (
     "lab_slug" "text",
     "kind" "text" DEFAULT 'lesson'::"text" NOT NULL,
     "mistakes" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
+    "is_free" boolean DEFAULT false NOT NULL,
     CONSTRAINT "lessons_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'recap'::"text"]))),
     CONSTRAINT "lessons_lab_slug_format" CHECK ((("char_length"("lab_slug") <= 80) AND ("lab_slug" ~ '^y(7|8|9|10|11|12)-[a-z0-9]+(-[a-z0-9]+)*$'::"text"))),
     CONSTRAINT "lessons_mistakes_check" CHECK ("public"."lesson_mistakes_ok"("mistakes")),
@@ -1463,6 +1500,10 @@ COMMENT ON COLUMN "public"."lessons"."kind" IS 'lesson: a one-topic lesson; reca
 
 
 COMMENT ON COLUMN "public"."lessons"."mistakes" IS 'Common mistakes of the lesson: at most 4 of { wrong_md, why_md, right_md } (W192, adr 0112).';
+
+
+
+COMMENT ON COLUMN "public"."lessons"."is_free" IS 'Open to every kid without Pro once free_period is off (adr 0127). Set by an admin only.';
 
 
 
@@ -2908,6 +2949,22 @@ COMMENT ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") IS 'True wh
 
 
 
+CREATE OR REPLACE FUNCTION "public"."lesson_free_by_admin"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if auth.uid() is not null and not public.is_admin() then
+    raise exception 'only an admin chooses the free lessons' using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."lesson_free_by_admin"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."lesson_is_live"("lesson" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -4335,6 +4392,21 @@ $$;
 
 
 ALTER FUNCTION "public"."second_step_try"("p_user" "uuid", "p_method" "text", "p_valid" boolean) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."section_is_free"("p_section" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(bool_and(l.is_free), false)
+  from public.lessons l
+  join public.v_completable_lessons c on c.lesson_id = l.id
+  where l.section_id = p_section
+    or exists (select 1 from public.lesson_placements lp where lp.lesson_id = l.id and lp.section_id = p_section)
+$$;
+
+
+ALTER FUNCTION "public"."section_is_free"("p_section" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."section_is_live"("section" "uuid") RETURNS boolean
@@ -6742,6 +6814,14 @@ CREATE OR REPLACE TRIGGER "lessons_audit" AFTER INSERT OR DELETE OR UPDATE ON "p
 
 
 
+CREATE OR REPLACE TRIGGER "lessons_free_by_admin_insert" BEFORE INSERT ON "public"."lessons" FOR EACH ROW WHEN ("new"."is_free") EXECUTE FUNCTION "public"."lesson_free_by_admin"();
+
+
+
+CREATE OR REPLACE TRIGGER "lessons_free_by_admin_update" BEFORE UPDATE OF "is_free" ON "public"."lessons" FOR EACH ROW WHEN (("new"."is_free" IS DISTINCT FROM "old"."is_free")) EXECUTE FUNCTION "public"."lesson_free_by_admin"();
+
+
+
 CREATE OR REPLACE TRIGGER "lessons_notify" AFTER INSERT OR UPDATE OF "status" ON "public"."lessons" FOR EACH ROW EXECUTE FUNCTION "public"."notify_lesson_published"();
 
 
@@ -7903,6 +7983,12 @@ GRANT ALL ON FUNCTION "public"."admin_set_deactivated"("p_user" "uuid", "p_deact
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_set_lessons_free"("p_free" boolean, "p_lesson" "uuid", "p_section" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_lessons_free"("p_free" boolean, "p_lesson" "uuid", "p_section" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."admin_set_lessons_free"("p_free" boolean, "p_lesson" "uuid", "p_section" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_usage_summary"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_usage_summary"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."admin_usage_summary"() TO "service_role";
@@ -8400,6 +8486,11 @@ GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "servi
 
 
 
+REVOKE ALL ON FUNCTION "public"."lesson_free_by_admin"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lesson_free_by_admin"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."lesson_is_live"("lesson" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."lesson_is_live"("lesson" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."lesson_is_live"("lesson" "uuid") TO "authenticated";
@@ -8642,6 +8733,11 @@ GRANT ALL ON FUNCTION "public"."second_step_locked"("p_user" "uuid", "p_method" 
 
 REVOKE ALL ON FUNCTION "public"."second_step_try"("p_user" "uuid", "p_method" "text", "p_valid" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."second_step_try"("p_user" "uuid", "p_method" "text", "p_valid" boolean) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."section_is_free"("p_section" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."section_is_free"("p_section" "uuid") TO "service_role";
 
 
 

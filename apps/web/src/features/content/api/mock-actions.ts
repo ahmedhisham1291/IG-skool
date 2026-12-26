@@ -42,3 +42,9 @@ export async function mockSignLessonImages(input: { names: string[] }) {
     data: input.names.map((name) => ({ name, url: MOCK_PICTURE_URI })),
   };
 }
+
+export async function mockSetLessonsFree() {
+  guardGallery();
+  await galleryPause(PAUSE_MS);
+  return { ok: true as const, data: { changed: 1 } };
+}

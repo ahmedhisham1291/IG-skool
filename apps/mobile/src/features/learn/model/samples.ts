@@ -137,6 +137,7 @@ export function sampleUnitTestRow(
 export function sampleOutline(
   open = true,
   unitTests: UnitTestProgressRow[] = [sampleUnitTestRow()],
+  free: ReadonlySet<string> = new Set(),
 ): Outline {
   return buildOutline({
     subjects: sampleSubjectRows,
@@ -144,6 +145,7 @@ export function sampleOutline(
     lessons: sampleLessonRows,
     unitTests,
     open,
+    free,
   });
 }
 

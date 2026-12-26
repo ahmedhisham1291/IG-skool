@@ -17,6 +17,7 @@ import { Select } from '@/ui/controls';
 import { PageHeader } from '@/ui/page-header';
 import { StaleNotice } from '@/ui/stale-notice';
 import { useToast } from '@/ui/toast';
+import { AccessMenu } from '../components/access-menu';
 import { DeleteDialog } from '../components/delete-dialog';
 import { LocalTime } from '@/ui/local-time';
 import { LessonEyebrow } from '../components/lesson-eyebrow';
@@ -26,10 +27,11 @@ import { useLessonPictures } from '../hooks/use-lesson-pictures';
 import { appendPicture } from '../model/pictures';
 import { StatusBadge } from '../components/status-badge';
 import { useContentAction } from '../hooks/use-content-action';
+import { useSetLessonsFree } from '../hooks/use-set-lessons-free';
 import { contentPaths } from '../model/paths';
 import { unitList, visibleUnits } from '../model/units';
 import { lessonFormSchema, type LessonForm } from '../model/schemas';
-import type { ContentActions, LessonDetail, LessonStatus } from '../model/types';
+import type { ContentActions, LessonAccess, LessonDetail, LessonStatus } from '../model/types';
 
 const t = strings.content;
 const FORM_ID = 'lesson-form';
@@ -53,10 +55,11 @@ interface LessonEditorScreenProps {
   actions: Pick<ContentActions, 'saveLesson' | 'remove' | 'uploadLessonImage' | 'signLessonImages'>;
   /** The sections of the lesson page (LessonTabs); the editor is its overview. */
   tabs: React.ReactNode;
+  access: LessonAccess;
 }
 
 /** Title, summary, lab and notes with a live preview; draft and published. */
-function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) {
+function LessonEditorScreen({ lesson, actions, tabs, access }: LessonEditorScreenProps) {
   const router = useRouter();
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   const [status, setStatus] = React.useState<LessonStatus>(lesson.status);
@@ -82,6 +85,7 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
   const errors = form.formState.errors;
 
   const save = useContentAction(actions.saveLesson);
+  const setFree = useSetLessonsFree(access);
   const remove = useContentAction(actions.remove, { success: t.toasts.deleted });
   const [target, setTarget] = React.useState<LessonStatus>(status);
   const toast = useToast();
@@ -154,6 +158,17 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
         description={
           <span className="flex flex-wrap items-center gap-3">
             <StatusBadge status={status} />
+            {/* Changing it saves the lesson's row, so typed text is saved first. */}
+            <AccessMenu
+              title={lesson.title}
+              free={lesson.free === true}
+              disabled={dirty || setFree.pending}
+              onChange={
+                setFree.allowed
+                  ? (free) => void setFree.run({ kind: 'lesson', id: lesson.id, free })
+                  : undefined
+              }
+            />
             <span className="text-text-muted type-body">
               <LocalTime iso={version ?? lesson.updatedAt} format={t.editor.lastSaved} />
             </span>
@@ -186,6 +201,9 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
       />
 
       {tabs}
+      {access.openToAll ? (
+        <Notice className="mb-6 max-w-[640px]">{t.access.openToAll}</Notice>
+      ) : null}
 
       <div className="flex flex-col gap-8">
         <form

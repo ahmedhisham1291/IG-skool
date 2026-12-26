@@ -66,6 +66,7 @@ export const mockSubjectTree: SubjectTree = {
           id: id(20),
           title: 'Perimeter and area of plane shapes',
           status: 'published',
+          free: true,
           videoStatus: 'ready',
           updatedAt: at,
           alsoIn: [],

@@ -74,6 +74,14 @@ export const publishSchema = z.strictObject({
 });
 export type PublishInput = z.input<typeof publishSchema>;
 
+/** One lesson, or every lesson of a chapter, Free or Pro (docs/adr/0127). */
+export const lessonsFreeSchema = z.strictObject({
+  kind: z.enum(['section', 'lesson']),
+  id: z.uuid(),
+  free: z.boolean(),
+});
+export type LessonsFreeInput = z.infer<typeof lessonsFreeSchema>;
+
 export const reorderSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('subject'), ids: z.array(z.uuid()).min(1).max(200) }),
   z.strictObject({

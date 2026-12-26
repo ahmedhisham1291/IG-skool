@@ -204,7 +204,7 @@ export const learnGallery: GalleryEntry[] = [
     render: () =>
       learn({
         status: 'ready',
-        data: { subjects: [], books: [], next: null, open: true, lessonCount: 0 },
+        data: { subjects: [], books: [], next: null, open: true, someOpen: false, lessonCount: 0 },
       }),
   },
   {

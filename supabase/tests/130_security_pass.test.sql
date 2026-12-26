@@ -52,7 +52,7 @@ select set_eq(
     'admin_attachment_kids()',
     'reorder_content(p_kind text, p_ids uuid[], p_parent uuid)',
     'admin_people(p_search text, p_role app_role, p_id uuid, p_parent uuid, p_limit integer, p_offset integer)',
-    'admin_set_deactivated(p_user uuid, p_deactivated boolean)',
+    'admin_set_lessons_free(p_free boolean, p_lesson uuid, p_section uuid)', 'admin_set_deactivated(p_user uuid, p_deactivated boolean)',
     'year_allows_subject("user" uuid, subject uuid)', 'year_allows_section("user" uuid, section uuid)',
     'year_allows_lesson("user" uuid, lesson uuid)',
     'pack_assessment_items(p_pack jsonb, p_kind text, p_refs jsonb)',

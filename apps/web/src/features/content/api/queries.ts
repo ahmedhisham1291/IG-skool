@@ -4,6 +4,8 @@
 import 'server-only';
 import { AppError, groupSlots } from '@ig-skool/shared';
 
+import { getCurrentStaff } from '@/lib/access';
+import { freePeriodOn } from '@/lib/free-period';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { countBooks } from '../model/books';
 import { failureFrom } from '../model/result';
@@ -83,7 +85,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, updated_at, kind, completable, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, assessment_questions(question_id, position, marks, slot)))',
+      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, is_free, updated_at, kind, completable, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, assessment_questions(question_id, position, marks, slot)))',
     )
     .eq('id', id)
     .maybeSingle();
@@ -113,6 +115,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
       videoStatus: lesson.lesson_videos?.status ?? null,
       updatedAt: lesson.updated_at,
       alsoIn: alsoIn(lesson.lesson_placements),
+      free: lesson.is_free,
       comingSoon: lesson.kind === 'lesson' && lesson.completable === false,
     })),
     unitTest: unitTestOf(section.assessments),
@@ -128,13 +131,19 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   };
 }
 
+/** Whether the Free and Pro labels count yet, and whether this caller may change them. */
+export async function getLessonAccess(): Promise<{ openToAll: boolean; canChange: boolean }> {
+  const [staff, supabase] = await Promise.all([getCurrentStaff(), createSupabaseServerClient()]);
+  return { openToAll: await freePeriodOn(supabase), canChange: staff?.role === 'admin' };
+}
+
 /** One lesson with its place in the tree and its video, or null when it does not exist. */
 export async function getLesson(id: string): Promise<LessonDetail | null> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('lessons')
     .select(
-      'id, title, summary, notes_md, kind, lab_slug, status, published_at, updated_at, sections(id, title, book, published, subjects(id, title, published)), lesson_placements(sections(id, title, book, position, published)), lesson_videos(status, duration_s)',
+      'id, title, summary, notes_md, kind, lab_slug, status, is_free, published_at, updated_at, sections(id, title, book, published, subjects(id, title, published)), lesson_placements(sections(id, title, book, position, published)), lesson_videos(status, duration_s)',
     )
     .eq('id', id)
     .maybeSingle();
@@ -152,6 +161,7 @@ export async function getLesson(id: string): Promise<LessonDetail | null> {
     kind: data.kind === 'recap' ? 'recap' : 'lesson',
     labSlug: data.lab_slug,
     status: data.status,
+    free: data.is_free,
     publishedAt: data.published_at,
     updatedAt: data.updated_at,
     parentsPublished: section.published && subject.published,

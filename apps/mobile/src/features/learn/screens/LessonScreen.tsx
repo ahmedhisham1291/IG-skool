@@ -41,7 +41,7 @@ import {
   type LessonDetail,
   type LessonTab,
 } from '../model/lesson';
-import { findLesson, type OutlineLesson } from '../model/outline';
+import { findLesson, lessonLocked, type OutlineLesson } from '../model/outline';
 import { learnRoutes } from '../model/routes';
 
 export interface LessonViewProps {
@@ -251,7 +251,7 @@ export function LessonScreen() {
       <LessonVideo
         lessonId={detail.id}
         ready={detail.video?.status === 'ready'}
-        locked={outline.data ? !outline.data.open : false}
+        locked={lessonLocked(outline.data, detail.id)}
         durationS={detail.video?.durationS ?? null}
         lastPositionS={detail.lastPositionS}
         floating={miniOn ? mini.video : undefined}

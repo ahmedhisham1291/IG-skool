@@ -1,7 +1,8 @@
 // The kid's outline: the progress functions of W13 (docs/adr/0008) and the public free-period
 // switch. RLS and the functions decide what the kid may see; this only reads it. While the free
 // period is on, nothing else is asked; once it is off (payments, docs/adr/0085), billing-state
-// says whether the kid's lessons are open or the kid should ask the parent. billing-state answers
+// says whether every lesson is open for the kid; if not, the free lessons (`lessons.is_free`,
+// docs/adr/0127) are, and the rest are shown as not included. billing-state answers
 // a parent or a kid only, so it is asked for the signed-in kid's own outline only; a teacher
 // looking at a kid sees the lessons as open, and the server decides what they may read.
 // Every list is counted and read whole in pages of 1,000 (docs/adr/0079): the Data API answers at
@@ -90,6 +91,16 @@ export async function fetchLessonsOpen(): Promise<boolean> {
   return canOpenLesson(accessFactsFrom(row?.value, await fetchKidBilling()));
 }
 
+const freeRow = z.object({ id: z.string() });
+
+/** The lessons that are open to every kid, asked for only when not all of them are. */
+async function fetchFreeLessons(): Promise<ReadonlySet<string>> {
+  const rows = await readWholeList(freeRow, 'free lessons', (from, to) =>
+    db().from('lessons').select('id', counted).eq('is_free', true).order('id').range(from, to),
+  );
+  return new Set(rows.map((r) => r.id));
+}
+
 /** `own` is true when `kidId` is the signed-in user, the kid reading their own outline. */
 export async function fetchOutline(kidId: string, own: boolean): Promise<Outline> {
   const kid = { p_kid: kidId };
@@ -149,6 +160,7 @@ export async function fetchOutline(kidId: string, own: boolean): Promise<Outline
     placements,
     unitTests,
     open,
+    free: open ? undefined : await fetchFreeLessons(),
     labs: extra.labs,
     covers: extra.covers,
   });

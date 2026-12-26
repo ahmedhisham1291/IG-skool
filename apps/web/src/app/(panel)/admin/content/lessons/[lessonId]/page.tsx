@@ -4,8 +4,10 @@ import {
   ContentNotFound,
   LessonEditorScreen,
   LessonTabs,
+  getLessonAccess,
   removeContent,
   saveLesson,
+  setLessonsFree,
   signLessonImages,
   uploadLessonImage,
 } from '@/features/content';
@@ -20,13 +22,17 @@ const actions = { saveLesson, remove: removeContent, uploadLessonImage, signLess
 export default async function LessonPage({
   params,
 }: PageProps<'/admin/content/lessons/[lessonId]'>) {
-  const hub = await lessonHub((await params).lessonId);
+  const [hub, { openToAll, canChange }] = await Promise.all([
+    params.then(({ lessonId }) => lessonHub(lessonId)),
+    getLessonAccess(),
+  ]);
   if (!hub) return <ContentNotFound />;
   const { lesson, files, exam } = hub;
   return (
     <LessonEditorScreen
       lesson={lesson}
       actions={actions}
+      access={{ openToAll, setFree: canChange ? setLessonsFree : null }}
       tabs={<LessonTabs lessonId={lesson.id} current="overview" files={files} exam={exam} />}
     />
   );
