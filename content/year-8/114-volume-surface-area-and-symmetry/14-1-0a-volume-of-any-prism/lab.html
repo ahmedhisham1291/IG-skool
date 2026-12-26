@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Volume of any prism lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Volume of any prism<small>Learner 9, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The fudge shop</h1>
+      <p class="intro">
+        Hana's fudge sets in long blocks. You hold the knife. Cut every order exactly: find one
+        slice, then count the slices.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="knife" aria-selected="true">
+          <span class="n">Step 1</span>Slice
+        </button>
+        <button class="tab" role="tab" data-tab="count" aria-selected="false">
+          <span class="n">Step 2</span>Count
+        </button>
+        <button class="tab" role="tab" data-tab="order" aria-selected="false">
+          <span class="n">Step 3</span>Order
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free play
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A block of fudge to cut"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="knife"><h2>Which way do you cut?</h2></div>
+          <div data-panel="count" hidden><h2>One slice, then count</h2></div>
+          <div data-panel="order" hidden><h2>Cut the order</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden>
+            <h2>Your own shop</h2>
+            <div
+              class="chips"
+              id="shapes"
+              role="group"
+              aria-label="Choose the end of the block"
+            ></div>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Prism</b
+            ><span class="f">A 3D shape with the same cross-section all along its length</span>
+          </li>
+          <li>
+            <b>Cross-section</b
+            ><span class="f">The shape you see when you cut straight across</span>
+          </li>
+          <li><b>Volume</b><span class="f">Area of cross-section × length</span></li>
+          <li><b>Missing length</b><span class="f">Volume ÷ area of cross-section</span></li>
+          <li><b>Missing area</b><span class="f">Volume ÷ length</span></li>
+          <li><b>Units</b><span class="f">Area in cm², volume in cm³</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          steps: {
+            knife: { kind: 'trapezium', a: 10, b: 4, h: 5, long: 12 },
+            count: { kind: 'trapezium', a: 10, b: 4, h: 5, long: 12 },
+            order: { kind: 'rectangle', a: 8, h: 5, long: 18, order: 600, showArea: true },
+          },
+          practice: [
+            { kind: 'rectangle', a: 6, h: 3, long: 11, order: 126, showArea: true },
+            { kind: 'triangle', a: 6, h: 4, long: 13, order: 108 },
+            { kind: 'trapezium', a: 9, b: 5, h: 4, long: 12, order: 224 },
+            { kind: 'rectangle', a: 2, h: 4, long: 8, order: 160, widen: true, maxA: 9 },
+          ],
+          free: [
+            { kind: 'rectangle', a: 7, h: 4, long: 14 },
+            { kind: 'triangle', a: 8, h: 5, long: 14 },
+            { kind: 'trapezium', a: 8, b: 4, h: 3, long: 14 },
+          ],
+        });
+
+        /* ---- The maths: every area, volume and answer comes from the sides ---- */
+        function area(c, a) {
+          var w = a === undefined ? c.a : a;
+          if (c.kind === 'triangle') return (w * c.h) / 2;
+          if (c.kind === 'trapezium') return ((w + c.b) * c.h) / 2;
+          return w * c.h;
+        }
+        function answer(c) {
+          return c.widen ? c.order / c.long / c.h : c.order / area(c);
+        }
+        function whole(v) {
+          return v > 0 && Math.abs(v - Math.round(v)) < 1e-9;
+        }
+        function sound(c) {
+          if (!whole(area(c))) return false;
+          if (c.order === undefined) return true;
+          return whole(answer(c)) && answer(c) < (c.widen ? c.maxA + 1 : c.long);
+        }
+        var ALL = [DATA.steps.knife, DATA.steps.count, DATA.steps.order].concat(
+          DATA.practice,
+          DATA.free,
+        );
+        if (!Kit.check('Volume of any prism lab', ALL.map(sound))) return;
+
+        var TOTAL = 3 + DATA.practice.length;
+        var S;
+        function fresh() {
+          return { tab: 'knife', pi: 0, fi: 0, cur: null, done: {}, last: 0 };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function markDone() {
+          if (S.tab === 'free') return;
+          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
+          if (S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(doneCount(), TOTAL);
+        }
+
+        /* ---- The block, drawn to scale: the end faces us, the length runs back to the right ---- */
+        var svg = $('scene');
+        var DIR = { x: 0.82, y: -0.38 };
+        function ends(c, a) {
+          var w = a === undefined ? c.a : a;
+          if (c.kind === 'triangle')
+            return [
+              [0, 0],
+              [w, 0],
+              [0, c.h],
+            ];
+          if (c.kind === 'trapezium') {
+            var o = (w - c.b) / 2;
+            return [
+              [0, 0],
+              [w, 0],
+              [w - o, c.h],
+              [o, c.h],
+            ];
+          }
+          return [
+            [0, 0],
+            [w, 0],
+            [w, c.h],
+            [0, c.h],
+          ];
+        }
+        function frame(c) {
+          var w = c.maxA || c.a;
+          var wide = w + c.long * DIR.x;
+          var high = c.h - c.long * DIR.y;
+          var room = S.tab === 'knife' ? 150 : 206;
+          var k = Math.min(280 / wide, room / high);
+          var ox = 184 - (wide * k) / 2;
+          var oy = 34 + room;
+          return {
+            k: k,
+            at: function (p, z, gap) {
+              var g = gap || 0;
+              return {
+                x: ox + (p[0] + z * DIR.x) * k + g * DIR.x,
+                y: oy + (-p[1] + z * DIR.y) * k + g * DIR.y,
+              };
+            },
+          };
+        }
+        function xy(q) {
+          return q.x.toFixed(1) + ',' + q.y.toFixed(1);
+        }
+        /** Whether the face on the edge from p to q looks at us. */
+        function seen(p, q) {
+          return (q[1] - p[1]) * DIR.x + (p[0] - q[0]) * -DIR.y > 1e-9;
+        }
+        /** The part of the block from z0 to z1: the faces that look at us, then its end. */
+        function part(f, pts, z0, z1, look, gap) {
+          var h = '';
+          pts.forEach(function (p, i) {
+            var q = pts[(i + 1) % pts.length];
+            if (!seen(p, q)) return;
+            h +=
+              '<polygon points="' +
+              [f.at(p, z0, gap), f.at(q, z0, gap), f.at(q, z1, gap), f.at(p, z1, gap)]
+                .map(xy)
+                .join(' ') +
+              '" fill="' +
+              (q[1] - p[1] > p[0] - q[0] ? look.side : look.top) +
+              '" stroke="#0f2542" stroke-width="1.5" stroke-linejoin="round"/>';
+          });
+          return (
+            h +
+            '<polygon points="' +
+            pts
+              .map(function (p) {
+                return xy(f.at(p, z0, gap));
+              })
+              .join(' ') +
+            '" fill="' +
+            look.end +
+            '" stroke="#0f2542" stroke-width="1.5" stroke-linejoin="round"/>'
+          );
+        }
+        var FUDGE = { side: '#a86f45', top: '#c98f61', end: '#deb185' };
+        var CUT = { side: '#c9a35b', top: '#e3c98f', end: '#f2dfb4' };
+
+        function text(x, y, t, colour, size, anchor) {
+          return (
+            '<text x="' +
+            x.toFixed(1) +
+            '" y="' +
+            y.toFixed(1) +
+            '" text-anchor="' +
+            (anchor || 'middle') +
+            '" font-family="Jost" font-size="' +
+            (size || 14) +
+            '" fill="' +
+            (colour || '#0f2542') +
+            '">' +
+            Kit.esc(t) +
+            '</text>'
+          );
+        }
+        function slices(f, pts, from, to) {
+          var h = '';
+          for (var z = from; z < to; z += 1)
+            pts.forEach(function (p, i) {
+              var q = pts[(i + 1) % pts.length];
+              if (!seen(p, q)) return;
+              h +=
+                '<path d="M' +
+                xy(f.at(p, z)) +
+                ' L' +
+                xy(f.at(q, z)) +
+                '" stroke="#0f2542" stroke-width="1" opacity="0.55"/>';
+            });
+          return h;
+        }
+        function measures(c, f, a) {
+          var trap = c.kind === 'trapezium';
+          var off = trap ? (a - c.b) / 2 : 0;
+          var m = f.at([a / 2, 0], 0);
+          var h = text(m.x, m.y + 18, a + ' cm');
+          var foot = f.at([off, 0], 0);
+          var head = f.at([off, c.h], 0);
+          if (trap) {
+            var t = f.at([a / 2, c.h], 0);
+            h +=
+              text(t.x, t.y + 15, c.b + ' cm', '#0f2542', 13) +
+              '<path d="M' +
+              xy(head) +
+              ' L' +
+              xy(foot) +
+              '" stroke="#0f2542" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+              text(head.x + 5, (head.y + foot.y) / 2 + 14, c.h + ' cm', '#0f2542', 13, 'start');
+          } else
+            h += text(foot.x - 6, (head.y + foot.y) / 2 + 5, c.h + ' cm', '#0f2542', 14, 'end');
+          var e = f.at([a, 0], c.long * 0.62);
+          return h + text(e.x + 8, e.y + 22, c.long + ' cm long', '#0f2542', 14, 'start');
+        }
+
+        /* ---- Step 1: two ways to hold the knife ---- */
+        function slope(c) {
+          var o = (c.a - c.b) / 2;
+          return Math.sqrt(o * o + c.h * c.h);
+        }
+        /** The length of a cut made the same way as the right sloping side, x cm along the bottom. */
+        function chord(c, x) {
+          var o = (c.a - c.b) / 2;
+          return x >= 2 * o ? slope(c) : (slope(c) * x) / (2 * o);
+        }
+        function smallBlock(x, plane) {
+          var c = DATA.steps.knife;
+          var at = function (p, z) {
+            return { x: x + 34 + (p[0] + z * DIR.x) * 4, y: 260 + (-p[1] + z * DIR.y) * 4 };
+          };
+          return (
+            part({ at: at }, ends(c), 0, c.long, FUDGE) +
+            '<polygon points="' +
+            plane
+              .map(function (p) {
+                return xy(at(p, p[2]));
+              })
+              .join(' ') +
+            '" fill="#3498db" fill-opacity="0.55" stroke="#1c6fb7" stroke-width="1.5"/>'
+          );
+        }
+        function knifeTile(id, x, label, spoken, plane) {
+          var g = S.cur.ghost && S.cur.ghost.id === id ? S.cur.ghost : { dx: 0, dy: 0 };
+          return (
+            '<g' +
+            Kit.piece('knife', id, spoken) +
+            ' transform="translate(' +
+            g.dx +
+            ' ' +
+            g.dy +
+            ')"><rect class="ring" x="' +
+            x +
+            '" y="206" width="150" height="86" rx="14" fill="#fff" stroke="#c9a35b" stroke-width="2"/>' +
+            smallBlock(x, plane) +
+            text(x + 75, 284, label, '#0f2542', 14) +
+            '</g>'
+          );
+        }
+        function drawKnife() {
+          var c = S.cur.c;
+          var f = frame(c);
+          var way = S.cur.way;
+          var h = '<rect width="360" height="300" fill="#f7f1e6"/>';
+          h += part(f, ends(c), 0, c.long, way === 'across' ? CUT : FUDGE);
+          if (way === 'across') h += slices(f, ends(c), 1, c.long);
+          if (!way) {
+            h += knifeTile(
+              'across',
+              20,
+              'Straight across',
+              'A cut straight across the length. Drag it onto the fudge, or tap it.',
+              [
+                [-1, -1, 6],
+                [11, -1, 6],
+                [11, 6, 6],
+                [-1, 6, 6],
+              ],
+            );
+            h += knifeTile(
+              'slope',
+              190,
+              'Like the slope',
+              'A cut the same way as the sloping side. Drag it onto the fudge, or tap it.',
+              [
+                [8.6, -1, -1],
+                [4.4, 6, -1],
+                [4.4, 6, 13],
+                [8.6, -1, 13],
+              ],
+            );
+          } else {
+            [9, 6, 4, 2].forEach(function (x, n) {
+              var left = 20 + n * 84;
+              var len = chord(c, x);
+              var small = len < slope(c) - 1e-9;
+              if (way === 'across')
+                h +=
+                  '<polygon points="' +
+                  ends(c)
+                    .map(function (p) {
+                      return (left + p[0] * 7).toFixed(1) + ',' + (250 - p[1] * 7).toFixed(1);
+                    })
+                    .join(' ') +
+                  '" fill="#f2dfb4" stroke="#0f2542" stroke-width="1.5"/>' +
+                  text(left + 35, 268, 'same', '#0e7a5b', 14);
+              else
+                h +=
+                  '<rect x="' +
+                  left +
+                  '" y="' +
+                  (250 - len * 7).toFixed(1) +
+                  '" width="70" height="' +
+                  (len * 7).toFixed(1) +
+                  '" fill="' +
+                  (small ? '#f3c7bd' : '#f2dfb4') +
+                  '" stroke="#0f2542" stroke-width="1.5"/>' +
+                  text(
+                    left + 35,
+                    268,
+                    small ? 'smaller' : 'big',
+                    small ? '#c23b3b' : '#0f2542',
+                    14,
+                  );
+            });
+          }
+          if (way)
+            h += text(
+              180,
+              290,
+              way === 'across' ? 'all cut straight across' : 'all cut like the slope',
+              '#0f2542',
+              14,
+            );
+          svg.innerHTML = h;
+          Kit.show(
+            $('eq'),
+            way === 'across'
+              ? [{ cls: 'rel-ok', t: 'Every slice is the same trapezium' }]
+              : 'Which cut gives the same slice every time?',
+          );
+          $('hintline').textContent = way
+            ? 'Four of the slices, laid on the table.'
+            : 'Drag a blue cut onto the fudge, or tap it.';
+        }
+        function useKnife(id) {
+          var cur = S.cur;
+          cur.way = id;
+          cur.ghost = null;
+          if (id === 'across') {
+            cur.checked = true;
+            markDone();
+            cur.check = 'The cross-section is the trapezium ✓';
+            say('omar', 'happy', 'Same, same, same, same. Nobody gets a small one.');
+            feedback(
+              'Why it works: a prism has the same cross-section all along its length, so a cut straight across always shows the same shape.',
+              'good',
+            );
+          } else {
+            say('omar', 'wow', 'My slice got smaller. I want to talk to the manager.');
+            feedback(
+              'These slices do not stay the same, so the sloping side is not the cross-section. Try the other cut.',
+              'bad',
+            );
+          }
+          draw();
+        }
+
+        /* ---- Steps 2 and 3, practice and free play: the knife moves along the length ---- */
+        function cutArea() {
+          return area(S.cur.c, S.cur.w);
+        }
+        function count() {
+          return S.cur.c.widen ? S.cur.c.long : S.cur.z;
+        }
+        function handle(cur, f) {
+          var c = cur.c;
+          var hold = c.widen ? f.at([cur.w, c.h / 2], 0) : f.at([cur.w, 0], cur.z);
+          var tip = { triangle: 0, trapezium: (cur.w + c.b) / 2, rectangle: cur.w }[c.kind];
+          var blade = c.widen
+            ? ''
+            : '<path d="M' +
+              xy(f.at([tip, c.h], cur.z)) +
+              ' L' +
+              xy(hold) +
+              '" stroke="#1c6fb7" stroke-width="4" stroke-linecap="round"/>';
+          return (
+            '<g' +
+            Kit.piece(
+              'cut',
+              'knife',
+              c.widen
+                ? 'The side of the tray, ' + cur.w + ' cm wide. Drag it, or tap for 1 cm wider.'
+                : 'The knife, at ' + cur.z + ' cm. Drag it along the block, or tap to move 1 cm.',
+            ) +
+            '>' +
+            blade +
+            '<circle cx="' +
+            hold.x.toFixed(1) +
+            '" cy="' +
+            hold.y.toFixed(1) +
+            '" r="26" fill="transparent"/><circle class="ring" cx="' +
+            hold.x.toFixed(1) +
+            '" cy="' +
+            hold.y.toFixed(1) +
+            '" r="12" fill="#1c6fb7" stroke="#0f2542" stroke-width="1.5"/><path transform="translate(' +
+            xy(hold) +
+            ')" d="M-6 0 h12 M-6 0 l3 -3 M-6 0 l3 3 M6 0 l-3 -3 M6 0 l-3 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>'
+          );
+        }
+        function drawBlock() {
+          var cur = S.cur;
+          var c = cur.c;
+          var f = frame(c);
+          var pts = ends(c, cur.w);
+          var h = '<rect width="360" height="300" fill="#f7f1e6"/>';
+          if (c.widen) h += part(f, pts, 0, c.long, cur.checked ? CUT : FUDGE);
+          else {
+            if (cur.z < c.long)
+              h += part(f, pts, cur.z, c.long, FUDGE, cur.checked && cur.z ? 26 : 0);
+            if (cur.z > 0) h += part(f, pts, 0, cur.z, CUT) + slices(f, pts, 1, cur.z);
+          }
+          h += measures(c, f, cur.w);
+          if (!cur.checked) h += handle(cur, f);
+          else if (S.tab !== 'free') h += Kit.catBody(322, 290);
+          svg.innerHTML = h;
+          var A = cutArea();
+          var n = count();
+          Kit.show(
+            $('eq'),
+            cur.checked
+              ? [A + ' × ' + n + ' = ', { cls: 'rel-ok', t: A * n + ' cm³' }]
+              : S.tab === 'count'
+                ? n === 0
+                  ? 'One slice, 1 cm thick: ' + A + ' cm³'
+                  : A + ' × ' + n + ' = ' + A * n + ' cm³'
+                : orderLine(c, n),
+          );
+          $('hintline').textContent = cur.checked
+            ? 'Cut and ready to wrap.'
+            : c.widen
+              ? 'Drag the blue handle to change the width of the tray.'
+              : 'Drag the blue knife along the length, or tap it to move 1 cm.';
+        }
+        /** The order, and how much is measured off for it so far. */
+        function orderLine(c, n) {
+          if (c.widen) return S.cur.w + ' cm wide for ' + c.order + ' cm³';
+          return n ? n + ' cm cut for ' + c.order + ' cm³' : 'Order: ' + c.order + ' cm³';
+        }
+        function endWork(c) {
+          var sum = {
+            triangle: '½ × ' + c.a + ' × ' + c.h,
+            trapezium: '½ × (' + c.b + ' + ' + c.a + ') × ' + c.h,
+            rectangle: c.a + ' × ' + c.h,
+          }[c.kind];
+          return 'Area = ' + sum + ' = ' + area(c) + ' cm²';
+        }
+        function working() {
+          var cur = S.cur;
+          var c = cur.c;
+          if (S.tab === 'knife') return [];
+          if (c.widen)
+            return cur.checked
+              ? [
+                  { row: 'Area = ' + c.order + ' ÷ ' + c.long + ' = ' + c.order / c.long + ' cm²' },
+                  {
+                    row: 'Width = ' + c.order / c.long + ' ÷ ' + c.h + ' = ' + answer(c) + ' cm',
+                  },
+                ]
+              : [];
+          var out = [];
+          if (S.tab === 'count' || c.showArea || cur.checked || cur.hinted)
+            out.push({ row: endWork(c) });
+          if (cur.checked && c.order !== undefined)
+            out.push({ row: 'Length = ' + c.order + ' ÷ ' + area(c) + ' = ' + answer(c) + ' cm' });
+          return out;
+        }
+        var PRAISE = {
+          count: 'Twelve slices of 35. I will take the lot.',
+          order: 'Exactly 600 cm³. The teacher says it is for the class. All of it.',
+          p0: 'Exactly right. The cat has asked for a slice. The cat gets no slice.',
+          p1: 'A triangle is half a rectangle, and it is still fudge.',
+          p2: 'Exactly right. I dropped nothing. I ate nothing. Nearly nothing.',
+          p3: 'The tray fits. Now Hana wants ten of them.',
+          free: 'Exactly what I ordered. One more, please.',
+        };
+        function finish() {
+          var cur = S.cur;
+          var A = cutArea();
+          cur.checked = true;
+          markDone();
+          cur.check = 'Volume = ' + A + ' × ' + count() + ' = ' + A * count() + ' cm³ ✓';
+          say('omar', 'happy', PRAISE[S.tab === 'practice' ? 'p' + S.pi : S.tab]);
+          feedback(
+            S.tab === 'count'
+              ? 'Why it works: every slice 1 cm thick holds 35 cm³, and the length tells you how many slices there are.'
+              : cur.c.widen
+                ? 'Why it works: divide the volume by the length to get the area of the end, then find its width.'
+                : 'Why it works: the volume is slices of ' +
+                  A +
+                  ' cm³. Divide to find how many slices, and that is the length.',
+            'good',
+          );
+          draw();
+        }
+        function checkCut() {
+          var cur = S.cur;
+          var A = cutArea();
+          var n = count();
+          var got = A * n;
+          var diff = Math.abs(got - cur.c.order);
+          var less = got < cur.c.order;
+          if (diff === 0) return finish();
+          cur.hinted = true;
+          say(
+            'omar',
+            less ? 'think' : 'wow',
+            less ? 'I paid for more than this.' : 'That is more than I can carry.',
+          );
+          draw();
+          if (n === 0)
+            return feedback('Move the knife first. The part in front is the order.', 'bad');
+          feedback(
+            (cur.c.widen
+              ? 'This tray holds ' + A + ' × ' + n + ' = ' + got
+              : 'You cut ' +
+                n +
+                (n === 1 ? ' slice' : ' slices') +
+                ' of ' +
+                A +
+                ' cm³. That is ' +
+                got) +
+              ' cm³, ' +
+              diff +
+              ' cm³ too ' +
+              (less ? 'little.' : 'much.'),
+            'bad',
+          );
+        }
+
+        /* ---- Steps, practice and free play ---- */
+        var GOALS = {
+          knife:
+            'Find the cut that gives the same slice every time. That slice is the cross-section.',
+          count:
+            'The end is 35 cm². One slice, 1 cm thick, holds 35 cm³. Cut the whole block and find its volume.',
+          order: 'A teacher orders 600 cm³. The end of the block is 40 cm². How long is her piece?',
+        };
+        var PRACTICE = [
+          'Omar orders 126 cm³. The end is 6 cm by 3 cm. Cut his piece.',
+          'Aya orders 108 cm³. The end is a right-angled triangle. Cut her piece.',
+          'Youssef orders 224 cm³. The end is a trapezium. Cut his piece.',
+          'A new tray is 8 cm long and 4 cm high. It must hold 160 cm³. How wide is it?',
+        ];
+        var HELLO = {
+          knife: 'I want all my slices the same. Which way do you cut?',
+          count: 'Slide the knife back and count with me.',
+          order: 'Work it out before you cut. You cannot glue fudge.',
+          p0: 'First customer: me.',
+          p1: 'A triangle this time. Find its area first.',
+          p2: 'Remember this shape? Find its area first.',
+          p3: 'No cutting now. Build the tray.',
+          free: 'Surprise me. Then cut my order.',
+        };
+        function goal() {
+          if (S.tab === 'free')
+            return 'Omar orders ' + S.cur.c.order + ' cm³. Choose a block, then cut his piece.';
+          return GOALS[S.tab] || PRACTICE[S.pi];
+        }
+        function freeOrder() {
+          var base = DATA.free[S.fi];
+          var n = 2 + Math.floor(Math.random() * (base.long - 3));
+          if (n === S.last) n = n === 2 ? 3 : n - 1;
+          S.last = n;
+          var c = {};
+          Object.keys(base).forEach(function (k) {
+            c[k] = base[k];
+          });
+          c.order = area(base) * n;
+          return c;
+        }
+        function start(c) {
+          S.cur = { c: c, z: 0, w: c.a, way: null, checked: false, check: '' };
+          say(
+            'omar',
+            S.tab === 'knife' ? 'think' : 'calm',
+            HELLO[S.tab === 'practice' ? 'p' + S.pi : S.tab],
+          );
+          feedback('', '');
+          draw();
+        }
+        function open() {
+          start(
+            S.tab === 'practice'
+              ? DATA.practice[S.pi]
+              : S.tab === 'free'
+                ? freeOrder()
+                : DATA.steps[S.tab],
+          );
+        }
+        function drawScene() {
+          if (S.tab === 'knife') drawKnife();
+          else drawBlock();
+        }
+        function draw() {
+          var cur = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          act.className = S.cur.checked || S.tab === 'knife' ? 'act' : 'act chips';
+          drawScene();
+          Kit.work(working(), cur.checked ? cur.check : '');
+          if (cur.checked) {
+            var next = nextStep();
+            act.appendChild(button(next[0], 'primary wide', next[1]));
+          } else if (S.tab === 'knife') {
+            if (cur.way) act.appendChild(button('Try the other cut', 'primary wide', open));
+          } else {
+            act.appendChild(button('− 1 cm', '', nudge.bind(null, -1), 'Move back 1 cm'));
+            act.appendChild(button('+ 1 cm', '', nudge.bind(null, 1), 'Move on 1 cm'));
+            if (S.tab !== 'count')
+              act.appendChild(
+                button(cur.c.widen ? 'Test the tray' : 'Cut here', 'primary', checkCut),
+              );
+          }
+          Kit.show($('goal'), goal());
+          $('hint').hidden = !!cur.checked;
+          if (S.tab === 'practice') renderPick();
+          if (S.tab === 'free') renderShapes();
+        }
+        function moveTo(v) {
+          var cur = S.cur;
+          if (cur.c.widen) cur.w = Math.max(1, Math.min(cur.c.maxA, v));
+          else cur.z = Math.max(0, Math.min(cur.c.long, v));
+          if (S.tab === 'count' && cur.z > 0 && cur.z < cur.c.long)
+            say(
+              'omar',
+              'calm',
+              cur.z + (cur.z === 1 ? ' slice: ' : ' slices: ') + cutArea() * cur.z + ' cm³ so far.',
+            );
+        }
+        function settle() {
+          if (S.tab === 'count' && S.cur.z === S.cur.c.long) return finish();
+          feedback('', '');
+          draw();
+        }
+        function nudge(by) {
+          moveTo((S.cur.c.widen ? S.cur.w : S.cur.z) + by);
+          settle();
+        }
+        function nextStep() {
+          if (S.tab === 'free') return ['Next order', open];
+          if (S.tab === 'practice')
+            return S.pi < DATA.practice.length - 1
+              ? [
+                  'Next customer',
+                  function () {
+                    S.pi += 1;
+                    open();
+                  },
+                ]
+              : ['Go to free play', showTab.bind(null, 'free')];
+          var order = ['knife', 'count', 'order', 'practice'];
+          var to = order[order.indexOf(S.tab) + 1];
+          var names = {
+            count: 'Next: count the slices',
+            order: 'Next: cut an order',
+            practice: 'Next: practice',
+          };
+          return [names[to], showTab.bind(null, to)];
+        }
+        /** A row of choices, the chosen one pressed. */
+        function choices(box, names, chosen, pickOne) {
+          box.textContent = '';
+          names.forEach(function (name, n) {
+            var b = button(
+              name.t,
+              n === chosen ? 'chosen' : '',
+              function () {
+                pickOne(n);
+                open();
+              },
+              name.label,
+            );
+            b.setAttribute('aria-pressed', n === chosen ? 'true' : 'false');
+            box.appendChild(b);
+          });
+        }
+        function renderPick() {
+          choices(
+            $('pick'),
+            DATA.practice.map(function (c, n) {
+              var isDone = S.done['p' + n];
+              return {
+                t: (isDone ? '✓ ' : '') + (n + 1),
+                label: 'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
+              };
+            }),
+            S.pi,
+            function (n) {
+              S.pi = n;
+            },
+          );
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function renderShapes() {
+          choices(
+            $('shapes'),
+            DATA.free.map(function (c) {
+              return { t: c.kind.charAt(0).toUpperCase() + c.kind.slice(1) };
+            }),
+            S.fi,
+            function (n) {
+              S.fi = n;
+            },
+          );
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          var c = S.cur.c;
+          if (S.tab === 'knife')
+            return feedback('Look at the end of the block. Which cut shows that shape again?', '');
+          if (S.tab === 'count')
+            return feedback(
+              'Slide the knife to the far end. Each centimetre is one more slice.',
+              '',
+            );
+          S.cur.hinted = true;
+          draw();
+          feedback(
+            c.widen
+              ? 'What undoes × ' +
+                  c.long +
+                  '? Divide ' +
+                  c.order +
+                  ' by ' +
+                  c.long +
+                  ' to get the area of the end.'
+              : 'One slice is ' + area(c) + ' cm³. How many make ' + c.order + ' cm³? Divide.',
+            '',
+          );
+        });
+        $('again').addEventListener('click', function () {
+          start(S.cur.c);
+        });
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'knife', {
+          tap: useKnife,
+          move: function (p, id, from) {
+            S.cur.ghost = { id: id, dx: p.x - from.x, dy: p.y - from.y };
+            drawKnife();
+          },
+          drop: function (p, id) {
+            S.cur.ghost = null;
+            if (p.y < 200) useKnife(id);
+            else draw();
+          },
+          cancel: function () {
+            S.cur.ghost = null;
+            draw();
+          },
+        });
+        Kit.pieces(svg, 'cut', {
+          tap: function () {
+            nudge(1);
+          },
+          move: function (p) {
+            var c = S.cur.c;
+            var f = frame(c);
+            var o = f.at([c.widen ? 0 : c.a, 0], 0);
+            var len = DIR.x * DIR.x + DIR.y * DIR.y;
+            moveTo(
+              Math.round(
+                c.widen
+                  ? (p.x - o.x) / f.k
+                  : ((p.x - o.x) * DIR.x + (p.y - o.y) * DIR.y) / (f.k * len),
+              ),
+            );
+            drawScene();
+          },
+          drop: settle,
+          cancel: draw,
+        });
+
+        showTab('knife');
+      })();
+    </script>
+  </body>
+</html>
