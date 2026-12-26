@@ -4,12 +4,14 @@
 //   pnpm content:publish <lesson-dir ...> | --all | --year 8   [--publish] [--allow-no-video]
 //                        [--plan] [--dry-run] [--no-render] [--wait-minutes 15]
 //
-//                        [--voice-api] [--replace-manual-videos]
+//                        [--voice-api] [--replace-manual-videos] [--videos-must-finish]
 //
 // Environment: CONTENT_PUBLISH_URL (the project address) and CONTENT_PUBLISH_KEY (the key of this
 // run, made by the workflow), ELEVENLABS_API_KEY (used only with --voice-api, which
 // is off by default: the narration then comes from provided recordings or the video has no voice).
 // --dry-run needs none of them: a project in memory, a silent narrator, a real render.
+// --videos-must-finish ends the run red while Mux still prepares a video after the wait, so a
+// production run is green only when it left nothing to do (docs/adr/0121).
 // --plan reads the project's state and says what a run would do, changing nothing.
 import { mkdir, mkdtemp } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -21,7 +23,7 @@ import { ElevenLabsNarrator, SilentNarrator } from './src/elevenlabs.mjs';
 import { rendererHash } from './src/hash.mjs';
 import { discover, select } from './src/lessons.mjs';
 import { FunctionProject, MockProject } from './src/project.mjs';
-import { run, summaryNotes } from './src/publish.mjs';
+import { run, summaryNotes, unfinishedVideos } from './src/publish.mjs';
 import { richRendererHash } from './src/rich.mjs';
 import { judgeRich, produceRich } from '../rich-video/src/produce.mjs';
 import { judge, render } from './src/video.mjs';
@@ -47,6 +49,7 @@ const { values: opt, positionals } = parseArgs({
     'wait-minutes': { type: 'string', default: '15' },
     'voice-api': { type: 'boolean', default: false },
     'replace-manual-videos': { type: 'boolean', default: false },
+    'videos-must-finish': { type: 'boolean', default: false },
   },
 });
 
@@ -168,4 +171,9 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
 }
 log(`publish.done lessons=${report.length} failed=${failed}`);
-process.exit(failed > 0 ? 1 : 0);
+const unfinished = opt['videos-must-finish'] ? unfinishedVideos(report) : [];
+if (unfinished.length > 0)
+  log(
+    `::error title=Publish lessons::Mux still prepares ${unfinished.length} video(s), so their lessons are not published yet: ${unfinished.join(', ')}. The next run publishes them; nothing is uploaded again.`,
+  );
+process.exit(failed > 0 || unfinished.length > 0 ? 1 : 0);

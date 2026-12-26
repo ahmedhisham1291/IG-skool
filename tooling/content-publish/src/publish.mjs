@@ -459,6 +459,14 @@ export function summaryNotes(report) {
   return notes;
 }
 
+/** The lessons whose video Mux still prepares: not finished on this project (an errored video is
+ * not one of them: waiting longer or running again does not mend it). */
+export function unfinishedVideos(report) {
+  return report
+    .filter((r) => r.steps.some((s) => /^video=waiting_for_mux\((?!errored)/.test(s)))
+    .map((r) => r.key);
+}
+
 /** The run-log step for an answer of `tracks`: `tracks=removed_1`, `tracks=English:ready`, ... */
 export function tracksNote(answer) {
   if (answer.outcome === 'waiting') return 'tracks=waiting_for_mux';

@@ -34,6 +34,10 @@ decided that everything in test goes to production by itself.
   production app update, so a run by hand of one lesson never counts as "production has it".
 - **The commit is checked twice.** A start names `main`, not a commit, so it carries the decided
   commit and the production job is skipped when `main` has moved on; the newer commit decides.
+- **Green means finished.** A production run used to end green while Mux still prepared videos,
+  with their lessons left as drafts (21 December); the follower would then count production as up
+  to date and never publish them. On production the publisher now ends red in that case
+  (`--videos-must-finish`), so the next commit tries again; nothing is uploaded twice.
 - **No money by itself.** The lessons run copies the recordings from test and never uses the voice
   API. The app path only sends an update; the fingerprint rule of 0064 sends nothing while no
   production build can run the code. App builds and store submissions stay by hand.
@@ -43,8 +47,12 @@ decided that everything in test goes to production by itself.
 
 - Nobody looks at a lesson or an app fix on test before families get it: CI and the checks of the
   test run are what stands in between.
-- A finished video reaches production from the render cache the test run saved. When that cache is
-  gone the production run draws the video again.
+- A finished video reaches production from the render cache the test run saved: checking and
+  uploading takes about a minute each (45 videos in 57 minutes on 21 December, none drawn again).
+  When that cache is gone (GitHub removes it after 7 days without use) the production run draws
+  the video again: 15 to 60 minutes for a rich one, inside its limit of 175 minutes; what does not
+  fit is kept in the cache and goes on with the next commit.
+- Test and production lessons share one queue, so a test run waits while production publishes.
 - A test run that is queued in the few seconds between the last look and the start can still be
   replaced by the production run; the next change to lessons, or "Publish lessons" by hand, sends
   it.
