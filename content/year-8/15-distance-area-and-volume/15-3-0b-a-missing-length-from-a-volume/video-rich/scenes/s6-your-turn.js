@@ -80,7 +80,7 @@
           { front: '#FFE08A', side: '#A9CFEA', sw: 4 },
         ),
       );
-      s += at(aV, FA, [Cr.b * 0.75, Cr.h * 0.62, A.l / 2], 0, 0, `${A.volume} cm³`);
+      s += w(aV, 0, 294, `V = ${A.volume} cm³`, W.INK, 42);
       s += at(aL, FA, [Cr.b, 0, A.l / 2], 22, 36, `${A.l} cm`, 'start');
       s += at(aW, FA, [Cr.b / 2, Cr.h * 0.4], 0, 0, '?', 'middle', W.RED_D);
       s += q(bW, 1, 238, 'Work out the length.');
@@ -89,7 +89,7 @@
         b0 + 0.6,
         Beach.prism(FB, Beach.tri(B.b, B.h), 0, B.l, { front: '#D9ECF8', side: '#A9CFEA', sw: 4 }),
       );
-      s += at(bV, FB, [B.b * 0.76, B.h * 0.5, B.l / 2], 6, 10, `${B.volume} cm³`);
+      s += w(bV, 1, 292, `V = ${B.volume} cm³`, W.INK, 40);
       s += at(bB, FB, [B.b / 2, 0], 0, 42, `${B.b} cm`);
       s += Beach.seg(t, bH, FB, [B.b / 2, 0, 0], [B.b / 2, B.h, 0], {
         col: W.INK,
@@ -116,7 +116,7 @@
       );
       s += at(cB, FC, [C.b / 2, C.h], 50, -16, `${C.b} cm`);
       s += at(cL, FC, [C.b / 2, 0, C.l / 2], 30, 40, `${C.l} cm`, 'start');
-      s += at(cV, FC, [C.b, C.h, C.l * 0.55], -76, -4, `${C.litres} litres`);
+      s += w(cV, 2, 294, `V = ${C.litres} litres`, W.INK, 42);
       s += Beach.seg(t, cW, FC, [C.b / 2, C.h, 0], [C.b / 2, 0, 0], {
         col: W.RED_D,
         sw: 5,
@@ -128,12 +128,12 @@
       s +=
         w(a1 + 0.5, 0, 780, `= ${A.volume} ÷ ${A.l}`, W.SKY_D) +
         w(a1 + 2, 0, 880, `= ${A.area} cm²`, G, 72);
-      s += w(b1, 1, 690, `½ × ${B.b} × ${B.h} = ${B.area}`);
+      s += w(b1, 1, 690, `½ × ${B.b} × ${B.h} = ${B.area} cm²`, W.INK, 54);
       s +=
         w(b2, 1, 780, `l = ${B.volume} ÷ ${B.area}`, W.SKY_D) +
         w(b2 + 2, 1, 880, `l = ${B.l} cm`, G, 72);
       s += w(c1, 2, 662, `${C.litres} litres = ${spaced(C.volume)} cm³`, W.INK, 46);
-      s += w(c2, 2, 732, `${spaced(C.volume)} ÷ ${C.l} = ${C.area}`, W.INK, 50);
+      s += w(c2, 2, 732, `${spaced(C.volume)} ÷ ${C.l} = ${C.area} cm²`, W.INK, 48);
       s += w(c3, 2, 808, `${C.b / 2} × h = ${C.area}`, W.SKY_D, 54);
       s += w(c4 + 1, 2, 892, `h = ${C.h} cm`, G, 70);
       if (t > c5)

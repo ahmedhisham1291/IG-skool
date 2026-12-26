@@ -45,16 +45,16 @@
         ];
         let a = line + L(0.4, 170, 'A prism', 58, W.INK2, 100);
         a += Beach.prism(F, T, 0, Pl.l, { front: '#BFE3F7', side: '#8CC3E6' });
-        a += Beach.label(
+        a += Beach.callout(
           t,
           tV + 1,
           F,
-          [Cr.b * 0.8, Cr.h * 0.6, Pl.l * 0.55],
-          0,
-          0,
-          `${Pl.volume} cm³`,
+          [Cr.b * 0.5, Cr.h, Pl.l * 0.3],
+          300,
+          250,
+          `V = ${Pl.volume} cm³`,
           'plain',
-          62,
+          56,
         );
         a += Beach.label(
           t,
@@ -84,14 +84,14 @@
           side: '#A9B6C6',
         });
 
-        a += Beach.label(
+        a += Beach.callout(
           t,
           rV + 0.6,
           F,
-          [Rp.b, Rp.h * 0.55, Rp.l / 2],
-          0,
-          0,
-          `${Rp.volume} m³`,
+          [3.2, 1.92, Rp.l * 0.5],
+          390,
+          320,
+          `V = ${Rp.volume} m³`,
           'plain',
           60,
         );

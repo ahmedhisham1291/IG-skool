@@ -109,6 +109,18 @@ window.Beach = (() => {
   const pill = (t, a, x, y, text, tone = 'plain', size = 50, out) =>
     HUD.timedPill(t, x, y, text, a, { size, tone, out });
 
+  // A label for the whole solid (its volume): the pill stands clear of every face, and a line with a
+  // dot points into the solid, so that no face seems to carry a volume.
+  const callout = (t, a, F, p, x, y, text, tone = 'green', size = 56, out) => {
+    const k = W.fadeIn(t, a, 0.4) * (out == null ? 1 : 1 - W.fadeIn(t, out, 0.35));
+    if (k <= 0) return '';
+    const [px, py] = F.P(...p);
+    return (
+      `<g opacity="${k.toFixed(3)}"><path d="M ${f(x)} ${f(y)} L ${f(px)} ${f(py)}" stroke="${OUT}" stroke-width="6"/><circle cx="${f(px)}" cy="${f(py)}" r="11" fill="#FFFFFF" stroke="${OUT}" stroke-width="5"/></g>` +
+      HUD.timedPill(t, x, y, text, a, { size, tone, out })
+    );
+  };
+
   const card = (k, x = 1080, y = 30, w = 800, h = 890) =>
     k <= 0
       ? ''
@@ -134,6 +146,7 @@ window.Beach = (() => {
     right,
     label,
     pill,
+    callout,
     card,
     SAND,
     wall,

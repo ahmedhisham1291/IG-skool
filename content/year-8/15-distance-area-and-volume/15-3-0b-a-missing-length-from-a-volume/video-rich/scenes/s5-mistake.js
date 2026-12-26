@@ -93,9 +93,9 @@
       s += Beach.card(1);
       if (kA > 0) {
         let c = L(m1, 130, 'Mistake 1: no half', 62, W.INK2);
-        c += L(tR, 260, `✗  ${b} × ${h} = ${Wr.rect}`, 72, W.RED_D);
+        c += L(tR, 260, `✗  ${b} × ${h} = ${Wr.rect} cm²`, 72, W.RED_D);
         c += L(tR + 2, 360, `✗  ${volume} ÷ ${Wr.rect} = ${Wr.l} cm`, 62, W.RED_D);
-        c += L(tHalf, 540, `✓  ½ × ${b} × ${h} = ${area}`, 68, W.GREEN_D);
+        c += L(tHalf, 540, `✓  ½ × ${b} × ${h} = ${area} cm²`, 58, W.GREEN_D);
         c += L(t60, 690, `${volume} ÷ ${area} = ${l} cm`, 68, W.GREEN_D);
         s += `<g opacity="${kA.toFixed(3)}">${c}</g>`;
       }

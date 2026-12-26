@@ -48,14 +48,14 @@
           { fo: 0.8 * lit },
         );
       const blue = { col: '#1C6FB7', sw: 9 };
-      s += Beach.label(
+      s += Beach.callout(
         t,
         tV,
         F,
-        [b * 0.75, h * 0.5, l * 0.5],
-        30,
-        -10,
-        `${volume} cm³`,
+        [b * 0.6, h * 0.8, l * 0.3],
+        330,
+        290,
+        `V = ${volume} cm³`,
         'plain',
         58,
       );
@@ -71,7 +71,7 @@
       s += Beach.right(t, tHow + 0.4, F, b / 2, 0);
       s += Beach.label(t, tHow, F, [b / 2, h * 0.4], -92, 0, 'h = ?', 'red', 54, t6);
       s += Beach.label(t, t6, F, [b / 2, h * 0.4], -92, 0, `${h} cm`, 'green', 54);
-      s += Beach.label(t, t30 + 1.5, F, [b / 2, h * 0.4], 82, 34, `${area} cm²`, 'brass', 44);
+      s += Beach.label(t, t30 + 1.5, F, [b / 2, h * 0.4], 104, 34, `${area} cm²`, 'brass', 44);
       const X = 1010;
       const L = (a, y, text, size = 66, col = W.INK, x = X) => ink(t, a, x, y, text, J(size, col));
       s += `<path d="M 960 110 V 910" stroke="${W.LINE}" stroke-width="4"/>`;

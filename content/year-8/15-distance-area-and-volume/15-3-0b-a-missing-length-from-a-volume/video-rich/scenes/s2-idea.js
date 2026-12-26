@@ -14,6 +14,7 @@
         tL9 = S.said('So nine litres'),
         t2 = S.said('Next, the area'),
         tA = S.said('A half, times'),
+        tA150 = S.said('is one hundred and fifty square'),
         tEach = S.said('So every centimetre'),
         tMany = S.said('How many centimetres'),
         tSee = S.said('See how many'),
@@ -33,6 +34,14 @@
         for (let z = 10; z < len; z += 10)
           s += Beach.seg(9, 0, F, [b, 0, z], [b / 2, h, z], { col: '#8E642E', sw: 4 });
       }
+      // the first slice, to scale: 1 cm of the length, with ticks for its thickness
+      if (t > tEach) {
+        const k1 = W.fadeIn(t, tEach, 0.4);
+        s += Beach.wall(F, b, h, 1, { front: '#FFE08A', side: '#0E7A5B', op: k1 });
+        const [p, q] = [F.P(b, 0, 0), F.P(b, 0, 1)];
+        const kt = k1 * (1 - W.fadeIn(t, tSee, 0.3));
+        s += `<path d="M ${p[0]} ${p[1] + 6} l 12 26 M ${q[0]} ${q[1] + 6} l 12 26" stroke="${Beach.OUT}" stroke-width="5" opacity="${kt.toFixed(3)}"/>`;
+      }
       const lit = W.fadeIn(t, t2, 0.4);
       s += Beach.face(
         Beach.tri(b, h).map((p) => F.P(...p, 0)),
@@ -47,9 +56,21 @@
           sw: 8,
         });
       s += Beach.right(t, t2 + 1.2, F, b / 2, 0);
-      s += Beach.label(t, t2 + 1, F, [b / 2, h * 0.42], 82, 0, `${h} cm`, 'plain', 48, tEach);
-      s += Beach.label(t, tEach + 0.5, F, [b / 2, h * 0.32], 0, 0, `${area} cm³`, 'green', 50);
-      s += Beach.label(t, tEach + 1, F, [b, 0, 0], 60, 40, '1 cm', 'plain', 46, tSee);
+      s += Beach.label(t, t2 + 1, F, [b / 2, h * 0.42], 82, 0, `${h} cm`, 'plain', 48, tA150 - 0.1);
+      // the area sits on the triangle; the volume points at the first slice, 1 cm thick, in green
+      s += Beach.label(t, tA150, F, [b / 2, h * 0.3], 0, 0, `${area} cm²`, 'brass', 46);
+      s += Beach.callout(
+        t,
+        tEach + 0.5,
+        F,
+        [b / 2 + 0.6, h * 0.94, 0.6],
+        244,
+        428,
+        `1 cm slice: ${area} cm³`,
+        'green',
+        42,
+      );
+      s += Beach.label(t, tEach + 1, F, [b, 0, 0], 62, 62, '1 cm', 'plain', 46, tSee);
       if (t > tSee && t < t60 - 0.05) {
         const [x, y] = F.P(b, 0, len / 2);
         s += HUD.pill(x + 90, y + 56, `${Math.floor(len)} cm`, 1, { size: 54 });
