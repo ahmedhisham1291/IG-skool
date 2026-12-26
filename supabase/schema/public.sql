@@ -165,7 +165,7 @@ COMMENT ON FUNCTION "public"."admin_find_kids"("p_query" "text") IS 'Admins: kid
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_people"("p_search" "text" DEFAULT NULL::"text", "p_role" "public"."app_role" DEFAULT NULL::"public"."app_role", "p_id" "uuid" DEFAULT NULL::"uuid", "p_parent" "uuid" DEFAULT NULL::"uuid", "p_limit" integer DEFAULT 25, "p_offset" integer DEFAULT 0) RETURNS TABLE("id" "uuid", "role" "public"."app_role", "display_name" "text", "username" "text", "parent_id" "uuid", "parent_name" "text", "deactivated_at" timestamp with time zone, "created_at" timestamp with time zone, "email" "text", "last_sign_in_at" timestamp with time zone, "invite_pending" boolean, "second_steps" "text"[], "kid_count" integer, "total_count" bigint)
+CREATE OR REPLACE FUNCTION "public"."admin_people"("p_search" "text" DEFAULT NULL::"text", "p_role" "public"."app_role" DEFAULT NULL::"public"."app_role", "p_id" "uuid" DEFAULT NULL::"uuid", "p_parent" "uuid" DEFAULT NULL::"uuid", "p_limit" integer DEFAULT 25, "p_offset" integer DEFAULT 0) RETURNS TABLE("id" "uuid", "role" "public"."app_role", "display_name" "text", "username" "text", "parent_id" "uuid", "parent_name" "text", "deactivated_at" timestamp with time zone, "created_at" timestamp with time zone, "email" "text", "last_sign_in_at" timestamp with time zone, "invite_pending" boolean, "second_steps" "text"[], "kid_count" integer, "access" "text", "access_ends_at" timestamp with time zone, "paid" boolean, "total_count" bigint)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -195,10 +195,23 @@ begin
       ) then 'totp' end
     ], null),
     (select count(*)::integer from public.profiles k where k.parent_id = p.id),
+    case when p.role = 'kid' then coalesce(a.kind, 'none') end,
+    a.ends_at,
+    p.role = 'kid' and exists (
+      select 1 from public.entitlements e
+      where e.user_id = p.id and e.kind = 'pro' and e.subject_id is null and e.starts_at <= now()
+        and (e.ends_at is null or e.ends_at > now())),
     count(*) over ()
   from public.profiles p
   join auth.users u on u.id = p.id
   left join public.profiles parent on parent.id = p.parent_id
+  left join lateral (
+    select e.kind, e.ends_at from public.entitlements e
+    where e.user_id = p.id and e.subject_id is null and e.starts_at <= now()
+      and (e.ends_at is null or e.ends_at > now())
+    order by case e.kind when 'grant' then 0 when 'pro' then 1 else 2 end
+    limit 1
+  ) a on p.role = 'kid'
   where (p_id is null or p.id = p_id)
     and (p_parent is null or p.parent_id = p_parent)
     and (p_role is null or p.role = p_role)
@@ -4515,6 +4528,50 @@ $$;
 ALTER FUNCTION "public"."set_exam_defaults"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."set_kid_grant"("p_admin" "uuid", "p_kid" "uuid", "p_on" boolean, "p_ends_at" timestamp with time zone, "p_reason" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_had integer;
+begin
+  if char_length(btrim(coalesce(p_reason, ''))) not between 3 and 300 then
+    raise exception 'a reason of 3 to 300 characters is required' using errcode = '22023';
+  end if;
+  if p_on and p_ends_at is not null and p_ends_at <= now() then
+    raise exception 'the end must be in the future' using errcode = '22023';
+  end if;
+  -- One change of a kid's grant at a time, so there is never more than one row.
+  perform 1 from public.profiles k where k.id = p_kid and k.role = 'kid' for no key update;
+  if not found then
+    raise exception 'no such kid' using errcode = 'P0002';
+  end if;
+  delete from public.entitlements e where e.user_id = p_kid and e.kind = 'grant' and e.subject_id is null;
+  get diagnostics v_had = row_count;
+  if not p_on and v_had = 0 then
+    return false;
+  end if;
+  if p_on then
+    insert into public.entitlements (user_id, subject_id, source, kind, starts_at, ends_at)
+    values (p_kid, null, 'admin', 'grant', now(), p_ends_at);
+  end if;
+  -- The reason stays here: a parent and a kid read their entitlement rows, never the audit log.
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (p_admin, case when p_on then 'kid.grant_pro' else 'kid.remove_pro' end, 'profiles', p_kid::text,
+    jsonb_strip_nulls(jsonb_build_object('reason', btrim(p_reason),
+      'ends_at', case when p_on then p_ends_at end, 'replaced', case when p_on then v_had > 0 end)));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_kid_grant"("p_admin" "uuid", "p_kid" "uuid", "p_on" boolean, "p_ends_at" timestamp with time zone, "p_reason" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_kid_grant"("p_admin" "uuid", "p_kid" "uuid", "p_on" boolean, "p_ends_at" timestamp with time zone, "p_reason" "text") IS 'billing-grant: gives a kid Pro by an admin, or takes that grant back; never a paid place (adr 0127). Service role only.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_lesson_published_at"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -8783,6 +8840,11 @@ GRANT ALL ON FUNCTION "public"."set_ever_published"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."set_exam_defaults"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_exam_defaults"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_kid_grant"("p_admin" "uuid", "p_kid" "uuid", "p_on" boolean, "p_ends_at" timestamp with time zone, "p_reason" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_kid_grant"("p_admin" "uuid", "p_kid" "uuid", "p_on" boolean, "p_ends_at" timestamp with time zone, "p_reason" "text") TO "service_role";
 
 
 

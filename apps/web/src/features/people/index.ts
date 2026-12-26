@@ -9,6 +9,7 @@ export {
   deleteChild,
   inviteParent,
   makeChildCode,
+  setPro,
   signOutChild,
 } from './api/family-actions';
 export { getGuardianConsent, getPerson, listPeople } from './api/queries';

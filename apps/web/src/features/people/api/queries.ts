@@ -4,16 +4,22 @@
 import 'server-only';
 import { SETTING_KEYS, guardianConsentSchema, type Database } from '@ig-skool/shared';
 
+import { z } from 'zod';
+
 import { staffClient } from '@/lib/data/staff-client';
+import { freePeriodOn } from '@/lib/free-period';
 import { fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
+import { strings } from '@/strings';
 import { PEOPLE_PAGE_SIZE, type PeopleFilters } from '../model/filters';
 import type {
+  ChildAccessKind,
   Family,
   GuardianConsentText,
   PeoplePage,
   Person,
   PersonDetail,
+  ProGrant,
   SecondStep,
 } from '../model/types';
 
@@ -21,6 +27,9 @@ type Row = Database['public']['Functions']['admin_people']['Returns'][number];
 type Args = Database['public']['Functions']['admin_people']['Args'];
 
 const isStep = (value: string): value is SecondStep => value === 'totp' || value === 'phone';
+
+const isAccess = (value: string | null): value is ChildAccessKind =>
+  value === 'grant' || value === 'pro' || value === 'trial' || value === 'none';
 
 export function toPerson(row: Row): Person {
   return {
@@ -37,6 +46,9 @@ export function toPerson(row: Row): Person {
     invitePending: row.invite_pending,
     secondSteps: (row.second_steps ?? []).filter(isStep),
     kidCount: row.kid_count,
+    access: isAccess(row.access) ? row.access : null,
+    accessEndsAt: row.access_ends_at,
+    paid: row.paid,
   };
 }
 
@@ -73,6 +85,30 @@ async function familyOf(supabase: ServerSupabase, person: Person): Promise<Famil
   return { parent, kids };
 }
 
+/** Who made this child Pro, when and why: the last such entry of the audit log. */
+async function grantOf(supabase: ServerSupabase, person: Person): Promise<ProGrant | null> {
+  if (person.access !== 'grant') return null;
+  const { data, error } = await supabase
+    .from('audit_log')
+    .select('actor_id, created_at, data')
+    .eq('action', 'kid.grant_pro')
+    .eq('entity_id', person.id)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw fromDbError('people: grant', error);
+  if (!data) return null;
+  const actor = data.actor_id
+    ? await people(supabase, { p_id: data.actor_id }).then(({ rows }) => rows[0])
+    : undefined;
+  const note = z.object({ reason: z.string() }).safeParse(data.data);
+  return {
+    by: actor?.display_name || actor?.email || strings.people.pro.someAdmin,
+    at: data.created_at,
+    reason: note.data?.reason ?? null,
+  };
+}
+
 /** One person with their family, or null when there is no such user. */
 export async function getPerson(id: string): Promise<PersonDetail | null> {
   const { supabase } = await staffClient(['admin']);
@@ -80,7 +116,12 @@ export async function getPerson(id: string): Promise<PersonDetail | null> {
   const row = rows[0];
   if (!row) return null;
   const person = toPerson(row);
-  return { person, family: await familyOf(supabase, person) };
+  const [family, grant, freePeriod] = await Promise.all([
+    familyOf(supabase, person),
+    grantOf(supabase, person),
+    person.role === 'kid' ? freePeriodOn(supabase) : false,
+  ]);
+  return { person, family, grant, freePeriod };
 }
 
 /** The consent text a new child needs, or null when none is published. */

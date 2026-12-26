@@ -4,6 +4,7 @@
 // and calls the Edge Function that checks the caller, writes audit_log and tells the parent.
 
 import {
+  billingGrantResponse,
   createKidResponse,
   deleteKidResponse,
   deviceCodeResponse,
@@ -22,9 +23,11 @@ import {
   addChildSchema,
   childIdSchema,
   inviteParentSchema,
+  setProSchema,
   type AddChildInput,
   type ChildIdInput,
   type InvitePersonInput,
+  type SetProInput,
 } from '../model/schemas';
 
 const refresh = () => revalidatePath(PEOPLE_PATH, 'layout');
@@ -112,6 +115,22 @@ async function onOwnChild(
   try {
     const { supabase } = await staffClient(['admin']);
     await callFunction(supabase, name, { kid_id: parsed.data.childId }, response);
+    refresh();
+    return ok(undefined);
+  } catch (error) {
+    return failureOf(error);
+  }
+}
+
+/** Make a child Pro until a day or without an end, or take that back. A paid plan is untouched. */
+export async function setPro(input: SetProInput): Promise<ActionResult> {
+  const parsed = setProSchema.safeParse(input);
+  if (!parsed.success) return badRequest;
+  const { childId, pro, reason, endsAt } = parsed.data;
+  try {
+    const { supabase } = await staffClient(['admin']);
+    const body = { kid_id: childId, pro, reason, ends_at: endsAt };
+    await callFunction(supabase, 'billing-grant', body, billingGrantResponse);
     refresh();
     return ok(undefined);
   } catch (error) {

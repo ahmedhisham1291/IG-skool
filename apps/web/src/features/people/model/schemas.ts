@@ -54,5 +54,14 @@ export type AddChildInput = Omit<z.input<typeof addChildSchema>, 'schoolYear'> &
   schoolYear: number;
 };
 
+/** An admin makes a child Pro, or takes that back. */
+export const setProSchema = z.strictObject({
+  childId: z.uuid(),
+  pro: z.boolean(),
+  reason: z.string().trim().min(3).max(300),
+  endsAt: z.iso.datetime().nullable(),
+});
+export type SetProInput = z.infer<typeof setProSchema>;
+
 export const childIdSchema = z.strictObject({ childId: z.uuid() });
 export type ChildIdInput = z.infer<typeof childIdSchema>;

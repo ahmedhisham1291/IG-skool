@@ -31,6 +31,7 @@ const actionsMock = () => ({
   resendInvite: vi.fn(ok),
   resetTwoStep: vi.fn(ok),
   addChild: vi.fn(ok),
+  setPro: vi.fn(ok),
   makeChildCode: vi.fn(async () => ({
     ok: true as const,
     data: { code: '12345678', expiresAt: '2026-12-07T09:10:00Z' },
@@ -143,5 +144,48 @@ describe('a child on the person page', () => {
       expect(screen.queryByRole('button', { name: t.addChild.openForParent })).toBeNull();
       cleanup();
     }
+  });
+});
+
+describe('Pro given by an admin', () => {
+  const panel = (person: typeof mockKidDetail.person, actions = actionsMock()) => {
+    wrap(<PersonActionsPanel person={person} viewerId={MOCK_ADMIN_ID} actions={actions} />);
+    return actions;
+  };
+
+  it('asks for a reason, and sends the last moment of the chosen day', async () => {
+    const actions = panel(mockKidDetail.person);
+    fireEvent.click(screen.getByRole('button', { name: t.pro.give }));
+    const confirm = () =>
+      fireEvent.click(screen.getAllByRole('button', { name: t.pro.give }).at(-1)!);
+    fireEvent.change(await screen.findByLabelText(t.pro.lastDay), {
+      target: { value: '2099-06-30' },
+    });
+    confirm();
+    expect(await screen.findByText(t.pro.reasonMissing)).toBeTruthy();
+    expect(actions.setPro).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText(t.pro.reason), { target: { value: 'a good reason' } });
+    confirm();
+    await waitFor(() =>
+      expect(actions.setPro).toHaveBeenCalledWith({
+        childId: mockKidDetail.person.id,
+        pro: true,
+        reason: 'a good reason',
+        endsAt: new Date(2099, 5, 30, 23, 59, 59).toISOString(),
+      }),
+    );
+  });
+
+  it('is taken back from a child who has it, saying what a paid plan keeps', async () => {
+    panel({ ...mockKidDetail.person, access: 'grant', paid: true });
+    expect(screen.queryByRole('button', { name: t.pro.give })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: t.pro.remove }));
+    expect(await screen.findByText(t.pro.removeBodyPaid)).toBeTruthy();
+    expect(screen.queryByLabelText(t.pro.lastDay)).toBeNull();
+  });
+
+  it('is not offered for a paid place, which an admin cannot remove', () => {
+    panel({ ...mockKidDetail.person, access: 'pro', paid: true });
+    expect(screen.queryByRole('button', { name: t.pro.remove })).toBeNull();
   });
 });

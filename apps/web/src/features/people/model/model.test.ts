@@ -18,6 +18,9 @@ const base: Person = {
   invitePending: false,
   secondSteps: ['totp'],
   kidCount: 0,
+  access: null,
+  accessEndsAt: null,
+  paid: false,
 };
 const admin = '10000000-0000-4000-8000-000000000001';
 

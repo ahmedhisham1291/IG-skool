@@ -3226,6 +3226,8 @@ export type Database = {
           p_search?: string;
         };
         Returns: {
+          access: string;
+          access_ends_at: string;
           created_at: string;
           deactivated_at: string;
           display_name: string;
@@ -3234,6 +3236,7 @@ export type Database = {
           invite_pending: boolean;
           kid_count: number;
           last_sign_in_at: string;
+          paid: boolean;
           parent_id: string;
           parent_name: string;
           role: Database['public']['Enums']['app_role'];
@@ -3884,6 +3887,16 @@ export type Database = {
       };
       section_is_live: { Args: { section: string }; Returns: boolean };
       session_strength: { Args: { p_session: string; p_user: string }; Returns: string };
+      set_kid_grant: {
+        Args: {
+          p_admin: string;
+          p_ends_at: string;
+          p_kid: string;
+          p_on: boolean;
+          p_reason: string;
+        };
+        Returns: boolean;
+      };
       set_notification_prefs: {
         Args: { p_push?: boolean; p_weekly_email?: boolean };
         Returns: {

@@ -8,6 +8,7 @@ import { EmptyState } from '@/ui/empty-state';
 import { LocalTime } from '@/ui/local-time';
 import { PageHeader } from '@/ui/page-header';
 import { AddChild } from '../components/add-child';
+import { ChildAccess } from '../components/child-pro';
 import { FamilyTable } from '../components/family-table';
 import { PersonActionsPanel } from '../components/person-actions';
 import { PersonStatus } from '../components/person-status';
@@ -34,7 +35,8 @@ function secondStepText(person: Person): string {
   return person.secondSteps.map((s) => t.person.secondSteps[s]).join(', ');
 }
 
-function Details({ person }: { person: Person }) {
+function Details({ detail }: { detail: PersonDetail }) {
+  const { person, grant = null, freePeriod = false } = detail;
   return (
     <section
       aria-labelledby="person-details-heading"
@@ -63,6 +65,11 @@ function Details({ person }: { person: Person }) {
         <Detail label={t.person.lastSignIn}>
           {person.lastSignInAt ? <LocalTime iso={person.lastSignInAt} /> : t.table.never}
         </Detail>
+        {person.role === 'kid' ? (
+          <Detail label={t.pro.label}>
+            <ChildAccess person={person} grant={grant} freePeriod={freePeriod} />
+          </Detail>
+        ) : null}
         <Detail label={t.person.secondStep}>{secondStepText(person)}</Detail>
       </dl>
       <Link
@@ -134,6 +141,7 @@ function PersonScreen({
   consent,
   actions,
   initialCode,
+  initialPro,
   initialChild,
 }: {
   detail: PersonDetail;
@@ -142,8 +150,9 @@ function PersonScreen({
   /** The consent text a new child needs; null when none is published. */
   consent: GuardianConsentText | null;
   actions: PeopleActions;
-  /** For the gallery: a sign-in code shown, or "Add a child" open. */
+  /** For the gallery: a sign-in code shown, the question about Pro, or "Add a child" open. */
   initialCode?: ChildCode;
+  initialPro?: boolean;
   initialChild?: { values: AddChildForm };
 }) {
   const { person, family } = detail;
@@ -171,13 +180,16 @@ function PersonScreen({
         }
       />
       <div className="grid items-start gap-6 lg:grid-cols-2">
-        <Details person={person} />
+        <Details detail={detail} />
         <PersonActionsPanel
           person={person}
           viewerId={viewerId}
           switches={switches}
           actions={actions}
+          grant={detail.grant}
+          freePeriod={detail.freePeriod}
           initialCode={initialCode}
+          initialPro={initialPro}
         />
       </div>
       {showFamily ? (

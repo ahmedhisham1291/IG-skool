@@ -23,6 +23,9 @@ function person(n: number, fields: Partial<Person> & Pick<Person, 'role' | 'disp
     invitePending: false,
     secondSteps: [],
     kidCount: 0,
+    access: fields.role === 'kid' ? 'none' : null,
+    accessEndsAt: null,
+    paid: false,
     ...fields,
   };
 }
@@ -151,4 +154,12 @@ export const mockOwnChildrenDetail: PersonDetail = {
       }),
     ],
   },
+};
+
+/** Made Pro by an admin until a day (docs/adr/0127), while every lesson is still open. */
+export const mockProChildDetail: PersonDetail = {
+  person: { ...laila, access: 'grant', accessEndsAt: '2027-06-30T20:59:59Z' },
+  family: mockKidDetail.family,
+  grant: { by: 'Mona Adel', at: '2026-12-07T08:15:00Z', reason: 'Helped us test the new lessons' },
+  freePeriod: true,
 };
