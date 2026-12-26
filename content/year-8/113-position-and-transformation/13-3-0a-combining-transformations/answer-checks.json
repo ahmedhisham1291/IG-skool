@@ -1,16 +1,4 @@
 {
-  "ct01-needs-reflection": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "ct02-needs-rotation": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
-  "ct03-needs-translation": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
   "ct04-tr-then-ry": {
     "right": [
       "(3,5)",
@@ -146,6 +134,30 @@
     ],
     "wrong": ["(2, 3)", "(3, 0)", "(4, 5)", "(-5, -4)"]
   },
+  "ct36-refl-rot-a": {
+    "right": ["(1, 2)", "1, 2"],
+    "wrong": ["(3, 0)", "(-1, 0)", "(2, 1)"]
+  },
+  "ct37-refl-rot-b": {
+    "right": ["(4, -1)", "4, -1"],
+    "wrong": ["(4, 3)", "(-2, 5)", "(-1, 4)"]
+  },
+  "ct38-refl-rot-c": {
+    "right": ["(-2, 2)", "-2, 2"],
+    "wrong": ["(1, 1)", "(2, -4)", "(2, -2)"]
+  },
+  "ct33-whole-a": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ct34-whole-b": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ct35-whole-c": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
   "ct10-congruent-after-two": {
     "right": ["a"],
     "wrong": ["b", "c", "d"]
@@ -158,71 +170,53 @@
     "right": ["a"],
     "wrong": ["b", "c", "d"]
   },
-  "ct13-two-mirrors": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
+  "ct25-order-a": {
+    "right": ["(9, 2)", "9, 2"],
+    "wrong": ["(3, 2)", "(6, 1)", "(2, 9)"]
+  },
+  "ct26-order-b": {
+    "right": ["(3, 5)", "3, 5"],
+    "wrong": ["(1, -1)", "(3, -1)", "(5, 3)"]
+  },
+  "ct27-order-c": {
+    "right": ["(2, 3)", "2, 3"],
+    "wrong": ["(6, -3)", "(0, -1)", "(3, 2)"]
+  },
+  "ct28-matter-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ct29-matter-b": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ct30-matter-c": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
   "ct14-axes": {
     "right": ["d"],
     "wrong": ["a", "b", "c"]
   },
-  "ct15-two-mirrors-y": {
-    "right": ["d"],
-    "wrong": ["a", "b", "c"]
-  },
-  "ct19-describe-reflection": {
+  "ct31-single-a": {
     "right": ["a"],
     "wrong": ["b", "c", "d"]
   },
-  "ct20-describe-translation": {
+  "ct32-single-b": {
     "right": ["c"],
     "wrong": ["a", "b", "d"]
   },
-  "ct21-describe-rotation": {
+  "ct39-who-a": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ct40-who-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ct41-who-c": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
-  },
-  "ct22-back-a": {
-    "right": [
-      "(3,1)",
-      "3,1",
-      "A(3,1)",
-      "A=(3,1)",
-      "(3, 1)",
-      "3, 1",
-      "(3, 1)",
-      "A(3, 1)",
-      "A = (3, 1)"
-    ],
-    "wrong": ["(3, 5)", "(5, 2)", "(1, 3)", "(-3, -1)"]
-  },
-  "ct23-back-b": {
-    "right": [
-      "(1,4)",
-      "1,4",
-      "B(1,4)",
-      "B=(1,4)",
-      "(1, 4)",
-      "1, 4",
-      "(1, 4)",
-      "B(1, 4)",
-      "B = (1, 4)"
-    ],
-    "wrong": ["(4, 6)", "(-5, 4)", "(4, 1)", "(-1, -4)"]
-  },
-  "ct24-back-c": {
-    "right": [
-      "(0,-5)",
-      "0,-5",
-      "C(0,-5)",
-      "C=(0,-5)",
-      "(0, -5)",
-      "0, -5",
-      "(0, −5)",
-      "C(0, -5)",
-      "C = (0, -5)"
-    ],
-    "wrong": ["(4, -5)", "(1, -1)", "(-5, 0)", "(0, 5)"]
   },
   "x13-ct-tr-then-ry": {
     "right": [
@@ -284,49 +278,21 @@
     ],
     "wrong": ["(-1, 3)", "(1, 6)", "(1, 2)", "(-2, -1)"]
   },
-  "x13-ct-single-mirrors": {
+  "x13-ct-single-a": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
-  "x13-ct-single-mirrors-x": {
+  "x13-ct-single-b": {
     "right": ["c"],
     "wrong": ["a", "b", "d"]
   },
-  "x13-ct-describe-reflection": {
-    "right": ["d"],
-    "wrong": ["a", "b", "c"]
+  "x13-ct-order-a": {
+    "right": ["(3, 9)", "3, 9"],
+    "wrong": ["(3, 3)", "(1, 6)", "(9, 3)"]
   },
-  "x13-ct-describe-rotation": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
-  "x13-ct-back-a": {
-    "right": [
-      "(3,-2)",
-      "3,-2",
-      "H(3,-2)",
-      "H=(3,-2)",
-      "(3, -2)",
-      "3, -2",
-      "(3, −2)",
-      "H(3, -2)",
-      "H = (3, -2)"
-    ],
-    "wrong": ["(1, 1)", "(3, 4)", "(-2, 3)", "(-3, 2)"]
-  },
-  "x13-ct-back-b": {
-    "right": [
-      "(1,-2)",
-      "1,-2",
-      "J(1,-2)",
-      "J=(1,-2)",
-      "(1, -2)",
-      "1, -2",
-      "(1, −2)",
-      "J(1, -2)",
-      "J = (1, -2)"
-    ],
-    "wrong": ["(3, -2)", "(-3, -3)", "(-2, 1)", "(-1, 2)"]
+  "x13-ct-order-b": {
+    "right": ["(6, 5)", "6, 5"],
+    "wrong": ["(8, 5)", "(7, 1)", "(5, 6)"]
   },
   "x13-ct-congruent-a": {
     "right": ["b"],
@@ -335,5 +301,9 @@
   "x13-ct-congruent-b": {
     "right": ["d"],
     "wrong": ["a", "b", "c"]
+  },
+  "fg09-match": {
+    "right": ["b"],
+    "wrong": ["a", "c"]
   }
 }
