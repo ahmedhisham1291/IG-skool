@@ -2,6 +2,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { formatDate } from '@/lib/dates';
 import { strings } from '@/strings';
 import { ToastProvider } from '@/ui/toast';
 import { failureFrom, failureMessage } from '../model/result';
@@ -56,7 +57,9 @@ describe('a withdrawn lesson in the panel', () => {
   it('shows its reason and date, read only', () => {
     editor(lesson);
     expect(screen.getByText(t.status.withdrawn)).toBeTruthy();
-    expect(screen.getByText(t.withdrawn.reason('2026-12-26', reason))).toBeTruthy();
+    expect(
+      screen.getByText(t.withdrawn.reason(formatDate('2026-12-26', 'UTC'), reason)),
+    ).toBeTruthy();
     expect(screen.getByText(t.withdrawn.lessonNote)).toBeTruthy();
     for (const name of [t.editor.publish, t.editor.saveDraft, t.editor.save, t.editor.delete])
       expect(screen.queryByRole('button', { name })).toBeNull();
@@ -75,7 +78,9 @@ describe('a withdrawn lesson in the panel', () => {
         quiz
       </LessonHubScreen>,
     );
-    expect(screen.getByText(t.withdrawn.reason('2026-12-26', reason))).toBeTruthy();
+    expect(
+      screen.getByText(t.withdrawn.reason(formatDate('2026-12-26', 'UTC'), reason)),
+    ).toBeTruthy();
   });
 
   it('explains a publish the server refused', () => {

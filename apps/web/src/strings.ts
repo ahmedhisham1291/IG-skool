@@ -1821,6 +1821,7 @@ export const strings = {
       'content-subject-book': 'Content, one book of a year with two',
       'content-lesson': 'Content, lesson editor',
       'content-lesson-placed': 'Content, a lesson also shown in another book',
+      'content-lesson-withdrawn': 'Content, a withdrawn lesson',
       'content-preview': 'Content, student preview',
       'content-preview-card': 'Content, student preview of a revision card',
       'content-preview-recap-card': "Content, student preview of a recap's revision card",

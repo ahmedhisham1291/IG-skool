@@ -134,7 +134,7 @@ function UnitTestRow({ test }: { test: SectionUnitTest }) {
       </span>
       <StatusBadge
         status={test.withdrawn ? 'withdrawn' : test.published ? 'published' : 'draft'}
-        className="w-[92px] justify-center"
+        className="w-[100px] justify-center"
       />
     </div>
   );
@@ -161,7 +161,7 @@ function LessonRow({ lesson, handle, onSetFree }: LessonRowProps) {
           {lesson.title}
         </Link>
         {lesson.withdrawn ? (
-          <span className="text-text-muted type-caption">
+          <span className="truncate text-text-muted type-caption">
             {t.withdrawn.row(lesson.withdrawn.reason)}
           </span>
         ) : lesson.comingSoon ? (
@@ -189,7 +189,7 @@ function LessonRow({ lesson, handle, onSetFree }: LessonRowProps) {
       />
       <StatusBadge
         status={lesson.withdrawn ? 'withdrawn' : lesson.status}
-        className="w-[92px] justify-center"
+        className="w-[100px] justify-center"
       />
     </div>
   );

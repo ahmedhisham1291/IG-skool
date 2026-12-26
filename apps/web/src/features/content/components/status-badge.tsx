@@ -16,7 +16,7 @@ function StatusBadge({ status, className }: { status: Status; className?: string
       <span
         aria-hidden
         className={cn(
-          'size-1.5 rounded-full',
+          'size-1.5 shrink-0 rounded-full',
           status === 'published' ? 'bg-success' : 'border border-text-muted',
         )}
       />

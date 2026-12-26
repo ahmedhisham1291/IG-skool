@@ -1,5 +1,6 @@
 import type { Withdrawn } from '@ig-skool/shared';
 
+import { formatDate } from '@/lib/dates';
 import { strings } from '@/strings';
 import { Notice } from '@/ui/notice';
 
@@ -9,7 +10,7 @@ const t = strings.content.withdrawn;
 function WithdrawnNotice({ withdrawn, note }: { withdrawn: Withdrawn; note: string }) {
   return (
     <Notice className="mb-6 max-w-[640px]">
-      <p>{t.reason(withdrawn.date, withdrawn.reason)}</p>
+      <p>{t.reason(formatDate(withdrawn.date, 'UTC'), withdrawn.reason)}</p>
       <p className="mt-1 text-text-muted">{note}</p>
     </Notice>
   );
