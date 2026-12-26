@@ -12,6 +12,8 @@ One-topic lesson L8-16.1a (docs/adr/0112): Draw and read a frequency diagram.
   checked in `video-rich/lib/data.js`. Script, drawings and animation are our own work; fonts Jost
   and Inter (SIL Open Font License 1.1) from npm; the voice is one take in the owner's designed
   voice, recorded on his account.
-- No lab yet.
+- Lab: `lab.src.html` (built into `lab.html`), five steps at a school fair: sort paper-plane
+  distances into classes, build the koshari-queue diagram, read the ring toss, judge claims about
+  the sack race, gaps or touching bars. All its data are ours; `lab.test.mjs` works out every answer.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

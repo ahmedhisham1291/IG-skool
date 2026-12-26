@@ -49,7 +49,7 @@ test('scatter graphs lab: plot, type, best fit, estimate, cause', async ({ page 
   await next(page);
 
   await press(page, 'Positive');
-  await expect(fb(page)).toContainText('What happens to its value?');
+  await expect(fb(page)).toContainText('What happens to the speed?');
   for (const a of ['Negative', 'No correlation', 'Positive', 'Strong', 'Strong'])
     await press(page, a);
   await expect(fb(page)).toContainText('most points are far from the line');
