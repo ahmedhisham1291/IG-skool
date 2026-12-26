@@ -1107,21 +1107,15 @@ export const BOOKS = [
               L(
                 'a',
                 'Planning an investigation',
-                'Turn a question into a prediction and a plan for the data.',
+                'Decide which data answers a set of linked questions.',
                 { from: F61 },
               ),
-              L(
-                'b',
-                'Types of data',
-                'Tell discrete, continuous and categorical data apart, and primary from secondary.',
-                { from: F61 },
-              ),
-              L(
-                'c',
-                'Collecting the data',
-                'Choose a method and design a data collection sheet or a fair question.',
-                { from: F61 },
-              ),
+              L('b', 'Types of data', 'Tell discrete, continuous and categorical data apart.', {
+                from: F61,
+              }),
+              L('c', 'Collecting the data', 'Choose a method and design a data collection sheet.', {
+                from: F61,
+              }),
               L('d', 'Grouping data', 'Group data in classes with clear boundaries.', {
                 from: F61,
               }),
@@ -1134,12 +1128,15 @@ export const BOOKS = [
               L(
                 'a',
                 'Population and sample',
-                'Say what the population is and why a sample is used.',
+                'Say what the population is and what makes a sample representative.',
                 { from: F62 },
               ),
-              L('b', 'Random samples', 'Choose a random sample, for example with random numbers.', {
-                from: F62,
-              }),
+              L(
+                'b',
+                'Choosing a sample',
+                'Describe ways to choose a sample, with advantages and disadvantages.',
+                { from: F62 },
+              ),
               L(
                 'c',
                 'Systematic samples',
@@ -1151,6 +1148,11 @@ export const BOOKS = [
                 'Comparing sampling methods',
                 'Weigh the advantages and disadvantages of a sampling method.',
                 { from: F62 },
+              ),
+              L(
+                'e',
+                'Does the sample support the conjecture?',
+                'Say whether the results of a sample support a conjecture, and why samples differ.',
               ),
             ],
           },

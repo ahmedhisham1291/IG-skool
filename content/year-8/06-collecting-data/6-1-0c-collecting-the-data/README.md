@@ -1,6 +1,10 @@
 # Collecting the data
 
-One-topic lesson L8-6.1c (docs/adr/0112): Choose a method and design a data collection sheet or a fair question.
+One-topic lesson L8-6.1c (docs/adr/0112): Choose a method and design a data collection sheet.
 
-Its questions were moved from the older lessons named by `content/year-8/lesson-map.json`.
-Notes (a revision card), common mistakes, its video and its lab come later.
+- Notes: a revision card, and 3 common mistakes.
+- Quiz: 10 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 30 questions.
+- Chapter exam: 10 bank questions of this lesson in 5 slots of the chapter's `unit-test.json`.
+- No video and no lab yet.
+
+All questions, solutions and texts are our own work: our own stories, names and numbers.

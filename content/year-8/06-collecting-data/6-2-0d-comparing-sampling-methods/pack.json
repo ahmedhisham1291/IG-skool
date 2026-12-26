@@ -4,68 +4,38 @@
   "lesson": {
     "title": "Comparing sampling methods",
     "summary": "Weigh the advantages and disadvantages of a sampling method.",
-    "notes_md": "## Remember\n\nEvery method has **advantages** and **disadvantages**. Say both, then choose the method that suits the question, and say why.\n\n## Key points\n\n- A random sample is fair but can take more time.\n- One place or one time of day can make a sample **biased**.\n- A bigger biased sample is still biased.\n- Include every group that may answer differently.\n\n## Example\n\nLaila asks people leaving a cinema how often people in her town go to the cinema.\n\nThey all go, so her sample is biased by the place.\n\n## Watch out\n\nGive a disadvantage as well as an advantage: asking the first $30$ customers is quick, but they may not represent everyone.\n",
+    "notes_md": "## Remember\n\nEvery way of choosing a sample has **advantages** and **disadvantages**. Say both, then choose, and say why.\n\n## Key points\n\n- Choosing at random is fair, but can take more time.\n- One place or one time of day can leave people out.\n- A bigger sample from the same place still leaves them out.\n- Include every group that may answer differently.\n\n## Example\n\nA shop phones homes at noon on a Monday to ask about its prices.\n\nIt is quick, but people at work are left out.\n\n## Watch out\n\nGive a disadvantage as well as an advantage: a quick way may not represent everyone.\n",
     "mistakes": [
       {
         "wrong_md": "Phoning $400$ homes on a Tuesday morning is fine, because $400$ is a large sample.",
-        "why_md": "People who work are out, so the time makes the sample biased. Size does not fix bias.",
+        "why_md": "People who work are out, so they are missing from the sample. Its size does not change that.",
         "right_md": "Phone at different times and days, or choose people at random."
       },
       {
-        "wrong_md": "Give only the advantage of a method.",
-        "why_md": "A comparison needs what is good and what is not.",
+        "wrong_md": "Give only the advantage of a way of choosing.",
+        "why_md": "You need what is good and what is not.",
         "right_md": "\"Quick, but early customers may not represent all customers.\""
       },
       {
         "wrong_md": "One sample settles the question.",
-        "why_md": "Another fair sample may give a different result.",
-        "right_md": "A bigger random sample is more reliable."
+        "why_md": "Another sample may give a different result.",
+        "right_md": "A larger random sample is usually more reliable."
       }
     ]
   },
   "questions": [
     {
-      "ref": "q08-cinema-sample",
-      "type": "mcq",
-      "stem_md": "To find out how often people in her town go to the cinema, Laila asks people as they leave a cinema. Why might her sample not represent the town?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "People leaving a cinema probably go to the cinema more often than most people in the town"
-        },
-        {
-          "id": "b",
-          "text_md": "Her sample is random, so it cannot tell her anything about the town"
-        },
-        {
-          "id": "c",
-          "text_md": "She should ask fewer people so that the survey is quicker"
-        },
-        {
-          "id": "d",
-          "text_md": "People leaving a cinema are too busy to answer questions"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "Everyone Laila asks has just been to the cinema, so her sample is likely to go more often than the town as a whole. The sample is biased by the place she chose. It is not random, and asking fewer people would not help.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "reasoning", "sampling", "representative"]
-    },
-    {
       "ref": "s05-phone-survey",
       "type": "mcq",
-      "stem_md": "A company wants to know how adults in a city spend their weekends. It phones $400$ home numbers at $11$ in the morning on a Tuesday. Which statement is correct?",
+      "stem_md": "A company wants to know how adults in a city spend their weekends. It phones $400$ homes at $11$ in the morning on a Tuesday. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "The sample is fair, because $400$ is a large sample"
+          "text_md": "The sample is good, because $400$ is a large sample"
         },
         {
           "id": "b",
-          "text_md": "The sample is biased: many adults are at work on Tuesday morning, so they cannot answer"
+          "text_md": "The sample may not represent the city: many adults are at work on Tuesday morning"
         },
         {
           "id": "c",
@@ -73,59 +43,29 @@
         },
         {
           "id": "d",
-          "text_md": "The sample is biased because $400$ is too many people"
+          "text_md": "The sample is poor, because $400$ people are too many"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Adults who work during the day are out on a Tuesday morning, so the people who answer are mostly those at home. The time chosen makes the sample biased, and a large size does not fix that.",
+      "solution_md": "On a Tuesday morning many adults are at work and cannot answer, so they are **left out**. The size of the sample does not put them back, and calling at one time is not choosing at random.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "explain", "sampling", "bias"]
-    },
-    {
-      "ref": "q14-first-customers",
-      "type": "mcq",
-      "stem_md": "A bakery owner asks the first $30$ customers after opening what they think of a new bread. Which is a disadvantage of this method?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "It takes far too long to collect"
-        },
-        {
-          "id": "b",
-          "text_md": "Early customers may be alike, so the sample may not represent all customers"
-        },
-        {
-          "id": "c",
-          "text_md": "$30$ customers is more than the population"
-        },
-        {
-          "id": "d",
-          "text_md": "Customers cannot give opinions in the morning"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Asking the first $30$ is quick, which is its advantage. Its disadvantage is that people who come early may have something in common, such as going to work, so they may not represent all the customers. It is not slow, the bakery has more than $30$ customers, and morning customers can give opinions.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "reasoning", "sampling", "advantages and disadvantages"]
+      "tags": ["level-3", "reasoning", "explain", "sampling"]
     },
     {
       "ref": "e14-car-park",
       "type": "mcq",
-      "stem_md": "A town council wants to know what fraction of people in the town own a car. Its team asks $200$ people in the car park of a shopping centre. What is the main problem with this sample?",
+      "stem_md": "A town council wants to know how people in the town travel. Its team asks $200$ people in the car park of a shopping centre. What is the main problem with this sample?",
       "options": [
         {
           "id": "a",
-          "text_md": "$200$ people is far too few for any survey"
+          "text_md": "$200$ people are far too few for any survey"
         },
         {
           "id": "b",
-          "text_md": "People in a car park are more likely to own a car than people in the town as a whole"
+          "text_md": "People in a car park are more likely to travel by car than other people in the town"
         },
         {
           "id": "c",
@@ -139,53 +79,23 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Most people in a car park have come by car, so the sample is biased towards car owners. Asking more people in the same car park, as in (d), keeps the same bias. The people were not chosen at random.",
+      "solution_md": "People in a car park came by **car**, so people who walk or take a bus are left out. More people from the same car park would leave out the same people.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "sampling", "representative"]
     },
     {
-      "ref": "e18-library-plan",
-      "type": "mcq",
-      "stem_md": "A library has a list of its $3000$ members in the order they joined. It wants the views of $100$ members on new opening hours. Which plan is best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Ask the first $100$ members who visit the library on Monday morning"
-        },
-        {
-          "id": "b",
-          "text_md": "Choose a random start from $1$ to $30$, then contact every $30$th member"
-        },
-        {
-          "id": "c",
-          "text_md": "Leave forms on the front desk for any member who wants to fill one in"
-        },
-        {
-          "id": "d",
-          "text_md": "Contact the $100$ members at the end of the list, who joined most recently"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "$k = 3000 \\div 100 = 30$, so plan (b) is a systematic sample of $100$ spread through the whole list. Monday-morning visitors, volunteers and the newest members are each one kind of member, so those samples are likely to be biased.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "explain", "sampling", "choosing a method"]
-    },
-    {
       "ref": "e20-bigger-biased",
       "type": "mcq",
-      "stem_md": "Rana wants to know the favourite sport of the students at her school. Plan A: ask $500$ students at the football club. Plan B: ask a random sample of $60$ students from the school list. Rana says Plan A is better because it is bigger. Which statement is correct?",
+      "stem_md": "Rehab wants to know the favourite sport of the students at her school. Plan A: ask $500$ students at the football club. Plan B: ask $60$ students chosen at random from the whole school. She says Plan A is better because it is bigger. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Rana is right: the bigger sample is better"
+          "text_md": "She is right: the bigger sample is better"
         },
         {
           "id": "b",
-          "text_md": "Plan B is better: Plan A is biased towards football"
+          "text_md": "Plan B is better: Plan A does not represent the whole school"
         },
         {
           "id": "c",
@@ -199,53 +109,23 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Students at a football club are much more likely to say football, so Plan A is biased however many she asks. Plan B is random, so it is more likely to represent the school. Size helps only when the method is fair.",
+      "solution_md": "Students at the football club are more likely to choose football, so Plan A does **not represent** the whole school, however big it is. Plan B lets chance choose from everyone.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "explain", "sampling", "bias"]
-    },
-    {
-      "ref": "e21-bakery-pattern",
-      "type": "mcq",
-      "stem_md": "A bakery oven bakes trays of $6$ loaves. The $6$th loaf on every tray sits by the hot back wall. The loaves come out in one line, tray after tray. An inspector checks every $6$th loaf, starting at loaf $6$. What is the problem?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Every loaf checked is from the hot back wall, so the sample does not represent all the loaves"
-        },
-        {
-          "id": "b",
-          "text_md": "The sample is too small to tell anything about the loaves"
-        },
-        {
-          "id": "c",
-          "text_md": "There is no problem, because a systematic sample always represents the population"
-        },
-        {
-          "id": "d",
-          "text_md": "Checking every $6$th loaf takes too long for the inspector"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "The step $6$ matches the pattern of the trays, so loaf $6$, $12$, $18$, ... are all the hot-wall loaf. The sample shows only one kind of loaf. A random sample, or a step that does not match the pattern, would be better.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "explain", "sampling", "choosing a method"]
+      "tags": ["level-3", "find the mistake", "explain", "sampling"]
     }
   ],
   "quiz": {
     "title": "Comparing sampling methods: quiz",
     "questions": [
       {
-        "ref": "q08-cinema-sample"
-      },
-      {
         "ref": "s05-phone-survey"
       },
       {
-        "ref": "q14-first-customers"
+        "ref": "e14-car-park"
+      },
+      {
+        "ref": "e20-bigger-biased"
       }
     ]
   }

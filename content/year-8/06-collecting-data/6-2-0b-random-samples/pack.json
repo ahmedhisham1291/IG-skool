@@ -2,24 +2,24 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Random samples",
-    "summary": "Choose a random sample, for example with random numbers.",
-    "notes_md": "## Remember\n\nIn a **random sample**, every member has the **same chance** of being picked, and nobody decides who is in it.\n\n## Key points\n\n- Draw names from mixed, identical cards without looking.\n- Or number the list and use random numbers.\n- Skip numbers that are not on the list, and skip repeats.\n- A bigger random sample gives more reliable results.\n\n## Example\n\nMembers $01$ to $60$; random numbers $38$, $71$, $05$, $38$, $60$.\n\nSkip $71$ (too big) and the second $38$: choose $38$, $05$, $60$.\n\n## Watch out\n\n\"The first $20$ people I met\" is not random: they were not chosen by chance.\n",
+    "title": "Choosing a sample",
+    "summary": "Describe ways to choose a sample, with advantages and disadvantages.",
+    "notes_md": "## Remember\n\nThere are different ways to choose a sample. Each has an **advantage** and a **disadvantage**.\n\n## Key points\n\n- **At random**: chosen by chance, so nobody decides who is in it.\n- The first people you meet: quick, but they may be alike.\n- A few at random at several times: more kinds of people, but slower.\n- **Factors** such as age may change the answers, so include every group.\n\n## Example\n\nWomen and men may think differently, so for a sample of $40$, choose $20$ women and $20$ men at random.\n\n## Watch out\n\nSay **why** your way is better, not only what you will do.\n",
     "mistakes": [
       {
-        "wrong_md": "Ask the volunteers: that is random.",
-        "why_md": "Volunteers choose themselves, so not everyone has the same chance.",
-        "right_md": "Pick names by chance, for example by drawing cards."
+        "wrong_md": "\"I asked the first $20$ people I met, so it is random.\"",
+        "why_md": "They were not chosen by chance. They came at one place and one time.",
+        "right_md": "Put all the names in a box and draw $20$ without looking."
       },
       {
-        "wrong_md": "Keep $71$ when the list only goes up to $60$.",
-        "why_md": "Member $71$ does not exist.",
-        "right_md": "Skip numbers that are not on the list, and repeats."
+        "wrong_md": "\"My way is good because it is quick.\"",
+        "why_md": "That is only the advantage.",
+        "right_md": "\"It is quick, but the first people may not represent everyone.\""
       },
       {
-        "wrong_md": "Choose the students sitting near the door.",
-        "why_md": "A habit decides who is chosen, not chance.",
-        "right_md": "Draw names from mixed cards without looking."
+        "wrong_md": "Ask $40$ men about a shop that men and women use.",
+        "why_md": "Women may think differently, and nobody asks them.",
+        "right_md": "Ask $20$ men and $20$ women, chosen at random."
       }
     ]
   },
@@ -27,7 +27,7 @@
     {
       "ref": "q04-random-meaning",
       "type": "mcq",
-      "stem_md": "Which sentence describes a random sample?",
+      "stem_md": "What does it mean to choose a sample **at random**?",
       "options": [
         {
           "id": "a",
@@ -35,11 +35,11 @@
         },
         {
           "id": "b",
-          "text_md": "Only the people who want to take part are chosen"
+          "text_md": "The people are chosen by chance"
         },
         {
           "id": "c",
-          "text_md": "Every member of the population has the same chance of being chosen"
+          "text_md": "Only people who want to take part are chosen"
         },
         {
           "id": "d",
@@ -47,132 +47,102 @@
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       },
-      "solution_md": "In a random sample every member has the **same chance** of being chosen, and nobody decides who is in it. The people easiest to reach, volunteers and the first on a list are not chosen by chance.",
+      "solution_md": "At random means **by chance**: nobody decides who is in the sample. Easy to reach, wanting to take part and being first on a list are all reasons, not chance.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "sampling", "random sample"]
+      "tags": ["level-1", "fluency", "at random"]
     },
     {
-      "ref": "q05-names-in-box",
+      "ref": "cs01-random-spot",
       "type": "mcq",
-      "stem_md": "Miss Dina wants to choose $4$ students from her class of $30$ to plant trees. Which method gives a random sample?",
+      "stem_md": "Which of these people is choosing **at random**?",
       "options": [
         {
           "id": "a",
-          "text_md": "Choose the $4$ students who sit nearest the door"
+          "text_md": "Ahmed, who asks his friends"
         },
         {
           "id": "b",
-          "text_md": "Ask who would like to go and take the first $4$ hands up"
+          "text_md": "Noha, who asks the people at the front"
         },
         {
           "id": "c",
-          "text_md": "Choose the $4$ students with the best marks in science"
+          "text_md": "Hana, who draws names from a box without looking"
         },
         {
           "id": "d",
-          "text_md": "Put each name on the same size of card, mix the cards in a box and draw $4$ without looking"
+          "text_md": "Eslam, who asks people who look friendly"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Hana lets **chance** decide. The others each choose for a reason: friends, people at the front, or people who look friendly.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "at random"]
+    },
+    {
+      "ref": "cs02-random-not",
+      "type": "mcq",
+      "stem_md": "Mahmoud chooses $5$ players from his team. Which way is **not** at random?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He draws $5$ names from a bag without looking"
+        },
+        {
+          "id": "b",
+          "text_md": "He mixes name cards face down and turns over $5$"
+        },
+        {
+          "id": "c",
+          "text_md": "He asks a computer to choose $5$ names by chance"
+        },
+        {
+          "id": "d",
+          "text_md": "He chooses the $5$ tallest players"
         }
       ],
       "answer_key": {
         "correct": "d"
       },
-      "solution_md": "Drawing names from identical, mixed cards without looking gives every student the same chance. Seats near the door, volunteers and the best marks are all chosen by a person or a habit, so those samples are not random.",
+      "solution_md": "Choosing the **tallest** is a decision, not chance. The bag, the mixed cards and the computer all choose by chance.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "sampling", "random sample"]
+      "tags": ["level-1", "fluency", "at random"]
     },
     {
-      "ref": "q06-random-digits",
+      "ref": "q05-names-in-box",
       "type": "mcq",
-      "stem_md": "A club has $60$ members, numbered $01$ to $60$. The random numbers are 38 71 05 38 60 92 17. Numbers that are not on the list, and repeats, are skipped. Which $4$ members are chosen?",
+      "stem_md": "Talia wants to choose $4$ students from her class of $30$ to plant trees. Which way chooses them at random?",
       "options": [
         {
           "id": "a",
-          "text_md": "$38$, $71$, $05$, $38$"
+          "text_md": "Mix $30$ name cards in a box and draw $4$ without looking"
         },
         {
           "id": "b",
-          "text_md": "$38$, $05$, $60$, $17$"
+          "text_md": "Choose the $4$ students who sit nearest the classroom door"
         },
         {
           "id": "c",
-          "text_md": "$38$, $05$, $38$, $60$"
+          "text_md": "Ask who would like to go and take the first $4$ hands up"
         },
         {
           "id": "d",
-          "text_md": "$38$, $71$, $05$, $60$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "$38$ is on the list. $71$ is more than $60$: skip it. $05$ is on the list. $38$ again is a repeat: skip it. $60$ is on the list. $92$ is more than $60$: skip it. $17$ is on the list. So the members are $38$, $05$, $60$ and $17$. Keeping $71$ or the second $38$ is the mistake in the other answers.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "sampling", "random numbers"]
-    },
-    {
-      "ref": "s03-random-digits",
-      "type": "mcq",
-      "stem_md": "A team has $50$ players, numbered $01$ to $50$. The random numbers are 23 50 77 09 23 41. Numbers not on the list, and repeats, are skipped. Which $4$ players are chosen?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$23$, $50$, $77$, $09$"
-        },
-        {
-          "id": "b",
-          "text_md": "$23$, $09$, $41$ and one more number is needed"
-        },
-        {
-          "id": "c",
-          "text_md": "$23$, $50$, $09$, $41$"
-        },
-        {
-          "id": "d",
-          "text_md": "$23$, $50$, $09$, $23$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "$23$ is on the list. $50$ is on the list, as the list goes up to $50$. $77$ is more than $50$: skip it. $09$ is on the list. $23$ again is a repeat: skip it. $41$ is on the list. So the players are $23$, $50$, $09$ and $41$. Skipping $50$ is a common slip.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "sampling", "random numbers"]
-    },
-    {
-      "ref": "e03-random-method",
-      "type": "mcq",
-      "stem_md": "A school has $500$ students. Which method gives a random sample of $5$ students?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Number the students $001$ to $500$ and use random numbers to choose $5$ different numbers"
-        },
-        {
-          "id": "b",
-          "text_md": "Ask the first $5$ students who arrive at school"
-        },
-        {
-          "id": "c",
-          "text_md": "Ask $5$ students from the chess club"
-        },
-        {
-          "id": "d",
-          "text_md": "Ask $5$ students who offer to help"
+          "text_md": "Choose the $4$ students with the best marks in science"
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Numbering every student and using random numbers gives each of the $500$ the same chance. The first to arrive, a club and volunteers are all groups chosen by habit or choice, so they are not random.",
+      "solution_md": "With mixed cards, only **chance** decides. Sitting near the door, putting a hand up first and good marks are all reasons for choosing someone.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "sampling", "random numbers"]
+      "tags": ["level-1", "fluency", "at random", "choosing a sample"]
     },
     {
       "ref": "e08-not-random-hat",
@@ -185,11 +155,11 @@
         },
         {
           "id": "b",
-          "text_md": "Some names are written on bigger cards than others"
+          "text_md": "The person drawing looks for the names of friends"
         },
         {
           "id": "c",
-          "text_md": "The cards are folded the same way"
+          "text_md": "The cards are all folded in the same way"
         },
         {
           "id": "d",
@@ -199,56 +169,1112 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "A bigger card is easier to grab, so those names have a better chance of being drawn: the sample is no longer random. Shaking the box, folding the cards the same way and not looking all help keep it random.",
+      "solution_md": "If the person **looks for** a name, chance does not decide any more. Shaking the box, folding the cards in the same way and not looking all help chance to decide.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "sampling", "random sample"]
+      "tags": ["level-1", "fluency", "at random", "choosing a sample"]
     },
     {
-      "ref": "e10-random-digits",
+      "ref": "e03-random-method",
       "type": "mcq",
-      "stem_md": "A club has $90$ members, numbered $01$ to $90$. The random numbers are 07 93 41 07 88 00 56. Numbers not on the list, and repeats, are skipped. Which $4$ members are chosen?",
+      "stem_md": "A school has $500$ students. Which way chooses $5$ students at random?",
       "options": [
         {
           "id": "a",
-          "text_md": "$07$, $41$, $88$, $56$"
+          "text_md": "Ask the first $5$ students who arrive at school"
         },
         {
           "id": "b",
-          "text_md": "$07$, $93$, $41$, $07$"
+          "text_md": "Ask $5$ students from the chess club"
         },
         {
           "id": "c",
-          "text_md": "$07$, $41$, $07$, $88$"
+          "text_md": "Put all $500$ names in a box and draw $5$ without looking"
         },
         {
           "id": "d",
-          "text_md": "$07$, $41$, $88$, $00$"
+          "text_md": "Ask $5$ students who offer to help"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Drawing names without looking lets **chance** decide between all $500$ students. The other ways choose students who are early, play chess or like to help.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "at random", "choosing a sample"]
+    },
+    {
+      "ref": "cs03-adv-first-museum",
+      "type": "mcq",
+      "stem_md": "A museum wants a sample of $60$ visitors. It could ask the first $60$ visitors who arrive. Which is an **advantage** of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It includes people who come at every time of day"
+        },
+        {
+          "id": "b",
+          "text_md": "It includes every age group"
+        },
+        {
+          "id": "c",
+          "text_md": "It chooses the visitors at random"
+        },
+        {
+          "id": "d",
+          "text_md": "It is quick and easy to do"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "You just ask people as they arrive, so it is **quick and easy**. It does not reach people who come later, and nothing makes sure that every age group is there.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cs04-adv-first-page",
+      "type": "mcq",
+      "stem_md": "Layla wants a sample of $30$ songs from a very long playlist. She could take the first $30$ songs. Which is an **advantage** of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is easy to do"
+        },
+        {
+          "id": "b",
+          "text_md": "The songs come from the whole playlist"
+        },
+        {
+          "id": "c",
+          "text_md": "The songs are chosen by chance"
+        },
+        {
+          "id": "d",
+          "text_md": "All kinds of songs are sure to be in it"
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "$07$ is on the list. $93$ is more than $90$: skip it. $41$ is on the list. $07$ again is a repeat: skip it. $88$ is on the list. $00$ is not a member: skip it. $56$ is on the list. So the members are $07$, $41$, $88$ and $56$.",
+      "solution_md": "Taking the first $30$ is **easy**. But they come only from the start of the playlist, so other kinds of songs may be missing.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "sampling", "random numbers"]
+      "tags": ["level-1", "fluency", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cs05-adv-first-friends",
+      "type": "mcq",
+      "stem_md": "Youssef wants a sample of $20$ students. He could ask the $20$ students in his class who sit nearest to him. Which is an **advantage** of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It has students from every year group"
+        },
+        {
+          "id": "b",
+          "text_md": "It saves time"
+        },
+        {
+          "id": "c",
+          "text_md": "It chooses the students at random"
+        },
+        {
+          "id": "d",
+          "text_md": "It is like the whole school"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "They sit near him, so asking them **saves time**. But they are all in one class, so they are not like the whole school.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cs06-dis-first-park",
+      "type": "mcq",
+      "stem_md": "A water park wants to know what its visitors think. It could ask the first $50$ visitors on one day. Which is a **disadvantage** of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It takes a very long time"
+        },
+        {
+          "id": "b",
+          "text_md": "Fifty visitors cannot answer questions"
+        },
+        {
+          "id": "c",
+          "text_md": "People who come later may have different opinions"
+        },
+        {
+          "id": "d",
+          "text_md": "It needs a list of all the visitors"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The first visitors may be alike, and **later visitors are left out**. The way is quick, and it needs no list.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cs07-dis-first-pages",
+      "type": "mcq",
+      "stem_md": "Yassin wants to know how long the videos on a website are. He looks at the first $40$ videos on the front page. Which is a **disadvantage** of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is too slow to do"
+        },
+        {
+          "id": "b",
+          "text_md": "He needs to watch every video on the website"
+        },
+        {
+          "id": "c",
+          "text_md": "Videos cannot be a population"
+        },
+        {
+          "id": "d",
+          "text_md": "The videos on the front page may not be like the others"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Videos on the front page may be, for example, the most popular ones, so they **may not represent** all the videos. The way is quick, and a population can be things.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cs08-dis-one-day",
+      "type": "mcq",
+      "stem_md": "A zoo asks $80$ people on one Friday what they think of its opening times. Which is a **disadvantage** of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "People who come on other days are left out"
+        },
+        {
+          "id": "b",
+          "text_md": "It takes a whole year to do"
+        },
+        {
+          "id": "c",
+          "text_md": "Nobody comes to a zoo on a Friday"
+        },
+        {
+          "id": "d",
+          "text_md": "It asks people of every kind"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Someone who comes on a school day may think differently, but **is not asked**. Asking on one day is quick.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "advantages and disadvantages"]
+    },
+    {
+      "ref": "cs09-adv-random-times",
+      "type": "mcq",
+      "stem_md": "A sports centre chooses $10$ people at random every hour until it has $60$ people. Which is an **advantage** of this way, compared with asking the first $60$ people?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is quicker than asking the first $60$"
+        },
+        {
+          "id": "b",
+          "text_md": "It reaches people at different times"
+        },
+        {
+          "id": "c",
+          "text_md": "It needs only one visit of ten minutes"
+        },
+        {
+          "id": "d",
+          "text_md": "Nobody has to choose any people"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Asking every hour brings in people from **different times of day**, so the sample is more like all the visitors. It is slower than asking the first $60$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "advantages and disadvantages", "at random"]
+    },
+    {
+      "ref": "cs10-adv-each-class",
+      "type": "mcq",
+      "stem_md": "Rehab draws $3$ names at random from every class in her school. Which is an **advantage** of this way, compared with asking everyone in one class?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is quicker to find the students"
+        },
+        {
+          "id": "b",
+          "text_md": "It needs no list of names"
+        },
+        {
+          "id": "c",
+          "text_md": "Students of every age are in the sample"
+        },
+        {
+          "id": "d",
+          "text_md": "Every student in the school is asked"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Every class gives $3$ students, so **every age** is in the sample. It takes longer to find them, it needs the class lists, and most students are still not asked.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "advantages and disadvantages", "at random"]
+    },
+    {
+      "ref": "cs11-adv-each-shelf",
+      "type": "mcq",
+      "stem_md": "Hussein chooses $5$ books at random from every shelf of a library to see how many pages they have. Which is an **advantage** of this way, compared with taking one full shelf?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He has to carry fewer books"
+        },
+        {
+          "id": "b",
+          "text_md": "He does not need to count pages"
+        },
+        {
+          "id": "c",
+          "text_md": "Every book in the library is in the sample"
+        },
+        {
+          "id": "d",
+          "text_md": "Different kinds of books are in the sample"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Each shelf may hold a different kind of book, so the sample has **different kinds** in it. One shelf may hold only one kind, such as picture books.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "advantages and disadvantages", "at random"]
+    },
+    {
+      "ref": "cs12-dis-random-times",
+      "type": "mcq",
+      "stem_md": "A sports centre chooses $10$ people at random every hour until it has $60$ people. Which is a **disadvantage** of this way, compared with asking the first $60$ people?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It takes much longer"
+        },
+        {
+          "id": "b",
+          "text_md": "It leaves out people who come in the afternoon"
+        },
+        {
+          "id": "c",
+          "text_md": "It asks only people who come early"
+        },
+        {
+          "id": "d",
+          "text_md": "It gives a sample of only $10$ people"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Someone has to be there for **many hours**. The way does reach people in the afternoon, and in the end the sample has $60$ people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "advantages and disadvantages", "at random"]
+    },
+    {
+      "ref": "cs13-dis-each-class",
+      "type": "mcq",
+      "stem_md": "Eslam draws $3$ names at random from every class in his school. Which is a **disadvantage** of this way, compared with asking everyone in one class?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only students of one age are asked"
+        },
+        {
+          "id": "b",
+          "text_md": "It takes longer to find all the students"
+        },
+        {
+          "id": "c",
+          "text_md": "The students are chosen by their friends"
+        },
+        {
+          "id": "d",
+          "text_md": "It leaves out most of the classes"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The students are spread over the whole school, so **finding them takes time**. Every class and every age is in the sample.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "advantages and disadvantages", "at random"]
+    },
+    {
+      "ref": "cs14-dis-age-groups",
+      "type": "mcq",
+      "stem_md": "A theatre wants the same number of people from each of five age groups. Which is a **disadvantage** of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It leaves out all the older people"
+        },
+        {
+          "id": "b",
+          "text_md": "It asks only the first people who arrive"
+        },
+        {
+          "id": "c",
+          "text_md": "It may need to ask more people"
+        },
+        {
+          "id": "d",
+          "text_md": "It cannot compare different ages"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Some people will be in an age group that is already full, so the theatre **may need to ask more people**, and that takes longer. The way includes every age, so ages can be compared.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "advantages and disadvantages", "factors"]
+    },
+    {
+      "ref": "cs15-factor-park",
+      "type": "mcq",
+      "stem_md": "A town asks people what they think of a new skate park. Which **factor** is most likely to affect their opinions?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Their first name"
+        },
+        {
+          "id": "b",
+          "text_md": "The colour of their eyes"
+        },
+        {
+          "id": "c",
+          "text_md": "The month of their birthday"
+        },
+        {
+          "id": "d",
+          "text_md": "Their age"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Younger people may use a skate park more than older people, so **age** may change the opinion. A name, an eye colour or a birthday does not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "cs16-factor-bus",
+      "type": "mcq",
+      "stem_md": "A bus company asks people what they think of its night buses. Which **factor** is most likely to affect their opinions?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How often they travel at night"
+        },
+        {
+          "id": "b",
+          "text_md": "Their favourite food"
+        },
+        {
+          "id": "c",
+          "text_md": "The number of letters in their name"
+        },
+        {
+          "id": "d",
+          "text_md": "The colour of their bag"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "People who **travel at night** know the buses and need them, so they may think differently from others. Food, names and bags have nothing to do with buses.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "cs17-factor-heat",
+      "type": "mcq",
+      "stem_md": "Nadeen counts the people who sit in the school garden. Which **factor** is most likely to affect her results?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The colour of her notebook"
+        },
+        {
+          "id": "b",
+          "text_md": "The time of day she counts"
+        },
+        {
+          "id": "c",
+          "text_md": "The name of the garden"
+        },
+        {
+          "id": "d",
+          "text_md": "The age of the trees"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "More people may sit there at break than during lessons, so the **time of day** changes her results. She should count at several times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "factors"]
+    },
+    {
+      "ref": "cs18-account-men-women",
+      "type": "mcq",
+      "stem_md": "A phone shop wants a sample of $60$ customers. It thinks men and women may have different opinions. How should it choose the sample?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Choose the first $60$ customers, men or women"
+        },
+        {
+          "id": "b",
+          "text_md": "Choose $60$ women, then ask them what men think"
+        },
+        {
+          "id": "c",
+          "text_md": "Choose $30$ men and $30$ women at random"
+        },
+        {
+          "id": "d",
+          "text_md": "Choose $60$ customers who like the shop"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "With **the same number of men and women**, both opinions are heard. The first $60$ customers could be mostly men or mostly women, and nobody can answer for someone else.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "factors", "choosing a sample"]
+    },
+    {
+      "ref": "cs19-account-ages",
+      "type": "mcq",
+      "stem_md": "A town wants a sample of $80$ people. It thinks people of different ages may have different opinions about a new pool. How should it choose the sample?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Choose $80$ people who are swimming today"
+        },
+        {
+          "id": "b",
+          "text_md": "Choose the $80$ oldest people in the town"
+        },
+        {
+          "id": "c",
+          "text_md": "Choose $80$ people without asking about age"
+        },
+        {
+          "id": "d",
+          "text_md": "Choose some at random from each age group"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "People from **each age group** should be in the sample. The other ways can leave out whole age groups, and in the last one nobody would notice.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "factors", "choosing a sample"]
+    },
+    {
+      "ref": "cs20-account-times",
+      "type": "mcq",
+      "stem_md": "Mohamed wants to know how busy a road crossing is. He thinks the time of day may change his results. How should he choose when to count?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Count at several different times of day"
+        },
+        {
+          "id": "b",
+          "text_md": "Count once, at the busiest time of day"
+        },
+        {
+          "id": "c",
+          "text_md": "Count once, for as long as he can stay"
+        },
+        {
+          "id": "d",
+          "text_md": "Count at the same time every day"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "If the time of day matters, he needs **several different times**. One time, or the same time each day, shows only one part of the day.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "factors", "choosing a sample"]
+    },
+    {
+      "ref": "cs21-better-app",
+      "type": "mcq",
+      "stem_md": "Hadeer wants to know what players think of a game. She asks the first $40$ players online on Saturday morning. Which is a better way, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask the first $80$ players on Saturday morning, because $80$ is more than $40$"
+        },
+        {
+          "id": "b",
+          "text_md": "Choose $10$ players at random at four different times, because different players are online then"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask $40$ players who play every day, because they like the game"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask $40$ of her friends, because they will answer quickly"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Different players are online at **different times**, so four times bring in more kinds of players. Eighty players on the same morning are still only morning players.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a sample", "explain"]
+    },
+    {
+      "ref": "cs22-better-street",
+      "type": "mcq",
+      "stem_md": "Omar wants to know the kinds of vehicles that use a bridge. He records the first $100$ vehicles after midnight. Which is a better way, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Record $200$ vehicles after midnight, because a larger sample is always better"
+        },
+        {
+          "id": "b",
+          "text_md": "Record only the lorries, because they are the biggest vehicles"
+        },
+        {
+          "id": "c",
+          "text_md": "Record $25$ vehicles at four different times, because the traffic changes during the day"
+        },
+        {
+          "id": "d",
+          "text_md": "Record $100$ vehicles that he likes, because it is more fun"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The traffic after midnight may be **different** from the traffic in the morning, so he needs several times. More vehicles after midnight still show only the night.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a sample", "explain"]
+    },
+    {
+      "ref": "cs23-better-school",
+      "type": "mcq",
+      "stem_md": "Aya wants to know whether students would like a school garden. She asks $30$ students from the science club. Which is a better way, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask $60$ students from the science club, because $60$ is more than $30$"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask the $30$ students who shout the loudest, because they care the most"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask $30$ teachers, because they know what the students want"
+        },
+        {
+          "id": "d",
+          "text_md": "Choose at random from every year group, because opinions may change with age"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Students from **every year group** are more like the whole school. The science club may like gardens more than others do, however many of its members she asks.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a sample", "explain"]
+    },
+    {
+      "ref": "cs24-three-ways-photos",
+      "type": "mcq",
+      "stem_md": "A photo club has $400$ photos from one year. It wants to check $20$ of them. Which way is best, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw $20$ photo numbers from a box, so any photo can be chosen"
+        },
+        {
+          "id": "b",
+          "text_md": "Take the first $20$ photos, because they are the easiest to find"
+        },
+        {
+          "id": "c",
+          "text_md": "Take the last $20$ photos, because they are the newest ones"
+        },
+        {
+          "id": "d",
+          "text_md": "Take the $20$ best photos, because they are nice to look at"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Drawing numbers lets **chance** choose from all $400$ photos. The first or last $20$ come from one part of the year, and the best photos are not like the others.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "choosing a sample", "explain"]
+    },
+    {
+      "ref": "cs25-three-ways-tests",
+      "type": "mcq",
+      "stem_md": "A bakery bakes $300$ loaves in a day. It wants to weigh $15$ of them. Which way is best, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Weigh the first $15$ loaves of the day, because they are ready before all the others"
+        },
+        {
+          "id": "b",
+          "text_md": "Weigh $5$ in the morning, $5$ at noon and $5$ in the evening, because they may differ"
+        },
+        {
+          "id": "c",
+          "text_md": "Weigh the $15$ biggest loaves of the day, because they are the easiest ones to see"
+        },
+        {
+          "id": "d",
+          "text_md": "Weigh $15$ loaves from one tray, because they are together and it saves time"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Loaves baked at **different times** may be different, so the sample should have some from each. The other ways take loaves of one time, one size or one tray.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "choosing a sample", "explain"]
+    },
+    {
+      "ref": "cs26-three-ways-shells",
+      "type": "mcq",
+      "stem_md": "Yassir wants to know how long the shells on a beach are. He will measure $50$. Which way is best, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Pick up the $50$ prettiest shells he can find, because they are easy to see"
+        },
+        {
+          "id": "b",
+          "text_md": "Pick up the $50$ shells nearest to his bag, because it is the quickest way"
+        },
+        {
+          "id": "c",
+          "text_md": "Pick up $10$ at each of five places without choosing, because places may differ"
+        },
+        {
+          "id": "d",
+          "text_md": "Pick up the $50$ longest shells he can find, because they are easy to measure"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Shells may be **different in different places**, and picking without choosing leaves it to chance. The prettiest, the nearest and the longest shells are not like all the shells.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "choosing a sample", "explain"]
+    },
+    {
+      "ref": "x6-cs-random-raffle",
+      "type": "mcq",
+      "stem_md": "Hana needs $6$ helpers from a club of $90$ members. Which way chooses them at random?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask the $6$ members who arrive first"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask the $6$ members she knows the best"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask the $6$ oldest members of the club"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw $6$ names from a bag without looking"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "With the names in a bag, only **chance** decides. Arriving first, being a friend and being the oldest are reasons, not chance.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "at random"]
+    },
+    {
+      "ref": "x6-cs-random-cards",
+      "type": "mcq",
+      "stem_md": "Ahmed needs $8$ of the $64$ postcards in his collection for a display. Which way chooses them at random?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mix the cards face down and turn over $8$"
+        },
+        {
+          "id": "b",
+          "text_md": "Take the $8$ cards on top of the pile"
+        },
+        {
+          "id": "c",
+          "text_md": "Take the $8$ cards he likes best"
+        },
+        {
+          "id": "d",
+          "text_md": "Take the $8$ newest cards"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "When the cards are mixed face down, only **chance** decides. The top of the pile, the best and the newest are reasons, not chance.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "at random"]
+    },
+    {
+      "ref": "x6-cs-dis-station",
+      "type": "mcq",
+      "stem_md": "A radio station asks the first $50$ people who phone in the morning. Which is a **disadvantage** of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It takes several weeks to collect"
+        },
+        {
+          "id": "b",
+          "text_md": "It leaves out people busy in the morning"
+        },
+        {
+          "id": "c",
+          "text_md": "It needs a list of every listener"
+        },
+        {
+          "id": "d",
+          "text_md": "It is hard to find people to phone"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Listeners who are **busy in the morning** cannot phone, and they may think differently. The way is quick and easy, and it needs no list.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "advantages and disadvantages"]
+    },
+    {
+      "ref": "x6-cs-dis-mall",
+      "type": "mcq",
+      "stem_md": "A café asks the first $40$ customers who come in for breakfast. Which is a **disadvantage** of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It takes several weeks to collect"
+        },
+        {
+          "id": "b",
+          "text_md": "It needs a list of every customer"
+        },
+        {
+          "id": "c",
+          "text_md": "It leaves out people who come later"
+        },
+        {
+          "id": "d",
+          "text_md": "It is hard to find any customers"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Customers who come for lunch or in the **evening** are not asked, and they may think differently. The way is quick and easy, and it needs no list.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "advantages and disadvantages"]
+    },
+    {
+      "ref": "x6-cs-factor-uniform",
+      "type": "mcq",
+      "stem_md": "A school wants opinions about a new sports uniform from $50$ students. It thinks boys and girls may have different opinions. Which way takes account of this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The first $50$ students at the gate"
+        },
+        {
+          "id": "b",
+          "text_md": "$50$ girls, chosen at random"
+        },
+        {
+          "id": "c",
+          "text_md": "$50$ students from the running team"
+        },
+        {
+          "id": "d",
+          "text_md": "$25$ boys and $25$ girls, chosen at random"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "With **$25$ boys and $25$ girls**, both groups are heard in the same way. The first $50$ students could be mostly boys or mostly girls.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "factors"]
+    },
+    {
+      "ref": "e25-equal-groups",
+      "type": "mcq",
+      "stem_md": "A sports club has the same number of boys and girls. The coach thinks boys and girls may answer differently about training times. Which sample of $40$ members best takes account of this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20$ boys and $20$ girls, each chosen at random"
+        },
+        {
+          "id": "b",
+          "text_md": "The first $40$ members who arrive at training"
+        },
+        {
+          "id": "c",
+          "text_md": "$40$ boys, chosen at random"
+        },
+        {
+          "id": "d",
+          "text_md": "The first $40$ members who answer a message"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The club has as many boys as girls, so **$20$ of each** gives both groups the same say. The first $40$ to arrive or to answer could be mostly from one group.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "factors"]
+    },
+    {
+      "ref": "x6-cs-adv-dis-hotel",
+      "type": "exact",
+      "stem_md": "A hotel asks the first $30$ guests at breakfast what they think of their rooms.\n\nChoose one advantage and one disadvantage of this way.\n\n**Advantage**\n\n- A: every kind of guest is in the sample\n- B: it is quick to do\n- C: the guests are chosen by chance\n\n**Disadvantage**\n\n- P: guests who get up late are left out\n- Q: it takes many days\n- R: thirty guests cannot be asked\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["BP", "B,P", "B and P", "P,B"]
+      },
+      "solution_md": "Asking the first guests is **quick** (B). But guests who get up late are **left out** (P), and they may think differently. Nothing makes sure that every kind of guest is there, and the guests are not chosen by chance.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "advantages and disadvantages"]
+    },
+    {
+      "ref": "x6-cs-adv-dis-fair",
+      "type": "exact",
+      "stem_md": "A book fair chooses $5$ visitors at random every hour, all day, and asks what they think.\n\nChoose one advantage and one disadvantage of this way.\n\n**Advantage**\n\n- A: it is the quickest way\n- B: every visitor is asked\n- C: visitors from all times of day are in the sample\n\n**Disadvantage**\n\n- P: only morning visitors are asked\n- Q: it takes the whole day\n- R: friends of the staff are chosen\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["CQ", "C,Q", "C and Q", "Q,C"]
+      },
+      "solution_md": "Asking every hour brings in **visitors from all times of day** (C). But somebody has to do it for **the whole day** (Q), so it is not the quickest way. Most visitors are still not asked.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "advantages and disadvantages"]
+    },
+    {
+      "ref": "x6-cs-better-river",
+      "type": "exact",
+      "stem_md": "Noha wants to know how many people ride in each boat on the Nile. She records the first $60$ boats on a Friday evening.\n\nWhat is a better way, and why?\n\n**Way**\n\n- A: record $15$ boats at four different times\n- B: record $120$ boats on a Friday evening\n- C: record only the biggest boats\n\n**Why**\n\n- P: big boats are easier to see\n- Q: more boats on the same evening are always enough\n- R: the number of people may change with the time\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["AR", "A,R", "A and R", "R,A"]
+      },
+      "solution_md": "Friday evening may be busier than other times, so she should record boats at **different times** (A), because **the number of people may change** (R). More boats on the same evening still show only that evening.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a sample", "explain"]
+    },
+    {
+      "ref": "x6-cs-better-tram",
+      "type": "exact",
+      "stem_md": "Youssef wants to know what people think of the city trams. He asks $50$ people at one stop at noon.\n\nWhat is a better way, and why?\n\n**Way**\n\n- A: ask $100$ people at the same stop at noon\n- B: ask some people at several stops and times\n- C: ask $50$ tram drivers\n\n**Why**\n\n- P: different people use other stops and times\n- Q: drivers know what people think\n- R: one stop is easier to reach\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["BP", "B,P", "B and P", "P,B"]
+      },
+      "solution_md": "People at one stop at noon may be alike. He should ask at **several stops and times** (B), because **different people use them** (P). A hundred people at the same stop are still from that stop only.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing a sample", "explain"]
     }
   ],
   "quiz": {
-    "title": "Random samples: quiz",
+    "title": "Choosing a sample: quiz",
     "questions": [
       {
-        "ref": "q04-random-meaning"
+        "ref": "q04-random-meaning",
+        "slot": 1
       },
       {
-        "ref": "q05-names-in-box"
+        "ref": "cs01-random-spot",
+        "slot": 1
       },
       {
-        "ref": "q06-random-digits"
+        "ref": "cs02-random-not",
+        "slot": 1
       },
       {
-        "ref": "s03-random-digits"
+        "ref": "q05-names-in-box",
+        "slot": 2
+      },
+      {
+        "ref": "e08-not-random-hat",
+        "slot": 2
+      },
+      {
+        "ref": "e03-random-method",
+        "slot": 2
+      },
+      {
+        "ref": "cs03-adv-first-museum",
+        "slot": 3
+      },
+      {
+        "ref": "cs04-adv-first-page",
+        "slot": 3
+      },
+      {
+        "ref": "cs05-adv-first-friends",
+        "slot": 3
+      },
+      {
+        "ref": "cs06-dis-first-park",
+        "slot": 4
+      },
+      {
+        "ref": "cs07-dis-first-pages",
+        "slot": 4
+      },
+      {
+        "ref": "cs08-dis-one-day",
+        "slot": 4
+      },
+      {
+        "ref": "cs09-adv-random-times",
+        "slot": 5
+      },
+      {
+        "ref": "cs10-adv-each-class",
+        "slot": 5
+      },
+      {
+        "ref": "cs11-adv-each-shelf",
+        "slot": 5
+      },
+      {
+        "ref": "cs12-dis-random-times",
+        "slot": 6
+      },
+      {
+        "ref": "cs13-dis-each-class",
+        "slot": 6
+      },
+      {
+        "ref": "cs14-dis-age-groups",
+        "slot": 6
+      },
+      {
+        "ref": "cs15-factor-park",
+        "slot": 7
+      },
+      {
+        "ref": "cs16-factor-bus",
+        "slot": 7
+      },
+      {
+        "ref": "cs17-factor-heat",
+        "slot": 7
+      },
+      {
+        "ref": "cs18-account-men-women",
+        "slot": 8
+      },
+      {
+        "ref": "cs19-account-ages",
+        "slot": 8
+      },
+      {
+        "ref": "cs20-account-times",
+        "slot": 8
+      },
+      {
+        "ref": "cs21-better-app",
+        "slot": 9
+      },
+      {
+        "ref": "cs22-better-street",
+        "slot": 9
+      },
+      {
+        "ref": "cs23-better-school",
+        "slot": 9
+      },
+      {
+        "ref": "cs24-three-ways-photos",
+        "slot": 10
+      },
+      {
+        "ref": "cs25-three-ways-tests",
+        "slot": 10
+      },
+      {
+        "ref": "cs26-three-ways-shells",
+        "slot": 10
       }
     ]
   }

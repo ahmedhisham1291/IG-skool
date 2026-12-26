@@ -3,8 +3,8 @@
   "version": 1,
   "lesson": {
     "title": "Types of data",
-    "summary": "Tell discrete, continuous and categorical data apart, and primary from secondary.",
-    "notes_md": "## Remember\n\n**Categorical** data are words. **Discrete** data are counted. **Continuous** data are measured.\n\n## Key points\n\n- Favourite sport, colour: categorical.\n- Number of pets, goals, people in a car: discrete.\n- Height, mass, time: continuous, and can take any value.\n- **Primary** data you collect yourself; **secondary** data someone else collected.\n\n## Example\n\nThe number of people in each car is counted: a car holds $3$ people, never ${3.5}$.\n\nSo it is discrete data.\n\n## Watch out\n\nA time rounded to the nearest minute is still continuous: it was measured, not counted.\n",
+    "summary": "Tell discrete, continuous and categorical data apart.",
+    "notes_md": "## Remember\n\n**Categorical** data are words. **Discrete** data are counted. **Continuous** data are measured.\n\n## Key points\n\n- Favourite sport, eye colour, opinion: categorical.\n- Number of goals, tickets or messages: discrete.\n- Height, mass, time, temperature: continuous, and can take any value.\n- Ask yourself: is it a word, a count or a measurement?\n\n## Example\n\nA bus can carry $31$ people or $32$ people, never ${31.5}$.\n\nSo the number of people is **discrete** data.\n\n## Watch out\n\nA time written to the nearest minute is still continuous: it was measured, not counted.\n",
     "mistakes": [
       {
         "wrong_md": "Times written to the nearest minute are discrete.",
@@ -12,14 +12,14 @@
         "right_md": "Times are continuous data."
       },
       {
-        "wrong_md": "Shoe size is continuous.",
-        "why_md": "Shoe sizes come in fixed steps, so they are counted values.",
-        "right_md": "Shoe size is discrete data."
+        "wrong_md": "The number of tickets sold is continuous, because it is a number.",
+        "why_md": "Not every number is continuous. Tickets are counted, one by one.",
+        "right_md": "The number of tickets is discrete data."
       },
       {
-        "wrong_md": "Data from a website you found are primary.",
-        "why_md": "You did not collect them yourself.",
-        "right_md": "They are secondary data."
+        "wrong_md": "Answers of \"yes\", \"no\" and \"not sure\" are discrete.",
+        "why_md": "They are words, not numbers that you count.",
+        "right_md": "The answers are categorical data."
       }
     ]
   },
@@ -31,25 +31,175 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The number of pets each pupil has"
+          "text_md": "The favourite sport of each student"
         },
         {
           "id": "b",
-          "text_md": "The height of each pupil"
+          "text_md": "The number of pets each student has"
         },
         {
           "id": "c",
-          "text_md": "The favourite sport of each pupil"
+          "text_md": "The height of each student"
         },
         {
           "id": "d",
-          "text_md": "The time each pupil takes to run $100$ m"
+          "text_md": "The time each student takes to run $100$ m"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A favourite sport is a word, not a number, so it is **categorical**. The number of pets is counted (discrete). Height and time are measured (continuous).",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "types of data"]
+    },
+    {
+      "ref": "ty01-cat-flavour",
+      "type": "mcq",
+      "stem_md": "Which of these is categorical data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of ice creams sold"
+        },
+        {
+          "id": "b",
+          "text_md": "The flavour of each ice cream sold"
+        },
+        {
+          "id": "c",
+          "text_md": "The mass of each ice cream"
+        },
+        {
+          "id": "d",
+          "text_md": "The temperature of the freezer"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A flavour is a word such as mango, so it is **categorical**. The number sold is counted, and mass and temperature are measured.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "types of data"]
+    },
+    {
+      "ref": "ty02-cat-instrument",
+      "type": "mcq",
+      "stem_md": "Which of these is categorical data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of songs each student knows"
+        },
+        {
+          "id": "b",
+          "text_md": "The length of each song"
+        },
+        {
+          "id": "c",
+          "text_md": "The instrument each student plays"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of students in the band"
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "A favourite sport is a word, not a number, so it is **categorical**. The number of pets is counted (discrete), and height and time are measured (continuous).",
+      "solution_md": "An instrument is a word such as oud or piano, so it is **categorical**. Songs and students are counted, and a length of time is measured.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "types of data"]
+    },
+    {
+      "ref": "ty03-dis-messages",
+      "type": "mcq",
+      "stem_md": "Which of these is discrete data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The time Omar spends on his phone"
+        },
+        {
+          "id": "b",
+          "text_md": "The mass of Omar's phone"
+        },
+        {
+          "id": "c",
+          "text_md": "The colour of Omar's phone"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of messages Omar sends"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Messages are **counted**: $12$ or $13$, never $12.5$. So the number of messages is discrete. Time and mass are measured, and a colour is a word.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "types of data"]
+    },
+    {
+      "ref": "ty04-dis-tickets",
+      "type": "mcq",
+      "stem_md": "Which of these is discrete data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of tickets sold"
+        },
+        {
+          "id": "b",
+          "text_md": "The length of the school play"
+        },
+        {
+          "id": "c",
+          "text_md": "The height of the stage"
+        },
+        {
+          "id": "d",
+          "text_md": "The name of the school play"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Tickets are **counted**, one by one, so this is discrete. The length of the play and the height of the stage are measured, and a name is a word.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "types of data"]
+    },
+    {
+      "ref": "ty05-dis-goals",
+      "type": "mcq",
+      "stem_md": "Which of these is discrete data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The distance a player runs in the match"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of corners in a football match"
+        },
+        {
+          "id": "c",
+          "text_md": "The colour of the winning team's shirt"
+        },
+        {
+          "id": "d",
+          "text_md": "The mass of the ball"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Corners are **counted**, so this is discrete. Distance and mass are measured, and a colour is a word.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "types of data"]
@@ -65,11 +215,11 @@
         },
         {
           "id": "b",
-          "text_md": "The mass of a watermelon"
+          "text_md": "The colour of a car"
         },
         {
           "id": "c",
-          "text_md": "The colour of a car"
+          "text_md": "The mass of a watermelon"
         },
         {
           "id": "d",
@@ -77,223 +227,77 @@
         }
       ],
       "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Mass is **measured**, and it can take any value, such as $4.37$ kg, so it is continuous. Cars and goals are counted, so they are discrete; a colour is categorical.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "types of data"]
-    },
-    {
-      "ref": "q03-discrete",
-      "type": "mcq",
-      "stem_md": "Sherif records the number of people in each car that passes his school. What type of data is this?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Categorical"
-        },
-        {
-          "id": "b",
-          "text_md": "Discrete"
-        },
-        {
-          "id": "c",
-          "text_md": "Continuous"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "People are **counted**: a car can hold $3$ people but not $3.5$. Counted numbers are discrete. They are numbers, so not categorical, and they are not measured, so not continuous.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "types of data"]
-    },
-    {
-      "ref": "q04-primary",
-      "type": "mcq",
-      "stem_md": "Which of these is primary data for Laila?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Temperatures for Cairo that Laila finds on a weather website"
-        },
-        {
-          "id": "b",
-          "text_md": "Exam marks from her school's records"
-        },
-        {
-          "id": "c",
-          "text_md": "The number of birds Laila counts in her garden each morning"
-        },
-        {
-          "id": "d",
-          "text_md": "Population figures from a library book"
-        }
-      ],
-      "answer_key": {
         "correct": "c"
       },
-      "solution_md": "Primary data are collected by you. Laila counts the birds herself, so that is primary data. The website, the school records and the book hold data that other people collected: secondary data.",
+      "solution_md": "Mass is **measured**, and it can take any value, such as $4.37$ kg, so it is continuous. Cars and goals are counted, so they are discrete. A colour is categorical.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "primary and secondary data"]
+      "tags": ["level-1", "fluency", "types of data"]
     },
     {
-      "ref": "q05-secondary",
+      "ref": "ty06-con-water",
       "type": "mcq",
-      "stem_md": "Ziad uses last year's rainfall figures from a weather website for his project. What kind of data is this?",
+      "stem_md": "Which of these is continuous data?",
       "options": [
         {
           "id": "a",
-          "text_md": "Primary data, because Ziad uses it"
+          "text_md": "The number of bottles in each box"
         },
         {
           "id": "b",
-          "text_md": "Secondary data, because someone else collected it"
+          "text_md": "The name on each bottle"
         },
         {
           "id": "c",
-          "text_md": "Primary data, because it is about the weather"
+          "text_md": "The number of boxes on a shelf"
         },
         {
           "id": "d",
-          "text_md": "Categorical data, because it comes from a website"
+          "text_md": "The amount of water in each bottle"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "d"
       },
-      "solution_md": "Ziad did not collect the figures himself: the weather service did. Data collected by someone else are **secondary**. Using data does not make it primary, and rainfall is measured, so it is numerical, not categorical.",
+      "solution_md": "An amount of water is **measured** and can take any value, such as $0.48$ litres, so it is continuous. Bottles and boxes are counted, and a name is a word.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "primary and secondary data"]
+      "tags": ["level-1", "fluency", "types of data"]
     },
     {
-      "ref": "q13-shoe-size",
+      "ref": "ty07-con-temperature",
       "type": "mcq",
-      "stem_md": "Yusuf says: \"Shoe size is continuous data, because feet keep growing.\" Which statement is correct?",
+      "stem_md": "Which of these is continuous data?",
       "options": [
         {
           "id": "a",
-          "text_md": "Yusuf is right: shoe size is continuous"
+          "text_md": "The temperature of a swimming pool"
         },
         {
           "id": "b",
-          "text_md": "Shoe size is discrete, because sizes come in fixed steps such as $38$ and $38.5$"
+          "text_md": "The number of swimmers in the pool"
         },
         {
           "id": "c",
-          "text_md": "Shoe size is categorical, because it is written on a label"
+          "text_md": "The stroke each swimmer likes best"
         },
         {
           "id": "d",
-          "text_md": "Shoe size is discrete, because it is always a whole number"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A foot's length is continuous, but a **shoe size** can only be one of the sizes made, such as $38$ or $38.5$. Values in fixed steps are discrete. Option d gives a wrong reason: half sizes exist, and discrete data need not be whole numbers.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "types of data"]
-    },
-    {
-      "ref": "e19-only-discrete",
-      "type": "mcq",
-      "stem_md": "Which list holds only discrete data?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "number of brothers, shoe size, goals scored in a match"
-        },
-        {
-          "id": "b",
-          "text_md": "number of brothers, height, goals scored in a match"
-        },
-        {
-          "id": "c",
-          "text_md": "shoe size, mass of a school bag, time to run $100$ m"
-        },
-        {
-          "id": "d",
-          "text_md": "eye colour, shoe size, number of brothers"
+          "text_md": "The number of lanes in the pool"
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "Brothers and goals are counted, and shoe sizes come in fixed steps: all **discrete**. List b has height and list c has mass and time, which are measured (continuous). List d has eye colour, which is categorical.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "types of data"]
-    },
-    {
-      "ref": "s01-numerical",
-      "type": "mcq",
-      "stem_md": "Which of these is numerical data?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The favourite subject of each pupil"
-        },
-        {
-          "id": "b",
-          "text_md": "The type of pet each pupil has"
-        },
-        {
-          "id": "c",
-          "text_md": "The number of letters in each pupil's first name"
-        },
-        {
-          "id": "d",
-          "text_md": "The city each pupil was born in"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "The number of letters is a number found by counting, so it is **numerical** (discrete). Subjects, pets and cities are words: categorical data.",
+      "solution_md": "A temperature is **measured** and can take any value, such as $27.4$ °C, so it is continuous. Swimmers and lanes are counted, and a stroke is a word.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "types of data"]
-    },
-    {
-      "ref": "s02-primary-secondary",
-      "type": "mcq",
-      "stem_md": "Tarek measures the temperature in his classroom every hour for a day. For Tarek, these data are",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "primary and continuous"
-        },
-        {
-          "id": "b",
-          "text_md": "secondary and continuous"
-        },
-        {
-          "id": "c",
-          "text_md": "primary and discrete"
-        },
-        {
-          "id": "d",
-          "text_md": "secondary and categorical"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "Tarek collects the data himself, so they are **primary**. Temperature is measured and can take any value, so it is **continuous**.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "primary and secondary data", "types of data"]
     },
     {
       "ref": "e01-eye-colour",
       "type": "mcq",
-      "stem_md": "What type of data is the eye colour of each pupil in a class?",
+      "stem_md": "What type of data is the eye colour of each student in a class?",
       "options": [
         {
           "id": "a",
@@ -317,9 +321,511 @@
       "tags": ["level-1", "fluency", "types of data"]
     },
     {
-      "ref": "e02-time-type",
+      "ref": "ty08-name-opinion",
       "type": "mcq",
-      "stem_md": "What type of data is the time each pupil takes to solve a puzzle?",
+      "stem_md": "Students are asked what they think of the new school bag. They answer \"like it\", \"do not mind\" or \"do not like it\". What type of data is this?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The answers are words that put each student in a group, so the data are **categorical**. Nothing is counted or measured when a student answers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "types of data"]
+    },
+    {
+      "ref": "ty09-name-spinner",
+      "type": "mcq",
+      "stem_md": "Hana spins a colour spinner $50$ times and writes \"red\", \"blue\" or \"green\" each time. What type of data does she write down?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "She writes a **word** each time, so the data are categorical. The number of reds comes later, when she counts the words.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "types of data"]
+    },
+    {
+      "ref": "ty10-rounded-sleep",
+      "type": "mcq",
+      "stem_md": "Nadeen records how long each student in her class sleeps, to the nearest hour. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The data are discrete, because they are whole numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "The data are continuous, because time is measured"
+        },
+        {
+          "id": "c",
+          "text_md": "The data are categorical, because each student gives one answer"
+        },
+        {
+          "id": "d",
+          "text_md": "The data are discrete, because the students are counted"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Time is **measured** and can take any value. Writing it to the nearest hour only rounds it, so the data are still **continuous**. Whole numbers after rounding do not make data discrete.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data"]
+    },
+    {
+      "ref": "ty11-rounded-height",
+      "type": "mcq",
+      "stem_md": "Yassin measures plants and writes each height to the nearest centimetre. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The data are discrete, because he writes whole numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "The data are discrete, because he counts the plants"
+        },
+        {
+          "id": "c",
+          "text_md": "The data are continuous, because height is measured"
+        },
+        {
+          "id": "d",
+          "text_md": "The data are categorical, because each plant is different"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A height is **measured**. A plant can be $23.4$ cm tall even when he writes $23$ cm. So the data are **continuous**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data"]
+    },
+    {
+      "ref": "ty12-rounded-mass",
+      "type": "mcq",
+      "stem_md": "A vet weighs dogs and writes each mass to the nearest kilogram. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The data are discrete, because there are no decimals"
+        },
+        {
+          "id": "b",
+          "text_md": "The data are discrete, because the dogs are counted"
+        },
+        {
+          "id": "c",
+          "text_md": "The data are categorical, because dogs have names"
+        },
+        {
+          "id": "d",
+          "text_md": "The data are continuous, because mass is measured"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A mass is **measured** and can take any value, such as $18.6$ kg. Rounding to $19$ kg does not change the type, so the data are **continuous**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data"]
+    },
+    {
+      "ref": "ty13-only-discrete",
+      "type": "mcq",
+      "stem_md": "Which list holds **only** discrete data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "number of cousins, goals scored, books read"
+        },
+        {
+          "id": "b",
+          "text_md": "number of cousins, height, books read"
+        },
+        {
+          "id": "c",
+          "text_md": "mass of a bag, time to run $100$ m, goals scored"
+        },
+        {
+          "id": "d",
+          "text_md": "eye colour, goals scored, number of cousins"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Cousins, goals and books are all **counted**. The other lists have height, mass or time, which are measured, or eye colour, which is a word.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data"]
+    },
+    {
+      "ref": "ty14-only-continuous",
+      "type": "mcq",
+      "stem_md": "Which list holds **only** continuous data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "height, number of friends, temperature"
+        },
+        {
+          "id": "b",
+          "text_md": "height, mass, temperature"
+        },
+        {
+          "id": "c",
+          "text_md": "time, mass, favourite colour"
+        },
+        {
+          "id": "d",
+          "text_md": "number of steps, distance, time"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Height, mass and temperature are all **measured**. Each of the other lists has something that is counted (friends, steps) or a word (a colour).",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data"]
+    },
+    {
+      "ref": "ty15-only-categorical",
+      "type": "mcq",
+      "stem_md": "Which list holds **only** categorical data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "favourite food, number of pets, city of birth"
+        },
+        {
+          "id": "b",
+          "text_md": "type of pet, height, eye colour"
+        },
+        {
+          "id": "c",
+          "text_md": "favourite food, city of birth, type of pet"
+        },
+        {
+          "id": "d",
+          "text_md": "age, city of birth, favourite food"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A food, a city and a type of pet are all **words**. Each of the other lists has a number in it: a number of pets, a height or an age.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data"]
+    },
+    {
+      "ref": "ty16-three-types-a",
+      "type": "mcq",
+      "stem_md": "Omar records three things about each runner in a race: the time, the number of races they have run before, and the club they run for. What are the types of data, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Discrete, continuous, categorical"
+        },
+        {
+          "id": "b",
+          "text_md": "Continuous, categorical, discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Discrete, discrete, categorical"
+        },
+        {
+          "id": "d",
+          "text_md": "Continuous, discrete, categorical"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A time is **measured**: continuous. The number of races is **counted**: discrete. A club is a **word**: categorical.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "linked questions"]
+    },
+    {
+      "ref": "ty17-three-types-b",
+      "type": "mcq",
+      "stem_md": "Layla records three things about each dog at a show: its breed, its mass and the number of tricks it can do. What are the types of data, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical, continuous, discrete"
+        },
+        {
+          "id": "b",
+          "text_md": "Categorical, discrete, continuous"
+        },
+        {
+          "id": "c",
+          "text_md": "Discrete, continuous, categorical"
+        },
+        {
+          "id": "d",
+          "text_md": "Continuous, categorical, discrete"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A breed is a **word**: categorical. A mass is **measured**: continuous. Tricks are **counted**: discrete.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "linked questions"]
+    },
+    {
+      "ref": "ty18-three-types-c",
+      "type": "mcq",
+      "stem_md": "Eslam records three things about each video he watches: the number of views, the type of video and its length. What are the types of data, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Continuous, categorical, discrete"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete, categorical, continuous"
+        },
+        {
+          "id": "c",
+          "text_md": "Discrete, continuous, categorical"
+        },
+        {
+          "id": "d",
+          "text_md": "Categorical, discrete, continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Views are **counted**: discrete. A type of video is a **word**: categorical. A length is a time, which is **measured**: continuous.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "linked questions"]
+    },
+    {
+      "ref": "ty19-why-discrete",
+      "type": "mcq",
+      "stem_md": "Why is the number of eggs a hen lays in a week discrete data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Eggs can have any mass"
+        },
+        {
+          "id": "b",
+          "text_md": "Eggs are not all the same size"
+        },
+        {
+          "id": "c",
+          "text_md": "Eggs are counted, one by one"
+        },
+        {
+          "id": "d",
+          "text_md": "The hen may lay no eggs"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Discrete data are **counted**: $4$ eggs or $5$ eggs, with nothing in between. The mass and the size of an egg are other data, and \"no eggs\" is just the number $0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "explain"]
+    },
+    {
+      "ref": "ty20-why-continuous",
+      "type": "mcq",
+      "stem_md": "Why is the length of a leaf continuous data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is always written with a decimal"
+        },
+        {
+          "id": "b",
+          "text_md": "There are many leaves on a tree"
+        },
+        {
+          "id": "c",
+          "text_md": "Leaves have different shapes"
+        },
+        {
+          "id": "d",
+          "text_md": "It is measured and can take any value"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Continuous data are **measured** and can take any value, such as $6.8$ cm or $6.83$ cm. It does not matter whether we write a decimal: a leaf can also be $7$ cm long.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "explain"]
+    },
+    {
+      "ref": "ty21-why-categorical",
+      "type": "mcq",
+      "stem_md": "Why is the type of tree in a park categorical data?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Each answer is a word that names a group"
+        },
+        {
+          "id": "b",
+          "text_md": "Trees can be counted"
+        },
+        {
+          "id": "c",
+          "text_md": "Trees grow taller each year"
+        },
+        {
+          "id": "d",
+          "text_md": "There are many trees in a park"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The answers are words such as palm or fig, and each word names a **group**, or category. Counting the trees or measuring their heights would give other data.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "explain"]
+    },
+    {
+      "ref": "ty22-mistake-number",
+      "type": "mcq",
+      "stem_md": "Youssef says: \"The number of people on each boat is continuous data, because it is a number.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He is right: every number is continuous"
+        },
+        {
+          "id": "b",
+          "text_md": "He is wrong: people are counted, so the data are discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "He is wrong: people have names, so the data are categorical"
+        },
+        {
+          "id": "d",
+          "text_md": "He is right: a boat can carry any number of people"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Being a number is not enough. The people are **counted**, and there can never be half a person, so the data are **discrete**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "find the mistake"]
+    },
+    {
+      "ref": "ty23-mistake-price",
+      "type": "mcq",
+      "stem_md": "Aya says: \"The time a song lasts is discrete data, because I can write $3$ minutes.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right: $3$ is a whole number"
+        },
+        {
+          "id": "b",
+          "text_md": "She is wrong: a song has a name, so the data are categorical"
+        },
+        {
+          "id": "c",
+          "text_md": "She is wrong: time is measured, so the data are continuous"
+        },
+        {
+          "id": "d",
+          "text_md": "She is right: every song has one time"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "She only rounded the time. A song can last $3$ minutes $12.4$ seconds: time is **measured**, so the data are **continuous**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "find the mistake"]
+    },
+    {
+      "ref": "ty24-mistake-yes-no",
+      "type": "mcq",
+      "stem_md": "Mahmoud asks each student \"Do you walk to school?\" and writes \"yes\" or \"no\". He says: \"The data are discrete, because there are only two answers.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He is right: two answers can be counted"
+        },
+        {
+          "id": "b",
+          "text_md": "He is wrong: walking takes time, so the data are continuous"
+        },
+        {
+          "id": "c",
+          "text_md": "He is right: yes and no are numbers"
+        },
+        {
+          "id": "d",
+          "text_md": "He is wrong: the answers are words, so the data are categorical"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "\"Yes\" and \"no\" are **words**, so the data are **categorical**. Discrete data are numbers that come from counting, such as the number of steps.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "find the mistake"]
+    },
+    {
+      "ref": "ty25-question-type-stairs",
+      "type": "mcq",
+      "stem_md": "Noha will answer this question: \"How long do students take to climb the school stairs?\" What type of data will she collect?",
       "options": [
         {
           "id": "a",
@@ -337,10 +843,62 @@
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "Time is **measured**, and it can take any value, such as $47.3$ s. So it is continuous, even if we round it when we write it down.",
+      "solution_md": "She will **measure** a time for each student, so the data are continuous.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "types of data"]
+      "tags": ["level-2", "reasoning", "types of data", "planning"]
+    },
+    {
+      "ref": "ty26-question-type-cups",
+      "type": "mcq",
+      "stem_md": "Ahmed will answer this question: \"How many cups of tea do teachers drink in a day?\" What type of data will he collect?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "He will **count** the cups for each teacher, so the data are discrete.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "planning"]
+    },
+    {
+      "ref": "ty27-question-type-far",
+      "type": "mcq",
+      "stem_md": "Talia will answer this question: \"How far can paper planes fly?\" What type of data will she collect?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "Continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "She will **measure** a distance for each plane, so the data are continuous.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "planning"]
     },
     {
       "ref": "e03-goals-type",
@@ -369,125 +927,358 @@
       "tags": ["level-1", "fluency", "types of data"]
     },
     {
-      "ref": "e04-school-records",
+      "ref": "x6-ty-stickers",
       "type": "mcq",
-      "stem_md": "A teacher uses the school office's records of pupils' attendance last term. For the teacher, this is",
+      "stem_md": "What type of data is the number of stickers in each album?",
       "options": [
         {
           "id": "a",
-          "text_md": "primary data"
+          "text_md": "Categorical"
         },
         {
           "id": "b",
-          "text_md": "secondary data"
+          "text_md": "Discrete"
         },
         {
           "id": "c",
-          "text_md": "categorical data only"
-        },
-        {
-          "id": "d",
-          "text_md": "continuous data"
+          "text_md": "Continuous"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The office collected the records, not the teacher, so they are **secondary** data for the teacher. Attendance is counted in days, so it is not continuous.",
+      "solution_md": "Stickers are **counted**, one by one, so the data are discrete.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "primary and secondary data"]
+      "tags": ["level-1", "fluency", "types of data"]
     },
     {
-      "ref": "e10-rounded-time",
+      "ref": "x6-ty-spot-continuous",
       "type": "mcq",
-      "stem_md": "Salma records how long each pupil spent on homework last night, to the nearest minute. Which statement is correct?",
+      "stem_md": "Which of these is continuous data?",
       "options": [
         {
           "id": "a",
-          "text_md": "The data are discrete, because they are whole numbers of minutes"
+          "text_md": "The length of each fish in a pond"
         },
         {
           "id": "b",
-          "text_md": "The data are continuous, because time is measured; rounding does not change that"
+          "text_md": "The number of fish in a pond"
         },
         {
           "id": "c",
-          "text_md": "The data are categorical, because each pupil gives one answer"
+          "text_md": "The kind of fish in a pond"
         },
         {
           "id": "d",
-          "text_md": "The data are discrete, because each pupil is counted once"
+          "text_md": "The number of people fishing"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "a"
       },
-      "solution_md": "Time is measured and can take any value; writing it to the nearest minute only rounds it. So the data are **continuous**. Whole numbers after rounding do not make data discrete.",
+      "solution_md": "A length is **measured** and can take any value, so it is continuous. Fish and people are counted, and a kind of fish is a word.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "types of data"]
+      "tags": ["level-1", "fluency", "types of data"]
     },
     {
-      "ref": "e16-why-secondary",
+      "ref": "x6-ty-spot-continuous-b",
       "type": "mcq",
-      "stem_md": "Which is a good reason to use secondary data instead of collecting primary data?",
+      "stem_md": "Which of these is continuous data?",
       "options": [
         {
           "id": "a",
-          "text_md": "Secondary data always fit your question exactly"
+          "text_md": "The number of trains in a day"
         },
         {
           "id": "b",
-          "text_md": "Secondary data are already collected, so they are quick to get"
+          "text_md": "The time each train journey takes"
         },
         {
           "id": "c",
-          "text_md": "Secondary data are never out of date"
+          "text_md": "The colour of each train line"
         },
         {
           "id": "d",
-          "text_md": "Secondary data are always more accurate"
+          "text_md": "The number of seats in each train"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Someone has already done the collecting, so secondary data save time. But they may not fit your question exactly, may be out of date, and may not be accurate: those are reasons to check them.",
+      "solution_md": "A time is **measured** and can take any value, so it is continuous. Trains and seats are counted, and a colour is a word.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "primary and secondary data"]
+      "tags": ["level-1", "fluency", "types of data"]
+    },
+    {
+      "ref": "x6-ty-order-kites",
+      "type": "mcq",
+      "stem_md": "Rehab records three things about each bird she sees: its kind, the number of birds with it, and the time it stays. What are the types of data, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Categorical, continuous, discrete"
+        },
+        {
+          "id": "b",
+          "text_md": "Discrete, categorical, continuous"
+        },
+        {
+          "id": "c",
+          "text_md": "Categorical, discrete, continuous"
+        },
+        {
+          "id": "d",
+          "text_md": "Continuous, discrete, categorical"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A kind of bird is a **word**: categorical. The number of birds is **counted**: discrete. A time is **measured**: continuous.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "linked questions"]
+    },
+    {
+      "ref": "x6-ty-order-cakes",
+      "type": "mcq",
+      "stem_md": "Hussein records three things about each cake at a sale: its mass, its flavour and the number of slices. What are the types of data, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Discrete, categorical, continuous"
+        },
+        {
+          "id": "b",
+          "text_md": "Continuous, discrete, categorical"
+        },
+        {
+          "id": "c",
+          "text_md": "Categorical, continuous, discrete"
+        },
+        {
+          "id": "d",
+          "text_md": "Continuous, categorical, discrete"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A mass is **measured**: continuous. A flavour is a **word**: categorical. Slices are **counted**: discrete.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "linked questions"]
+    },
+    {
+      "ref": "x6-ty-round-jump",
+      "type": "mcq",
+      "stem_md": "Yassir writes long jump distances to the nearest metre. He says: \"My data are discrete, because they are whole numbers.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He is wrong: distance is measured, so the data are continuous"
+        },
+        {
+          "id": "b",
+          "text_md": "He is right: whole numbers are always discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "He is wrong: jumps are words, so the data are categorical"
+        },
+        {
+          "id": "d",
+          "text_md": "He is right: he counted the jumps"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A distance is **measured**. A jump of $3.42$ m may be written as $3$ m, but rounding does not change the type, so the data are **continuous**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "find the mistake"]
+    },
+    {
+      "ref": "x6-ty-round-temp",
+      "type": "mcq",
+      "stem_md": "Hana writes the temperature each day to the nearest degree. She says: \"My data are discrete, because they are whole numbers.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right: whole numbers are always discrete"
+        },
+        {
+          "id": "b",
+          "text_md": "She is wrong: temperature is measured, so the data are continuous"
+        },
+        {
+          "id": "c",
+          "text_md": "She is wrong: hot and cold are words, so the data are categorical"
+        },
+        {
+          "id": "d",
+          "text_md": "She is right: she counted the days"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A temperature is **measured**. It may be $24.6$ °C even when she writes $25$ °C, so the data are **continuous**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "find the mistake"]
+    },
+    {
+      "ref": "x6-ty-why-steps",
+      "type": "exact",
+      "stem_md": "Mohamed records how many stairs there are in each building on his street. What type of data is this, and why?\n\n**Type**\n\n- A: categorical\n- B: discrete\n- C: continuous\n\n**Why**\n\n- P: it is measured and can take any value\n- Q: it is a word that names a group\n- R: it is counted\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["BR", "B,R", "B and R", "R,B"]
+      },
+      "solution_md": "Stairs are **counted** (R), one by one, so the data are **discrete** (B). Nothing is measured, and the answer is a number, not a word.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "explain"]
+    },
+    {
+      "ref": "x6-ty-why-reaction",
+      "type": "exact",
+      "stem_md": "Noha records how long each student can stand on one leg. What type of data is this, and why?\n\n**Type**\n\n- A: categorical\n- B: discrete\n- C: continuous\n\n**Why**\n\n- P: it is counted\n- Q: it is measured and can take any value\n- R: it is a word that names a group\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["CQ", "C,Q", "C and Q", "Q,C"]
+      },
+      "solution_md": "A time is **measured** and can take any value (Q), so the data are **continuous** (C). Even whole seconds are only a rounded time.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "explain"]
     }
   ],
   "quiz": {
     "title": "Types of data: quiz",
     "questions": [
       {
-        "ref": "q01-categorical"
+        "ref": "q01-categorical",
+        "slot": 1
       },
       {
-        "ref": "q02-continuous"
+        "ref": "ty01-cat-flavour",
+        "slot": 1
       },
       {
-        "ref": "q03-discrete"
+        "ref": "ty02-cat-instrument",
+        "slot": 1
       },
       {
-        "ref": "q04-primary"
+        "ref": "ty03-dis-messages",
+        "slot": 2
       },
       {
-        "ref": "q05-secondary"
+        "ref": "ty04-dis-tickets",
+        "slot": 2
       },
       {
-        "ref": "q13-shoe-size"
+        "ref": "ty05-dis-goals",
+        "slot": 2
       },
       {
-        "ref": "e19-only-discrete"
+        "ref": "q02-continuous",
+        "slot": 3
       },
       {
-        "ref": "s01-numerical"
+        "ref": "ty06-con-water",
+        "slot": 3
       },
       {
-        "ref": "s02-primary-secondary"
+        "ref": "ty07-con-temperature",
+        "slot": 3
+      },
+      {
+        "ref": "e01-eye-colour",
+        "slot": 4
+      },
+      {
+        "ref": "ty08-name-opinion",
+        "slot": 4
+      },
+      {
+        "ref": "ty09-name-spinner",
+        "slot": 4
+      },
+      {
+        "ref": "ty10-rounded-sleep",
+        "slot": 5
+      },
+      {
+        "ref": "ty11-rounded-height",
+        "slot": 5
+      },
+      {
+        "ref": "ty12-rounded-mass",
+        "slot": 5
+      },
+      {
+        "ref": "ty13-only-discrete",
+        "slot": 6
+      },
+      {
+        "ref": "ty14-only-continuous",
+        "slot": 6
+      },
+      {
+        "ref": "ty15-only-categorical",
+        "slot": 6
+      },
+      {
+        "ref": "ty16-three-types-a",
+        "slot": 7
+      },
+      {
+        "ref": "ty17-three-types-b",
+        "slot": 7
+      },
+      {
+        "ref": "ty18-three-types-c",
+        "slot": 7
+      },
+      {
+        "ref": "ty19-why-discrete",
+        "slot": 8
+      },
+      {
+        "ref": "ty20-why-continuous",
+        "slot": 8
+      },
+      {
+        "ref": "ty21-why-categorical",
+        "slot": 8
+      },
+      {
+        "ref": "ty22-mistake-number",
+        "slot": 9
+      },
+      {
+        "ref": "ty23-mistake-price",
+        "slot": 9
+      },
+      {
+        "ref": "ty24-mistake-yes-no",
+        "slot": 9
+      },
+      {
+        "ref": "ty25-question-type-stairs",
+        "slot": 10
+      },
+      {
+        "ref": "ty26-question-type-cups",
+        "slot": 10
+      },
+      {
+        "ref": "ty27-question-type-far",
+        "slot": 10
       }
     ]
   }

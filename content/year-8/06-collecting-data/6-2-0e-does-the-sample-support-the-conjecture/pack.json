@@ -1,0 +1,1196 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Does the sample support the conjecture?",
+    "summary": "Say whether the results of a sample support a conjecture, and why samples differ.",
+    "notes_md": "## Remember\n\nA **conjecture** is a statement you want to test. The results of a sample **support** it or do **not support** it.\n\n## Key points\n\n- Read the frequencies and compare them with the conjecture.\n- The **mode** is the value with the highest frequency.\n- Always give the reason from the results.\n- Two samples can give different results: other people, places or times.\n\n## Example\n\nConjecture: most visitors want music. Yes: $32$. No: $18$.\n\n$32$ is more than $18$, so the results support it.\n\n## Watch out\n\n\"Support\" does not mean \"prove\": another sample may give a different result.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The mode is $32$, because $32$ is the highest frequency.",
+        "why_md": "$32$ says how often it happens. The mode is the value that happens most often.",
+        "right_md": "The mode is the value beside the frequency $32$."
+      },
+      {
+        "wrong_md": "The two samples differ, so one of them is wrong.",
+        "why_md": "They asked different people, so the results can differ.",
+        "right_md": "Look at who was asked, where and when."
+      },
+      {
+        "wrong_md": "\"The results support the conjecture.\"",
+        "why_md": "The reason is missing.",
+        "right_md": "\"They support it, because more people said yes than no.\""
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "sc01-mode-pets",
+      "type": "numeric",
+      "stem_md": "Omar asks $40$ students how many times they went swimming last week. His results are:\n\n- $0$ times: $9$\n- $1$ time: $16$\n- $2$ times: $11$\n- $3$ times: $4$\n\nWhat is the modal number of times?",
+      "answer_key": {
+        "value": 1,
+        "units": ["time"]
+      },
+      "solution_md": "The mode is the value with the **highest frequency**. The highest frequency is $16$, and it belongs to $1$ time. So the mode is **$1$**, not $16$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mode"]
+    },
+    {
+      "ref": "sc02-mode-boat",
+      "type": "numeric",
+      "stem_md": "Layla watches $50$ bikes and scooters and counts the bags on each one. Her results are:\n\n- $0$ bags: $12$\n- $1$ bag: $14$\n- $2$ bags: $19$\n- $3$ bags: $5$\n\nWhat is the modal number of bags?",
+      "answer_key": {
+        "value": 2,
+        "units": ["bags"]
+      },
+      "solution_md": "The mode is the value with the **highest frequency**. The highest frequency is $19$, and it belongs to $2$ bags. So the mode is **$2$**, not $19$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mode"]
+    },
+    {
+      "ref": "sc03-mode-scoops",
+      "type": "numeric",
+      "stem_md": "Yassin asks $45$ people how many scoops of ice cream they buy. His results are:\n\n- $1$ scoop: $13$\n- $2$ scoops: $15$\n- $3$ scoops: $17$\n\nWhat is the modal number of scoops?",
+      "answer_key": {
+        "value": 3,
+        "units": ["scoops"]
+      },
+      "solution_md": "The mode is the value with the **highest frequency**. The highest frequency is $17$, and it belongs to $3$ scoops. So the mode is **$3$**, not $17$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mode"]
+    },
+    {
+      "ref": "sc04-support-music",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"Students want the music at the sports day to be louder.\" Nadeen asks $50$ students:\n\n- Louder: $29$\n- The same: $13$\n- Quieter: $8$\n\nDo her results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because she asked $50$ students"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because \"louder\" has the most answers"
+        },
+        {
+          "id": "c",
+          "text_md": "No, because $13$ students want it the same"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because \"quieter\" has the most answers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "\"Louder\" has $29$, more than the other two answers together ($13 + 8 = 21$). So the results **support** the conjecture. The number of students asked is not the reason.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "conjecture"]
+    },
+    {
+      "ref": "sc05-support-lights",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"People want the park to close later.\" Youssef asks $50$ people:\n\n- Later: $31$\n- At the same time: $12$\n- Earlier: $7$\n\nDo his results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because he asked people about the park"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because $7$ people want it to close earlier"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because \"later\" has the most answers"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because \"the same time\" has the most answers"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "\"Later\" has $31$, more than the other two answers together ($12 + 7 = 19$). So the results **support** the conjecture. A few people who want something else do not change that.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "conjecture"]
+    },
+    {
+      "ref": "sc06-support-spicy",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"Customers want the sauce to be hotter.\" Hadeer asks $40$ customers:\n\n- Hotter: $24$\n- The same: $10$\n- Milder: $6$\n\nDo her results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because she asked $40$ customers"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because $10$ customers want it the same"
+        },
+        {
+          "id": "c",
+          "text_md": "No, because \"milder\" has the most answers"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because \"hotter\" has the most answers"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "\"Hotter\" has $24$, more than the other two answers together ($10 + 6 = 16$). So the results **support** the conjecture.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "conjecture"]
+    },
+    {
+      "ref": "sc07-not-support-bags",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"Students want bigger lockers.\" Eslam asks $50$ students:\n\n- Bigger: $11$\n- The same: $15$\n- Smaller: $24$\n\nDo his results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because \"smaller\" has more than \"bigger\""
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because $11$ students want bigger lockers"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because all $50$ students answered"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because nobody wants bigger lockers"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Only $11$ want bigger lockers and $24$ want smaller ones, so the results do **not support** the conjecture. \"Nobody\" is not true: $11$ students do want bigger lockers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "explain"]
+    },
+    {
+      "ref": "sc08-not-support-trips",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"Members want longer training.\" Aya asks $60$ members:\n\n- Longer: $14$\n- The same: $19$\n- Shorter: $27$\n\nDo her results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because $14$ members want longer training"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because \"shorter\" has more than \"longer\""
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because all $60$ members answered"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because nobody wants longer training"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Only $14$ want longer training and $27$ want shorter training, so the results do **not support** the conjecture. Some members do want longer training, but fewer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "explain"]
+    },
+    {
+      "ref": "sc09-not-support-price",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"Visitors want more rides at the fair.\" Mahmoud asks $50$ visitors:\n\n- More: $12$\n- The same: $17$\n- Fewer: $21$\n\nDo his results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because $12$ visitors want more rides"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because all $50$ visitors answered"
+        },
+        {
+          "id": "c",
+          "text_md": "No, because \"fewer\" has more than \"more\""
+        },
+        {
+          "id": "d",
+          "text_md": "No, because nobody wants more rides"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Only $12$ want more rides and $21$ want fewer, so the results do **not support** the conjecture. Some visitors do want more rides, but fewer of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "explain"]
+    },
+    {
+      "ref": "sc10-mode-conjecture-a",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"The modal number of people at a café table is $2$.\" Noha's results are:\n\n- $1$ person: $14$\n- $2$ people: $22$\n- $3$ people: $9$\n- $4$ people: $5$\n\nWhich statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The results do not support it, because the mode is $22$"
+        },
+        {
+          "id": "b",
+          "text_md": "The results support it, because $2$ is less than $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "The results do not support it, because some tables have $4$ people"
+        },
+        {
+          "id": "d",
+          "text_md": "The results support it, because $2$ people has the highest frequency"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The highest frequency is $22$, and it belongs to **$2$ people**, so the mode is $2$ and the results support the conjecture. $22$ is a frequency, not the mode.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "mode"]
+    },
+    {
+      "ref": "sc11-mode-conjecture-b",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"The modal number of films students watch in a week is $1$.\" Ahmed's results are:\n\n- $0$ films: $8$\n- $1$ film: $13$\n- $2$ films: $18$\n- $3$ films: $6$\n\nWhich statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The results do not support it, because $2$ films has the highest frequency"
+        },
+        {
+          "id": "b",
+          "text_md": "The results support it, because $13$ students watch $1$ film"
+        },
+        {
+          "id": "c",
+          "text_md": "The results do not support it, because the mode is $18$"
+        },
+        {
+          "id": "d",
+          "text_md": "The results support it, because $1$ is a small number"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The highest frequency is $18$, and it belongs to **$2$ films**. The mode is $2$, not $1$, so the results do not support the conjecture. $18$ is a frequency, not the mode.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "mode"]
+    },
+    {
+      "ref": "sc12-mode-conjecture-c",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"The modal number of goals in a match is $3$.\" Talia's results are:\n\n- $1$ goal: $7$\n- $2$ goals: $10$\n- $3$ goals: $15$\n- $4$ goals: $4$\n\nWhich statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The results do not support it, because the mode is $15$"
+        },
+        {
+          "id": "b",
+          "text_md": "The results support it, because $3$ goals has the highest frequency"
+        },
+        {
+          "id": "c",
+          "text_md": "The results support it, because $3$ is between $2$ and $4$"
+        },
+        {
+          "id": "d",
+          "text_md": "The results do not support it, because some matches have $4$ goals"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The highest frequency is $15$, and it belongs to **$3$ goals**, so the mode is $3$ and the results support the conjecture. $15$ is a frequency, not the mode.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "mode"]
+    },
+    {
+      "ref": "sc13-two-surveys-bench",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"People want more trees in the street.\" Two students each ask $50$ people.\n\n- Yassir: more $27$, the same $14$, fewer $9$\n- Rehab: more $12$, the same $16$, fewer $22$\n\nWhose results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rehab's only"
+        },
+        {
+          "id": "b",
+          "text_md": "Both"
+        },
+        {
+          "id": "c",
+          "text_md": "Yassir's only"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "In Yassir's sample \"more\" is the biggest answer, with $27$. In Rehab's sample \"fewer\" has $22$ and \"more\" only $12$. So only **Yassir's** results support the conjecture.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "different samples"]
+    },
+    {
+      "ref": "sc14-two-surveys-bell",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"Students want a quieter bell.\" Two students each ask $40$ students.\n\n- Hussein: quieter $11$, the same $10$, louder $19$\n- Hana: quieter $21$, the same $12$, louder $7$\n\nWhose results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hussein's only"
+        },
+        {
+          "id": "b",
+          "text_md": "Both"
+        },
+        {
+          "id": "c",
+          "text_md": "Neither"
+        },
+        {
+          "id": "d",
+          "text_md": "Hana's only"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "In Hana's sample \"quieter\" is the biggest answer, with $21$. In Hussein's sample \"louder\" has $19$ and \"quieter\" only $11$. So only **Hana's** results support the conjecture.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "different samples"]
+    },
+    {
+      "ref": "sc15-two-surveys-menu",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"Members want warmer water in the pool.\" Two students each ask $50$ members.\n\n- Mohamed: warmer $26$, the same $15$, colder $9$\n- Aya: warmer $28$, the same $10$, colder $12$\n\nWhose results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both"
+        },
+        {
+          "id": "b",
+          "text_md": "Mohamed's only"
+        },
+        {
+          "id": "c",
+          "text_md": "Aya's only"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "In both samples \"warmer\" is the biggest answer: $26$ for Mohamed and $28$ for Aya. So **both** support the conjecture, even though the numbers are not the same.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "different samples"]
+    },
+    {
+      "ref": "sc16-why-times",
+      "type": "mcq",
+      "stem_md": "Omar and Nadeen both count the people in each lift of a building for $20$ minutes. Omar finds that most lifts carry $1$ person. Nadeen finds that most carry $4$. What is a possible reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One of them must have counted wrongly"
+        },
+        {
+          "id": "b",
+          "text_md": "They counted at different times of day"
+        },
+        {
+          "id": "c",
+          "text_md": "Two samples must always give the same result"
+        },
+        {
+          "id": "d",
+          "text_md": "The building has more than one floor"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A lift may be nearly empty in the middle of the morning and full when everyone goes home, so **the time** can change the results. Two careful samples can still be different.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples", "explain"]
+    },
+    {
+      "ref": "sc17-why-times-shop",
+      "type": "mcq",
+      "stem_md": "Layla and Eslam both count how many things customers buy in the same shop. Layla finds that most buy $1$ thing. Eslam finds that most buy $5$. What is a possible reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One of them must have counted wrongly"
+        },
+        {
+          "id": "b",
+          "text_md": "Two samples must always give the same result"
+        },
+        {
+          "id": "c",
+          "text_md": "They counted at different times of the week"
+        },
+        {
+          "id": "d",
+          "text_md": "The shop sells many different kinds of things"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Different customers come at **different times**, so the results can be different. Two careful samples do not have to agree, and what the shop sells was the same for both.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples", "explain"]
+    },
+    {
+      "ref": "sc18-why-times-beach",
+      "type": "mcq",
+      "stem_md": "Hadeer and Yassin both ask people on the same beach how long they stay. Hadeer finds that most stay $1$ hour. Yassin finds that most stay $4$ hours. What is a possible reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One of them must have made a mistake"
+        },
+        {
+          "id": "b",
+          "text_md": "Two samples must always give the same result"
+        },
+        {
+          "id": "c",
+          "text_md": "The beach is next to the sea"
+        },
+        {
+          "id": "d",
+          "text_md": "They asked on different days"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "On a holiday people have more time, so **the day** can change the results. Two careful samples do not have to agree.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples", "explain"]
+    },
+    {
+      "ref": "sc19-why-people-park",
+      "type": "mcq",
+      "stem_md": "Two students test the conjecture \"People want a new football pitch in the park.\" Ahmed's results support it and Noha's do not. What is a possible reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ahmed asked football players and Noha asked other people"
+        },
+        {
+          "id": "b",
+          "text_md": "Ahmed asked $50$ people and Noha also asked $50$ people"
+        },
+        {
+          "id": "c",
+          "text_md": "They tested the conjecture before the pitch was built"
+        },
+        {
+          "id": "d",
+          "text_md": "Ahmed and Noha both asked exactly the same question"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "People who play football are more likely to want a pitch. The two samples had **different kinds of people**. Asking the same number of people and the same question would not make the results different.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples", "explain"]
+    },
+    {
+      "ref": "sc20-why-people-food",
+      "type": "mcq",
+      "stem_md": "Two students test the conjecture \"Students want more salad at the school party.\" Talia's results support it and Mahmoud's do not. What is a possible reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Talia asked $40$ students and Mahmoud also asked $40$"
+        },
+        {
+          "id": "b",
+          "text_md": "Talia asked the healthy eating club and Mahmoud did not"
+        },
+        {
+          "id": "c",
+          "text_md": "They asked their questions before the party took place"
+        },
+        {
+          "id": "d",
+          "text_md": "Talia and Mahmoud both asked exactly the same question"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Members of a healthy eating club are more likely to want salad. The two samples had **different kinds of students**. The same number and the same question would not make a difference.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples", "explain"]
+    },
+    {
+      "ref": "sc21-why-people-night",
+      "type": "mcq",
+      "stem_md": "Two students test the conjecture \"People want the library to open later in the evening.\" Youssef's results support it and Rehab's do not. What is a possible reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef asked $30$ people and Rehab also asked $30$"
+        },
+        {
+          "id": "b",
+          "text_md": "They asked about a library that has a lot of books"
+        },
+        {
+          "id": "c",
+          "text_md": "Youssef asked people who work all day and Rehab did not"
+        },
+        {
+          "id": "d",
+          "text_md": "Youssef and Rehab both asked exactly the same question"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "People who work all day can only come in the evening, so they are more likely to want it. The two samples had **different kinds of people**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples", "explain"]
+    },
+    {
+      "ref": "sc22-similar-a",
+      "type": "mcq",
+      "stem_md": "Two students count the number of people on each bench in a park.\n\n- Hana: $1$ person $20$, $2$ people $12$, $3$ people $5$\n- Yassir: $1$ person $31$, $2$ people $18$, $3$ people $8$\n\nWhich is a **similarity** between the two samples?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mode is $20$ in both"
+        },
+        {
+          "id": "b",
+          "text_md": "They have the same number of benches with $3$ people"
+        },
+        {
+          "id": "c",
+          "text_md": "They recorded the same number of benches"
+        },
+        {
+          "id": "d",
+          "text_md": "The modal number of people is $1$ in both"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "In both samples the highest frequency belongs to **$1$ person**. The frequencies are different ($5$ and $8$ for $3$ people), and Yassir recorded more benches.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples"]
+    },
+    {
+      "ref": "sc23-similar-b",
+      "type": "mcq",
+      "stem_md": "Two students count the number of stickers on each laptop.\n\n- Mohamed: $0$ stickers $9$, $1$ sticker $11$, $2$ stickers $16$\n- Aya: $0$ stickers $14$, $1$ sticker $17$, $2$ stickers $25$\n\nWhich is a **similarity** between the two samples?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The modal number of stickers is $2$ in both"
+        },
+        {
+          "id": "b",
+          "text_md": "The mode is $25$ in both"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same number of laptops with $0$ stickers"
+        },
+        {
+          "id": "d",
+          "text_md": "They recorded the same number of laptops"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "In both samples the highest frequency belongs to **$2$ stickers**. The frequencies are different ($9$ and $14$ for $0$ stickers), and Aya recorded more laptops.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples"]
+    },
+    {
+      "ref": "sc24-similar-c",
+      "type": "mcq",
+      "stem_md": "Two students count the number of dogs with each person in a park.\n\n- Omar: $1$ dog $28$, $2$ dogs $9$, $3$ dogs $2$\n- Layla: $1$ dog $19$, $2$ dogs $7$, $3$ dogs $1$\n\nWhich is a **similarity** between the two samples?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mode is $28$ in both"
+        },
+        {
+          "id": "b",
+          "text_md": "The modal number of dogs is $1$ in both"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same number of people with $3$ dogs"
+        },
+        {
+          "id": "d",
+          "text_md": "They recorded the same number of people"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "In both samples the highest frequency belongs to **$1$ dog**. The frequencies are different ($2$ and $1$ for $3$ dogs), and Omar recorded more people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples"]
+    },
+    {
+      "ref": "sc25-different-a",
+      "type": "mcq",
+      "stem_md": "Two students count the number of drinks on each café table.\n\n- Eslam: $1$ drink $17$, $2$ drinks $11$, $3$ drinks $6$\n- Hadeer: $1$ drink $8$, $2$ drinks $10$, $3$ drinks $16$\n\nWhich is a **difference** between the two samples?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mode is $17$ for Eslam and $16$ for Hadeer"
+        },
+        {
+          "id": "b",
+          "text_md": "Eslam found more tables with $3$ drinks"
+        },
+        {
+          "id": "c",
+          "text_md": "The mode is $1$ for Eslam and $3$ for Hadeer"
+        },
+        {
+          "id": "d",
+          "text_md": "They recorded different numbers of tables"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Eslam's highest frequency, $17$, belongs to $1$ drink. Hadeer's highest frequency, $16$, belongs to $3$ drinks. So the **modes are $1$ and $3$**. Both recorded $34$ tables, and Hadeer found more tables with $3$ drinks.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples"]
+    },
+    {
+      "ref": "sc26-different-b",
+      "type": "mcq",
+      "stem_md": "Two students count the number of children with each adult at a fair.\n\n- Nadeen: $1$ child $9$, $2$ children $21$, $3$ children $10$\n- Hussein: $1$ child $18$, $2$ children $15$, $3$ children $7$\n\nWhich is a **difference** between the two samples?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mode is $21$ for Nadeen and $18$ for Hussein"
+        },
+        {
+          "id": "b",
+          "text_md": "Hussein found more adults with $3$ children"
+        },
+        {
+          "id": "c",
+          "text_md": "They recorded different numbers of adults"
+        },
+        {
+          "id": "d",
+          "text_md": "The mode is $2$ for Nadeen and $1$ for Hussein"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Nadeen's highest frequency, $21$, belongs to $2$ children. Hussein's highest frequency, $18$, belongs to $1$ child. So the **modes are $2$ and $1$**. Both recorded $40$ adults, and Nadeen found more adults with $3$ children.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples"]
+    },
+    {
+      "ref": "sc27-different-c",
+      "type": "mcq",
+      "stem_md": "Two students count the number of apps open on each phone.\n\n- Talia: $1$ app $6$, $2$ apps $8$, $3$ apps $16$\n- Mahmoud: $1$ app $7$, $2$ apps $14$, $3$ apps $9$\n\nWhich is a **difference** between the two samples?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mode is $3$ for Talia and $2$ for Mahmoud"
+        },
+        {
+          "id": "b",
+          "text_md": "The mode is $16$ for Talia and $14$ for Mahmoud"
+        },
+        {
+          "id": "c",
+          "text_md": "Mahmoud found more phones with $3$ apps"
+        },
+        {
+          "id": "d",
+          "text_md": "They recorded different numbers of phones"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Talia's highest frequency, $16$, belongs to $3$ apps. Mahmoud's highest frequency, $14$, belongs to $2$ apps. So the **modes are $3$ and $2$**. Both recorded $30$ phones, and Talia found more phones with $3$ apps.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples"]
+    },
+    {
+      "ref": "sc28-statement-prove",
+      "type": "mcq",
+      "stem_md": "Ahmed asks $40$ students, and $26$ of them want a school radio. He says: \"This proves that most students in the school want it.\" Which statement is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He is right: $26$ out of $40$ proves it"
+        },
+        {
+          "id": "b",
+          "text_md": "His sample supports the idea, but another sample could give a different result"
+        },
+        {
+          "id": "c",
+          "text_md": "His sample does not support the idea, because $14$ students do not want it"
+        },
+        {
+          "id": "d",
+          "text_md": "He can say nothing, because a sample is never useful"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "More than half of his sample want a radio, so the results **support** the idea. But he asked only a part of the school, and another sample could be different, so it is not a proof.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "conjecture", "find the mistake"]
+    },
+    {
+      "ref": "sc29-statement-one-wrong",
+      "type": "mcq",
+      "stem_md": "Noha and Yassir test the same conjecture with different samples. Noha's results support it and Yassir's do not. Noha says: \"Your survey is wrong.\" Which statement is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Noha is right: only one of two surveys can be correct"
+        },
+        {
+          "id": "b",
+          "text_md": "Yassir is right: a conjecture is never true"
+        },
+        {
+          "id": "c",
+          "text_md": "Both can be right: different samples can give different results"
+        },
+        {
+          "id": "d",
+          "text_md": "Both are wrong: two samples must give the same result"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Each result is true **for the people who were asked**. Different people can answer differently, so the two samples do not have to agree. They should compare who they asked, where and when.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "conjecture", "find the mistake"]
+    },
+    {
+      "ref": "sc30-statement-friends",
+      "type": "mcq",
+      "stem_md": "Hana tests the conjecture \"Students want a longer art lesson.\" She asks $20$ friends from the art club, and $18$ say yes. She says: \"The conjecture is true for the whole school.\" Which statement is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She is right: $18$ out of $20$ is nearly everyone"
+        },
+        {
+          "id": "b",
+          "text_md": "Her sample does not support it, because $2$ friends said no"
+        },
+        {
+          "id": "c",
+          "text_md": "She is right: the art club knows most about art lessons"
+        },
+        {
+          "id": "d",
+          "text_md": "Her sample supports it, but the art club may not be like the whole school"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The results support the conjecture, but her sample is **not representative**: art club members probably like art more than others do. She should ask students from every year group.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "conjecture", "find the mistake"]
+    },
+    {
+      "ref": "x6-sc-support-kite",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"Campers want a longer hike.\" Rehab asks $40$ campers:\n\n- Longer: $8$\n- The same: $13$\n- Shorter: $19$\n\nDo her results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because more campers want a shorter hike"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because $8$ campers want a longer hike"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because she asked $40$ campers"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because nobody wants a longer hike"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Only $8$ want a longer hike and $19$ want a shorter one, so the results do **not support** the conjecture. Some campers do want it longer, but fewer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "conjecture"]
+    },
+    {
+      "ref": "x6-sc-support-film",
+      "type": "mcq",
+      "stem_md": "Conjecture: \"Students want more colours on the class wall.\" Hussein asks $30$ students:\n\n- More: $6$\n- The same: $9$\n- Fewer: $15$\n\nDo his results support the conjecture?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because $6$ students want more colours"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because more students want fewer colours"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because he asked $30$ students"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because nobody wants more colours"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Only $6$ want more colours and $15$ want fewer, so the results do **not support** the conjecture. Some students do want more, but fewer of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "conjecture"]
+    },
+    {
+      "ref": "x6-sc-mode-eggs",
+      "type": "numeric",
+      "stem_md": "Mohamed asks $48$ people how many eggs they eat in a week. His results are:\n\n- $2$ eggs: $10$\n- $3$ eggs: $12$\n- $4$ eggs: $17$\n- $5$ eggs: $9$\n\nWhat is the modal number of eggs?",
+      "answer_key": {
+        "value": 4,
+        "units": ["eggs"]
+      },
+      "solution_md": "The highest frequency is $17$, and it belongs to $4$ eggs. So the mode is **$4$**, not $17$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mode"]
+    },
+    {
+      "ref": "x6-sc-mode-calls",
+      "type": "numeric",
+      "stem_md": "Aya asks $42$ people how many phone calls they made today. Her results are:\n\n- $0$ calls: $8$\n- $1$ call: $9$\n- $2$ calls: $10$\n- $3$ calls: $15$\n\nWhat is the modal number of calls?",
+      "answer_key": {
+        "value": 3,
+        "units": ["calls"]
+      },
+      "solution_md": "The highest frequency is $15$, and it belongs to $3$ calls. So the mode is **$3$**, not $15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mode"]
+    },
+    {
+      "ref": "x6-sc-why-differ-train",
+      "type": "mcq",
+      "stem_md": "Two students count the people standing in a metro train. Hana finds that most trains have nobody standing. Omar finds that most have more than $20$. What is a possible reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One of them must have counted wrongly"
+        },
+        {
+          "id": "b",
+          "text_md": "Two samples must always give the same result"
+        },
+        {
+          "id": "c",
+          "text_md": "They counted at different times of day"
+        },
+        {
+          "id": "d",
+          "text_md": "The trains have doors on both sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Trains are much fuller at some times than at others, so **the time** can change the results. Two careful samples do not have to agree.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples", "explain"]
+    },
+    {
+      "ref": "x6-sc-why-differ-sea",
+      "type": "mcq",
+      "stem_md": "Two students count the ice creams each family buys at a kiosk. Yassir finds that most families buy none. Nadeen finds that most buy $4$. What is a possible reason?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One of them must have counted wrongly"
+        },
+        {
+          "id": "b",
+          "text_md": "Two samples must always give the same result"
+        },
+        {
+          "id": "c",
+          "text_md": "The kiosk sells several flavours"
+        },
+        {
+          "id": "d",
+          "text_md": "Yassir counted on a cold day and Nadeen on a hot day"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "People buy more ice cream on hot days, so **the day** can change the results. Two careful samples do not have to agree.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "different samples", "explain"]
+    },
+    {
+      "ref": "x6-sc-reason-swing",
+      "type": "exact",
+      "stem_md": "Conjecture: \"The modal number of keys on a key ring is $3$.\" Eslam's results are:\n\n- $2$ keys: $9$\n- $3$ keys: $14$\n- $4$ keys: $18$\n- $5$ keys: $7$\n\nDo the results support the conjecture, and why?\n\n**Answer**\n\n- A: they support it\n- B: they do not support it\n\n**Why**\n\n- P: the mode is $18$\n- Q: $3$ keys has the highest frequency\n- R: $4$ keys has the highest frequency\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["BR", "B,R", "B and R", "R,B"]
+      },
+      "solution_md": "The highest frequency is $18$, and it belongs to **$4$ keys** (R). The mode is $4$, not $3$, so the results do **not support** the conjecture (B). $18$ is a frequency, not the mode.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "mode", "explain"]
+    },
+    {
+      "ref": "x6-sc-reason-petals",
+      "type": "exact",
+      "stem_md": "Conjecture: \"The modal number of students in a study group is $4$.\" Layla's results are:\n\n- $2$ students: $8$\n- $3$ students: $11$\n- $4$ students: $16$\n- $5$ students: $6$\n\nDo the results support the conjecture, and why?\n\n**Answer**\n\n- A: they support it\n- B: they do not support it\n\n**Why**\n\n- P: the mode is $16$\n- Q: $4$ students has the highest frequency\n- R: $5$ is the highest number of students\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["AQ", "A,Q", "A and Q", "Q,A"]
+      },
+      "solution_md": "The highest frequency is $16$, and it belongs to **$4$ students** (Q). So the mode is $4$ and the results **support** the conjecture (A). $16$ is a frequency, not the mode.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "mode", "explain"]
+    },
+    {
+      "ref": "x6-sc-two-samples-cat",
+      "type": "exact",
+      "stem_md": "Conjecture: \"People want the market to open earlier.\" Two students each ask $50$ people.\n\n- Talia: earlier $29$, the same $12$, later $9$\n- Ahmed: earlier $10$, the same $15$, later $25$\n\nTalia asked people at $6$ in the morning. Ahmed asked at $9$ in the evening.\n\nWhose results support the conjecture, and why are the results different?\n\n**Whose**\n\n- A: Ahmed's only\n- B: both\n- C: Talia's only\n\n**Why different**\n\n- P: they asked different people, because of the time\n- Q: one of them asked more people\n- R: one of them must be wrong\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["CP", "C,P", "C and P", "P,C"]
+      },
+      "solution_md": "In **Talia's** sample \"earlier\" has $29$, the most (C). In Ahmed's sample \"later\" has the most. They asked at different times, so they met **different people** (P). Each asked $50$ people, and both can be right.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "different samples", "explain"]
+    },
+    {
+      "ref": "x6-sc-two-samples-fan",
+      "type": "exact",
+      "stem_md": "Conjecture: \"People want more bikes on the city streets.\" Two students each ask $40$ people.\n\n- Youssef: more $9$, the same $11$, fewer $20$\n- Noha: more $23$, the same $10$, fewer $7$\n\nYoussef asked people in a car park. Noha asked people at a bike shop.\n\nWhose results support the conjecture, and why are the results different?\n\n**Whose**\n\n- A: Youssef's only\n- B: Noha's only\n- C: neither\n\n**Why different**\n\n- P: one of them asked more people\n- Q: one of them must be wrong\n- R: they asked different people, because of the place\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["BR", "B,R", "B and R", "R,B"]
+      },
+      "solution_md": "In **Noha's** sample \"more\" has $23$, the most (B). In Youssef's sample \"fewer\" has the most. They asked in different places, so they met **different people** (R). Each asked $40$ people, and both can be right.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "conjecture", "different samples", "explain"]
+    }
+  ],
+  "quiz": {
+    "title": "Does the sample support the conjecture: quiz",
+    "questions": [
+      {
+        "ref": "sc01-mode-pets",
+        "slot": 1
+      },
+      {
+        "ref": "sc02-mode-boat",
+        "slot": 1
+      },
+      {
+        "ref": "sc03-mode-scoops",
+        "slot": 1
+      },
+      {
+        "ref": "sc04-support-music",
+        "slot": 2
+      },
+      {
+        "ref": "sc05-support-lights",
+        "slot": 2
+      },
+      {
+        "ref": "sc06-support-spicy",
+        "slot": 2
+      },
+      {
+        "ref": "sc07-not-support-bags",
+        "slot": 3
+      },
+      {
+        "ref": "sc08-not-support-trips",
+        "slot": 3
+      },
+      {
+        "ref": "sc09-not-support-price",
+        "slot": 3
+      },
+      {
+        "ref": "sc10-mode-conjecture-a",
+        "slot": 4
+      },
+      {
+        "ref": "sc11-mode-conjecture-b",
+        "slot": 4
+      },
+      {
+        "ref": "sc12-mode-conjecture-c",
+        "slot": 4
+      },
+      {
+        "ref": "sc13-two-surveys-bench",
+        "slot": 5
+      },
+      {
+        "ref": "sc14-two-surveys-bell",
+        "slot": 5
+      },
+      {
+        "ref": "sc15-two-surveys-menu",
+        "slot": 5
+      },
+      {
+        "ref": "sc16-why-times",
+        "slot": 6
+      },
+      {
+        "ref": "sc17-why-times-shop",
+        "slot": 6
+      },
+      {
+        "ref": "sc18-why-times-beach",
+        "slot": 6
+      },
+      {
+        "ref": "sc19-why-people-park",
+        "slot": 7
+      },
+      {
+        "ref": "sc20-why-people-food",
+        "slot": 7
+      },
+      {
+        "ref": "sc21-why-people-night",
+        "slot": 7
+      },
+      {
+        "ref": "sc22-similar-a",
+        "slot": 8
+      },
+      {
+        "ref": "sc23-similar-b",
+        "slot": 8
+      },
+      {
+        "ref": "sc24-similar-c",
+        "slot": 8
+      },
+      {
+        "ref": "sc25-different-a",
+        "slot": 9
+      },
+      {
+        "ref": "sc26-different-b",
+        "slot": 9
+      },
+      {
+        "ref": "sc27-different-c",
+        "slot": 9
+      },
+      {
+        "ref": "sc28-statement-prove",
+        "slot": 10
+      },
+      {
+        "ref": "sc29-statement-one-wrong",
+        "slot": 10
+      },
+      {
+        "ref": "sc30-statement-friends",
+        "slot": 10
+      }
+    ]
+  }
+}

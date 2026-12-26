@@ -3,8 +3,1267 @@
   "version": 1,
   "lesson": {
     "title": "Planning an investigation",
-    "summary": "Turn a question into a prediction and a plan for the data.",
-    "coming_soon": true
+    "summary": "Decide which data answers a set of linked questions.",
+    "notes_md": "## Remember\n\nFirst decide **which data** you need. Every question must have the data that answers it.\n\n## Key points\n\n- Read each question and write down the data it needs.\n- To compare groups, record the group too, such as age or boy or girl.\n- Leave out data that answers none of your questions.\n- Then choose how to collect it and who to ask, and say why.\n- Test your plan on a few people and improve it.\n\n## Example\n\nDo older players win more games?\n\nData: each player's **age** and each player's **number of wins**.\n\n## Watch out\n\n\"Do girls sleep longer than boys?\" needs two things: the hours of sleep and boy or girl.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Compare boys and girls, but record only their scores.",
+        "why_md": "The scores alone do not show who is a boy and who is a girl.",
+        "right_md": "Record the score **and** boy or girl for each student."
+      },
+      {
+        "wrong_md": "Collect everything you can think of.",
+        "why_md": "Extra data takes time and answers none of your questions.",
+        "right_md": "Collect only the data that your questions need."
+      },
+      {
+        "wrong_md": "Start asking people, then decide the questions.",
+        "why_md": "You may finish without the data you need.",
+        "right_md": "Write the questions first, then list the data for each one."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "pi01-sleep-data",
+      "type": "mcq",
+      "stem_md": "Omar asks: \"How long do students in my class sleep on a school night?\" Which data does he need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of hours each student sleeps"
+        },
+        {
+          "id": "b",
+          "text_md": "The colour of each student's bedroom"
+        },
+        {
+          "id": "c",
+          "text_md": "The name of each student's best friend"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of students who like sleeping"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The question asks **how long**, so he needs the hours of sleep of each student. The other data may be interesting, but none of it tells him how long anyone sleeps.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing data"]
+    },
+    {
+      "ref": "pi02-battery-data",
+      "type": "mcq",
+      "stem_md": "Layla asks: \"How long does a full phone battery last for students in my year?\" Which data does she need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The make of each student's phone"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of hours each student's battery lasts"
+        },
+        {
+          "id": "c",
+          "text_md": "The price of each student's phone"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of students who own a phone"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The question asks **how long** a battery lasts, so she needs the hours for each phone. The make, the price and the number of owners do not give a time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing data"]
+    },
+    {
+      "ref": "pi03-water-data",
+      "type": "mcq",
+      "stem_md": "Yassin asks: \"How much water do players in my football team drink on a match day?\" Which data does he need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of goals each player scores"
+        },
+        {
+          "id": "b",
+          "text_md": "The position each player plays in"
+        },
+        {
+          "id": "c",
+          "text_md": "The amount of water each player drinks"
+        },
+        {
+          "id": "d",
+          "text_md": "The colour of each player's bottle"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The question asks **how much** water, so he needs the amount each player drinks. Goals, positions and colours do not tell him that.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing data"]
+    },
+    {
+      "ref": "pi04-swim-three",
+      "type": "mcq",
+      "stem_md": "Nadeen asks three linked questions about her swimming club.\n\n- How often do members swim?\n- Which stroke do they like best?\n- Do younger members swim more often than older members?\n\nWhich data answers all three questions?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How often each member swims and their favourite stroke"
+        },
+        {
+          "id": "b",
+          "text_md": "Each member's favourite stroke, their age and their name"
+        },
+        {
+          "id": "c",
+          "text_md": "How often each member swims, their name and their address"
+        },
+        {
+          "id": "d",
+          "text_md": "How often each member swims, their favourite stroke and their age"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Take the questions one at a time. The first needs how often each member swims. The second needs the favourite stroke. The third compares younger and older members, so it also needs the **age**. Names and addresses answer none of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "pi05-club-three",
+      "type": "mcq",
+      "stem_md": "Youssef asks three linked questions about the school game club.\n\n- How many hours a week do members play?\n- Which type of game do they like best?\n- Do girls play for longer than boys?\n\nWhich data answers all three questions?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hours played each week, favourite type of game, and boy or girl"
+        },
+        {
+          "id": "b",
+          "text_md": "Hours played each week, favourite type of game, and name"
+        },
+        {
+          "id": "c",
+          "text_md": "Favourite type of game, age, and boy or girl"
+        },
+        {
+          "id": "d",
+          "text_md": "Hours played each week, age, and name"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The first question needs the hours, the second needs the type of game, and the third compares girls and boys, so it needs **boy or girl** as well. A name or an age answers none of the three.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "pi06-library-three",
+      "type": "mcq",
+      "stem_md": "Hana asks three linked questions about the school library.\n\n- How many books do students borrow in a month?\n- What type of book do they borrow most?\n- Do Year 7 students borrow more than Year 9 students?\n\nWhich data answers all three questions?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Number of books borrowed, type of book, and favourite writer"
+        },
+        {
+          "id": "b",
+          "text_md": "Number of books borrowed, type of book, and year group"
+        },
+        {
+          "id": "c",
+          "text_md": "Type of book, year group, and distance from home"
+        },
+        {
+          "id": "d",
+          "text_md": "Number of books borrowed, year group, and first name"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The questions need the number of books, the type of book and, to compare Year 7 with Year 9, the **year group**. A plan without any one of these leaves a question with no answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "pi07-cannot-older",
+      "type": "mcq",
+      "stem_md": "Eslam records two things for each player at a padel club: how many times they play each week, and whether they play in the morning or the evening. Which question can he **not** answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many times a week do players play?"
+        },
+        {
+          "id": "b",
+          "text_md": "Do more players choose the morning or the evening?"
+        },
+        {
+          "id": "c",
+          "text_md": "Do older players play more often than younger players?"
+        },
+        {
+          "id": "d",
+          "text_md": "Do morning players play more often than evening players?"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "To compare older and younger players he needs their **ages**, and he did not record them. The other three questions use only the number of times and morning or evening, which he has.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "pi08-cannot-snack",
+      "type": "mcq",
+      "stem_md": "Aya records the age of each student and the number of hours they spend on their phone each day. Which question can she **not** answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How long do students use their phones each day?"
+        },
+        {
+          "id": "b",
+          "text_md": "Do older students use their phones for longer than younger ones?"
+        },
+        {
+          "id": "c",
+          "text_md": "How many students use their phones for more than $3$ hours?"
+        },
+        {
+          "id": "d",
+          "text_md": "Do boys use their phones for longer than girls?"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "She did not record **boy or girl**, so she cannot compare boys with girls. The other questions need only the hours and the ages, and she has both.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "pi09-cannot-plants",
+      "type": "mcq",
+      "stem_md": "Mahmoud records the height of each plant in the school garden and whether it stands in sun or shade. Which question can he **not** answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Do plants that get more water grow taller?"
+        },
+        {
+          "id": "b",
+          "text_md": "How tall are the plants?"
+        },
+        {
+          "id": "c",
+          "text_md": "Are the plants in the sun taller than those in the shade?"
+        },
+        {
+          "id": "d",
+          "text_md": "Are more plants in the sun or in the shade?"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "He did not record how much **water** each plant gets, so he cannot answer a question about water. Heights and sun or shade are enough for the other three.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "pi10-missing-girls",
+      "type": "mcq",
+      "stem_md": "Noha wants to know: \"Do girls remember more words than boys?\" She shows $20$ words to each student and records only how many they remember. What else must she record?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The name of each student's school"
+        },
+        {
+          "id": "b",
+          "text_md": "Whether each student is a boy or a girl"
+        },
+        {
+          "id": "c",
+          "text_md": "Which words are the longest"
+        },
+        {
+          "id": "d",
+          "text_md": "The time the test starts"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "She has to compare two groups, so each result needs a label that tells the groups apart: **boy or girl**. The other things do not help her compare girls with boys.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "comparing groups"]
+    },
+    {
+      "ref": "pi11-missing-age",
+      "type": "mcq",
+      "stem_md": "Ahmed wants to know: \"Do younger children eat more fruit than older children?\" He records only the pieces of fruit each child eats in a day. What else must he record?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The price of the fruit"
+        },
+        {
+          "id": "b",
+          "text_md": "The colour of the fruit"
+        },
+        {
+          "id": "c",
+          "text_md": "The age of each child"
+        },
+        {
+          "id": "d",
+          "text_md": "The name of each child"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "He compares younger with older children, so he needs the **age** of each child beside the number of pieces. Prices, colours and names do not tell the groups apart.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "comparing groups"]
+    },
+    {
+      "ref": "pi12-missing-sport",
+      "type": "mcq",
+      "stem_md": "Talia wants to know: \"Do students who play a sport sleep longer than students who do not?\" She records only how long each student sleeps. What else must she record?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How long each student has had a bed"
+        },
+        {
+          "id": "b",
+          "text_md": "The favourite team of each student"
+        },
+        {
+          "id": "c",
+          "text_md": "The name of each student"
+        },
+        {
+          "id": "d",
+          "text_md": "Whether each student plays a sport"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The two groups are students who play a sport and students who do not. Without **plays a sport: yes or no** she cannot tell which sleeping time belongs to which group.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "comparing groups"]
+    },
+    {
+      "ref": "pi13-extra-name",
+      "type": "mcq",
+      "stem_md": "Yassir asks: \"How many videos do students watch in a day?\" and \"Do boys watch more than girls?\" Which data does he **not** need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The name of each student"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of videos each student watches"
+        },
+        {
+          "id": "c",
+          "text_md": "Whether each student is a boy or a girl"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The number of videos answers the first question, and boy or girl lets him compare. A **name** answers neither question, so he can leave it out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing data"]
+    },
+    {
+      "ref": "pi14-extra-shoe",
+      "type": "mcq",
+      "stem_md": "Rehab asks: \"How far can students in my class jump?\" and \"Do taller students jump further?\" Which data does she **not** need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The distance each student jumps"
+        },
+        {
+          "id": "b",
+          "text_md": "The favourite sport of each student"
+        },
+        {
+          "id": "c",
+          "text_md": "The height of each student"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The distance answers the first question. The height is needed to compare taller and shorter students. The **favourite sport** answers neither.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing data"]
+    },
+    {
+      "ref": "pi15-extra-phone",
+      "type": "mcq",
+      "stem_md": "Hussein asks: \"What music do students like best?\" and \"Do older students like different music from younger students?\" Which data does he **not** need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The type of music each student likes best"
+        },
+        {
+          "id": "b",
+          "text_md": "The age of each student"
+        },
+        {
+          "id": "c",
+          "text_md": "The make of each student's phone"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The type of music answers the first question, and age is needed to compare older with younger. The **make of phone** answers neither.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing data"]
+    },
+    {
+      "ref": "pi16-data-type-jump",
+      "type": "mcq",
+      "stem_md": "Mohamed asks: \"How far can students throw a tennis ball?\" Which data does he need, and what type is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The distance of each throw: discrete"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of throws: discrete"
+        },
+        {
+          "id": "c",
+          "text_md": "The colour of each ball: categorical"
+        },
+        {
+          "id": "d",
+          "text_md": "The distance of each throw: continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The question asks **how far**, so he needs distances. A distance is measured and can take any value, so it is **continuous**. Counting the throws or noting colours does not say how far the ball went.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "choosing data"]
+    },
+    {
+      "ref": "pi17-data-type-pets",
+      "type": "mcq",
+      "stem_md": "Layla asks: \"How many times a week do students in my class eat fish?\" Which data does she need, and what type is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of times each student eats fish: discrete"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of times each student eats fish: continuous"
+        },
+        {
+          "id": "c",
+          "text_md": "The kind of fish each student likes: categorical"
+        },
+        {
+          "id": "d",
+          "text_md": "The mass of the fish on each plate: continuous"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The question asks **how many times**, so she needs a number for each student. It is counted, so it is **discrete**. The kind and the mass of the fish answer other questions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "choosing data"]
+    },
+    {
+      "ref": "pi18-data-type-trip",
+      "type": "mcq",
+      "stem_md": "Omar asks: \"Where do students want to go for the school trip?\" Which data does he need, and what type is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The place each student chooses: discrete"
+        },
+        {
+          "id": "b",
+          "text_md": "The place each student chooses: categorical"
+        },
+        {
+          "id": "c",
+          "text_md": "The distance to each place: continuous"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of students on the bus: discrete"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The question asks **where**, so he needs the name of a place from each student. A place is a word, not a number, so it is **categorical**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "types of data", "choosing data"]
+    },
+    {
+      "ref": "pi19-which-question-a",
+      "type": "mcq",
+      "stem_md": "Nadeen records the age of each member of a chess club and the number of games each one won this term. Which question is her data right for?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Do girls win more games than boys?"
+        },
+        {
+          "id": "b",
+          "text_md": "How long does a game of chess last?"
+        },
+        {
+          "id": "c",
+          "text_md": "Do older members win more games?"
+        },
+        {
+          "id": "d",
+          "text_md": "Which opening move is the most popular?"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "She has ages and numbers of wins, so she can compare the wins of older and younger members. She has nothing about boys and girls, the length of a game or opening moves.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "linked questions"]
+    },
+    {
+      "ref": "pi20-which-question-b",
+      "type": "mcq",
+      "stem_md": "Youssef records how each visitor came to a sports day (walking, by bus or by car) and how many minutes the journey took. Which question is his data right for?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Which event do visitors like best?"
+        },
+        {
+          "id": "b",
+          "text_md": "Do older visitors travel further than younger ones?"
+        },
+        {
+          "id": "c",
+          "text_md": "How many visitors came last year?"
+        },
+        {
+          "id": "d",
+          "text_md": "Which way of travelling takes the longest?"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "He has the way of travelling and the time for each visitor, so he can compare the times. He has no data about events, ages or last year.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "linked questions"]
+    },
+    {
+      "ref": "pi21-which-question-c",
+      "type": "mcq",
+      "stem_md": "Hadeer records the temperature at noon and the number of cold drinks a kiosk sells each day. Which question is her data right for?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Does the kiosk sell more cold drinks on hotter days?"
+        },
+        {
+          "id": "b",
+          "text_md": "Which cold drink do people like best?"
+        },
+        {
+          "id": "c",
+          "text_md": "Do children buy more drinks than adults?"
+        },
+        {
+          "id": "d",
+          "text_md": "At what time is the kiosk busiest?"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "She has a temperature and a number of drinks for each day, so she can see whether hotter days sell more. She did not record the kind of drink, who bought it or the time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "linked questions"]
+    },
+    {
+      "ref": "pi22-first-step",
+      "type": "mcq",
+      "stem_md": "You want to find out how students in your school spend their weekends. What should you decide **first**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "What colour to use for your chart"
+        },
+        {
+          "id": "b",
+          "text_md": "Which data you need to answer your questions"
+        },
+        {
+          "id": "c",
+          "text_md": "Which student to ask first"
+        },
+        {
+          "id": "d",
+          "text_md": "How to show the results"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Everything else depends on the data, so first decide **which data** answers your questions. Then choose how to collect it and who to ask. Charts and results come at the end.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "planning"]
+    },
+    {
+      "ref": "pi23-next-step",
+      "type": "mcq",
+      "stem_md": "Eslam has decided which data he needs for his investigation. What should he decide **next**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "What his results will show"
+        },
+        {
+          "id": "b",
+          "text_md": "Which colours to use in his chart"
+        },
+        {
+          "id": "c",
+          "text_md": "How to collect the data"
+        },
+        {
+          "id": "d",
+          "text_md": "What to investigate next year"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "First choose the data, next choose **how to collect it**, for example with a questionnaire, interviews or observations. The results come only after the data has been collected.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "planning"]
+    },
+    {
+      "ref": "pi24-order-steps",
+      "type": "mcq",
+      "stem_md": "Here are three parts of a plan.\n\n- P: choose how to collect the data\n- Q: decide which data you need\n- R: write the questions you want to answer\n\nWhat is the best order?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "P, Q, R"
+        },
+        {
+          "id": "b",
+          "text_md": "Q, R, P"
+        },
+        {
+          "id": "c",
+          "text_md": "R, P, Q"
+        },
+        {
+          "id": "d",
+          "text_md": "R, Q, P"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "You cannot choose the data before you know the questions, so R comes first and then Q. You cannot choose a method before you know what you are collecting, so P comes after Q. The order is **R, Q, P**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planning"]
+    },
+    {
+      "ref": "q15-trial-purpose",
+      "type": "mcq",
+      "stem_md": "Before the real survey, Hussein tries his questionnaire on four students. Why is this a good idea?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "To find problems and improve it in time"
+        },
+        {
+          "id": "b",
+          "text_md": "To have all the answers he needs"
+        },
+        {
+          "id": "c",
+          "text_md": "To make his real sample four times as big"
+        },
+        {
+          "id": "d",
+          "text_md": "To know the results of the survey already"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A small **test** shows problems early, such as a question that people read in different ways, so he can improve it first. Four students are far too few for the real results.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "trial", "planning"]
+    },
+    {
+      "ref": "pi25-trial-sheet",
+      "type": "mcq",
+      "stem_md": "Aya tests her data collection sheet on three friends. One friend's answer does not fit in any column. What should she do?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Leave that friend's answer out and carry on"
+        },
+        {
+          "id": "b",
+          "text_md": "Improve the sheet, then collect the real data"
+        },
+        {
+          "id": "c",
+          "text_md": "Change the friend's answer so that it fits"
+        },
+        {
+          "id": "d",
+          "text_md": "Stop, because the investigation has failed"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Finding this out is the point of the test. She should **improve the sheet** so that every answer has a place. Leaving out or changing answers gives wrong data.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "trial", "planning"]
+    },
+    {
+      "ref": "pi26-trial-question",
+      "type": "mcq",
+      "stem_md": "Mahmoud tests one question on five students: \"How often do you exercise?\" Two of them answer \"It depends what you mean by exercise.\" What does the test show him?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Those two students should not be in his sample"
+        },
+        {
+          "id": "b",
+          "text_md": "He should ask only students who exercise"
+        },
+        {
+          "id": "c",
+          "text_md": "His question needs to say what counts as exercise"
+        },
+        {
+          "id": "d",
+          "text_md": "Five students are enough for his results"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The students do not know what to count, so their answers would not mean the same thing. He should **improve the question**, for example by saying which activities count, before the real survey.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "trial", "planning"]
+    },
+    {
+      "ref": "s06-will-it-answer",
+      "type": "mcq",
+      "stem_md": "Hana wants to know whether students in her school who play a sport sleep longer than students who do not. She asks $30$ students one question: \"Do you sleep well?\" (yes or no). Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Her data can answer it, because $30$ students is a large enough sample"
+        },
+        {
+          "id": "b",
+          "text_md": "Her data cannot answer it, because yes and no are not numbers"
+        },
+        {
+          "id": "c",
+          "text_md": "Her data can answer it, because every student gives an answer"
+        },
+        {
+          "id": "d",
+          "text_md": "Her data cannot answer it: she needs who plays a sport and how long each one sleeps"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "To compare the two groups she needs to know **who plays a sport** and **how long** each student sleeps. Her question gives neither. Asking more students does not help when the question collects the wrong data. Yes and no answers can be useful, but not for this.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "planning", "explain"]
+    },
+    {
+      "ref": "pi27-plan-breakfast",
+      "type": "mcq",
+      "stem_md": "Ahmed asks two linked questions about his school: \"What do students eat for breakfast?\" and \"Does it change with age?\" Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask students from every year group what they eat for breakfast and how old they are"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask students from every year group what they eat for breakfast"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask students in Year 12 what they eat for breakfast and how old they are"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask students from every year group how old they are and whether they are hungry"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The questions need **what they eat** and **age**, from students of **different ages**. One plan forgets the age, one asks only the oldest students, and one never asks what they eat.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "planning", "explain"]
+    },
+    {
+      "ref": "pi28-plan-reading",
+      "type": "mcq",
+      "stem_md": "Rehab asks two linked questions: \"How many minutes a day do students read?\" and \"Do girls read for longer than boys?\" Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask some girls how many minutes they read each day, and record their ages"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask some boys and some girls how many minutes they read each day, and record who is a boy or a girl"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask some boys and some girls whether they enjoy reading, and record who is a boy or a girl"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask some boys and some girls how many minutes they read each day, and record their names"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "She needs **minutes** and **boy or girl**, and she needs both groups in her sample. Asking only girls leaves nobody to compare, \"enjoy reading\" gives no time, and names do not answer either question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "planning", "explain"]
+    },
+    {
+      "ref": "x6-pi-camp-data",
+      "type": "mcq",
+      "stem_md": "Talia asks: \"How many hours do campers sleep?\" and \"Do younger campers sleep longer than older campers?\" Which data does she need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hours of sleep and tent colour"
+        },
+        {
+          "id": "b",
+          "text_md": "Age and favourite activity"
+        },
+        {
+          "id": "c",
+          "text_md": "Hours of sleep and age"
+        },
+        {
+          "id": "d",
+          "text_md": "Hours of sleep and first name"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The first question needs the hours of sleep. The second compares younger with older campers, so it needs the **age** too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "x6-pi-kite-data",
+      "type": "mcq",
+      "stem_md": "Yassir asks: \"How high do students' kites fly?\" and \"Do bigger kites fly higher?\" Which data does he need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The height each kite reaches and its colour"
+        },
+        {
+          "id": "b",
+          "text_md": "The size of each kite and its price"
+        },
+        {
+          "id": "c",
+          "text_md": "The colour of each kite and its owner"
+        },
+        {
+          "id": "d",
+          "text_md": "The height each kite reaches and its size"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The first question needs the height. The second compares bigger with smaller kites, so it needs the **size** as well.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "x6-pi-cannot-dance",
+      "type": "mcq",
+      "stem_md": "Mohamed records the age of each dancer at a club and how many classes they take each week. Which question can he **not** answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Do girls take more classes than boys?"
+        },
+        {
+          "id": "b",
+          "text_md": "How many classes do dancers take each week?"
+        },
+        {
+          "id": "c",
+          "text_md": "Do older dancers take more classes than younger dancers?"
+        },
+        {
+          "id": "d",
+          "text_md": "How old are the dancers?"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "He did not record **boy or girl**, so he cannot compare girls with boys. The other questions use only ages and numbers of classes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "x6-pi-cannot-bikes",
+      "type": "mcq",
+      "stem_md": "Noha records the colour of each bike in a race and the time each rider takes. Which question can she **not** answer?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Which colour of bike is the most common?"
+        },
+        {
+          "id": "b",
+          "text_md": "Do older riders finish faster than younger riders?"
+        },
+        {
+          "id": "c",
+          "text_md": "How long do riders take?"
+        },
+        {
+          "id": "d",
+          "text_md": "Do riders on red bikes finish faster than the others?"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "She did not record the **ages** of the riders, so she cannot compare older with younger. Colours and times are enough for the other questions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "linked questions"]
+    },
+    {
+      "ref": "x6-pi-plan-screen",
+      "type": "mcq",
+      "stem_md": "Hadeer asks: \"How long do students in my school spend outdoors at the weekend?\" and \"Is it different for younger and older students?\" Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask students from one class how long they spend outdoors, and record their names"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask students from each year group whether they like being outdoors, and record the year group"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask students from each year group how long they spend outdoors, and record the year group"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask students from each year group how long they spend outdoors, and record their names"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "She needs a **time** and a **year group**, from students of different ages. One class gives one age, \"like being outdoors\" gives no time, and names do not show who is older.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "planning", "explain"]
+    },
+    {
+      "ref": "x6-pi-plan-steps",
+      "type": "mcq",
+      "stem_md": "Omar asks: \"How many steps do students take in a day?\" and \"Do boys take more steps than girls?\" Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask some boys to count their steps with a phone, and record their ages"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask some boys and some girls if they walk a lot, and record boy or girl"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask some boys and some girls to count their steps with a phone, and record their shoe colour"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask some boys and some girls to count their steps with a phone, and record boy or girl"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "He needs the **number of steps** and **boy or girl**, with both groups in the sample. \"Walk a lot\" gives no number, and shoe colour answers neither question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "planning", "explain"]
+    },
+    {
+      "ref": "x6-pi-add-music",
+      "type": "exact",
+      "stem_md": "Layla wants to know whether students who play an instrument get up earlier than students who do not. She records only the time each student gets up.\n\nWhat should she add, and why?\n\n**Add**\n\n- A: the name of each student\n- B: whether each student plays an instrument\n- C: the kind of breakfast each student eats\n\n**Why**\n\n- P: so that she can tell the two groups apart\n- Q: so that she can ask more students\n- R: so that she can thank each student\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["BP", "B,P", "B and P", "P,B"]
+      },
+      "solution_md": "She compares two groups: students who play an instrument and students who do not. She must record **which group** each student is in (B), so that she can **tell the groups apart** (P). A name or a breakfast does not do that.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "explain"]
+    },
+    {
+      "ref": "x6-pi-add-garden",
+      "type": "exact",
+      "stem_md": "Mahmoud wants to know whether plants in big pots grow taller than plants in small pots. He records only the height of each plant.\n\nWhat should he add, and why?\n\n**Add**\n\n- A: the colour of each flower\n- B: the date of each measurement\n- C: the size of each pot\n\n**Why**\n\n- P: so that the plants grow faster\n- Q: so that he can compare the two groups\n- R: so that he needs fewer plants\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["CQ", "C,Q", "C and Q", "Q,C"]
+      },
+      "solution_md": "The two groups are plants in big pots and plants in small pots. He must record the **size of the pot** (C), so that he can **compare the groups** (Q).",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choosing data", "explain"]
+    },
+    {
+      "ref": "x6-pi-test-form",
+      "type": "exact",
+      "stem_md": "Nadeen has written a questionnaire about a new school club. What should she do before she gives it to her sample, and why?\n\n**Do**\n\n- A: test it on a few students\n- B: decide what the results will be\n- C: give it to her teacher to fill in for everyone\n\n**Why**\n\n- P: so that she does not need a sample\n- Q: so that everyone gives the same answer\n- R: so that she can find problems and improve it\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["AR", "A,R", "A and R", "R,A"]
+      },
+      "solution_md": "She should **test it on a few students** (A), because a test shows problems that she can **improve** in time (R). A test does not replace the sample, and different answers are what she wants to find out.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "trial", "explain"]
+    },
+    {
+      "ref": "x6-pi-first-decide",
+      "type": "exact",
+      "stem_md": "Eslam wants to investigate how students use the school library. What should he decide first, and why?\n\n**Decide first**\n\n- A: which chart he will draw\n- B: how many weeks he will need\n- C: which data will answer his questions\n\n**Why**\n\n- P: the way he collects data depends on what he needs\n- Q: the chart shows him what to ask\n- R: the library is open every day\n\nWrite the two letters with nothing between them.",
+      "answer_key": {
+        "accepted": ["CP", "C,P", "C and P", "P,C"]
+      },
+      "solution_md": "First he decides **which data** answers his questions (C), because **how he collects it depends on what he needs** (P). The chart is drawn at the end, from the data.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "planning", "explain"]
+    }
+  ],
+  "quiz": {
+    "title": "Planning an investigation: quiz",
+    "questions": [
+      {
+        "ref": "pi01-sleep-data",
+        "slot": 1
+      },
+      {
+        "ref": "pi02-battery-data",
+        "slot": 1
+      },
+      {
+        "ref": "pi03-water-data",
+        "slot": 1
+      },
+      {
+        "ref": "pi04-swim-three",
+        "slot": 2
+      },
+      {
+        "ref": "pi05-club-three",
+        "slot": 2
+      },
+      {
+        "ref": "pi06-library-three",
+        "slot": 2
+      },
+      {
+        "ref": "pi07-cannot-older",
+        "slot": 3
+      },
+      {
+        "ref": "pi08-cannot-snack",
+        "slot": 3
+      },
+      {
+        "ref": "pi09-cannot-plants",
+        "slot": 3
+      },
+      {
+        "ref": "pi10-missing-girls",
+        "slot": 4
+      },
+      {
+        "ref": "pi11-missing-age",
+        "slot": 4
+      },
+      {
+        "ref": "pi12-missing-sport",
+        "slot": 4
+      },
+      {
+        "ref": "pi13-extra-name",
+        "slot": 5
+      },
+      {
+        "ref": "pi14-extra-shoe",
+        "slot": 5
+      },
+      {
+        "ref": "pi15-extra-phone",
+        "slot": 5
+      },
+      {
+        "ref": "pi16-data-type-jump",
+        "slot": 6
+      },
+      {
+        "ref": "pi17-data-type-pets",
+        "slot": 6
+      },
+      {
+        "ref": "pi18-data-type-trip",
+        "slot": 6
+      },
+      {
+        "ref": "pi19-which-question-a",
+        "slot": 7
+      },
+      {
+        "ref": "pi20-which-question-b",
+        "slot": 7
+      },
+      {
+        "ref": "pi21-which-question-c",
+        "slot": 7
+      },
+      {
+        "ref": "pi22-first-step",
+        "slot": 8
+      },
+      {
+        "ref": "pi23-next-step",
+        "slot": 8
+      },
+      {
+        "ref": "pi24-order-steps",
+        "slot": 8
+      },
+      {
+        "ref": "q15-trial-purpose",
+        "slot": 9
+      },
+      {
+        "ref": "pi25-trial-sheet",
+        "slot": 9
+      },
+      {
+        "ref": "pi26-trial-question",
+        "slot": 9
+      },
+      {
+        "ref": "s06-will-it-answer",
+        "slot": 10
+      },
+      {
+        "ref": "pi27-plan-breakfast",
+        "slot": 10
+      },
+      {
+        "ref": "pi28-plan-reading",
+        "slot": 10
+      }
+    ]
+  }
 }

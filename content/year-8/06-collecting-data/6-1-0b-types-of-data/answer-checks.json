@@ -1,37 +1,37 @@
 {
   "q01-categorical": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
-  "q02-continuous": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "q03-discrete": {
-    "right": ["b"],
-    "wrong": ["a", "c"]
-  },
-  "q04-primary": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
-  "q05-secondary": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "q13-shoe-size": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "e19-only-discrete": {
     "right": ["a"],
     "wrong": ["b", "c", "d"]
   },
-  "s01-numerical": {
+  "ty01-cat-flavour": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ty02-cat-instrument": {
     "right": ["c"],
     "wrong": ["a", "b", "d"]
   },
-  "s02-primary-secondary": {
+  "ty03-dis-messages": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ty04-dis-tickets": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ty05-dis-goals": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "q02-continuous": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ty06-con-water": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ty07-con-temperature": {
     "right": ["a"],
     "wrong": ["b", "c", "d"]
   },
@@ -39,7 +39,83 @@
     "right": ["a"],
     "wrong": ["b", "c"]
   },
-  "e02-time-type": {
+  "ty08-name-opinion": {
+    "right": ["a"],
+    "wrong": ["b", "c"]
+  },
+  "ty09-name-spinner": {
+    "right": ["a"],
+    "wrong": ["b", "c"]
+  },
+  "ty10-rounded-sleep": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ty11-rounded-height": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ty12-rounded-mass": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ty13-only-discrete": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ty14-only-continuous": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ty15-only-categorical": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ty16-three-types-a": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ty17-three-types-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ty18-three-types-c": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ty19-why-discrete": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ty20-why-continuous": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ty21-why-categorical": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ty22-mistake-number": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ty23-mistake-price": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ty24-mistake-yes-no": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ty25-question-type-stairs": {
+    "right": ["c"],
+    "wrong": ["a", "b"]
+  },
+  "ty26-question-type-cups": {
+    "right": ["b"],
+    "wrong": ["a", "c"]
+  },
+  "ty27-question-type-far": {
     "right": ["c"],
     "wrong": ["a", "b"]
   },
@@ -47,16 +123,40 @@
     "right": ["b"],
     "wrong": ["a", "c"]
   },
-  "e04-school-records": {
+  "x6-ty-stickers": {
+    "right": ["b"],
+    "wrong": ["a", "c"]
+  },
+  "x6-ty-spot-continuous": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "x6-ty-spot-continuous-b": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
-  "e10-rounded-time": {
+  "x6-ty-order-kites": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "x6-ty-order-cakes": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "x6-ty-round-jump": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "x6-ty-round-temp": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
-  "e16-why-secondary": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
+  "x6-ty-why-steps": {
+    "right": ["BR", "br", "B R", "B, R", "B and R", "RB"],
+    "wrong": ["AP", "AQ", "AR", "BP", "BQ", "CP", "B", "R"]
+  },
+  "x6-ty-why-reaction": {
+    "right": ["CQ", "cq", "C Q", "C, Q", "C and Q", "QC"],
+    "wrong": ["AP", "AQ", "AR", "BP", "BQ", "BR", "C", "Q"]
   }
 }

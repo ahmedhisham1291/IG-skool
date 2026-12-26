@@ -35,11 +35,32 @@ function packs() {
   return out;
 }
 
+// The owner, 26 Dec 2026: the books are the only source, so a question on something the books do not
+// ask leaves its pack. removed.json names each one, by lesson and ref, with the page that decides.
+const removed = JSON.parse(
+  fs.readFileSync(path.join(root, 'tooling/lesson-map/removed.json'), 'utf8'),
+);
+const isRemoved = (id, ref) => removed[map.applied[id]]?.[ref] !== undefined;
+
+test('a removed question is out of its pack and has its reason', () => {
+  const p = packs();
+  for (const [key, refs] of Object.entries(removed)) {
+    assert.ok(p.has(key), key);
+    const inPack = new Set(p.get(key).questions.map((q) => q.ref));
+    for (const [ref, why] of Object.entries(refs)) {
+      assert.ok(!inPack.has(ref), `${key} still holds ${ref}`);
+      assert.match(why, /pp?\. \d+/, `${ref} names the page that decides`);
+    }
+  }
+});
+
 // Lessons grow after the map was applied (new questions, slots of alternatives: docs/adr/0115),
-// so the map's questions are checked as a floor: each one still in exactly one pack.
-test('every old question is in exactly one pack, none lost', () => {
+// so the map's questions are checked as a floor: each one still in exactly one pack, or removed.
+test('every old question is in exactly one pack or removed on purpose, none lost', () => {
   const all = [...packs().values()].flatMap((p) => p.questions);
-  const mapped = lessons.flatMap((l) => [...l.quiz, ...l.chapter_exam_pool].map((q) => q.ref));
+  const mapped = lessons.flatMap((l) =>
+    [...l.quiz, ...l.chapter_exam_pool].map((q) => q.ref).filter((ref) => !isRemoved(l.id, ref)),
+  );
   assert.ok(all.length >= mapped.length);
   // A ref is unique in its pack, not across packs: count each ref as often as the map has it.
   const count = (list) => list.reduce((m, r) => m.set(r, (m.get(r) ?? 0) + 1), new Map());
@@ -60,7 +81,8 @@ test('every lesson that was made has its quiz of at least the minimum, and no ex
     assert.ok(pack.quiz.questions.length >= LESSON_MIN_QUIZ, id);
     // Its map questions are still in its pack (in the quiz, or kept in the bank by a slot pass).
     const refs = new Set(pack.questions.map((q) => q.ref));
-    for (const q of lesson.quiz) assert.ok(refs.has(q.ref), `${id} keeps ${q.ref}`);
+    for (const q of lesson.quiz)
+      assert.ok(refs.has(q.ref) || isRemoved(id, q.ref), `${id} keeps ${q.ref}`);
     assert.equal(pack.exam, undefined);
   }
   for (const l of lessons)
@@ -70,7 +92,7 @@ test('every lesson that was made has its quiz of at least the minimum, and no ex
 // docs/adr/0117: every chapter and lesson of the map is shown, the empty ones as coming soon.
 test('every lesson of the map has its folder, books.json lists every chapter', () => {
   const { lessons, missing, stale, twice } = fill(map, { write: false });
-  assert.equal(lessons.length, 72 + 123 + 83);
+  assert.equal(lessons.length, 72 + 124 + 83);
   assert.deepEqual(missing, [], 'run node tooling/lesson-map/fill.mjs');
   assert.deepEqual(stale, [], 'books.json is behind the map: run node tooling/lesson-map/fill.mjs');
   assert.deepEqual(twice, []);
