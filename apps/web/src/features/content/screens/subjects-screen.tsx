@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import * as React from 'react';
 
 import { strings } from '@/strings';
@@ -8,12 +7,11 @@ import { Button } from '@/ui/button';
 import { EmptyState } from '@/ui/empty-state';
 import { PageHeader } from '@/ui/page-header';
 import { DeleteDialog } from '../components/delete-dialog';
-import { RowMenu } from '../components/row-menu';
 import { SortableList } from '../components/sortable-list';
-import { StatusBadge } from '../components/status-badge';
+import { SubjectItem } from '../components/subject-item';
 import { TitleDialog, type TitleValues } from '../components/title-dialog';
 import { useContentAction } from '../hooks/use-content-action';
-import { contentPaths } from '../model/paths';
+import { subjectName } from '../model/books';
 import type { ContentActions, SubjectSummary } from '../model/types';
 
 const t = strings.content;
@@ -29,7 +27,7 @@ interface SubjectsScreenProps {
   actions: Pick<ContentActions, 'create' | 'rename' | 'setPublished' | 'reorder' | 'remove'>;
 }
 
-/** Every subject in the order students see them. */
+/** Every subject in the order students see them, by book where it has books (docs/adr/0108). */
 function SubjectsScreen({ subjects, actions }: SubjectsScreenProps) {
   const [dialog, setDialog] = React.useState<DialogState>(null);
   const close = () => setDialog(null);
@@ -63,49 +61,24 @@ function SubjectsScreen({ subjects, actions }: SubjectsScreenProps) {
           <SortableList
             items={subjects}
             getId={(s) => s.id}
-            getLabel={(s) => s.title}
+            getLabel={subjectName}
             label={t.subjects.listLabel}
             className="divide-y divide-line"
             onReorder={async (ids) => (await reorder.run({ kind: 'subject', ids }))?.ok ?? false}
             renderItem={(subject, handle) => (
-              <div className="flex min-h-18 items-center gap-3 py-3 pr-3 pl-2 sm:gap-4">
-                {handle}
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <Link
-                    href={contentPaths.subject(subject.id)}
-                    className="truncate font-medium text-ink type-body-lg hover:underline hover:underline-offset-4"
-                  >
-                    {subject.title}
-                  </Link>
-                  <span className="truncate text-text-muted type-caption">
-                    {t.forms.year(subject.schoolYear)}, /{subject.slug}
-                  </span>
-                </div>
-                <span className="hidden text-text-muted tabular-nums type-table sm:block">
-                  {t.counts.sections(subject.sectionCount)}, {t.counts.lessons(subject.lessonCount)}
-                </span>
-                <StatusBadge status={subject.published ? 'published' : 'hidden'} />
-                <RowMenu
-                  label={t.section.actions(subject.title)}
-                  items={[
-                    { label: t.subject.edit, onSelect: () => setDialog({ type: 'edit', subject }) },
-                    {
-                      label: subject.published ? t.subject.hide : t.subject.publish,
-                      onSelect: () =>
-                        void publish.run({
-                          kind: 'subject',
-                          id: subject.id,
-                          published: !subject.published,
-                        }),
-                    },
-                    {
-                      label: t.section.delete,
-                      danger: true,
-                      onSelect: () => setDialog({ type: 'delete', subject }),
-                    },
-                  ]}
-                />
-              </div>
+              <SubjectItem
+                subject={subject}
+                handle={handle}
+                onEdit={() => setDialog({ type: 'edit', subject })}
+                onTogglePublished={() =>
+                  void publish.run({
+                    kind: 'subject',
+                    id: subject.id,
+                    published: !subject.published,
+                  })
+                }
+                onDelete={() => setDialog({ type: 'delete', subject })}
+              />
             )}
           />
         </div>
@@ -157,7 +130,7 @@ function SubjectsScreen({ subjects, actions }: SubjectsScreenProps) {
         <DeleteDialog
           open
           onOpenChange={(open) => !open && close()}
-          title={dialog.subject.title}
+          title={subjectName(dialog.subject)}
           body={t.dialogs.deleteSubject(
             t.counts.sections(dialog.subject.sectionCount),
             t.counts.lessons(dialog.subject.lessonCount),

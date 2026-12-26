@@ -7,7 +7,9 @@ const ROOT = '/admin/content';
 
 export const contentPaths = {
   root: ROOT,
-  subject: (id: string) => `${ROOT}/${id}`,
+  /** A subject, or only one of its books (docs/adr/0108). */
+  subject: (id: string, book?: string | null) =>
+    book ? `${ROOT}/${id}?book=${encodeURIComponent(book)}` : `${ROOT}/${id}`,
   lesson: (id: string) => `${ROOT}/lessons/${id}`,
   /** One section of the lesson page; the overview is the lesson's own address. */
   lessonSection: (id: string, section: LessonSection) =>

@@ -6,6 +6,7 @@ import {
   SubjectScreen,
   createContent,
   getSubjectTree,
+  knownBook,
   removeContent,
   renameContent,
   reorderContent,
@@ -24,8 +25,11 @@ const actions = {
   remove: removeContent,
 };
 
-export default async function SubjectPage({ params }: PageProps<'/admin/content/[subjectId]'>) {
-  const { subjectId } = await params;
+export default async function SubjectPage({
+  params,
+  searchParams,
+}: PageProps<'/admin/content/[subjectId]'>) {
+  const [{ subjectId }, query] = await Promise.all([params, searchParams]);
   const id = z.uuid().safeParse(subjectId);
   const tree = id.success ? await getSubjectTree(id.data) : null;
   if (!tree) return <ContentNotFound />;
@@ -38,5 +42,5 @@ export default async function SubjectPage({ params }: PageProps<'/admin/content/
         : s,
     ),
   };
-  return <SubjectScreen subject={subject} actions={actions} />;
+  return <SubjectScreen subject={subject} book={knownBook(tree, query.book)} actions={actions} />;
 }

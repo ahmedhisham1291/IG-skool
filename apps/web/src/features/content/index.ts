@@ -14,6 +14,7 @@ export { signLessonImages, uploadLessonImage } from './api/images';
 export { getLesson, getSubjectTree, listSubjects } from './api/queries';
 export { LessonTabs } from './components/lesson-tabs';
 export { VideoStatus } from './components/video-status';
+export { knownBook } from './model/books';
 export { lessonSections, type LessonSection } from './model/lesson-hub';
 export { contentPaths } from './model/paths';
 export type { ContentResult } from './model/result';

@@ -282,7 +282,9 @@ function LessonEditorScreen({ lesson, actions, tabs }: LessonEditorScreenProps) 
         pending={remove.pending}
         onConfirm={async () => {
           const result = await remove.run({ kind: 'lesson', id: lesson.id });
-          if (result?.ok) router.push(contentPaths.subject(lesson.subject.id));
+          if (result?.ok) {
+            router.push(contentPaths.subject(lesson.subject.id, lesson.section.book));
+          }
           return result?.ok ?? false;
         }}
       />

@@ -58,6 +58,7 @@ const subjects: SubjectSummary[] = [
     published: true,
     sectionCount: 1,
     lessonCount: 2,
+    books: [],
   },
   {
     id: id(2),
@@ -67,6 +68,7 @@ const subjects: SubjectSummary[] = [
     published: false,
     sectionCount: 0,
     lessonCount: 0,
+    books: [],
   },
 ];
 
@@ -147,6 +149,7 @@ const tree: SubjectTree = {
   schoolYear: 7,
   title: 'Maths',
   published: true,
+  books: [],
   sections: [
     {
       id: id(3),

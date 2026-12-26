@@ -358,6 +358,7 @@ export const strings = {
     counts: {
       sections: (n: number) => `${n} ${n === 1 ? 'section' : 'sections'}`,
       lessons: (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`,
+      chapters: (n: number) => `${n} ${n === 1 ? 'chapter' : 'chapters'}`,
       /** "3 sections and 6 lessons, at /mathematics". */
       subjectLine: (year: string, sections: string, lessons: string, slug: string) =>
         `${year}: ${sections} and ${lessons}, at /${slug}`,
@@ -368,6 +369,16 @@ export const strings = {
       emptyTitle: 'No subjects yet',
       emptyBody: 'Add the first subject, such as Mathematics, then its sections and lessons.',
       open: (title: string) => `Open ${title}`,
+      /** A subject with books is listed by book (docs/adr/0108): "Mathematics, Year 8, 16 chapters". */
+      bookLine: (subject: string, year: string, chapters: string) =>
+        // The year keeps its number when the line wraps on a phone.
+        `${subject}, ${year.replace(' ', '\u00a0')}, ${chapters}`,
+      noBookLine: (year: string, chapters: string) => `${year}, ${chapters} without a book`,
+      wholeName: (title: string, year: string, books: string) => `${title}, ${year} (${books})`,
+      editWhole: (name: string) => `Edit ${name}`,
+      publishWhole: (name: string) => `Publish ${name}`,
+      hideWhole: (name: string) => `Hide ${name}`,
+      deleteWhole: (name: string) => `Delete ${name}`,
     },
     subject: {
       edit: 'Edit subject',
@@ -375,6 +386,8 @@ export const strings = {
       hide: 'Hide subject',
       hiddenNote: 'This subject is hidden. Students see it once you publish it.',
       addSection: 'Add section',
+      booksLabel: 'Books of this subject',
+      whole: 'Whole subject',
       sectionsLabel: 'Sections, in the order students see them',
       emptyTitle: 'No sections yet',
       emptyBody: 'Add a section, such as Number or Algebra, to start adding lessons.',
@@ -442,6 +455,8 @@ export const strings = {
       createLessonIn: (section: string) => `The lesson starts as a draft in ${section}.`,
       createSubjectBody: 'Subjects start hidden. Publish one when its lessons are ready.',
       createSectionBody: 'Sections start hidden. Publish one when its lessons are ready.',
+      createSectionNoBook:
+        'Sections start hidden. A new section has no book yet, so it is listed under Whole subject.',
       editSubject: 'Edit subject',
       renameSection: 'Rename section',
       save: 'Save changes',
@@ -1772,6 +1787,7 @@ export const strings = {
       'content-loading': 'Content, loading',
       'content-subject': 'Content, a subject with sections and lessons',
       'content-subject-books': 'Content, a year with two books',
+      'content-subject-book': 'Content, one book of a year with two',
       'content-lesson': 'Content, lesson editor',
       'content-lesson-placed': 'Content, a lesson also shown in another book',
       'content-preview': 'Content, student preview',
