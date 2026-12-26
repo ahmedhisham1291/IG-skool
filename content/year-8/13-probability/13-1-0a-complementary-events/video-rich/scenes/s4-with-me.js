@@ -24,7 +24,7 @@
         tFill = S.said('But open and'),
         tTake = S.said('So take the slice'),
         tCalc2 = S.said('One hundred take away eight'),
-        tAns2 = S.said('The slide is open with'),
+        tAns2 = S.said('ninety-two'),
         tBoth = S.said('The rule works');
       const second = t > tSl - 0.3;
       let s = Board.board(t, { label: 'Do it with me' });

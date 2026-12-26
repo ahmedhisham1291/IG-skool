@@ -10,7 +10,6 @@
         tGold = S.said('If the arrow stops'),
         tCamel = S.said('she wins the giant'),
         tThin = S.said('But gold is only'),
-        tSign = S.said('The sign says'),
         tNum = S.said('zero point one five'),
         tQ = S.said('What is the probability'),
         tFive = S.said('The wheel has five'),
@@ -42,7 +41,7 @@
       });
       s += HUD.banner(t, 0.2, 'Complementary events', { size: 64, y: 150, out: tWheel });
       s += HUD.timedPill(t, 1640, 400, 'Gold wins!', tCamel, { tone: 'brass', size: 48, out: tQ });
-      s += HUD.timedPill(t, 1500, 250, `gold: ${D.dec(D.fair.of('gold'))}`, tSign, {
+      s += HUD.timedPill(t, 1500, 250, `gold: ${D.dec(D.fair.of('gold'))}`, tNum, {
         tone: 'dark',
         size: 60,
         out: tFive,
