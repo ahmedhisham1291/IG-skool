@@ -95,9 +95,9 @@
         tone: 'brass',
         size: 42,
       });
-      s += HUD.timedPill(t, G.X(0) + 86, G.Y(Q.at(5)) - 50, `${Q.at(5)}`, tEst + 0.3, {
+      s += HUD.timedPill(t, G.X(0) + 172, G.Y(Q.at(5)) - 54, `${Q.at(5)} free throws`, tEst + 0.3, {
         tone: 'green',
-        size: 46,
+        size: 40,
       });
       // what the graph shows, until the questions
       const intro = (at, y, txt, size, fill) =>
@@ -136,16 +136,23 @@
       s += J(aa + 0.4, 166, 162, 'Points go up,', 52) + J(tClose, 500, 162, 'most close.', 52);
       s += J(tStrong, 166, 236, 'Strong positive correlation', 58, W.GREEN_D);
       s += ink(t, ab, 80, 350, '(b)', { size: 44, fill: W.INK2 });
-      s += J(tUp, 166, 352, 'Up from 5, then across:', 52);
+      s += J(tUp, 166, 352, 'Up from 5 hours, then across:', 52);
       s += J(tEst, 166, 426, `${Q.at(5)} free throws`, 58, W.GREEN_D);
-      s += J(tCheck, 166, 510, 'Check:', 46, W.INK2);
+      s += J(tCheck, 166, 510, 'Check:', 42, W.INK2);
       s +=
-        J(tSix, 330, 510, `${N.hours} hours,`, 46, W.SKY_D) +
-        J(tRise, 520, 510, `up ${N.rise}`, 46, W.SKY_D);
-      s += J(tEach, 330, 576, `${N.rise} ÷ ${N.hours} = ${N.each} for each hour`, 46, W.SKY_D);
+        J(tSix, 310, 510, `${N.hours} hours,`, 42, W.SKY_D) +
+        J(tRise, 486, 510, `up ${N.rise} free throws`, 42, W.SKY_D);
+      s += J(
+        tEach,
+        166,
+        576,
+        `${N.rise} ÷ ${N.hours} = ${N.each} free throws for each hour`,
+        42,
+        W.SKY_D,
+      );
       s +=
-        J(tThree, 330, 642, `${N.more} more hours: `, 46, W.SKY_D) +
-        J(tSum, 650, 642, `${Q.at(2)} + ${N.more * N.each} = ${Q.at(5)}`, 46, W.SKY_D);
+        J(tThree, 166, 642, `${N.more} more hours:`, 42, W.SKY_D) +
+        J(tSum, 454, 642, `${Q.at(2)} + ${N.more * N.each} = ${Q.at(5)} free throws`, 42, W.SKY_D);
       s += ink(t, ac, 80, 740, '(c)', { size: 44, fill: W.INK2 });
       s += J(ac + 0.5, 166, 742, '15 hours is outside the data', 48);
       s += J(ac + 0.5, 166, 804, `(${Q.lo} to ${Q.hi} hours),`, 48);

@@ -85,7 +85,7 @@
         tone: 'brass',
         size: 42,
       });
-      s += HUD.timedPill(t, G.X(0) + 90, G.Y(est) - 52, `${est}`, tTwelve + 0.4, {
+      s += HUD.timedPill(t, G.X(0) + 138, G.Y(est) - 52, `${est} hours`, tTwelve + 0.4, {
         tone: 'green',
         size: 50,
       });
@@ -105,7 +105,7 @@
       });
       s += g(k1, b);
       s += ink(t, tWant, 90, 200, 'How long for 4 years old?', { j: 1, size: 60 });
-      s += ink(t, tIn, 90, 300, `4 is between ${F.lo} and ${F.hi}: inside the data`, {
+      s += ink(t, tIn, 90, 300, `4 years is inside the data (${F.lo} to ${F.hi} years)`, {
         size: 40,
         fill: W.BRASS_D,
       });
@@ -114,7 +114,7 @@
         Draw.phone(520, 600, 0.84, { level: 1, text: '?', body: '#5B6F8C', sub: '4 years old' }),
       );
       [
-        [tStart, 'Start at 4.'],
+        [tStart, 'Start at 4 years.'],
         [tUp, 'Up to the line.'],
         [tAcross, 'Across to the other axis.'],
       ].forEach(([at, l], i) => {

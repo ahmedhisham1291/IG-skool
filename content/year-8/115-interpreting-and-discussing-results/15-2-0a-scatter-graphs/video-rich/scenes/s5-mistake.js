@@ -106,7 +106,7 @@
           W.fadeIn(t, tTen) * (1 - W.fadeIn(t, tStop - 0.2)),
           Draw.phone(560, 680, 0.74, { level: 1, text: '?', body: '#5B6F8C', sub: '10 years' }),
         );
-        a += ink(t, tMinus, 90, 320, `Line at 10: −${-F.at(10)} hours`, {
+        a += ink(t, tMinus, 90, 320, `Line at 10 years: −${-F.at(10)} hours`, {
           j: 1,
           size: 66,
           fill: W.RED_D,
