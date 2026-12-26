@@ -1,0 +1,997 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Comparing proportions",
+    "summary": "Compare the proportions in two mixes or groups and justify the choice.",
+    "notes_md": "## Remember\n\nTo compare two mixes, compare the **fraction of the whole** in each one.\n\n## Key points\n\n- Change each ratio into a fraction of the whole.\n- Use a common denominator, decimals or percentages to compare.\n- The darker shade has the greater proportion of colour.\n- The lighter shade has the greater proportion of white.\n- **Justify** your choice: give the numbers and the reason.\n\n## Example\n\nGreen to white is ${3:1}$ in Leaf and ${2:1}$ in Mint.\n\nGreen is ${\\frac{3}{4} = \\frac{9}{12}}$ of Leaf and ${\\frac{2}{3} = \\frac{8}{12}}$ of Mint.\n\nLeaf is darker: more of it is green.\n\n## Watch out\n\nMore parts of green does not always mean a darker shade.",
+    "mistakes": [
+      {
+        "wrong_md": "Green to white is ${3:1}$ in Leaf and ${5:3}$ in Fern. Fern is darker, because $5$ is more than $3$.",
+        "why_md": "$5$ and $3$ are parts of different totals, so they cannot be compared like that.",
+        "right_md": "Green is ${\\frac{3}{4} = \\frac{6}{8}}$ of Leaf and $\\frac{5}{8}$ of Fern, so Leaf is darker."
+      },
+      {
+        "wrong_md": "Club A has $12$ boys and club B has $9$ boys, so club A has the greater proportion of boys.",
+        "why_md": "A proportion depends on the whole club, not only on the number of boys.",
+        "right_md": "With $30$ in club A and $15$ in club B, the proportions are ${40\\%}$ and ${60\\%}$, so club B has the greater proportion."
+      },
+      {
+        "wrong_md": "$\\frac{2}{5}$ is greater than $\\frac{3}{7}$, because fifths are bigger than sevenths.",
+        "why_md": "The number of pieces matters as well as their size.",
+        "right_md": "${\\frac{2}{5} = \\frac{14}{35}}$ and ${\\frac{3}{7} = \\frac{15}{35}}$, so $\\frac{3}{7}$ is greater."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "cp01-fraction-white-1",
+      "type": "numeric",
+      "stem_md": "A shade of green paint called Palm is made from green and white paint in the ratio ${4:3}$. What fraction of Palm is white?",
+      "answer_key": {
+        "value": 0.42857142857142855,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${4 + 3 = 7}$\n\n$3$ of the $7$ parts are white, so the fraction is **$\\frac{3}{7}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp02-fraction-white-2",
+      "type": "numeric",
+      "stem_md": "A shade of green paint called Olive is made from green and white paint in the ratio ${5:4}$. What fraction of Olive is white?",
+      "answer_key": {
+        "value": 0.4444444444444444,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${5 + 4 = 9}$\n\n$4$ of the $9$ parts are white, so the fraction is **$\\frac{4}{9}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp03-fraction-white-3",
+      "type": "numeric",
+      "stem_md": "A shade of green paint called Lime is made from green and white paint in the ratio ${7:4}$. What fraction of Lime is white?",
+      "answer_key": {
+        "value": 0.36363636363636365,
+        "allow_fraction": true
+      },
+      "solution_md": "Total number of parts: ${7 + 4 = 11}$\n\n$4$ of the $11$ parts are white, so the fraction is **$\\frac{4}{11}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp04-common-denominator-1",
+      "type": "numeric",
+      "stem_md": "$\\frac{3}{5}$ of a shade of paint is green. To compare it with another shade, write $\\frac{3}{5}$ as an equivalent fraction with the denominator $35$. What is the numerator?",
+      "answer_key": {
+        "value": 21
+      },
+      "solution_md": "${5 \\times 7 = 35}$, so multiply the numerator by $7$ too.\n\n${\\frac{3}{5} = \\frac{21}{35}}$, so the numerator is **$21$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "equivalent fractions", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp05-common-denominator-2",
+      "type": "numeric",
+      "stem_md": "$\\frac{4}{9}$ of a shade of paint is green. To compare it with another shade, write $\\frac{4}{9}$ as an equivalent fraction with the denominator $63$. What is the numerator?",
+      "answer_key": {
+        "value": 28
+      },
+      "solution_md": "${9 \\times 7 = 63}$, so multiply the numerator by $7$ too.\n\n${\\frac{4}{9} = \\frac{28}{63}}$, so the numerator is **$28$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "equivalent fractions", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp06-common-denominator-3",
+      "type": "numeric",
+      "stem_md": "$\\frac{5}{8}$ of a shade of paint is green. To compare it with another shade, write $\\frac{5}{8}$ as an equivalent fraction with the denominator $40$. What is the numerator?",
+      "answer_key": {
+        "value": 25
+      },
+      "solution_md": "${8 \\times 5 = 40}$, so multiply the numerator by $5$ too.\n\n${\\frac{5}{8} = \\frac{25}{40}}$, so the numerator is **$25$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "equivalent fractions", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp07-darker-1",
+      "type": "mcq",
+      "stem_md": "Two shades are made from green and white paint in these ratios of green to white.\n\n- Fern: ${4:5}$\n- Moss: ${3:4}$\n\nWhich shade is darker? Choose the answer with the correct reason.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Moss, because a greater proportion of it is green."
+        },
+        {
+          "id": "b",
+          "text_md": "Fern, because a greater proportion of it is green."
+        },
+        {
+          "id": "c",
+          "text_md": "Moss, because a smaller proportion of it is green."
+        },
+        {
+          "id": "d",
+          "text_md": "They are the same shade."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Fern: ${\\frac{4}{9} = \\frac{28}{63}}$ is green.\n\nMoss: ${\\frac{3}{7} = \\frac{27}{63}}$ is green.\n\nFern has the greater proportion of green, so **Fern** is darker.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp08-darker-2",
+      "type": "mcq",
+      "stem_md": "Two shades are made from green and white paint in these ratios of green to white.\n\n- Leaf: ${5:3}$\n- Pine: ${3:2}$\n\nWhich shade is darker? Choose the answer with the correct reason.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Pine, because a greater proportion of it is green."
+        },
+        {
+          "id": "b",
+          "text_md": "Pine, because a smaller proportion of it is green."
+        },
+        {
+          "id": "c",
+          "text_md": "They are the same shade."
+        },
+        {
+          "id": "d",
+          "text_md": "Leaf, because a greater proportion of it is green."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Leaf: ${\\frac{5}{8} = \\frac{25}{40}}$ is green.\n\nPine: ${\\frac{3}{5} = \\frac{24}{40}}$ is green.\n\nLeaf has the greater proportion of green, so **Leaf** is darker.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp09-darker-3",
+      "type": "mcq",
+      "stem_md": "Two shades are made from green and white paint in these ratios of green to white.\n\n- Mint: ${1:3}$\n- Apple: ${2:5}$\n\nWhich shade is darker? Choose the answer with the correct reason.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Apple, because a greater proportion of it is green."
+        },
+        {
+          "id": "b",
+          "text_md": "Mint, because a greater proportion of it is green."
+        },
+        {
+          "id": "c",
+          "text_md": "Mint, because a smaller proportion of it is green."
+        },
+        {
+          "id": "d",
+          "text_md": "They are the same shade."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Mint: ${\\frac{1}{4} = \\frac{7}{28}}$ is green.\n\nApple: ${\\frac{2}{7} = \\frac{8}{28}}$ is green.\n\nApple has the greater proportion of green, so **Apple** is darker.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp10-lighter-1",
+      "type": "mcq",
+      "stem_md": "Two shades are made from green and white paint in these ratios of green to white.\n\n- Palm: ${5:2}$\n- Olive: ${7:3}$\n\nWhich shade is lighter? Choose the answer with the correct reason.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Palm, because a greater proportion of it is white."
+        },
+        {
+          "id": "b",
+          "text_md": "Palm, because a smaller proportion of it is white."
+        },
+        {
+          "id": "c",
+          "text_md": "Olive, because a greater proportion of it is white."
+        },
+        {
+          "id": "d",
+          "text_md": "They are the same shade."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Palm: ${\\frac{2}{7} = \\frac{20}{70}}$ is white.\n\nOlive: ${\\frac{3}{10} = \\frac{21}{70}}$ is white.\n\nOlive has the greater proportion of white, so **Olive** is lighter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp11-lighter-2",
+      "type": "mcq",
+      "stem_md": "Two shades are made from green and white paint in these ratios of green to white.\n\n- Lime: ${3:4}$\n- Sage: ${5:6}$\n\nWhich shade is lighter? Choose the answer with the correct reason.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sage, because a greater proportion of it is white."
+        },
+        {
+          "id": "b",
+          "text_md": "Lime, because a greater proportion of it is white."
+        },
+        {
+          "id": "c",
+          "text_md": "Sage, because a smaller proportion of it is white."
+        },
+        {
+          "id": "d",
+          "text_md": "They are the same shade."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Lime: ${\\frac{4}{7} = \\frac{44}{77}}$ is white.\n\nSage: ${\\frac{6}{11} = \\frac{42}{77}}$ is white.\n\nLime has the greater proportion of white, so **Lime** is lighter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp12-lighter-3",
+      "type": "mcq",
+      "stem_md": "Two shades are made from green and white paint in these ratios of green to white.\n\n- Basil: ${4:1}$\n- Jade: ${7:2}$\n\nWhich shade is lighter? Choose the answer with the correct reason.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Basil, because a greater proportion of it is white."
+        },
+        {
+          "id": "b",
+          "text_md": "Basil, because a smaller proportion of it is white."
+        },
+        {
+          "id": "c",
+          "text_md": "They are the same shade."
+        },
+        {
+          "id": "d",
+          "text_md": "Jade, because a greater proportion of it is white."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Basil: ${\\frac{1}{5} = \\frac{9}{45}}$ is white.\n\nJade: ${\\frac{2}{9} = \\frac{10}{45}}$ is white.\n\nJade has the greater proportion of white, so **Jade** is lighter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp13-percentage-1",
+      "type": "numeric",
+      "stem_md": "A drink is made from mango juice and water in the ratio ${3:2}$. What percentage of it is mango juice?",
+      "answer_key": {
+        "value": 60,
+        "units": ["%"]
+      },
+      "solution_md": "There are ${3 + 2 = 5}$ parts, so $\\frac{3}{5}$ is mango juice.\n\n${\\frac{3}{5} = \\frac{60}{100}}$, which is **$60\\%$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "percentages", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp14-percentage-2",
+      "type": "numeric",
+      "stem_md": "A paint is made from yellow paint and white paint in the ratio ${7:13}$. What percentage of it is yellow paint?",
+      "answer_key": {
+        "value": 35,
+        "units": ["%"]
+      },
+      "solution_md": "There are ${7 + 13 = 20}$ parts, so $\\frac{7}{20}$ is yellow paint.\n\n${\\frac{7}{20} = \\frac{35}{100}}$, which is **$35\\%$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "percentages", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp15-percentage-3",
+      "type": "numeric",
+      "stem_md": "A soil mix is made from sand and clay in the ratio ${9:16}$. What percentage of it is sand?",
+      "answer_key": {
+        "value": 36,
+        "units": ["%"]
+      },
+      "solution_md": "There are ${9 + 16 = 25}$ parts, so $\\frac{9}{25}$ is sand.\n\n${\\frac{9}{25} = \\frac{36}{100}}$, which is **$36\\%$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "percentages", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp16-counts-1",
+      "type": "numeric",
+      "stem_md": "A swimming club has $12$ girls and $18$ boys. What fraction are boys?",
+      "answer_key": {
+        "value": 0.6,
+        "allow_fraction": true
+      },
+      "solution_md": "These are numbers of people, not a simplified ratio, but the method is the same.\n\nTotal: ${12 + 18 = 30}$, so the fraction is ${\\frac{18}{30} = \\frac{3}{5}}$.\n\nThe answer is **$\\frac{3}{5}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp17-counts-2",
+      "type": "numeric",
+      "stem_md": "A running club has $21$ girls and $14$ boys. What fraction are boys?",
+      "answer_key": {
+        "value": 0.4,
+        "allow_fraction": true
+      },
+      "solution_md": "These are numbers of people, not a simplified ratio, but the method is the same.\n\nTotal: ${21 + 14 = 35}$, so the fraction is ${\\frac{14}{35} = \\frac{2}{5}}$.\n\nThe answer is **$\\frac{2}{5}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp18-counts-3",
+      "type": "numeric",
+      "stem_md": "A cycling club has $15$ adults and $25$ children. What fraction are children?",
+      "answer_key": {
+        "value": 0.625,
+        "allow_fraction": true
+      },
+      "solution_md": "These are numbers of people, not a simplified ratio, but the method is the same.\n\nTotal: ${15 + 25 = 40}$, so the fraction is ${\\frac{25}{40} = \\frac{5}{8}}$.\n\nThe answer is **$\\frac{5}{8}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp19-groups-1",
+      "type": "mcq",
+      "stem_md": "Club A has $9$ girls and $11$ boys. Club B has $12$ girls and $13$ boys. Which has the greater proportion of boys?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Club A: $55\\%$ compared with $52\\%$."
+        },
+        {
+          "id": "b",
+          "text_md": "Club B: $55\\%$ compared with $52\\%$."
+        },
+        {
+          "id": "c",
+          "text_md": "Club B, because it has more boys."
+        },
+        {
+          "id": "d",
+          "text_md": "The proportions are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Club A: $11$ out of $20$ are boys, and ${\\frac{11}{20} = 55\\%}$.\n\nClub B: $13$ out of $25$ are boys, and ${\\frac{13}{25} = 52\\%}$.\n\n**Club A** has the greater proportion of boys.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "justify", "percentages", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp20-groups-2",
+      "type": "mcq",
+      "stem_md": "Team Red has $6$ girls and $4$ boys. Team Blue has $14$ girls and $11$ boys. Which has the greater proportion of girls?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Team Blue: $60\\%$ compared with $56\\%$."
+        },
+        {
+          "id": "b",
+          "text_md": "Team Blue, because it has more girls."
+        },
+        {
+          "id": "c",
+          "text_md": "Team Red: $60\\%$ compared with $56\\%$."
+        },
+        {
+          "id": "d",
+          "text_md": "The proportions are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Team Red: $6$ out of $10$ are girls, and ${\\frac{6}{10} = 60\\%}$.\n\nTeam Blue: $14$ out of $25$ are girls, and ${\\frac{14}{25} = 56\\%}$.\n\n**Team Red** has the greater proportion of girls.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "justify", "percentages", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp21-groups-3",
+      "type": "mcq",
+      "stem_md": "Shop X has $8$ kites and $12$ balls. Shop Y has $18$ kites and $32$ balls. Which has the greater proportion of kites?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Shop Y: $40\\%$ compared with $36\\%$."
+        },
+        {
+          "id": "b",
+          "text_md": "Shop X: $40\\%$ compared with $36\\%$."
+        },
+        {
+          "id": "c",
+          "text_md": "Shop Y, because it has more kites."
+        },
+        {
+          "id": "d",
+          "text_md": "The proportions are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Shop X: $8$ out of $20$ are kites, and ${\\frac{8}{20} = 40\\%}$.\n\nShop Y: $18$ out of $50$ are kites, and ${\\frac{18}{50} = 36\\%}$.\n\n**Shop X** has the greater proportion of kites.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "justify", "percentages", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp22-big-numbers-1",
+      "type": "mcq",
+      "stem_md": "Omar's bag has $30$ black counters and $570$ white counters. Hana's bag has $24$ black counters and $376$ white counters. Which has the greater proportion of black counters?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar's bag: $6\\%$ compared with $5\\%$."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar's bag, because it has more black counters."
+        },
+        {
+          "id": "c",
+          "text_md": "The proportions are the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Hana's bag: $6\\%$ compared with $5\\%$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Omar's bag: $30$ out of $600$ are black counters, and ${\\frac{30}{600} = 5\\%}$.\n\nHana's bag: $24$ out of $400$ are black counters, and ${\\frac{24}{400} = 6\\%}$.\n\n**Hana's bag** has the greater proportion of black counters.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "justify", "percentages", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp23-big-numbers-2",
+      "type": "mcq",
+      "stem_md": "Aya's jar has $15$ red beads and $285$ blue beads. Eslam's jar has $40$ red beads and $960$ blue beads. Which has the greater proportion of red beads?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Aya's jar: $5\\%$ compared with $4\\%$."
+        },
+        {
+          "id": "b",
+          "text_md": "Eslam's jar: $5\\%$ compared with $4\\%$."
+        },
+        {
+          "id": "c",
+          "text_md": "Eslam's jar, because it has more red beads."
+        },
+        {
+          "id": "d",
+          "text_md": "The proportions are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Aya's jar: $15$ out of $300$ are red beads, and ${\\frac{15}{300} = 5\\%}$.\n\nEslam's jar: $40$ out of $1000$ are red beads, and ${\\frac{40}{1000} = 4\\%}$.\n\n**Aya's jar** has the greater proportion of red beads.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "justify", "percentages", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp24-big-numbers-3",
+      "type": "mcq",
+      "stem_md": "Layla's album has $18$ gold stickers and $432$ plain stickers. Yassin's album has $21$ gold stickers and $679$ plain stickers. Which has the greater proportion of gold stickers?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassin's album: $4\\%$ compared with $3\\%$."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassin's album, because it has more gold stickers."
+        },
+        {
+          "id": "c",
+          "text_md": "Layla's album: $4\\%$ compared with $3\\%$."
+        },
+        {
+          "id": "d",
+          "text_md": "The proportions are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Layla's album: $18$ out of $450$ are gold stickers, and ${\\frac{18}{450} = 4\\%}$.\n\nYassin's album: $21$ out of $700$ are gold stickers, and ${\\frac{21}{700} = 3\\%}$.\n\n**Layla's album** has the greater proportion of gold stickers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "justify", "percentages", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp25-mistake-1",
+      "type": "mcq",
+      "stem_md": "The ratio of green to white paint is ${3:1}$ in Leaf and ${5:3}$ in Fern. Mohamed says, \"Fern is darker, because $5$ is more than $3$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mohamed is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Mohamed is wrong: $\\frac{3}{4}$ of Leaf is green, which is more than $\\frac{5}{8}$ of Fern."
+        },
+        {
+          "id": "c",
+          "text_md": "Mohamed is right that Fern is darker, but the reason is that it has more white."
+        },
+        {
+          "id": "d",
+          "text_md": "The two shades are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Leaf: ${\\frac{3}{4} = \\frac{6}{8}}$ is green.\n\nFern: ${\\frac{5}{8} = \\frac{5}{8}}$ is green.\n\nCompare fractions of the whole, not single parts. **Leaf** is darker.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp26-mistake-2",
+      "type": "mcq",
+      "stem_md": "The ratio of green to white paint is ${2:1}$ in Moss and ${5:4}$ in Pine. Noha says, \"Pine is darker, because $5$ is more than $2$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Noha is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Noha is right that Pine is darker, but the reason is that it has more white."
+        },
+        {
+          "id": "c",
+          "text_md": "The two shades are the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Noha is wrong: $\\frac{2}{3}$ of Moss is green, which is more than $\\frac{5}{9}$ of Pine."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Moss: ${\\frac{2}{3} = \\frac{6}{9}}$ is green.\n\nPine: ${\\frac{5}{9} = \\frac{5}{9}}$ is green.\n\nCompare fractions of the whole, not single parts. **Moss** is darker.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp27-mistake-3",
+      "type": "mcq",
+      "stem_md": "The ratio of green to white paint is ${4:1}$ in Jade and ${7:3}$ in Sage. Yassir says, \"Sage is darker, because $7$ is more than $4$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassir is wrong: $\\frac{4}{5}$ of Jade is green, which is more than $\\frac{7}{10}$ of Sage."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassir is right."
+        },
+        {
+          "id": "c",
+          "text_md": "Yassir is right that Sage is darker, but the reason is that it has more white."
+        },
+        {
+          "id": "d",
+          "text_md": "The two shades are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Jade: ${\\frac{4}{5} = \\frac{8}{10}}$ is green.\n\nSage: ${\\frac{7}{10} = \\frac{7}{10}}$ is green.\n\nCompare fractions of the whole, not single parts. **Jade** is darker.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp28-drinks-1",
+      "type": "numeric",
+      "stem_md": "Talia mixes lemon juice and water in the ratio ${3:7}$. Ahmed mixes lemon juice and water in the ratio ${1:3}$. One drink has the higher proportion of water. What percentage of that drink is water?",
+      "answer_key": {
+        "value": 75,
+        "units": ["%"]
+      },
+      "solution_md": "Talia: ${\\frac{7}{10} = 70\\%}$ is water.\n\nAhmed: ${\\frac{3}{4} = 75\\%}$ is water.\n\nAhmed's drink has the higher proportion of water: **$75\\%$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "percentages", "multi-step", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp29-drinks-2",
+      "type": "numeric",
+      "stem_md": "Hadeer mixes lemon juice and water in the ratio ${1:4}$. Omar mixes lemon juice and water in the ratio ${3:17}$. One drink has the higher proportion of water. What percentage of that drink is water?",
+      "answer_key": {
+        "value": 85,
+        "units": ["%"]
+      },
+      "solution_md": "Hadeer: ${\\frac{4}{5} = 80\\%}$ is water.\n\nOmar: ${\\frac{17}{20} = 85\\%}$ is water.\n\nOmar's drink has the higher proportion of water: **$85\\%$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "percentages", "multi-step", "ratio", "comparing"]
+    },
+    {
+      "ref": "cp30-drinks-3",
+      "type": "numeric",
+      "stem_md": "Nadeen mixes lemon juice and water in the ratio ${2:3}$. Hussein mixes lemon juice and water in the ratio ${9:11}$. One drink has the higher proportion of water. What percentage of that drink is water?",
+      "answer_key": {
+        "value": 60,
+        "units": ["%"]
+      },
+      "solution_md": "Nadeen: ${\\frac{3}{5} = 60\\%}$ is water.\n\nHussein: ${\\frac{11}{20} = 55\\%}$ is water.\n\nNadeen's drink has the higher proportion of water: **$60\\%$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "percentages", "multi-step", "ratio", "comparing"]
+    },
+    {
+      "ref": "x12-cp-counts-1",
+      "type": "numeric",
+      "stem_md": "A tennis club has $16$ girls and $20$ boys. What fraction are boys?",
+      "answer_key": {
+        "value": 0.5555555555555556,
+        "allow_fraction": true
+      },
+      "solution_md": "These are numbers of people, not a simplified ratio, but the method is the same.\n\nTotal: ${16 + 20 = 36}$, so the fraction is ${\\frac{20}{36} = \\frac{5}{9}}$.\n\nThe answer is **$\\frac{5}{9}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "comparing"]
+    },
+    {
+      "ref": "x12-cp-counts-2",
+      "type": "numeric",
+      "stem_md": "A music club has $24$ girls and $18$ boys. What fraction are girls?",
+      "answer_key": {
+        "value": 0.5714285714285714,
+        "allow_fraction": true
+      },
+      "solution_md": "These are numbers of people, not a simplified ratio, but the method is the same.\n\nTotal: ${24 + 18 = 42}$, so the fraction is ${\\frac{24}{42} = \\frac{4}{7}}$.\n\nThe answer is **$\\frac{4}{7}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "context", "ratio", "comparing"]
+    },
+    {
+      "ref": "x12-cp-darker-1",
+      "type": "mcq",
+      "stem_md": "Two shades are made from green and white paint in these ratios of green to white.\n\n- Clover: ${5:4}$\n- Grass: ${4:3}$\n\nWhich shade is darker? Choose the answer with the correct reason.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Clover, because a greater proportion of it is green."
+        },
+        {
+          "id": "b",
+          "text_md": "Clover, because a smaller proportion of it is green."
+        },
+        {
+          "id": "c",
+          "text_md": "Grass, because a greater proportion of it is green."
+        },
+        {
+          "id": "d",
+          "text_md": "They are the same shade."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Clover: ${\\frac{5}{9} = \\frac{35}{63}}$ is green.\n\nGrass: ${\\frac{4}{7} = \\frac{36}{63}}$ is green.\n\nGrass has the greater proportion of green, so **Grass** is darker.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "x12-cp-lighter-1",
+      "type": "mcq",
+      "stem_md": "Two shades are made from green and white paint in these ratios of green to white.\n\n- Cactus: ${2:1}$\n- Ivy: ${5:3}$\n\nWhich shade is lighter? Choose the answer with the correct reason.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Cactus, because a greater proportion of it is white."
+        },
+        {
+          "id": "b",
+          "text_md": "Ivy, because a greater proportion of it is white."
+        },
+        {
+          "id": "c",
+          "text_md": "Cactus, because a smaller proportion of it is white."
+        },
+        {
+          "id": "d",
+          "text_md": "They are the same shade."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Cactus: ${\\frac{1}{3} = \\frac{8}{24}}$ is white.\n\nIvy: ${\\frac{3}{8} = \\frac{9}{24}}$ is white.\n\nIvy has the greater proportion of white, so **Ivy** is lighter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "x12-cp-drinks-1",
+      "type": "numeric",
+      "stem_md": "Rehab mixes lemon juice and water in the ratio ${9:41}$. Mahmoud mixes lemon juice and water in the ratio ${7:13}$. One drink has the higher proportion of water. What percentage of that drink is water?",
+      "answer_key": {
+        "value": 82,
+        "units": ["%"]
+      },
+      "solution_md": "Rehab: ${\\frac{41}{50} = 82\\%}$ is water.\n\nMahmoud: ${\\frac{13}{20} = 65\\%}$ is water.\n\nRehab's drink has the higher proportion of water: **$82\\%$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "percentages", "multi-step", "ratio", "comparing"]
+    },
+    {
+      "ref": "x12-cp-drinks-2",
+      "type": "numeric",
+      "stem_md": "Yassin mixes lemon juice and water in the ratio ${1:9}$. Aya mixes lemon juice and water in the ratio ${3:22}$. One drink has the higher proportion of water. What percentage of that drink is water?",
+      "answer_key": {
+        "value": 90,
+        "units": ["%"]
+      },
+      "solution_md": "Yassin: ${\\frac{9}{10} = 90\\%}$ is water.\n\nAya: ${\\frac{22}{25} = 88\\%}$ is water.\n\nYassin's drink has the higher proportion of water: **$90\\%$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "percentages", "multi-step", "ratio", "comparing"]
+    },
+    {
+      "ref": "x12-cp-mistake-1",
+      "type": "mcq",
+      "stem_md": "The ratio of green to white paint is ${5:1}$ in Palm and ${7:3}$ in Lime. Eslam says, \"Lime is darker, because $7$ is more than $5$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Eslam is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Eslam is right that Lime is darker, but the reason is that it has more white."
+        },
+        {
+          "id": "c",
+          "text_md": "The two shades are the same."
+        },
+        {
+          "id": "d",
+          "text_md": "Eslam is wrong: $\\frac{5}{6}$ of Palm is green, which is more than $\\frac{7}{10}$ of Lime."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Palm: ${\\frac{5}{6} = \\frac{25}{30}}$ is green.\n\nLime: ${\\frac{7}{10} = \\frac{21}{30}}$ is green.\n\nCompare fractions of the whole, not single parts. **Palm** is darker.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "justify", "ratio", "comparing"]
+    },
+    {
+      "ref": "x12-cp-mistake-2",
+      "type": "mcq",
+      "stem_md": "The ratio of green to white paint is ${3:2}$ in Olive and ${5:4}$ in Mint. Hana says, \"Mint is darker, because $5$ is more than $3$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana is wrong: $\\frac{3}{5}$ of Olive is green, which is more than $\\frac{5}{9}$ of Mint."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana is right."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana is right that Mint is darker, but the reason is that it has more white."
+        },
+        {
+          "id": "d",
+          "text_md": "The two shades are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Olive: ${\\frac{3}{5} = \\frac{27}{45}}$ is green.\n\nMint: ${\\frac{5}{9} = \\frac{25}{45}}$ is green.\n\nCompare fractions of the whole, not single parts. **Olive** is darker.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "justify", "ratio", "comparing"]
+    }
+  ],
+  "quiz": {
+    "title": "Comparing proportions: practice",
+    "questions": [
+      {
+        "ref": "cp01-fraction-white-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "cp02-fraction-white-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "cp03-fraction-white-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "cp04-common-denominator-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "cp05-common-denominator-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "cp06-common-denominator-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "cp07-darker-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "cp08-darker-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "cp09-darker-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "cp10-lighter-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cp11-lighter-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cp12-lighter-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cp13-percentage-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "cp14-percentage-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "cp15-percentage-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "cp16-counts-1",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cp17-counts-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cp18-counts-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cp19-groups-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cp20-groups-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cp21-groups-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cp22-big-numbers-1",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cp23-big-numbers-2",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cp24-big-numbers-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cp25-mistake-1",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cp26-mistake-2",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cp27-mistake-3",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cp28-drinks-1",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "cp29-drinks-2",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "cp30-drinks-3",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
+}

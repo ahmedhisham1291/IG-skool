@@ -1,0 +1,752 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Ratios with different units",
+    "summary": "Simplify and compare ratios when the quantities have different units.",
+    "notes_md": "## Remember\n\nBefore you simplify a ratio, write all the quantities in the **same units**.\n\n## Key points\n\n- Change the larger unit into the smaller one, so the numbers stay whole.\n- When the units are the same, leave them out.\n- Then divide by the highest common factor.\n- For time, remember that ${1\\text{ hour} = 60\\text{ minutes}}$.\n- To compare two things, divide to find the amount for one of each.\n\n## Example\n\nSimplify ${3\\text{ m} : 60\\text{ cm}}$.\n\n${3\\text{ m} = 300\\text{ cm}}$, so the ratio is ${300:60}$.\n\nDivide both by $60$ to get ${5:1}$.\n\n## Watch out\n\n$1$ hour $20$ minutes is $80$ minutes. It is not $1.2$ hours.",
+    "mistakes": [
+      {
+        "wrong_md": "${4\\text{ m} : 80\\text{ cm} = 4:80 = 1:20}$",
+        "why_md": "The units are different, so $4$ and $80$ do not count the same thing.",
+        "right_md": "${4\\text{ m} = 400\\text{ cm}}$, so the ratio is ${400:80 = 5:1}$."
+      },
+      {
+        "wrong_md": "$1$ hour $30$ minutes is $1.3$ hours.",
+        "why_md": "An hour has $60$ minutes, not $100$, so the minutes are not the decimal part.",
+        "right_md": "Change it all into minutes: ${60 + 30 = 90}$ minutes."
+      },
+      {
+        "wrong_md": "$4$ cups hold $1.2$ litres and $2$ mugs hold $700$ ml, so a cup holds more.",
+        "why_md": "That compares $4$ cups with $2$ mugs. Compare one with one.",
+        "right_md": "${1200 \\div 4 = 300}$ and ${700 \\div 2 = 350}$, so one mug holds $50$ ml more than one cup."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "un01-length-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${40\\text{ cm} : 1\\text{ m}}$.",
+      "answer_key": {
+        "accepted": ["2:5"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1\\text{ m} = 100\\text{ cm}}$.\n\nNow leave the units out: ${40:100}$.\n\nThe highest common factor of the numbers is $20$, so divide both numbers by $20$.\n\n${40 \\div 20 = 2}$, ${100 \\div 20 = 5}$\n\n${40:100}$ simplifies to **${2:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un02-length-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${250\\text{ m} : 1\\text{ km}}$.",
+      "answer_key": {
+        "accepted": ["1:4"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1\\text{ km} = 1000\\text{ m}}$.\n\nNow leave the units out: ${250:1000}$.\n\nThe highest common factor of the numbers is $250$, so divide both numbers by $250$.\n\n${250 \\div 250 = 1}$, ${1000 \\div 250 = 4}$\n\n${250:1000}$ simplifies to **${1:4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un03-length-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${35\\text{ mm} : 5\\text{ cm}}$.",
+      "answer_key": {
+        "accepted": ["7:10"]
+      },
+      "solution_md": "First write the quantities in the same units: ${5\\text{ cm} = 50\\text{ mm}}$.\n\nNow leave the units out: ${35:50}$.\n\nThe highest common factor of the numbers is $5$, so divide both numbers by $5$.\n\n${35 \\div 5 = 7}$, ${50 \\div 5 = 10}$\n\n${35:50}$ simplifies to **${7:10}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un04-mass-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${1.5\\text{ kg} : 600\\text{ g}}$.",
+      "answer_key": {
+        "accepted": ["5:2"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1.5\\text{ kg} = 1500\\text{ g}}$.\n\nNow leave the units out: ${1500:600}$.\n\nThe highest common factor of the numbers is $300$, so divide both numbers by $300$.\n\n${1500 \\div 300 = 5}$, ${600 \\div 300 = 2}$\n\n${1500:600}$ simplifies to **${5:2}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un05-capacity-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${2.1\\text{ litres} : 700\\text{ ml}}$.",
+      "answer_key": {
+        "accepted": ["3:1"]
+      },
+      "solution_md": "First write the quantities in the same units: ${2.1\\text{ litres} = 2100\\text{ ml}}$.\n\nNow leave the units out: ${2100:700}$.\n\nThe highest common factor of the numbers is $700$, so divide both numbers by $700$.\n\n${2100 \\div 700 = 3}$, ${700 \\div 700 = 1}$\n\n${2100:700}$ simplifies to **${3:1}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un06-mass-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${1.8\\text{ kg} : 450\\text{ g}}$.",
+      "answer_key": {
+        "accepted": ["4:1"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1.8\\text{ kg} = 1800\\text{ g}}$.\n\nNow leave the units out: ${1800:450}$.\n\nThe highest common factor of the numbers is $450$, so divide both numbers by $450$.\n\n${1800 \\div 450 = 4}$, ${450 \\div 450 = 1}$\n\n${1800:450}$ simplifies to **${4:1}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un07-seconds-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${45\\text{ seconds} : 1\\text{ minute}}$.",
+      "answer_key": {
+        "accepted": ["3:4"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1\\text{ minute} = 60\\text{ seconds}}$.\n\nNow leave the units out: ${45:60}$.\n\nThe highest common factor of the numbers is $15$, so divide both numbers by $15$.\n\n${45 \\div 15 = 3}$, ${60 \\div 15 = 4}$\n\n${45:60}$ simplifies to **${3:4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "time", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un08-seconds-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${24\\text{ seconds} : 2\\text{ minutes}}$.",
+      "answer_key": {
+        "accepted": ["1:5"]
+      },
+      "solution_md": "First write the quantities in the same units: ${2\\text{ minutes} = 120\\text{ seconds}}$.\n\nNow leave the units out: ${24:120}$.\n\nThe highest common factor of the numbers is $24$, so divide both numbers by $24$.\n\n${24 \\div 24 = 1}$, ${120 \\div 24 = 5}$\n\n${24:120}$ simplifies to **${1:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "time", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un09-seconds-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${1\\text{ minute} : 25\\text{ seconds}}$.",
+      "answer_key": {
+        "accepted": ["12:5"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1\\text{ minute} = 60\\text{ seconds}}$.\n\nNow leave the units out: ${60:25}$.\n\nThe highest common factor of the numbers is $5$, so divide both numbers by $5$.\n\n${60 \\div 5 = 12}$, ${25 \\div 5 = 5}$\n\n${60:25}$ simplifies to **${12:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "time", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un10-days-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${3\\text{ days} : 16\\text{ hours}}$.",
+      "answer_key": {
+        "accepted": ["9:2"]
+      },
+      "solution_md": "First write the quantities in the same units: ${3\\text{ days} = 72\\text{ hours}}$.\n\nNow leave the units out: ${72:16}$.\n\nThe highest common factor of the numbers is $8$, so divide both numbers by $8$.\n\n${72 \\div 8 = 9}$, ${16 \\div 8 = 2}$\n\n${72:16}$ simplifies to **${9:2}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "time", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un11-months-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${9\\text{ months} : 2\\text{ years}}$.",
+      "answer_key": {
+        "accepted": ["3:8"]
+      },
+      "solution_md": "First write the quantities in the same units: ${2\\text{ years} = 24\\text{ months}}$.\n\nNow leave the units out: ${9:24}$.\n\nThe highest common factor of the numbers is $3$, so divide both numbers by $3$.\n\n${9 \\div 3 = 3}$, ${24 \\div 3 = 8}$\n\n${9:24}$ simplifies to **${3:8}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "time", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un12-days-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${2\\text{ days} : 30\\text{ hours}}$.",
+      "answer_key": {
+        "accepted": ["8:5"]
+      },
+      "solution_md": "First write the quantities in the same units: ${2\\text{ days} = 48\\text{ hours}}$.\n\nNow leave the units out: ${48:30}$.\n\nThe highest common factor of the numbers is $6$, so divide both numbers by $6$.\n\n${48 \\div 6 = 8}$, ${30 \\div 6 = 5}$\n\n${48:30}$ simplifies to **${8:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "time", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un13-hours-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio of $1$ hour $15$ minutes to $45$ minutes.",
+      "answer_key": {
+        "accepted": ["5:3"]
+      },
+      "solution_md": "Write both times in minutes: ${60 + 15 = 75}$ minutes.\n\nThe ratio is ${75:45}$.\n\nThe highest common factor of the numbers is $15$, so divide both numbers by $15$.\n\n${75 \\div 15 = 5}$, ${45 \\div 15 = 3}$\n\n${75:45}$ simplifies to **${5:3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "time", "multi-step", "ratio", "different units"]
+    },
+    {
+      "ref": "un14-hours-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio of $1$ hour $20$ minutes to $50$ minutes.",
+      "answer_key": {
+        "accepted": ["8:5"]
+      },
+      "solution_md": "Write both times in minutes: ${60 + 20 = 80}$ minutes.\n\nThe ratio is ${80:50}$.\n\nThe highest common factor of the numbers is $10$, so divide both numbers by $10$.\n\n${80 \\div 10 = 8}$, ${50 \\div 10 = 5}$\n\n${80:50}$ simplifies to **${8:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "time", "multi-step", "ratio", "different units"]
+    },
+    {
+      "ref": "un15-hours-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio of $2\\frac{1}{2}$ hours to $40$ minutes.",
+      "answer_key": {
+        "accepted": ["15:4"]
+      },
+      "solution_md": "Write both times in minutes: ${2 \\times 60 + 30 = 150}$ minutes.\n\nThe ratio is ${150:40}$.\n\nThe highest common factor of the numbers is $10$, so divide both numbers by $10$.\n\n${150 \\div 10 = 15}$, ${40 \\div 10 = 4}$\n\n${150:40}$ simplifies to **${15:4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "time", "multi-step", "ratio", "different units"]
+    },
+    {
+      "ref": "un16-three-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${400\\text{ m} : 1\\text{ km} : 600\\text{ m}}$.",
+      "answer_key": {
+        "accepted": ["2:5:3"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1\\text{ km} = 1000\\text{ m}}$.\n\nNow leave the units out: ${400:1000:600}$.\n\nThe highest common factor of the numbers is $200$, so divide all three numbers by $200$.\n\n${400 \\div 200 = 2}$, ${1000 \\div 200 = 5}$, ${600 \\div 200 = 3}$\n\n${400:1000:600}$ simplifies to **${2:5:3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un17-three-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${30\\text{ cm} : 1\\text{ m} : 0.8\\text{ m}}$.",
+      "answer_key": {
+        "accepted": ["3:10:8"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1\\text{ m} = 100\\text{ cm}}$, ${0.8\\text{ m} = 80\\text{ cm}}$.\n\nNow leave the units out: ${30:100:80}$.\n\nThe highest common factor of the numbers is $10$, so divide all three numbers by $10$.\n\n${30 \\div 10 = 3}$, ${100 \\div 10 = 10}$, ${80 \\div 10 = 8}$\n\n${30:100:80}$ simplifies to **${3:10:8}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un18-three-3",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${250\\text{ ml} : 1\\text{ litre} : 1.5\\text{ litres}}$.",
+      "answer_key": {
+        "accepted": ["1:4:6"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1\\text{ litre} = 1000\\text{ ml}}$, ${1.5\\text{ litres} = 1500\\text{ ml}}$.\n\nNow leave the units out: ${250:1000:1500}$.\n\nThe highest common factor of the numbers is $250$, so divide all three numbers by $250$.\n\n${250 \\div 250 = 1}$, ${1000 \\div 250 = 4}$, ${1500 \\div 250 = 6}$\n\n${250:1000:1500}$ simplifies to **${1:4:6}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un19-money-1",
+      "type": "exact",
+      "stem_md": "Three snacks cost $1.50$ pounds, $75$ piastres and $3$ pounds. Write the three prices as a ratio in its simplest form, in the same order. ($1$ pound is $100$ piastres.)",
+      "answer_key": {
+        "accepted": ["2:1:4"]
+      },
+      "solution_md": "Write every price in piastres: ${150:75:300}$.\n\nThe highest common factor of the numbers is $75$, so divide all three numbers by $75$.\n\n${150 \\div 75 = 2}$, ${75 \\div 75 = 1}$, ${300 \\div 75 = 4}$\n\n${150:75:300}$ simplifies to **${2:1:4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "money", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un20-money-2",
+      "type": "exact",
+      "stem_md": "Three snacks cost $60$ piastres, $2$ pounds and $1.20$ pounds. Write the three prices as a ratio in its simplest form, in the same order. ($1$ pound is $100$ piastres.)",
+      "answer_key": {
+        "accepted": ["3:10:6"]
+      },
+      "solution_md": "Write every price in piastres: ${60:200:120}$.\n\nThe highest common factor of the numbers is $20$, so divide all three numbers by $20$.\n\n${60 \\div 20 = 3}$, ${200 \\div 20 = 10}$, ${120 \\div 20 = 6}$\n\n${60:200:120}$ simplifies to **${3:10:6}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "money", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un21-money-3",
+      "type": "exact",
+      "stem_md": "Three snacks cost $4$ pounds, $50$ piastres and $2.50$ pounds. Write the three prices as a ratio in its simplest form, in the same order. ($1$ pound is $100$ piastres.)",
+      "answer_key": {
+        "accepted": ["8:1:5"]
+      },
+      "solution_md": "Write every price in piastres: ${400:50:250}$.\n\nThe highest common factor of the numbers is $50$, so divide all three numbers by $50$.\n\n${400 \\div 50 = 8}$, ${50 \\div 50 = 1}$, ${250 \\div 50 = 5}$\n\n${400:50:250}$ simplifies to **${8:1:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "money", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un22-first-step-1",
+      "type": "mcq",
+      "stem_md": "Mahmoud and Omar simplify the ratio ${8\\text{ mm} : 2\\text{ cm}}$. Mahmoud first changes $2$ cm into $20$ mm. Omar first changes $8$ mm into $0.8$ cm. Who has the better first step, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar, because the numbers are smaller."
+        },
+        {
+          "id": "b",
+          "text_md": "Mahmoud, because both numbers are whole and easier to divide."
+        },
+        {
+          "id": "c",
+          "text_md": "Mahmoud, because Omar changed the unit wrongly."
+        },
+        {
+          "id": "d",
+          "text_md": "Neither: the units should stay different."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Both changes are correct, so both would reach the same answer. Mahmoud gets ${8:20}$, with whole numbers. Omar gets a decimal, which needs one more step.\n\nThe highest common factor of the numbers is $4$, so divide both numbers by $4$.\n\n${8 \\div 4 = 2}$, ${20 \\div 4 = 5}$\n\n${8:20}$ simplifies to **${2:5}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un23-first-step-2",
+      "type": "mcq",
+      "stem_md": "Hadeer and Youssef simplify the ratio ${300\\text{ g} : 2\\text{ kg}}$. Hadeer first changes $2$ kg into $2000$ g. Youssef first changes $300$ g into $0.3$ kg. Who has the better first step, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef, because the numbers are smaller."
+        },
+        {
+          "id": "b",
+          "text_md": "Hadeer, because Youssef changed the unit wrongly."
+        },
+        {
+          "id": "c",
+          "text_md": "Neither: the units should stay different."
+        },
+        {
+          "id": "d",
+          "text_md": "Hadeer, because both numbers are whole and easier to divide."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Both changes are correct, so both would reach the same answer. Hadeer gets ${300:2000}$, with whole numbers. Youssef gets a decimal, which needs one more step.\n\nThe highest common factor of the numbers is $100$, so divide both numbers by $100$.\n\n${300 \\div 100 = 3}$, ${2000 \\div 100 = 20}$\n\n${300:2000}$ simplifies to **${3:20}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un24-first-step-3",
+      "type": "mcq",
+      "stem_md": "Nadeen and Yassin simplify the ratio ${20\\text{ cm} : 3\\text{ m}}$. Nadeen first changes $3$ m into $300$ cm. Yassin first changes $20$ cm into $0.2$ m. Who has the better first step, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nadeen, because both numbers are whole and easier to divide."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassin, because the numbers are smaller."
+        },
+        {
+          "id": "c",
+          "text_md": "Nadeen, because Yassin changed the unit wrongly."
+        },
+        {
+          "id": "d",
+          "text_md": "Neither: the units should stay different."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Both changes are correct, so both would reach the same answer. Nadeen gets ${20:300}$, with whole numbers. Yassin gets a decimal, which needs one more step.\n\nThe highest common factor of the numbers is $20$, so divide both numbers by $20$.\n\n${20 \\div 20 = 1}$, ${300 \\div 20 = 15}$\n\n${20:300}$ simplifies to **${1:15}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un25-claim-1",
+      "type": "mcq",
+      "stem_md": "A cake recipe uses $300$ g of sugar and $1.2$ kg of flour. Eslam says, \"The ratio of sugar to flour is ${4:1}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Eslam is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Eslam is wrong: the ratio of sugar to flour is ${250:1}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Eslam is wrong: the ratio of sugar to flour is ${1:4}$."
+        },
+        {
+          "id": "d",
+          "text_md": "It is not possible to write this ratio, because the units are different."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Write both quantities in the same units: $1.2$ kg is $1200$ g.\n\nThe ratio of sugar to flour is ${300:1200}$.\n\nThe highest common factor of the numbers is $300$, so divide both numbers by $300$.\n\n${300 \\div 300 = 1}$, ${1200 \\div 300 = 4}$\n\n${300:1200}$ simplifies to **${1:4}$**.\n\nEslam wrote the numbers in the wrong order.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un26-claim-2",
+      "type": "mcq",
+      "stem_md": "A drink is made with $400$ ml of mango juice and $1.2$ litres of water. Layla says, \"The ratio of mango juice to water is ${3:1}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Layla is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Layla is wrong: the ratio of mango juice to water is ${1:3}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Layla is wrong: the ratio of mango juice to water is ${1000:3}$."
+        },
+        {
+          "id": "d",
+          "text_md": "It is not possible to write this ratio, because the units are different."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Write both quantities in the same units: $1.2$ litres is $1200$ ml.\n\nThe ratio of mango juice to water is ${400:1200}$.\n\nThe highest common factor of the numbers is $400$, so divide both numbers by $400$.\n\n${400 \\div 400 = 1}$, ${1200 \\div 400 = 3}$\n\n${400:1200}$ simplifies to **${1:3}$**.\n\nLayla wrote the numbers in the wrong order.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un27-claim-3",
+      "type": "mcq",
+      "stem_md": "A baker mixes $350$ g of butter with $1.75$ kg of dates. Mohamed says, \"The ratio of butter to dates is ${5:1}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mohamed is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Mohamed is wrong: the ratio of butter to dates is ${200:1}$."
+        },
+        {
+          "id": "c",
+          "text_md": "It is not possible to write this ratio, because the units are different."
+        },
+        {
+          "id": "d",
+          "text_md": "Mohamed is wrong: the ratio of butter to dates is ${1:5}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Write both quantities in the same units: $1.75$ kg is $1750$ g.\n\nThe ratio of butter to dates is ${350:1750}$.\n\nThe highest common factor of the numbers is $350$, so divide both numbers by $350$.\n\n${350 \\div 350 = 1}$, ${1750 \\div 350 = 5}$\n\n${350:1750}$ simplifies to **${1:5}$**.\n\nMohamed wrote the numbers in the wrong order.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un28-one-each-1",
+      "type": "numeric",
+      "stem_md": "Four bowls hold $1.4$ litres and three jars hold $960$ ml. How many more ml does one bowl hold than one jar?",
+      "answer_key": {
+        "value": 30,
+        "units": ["ml"]
+      },
+      "solution_md": "Write both amounts in ml: $1400$ ml and $960$ ml. Then divide to find one of each.\n\nOne bowl: ${1400 \\div 4 = 350}$ ml\n\nOne jar: ${960 \\div 3 = 320}$ ml\n\n${350 - 320 = 30}$, so one bowl holds **$30$ ml** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "comparing", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un29-one-each-2",
+      "type": "numeric",
+      "stem_md": "Five boxes of dates have a mass of $2.1$ kg and two boxes of figs have a mass of $900$ g. How many more grams is one box of figs than one box of dates?",
+      "answer_key": {
+        "value": 30,
+        "units": ["g"]
+      },
+      "solution_md": "Write both amounts in g: $2100$ g and $900$ g. Then divide to find one of each.\n\nOne box of dates: ${2100 \\div 5 = 420}$ g\n\nOne box of figs: ${900 \\div 2 = 450}$ g\n\n${450 - 420 = 30}$, so one box of figs weighs **$30$ g** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "comparing", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "un30-one-each-3",
+      "type": "numeric",
+      "stem_md": "Six tiles in a row have a total length of $1.5$ m. Four bricks in a row have a total length of $92$ cm. How many cm longer is one tile than one brick?",
+      "answer_key": {
+        "value": 2,
+        "units": ["cm"]
+      },
+      "solution_md": "Write both amounts in cm: $150$ cm and $92$ cm. Then divide to find one of each.\n\nOne tile: ${150 \\div 6 = 25}$ cm\n\nOne brick: ${92 \\div 4 = 23}$ cm\n\n${25 - 23 = 2}$, so one tile is **$2$ cm** longer.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "comparing", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "x12-un-capacity-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${350\\text{ ml} : 2.8\\text{ litres}}$.",
+      "answer_key": {
+        "accepted": ["1:8"]
+      },
+      "solution_md": "First write the quantities in the same units: ${2.8\\text{ litres} = 2800\\text{ ml}}$.\n\nNow leave the units out: ${350:2800}$.\n\nThe highest common factor of the numbers is $350$, so divide both numbers by $350$.\n\n${350 \\div 350 = 1}$, ${2800 \\div 350 = 8}$\n\n${350:2800}$ simplifies to **${1:8}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "x12-un-mass-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${650\\text{ g} : 2.6\\text{ kg}}$.",
+      "answer_key": {
+        "accepted": ["1:4"]
+      },
+      "solution_md": "First write the quantities in the same units: ${2.6\\text{ kg} = 2600\\text{ g}}$.\n\nNow leave the units out: ${650:2600}$.\n\nThe highest common factor of the numbers is $650$, so divide both numbers by $650$.\n\n${650 \\div 650 = 1}$, ${2600 \\div 650 = 4}$\n\n${650:2600}$ simplifies to **${1:4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "x12-un-three-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${1.2\\text{ m} : 80\\text{ cm} : 2\\text{ m}}$.",
+      "answer_key": {
+        "accepted": ["3:2:5"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1.2\\text{ m} = 120\\text{ cm}}$, ${2\\text{ m} = 200\\text{ cm}}$.\n\nNow leave the units out: ${120:80:200}$.\n\nThe highest common factor of the numbers is $40$, so divide all three numbers by $40$.\n\n${120 \\div 40 = 3}$, ${80 \\div 40 = 2}$, ${200 \\div 40 = 5}$\n\n${120:80:200}$ simplifies to **${3:2:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "x12-un-three-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio ${1.5\\text{ kg} : 900\\text{ g} : 3\\text{ kg}}$.",
+      "answer_key": {
+        "accepted": ["5:3:10"]
+      },
+      "solution_md": "First write the quantities in the same units: ${1.5\\text{ kg} = 1500\\text{ g}}$, ${3\\text{ kg} = 3000\\text{ g}}$.\n\nNow leave the units out: ${1500:900:3000}$.\n\nThe highest common factor of the numbers is $300$, so divide all three numbers by $300$.\n\n${1500 \\div 300 = 5}$, ${900 \\div 300 = 3}$, ${3000 \\div 300 = 10}$\n\n${1500:900:3000}$ simplifies to **${5:3:10}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "x12-un-time-1",
+      "type": "exact",
+      "stem_md": "Simplify the ratio of $1$ hour $45$ minutes to $75$ minutes.",
+      "answer_key": {
+        "accepted": ["7:5"]
+      },
+      "solution_md": "Write both times in minutes: ${60 + 45 = 105}$ minutes.\n\nThe ratio is ${105:75}$.\n\nThe highest common factor of the numbers is $15$, so divide both numbers by $15$.\n\n${105 \\div 15 = 7}$, ${75 \\div 15 = 5}$\n\n${105:75}$ simplifies to **${7:5}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "time", "multi-step", "ratio", "different units"]
+    },
+    {
+      "ref": "x12-un-time-2",
+      "type": "exact",
+      "stem_md": "Simplify the ratio of $1$ hour $10$ minutes to $42$ minutes.",
+      "answer_key": {
+        "accepted": ["5:3"]
+      },
+      "solution_md": "Write both times in minutes: ${60 + 10 = 70}$ minutes.\n\nThe ratio is ${70:42}$.\n\nThe highest common factor of the numbers is $14$, so divide both numbers by $14$.\n\n${70 \\div 14 = 5}$, ${42 \\div 14 = 3}$\n\n${70:42}$ simplifies to **${5:3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "time", "multi-step", "ratio", "different units"]
+    },
+    {
+      "ref": "x12-un-one-each-1",
+      "type": "numeric",
+      "stem_md": "Three bottles hold $2.25$ litres and five cartons hold $3500$ ml. How many more ml does one bottle hold than one carton?",
+      "answer_key": {
+        "value": 50,
+        "units": ["ml"]
+      },
+      "solution_md": "Write both amounts in ml: $2250$ ml and $3500$ ml. Then divide to find one of each.\n\nOne bottle: ${2250 \\div 3 = 750}$ ml\n\nOne carton: ${3500 \\div 5 = 700}$ ml\n\n${750 - 700 = 50}$, so one bottle holds **$50$ ml** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "comparing", "units", "ratio", "different units"]
+    },
+    {
+      "ref": "x12-un-one-each-2",
+      "type": "numeric",
+      "stem_md": "Four bags of rice have a mass of $3.4$ kg and three bags of lentils have a mass of $2400$ g. How many more grams is one bag of rice than one bag of lentils?",
+      "answer_key": {
+        "value": 50,
+        "units": ["g"]
+      },
+      "solution_md": "Write both amounts in g: $3400$ g and $2400$ g. Then divide to find one of each.\n\nOne bag of rice: ${3400 \\div 4 = 850}$ g\n\nOne bag of lentils: ${2400 \\div 3 = 800}$ g\n\n${850 - 800 = 50}$, so one bag of rice weighs **$50$ g** more.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "comparing", "units", "ratio", "different units"]
+    }
+  ],
+  "quiz": {
+    "title": "Ratios with different units: practice",
+    "questions": [
+      {
+        "ref": "un01-length-1",
+        "marks": 2,
+        "slot": 1
+      },
+      {
+        "ref": "un02-length-2",
+        "marks": 2,
+        "slot": 1
+      },
+      {
+        "ref": "un03-length-3",
+        "marks": 2,
+        "slot": 1
+      },
+      {
+        "ref": "un04-mass-1",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "un05-capacity-1",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "un06-mass-2",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "un07-seconds-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "un08-seconds-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "un09-seconds-3",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "un10-days-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "un11-months-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "un12-days-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "un13-hours-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "un14-hours-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "un15-hours-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "un16-three-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "un17-three-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "un18-three-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "un19-money-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "un20-money-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "un21-money-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "un22-first-step-1",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "un23-first-step-2",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "un24-first-step-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "un25-claim-1",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "un26-claim-2",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "un27-claim-3",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "un28-one-each-1",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "un29-one-each-2",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "un30-one-each-3",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
+}

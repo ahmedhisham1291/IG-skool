@@ -1,5 +1,10 @@
 # Sharing in a ratio
 
-One-topic lesson L8-12.2a (docs/adr/0112), shown as coming soon (docs/adr/0117): Share an amount in a given ratio.
+One-topic lesson L8-12.2a (docs/adr/0112): Share an amount in a given ratio.
 
-Its quiz, notes, common mistakes, video and lab come later. With a quiz of at least 3 questions, remove `coming_soon` from pack.json.
+- Notes: a revision card, and 3 common mistakes.
+- Quiz: 10 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 30 questions, all written for it.
+- Chapter exam: 8 bank questions of this lesson in 4 slots of the chapter's `unit-test.json`.
+- No video or lab yet: they come in a later work item.
+
+All questions, solutions and texts are our own work.
