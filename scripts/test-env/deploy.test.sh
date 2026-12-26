@@ -17,7 +17,7 @@ deploy=$(line_of 'supabase functions deploy')
 count=$(node --input-type=module -e "import { functionNames } from './tooling/functions-deploy/vendor.mjs'; console.log(functionNames().length)")
 check 'applies the migrations' test -n "$push"
 check 'deploys the functions after the migrations' test -n "$deploy" -a "${push:-0}" -lt "${deploy:-0}"
-check 'deploys every function (none named)' grep -qE -- "deploy answer-question .*weekly-report --remote" <<<"$out"
+check 'deploys every function (none named)' grep -qE -- "deploy admin-create-kid .*weekly-report --remote" <<<"$out"
 check 'reports the commit and the count' grep -qF -- "commit dry-run-commit, $count functions deployed" <<<"$out"
 # Deploy-only: no secrets, no Vault, no auth settings, no seed, no admin.
 check 'sets no secret and no auth setting' bash -c '! grep -qE -- "(POST|PATCH|PUT|DELETE) [^ ]*/(secrets|config/auth)" <<<"$1"' _ "$out"

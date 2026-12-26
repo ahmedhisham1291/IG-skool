@@ -22,6 +22,7 @@ import type {
   GuardRequest,
   KidCodeMatch,
   KidSession,
+  NewKidRecord,
   KidSignInRecord,
   NewAuthUser,
   Profile,
@@ -97,6 +98,7 @@ export class FakeWorld implements Store, AuthAdmin {
     ['free_period', true],
     ['feature.whatsapp_codes', true],
     ['feature.teachers', true],
+    ['feature.parent_invites', true],
     ['consent.guardian', { version: 'v1', text: 'I am the guardian and I agree.' }],
   ]);
   consents: Consent[] = [];
@@ -199,7 +201,7 @@ export class FakeWorld implements Store, AuthAdmin {
     if (this.failing.has('updateProfile')) return Promise.reject(new Error('profiles.update'));
     const p = this.profiles.get(id);
     const hasKids = [...this.profiles.values()].some((k) => k.role === 'kid' && k.parent_id === id);
-    if (p?.role === 'parent' && patch.role && patch.role !== 'parent' && hasKids)
+    if (p && patch.role && patch.role !== p.role && hasKids)
       return Promise.reject(new AppError('conflict'));
     if (p) this.profiles.set(id, { ...p, ...patch });
     return Promise.resolve();
@@ -208,8 +210,32 @@ export class FakeWorld implements Store, AuthAdmin {
     const value = this.settings.get('consent.guardian') as { version?: string } | undefined;
     return Promise.resolve(value?.version ?? null);
   }
-  insertConsent(consent: Omit<Consent, 'id' | 'accepted_at'>) {
-    this.consents.push({ id: newId(), accepted_at: this.clock.toISOString(), ...consent });
+  recordNewKid(kid: NewKidRecord) {
+    const profile = this.profiles.get(kid.kid_id)!;
+    const parent_id = profile.parent_id!;
+    const own = parent_id === kid.by;
+    profile.school_year = kid.school_year;
+    this.consents.push({
+      id: newId(),
+      accepted_at: this.clock.toISOString(),
+      parent_id,
+      kid_id: kid.kid_id,
+      text_version: kid.consent_text_version,
+      method: own ? 'parent' : 'admin',
+      recorded_by: own ? null : kid.by,
+    });
+    this.auditLog.push({
+      actor_id: kid.by,
+      action: own ? 'kid.create' : 'kid.create_for_parent',
+      entity: 'profiles',
+      entity_id: kid.kid_id,
+      data: {
+        consent_text_version: kid.consent_text_version,
+        school_year: kid.school_year,
+        ...(own ? {} : { parent_id }),
+      },
+    });
+    if (!own) this.events.push({ kind: 'kid_added', entity_id: kid.kid_id });
     return Promise.resolve();
   }
   getKidSession(kidId: string) {
@@ -228,20 +254,31 @@ export class FakeWorld implements Store, AuthAdmin {
     this.codes = this.codes.filter((c) => !(c.kid_id === kidId && !c.used_at));
     return Promise.resolve();
   }
-  async issueCode(kidId: string, parentId: string, codeHash: string) {
+  async issueCode(kidId: string, by: string, codeHash: string) {
     const now = this.clock.getTime();
+    const clash = this.codes.some(
+      (c) => c.kid_id !== kidId && !c.used_at && c.code_hash === codeHash,
+    );
+    if (clash) return null;
     await this.cancelKidCodes(kidId);
     this.codes = this.codes.filter((c) => Date.parse(c.expires_at) >= now - 86_400_000);
-    if (this.codes.some((c) => !c.used_at && c.code_hash === codeHash)) return null;
     const expires_at = new Date(now + CODE_TTL_MS).toISOString();
     this.codes.push({
       id: newId(),
       kid_id: kidId,
-      created_by: parentId,
+      created_by: by,
       code_hash: codeHash,
       expires_at,
       used_at: null,
     });
+    const own = this.profiles.get(kidId)?.parent_id === by;
+    this.auditLog.push({
+      actor_id: by,
+      action: own ? 'device_code.create' : 'device_code.create_for_parent',
+      entity: 'profiles',
+      entity_id: kidId,
+    });
+    if (!own) this.events.push({ kind: 'kid_code_made', entity_id: kidId });
     return expires_at;
   }
   /** The kid and the parent are active, as find_kid_code() and complete_kid_sign_in() check. */
@@ -249,7 +286,7 @@ export class FakeWorld implements Store, AuthAdmin {
     const kid = this.profiles.get(kidId);
     const parent = kid?.parent_id ? this.profiles.get(kid.parent_id) : undefined;
     if (!kid || kid.role !== 'kid' || kid.deactivated_at) return null;
-    if (!parent || parent.role !== 'parent' || parent.deactivated_at) return null;
+    if (!parent || !['parent', 'admin'].includes(parent.role) || parent.deactivated_at) return null;
     return kid;
   }
   private live(c: FakeCode): boolean {
@@ -258,12 +295,14 @@ export class FakeWorld implements Store, AuthAdmin {
   findKidCode(codeHash: string): Promise<KidCodeMatch | null> {
     const row = this.codes.find((c) => c.code_hash === codeHash && this.live(c));
     const kid = row ? this.familyActive(row.kid_id) : null;
-    if (!row || !kid || kid.parent_id !== row.created_by) return Promise.resolve(null);
+    const maker = this.profiles.get(row?.created_by ?? '');
+    if (!row || !kid?.parent_id || !maker || maker.deactivated_at) return Promise.resolve(null);
+    if (kid.parent_id !== maker.id && maker.role !== 'admin') return Promise.resolve(null);
     return Promise.resolve({
       code_id: row.id,
       kid_id: kid.id,
       kid_first_name: kid.display_name,
-      parent_id: row.created_by,
+      parent_id: kid.parent_id,
     });
   }
   useKidCode(codeId: string, kidId: string) {
@@ -343,8 +382,9 @@ export class FakeWorld implements Store, AuthAdmin {
     const siblings = [...this.profiles.values()].filter(
       (p) => p.role === 'kid' && m.role === 'kid' && p.parent_id === m.parent_id,
     );
+    const limited = this.profiles.get(m.parent_id ?? '')?.role !== 'admin';
     const max = this.settings.get('family.max_kids');
-    if (siblings.length >= (typeof max === 'number' ? max : MAX_KIDS_PER_FAMILY)) {
+    if (limited && siblings.length >= (typeof max === 'number' ? max : MAX_KIDS_PER_FAMILY)) {
       return Promise.reject(new Error('Database error creating new user'));
     }
     this.created.push({ ...user });
@@ -401,7 +441,12 @@ export class FakeWorld implements Store, AuthAdmin {
     const id = [...this.emails].find(([, e]) => e.toLowerCase() === email.toLowerCase())?.[0];
     if (!id) return Promise.resolve(null);
     const role = this.profiles.get(id)?.role ?? null;
-    return Promise.resolve({ id, role, confirmed: !this.unconfirmed.has(id) });
+    return Promise.resolve({
+      id,
+      role,
+      confirmed: !this.unconfirmed.has(id),
+      invited: this.invited.includes(email.toLowerCase()),
+    });
   }
   /** A user who signed up or was made elsewhere and has not confirmed the email yet. */
   addUnconfirmed(email: string, role: Role): string {

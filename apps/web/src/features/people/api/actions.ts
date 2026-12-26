@@ -4,18 +4,23 @@
 // the caller, and calls the SQL function or Edge Function that enforces the same rules and
 // writes audit_log.
 
-import { inviteTeacherResponse, resetTwoStepResponse } from '@ig-skool/shared';
+import {
+  inviteParentResponse,
+  inviteTeacherResponse,
+  resetTwoStepResponse,
+} from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 
 import { staffClient } from '@/lib/data/staff-client';
+import { env } from '@/lib/env';
 import { failureOf, fromDbError, ok, type ActionResult } from '@/lib/results';
 import { callFunction } from '@/lib/supabase/functions';
 import { PEOPLE_PATH } from '../model/filters';
 import {
-  inviteTeacherSchema,
+  invitePersonSchema,
   personIdSchema,
   setDeactivatedSchema,
-  type InviteTeacherInput,
+  type InvitePersonInput,
   type PersonIdInput,
   type SetDeactivatedInput,
 } from '../model/schemas';
@@ -44,9 +49,9 @@ export async function setDeactivated(input: SetDeactivatedInput): Promise<Action
 
 /** Invite a teacher by email (review E-5). invite-teacher makes the account and sends the link. */
 export async function inviteTeacher(
-  input: InviteTeacherInput,
+  input: InvitePersonInput,
 ): Promise<ActionResult<{ userId: string }>> {
-  const parsed = inviteTeacherSchema.safeParse(input);
+  const parsed = invitePersonSchema.safeParse(input);
   if (!parsed.success) return badRequest;
   try {
     const { supabase } = await staffClient(['admin']);
@@ -63,7 +68,7 @@ export async function inviteTeacher(
   }
 }
 
-/** Send a pending teacher's invite again. Auth re-sends the invite of a user who never signed in. */
+/** Send the invite of a pending teacher or parent again. Auth re-sends the invite of a user who never signed in. */
 export async function resendInvite(input: PersonIdInput): Promise<ActionResult> {
   const parsed = personIdSchema.safeParse(input);
   if (!parsed.success) return badRequest;
@@ -72,15 +77,15 @@ export async function resendInvite(input: PersonIdInput): Promise<ActionResult> 
     const { data, error } = await supabase.rpc('admin_people', { p_id: parsed.data.userId });
     if (error) throw fromDbError('people: admin_people', error);
     const person = data?.[0] ? toPerson(data[0]) : null;
-    if (!person?.email || person.role !== 'teacher' || !person.invitePending) {
+    const role = person?.role;
+    if (!person?.email || !person.invitePending || (role !== 'teacher' && role !== 'parent')) {
       return { ok: false, code: 'conflict' };
     }
-    await callFunction(
-      supabase,
-      'invite-teacher',
-      { email: person.email, display_name: person.displayName || person.email },
-      inviteTeacherResponse,
-    );
+    if (role === 'parent' && !env.parentWeb) return { ok: false, code: 'feature_off' };
+    const body = { email: person.email, display_name: person.displayName || person.email };
+    if (role === 'parent')
+      await callFunction(supabase, 'invite-parent', body, inviteParentResponse);
+    else await callFunction(supabase, 'invite-teacher', body, inviteTeacherResponse);
     refresh();
     return ok(undefined);
   } catch (error) {

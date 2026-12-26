@@ -70,6 +70,11 @@ export const main: Shot[] = [
   { name: '51-parent-attempts', path: '/gallery/parent-attempts' },
   { name: '52-parent-empty', path: '/gallery/parent-empty' },
   { name: '53-parent-plan', path: '/gallery/plan-free' },
+  { name: '55-invite-parent', path: '/gallery/people-invite-parent' },
+  { name: '56-add-child', path: '/gallery/people-add-child' },
+  { name: '57-parent-invited', path: '/gallery/person-parent-invited' },
+  { name: '58-child-code', path: '/gallery/person-kid-code' },
+  { name: '59-own-children', path: '/gallery/person-own-children' },
 ];
 
 export const states: Shot[] = [
@@ -144,6 +149,9 @@ export const states: Shot[] = [
     viewport: phone,
     fullPage: true,
   },
+  { name: 'people-phone', path: '/gallery/people', viewport: phone },
+  { name: 'person-add-child-phone', path: '/gallery/person-add-child', viewport: phone },
+  { name: 'person-kid-code-phone', path: '/gallery/person-kid-code', viewport: phone },
   { name: 'people-empty', path: '/gallery/people-empty' },
   { name: 'people-loading', path: '/gallery/people-loading' },
   { name: 'people-invite-taken', path: '/gallery/people-invite-taken' },

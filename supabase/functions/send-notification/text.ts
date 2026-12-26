@@ -22,7 +22,7 @@ function kidName(r: Recipient): string {
   return r.kid_first_name?.trim() || 'Your child';
 }
 
-function textFor(ctx: EventContext, r: Recipient): { title: string; body: string } {
+function textFor(app: string, ctx: EventContext, r: Recipient): { title: string; body: string } {
   const forParent = r.recipient === 'parent';
   switch (ctx.kind) {
     case 'lesson_published':
@@ -51,6 +51,16 @@ function textFor(ctx: EventContext, r: Recipient): { title: string; body: string
     }
     case 'kid_signed_in':
       return { title: 'New device', body: `${kidName(r)} signed in on a new device.` };
+    case 'kid_added':
+      return {
+        title: 'Child added',
+        body: `An administrator of ${app} added ${kidName(r)} to your account.`,
+      };
+    case 'kid_code_made':
+      return {
+        title: 'Sign-in code',
+        body: `An administrator of ${app} made a sign-in code for ${kidName(r)}. An unused code of yours stops working.`,
+      };
   }
 }
 
@@ -68,12 +78,15 @@ function dataFor(ctx: EventContext, r: Recipient): NotificationData {
         ...kid,
       };
     case 'kid_signed_in':
+    case 'kid_added':
+    case 'kid_code_made':
       return { kid_id: ctx.kid_id };
   }
 }
 
 /** One inbox row per recipient. The dedupe key makes a repeated event write nothing new. */
 export function buildNotifications(
+  app: string,
   event: NotificationEvent,
   ctx: EventContext,
   recipients: Recipient[],
@@ -86,7 +99,7 @@ export function buildNotifications(
     rows.push({
       user_id: r.user_id,
       kind: event.kind,
-      ...textFor(ctx, r),
+      ...textFor(app, ctx, r),
       data: dataFor(ctx, r),
       dedupe_key: `${event.kind}:${event.entity_id}`,
     });

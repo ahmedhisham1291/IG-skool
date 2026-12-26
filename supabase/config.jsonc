@@ -505,6 +505,7 @@
   // function verifies that signature itself. The scheduled functions take the cron secret
   // instead (functions/_shared/scheduled.ts).
   "functions": {
+    "admin-create-kid": { "import_map": "./functions/deno.json" },
     "answer-question": { "import_map": "./functions/deno.json" },
     "attachment-url": { "import_map": "./functions/deno.json" },
     "billing-intent": { "import_map": "./functions/deno.json" },
@@ -518,6 +519,7 @@
     // health is called by an uptime monitor without a session (functions/health/logic.ts).
     "health": { "import_map": "./functions/deno.json", "verify_jwt": false },
     "image-url": { "import_map": "./functions/deno.json" },
+    "invite-parent": { "import_map": "./functions/deno.json" },
     "invite-teacher": { "import_map": "./functions/deno.json" },
     // kid-sign-in is called with the publishable key and no session (the code is the key);
     // it checks Turnstile itself.

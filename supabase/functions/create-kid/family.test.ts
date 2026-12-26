@@ -1,7 +1,8 @@
 // create-kid and the family (adr 0085, 0127): the limit setting, no free week, and paid places.
 import assert from 'node:assert/strict';
+import { MAX_KIDS_PER_FAMILY } from '@ig-skool/shared';
 import { call, IDS, setup } from '../_shared/testing/fakes.ts';
-import { MAX_KIDS, spec } from './logic.ts';
+import { spec } from './logic.ts';
 
 const body = {
   first_name: 'Sara',
@@ -38,8 +39,11 @@ Deno.test('create-kid: the family.max_kids setting is MAX_KIDS_PER_FAMILY', asyn
   const sql = await Deno.readTextFile(
     new URL('../../migrations/20261226210000_family_of_ten_no_free_week.sql', import.meta.url),
   );
-  assert.match(sql, new RegExp(`value = '${MAX_KIDS}'::jsonb where key = 'family.max_kids'`));
-  assert.match(sql, new RegExp(`^\\s+${MAX_KIDS}\\)$`, 'm'));
+  assert.match(
+    sql,
+    new RegExp(`value = '${MAX_KIDS_PER_FAMILY}'::jsonb where key = 'family.max_kids'`),
+  );
+  assert.match(sql, new RegExp(`^\\s+${MAX_KIDS_PER_FAMILY}\\)$`, 'm'));
 });
 
 Deno.test('create-kid: a new kid of a paying family gets its paid place at once', async () => {

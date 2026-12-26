@@ -8,7 +8,7 @@ abuseTests({
   body: { kid_id: IDS.kid1, first_name: 'Mariam' },
   goodToken: 'parent1:aal2',
   weakToken: 'parent1:aal1',
-  wrongRoleTokens: ['admin:aal2', 'teacher:aal2', 'editor:aal2', 'kid1:aal2'],
+  wrongRoleTokens: ['teacher:aal2', 'editor:aal2', 'kid1:aal2'],
 });
 
 Deno.test('update-kid: renames a kid', async () => {

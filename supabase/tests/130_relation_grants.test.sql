@@ -40,7 +40,6 @@ select set_eq(
     'class_members SELECT', 'class_members INSERT', 'class_members UPDATE', 'class_members DELETE',
     'classes SELECT', 'classes INSERT', 'classes UPDATE', 'classes DELETE',
     'consent_texts SELECT',
-    'consents SELECT',
     'entitlements SELECT',
     'family_billing SELECT',
     'kid_sessions SELECT',
@@ -82,6 +81,9 @@ select set_eq(
     'attempt_answers.attempt_id SELECT', 'attempt_answers.question_id SELECT',
     'attempt_answers.answer SELECT', 'attempt_answers.is_correct SELECT',
     'attempt_answers.marks_awarded SELECT', 'attempt_answers.answered_at SELECT',
+    -- Not recorded_by: which administrator recorded a consent is for the audit log only (adr 0130).
+    'consents.id SELECT', 'consents.parent_id SELECT', 'consents.kid_id SELECT',
+    'consents.text_version SELECT', 'consents.accepted_at SELECT', 'consents.method SELECT',
     'notifications.read_at UPDATE',
     'profiles.display_name UPDATE'
   ],

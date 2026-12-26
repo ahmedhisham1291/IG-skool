@@ -8,6 +8,7 @@ export const mockSettings: AdminSettings = {
     whatsapp_codes: false,
     attachments: true,
     teachers: false,
+    parent_invites: false,
     teacher_mode: true,
     mini_player: true,
     notifications: true,

@@ -124,7 +124,9 @@ async function storeEvent(
   const { notify } = deps;
   try {
     const ctx = await notify.eventContext(event);
-    const rows = ctx ? buildNotifications(event, ctx, await notify.audience(event)) : [];
+    const rows = ctx
+      ? buildNotifications(deps.appName, event, ctx, await notify.audience(event))
+      : [];
     const stored = rows.length > 0 ? await notify.insertNotifications(rows) : [];
     stats.notifications += stored.length;
     await notify.finishEvent(event.id, null, true);
