@@ -115,7 +115,7 @@
       s += at(c0 + 2.4, FC, [0.3, 1.2], 6, 0, `${C.h} cm`, 'start');
       s += at(c0 + 3.2, FC, [C.b, 0, C.l / 2], 12, 34, `${C.l} cm`, 'start');
       s += `<path d="${X.map((x) => `M ${x + 28} 600 H ${x + CW - 28}`).join(' ')}" stroke="${W.LINE}" stroke-width="3" opacity="${W.fadeIn(t, a1).toFixed(3)}"/>`;
-      s += w(a1, 0, 668, `right angle: ${A.h} cm and ${A.b} cm`, W.INK2, 44);
+      s += w(a1, 0, 668, `right angle: ${A.h} cm and ${A.b} cm`, W.INK2, 41);
       s += w(a2, 0, 772, `½ × ${A.h} × ${A.b} = ${A.area} cm²`);
       s += w(a3, 0, 880, `${A.area} × ${A.l} = ${A.volume} cm³`, W.GREEN_D, 62);
       s += w(b1, 1, 668, `½ × ${B.b} × ${B.h} = ${B.area} cm²`, W.INK, 48);

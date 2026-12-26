@@ -28,7 +28,7 @@
       const kA = 1 - W.fadeIn(t, m2 + 1.9, 0.3),
         kB = W.fadeIn(t, m2 + 2.2, 0.4);
       s += Camp.label(t, 0.4, F, [b / 2, 0], 0, 48, `${b} m`, 'plain', 54);
-      s += Camp.label(t, 0.4, F, [b, 0, l / 2], 84, 56, `${l} m`, 'plain', 54);
+      s += Camp.label(t, 0.4, F, [b, 0, l / 2], 38, 24, `${l} m`, 'plain', 54);
       const x = 1130;
       const L = (a, y, text, size, col = W.INK) => ink(t, a, x, y, text, J(size, col));
       s += Camp.card(1);

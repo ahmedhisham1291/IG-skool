@@ -101,6 +101,11 @@
         'green',
         56,
       );
+      s += HUD.timedPill(t, 540, 90, 'Volume: the space inside', tSl, {
+        size: 52,
+        tone: 'dark',
+        out: tRule - 0.2,
+      });
       s += Camp.card(1);
       const x = 1130;
       const L = (a, y, text, size, col = W.INK, out) =>
