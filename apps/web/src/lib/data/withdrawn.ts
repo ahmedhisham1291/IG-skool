@@ -5,7 +5,7 @@ export function withdrawnOf(row: {
   withdrawn_reason: string | null;
   withdrawn_on: string | null;
 }): Withdrawn | null {
-  return row.withdrawn_on === null || row.withdrawn_reason === null
-    ? null
-    : { reason: row.withdrawn_reason, date: row.withdrawn_on };
+  return row.withdrawn_on && row.withdrawn_reason
+    ? { reason: row.withdrawn_reason, date: row.withdrawn_on }
+    : null;
 }

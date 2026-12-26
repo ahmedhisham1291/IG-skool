@@ -31,16 +31,19 @@ function fail(error: { code?: string }): never {
 
 const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
 
+/** The sections with the lessons that count: not a withdrawn one (docs/adr/0129). */
+const counted = <L extends { withdrawn_on: string | null }, S extends { lessons: L[] }>(
+  sections: S[],
+) => sections.map((s) => ({ ...s, lessons: s.lessons.filter((l) => !l.withdrawn_on) }));
+
 /** Every subject in order, with its books and how many sections and lessons it holds. */
 export async function listSubjects(): Promise<SubjectSummary[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, school_year, position, published, sections(title, book, position, lessons(id))',
+      'id, slug, title, school_year, position, published, sections(title, book, position, lessons(id, withdrawn_on))',
     )
-    // A withdrawn lesson is not counted (docs/adr/0129).
-    .is('sections.lessons.withdrawn_on', null)
     .order('position')
     .order('created_at');
   if (error) fail(error);
@@ -51,8 +54,8 @@ export async function listSubjects(): Promise<SubjectSummary[]> {
     schoolYear: s.school_year,
     published: s.published,
     sectionCount: s.sections.length,
-    lessonCount: s.sections.reduce((sum, section) => sum + section.lessons.length, 0),
-    books: countBooks(s.sections),
+    lessonCount: counted(s.sections).reduce((sum, section) => sum + section.lessons.length, 0),
+    books: countBooks(counted(s.sections)),
   }));
 }
 
@@ -136,12 +139,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
     title: data.title,
     schoolYear: data.school_year,
     published: data.published,
-    books: countBooks(
-      data.sections.map((s) => ({
-        ...s,
-        lessons: s.lessons.filter((l) => l.withdrawn_on === null),
-      })),
-    ),
+    books: countBooks(counted(data.sections)),
     sections,
   };
 }
