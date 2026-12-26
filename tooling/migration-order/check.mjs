@@ -4,7 +4,9 @@
 //    deploys refuse a migration whose version sorts before the newest one already applied, while
 //    CI builds a fresh database in name order and stays green (docs/OPERATIONS.md, "Deploying
 //    server code"). New means: in supabase/migrations here, not on origin/main. It cannot see a
-//    migration that lands on main after this run: check again before merging.
+//    migration that lands on main after this run: check again before merging. When that happens
+//    all the same, recheck.mjs marks the open pull requests that main has overtaken, and main's
+//    own run fails while it holds a migration that arrived out of order.
 // 2. Merged migrations are never edited. Fails when a migration that main holds has different
 //    content here (white space included), was deleted or was renamed: the hosted databases have
 //    applied that name, so `db push` would skip an edit without a word. What main holds is read
@@ -44,7 +46,8 @@ export function earlyMigrations(here, onMain) {
  * after every file here that main also holds (the branch's own new files do not count): then it
  * landed on main after the branch was cut. One exception: a migration that reached main
  * sorting before a migration main already held may be renamed or deleted, since the deploys
- * refused it and no hosted database holds it (docs/OPERATIONS.md, "Migration order").
+ * refused it and no hosted database holds it (docs/OPERATIONS.md, "Migration order"). While main
+ * still holds such a file it is `misplaced`: every deploy and every publishing run refuses it.
  */
 export function changedMigrations(here, history, { headIsMainTip }) {
   const merged = new Map();
@@ -82,7 +85,8 @@ export function changedMigrations(here, history, { headIsMainTip }) {
       missing.push(file);
     }
   }
-  return { edited, missing, renamed };
+  const misplaced = headIsMainTip ? files.filter((f) => misordered.has(f)).sort() : [];
+  return { edited, missing, renamed, misplaced };
 }
 
 /** Git's id of a file's content (as `git hash-object`), so files on disk compare with main's. */
@@ -133,7 +137,7 @@ if (process.argv[1] === import.meta.filename) {
     Object.keys(here),
     Object.keys(main.history.at(-1) ?? {}),
   );
-  const { edited, missing, renamed } = changedMigrations(here, main.history, main);
+  const { edited, missing, renamed, misplaced } = changedMigrations(here, main.history, main);
   const fix =
     'The hosted databases have applied it under that name, so `db push` would skip the change without a word: restore the file exactly as on main and write the change as a new migration.';
   const lines = [
@@ -142,6 +146,13 @@ if (process.argv[1] === import.meta.filename) {
       early.map(
         (file) =>
           `${DIR}/${file} sorts before ${newest}, the newest migration on main, so the deploys would refuse it. Rename it so that its number is greater than ${newest}.`,
+      ),
+    ),
+    ...errors(
+      'Migration order',
+      misplaced.map(
+        (file) =>
+          `${DIR}/${file} reached main after a migration with a greater number, so every deploy and every publishing run now refuses to start. Give it a new number after the newest one, with the same SQL, in a pull request of its own.`,
       ),
     ),
     ...errors('Merged migration edited', [

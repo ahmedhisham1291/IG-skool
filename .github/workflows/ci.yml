@@ -42,7 +42,7 @@ jobs:
       - name: New migrations sort after main
         run: |
           git fetch --no-tags --depth=50 origin +refs/heads/main:refs/remotes/origin/main
-          node --test tooling/migration-order/check.test.mjs
+          node --test tooling/migration-order/*.test.mjs
           node tooling/migration-order/check.mjs
       # Scripts and workflows that only run by hand (W45): shell syntax and shellcheck, actionlint
       # (pinned by checksum; shellcheck of run blocks for the hand-run workflow), and a dry run of

@@ -14,6 +14,7 @@ Read this file first, then your work item in `docs/WORK_ITEMS.md`.
   - follow the checks: `gh run list --branch <branch>`, `gh run watch <run id>`, `gh run view <run id> --log-failed`, or `gh api repos/ahmedhisham1291/ig-skool/commits/<sha>/check-runs`
   - read a failed job or a code-scan finding: `gh api repos/ahmedhisham1291/ig-skool/actions/jobs/<job id>/logs`, `gh api repos/ahmedhisham1291/ig-skool/check-runs/<id>/annotations`
   - merge when green: `gh api -X PUT repos/ahmedhisham1291/ig-skool/pulls/<number>/merge -f merge_method=squash`
+  - with a migration in the pull request, run the order check again right before the merge call, because main may have moved since CI: `git fetch --depth=50 origin +refs/heads/main:refs/remotes/origin/main && node tooling/migration-order/check.mjs`; rename the file and push again when it fails
   - leave the merged branch where it is: this workspace may not delete branches, and the owner removes them later
   - if the merge call answers 405 or 409, another item merged first: rebase on `origin/main`, wait for the checks and merge again
 - The clone is shallow. Fetch with `git fetch --depth=50 origin main` and push with `git -c push.negotiate=true push -u origin <branch>`. If git answers HTTP 429, wait 5 seconds and try again; other agents share the connection.

@@ -57,6 +57,12 @@ check 'refuses when the server runs newer server code' fails 'already runs newer
 check 'refuses when GitHub cannot be read' fails 'GitHub could not be read.*Start the run again' -- "${all[@]}" DRY_SERVER_STATE=unreadable
 check 'without Resend, email sign-up reported off' ok 'parents cannot confirm an email sign-up' -- CONFIRM=production "$panel"
 
+# The project has applied a migration that this commit does not hold, or one after a new file of it.
+check 'refuses when a migration was renamed after production applied it' fails \
+  'Migration 20261226213000 is applied there and no file here' -- "${all[@]}" 'DRY_APPLIED=[{"version":"20261226213000"}]'
+check 'refuses a new migration that sorts before the last one applied' fails \
+  'is new but sorts before 20991231000000' -- "${all[@]}" 'DRY_APPLIED=[{"version":"20991231000000"}]'
+
 # The first run on a new, empty project (DRY_PROJECT=empty: no table of public before the
 # migrations), with only the video keys among the optional ones, finishes; the guards still hold.
 mux=(MUX_TOKEN_ID='a spaced phrase' MUX_TOKEN_SECRET='a spaced phrase' MUX_SIGNING_KEY_ID='a spaced phrase'

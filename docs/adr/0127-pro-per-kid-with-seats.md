@@ -70,7 +70,7 @@ An entitlement of kind `grant` for one kid, with an optional end. It is a separa
 1. W242: this record, the limit of 10, the free week removed, neutral words in the phone app.
 2. W243: kids an admin adds to their own account or under a parent, and parents invited by an admin.
 3. W244: an admin's grants.
-4. W245: free lessons, the access rules, and the panel's Free or Pro choice.
+4. W245: free lessons, the access rules, and the panel's Free or Pro choice. Its migration reached `main` as `20261226213000_free_lessons.sql`, eight minutes after migrations with greater numbers, so every deploy refused it. It was applied on neither hosted database (the migration tables of both were read on 26 December) and was renamed to `20261226230000` (#396) with the same SQL (docs/OPERATIONS.md, "Migration order").
 5. W246: seats, the 20 plans and the choice of kids on the website, up to the provider line. It also drops `grant_free_week()` and `remember_family_trials()`, which W242 leaves answering "none" because the functions deployed before it still call them for some minutes.
 
 ## Consequences
