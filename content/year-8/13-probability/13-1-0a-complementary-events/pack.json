@@ -17,9 +17,9 @@
         "right_md": "${1 - 0.26 = 0.74}$"
       },
       {
-        "wrong_md": "The probability of sun is $0.15$, so the probability of no sun is ${100 - 0.15 = 99.85}$.",
+        "wrong_md": "The probability of sun is $0.57$, so the probability of no sun is ${100 - 0.57 = 99.43}$.",
         "why_md": "A probability is never more than $1$.",
-        "right_md": "${1 - 0.15 = 0.85}$"
+        "right_md": "${1 - 0.57 = 0.43}$"
       }
     ]
   },
@@ -27,12 +27,12 @@
     {
       "ref": "ce01-seed",
       "type": "numeric",
-      "stem_md": "The probability that a seed grows into a plant is $0.83$. Find the probability that the seed does not grow. Give your answer as a decimal.",
+      "stem_md": "The probability that a seed grows into a plant is $0.81$. Find the probability that the seed does not grow. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.17,
+        "value": 0.19,
         "allow_fraction": true
       },
-      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${1 - 0.83 = 0.17}$\n\nThe probability is **$0.17$**. Taking $0.83$ from $100$ gives $99.17$, which is not a probability: a probability is never more than $1$.",
+      "solution_md": "The two events are complementary: one of them must happen, and they cannot both happen. Their probabilities add up to $1$.\n\n${1 - 0.81 = 0.19}$\n\nThe probability is **$0.19$**. Taking $0.81$ from $100$ gives $99.19$, which is not a probability: a probability is never more than $1$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "decimals", "probability", "complementary events"]
@@ -149,7 +149,7 @@
         "value": 0.35,
         "allow_fraction": true
       },
-      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.45 + 0.2 = 0.65}$ and ${1 - 0.65 = 0.35}$\n\nThe probability is **$0.35$**. ${1 - 0.45 = 0.55}$ is the probability of the other two outcomes together, not of the third one alone.",
+      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.45 + 0.2 = 0.65}$ and ${1 - 0.65 = 0.35}$\n\nThe probability is **$0.35$**. Check: ${0.45 + 0.2 + 0.35 = 1}$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "three outcomes", "probability", "complementary events"]
@@ -162,7 +162,7 @@
         "value": 0.25,
         "allow_fraction": true
       },
-      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.08 + 0.67 = 0.75}$ and ${1 - 0.75 = 0.25}$\n\nThe probability is **$0.25$**. ${1 - 0.08 = 0.92}$ is the probability of the other two outcomes together, not of the third one alone.",
+      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.08 + 0.67 = 0.75}$ and ${1 - 0.75 = 0.25}$\n\nThe probability is **$0.25$**. Check: ${0.08 + 0.67 + 0.25 = 1}$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "three outcomes", "probability", "complementary events"]
@@ -175,7 +175,7 @@
         "value": 0.35,
         "allow_fraction": true
       },
-      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.38 + 0.27 = 0.65}$ and ${1 - 0.65 = 0.35}$\n\nThe probability is **$0.35$**. ${1 - 0.38 = 0.62}$ is the probability of the other two outcomes together, not of the third one alone.",
+      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.38 + 0.27 = 0.65}$ and ${1 - 0.65 = 0.35}$\n\nThe probability is **$0.35$**. Check: ${0.38 + 0.27 + 0.35 = 1}$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "three outcomes", "probability", "complementary events"]
@@ -310,9 +310,9 @@
       "tags": ["level-1", "reasoning", "complementary", "probability", "complementary events"]
     },
     {
-      "ref": "ce19-mistake-team",
+      "ref": "ce19-mistake-kiosk",
       "type": "mcq",
-      "stem_md": "A football team can win, draw or lose its next match. The probability that the team wins is $0.4$. Karim says: \"The probability that the team loses is $0.6$.\" Which statement is correct?",
+      "stem_md": "Each customer at a kiosk buys water, juice or tea. The probability that the next customer buys water is $0.4$. Karim says: \"The probability that the next customer buys juice is $0.6$.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
@@ -320,21 +320,21 @@
         },
         {
           "id": "b",
-          "text_md": "Karim is wrong: $0.6$ is the probability that the team draws or loses."
+          "text_md": "Karim is wrong: $0.6$ is the probability that the next customer buys juice or tea."
         },
         {
           "id": "c",
-          "text_md": "Karim is wrong: the probability that the team loses is $0.4$."
+          "text_md": "Karim is wrong: the probability that the next customer buys juice is $0.4$."
         },
         {
           "id": "d",
-          "text_md": "Karim is wrong: the probability that the team loses is $1.4$."
+          "text_md": "Karim is wrong: the probability that the next customer buys juice is $1.4$."
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "There are three outcomes, not two. $0.6$ ${= 1 - 0.4}$ is the probability that the first outcome does not happen, which means the team draws or loses.\n\nSo **Karim is wrong**: the probability that the team loses is less than $0.6$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.4$ is impossible.",
+      "solution_md": "There are three outcomes, not two. $0.6$ ${= 1 - 0.4}$ is the probability that the first outcome does not happen, which means the next customer buys juice or tea.\n\nSo **Karim is wrong**: the probability that the next customer buys juice is less than $0.6$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.4$ is impossible.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -346,31 +346,31 @@
       ]
     },
     {
-      "ref": "ce20-mistake-train",
+      "ref": "ce20-mistake-parcel",
       "type": "mcq",
-      "stem_md": "A train can arrive early, on time or late. The probability that the train is late is $0.15$. Salma says: \"The probability that the train is early is $0.85$.\" Which statement is correct?",
+      "stem_md": "A parcel can arrive in the morning, in the afternoon or in the evening. The probability that the parcel arrives in the morning is $0.22$. Salma says: \"The probability that the parcel arrives in the evening is $0.78$.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Salma is wrong: $0.85$ is the probability that the train is early or on time."
+          "text_md": "Salma is wrong: $0.78$ is the probability that the parcel arrives in the afternoon or in the evening."
         },
         {
           "id": "b",
-          "text_md": "Salma is right, because ${1 - 0.15 = 0.85}$."
+          "text_md": "Salma is right, because ${1 - 0.22 = 0.78}$."
         },
         {
           "id": "c",
-          "text_md": "Salma is wrong: the probability that the train is early is $0.15$."
+          "text_md": "Salma is wrong: the probability that the parcel arrives in the evening is $0.22$."
         },
         {
           "id": "d",
-          "text_md": "Salma is wrong: the probability that the train is early is $1.15$."
+          "text_md": "Salma is wrong: the probability that the parcel arrives in the evening is $1.22$."
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "There are three outcomes, not two. $0.85$ ${= 1 - 0.15}$ is the probability that the first outcome does not happen, which means the train is early or on time.\n\nSo **Salma is wrong**: the probability that the train is early is less than $0.85$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.15$ is impossible.",
+      "solution_md": "There are three outcomes, not two. $0.78$ ${= 1 - 0.22}$ is the probability that the first outcome does not happen, which means the parcel arrives in the afternoon or in the evening.\n\nSo **Salma is wrong**: the probability that the parcel arrives in the evening is less than $0.78$, and you cannot find it without the probability of the third outcome. A probability is never more than $1$, so $1.22$ is impossible.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -425,7 +425,7 @@
         "value": 0.32,
         "allow_fraction": true
       },
-      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.36 = 0.64}$.\n\nThis is shared equally between $2$ outcomes: ${0.64 \\div 2 = 0.32}$.\n\nThe probability is **$0.32$**. $0.64$ is the probability of all $2$ of them together.",
+      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.36 = 0.64}$.\n\nThis is shared equally between $2$ outcomes: ${0.64 \\div 2 = 0.32}$.\n\nThe probability is **$0.32$**. $0.64$ is the probability of both of them together.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -444,7 +444,7 @@
         "value": 0.3,
         "allow_fraction": true
       },
-      "solution_md": "All the probabilities add up to $1$. The given probabilities leave ${1 - (0.15 + 0.25) = 0.6}$.\n\nThis is shared equally between $2$ outcomes: ${0.6 \\div 2 = 0.3}$.\n\nThe probability is **$0.3$**. $0.6$ is the probability of all $2$ of them together.",
+      "solution_md": "All the probabilities add up to $1$. The given probabilities leave ${1 - (0.15 + 0.25) = 0.6}$.\n\nThis is shared equally between $2$ outcomes: ${0.6 \\div 2 = 0.3}$.\n\nThe probability is **$0.3$**. $0.6$ is the probability of both of them together.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -458,12 +458,12 @@
     {
       "ref": "ce24-share-dice",
       "type": "numeric",
-      "stem_md": "A 6-sided dice is biased. The probability of getting a $6$ is $0.3$. The other five numbers are equally likely. Find the probability of getting a $2$. Give your answer as a decimal.",
+      "stem_md": "A 6-sided dice is biased. The probability of getting a $6$ is $0.5$. The other five numbers are equally likely. Find the probability of getting a $2$. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.14,
+        "value": 0.1,
         "allow_fraction": true
       },
-      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.3 = 0.7}$.\n\nThis is shared equally between $5$ outcomes: ${0.7 \\div 5 = 0.14}$.\n\nThe probability is **$0.14$**. $0.7$ is the probability of all $5$ of them together.",
+      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.5 = 0.5}$.\n\nThis is shared equally between $5$ outcomes: ${0.5 \\div 5 = 0.1}$.\n\nThe probability is **$0.1$**. $0.5$ is the probability of all $5$ of them together.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -560,7 +560,7 @@
         "value": 0.3,
         "allow_fraction": true
       },
-      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.52 + 0.18 = 0.7}$ and ${1 - 0.7 = 0.3}$\n\nThe probability is **$0.3$**. ${1 - 0.52 = 0.48}$ is the probability of the other two outcomes together, not of the third one alone.",
+      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.52 + 0.18 = 0.7}$ and ${1 - 0.7 = 0.3}$\n\nThe probability is **$0.3$**. Check: ${0.52 + 0.18 + 0.3 = 1}$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "three outcomes", "probability", "complementary events"]
@@ -573,7 +573,7 @@
         "value": 0.73,
         "allow_fraction": true
       },
-      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.06 + 0.21 = 0.27}$ and ${1 - 0.27 = 0.73}$\n\nThe probability is **$0.73$**. ${1 - 0.06 = 0.94}$ is the probability of the other two outcomes together, not of the third one alone.",
+      "solution_md": "Exactly one of the three outcomes happens, so the three probabilities add up to $1$.\n\n${0.06 + 0.21 = 0.27}$ and ${1 - 0.27 = 0.73}$\n\nThe probability is **$0.73$**. Check: ${0.06 + 0.21 + 0.73 = 1}$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "three outcomes", "probability", "complementary events"]
@@ -684,7 +684,7 @@
         "value": 0.36,
         "allow_fraction": true
       },
-      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.28 = 0.72}$.\n\nThis is shared equally between $2$ outcomes: ${0.72 \\div 2 = 0.36}$.\n\nThe probability is **$0.36$**. $0.72$ is the probability of all $2$ of them together.",
+      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.28 = 0.72}$.\n\nThis is shared equally between $2$ outcomes: ${0.72 \\div 2 = 0.36}$.\n\nThe probability is **$0.36$**. $0.72$ is the probability of both of them together.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -698,12 +698,12 @@
     {
       "ref": "x13-ce-share-dice",
       "type": "numeric",
-      "stem_md": "A 6-sided dice is biased. The probability of getting a $1$ is $0.25$. The other five numbers are equally likely. Find the probability of getting a $4$. Give your answer as a decimal.",
+      "stem_md": "A 6-sided dice is biased. The probability of getting a $1$ is $0.4$. The other five numbers are equally likely. Find the probability of getting a $4$. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.15,
+        "value": 0.12,
         "allow_fraction": true
       },
-      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.25 = 0.75}$.\n\nThis is shared equally between $5$ outcomes: ${0.75 \\div 5 = 0.15}$.\n\nThe probability is **$0.15$**. $0.75$ is the probability of all $5$ of them together.",
+      "solution_md": "All the probabilities add up to $1$. The given probability leaves ${1 - 0.4 = 0.6}$.\n\nThis is shared equally between $5$ outcomes: ${0.6 \\div 5 = 0.12}$.\n\nThe probability is **$0.12$**. $0.6$ is the probability of all $5$ of them together.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -851,11 +851,11 @@
         "slot": 6
       },
       {
-        "ref": "ce19-mistake-team",
+        "ref": "ce19-mistake-kiosk",
         "slot": 7
       },
       {
-        "ref": "ce20-mistake-train",
+        "ref": "ce20-mistake-parcel",
         "slot": 7
       },
       {

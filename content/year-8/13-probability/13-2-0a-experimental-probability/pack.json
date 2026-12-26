@@ -97,12 +97,12 @@
     {
       "ref": "ep05-counters-rest",
       "type": "numeric",
-      "stem_md": "Tarek takes a counter from a bag, writes its colour and puts it back. He does this $150$ times. He gets yellow $63$ times and green $48$ times, and purple the rest of the times. Find the experimental probability of purple. Give your answer as a decimal.",
+      "stem_md": "Tarek takes a counter from a bag, writes its colour and puts it back. He does this $150$ times. He gets yellow $63$ times and green $42$ times, and purple the rest of the times. Find the experimental probability of purple. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.26,
+        "value": 0.3,
         "allow_fraction": true
       },
-      "solution_md": "First the frequency of purple: ${150 - 63 - 48 = 39}$.\n\nThen ${\\frac{39}{150} = 0.26}$.\n\nThe experimental probability is **$0.26$**.",
+      "solution_md": "First the frequency of purple: ${150 - 63 - 42 = 45}$.\n\nThen ${\\frac{45}{150} = 0.3}$.\n\nThe experimental probability is **$0.3$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency", "probability", "experimental probability"]
@@ -136,12 +136,12 @@
     {
       "ref": "ep08-spinner-not-green",
       "type": "numeric",
-      "stem_md": "Karim spins a spinner with four colours $120$ times. Here are the results.\n\n- Red: $34$ times\n- Blue: $29$ times\n- Green: $27$ times\n- Yellow: $30$ times\n\nFind the experimental probability of not landing on green. Give your answer as a decimal.",
+      "stem_md": "Karim spins a spinner with four colours $250$ times. Here are the results.\n\n- Red: $68$ times\n- Blue: $59$ times\n- Green: $57$ times\n- Yellow: $66$ times\n\nFind the experimental probability of not landing on green. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.775,
+        "value": 0.772,
         "allow_fraction": true
       },
-      "solution_md": "The number of trials is the total of the frequencies: $120$.\n\nAdd the frequencies of not landing on green: ${34 + 29 + 30 = 93}$.\n\n${\\frac{93}{120} = 0.775}$, so the experimental probability is **$0.775$**.",
+      "solution_md": "The number of trials is the total of the frequencies: $250$.\n\nAdd the frequencies of not landing on green: ${68 + 59 + 66 = 193}$.\n\n${\\frac{193}{250} = 0.772}$, so the experimental probability is **$0.772$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency table", "probability", "experimental probability"]
@@ -149,12 +149,12 @@
     {
       "ref": "ep09-four-sided-odd",
       "type": "numeric",
-      "stem_md": "Malak throws a 4-sided dice numbered $1$ to $4$ $160$ times. Here are the results.\n\n- Score $1$: $38$ times\n- Score $2$: $41$ times\n- Score $3$: $42$ times\n- Score $4$: $39$ times\n\nFind the experimental probability of an odd number. Give your answer as a decimal.",
+      "stem_md": "Malak throws a 4-sided dice (numbered $1$ to $4$) $250$ times. Here are the results.\n\n- Score $1$: $61$ times\n- Score $2$: $64$ times\n- Score $3$: $66$ times\n- Score $4$: $59$ times\n\nFind the experimental probability of an odd number. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.5,
+        "value": 0.508,
         "allow_fraction": true
       },
-      "solution_md": "The number of trials is the total of the frequencies: $160$.\n\nAdd the frequencies of an odd number: ${38 + 42 = 80}$.\n\n${\\frac{80}{160} = 0.5}$, so the experimental probability is **$0.5$**.",
+      "solution_md": "The number of trials is the total of the frequencies: $250$.\n\nAdd the frequencies of an odd number: ${61 + 66 = 127}$.\n\n${\\frac{127}{250} = 0.508}$, so the experimental probability is **$0.508$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency table", "probability", "experimental probability"]
@@ -205,7 +205,7 @@
         "value": 0.4,
         "allow_fraction": true
       },
-      "solution_md": "The $5$ outcomes are equally likely. $2$ are green: green, green.\n\n${\\frac{2}{5} = 0.4}$\n\nThe theoretical probability is **$0.4$**.",
+      "solution_md": "The $5$ outcomes are equally likely. $2$ are green.\n\n${\\frac{2}{5} = 0.4}$\n\nThe theoretical probability is **$0.4$**.",
       "marks": 1,
       "calculator": false,
       "tags": [
@@ -337,7 +337,7 @@
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The more trials, the more reliable an experimental probability is. **Mona** did $400$ trials, the most, so Mona's result is the most reliable. Being close to $0.5$ says nothing: the true probability need not be $0.5$.",
+      "solution_md": "The more trials, the more reliable an experimental probability is. **Mona** did $400$ trials, the most, so Mona's result is the most reliable.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "reliability", "probability", "experimental probability"]
@@ -367,7 +367,7 @@
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "The more trials, the more reliable an experimental probability is. **Hazem** did $250$ trials, the most, so Hazem's result is the most reliable. Being close to $0.5$ says nothing: the true probability need not be $0.5$.",
+      "solution_md": "The more trials, the more reliable an experimental probability is. **Hazem** did $250$ trials, the most, so Hazem's result is the most reliable.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "reliability", "probability", "experimental probability"]
@@ -397,7 +397,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The more trials, the more reliable an experimental probability is. **Salma** did $500$ trials, the most, so Salma's result is the most reliable. Being close to $0.5$ says nothing: the true probability need not be $0.5$.",
+      "solution_md": "The more trials, the more reliable an experimental probability is. **Salma** did $500$ trials, the most, so Salma's result is the most reliable.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "reliability", "probability", "experimental probability"]
@@ -495,12 +495,12 @@
     {
       "ref": "x13-ep-cup",
       "type": "numeric",
-      "stem_md": "Mariam throws a paper cup $120$ times. It lands on its side $78$ times. Find the experimental probability that it lands on its side. Give your answer as a decimal.",
+      "stem_md": "Mariam throws a paper cup $200$ times. It lands on its side $124$ times. Find the experimental probability that it lands on its side. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.65,
+        "value": 0.62,
         "allow_fraction": true
       },
-      "solution_md": "Experimental probability $=$ frequency $\\div$ number of trials.\n\n${\\frac{78}{120} = 0.65}$\n\nThe experimental probability is **$0.65$**. Dividing by the number of times it did not happen, $42$, is a common mistake.",
+      "solution_md": "Experimental probability $=$ frequency $\\div$ number of trials.\n\n${\\frac{124}{200} = 0.62}$\n\nThe experimental probability is **$0.62$**. Dividing by the number of times it did not happen, $76$, is a common mistake.",
       "marks": 1,
       "calculator": false,
       "tags": [
@@ -514,12 +514,12 @@
     {
       "ref": "x13-ep-shell",
       "type": "numeric",
-      "stem_md": "Youssef drops a shell $60$ times. It lands curved side up $21$ times. Find the experimental probability that it lands curved side up. Give your answer as a decimal.",
+      "stem_md": "Youssef drops a shell $50$ times. It lands curved side up $19$ times. Find the experimental probability that it lands curved side up. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.35,
+        "value": 0.38,
         "allow_fraction": true
       },
-      "solution_md": "Experimental probability $=$ frequency $\\div$ number of trials.\n\n${\\frac{21}{60} = 0.35}$\n\nThe experimental probability is **$0.35$**. Dividing by the number of times it did not happen, $39$, is a common mistake.",
+      "solution_md": "Experimental probability $=$ frequency $\\div$ number of trials.\n\n${\\frac{19}{50} = 0.38}$\n\nThe experimental probability is **$0.38$**. Dividing by the number of times it did not happen, $31$, is a common mistake.",
       "marks": 1,
       "calculator": false,
       "tags": [
@@ -585,12 +585,12 @@
     {
       "ref": "x13-ep-combine-top",
       "type": "numeric",
-      "stem_md": "Rana and Amr flip the same bottle top and count how often it lands top up. Here are their results.\n\n- Rana: $50$ flips, top up $18$ times\n- Amr: $150$ flips, top up $61$ times\n\nUse all their results to find an experimental probability that the bottle top lands top up. Give your answer as a decimal.",
+      "stem_md": "Rana and Amr flip the same bottle top and count how often it lands top up. Here are their results.\n\n- Rana: $50$ flips, top up $18$ times\n- Amr: $150$ flips, top up $62$ times\n\nUse all their results to find an experimental probability that the bottle top lands top up. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.395,
+        "value": 0.4,
         "allow_fraction": true
       },
-      "solution_md": "Put the results together: ${18 + 61 = 79}$ times out of ${50 + 150 = 200}$ flips.\n\n${\\frac{79}{200} = 0.395}$\n\nThe experimental probability is **$0.395$**. The mean of the two experimental probabilities, $0.383333$, is wrong: the two experiments have different numbers of flips.",
+      "solution_md": "Put the results together: ${18 + 62 = 80}$ times out of ${50 + 150 = 200}$ flips.\n\n${\\frac{80}{200} = 0.4}$\n\nThe experimental probability is **$0.4$**. The mean of the two experimental probabilities, $0.386667$, is wrong: the two experiments have different numbers of flips.",
       "marks": 2,
       "calculator": false,
       "tags": [
@@ -743,7 +743,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The more trials, the more reliable an experimental probability is. **Dina** did $600$ trials, the most, so Dina's result is the most reliable. Being close to $0.5$ says nothing: the true probability need not be $0.5$.",
+      "solution_md": "The more trials, the more reliable an experimental probability is. **Dina** did $600$ trials, the most, so Dina's result is the most reliable.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "reliability", "probability", "experimental probability"]
@@ -781,12 +781,12 @@
     {
       "ref": "x13-ep-spinner-rest",
       "type": "numeric",
-      "stem_md": "Sherif spins a spinner coloured red, green and white $300$ times. It lands on red $117$ times and on green $96$ times, and on white the rest of the times. Find the experimental probability of white. Give your answer as a decimal.",
+      "stem_md": "Sherif spins a spinner coloured red, green and white $300$ times. It lands on red $117$ times and on green $93$ times, and on white the rest of the times. Find the experimental probability of white. Give your answer as a decimal.",
       "answer_key": {
-        "value": 0.29,
+        "value": 0.3,
         "allow_fraction": true
       },
-      "solution_md": "First the frequency of white: ${300 - 117 - 96 = 87}$.\n\nThen ${\\frac{87}{300} = 0.29}$.\n\nThe experimental probability is **$0.29$**.",
+      "solution_md": "First the frequency of white: ${300 - 117 - 93 = 90}$.\n\nThen ${\\frac{90}{300} = 0.3}$.\n\nThe experimental probability is **$0.3$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "fluency", "frequency", "probability", "experimental probability"]
