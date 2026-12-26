@@ -9,7 +9,7 @@
 // project, the exchange carries the kid's address in `sb-forwarded-for`, so the limit counts each kid's address (docs/SETUP.md, "Kid sign-in at
 // scale"). Without the key the shared limit applies and must be raised in the dashboard.
 import { createClient, type EmailOtpType, type SupabaseClient } from '@supabase/supabase-js';
-import type { NewSession, SessionMinter } from './ports.ts';
+import type { NewSession, SessionMinter, SignInCall } from './ports.ts';
 import { serviceClient } from './supabase_ports.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
@@ -35,13 +35,14 @@ export class SupabaseSessionMinter implements SessionMinter {
 
   constructor(
     private readonly url: string,
-    serviceRoleKey: string,
+    private readonly serviceRoleKey: string,
     private readonly anonKey: string,
     /** A secret API key (sb_secret_...); null: the exchange uses the publishable key. */
     private readonly forwardingKey: string | null = null,
     timeLimitMs: number = TIME_LIMIT_MS.auth,
+    fetchFn: FetchFn = fetch,
   ) {
-    this.fetchFn = withTimeLimit(fetch, timeLimitMs);
+    this.fetchFn = withTimeLimit(fetchFn, timeLimitMs);
     this.admin = serviceClient(url, serviceRoleKey, { fetchFn: this.fetchFn });
   }
 
@@ -72,6 +73,41 @@ export class SupabaseSessionMinter implements SessionMinter {
       accessToken: session.access_token,
       refreshToken: session.refresh_token,
       sessionId: sessionIdOf(session.access_token),
+    };
+  }
+
+  /**
+   * Auth asks a service-role call for no CAPTCHA pass, so the service role is used only when our
+   * own function has checked the pass; otherwise the call goes out as any signed-out client's.
+   */
+  async signIn(
+    email: string,
+    password: string,
+    { clientIp, captcha }: SignInCall,
+  ): Promise<NewSession | 'refused' | 'captcha_failed'> {
+    const auth = { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false };
+    const forwarded = captcha.checked && this.forwardingKey && clientIp;
+    const key = captcha.checked ? (this.forwardingKey ?? this.serviceRoleKey) : this.anonKey;
+    const client = createClient(this.url, key, {
+      auth,
+      global: {
+        fetch: this.fetchFn,
+        ...(forwarded ? { headers: { 'sb-forwarded-for': clientIp } } : {}),
+      },
+    });
+    const options = captcha.checked ? {} : { captchaToken: captcha.token };
+    const { data, error } = await client.auth.signInWithPassword({ email, password, options });
+    if (error) {
+      if (error.code === 'captcha_failed') return 'captcha_failed';
+      // Below 500 Auth has judged the account or the password; anything else is an outage.
+      if (error.status !== undefined && error.status >= 400 && error.status < 500) return 'refused';
+      throw new Error(`auth.signInWithPassword: ${error.code ?? 'failed'}`);
+    }
+    if (!data.session) return 'refused';
+    return {
+      accessToken: data.session.access_token,
+      refreshToken: data.session.refresh_token,
+      sessionId: sessionIdOf(data.session.access_token),
     };
   }
 

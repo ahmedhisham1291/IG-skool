@@ -62,3 +62,9 @@ export async function mockConfirmLink(): Promise<void> {
   guardGallery();
   await galleryPause(PAUSE_MS);
 }
+
+export async function mockProvePhone(): Promise<{ ok: true; data: { ticket: string } }> {
+  guardGallery();
+  await galleryPause(PAUSE_MS);
+  return { ok: true, data: { ticket: '' } };
+}

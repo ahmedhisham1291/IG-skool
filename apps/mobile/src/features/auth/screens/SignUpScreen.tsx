@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Controller, useWatch } from 'react-hook-form';
 import { Platform, StyleSheet, View } from 'react-native';
 import { env } from '@/lib/env';
@@ -12,7 +12,7 @@ import { OrDivider } from '../components/OrDivider';
 import { useZodForm } from '../components/useZodForm';
 import { useAuthFlowStore } from '../hooks/sessionStore';
 import { useCaptcha } from '../hooks/useCaptcha';
-import { useOAuthSignIn, useSignUp } from '../hooks/useAuthActions';
+import { useOAuthSignIn, useSignUp, useWhatsappSignIn } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
 import type { OAuthProvider } from '../api/oauth';
 import { offeredProviders } from '../model/providers';
@@ -33,6 +33,8 @@ export interface SignUpViewProps {
   showGoogle?: boolean;
   initial?: Partial<SignUpValues>;
   validateOnMount?: boolean;
+  /** WhatsApp is offered: the number is asked here and verified after the email. */
+  whatsappOn?: boolean;
   /** The Turnstile widget while Turnstile is on (W24). */
   captcha?: ReactNode;
   captchaReady?: boolean;
@@ -43,10 +45,12 @@ export interface SignUpViewProps {
 
 export function SignUpView(props: SignUpViewProps) {
   const words = strings.auth.signUp;
+  const schema = useMemo(() => signUpSchema(props.whatsappOn ?? false), [props.whatsappOn]);
   const form = useZodForm(
-    signUpSchema,
+    schema,
     {
       email: props.initial?.email ?? '',
+      phone: props.initial?.phone ?? (props.whatsappOn ? '+20 ' : ''),
       password: props.initial?.password ?? '',
       confirm: props.initial?.confirm ?? '',
     },
@@ -85,6 +89,26 @@ export function SignUpView(props: SignUpViewProps) {
             />
           )}
         />
+        {props.whatsappOn ? (
+          <Controller
+            control={form.control}
+            name="phone"
+            render={({ field }) => (
+              <Input
+                label={strings.auth.whatsapp.number}
+                hint={strings.auth.whatsapp.numberHint}
+                value={field.value}
+                onChangeText={field.onChange}
+                onBlur={field.onBlur}
+                error={errors.phone?.message}
+                keyboardType="phone-pad"
+                autoComplete="tel"
+                textContentType="telephoneNumber"
+                returnKeyType="next"
+              />
+            )}
+          />
+        ) : null}
         <NewPasswordFields
           control={form.control}
           label={words.password}
@@ -150,9 +174,14 @@ export function SignUpScreen() {
   const oauth = useOAuthSignIn();
   const setPendingEmail = useAuthFlowStore((s) => s.setPendingEmail);
   const error = signUp.error ?? oauth.error;
+  const setPendingPhone = useAuthFlowStore((s) => s.setPendingPhone);
   const captcha = useCaptcha();
+  const whatsappOn = useWhatsappSignIn();
   return (
     <SignUpView
+      // The fields differ: a form begun before the answer came starts again only then.
+      key={whatsappOn ? 'whatsapp' : 'email'}
+      whatsappOn={whatsappOn}
       onSubmit={(values) =>
         signUp.mutate(
           { ...values, captchaToken: captcha.token },
@@ -160,6 +189,7 @@ export function SignUpScreen() {
             onSettled: captcha.renew,
             onSuccess: () => {
               setPendingEmail(values.email);
+              setPendingPhone(whatsappOn ? values.phone : null);
               router.push(ROUTES.emailCode);
             },
           },

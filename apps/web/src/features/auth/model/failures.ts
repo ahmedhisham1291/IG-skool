@@ -5,6 +5,7 @@ import { isAppError, type ErrorCode } from '@ig-skool/shared';
 
 export const AUTH_FAILURES = [
   'invalid_credentials',
+  'number_or_password',
   'email_invalid',
   'no_web_access',
   'email_unconfirmed',
@@ -58,6 +59,9 @@ const BY_APP_CODE: Partial<Record<ErrorCode, AuthFailure>> = {
   last_step: 'last_method',
   phone_unsupported: 'phone_unsupported',
   phone_taken: 'phone_taken',
+  credentials_wrong: 'number_or_password',
+  password_weak: 'weak_password',
+  password_leaked: 'leaked_password',
   bad_request: 'phone_invalid',
   not_configured: 'step_unavailable',
   not_found: 'step_unavailable',

@@ -1,9 +1,11 @@
 // Every auth action as a TanStack mutation. Screens call these; none of them touches Supabase.
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
+import type { Identifier } from '@ig-skool/shared';
 import * as auth from '../api/auth';
 import { authKeys } from '../api/keys';
 import * as mfa from '../api/mfa';
+import * as recovery from '../api/recovery';
 import { signInWithProvider, type OAuthProvider } from '../api/oauth';
 import { signInWithKidCode } from '../api/kidSignIn';
 import { ROUTES } from '../model/route';
@@ -41,8 +43,10 @@ export function useHandOverToKid() {
 
 export function useAdultSignIn() {
   return useMutation({
-    mutationFn: (v: { email: string; password: string; captchaToken?: string }) =>
-      auth.signInAdult(v.email, v.password, v.captchaToken),
+    mutationFn: (v: { identifier: Identifier; password: string; captchaToken?: string }) =>
+      v.identifier.kind === 'phone'
+        ? recovery.signInByPhone(v.identifier.phone, v.password, v.captchaToken)
+        : auth.signInAdult(v.identifier.email, v.password, v.captchaToken),
   });
 }
 
@@ -72,16 +76,39 @@ export function useResendEmail() {
 
 export function useSendResetCode() {
   return useMutation({
-    mutationFn: (v: { email: string; captchaToken?: string }) =>
-      auth.sendResetCode(v.email, v.captchaToken),
+    mutationFn: (v: { to: Identifier; captchaToken?: string }) =>
+      v.to.kind === 'phone'
+        ? recovery.sendWhatsappReset(v.to.phone, v.captchaToken)
+        : auth.sendResetCode(v.to.email, v.captchaToken),
   });
 }
 
 export function useResetPassword() {
   return useMutation({
-    mutationFn: (v: { email: string; code: string; password: string }) =>
-      auth.resetPassword(v.email, v.code, v.password),
+    mutationFn: (v: { to: Identifier; code: string; password: string }) =>
+      v.to.kind === 'phone'
+        ? recovery.resetByWhatsapp(v.to.phone, v.code, v.password)
+        : auth.resetPassword(v.to.email, v.code, v.password),
   });
+}
+
+/** Whether signed-out screens name WhatsApp: false until the server says so (docs/adr/0130). */
+export function useWhatsappSignIn(): boolean {
+  const offered = useQuery({
+    queryKey: authKeys.whatsappOffered,
+    queryFn: recovery.fetchWhatsappOffered,
+    staleTime: 10 * 60_000,
+    retry: false,
+  });
+  return offered.data === true;
+}
+
+export function useStartEmailChange() {
+  return useMutation({ mutationFn: (email: string) => recovery.startEmailChange(email) });
+}
+
+export function useConfirmEmailChange() {
+  return useMutation({ mutationFn: (code: string) => recovery.confirmEmailChange(code) });
 }
 
 /** Refreshes the second step after a method is added or used, so the redirect follows. */

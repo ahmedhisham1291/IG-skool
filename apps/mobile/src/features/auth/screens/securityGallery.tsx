@@ -1,8 +1,9 @@
 // Security screen states for the development gallery (W24), with mock data only.
 import type { GalleryEntry } from '@/ui';
 import { strings } from '@/strings';
-import { SAMPLE_MASKED_PHONE, SAMPLE_PASSPHRASE } from '../model/samples';
+import { SAMPLE_EMAIL, SAMPLE_MASKED_PHONE, SAMPLE_PASSPHRASE } from '../model/samples';
 import type { Method } from '../model/security';
+import { ChangeEmailView } from './ChangeEmailScreen';
 import { SecurityView, type SecurityViewProps } from './SecurityScreen';
 
 const noop = () => undefined;
@@ -29,12 +30,34 @@ const base: SecurityViewProps = {
   onBack: noop,
 };
 
+const changeEmail = {
+  onSend: noop,
+  sending: false,
+  resendIn: 0,
+  onConfirm: noop,
+  confirming: false,
+  error: null,
+  onBack: noop,
+};
+
 export const securityGallery: GalleryEntry[] = [
+  {
+    id: 'change-email',
+    title: 'Change email, the new address',
+    group: g,
+    render: () => <ChangeEmailView {...changeEmail} sentTo={null} />,
+  },
+  {
+    id: 'change-email-code',
+    title: 'Change email, the code',
+    group: g,
+    render: () => <ChangeEmailView {...changeEmail} sentTo={SAMPLE_EMAIL} resendIn={48} />,
+  },
   {
     id: 'security',
     title: 'Security, both second steps',
     group: g,
-    render: () => <SecurityView {...base} />,
+    render: () => <SecurityView {...base} onChangeEmail={noop} />,
   },
   {
     id: 'security-one',

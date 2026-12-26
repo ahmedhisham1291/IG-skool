@@ -54,6 +54,8 @@ export interface Deps {
   sessions: SessionMinter;
   /** Null while Twilio is not set up: WhatsApp codes are then not offered. */
   codeSender: CodeSender | null;
+  /** For the codes of a password reset (resetCodeSenderFromEnv); null: no reset by WhatsApp. */
+  resetCodeSender: CodeSender | null;
   /** Null while Turnstile is not set up: kid sign-ins are then not bot-checked. */
   captcha: CaptchaVerifier | null;
   /** Null while Resend is not set up: emails are then skipped. */

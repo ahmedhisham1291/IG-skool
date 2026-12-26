@@ -153,6 +153,8 @@ export interface NewAuthUser {
   appMetadata: Record<string, string>;
 }
 
+export type SetPasswordResult = 'ok' | 'weak' | 'leaked' | 'same';
+
 export interface AuthAdmin {
   /** Creates a confirmed user. Null when the email is taken. */
   createUser(user: NewAuthUser): Promise<{ id: string } | null>;
@@ -161,6 +163,10 @@ export interface AuthAdmin {
   updateUser(id: string, patch: { appMetadata: Record<string, string> }): Promise<void>;
   deleteUser(id: string): Promise<void>;
   getEmail(id: string): Promise<string | null>;
+  /** Sets a new password for the user, after Auth's own checks (length, leaked passwords). */
+  setPassword(id: string, password: string): Promise<SetPasswordResult>;
+  /** Replaces the email by one that was proven. False when another account has it. */
+  changeEmail(id: string, email: string): Promise<boolean>;
   /**
    * The account that has this email, if any: its role and whether the email is confirmed
    * (invite_target() in SQL). invite-teacher asks before inviting.
@@ -180,13 +186,31 @@ export interface NewSession {
   sessionId: string;
 }
 
-/** Creates a session for an existing user from the server, and ends one (kid-sign-in). */
+export interface SignInCall {
+  clientIp: string | null;
+  /**
+   * checked: our own function has verified (and so spent) the caller's Turnstile pass. Otherwise
+   * the pass goes on to Auth, whose own CAPTCHA then decides: no setting skips both.
+   */
+  captcha: { checked: true } | { checked: false; token: string | undefined };
+}
+
+/** Creates and ends sessions from the server (kid-sign-in, phone-sign-in). */
 export interface SessionMinter {
   /**
    * A new session of the user with this email. Throws when Auth refuses. `clientIp` is passed on
    * to Auth so that its per-address limit counts the kid's address, not the function's.
    */
   create(email: string, clientIp: string | null): Promise<NewSession>;
+  /**
+   * The password sign-in of phone-sign-in, with the email its number stands for. `refused` is
+   * every answer Auth gives about the account or the password: wrong, unknown, locked, unconfirmed.
+   */
+  signIn(
+    email: string,
+    password: string,
+    call: SignInCall,
+  ): Promise<NewSession | 'refused' | 'captcha_failed'>;
   /** Signs this one session out. */
   end(accessToken: string): Promise<void>;
 }

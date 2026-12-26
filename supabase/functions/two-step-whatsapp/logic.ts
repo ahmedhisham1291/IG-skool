@@ -6,7 +6,8 @@
 //                      just proved that the number is in their hands (adr 0123)
 //   send               a sign-in code to the verified number
 //   remove             drops the number while an authenticator app stays
-// A first-step session may only set up the first method; anything else needs a strong session.
+// A first-step session may only set up the first method, or replace a lost number after a code sent
+// to the account's email (docs/adr/0130); anything else needs a strong session.
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
@@ -22,7 +23,7 @@ import {
   requireAvailable,
   reviewNumber,
   sendWhatsappCode,
-  setupMode,
+  whatsappSetupMode,
   verifiedNumber,
 } from '../_shared/second_step.ts';
 import { input, type output } from './schema.ts';
@@ -31,7 +32,7 @@ type Input = z.infer<typeof input>;
 type Output = z.infer<typeof output>;
 
 async function start(ctx: Ctx, body: Extract<Input, { action: 'start' }>): Promise<Output> {
-  await setupMode(ctx);
+  await whatsappSetupMode(ctx);
   await requireAvailable(ctx, 'whatsapp');
   if (!countryAllowed(body.phone, ctx.secondStep.countryCodes)) {
     throw new AppError('phone_unsupported');
@@ -45,7 +46,8 @@ async function start(ctx: Ctx, body: Extract<Input, { action: 'start' }>): Promi
 }
 
 async function confirm(ctx: Ctx, code: string): Promise<Output> {
-  const { firstOnly } = await setupMode(ctx);
+  const mode = await whatsappSetupMode(ctx);
+  const firstOnly = mode === 'first';
   await requireAvailable(ctx, 'whatsapp');
   const row = await ctx.steps.getWhatsapp(ctx.caller.id);
   const pending = row?.pending_phone_e164;
@@ -60,7 +62,9 @@ async function confirm(ctx: Ctx, code: string): Promise<Output> {
   if (!(await ctx.steps.confirm(ctx.caller.id, 'whatsapp', firstOnly, null, pending))) {
     throw new AppError(firstOnly ? 'weak_session' : 'code_expired');
   }
-  if (firstOnly) await ctx.steps.markVerified(ctx.caller.sessionId, ctx.caller.id, 'whatsapp');
+  if (mode !== 'change') {
+    await ctx.steps.markVerified(ctx.caller.sessionId, ctx.caller.id, 'whatsapp');
+  }
   const changed = verifiedNumber(row) !== null;
   await audit(
     ctx.store,
@@ -68,8 +72,13 @@ async function confirm(ctx: Ctx, code: string): Promise<Output> {
     changed ? 'two_step.whatsapp_changed' : 'two_step.whatsapp_added',
     'profiles',
     ctx.caller.id,
-    { first: firstOnly },
+    { first: firstOnly, ...(mode === 'replace' ? { after_email_code: true } : {}) },
   );
+  if (changed) {
+    // Whoever holds the old number is out, and the person is told.
+    if (mode === 'replace') await ctx.store.revokeSessions(ctx.caller.id, ctx.caller.sessionId);
+    await ctx.steps.noteChange(ctx.caller.id, 'number_changed');
+  }
   return { ok: true, masked: maskPhone(pending) };
 }
 

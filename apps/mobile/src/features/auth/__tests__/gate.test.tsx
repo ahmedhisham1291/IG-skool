@@ -92,6 +92,7 @@ describe('useSessionGate', () => {
       hasPhone: true,
       hasTotp: false,
       maskedPhone: '+20 ••• ••• 4821',
+      canReplaceNumber: false,
       whatsappAvailable: true,
       totpAvailable: true,
     });
@@ -109,6 +110,7 @@ describe('useSessionGate', () => {
       hasPhone: false,
       hasTotp: false,
       maskedPhone: null,
+      canReplaceNumber: false,
       whatsappAvailable: false,
       totpAvailable: true,
     });

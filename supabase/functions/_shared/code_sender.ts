@@ -136,6 +136,25 @@ export class FixedCodeSender implements CodeSender {
   }
 }
 
+/**
+ * The sender of reset codes. With its own Verify service a reset neither spends nor replaces the
+ * code a parent is signing in with, and neither code works in place of the other. Null with Twilio
+ * but without Turnstile: anyone could then make us send paid messages, with no robot check.
+ */
+export function resetCodeSenderFromEnv(
+  twilio: TwilioEnv | null,
+  resetServiceSid: string | null,
+  botChecked: boolean,
+  mockCode: string | null,
+): CodeSender | null {
+  if (!twilio) return codeSenderFromEnv(null, mockCode);
+  if (!botChecked) return null;
+  return new TwilioVerifySender({
+    ...twilio,
+    verifyServiceSid: resetServiceSid ?? twilio.verifyServiceSid,
+  });
+}
+
 export function codeSenderFromEnv(
   twilio: TwilioEnv | null,
   mockCode: string | null,

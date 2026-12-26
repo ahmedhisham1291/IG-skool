@@ -294,3 +294,42 @@ Deno.test('send-notification: the weekly_email switch does not stop notification
   assert.equal(stats.notifications, 3);
   assert.equal(env.push.sent.length, 3);
 });
+
+const CHANGE = '70000000-0000-4000-8000-000000000001';
+
+Deno.test(
+  'send-notification: a changed password is told in the inbox, by push and by email',
+  async () => {
+    const env = notifySetup();
+    withTokens(env);
+    env.notify.accountChanges.set(CHANGE, IDS.parent1);
+    env.notify.addEvent('password_changed', CHANGE);
+    const stats = await run(env);
+    assert.equal(stats.notifications, 1);
+    const [row] = inbox(env, IDS.parent1);
+    assert.equal(row?.title, 'Password changed');
+    assert.deepEqual(row?.data, {});
+    assert.equal(env.email.sent.length, 1);
+    assert.equal(env.email.sent[0]?.to, env.notify.parents.get(IDS.parent1)?.email);
+    assert.doesNotMatch(
+      `${row?.body} ${env.email.sent[0]?.text}`,
+      /http|\d{6}/,
+      'no link and no code',
+    );
+    await run(env);
+    assert.equal(env.email.sent.length, 1, 'once');
+  },
+);
+
+Deno.test(
+  'send-notification: account news is mailed even with notifications switched off',
+  async () => {
+    const env = notifySetup();
+    env.notify.switchedOff.add('notifications');
+    env.notify.accountChanges.set(CHANGE, IDS.parent1);
+    env.notify.addEvent('number_changed', CHANGE);
+    await run(env);
+    assert.equal(inbox(env, IDS.parent1).length, 0);
+    assert.equal(env.email.sent.length, 1);
+  },
+);

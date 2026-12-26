@@ -4,6 +4,7 @@
 import {
   type AppSettingRow,
   featureKey,
+  isAccountNotice,
   isFeatureOn,
   readAllRows,
   readFeatureSwitches,
@@ -81,6 +82,7 @@ export class SupabaseNotifyStore implements NotifyStore {
         lesson_title: row.lessons.title,
       };
     }
+    if (isAccountNotice(event.kind)) return { kind: event.kind };
     if (event.kind === 'kid_signed_in') {
       const res = await this.db
         .from('device_codes')

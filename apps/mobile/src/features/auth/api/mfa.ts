@@ -38,6 +38,7 @@ export async function fetchSecondStep(): Promise<SecondStep> {
     hasPhone: state.methods.whatsapp !== null,
     hasTotp: state.methods.totp,
     maskedPhone: state.methods.whatsapp?.masked ?? null,
+    canReplaceNumber: state.can_replace_number,
     whatsappAvailable: state.whatsapp_available,
     totpAvailable: state.totp_available,
   };

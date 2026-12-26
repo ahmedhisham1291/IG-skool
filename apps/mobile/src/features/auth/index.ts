@@ -15,6 +15,7 @@ export { useZodForm } from './components/useZodForm';
 export { meterLevel } from './model/password';
 export { AddAuthenticatorScreen } from './screens/AddAuthenticatorScreen';
 export { EmailCodeScreen } from './screens/EmailCodeScreen';
+export { ChangeEmailScreen } from './screens/ChangeEmailScreen';
 export { ResetPasswordScreen } from './screens/ResetPasswordScreen';
 export { SignInScreen } from './screens/SignInScreen';
 export { SecurityScreen } from './screens/SecurityScreen';

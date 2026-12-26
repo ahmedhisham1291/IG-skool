@@ -509,6 +509,7 @@
     "attachment-url": { "import_map": "./functions/deno.json" },
     "billing-intent": { "import_map": "./functions/deno.json" },
     "billing-state": { "import_map": "./functions/deno.json" },
+    "change-email": { "import_map": "./functions/deno.json" },
     "content-publish": { "import_map": "./functions/deno.json", "verify_jwt": false },
     "create-kid": { "import_map": "./functions/deno.json" },
     "delete-family": { "import_map": "./functions/deno.json" },
@@ -525,6 +526,8 @@
     "kid-sign-out": { "import_map": "./functions/deno.json" },
     "mux-upload-url": { "import_map": "./functions/deno.json" },
     "mux-webhook": { "import_map": "./functions/deno.json", "verify_jwt": false },
+    // phone-sign-in and whatsapp-reset are called by a signed-out parent (docs/adr/0130).
+    "phone-sign-in": { "import_map": "./functions/deno.json", "verify_jwt": false },
     "playback-token": { "import_map": "./functions/deno.json" },
     "reset-two-step": { "import_map": "./functions/deno.json" },
     "save-progress": { "import_map": "./functions/deno.json" },
@@ -544,6 +547,7 @@
     // web-billing-webhook is called by the payment provider, which signs its requests; the
     // function verifies the signature and the signed time itself (adr 0085).
     "web-billing-webhook": { "import_map": "./functions/deno.json", "verify_jwt": false },
+    "whatsapp-reset": { "import_map": "./functions/deno.json", "verify_jwt": false },
     "weekly-report": { "import_map": "./functions/deno.json", "verify_jwt": false },
   },
 

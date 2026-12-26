@@ -12,6 +12,7 @@ select tables_are('public', array[
   'lesson_progress', 'notifications', 'push_tokens', 'notification_prefs',
   'notification_events', 'push_tickets', 'weekly_reports', 'storage_deletions',
   'whatsapp_steps', 'totp_steps', 'verified_sessions', 'panel_sessions',
+  'password_resets', 'email_changes',
   'content_sources', 'content_publish_tokens', 'content_narration_sources',
   'content_unit_tests',
   'plans', 'subscriptions', 'entitlements', 'family_billing', 'trial_memory', 'billing_intents',

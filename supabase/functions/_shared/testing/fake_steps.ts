@@ -1,8 +1,15 @@
 // In-memory StepStore for the Deno tests, with the rules of the SQL functions of migration
 // 20261210090000: the first-only rule, never the last method, a TOTP step used once, and the
 // lock after 5 wrong codes for 10 minutes.
-import { AppError } from '@ig-skool/shared';
-import type { StepMethod, StepStore, TotpStep, TryResult, WhatsappStep } from '../step_ports.ts';
+import { type AccountNoticeKind, AppError, type Role } from '@ig-skool/shared';
+import type {
+  EmailChange,
+  StepMethod,
+  StepStore,
+  TotpStep,
+  TryResult,
+  WhatsappStep,
+} from '../step_ports.ts';
 
 /** The session id of `<person>:aal2` test tokens, verified unless signed out or reset. */
 export const STRONG_SESSION = '40000000-0000-4000-8000-000000000002';
@@ -16,6 +23,7 @@ export interface StepWorld {
   forgotten: Set<string>;
   endedSessions: Set<string>;
   settings: Map<string, unknown>;
+  profiles: Map<string, { id: string; role: Role; deactivated_at: string | null }>;
 }
 
 export class FakeSteps implements StepStore {
@@ -155,6 +163,58 @@ export class FakeSteps implements StepStore {
       return 'locked';
     }
     return 'wrong';
+  }
+
+  /** Sessions that began with a code sent by email. */
+  emailSessions = new Set<string>();
+  notes: { userId: string; kind: AccountNoticeKind; data: Record<string, unknown> }[] = [];
+  tickets = new Map<string, { hash: string; expiresAt: string }>();
+  emailChanges = new Map<string, EmailChange>();
+
+  findParentByPhone(phone: string) {
+    const found = [...this.whatsapp].find(([, w]) => w.verified_at && w.phone_e164 === phone)?.[0];
+    const p = found ? this.world.profiles.get(found) : undefined;
+    return Promise.resolve(p?.role === 'parent' && !p.deactivated_at ? p.id : null);
+  }
+
+  provedEmail(_userId: string, sessionId: string) {
+    return Promise.resolve(this.emailSessions.has(sessionId));
+  }
+
+  noteChange(userId: string, kind: AccountNoticeKind, data: Record<string, unknown> = {}) {
+    this.notes.push({ userId, kind, data });
+    return Promise.resolve();
+  }
+
+  saveResetTicket(userId: string, hash: string, expiresAt: string) {
+    this.tickets.set(userId, { hash, expiresAt });
+    return Promise.resolve();
+  }
+
+  findResetTicket(hash: string) {
+    const row = [...this.tickets].find(
+      ([, t]) => t.hash === hash && Date.parse(t.expiresAt) > this.now(),
+    );
+    return Promise.resolve(row?.[0] ?? null);
+  }
+
+  deleteResetTicket(userId: string) {
+    this.tickets.delete(userId);
+    return Promise.resolve();
+  }
+
+  saveEmailChange(userId: string, change: EmailChange) {
+    this.emailChanges.set(userId, { ...change });
+    return Promise.resolve();
+  }
+
+  getEmailChange(userId: string) {
+    return Promise.resolve(this.emailChanges.get(userId) ?? null);
+  }
+
+  deleteEmailChange(userId: string) {
+    this.emailChanges.delete(userId);
+    return Promise.resolve();
   }
 
   markVerified(sessionId: string, userId: string) {

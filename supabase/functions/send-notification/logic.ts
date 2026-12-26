@@ -5,6 +5,7 @@
 // `feature.notifications` switch is off, events are claimed and closed without an inbox row or push.
 // A slow push service cannot cost an inbox row: every claimed event is stored and closed before
 // the first push, and pushes stop at the run budget (docs/adr/0089).
+import { isAccountNotice, type NotificationKind } from '@ig-skool/shared';
 import type { z } from 'zod';
 import {
   MAX_EVENT_CLAIMS,
@@ -20,7 +21,7 @@ import {
 } from '../_shared/push.ts';
 import type { ScheduledDeps, ScheduledSpec } from '../_shared/scheduled.ts';
 import { input, type output } from './schema.ts';
-import { buildNotifications } from './text.ts';
+import { accountEmail, buildNotifications } from './text.ts';
 import { safeFailure, safeFailureText } from '../_shared/log_safe.ts';
 
 type Stats = z.infer<typeof output>;
@@ -115,6 +116,29 @@ async function deliver(
   if (dead.size > 0) stats.tokens_removed += await notify.removeTokens([...dead]);
 }
 
+/** News about an account also goes to its email. A mail that fails is logged, not retried. */
+async function emailNotice(
+  deps: ScheduledDeps,
+  row: { user_id: string; kind: NotificationKind },
+): Promise<void> {
+  if (!deps.email || !isAccountNotice(row.kind)) return;
+  try {
+    const to = await deps.notify.parentEmail(row.user_id);
+    if (to) await deps.email.send({ to, ...accountEmail(deps.appName, row.kind) });
+  } catch (error) {
+    deps.log.error('send-notification.email_failed', { ...safeFailure(error) });
+  }
+}
+
+/** With notifications switched off an event is closed unsent, except that account news is mailed. */
+async function closeSwitchedOff(deps: ScheduledDeps, event: NotificationEvent): Promise<void> {
+  await deps.notify.finishEvent(event.id, null, true);
+  if (!isAccountNotice(event.kind)) return;
+  for (const { user_id } of await deps.notify.audience(event)) {
+    await emailNotice(deps, { user_id, kind: event.kind });
+  }
+}
+
 /** Writes the inbox rows of one event and closes it. Null when it failed (it is then retried). */
 async function storeEvent(
   deps: ScheduledDeps,
@@ -124,8 +148,11 @@ async function storeEvent(
   const { notify } = deps;
   try {
     const ctx = await notify.eventContext(event);
-    const rows = ctx ? buildNotifications(event, ctx, await notify.audience(event)) : [];
+    const audience = ctx ? await notify.audience(event) : [];
+    const rows = ctx ? buildNotifications(event, ctx, audience) : [];
     const stored = rows.length > 0 ? await notify.insertNotifications(rows) : [];
+    // After the inbox row, whose dedupe key keeps a retried event from mailing twice.
+    for (const row of stored) await emailNotice(deps, row);
     stats.notifications += stored.length;
     await notify.finishEvent(event.id, null, true);
     return stored;
@@ -242,7 +269,7 @@ export const spec: ScheduledSpec<typeof input, Stats> = {
     const events = await deps.notify.claimEvents(body.max_events ?? DEFAULT_MAX_EVENTS);
     stats.events = events.length;
     if (on) await processEvents(deps, events, stats, deadline);
-    else for (const event of events) await deps.notify.finishEvent(event.id, null, true);
+    else for (const event of events) await closeSwitchedOff(deps, event);
     if (deps.push) await checkReceipts(deps, deps.push, stats, deadline);
     await closeAbandoned(deps, stats);
     await deps.notify.pruneEvents(new Date(deps.now().getTime() - EVENT_RETENTION_MS));

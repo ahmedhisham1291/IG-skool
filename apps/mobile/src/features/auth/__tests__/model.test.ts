@@ -70,7 +70,7 @@ describe('form schemas', () => {
   });
 
   it('needs an email and a password to sign in', () => {
-    const result = adultSignInSchema.safeParse({ email: 'mona@', password: '' });
+    const result = adultSignInSchema(false).safeParse({ identifier: 'mona@', password: '' });
     expect(result.success).toBe(false);
     const messages = result.success ? [] : result.error.issues.map((i) => i.message);
     expect(messages).toEqual([
@@ -79,16 +79,51 @@ describe('form schemas', () => {
     ]);
   });
 
-  it('checks a new password against the policy with the email as context', () => {
-    const result = signUpSchema.safeParse({
+  it('reads an email or a WhatsApp number, the number only while WhatsApp is offered', () => {
+    const read = (whatsapp: boolean, identifier: string) =>
+      adultSignInSchema(whatsapp).safeParse({ identifier, password: 'x' });
+    expect(read(true, '٠٠٢٠ ١٠٠ ١٢٣ ٤٥٦٧').data?.identifier).toEqual({
+      kind: 'phone',
+      phone: '+201001234567',
+    });
+    expect(read(true, 'Mona@Example.com').data?.identifier).toEqual({
+      kind: 'email',
+      email: 'mona@example.com',
+    });
+    expect(read(false, '+20 100 123 4567').error?.issues[0]?.message).toBe(
+      strings.auth.validation.email,
+    );
+    expect(read(true, '0100 123 4567').error?.issues[0]?.message).toBe(
+      strings.auth.validation.emailOrNumber,
+    );
+  });
+
+  it('asks for a number at sign-up only while WhatsApp is offered', () => {
+    const values = {
       email: SAMPLE_EMAIL,
+      phone: '',
+      password: SAMPLE_PASSPHRASE,
+      confirm: SAMPLE_PASSPHRASE,
+    };
+    expect(signUpSchema(false).safeParse(values).success).toBe(true);
+    expect(signUpSchema(true).safeParse(values).success).toBe(false);
+    expect(signUpSchema(true).parse({ ...values, phone: '+20 100 123 4567' }).phone).toBe(
+      '+201001234567',
+    );
+  });
+
+  it('checks a new password against the policy with the email as context', () => {
+    const result = signUpSchema(false).safeParse({
+      email: SAMPLE_EMAIL,
+      phone: '',
       password: SAMPLE_NAMED_PASSPHRASE,
       confirm: SAMPLE_NAMED_PASSPHRASE,
     });
     expect(result.success).toBe(false);
     expect(
-      signUpSchema.safeParse({
+      signUpSchema(false).safeParse({
         email: 'Mona@Example.com',
+        phone: '',
         password: SAMPLE_PASSPHRASE,
         confirm: SAMPLE_PASSPHRASE,
       }).success,
