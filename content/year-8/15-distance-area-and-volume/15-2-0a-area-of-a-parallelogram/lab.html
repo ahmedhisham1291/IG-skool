@@ -1,0 +1,3217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Area of a parallelogram lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* The story part of the lab kit (docs/adr/0133): the goal with its reward, bigger faces, the number
+         pad. Added after kit.css for a lab with a story marker. */
+      .quest {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 12px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .quest svg {
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px;
+      }
+      .quest p {
+        margin: 0;
+      }
+      .quest .goal {
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 24px;
+      }
+      .quest .count {
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .arc {
+        transition: stroke-dashoffset 600ms ease-out;
+      }
+      .dot {
+        transition: transform 600ms ease-out;
+        transform-box: view-box;
+      }
+      .say svg {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #e9eef4;
+      }
+      .say .bubble {
+        min-height: 62px;
+      }
+      .quest ~ .chips {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(44px, 1fr);
+        gap: 6px;
+      }
+      .quest ~ .chips .btn {
+        padding: 8px 0;
+        font-size: 14px;
+        text-align: center;
+      }
+      /* A finished choice keeps its size: the tick sits in the corner. */
+      .quest ~ .chips .btn.done {
+        position: relative;
+        background: var(--success-soft);
+      }
+      .quest ~ .chips .btn.done::after {
+        content: '✓' / '';
+        position: absolute;
+        top: 0;
+        right: 6px;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--success);
+      }
+      .work {
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .pad {
+        display: grid;
+        gap: 8px;
+      }
+      .pad .screen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 6px;
+        margin: 0;
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .pad .screen output {
+        min-width: 64px;
+        padding: 2px 6px;
+        border-bottom: 2px solid var(--brass);
+        font-size: 26px;
+        line-height: 32px;
+        text-align: center;
+      }
+      .pad .unit {
+        padding: 8px 10px;
+      }
+      .pad .keys {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 6px;
+      }
+      .pad .keys .btn {
+        padding: 8px 0;
+        font-size: 20px;
+        text-align: center;
+      }
+      .moves {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .moves .btn {
+        text-align: center;
+      }
+      /* Only the pieces take a finger: a grid line or a label drawn over one never stops it. */
+      .scene * {
+        pointer-events: none;
+      }
+      .scene .drag,
+      .scene .drag * {
+        pointer-events: all;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Area of a parallelogram<small>Year 8, Unit 15</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>How much paint?</h1>
+      <p class="intro">
+        Sports day is tomorrow, and Year 8 is painting parallelograms on the playground. Youssef
+        orders too much paint. Get each order right and earn a tile for the sports-day picture.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="cut" aria-selected="true">
+          <span class="n">Step 1</span>Cut
+        </button>
+        <button class="tab" role="tab" data-tab="lean" aria-selected="false">
+          <span class="n">Step 2</span>Lean
+        </button>
+        <button class="tab" role="tab" data-tab="stick" aria-selected="false">
+          <span class="n">Step 3</span>Height
+        </button>
+        <button class="tab" role="tab" data-tab="orders" aria-selected="false">
+          <span class="n">Try it</span>Orders
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free play
+        </button>
+      </div>
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="count"></p>
+            </div>
+          </div>
+          <div class="chips" id="pick" role="group" aria-label="Choose an order" hidden></div>
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 250"
+            role="group"
+            aria-label="The playground from above"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+        <section class="card" aria-label="Working">
+          <h2>Working</h2>
+          <p class="count" id="empty">Each thing you find out is written here.</p>
+          <div class="work" id="work"></div>
+        </section>
+      </div>
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Area of a parallelogram</b><span class="f">base × perpendicular height, A = bh</span>
+          </li>
+          <li><b>Perpendicular</b><span class="f">At a right angle (90°) to the base</span></li>
+          <li>
+            <b>Why it works</b
+            ><span class="f">Cut a triangle off, slide it across: a rectangle, the same area</span>
+          </li>
+          <li><b>Sloping side</b><span class="f">It is not the height. Leave it out</span></li>
+          <li><b>Units</b><span class="f">Make the lengths match first: 10 mm = 1 cm</span></li>
+          <li>
+            <b>Missing length</b><span class="f">Divide the area by the length you know</span>
+          </li>
+          <li>
+            <b>Estimate</b
+            ><span class="f">Round each length to one significant figure, then multiply</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+
+      var LabCast = {
+        yassin: {
+          name: 'Yassin',
+          box: '-60 -278 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -13.2 -104.5 L -16.5 -57.7 L -16.5 -8.6" fill="none" stroke="#0A1A30" stroke-width="23.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -13.2 -104.5 L -16.5 -57.7 L -16.5 -8.6" fill="none" stroke="#c68a5e" stroke-width="18.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.9 -108.5 L -15.5 -70.8" fill="none" stroke="#0A1A30" stroke-width="32.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.9 -108.5 L -15.5 -70.8" fill="none" stroke="#ffffff" stroke-width="27.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.5 -15.5 L -16.5 -8.6" fill="none" stroke="#0A1A30" stroke-width="22.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.5 -15.5 L -16.5 -8.6" fill="none" stroke="#27ae60" stroke-width="17.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-20" cy="-5.7" rx="13.8" ry="8.1" fill="#0f2542" stroke="#0A1A30" stroke-width="3"/><path d="M -32.8 -2.2 h 25.7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><path d="M 13.2 -104.5 L 16.5 -57.7 L 16.5 -8.6" fill="none" stroke="#0A1A30" stroke-width="23.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 13.2 -104.5 L 16.5 -57.7 L 16.5 -8.6" fill="none" stroke="#c68a5e" stroke-width="18.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.9 -108.5 L 15.5 -70.8" fill="none" stroke="#0A1A30" stroke-width="32.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.9 -108.5 L 15.5 -70.8" fill="none" stroke="#ffffff" stroke-width="27.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 16.5 -15.5 L 16.5 -8.6" fill="none" stroke="#0A1A30" stroke-width="22.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 16.5 -15.5 L 16.5 -8.6" fill="none" stroke="#27ae60" stroke-width="17.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="20" cy="-5.7" rx="13.8" ry="8.1" fill="#0f2542" stroke="#0A1A30" stroke-width="3"/><path d="M 7.1 -2.2 h 25.7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -104.5)"><rect x="-9.3" y="-191.2" width="18.6" height="20" fill="#b27c55" stroke="#0A1A30" stroke-width="3"/><path d="M -38.2 -167.2 Q -38.2 -179.2 -24.2 -179.2 L 24.2 -179.2 Q 38.2 -179.2 38.2 -167.2 L 30 -96.5 L -30 -96.5 Z" fill="#27AE60" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -32 -98.5 L 32 -98.5 L 32 -82.5 L -32 -82.5 Z" fill="#FFFFFF" stroke="#0A1A30" stroke-width="3"/><text x="0" y="-127.9" text-anchor="middle" font-family="Jost" font-weight="700" font-size="38" fill="#FFFFFF">10<\/text><g transform="rotate(0 0 -182.2)"><ellipse cx="-41" cy="-219.6" rx="6.8" ry="9" fill="#b67f56" stroke="#0A1A30" stroke-width="3"/><ellipse cx="41" cy="-219.6" rx="6.8" ry="9" fill="#b67f56" stroke="#0A1A30" stroke-width="3"/><clipPath id="hd',
+          moods: {
+            calm: '0"><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z"/><\/clipPath><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z" fill="#C68A5E"/><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl1"><path d="M -12.5 -221.1 C -15.9 -236.8 -24.3 -237.3 -27.8 -223.4 C -24.7 -209.1 -15.9 -209.1 -12.5 -221.1 Z"/><\/clipPath>\n      <path d="M -12.5 -221.1 C -15.9 -236.8 -24.3 -237.3 -27.8 -223.4 C -24.7 -209.1 -15.9 -209.1 -12.5 -221.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl1)"><circle cx="-20.1" cy="-222.1" r="7" fill="#3A2416"/><circle cx="-20.1" cy="-222.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.7" cy="-224.9" r="2" fill="#fff"/><\/g><path d="M -12.5 -221.1 C -15.9 -236.8 -24.3 -237.3 -27.8 -223.4 C -24.7 -209.1 -15.9 -209.1 -12.5 -221.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -29.7 -240.4 Q -20.1 -241.9 -10.6 -240.4" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><clipPath id="cl2"><path d="M 12.5 -221.1 C 15.9 -236.8 24.3 -237.3 27.8 -223.4 C 24.7 -209.1 15.9 -209.1 12.5 -221.1 Z"/><\/clipPath>\n      <path d="M 12.5 -221.1 C 15.9 -236.8 24.3 -237.3 27.8 -223.4 C 24.7 -209.1 15.9 -209.1 12.5 -221.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl2)"><circle cx="20.1" cy="-222.1" r="7" fill="#3A2416"/><circle cx="20.1" cy="-222.1" r="3.5" fill="#120C0A"/>\n      <circle cx="22.6" cy="-224.9" r="2" fill="#fff"/><\/g><path d="M 12.5 -221.1 C 15.9 -236.8 24.3 -237.3 27.8 -223.4 C 24.7 -209.1 15.9 -209.1 12.5 -221.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 10.6 -240.4 Q 20.1 -241.9 29.7 -240.4" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><path d="M 0 -224.7 L 2 -210.8 Q 0 -205.8 0 -206.8 M -5 -207.8 Q -2 -204.8 0 -205.8" fill="none" stroke="#815a3d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-207.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-207.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><path d="M -7.3 -200.5 Q 0 -196.5 7.3 -200.5" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round',
+            happy:
+              '3"><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z"/><\/clipPath><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z" fill="#C68A5E"/><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl4"><path d="M -12.5 -221.1 C -15.9 -236.8 -24.3 -237.3 -27.8 -223.4 C -24.7 -209.1 -15.9 -209.1 -12.5 -221.1 Z"/><\/clipPath>\n      <path d="M -12.5 -221.1 C -15.9 -236.8 -24.3 -237.3 -27.8 -223.4 C -24.7 -209.1 -15.9 -209.1 -12.5 -221.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl4)"><circle cx="-20.1" cy="-222.1" r="7" fill="#3A2416"/><circle cx="-20.1" cy="-222.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.7" cy="-224.9" r="2" fill="#fff"/><\/g><path d="M -12.5 -221.1 C -15.9 -236.8 -24.3 -237.3 -27.8 -223.4 C -24.7 -209.1 -15.9 -209.1 -12.5 -221.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -29.7 -239.4 Q -20.1 -240.9 -10.6 -239.4" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><clipPath id="cl5"><path d="M 12.5 -221.1 C 15.9 -236.8 24.3 -237.3 27.8 -223.4 C 24.7 -209.1 15.9 -209.1 12.5 -221.1 Z"/><\/clipPath>\n      <path d="M 12.5 -221.1 C 15.9 -236.8 24.3 -237.3 27.8 -223.4 C 24.7 -209.1 15.9 -209.1 12.5 -221.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl5)"><circle cx="20.1" cy="-222.1" r="7" fill="#3A2416"/><circle cx="20.1" cy="-222.1" r="3.5" fill="#120C0A"/>\n      <circle cx="22.6" cy="-224.9" r="2" fill="#fff"/><\/g><path d="M 12.5 -221.1 C 15.9 -236.8 24.3 -237.3 27.8 -223.4 C 24.7 -209.1 15.9 -209.1 12.5 -221.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 10.6 -239.4 Q 20.1 -240.9 29.7 -239.4" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><path d="M 0 -224.7 L 2 -210.8 Q 0 -205.8 0 -206.8 M -5 -207.8 Q -2 -204.8 0 -205.8" fill="none" stroke="#815a3d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-207.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-207.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><path d="M -13.3 -203.5 Q 0 -190.3 13.3 -203.5" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M 14.9 -205.5 q 3 3 0 7" fill="none" stroke="#8b6142" stroke-width="2.5',
+            think:
+              '6"><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z"/><\/clipPath><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z" fill="#C68A5E"/><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl7"><path d="M -12.5 -221.1 C -15.9 -236.8 -24.3 -237.3 -27.8 -223.4 C -24.7 -209.1 -15.9 -209.1 -12.5 -221.1 Z"/><\/clipPath>\n      <path d="M -12.5 -221.1 C -15.9 -236.8 -24.3 -237.3 -27.8 -223.4 C -24.7 -209.1 -15.9 -209.1 -12.5 -221.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl7)"><circle cx="-18.1" cy="-225.1" r="7" fill="#3A2416"/><circle cx="-18.1" cy="-225.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-15.6" cy="-227.9" r="2" fill="#fff"/><\/g><path d="M -12.5 -221.1 C -15.9 -236.8 -24.3 -237.3 -27.8 -223.4 C -24.7 -209.1 -15.9 -209.1 -12.5 -221.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -29.7 -235.4 Q -20.1 -236.9 -10.6 -235.4" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><clipPath id="cl8"><path d="M 12.5 -221.1 C 15.9 -236.8 24.3 -237.3 27.8 -223.4 C 24.7 -209.1 15.9 -209.1 12.5 -221.1 Z"/><\/clipPath>\n      <path d="M 12.5 -221.1 C 15.9 -236.8 24.3 -237.3 27.8 -223.4 C 24.7 -209.1 15.9 -209.1 12.5 -221.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl8)"><circle cx="22.2" cy="-225.1" r="7" fill="#3A2416"/><circle cx="22.2" cy="-225.1" r="3.5" fill="#120C0A"/>\n      <circle cx="24.6" cy="-227.9" r="2" fill="#fff"/><\/g><path d="M 12.5 -221.1 C 15.9 -236.8 24.3 -237.3 27.8 -223.4 C 24.7 -209.1 15.9 -209.1 12.5 -221.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 10.6 -244.4 Q 20.1 -246.9 29.6 -246.4" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><path d="M 0 -224.7 L 2 -210.8 Q 0 -205.8 0 -206.8 M -5 -207.8 Q -2 -204.8 0 -205.8" fill="none" stroke="#815a3d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-207.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-207.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><path d="M -9.3 -198.5 Q 2.7 -195.5 10.6 -206.5" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round',
+            wow: '9"><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z"/><\/clipPath><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z" fill="#C68A5E"/><path d="M 38 -223 L 37.9 -213.1 L 37.5 -207.7 L 37 -203.3 L 36.1 -199.5 L 35.1 -196.2 L 33.8 -193.3 L 32.3 -190.7 L 30.5 -188.4 L 28.5 -186.4 L 26.2 -184.7 L 23.6 -183.3 L 20.7 -182.1 L 17.4 -181.2 L 13.6 -180.5 L 8.8 -180.1 L 0 -180 L -8.8 -180.1 L -13.6 -180.5 L -17.4 -181.2 L -20.7 -182.1 L -23.6 -183.3 L -26.2 -184.7 L -28.5 -186.4 L -30.5 -188.4 L -32.3 -190.7 L -33.8 -193.3 L -35.1 -196.2 L -36.1 -199.5 L -37 -203.3 L -37.5 -207.7 L -37.9 -213.1 L -38 -223 L -37.8 -227.2 L -37.3 -231.4 L -36.4 -235.5 L -35.1 -239.5 L -33.5 -243.3 L -31.6 -246.9 L -29.4 -250.3 L -26.9 -253.4 L -24.1 -256.2 L -21.1 -258.8 L -17.9 -260.9 L -14.5 -262.7 L -11 -264.1 L -7.4 -265.2 L -3.7 -265.8 L 0 -266 L 3.7 -265.8 L 7.4 -265.2 L 11 -264.1 L 14.5 -262.7 L 17.9 -260.9 L 21.1 -258.8 L 24.1 -256.2 L 26.9 -253.4 L 29.4 -250.3 L 31.6 -246.9 L 33.5 -243.3 L 35.1 -239.5 L 36.4 -235.5 L 37.3 -231.4 L 37.8 -227.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl10"><path d="M -12.5 -220.9 C -15.9 -240 -24.3 -240.6 -27.8 -223.7 C -24.7 -206.3 -15.9 -206.3 -12.5 -220.9 Z"/><\/clipPath>\n      <path d="M -12.5 -220.9 C -15.9 -240 -24.3 -240.6 -27.8 -223.7 C -24.7 -206.3 -15.9 -206.3 -12.5 -220.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl10)"><circle cx="-20.1" cy="-222.1" r="6" fill="#3A2416"/><circle cx="-20.1" cy="-222.1" r="3" fill="#120C0A"/>\n      <circle cx="-18.1" cy="-224.5" r="1.7" fill="#fff"/><\/g><path d="M -12.5 -220.9 C -15.9 -240 -24.3 -240.6 -27.8 -223.7 C -24.7 -206.3 -15.9 -206.3 -12.5 -220.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -29.7 -248.4 Q -20.1 -249.9 -10.6 -248.4" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><clipPath id="cl11"><path d="M 12.5 -220.9 C 15.9 -240 24.3 -240.6 27.8 -223.7 C 24.7 -206.3 15.9 -206.3 12.5 -220.9 Z"/><\/clipPath>\n      <path d="M 12.5 -220.9 C 15.9 -240 24.3 -240.6 27.8 -223.7 C 24.7 -206.3 15.9 -206.3 12.5 -220.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl11)"><circle cx="20.1" cy="-222.1" r="6" fill="#3A2416"/><circle cx="20.1" cy="-222.1" r="3" fill="#120C0A"/>\n      <circle cx="22.2" cy="-224.5" r="1.7" fill="#fff"/><\/g><path d="M 12.5 -220.9 C 15.9 -240 24.3 -240.6 27.8 -223.7 C 24.7 -206.3 15.9 -206.3 12.5 -220.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 10.6 -248.4 Q 20.1 -249.9 29.7 -248.4" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><path d="M 0 -224.7 L 2 -210.8 Q 0 -205.8 0 -206.8 M -5 -207.8 Q -2 -204.8 0 -205.8" fill="none" stroke="#815a3d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-207.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-207.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-198.5" rx="5.1" ry="5.3" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round',
+          },
+          end: '" stroke-linecap="round"/><path d="M -42 -223 L -39 -242.3 L -36 -248.3 L -33 -252.4 L -30 -255.7 L -27 -258.4 L -24 -260.7 L -21 -262.6 L -18 -264.3 L -15 -265.7 L -12 -266.8 L -9 -267.7 L -6 -268.3 L -3 -268.7 L 0 -268.8 L 3 -268.7 L 6 -268.3 L 9 -267.7 L 12 -266.8 L 15 -265.7 L 18 -264.3 L 21 -262.6 L 24 -260.7 L 27 -258.4 L 30 -255.7 L 33 -252.4 L 36 -248.3 L 39 -242.3 L 42 -223 L 39 -223 L 36.2 -237.4 L 33.4 -240.9 L 30.6 -241.8 L 27.9 -242.3 L 25.1 -242.7 L 22.3 -243.1 L 19.5 -243.4 L 16.7 -243.7 L 13.9 -244 L 11.1 -244.1 L 8.4 -244.3 L 5.6 -244.4 L 2.8 -244.5 L 0 -244.5 L -2.8 -244.5 L -5.6 -244.4 L -8.4 -244.3 L -11.1 -244.1 L -13.9 -244 L -16.7 -243.7 L -19.5 -243.4 L -22.3 -243.1 L -25.1 -242.7 L -27.9 -242.3 L -30.6 -241.8 L -33.4 -240.9 L -36.2 -237.4 L -39 -223 Z" fill="#1B1410" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -19 -248.6 Q 0 -261.8 12 -255.8" fill="none" stroke="#5f5b58" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><path d="M 16.7 -245.7 Q 18.7 -254 19.8 -258.3" fill="none" stroke="#645f5c" stroke-width="2.5" stroke-linecap="round"/><\/g><path d="M -30.8 -169.2 L -40.1 -125.3 L -44.3 -85" fill="none" stroke="#0A1A30" stroke-width="21.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M -30.8 -169.2 L -40.1 -125.3 L -44.3 -85" fill="none" stroke="#c68a5e" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M -31.6 -165.2 L -35.1 -149" fill="none" stroke="#0A1A30" stroke-width="26.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M -31.6 -165.2 L -35.1 -149" fill="none" stroke="#27ae60" stroke-width="21.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-45.1" cy="-77.9" r="10.3" fill="#c68a5e" stroke="#0A1A30" stroke-width="2.5"/><path d="M 30.8 -169.2 L 40.1 -125.3 L 44.3 -85" fill="none" stroke="#0A1A30" stroke-width="21.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 30.8 -169.2 L 40.1 -125.3 L 44.3 -85" fill="none" stroke="#c68a5e" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 31.6 -165.2 L 35.1 -149" fill="none" stroke="#0A1A30" stroke-width="26.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 31.6 -165.2 L 35.1 -149" fill="none" stroke="#27ae60" stroke-width="21.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45.1" cy="-77.9" r="10.3" fill="#c68a5e" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+        youssef: {
+          name: 'Youssef',
+          box: '-60 -238 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -11.2 -84.5 L -13.8 -46.6 L -13.8 -7" fill="none" stroke="#0A1A30" stroke-width="20.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.2 -84.5 L -13.8 -46.6 L -13.8 -7" fill="none" stroke="#d9a27a" stroke-width="15.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -10.9 -88.5 L -13.1 -57.2" fill="none" stroke="#0A1A30" stroke-width="29.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -10.9 -88.5 L -13.1 -57.2" fill="none" stroke="#0f2542" stroke-width="24.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -13.8 -12.5 L -13.8 -7" fill="none" stroke="#0A1A30" stroke-width="19.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -13.8 -12.5 L -13.8 -7" fill="none" stroke="#ffffff" stroke-width="14.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-16.6" cy="-4.6" rx="11.1" ry="6.6" fill="#f39c35" stroke="#0A1A30" stroke-width="3"/><path d="M -27 -1.8 h 20.8" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><path d="M 11.2 -84.5 L 13.8 -46.6 L 13.8 -7" fill="none" stroke="#0A1A30" stroke-width="20.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.2 -84.5 L 13.8 -46.6 L 13.8 -7" fill="none" stroke="#d9a27a" stroke-width="15.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10.9 -88.5 L 13.1 -57.2" fill="none" stroke="#0A1A30" stroke-width="29.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 10.9 -88.5 L 13.1 -57.2" fill="none" stroke="#0f2542" stroke-width="24.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 13.8 -12.5 L 13.8 -7" fill="none" stroke="#0A1A30" stroke-width="19.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 13.8 -12.5 L 13.8 -7" fill="none" stroke="#ffffff" stroke-width="14.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="16.6" cy="-4.6" rx="11.1" ry="6.6" fill="#f39c35" stroke="#0A1A30" stroke-width="3"/><path d="M 6.2 -1.8 h 20.8" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -84.5)"><rect x="-7.9" y="-156.8" width="15.8" height="20" fill="#c3926e" stroke="#0A1A30" stroke-width="3"/><path d="M -32.4 -132.8 Q -32.4 -144.8 -18.4 -144.8 L 18.4 -144.8 Q 32.4 -144.8 32.4 -132.8 L 25.4 -76.5 L -25.4 -76.5 Z" fill="#F39C35" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -27.4 -78.5 L 27.4 -78.5 L 27.4 -62.5 L -27.4 -62.5 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="3"/><path d="M -9.8 -143.8 q 9.8 16 19.5 0" fill="#c3926e" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -147.8)"><ellipse cx="-44" cy="-182.8" rx="7.7" ry="8.8" fill="#c89570" stroke="#0A1A30" stroke-width="3"/><ellipse cx="44" cy="-182.8" rx="7.7" ry="8.8" fill="#c89570" stroke="#0A1A30" stroke-width="3"/><clipPath id="hd',
+          moods: {
+            calm: '12"><ellipse cx="0" cy="-186" rx="41" ry="40"/><\/clipPath><ellipse cx="0" cy="-186" rx="41" ry="40" fill="#D9A27A"/><ellipse cx="0" cy="-186" rx="41" ry="40" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl13"><ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="12.5"/><\/clipPath>\n      <ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="12.5" fill="#fff"/>\n      <g clip-path="url(#cl13)"><circle cx="-18.6" cy="-183.6" r="8" fill="#4A3020"/><circle cx="-18.6" cy="-183.6" r="4" fill="#120C0A"/>\n      <circle cx="-15.8" cy="-186.8" r="2.2" fill="#fff"/><\/g><ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="12.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.6 -204.7 Q -18.6 -209.7 -8.7 -204.7" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><clipPath id="cl14"><ellipse cx="18.6" cy="-183.6" rx="9.4" ry="12.5"/><\/clipPath>\n      <ellipse cx="18.6" cy="-183.6" rx="9.4" ry="12.5" fill="#fff"/>\n      <g clip-path="url(#cl14)"><circle cx="18.6" cy="-183.6" r="8" fill="#4A3020"/><circle cx="18.6" cy="-183.6" r="4" fill="#120C0A"/>\n      <circle cx="21.4" cy="-186.8" r="2.2" fill="#fff"/><\/g><ellipse cx="18.6" cy="-183.6" rx="9.4" ry="12.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 8.7 -204.7 Q 18.6 -209.7 28.6 -204.7" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><path d="M -5 -174.6 Q 0 -167.1 5 -174.6" fill="none" stroke="#8d694f" stroke-width="3" stroke-linecap="round"/><ellipse cx="-30.5" cy="-171.6" rx="4.8" ry="3.5" fill="#E07A7A" opacity="0.38"/><ellipse cx="30.5" cy="-171.6" rx="4.8" ry="3.5" fill="#E07A7A" opacity="0.38"/><path d="M -5.6 -163.8 Q 0 -159.8 5.6 -163.8" fill="none',
+            happy:
+              '15"><ellipse cx="0" cy="-186" rx="41" ry="40"/><\/clipPath><ellipse cx="0" cy="-186" rx="41" ry="40" fill="#D9A27A"/><ellipse cx="0" cy="-186" rx="41" ry="40" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl16"><ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="12.5"/><\/clipPath>\n      <ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="12.5" fill="#fff"/>\n      <g clip-path="url(#cl16)"><circle cx="-18.6" cy="-183.6" r="8" fill="#4A3020"/><circle cx="-18.6" cy="-183.6" r="4" fill="#120C0A"/>\n      <circle cx="-15.8" cy="-186.8" r="2.2" fill="#fff"/><\/g><ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="12.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.6 -203.7 Q -18.6 -208.7 -8.7 -203.7" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><clipPath id="cl17"><ellipse cx="18.6" cy="-183.6" rx="9.4" ry="12.5"/><\/clipPath>\n      <ellipse cx="18.6" cy="-183.6" rx="9.4" ry="12.5" fill="#fff"/>\n      <g clip-path="url(#cl17)"><circle cx="18.6" cy="-183.6" r="8" fill="#4A3020"/><circle cx="18.6" cy="-183.6" r="4" fill="#120C0A"/>\n      <circle cx="21.4" cy="-186.8" r="2.2" fill="#fff"/><\/g><ellipse cx="18.6" cy="-183.6" rx="9.4" ry="12.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 8.7 -203.7 Q 18.6 -208.7 28.6 -203.7" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><path d="M -5 -174.6 Q 0 -167.1 5 -174.6" fill="none" stroke="#8d694f" stroke-width="3" stroke-linecap="round"/><ellipse cx="-30.5" cy="-171.6" rx="4.8" ry="3.5" fill="#E07A7A" opacity="0.38"/><ellipse cx="30.5" cy="-171.6" rx="4.8" ry="3.5" fill="#E07A7A" opacity="0.38"/><path d="M -10.2 -166.8 Q 0 -156.2 10.3 -166.8" fill="none',
+            think:
+              '18"><ellipse cx="0" cy="-186" rx="41" ry="40"/><\/clipPath><ellipse cx="0" cy="-186" rx="41" ry="40" fill="#D9A27A"/><ellipse cx="0" cy="-186" rx="41" ry="40" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl19"><ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="12.5"/><\/clipPath>\n      <ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="12.5" fill="#fff"/>\n      <g clip-path="url(#cl19)"><circle cx="-16.1" cy="-187.1" r="8" fill="#4A3020"/><circle cx="-16.1" cy="-187.1" r="4" fill="#120C0A"/>\n      <circle cx="-13.3" cy="-190.3" r="2.2" fill="#fff"/><\/g><ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="12.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.6 -199.7 Q -18.6 -204.7 -8.7 -199.7" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><clipPath id="cl20"><ellipse cx="18.6" cy="-183.6" rx="9.4" ry="12.5"/><\/clipPath>\n      <ellipse cx="18.6" cy="-183.6" rx="9.4" ry="12.5" fill="#fff"/>\n      <g clip-path="url(#cl20)"><circle cx="21.1" cy="-187.1" r="8" fill="#4A3020"/><circle cx="21.1" cy="-187.1" r="4" fill="#120C0A"/>\n      <circle cx="23.9" cy="-190.3" r="2.2" fill="#fff"/><\/g><ellipse cx="18.6" cy="-183.6" rx="9.4" ry="12.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 8.7 -208.7 Q 18.6 -214.7 28.5 -210.8" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><path d="M -5 -174.6 Q 0 -167.1 5 -174.6" fill="none" stroke="#8d694f" stroke-width="3" stroke-linecap="round"/><ellipse cx="-30.5" cy="-171.6" rx="4.8" ry="3.5" fill="#E07A7A" opacity="0.38"/><ellipse cx="30.5" cy="-171.6" rx="4.8" ry="3.5" fill="#E07A7A" opacity="0.38"/><path d="M -7.2 -161.8 Q 2.1 -158.8 8.2 -169.8" fill="none',
+            wow: '21"><ellipse cx="0" cy="-186" rx="41" ry="40"/><\/clipPath><ellipse cx="0" cy="-186" rx="41" ry="40" fill="#D9A27A"/><ellipse cx="0" cy="-186" rx="41" ry="40" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl22"><ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="15.3"/><\/clipPath>\n      <ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="15.3" fill="#fff"/>\n      <g clip-path="url(#cl22)"><circle cx="-18.6" cy="-183.6" r="6.8" fill="#4A3020"/><circle cx="-18.6" cy="-183.6" r="3.4" fill="#120C0A"/>\n      <circle cx="-16.2" cy="-186.3" r="1.9" fill="#fff"/><\/g><ellipse cx="-18.6" cy="-183.6" rx="9.4" ry="15.3" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.6 -212.7 Q -18.6 -217.7 -8.7 -212.7" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><clipPath id="cl23"><ellipse cx="18.6" cy="-183.6" rx="9.4" ry="15.3"/><\/clipPath>\n      <ellipse cx="18.6" cy="-183.6" rx="9.4" ry="15.3" fill="#fff"/>\n      <g clip-path="url(#cl23)"><circle cx="18.6" cy="-183.6" r="6.8" fill="#4A3020"/><circle cx="18.6" cy="-183.6" r="3.4" fill="#120C0A"/>\n      <circle cx="21" cy="-186.3" r="1.9" fill="#fff"/><\/g><ellipse cx="18.6" cy="-183.6" rx="9.4" ry="15.3" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 8.7 -212.7 Q 18.6 -217.7 28.6 -212.7" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><path d="M -5 -174.6 Q 0 -167.1 5 -174.6" fill="none" stroke="#8d694f" stroke-width="3" stroke-linecap="round"/><ellipse cx="-30.5" cy="-171.6" rx="4.8" ry="3.5" fill="#E07A7A" opacity="0.38"/><ellipse cx="30.5" cy="-171.6" rx="4.8" ry="3.5" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-161.8" rx="3.9" ry="4.1" fill="#5A1E2A',
+          },
+          end: '" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -48 -186 L -44.6 -209.7 L -41.1 -211.7 L -37.7 -220 L -34.3 -219.3 L -30.9 -226.1 L -27.4 -224.5 L -24 -230.5 L -20.6 -228.3 L -17.1 -233.7 L -13.7 -230.9 L -10.3 -235.8 L -6.9 -232.5 L -3.4 -236.9 L 0 -233 L 3.4 -236.9 L 6.9 -232.5 L 10.3 -235.8 L 13.7 -230.9 L 17.1 -233.7 L 20.6 -228.3 L 24 -230.5 L 27.4 -224.5 L 30.9 -226.1 L 34.3 -219.3 L 37.7 -220 L 41.1 -211.7 L 44.6 -209.7 L 48 -186 L 42 -186 L 39 -197.8 L 36 -190.1 L 33 -190.9 L 30 -192.3 L 27 -192.2 L 24 -192.8 L 21 -193.3 L 18 -194.6 L 15 -194.3 L 12 -194.7 L 9 -195.1 L 6 -196.2 L 3 -195.8 L 0 -196 L -3 -196.2 L -6 -197.1 L -9 -196.6 L -12 -196.7 L -15 -196.7 L -18 -197.4 L -21 -196.7 L -24 -196.6 L -27 -196.5 L -30 -197.1 L -33 -196.2 L -36 -195.7 L -39 -199.9 L -42 -186 Z" fill="#3B2418" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><circle cx="-44.6" cy="-206.7" r="10.3" fill="#3B2418" stroke="#0A1A30" stroke-width="3"/><circle cx="-34.3" cy="-216.3" r="10.3" fill="#3B2418" stroke="#0A1A30" stroke-width="3"/><circle cx="-24" cy="-227.5" r="10.3" fill="#3B2418" stroke="#0A1A30" stroke-width="3"/><circle cx="-13.7" cy="-227.9" r="10.3" fill="#3B2418" stroke="#0A1A30" stroke-width="3"/><circle cx="-3.4" cy="-233.9" r="10.3" fill="#3B2418" stroke="#0A1A30" stroke-width="3"/><circle cx="6.9" cy="-229.5" r="10.3" fill="#3B2418" stroke="#0A1A30" stroke-width="3"/><circle cx="17.1" cy="-230.7" r="10.3" fill="#3B2418" stroke="#0A1A30" stroke-width="3"/><circle cx="27.4" cy="-221.5" r="10.3" fill="#3B2418" stroke="#0A1A30" stroke-width="3"/><circle cx="37.7" cy="-217" r="10.3" fill="#3B2418" stroke="#0A1A30" stroke-width="3"/><circle cx="-44.6" cy="-205.7" r="7.3" fill="#3B2418"/><circle cx="-34.3" cy="-215.3" r="7.3" fill="#3B2418"/><circle cx="-24" cy="-226.5" r="7.3" fill="#3B2418"/><circle cx="-13.7" cy="-226.9" r="7.3" fill="#3B2418"/><circle cx="-3.4" cy="-232.9" r="7.3" fill="#3B2418"/><circle cx="6.9" cy="-228.5" r="7.3" fill="#3B2418"/><circle cx="17.1" cy="-229.7" r="7.3" fill="#3B2418"/><circle cx="27.4" cy="-220.5" r="7.3" fill="#3B2418"/><circle cx="37.7" cy="-216" r="7.3" fill="#3B2418"/><path d="M -22 -216.5 Q 0 -226 13.7 -219.9" fill="none" stroke="#76665d" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><\/g><path d="M -26.1 -134.8 L -33.6 -99.4 L -37 -66.8" fill="none" stroke="#0A1A30" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M -26.1 -134.8 L -33.6 -99.4 L -37 -66.8" fill="none" stroke="#d9a27a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M -26.9 -130.9 L -29.5 -118.5" fill="none" stroke="#0A1A30" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M -26.9 -130.9 L -29.5 -118.5" fill="none" stroke="#f39c35" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-37.7" cy="-60.7" r="8.8" fill="#d9a27a" stroke="#0A1A30" stroke-width="2.5"/><path d="M 26.1 -134.8 L 33.6 -99.4 L 37 -66.8" fill="none" stroke="#0A1A30" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26.1 -134.8 L 33.6 -99.4 L 37 -66.8" fill="none" stroke="#d9a27a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26.9 -130.9 L 29.5 -118.5" fill="none" stroke="#0A1A30" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26.9 -130.9 L 29.5 -118.5" fill="none" stroke="#f39c35" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37.7" cy="-60.7" r="8.8" fill="#d9a27a" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+        hadeer: {
+          name: 'Hadeer',
+          box: '-60 -266 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -12.1 -99.7 L -15.2 -55 L -15.2 -8.2" fill="none" stroke="#0A1A30" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.1 -99.7 L -15.2 -55 L -15.2 -8.2" fill="none" stroke="#d6a27c" stroke-width="17.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.8 -103.7 L -15.2 -55 L -15.2 -9.7" fill="none" stroke="#0A1A30" stroke-width="29.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.8 -103.7 L -15.2 -55 L -15.2 -9.7" fill="none" stroke="#0f2542" stroke-width="24.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -15.2 -16.7 L -15.2 -9.7" fill="none" stroke="#0d2039" stroke-width="22.1" stroke-linecap="butt" stroke-linejoin="round"/><ellipse cx="-18.6" cy="-5.4" rx="13.1" ry="7.7" fill="#9b8bd6" stroke="#0A1A30" stroke-width="3"/><path d="M -30.8 -2.1 h 24.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><path d="M 12.1 -99.7 L 15.2 -55 L 15.2 -8.2" fill="none" stroke="#0A1A30" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.1 -99.7 L 15.2 -55 L 15.2 -8.2" fill="none" stroke="#d6a27c" stroke-width="17.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.8 -103.7 L 15.2 -55 L 15.2 -9.7" fill="none" stroke="#0A1A30" stroke-width="29.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.8 -103.7 L 15.2 -55 L 15.2 -9.7" fill="none" stroke="#0f2542" stroke-width="24.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 15.2 -16.7 L 15.2 -9.7" fill="none" stroke="#0d2039" stroke-width="22.1" stroke-linecap="butt" stroke-linejoin="round"/><ellipse cx="18.6" cy="-5.4" rx="13.1" ry="7.7" fill="#9b8bd6" stroke="#0A1A30" stroke-width="3"/><path d="M 6.3 -2.1 h 24.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -99.7)"><path d="M -28.5 -107.7 L 28.5 -107.7 L 45.5 -77.4 Q 0 -70.4 -45.5 -77.4 Z" fill="#FFFFFF" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><rect x="-8.5" y="-182.9" width="17.1" height="20" fill="#c19270" stroke="#0A1A30" stroke-width="3"/><path d="M -35.1 -158.9 Q -35.1 -170.9 -21.1 -170.9 L 21.1 -170.9 Q 35.1 -170.9 35.1 -158.9 L 27.5 -91.7 L -27.5 -91.7 Z" fill="#FFFFFF" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -10.6 -169.9 q 10.6 16 21.2 0" fill="#c19270" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -173.9)"><path d="M -48 -221.2 C -51 -184.3 -55.4 -172 -55.4 -157.6 Q -33.2 -141.2 0 -138 Q 33.2 -141.2 55.4 -157.6 C 55.4 -172 51 -184.3 48 -221.2 Z" fill="#9B8BD6" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -30.5 -163.8 Q -11.1 -149.4 13.8 -146.6" fill="none" stroke="#7f72af" stroke-width="3" stroke-linecap="round"/><clipPath id="hd',
+          moods: {
+            calm: '24"><ellipse cx="0" cy="-213" rx="39" ry="41"/><\/clipPath><ellipse cx="0" cy="-213" rx="39" ry="41" fill="#D6A27C"/><ellipse cx="0" cy="-213" rx="39" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl25"><ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="12"/><\/clipPath>\n      <ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="12" fill="#fff"/>\n      <g clip-path="url(#cl25)"><circle cx="-19.5" cy="-211.4" r="8" fill="#3A2416"/><circle cx="-19.5" cy="-211.4" r="4" fill="#120C0A"/>\n      <circle cx="-16.7" cy="-214.6" r="2.2" fill="#fff"/><\/g><ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="12" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -219.8 l -5 -5 M -29.4 -215.3 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.3 -231.8 Q -19.5 -236.8 -8.7 -231.8" fill="none" stroke="#2A1C14" stroke-width="4.5" stroke-linecap="round"/><clipPath id="cl26"><ellipse cx="19.5" cy="-211.4" rx="8.7" ry="12"/><\/clipPath>\n      <ellipse cx="19.5" cy="-211.4" rx="8.7" ry="12" fill="#fff"/>\n      <g clip-path="url(#cl26)"><circle cx="19.5" cy="-211.4" r="8" fill="#3A2416"/><circle cx="19.5" cy="-211.4" r="4" fill="#120C0A"/>\n      <circle cx="22.3" cy="-214.6" r="2.2" fill="#fff"/><\/g><ellipse cx="19.5" cy="-211.4" rx="8.7" ry="12" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -219.8 l 5 -5 M 29.4 -215.3 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 8.7 -231.8 Q 19.5 -236.8 30.3 -231.8" fill="none" stroke="#2A1C14" stroke-width="4.5" stroke-linecap="round"/><path d="M -4.5 -201.3 Q 0 -194.3 4.5 -201.3" fill="none" stroke="#9a7559" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-198.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-198.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -5.8 -190.3 Q 0 -186.3 5.8 -190.3" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -4.2 -185 Q 0 -182.4 4.2 -185" fill="none" stroke="#C0566A" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            happy:
+              '27"><ellipse cx="0" cy="-213" rx="39" ry="41"/><\/clipPath><ellipse cx="0" cy="-213" rx="39" ry="41" fill="#D6A27C"/><ellipse cx="0" cy="-213" rx="39" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl28"><ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="12"/><\/clipPath>\n      <ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="12" fill="#fff"/>\n      <g clip-path="url(#cl28)"><circle cx="-19.5" cy="-211.4" r="8" fill="#3A2416"/><circle cx="-19.5" cy="-211.4" r="4" fill="#120C0A"/>\n      <circle cx="-16.7" cy="-214.6" r="2.2" fill="#fff"/><\/g><ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="12" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -219.8 l -5 -5 M -29.4 -215.3 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.3 -230.8 Q -19.5 -235.8 -8.7 -230.8" fill="none" stroke="#2A1C14" stroke-width="4.5" stroke-linecap="round"/><clipPath id="cl29"><ellipse cx="19.5" cy="-211.4" rx="8.7" ry="12"/><\/clipPath>\n      <ellipse cx="19.5" cy="-211.4" rx="8.7" ry="12" fill="#fff"/>\n      <g clip-path="url(#cl29)"><circle cx="19.5" cy="-211.4" r="8" fill="#3A2416"/><circle cx="19.5" cy="-211.4" r="4" fill="#120C0A"/>\n      <circle cx="22.3" cy="-214.6" r="2.2" fill="#fff"/><\/g><ellipse cx="19.5" cy="-211.4" rx="8.7" ry="12" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -219.8 l 5 -5 M 29.4 -215.3 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 8.7 -230.8 Q 19.5 -235.8 30.3 -230.8" fill="none" stroke="#2A1C14" stroke-width="4.5" stroke-linecap="round"/><path d="M -4.5 -201.3 Q 0 -194.3 4.5 -201.3" fill="none" stroke="#9a7559" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-198.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-198.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -10.5 -193.3 Q 0 -182.4 10.5 -193.3" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -11.8 -195.3 q -3 3 0 7" fill="none" stroke="#967157" stroke-width="2.5" stroke-linecap="round"/><path d="M -4.2 -185 Q 0 -182.4 4.2 -185" fill="none" stroke="#C0566A" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            think:
+              '30"><ellipse cx="0" cy="-213" rx="39" ry="41"/><\/clipPath><ellipse cx="0" cy="-213" rx="39" ry="41" fill="#D6A27C"/><ellipse cx="0" cy="-213" rx="39" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl31"><ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="12"/><\/clipPath>\n      <ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="12" fill="#fff"/>\n      <g clip-path="url(#cl31)"><circle cx="-17.2" cy="-214.7" r="8" fill="#3A2416"/><circle cx="-17.2" cy="-214.7" r="4" fill="#120C0A"/>\n      <circle cx="-14.4" cy="-217.9" r="2.2" fill="#fff"/><\/g><ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="12" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -219.8 l -5 -5 M -29.4 -215.3 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.3 -226.8 Q -19.5 -231.8 -8.7 -226.8" fill="none" stroke="#2A1C14" stroke-width="4.5" stroke-linecap="round"/><clipPath id="cl32"><ellipse cx="19.5" cy="-211.4" rx="8.7" ry="12"/><\/clipPath>\n      <ellipse cx="19.5" cy="-211.4" rx="8.7" ry="12" fill="#fff"/>\n      <g clip-path="url(#cl32)"><circle cx="21.8" cy="-214.7" r="8" fill="#3A2416"/><circle cx="21.8" cy="-214.7" r="4" fill="#120C0A"/>\n      <circle cx="24.6" cy="-217.9" r="2.2" fill="#fff"/><\/g><ellipse cx="19.5" cy="-211.4" rx="8.7" ry="12" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -219.8 l 5 -5 M 29.4 -215.3 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 8.7 -235.6 Q 19.5 -241.8 30.3 -237.9" fill="none" stroke="#2A1C14" stroke-width="4.5" stroke-linecap="round"/><path d="M -4.5 -201.3 Q 0 -194.3 4.5 -201.3" fill="none" stroke="#9a7559" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-198.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-198.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -7.4 -188.3 Q 2.1 -185.3 8.4 -196.3" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+            wow: '33"><ellipse cx="0" cy="-213" rx="39" ry="41"/><\/clipPath><ellipse cx="0" cy="-213" rx="39" ry="41" fill="#D6A27C"/><ellipse cx="0" cy="-213" rx="39" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl34"><ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="14.6"/><\/clipPath>\n      <ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="14.6" fill="#fff"/>\n      <g clip-path="url(#cl34)"><circle cx="-19.5" cy="-211.4" r="6.8" fill="#3A2416"/><circle cx="-19.5" cy="-211.4" r="3.4" fill="#120C0A"/>\n      <circle cx="-17.1" cy="-214.1" r="1.9" fill="#fff"/><\/g><ellipse cx="-19.5" cy="-211.4" rx="8.7" ry="14.6" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -221.6 l -5 -5 M -29.4 -217.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.3 -239.8 Q -19.5 -244.8 -8.7 -239.8" fill="none" stroke="#2A1C14" stroke-width="4.5" stroke-linecap="round"/><clipPath id="cl35"><ellipse cx="19.5" cy="-211.4" rx="8.7" ry="14.6"/><\/clipPath>\n      <ellipse cx="19.5" cy="-211.4" rx="8.7" ry="14.6" fill="#fff"/>\n      <g clip-path="url(#cl35)"><circle cx="19.5" cy="-211.4" r="6.8" fill="#3A2416"/><circle cx="19.5" cy="-211.4" r="3.4" fill="#120C0A"/>\n      <circle cx="21.9" cy="-214.1" r="1.9" fill="#fff"/><\/g><ellipse cx="19.5" cy="-211.4" rx="8.7" ry="14.6" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -221.6 l 5 -5 M 29.4 -217.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 8.7 -239.8 Q 19.5 -244.8 30.3 -239.8" fill="none" stroke="#2A1C14" stroke-width="4.5" stroke-linecap="round"/><path d="M -4.5 -201.3 Q 0 -194.3 4.5 -201.3" fill="none" stroke="#9a7559" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-198.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-198.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-188.3" rx="4" ry="4.2" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+          },
+          end: '"/><path d="M -49 -216 a 49 52 0 1 0 98 0 a 49 52 0 1 0 -98 0 Z M -33.5 -207.7 a 33.5 38.1 0 1 0 67.1 0 a 33.5 38.1 0 1 0 -67.1 0 Z" fill="#9B8BD6" fill-rule="evenodd" stroke="#0A1A30" stroke-width="3.5"/><ellipse cx="0" cy="-207.7" rx="37" ry="41.6" fill="none" stroke="#7c6fab" stroke-width="4"/><path d="M -19.5 -253.2 Q 0 -258.9 21.5 -249.9" fill="none" stroke="#b1a5df" stroke-width="3" stroke-linecap="round"/><\/g><path d="M -28.3 -160.9 L -37.1 -119.1 L -41.2 -80.7" fill="none" stroke="#0A1A30" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.3 -160.9 L -37.1 -119.1 L -41.2 -80.7" fill="none" stroke="#d6a27c" stroke-width="15.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.3 -160.9 L -37.1 -119.1 L -40.6 -86.1" fill="none" stroke="#0A1A30" stroke-width="25.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.3 -160.9 L -37.1 -119.1 L -40.6 -86.1" fill="none" stroke="#ffffff" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -40.1 -90.7 L -40.6 -86.1" fill="none" stroke="#e0e0e0" stroke-width="18.2" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="-41.9" cy="-74.1" r="9.5" fill="#d6a27c" stroke="#0A1A30" stroke-width="2.5"/><path d="M 28.3 -160.9 L 37.1 -119.1 L 41.2 -80.7" fill="none" stroke="#0A1A30" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.3 -160.9 L 37.1 -119.1 L 41.2 -80.7" fill="none" stroke="#d6a27c" stroke-width="15.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.3 -160.9 L 37.1 -119.1 L 40.6 -86.1" fill="none" stroke="#0A1A30" stroke-width="25.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.3 -160.9 L 37.1 -119.1 L 40.6 -86.1" fill="none" stroke="#ffffff" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 40.1 -90.7 L 40.6 -86.1" fill="none" stroke="#e0e0e0" stroke-width="18.2" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="41.9" cy="-74.1" r="9.5" fill="#d6a27c" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+      };
+      /* The story part of the lab kit (docs/adr/0133): the kids of the lesson's video in the speech
+         bubble, the reward arc, a number pad, a short tween and a Reset that asks once. Added after
+         kit.js for a lab with a story marker; LabCast holds the portraits. */
+      var Story = (function () {
+        'use strict';
+
+        /** One line from a kid of the video. mood: calm, happy, think or wow. */
+        function say(who, mood, text) {
+          var kid = LabCast[who];
+          var box = Kit.$('say');
+          var bubble = Kit.make('p', { cls: 'bubble' }, [Kit.make('b', {}, [kid.name + ':']), ' ']);
+          var words = Kit.make('span');
+          Kit.show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The portrait is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML(
+            'afterbegin',
+            '<svg viewBox="' +
+              kid.box +
+              '" aria-hidden="true">' +
+              kid.start +
+              kid.moods[mood] +
+              kid.end +
+              '</svg>',
+          );
+          box.appendChild(bubble);
+        }
+
+        /** The reward: a thin brass arc from 12 o'clock with a dot at its end, round the lab's picture. */
+        function reward(svg, picture) {
+          var R = 46;
+          var round = 2 * Math.PI * R;
+          svg.setAttribute('viewBox', '0 0 100 100');
+          svg.appendChild(
+            Kit.el('circle', { cx: 50, cy: 50, r: R, fill: 'none', stroke: '#dce2ea' }, ''),
+          );
+          var arc = Kit.el('circle', {
+            class: 'arc',
+            cx: 50,
+            cy: 50,
+            r: R,
+            fill: 'none',
+            stroke: '#c9a35b',
+            'stroke-width': 4,
+            'stroke-dasharray': round,
+            transform: 'rotate(-90 50 50)',
+          });
+          var dot = Kit.el('circle', { class: 'dot', cx: 50, cy: 4, r: 4, fill: '#c9a35b' });
+          dot.style.transformOrigin = '50px 50px';
+          var art = Kit.el('g', {});
+          [art, arc, dot].forEach(function (e) {
+            svg.appendChild(e);
+          });
+          return function (done, total) {
+            arc.style.strokeDashoffset = round * (1 - done / total);
+            dot.style.transform = 'rotate(' + (360 * done) / total + 'deg)';
+            dot.style.display = done ? '' : 'none';
+            art.innerHTML = picture(done, total);
+            svg.setAttribute('aria-label', done + ' of ' + total + ' done');
+          };
+        }
+
+        /**
+         * A number pad inside the page, so the phone's keyboard never covers the picture. o.before and
+         * o.after are the words round the number, o.go the button, o.label what the number is, o.enter(n)
+         * gets it. With o.units (a list) the kid also chooses the unit, and o.enter(n, unit) gets both. The
+         * next digit after an answer starts a new number.
+         */
+        function pad(o) {
+          var text = '';
+          var fresh = false;
+          var out = Kit.make('output', { 'aria-label': o.label, 'aria-live': 'polite' }, ['?']);
+          var go = Kit.button(o.go, 'primary wide', function () {
+            fresh = true;
+            o.enter(Number(text), unit);
+          });
+          var unit = null;
+          function ready() {
+            go.disabled = !/\d/.test(text) || !!(o.units && !unit);
+          }
+          function put(value) {
+            text = value;
+            out.textContent = text || '?';
+            ready();
+          }
+          var units = (o.units || []).map(function (u) {
+            var b = Kit.button(u, 'unit', function () {
+              unit = u;
+              units.forEach(function (other) {
+                other.classList.toggle('chosen', other === b);
+                other.setAttribute('aria-pressed', String(other === b));
+              });
+              ready();
+            });
+            b.setAttribute('aria-pressed', 'false');
+            return b;
+          });
+          function key(k) {
+            if (k === 'del') return put(fresh ? '' : text.slice(0, -1));
+            var base = fresh ? '' : text;
+            fresh = false;
+            if (k === '.' && base.indexOf('.') >= 0) return undefined;
+            if (base.replace('.', '').length >= 4) return undefined;
+            return put((base === '0' && k !== '.' ? '' : base) + (k === '.' && !base ? '0.' : k));
+          }
+          var keys = Kit.make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
+          '1234567890'.split('').forEach(function (d) {
+            keys.appendChild(Kit.button(d, '', key.bind(null, d)));
+          });
+          keys.appendChild(Kit.button('.', '', key.bind(null, '.'), 'Decimal point'));
+          keys.appendChild(Kit.button('⌫', '', key.bind(null, 'del'), 'Delete the last digit'));
+          var box = Kit.make('div', { cls: 'pad' }, [
+            Kit.make('div', { cls: 'screen' }, [o.before + ' ', out, ' ' + o.after].concat(units)),
+            keys,
+            go,
+          ]);
+          box.addEventListener('keydown', function (e) {
+            if (/^[0-9.]$/.test(e.key)) key(e.key);
+            else if (e.key === 'Backspace') key('del');
+          });
+          put('');
+          return box;
+        }
+
+        var running = 0;
+        /** Moves a number from one value to another in ms and draws each step; a new tween ends the old. */
+        function tween(from, to, ms, draw, done) {
+          running += 1;
+          var me = running;
+          if (Kit.reduced || from === to) {
+            draw(to);
+            if (done) done();
+            return;
+          }
+          var t0 = null;
+          requestAnimationFrame(function step(now) {
+            if (me !== running) return;
+            if (t0 === null) t0 = now;
+            var k = Math.min(1, (now - t0) / ms);
+            draw(k === 1 ? to : from + (to - from) * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+            else if (done) done();
+          });
+        }
+        function stop() {
+          running += 1;
+        }
+
+        /** Reset clears the whole lab, so it asks once; any other tap takes the question back. */
+        function askReset(button, clear) {
+          var asked = false;
+          function set(on) {
+            asked = on;
+            button.textContent = on ? 'Clear all?' : 'Reset';
+            button.setAttribute(
+              'aria-label',
+              on ? 'Clear the whole lab? Tap again to clear it' : 'Reset the lab',
+            );
+          }
+          document.addEventListener('click', function (e) {
+            if (e.target !== button) set(false);
+            else if (asked) {
+              set(false);
+              clear();
+            } else set(true);
+          });
+          set(false);
+        }
+
+        /** A whole number from lo to hi, both included. */
+        function between(lo, hi) {
+          return lo + Math.floor(Math.random() * (hi - lo + 1));
+        }
+
+        return {
+          say: say,
+          reward: reward,
+          pad: pad,
+          tween: tween,
+          stop: stop,
+          askReset: askReset,
+          between: between,
+        };
+      })();
+    </script>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var button = Kit.button;
+        var svg = $('scene');
+
+        /* Lengths: b base, h perpendicular height, s sloping side. Areas are never written here. */
+        var DATA = Kit.data({
+          cut: { b: 10, h: 3, s: 5, unit: 'm', pot: 5, ordered: 10 },
+          lean: { b: 10, h: 3, from: 4, min: -3, max: 6, tries: 3 },
+          stick: { b: 9, h: 4, s: 5, unit: 'm' },
+          orders: [
+            {
+              id: 'banner',
+              name: 'Banner',
+              kind: 'area',
+              b: 11,
+              h: 4,
+              s: 5,
+              unit: 'm',
+              left: true,
+            },
+            { id: 'badge', name: 'Badge', kind: 'area', b: 4, h: 5.5, s: 6, unit: 'cm', mm: 55 },
+            { id: 'track', name: 'Track', kind: 'base', area: 68, h: 4, s: 5, unit: 'm', max: 18 },
+            {
+              id: 'sticker',
+              name: 'Sticker',
+              kind: 'base',
+              area: 700,
+              h: 20,
+              s: 25,
+              unit: 'mm',
+              cm: 2,
+            },
+            { id: 'double', name: 'Double', kind: 'copies', b: 5, h: 2, lean: 1, unit: 'm' },
+          ],
+          free: { b: [7, 11], h: [3, 6], more: [1, 2] },
+          estimate: { b: [6, 9], h: [3, 5], tenths: [1, 2, 3], more: 2 },
+        });
+
+        /* ---- Exact maths ---- */
+        function round(v, places) {
+          var k = Math.pow(10, places);
+          return Math.round((v + Number.EPSILON) * k) / k;
+        }
+        function area(c) {
+          return round(c.b * c.h, 6);
+        }
+        /** How far the top is pushed along: to the right, or to the left when it is negative. */
+        function leanOf(c) {
+          if (c.lean !== undefined) return c.lean;
+          return (c.left ? -1 : 1) * Math.sqrt(c.s * c.s - c.h * c.h);
+        }
+        /** Measured from the corners, so that the drawing and the formula must agree. */
+        function shoelace(p) {
+          var sum = p.reduce(function (t, a, i) {
+            var n = p[(i + 1) % p.length];
+            return t + a[0] * n[1] - n[0] * a[1];
+          }, 0);
+          return round(Math.abs(sum) / 2, 6);
+        }
+        function corners(b, h, lean) {
+          return [
+            [0, 0],
+            [b, 0],
+            [b + lean, h],
+            [lean, h],
+          ];
+        }
+        function missing(c) {
+          return c.area / c.h;
+        }
+        function sound(c) {
+          if (c.kind === 'base')
+            return (
+              missing(c) % 1 === 0 &&
+              (c.cm ? c.cm * 10 === c.h : missing(c) < c.max) &&
+              c.s > c.h &&
+              c.h > 0
+            );
+          return (
+            shoelace(corners(c.b, c.h, leanOf(c))) === area(c) &&
+            (c.s === undefined || c.s > c.h) &&
+            (c.mm === undefined || c.mm === c.h * 10)
+          );
+        }
+        var C = DATA.cut;
+        var LEAN = DATA.lean;
+        var STICK = DATA.stick;
+        var ok = [C, LEAN, STICK]
+          .map(function (c) {
+            return sound(c.from === undefined ? c : { b: c.b, h: c.h, lean: c.from });
+          })
+          .concat(DATA.orders.map(sound), area(C) % C.pot === 0);
+        if (!Kit.check('Parallelogram lab', ok)) return;
+        var POTS = area(C) / C.pot;
+
+        /** A number as a kid reads it: at most one decimal place, "about" when it is rounded. */
+        function near(v) {
+          return round(v, 1) + '';
+        }
+        function length(v, unit) {
+          return (Math.abs(v - round(v, 1)) > 1e-9 ? 'about ' : '') + near(v) + ' ' + unit;
+        }
+        function sq(v, unit) {
+          return near(v) + ' ' + unit + '²';
+        }
+
+        /** A calculator's answer: two decimal places are enough for these lengths. */
+        function calc(v) {
+          return round(v, 2);
+        }
+
+        /* ---- Drawing: numbers and escaped text are all that goes into markup ---- */
+        var PAINT = '#3498db';
+        var GOLD = '#e3bc6e';
+        var LIGHT = '#ffe08a';
+        var INK = '#0f2542';
+        /** Metres to the scene: the corner (0, 0) at (x, y), u units a metre. */
+        function frame(x, y, u) {
+          return {
+            u: u,
+            x: x,
+            y: y,
+            p: function (a, b) {
+              return [x + a * u, y - b * u];
+            },
+          };
+        }
+        function f1(n) {
+          return Math.round(n * 10) / 10;
+        }
+        function poly(F, pts, fill, o) {
+          o = o || {};
+          return (
+            '<polygon points="' +
+            pts
+              .map(function (q) {
+                var a = F.p(q[0], q[1]);
+                return f1(a[0]) + ',' + f1(a[1]);
+              })
+              .join(' ') +
+            '" fill="' +
+            fill +
+            '" fill-opacity="' +
+            (o.op === undefined ? 1 : o.op) +
+            '" stroke="' +
+            (o.stroke || '#ffffff') +
+            '" stroke-width="' +
+            (o.width === undefined ? 2.5 : o.width) +
+            '" stroke-linejoin="round"' +
+            (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') +
+            '/>'
+          );
+        }
+        function seg(F, a, b, colour, width, dash) {
+          var p = F.p(a[0], a[1]);
+          var q = F.p(b[0], b[1]);
+          return (
+            '<path d="M' +
+            f1(p[0]) +
+            ' ' +
+            f1(p[1]) +
+            ' L' +
+            f1(q[0]) +
+            ' ' +
+            f1(q[1]) +
+            '" fill="none" stroke="' +
+            colour +
+            '" stroke-width="' +
+            width +
+            '" stroke-linecap="round"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '/>'
+          );
+        }
+        function text(x, y, s, size, fill) {
+          return (
+            '<text x="' +
+            f1(x) +
+            '" y="' +
+            f1(y) +
+            '" text-anchor="middle" font-family="Jost" font-weight="500" font-size="' +
+            size +
+            '" fill="' +
+            fill +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        var TONES = {
+          plain: ['#ffffff', '#c9a35b', INK],
+          good: ['#e3f6ef', '#0e7a5b', '#0e7a5b'],
+          bad: ['#fbeaea', '#c23b3b', '#c23b3b'],
+        };
+        /** A length or an area on the drawing. With a piece it is something to tap. */
+        function pill(x, y, s, tone, attrs) {
+          var t = TONES[tone || 'plain'];
+          var w = Math.max(38, s.length * 8 + 14);
+          x = Math.max(w / 2 + 3, Math.min(357 - w / 2, x));
+          var hit = Math.max(52, w);
+          return (
+            '<g' +
+            (attrs || '') +
+            '>' +
+            (attrs
+              ? '<rect x="' +
+                f1(x - hit / 2) +
+                '" y="' +
+                f1(y - 26) +
+                '" width="' +
+                f1(hit) +
+                '" height="52" fill="transparent"/>'
+              : '') +
+            '<rect class="ring" x="' +
+            f1(x - w / 2) +
+            '" y="' +
+            f1(y - 13) +
+            '" width="' +
+            f1(w) +
+            '" height="26" rx="13" fill="' +
+            t[0] +
+            '" stroke="' +
+            t[1] +
+            '" stroke-width="1.5"/>' +
+            text(x, y + 5.5, s, 16, t[2]) +
+            '</g>'
+          );
+        }
+        /** An invisible area round a small piece, so that a finger always finds it. */
+        function reach(F, pts) {
+          var q = pts.map(function (a) {
+            return F.p(a[0], a[1]);
+          });
+          var span = function (i) {
+            var v = q.map(function (a) {
+              return a[i];
+            });
+            var lo = Math.min.apply(null, v);
+            var size = Math.max.apply(null, v) - lo;
+            var grow = Math.max(0, 54 - size);
+            return [f1(lo - grow / 2), f1(size + grow)];
+          };
+          var x = span(0);
+          var y = span(1);
+          return (
+            '<rect x="' +
+            x[0] +
+            '" y="' +
+            y[0] +
+            '" width="' +
+            x[1] +
+            '" height="' +
+            y[1] +
+            '" fill="transparent"/>'
+          );
+        }
+        function grid(F, x1, y1, x0) {
+          var out = '';
+          x0 = x0 || 0;
+          for (var x = x0; x <= x1; x += 1)
+            out += seg(F, [x, 0], [x, y1], 'rgba(255,255,255,0.45)', 1);
+          for (var y = 0; y <= y1; y += 1)
+            out += seg(F, [x0, y], [x1, y], 'rgba(255,255,255,0.45)', 1);
+          return out;
+        }
+        /** The perpendicular height from the corner above the base, with its right angle. */
+        function heightLine(F, x, h) {
+          var z = 11 / F.u;
+          return (
+            seg(F, [x, 0], [x, h], LIGHT, 3, '7 5') +
+            seg(F, [x + z, 0], [x + z, z], LIGHT, 2) +
+            seg(F, [x + z, z], [x, z], LIGHT, 2)
+          );
+        }
+        /** Draws the scene, h units high: no more playground than the step needs. */
+        function paint(h, markup) {
+          svg.setAttribute('viewBox', '0 0 360 ' + h);
+          svg.innerHTML = '<rect width="360" height="' + h + '" fill="#5b6b7e"/>' + markup;
+        }
+        function handle(x, y, both) {
+          return (
+            '<g transform="translate(' +
+            f1(x) +
+            ' ' +
+            f1(y) +
+            ')"><circle r="26" fill="transparent"/><circle class="ring" r="15" fill="#c9a35b" stroke="' +
+            INK +
+            '" stroke-width="1.5"/><path d="M-4 -5 L-9 0 L-4 5 M4 -5 L9 0 L4 5' +
+            (both ? ' M-5 -4 L0 -9 L5 -4 M-5 4 L0 9 L5 4' : '') +
+            '" fill="none" stroke="' +
+            INK +
+            '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>'
+          );
+        }
+        /** The sports-day picture: n of the eight parallelograms round one point that make a star. */
+        function star(cx, cy, r, n) {
+          var out = '';
+          for (var i = 0; i < n; i += 1) {
+            var at = function (k, len) {
+              var a = ((i + k) * Math.PI) / 4 - Math.PI / 2;
+              return [cx + len * Math.cos(a), cy + len * Math.sin(a)];
+            };
+            var p = at(0, r);
+            var q = at(1, r);
+            out +=
+              '<polygon points="' +
+              [[cx, cy], p, [p[0] + q[0] - cx, p[1] + q[1] - cy], q]
+                .map(function (z) {
+                  return f1(z[0]) + ',' + f1(z[1]);
+                })
+                .join(' ') +
+              '" fill="' +
+              (i % 2 ? GOLD : PAINT) +
+              '" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>';
+          }
+          return out;
+        }
+
+        /* ---- State: every step keeps its own, so changing tab loses nothing ---- */
+        var STEPS = ['cut', 'lean', 'stick'];
+        var TOTAL = STEPS.length + DATA.orders.length;
+        var S;
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        var drawReward = Story.reward($('reward'), function (done) {
+          return done ? star(50, 50, 21, done) : text(50, 59, '?', 26, '#51607a');
+        });
+        function showReward() {
+          drawReward(doneCount(), TOTAL);
+          $('count').textContent =
+            doneCount() === TOTAL
+              ? 'All ' + TOTAL + ' tiles earned'
+              : doneCount() + ' of ' + TOTAL + ' tiles earned';
+        }
+        function finish(st) {
+          st.over = true;
+          $('hint').hidden = true;
+          if (!S.done[st.key]) {
+            S.done[st.key] = true;
+            Kit.progress(doneCount(), TOTAL);
+          }
+          showReward();
+        }
+        /** What a kid says and why something is right or wrong stay with the step. */
+        function talk(st, who, mood, line) {
+          st.said = [who, mood, line];
+          Story.say(who, mood, line);
+        }
+        function tell(st, line, kind) {
+          st.told = [line, kind];
+          Kit.feedback(line, kind);
+        }
+        function eq(parts, cls) {
+          Kit.show($('eq'), cls ? { cls: cls, t: parts } : parts);
+        }
+        function act(items) {
+          $('act').textContent = '';
+          items.forEach(function (e) {
+            $('act').appendChild(e);
+          });
+        }
+        function moves(list, cls) {
+          return Kit.make(
+            'div',
+            { cls: 'moves' },
+            list.map(function (m) {
+              return button(m[0], cls || '', m[1], m[2]);
+            }),
+          );
+        }
+        function chips(label, list, fn) {
+          return Kit.make(
+            'div',
+            { cls: 'chips', role: 'group', 'aria-label': label },
+            list.map(function (t, i) {
+              return button(t, '', fn.bind(null, i));
+            }),
+          );
+        }
+        function working(st, check) {
+          $('empty').hidden = st.lines.length > 0;
+          Kit.work(
+            st.lines.map(function (l) {
+              return { row: l };
+            }),
+            check || '',
+          );
+        }
+        function seeScene() {
+          svg.scrollIntoView({ block: 'nearest', behavior: Kit.reduced ? 'auto' : 'smooth' });
+        }
+
+        /* ================= Step 1: cut a triangle, slide it, paint the rectangle ================= */
+        var FC = frame(26, 94, 22);
+        /** The part of a shape on one side of the upright line x = c. */
+        function clip(pts, c, left) {
+          var out = [];
+          pts.forEach(function (a, i) {
+            var b = pts[(i + 1) % pts.length];
+            var inA = left ? a[0] <= c : a[0] >= c;
+            var inB = left ? b[0] <= c : b[0] >= c;
+            if (inA) out.push(a);
+            if (inA !== inB) {
+              var k = (c - a[0]) / (b[0] - a[0]);
+              out.push([c, a[1] + k * (b[1] - a[1])]);
+            }
+          });
+          return out;
+        }
+        function shift(pts, dx, dy) {
+          return pts.map(function (a) {
+            return [a[0] + dx, a[1] + dy];
+          });
+        }
+        /** The triangle at the sloping end, the same triangle slid to the other end, and the
+            rectangle they make, whichever way the shape leans. */
+        function slidePicture(b, h, k) {
+          var at = k < 0 ? b + k : k;
+          var part = k ? clip(corners(b, h, k), at, k > 0) : [];
+          return {
+            part: part,
+            moved: shift(part, k < 0 ? -b : b, 0),
+            rect: shift(corners(b, h, 0), k, 0),
+          };
+        }
+        /** Where the perpendicular height is drawn, so that it stands inside the shape. */
+        function heightAt(k) {
+          return Math.max(0, k);
+        }
+        function pot(x, y, full) {
+          return (
+            '<g transform="translate(' +
+            f1(x) +
+            ' ' +
+            f1(y) +
+            ')"' +
+            (full ? '' : ' opacity="0.3"') +
+            '><path d="M-10 -17 Q0 -32 10 -17" fill="none" stroke="' +
+            INK +
+            '" stroke-width="1.5"/><path d="M-11 -18 V8 Q0 13 11 8 V-18 Z" fill="#e9eef4" stroke="' +
+            INK +
+            '" stroke-width="1.5" stroke-linejoin="round"/><rect x="-11" y="-11" width="22" height="10" fill="' +
+            (full ? PAINT : '#e9eef4') +
+            '" stroke="' +
+            INK +
+            '"/><ellipse cx="0" cy="-18" rx="11" ry="3.5" fill="' +
+            (full ? PAINT : '#5b6b7e') +
+            '" stroke="' +
+            INK +
+            '" stroke-width="1.5"/></g>'
+          );
+        }
+        function drawCut(st) {
+          var lean = leanOf(C);
+          var whole = corners(C.b, C.h, lean);
+          var full = st.pots === POTS;
+          var out = '';
+          var named = st.phase === 'done';
+          if (st.phase === 'cut') {
+            out += poly(FC, whole, PAINT, { op: 0.25 }) + grid(FC, C.b + lean, C.h);
+            var top = st.c < lean ? (C.h * st.c) / lean : C.h;
+            var foot = FC.p(st.c, 0);
+            out += seg(FC, [st.c, -1], [st.c, top], LIGHT, 3.5, '7 5');
+            out +=
+              '<g' +
+              Kit.piece(
+                'cutter',
+                'c',
+                'Cutting line, ' + st.c + ' m along the base. Drag it, or use the buttons.',
+              ) +
+              '>' +
+              handle(foot[0], foot[1] + 32) +
+              '</g>';
+          } else {
+            var slid = st.slid * C.b;
+            var stay = clip(whole, st.c, false);
+            var piece = shift(clip(whole, st.c, true), slid + st.dx, st.dy);
+            out += poly(FC, whole, 'none', { width: 1.5, dash: '5 5' });
+            out += poly(FC, stay, PAINT, { op: full ? 1 : 0.25 });
+            for (var k = 0; !full && k < st.pots; k += 1) {
+              var x = st.c + (k % 2) * C.pot;
+              var y = Math.floor(k / 2);
+              out += poly(FC, shift(corners(C.pot, 1, 0), x, y), PAINT, { width: 0 });
+            }
+            var movable = st.phase === 'slide' || st.phase === 'home';
+            var show = poly(FC, piece, full ? PAINT : GOLD, {
+              op: full ? 1 : st.phase === 'pour' ? 0.35 : 0.95,
+            });
+            var held =
+              st.phase === 'slide'
+                ? 'The piece you cut off. Drag it to the right end, or tap it.'
+                : 'The piece. Drag it back to the left end, or tap it.';
+            out += movable
+              ? '<g' + Kit.piece('part', 'p', held) + '>' + reach(FC, piece) + show + '</g>'
+              : show;
+            out += grid(FC, C.b + lean, C.h);
+          }
+          if (st.phase === 'pour') {
+            for (var i = 0; i < C.ordered; i += 1) out += pot(42 + i * 31, 176, i >= st.pots);
+            out +=
+              '<g' +
+              Kit.piece(
+                'pot',
+                'p',
+                'Paint pots, ' + (C.ordered - st.pots) + ' left. Tap to pour one.',
+              ) +
+              '><rect class="ring" x="16" y="142" width="328" height="56" rx="14" fill="transparent"/></g>';
+            if (st.dx) out += pot(st.dx, st.dy, true);
+          } else if (st.phase === 'home' || named) {
+            for (var j = 0; j < C.ordered - POTS; j += 1) out += pot(250 + j * 28, 178, true);
+            out += text(130, 182, C.ordered - POTS + ' spare pots', 16, '#ffffff');
+          }
+          var mid = FC.p(C.b / 2, 0);
+          if (named) {
+            out += heightLine(FC, lean, C.h) + seg(FC, [0, 0], [C.b, 0], LIGHT, 4);
+            var at = FC.p(lean, C.h / 2);
+            out += pill(mid[0], mid[1] + 22, 'base ' + C.b + ' m');
+            out += pill(at[0] + 58, at[1], 'height ' + C.h + ' m');
+          } else if (st.phase === 'pour') {
+            var r = FC.p(st.c + C.b / 2, 0);
+            out += pill(r[0], r[1] + 22, C.b + ' m');
+            var side = FC.p(st.c, C.h / 2);
+            out += pill(side[0] - 30, side[1], C.h + ' m');
+          }
+          paint(206, out);
+
+          $('hintline').textContent = {
+            cut: 'Drag the gold handle to choose where to cut.',
+            slide: 'Drag the gold piece to the other end, or tap it.',
+            wrong: 'Both ends still slope.',
+            pour: 'One pot covers ' + C.pot + ' squares. Drag a pot up, or tap the pots.',
+            home: 'Drag the piece back to the left end, or tap it.',
+            done: '',
+          }[st.phase];
+          if (st.phase === 'cut') {
+            eq('How many square metres?');
+            act([
+              moves([
+                ['Left', moveCut.bind(null, st, -1), 'Move the cutting line left'],
+                ['Right', moveCut.bind(null, st, 1), 'Move the cutting line right'],
+              ]),
+              button('Cut here', 'primary wide', makeCut.bind(null, st)),
+            ]);
+          } else if (st.phase === 'slide') {
+            eq('Same squares, new place');
+            act([]);
+          } else if (st.phase === 'wrong') {
+            eq('Not a rectangle yet');
+            act([button('Put it back', 'primary wide', restart)]);
+          } else if (st.phase === 'pour') {
+            eq(
+              st.pots
+                ? st.pots + ' × ' + C.pot + ' = ' + sq(st.pots * C.pot, 'm') + ' painted'
+                : 'A rectangle: ' + C.h + ' rows of ' + C.b,
+            );
+            act([]);
+          } else if (st.phase === 'home') {
+            eq('Painted: ' + sq(area(C), 'm'));
+            act([]);
+          } else {
+            eq(C.b + ' × ' + C.h + ' = ' + sq(area(C), 'm'), 'rel-ok');
+            act([nextStep('Next: push the shape over', 'lean')]);
+          }
+          working(st, named ? 'area = base × height, or A = bh ✓' : '');
+        }
+        function moveCut(st, by) {
+          st.c = Math.max(1, Math.min(C.b - 1, st.c + by));
+          drawCut(st);
+        }
+        function makeCut(st) {
+          st.phase = 'slide';
+          tell(st, '', '');
+          talk(st, 'hadeer', 'think', 'Cut. Now see if the piece fits at the other end.');
+          drawCut(st);
+        }
+        function slide(st, to, then) {
+          var from = [st.slid, st.dx, st.dy];
+          st.moving = true;
+          Story.tween(
+            0,
+            1,
+            480,
+            function (k) {
+              st.slid = from[0] + (to - from[0]) * k;
+              st.dx = from[1] * (1 - k);
+              st.dy = from[2] * (1 - k);
+              drawCut(st);
+            },
+            function () {
+              st.moving = false;
+              if (then) then();
+            },
+          );
+        }
+        function slidIn(st) {
+          if (st.c < leanOf(C)) {
+            st.phase = 'wrong';
+            talk(st, 'hadeer', 'think', 'It fits, but both ends still slope. Counting is hard.');
+            tell(
+              st,
+              'The line met the sloping side too low. Cut straight down from the top corner, ' +
+                leanOf(C) +
+                ' m along.',
+              'bad',
+            );
+          } else {
+            st.phase = 'pour';
+            st.lines.push('Rectangle: ' + C.h + ' rows of ' + C.b + ' squares');
+            talk(
+              st,
+              'yassin',
+              'happy',
+              st.c === leanOf(C)
+                ? 'It fits exactly. Now it is a rectangle. Pour the paint.'
+                : 'More than a triangle, and it still fits. Pour.',
+            );
+          }
+          drawCut(st);
+        }
+        function pour(st) {
+          if (st.phase !== 'pour') return;
+          st.pots += 1;
+          st.dx = 0;
+          st.dy = 0;
+          if (st.pots === 1) talk(st, 'youssef', 'happy', 'Nine more to go.');
+          if (st.pots === POTS - 1) talk(st, 'youssef', 'think', 'Wait. It is nearly full.');
+          if (st.pots === POTS) {
+            st.phase = 'home';
+            st.lines.push(POTS + ' pots × ' + C.pot + ' m² = ' + sq(area(C), 'm'));
+            talk(
+              st,
+              'youssef',
+              'wow',
+              'Only ' + POTS + ' pots? I ordered ' + C.ordered + '. Nobody look at me.',
+            );
+            tell(
+              st,
+              'The rectangle is full. Now slide the piece home. Will the amount of paint change?',
+              '',
+            );
+          }
+          drawCut(st);
+        }
+        function slidHome(st) {
+          st.phase = 'done';
+          st.lines.push('Parallelogram: the same ' + sq(area(C), 'm'));
+          st.lines.push('Base ' + C.b + ' m, height ' + C.h + ' m: ' + C.b + ' × ' + C.h);
+          talk(st, 'hadeer', 'happy', 'Still all painted. You only moved a piece.');
+          tell(
+            st,
+            'Why it works: nothing was added and nothing was taken away. So the parallelogram has the same area as the rectangle: base × height.',
+            'good',
+          );
+          finish(st);
+          drawCut(st);
+        }
+
+        /* ================= Step 2: push the top along: nothing changes ================= */
+        var FL = frame(14 - LEAN.min * 17.4, 112, 17.4);
+        function drawLean(st) {
+          var k = st.lean;
+          var b = LEAN.b;
+          var h = LEAN.h;
+          var side = Math.sqrt(k * k + h * h);
+          var cut = slidePicture(b, h, k);
+          var out = poly(FL, corners(b, h, k), PAINT);
+          if (k) out += poly(FL, cut.part, GOLD, { width: 0 });
+          out += grid(FL, b + LEAN.max, h, LEAN.min);
+          out += poly(FL, corners(b, h, k), 'none');
+          out += poly(FL, cut.rect, 'none', { stroke: LIGHT, width: 2.5, dash: '7 5' });
+          var picking = st.phase === 'same';
+          var tone = function (id) {
+            return st.same[id] ? 'good' : 'plain';
+          };
+          var tap = function (id, words) {
+            return picking && !st.same[id] ? Kit.piece('len', id, words) : '';
+          };
+          var pb = FL.p(b / 2, 0);
+          var ph = FL.p(heightAt(k), h / 2);
+          var ps = FL.p(b + k * 0.55, h * 0.3);
+          out += heightLine(FL, heightAt(k), h);
+          out += seg(FL, [b, 0], [b + k, h], '#ff8585', 4);
+          out += pill(
+            pb[0],
+            pb[1] + 26,
+            'base ' + b + ' m',
+            tone('base'),
+            tap('base', 'The base, ' + b + ' m. Tap if it stayed the same.'),
+          );
+          out += pill(
+            ph[0] + 54,
+            ph[1],
+            'height ' + h + ' m',
+            tone('height'),
+            tap('height', 'The height, ' + h + ' m. Tap if it stayed the same.'),
+          );
+          out += pill(
+            ps[0] + 46,
+            ps[1],
+            near(side) + ' m',
+            st.slope ? 'bad' : 'plain',
+            tap('slope', 'The sloping side, ' + near(side) + ' m. Tap if it stayed the same.'),
+          );
+          if (st.phase === 'push') {
+            var top = FL.p(k + b / 2, h);
+            out +=
+              '<g' +
+              Kit.piece('top', 't', 'The top of the shape. Drag it left or right to lean it.') +
+              '>' +
+              handle(top[0], top[1] - 18) +
+              '</g>';
+          }
+          paint(158, out);
+          eq(['Paint: ', { cls: 'rel-ok', t: sq(b * h, 'm') }]);
+          $('hintline').textContent =
+            st.phase === 'push'
+              ? 'Red: the sloping side, ' + length(side, 'm') + '. Drag the gold handle.'
+              : picking
+                ? 'Tap the two lengths that never changed.'
+                : '';
+          if (st.phase === 'guess')
+            act([
+              Kit.make('p', {}, ['Push the top so that it leans more. How much paint now?']),
+              chips('Your guess', GUESS, guess.bind(null, st)),
+            ]);
+          else if (st.phase === 'push')
+            act([
+              moves([
+                ['Push left', push.bind(null, st, -1)],
+                ['Push right', push.bind(null, st, 1)],
+              ]),
+            ]);
+          else if (picking) act([]);
+          else act([nextStep('Next: find the right height', 'stick')]);
+          working(st, st.phase === 'done' ? 'Same base, same height, same area ✓' : '');
+        }
+        var GUESS = ['More paint', 'Less paint', 'The same'];
+        function guess(st, i) {
+          st.guess = i;
+          st.phase = 'push';
+          talk(
+            st,
+            'youssef',
+            'think',
+            i === 2 ? 'The same? Prove it. Push it as far as you can.' : 'Let us see. Push it.',
+          );
+          drawLean(st);
+        }
+        function push(st, by) {
+          leanTo(st, st.lean + by);
+          leanLogged(st);
+        }
+        function leanTo(st, k) {
+          st.lean = Math.max(LEAN.min, Math.min(LEAN.max, Math.round(k)));
+          drawLean(st);
+        }
+        function leanLogged(st) {
+          var far = Math.abs(st.lean);
+          if (st.phase !== 'push' || st.seen[far]) return;
+          st.seen[far] = true;
+          var side = Math.sqrt(st.lean * st.lean + LEAN.h * LEAN.h);
+          st.lines.push('Sloping side ' + length(side, 'm') + ': ' + sq(LEAN.b * LEAN.h, 'm'));
+          var n = Object.keys(st.seen).length;
+          if (n === 2) talk(st, 'youssef', 'think', 'Still 30? Push it the other way too.');
+          if (n > LEAN.tries) {
+            st.phase = 'same';
+            talk(
+              st,
+              'youssef',
+              'wow',
+              st.guess === 2
+                ? 'You were right. What else stayed the same?'
+                : 'The same paint. What else stayed the same?',
+            );
+          }
+          drawLean(st);
+        }
+        function pickSame(st, id) {
+          if (st.phase !== 'same') return;
+          if (id === 'slope') {
+            st.slope = true;
+            tell(
+              st,
+              'The sloping side changed every time you pushed. The paint did not, so the sloping side cannot decide the area.',
+              'bad',
+            );
+          } else {
+            st.same[id] = true;
+            tell(
+              st,
+              id === 'base'
+                ? 'Yes: the bottom edge never moved.'
+                : 'Yes: it is still 3 m straight up.',
+              'good',
+            );
+            if (st.same.base && st.same.height) {
+              st.phase = 'done';
+              talk(st, 'hadeer', 'happy', 'Base and height. Those two decide the paint.');
+              tell(
+                st,
+                'Why it works: however far it leans, the gold triangle still slides across to make the same ' +
+                  LEAN.b +
+                  ' m by ' +
+                  LEAN.h +
+                  ' m rectangle.',
+                'good',
+              );
+              finish(st);
+            }
+          }
+          drawLean(st);
+        }
+
+        /* ================= Step 3: turn the stick to the perpendicular height ================= */
+        var FS = frame(36, 138, 24);
+        var FOOT = 5;
+        function stickLen(st) {
+          return Math.sqrt(st.d * st.d + STICK.h * STICK.h);
+        }
+        function drawStick(st) {
+          var lean = leanOf(STICK);
+          var L = stickLen(st);
+          var level = L / STICK.h;
+          var out = poly(FS, corners(STICK.b, STICK.h, lean), PAINT, { op: 0.2 });
+          out += poly(FS, corners(STICK.b, L, lean * level), PAINT, { width: 0 });
+          out += poly(FS, corners(STICK.b, STICK.h, lean), 'none', { width: 3 });
+          if (st.d)
+            out += poly(
+              FS,
+              [
+                [lean, STICK.h],
+                [lean + STICK.b, STICK.h],
+                [lean * level + STICK.b, L],
+                [lean * level, L],
+              ],
+              'none',
+              { stroke: '#ffb3b3', dash: '5 4', width: 2 },
+            );
+          var pb = FS.p(STICK.b / 2, 0);
+          var ps = FS.p(STICK.b + lean * 0.35, STICK.h * 0.3);
+          out += pill(pb[0], pb[1] + 24, 'base ' + STICK.b + ' m');
+          out += pill(ps[0] + 26, ps[1], STICK.s + ' m');
+          if (st.d === 0) out += heightLine(FS, FOOT, STICK.h);
+          out += seg(FS, [FOOT, 0], [FOOT + st.d, STICK.h], LIGHT, 5);
+          var tip = FS.p(FOOT + st.d, STICK.h);
+          var half = FS.p(FOOT + st.d / 2, STICK.h / 2);
+          out += pill(half[0] + (st.d ? 34 : 38), half[1] + 8, near(L) + ' m', st.d ? '' : 'good');
+          if (!st.over)
+            out +=
+              '<g' +
+              Kit.piece('stick', 's', 'Top of the measuring stick. Drag it left or right.') +
+              '>' +
+              handle(tip[0], tip[1]) +
+              '</g>';
+          paint(178, out);
+          var wants = STICK.b * L;
+          eq([
+            STICK.b + ' × ' + near(L) + ' = ',
+            { cls: st.d ? 'rel-bad' : 'rel-ok', t: (st.d % 3 ? 'about ' : '') + sq(wants, 'm') },
+          ]);
+          $('hintline').textContent = st.d
+            ? 'Too much: ' + length(wants - area(STICK), 'm²') + ' spills over the top edge.'
+            : 'The paint stops exactly at the top edge.';
+          if (st.over) act([nextStep('Next: take the orders', 'orders')]);
+          else
+            act([
+              moves([
+                ['Tilt left', tilt.bind(null, st, -1), 'Tilt the stick left'],
+                ['Tilt right', tilt.bind(null, st, 1), 'Tilt the stick right'],
+              ]),
+              button('Order this much paint', 'primary wide', orderStick.bind(null, st)),
+            ]);
+          working(st, st.over ? 'Area = base × perpendicular height ✓' : '');
+        }
+        function tilt(st, by) {
+          stickTo(st, st.d + by);
+        }
+        function stickTo(st, d) {
+          st.d = Math.max(-2, Math.min(leanOf(STICK), Math.round(d)));
+          tell(st, '', '');
+          if (st.d === 0 && !st.over)
+            talk(st, 'hadeer', 'think', 'Look at the corner by the base. What angle is that?');
+          drawStick(st);
+        }
+        function orderStick(st) {
+          var L = stickLen(st);
+          if (st.d) {
+            talk(st, 'youssef', 'wow', 'Stop. That is my shoe.');
+            tell(
+              st,
+              (st.d === leanOf(STICK)
+                ? 'Your stick lies along the slope, so it measures the sloping side. '
+                : 'Your stick is still tilted, so it is too long. ') +
+                'Paint for ' +
+                STICK.b +
+                ' × ' +
+                near(L) +
+                ' fills a shape ' +
+                near(L) +
+                ' m high. This one is ' +
+                STICK.h +
+                ' m high.',
+              'bad',
+            );
+            return;
+          }
+          st.lines.push(
+            'Sloping side: ' +
+              STICK.b +
+              ' × ' +
+              STICK.s +
+              ' = ' +
+              sq(STICK.b * STICK.s, 'm') +
+              ' ✗',
+          );
+          st.lines.push('Height: ' + STICK.b + ' × ' + STICK.h + ' = ' + sq(area(STICK), 'm'));
+          talk(st, 'youssef', 'happy', 'Not a drop on the ground. My shoes are safe.');
+          tell(
+            st,
+            'The stick makes a right angle with the base. We say it is perpendicular. That is the shortest way across, and it is the height that the area needs.',
+            'good',
+          );
+          finish(st);
+          drawStick(st);
+        }
+
+        /* ================= Orders: the paint shows if the answer is right ================= */
+        /** Where each order is drawn: x, y, units for one metre, and the height of the scene. */
+        var PLACE = {
+          banner: [84, 142, 22, 184],
+          badge: [110, 196, 27, 236],
+          track: [14, 150, 15.6, 200],
+          sticker: [22, 156, 5.6, 200],
+          double: [34, 106, 22, 240],
+          free: [16, 160, 18.3, 202],
+          estimate: [16, 150, 19, 194],
+        };
+        function placeOf(c) {
+          return PLACE[c.id];
+        }
+        function frameOf(c) {
+          var p = placeOf(c);
+          // A new shape that leans left starts further right, so that a spill still fits.
+          var room = c.left && c.id !== 'banner' ? (-leanOf(c) * c.s) / c.h : 0;
+          return frame(p[0] + room * p[2], p[1], p[2]);
+        }
+        /** How high the paint stands over the base: the paint's area shared along the base. */
+        function drawShape(F, c, st) {
+          var lean = leanOf(c);
+          var k = lean / c.h;
+          var cut = slidePicture(c.b, c.h, lean);
+          var out = poly(F, corners(c.b, c.h, lean), PAINT, { op: 0.15 });
+          if (st.level > 0)
+            out += poly(F, corners(c.b, st.level, k * st.level), PAINT, { width: 0 });
+          if (st.help && !st.over) {
+            out += poly(F, cut.part, GOLD, { width: 0, op: 0.9 });
+            out += poly(F, cut.moved, GOLD, { op: 0.35, width: 1.5, dash: '4 4' });
+            out += poly(F, cut.rect, 'none', { stroke: LIGHT, dash: '7 5' });
+          }
+          out += poly(F, corners(c.b, c.h, lean), 'none', { width: 3 });
+          if (st.level > c.h + 1e-6)
+            out += poly(
+              F,
+              [
+                [lean, c.h],
+                [lean + c.b, c.h],
+                [k * st.level + c.b, st.level],
+                [k * st.level, st.level],
+              ],
+              'none',
+              { stroke: '#ffb3b3', dash: '5 4', width: 2 },
+            );
+          out += heightLine(F, heightAt(lean), c.h);
+          var pb = F.p(c.b / 2, 0);
+          var ph = F.p(heightAt(lean), c.h / 2);
+          var ps = F.p(c.b + lean * 0.4, c.h * 0.35);
+          var tall = c.mm ? c.mm + ' mm' : c.cm ? c.cm + ' cm' : c.h + ' ' + c.unit;
+          var along = c.cm && !st.b ? '?' : c.b;
+          var base = c.kind === 'base' && !st.over ? 'base ' + along : along;
+          out += pill(pb[0], pb[1] + 22, base + ' ' + c.unit);
+          out += pill(ph[0] + (c.mm ? 40 : 32), ph[1], tall);
+          out += pill(ps[0] + 32, ps[1], c.s + ' ' + c.unit);
+          return out;
+        }
+        /** The paint rises over the base until the order is used up, or it leaves the picture. */
+        function pourOrder(st, c, amount, draw, then) {
+          var F = frameOf(c);
+          var most = (F.y - 6) / F.u;
+          seeScene();
+          st.moving = true;
+          Story.tween(
+            0,
+            Math.min(most, amount / c.b),
+            700,
+            function (v) {
+              st.level = v;
+              draw(st);
+            },
+            function () {
+              st.moving = false;
+              then();
+            },
+          );
+        }
+        /** Why an order is wrong, in the picture's words. */
+        function whyWrong(c, n) {
+          var right = area(c);
+          var is = function (v) {
+            return Math.abs(n - v) < 0.006;
+          };
+          var u = c.unit;
+          if (c.mm && is(c.b * c.mm))
+            return (
+              'That is enough for a badge ' +
+              c.mm +
+              ' cm high. The height is ' +
+              c.mm +
+              ' mm. Change it to cm first: 10 mm = 1 cm.'
+            );
+          if (is(c.b * c.s))
+            return (
+              c.b +
+              ' × ' +
+              c.s +
+              ' uses the sloping side. That paint fills a shape ' +
+              c.s +
+              ' ' +
+              u +
+              ' high. This one is only ' +
+              c.h +
+              ' ' +
+              u +
+              ' high.'
+            );
+          if (is(right / 2))
+            return 'Half of the shape is bare. The half is for a triangle. Here the cut piece slides across, and nothing is lost.';
+          if (is(2 * (c.b + c.s)))
+            return 'That adds up the four sides. It is the distance round the edge, not the paint inside.';
+          if (is(c.b + c.h))
+            return (
+              c.b +
+              ' + ' +
+              c.h +
+              ' does not count the squares. There are rows of squares, so multiply.'
+            );
+          return n < right
+            ? sq(right - n, u) + ' is still bare. Multiply the base by the perpendicular height.'
+            : sq(n - right, u) +
+                ' spills over. Multiply the base by the perpendicular height, the one with the right angle.';
+        }
+
+        var GOALS = {
+          banner: 'Order the right paint for the team banner.',
+          badge: 'Order the right paint for one badge.',
+          track: 'Use up exactly 68 m² of paint.',
+          sticker: 'Use up exactly 700 mm² of paint.',
+          double: 'Paint the big shape with small tiles.',
+          free: 'Stop Youssef before he spills.',
+          estimate: 'Is his order about right? Use an estimate.',
+        };
+        var OPENING = {
+          banner: ['yassin', 'calm', 'Here are three lengths. You only need two.'],
+          badge: ['hadeer', 'think', 'Yassin used two rulers. Look at the units.'],
+          track: ['yassin', 'calm', 'The track is 4 m high. How long is its base?'],
+          sticker: ['hadeer', 'think', 'Look at the units. One of them does not match.'],
+          double: ['youssef', 'happy', 'Twice as long, twice as high. So two tiles will do it.'],
+        };
+        var HINTS = {
+          banner:
+            'The gold triangle slides across. Multiply the two sides of the dashed rectangle.',
+          badge: '55 mm is 5 whole centimetres and a half: 5.5 cm.',
+          track: 'The paint is base × 4. Which number times 4 is 68?',
+          sticker: 'The area is in mm², so change the height to mm first: 2 cm = 20 mm.',
+          double: 'Count how many tiles fit along the base, then how many rows go up.',
+        };
+        function nextOrder() {
+          var left = DATA.orders.filter(function (c) {
+            return !S.done[c.id];
+          });
+          if (doneCount() === TOTAL) return button('See the picture', 'primary wide', showStar);
+          if (!left.length) return nextStep('Back to the steps', firstOpen());
+          return button('Next order: ' + left[0].name.toLowerCase(), 'primary wide', function () {
+            openOrder(left[0].id);
+          });
+        }
+        function firstOpen() {
+          return STEPS.filter(function (k) {
+            return !S.done[k];
+          })[0];
+        }
+
+        function drawArea(st) {
+          var c = st.c;
+          paint(
+            placeOf(c)[3],
+            drawShape(frameOf(c), c, st) +
+              (st.over ? pill(300, 24, sq(area(c), c.unit), 'good') : ''),
+          );
+          $('hintline').textContent = '';
+          eq(
+            st.over ? c.b + ' × ' + c.h + ' = ' + sq(area(c), c.unit) : 'Area = ? ' + c.unit + '²',
+            st.over ? 'rel-ok' : '',
+          );
+          working(st, st.over ? 'Area = base × perpendicular height ✓' : '');
+        }
+        var LENGTH_UNIT =
+          ' measures a length, along a line. Paint covers squares, so an area needs a square unit.';
+        function openArea(st) {
+          var c = st.c;
+          drawArea(st);
+          if (st.over) return act([nextOrder()]);
+          return act([
+            Story.pad({
+              before: 'Order paint for',
+              after: c.mm ? '' : c.unit + '²',
+              units: c.mm ? [c.unit, c.unit + '²'] : null,
+              label: 'Your order',
+              go: 'Pour the paint',
+              enter: function (n, unit) {
+                if (unit === c.unit) return tell(st, c.unit + LENGTH_UNIT, 'bad');
+                return pourOrder(st, c, n, drawArea, function () {
+                  answered(st, n);
+                });
+              },
+            }),
+          ]);
+        }
+        var PRAISE = {
+          banner: ['yassin', 'Right to the edge. The team has a banner.'],
+          badge: ['hadeer', 'Same units first, then multiply. Nicely checked.'],
+        };
+        function answered(st, n) {
+          var c = st.c;
+          if (Math.abs(n - area(c)) > 1e-9) {
+            talk(
+              st,
+              'youssef',
+              'wow',
+              n > area(c) ? 'Blue shoes again.' : 'We have run out. Look at the bare part.',
+            );
+            tell(st, whyWrong(c, n), 'bad');
+            return;
+          }
+          if (c.mm) st.lines.push(c.mm + ' mm = ' + c.h + ' cm');
+          st.lines.push('A = bh = ' + c.b + ' × ' + c.h);
+          st.lines.push('= ' + sq(area(c), c.unit));
+          st.lines.push('Sloping side ' + c.s + ' ' + c.unit + ': not needed');
+          talk(st, PRAISE[c.id][0], 'happy', PRAISE[c.id][1]);
+          tell(
+            st,
+            'The paint stops exactly at the edge: ' +
+              c.b +
+              ' ' +
+              c.unit +
+              ' along the base, ' +
+              c.h +
+              ' ' +
+              c.unit +
+              ' at a right angle to it.',
+            'good',
+          );
+          finish(st);
+          picks();
+          openArea(st);
+        }
+
+        /* ---- The track: and the sticker: the paint is fixed, the base is missing ---- */
+        function drawTrack(st) {
+          var c = st.c;
+          c.b = st.b || 30;
+          var F = frameOf(c);
+          var out = drawShape(F, c, st);
+          if (!st.over && !c.cm) {
+            var end = F.p(st.b, 0);
+            out +=
+              '<g' +
+              Kit.piece('end', 'e', 'The end of the base, at ' + st.b + ' m. Drag it.') +
+              '>' +
+              handle(end[0], end[1] + 26) +
+              '</g>';
+          }
+          paint(placeOf(c)[3], out);
+          eq(
+            st.over
+              ? c.area + ' ÷ ' + c.h + ' = ' + st.b + ' ' + c.unit
+              : 'base × ' + (c.cm ? 'height' : c.h) + ' = ' + c.area + ' ' + c.unit + '²',
+            st.over ? 'rel-ok' : '',
+          );
+          $('hintline').textContent =
+            st.over || c.cm ? '' : 'Drag the gold handle to stretch the base.';
+          working(st, st.over ? 'Check: ' + st.b + ' × ' + c.h + ' = ' + c.area + ' ✓' : '');
+        }
+        function openTrack(st) {
+          var c = st.c;
+          drawTrack(st);
+          if (st.over) return act([nextOrder()]);
+          if (c.cm)
+            return act([
+              Story.pad({
+                before: 'Make the base',
+                after: c.unit,
+                label: 'The base',
+                go: 'Pour all ' + c.area + ' ' + c.unit + '²',
+                enter: function (n) {
+                  if (!n) return tell(st, 'A base of 0 holds no paint. Try a number.', 'bad');
+                  st.b = n;
+                  c.b = n;
+                  return pourOrder(st, c, c.area, drawTrack, trackPoured.bind(null, st));
+                },
+              }),
+            ]);
+          return act([
+            moves([
+              ['Shorter', stretch.bind(null, st, -1), 'Make the base 1 m shorter'],
+              ['Longer', stretch.bind(null, st, 1), 'Make the base 1 m longer'],
+            ]),
+            button('Pour all ' + c.area + ' m²', 'primary wide', function () {
+              pourOrder(st, c, c.area, drawTrack, trackPoured.bind(null, st));
+            }),
+          ]);
+        }
+        function stretch(st, by) {
+          baseTo(st, st.b + by);
+        }
+        function baseTo(st, b) {
+          Story.stop();
+          st.level = 0;
+          st.b = Math.max(6, Math.min(st.c.max, Math.round(b)));
+          drawTrack(st);
+        }
+        function trackPoured(st) {
+          var c = st.c;
+          var high = c.area / st.b;
+          if (st.b !== missing(c)) {
+            var over = high > c.h;
+            talk(
+              st,
+              'youssef',
+              over ? 'wow' : 'think',
+              over ? 'Too short. It is all over my shoes.' : 'Too long. The top is still bare.',
+            );
+            tell(
+              st,
+              c.cm && st.b === c.area / c.cm
+                ? 'A base of ' +
+                    st.b +
+                    ' mm is longer than a ruler. You divided mm² by cm. Change ' +
+                    c.cm +
+                    ' cm to ' +
+                    c.h +
+                    ' mm first.'
+                : 'With a base of ' +
+                    st.b +
+                    ' ' +
+                    c.unit +
+                    ', the paint covers a shape ' +
+                    length(high, c.unit) +
+                    ' high. The ' +
+                    c.id +
+                    ' is ' +
+                    c.h +
+                    ' ' +
+                    c.unit +
+                    ' high, so make the base ' +
+                    (over ? 'longer.' : 'shorter.'),
+              'bad',
+            );
+            return;
+          }
+          if (c.cm) st.lines.push(c.cm + ' cm = ' + c.h + ' mm');
+          st.lines.push('A = bh, so ' + c.area + ' = b × ' + c.h);
+          st.lines.push('b = ' + c.area + ' ÷ ' + c.h + ' = ' + st.b + ' ' + c.unit);
+          talk(st, 'yassin', 'happy', 'Every drop used, right up to the edge.');
+          tell(
+            st,
+            'Base × height makes the area. So to go back to the base, divide the area by the height.',
+            'good',
+          );
+          finish(st);
+          picks();
+          openTrack(st);
+        }
+
+        /* ---- Double: small tiles on a shape twice as long and twice as high ---- */
+        function cell(c, i) {
+          var row = Math.floor(i / 2);
+          return [(i % 2) * c.b + row * c.lean, row * c.h];
+        }
+        function drawDouble(st) {
+          var c = st.c;
+          var F = frameOf(c);
+          var small = corners(c.b, c.h, c.lean);
+          var out = poly(F, corners(2 * c.b, 2 * c.h, 2 * c.lean), PAINT, { op: 0.15, width: 3 });
+          for (var i = 0; i < st.placed; i += 1) {
+            var at = cell(c, i);
+            out += poly(F, shift(small, at[0], at[1]), i % 2 ? GOLD : PAINT);
+          }
+          var b = F.p(c.b, 0);
+          out += pill(b[0], b[1] + 20, 2 * c.b + ' m');
+          var h = F.p(2 * c.b + 2 * c.lean, c.h);
+          out += pill(h[0] - 8, h[1] + 8, 2 * c.h + ' m');
+          if (!st.over) {
+            var T = frame(66, 216, F.u);
+            out +=
+              '<g' +
+              Kit.piece('tile', 't', 'A small tile, 5 m by 2 m high. Drag it up, or tap it.') +
+              '><rect class="ring" x="56" y="162" width="152" height="62" rx="10" fill="transparent"/>' +
+              poly(T, small, PAINT) +
+              '</g>';
+            out += pill(268, 214, 'base ' + c.b + ' m') + pill(268, 182, 'height ' + c.h + ' m');
+            if (st.dx) out += poly(frame(st.dx, st.dy, F.u), small, PAINT, { op: 0.9 });
+          }
+          paint(placeOf(c)[3], out);
+          eq(
+            st.placed +
+              (st.placed === 1 ? ' tile' : ' tiles') +
+              ' = ' +
+              sq(st.placed * area(c), 'm'),
+            st.over ? 'rel-ok' : '',
+          );
+          $('hintline').textContent = st.over ? '' : 'Drag the tile onto the big shape, or tap it.';
+          working(st, st.over ? 'Twice as long and twice as high: 2 × 2 = 4 times ✓' : '');
+          act(st.over ? [nextOrder()] : []);
+        }
+        function placeTile(st) {
+          var c = st.c;
+          if (st.over) return;
+          st.dx = 0;
+          st.placed += 1;
+          if (st.placed === 2) {
+            talk(st, 'youssef', 'think', 'That was my order: two. Hm. The top half is bare.');
+            tell(
+              st,
+              'Two tiles make it twice as long. It is also twice as high, so it needs another row.',
+              '',
+            );
+          }
+          if (st.placed === 4) {
+            var big = area({ b: 2 * c.b, h: 2 * c.h });
+            st.lines.push('Small: ' + c.b + ' × ' + c.h + ' = ' + sq(area(c), 'm'));
+            st.lines.push('Big: ' + 2 * c.b + ' × ' + 2 * c.h + ' = ' + sq(big, 'm'));
+            talk(st, 'youssef', 'wow', 'Four? Double and double is four times.');
+            tell(
+              st,
+              'Two tiles along the base and two rows up: 2 × 2 = 4. So the area is 4 times as big, not twice.',
+              'good',
+            );
+            finish(st);
+            picks();
+          }
+          drawDouble(st);
+        }
+
+        /* ================= Free play: stop Youssef ================= */
+        /** Youssef's ways to work out an order. Only the first one is right. */
+        var WAYS = [
+          {
+            id: 'right',
+            n: function (c) {
+              return calc(c.b * c.h);
+            },
+            how: function (c) {
+              return c.b + ' times ' + c.h;
+            },
+          },
+          {
+            id: 'slope',
+            n: function (c) {
+              return calc(c.b * c.s);
+            },
+            how: function (c) {
+              return c.b + ' times ' + c.s;
+            },
+          },
+          {
+            id: 'half',
+            n: function (c) {
+              return calc((c.b * c.h) / 2);
+            },
+            how: function (c) {
+              return 'Half of ' + c.b + ' times ' + c.h;
+            },
+          },
+          {
+            id: 'add',
+            n: function (c) {
+              return calc(c.b + c.h);
+            },
+            how: function (c) {
+              return c.b + ' plus ' + c.h;
+            },
+          },
+        ];
+        function rough(st) {
+          return st.key === 'estimate';
+        }
+        /** A length rounded to one significant figure: every one here is between 1 and 10. */
+        function oneFigure(v) {
+          return Math.round(v);
+        }
+        function guessOf(c) {
+          return oneFigure(c.b) * oneFigure(c.h);
+        }
+        function pickShape(st, b, h) {
+          var D = rough(st) ? DATA.estimate : DATA.free;
+          var one = function (range) {
+            var v = Story.between(range[0], range[1]);
+            if (!D.tenths) return v;
+            var part = D.tenths[Story.between(0, D.tenths.length - 1)] / 10;
+            return round(v + (Story.between(0, 1) ? part : -part), 1);
+          };
+          var c = { id: st.key, kind: 'area', b: b || one(D.b), h: h || one(D.h), unit: 'm' };
+          c.s = oneFigure(c.h) + (D.tenths ? D.more : Story.between(D.more[0], D.more[1]));
+          c.left = b ? st.c.left : Story.between(0, 2) === 0;
+          return c;
+        }
+        /** Every way comes up before one comes back, in a new order each time. */
+        function nextWay(st) {
+          if (!st.bag.length)
+            [0, 0, 1, 2, 3].forEach(function (w) {
+              st.bag.splice(Story.between(0, st.bag.length), 0, w);
+            });
+          return st.bag.pop();
+        }
+        function newShape(st, b, h) {
+          var was = st.c;
+          do st.c = pickShape(st, b, h);
+          while (!b && was && was.b === st.c.b && was.h === st.c.h);
+          st.way = nextWay(st);
+          st.phase = 'judge';
+          st.level = 0;
+          st.help = false;
+          st.lines = [];
+          var way = WAYS[st.way];
+          talk(st, 'youssef', 'happy', way.how(st.c) + '. Order ' + way.n(st.c) + ' m².');
+          tell(st, '', '');
+        }
+        function workFree(st) {
+          var c = st.c;
+          if (rough(st)) {
+            st.lines.push(c.b + ' ≈ ' + oneFigure(c.b) + ' and ' + c.h + ' ≈ ' + oneFigure(c.h));
+            st.lines.push(
+              'Estimate: ' + oneFigure(c.b) + ' × ' + oneFigure(c.h) + ' = ' + guessOf(c) + ' m²',
+            );
+            st.lines.push('Calculator: ' + c.b + ' × ' + c.h + ' = ' + calc(area(c)) + ' m²');
+          } else {
+            st.lines.push('A = bh = ' + c.b + ' × ' + c.h);
+            st.lines.push('= ' + sq(area(c), 'm'));
+          }
+        }
+        function drawFree(st) {
+          var F = frameOf(st.c);
+          var out = drawShape(F, st.c, st);
+          if (st.phase === 'judge' && !rough(st)) {
+            var far = F.p(st.c.b + leanOf(st.c), st.c.h);
+            out +=
+              '<g' +
+              Kit.piece('corner', 'k', 'Top corner. Drag it to make your own shape.') +
+              '>' +
+              handle(far[0], far[1], true) +
+              '</g>';
+          }
+          paint(placeOf(st.c)[3], out);
+          eq(
+            st.phase === 'over'
+              ? st.c.b + ' × ' + st.c.h + ' = ' + calc(area(st.c)) + ' m²'
+              : 'Good orders in a row: ' + st.row,
+            st.phase === 'over' ? 'rel-ok' : '',
+          );
+          $('hintline').textContent =
+            st.phase === 'judge'
+              ? rough(st)
+                ? 'Is he about right? Round the lengths first.'
+                : 'Is he right? Check his order.'
+              : '';
+          working(st, '');
+        }
+        function openFree(st) {
+          drawFree(st);
+          if (st.phase === 'judge') {
+            var judge = moves(
+              [
+                ['Order it', letHim.bind(null, st)],
+                ['Stop him', stopHim.bind(null, st)],
+              ],
+              'primary',
+            );
+            if (rough(st)) return act([judge]);
+            return act([
+              judge,
+              Kit.make('p', { cls: 'count' }, ['Or make your own shape:']),
+              moves([
+                ['Shorter base', resize.bind(null, st, -1, 0)],
+                ['Longer base', resize.bind(null, st, 1, 0)],
+                ['Lower', resize.bind(null, st, 0, -1)],
+                ['Higher', resize.bind(null, st, 0, 1)],
+              ]),
+            ]);
+          }
+          if (st.phase === 'fix')
+            return act([
+              Story.pad({
+                before: rough(st) ? 'Estimate: about' : 'Order paint for',
+                after: 'm²',
+                label: rough(st) ? 'Your estimate' : 'Your order',
+                go: rough(st) ? 'Check my estimate' : 'Pour the paint',
+                enter: function (n) {
+                  pourOrder(
+                    st,
+                    st.c,
+                    isRight(st, n) ? area(st.c) : n,
+                    drawFree,
+                    fixed.bind(null, st, n),
+                  );
+                },
+              }),
+            ]);
+          return act([
+            button('New shape', 'primary wide', function () {
+              newShape(st);
+              openFree(st);
+            }),
+          ]);
+        }
+        function isRight(st, n) {
+          return Math.abs(n - area(st.c)) < 0.006 || (rough(st) && n === guessOf(st.c));
+        }
+        function resize(st, db, dh) {
+          var D = DATA.free;
+          var b = Math.max(D.b[0], Math.min(D.b[1], st.c.b + db));
+          var h = Math.max(D.h[0], Math.min(D.h[1], st.c.h + dh));
+          if (b === st.c.b && h === st.c.h) return;
+          newShape(st, b, h);
+          openFree(st);
+        }
+        function goodOrder(st, line) {
+          st.row += 1;
+          st.best = Math.max(st.best, st.row);
+          st.phase = 'over';
+          workFree(st);
+          talk(st, 'hadeer', 'happy', line);
+          tell(
+            st,
+            (rough(st)
+              ? 'The estimate is ' +
+                guessOf(st.c) +
+                ' m² and the calculator gives ' +
+                calc(area(st.c)) +
+                ' m²: close. In a row: '
+              : 'The paint stops exactly at the edge. In a row: ') +
+              st.row +
+              '. Your best: ' +
+              st.best +
+              '.',
+            'good',
+          );
+          openFree(st);
+        }
+        function letHim(st) {
+          var n = WAYS[st.way].n(st.c);
+          act([]);
+          pourOrder(st, st.c, n, drawFree, function () {
+            if (WAYS[st.way].id === 'right') return goodOrder(st, 'He was right, and you saw it.');
+            st.row = 0;
+            st.phase = 'fix';
+            talk(
+              st,
+              'youssef',
+              'wow',
+              n > area(st.c) ? 'You trusted me? Look at my shoes.' : 'You trusted me? We ran out.',
+            );
+            tell(
+              st,
+              whyWrong(st.c, n) +
+                (rough(st) ? ' About how much is right?' : ' What is the right order?'),
+              'bad',
+            );
+            return openFree(st);
+          });
+        }
+        function stopHim(st) {
+          if (WAYS[st.way].id === 'right') {
+            st.row = 0;
+            st.phase = 'over';
+            st.level = st.c.h;
+            workFree(st);
+            talk(st, 'youssef', 'happy', 'I was right this time. Write that down.');
+            tell(
+              st,
+              rough(st)
+                ? 'The estimate is ' +
+                    guessOf(st.c) +
+                    ' m² and he ordered ' +
+                    calc(area(st.c)) +
+                    ' m². That is close, so he was right.'
+                : 'He used the base and the perpendicular height, so his order was right.',
+              'bad',
+            );
+          } else {
+            st.phase = 'fix';
+            talk(
+              st,
+              'youssef',
+              'think',
+              rough(st) ? 'Fine. About how much, then?' : 'Fine. What should I order?',
+            );
+            tell(st, '', '');
+          }
+          openFree(st);
+        }
+        function fixed(st, n) {
+          if (isRight(st, n)) return goodOrder(st, 'You stopped him in time.');
+          st.row = 0;
+          talk(st, 'youssef', 'wow', n > area(st.c) ? 'Now both shoes are blue.' : 'Not enough.');
+          tell(
+            st,
+            rough(st)
+              ? 'Round each length to one significant figure: ' +
+                  st.c.b +
+                  ' is about ' +
+                  oneFigure(st.c.b) +
+                  ' and ' +
+                  st.c.h +
+                  ' is about ' +
+                  oneFigure(st.c.h) +
+                  '. Then multiply.'
+              : whyWrong(st.c, n),
+            'bad',
+          );
+          return drawFree(st);
+        }
+
+        /* ---- The picture that all the tiles make ---- */
+        function showStar() {
+          Story.stop();
+          $('hintline').textContent = '';
+          $('pick').hidden = true;
+          $('hint').hidden = true;
+          $('again').hidden = true;
+          Kit.show($('goal'), 'The sports-day picture is finished.');
+          paint(250, star(180, 125, 62, TOTAL));
+          eq('Eight parallelograms, one star', 'rel-ok');
+          Story.say('youssef', 'happy', 'It was a star all along. And I have one blue shoe.');
+          Kit.feedback(
+            'Every tile is a parallelogram: base × perpendicular height, eight times. Sports day is ready.',
+            'good',
+          );
+          act([nextStep('Go to free play', 'free')]);
+        }
+
+        /* ================= The steps ================= */
+        var GOAL = {
+          cut: 'Turn the shape into one you can count.',
+          lean: 'Try to make a shape that needs more paint.',
+          stick: 'Find the right height and stop the spill.',
+        };
+        function start(key) {
+          var st = { key: key, lines: [], said: null, told: ['', ''], level: 0, over: false };
+          var set = function (more) {
+            Object.keys(more).forEach(function (k) {
+              st[k] = more[k];
+            });
+            return st;
+          };
+          if (key === 'cut')
+            return set({
+              phase: 'cut',
+              c: 1,
+              slid: 0,
+              dx: 0,
+              dy: 0,
+              pots: 0,
+              said: ['hadeer', 'think', 'I cannot count these squares. The slopes cut them.'],
+            });
+          if (key === 'lean')
+            return set({
+              phase: 'guess',
+              lean: LEAN.from,
+              seen: {},
+              same: {},
+              slope: false,
+              said: ['youssef', 'calm', 'I can push the top. The base stays still.'],
+            });
+          if (key === 'stick')
+            return set({
+              d: leanOf(STICK),
+              said: ['youssef', 'wow', 'I ordered 9 times 5. Why did it spill?'],
+            });
+          if (key === 'free' || key === 'estimate') {
+            set({ row: 0, best: 0, bag: [], c: null, said: null });
+            newShape(st);
+            return st;
+          }
+          var from = DATA.orders.filter(function (c) {
+            return c.id === key;
+          })[0];
+          var copy = {};
+          Object.keys(from).forEach(function (k) {
+            copy[k] = from[k];
+          });
+          return set({
+            c: copy,
+            b: copy.cm ? 0 : 9,
+            placed: 0,
+            dx: 0,
+            dy: 0,
+            help: false,
+            said: OPENING[key],
+          });
+        }
+        /** A step that was left while something moved goes back to before the move. */
+        function settle(st) {
+          if (!st.moving) return;
+          st.moving = false;
+          st.level = 0;
+          st.dx = 0;
+          st.dy = 0;
+          st.slid = st.phase === 'home' ? 1 : 0;
+        }
+        var OPEN = { area: openArea, base: openTrack, copies: drawDouble };
+        function open(key) {
+          Story.stop();
+          var st = S.at[key];
+          if (!st) st = S.at[key] = start(key);
+          settle(st);
+          S.key = key;
+          Kit.show($('goal'), GOAL[key] || GOALS[key]);
+          Story.say(st.said[0], st.said[1], st.said[2]);
+          Kit.feedback(st.told[0], st.told[1]);
+          $('pick').hidden = S.tab !== 'orders' && S.tab !== 'free';
+          $('hint').hidden = st.over;
+          $('again').hidden = false;
+          showReward();
+          if (key === 'cut') drawCut(st);
+          else if (key === 'lean') drawLean(st);
+          else if (key === 'stick') drawStick(st);
+          else if (key === 'free' || key === 'estimate') openFree(st);
+          else OPEN[st.c.kind](st);
+        }
+        function restart() {
+          delete S.at[S.key];
+          open(S.key);
+        }
+        /** What a kid can choose on this tab: the orders, or the two ways to check Youssef. */
+        function picks() {
+          var box = $('pick');
+          var free = S.tab === 'free';
+          var list = free
+            ? [
+                { id: 'free', name: 'Exact orders' },
+                { id: 'estimate', name: 'Estimates' },
+              ]
+            : DATA.orders;
+          var now = free ? S.play : S.order;
+          box.textContent = '';
+          box.setAttribute('aria-label', free ? 'Choose a game' : 'Choose an order');
+          list.forEach(function (c) {
+            var b = button(
+              c.name,
+              (now === c.id ? 'chosen' : '') + (S.done[c.id] ? ' done' : ''),
+              (free ? openPlay : openOrder).bind(null, c.id),
+              S.done[c.id] ? c.name + ', done' : '',
+            );
+            b.setAttribute('aria-pressed', String(now === c.id));
+            box.appendChild(b);
+          });
+        }
+        function openPlay(id) {
+          S.play = id;
+          picks();
+          open(id);
+        }
+        function openOrder(id) {
+          S.order = id;
+          picks();
+          open(id);
+        }
+        function nextStep(label, tab) {
+          return button(label, 'primary wide', function () {
+            showTab(tab);
+            document.querySelector('.tabs').scrollIntoView({ block: 'start' });
+          });
+        }
+        function hintFor(st) {
+          var steps = {
+            cut: {
+              cut: 'Start at the top corner on the left and go straight down to the base.',
+              slide: 'The slope on the piece matches the slope at the right end.',
+              wrong: 'Put it back and cut further to the right.',
+              pour: 'Each pot paints 5 squares: half a row.',
+              home: 'Tap the piece. Watch the painted squares.',
+            },
+            lean: {
+              guess: 'There is no wrong guess. You will test it next.',
+              push: 'Push it to a few different places and read the paint each time.',
+              same: 'Which lengths have the same number as at the start?',
+            },
+          }[st.key];
+          if (steps) return steps[st.phase] || 'Done. Go on to the next step.';
+          if (st.key === 'stick')
+            return 'Stand the stick up until it makes a square corner with the base.';
+          if (st.key === 'estimate')
+            return 'Round each length to one significant figure, multiply, and compare with his order.';
+          if (st.key === 'free')
+            return 'Check him with the base and the length that has the right angle.';
+          return HINTS[st.key];
+        }
+
+        /* ---- Hands ---- */
+        function only(key, fn) {
+          return function (p, id, from) {
+            var st = S.at[S.key];
+            if (S.key === key) fn(st, p, from);
+          };
+        }
+        function live(name, key, fn, drop, tap) {
+          var redraw = function () {
+            open(S.key);
+          };
+          Kit.pieces(svg, name, {
+            tap: function (id) {
+              if (tap && S.key === key) tap(S.at[key], id);
+            },
+            move: only(key, fn),
+            drop: only(key, function (st, p, from) {
+              fn(st, p, from);
+              if (drop) drop(st, p, from);
+            }),
+            cancel: redraw,
+          });
+        }
+        live('cutter', 'cut', function (st, p) {
+          var c = Math.round((p.x - FC.x) / FC.u);
+          moveCut(st, c - st.c);
+        });
+        live(
+          'part',
+          'cut',
+          function (st, p, from) {
+            st.dx = (p.x - from.x) / FC.u;
+            st.dy = (from.y - p.y) / FC.u;
+            drawCut(st);
+          },
+          function (st) {
+            var out = st.phase === 'slide';
+            var far = out ? st.dx > C.b * 0.6 : st.dx < -C.b * 0.6;
+            var to = out === far ? 1 : 0;
+            if (!far)
+              tell(st, 'Bring it all the way to the ' + (out ? 'right' : 'left') + ' end.', '');
+            else tell(st, '', '');
+            slide(st, to, !far ? null : (out ? slidIn : slidHome).bind(null, st));
+          },
+          function (st) {
+            var out = st.phase === 'slide';
+            tell(st, '', '');
+            slide(st, out ? 1 : 0, (out ? slidIn : slidHome).bind(null, st));
+          },
+        );
+        live(
+          'pot',
+          'cut',
+          function (st, p) {
+            st.dx = p.x;
+            st.dy = p.y;
+            drawCut(st);
+          },
+          function (st, p) {
+            st.dx = 0;
+            st.dy = 0;
+            if (p.y < FC.y + 24) pour(st);
+            else drawCut(st);
+          },
+          pour,
+        );
+        live(
+          'top',
+          'lean',
+          function (st, p) {
+            leanTo(st, (p.x - FL.x) / FL.u - LEAN.b / 2);
+          },
+          leanLogged,
+        );
+        live('len', 'lean', function () {}, null, pickSame);
+        live('stick', 'stick', function (st, p) {
+          stickTo(st, (p.x - FS.x) / FS.u - FOOT);
+        });
+        live('end', 'track', function (st, p) {
+          var F = frameOf(st.c);
+          baseTo(st, (p.x - F.x) / F.u);
+        });
+        live(
+          'tile',
+          'double',
+          function (st, p) {
+            st.dx = p.x - 60;
+            st.dy = p.y + 22;
+            drawDouble(st);
+          },
+          function (st, p) {
+            st.dx = 0;
+            if (p.y < 140) placeTile(st);
+            else drawDouble(st);
+          },
+          placeTile,
+        );
+        live(
+          'corner',
+          'free',
+          function () {},
+          function (st, p) {
+            var F = frameOf(st.c);
+            resize(
+              st,
+              Math.round((p.x - F.x) / F.u - leanOf(st.c)) - st.c.b,
+              Math.round((F.y - p.y) / F.u) - st.c.h,
+            );
+          },
+        );
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          if (tab === 'orders') openOrder(S.order);
+          else if (tab === 'free') openPlay(S.play);
+          else open(tab);
+        });
+        $('hint').addEventListener('click', function () {
+          var st = S.at[S.key];
+          Kit.feedback(hintFor(st), '');
+          if (st.c && st.c.kind === 'area' && !st.over && st.phase !== 'over') {
+            st.help = true;
+            Story.stop();
+            st.level = 0;
+            if (S.tab === 'free') drawFree(st);
+            else drawArea(st);
+          }
+        });
+        $('again').addEventListener('click', restart);
+        function clearAll() {
+          S = { tab: 'cut', key: 'cut', order: DATA.orders[0].id, play: 'free', done: {}, at: {} };
+          showTab('cut');
+        }
+        Story.askReset($('reset'), clearAll);
+        clearAll();
+      })();
+    </script>
+  </body>
+</html>
