@@ -2,6 +2,7 @@
 import type {
   AttemptHistoryRow,
   GuardianConsent,
+  KidConsent,
   KidSummaryRow,
   LessonProgressRow,
   SectionProgressRow,
@@ -12,6 +13,14 @@ import type {
 export const sampleConsent: GuardianConsent = {
   version: '2026-12-13',
   text: 'Sample words: we keep your child’s first name and a username you choose.\n\nSample words: we keep their progress so you can follow it.\n\nI am this child’s parent or legal guardian, and I agree to the above.',
+};
+
+/** The same words, recorded by an administrator for the parent. */
+export const sampleKidConsent: KidConsent = {
+  version: sampleConsent.version,
+  words: sampleConsent.text,
+  accepted_at: '2026-12-05T09:30:00Z',
+  recorded_by_admin: true,
 };
 
 export const SAMPLE_NOW = new Date('2026-12-06T16:00:00Z');

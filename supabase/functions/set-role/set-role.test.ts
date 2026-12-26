@@ -60,7 +60,7 @@ Deno.test('set-role: a kid made after the check still keeps the parent a parent'
   env.world.listKids = () => Promise.resolve([]);
   const res = await call(spec, env, 'admin:aal2', { user_id: IDS.parent1, role: 'teacher' });
   assert.equal(res.body.error?.code, 'conflict');
-  assert.equal(res.body.error?.message, 'A parent with kids stays a parent.');
+  assert.equal(res.body.error?.message, 'An account with kids keeps its role.');
   assert.equal(env.world.profiles.get(IDS.parent1)?.role, 'parent');
   assert.equal(env.world.appMetadata.get(IDS.parent1)?.role, undefined);
   assert.equal(env.world.auditLog.length, 0);

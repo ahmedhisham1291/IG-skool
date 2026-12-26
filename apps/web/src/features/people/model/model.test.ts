@@ -53,13 +53,29 @@ describe('person actions', () => {
 
   it('offers a pending teacher a new invite, and only then', () => {
     const pending = { ...base, invitePending: true };
-    expect(personActions(pending, admin, true).resendInvite).toBe(true);
-    expect(personActions(pending, admin, false).resendInvite).toBe(false);
-    expect(personActions(base, admin, true).resendInvite).toBe(false);
+    expect(personActions(pending, admin, { teachersOn: true }).resendInvite).toBe(true);
+    expect(personActions(pending, admin, { parentWebOn: true }).resendInvite).toBe(false);
+    expect(personActions(base, admin, { teachersOn: true }).resendInvite).toBe(false);
     expect(
-      personActions({ ...pending, deactivatedAt: '2026-12-02T00:00:00Z' }, admin, true)
-        .resendInvite,
+      personActions({ ...pending, deactivatedAt: '2026-12-02T00:00:00Z' }, admin, {
+        teachersOn: true,
+      }).resendInvite,
     ).toBe(false);
+  });
+
+  it('offers an invited parent a new invite only while the website for parents is on', () => {
+    const pending = { ...base, role: 'parent' as const, invitePending: true };
+    expect(personActions(pending, admin, { parentWebOn: true }).resendInvite).toBe(true);
+    expect(personActions(pending, admin, { teachersOn: true }).resendInvite).toBe(false);
+  });
+
+  it("offers a code for any active child, and the rest only for the admin's own", () => {
+    const kid = { ...base, role: 'kid' as const, email: null, parentId: base.id };
+    expect(personActions(kid, admin)).toMatchObject({ signInCode: true, ownChild: false });
+    expect(personActions({ ...kid, parentId: admin }, admin).ownChild).toBe(true);
+    const off = { ...kid, deactivatedAt: '2026-12-02T00:00:00Z' };
+    expect(personActions(off, admin).signInCode).toBe(false);
+    expect(personActions(base, admin)).toMatchObject({ signInCode: false, ownChild: false });
   });
 
   it('resets a password for kids and a second step for adults who have one', () => {

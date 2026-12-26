@@ -25,6 +25,8 @@ const PIPELINE = new Set(['content-publish']);
  */
 const SENSITIVE = [
   'create-kid',
+  'admin-create-kid',
+  'invite-parent',
   'invite-teacher',
   'kid-sign-out',
   'device-code',

@@ -8,6 +8,7 @@ import { LinkTabs } from '@/ui/link-tabs';
 import { PageHeader } from '@/ui/page-header';
 import { AttemptList } from '../components/attempt-list';
 import { BookList } from '../components/book-list';
+import { ChildConsent } from '../components/child-consent';
 import { SubjectRows } from '../components/subject-rows';
 import { PARENT_ROUTES } from '../model/routes';
 import type { ChildDetail } from '../model/types';
@@ -15,7 +16,7 @@ import type { ChildDetail } from '../model/types';
 const t = strings.parent;
 
 /** One child: their numbers in each subject, then every lesson or every quiz and exam try. */
-function ChildScreen({ detail: { child, view } }: { detail: ChildDetail }) {
+function ChildScreen({ detail: { child, consent, view } }: { detail: ChildDetail }) {
   return (
     <>
       <PageHeader
@@ -51,6 +52,7 @@ function ChildScreen({ detail: { child, view } }: { detail: ChildDetail }) {
       ) : (
         <AttemptList kidId={child.id} attempts={view.attempts} />
       )}
+      {consent ? <ChildConsent consent={consent} /> : null}
     </>
   );
 }

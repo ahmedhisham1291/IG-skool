@@ -90,6 +90,8 @@ export class FakeNotify implements NotifyStore {
     [N.examKid3, { kid_id: IDS.kid3, title: 'Fractions exam', score: 5, max_score: 10 }],
   ]);
   /** Used kid sign-in codes and their kid. */
+  /** The kid of a `kid_code_made` event, by its audit row. */
+  adminCodes = new Map<string, string>();
   signIns = new Map<string, string>([[N.signInKid1, IDS.kid1]]);
   events: (NotificationEvent & {
     processed: boolean;
@@ -153,8 +155,12 @@ export class FakeNotify implements NotifyStore {
           : null,
       );
     }
-    if (event.kind === 'kid_signed_in') {
-      const kidId = this.signIns.get(id);
+    if (
+      event.kind === 'kid_signed_in' ||
+      event.kind === 'kid_added' ||
+      event.kind === 'kid_code_made'
+    ) {
+      const kidId = this.kidOf(event);
       return Promise.resolve(kidId ? { kind: event.kind, kid_id: kidId } : null);
     }
     const x = this.exams.get(id);
@@ -170,6 +176,11 @@ export class FakeNotify implements NotifyStore {
           }
         : null,
     );
+  }
+
+  private kidOf(event: NotificationEvent): string | undefined {
+    if (event.kind === 'kid_added') return event.entity_id;
+    return (event.kind === 'kid_code_made' ? this.adminCodes : this.signIns).get(event.entity_id);
   }
 
   audience(event: NotificationEvent): Promise<Recipient[]> {
@@ -192,8 +203,12 @@ export class FakeNotify implements NotifyStore {
       picked = active.filter((k) => k.id === x?.kid_id).map((kid) => ({ kid, withParent: true }));
     }
     const out: Recipient[] = [];
-    if (event.kind === 'kid_signed_in') {
-      const kid = active.find((k) => k.id === this.signIns.get(event.entity_id));
+    if (
+      event.kind === 'kid_signed_in' ||
+      event.kind === 'kid_added' ||
+      event.kind === 'kid_code_made'
+    ) {
+      const kid = active.find((k) => k.id === this.kidOf(event));
       if (kid && this.parents.get(kid.parent_id)?.active)
         out.push({
           user_id: kid.parent_id,

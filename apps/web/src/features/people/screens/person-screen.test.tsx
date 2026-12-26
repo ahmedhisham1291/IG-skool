@@ -39,6 +39,13 @@ const actionsMock = () => ({
   setDeactivated: vi.fn(ok),
   resendInvite: vi.fn(ok),
   resetTwoStep: vi.fn(ok),
+  addChild: vi.fn(ok),
+  makeChildCode: vi.fn(async () => ({
+    ok: true as const,
+    data: { code: '12121212', expiresAt: '2026-12-07T09:10:00Z' },
+  })),
+  signOutChild: vi.fn(ok),
+  deleteChild: vi.fn(ok),
 });
 const wrap = (node: React.ReactNode) => render(<ToastProvider>{node}</ToastProvider>);
 
@@ -90,7 +97,14 @@ describe('PersonActionsPanel', () => {
       email: 'karim@school.example',
       invitePending: true,
     };
-    wrap(<PersonActionsPanel person={teacher} viewerId={admin} teachersOn actions={actions} />);
+    wrap(
+      <PersonActionsPanel
+        person={teacher}
+        viewerId={admin}
+        switches={{ teachersOn: true }}
+        actions={actions}
+      />,
+    );
     fireEvent.click(screen.getByRole('button', { name: t.actions.resendInvite }));
     expect(await screen.findByText(/Forgot password\?/)).toBeTruthy();
     expect(refresh).not.toHaveBeenCalled();

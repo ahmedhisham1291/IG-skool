@@ -8,7 +8,7 @@ abuseTests({
   body: { kid_id: IDS.kid1 },
   goodToken: 'parent1:aal2',
   weakToken: 'parent1:aal1',
-  wrongRoleTokens: ['admin:aal2', 'teacher:aal2', 'kid1:aal2'],
+  wrongRoleTokens: ['teacher:aal2', 'kid1:aal2'],
 });
 
 Deno.test('delete-kid: deletes the kid and keeps the family', async () => {

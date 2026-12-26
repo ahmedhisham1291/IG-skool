@@ -4,6 +4,7 @@ import {
   listNotificationsArgs,
   markNotificationsReadArgs,
   MAX_MARK_READ_IDS,
+  notificationList,
   notificationRow,
   pushDataSchema,
   registerPushTokenArgs,
@@ -61,5 +62,27 @@ describe('notification schemas', () => {
       pushDataSchema.safeParse({ notification_id: ID, kind: 'lesson_published' }).success,
     ).toBe(true);
     expect(pushDataSchema.safeParse({ notification_id: ID, kind: 'other' }).success).toBe(false);
+  });
+
+  it('leave out a kind this build does not know, and keep the rest of the inbox', () => {
+    const row = {
+      id: ID,
+      kind: 'exam_result',
+      title: 'Exam result',
+      body: 'b',
+      data: {},
+      read_at: null,
+      created_at: '2026-12-07T10:00:00+00:00',
+    };
+    // The unknown row may have any shape: it is never read.
+    const page = [{ kind: 'kind_of_next_year', data: 7 }, row];
+    expect(notificationList.parse(page).map((r) => r.kind)).toEqual(['exam_result']);
+    expect(notificationList.parse([])).toEqual([]);
+  });
+
+  it('still refuse a broken row of a known kind, or one with no kind', () => {
+    expect(notificationList.safeParse([{ kind: 'exam_result' }]).success).toBe(false);
+    expect(notificationList.safeParse([{ id: ID }]).success).toBe(false);
+    expect(notificationList.safeParse(null).success).toBe(false);
   });
 });

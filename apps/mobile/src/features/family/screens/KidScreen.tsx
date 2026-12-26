@@ -2,6 +2,7 @@
 // review, the signed-in device, and the account actions (edit, remove).
 import type {
   AttemptHistoryRow,
+  KidConsent as Consent,
   KidSummaryRow,
   KidTimeSpentRow,
   SectionProgressRow,
@@ -15,6 +16,7 @@ import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { Screen, Segmented, Slot, hasSlot, space, toast } from '@/ui';
+import { KidConsent } from '../components/KidConsent';
 import { KidGate } from '../components/KidGate';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
 import { KidManage } from '../components/KidManage';
@@ -25,6 +27,7 @@ import { useBack } from '../hooks/useBack';
 import {
   useKid,
   useKidAttempts,
+  useKidConsent,
   useKidDevice,
   useKidSections,
   useKidTimeSpent,
@@ -47,6 +50,8 @@ export interface KidViewProps {
   timeSpent?: ViewState<KidTimeSpentRow>;
   /** Files from teachers for this child; absent while attachments are switched off. */
   files?: ReactNode;
+  /** The consent kept for this child; absent until it is read. */
+  consent?: Consent | null;
   onDeviceCode: () => void;
   onEdit: () => void;
   onRemove: () => void;
@@ -84,6 +89,7 @@ export function KidView(props: KidViewProps) {
         {props.tab === 'files' ? props.files : <KidTabBody state={props.body} />}
       </View>
       {props.device}
+      {props.consent ? <KidConsent consent={props.consent} /> : null}
       <KidManage
         name={name}
         onEdit={props.onEdit}
@@ -156,6 +162,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
   const filesOn = useFeature('attachments');
   const remove = useRemoveKid(kidId);
   const timeSpent = useKidTimeSpent(kidId);
+  const consent = useKidConsent(kidId);
   return (
     <KidGate query={query} onBack={back}>
       {(kid) => (
@@ -171,6 +178,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
               <Slot name="kidFiles" kidId={kidId} canAdd={false} />
             ) : undefined
           }
+          consent={consent.data}
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
           onEdit={() => router.push(familyRoutes.edit(kidId))}
           device={<KidDeviceSection kidId={kidId} name={kidName(kid)} />}
