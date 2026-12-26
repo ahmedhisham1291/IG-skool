@@ -40,3 +40,22 @@ call on the kid's path is safe, so a call that fails early is better than one th
 - CI's e2e jobs run the real stack with these limits: they are the record that no ordinary call
   takes longer.
 - A new long call is added to `serviceCallLimitMs()`, nowhere else.
+
+## Addendum, 26 December 2026 (night): what a failed token check means (review A-37)
+
+With the limit, a slow Auth made the token check fail, and every failed check answered
+`unauthenticated`: "please sign in again", which costs a kid a new code from a parent, and which
+the phone does not try again. Now `tokenVerifier()` (`_shared/token_verifier.ts`) refuses a token
+only for what is wrong with the token:
+
+- auth-js says so itself: `invalid_jwt` (not a token, expired, a signature that does not match),
+  or the token's header or payload holds no JSON object;
+- Auth says so when it is asked (`GET /user`, for a token its published keys do not cover):
+  `bad_jwt`, `user_not_found`, `session_not_found`, `session_expired`;
+- the token is valid but names no user.
+
+Everything else throws and answers `internal`, logged as `<name>.failed` at `auth.getClaims` with
+the status or `time_limit`: a network error, the time limit, 5xx, 429, a refusal of our own key by
+the gateway, and any code not in the list. A new code of Auth therefore shows in the log instead of
+signing families out; it is added to the list only when it speaks of the token. A signed-out or
+revoked session is still refused by `guard_call()`, whatever Auth answered.

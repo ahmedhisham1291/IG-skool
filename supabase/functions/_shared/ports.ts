@@ -198,4 +198,5 @@ export interface TokenClaims {
   isAnonymous: boolean;
 }
 
+/** Null: the token itself is refused. A check that could not be made rejects (token_verifier.ts). */
 export type VerifyToken = (token: string) => Promise<TokenClaims | null>;
