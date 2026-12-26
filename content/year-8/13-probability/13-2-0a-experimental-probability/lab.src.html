@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Experimental probability lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .row {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .row .btn,
+      .two .btn {
+        text-align: center;
+      }
+      .faces {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .faces .btn {
+        text-align: center;
+        font-size: 20px;
+      }
+      .files-title {
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Experimental probability<small>Learner 8, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The dice detective</h1>
+      <p class="intro">
+        You cannot see inside a dice, but you can test it. The line shows the theoretical
+        probability. Your marker shows what really happened. Close eight cases. At the end, test a
+        dice of your own.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="settle" aria-selected="true">
+          <span class="n">Case 1</span>Throw
+        </button>
+        <button class="tab" role="tab" data-tab="mystery" aria-selected="false">
+          <span class="n">Case 2</span>Two dice
+        </button>
+        <button class="tab" role="tab" data-tab="made" aria-selected="false">
+          <span class="n">Case 3</span>Made up?
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="own" aria-selected="false">
+          <span class="n">Your turn</span>My dice
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 312"
+            role="group"
+            aria-label="The experiment"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="settle"><h2>Watch the marker</h2></div>
+          <div data-panel="mystery" hidden><h2>One of them is the cat's dice</h2></div>
+          <div data-panel="made" hidden><h2>Whose results look made up?</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a case"></div>
+          </div>
+          <div data-panel="own" hidden><h2>Is your dice unbiased?</h2></div>
+          <p class="goal" id="goal"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+          <h2 class="files-title">Cases closed <span class="count" id="closed"></span></h2>
+          <svg
+            class="scene"
+            id="files"
+            viewBox="0 0 360 54"
+            role="img"
+            aria-label="Cases closed"
+          ></svg>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Theoretical probability</b
+            ><span class="f">From equally likely outcomes: 1/6 for a 6</span>
+          </li>
+          <li>
+            <b>Experimental probability</b
+            ><span class="f">The frequency over the total number of throws</span>
+          </li>
+          <li>
+            <b>Several scores</b
+            ><span class="f">Add their frequencies, then divide by all the throws</span>
+          </li>
+          <li>
+            <b>Several experiments</b><span class="f">Add the frequencies, and add the throws</span>
+          </li>
+          <li>
+            <b>More throws are better</b
+            ><span class="f">The marker usually settles near the line, not exactly on it</span>
+          </li>
+          <li>
+            <b>Not similar?</b><span class="f">The dice may be biased. Give your reason.</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        /* throw: real random throws, in stages. mystery: two dice, one of them loaded.
+           place: fixed results; the marker goes to hits/total. judge: compare and choose. */
+        var DATA = Kit.data({
+          stages: [10, 50, 300],
+          loaded: 0.4,
+          steps: {
+            settle: {
+              kind: 'throw',
+              goal: 'Throw a fair dice and count the sixes. After each set of throws, drag the marker to the experimental probability of a 6.',
+            },
+            mystery: {
+              kind: 'mystery',
+              goal: 'One dice is fair. The other belongs to the cat, and it loves sixes. Throw both. Which one may be biased?',
+            },
+            made: {
+              kind: 'judge',
+              head: ['', '2 heads', '2 tails', '1 of each'],
+              rows: [
+                ['Omar', 26, 23, 51],
+                ['Layla', 33, 35, 32],
+                ['Yassin', 24, 28, 48],
+              ],
+              ask: 'Whose results may be made up?',
+              goal: 'Three friends each say they threw two coins 100 times. Compare their results with the theoretical probabilities.',
+              choices: [
+                [
+                  "Omar's",
+                  0,
+                  'His results are 0.26, 0.23 and 0.51. The theoretical probabilities are 0.25, 0.25 and 0.5: very similar.',
+                ],
+                [
+                  "Layla's",
+                  1,
+                  'One of each should be about 0.5, because HT and TH both give it. She has 0.32, which is not similar. It looks as if she may have made up her results.',
+                ],
+                [
+                  "Yassin's",
+                  0,
+                  'His results are 0.24, 0.28 and 0.48. The theoretical probabilities are 0.25, 0.25 and 0.5: very similar.',
+                ],
+              ],
+            },
+          },
+          practice: [
+            {
+              kind: 'place',
+              ask: 'even number',
+              head: ['Score', '1', '2', '3', '4', '5', '6'],
+              rows: [['Times', 31, 36, 29, 38, 32, 34]],
+              parts: [{ hits: [36, 38, 34], of: [200], label: '200 throws' }],
+              theory: 0.5,
+              goal: 'A dice is thrown 200 times. Put the marker at the experimental probability of an even number.',
+              slip: 'An even number is 2, 4 or 6. Add those three frequencies.',
+            },
+            {
+              kind: 'place',
+              ask: 'head',
+              head: null,
+              rows: [
+                ['H', 'T', 'H', 'H', 'H', 'T', 'H', 'H', 'T', 'H'],
+                ['T', 'H', 'T', 'T', 'H', 'T', 'H', 'T', 'T', 'H'],
+              ],
+              parts: [
+                { hits: [7], of: [10], label: '10 throws' },
+                { hits: [7, 4], of: [10, 10], label: '20 throws' },
+              ],
+              theory: 0.5,
+              goal: 'A coin is thrown 20 times. Use the first row, then both rows, to find the experimental probability of a head.',
+              slip: 'Count the heads in the rows you need, and divide by the throws in those rows.',
+            },
+            {
+              kind: 'place',
+              ask: 'at least one 6',
+              head: ['', 'Hana', 'Eslam', 'Noha', 'Ahmed'],
+              rows: [
+                ['Throws', 20, 30, 50, 100],
+                ['Yes', 15, 19, 33, 67],
+              ],
+              parts: [{ hits: [15, 19, 33, 67], of: [20, 30, 50, 100], label: '200 throws' }],
+              theory: 0.665,
+              goal: 'Four friends each throw six dice together. "Yes" means at least one 6. Combine all their results, then place the marker.',
+              slip: 'Add all the "Yes" numbers. Add all the throws. Then divide.',
+            },
+            {
+              kind: 'judge',
+              head: ['Spins', 'Blue'],
+              rows: [
+                [20, 9],
+                [400, 122],
+              ],
+              ask: 'Does the spinner agree with 0.3?',
+              goal: 'A spinner has sectors that are not equal. The label says P(blue) = 0.3. Here are the results after 20 spins and after 400 spins.',
+              choices: [
+                [
+                  'No: 0.45 is not similar to 0.3',
+                  0,
+                  '0.45 comes from only 20 spins. A few spins can jump about. Use the large number of spins.',
+                ],
+                [
+                  'Yes: 0.305 is very similar to 0.3',
+                  1,
+                  '122 out of 400 is 0.305. It is better to use a large number of spins, and 0.305 is very similar to 0.3.',
+                ],
+                [
+                  'No: 0.305 is not exactly 0.3',
+                  0,
+                  'An experiment is hardly ever exactly the same as the theory. Look for similar, not the same.',
+                ],
+              ],
+            },
+            {
+              kind: 'judge',
+              head: ['Score', '1', '2', '3', '4', '5', '6'],
+              rows: [['Times', 98, 104, 97, 101, 61, 139]],
+              ask: 'Is this dice unbiased?',
+              goal: 'A dice is thrown 600 times. Compare the results with the theoretical probability of each score, 0.167 to 3 decimal places.',
+              choices: [
+                [
+                  'It must be biased: not all are 100',
+                  0,
+                  'A fair dice does not give exactly 100 of each either. 98 and 104 are very similar to 100. Look at the scores that are far away.',
+                ],
+                [
+                  'It seems unbiased: they add up to 600',
+                  0,
+                  'The frequencies always add up to the number of throws. That says nothing about the dice.',
+                ],
+                [
+                  'It may be biased: a 6 has 0.232',
+                  1,
+                  '139 out of 600 is 0.232 to 3 decimal places, and 0.167 is not similar to it. A 5 is far away too, with 0.102.',
+                ],
+              ],
+            },
+          ],
+        });
+        var SIXTH = 1 / 6;
+        var STEP_KEYS = ['settle', 'mystery', 'made'];
+        var TOTAL = STEP_KEYS.length + DATA.practice.length;
+        function sum(a) {
+          return a.reduce(function (s, v) {
+            return s + v;
+          }, 0);
+        }
+        function d3(v) {
+          return String(Math.round(v * 1000) / 1000);
+        }
+        function sound(c) {
+          if (c.kind === 'judge')
+            return (
+              sum(
+                c.choices.map(function (x) {
+                  return x[1];
+                }),
+              ) === 1
+            );
+          if (c.kind === 'place')
+            return c.parts.every(function (p) {
+              var v = sum(p.hits) / sum(p.of);
+              return v > 0 && v < 1 && Number(d3(v)) === v;
+            });
+          return true;
+        }
+        var ALL = STEP_KEYS.map(function (k) {
+          return DATA.steps[k];
+        }).concat(DATA.practice);
+        if (!Kit.check('Dice detective lab', ALL.map(sound))) return;
+
+        /* ---- State ---- */
+        var S;
+        function fresh() {
+          return { tab: 'settle', pi: 0, done: {}, cur: null, own: [0, 0, 0, 0, 0, 0] };
+        }
+        S = fresh();
+        function challenge() {
+          return S.tab === 'practice' ? DATA.practice[S.pi] : DATA.steps[S.tab];
+        }
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function close() {
+          var before = doneCount();
+          S.done[S.tab === 'practice' ? 'p' + S.pi : S.tab] = true;
+          if (doneCount() > before) Kit.progress(doneCount(), TOTAL);
+        }
+
+        /* ---- Drawing: the scale from 0 to 1, the fixed line, the marker, the earlier results ---- */
+        var svg = $('scene');
+        var AX = { x0: 28, x1: 332, y: 178 };
+        function xOf(v) {
+          return AX.x0 + (AX.x1 - AX.x0) * v;
+        }
+        function text(x, y, size, str, fill, anchor) {
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (anchor || 'middle') +
+            '" font-family="Jost" font-weight="500" font-size="' +
+            size +
+            '" fill="' +
+            (fill || '#0f2542') +
+            '">' +
+            Kit.esc(str) +
+            '</text>'
+          );
+        }
+        var PIPS = [
+          [[0, 0]],
+          [
+            [-1, 1],
+            [1, -1],
+          ],
+          [
+            [-1, 1],
+            [0, 0],
+            [1, -1],
+          ],
+          [
+            [-1, -1],
+            [1, -1],
+            [-1, 1],
+            [1, 1],
+          ],
+          [
+            [-1, -1],
+            [1, -1],
+            [0, 0],
+            [-1, 1],
+            [1, 1],
+          ],
+          [
+            [-1, -1],
+            [1, -1],
+            [-1, 0],
+            [1, 0],
+            [-1, 1],
+            [1, 1],
+          ],
+        ];
+        function die(x, y, s, n) {
+          return (
+            '<rect x="' +
+            (x - s / 2) +
+            '" y="' +
+            (y - s / 2) +
+            '" width="' +
+            s +
+            '" height="' +
+            s +
+            '" rx="' +
+            s * 0.2 +
+            '" fill="' +
+            (n === 6 ? '#fbf0d9' : '#fff') +
+            '" stroke="' +
+            (n === 6 ? '#8a6a24' : '#0f2542') +
+            '" stroke-width="' +
+            (n === 6 ? 2.5 : 1.5) +
+            '"/>' +
+            PIPS[n - 1]
+              .map(function (p) {
+                return (
+                  '<circle cx="' +
+                  (x + p[0] * s * 0.25) +
+                  '" cy="' +
+                  (y + p[1] * s * 0.25) +
+                  '" r="' +
+                  s * 0.09 +
+                  '" fill="#0f2542"/>'
+                );
+              })
+              .join('')
+          );
+        }
+        function table(c) {
+          var rows = (c.head ? [c.head] : []).concat(c.rows);
+          var n = rows[0].length;
+          var h = Math.min(34, 112 / rows.length);
+          var first = c.head && typeof c.rows[0][0] === 'string' ? 62 : 0;
+          var w = (336 - first) / (first ? n - 1 : n);
+          var out = '';
+          rows.forEach(function (r, i) {
+            r.forEach(function (v, j) {
+              var x = 12 + (first ? (j ? first + (j - 1) * w : 0) : j * w);
+              var ww = first && !j ? first : w;
+              out +=
+                '<rect x="' +
+                x +
+                '" y="' +
+                (10 + i * h) +
+                '" width="' +
+                ww +
+                '" height="' +
+                h +
+                '" fill="' +
+                (c.head && (!i || (first && !j)) ? '#dcebf7' : '#fff') +
+                '" stroke="#9fb0c4"/>' +
+                text(x + ww / 2, 10 + i * h + h / 2 + 6, String(v).length > 7 ? 14 : 16, v);
+            });
+          });
+          return out;
+        }
+        /* o: { theory, line label, marker (value or null), live, trail: [[value, label, colour]] } */
+        function scale(o) {
+          var out =
+            '<path d="M' +
+            AX.x0 +
+            ' ' +
+            AX.y +
+            ' H' +
+            AX.x1 +
+            '" stroke="#0f2542" stroke-width="3" stroke-linecap="round"/>';
+          for (var i = 0; i <= 10; i += 1) {
+            var x = xOf(i / 10);
+            out +=
+              '<path d="M' + x + ' ' + (AX.y - 6) + ' v12" stroke="#0f2542" stroke-width="2"/>';
+            out += text(x, AX.y + 22, 13, i === 0 ? '0' : i === 10 ? '1' : '0.' + i);
+          }
+          if (o.theory) {
+            var t = xOf(o.theory);
+            out +=
+              '<path d="M' +
+              t +
+              ' ' +
+              (AX.y - 44) +
+              ' V306" stroke="#1c6fb7" stroke-width="3" stroke-dasharray="7 4"/>';
+            out += text(
+              t + (o.theory > 0.6 ? -6 : 6),
+              AX.y - 34,
+              13,
+              'theoretical ' + d3(o.theory),
+              '#1c6fb7',
+              o.theory > 0.6 ? 'end' : 'start',
+            );
+          }
+          o.trail.forEach(function (r, i) {
+            var y = 222 + i * 24;
+            var rx = xOf(r[0]);
+            var left = r[0] > 0.55;
+            out +=
+              '<circle cx="' +
+              rx +
+              '" cy="' +
+              y +
+              '" r="7" fill="' +
+              (r[2] || '#c9a35b') +
+              '" stroke="#0f2542" stroke-width="1.5"/>';
+            out +=
+              '<g paint-order="stroke" stroke="#f7f3ea" stroke-width="4" stroke-linejoin="round">' +
+              text(rx + (left ? -12 : 12), y + 5, 14, r[1], '', left ? 'end' : 'start') +
+              '</g>';
+          });
+          if (o.marker !== null && o.marker !== undefined) {
+            var m = xOf(o.marker);
+            var shape =
+              '<path class="ring" d="M' +
+              m +
+              ' ' +
+              (AX.y - 4) +
+              ' l-13 -20 h26 Z" fill="#c23b3b" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/><circle cx="' +
+              m +
+              '" cy="' +
+              (AX.y - 30) +
+              '" r="10" fill="#c23b3b" stroke="#0f2542" stroke-width="2"/>';
+            out += o.live
+              ? '<g' +
+                Kit.piece(
+                  'marker',
+                  'marker',
+                  'The marker, at ' + o.marker.toFixed(2) + '. Drag it, or use the buttons.',
+                ) +
+                '><rect x="' +
+                (m - 26) +
+                '" y="' +
+                (AX.y - 52) +
+                '" width="52" height="56" fill="transparent"/>' +
+                shape +
+                '</g>'
+              : shape;
+          }
+          return out;
+        }
+        function paint(top, o, label) {
+          svg.innerHTML = '<rect width="360" height="312" fill="#f7f3ea"/>' + top + scale(o);
+          svg.setAttribute('aria-label', label);
+        }
+
+        /* ---- Honest dice ---- */
+        function throwDice(six) {
+          if (six) return Math.random() < six ? 6 : 1 + Math.floor(Math.random() * 5);
+          return 1 + Math.floor(Math.random() * 6);
+        }
+
+        /* ---- One case ---- */
+        function start() {
+          var c = challenge();
+          S.cur = {
+            c: c,
+            stage: 0,
+            thrown: false,
+            sixes: 0,
+            n: 0,
+            last: [],
+            marker: 0.5,
+            trail: [],
+            solved: false,
+            a: [0, 0],
+            b: [0, 0],
+            loaded: Math.random() < 0.5 ? 'a' : 'b',
+          };
+          feedback('', '');
+          $('goal').textContent = c.goal;
+          if (c.kind === 'throw')
+            say(
+              'teta',
+              'happy',
+              'The blue line does not move: 1/6 is 0.167 to 3 decimal places. Will your marker land on it?',
+            );
+          else if (c.kind === 'mystery')
+            say('cat', 'look', 'Meow. I do not know which one is mine. I really do not.');
+          else if (c.kind === 'judge')
+            say('omar', 'think', 'Compare with the theory first. Then give a reason.');
+          else say('omar', 'happy', 'Work it out, then drag the red marker there.');
+          draw();
+        }
+        /* The value the marker should show now, or null when there is nothing to place. */
+        function target() {
+          var s = S.cur;
+          if (s.solved) return null;
+          if (s.c.kind === 'throw')
+            return s.thrown ? { hits: [s.sixes], of: [s.n], label: s.n + ' throws' } : null;
+          if (s.c.kind === 'place') return s.c.parts[s.stage];
+          return null;
+        }
+        function throwStage() {
+          var s = S.cur;
+          var to = DATA.stages[s.stage];
+          s.last = [];
+          while (s.n < to) {
+            var v = throwDice(0);
+            s.last.push(v);
+            s.n += 1;
+            if (v === 6) s.sixes += 1;
+          }
+          s.thrown = true;
+          feedback('', '');
+          say(
+            'omar',
+            'think',
+            s.sixes +
+              (s.sixes === 1 ? ' six' : ' sixes') +
+              ' in ' +
+              s.n +
+              ' throws. Where does the marker go?',
+          );
+          draw();
+        }
+        function nudge(d) {
+          var s = S.cur;
+          s.marker = Math.max(0, Math.min(1, Math.round((s.marker + d) * 100) / 100));
+          draw();
+        }
+        function checkMarker() {
+          var s = S.cur;
+          var c = s.c;
+          var t = target();
+          var hits = sum(t.hits);
+          var of = sum(t.of);
+          var v = hits / of;
+          if (Math.abs(s.marker - v) > 0.025) {
+            feedback(
+              'Your marker says ' +
+                s.marker.toFixed(2) +
+                '. ' +
+                (c.kind === 'throw'
+                  ? hits + ' sixes in ' + of + ' throws: work out ' + hits + ' ÷ ' + of + '.'
+                  : c.slip),
+              'bad',
+            );
+            return;
+          }
+          s.marker = v;
+          s.trail.push([v, t.label + ': ' + d3(v)]);
+          s.stage += 1;
+          s.thrown = false;
+          var far = Math.abs(v - SIXTH);
+          if (c.kind === 'throw') {
+            if (s.stage < DATA.stages.length) {
+              feedback(
+                'Yes: ' +
+                  hits +
+                  '/' +
+                  of +
+                  ' = ' +
+                  d3(v) +
+                  '. ' +
+                  (far < 0.03
+                    ? 'Near the line already. Will it stay there?'
+                    : 'Away from the line. Is it the dice, or too few throws?'),
+                'good',
+              );
+              say('teta', 'calm', 'Keep throwing. Look how much the marker moves.');
+            } else {
+              s.solved = true;
+              close();
+              feedback(
+                hits +
+                  '/' +
+                  of +
+                  ' = ' +
+                  d3(v) +
+                  '. ' +
+                  (far < 0.045
+                    ? 'With a large number of throws it usually settles near the theoretical probability. Not exactly on it: near it.'
+                    : 'That is an unusual result! With a large number of throws it usually settles near the line, but chance can surprise you. Try again and see.'),
+                'good',
+              );
+              say('teta', 'happy', 'Case closed. More throws tell you more.');
+            }
+          } else if (s.stage < c.parts.length) {
+            feedback('Yes: ' + hits + '/' + of + ' = ' + d3(v) + '. Now use both rows.', 'good');
+          } else {
+            s.solved = true;
+            close();
+            feedback(
+              (t.hits.length > 1 ? t.hits.join(' + ') + ' = ' + hits + '. ' : '') +
+                hits +
+                '/' +
+                of +
+                ' = ' +
+                d3(v) +
+                '. The theoretical probability is ' +
+                d3(c.theory) +
+                ', so they are similar.',
+              'good',
+            );
+            say('omar', 'happy', 'Case closed.');
+          }
+          draw();
+        }
+        function throwBoth(which) {
+          var s = S.cur;
+          for (var i = 0; i < 50; i += 1) {
+            s[which][1] += 1;
+            if (throwDice(s.loaded === which ? DATA.loaded : 0) === 6) s[which][0] += 1;
+          }
+          feedback('', '');
+          draw();
+        }
+        function accuse(which) {
+          var s = S.cur;
+          if (s.a[1] < 100 || s.b[1] < 100) {
+            feedback('Too few throws to tell. Throw each dice at least 100 times first.', 'bad');
+            return;
+          }
+          var p = s[which][0] / s[which][1];
+          if (which === s.loaded) {
+            s.solved = true;
+            close();
+            feedback(
+              s[which][0] +
+                '/' +
+                s[which][1] +
+                ' = ' +
+                d3(p) +
+                ', and 0.167 is not similar to it. So this dice may be biased. The number of throws is large, so that is a good reason.',
+              'good',
+            );
+            say('cat', 'look', 'Meow. All right, it is mine. I like sixes.');
+          } else
+            feedback(
+              'This one has ' + d3(p) + '. Compare it with 0.167, then look at the other dice.',
+              'bad',
+            );
+          draw();
+        }
+        function choose(i) {
+          var s = S.cur;
+          var ch = s.c.choices[i];
+          if (ch[1]) {
+            s.solved = true;
+            close();
+            say('omar', 'happy', 'Case closed, and with a reason.');
+          }
+          feedback(ch[2], ch[1] ? 'good' : 'bad');
+          draw();
+        }
+        function next() {
+          if (S.tab === 'practice') {
+            if (doneCount() === TOTAL) return open('own');
+            S.pi = (S.pi + 1) % DATA.practice.length;
+            start();
+          } else open({ settle: 'mystery', mystery: 'made', made: 'practice' }[S.tab]);
+        }
+
+        function draw() {
+          var s = S.cur;
+          var c = s.c;
+          var t = target();
+          var act = $('act');
+          act.textContent = '';
+          var top = '';
+          var o = { theory: SIXTH, trail: s.trail, marker: null, live: false };
+          if (c.kind === 'throw') {
+            if (s.last.length && s.last.length <= 10)
+              s.last.forEach(function (v, i) {
+                top += die(27 + i * 34, 40, 28, v);
+              });
+            else if (s.last.length)
+              top += die(60, 48, 44, 6) + text(210, 58, 26, s.sixes + ' sixes in ' + s.n);
+            else top += die(180, 50, 60, 6);
+            if (s.last.length && s.last.length <= 10)
+              top += text(
+                180,
+                84,
+                18,
+                s.sixes + (s.sixes === 1 ? ' six' : ' sixes') + ' in ' + s.n + ' throws',
+              );
+          } else if (c.kind === 'mystery') {
+            ['a', 'b'].forEach(function (k, i) {
+              top +=
+                die(60 + i * 180, 44, 46, 6) +
+                text(94 + i * 180, 38, 18, 'Dice ' + k.toUpperCase(), '', 'start') +
+                text(
+                  94 + i * 180,
+                  60,
+                  14,
+                  s[k][1] ? s[k][0] + ' sixes in ' + s[k][1] : 'no throws yet',
+                  '#51607a',
+                  'start',
+                );
+              if (s[k][1])
+                o.trail = o.trail.concat([
+                  [
+                    s[k][0] / s[k][1],
+                    k.toUpperCase() + ': ' + d3(s[k][0] / s[k][1]),
+                    i ? '#93d1b0' : '#c9a35b',
+                  ],
+                ]);
+            });
+          } else {
+            top = table(c);
+            o.theory = c.kind === 'place' ? (s.solved ? c.theory : 0) : 0;
+          }
+          if (t || (s.trail.length && c.kind !== 'mystery')) {
+            o.marker = s.marker;
+            o.live = !!t;
+          }
+          if (c.kind === 'judge') {
+            svg.innerHTML =
+              '<rect width="360" height="312" fill="#f7f3ea"/>' +
+              table(c) +
+              '<g transform="translate(180 296)">' +
+              Kit.catBody(0, 0) +
+              '</g>' +
+              text(180, 176, 20, c.ask);
+            svg.setAttribute('aria-label', 'A table of results. ' + c.ask);
+          } else
+            paint(
+              top,
+              o,
+              'A scale from 0 to 1.' +
+                (o.theory ? ' The theoretical probability is ' + d3(o.theory) + '.' : '') +
+                s.trail
+                  .map(function (r) {
+                    return ' ' + r[1] + '.';
+                  })
+                  .join(''),
+            );
+
+          Kit.show(
+            $('eq'),
+            c.kind === 'judge'
+              ? 'Experiment and theory'
+              : c.kind === 'place'
+                ? 'P(' + c.ask + ') = ' + (s.solved ? d3(s.marker) : '?')
+                : 'P(6) in the experiment',
+          );
+          $('hintline').textContent = t
+            ? (c.kind === 'place' ? t.label + '. ' : '') +
+              'Marker at ' +
+              s.marker.toFixed(2) +
+              '. Drag it along the scale.'
+            : '';
+          if (t) {
+            var row = Kit.make('div', { cls: 'row' });
+            row.appendChild(button(Kit.MINUS, '', nudge.bind(null, -0.01), 'Move the marker left'));
+            row.appendChild(button('Check the marker', 'primary', checkMarker));
+            row.appendChild(button('+', '', nudge.bind(null, 0.01), 'Move the marker right'));
+            act.appendChild(row);
+          } else if (c.kind === 'throw' && !s.solved)
+            act.appendChild(
+              button(
+                s.stage
+                  ? 'Throw ' + (DATA.stages[s.stage] - s.n) + ' more'
+                  : 'Throw the dice 10 times',
+                'primary wide',
+                throwStage,
+              ),
+            );
+          else if (c.kind === 'mystery' && !s.solved) {
+            var box = Kit.make('div', { cls: 'two' });
+            box.appendChild(button('Throw A 50 times', '', throwBoth.bind(null, 'a')));
+            box.appendChild(button('Throw B 50 times', '', throwBoth.bind(null, 'b')));
+            box.appendChild(button('A may be biased', 'primary', accuse.bind(null, 'a')));
+            box.appendChild(button('B may be biased', 'primary', accuse.bind(null, 'b')));
+            act.appendChild(box);
+          } else if (c.kind === 'judge' && !s.solved)
+            c.choices.forEach(function (ch, i) {
+              act.appendChild(button(ch[0], 'wide', choose.bind(null, i)));
+            });
+          if (s.solved)
+            act.appendChild(
+              button(
+                doneCount() === TOTAL && S.tab === 'practice' ? 'Test my own dice' : 'Next case',
+                'primary wide',
+                next,
+              ),
+            );
+          Kit.work(
+            s.trail.map(function (r) {
+              return { row: r[1] };
+            }),
+            '',
+          );
+          drawPick();
+          drawFiles();
+        }
+        function drawPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, i) {
+            var done = S.done['p' + i];
+            pick.appendChild(
+              button(
+                String(i + 1) + (done ? ' ✓' : ''),
+                i === S.pi ? 'chosen' : '',
+                function () {
+                  S.pi = i;
+                  start();
+                },
+                'Case ' + (i + 1) + (done ? ', closed' : ''),
+              ),
+            );
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + DATA.practice.length;
+        }
+        function drawFiles() {
+          var n = doneCount();
+          var out = '';
+          for (var i = 0; i < TOTAL; i += 1) {
+            var x = 6 + i * 44;
+            out +=
+              '<path d="M' +
+              x +
+              ' 12 h14 l4 6 h22 v30 h-40 Z" fill="' +
+              (i < n ? '#f3df83' : 'none') +
+              '" stroke="' +
+              (i < n ? '#0f2542' : '#a9b4c2') +
+              '" stroke-width="1.5" stroke-linejoin="round"' +
+              (i < n ? '' : ' stroke-dasharray="4 4"') +
+              '/>';
+            if (i < n)
+              out +=
+                '<path d="M' +
+                (x + 12) +
+                ' 33 l6 6 l11 -12" fill="none" stroke="#0e7a5b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+          }
+          $('files').innerHTML = out;
+          $('files').setAttribute('aria-label', 'Cases closed: ' + n + ' of ' + TOTAL);
+          $('closed').textContent = n + ' of ' + TOTAL;
+        }
+
+        /* ---- My dice: the kid throws a real dice and taps each score ---- */
+        function record(i) {
+          S.own[i] += 1;
+          drawOwn();
+        }
+        function drawOwn() {
+          var f = S.own;
+          var n = sum(f);
+          var most = Math.max.apply(null, f.concat([6]));
+          var base = 262;
+          var h = 200;
+          var out =
+            '<rect width="360" height="312" fill="#f7f3ea"/><path d="M24 ' +
+            base +
+            ' H336" stroke="#0f2542" stroke-width="3"/>';
+          f.forEach(function (v, i) {
+            var x = 52 + i * 51;
+            var bh = (h * v) / most;
+            out +=
+              '<rect x="' +
+              (x - 18) +
+              '" y="' +
+              (base - bh) +
+              '" width="36" height="' +
+              bh +
+              '" fill="#e6c25a" stroke="#0f2542" stroke-width="1.5"/>';
+            if (v) out += text(x, base - bh - 8, 16, v);
+            out += die(x, base + 26, 32, i + 1);
+          });
+          if (n) {
+            var y = base - (h * n) / 6 / most;
+            out +=
+              '<path d="M24 ' +
+              y +
+              ' H336" stroke="#1c6fb7" stroke-width="3" stroke-dasharray="7 4"/>' +
+              text(336, y - 6, 13, 'one sixth of ' + n + ' throws', '#1c6fb7', 'end');
+          }
+          svg.innerHTML = out;
+          svg.setAttribute(
+            'aria-label',
+            'Your throws: ' +
+              f
+                .map(function (v, i) {
+                  return i + 1 + ' came ' + v + ' times';
+                })
+                .join(', ') +
+              '.',
+          );
+          Kit.show($('eq'), n + (n === 1 ? ' throw' : ' throws'));
+          $('hintline').textContent = 'Throw your dice, then tap the score.';
+          $('goal').textContent =
+            'First make a plan: how many times will you throw? Then throw a real dice and tap each score. The blue line is where every bar would be if the scores came equally often.';
+          var act = $('act');
+          act.textContent = '';
+          var box = Kit.make('div', {
+            cls: 'faces',
+            role: 'group',
+            'aria-label': 'The score of your throw',
+          });
+          for (var i = 0; i < 6; i += 1)
+            box.appendChild(
+              button(String(i + 1), '', record.bind(null, i), 'I threw a ' + (i + 1)),
+            );
+          act.appendChild(box);
+          act.appendChild(button('Is my dice unbiased?', 'primary wide', verdict));
+          Kit.work(
+            n
+              ? f.map(function (v, k) {
+                  return { row: 'P(' + (k + 1) + ') = ' + v + '/' + n + ' = ' + d3(v / n) };
+                })
+              : [],
+            '',
+          );
+          drawFiles();
+        }
+        /* A cautious answer: too few throws, similar, or one score far from one sixth (three times
+           the usual spread for this number of throws). */
+        function verdict() {
+          var n = sum(S.own);
+          if (n < 60) {
+            feedback(
+              'Only ' +
+                n +
+                (n === 1 ? ' throw' : ' throws') +
+                ' so far: too few to tell. Try at least 60. More is better.',
+              '',
+            );
+            return;
+          }
+          var spread = 3 * Math.sqrt((SIXTH * (1 - SIXTH)) / n);
+          var far = S.own
+            .map(function (v, i) {
+              return [Math.abs(v / n - SIXTH), i, v / n];
+            })
+            .sort(function (a, b) {
+              return b[0] - a[0];
+            })[0];
+          if (far[0] > spread)
+            feedback(
+              'A ' +
+                (far[1] + 1) +
+                ' has ' +
+                d3(far[2]) +
+                ', and 0.167 is not similar to it. Your dice may be biased. Throw some more to be surer.',
+              'bad',
+            );
+          else
+            feedback(
+              'With ' +
+                n +
+                ' throws, every score is near one sixth. There is no reason to say your dice is biased.',
+              'good',
+            );
+        }
+
+        /* ---- Touch ---- */
+        Kit.pieces(svg, 'marker', {
+          tap: function () {
+            feedback('Drag the marker along the scale, or use the two small buttons.', '');
+          },
+          move: function (p) {
+            S.cur.marker = Math.max(
+              0,
+              Math.min(1, Math.round(((p.x - AX.x0) / (AX.x1 - AX.x0)) * 100) / 100),
+            );
+            draw();
+          },
+          drop: function () {},
+        });
+
+        $('hint').addEventListener('click', function () {
+          if (S.tab === 'own')
+            return feedback(
+              'Throw on a flat table. Decide how many throws before you start, and tap every one, the boring ones too.',
+              '',
+            );
+          var s = S.cur;
+          var t = target();
+          if (s.solved) return feedback('Case closed. Take the next one when you are ready.', '');
+          if (t)
+            return feedback(
+              (t.hits.length > 1 ? 'Add ' + t.hits.join(' + ') + '. Then d' : 'D') +
+                'ivide by ' +
+                sum(t.of) +
+                '.',
+              '',
+            );
+          if (s.c.kind === 'throw') return feedback('Throw first. Then count the sixes.', '');
+          if (s.c.kind === 'mystery')
+            return feedback(
+              'Throw each dice many times. A fair dice usually settles near the blue line.',
+              '',
+            );
+          feedback(
+            S.tab === 'made'
+              ? 'Two coins: HH, HT, TH, TT. So 2 heads 0.25, 2 tails 0.25, one of each 0.5.'
+              : 'Divide each frequency by the number of throws or spins. Then compare.',
+            '',
+          );
+        });
+        $('again').addEventListener('click', function () {
+          if (S.tab !== 'own') return start();
+          S.own = fresh().own;
+          feedback('', '');
+          drawOwn();
+        });
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          if (tab !== 'own') return start();
+          feedback('', '');
+          say('teta', 'happy', 'Find a real dice at home, detective. How many throws will you do?');
+          drawOwn();
+        });
+        $('reset').addEventListener('click', function () {
+          S = fresh();
+          Kit.progress(0, TOTAL);
+          open('settle');
+        });
+        open('settle');
+      })();
+    </script>
+  </body>
+</html>
