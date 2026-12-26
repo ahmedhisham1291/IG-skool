@@ -220,6 +220,39 @@ Deno.test('send-notification: a release that fails does not stop the other relea
 });
 
 Deno.test(
+  'send-notification: a failure that cannot be recorded does not stop the run',
+  async () => {
+    const env = notifySetup();
+    env.notify.tokens.push({ user_id: IDS.parent1, token: 'ExponentPushToken[parent1]' });
+    env.notify.addEvent('exam_result', N.examKid1);
+    env.notify.addEvent('exam_result', N.examKid3);
+    const second = env.notify.events[1]!.id;
+    const context = env.notify.eventContext.bind(env.notify);
+    env.notify.eventContext = (event) =>
+      event.id === second ? Promise.reject(new Error('events.context: down')) : context(event);
+    const finish = env.notify.finishEvent.bind(env.notify);
+    env.notify.finishEvent = (id, error, giveUp) =>
+      id === second
+        ? Promise.reject(new Error('events.finish: a row with a name in it'))
+        : finish(id, error, giveUp);
+    const res = await callScheduled(spec, env, {});
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    const stats = sendNotificationResponse.parse(res.body.data);
+    assert.equal(stats.failed_events, 1);
+    assert.equal(stats.pushes_sent, 1, 'the push of the first event');
+    assert.equal(env.notify.events[1]!.processed, false, 'claimed, so a later run takes it again');
+    assert.deepEqual(
+      env.errors.map((e) => [e.event, e.data?.where]),
+      [
+        ['send-notification.event_failed', 'events.context'],
+        ['send-notification.record_failed', 'events.finish'],
+      ],
+    );
+    assert.doesNotMatch(JSON.stringify(env.errors), /name in it/);
+  },
+);
+
+Deno.test(
   'send-notification: MAX_EVENT_CLAIMS is the try limit of claim_notification_events()',
   async () => {
     // The current definition of every SQL function, kept equal to the migrations by the CI db job.
