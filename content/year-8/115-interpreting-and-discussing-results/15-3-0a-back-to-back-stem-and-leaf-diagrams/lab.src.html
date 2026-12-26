@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Back-to-back stem-and-leaf lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Back-to-back stem-and-leaf<small>Year 9, Unit 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Two sets, one stem</h1>
+      <p class="intro">
+        A back-to-back stem-and-leaf diagram shows two sets of data on one stem. The leaves of the
+        left set go backwards, with the smallest nearest the stem.
+      </p>
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="build" aria-selected="true">
+          <span class="n">Step 1</span>Build
+        </button>
+        <button class="tab" role="tab" data-tab="key" aria-selected="false">
+          <span class="n">Step 2</span>Key
+        </button>
+        <button class="tab" role="tab" data-tab="mode" aria-selected="false">
+          <span class="n">Step 3</span>Mode
+        </button>
+        <button class="tab" role="tab" data-tab="median" aria-selected="false">
+          <span class="n">Step 4</span>Median
+        </button>
+        <button class="tab" role="tab" data-tab="range" aria-selected="false">
+          <span class="n">Step 5</span>Range
+        </button>
+        <button class="tab" role="tab" data-tab="comp" aria-selected="false">
+          <span class="n">Step 6</span>Compare
+        </button>
+      </div>
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="A back-to-back stem-and-leaf diagram"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+        <section class="card" aria-label="Controls">
+          <div data-panel="build">
+            <h2>Two chess clubs</h2>
+            <p>
+              Nine players from each club solved the same puzzle. The times are in minutes. The Nile
+              Club is already on the right.
+            </p>
+          </div>
+          <div data-panel="key" hidden>
+            <h2>Two keys</h2>
+            <p>Each side has its own key, because the left side reads the other way.</p>
+          </div>
+          <div data-panel="mode" hidden>
+            <h2>The mode</h2>
+            <p>The most common value on each side: look for a leaf that repeats in one row.</p>
+          </div>
+          <div data-panel="median" hidden>
+            <h2>The median</h2>
+            <p>
+              Nine values: the middle one is the 5th. Count from the smallest, from the stem
+              outwards.
+            </p>
+          </div>
+          <div data-panel="range" hidden>
+            <h2>The range</h2>
+            <p>Largest minus smallest, one side at a time.</p>
+          </div>
+          <div data-panel="comp" hidden>
+            <h2>Compare the clubs</h2>
+            <p>
+              Use the medians to say who was faster. Use the ranges to say who was more consistent.
+            </p>
+          </div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="count"></p>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Left side</b><span class="f">Leaves go backwards, smallest nearest the stem</span>
+          </li>
+          <li><b>Keys</b><span class="f">One for each side</span></li>
+          <li>
+            <b>Median</b><span class="f">The middle value: count from the stem outwards</span>
+          </li>
+          <li><b>Range</b><span class="f">Largest minus smallest</span></li>
+          <li><b>More consistent</b><span class="f">The set with the smaller range</span></li>
+          <li><b>Watch out</b><span class="f">For times, a higher average means slower</span></li>
+        </ul>
+      </section>
+    </main>
+    <!-- lab-kit: js -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var svg = $('scene');
+        var S = { tab: '', done: {}, cur: {} };
+
+        /* ---- Drawing helpers: numbers and escaped text are all that goes into markup ---- */
+        var INK = '#0f2542';
+        var MUTED = '#51607a';
+        var LINE = '#dce2ea';
+        var SKY = '#1c6fb7';
+        var BRASS = '#8a6a24';
+        var GREEN = '#0e7a5b';
+        function txt(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.at || 'middle') +
+            '" font-family="' +
+            (o.font || 'Inter') +
+            '" font-size="' +
+            (o.size || 12) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function line(d, colour, width, dash) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            colour +
+            '" stroke-width="' +
+            (width || 1) +
+            '" stroke-linejoin="round" stroke-linecap="round"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '/>'
+          );
+        }
+        function paint(h) {
+          svg.innerHTML = '<rect width="360" height="100%" fill="#ffffff"/>' + h;
+        }
+
+        /* ---- The answers under the drawing ---- */
+        function chips(label, options, fn, text) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          options.forEach(function (o, i) {
+            box.appendChild(button(text ? text(o, i) : String(o), '', fn.bind(null, o)));
+          });
+          return box;
+        }
+        function ask(question, options, fn, text) {
+          var act = $('act');
+          act.textContent = '';
+          if (question) act.appendChild(Kit.make('p', {}, [question]));
+          if (options) act.appendChild(chips('Answers', options, fn, text));
+        }
+        function title(t, done) {
+          Kit.show($('eq'), done ? { cls: 'rel-ok', t: t } : t);
+        }
+        function rows(lines, check) {
+          Kit.work(
+            lines.map(function (l) {
+              return { row: l };
+            }),
+            check || '',
+          );
+        }
+
+        var DATA = Kit.data({
+          stems: [1, 2, 3, 4],
+          left: {
+            name: 'Delta Club',
+            values: [28, 35, 19, 40, 24, 17, 35, 21, 31],
+            mode: 35,
+            median: 28,
+            range: 23,
+          },
+          right: {
+            name: 'Nile Club',
+            values: [12, 16, 16, 21, 23, 27, 32, 39, 45],
+            mode: 16,
+            median: 23,
+            range: 33,
+          },
+          key: { stem: 2, leaf: 4, ans: 24, options: [42, 2.4, 24, 4] },
+          faster: 'right',
+          steadier: 'left',
+        });
+
+        /* ---- The maths: order, mode, median and range are computed from the values ---- */
+        function sorted(v) {
+          return v.slice().sort(function (a, b) {
+            return a - b;
+          });
+        }
+        function mode(v) {
+          var count = function (x) {
+            return v.filter(function (y) {
+              return y === x;
+            }).length;
+          };
+          return sorted(v).reduce(function (best, x) {
+            return count(x) > count(best) ? x : best;
+          });
+        }
+        function median(v) {
+          return sorted(v)[(v.length - 1) / 2];
+        }
+        function range(v) {
+          return Math.max.apply(null, v) - Math.min.apply(null, v);
+        }
+        var SIDES = ['left', 'right'];
+        var V = { left: sorted(DATA.left.values), right: sorted(DATA.right.values) };
+        var K = DATA.key;
+        var ok = SIDES.map(function (s) {
+          var d = DATA[s];
+          return (
+            mode(d.values) === d.mode &&
+            median(d.values) === d.median &&
+            range(d.values) === d.range
+          );
+        }).concat([
+          K.stem * 10 + K.leaf === K.ans &&
+            V.left.indexOf(K.ans) >= 0 &&
+            K.options.indexOf(K.ans) >= 0,
+          (DATA.left.median < DATA.right.median ? 'left' : 'right') === DATA.faster,
+          (DATA.left.range < DATA.right.range ? 'left' : 'right') === DATA.steadier,
+        ]);
+        if (!Kit.check('Back-to-back stem-and-leaf lab', ok)) return;
+        var TASKS = ['build', 'key', 'mode', 'median', 'range', 'faster', 'steadier'];
+
+        /* ---- The diagram: marks and pieces are keyed by side and position in order ---- */
+        var ROW = 49;
+        var GAP = 49;
+        var TOP = 58;
+        function spot(side, i) {
+          var stem = Math.floor(V[side][i] / 10);
+          var first = V[side].findIndex(function (x) {
+            return Math.floor(x / 10) === stem;
+          });
+          var out = 32 + (i - first) * GAP + (GAP - 10) / 2;
+          return {
+            x: side === 'left' ? 180 - out : 180 + out,
+            y: TOP + DATA.stems.indexOf(stem) * ROW + ROW / 2,
+          };
+        }
+        var LOOK = { good: ['#e3f6ef', GREEN], sel: ['#f6eedc', BRASS] };
+        function diagram(o) {
+          var bottom = TOP + ROW * DATA.stems.length;
+          var h = txt(180, 20, 'Puzzle times (minutes)', { font: 'Jost', size: 15 });
+          h += txt(88, 46, DATA.left.name, { font: 'Jost', size: 15, fill: SKY });
+          h += txt(272, 46, DATA.right.name, { font: 'Jost', size: 15, fill: BRASS });
+          DATA.stems.forEach(function (st, r) {
+            if (r) h += line('M8 ' + (TOP + ROW * r) + ' H352', LINE);
+            h += txt(180, TOP + ROW * r + ROW / 2 + 7, st, { font: 'Jost', size: 22 });
+          });
+          h += line('M160 ' + TOP + ' V' + bottom + ' M200 ' + TOP + ' V' + bottom, INK, 1.5);
+          var top = '';
+          SIDES.forEach(function (side) {
+            var shown = side === 'left' && o.count !== undefined ? o.count : V[side].length;
+            V[side].slice(0, shown).forEach(function (x, i) {
+              var at = spot(side, i);
+              var look = LOOK[(o.marks || {})[side + i]];
+              if (look)
+                h +=
+                  '<circle cx="' +
+                  at.x +
+                  '" cy="' +
+                  at.y +
+                  '" r="17" fill="' +
+                  look[0] +
+                  '" stroke="' +
+                  look[1] +
+                  '" stroke-width="1.5"/>';
+              h += txt(at.x, at.y + 7, x % 10, { font: 'Jost', size: 22 });
+              if (o.pick === side)
+                top +=
+                  '<g' +
+                  Kit.piece(
+                    'leaf',
+                    side + i,
+                    DATA[side].name +
+                      ', leaf ' +
+                      (x % 10) +
+                      ' on stem ' +
+                      Math.floor(x / 10) +
+                      '. Tap to choose it.',
+                  ) +
+                  '><rect class="ring" x="' +
+                  (at.x - GAP / 2) +
+                  '" y="' +
+                  (at.y - ROW / 2) +
+                  '" width="' +
+                  GAP +
+                  '" height="' +
+                  ROW +
+                  '" rx="12" fill="transparent"/></g>';
+            });
+          });
+          h += txt(8, bottom + 22, DATA.left.name + ': 7 | 1 means 17', {
+            at: 'start',
+            fill: MUTED,
+          });
+          h += txt(352, bottom + 22, DATA.right.name + ': 1 | 2 means 12', {
+            at: 'end',
+            fill: MUTED,
+          });
+          paint(h + top);
+        }
+        function name(side) {
+          return DATA[side].name;
+        }
+
+        /* ---- Step 1: build the left side ---- */
+        function drawBuild(st) {
+          var n = V.left.length;
+          var end = st.n === n;
+          diagram({ count: st.n });
+          title(end ? 'Both sides in order' : 'Delta Club: placed ' + st.n + ' of ' + n, end);
+          if (end) next();
+          else {
+            $('hintline').textContent =
+              'Tap the smallest time that is left. It goes nearest the stem.';
+            ask(
+              '',
+              DATA.left.values.filter(function (v, i) {
+                return !st.used[i];
+              }),
+              placeLeaf,
+            );
+          }
+          rows(
+            end ? ['Row 2 on the left: 8 4 1 | 2'] : [],
+            end ? 'Smallest leaf nearest the stem ✓' : '',
+          );
+        }
+        function placeLeaf(v) {
+          var st = S.cur;
+          var want = V.left[st.n];
+          if (v !== want) {
+            feedback(
+              v + ' is not the smallest left. If it goes first, its leaf takes the wrong place.',
+              'bad',
+            );
+            return;
+          }
+          st.used[
+            DATA.left.values.findIndex(function (x, i) {
+              return x === v && !st.used[i];
+            })
+          ] = true;
+          st.n += 1;
+          feedback(
+            v + ': leaf ' + (v % 10) + ', on the left of stem ' + Math.floor(v / 10) + '.',
+            'good',
+          );
+          if (st.n === V.left.length) {
+            mark('build');
+            say('omar', 'happy', 'The left side grows to the left, like a mirror.');
+          }
+          drawBuild(st);
+        }
+
+        /* ---- Step 2: the key of the left side ---- */
+        function drawKey(st) {
+          var marks = {};
+          marks['left' + V.left.indexOf(K.ans)] = st.done ? 'good' : 'sel';
+          diagram({ marks: marks });
+          title(st.done ? '4 | 2 on the left means 24' : 'Read the marked leaf', st.done);
+          if (st.done) next();
+          else
+            ask('What time does the marked leaf show?', K.options, answerKey, function (o) {
+              return o + ' minutes';
+            });
+          rows(
+            st.done ? ['Stem 2, leaf 4: 24 minutes'] : [],
+            st.done ? 'The stem is always the tens ✓' : '',
+          );
+        }
+        function answerKey(o) {
+          var st = S.cur;
+          if (o !== K.ans) {
+            feedback(
+              o === 42
+                ? 'That reads the leaf first. The stem, in the middle, is the tens.'
+                : 'Look at the key of the Delta Club: 7 | 1 means 17.',
+              'bad',
+            );
+            return;
+          }
+          st.done = true;
+          mark('key');
+          feedback('Yes, 24 minutes: 2 tens and 4 units.', 'good');
+          say('omar', 'happy', 'On the left you see 4, then 2, but you still say 24.');
+          drawKey(st);
+        }
+
+        /* ---- Steps 3 to 5: tap a leaf; each step is a list of questions, one leaf each ---- */
+        var QUEST = {
+          mode: {
+            list: SIDES.map(function (s) {
+              return {
+                side: s,
+                q: 'Mode of the ' + name(s),
+                want: DATA[s].mode,
+                line: name(s) + ': mode ' + DATA[s].mode + ' minutes',
+              };
+            }),
+            wrong: function (v) {
+              return v + ' appears once. Look for two equal leaves in the same row.';
+            },
+            end: 'Modes: 35 and 16',
+            check: 'Two equal leaves in one row ✓',
+            talk: 'Two equal leaves next to each other: easy to see.',
+          },
+          median: {
+            list: SIDES.map(function (s) {
+              return {
+                side: s,
+                q: 'Median of the ' + name(s),
+                want: DATA[s].median,
+                line: name(s) + ': 5th value = ' + DATA[s].median + ' minutes',
+              };
+            }),
+            wrong: function (v, side) {
+              return (
+                'That is value number ' +
+                (V[side].indexOf(v) + 1) +
+                '. Count to the 5th, from the stem outwards in each row.'
+              );
+            },
+            end: 'Medians: 28 and 23',
+            check: 'Four values below, four values above ✓',
+            talk: 'On the left you count from right to left.',
+          },
+          range: {
+            list: SIDES.reduce(function (all, s) {
+              var low = V[s][0];
+              var high = V[s][V[s].length - 1];
+              return all.concat([
+                { side: s, q: name(s) + ': tap the largest', want: high },
+                {
+                  side: s,
+                  q: name(s) + ': tap the smallest',
+                  want: low,
+                  line: name(s) + ': ' + high + ' − ' + low + ' = ' + (high - low) + ' minutes',
+                },
+              ]);
+            }, []),
+            wrong: function (v, side, want) {
+              return want === V[side][0]
+                ? v + ' is not the smallest. Look in the first row, nearest the stem.'
+                : v +
+                    ' is not the largest. Look in the last row with a leaf, furthest from the stem.';
+            },
+            end: 'Ranges: 23 and 33',
+            check: 'Largest minus smallest on each side ✓',
+            talk: 'The Delta Club stays closer together.',
+          },
+        };
+        function drawQuest(st) {
+          var Q = QUEST[S.tab];
+          var item = Q.list[st.q];
+          diagram({ pick: item && item.side, marks: st.marks });
+          title(item ? item.q : Q.end, !item);
+          if (item) {
+            $('hintline').textContent = 'Tap a leaf on the ' + item.side + ' side.';
+            ask('');
+          } else next();
+          rows(st.lines, item ? '' : Q.check);
+        }
+        function pickLeaf(id) {
+          var st = S.cur;
+          var Q = QUEST[S.tab];
+          var item = Q && Q.list[st.q];
+          if (!item) return;
+          var v = V[item.side][Number(id.replace(item.side, ''))];
+          if (v !== item.want) {
+            feedback(Q.wrong(v, item.side, item.want), 'bad');
+            return;
+          }
+          V[item.side].forEach(function (x, i) {
+            if (x === v) st.marks[item.side + i] = 'good';
+          });
+          if (item.line) st.lines.push(item.line);
+          st.q += 1;
+          feedback('Yes, ' + v + ' minutes.', 'good');
+          if (st.q === Q.list.length) {
+            mark(S.tab);
+            say('omar', 'happy', Q.talk);
+          }
+          drawQuest(st);
+        }
+        function quest() {
+          return { q: 0, lines: [], marks: {} };
+        }
+
+        /* ---- Step 6: compare ---- */
+        var ASKS = [
+          {
+            id: 'faster',
+            title: 'Medians: 28 and 23',
+            t: 'Who was faster on average?',
+            options: [
+              {
+                t: 'The Delta Club: its median is higher.',
+                why: 'A higher time means more minutes. Is that faster or slower?',
+              },
+              { t: 'The Nile Club: its median is lower.', ok: true },
+            ],
+            line: 'Medians: 23 < 28, so the Nile Club was faster',
+            good: 'Yes. Less time means faster.',
+          },
+          {
+            id: 'steadier',
+            title: 'Ranges: 23 and 33',
+            t: 'Whose times were more consistent?',
+            options: [
+              {
+                t: 'The Nile Club: its range is 33.',
+                why: 'A bigger range means the times are more spread out.',
+              },
+              { t: 'The Delta Club: its range is 23.', ok: true },
+            ],
+            line: 'Ranges: 23 < 33, so the Delta Club was more consistent',
+            good: 'Yes. A smaller range means the times are closer together.',
+          },
+        ];
+        function drawComp(st) {
+          var a = ASKS[st.q];
+          var marks = {};
+          SIDES.forEach(function (s) {
+            marks[s + '4'] = 'sel';
+          });
+          diagram({ marks: marks });
+          title(a ? a.title : 'Average first, then range', !a);
+          if (a)
+            ask(a.t, a.options, answerComp, function (o) {
+              return o.t;
+            });
+          else next();
+          rows(st.lines, a ? '' : 'One sentence for the average, one for the range ✓');
+        }
+        function answerComp(o) {
+          var st = S.cur;
+          var a = ASKS[st.q];
+          if (!o.ok) {
+            feedback(o.why, 'bad');
+            return;
+          }
+          st.lines.push(a.line);
+          st.q += 1;
+          mark(a.id);
+          feedback(a.good, 'good');
+          if (st.q === ASKS.length) say('omar', 'happy', 'Fast is not the same as consistent.');
+          drawComp(st);
+        }
+
+        var STEPS = {
+          build: {
+            goal: 'Put the nine times of the Delta Club on the left, in order.',
+            say: 'I play for the Delta Club. Put our times on the left.',
+            hint: 'Start with 17, then 19. In each row the smallest leaf is next to the stem.',
+            init: function () {
+              return { n: 0, used: {} };
+            },
+            draw: drawBuild,
+          },
+          key: {
+            goal: 'Read a leaf on the left side.',
+            say: 'Careful, the left side looks backwards.',
+            mood: 'think',
+            hint: 'The stem in the middle is the tens. The leaf is the units.',
+            init: function () {
+              return { done: false };
+            },
+            draw: drawKey,
+          },
+          mode: {
+            goal: 'Tap the mode of each club.',
+            say: 'Which time comes up most often?',
+            hint: 'On the left look in the row of stem 3. On the right look in the row of stem 1.',
+            init: quest,
+            draw: drawQuest,
+          },
+          median: {
+            goal: 'Tap the median of each club.',
+            say: 'Find the player in the middle of each club.',
+            hint: 'On the left the order is 17, 19, 21, 24, 28. On the right it is 12, 16, 16, 21, 23.',
+            init: quest,
+            draw: drawQuest,
+          },
+          range: {
+            goal: 'Find the range of each club.',
+            say: 'How spread out are the times?',
+            hint: 'The largest leaf is in the last row. The smallest is in the first row, next to the stem.',
+            init: quest,
+            draw: drawQuest,
+          },
+          comp: {
+            goal: 'Compare the averages, then the ranges.',
+            say: 'So who won, us or the Nile Club?',
+            mood: 'think',
+            hint: 'These are times. A lower median is faster. A smaller range is more consistent.',
+            init: function () {
+              return { q: 0, lines: [] };
+            },
+            draw: drawComp,
+          },
+        };
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'leaf', { tap: pickLeaf, drop: function () {} });
+
+        /* ---- Steps: the same shell for every one ---- */
+        var ORDER = Object.keys(STEPS);
+        var TOTAL = TASKS.length;
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function showCount() {
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function mark(id) {
+          if (S.done[id]) return;
+          S.done[id] = true;
+          Kit.progress(doneCount(), TOTAL);
+          showCount();
+        }
+        function next() {
+          var act = $('act');
+          act.textContent = '';
+          $('hintline').textContent = '';
+          var i = ORDER.indexOf(S.tab);
+          if (i < ORDER.length - 1)
+            act.appendChild(
+              button('Next step', 'primary wide', function () {
+                showTab(ORDER[i + 1]);
+              }),
+            );
+        }
+        function draw() {
+          STEPS[S.tab].draw(S.cur);
+          showCount();
+        }
+        function open() {
+          var step = STEPS[S.tab];
+          $('act').textContent = '';
+          $('hintline').textContent = '';
+          feedback('', '');
+          S.cur = step.init();
+          say('omar', step.mood || 'calm', step.say);
+          Kit.show($('goal'), step.goal);
+          draw();
+        }
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(STEPS[S.tab].hint, '');
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', open);
+        showTab(ORDER[0]);
+      })();
+    </script>
+  </body>
+</html>
