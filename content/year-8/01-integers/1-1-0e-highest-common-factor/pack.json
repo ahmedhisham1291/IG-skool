@@ -4,16 +4,16 @@
   "lesson": {
     "title": "Highest common factor",
     "summary": "Find the HCF of two numbers from their prime factors.",
-    "notes_md": "## Remember\n\nThe **HCF** is the biggest number that divides both numbers. From prime factors: take the **shared primes** with the **lower power**.\n\n## Key points\n\n- Write each number as a product of primes first.\n- Use only the primes that are in both numbers.\n- For each shared prime, take the lower power.\n- Multiply them together.\n- Equal groups or bags with none left over: find the HCF.\n\n## Example\n\n${48 = 2^4 \\times 3}$ and ${180 = 2^2 \\times 3^2 \\times 5}$.\n\nShared primes, lower powers: ${2^2}$ and $3$.\n\nHCF ${= 4 \\times 3 = 12}$\n\n## Watch out\n\nThe HCF can never be bigger than the smaller number. If it is, you used the higher powers.\n",
+    "notes_md": "## Remember\n\nThe **HCF** is the biggest number that divides both numbers. From prime factors: multiply the primes that are in **both** numbers.\n\n## Key points\n\n- Write each number as a product of primes, one by one.\n- Count how many times each prime appears.\n- Take each prime the smaller number of times.\n- Multiply them together.\n- Equal groups or bags with none left over: find the HCF.\n\n## Example\n\n${48 = 2 \\times 2 \\times 2 \\times 2 \\times 3}$\n\n${180 = 2 \\times 2 \\times 3 \\times 3 \\times 5}$\n\nTake two $2$s and one $3$: HCF ${= 2 \\times 2 \\times 3 = 12}$\n\n## Watch out\n\nThe HCF can never be bigger than the smaller number. If it is, you took a prime too many times.\n",
     "mistakes": [
       {
         "wrong_md": "HCF of $18$ and $24$: ${2^3 \\times 3^2 = 72}$",
-        "why_md": "Taking the higher powers gives the LCM, and $72$ cannot divide $18$.",
+        "why_md": "Taking each prime the larger number of times gives the LCM, and $72$ cannot divide $18$.",
         "right_md": "${18 = 2 \\times 3^2}$ and ${24 = 2^3 \\times 3}$, so HCF ${= 2 \\times 3 = 6}$."
       },
       {
         "wrong_md": "HCF of ${2^3 \\times 3 \\times 5^2}$ and ${2^2 \\times 3^2 \\times 5}$ includes ${5^2}$.",
-        "why_md": "For each shared prime the HCF takes the lower power, which is $5^1$.",
+        "why_md": "$5$ appears twice in one number but only once in the other. Take it once.",
         "right_md": "HCF ${= 2^2 \\times 3 \\times 5 = 60}$"
       },
       {
@@ -31,7 +31,7 @@
       "answer_key": {
         "value": 12
       },
-      "solution_md": "$48 = 2^4 \\times 3$ and $180 = 2^2 \\times 3^2 \\times 5$.\n\nShared primes with the lower powers: $2^2$ and $3$.\n\nHCF $= 4 \\times 3 =$ **$12$**.",
+      "solution_md": "$48 = 2 \\times 2 \\times 2 \\times 2 \\times 3$ and $180 = 2 \\times 2 \\times 3 \\times 3 \\times 5$.\n\nTake each prime the smaller number of times: two $2$s and one $3$. There is no $5$ in $48$.\n\nHCF $= 2 \\times 2 \\times 3 =$ **$12$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["factors multiples primes", "hcf", "fluency", "level-1"]
@@ -85,7 +85,7 @@
       "answer_key": {
         "value": 60
       },
-      "solution_md": "Take the primes they share, each with the **lower** power: $2^2$, $3^1$ and $5^1$.\n\nHCF $= 2^2 \\times 3 \\times 5 = 4 \\times 3 \\times 5 =$ **$60$**.",
+      "solution_md": "Take each prime the **smaller** number of times. $2$ appears three times and twice: take two $2$s. $3$ appears once and twice: take one $3$. $5$ appears twice and once: take one $5$.\n\nHCF $= 2^2 \\times 3 \\times 5 = 4 \\times 3 \\times 5 =$ **$60$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["factors multiples primes", "hcf", "fluency", "level-2"]
@@ -139,7 +139,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The numbers are $3^3 \\times 5 = 135$ and $3 \\times 5^2 = 75$. $675$ is bigger than $75$, so it cannot be a factor of $75$, and it cannot be the HCF.\n\nFor the HCF take the **lower** power of each shared prime: $3^1 \\times 5^1 = 15$. Salma's $675$ is the LCM. **d** is the first number, $135$, which is not a factor of $75$. The answer is **b**.",
+      "solution_md": "The numbers are $3^3 \\times 5 = 135$ and $3 \\times 5^2 = 75$. $675$ is bigger than $75$, so it cannot be a factor of $75$, and it cannot be the HCF.\n\nFor the HCF take each prime the **smaller** number of times: one $3$ and one $5$, so $3 \\times 5 = 15$. Salma's $675$ is the LCM. **d** is the first number, $135$, which is not a factor of $75$. The answer is **b**.",
       "marks": 2,
       "calculator": false,
       "tags": ["factors multiples primes", "hcf", "multi-step", "find the mistake", "level-2"]

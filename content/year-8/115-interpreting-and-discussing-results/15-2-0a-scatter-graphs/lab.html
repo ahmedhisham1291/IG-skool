@@ -1023,9 +1023,9 @@
           estimate: { x: 6, ans: 13, options: [6, 11, 13, 16] },
           graphs: [
             {
-              t: 'A car and its value',
-              x: 'Age (years)',
-              y: 'Value (1000 EGP)',
+              t: 'Wi-Fi speed around the house',
+              x: 'Distance from the router (m)',
+              y: 'Speed (Mbps)',
               xmax: 10,
               ymax: 500,
               sx: 2,
@@ -1396,7 +1396,7 @@
             feedback(
               {
                 pos: 'Look from left to right: do the points mostly go up or down?',
-                neg: 'Look from left to right: the car gets older. What happens to its value?',
+                neg: 'Look from left to right: you walk away from the router. What happens to the speed?',
                 none: 'Is there any clear direction? A big shoe size comes with high marks and with low marks.',
               }[g.type],
               'bad',
@@ -1407,7 +1407,7 @@
           feedback(
             {
               pos: 'Yes: more reading mostly goes with a higher mark.',
-              neg: 'Yes: as age increases, value decreases.',
+              neg: 'Yes: as distance increases, speed decreases.',
               none: 'Yes: there is no relationship between them.',
             }[o],
             'good',

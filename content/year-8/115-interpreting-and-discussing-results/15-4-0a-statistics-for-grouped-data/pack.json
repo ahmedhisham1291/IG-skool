@@ -746,13 +746,13 @@
     {
       "ref": "x15-gd-meandiff-hospitals",
       "type": "numeric",
-      "stem_md": "Two hospitals recorded how long, $t$ minutes, patients waited.\n\n- Hospital A: $0 \\le t < 10$: $5$; $10 \\le t < 20$: $20$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n- Hospital B: $0 \\le t < 10$: $15$; $10 \\le t < 20$: $10$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n\nUsing estimates of the means, how many minutes longer is the average at one than at the other?",
+      "stem_md": "Two theme park rides recorded how long, $t$ minutes, people queued.\n\n- Ride A: $0 \\le t < 10$: $5$; $10 \\le t < 20$: $20$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n- Ride B: $0 \\le t < 10$: $15$; $10 \\le t < 20$: $10$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n\nUsing estimates of the means, how many minutes longer is the average at one than at the other?",
       "answer_key": {
         "value": 2.5,
         "units": ["minutes", "more", "more minutes", "minutes more", "longer", "minutes longer"],
         "allow_fraction": true
       },
-      "solution_md": "Estimate each mean with the midpoints $5$, $15$, $25$, $35$.\n\nHospital A: $750 \\div 40 = 18.75$. Hospital B: $650 \\div 40 = 16.25$.\n\n$18.75 - 16.25 = 2.5$, so about **$2.5$** minutes.",
+      "solution_md": "Estimate each mean with the midpoints $5$, $15$, $25$, $35$.\n\nRide A: $750 \\div 40 = 18.75$. Ride B: $650 \\div 40 = 16.25$.\n\n$18.75 - 16.25 = 2.5$, so about **$2.5$** minutes.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "two sets of data", "grouped data", "averages"]

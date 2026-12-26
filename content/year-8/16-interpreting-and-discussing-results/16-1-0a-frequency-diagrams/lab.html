@@ -485,41 +485,41 @@
 
         <section class="card" aria-label="Controls">
           <div data-panel="sort">
-            <h2>The speed camera</h2>
-            <p>Eleven cars pass a camera. Put each speed in its class.</p>
+            <h2>The paper plane contest</h2>
+            <p>It is the school fair. Eleven planes fly. Put each distance in its class.</p>
           </div>
           <div data-panel="build" hidden>
-            <h2>Masses of 20 teachers</h2>
-            <table class="table" aria-label="Masses of 20 teachers">
+            <h2>The koshari queue</h2>
+            <table class="table" aria-label="Waiting times of 24 people">
               <tr>
-                <th scope="col">Mass, <i>m</i> (kg)</th>
+                <th scope="col">Time, <i>t</i> (minutes)</th>
                 <th scope="col">Frequency</th>
               </tr>
               <tr>
-                <td>60 &lt; <i>m</i> ≤ 70</td>
-                <td>3</td>
+                <td>0 &lt; <i>t</i> ≤ 5</td>
+                <td>5</td>
               </tr>
               <tr>
-                <td>70 &lt; <i>m</i> ≤ 80</td>
+                <td>5 &lt; <i>t</i> ≤ 10</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td>10 &lt; <i>t</i> ≤ 15</td>
                 <td>7</td>
               </tr>
               <tr>
-                <td>80 &lt; <i>m</i> ≤ 90</td>
-                <td>6</td>
-              </tr>
-              <tr>
-                <td>90 &lt; <i>m</i> ≤ 100</td>
+                <td>15 &lt; <i>t</i> ≤ 20</td>
                 <td>4</td>
               </tr>
             </table>
           </div>
           <div data-panel="read" hidden>
-            <h2>Fruit eaten by class 8T</h2>
+            <h2>The ring toss</h2>
             <p>Tap a bar to read its frequency off the axis.</p>
           </div>
           <div data-panel="claims" hidden>
             <h2>True, false or can’t tell?</h2>
-            <p>The diagram shows the speeds of the cars on another day.</p>
+            <p>The diagram shows how long each racer took in the sack race.</p>
           </div>
           <div data-panel="gaps" hidden>
             <h2>Gaps or no gaps?</h2>
@@ -538,7 +538,7 @@
           <li>
             <b>Classes</b><span class="f">Equal widths; every value in exactly one class</span>
           </li>
-          <li><b>60 &lt; s ≤ 70</b><span class="f">More than 60, up to and including 70</span></li>
+          <li><b>10 &lt; d ≤ 15</b><span class="f">More than 10, up to and including 15</span></li>
           <li><b>Counted data</b><span class="f">Bars the same width, equal gaps</span></li>
           <li><b>Measured data</b><span class="f">No gaps: the bars touch</span></li>
           <li>
@@ -962,32 +962,32 @@
         var button = Kit.button;
         var DATA = Kit.data({
           sort: {
-            edges: [60, 70, 80, 90],
-            speeds: [62, 74, 70, 79, 84, 68, 80, 71, 76, 88, 73],
-            freq: [3, 6, 2],
+            edges: [5, 10, 15, 20],
+            flights: [8, 12, 10, 14, 17, 6, 15, 11, 9, 19, 16],
+            freq: [4, 4, 3],
           },
-          build: { edges: [60, 70, 80, 90, 100], freq: [3, 7, 6, 4], total: 20, max: 8 },
+          build: { edges: [0, 5, 10, 15, 20], freq: [5, 8, 7, 4], total: 24, max: 8 },
           read: {
-            cats: ['0–3', '4–7', '8–11', '12–15'],
-            freq: [7, 6, 9, 4],
+            cats: ['0–2', '3–5', '6–8', '9–11'],
+            freq: [5, 8, 11, 3],
             questions: [
-              { q: 'How many students ate 4–7 pieces of fruit?', options: [4, 6, 7, 9], ans: 6 },
               {
-                q: 'How many more students ate 8–11 pieces than 12–15 pieces?',
-                options: [4, 5, 9, 13],
-                ans: 5,
+                q: 'Which class of rings has the most students?',
+                options: ['0–2', '3–5', '6–8', '9–11'],
+                ans: '6–8',
               },
-              { q: 'How many students are in class 8T?', options: [9, 15, 24, 26], ans: 26 },
+              { q: 'How many students landed 6 rings or more?', options: [3, 8, 11, 14], ans: 14 },
+              { q: 'How many students played altogether?', options: [11, 16, 24, 27], ans: 27 },
             ],
           },
           claims: {
-            edges: [50, 60, 70, 80, 90, 100],
-            freq: [2, 3, 6, 12, 5],
+            edges: [10, 15, 20, 25, 30, 35],
+            freq: [3, 9, 8, 4, 2],
             list: [
-              { t: '28 cars passed the camera.', ans: 'true' },
-              { t: '17 cars went faster than the 80 km/h limit.', ans: 'true' },
-              { t: 'The slowest car went at 50 km/h.', ans: 'cant' },
-              { t: 'A car at exactly 80 km/h is in the 80 < s ≤ 90 bar.', ans: 'false' },
+              { t: '26 students ran the sack race.', ans: 'true' },
+              { t: '12 racers finished in 20 seconds or less.', ans: 'true' },
+              { t: 'The winner took 12 seconds.', ans: 'cant' },
+              { t: 'A time of exactly 25 seconds is in the 25 < t ≤ 30 bar.', ans: 'false' },
             ],
           },
           gaps: [
@@ -1002,7 +1002,7 @@
               t: 'Masses of 20 newborn kittens (g)',
               counted: false,
               edges: [80, 90, 100, 110, 120],
-              freq: [4, 7, 6, 3],
+              freq: [3, 8, 5, 4],
               x: 'Mass (g)',
             },
             {
@@ -1046,16 +1046,16 @@
         var R = DATA.read;
         var C = DATA.claims;
         var claimTruth = [
-          sum(C.freq) === 28,
-          C.freq[3] + C.freq[4] === 17 && C.edges[3] === 80,
-          C.edges[0] === 50,
-          classOf(C.edges, 80) === 2,
+          sum(C.freq) === 26,
+          C.freq[0] + C.freq[1] === 12 && C.edges[2] === 20,
+          classOf(C.edges, 12) === 0 && C.edges[1] - C.edges[0] > 1,
+          classOf(C.edges, 25) === 2,
         ];
         var ok = [
-          String(counts(DATA.sort.edges, DATA.sort.speeds)) === String(DATA.sort.freq),
+          String(counts(DATA.sort.edges, DATA.sort.flights)) === String(DATA.sort.freq),
           sum(DATA.build.freq) === DATA.build.total,
-          R.questions[0].ans === R.freq[1],
-          R.questions[1].ans === R.freq[2] - R.freq[3],
+          R.questions[0].ans === R.cats[R.freq.indexOf(Math.max.apply(null, R.freq))],
+          R.questions[1].ans === R.freq[2] + R.freq[3],
           R.questions[2].ans === sum(R.freq),
           claimTruth.every(Boolean),
         ].concat(
@@ -1171,7 +1171,7 @@
                 '" y="' +
                 (BOX.top + 18) +
                 '" text-anchor="middle" font-family="Jost" font-size="12" fill="#8a6a24">' +
-                Kit.esc(band(o.edges, i, 's')) +
+                Kit.esc(band(o.edges, i, 'd')) +
                 '</text>';
             if (o.piece)
               top +=
@@ -1241,47 +1241,47 @@
           return edges[i] + ' < ' + letter + ' ≤ ' + edges[i + 1];
         }
 
-        /* ---- Step 1: sort the speeds into classes ---- */
+        /* ---- Step 1: sort the flights into classes ---- */
         function drawSort() {
           var st = S.cur;
           var e = DATA.sort.edges;
           chart({
-            title: 'Speeds of cars passing a camera',
+            title: 'How far the paper planes flew',
             edges: e,
             freq: st.c,
             max: 8,
             step: 1,
-            x: 'Speed, s (km/h)',
+            x: 'Distance, d (m)',
             labels: true,
-            piece: st.i < DATA.sort.speeds.length ? 'cls' : null,
+            piece: st.i < DATA.sort.flights.length ? 'cls' : null,
             column: true,
-            zones: st.i < DATA.sort.speeds.length,
+            zones: st.i < DATA.sort.flights.length,
             pieceLabel: function (i) {
-              return 'The class ' + band(e, i, 's') + ', ' + st.c[i] + ' cars so far';
+              return 'The class ' + band(e, i, 'd') + ', ' + st.c[i] + ' planes so far';
             },
           });
-          var sp = DATA.sort.speeds[st.i];
+          var sp = DATA.sort.flights[st.i];
           Kit.show(
             $('eq'),
-            st.i < DATA.sort.speeds.length
-              ? 'Car ' + (st.i + 1) + ' of ' + DATA.sort.speeds.length + ': ' + sp + ' km/h'
-              : { cls: 'rel-ok', t: 'All ' + sum(st.c) + ' cars sorted' },
+            st.i < DATA.sort.flights.length
+              ? 'Plane ' + (st.i + 1) + ' of ' + DATA.sort.flights.length + ': ' + sp + ' m'
+              : { cls: 'rel-ok', t: 'All ' + sum(st.c) + ' planes sorted' },
           );
           $('hintline').textContent =
-            st.i < DATA.sort.speeds.length ? 'Tap the column this speed belongs in.' : '';
+            st.i < DATA.sort.flights.length ? 'Tap the column this distance belongs in.' : '';
           Kit.work(
             st.c.map(function (f, i) {
-              return { row: band(e, i, 's') + ': ' + f + (f === 1 ? ' car' : ' cars') };
+              return { row: band(e, i, 'd') + ': ' + f + (f === 1 ? ' plane' : ' planes') };
             }),
-            st.i >= DATA.sort.speeds.length
-              ? 'Total: ' + st.c.join(' + ') + ' = ' + sum(st.c) + ' cars ✓'
+            st.i >= DATA.sort.flights.length
+              ? 'Total: ' + st.c.join(' + ') + ' = ' + sum(st.c) + ' planes ✓'
               : '',
           );
         }
         function sortInto(i) {
           var st = S.cur;
           var e = DATA.sort.edges;
-          var sp = DATA.sort.speeds[st.i];
+          var sp = DATA.sort.flights[st.i];
           if (sp === undefined) return;
           var right = classOf(e, sp);
           if (i !== right) {
@@ -1296,7 +1296,7 @@
                     '. The ≤ sign puts it in ' +
                     band(e, right, 's') +
                     '.'
-                : sp + ' km/h is between ' + e[right] + ' and ' + e[right + 1] + '. Try again.',
+                : sp + ' m is between ' + e[right] + ' and ' + e[right + 1] + '. Try again.',
               'bad',
             );
             if (edgeCase) say('omar', 'think', 'On the boundary. Which class has the “≤”?');
@@ -1310,9 +1310,9 @@
               : 'Yes: ' + band(e, i, 's') + '.',
             'good',
           );
-          if (st.i === DATA.sort.speeds.length) {
+          if (st.i === DATA.sort.flights.length) {
             mark('sort');
-            say('omar', 'happy', 'Every car in exactly one class. The bars are the frequencies.');
+            say('omar', 'happy', 'Every plane in exactly one class. The bars are the frequencies.');
             nextButton();
           }
           drawSort();
@@ -1323,17 +1323,17 @@
           var b = DATA.build;
           var st = S.cur;
           chart({
-            title: 'Masses of 20 teachers',
+            title: 'Waiting times of 24 people',
             edges: b.edges,
             freq: st.v,
             max: b.max,
             step: 1,
-            x: 'Mass, m (kg)',
+            x: 'Time, t (minutes)',
             piece: st.ok ? null : 'bar',
             pieceLabel: function (i) {
               return (
                 'The bar for ' +
-                band(b.edges, i, 'm') +
+                band(b.edges, i, 't') +
                 ', height ' +
                 st.v[i] +
                 '. Drag it up or down, or tap to add one.'
@@ -1343,15 +1343,15 @@
           Kit.show(
             $('eq'),
             st.ok
-              ? { cls: 'rel-ok', t: 'Total ' + st.v.join(' + ') + ' = ' + sum(st.v) + ' teachers' }
+              ? { cls: 'rel-ok', t: 'Total ' + st.v.join(' + ') + ' = ' + sum(st.v) + ' people' }
               : 'Total so far: ' + sum(st.v),
           );
           $('hintline').textContent = st.ok
-            ? 'The bars touch: mass is measured, so the data are continuous.'
+            ? 'The bars touch: time is measured, so the data are continuous.'
             : 'Drag the gold handle of each bar to its frequency from the table.';
           Kit.work(
             st.v.map(function (f, i) {
-              return { row: band(b.edges, i, 'm') + ': ' + f + (f === b.freq[i] ? ' ✓' : '') };
+              return { row: band(b.edges, i, 't') + ': ' + f + (f === b.freq[i] ? ' ✓' : '') };
             }),
             st.ok ? 'Title, both axes labelled, equal classes, no gaps ✓' : '',
           );
@@ -1371,8 +1371,8 @@
           if (right) {
             st.ok = true;
             mark('build');
-            feedback('All four bars match the table, and they add up to 20.', 'good');
-            say('omar', 'happy', 'Twenty teachers, four classes of 10 kg, no gaps.');
+            feedback('All four bars match the table, and they add up to 24.', 'good');
+            say('omar', 'happy', 'Twenty-four hungry people, four classes of 5 minutes, no gaps.');
             nextButton();
           }
           drawBuild();
@@ -1382,25 +1382,25 @@
         function drawRead() {
           var st = S.cur;
           chart({
-            title: 'Pieces of fruit eaten by 8T in one week',
+            title: 'Rings landed at the ring toss',
             cats: R.cats,
             freq: R.freq,
-            max: 10,
+            max: 12,
             step: 2,
-            x: 'Number of pieces of fruit',
+            x: 'Number of rings landed',
             hi: st.hi,
             read: st.hi,
             piece: 'rb',
             column: true,
             pieceLabel: function (i) {
-              return 'The bar for ' + R.cats[i] + ' pieces. Tap to read it.';
+              return 'The bar for ' + R.cats[i] + ' rings. Tap to read it.';
             },
           });
           Kit.show(
             $('eq'),
             st.hi === null
               ? 'Tap a bar to read it'
-              : R.cats[st.hi] + ' pieces: ' + R.freq[st.hi] + ' students',
+              : R.cats[st.hi] + ' rings: ' + R.freq[st.hi] + ' students',
           );
           $('hintline').textContent = 'Counted data: equal gaps between the bars.';
           var q = R.questions[st.q];
@@ -1428,16 +1428,16 @@
           var q = R.questions[st.q];
           if (o !== q.ans) {
             var why = [
-              'Find the bar labelled 4–7 and read across to the frequency axis.',
-              'Read both bars, 8–11 and 12–15, then subtract.',
+              'The most students means the highest frequency: look for the tallest bar.',
+              '6 or more means two bars, 6–8 and 9–11. Read both, then add.',
               'Every student is in one bar: add all four frequencies.',
             ][st.q];
             feedback(why, 'bad');
             return;
           }
           var line = [
-            { row: '4–7 pieces: ' + R.freq[1] + ' students' },
-            { row: R.freq[2] + ' − ' + R.freq[3] + ' = ' + q.ans + ' more' },
+            { row: 'Tallest bar: ' + q.ans + ' rings, ' + R.freq[2] + ' students' },
+            { row: R.freq[2] + ' + ' + R.freq[3] + ' = ' + q.ans + ' students with 6 or more' },
             { row: R.freq.join(' + ') + ' = ' + q.ans + ' students' },
           ][st.q];
           st.lines.push(line);
@@ -1445,7 +1445,7 @@
           st.q += 1;
           feedback('Right.', 'good');
           if (st.q === R.questions.length)
-            say('omar', 'happy', 'Twenty-six in the class. Every student is in exactly one bar.');
+            say('omar', 'happy', 'Twenty-seven players. Every student is in exactly one bar.');
           drawRead();
         }
 
@@ -1454,12 +1454,12 @@
         function drawClaims() {
           var st = S.cur;
           chart({
-            title: 'Speeds of cars on another day',
+            title: 'Times in the sack race',
             edges: C.edges,
             freq: C.freq,
-            max: 12,
+            max: 10,
             step: 2,
-            x: 'Speed, s (km/h)',
+            x: 'Time, t (seconds)',
           });
           var cl = C.list[st.q];
           Kit.show(
@@ -1489,16 +1489,16 @@
           var st = S.cur;
           var cl = C.list[st.q];
           var why = [
-            C.freq.join(' + ') + ' = ' + sum(C.freq) + ' cars.',
-            'Over 80 km/h: ' +
-              C.freq[3] +
+            C.freq.join(' + ') + ' = ' + sum(C.freq) + ' students.',
+            '20 seconds or less: ' +
+              C.freq[0] +
               ' + ' +
-              C.freq[4] +
+              C.freq[1] +
               ' = ' +
-              (C.freq[3] + C.freq[4]) +
-              ' cars.',
-            'The first bar is 50 < s ≤ 60: the slowest car went faster than 50, but the diagram cannot say exactly how fast.',
-            '80 is not more than 80. A car at exactly 80 km/h is in the 70 < s ≤ 80 bar.',
+              (C.freq[0] + C.freq[1]) +
+              ' racers.',
+            'The first bar is 10 < t ≤ 15: the winner is in it, but the diagram cannot say the exact time.',
+            '25 is not more than 25. A time of exactly 25 seconds is in the 20 < t ≤ 25 bar.',
           ][st.q];
           if (v !== cl.ans) {
             feedback('Not quite. ' + why, 'bad');
@@ -1590,8 +1590,8 @@
         /* ---- Steps ---- */
         var ORDER = ['sort', 'build', 'read', 'claims', 'gaps'];
         var GOALS = {
-          sort: 'Each car goes in exactly one class. Watch the speeds on a boundary.',
-          build: 'Drag each bar to its frequency. Mass is measured, so the bars touch.',
+          sort: 'Each plane goes in exactly one class. Watch the distances on a boundary.',
+          build: 'Drag each bar to its frequency. Time is measured, so the bars touch.',
           read: 'Answer the three questions from the bar heights.',
           claims: 'Decide if each claim is true, false, or something the diagram cannot tell you.',
           gaps: 'For each set of data, choose the right kind of bars.',
@@ -1613,16 +1613,24 @@
           feedback('', '');
           if (t === 'sort') {
             S.cur = { i: 0, c: [0, 0, 0] };
-            say('omar', 'calm', 'The camera logs every car. Help me put them in classes.');
+            say(
+              'omar',
+              'calm',
+              'Eleven paper planes, eleven distances. Help me put them in classes.',
+            );
           } else if (t === 'build') {
             S.cur = { v: [0, 0, 0, 0], ok: false };
-            say('omar', 'calm', 'Here is the table. You draw the diagram.');
+            say(
+              'omar',
+              'calm',
+              'Everybody wants koshari. The table shows how long they waited. You draw the diagram.',
+            );
           } else if (t === 'read') {
             S.cur = { q: 0, hi: null, lines: [] };
-            say('omar', 'calm', 'Class 8T counted the fruit they ate in one week.');
+            say('omar', 'calm', 'At the ring toss we counted the rings each student landed.');
           } else if (t === 'claims') {
             S.cur = { q: 0, lines: [] };
-            say('omar', 'think', 'People say lots of things about a diagram. Are they right?');
+            say('omar', 'think', 'Everybody is talking about the sack race. Are they right?');
           } else {
             S.cur = { q: 0, shown: false, lines: [] };
             say('omar', 'calm', 'Is the data counted or measured? That decides the gaps.');
@@ -1648,10 +1656,10 @@
           var t = S.tab;
           feedback(
             {
-              sort: '60 < s ≤ 70 means more than 60 and up to 70, so 70 itself is in it, and 60 is not.',
-              build: 'Each line on the axis is one teacher. Drag up, or tap a bar to add one.',
+              sort: '5 < d ≤ 10 means more than 5 and up to 10, so 10 itself is in it, and 5 is not.',
+              build: 'Each line on the axis is one person. Drag up, or tap a bar to add one.',
               read: 'Tap a bar: the dashed line shows where to read the frequency.',
-              claims: 'A class like 50 < s ≤ 60 says only that the value is in that range.',
+              claims: 'A class like 10 < t ≤ 15 says only that the value is in that range.',
               gaps: 'Could you have a value halfway between two? Then it is measured.',
             }[t],
             '',

@@ -1,4 +1,4 @@
-// The lesson lab Frequency diagrams (L8-16.1a), walked by touch: sort speeds into classes, build a
+// The lesson lab Frequency diagrams (L8-16.1a), walked by touch: sort flights into classes, build a
 // diagram by dragging bars, read it, judge claims, gaps or no gaps.
 import { expect, test, type Page } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
@@ -25,40 +25,41 @@ test('frequency diagrams lab is bundled', () => {
 
 test('frequency diagrams lab: sort, build, read, claims, gaps', async ({ page }) => {
   const lab = await openLab(page, SLUG);
-  // 62, 74, 70, 79, 84, 68, 80, 71, 76, 88, 73 into 60-70, 70-80, 80-90.
+  // 8, 12, 10, 14, 17, 6, 15, 11, 9, 19, 16 into 5-10, 10-15, 15-20.
   await tap(page, '[data-cls="0"]');
   await tap(page, '[data-cls="1"]');
   await tap(page, '[data-cls="1"]');
-  await expect(page.locator('#feedback')).toContainText('70 is not more than 70');
-  for (const c of [0, 1, 2, 0, 1, 1, 1, 2, 1]) await tap(page, `[data-cls="${c}"]`);
-  await expect(eq(page)).toHaveText('All 11 cars sorted');
-  await expect(page.locator('#work')).toContainText('3 + 6 + 2 = 11 cars');
+  await expect(page.locator('#feedback')).toContainText('10 is not more than 10');
+  for (const c of [0, 1, 2, 0, 1, 1, 0, 2, 2]) await tap(page, `[data-cls="${c}"]`);
+  await expect(eq(page)).toHaveText('All 11 planes sorted');
+  await expect(page.locator('#work')).toContainText('4 + 4 + 3 = 11 planes');
   expect(await smallTargets(page)).toEqual([]);
   await press(page, 'Next step');
 
-  // Bars 3, 7, 6, 4 on a scale of 8: drag the first, tap the others up.
-  await touchDragTo(page, '[data-bar="0"]', '#scene', { x: 0.25, y: (232 - 3 * 23.5) / 300 });
+  // Bars 5, 8, 7, 4 on a scale of 8: drag the first, tap the others up.
+  await touchDragTo(page, '[data-bar="0"]', '#scene', { x: 0.25, y: (232 - 5 * 23.5) / 300 });
   for (const [i, n] of [
-    [1, 7],
-    [2, 6],
+    [1, 8],
+    [2, 7],
     [3, 4],
   ] as const)
     for (let k = 0; k < n; k += 1) await tap(page, `[data-bar="${i}"]`);
-  await expect(eq(page)).toHaveText('Total 3 + 7 + 6 + 4 = 20 teachers');
+  await expect(eq(page)).toHaveText('Total 5 + 8 + 7 + 4 = 24 people');
+  await expect(page.locator('#work')).toContainText('15 < t ≤ 20: 4');
   await press(page, 'Next step');
 
-  await press(page, '4');
-  await expect(page.locator('#feedback')).toContainText('4–7');
-  await press(page, '6');
-  await press(page, '5');
-  await press(page, '26');
-  await expect(page.locator('#work')).toContainText('7 + 6 + 9 + 4');
+  await press(page, '3–5');
+  await expect(page.locator('#feedback')).toContainText('tallest bar');
+  await press(page, '6–8');
+  await press(page, '14');
+  await press(page, '27');
+  await expect(page.locator('#work')).toContainText('5 + 8 + 11 + 3');
   await press(page, 'Next step');
 
   await press(page, 'True');
   await press(page, 'True');
   await press(page, 'True');
-  await expect(page.locator('#feedback')).toContainText('cannot say exactly');
+  await expect(page.locator('#feedback')).toContainText('cannot say the exact time');
   await press(page, 'Can’t tell');
   await press(page, 'False');
   await expect(eq(page)).toHaveText('All four claims checked');

@@ -20,36 +20,44 @@ test('the lab follows the lab rules', () => {
   assert.ok(html.length < 300 * 1024);
 });
 
-test('each speed goes in exactly one class, boundaries by the ≤ sign', () => {
-  const { edges, speeds, freq } = data.sort;
+test('each flight goes in exactly one class, boundaries by the ≤ sign', () => {
+  const { edges, flights, freq } = data.sort;
   const counts = [0, 0, 0];
-  for (const v of speeds) counts[classOf(edges, v)] += 1;
+  for (const v of flights) counts[classOf(edges, v)] += 1;
   assert.deepEqual(counts, freq);
-  assert.deepEqual(freq, [3, 6, 2]);
-  assert.equal(classOf(edges, 70), 0);
-  assert.equal(classOf(edges, 80), 1);
+  assert.deepEqual(freq, [4, 4, 3]);
+  assert.equal(classOf(edges, 10), 0);
+  assert.equal(classOf(edges, 15), 1);
 });
 
 test('the built diagram and the read answers', () => {
-  assert.equal(sum(data.build.freq), 20);
+  assert.equal(sum(data.build.freq), 24);
+  assert.equal(data.build.total, 24);
+  // The table beside the diagram says the same as the data.
+  const rows = [...html.matchAll(/<td>(\d+) &lt; <i>t<\/i> ≤ (\d+)<\/td>\s*<td>(\d+)<\/td>/g)];
+  assert.deepEqual(
+    rows.map((m) => [Number(m[1]), Number(m[2]), Number(m[3])]),
+    data.build.freq.map((f, i) => [data.build.edges[i], data.build.edges[i + 1], f]),
+  );
   assert.ok(Math.max(...data.build.freq) <= data.build.max);
   const r = data.read;
   assert.deepEqual(
     r.questions.map((q) => q.ans),
-    [r.freq[1], r.freq[2] - r.freq[3], sum(r.freq)],
+    [r.cats[r.freq.indexOf(Math.max(...r.freq))], r.freq[2] + r.freq[3], sum(r.freq)],
   );
   assert.deepEqual(
     r.questions.map((q) => q.ans),
-    [6, 5, 26],
+    ['6–8', 14, 27],
   );
   for (const q of r.questions) assert.equal(q.options.filter((o) => o === q.ans).length, 1);
 });
 
-test('the claims about the speed camera', () => {
+test('the claims about the sack race', () => {
   const c = data.claims;
-  assert.equal(sum(c.freq), 28);
-  assert.equal(c.freq[3] + c.freq[4], 17); // over 80 km/h: 80 < s ≤ 90 and 90 < s ≤ 100
-  assert.equal(classOf(c.edges, 80), 2); // 70 < s ≤ 80, not the 80 < s ≤ 90 bar
+  assert.equal(sum(c.freq), 26);
+  assert.equal(c.freq[0] + c.freq[1], 12); // 20 seconds or less: 10 < t ≤ 15 and 15 < t ≤ 20
+  assert.equal(classOf(c.edges, 12), 0); // the winner can be at 12 seconds, or anywhere in 10 < t ≤ 15
+  assert.equal(classOf(c.edges, 25), 2); // 20 < t ≤ 25, not the 25 < t ≤ 30 bar
   assert.deepEqual(
     c.list.map((x) => x.ans),
     ['true', 'true', 'cant', 'false'],

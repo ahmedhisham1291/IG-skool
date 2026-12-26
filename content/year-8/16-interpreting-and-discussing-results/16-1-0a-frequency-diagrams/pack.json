@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Frequency diagrams",
     "summary": "Draw and read a frequency diagram.",
-    "notes_md": "## Remember\n\nA **frequency diagram** shows how often values occur. The height of each bar is the **frequency** of its class.\n\n## Key points\n\n- Use equal class intervals, with every value in exactly one class.\n- Discrete data (counted): bars the same width, with equal gaps.\n- Continuous data (measured): no gaps, so the bars touch.\n- Give a title, label both axes and use sensible scales.\n\n## Example\n\nSpeeds ${60 < s \\le 70}$: $3$ cars; ${70 < s \\le 80}$: $6$ cars.\n\nA car at $70$ km/h goes in ${60 < s \\le 70}$. Total: ${3 + 6 = 9}$ cars.\n\n## Watch out\n\n\"At least $25$\" means $25$ or more, so a class that starts at $25$ with ${\\le}$ counts.",
+    "notes_md": "## Remember\n\nA **frequency diagram** shows how often values occur. The height of each bar is the **frequency** of its class.\n\n## Key points\n\n- Use equal class intervals, with every value in exactly one class.\n- Discrete data (counted): bars the same width, with equal gaps.\n- Continuous data (measured): no gaps, so the bars touch.\n- Give a title, label both axes and use sensible scales.\n\n## Example\n\nWaiting times ${5 < t \\le 10}$ minutes: $4$ people; ${10 < t \\le 15}$: $7$ people.\n\nA wait of $10$ minutes goes in ${5 < t \\le 10}$. Total: ${4 + 7 = 11}$ people.\n\n## Watch out\n\n\"At least $25$\" means $25$ or more, so a class that starts at $25$ with ${\\le}$ counts.",
     "mistakes": [
       {
         "wrong_md": "Gaps between the bars of grouped times.",
@@ -12,9 +12,9 @@
         "right_md": "Draw the bars touching, with no gaps."
       },
       {
-        "wrong_md": "$80$ km/h goes in the class ${80 < s \\le 90}$.",
-        "why_md": "The ${<}$ at the start means the class starts just above $80$.",
-        "right_md": "$80$ goes in ${70 < s \\le 80}$."
+        "wrong_md": "A wait of $15$ minutes goes in the class ${15 < t \\le 20}$.",
+        "why_md": "The ${<}$ at the start means the class starts just above $15$.",
+        "right_md": "$15$ goes in ${10 < t \\le 15}$."
       },
       {
         "wrong_md": "The fastest runner took $12$ seconds, because the first class is ${12 \\le t < 13}$.",
@@ -195,29 +195,29 @@
     {
       "ref": "fd08-class-speed",
       "type": "mcq",
-      "stem_md": "A speed camera on a ring road records the speeds, $s$ km/h, of cars. The classes are $50 < s \\le 60$, $60 < s \\le 70$, $70 < s \\le 80$, $80 < s \\le 90$, $90 < s \\le 100$. In which class does $70$ km/h go?",
+      "stem_md": "A tennis club measures the speeds, $s$ km/h, of its players' serves. The classes are $90 < s \\le 100$, $100 < s \\le 110$, $110 < s \\le 120$, $120 < s \\le 130$, $130 < s \\le 140$. In which class does $110$ km/h go?",
       "options": [
         {
           "id": "a",
-          "text_md": "$50 < s \\le 60$"
+          "text_md": "$90 < s \\le 100$"
         },
         {
           "id": "b",
-          "text_md": "$60 < s \\le 70$"
+          "text_md": "$100 < s \\le 110$"
         },
         {
           "id": "c",
-          "text_md": "$70 < s \\le 80$"
+          "text_md": "$110 < s \\le 120$"
         },
         {
           "id": "d",
-          "text_md": "$80 < s \\le 90$"
+          "text_md": "$120 < s \\le 130$"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "$<$ at the start means the class starts just above its first value; $\\le$ at the end means it includes its last.\n\n$70$ fits $60 < s \\le 70$ only, so it goes in **$60 < s \\le 70$**. It cannot go in a class whose sign leaves $70$ out.",
+      "solution_md": "$<$ at the start means the class starts just above its first value; $\\le$ at the end means it includes its last.\n\n$110$ fits $100 < s \\le 110$ only, so it goes in **$100 < s \\le 110$**. It cannot go in a class whose sign leaves $110$ out.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "class intervals", "frequency diagrams"]
@@ -285,12 +285,12 @@
     {
       "ref": "fd11-over-limit",
       "type": "numeric",
-      "stem_md": "A speed camera records the speeds, $s$ km/h, of the cars passing it in one hour:\n\n- $50 < s \\le 60$: $3$ cars\n- $60 < s \\le 70$: $8$ cars\n- $70 < s \\le 80$: $11$ cars\n- $80 < s \\le 90$: $6$ cars\n- $90 < s \\le 100$: $2$ cars\n\nThe speed limit is $80$ km/h. How many cars were going over the speed limit?",
+      "stem_md": "An airline weighs the suitcases, $m$ kg each, for one flight:\n\n- $10 < m \\le 15$: $3$ suitcases\n- $15 < m \\le 20$: $8$ suitcases\n- $20 < m \\le 25$: $11$ suitcases\n- $25 < m \\le 30$: $6$ suitcases\n- $30 < m \\le 35$: $2$ suitcases\n\nThe limit is $25$ kg. How many suitcases were over the limit?",
       "answer_key": {
         "value": 8,
-        "units": ["cars"]
+        "units": ["suitcases"]
       },
-      "solution_md": "\"Over $80$\" means more than $80$. A car at exactly $80$ km/h is in $70 < s \\le 80$, which is not over the limit.\n\nThe classes that count are $80 < s \\le 90$, $90 < s \\le 100$.\n\n$6 + 2 = 8$, so **$8$** cars.",
+      "solution_md": "\"Over $25$\" means more than $25$. A suitcase of exactly $25$ kg is in $20 < m \\le 25$, which is not over the limit.\n\nThe classes that count are $25 < m \\le 30$, $30 < m \\le 35$.\n\n$6 + 2 = 8$, so **$8$** suitcases.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "frequency diagrams"]
@@ -453,29 +453,29 @@
     {
       "ref": "fd20-mistake-slowest",
       "type": "mcq",
-      "stem_md": "A frequency diagram shows the speeds, $s$ km/h, of cars, in the classes $50 < s \\le 60$, $60 < s \\le 70$, $70 < s \\le 80$, $80 < s \\le 90$, $90 < s \\le 100$. The first class has $3$ cars. Youssef says: \"The slowest car was going at $50$ km/h.\" Which statement is correct?",
+      "stem_md": "A frequency diagram shows the heights, $h$ cm, of sunflowers in a school garden, in the classes $120 < h \\le 130$, $130 < h \\le 140$, $140 < h \\le 150$, $150 < h \\le 160$, $160 < h \\le 170$. The first class has $3$ sunflowers. Youssef says: \"The shortest sunflower is $120$ cm tall.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Youssef is right: the first class starts at $50$."
+          "text_md": "Youssef is right: the first class starts at $120$."
         },
         {
           "id": "b",
-          "text_md": "Youssef is wrong: the slowest car was going at $60$ km/h."
+          "text_md": "Youssef is wrong: the shortest sunflower is $130$ cm tall."
         },
         {
           "id": "c",
-          "text_md": "Youssef is wrong: the slowest car was going faster than $50$ km/h, and the diagram does not show its exact speed."
+          "text_md": "Youssef is wrong: the shortest sunflower is taller than $120$ cm, and the diagram does not show its exact height."
         },
         {
           "id": "d",
-          "text_md": "Youssef is wrong: the slowest car was going at $55$ km/h, the middle of the class."
+          "text_md": "Youssef is wrong: the shortest sunflower is $125$ cm tall, the middle of the class."
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "The class $50 < s \\le 60$ holds speeds **above** $50$ km/h, up to and including $60$ km/h. A grouped diagram shows how many cars are in each class, not their exact speeds.\n\nSo the slowest car was faster than $50$ km/h, but we cannot tell its exact speed.",
+      "solution_md": "The class $120 < h \\le 130$ holds heights **above** $120$ cm, up to and including $130$ cm. A grouped diagram shows how many sunflowers are in each class, not their exact heights.\n\nSo the shortest sunflower is taller than $120$ cm, but we cannot tell its exact height.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "reasoning", "frequency diagrams"]

@@ -322,15 +322,15 @@
     {
       "ref": "fp16-compare-clinics",
       "type": "mcq",
-      "stem_md": "Two clinics recorded how long patients waited, in minutes.\n\n- Clinic A: $0 \\le t < 10$: $20$; $10 \\le t < 20$: $12$; $20 \\le t < 30$: $6$; $30 \\le t < 40$: $2$\n- Clinic B: $0 \\le t < 10$: $5$; $10 \\le t < 20$: $10$; $20 \\le t < 30$: $16$; $30 \\le t < 40$: $9$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
+      "stem_md": "Two ice-cream shops recorded how long customers queued, in minutes.\n\n- Shop A: $0 \\le t < 10$: $20$; $10 \\le t < 20$: $12$; $20 \\le t < 30$: $6$; $30 \\le t < 40$: $2$\n- Shop B: $0 \\le t < 10$: $5$; $10 \\le t < 20$: $10$; $20 \\le t < 30$: $16$; $30 \\le t < 40$: $9$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "The Clinic A polygon peaks further to the right, so Clinic A waits are generally longer."
+          "text_md": "The Shop A polygon peaks further to the right, so Shop A waits are generally longer."
         },
         {
           "id": "b",
-          "text_md": "The Clinic B polygon peaks further to the right, so Clinic B waits are generally longer."
+          "text_md": "The Shop B polygon peaks further to the right, so Shop B waits are generally longer."
         },
         {
           "id": "c",
@@ -344,7 +344,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The highest point of Clinic B is at the class $20 \\le t < 30$; for Clinic A it is at $0 \\le t < 10$. Both polygons are plotted at the same midpoints; only their heights differ. Clinic B's highest points are at the right, in the classes with the longer times, so more of its waits are long.\n\nSo **Clinic B's waits are generally longer**. Using the midpoints, the estimated means are $12.5$ minutes for Clinic A and $22.3$ minutes for Clinic B.",
+      "solution_md": "The highest point of Shop B is at the class $20 \\le t < 30$; for Shop A it is at $0 \\le t < 10$. Both polygons are plotted at the same midpoints; only their heights differ. Shop B's highest points are at the right, in the classes with the longer times, so more of its waits are long.\n\nSo **Shop B's waits are generally longer**. Using the midpoints, the estimated means are $12.5$ minutes for Shop A and $22.3$ minutes for Shop B.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -502,29 +502,29 @@
     {
       "ref": "fp22-mistake-mass",
       "type": "mcq",
-      "stem_md": "A frequency polygon shows the masses, $m$ kg, of a class. Its last point is at $(65, 8)$, for the class $60 \\le m < 70$. Arun says: \"The largest value is $65$ kg.\" Which statement is correct?",
+      "stem_md": "A frequency polygon shows the masses, $m$ kg, of the dogs at a shelter. Its last point is at $(27.5, 3)$, for the class $25 \\le m < 30$. Yassin says: \"The largest value is $27.5$ kg.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Arun is right: the last point is at $65$."
+          "text_md": "Yassin is right: the last point is at $27.5$."
         },
         {
           "id": "b",
-          "text_md": "Arun is wrong: the largest value is $70$ kg."
+          "text_md": "Yassin is wrong: the largest value is $30$ kg."
         },
         {
           "id": "c",
-          "text_md": "Arun is wrong: the polygon only shows that the largest value is in $60 \\le m < 70$, not what it is."
+          "text_md": "Yassin is wrong: the polygon only shows that the largest value is in $25 \\le m < 30$, not what it is."
         },
         {
           "id": "d",
-          "text_md": "Arun is wrong: the largest value is $8$ kg."
+          "text_md": "Yassin is wrong: the largest value is $3$ kg."
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "Each point is plotted at the **midpoint** of its class, for the whole class. The data is grouped, so the exact values are not shown: the largest value is somewhere in $60 \\le m < 70$.\n\n$8$ is a frequency, not a value.",
+      "solution_md": "Each point is plotted at the **midpoint** of its class, for the whole class. The data is grouped, so the exact values are not shown: the largest value is somewhere in $25 \\le m < 30$.\n\n$3$ is a frequency, not a value.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "reasoning", "frequency polygons"]
