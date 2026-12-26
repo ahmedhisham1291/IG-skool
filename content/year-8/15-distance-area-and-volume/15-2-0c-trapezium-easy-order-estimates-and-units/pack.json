@@ -1,0 +1,926 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Trapezium: easy order, estimates and units",
+    "summary": "Choose the easy order, estimate first and use the same units for the area of a trapezium.",
+    "notes_md": "## Remember\n\nYou can take the half at any step, but **only once**. Halve the number that is easy to halve.\n\n## Key points\n\n- Look for an even number: ${a + b}$ or $h$. If both are odd, multiply first.\n- To **estimate**, round each number to one significant figure.\n- Compare your answer with the estimate, to see a mistake.\n- Put all the lengths in the **same units** before you start.\n\n## Example\n\n${a = 4\\text{ cm}}$, ${b = 9\\text{ cm}}$, ${h = 6\\text{ cm}}$: ${13 \\times 3 = 39\\text{ cm}^2}$.\n\n## Watch out\n\n${50\\text{ mm} = 5\\text{ cm}}$. Never mix mm and cm in one calculation.",
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{1}{2} \\times (4 + 6) \\times 30 = 150\\text{ cm}^2}$, for a height of ${30\\text{ mm}}$.",
+        "why_md": "The sides are in cm, but the height is in mm.",
+        "right_md": "${30\\text{ mm} = 3\\text{ cm}}$, so ${\\frac{1}{2} \\times 10 \\times 3 = 15\\text{ cm}^2}$."
+      },
+      {
+        "wrong_md": "${4 + 6 = 10}$, half is $5$; half of $8$ is $4$; ${5 \\times 4 = 20}$.",
+        "why_md": "The half was taken twice.",
+        "right_md": "Take the half once: ${5 \\times 8 = 40}$, or ${10 \\times 4 = 40}$."
+      },
+      {
+        "wrong_md": "$3.8$ rounds to $3$ to one significant figure.",
+        "why_md": "The digit to the right is $8$, and $8$ is more than $5$, so round up.",
+        "right_md": "${3.8 \\approx 4}$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "tc01-orders",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $5$ cm and $7$ cm, and a perpendicular height of $4$ cm. Three friends work out its area.\n\n- Nour works out $5 + 7$, halves it, then multiplies by $4$.\n- Ziad halves $4$, then multiplies by $5 + 7$.\n- Farah works out $(5 + 7) \\times 4$, then halves it.\n\nWho is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only Nour is right"
+        },
+        {
+          "id": "b",
+          "text_md": "All three get the same answer"
+        },
+        {
+          "id": "c",
+          "text_md": "Only Ziad is right"
+        },
+        {
+          "id": "d",
+          "text_md": "Only Farah is right"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "You can take the half at any step, but only once. Each friend takes it once, so **all three get the same answer**: $24$ cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc02-orders-m",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $3$ m and $11$ m, and a perpendicular height of $6$ m. Three friends work out its area.\n\n- Adam works out $3 + 11$, halves it, then multiplies by $6$.\n- Laila halves $6$, then multiplies by $3 + 11$.\n- Omar works out $(3 + 11) \\times 6$, then halves it.\n\nWho is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "All three get the same answer"
+        },
+        {
+          "id": "b",
+          "text_md": "Only Adam is right"
+        },
+        {
+          "id": "c",
+          "text_md": "Only Laila is right"
+        },
+        {
+          "id": "d",
+          "text_md": "Only Omar is right"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "You can take the half at any step, but only once. Each friend takes it once, so **all three get the same answer**: $42$ m$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc03-orders-cm",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $8$ cm and $10$ cm, and a perpendicular height of $12$ cm. Three friends work out its area.\n\n- Hana works out $8 + 10$, halves it, then multiplies by $12$.\n- Karim halves $12$, then multiplies by $8 + 10$.\n- Mona works out $(8 + 10) \\times 12$, then halves it.\n\nWho is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only Hana is right"
+        },
+        {
+          "id": "b",
+          "text_md": "Only Karim is right"
+        },
+        {
+          "id": "c",
+          "text_md": "All three get the same answer"
+        },
+        {
+          "id": "d",
+          "text_md": "Only Mona is right"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "You can take the half at any step, but only once. Each friend takes it once, so **all three get the same answer**: $108$ cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc04-easy-half",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $7$ cm and $12$ cm, and a perpendicular height of $8$ cm. You work out $7 + 12 = 19$. What is the easiest next step, without a calculator?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Halve $19$, because it is odd"
+        },
+        {
+          "id": "b",
+          "text_md": "Halve $8$, because it is even"
+        },
+        {
+          "id": "c",
+          "text_md": "Halve both $19$ and $8$"
+        },
+        {
+          "id": "d",
+          "text_md": "Do not halve anything"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Look for the even number: **halve $8$, because it is even**. Then $19 \\times 4 = 76$, so the area is $76$ cm$^2$. Halve once only.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc05-easy-half-m",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $9$ m and $13$ m, and a perpendicular height of $7$ m. You work out $9 + 13 = 22$. What is the easiest next step, without a calculator?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Halve both $22$ and $7$"
+        },
+        {
+          "id": "b",
+          "text_md": "Halve $7$, because it is odd"
+        },
+        {
+          "id": "c",
+          "text_md": "Halve $22$, because it is even"
+        },
+        {
+          "id": "d",
+          "text_md": "Do not halve anything"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Look for the even number: **halve $22$, because it is even**. Then $11 \\times 7 = 77$, so the area is $77$ m$^2$. Halve once only.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc06-easy-half-cm",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $4$ cm and $11$ cm, and a perpendicular height of $14$ cm. You work out $4 + 11 = 15$. What is the easiest next step, without a calculator?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Do not halve anything"
+        },
+        {
+          "id": "b",
+          "text_md": "Halve $15$, because it is odd"
+        },
+        {
+          "id": "c",
+          "text_md": "Halve both $15$ and $14$"
+        },
+        {
+          "id": "d",
+          "text_md": "Halve $14$, because it is even"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Look for the even number: **halve $14$, because it is even**. Then $15 \\times 7 = 105$, so the area is $105$ cm$^2$. Halve once only.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc07-even-height",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $6$ cm and $15$ cm, and a perpendicular height of $4$ cm. Work out its area, in cm$^2$, without a calculator.",
+      "answer_key": {
+        "value": 42,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$6 + 15 = 21$. $21$ is odd and $4$ is even, so halve $4$: $21 \\times 2 = 42$.\n\nThe area is **$42$** cm$^2$. Without the half you get $84$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc08-even-height-m",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $8$ m and $17$ m, and a perpendicular height of $6$ m. Work out its area, in m$^2$, without a calculator.",
+      "answer_key": {
+        "value": 75,
+        "units": ["m^2"]
+      },
+      "solution_md": "$8 + 17 = 25$. $25$ is odd and $6$ is even, so halve $6$: $25 \\times 3 = 75$.\n\nThe area is **$75$** m$^2$. Without the half you get $150$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc09-even-height-mm",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $10$ mm and $23$ mm, and a perpendicular height of $8$ mm. Work out its area, in mm$^2$, without a calculator.",
+      "answer_key": {
+        "value": 132,
+        "units": ["mm^2"]
+      },
+      "solution_md": "$10 + 23 = 33$. $33$ is odd and $8$ is even, so halve $8$: $33 \\times 4 = 132$.\n\nThe area is **$132$** mm$^2$. Without the half you get $264$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc10-both-odd",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $4$ cm and $9$ cm, and a perpendicular height of $3$ cm. Work out its area, in cm$^2$, without a calculator.",
+      "answer_key": {
+        "value": 19.5,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$4 + 9 = 13$. $13$ and $3$ are both odd, so multiply first: $13 \\times 3 = 39$. Then halve: $19.5$.\n\nThe area is **$19.5$** cm$^2$. Without the half you get $39$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc11-both-odd-m",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $2$ m and $9$ m, and a perpendicular height of $7$ m. Work out its area, in m$^2$, without a calculator.",
+      "answer_key": {
+        "value": 38.5,
+        "units": ["m^2"]
+      },
+      "solution_md": "$2 + 9 = 11$. $11$ and $7$ are both odd, so multiply first: $11 \\times 7 = 77$. Then halve: $38.5$.\n\nThe area is **$38.5$** m$^2$. Without the half you get $77$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc12-both-odd-cm",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $6$ cm and $13$ cm, and a perpendicular height of $5$ cm. Work out its area, in cm$^2$, without a calculator.",
+      "answer_key": {
+        "value": 47.5,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$6 + 13 = 19$. $19$ and $5$ are both odd, so multiply first: $19 \\times 5 = 95$. Then halve: $47.5$.\n\nThe area is **$47.5$** cm$^2$. Without the half you get $95$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc13-round",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $3.8$ cm and $7.1$ cm, and a perpendicular height of $5.9$ cm. You round each number to one significant figure. Which calculation gives the estimate of its area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{2} \\times (3 + 7) \\times 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2} \\times (4 + 7) \\times 6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2} \\times (5 + 7) \\times 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(4 + 7) \\times 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Look at the digit to the right of the first digit: $5$ or more, round up; less than $5$, leave it. $3.8 \\approx 4$, $7.1 \\approx 7$ and $5.9 \\approx 6$.\n\nSo the estimate is **$\\frac{1}{2} \\times (4 + 7) \\times 6$** $= 33$ cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc14-round-m",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $2.2$ m and $5.7$ m, and a perpendicular height of $3.6$ m. You round each number to one significant figure. Which calculation gives the estimate of its area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{2} \\times (3 + 6) \\times 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2} \\times (2 + 5) \\times 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2} \\times (2 + 6) \\times 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(2 + 6) \\times 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Look at the digit to the right of the first digit: $5$ or more, round up; less than $5$, leave it. $2.2 \\approx 2$, $5.7 \\approx 6$ and $3.6 \\approx 4$.\n\nSo the estimate is **$\\frac{1}{2} \\times (2 + 6) \\times 4$** $= 16$ m$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc15-round-mm",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $6.4$ mm and $8.8$ mm, and a perpendicular height of $4.7$ mm. You round each number to one significant figure. Which calculation gives the estimate of its area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(6 + 9) \\times 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2} \\times (6 + 8) \\times 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2} \\times (7 + 9) \\times 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{2} \\times (6 + 9) \\times 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Look at the digit to the right of the first digit: $5$ or more, round up; less than $5$, leave it. $6.4 \\approx 6$, $8.8 \\approx 9$ and $4.7 \\approx 5$.\n\nSo the estimate is **$\\frac{1}{2} \\times (6 + 9) \\times 5$** $= 37.5$ mm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc16-estimate",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $3.2$ cm and $6.9$ cm, and a perpendicular height of $4.1$ cm. Estimate its area, in cm$^2$. Round each number to one significant figure first.",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Round each number: $3.2 \\approx 3$, $6.9 \\approx 7$ and $4.1 \\approx 4$.\n\n$3 + 7 = 10$, then $\\frac{1}{2} \\times 10 \\times 4 = 20$, so the area is about **$20$** cm$^2$. The exact area is $20.705$, which is close.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc17-estimate-m",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $5.8$ m and $9.3$ m, and a perpendicular height of $3.7$ m. Estimate its area, in m$^2$. Round each number to one significant figure first.",
+      "answer_key": {
+        "value": 30,
+        "units": ["m^2"]
+      },
+      "solution_md": "Round each number: $5.8 \\approx 6$, $9.3 \\approx 9$ and $3.7 \\approx 4$.\n\n$6 + 9 = 15$, then $\\frac{1}{2} \\times 15 \\times 4 = 30$, so the area is about **$30$** m$^2$. The exact area is $27.935$, which is close.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc18-estimate-tens",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $19$ cm and $42$ cm, and a perpendicular height of $9.6$ cm. Estimate its area, in cm$^2$. Round each number to one significant figure first.",
+      "answer_key": {
+        "value": 300,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Round each number: $19 \\approx 20$, $42 \\approx 40$ and $9.6 \\approx 10$.\n\n$20 + 40 = 60$, then $\\frac{1}{2} \\times 60 \\times 10 = 300$, so the area is about **$300$** cm$^2$. The exact area is $292.8$, which is close.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc19-exact",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $3.4$ cm and $7.8$ cm, and a perpendicular height of $4.5$ cm. Use a calculator to work out its exact area, in cm$^2$.",
+      "answer_key": {
+        "value": 25.2,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$3.4 + 7.8 = 11.2$, then $\\frac{1}{2} \\times 11.2 \\times 4.5 = 25.2$, so the area is **$25.2$** cm$^2$.\n\nCheck with an estimate: $\\frac{1}{2} \\times (3 + 8) \\times 5 = 27.5$, which is close.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc20-exact-m",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $2.6$ m and $6.2$ m, and a perpendicular height of $3.5$ m. Use a calculator to work out its exact area, in m$^2$.",
+      "answer_key": {
+        "value": 15.4,
+        "units": ["m^2"]
+      },
+      "solution_md": "$2.6 + 6.2 = 8.8$, then $\\frac{1}{2} \\times 8.8 \\times 3.5 = 15.4$, so the area is **$15.4$** m$^2$.\n\nCheck with an estimate: $\\frac{1}{2} \\times (3 + 6) \\times 4 = 18$, which is close.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc21-exact-cm",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $5.7$ cm and $9.1$ cm, and a perpendicular height of $6.5$ cm. Use a calculator to work out its exact area, in cm$^2$.",
+      "answer_key": {
+        "value": 48.1,
+        "units": ["cm^2"]
+      },
+      "solution_md": "$5.7 + 9.1 = 14.8$, then $\\frac{1}{2} \\times 14.8 \\times 6.5 = 48.1$, so the area is **$48.1$** cm$^2$.\n\nCheck with an estimate: $\\frac{1}{2} \\times (6 + 9) \\times 7 = 52.5$, which is close.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc22-units-height",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $6$ cm and $8$ cm, and a perpendicular height of $50$ mm. Work out its area, in cm$^2$.",
+      "answer_key": {
+        "value": 35,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Put every length in cm first: $50$ mm $= 5$ cm.\n\n$\\frac{1}{2} \\times (6 + 8) \\times 5 = 35$, so the area is **$35$** cm$^2$. Mixing the units gives $350$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc23-units-side",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $70$ mm and $9$ cm, and a perpendicular height of $4$ cm. Work out its area, in cm$^2$.",
+      "answer_key": {
+        "value": 32,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Put every length in cm first: $70$ mm $= 7$ cm.\n\n$\\frac{1}{2} \\times (7 + 9) \\times 4 = 32$, so the area is **$32$** cm$^2$. Mixing the units gives $158$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc24-units-mm",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $2$ cm and $30$ mm, and a perpendicular height of $12$ mm. Work out its area, in mm$^2$.",
+      "answer_key": {
+        "value": 300,
+        "units": ["mm^2"]
+      },
+      "solution_md": "Put every length in mm first: $2$ cm $= 20$ mm.\n\n$\\frac{1}{2} \\times (20 + 30) \\times 12 = 300$, so the area is **$300$** mm$^2$. Mixing the units gives $192$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc25-mistake-units",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $3$ cm and $7$ cm, and a perpendicular height of $60$ mm. Rana writes: $\\frac{1}{2} \\times (3 + 7) \\times 60 = 300$ cm$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rana is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Rana mixed the units: $60$ mm is $6$ cm, so the area is $30$ cm$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Rana forgot the half: the area is $150$ cm$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Rana should multiply the parallel sides: the area is $63$ cm$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The sides are in cm, but the height is in mm. $60$ mm $= 6$ cm.\n\n$\\frac{1}{2} \\times (3 + 7) \\times 6 = 30$, so the area is **$30$ cm$^2$**, not $300$ cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "units", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc26-mistake-units-two",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $4$ cm and $8$ cm, and a perpendicular height of $30$ mm. Tarek writes: $\\frac{1}{2} \\times (4 + 8) \\times 30 = 180$ cm$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Tarek is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Tarek forgot the half: the area is $90$ cm$^2$."
+        },
+        {
+          "id": "c",
+          "text_md": "Tarek should multiply the parallel sides: the area is $48$ cm$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Tarek mixed the units: $30$ mm is $3$ cm, so the area is $18$ cm$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The sides are in cm, but the height is in mm. $30$ mm $= 3$ cm.\n\n$\\frac{1}{2} \\times (4 + 8) \\times 3 = 18$, so the area is **$18$ cm$^2$**, not $180$ cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "units", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc27-mistake-units-three",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $5$ cm and $11$ cm, and a perpendicular height of $20$ mm. Salma writes: $\\frac{1}{2} \\times (5 + 11) \\times 20 = 160$ cm$^2$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Salma mixed the units: $20$ mm is $2$ cm, so the area is $16$ cm$^2$."
+        },
+        {
+          "id": "b",
+          "text_md": "Salma is right."
+        },
+        {
+          "id": "c",
+          "text_md": "Salma forgot the half: the area is $80$ cm$^2$."
+        },
+        {
+          "id": "d",
+          "text_md": "Salma should multiply the parallel sides: the area is $55$ cm$^2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The sides are in cm, but the height is in mm. $20$ mm $= 2$ cm.\n\n$\\frac{1}{2} \\times (5 + 11) \\times 2 = 16$, so the area is **$16$ cm$^2$**, not $160$ cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "units", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc28-match",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $4.2$ cm and $7.6$ cm, and a perpendicular height of $3.1$ cm. Use an estimate to choose its area. Do not use a calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$36.58$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9.145$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$18.29$ cm$^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$182.9$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Round to one significant figure and estimate: $\\frac{1}{2} \\times (4 + 8) \\times 3 = 18$ cm$^2$.\n\nThe only answer close to $18$ is **$18.29$ cm$^2$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc29-match-m",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $2.9$ m and $5.1$ m, and a perpendicular height of $6.8$ m. Use an estimate to choose its area. Do not use a calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$27.2$ m$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$54.4$ m$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$13.6$ m$^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$272$ m$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Round to one significant figure and estimate: $\\frac{1}{2} \\times (3 + 5) \\times 7 = 28$ m$^2$.\n\nThe only answer close to $28$ is **$27.2$ m$^2$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc30-match-cm",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $8.3$ cm and $9.7$ cm, and a perpendicular height of $2.1$ cm. Use an estimate to choose its area. Do not use a calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9.45$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$37.8$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$189$ cm$^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$18.9$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Round to one significant figure and estimate: $\\frac{1}{2} \\times (8 + 10) \\times 2 = 18$ cm$^2$.\n\nThe only answer close to $18$ is **$18.9$ cm$^2$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc31-caught",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $4.1$ cm and $6.2$ cm, and a perpendicular height of $4.9$ cm. An estimate of its area is $25$ cm$^2$. Youssef's answer is $50.47$ cm$^2$. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef took the half twice"
+        },
+        {
+          "id": "b",
+          "text_md": "Youssef forgot to take the half"
+        },
+        {
+          "id": "c",
+          "text_md": "Youssef put the decimal point in the wrong place"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the answer is right"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$50.47$ is about double the estimate, $25$. So **Youssef forgot to take the half**. The exact area is $25.235$ cm$^2$, which is close to $25$.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-3", "reasoning", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc32-caught-twice",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $5.2$ m and $8.9$ m, and a perpendicular height of $6.1$ m. An estimate of its area is $42$ m$^2$. Dina's answer is $21.5025$ m$^2$. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Dina put the decimal point in the wrong place"
+        },
+        {
+          "id": "b",
+          "text_md": "Dina forgot to take the half"
+        },
+        {
+          "id": "c",
+          "text_md": "Dina took the half twice"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the answer is right"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$21.5025$ is about half of the estimate, $42$. So **Dina took the half twice**. The exact area is $43.005$ m$^2$, which is close to $42$.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-3", "reasoning", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "tc33-caught-ten",
+      "type": "mcq",
+      "stem_md": "A trapezium has parallel sides of $2.8$ cm and $7.3$ cm, and a perpendicular height of $4.2$ cm. An estimate of its area is $20$ cm$^2$. Hossam's answer is $212.1$ cm$^2$. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hossam put the decimal point in the wrong place"
+        },
+        {
+          "id": "b",
+          "text_md": "Nothing: the answer is right"
+        },
+        {
+          "id": "c",
+          "text_md": "Hossam forgot to take the half"
+        },
+        {
+          "id": "d",
+          "text_md": "Hossam took the half twice"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$212.1$ is about ten times the estimate, $20$. So **Hossam put the decimal point in the wrong place**. The exact area is $21.21$ cm$^2$, which is close to $20$.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-3", "reasoning", "estimating", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "x15-tc-units-a",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $9$ cm and $12$ cm, and a perpendicular height of $40$ mm. Work out its area, in cm$^2$.",
+      "answer_key": {
+        "value": 42,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Put every length in cm first: $40$ mm $= 4$ cm.\n\n$\\frac{1}{2} \\times (9 + 12) \\times 4 = 42$, so the area is **$42$** cm$^2$. Mixing the units gives $420$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+    },
+    {
+      "ref": "x15-tc-units-b",
+      "type": "numeric",
+      "stem_md": "A trapezium has parallel sides of $60$ mm and $10$ cm, and a perpendicular height of $5$ cm. Work out its area, in cm$^2$.",
+      "answer_key": {
+        "value": 40,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Put every length in cm first: $60$ mm $= 6$ cm.\n\n$\\frac{1}{2} \\times (6 + 10) \\times 5 = 40$, so the area is **$40$** cm$^2$. Mixing the units gives $175$, which is wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+    }
+  ],
+  "quiz": {
+    "title": "Trapezium: easy order, estimates and units: quiz",
+    "questions": [
+      {
+        "ref": "tc01-orders",
+        "slot": 1
+      },
+      {
+        "ref": "tc02-orders-m",
+        "slot": 1
+      },
+      {
+        "ref": "tc03-orders-cm",
+        "slot": 1
+      },
+      {
+        "ref": "tc04-easy-half",
+        "slot": 2
+      },
+      {
+        "ref": "tc05-easy-half-m",
+        "slot": 2
+      },
+      {
+        "ref": "tc06-easy-half-cm",
+        "slot": 2
+      },
+      {
+        "ref": "tc07-even-height",
+        "slot": 3
+      },
+      {
+        "ref": "tc08-even-height-m",
+        "slot": 3
+      },
+      {
+        "ref": "tc09-even-height-mm",
+        "slot": 3
+      },
+      {
+        "ref": "tc10-both-odd",
+        "slot": 4
+      },
+      {
+        "ref": "tc11-both-odd-m",
+        "slot": 4
+      },
+      {
+        "ref": "tc12-both-odd-cm",
+        "slot": 4
+      },
+      {
+        "ref": "tc13-round",
+        "slot": 5
+      },
+      {
+        "ref": "tc14-round-m",
+        "slot": 5
+      },
+      {
+        "ref": "tc15-round-mm",
+        "slot": 5
+      },
+      {
+        "ref": "tc16-estimate",
+        "slot": 6
+      },
+      {
+        "ref": "tc17-estimate-m",
+        "slot": 6
+      },
+      {
+        "ref": "tc18-estimate-tens",
+        "slot": 6
+      },
+      {
+        "ref": "tc19-exact",
+        "slot": 7
+      },
+      {
+        "ref": "tc20-exact-m",
+        "slot": 7
+      },
+      {
+        "ref": "tc21-exact-cm",
+        "slot": 7
+      },
+      {
+        "ref": "tc22-units-height",
+        "slot": 8
+      },
+      {
+        "ref": "tc23-units-side",
+        "slot": 8
+      },
+      {
+        "ref": "tc24-units-mm",
+        "slot": 8
+      },
+      {
+        "ref": "tc25-mistake-units",
+        "slot": 9
+      },
+      {
+        "ref": "tc26-mistake-units-two",
+        "slot": 9
+      },
+      {
+        "ref": "tc27-mistake-units-three",
+        "slot": 9
+      },
+      {
+        "ref": "tc28-match",
+        "slot": 10
+      },
+      {
+        "ref": "tc29-match-m",
+        "slot": 10
+      },
+      {
+        "ref": "tc30-match-cm",
+        "slot": 10
+      },
+      {
+        "ref": "tc31-caught",
+        "slot": 11
+      },
+      {
+        "ref": "tc32-caught-twice",
+        "slot": 11
+      },
+      {
+        "ref": "tc33-caught-ten",
+        "slot": 11
+      }
+    ]
+  }
+}

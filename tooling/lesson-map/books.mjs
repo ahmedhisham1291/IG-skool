@@ -1645,6 +1645,11 @@ export const BOOKS = [
                 'Work out the area of a parallelogram as base times height.',
               ),
               L('b', 'Area of a trapezium', 'Work out the area of a trapezium with its formula.'),
+              L(
+                'c',
+                'Trapezium: easy order, estimates and units',
+                'Choose the easy order, estimate first and use the same units for the area of a trapezium.',
+              ),
             ],
           },
           {
