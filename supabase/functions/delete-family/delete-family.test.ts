@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { abuseTests } from '../_shared/testing/abuse.ts';
+import { serviceClient, SupabaseAuthAdmin } from '../_shared/supabase_ports.ts';
 import { call, IDS, setup } from '../_shared/testing/fakes.ts';
 import { spec } from './logic.ts';
 
@@ -93,3 +94,75 @@ Deno.test(
     assert.ok(env.world.purgedAuthAudit.length > 0, 'the kids deleted so far are purged');
   },
 );
+
+Deno.test('delete-family: a failed audit purge is logged and the deletion stands', async () => {
+  const env = setup();
+  env.world.purgeAuthAudit = () => Promise.reject(new Error('purge_auth_audit: down'));
+  const res = await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' });
+  assert.deepEqual(res.body, { data: { ok: true } });
+  assert.equal(env.world.profiles.has(IDS.parent1), false);
+  assert.deepEqual(env.errors, [
+    { event: 'delete-family.purge_failed', data: { name: 'Error', where: 'purge_auth_audit' } },
+  ]);
+});
+
+Deno.test('delete-family: a failed purge does not hide why the deletion failed', async () => {
+  const env = setup();
+  const remove = env.world.deleteUser.bind(env.world);
+  env.world.deleteUser = (id) =>
+    id === IDS.kid2 ? Promise.reject(new Error('auth.deleteUser: down')) : remove(id);
+  env.world.purgeAuthAudit = () => Promise.reject(new Error('purge_auth_audit: down'));
+  const res = await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' });
+  assert.equal(res.body.error?.code, 'internal');
+  assert.equal(env.world.profiles.has(IDS.parent1), true, 'the parent can try again');
+  assert.deepEqual(
+    env.errors.map((e) => [e.event, e.data?.where]),
+    [
+      ['delete-family.purge_failed', 'purge_auth_audit'],
+      ['delete-family.failed', 'auth.deleteUser'],
+    ],
+  );
+});
+
+/** The real Auth port on a fake Auth: `users` are known, and a user in `answers` gets that status. */
+function fakeAuth(users: Set<string>, answers: Record<string, [number, string]> = {}) {
+  const fetchFn: typeof fetch = (input, init) => {
+    const id = String(input).split('/').at(-1)!;
+    const [status, code] = answers[id] ?? (users.has(id) ? [200, ''] : [404, 'user_not_found']);
+    if (status === 200 && init?.method === 'DELETE') users.delete(id);
+    const body = status === 200 ? { id } : { code: status, error_code: code, msg: 'refused' };
+    return Promise.resolve(new Response(JSON.stringify(body), { status }));
+  };
+  return new SupabaseAuthAdmin(
+    serviceClient('http://localhost:54321', 'a test service phrase', { fetchFn }),
+  );
+}
+
+Deno.test('delete-family: a kid an earlier call already deleted does not stop it', async () => {
+  const env = setup();
+  const users = new Set<string>([IDS.kid2, IDS.parent1]);
+  env.deps.auth = fakeAuth(users);
+  // The first call's delete of kid1 lands after this call listed the kids.
+  const list = env.world.listKids.bind(env.world);
+  let listed = 0;
+  env.world.listKids = async (parentId) => (++listed === 1 ? await list(parentId) : []);
+  const res = await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' });
+  assert.deepEqual(res.body, { data: { ok: true } });
+  assert.equal(users.size, 0, 'the other kid and the parent are deleted');
+  assert.ok(env.world.purgedAuthAudit.includes(IDS.kid1), "the gone kid's trail is purged too");
+});
+
+Deno.test('delete-family: any other refusal of Auth still stops it before the parent', async () => {
+  for (const answer of [
+    [404, 'something_else'],
+    [403, 'not_admin'],
+    [500, 'unexpected_failure'],
+  ] as [number, string][]) {
+    const env = setup();
+    const users = new Set<string>([IDS.kid1, IDS.kid2, IDS.parent1]);
+    env.deps.auth = fakeAuth(users, { [IDS.kid1]: answer });
+    const res = await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' });
+    assert.equal(res.body.error?.code, 'internal', String(answer));
+    assert.ok(users.has(IDS.parent1) && users.has(IDS.kid2), 'nobody after the failure');
+  }
+});

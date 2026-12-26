@@ -235,6 +235,8 @@ function failOnAuthError(error: AuthErr, what: string): void {
   throw new Error(`${what}: ${error.code ?? error.message}`);
 }
 
+/** Auth's answer (404) for an id it has no user for. */
+const USER_GONE = 'user_not_found';
 const TAKEN = new Set(['email_exists', 'user_already_exists', 'phone_exists']);
 
 export class SupabaseAuthAdmin implements AuthAdmin {
@@ -269,6 +271,8 @@ export class SupabaseAuthAdmin implements AuthAdmin {
 
   async deleteUser(id: string): Promise<void> {
     const { error } = await this.db.auth.admin.deleteUser(id);
+    // Every caller wants the user gone, so a user an earlier or parallel call deleted is a success.
+    if (error?.code === USER_GONE) return;
     failOnAuthError(error, 'auth.deleteUser');
   }
 
