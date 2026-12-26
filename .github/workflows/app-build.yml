@@ -58,7 +58,7 @@ jobs:
           if [ -n "$EXPO_TOKEN" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
           echo "::notice title=App build::The repository secret EXPO_TOKEN is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
           echo "Builds from GitHub are off: the repository secret EXPO_TOKEN is not set (docs/APP_UPDATES.md)." >>"$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.gate.outputs.on == 'true'
         with:
           persist-credentials: false
@@ -96,7 +96,7 @@ jobs:
           if [ -n "$EXPO_TOKEN" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
           echo "::notice title=App build::The repository secret EXPO_TOKEN is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
           echo "Builds from GitHub are off: the repository secret EXPO_TOKEN is not set (docs/APP_UPDATES.md)." >>"$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.gate.outputs.on == 'true'
         with:
           persist-credentials: false
@@ -142,7 +142,7 @@ jobs:
           if [ -n "$EXPO_TOKEN" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
           echo "::notice title=App build::The secret EXPO_TOKEN is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
           echo "Builds from GitHub are off: the secret EXPO_TOKEN is not set (docs/APP_UPDATES.md)." >>"$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.gate.outputs.on == 'true'
         with:
           persist-credentials: false
@@ -186,7 +186,7 @@ jobs:
           if [ -n "$EXPO_TOKEN" ]; then echo "on=true" >>"$GITHUB_OUTPUT"; exit 0; fi
           echo "::notice title=App build::The secret EXPO_TOKEN is not set, so builds from GitHub are off (docs/APP_UPDATES.md)."
           echo "Builds from GitHub are off: the secret EXPO_TOKEN is not set (docs/APP_UPDATES.md)." >>"$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.gate.outputs.on == 'true'
         with:
           persist-credentials: false
