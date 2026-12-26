@@ -6,7 +6,7 @@ Nothing here creates an account or a build by itself: the owner does each step, 
 
 ## What the repository already has
 
-- `apps/mobile/app.config.ts`: the app name and bundle id from `APP_NAME` and `APP_BUNDLE_ID` (working values "IG Skoool" and `com.igskool.app`), the EAS project from `EAS_PROJECT_ID`, Android backup off, unused Android permissions blocked, the iOS export compliance answer (standard HTTPS only), and updates tied to the native side of each build (`runtimeVersion` policy `fingerprint`, docs/adr/0064). Development and preview builds get their own name and id (`IG Skoool (dev)`, `com.igskool.app.dev`; `.preview`), so they install beside the store app.
+- `apps/mobile/app.config.ts`: the app name and bundle id from `APP_NAME` and `APP_BUNDLE_ID` (working values "IG-Skool" and `com.igskool.app`), the EAS project from `EAS_PROJECT_ID`, Android backup off, unused Android permissions blocked, the iOS export compliance answer (standard HTTPS only), and updates tied to the native side of each build (`runtimeVersion` policy `fingerprint`, docs/adr/0064). Development and preview builds get their own name and id (`IG-Skool (dev)`, `com.igskool.app.dev`; `.preview`), so they install beside the store app.
 - `apps/mobile/eas.json`: five build profiles, each with its update channel and EAS environment: `development` (development client, internal), `preview` (internal, Android APK), `test` (the store app pointed at the test project, for TestFlight only, below), `test-apk` (the same test app as an installable Android APK, internal; W162) and `production` (store, build number raised by EAS). `eas submit` sends Android builds to the internal track as a draft.
 - Icon, Android adaptive and themed icons, and splash in `apps/mobile/assets/images`, drawn from the arc mark in ink and brass by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert`).
 - The privacy policy and the terms at `<web panel>/privacy` and `<web panel>/terms`, public and in force (docs/adr/0059-legal-pages-in-force-without-review.md). The phone app links to them from sign-up and from the parent's Settings once `EXPO_PUBLIC_WEB_URL` is set; the web panel's sign-in links to them.
@@ -92,9 +92,9 @@ The seed file is for local and CI databases only and never runs in production. R
 
 From `apps/mobile`:
 
-- `eas build --profile development --platform all`: development client for the team (installs as "IG Skoool (dev)").
+- `eas build --profile development --platform all`: development client for the team (installs as "IG-Skool (dev)").
 - `eas build --profile preview --platform all`: internal builds of the store code for testers; check the icon, the splash, screenshot blocking and push on real phones (SETUP.md, "Phone app sign-in" step 4 and "Lesson player on a real phone").
-- `eas build --profile test --platform ios`: the store app pointed at the test project (EAS environment `preview`, channel `test`, named "IG Skoool Test"; W54). For TestFlight testing only; never submit it for review.
+- `eas build --profile test --platform ios`: the store app pointed at the test project (EAS environment `preview`, channel `test`, named "IG-Skool Test"; W54). For TestFlight testing only; never submit it for review.
 - `eas build --profile test-apk --platform android`: the same test app as an Android APK, installed from its expo.dev build page (GitHub: "App build", target `test`, platform `android`; docs/APP_UPDATES.md).
 - `eas build --profile production --platform all`, then `eas submit --profile production --platform ios` (goes to TestFlight) and `--platform android` (goes to the internal track as a draft).
 - Fixes in JavaScript only go out as updates through the "App update" workflow (test after every merge, production by itself after test and CI once automatic deploys are on; [`APP_UPDATES.md`](APP_UPDATES.md)). They reach only builds with the same fingerprint. Anything native (a new library, a permission, the icon) needs a new build ("App build" workflow or the Mac script); raise `version` in `app.config.ts` for a store release.
@@ -107,7 +107,7 @@ Everything in the code is ready for it; these are the owner's steps, in order, o
 2. Build: GitHub, **Actions**, **App build**, **Run workflow**: branch `main`, target **`production`**, platform **`android`**, confirm **`production`**. Approve the run when GitHub asks (environment `production`). The run checks the production server and the EAS values, starts the build and says so in its summary; it submits nothing. The build takes about 15 to 45 minutes on expo.dev and is an App Bundle (`.aab`), the format Google Play takes. The first Android build makes the Android signing key on EAS by itself (the same key as the Android test app, since both use `com.igskool.app`).
 3. expo.dev, the project, **Builds**, the new Android build: **Download** the `.aab` file.
 4. Play Console, **Create app** (step 11 lists its answers), then **Testing**, **Internal testing**, **Create new release**. Google asks about app signing the first time: choose **Use Google-generated key** (Play App Signing; the EAS key becomes the upload key). Upload the `.aab`, give the release a name (for example `0.1.0 (1)`), **Next**, **Save and publish**.
-5. **Testers** tab of Internal testing: add your own Google account (and the testers' accounts, up to 100), save, and open the "Join on the web" link on the Android phone. Install from Google Play. Uninstall "IG Skoool Test" first if the APK of the test app is on that phone with the same package (Android refuses to install one over the other).
+5. **Testers** tab of Internal testing: add your own Google account (and the testers' accounts, up to 100), save, and open the "Join on the web" link on the Android phone. Install from Google Play. Uninstall "IG-Skool Test" first if the APK of the test app is on that phone with the same package (Android refuses to install one over the other).
 6. Later builds: the same "App build" run, then upload the new `.aab` the same way (raise `version` in `app.config.ts` for a store release; EAS raises the build number by itself). Automatic uploads with `eas submit` need a Google service account key in EAS: add it only when wanted (Expo's "Submit to the Google Play Store" guide).
 7. For the closed test (step 9) and production, promote the same release from Internal testing in Play Console.
 
@@ -131,22 +131,22 @@ In short: category Education, not the Kids Category; price free; rating 4+ from 
 
 Every answer to type in Play Console (create app, countries, app content, content rating, target audience with the Families policy, Data safety, advertising id, account deletion) is in [`store/play-console.md`](store/play-console.md), written from the app as built at launch (W174). The audit of every outside service against Google's Families policy and Apple's rules for children is [`store/families-audit.md`](store/families-audit.md); read its "Open points" before ticking the Families policy declaration.
 
-In short: name `IG Skoool`, Egypt only, Education, free, no ads, no advertising id; target ages 9–12, 13–15, 16–17 and 18 and over (so the Families policy applies); Data safety: collected, not shared, encrypted in transit, deletion in the app and at `/privacy#choices`.
+In short: name `IG-Skool`, Egypt only, Education, free, no ads, no advertising id; target ages 9–12, 13–15, 16–17 and 18 and over (so the Families policy applies); Data safety: collected, not shared, encrypted in transit, deletion in the app and at `/privacy#choices`.
 
 ### Submit
 
 Release the production build on the closed testing track (step 9) and, once production access is granted, create a production release with the same build and the "What's new" text, choose countries, then "Send for review". The Publishing overview shows "In review".
 
-## The rename to "IG Skoool" (W196, 20 December 2026)
+## The rename to "IG-Skool" (W222, 26 December 2026)
 
-The owner renamed the app from "IG Skool" to "IG Skoool" (three letters o). How each part reaches people:
+The owner renamed the app to "IG-Skool" (a hyphen, two letters o). It was "IG Skoool" from 20 December (W196) and "IG Skool" before that. How each part reaches people:
 
 - Texts inside the app (sign-in, settings, the authenticator label, notifications), the web panel, the legal pages, the emails and the guardian consent arrive with the next app update, panel deploy and server deploy that follow the merge. Nothing to do.
-- The name under the home-screen icon is native: it changes only with the **next new build** (Actions, "App build"). An app update cannot change it. Production builds are named "IG Skoool", test builds "IG Skoool Test", development builds "IG Skoool (dev)".
-- The store names are typed by the owner: App Store Connect, the app, App Information, Name `IG Skoool` (changeable only while a new version is being prepared or in review), and Play Console, Grow, Store presence, Main store listing, App name `IG Skoool`.
-- expo.dev, project `ig-skool`, Environment variables: set `APP_NAME` to `IG Skoool Test` in **Preview**, and to `IG Skoool` in **Production** if it is set there (or delete it there: blank means "IG Skoool"). Do this before the next build.
-- GitHub, Settings, Environments, `production`, variable `EMAIL_FROM` (if set): `IG Skoool <no-reply@vehiclecoders.com>`, then run the "Production environment" workflow once. It copies the sender to the server functions and sets the sender name and the email templates of Supabase Auth. The "Test environment" workflow, run once, sets the new templates on the test project.
-- Authenticator apps keep the label "IG Skool" for codes added before the rename; the codes still work. New sign-ups see "IG Skoool".
+- The name under the home-screen icon is native: it changes only with the **next new build** (Actions, "App build"). An app update cannot change it. Production builds are named "IG-Skool", test builds "IG-Skool Test", development builds "IG-Skool (dev)".
+- The store names are typed by the owner: App Store Connect, the app, App Information, Name `IG-Skool` (changeable only while a new version is being prepared or in review), and Play Console, Grow, Store presence, Main store listing, App name `IG-Skool`.
+- expo.dev, project `ig-skool`, Environment variables: set `APP_NAME` to `IG-Skool Test` in **Preview**, and to `IG-Skool` in **Production** if it is set there (or delete it there: blank means "IG-Skool"). Do this just before starting the next build: the name is part of the fingerprint, so once it changes, app updates no longer reach the builds made with the old name.
+- GitHub, Settings, Environments, `production`, variable `EMAIL_FROM`: `IG-Skool <no-reply@ig-skool.com>`, then run the "Production environment" workflow once (the domain ig-skool.com must show "Verified" in Resend first). It copies the sender to the server functions and sets the sender name and the email templates of Supabase Auth. The "Test environment" workflow, run once, sets the new templates on the test project.
+- Authenticator apps keep the label "IG Skool" or "IG Skoool" for codes added before the rename; the codes still work. New sign-ups see "IG-Skool".
 - Left as they were on purpose: the repository, package names, the bundle id `com.igskool.app`, the URL scheme `igskool`, the web address, the EAS project, the Supabase projects, the kids' internal address domain, environment variable names, buckets, files and folders, and the history in `docs/adr` and the merged migrations.
 
 ## Before every release

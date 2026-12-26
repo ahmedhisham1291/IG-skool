@@ -32,7 +32,7 @@ case "$1" in
 esac
 `;
 const TEST_ENV =
-  'EAS_PROJECT_ID=p\nEXPO_PUBLIC_SUPABASE_URL=https://test.example.com\nEXPO_PUBLIC_SUPABASE_ANON_KEY=public\nAPP_NAME="IG Skoool Test"\n';
+  'EAS_PROJECT_ID=p\nEXPO_PUBLIC_SUPABASE_URL=https://test.example.com\nEXPO_PUBLIC_SUPABASE_ANON_KEY=public\nAPP_NAME="IG-Skool Test"\n';
 const PROD_ENV =
   'EAS_PROJECT_ID=p\nEXPO_PUBLIC_SUPABASE_URL=https://prod.example.com\nEXPO_PUBLIC_SUPABASE_ANON_KEY=public\nEXPO_PUBLIC_WEB_URL=https://panel.example.com\nEXPO_PUBLIC_TURNSTILE_SITE_KEY=public\n';
 

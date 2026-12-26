@@ -38,12 +38,12 @@ need_tools
 check_panel_url
 check_admin_email
 if [ -n "$(opt RESEND_API_KEY)" ] && [ -z "$(opt EMAIL_FROM)" ]; then
-  fail 'RESEND_API_KEY is set but EMAIL_FROM is not. Add EMAIL_FROM to the production environment, like IG Skoool <no-reply@vehiclecoders.com>.'
+  fail 'RESEND_API_KEY is set but EMAIL_FROM is not. Add EMAIL_FROM to the production environment, like IG-Skool <no-reply@ig-skool.com>.'
 fi
 FROM_ADDRESS=$(sed -E 's/.*<([^>]+)>.*/\1/' <<<"$(opt EMAIL_FROM)")
 FROM_NAME=$(sed -nE 's/^ *"?([^"<]+[^ "<])"? *<.*/\1/p' <<<"$(opt EMAIL_FROM)")
 if [ -n "$(opt EMAIL_FROM)" ] && ! [[ "$FROM_ADDRESS" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[a-z]+$ ]]; then
-  fail 'EMAIL_FROM is not an email address. Use the form IG Skoool <no-reply@vehiclecoders.com>.'
+  fail 'EMAIL_FROM is not an email address. Use the form IG-Skool <no-reply@ig-skool.com>.'
 fi
 
 step project 'Check that the project exists and is active in the Supabase dashboard.'
@@ -112,7 +112,7 @@ api PATCH "/projects/$REF/config/auth" "$settings" >/dev/null
 # Parents confirm their email with a code: without custom SMTP, Supabase's own email reaches only
 # the members of the Supabase organisation, so a real parent cannot sign up by email.
 if [ -n "$(opt RESEND_API_KEY)" ]; then
-  smtp=$(jq -n --arg pass "$RESEND_API_KEY" --arg from "$FROM_ADDRESS" --arg name "${FROM_NAME:-IG Skoool}" \
+  smtp=$(jq -n --arg pass "$RESEND_API_KEY" --arg from "$FROM_ADDRESS" --arg name "${FROM_NAME:-IG-Skool}" \
     '{smtp_host: "smtp.resend.com", smtp_port: "465", smtp_user: "resend", smtp_pass: $pass,
       smtp_admin_email: $from, smtp_sender_name: $name, rate_limit_email_sent: 100}')
   api PATCH "/projects/$REF/config/auth" "$smtp" >/dev/null

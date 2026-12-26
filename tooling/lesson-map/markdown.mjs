@@ -63,7 +63,7 @@ function unitTable(unit, book, recaps) {
 
 export function toMarkdown(map) {
   const out = [
-    '# IG Skoool: the lesson map (Learner 8 and Learner 9)',
+    '# IG-Skool: the lesson map (Learner 8 and Learner 9)',
     '',
     "Written 20 December 2026. Generated from `content/year-8/lesson-map.json` by `node tooling/lesson-map/build.mjs`; the rules are in `tooling/lesson-map/`. Section numbers and titles are the books'; lesson titles and ideas are ours.",
     '',

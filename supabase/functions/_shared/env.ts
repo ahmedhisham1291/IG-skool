@@ -281,7 +281,7 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     turnstile: serviceConfig({ secretKey: raw.TURNSTILE_SECRET_KEY }),
     expoPush: serviceConfig({ accessToken: raw.EXPO_ACCESS_TOKEN }),
     cronSecret: presentValue(raw.CRON_SECRET) ?? null,
-    appName: presentValue(raw.APP_NAME) ?? 'IG Skoool',
+    appName: presentValue(raw.APP_NAME) ?? 'IG-Skool',
     mux: serviceConfig({
       tokenId: raw.MUX_TOKEN_ID,
       tokenSecret: raw.MUX_TOKEN_SECRET,

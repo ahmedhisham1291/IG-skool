@@ -12,7 +12,7 @@ const env = vi.hoisted(() => ({
   turnstile: null as { siteKey: string } | null,
   sentry: null,
   gallery: false,
-  appName: 'IG Skoool',
+  appName: 'IG-Skool',
 }));
 vi.mock('@/lib/env', () => ({ env }));
 

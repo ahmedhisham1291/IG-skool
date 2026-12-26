@@ -1,6 +1,6 @@
-# IG Skoool: rules for coding agents
+# IG-Skool: rules for coding agents
 
-IG Skoool (working name) is a learning app for maths in Egyptian IG schools, from Year 7 to Year 12. Launch starts with Years 7 to 9; the other years are added later as data. It offers lesson videos, notes, quizzes and exams, with progress and grades for every kid. One phone app (iPhone and Android) and one web panel share a Supabase backend. Everything is in English. The app is free at launch; payment is added later. Internal reference for content work only: the lessons are written against the Cambridge curriculum (Lower Secondary for Years 7 to 9, IGCSE for Years 10 and 11, AS and A Level for Year 12); this name is never shown to users (see Product rules).
+IG-Skool (working name) is a learning app for maths in Egyptian IG schools, from Year 7 to Year 12. Launch starts with Years 7 to 9; the other years are added later as data. It offers lesson videos, notes, quizzes and exams, with progress and grades for every kid. One phone app (iPhone and Android) and one web panel share a Supabase backend. Everything is in English. The app is free at launch; payment is added later. Internal reference for content work only: the lessons are written against the Cambridge curriculum (Lower Secondary for Years 7 to 9, IGCSE for Years 10 and 11, AS and A Level for Year 12); this name is never shown to users (see Product rules).
 
 Read this file first, then your work item in `docs/WORK_ITEMS.md`.
 
@@ -74,7 +74,7 @@ The aim: a feature can be added, changed or removed without touching the others,
 - The phone app blocks screenshots and screen recording on every screen, shows the kid's username floating over the video, and allows one signed-in device per kid.
 - `can_access_lesson()` returns true while `app_settings.free_period` is true. `create-kid` gives each of a family's first 3 kids (for life) a free week and keeps the family within `app_settings.family.max_kids` (8 until the switch). Payments (docs/adr/0085) are built in stages behind it: with it false, `content_open_for()` opens content to a kid with a current entitlement, a parent with at least one such kid, and teachers. Nothing is switched off until the owner decides.
 - Account deletion works inside the app: a parent can delete the family, with all kids and their data.
-- The names Cambridge and IGCSE and the syllabus codes never appear in anything a user or a store sees: app texts, store listing and review notes, legal pages, consent, emails and notifications, demo content and screenshots. Describe the app in neutral words ("Maths for Year 7 to Year 12") and never claim it is official or approved. "IG" is allowed ("IG Skoool", "IG schools"; the owner approved the name). `tooling/brand-guard/check.mjs` checks this in CI (`pnpm lint`).
+- The names Cambridge and IGCSE and the syllabus codes never appear in anything a user or a store sees: app texts, store listing and review notes, legal pages, consent, emails and notifications, demo content and screenshots. Describe the app in neutral words ("Maths for Year 7 to Year 12") and never claim it is official or approved. "IG" is allowed ("IG-Skool", "IG schools"; the owner approved the name). `tooling/brand-guard/check.mjs` checks this in CI (`pnpm lint`).
 - All user-facing text lives in one `strings.ts` per app. Times are stored in UTC and shown in the device time zone.
 
 ## Accounts and sign-in

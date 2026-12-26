@@ -11,7 +11,7 @@ vi.mock('@/lib/env', () => ({
     turnstile: null,
     sentry: null,
     gallery: false,
-    appName: 'IG Skoool',
+    appName: 'IG-Skool',
   },
 }));
 

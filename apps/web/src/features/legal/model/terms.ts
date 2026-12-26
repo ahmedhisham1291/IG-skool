@@ -6,17 +6,17 @@ import { list, p, review, type LegalDocument } from './document';
 export const termsOfUse: LegalDocument = {
   slug: 'terms',
   title: 'Terms of use',
-  summary: 'The agreement between families, teachers and vehiclecoders for using IG Skoool.',
-  version: '2026-12-20',
+  summary: 'The agreement between families, teachers and vehiclecoders for using IG-Skool.',
+  version: '2026-12-26',
   sections: [
     {
       id: 'about',
       heading: 'About these terms',
       blocks: [
         p(
-          'These terms are an agreement between you and vehiclecoders, Giza, Egypt, for the IG Skoool phone app and web panel. This version applies from the date shown at the top of this page. The privacy policy explains how we handle personal data.',
+          'These terms are an agreement between you and vehiclecoders, Giza, Egypt, for the IG-Skool phone app and web panel. This version applies from the date shown at the top of this page. The privacy policy explains how we handle personal data.',
         ),
-        p('IG Skoool is offered in Egypt.'),
+        p('IG-Skool is offered in Egypt.'),
         review(
           'For the lawyer: confirm that "vehiclecoders" is the full legal name of the publisher, and whether its legal form, commercial registration number and full street address must be stated here.',
         ),
@@ -27,10 +27,10 @@ export const termsOfUse: LegalDocument = {
       heading: 'The service',
       blocks: [
         p(
-          'IG Skoool offers maths lesson videos, from Year 7 to Year 12, notes, quizzes and exams, with progress and grades for each child. It is free during the launch period. If paid plans are added later, we will tell parents in advance, and nothing will be charged without the parent choosing a plan.',
+          'IG-Skool offers maths lesson videos, from Year 7 to Year 12, notes, quizzes and exams, with progress and grades for each child. It is free during the launch period. If paid plans are added later, we will tell parents in advance, and nothing will be charged without the parent choosing a plan.',
         ),
         p(
-          'IG Skoool is an independent study aid. It is not made, approved or endorsed by any exam board, school or curriculum body. Grades in the app are for practice and are not exam results; we cannot promise any result in a real exam.',
+          'IG-Skool is an independent study aid. It is not made, approved or endorsed by any exam board, school or curriculum body. Grades in the app are for practice and are not exam results; we cannot promise any result in a real exam.',
         ),
       ],
     },
@@ -49,7 +49,7 @@ export const termsOfUse: LegalDocument = {
     },
     {
       id: 'use',
-      heading: 'Using IG Skoool fairly',
+      heading: 'Using IG-Skool fairly',
       blocks: [
         p('You agree not to:'),
         list(
@@ -65,7 +65,7 @@ export const termsOfUse: LegalDocument = {
       heading: 'Lessons and other content',
       blocks: [
         p(
-          'The lessons, videos, notes and questions belong to vehiclecoders or to those who licensed them to us. You may use them for the personal study of the children in your family, or, for teachers, with the classes you teach in IG Skoool.',
+          'The lessons, videos, notes and questions belong to vehiclecoders or to those who licensed them to us. You may use them for the personal study of the children in your family, or, for teachers, with the classes you teach in IG-Skool.',
         ),
         review(
           "For the lawyer: check the app's name and listing, the rules for children under 13 (Years 7 and 8), and that every lesson, video and question is owned or licensed.",
@@ -77,7 +77,7 @@ export const termsOfUse: LegalDocument = {
       heading: 'Availability and changes',
       blocks: [
         p(
-          'IG Skoool needs an internet connection: videos and questions are not stored on the phone. We work to keep it available and may change, add or remove lessons and features. When a change matters to you, we tell you in advance where we can.',
+          'IG-Skool needs an internet connection: videos and questions are not stored on the phone. We work to keep it available and may change, add or remove lessons and features. When a change matters to you, we tell you in advance where we can.',
         ),
       ],
     },
@@ -95,7 +95,7 @@ export const termsOfUse: LegalDocument = {
       heading: 'Responsibility',
       blocks: [
         p(
-          'We provide IG Skoool with care, but we cannot promise it will always be free of errors or interruptions. Nothing in these terms limits the rights that you have under Egyptian law, including consumer protection law, that cannot be given up by agreement.',
+          'We provide IG-Skool with care, but we cannot promise it will always be free of errors or interruptions. Nothing in these terms limits the rights that you have under Egyptian law, including consumer protection law, that cannot be given up by agreement.',
         ),
         review(
           'For the lawyer: write any limits of liability that Egyptian law allows for a free service used by children, and confirm the consumer rights that apply (Consumer Protection Law No. 181 of 2018).',
@@ -119,7 +119,7 @@ export const termsOfUse: LegalDocument = {
       heading: 'Changes to these terms',
       blocks: [
         p(
-          'If we change these terms, we tell parents by email or in the app before the new terms apply. Continuing to use IG Skoool after that means accepting them; a parent who does not accept can delete the account.',
+          'If we change these terms, we tell parents by email or in the app before the new terms apply. Continuing to use IG-Skool after that means accepting them; a parent who does not accept can delete the account.',
         ),
       ],
     },

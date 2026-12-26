@@ -96,7 +96,7 @@ function deps(db: SupabaseClient) {
     push: null,
     email: null,
     cronSecret: null,
-    appName: 'IG Skoool',
+    appName: 'IG-Skool',
     now: () => new Date('2026-12-21T09:00:00Z'),
     sleep: () => Promise.resolve(),
     log: { error: (event) => errors.push(event) },

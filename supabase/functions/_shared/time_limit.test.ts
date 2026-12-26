@@ -58,7 +58,7 @@ Deno.test('time limit: Turnstile, Resend and Mux without an answer fail, not han
   const captcha = new TurnstileVerifier({ secretKey: 'test turnstile value' }, hanging, TINY_MS);
   await within(() => assert.rejects(captcha.verify('a pass'), TypeError));
   const email = new ResendSender(
-    { apiKey: 'test resend value', from: 'IG Skoool <hello@example.com>' },
+    { apiKey: 'test resend value', from: 'IG-Skool <hello@example.com>' },
     hanging,
     TINY_MS,
   );

@@ -22,7 +22,7 @@ Deno.test('an average of 99.5 reads 99% in the summary and the email', () => {
   assert.equal(s.avg_grade_pct, 99);
   assert.equal(s.avg_exam_pct_week, 99);
   const { text } = weeklyEmail(
-    'IG Skoool',
+    'IG-Skool',
     new Date('2026-11-30T00:00:00Z'),
     new Date('2026-12-06T16:05:00Z'),
     [s],

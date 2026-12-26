@@ -2,9 +2,9 @@
 import type { ErrorCode } from '@ig-skool/shared';
 
 export const strings = {
-  appName: 'IG Skoool',
+  appName: 'IG-Skool',
   meta: {
-    title: 'IG Skoool',
+    title: 'IG-Skool',
     description: 'Maths for Year 7 to Year 12: lessons, quizzes and exams.',
   },
   errors: {
@@ -80,7 +80,7 @@ export const strings = {
   // Sign-in and the second step (features/auth).
   auth: {
     frame: {
-      brand: 'IG Skoool',
+      brand: 'IG-Skool',
       tagline: 'The staff panel for lessons, questions and classes.',
       footnote: 'For teachers and the content team.',
     },
@@ -103,7 +103,7 @@ export const strings = {
       idle: 'You were signed out after 30 minutes without activity. Sign in to continue.',
       signed_out: 'You are signed out.',
       refused:
-        'This panel is for teachers and the content team. Parents and students use the IG Skoool app.',
+        'This panel is for teachers and the content team. Parents and students use the IG-Skool app.',
       link_invalid:
         'That link has expired or was already used. Choose "Forgot password?" to get a code by email.',
       password_saved: 'Your password is saved. Sign in with it to continue.',
@@ -112,7 +112,7 @@ export const strings = {
       title: 'Enter your code',
       bodyWhatsapp: (phone: string) => `We sent a 6-digit code on WhatsApp to ${phone}.`,
       bodyWhatsappIdle: (phone: string) => `We will send a 6-digit code on WhatsApp to ${phone}.`,
-      bodyTotp: 'Open your authenticator app and enter the 6-digit code it shows for IG Skoool.',
+      bodyTotp: 'Open your authenticator app and enter the 6-digit code it shows for IG-Skool.',
       submit: 'Verify',
       send: 'Send code',
       resend: 'Send a new code',
@@ -192,7 +192,7 @@ export const strings = {
       invalid_credentials: 'That email and password do not match. Check them and try again.',
       email_invalid: 'Enter an email like name@school.com.',
       not_staff:
-        'This panel is for teachers and the content team. Parents and students use the IG Skoool app.',
+        'This panel is for teachers and the content team. Parents and students use the IG-Skool app.',
       code_wrong: 'That code is not right. Check it and try again.',
       code_expired: 'That code has expired. Send a new one.',
       code_locked:
@@ -266,7 +266,7 @@ export const strings = {
 
   // The panel shell (features/panel).
   panel: {
-    brand: 'IG Skoool',
+    brand: 'IG-Skool',
     brandCaption: 'Staff panel',
     navLabel: 'Main',
     openMenu: 'Open menu',
