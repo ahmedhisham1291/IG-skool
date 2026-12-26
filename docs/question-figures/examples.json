@@ -1,0 +1,2613 @@
+{
+  "grid": [
+    {
+      "ref": "grid-midpoint",
+      "type": "exact",
+      "stem_md": "The diagram shows the line segment $AB$.\n\nWrite down the coordinates of the midpoint of $AB$.",
+      "answer_key": {
+        "accepted": ["(1, 1)"]
+      },
+      "solution_md": "Halfway across from $-3$ to $5$ is $1$. Halfway up from $-2$ to $4$ is $1$. The midpoint is $(1, 1)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "paths": [
+          {
+            "points": [
+              [-3, -2],
+              [5, 4]
+            ],
+            "ends": true
+          }
+        ],
+        "points": [
+          {
+            "at": [-3, -2],
+            "name": "A"
+          },
+          {
+            "at": [5, 4],
+            "name": "B"
+          }
+        ]
+      },
+      "solution_figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "paths": [
+          {
+            "points": [
+              [-3, -2],
+              [5, 4]
+            ],
+            "ends": true
+          }
+        ],
+        "points": [
+          {
+            "at": [-3, -2],
+            "name": "A"
+          },
+          {
+            "at": [5, 4],
+            "name": "B"
+          },
+          {
+            "at": [1, 1],
+            "name": "(1, 1)",
+            "mark": "cross"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "midpoint",
+        "of": ["A", "B"]
+      }
+    },
+    {
+      "ref": "grid-reflection",
+      "type": "mcq",
+      "stem_md": "Triangle $P$ is reflected onto triangle $Q$.\n\nWhat is the equation of the mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each corner of $P$ and its partner on $Q$ are the same distance from the mirror line. The corner $(4, 1)$ goes to $(6, 1)$, so the line is halfway, at $x = 5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [4, 1],
+              [1, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [9, 1],
+              [6, 1],
+              [9, 4]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "solution_figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "x": 5,
+            "name": "x = 5",
+            "style": "mirror"
+          }
+        ],
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [4, 1],
+              [1, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [9, 1],
+              [6, 1],
+              [9, 4]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "reflection",
+        "of": "P",
+        "to": "Q",
+        "line": {
+          "x": 5
+        }
+      }
+    },
+    {
+      "ref": "grid-journey",
+      "type": "numeric",
+      "stem_md": "The graph shows Nour's walk to the library and back.\n\nFor how many minutes did she stay at the library?",
+      "answer_key": {
+        "value": 20,
+        "units": ["minutes", "min", "mins"]
+      },
+      "solution_md": "The flat part of the graph is the time at the library. It runs from $25$ to $45$ minutes, so she stayed $45 - 25 = 20$ minutes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "grid",
+        "title": "Distance from home",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 70,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 2,
+          "step": 0.5,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [25, 1.5],
+              [45, 1.5],
+              [65, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    }
+  ],
+  "bars": [
+    {
+      "ref": "bars-discrete",
+      "type": "numeric",
+      "stem_md": "The frequency diagram shows how many books the students in a class read in the summer.\n\nHow many students are in the class?",
+      "answer_key": {
+        "value": 28
+      },
+      "solution_md": "Add the heights of the bars: $5 + 11 + 8 + 4 = 28$ students.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "bars",
+        "title": "Books read in the summer",
+        "categories": ["0 to 2", "3 to 5", "6 to 8", "9 to 11"],
+        "category_label": "Number of books",
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [5, 11, 8, 4]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "bars-dual",
+      "type": "mcq",
+      "stem_md": "The chart shows the cups of tea and coffee a cafe sold.\n\nOn which day did it sell $15$ more teas than coffees?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Monday"
+        },
+        {
+          "id": "b",
+          "text_md": "Tuesday"
+        },
+        {
+          "id": "c",
+          "text_md": "Wednesday"
+        },
+        {
+          "id": "d",
+          "text_md": "Thursday"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "On Wednesday the tea bar is at $40$ and the coffee bar is at $25$. The difference is $40 - 25 = 15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Drinks sold",
+        "categories": ["Mon", "Tue", "Wed", "Thu"],
+        "y": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Cups"
+        },
+        "series": [
+          {
+            "name": "Tea",
+            "values": [30, 20, 40, 35]
+          },
+          {
+            "name": "Coffee",
+            "values": [25, 30, 25, 45]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Wed"
+      }
+    },
+    {
+      "ref": "bars-misleading",
+      "type": "mcq",
+      "stem_md": "A shop says its sales have \"more than doubled\". It shows this chart.\n\nWhy is the chart misleading?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The vertical axis does not start at 0"
+        },
+        {
+          "id": "b",
+          "text_md": "The bars are the wrong way round"
+        },
+        {
+          "id": "c",
+          "text_md": "There is no title"
+        },
+        {
+          "id": "d",
+          "text_md": "The bars have gaps between them"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The vertical axis starts at $90$, not at $0$, so a small rise from $92$ to $96$ looks very big.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "bars",
+        "title": "Sales are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 90,
+          "max": 98,
+          "step": 2,
+          "label": "Sales",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [92, 96]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      }
+    }
+  ],
+  "frequency": [
+    {
+      "ref": "freq-more-than",
+      "type": "numeric",
+      "stem_md": "The frequency diagram shows the times some runners took to finish a race.\n\nHow many runners took $30$ minutes or more?",
+      "answer_key": {
+        "value": 13
+      },
+      "solution_md": "The bars from $30$ minutes on are $9$ and $4$. So $9 + 4 = 13$ runners.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "frequency",
+        "title": "Race times",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [10, 20, 30, 40, 50],
+        "bars": [3, 12, 9, 4]
+      },
+      "figure_check": {
+        "measure": "frequency_from",
+        "at": 30
+      }
+    },
+    {
+      "ref": "freq-polygon-modal",
+      "type": "mcq",
+      "stem_md": "The frequency polygon shows the masses, $m$ kg, of some parcels. The class intervals are all $2$ kg wide and start at $0$.\n\nWhich is the modal class interval?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0 \\le m < 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2 \\le m < 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4 \\le m < 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6 \\le m < 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The highest point is above $5$ kg. Points are drawn at the midpoint of the class, and $5$ is the midpoint of $4 \\le m < 6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of parcels",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [0, 2, 4, 6, 8, 10],
+        "polygons": [
+          {
+            "values": [3, 8, 14, 10, 5]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "modal_class",
+        "edges": [4, 6]
+      }
+    },
+    {
+      "ref": "freq-polygon-compare",
+      "type": "mcq",
+      "stem_md": "The frequency polygons show the heights of tomato plants grown inside and outside.\n\nWhich sentence is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The plants grown outside are generally taller"
+        },
+        {
+          "id": "b",
+          "text_md": "The plants grown inside are generally taller"
+        },
+        {
+          "id": "c",
+          "text_md": "Both groups have the same modal class"
+        },
+        {
+          "id": "d",
+          "text_md": "More plants grew to over 60 cm outside"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The line for the plants grown inside peaks at $50$ cm. The line for the plants grown outside peaks at $30$ cm. So the plants grown inside are generally taller.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "frequency",
+        "title": "Tomato plants",
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Height (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [0, 20, 40, 60, 80],
+        "polygons": [
+          {
+            "name": "Inside",
+            "values": [2, 5, 10, 3]
+          },
+          {
+            "name": "Outside",
+            "values": [4, 11, 4, 1]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "inside peak > outside peak"
+      }
+    }
+  ],
+  "line": [
+    {
+      "ref": "line-read",
+      "type": "mcq",
+      "stem_md": "The time series graph shows the visitors to a museum.\n\nBetween which two months did the number of visitors rise the most?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "February and March"
+        },
+        {
+          "id": "b",
+          "text_md": "March and April"
+        },
+        {
+          "id": "c",
+          "text_md": "April and May"
+        },
+        {
+          "id": "d",
+          "text_md": "May and June"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "From March to April it went from $500$ to $900$, a rise of $400$. This is the steepest part going up.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 1000,
+          "step": 100,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [300, 400, 500, 900, 800, 1000]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "Mar"
+      }
+    },
+    {
+      "ref": "line-two",
+      "type": "numeric",
+      "stem_md": "The graph shows the temperature in two rooms.\n\nHow many degrees warmer was the kitchen than the bedroom at 14:00?",
+      "answer_key": {
+        "value": 6,
+        "units": ["°C", "degrees", "C"]
+      },
+      "solution_md": "At 14:00 the kitchen was $24$ °C and the bedroom was $18$ °C. The difference is $24 - 18 = 6$ °C.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "line",
+        "title": "Temperature in two rooms",
+        "times": ["08:00", "10:00", "12:00", "14:00", "16:00"],
+        "time_label": "Time",
+        "y": {
+          "min": 12,
+          "max": 26,
+          "step": 2,
+          "label": "Temperature (°C)"
+        },
+        "series": [
+          {
+            "name": "Kitchen",
+            "values": [16, 18, 22, 24, 20]
+          },
+          {
+            "name": "Bedroom",
+            "values": [14, 15, 16, 18, 19]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "difference",
+        "at": "14:00"
+      }
+    },
+    {
+      "ref": "line-trend",
+      "type": "mcq",
+      "stem_md": "The graph shows the value of a laptop.\n\nWhich sentence describes the trend?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It loses the same value each year"
+        },
+        {
+          "id": "b",
+          "text_md": "Its value rises, then falls"
+        },
+        {
+          "id": "c",
+          "text_md": "It loses more value each year"
+        },
+        {
+          "id": "d",
+          "text_md": "Its value falls, but by less each year"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The value goes down every year, but each fall is smaller than the one before: $400$, $200$, $100$ and $50$ dollars.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "line",
+        "title": "Value of a laptop",
+        "times": ["0", "1", "2", "3", "4"],
+        "time_label": "Age (years)",
+        "y": {
+          "min": 0,
+          "max": 900,
+          "step": 100,
+          "label": "Value (dollars)"
+        },
+        "series": [
+          {
+            "values": [850, 450, 250, 150, 100]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "falls 400,200,100,50"
+      }
+    }
+  ],
+  "pie": [
+    {
+      "ref": "pie-number",
+      "type": "numeric",
+      "stem_md": "The pie chart shows how $80$ students travel to school.\n\nHow many students come by bus?",
+      "answer_key": {
+        "value": 32
+      },
+      "solution_md": "The sector for bus is $144^\\circ$. So $\\frac{144}{360} \\times 80 = 32$ students.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "pie",
+        "title": "Travel to school",
+        "sectors": [
+          {
+            "name": "Bus",
+            "value": 144,
+            "show": "angle"
+          },
+          {
+            "name": "Car",
+            "value": 126,
+            "show": "angle"
+          },
+          {
+            "name": "Walk",
+            "value": 90,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "sector_of_total",
+        "of": "Bus",
+        "total": 80
+      }
+    },
+    {
+      "ref": "pie-missing-angle",
+      "type": "numeric",
+      "stem_md": "The pie chart shows the drinks chosen at a party.\n\nWork out the angle marked $x$.",
+      "answer_key": {
+        "value": 110,
+        "units": ["°", "degrees"]
+      },
+      "solution_md": "The angles at the centre add up to $360^\\circ$. So $x = 360 - 160 - 90 = 110$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "pie",
+        "title": "Drinks at a party",
+        "scale": "sketch",
+        "sectors": [
+          {
+            "name": "Water",
+            "value": 160,
+            "show": "angle"
+          },
+          {
+            "name": "Juice",
+            "value": 110,
+            "text": "x"
+          },
+          {
+            "name": "Milk",
+            "value": 90,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "sector_angle",
+        "of": "Juice"
+      }
+    },
+    {
+      "ref": "pie-compare",
+      "type": "mcq",
+      "stem_md": "The pie charts show the books in two libraries. The town library has $1000$ books. The school library has $3000$ books.\n\nWhich library has more story books?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The school library"
+        },
+        {
+          "id": "b",
+          "text_md": "The town library"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same number"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Town: half of $1000$ is $500$. School: a quarter of $3000$ is $750$. The school library has more, even though its sector is smaller.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Town",
+            "figure": {
+              "kind": "pie",
+              "sectors": [
+                {
+                  "name": "Story",
+                  "value": 180,
+                  "show": "angle"
+                },
+                {
+                  "name": "Fact",
+                  "value": 180,
+                  "show": "angle"
+                }
+              ]
+            }
+          },
+          {
+            "label": "School",
+            "figure": {
+              "kind": "pie",
+              "sectors": [
+                {
+                  "name": "Story",
+                  "value": 90,
+                  "show": "angle"
+                },
+                {
+                  "name": "Fact",
+                  "value": 270,
+                  "show": "angle"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3000*90/360 > 1000*180/360"
+      }
+    }
+  ],
+  "scatter": [
+    {
+      "ref": "scatter-type",
+      "type": "mcq",
+      "stem_md": "The scatter graph shows the hours of practice and the scores of nine players.\n\nWhat type of correlation does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Strong positive"
+        },
+        {
+          "id": "b",
+          "text_md": "Weak positive"
+        },
+        {
+          "id": "c",
+          "text_md": "Strong negative"
+        },
+        {
+          "id": "d",
+          "text_md": "No correlation"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "As the hours go up, the scores go up too, and the points lie close to a straight line. This is strong positive correlation.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "scatter",
+        "title": "Practice and scores",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 2,
+          "label": "Practice (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 60,
+          "step": 10,
+          "label": "Score"
+        },
+        "points": [
+          [2, 18],
+          [3, 22],
+          [4, 21],
+          [5, 30],
+          [6, 33],
+          [7, 34],
+          [8, 42],
+          [9, 44],
+          [10, 50]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "positive",
+        "at_least": 0.9
+      }
+    },
+    {
+      "ref": "scatter-estimate",
+      "type": "numeric",
+      "stem_md": "The line of best fit is drawn on the scatter graph.\n\nUse it to estimate the number of ice creams sold when the temperature is $30$ °C.",
+      "answer_key": {
+        "value": 60,
+        "tolerance": {
+          "abs": 3
+        }
+      },
+      "solution_md": "Go up from $30$ °C to the line, then across. The line is at $60$ ice creams.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "scatter",
+        "title": "Ice creams sold",
+        "x": {
+          "min": 20,
+          "max": 36,
+          "step": 2,
+          "label": "Temperature (°C)"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Ice creams sold"
+        },
+        "points": [
+          [21, 12],
+          [22, 22],
+          [24, 28],
+          [25, 39],
+          [27, 42],
+          [28, 54],
+          [31, 63],
+          [33, 78],
+          [34, 77]
+        ],
+        "lines": [
+          {
+            "from": [20, 10],
+            "to": [36, 90]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "line_at",
+        "x": 30
+      }
+    },
+    {
+      "ref": "scatter-outlier",
+      "type": "exact",
+      "stem_md": "The scatter graph shows the age and the price of ten used bikes. One bike does not fit the pattern.\n\nHow old is this bike? Give your answer in years.",
+      "answer_key": {
+        "accepted": ["8", "8 years"]
+      },
+      "solution_md": "The points go down from left to right. The point at $8$ years and $180$ dollars is far above the others, so this bike is $8$ years old.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "scatter",
+        "title": "Used bikes",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Age (years)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Price (dollars)"
+        },
+        "points": [
+          [1, 170],
+          [2, 155],
+          [2, 140],
+          [3, 135],
+          [4, 110],
+          [5, 100],
+          [6, 85],
+          [7, 60],
+          [8, 180],
+          [9, 35]
+        ]
+      },
+      "figure_check": {
+        "measure": "furthest_from_line",
+        "x": 8
+      },
+      "figure_reads_answer": true
+    }
+  ],
+  "stem": [
+    {
+      "ref": "stem-median",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the ages of $11$ people in a chess club.\n\nWhat is the median age?",
+      "answer_key": {
+        "value": 27,
+        "units": ["years"]
+      },
+      "solution_md": "There are $11$ ages, so the median is the $6$th. Counting along the leaves: $12, 15, 19, 23, 24, 27$. The median is $27$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "stem",
+        "title": "Ages in a chess club",
+        "stems": [1, 2, 3, 4],
+        "right": [[2, 5, 9], [3, 4, 7, 8], [1, 1, 6], [0]],
+        "key": {
+          "stem": 1,
+          "leaf": 2,
+          "means": "12 years"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      }
+    },
+    {
+      "ref": "stem-range",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the lengths of some leaves.\n\nWork out the range.",
+      "answer_key": {
+        "value": 2.8,
+        "units": ["cm"]
+      },
+      "solution_md": "The longest leaf is $6.1$ cm and the shortest is $3.3$ cm. The range is $6.1 - 3.3 = 2.8$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "stem",
+        "title": "Lengths of leaves",
+        "stems": [3, 4, 5, 6],
+        "right": [
+          [3, 8],
+          [0, 2, 2, 7],
+          [1, 5, 6],
+          [0, 1]
+        ],
+        "key": {
+          "stem": 3,
+          "leaf": 3,
+          "means": "3.3 cm"
+        }
+      },
+      "figure_check": {
+        "measure": "range"
+      }
+    },
+    {
+      "ref": "stem-back-to-back",
+      "type": "mcq",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the test marks of two classes.\n\nWhich class has the higher median?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Class 8A"
+        },
+        {
+          "id": "b",
+          "text_md": "Class 8B"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Each class has $9$ marks, so the median is the $5$th. For 8A it is $26$. For 8B it is $33$. Class 8B has the higher median.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [1, 2, 3, 4],
+        "left": [[4, 7], [0, 3, 6, 8], [1, 5], [2]],
+        "right": [[9], [2, 8], [0, 3, 5, 7], [1, 4]],
+        "left_name": "Class 8A",
+        "right_name": "Class 8B",
+        "key": {
+          "stem": 1,
+          "leaf": 9,
+          "means": "19"
+        },
+        "left_key": {
+          "stem": 1,
+          "leaf": 4,
+          "means": "14"
+        }
+      },
+      "figure_check": {
+        "by_eye": "median(right) > median(left)"
+      }
+    }
+  ],
+  "table": [
+    {
+      "ref": "table-two-way",
+      "type": "numeric",
+      "stem_md": "The two-way table shows the pets of $60$ students. Some numbers are missing.\n\nHow many Year 9 students have a cat?",
+      "answer_key": {
+        "value": 14
+      },
+      "solution_md": "There are $60 - 33 = 27$ students in Year 9. $13$ of them have a dog, so $27 - 13 = 14$ have a cat.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Dog", "Cat", "Total"],
+          ["Year 8", "18", "15", "33"],
+          ["Year 9", "13", null, null],
+          ["Total", "31", "29", "60"]
+        ]
+      },
+      "figure_check": {
+        "measure": "cell",
+        "row": 2,
+        "column": 2
+      }
+    },
+    {
+      "ref": "table-grouped-mean",
+      "type": "numeric",
+      "stem_md": "The table shows the times, $t$ minutes, that $20$ students took to do a puzzle.\n\nWork out an estimate of the mean time.",
+      "answer_key": {
+        "value": 8,
+        "units": ["minutes", "min"]
+      },
+      "solution_md": "Use the midpoints $2.5$, $7.5$ and $12.5$. The total is $6 \\times 2.5 + 6 \\times 7.5 + 8 \\times 12.5 = 15 + 45 + 100 = 160$. The mean is $160 \\div 20 = 8$ minutes.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (minutes)", "Frequency"],
+          ["0 ≤ t < 5", "6"],
+          ["5 ≤ t < 10", "6"],
+          ["10 ≤ t < 15", "8"]
+        ]
+      },
+      "figure_check": {
+        "measure": "grouped_mean"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "table-sample-space",
+      "type": "exact",
+      "stem_md": "Two fair spinners are each numbered $1$ to $4$. Both are spun and the scores are added. The table shows the possible totals.\n\nWhat is the probability that the total is $5$?",
+      "answer_key": {
+        "accepted": ["4/16", "1/4", "0.25", "25%"]
+      },
+      "solution_md": "There are $16$ equally likely totals. $5$ appears $4$ times. The probability is $\\frac{4}{16} = \\frac{1}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4"],
+          ["1", "2", "3", "4", "5"],
+          ["2", "3", "4", "5", "6"],
+          ["3", "4", "5", "6", "7"],
+          ["4", "5", "6", "7", "8"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "5"
+      }
+    }
+  ],
+  "number_line": [
+    {
+      "ref": "nl-inequality",
+      "type": "mcq",
+      "stem_md": "Which inequality does the number line show?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-2 \\le x \\le 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2 \\le x < 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2 < x \\le 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-2 < x < 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The circle at $-2$ is open, so $-2$ is not included. The circle at $3$ is closed, so $3$ is included. The inequality is $-2 < x \\le 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -2,
+              "included": false
+            },
+            "to": {
+              "at": 3,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "range": {
+          "from": -2,
+          "from_included": false,
+          "to": 3,
+          "to_included": true
+        }
+      }
+    },
+    {
+      "ref": "nl-smallest",
+      "type": "numeric",
+      "stem_md": "The number line shows the values of $x$.\n\nWhat is the smallest integer that $x$ can be?",
+      "answer_key": {
+        "value": -15
+      },
+      "solution_md": "The open circle is at $-16$, so $-16$ is not included. The next integer is $-15$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -20,
+          "max": 0,
+          "step": 2
+        },
+        "label_every": 2,
+        "ranges": [
+          {
+            "from": {
+              "at": -16,
+              "included": false
+            },
+            "to": null
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "smallest_integer"
+      }
+    },
+    {
+      "ref": "nl-read",
+      "type": "numeric",
+      "stem_md": "What number is at the point marked $P$?",
+      "answer_key": {
+        "value": 3.6
+      },
+      "solution_md": "There are $5$ spaces from $3$ to $4$, so each space is $0.2$. $P$ is $3$ spaces after $3$, so it is at $3.6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": 2,
+          "max": 5,
+          "step": 0.2
+        },
+        "label_every": 5,
+        "points": [
+          {
+            "at": 3.6,
+            "name": "P"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "point",
+        "of": "P"
+      },
+      "figure_reads_answer": true
+    }
+  ],
+  "shape": [
+    {
+      "ref": "shape-trapezium",
+      "type": "numeric",
+      "stem_md": "Work out the area of the trapezium.",
+      "answer_key": {
+        "value": 45,
+        "units": ["cm²", "cm^2"]
+      },
+      "solution_md": "Area $= \\frac{1}{2} \\times (6 + 12) \\times 5 = \\frac{1}{2} \\times 18 \\times 5 = 45$ cm².",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 6,
+            "height": 5,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "shape-exterior",
+      "type": "numeric",
+      "stem_md": "$ABD$ is a straight line. $AC = BC$.\n\nWork out the size of angle $x$.",
+      "answer_key": {
+        "value": 110,
+        "units": ["°", "degrees"]
+      },
+      "solution_md": "$AC = BC$, so angle $ABC$ is also $70^\\circ$. Angles on a straight line add up to $180^\\circ$, so $x = 180 - 70 = 110$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 70,
+              "right_angle": 70
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.55
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "shape-compound",
+      "type": "numeric",
+      "stem_md": "The shape is a rectangle with a circle cut out.\n\nWork out the shaded area. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 51.7,
+        "tolerance": {
+          "abs": 0.05
+        },
+        "units": ["cm²", "cm^2"]
+      },
+      "solution_md": "Rectangle: $10 \\times 8 = 80$ cm². Circle: $\\pi \\times 3^2 = 28.27...$ cm². Shaded area: $80 - 28.27... = 51.7$ cm².",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 10,
+            "height": 8,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [5, 4],
+            "radius": 3,
+            "fill": "cut"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "BC",
+            "arrows": true
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "ref": "lines-alternate",
+      "type": "numeric",
+      "stem_md": "Work out the size of angle $y$. The two lines with arrows are parallel.",
+      "answer_key": {
+        "value": 64,
+        "units": ["°", "degrees"]
+      },
+      "solution_md": "$y$ and the $64^\\circ$ angle are alternate angles between parallel lines, so they are equal. $y = 64$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 64,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "below_left"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "y"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "y"
+      }
+    },
+    {
+      "ref": "lines-corresponding",
+      "type": "mcq",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is corresponding to angle $b$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$d$"
+        },
+        {
+          "id": "b",
+          "text_md": "$f$"
+        },
+        {
+          "id": "c",
+          "text_md": "$g$"
+        },
+        {
+          "id": "d",
+          "text_md": "$h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Corresponding angles are in the same place at each crossing. $b$ is above the first line and to the right of the line that crosses. $f$ is in the same place at the second line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 58,
+          "turn": -18,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "corresponding",
+        "of": ["b", "f"]
+      }
+    },
+    {
+      "ref": "lines-point",
+      "type": "numeric",
+      "stem_md": "Work out the size of angle $x$.",
+      "answer_key": {
+        "value": 125,
+        "units": ["°", "degrees"]
+      },
+      "solution_md": "Angles around a point add up to $360^\\circ$. So $x = 360 - 90 - 80 - 65 = 125$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "point",
+          "angles": [
+            {
+              "size": 90
+            },
+            {
+              "size": 80
+            },
+            {
+              "size": 125,
+              "text": "x"
+            },
+            {
+              "size": 65
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      }
+    }
+  ],
+  "bearings": [
+    {
+      "ref": "bearing-write",
+      "type": "numeric",
+      "stem_md": "The angle at $A$ is measured clockwise from north.\n\nWrite down the bearing of $B$ from $A$ as a three-figure bearing.",
+      "answer_key": {
+        "value": 72,
+        "kind": "bearing"
+      },
+      "solution_md": "The angle clockwise from north is $72^\\circ$. A bearing has three figures, so it is $072^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "bearings",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 72,
+            "distance": 5
+          }
+        ],
+        "north": ["A"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B",
+            "text": "72°"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "A",
+        "to": "B"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bearing-back",
+      "type": "numeric",
+      "stem_md": "The bearing of $B$ from $A$ is $115^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "answer_key": {
+        "value": 295,
+        "kind": "bearing"
+      },
+      "solution_md": "The north lines are parallel. To look back along the same line you turn $180^\\circ$: $115 + 180 = 295$. The bearing is $295^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 115,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "bearing-journey",
+      "type": "mcq",
+      "stem_md": "A boat sails from the harbour to an island, then to a lighthouse, as the diagram shows.\n\nHow far does it sail altogether?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "2 km"
+        },
+        {
+          "id": "b",
+          "text_md": "10 km"
+        },
+        {
+          "id": "c",
+          "text_md": "12 km"
+        },
+        {
+          "id": "d",
+          "text_md": "14 km"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The boat sails $8$ km and then $6$ km. $8 + 6 = 14$ km.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "bearings",
+        "unit": "km",
+        "start": "Harbour",
+        "legs": [
+          {
+            "from": "Harbour",
+            "to": "Island",
+            "bearing": 60,
+            "distance": 8,
+            "show_distance": true
+          },
+          {
+            "from": "Island",
+            "to": "Lighthouse",
+            "bearing": 150,
+            "distance": 6,
+            "show_distance": true
+          }
+        ],
+        "north": ["Harbour", "Island"],
+        "angles": [
+          {
+            "at": "Harbour",
+            "to": "Island"
+          },
+          {
+            "at": "Island",
+            "to": "Lighthouse"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "distance_total"
+      }
+    }
+  ],
+  "solid": [
+    {
+      "ref": "solid-prism-volume",
+      "type": "numeric",
+      "stem_md": "Work out the volume of the triangular prism.",
+      "answer_key": {
+        "value": 120,
+        "units": ["cm³", "cm^3"]
+      },
+      "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 6 \\times 4 = 12$ cm². Volume: $12 \\times 10 = 120$ cm³.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 4,
+          "apex": 3,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "solid-cylinder-volume",
+      "type": "numeric",
+      "stem_md": "Work out the volume of the cylinder. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 565.5,
+        "tolerance": {
+          "abs": 0.05
+        },
+        "units": ["cm³", "cm^3"]
+      },
+      "solution_md": "Area of the circle: $\\pi \\times 5^2 = 78.53...$ cm². Volume: $78.53... \\times 7.2 = 565.5$ cm³.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 7.2
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "solid-compound-prism",
+      "type": "numeric",
+      "stem_md": "The diagram shows an L-shaped prism.\n\nWork out its volume.",
+      "answer_key": {
+        "value": 160,
+        "units": ["cm³", "cm^3"]
+      },
+      "solution_md": "Cut the L into two rectangles: $2 \\times 6 = 12$ cm² and $4 \\times 2 = 8$ cm². The cross-section is $20$ cm². Volume: $20 \\times 8 = 160$ cm³.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [6, 0],
+            [6, 2],
+            [2, 2],
+            [2, 6],
+            [0, 6]
+          ],
+          "length": 8,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 5
+            },
+            {
+              "side": 4
+            },
+            {
+              "side": 1
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    }
+  ],
+  "net": [
+    {
+      "ref": "net-which-cube",
+      "type": "mcq",
+      "stem_md": "Which of these nets folds up to make a cube?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A"
+        },
+        {
+          "id": "b",
+          "text_md": "B"
+        },
+        {
+          "id": "c",
+          "text_md": "C"
+        },
+        {
+          "id": "d",
+          "text_md": "D"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Net C has a row of four squares, which wrap around, and one square on each side of the row for the top and the bottom. In the others, two squares land on top of each other.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "panels": [
+          {
+            "label": "A",
+            "figure": {
+              "kind": "net",
+              "net": {
+                "form": "squares",
+                "rows": ["###", "###"]
+              }
+            }
+          },
+          {
+            "label": "B",
+            "figure": {
+              "kind": "net",
+              "net": {
+                "form": "squares",
+                "rows": ["##..", "####"]
+              }
+            }
+          },
+          {
+            "label": "C",
+            "figure": {
+              "kind": "net",
+              "net": {
+                "form": "squares",
+                "rows": ["#...", "####", "..#."]
+              }
+            }
+          },
+          {
+            "label": "D",
+            "figure": {
+              "kind": "net",
+              "net": {
+                "form": "squares",
+                "rows": ["#####", "..#.."]
+              }
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "folds_to_cube": "C"
+      }
+    },
+    {
+      "ref": "net-prism-surface",
+      "type": "numeric",
+      "stem_md": "The diagram shows the net of a triangular prism.\n\nWork out the surface area of the prism.",
+      "answer_key": {
+        "value": 136,
+        "units": ["cm²", "cm^2"]
+      },
+      "solution_md": "Rectangles: $6 \\times 7 = 42$, $5 \\times 7 = 35$ and $5 \\times 7 = 35$. Triangles: $\\frac{1}{2} \\times 6 \\times 4 = 12$ each. Total: $42 + 35 + 35 + 12 + 12 = 136$ cm².",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 4,
+          "apex": 3,
+          "length": 7
+        },
+        "show": {
+          "length": true,
+          "base": true,
+          "slope": true
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "net-cylinder-length",
+      "type": "numeric",
+      "stem_md": "The diagram shows the net of a cylinder with radius $3$ cm.\n\nWork out the length marked $x$. Give your answer correct to $1$ decimal place.",
+      "answer_key": {
+        "value": 18.8,
+        "tolerance": {
+          "abs": 0.05
+        },
+        "units": ["cm"]
+      },
+      "solution_md": "The rectangle wraps around the circle, so $x$ is the circumference: $2 \\times \\pi \\times 3 = 18.8$ cm.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "cylinder",
+          "radius": 3,
+          "height": 5
+        },
+        "show": {
+          "radius": true,
+          "height": true,
+          "across": "x"
+        }
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "across"
+      }
+    }
+  ],
+  "views": [
+    {
+      "ref": "views-front",
+      "type": "mcq",
+      "stem_md": "The shape is made from cubes.\n\nWhich diagram shows its front elevation?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A"
+        },
+        {
+          "id": "b",
+          "text_md": "B"
+        },
+        {
+          "id": "c",
+          "text_md": "C"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "From the front you see three columns. The first is $2$ cubes high and the other two are $1$ cube high.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "panels": [
+          {
+            "label": "The shape",
+            "figure": {
+              "kind": "solid",
+              "solid": {
+                "form": "cubes",
+                "heights": [
+                  [2, 1, 1],
+                  [1, 0, 0]
+                ]
+              }
+            }
+          },
+          {
+            "label": "A",
+            "figure": {
+              "kind": "views",
+              "heights": [
+                [2, 1, 1],
+                [1, 0, 0]
+              ],
+              "show": ["plan"],
+              "names": false
+            }
+          },
+          {
+            "label": "B",
+            "figure": {
+              "kind": "views",
+              "heights": [
+                [2, 1, 1],
+                [1, 0, 0]
+              ],
+              "show": ["front"],
+              "names": false
+            }
+          },
+          {
+            "label": "C",
+            "figure": {
+              "kind": "views",
+              "heights": [
+                [2, 1, 1],
+                [1, 0, 0]
+              ],
+              "show": ["side"],
+              "names": false
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "view": "front",
+        "panel": "B"
+      }
+    },
+    {
+      "ref": "views-count",
+      "type": "numeric",
+      "stem_md": "The diagrams show the plan, the front elevation and the side elevation of a shape made from cubes.\n\nHow many cubes are in the shape?",
+      "answer_key": {
+        "value": 5
+      },
+      "solution_md": "The plan shows $4$ cubes on the bottom layer. The front and the side show one more cube on top, at the back left. That is $4 + 1 = 5$ cubes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "views",
+        "heights": [
+          [2, 1],
+          [1, 1]
+        ],
+        "show": ["plan", "front", "side"]
+      },
+      "figure_check": {
+        "measure": "cubes_only_one_answer"
+      }
+    },
+    {
+      "ref": "views-build",
+      "type": "numeric",
+      "stem_md": "The shape is made from cubes with sides of $1$ cm. No cubes are hidden.\n\nHow many squares are in its plan view?",
+      "answer_key": {
+        "value": 4
+      },
+      "solution_md": "The plan is the view from above. You see one square for each tower, and there are $4$ towers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [
+            [3, 1, 1],
+            [1, 0, 0]
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "plan_squares"
+      }
+    }
+  ],
+  "tree": [
+    {
+      "ref": "tree-factor",
+      "type": "numeric",
+      "stem_md": "The diagram shows a factor tree for $84$.\n\nWhat number goes in the empty circle?",
+      "answer_key": {
+        "value": 7
+      },
+      "solution_md": "$84 = 4 \\times 21$ and $21 = 3 \\times 7$. The missing number is $7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "factor",
+          "root": 84,
+          "splits": [
+            {
+              "of": "",
+              "into": [4, 21]
+            },
+            {
+              "of": "L",
+              "into": [2, 2]
+            },
+            {
+              "of": "R",
+              "into": [3, null]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "factor_tree_gap"
+      }
+    },
+    {
+      "ref": "tree-coins",
+      "type": "exact",
+      "stem_md": "A coin is thrown and then a spinner with the letters $A$, $B$ and $C$ is spun. The tree diagram shows the outcomes. All of them are equally likely.\n\nWhat is the probability of a head and the letter $B$?",
+      "answer_key": {
+        "accepted": ["1/6"]
+      },
+      "solution_md": "There are $6$ equally likely outcomes. Only one is a head and $B$. The probability is $\\frac{1}{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Coin", "Spinner"],
+          "branches": [
+            {
+              "text": "Head",
+              "next": [
+                {
+                  "text": "A"
+                },
+                {
+                  "text": "B"
+                },
+                {
+                  "text": "C"
+                }
+              ]
+            },
+            {
+              "text": "Tail",
+              "next": [
+                {
+                  "text": "A"
+                },
+                {
+                  "text": "B"
+                },
+                {
+                  "text": "C"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "outcome_share",
+        "of": ["Head", "B"]
+      }
+    },
+    {
+      "ref": "tree-probability",
+      "type": "numeric",
+      "stem_md": "The tree diagram shows the chance that a bus is late on two days.\n\nWork out the probability that it is late on both days.",
+      "answer_key": {
+        "value": 0.06,
+        "allow_fraction": true
+      },
+      "solution_md": "Multiply along the branches: $0.2 \\times 0.3 = 0.06$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Monday", "Tuesday"],
+          "branches": [
+            {
+              "text": "Late",
+              "chance": "0.2",
+              "next": [
+                {
+                  "text": "Late",
+                  "chance": "0.3"
+                },
+                {
+                  "text": "On time",
+                  "chance": "0.7"
+                }
+              ]
+            },
+            {
+              "text": "On time",
+              "chance": "0.8",
+              "next": [
+                {
+                  "text": "Late",
+                  "chance": "0.3"
+                },
+                {
+                  "text": "On time",
+                  "chance": "0.7"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "path_probability",
+        "of": ["Late", "Late"]
+      }
+    }
+  ],
+  "machine": [
+    {
+      "ref": "machine-output",
+      "type": "numeric",
+      "stem_md": "The input is $x = 7$.\n\nWhat is the output $y$?",
+      "answer_key": {
+        "value": 16
+      },
+      "solution_md": "$7 \\times 3 = 21$, then $21 - 5 = 16$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 3", "− 5"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": 7
+      }
+    },
+    {
+      "ref": "machine-inverse",
+      "type": "numeric",
+      "stem_md": "This is the inverse function machine. It starts with $y$ on the right.\n\nWork out $x$ when $y = 18$.",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "Start with $18$. $18 + 6 = 24$, then $24 \\div 8 = 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "y",
+          "steps": ["+ 6", "÷ 8"],
+          "output": "x",
+          "reverse": true
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": 18
+      }
+    },
+    {
+      "ref": "machine-mapping",
+      "type": "mcq",
+      "stem_md": "The mapping diagram shows a function.\n\nWhich equation is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x + 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x + 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x + 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$0$ goes to $1$, $1$ goes to $3$, $2$ goes to $5$ and $4$ goes to $9$. Each output is double the input, plus $1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "mapping",
+          "from": 0,
+          "to": 10,
+          "m": 2,
+          "c": 1,
+          "arrows": [0, 1, 2, 4]
+        }
+      },
+      "figure_check": {
+        "function": {
+          "m": 2,
+          "c": 1
+        }
+      }
+    }
+  ],
+  "spinner": [
+    {
+      "ref": "spinner-fair",
+      "type": "exact",
+      "stem_md": "The spinner has equal sectors.\n\nWhat is the probability that it lands on an even number?",
+      "answer_key": {
+        "accepted": ["3/8", "0.375", "37.5%"]
+      },
+      "solution_md": "$3$ of the $8$ sectors have an even number: $2$, $4$ and $6$. The probability is $\\frac{3}{8}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "spinner",
+        "sectors": [
+          {
+            "name": "1"
+          },
+          {
+            "name": "2"
+          },
+          {
+            "name": "3"
+          },
+          {
+            "name": "4"
+          },
+          {
+            "name": "5"
+          },
+          {
+            "name": "6"
+          },
+          {
+            "name": "7"
+          },
+          {
+            "name": "1"
+          }
+        ],
+        "pointer": 2
+      },
+      "figure_check": {
+        "measure": "share_of_sectors",
+        "names": ["2", "4", "6"]
+      }
+    },
+    {
+      "ref": "spinner-expected",
+      "type": "numeric",
+      "stem_md": "The white sector is half of the spinner. The red and blue sectors are the same size.\n\nThe spinner is spun $200$ times. How many times do you expect it to land on red?",
+      "answer_key": {
+        "value": 50,
+        "units": ["times"]
+      },
+      "solution_md": "Red and blue share the other half, so red is $\\frac{1}{4}$ of the spinner. $\\frac{1}{4} \\times 200 = 50$ times.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "spinner",
+        "sectors": [
+          {
+            "name": "Red"
+          },
+          {
+            "name": "White",
+            "share": 2
+          },
+          {
+            "name": "Blue"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_sectors",
+        "names": ["Red"],
+        "times": 200
+      }
+    },
+    {
+      "ref": "spinner-two",
+      "type": "numeric",
+      "stem_md": "Both spinners are spun and the two numbers are added.\n\nHow many different pairs of numbers give a total of $5$?",
+      "answer_key": {
+        "value": 3
+      },
+      "solution_md": "The pairs are $1$ and $4$, $2$ and $3$, $3$ and $2$. That is $3$ pairs.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "panels": [
+          {
+            "label": "First spinner",
+            "figure": {
+              "kind": "spinner",
+              "sectors": [
+                {
+                  "name": "1"
+                },
+                {
+                  "name": "2"
+                },
+                {
+                  "name": "3"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Second spinner",
+            "figure": {
+              "kind": "spinner",
+              "sectors": [
+                {
+                  "name": "1"
+                },
+                {
+                  "name": "2"
+                },
+                {
+                  "name": "3"
+                },
+                {
+                  "name": "4"
+                }
+              ],
+              "pointer": 1
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "pairs_with_sum",
+        "value": 5
+      },
+      "figure_reads_answer": true
+    }
+  ],
+  "bricks": [
+    {
+      "ref": "bricks-integers",
+      "type": "numeric",
+      "stem_md": "The number in each brick is the sum of the two bricks below it.\n\nWhat number goes in the top brick?",
+      "answer_key": {
+        "value": -1
+      },
+      "solution_md": "The middle row is $-7 + 4 = -3$ and $4 + (-2) = 2$. The top brick is $-3 + 2 = -1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "bricks",
+        "rule": "add",
+        "rows": [[null], [null, null], ["−7", "4", "−2"]]
+      },
+      "figure_check": {
+        "measure": "brick",
+        "row": 0,
+        "column": 0
+      }
+    },
+    {
+      "ref": "bricks-fractions",
+      "type": "exact",
+      "stem_md": "The number in each brick is the sum of the two bricks below it.\n\nWhat number goes in the empty brick at the bottom?",
+      "answer_key": {
+        "accepted": ["1 1/4", "5/4", "1.25"]
+      },
+      "solution_md": "The missing brick and $2\\frac{1}{2}$ add up to $3\\frac{3}{4}$. So it is $3\\frac{3}{4} - 2\\frac{1}{2} = 1\\frac{1}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "bricks",
+        "rule": "add",
+        "rows": [["3 3/4"], ["2 1/2", null]]
+      },
+      "figure_check": {
+        "measure": "brick",
+        "row": 1,
+        "column": 1
+      }
+    },
+    {
+      "ref": "bricks-decimals",
+      "type": "numeric",
+      "stem_md": "The number in each brick is the product of the two bricks below it.\n\nWhat number goes in the top brick?",
+      "answer_key": {
+        "value": 0.18
+      },
+      "solution_md": "The middle row is $0.3 \\times 2 = 0.6$ and $2 \\times 0.15 = 0.3$. The top brick is $0.6 \\times 0.3 = 0.18$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["figure"],
+      "figure": {
+        "kind": "bricks",
+        "rule": "multiply",
+        "rows": [[null], [null, null], ["0.3", "2", "0.15"]]
+      },
+      "figure_check": {
+        "measure": "brick",
+        "row": 0,
+        "column": 0
+      }
+    }
+  ]
+}
