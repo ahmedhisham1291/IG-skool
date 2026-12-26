@@ -66,6 +66,7 @@ jobs:
           "$RUNNER_TEMP/actionlint" -shellcheck=
           DRY_RUN=1 PANEL_URL=https://panel.example.com ADMIN_EMAIL=admin@example.com \
             bash scripts/test-env/configure.sh
+          bash scripts/test-env/configure.test.sh
           # The test server deploy: migrations, then every function, and nothing else.
           bash scripts/test-env/deploy.test.sh
           # The production script (W54): its guards and strict settings, in its dry run.
