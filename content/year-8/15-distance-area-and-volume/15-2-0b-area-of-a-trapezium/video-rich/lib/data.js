@@ -37,27 +37,23 @@
     [23, 4],
     [3, 4],
   ]);
-  const roll = { covers: 5, need: stage.area / 5 };
-  const shade = trap(6, 9, 8);
-  const missing = { a: 8, b: 10, area: 63, half: (8 + 10) / 2 };
-  missing.h = missing.area / missing.half;
+  const shade = trap(5, 9, 6);
+  const garden = trap(4, 10, 8, 0); // one side upright; the sloping side is 10 too
   const wrong = { noHalf: stage.sum * stage.h, product: 0.5 * stage.a * stage.b * stage.h };
   const partA = trap(5, 13, 6, 0); // one side upright, one sloping
-  const partB = { a: 4, b: 7, area: 44, half: (4 + 7) / 2 };
-  partB.h = partB.area / partB.half;
-  const partC = { ...trap(9, 11, 7), price: 30 };
-  partC.cost = partC.area * partC.price;
+  const partB = { base: 15, h: 8, both: 15 * 8, one: (15 * 8) / 2 };
+  const partC = { par: { base: 8, h: 5, area: 8 * 5 }, trap: trap(6, 12, 5) };
+  partC.diff = partC.trap.area - partC.par.area;
 
   if (stage.sum !== 20 || stage.slope !== 5 || stage.area !== 40) fail('1/2 x 20 x 4 = 40');
   if (big !== 52 || small !== 28 || !(small < stage.area && stage.area < big)) fail('28, 40, 52');
   if (pair !== 80 || pair !== 2 * stage.area || wrong.noHalf !== pair) fail('two stages: 80');
-  if (roll.need !== 8) fail('40 / 5 = 8 rolls');
-  if (shade.sum !== 15 || shade.sum / 2 !== 7.5 || shade.h / 2 !== 4 || shade.area !== 60)
-    fail('15 x 4 = 60');
-  if (missing.half !== 9 || missing.h !== 7) fail('63 / 9 = 7');
+  if (shade.sum !== 14 || shade.area !== 42) fail('7 x 6 = 42');
+  if (garden.sum !== 14 || garden.slope !== 10 || garden.area !== 56) fail('7 x 8 = 56');
   if (wrong.product !== 182 || !(wrong.product > big)) fail('1/2 x 7 x 13 x 4 = 182');
   if (partA.sum !== 18 || partA.slope !== 10 || partA.area !== 54) fail('9 x 6 = 54');
-  if (partB.half !== 5.5 || partB.h !== 8) fail('44 / 5.5 = 8');
-  if (partC.sum !== 20 || partC.area !== 70 || partC.cost !== 2100) fail('70 x 30 = 2100');
-  root.D = { stage, big, small, pair, roll, shade, missing, wrong, partA, partB, partC };
+  if (partB.both !== 120 || partB.one !== 60) fail('half of 120 = 60');
+  if (partC.par.area !== 40 || partC.trap.sum !== 18 || partC.trap.area !== 45 || partC.diff !== 5)
+    fail('45 - 40 = 5');
+  root.D = { stage, big, small, pair, shade, garden, wrong, partA, partB, partC };
 })(typeof window !== 'undefined' ? window : globalThis);
