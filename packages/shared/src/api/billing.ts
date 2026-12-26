@@ -2,8 +2,8 @@
 // While app_settings.free_period is true every answer here is "open" and nothing is required.
 import { z } from 'zod';
 
-/** Pro 3 is the highest level: a family pays for at most 3 kids. */
-export const MAX_PRO_LEVEL = 3;
+/** A plan's level is its number of seats: Pro for 1 to 10 kids (docs/adr/0127). */
+export const MAX_PRO_LEVEL = 10;
 
 /** `trial` is a free week given before 26 December 2026: it runs to its end, no new one is given (adr 0127). */
 export const KID_ACCESS_KINDS = ['trial', 'pro', 'grant', 'none'] as const;
@@ -18,12 +18,16 @@ export const familyKidFacts = z.object({
   created_at: timestamp,
   access: z.enum(KID_ACCESS_KINDS),
   access_ends_at: timestamp.nullable(),
+  /** Whether the kid holds a seat of the family's plan. */
+  seat: z.boolean(),
 });
 
 /** family_billing_state() in SQL. */
 export const familyBillingFacts = z.object({
   free_period: z.boolean(),
   max_kids: z.number().int().min(1),
+  /** Seats that may still be taken from a kid and given to another in these 30 days. */
+  moves_left: z.number().int().min(0),
   subscription: z
     .object({
       level: z.number().int().min(1).max(MAX_PRO_LEVEL),
@@ -33,6 +37,9 @@ export const familyBillingFacts = z.object({
       current_period_end: timestamp.nullable(),
       grace_ends_at: timestamp.nullable(),
       pending_level: z.number().int().nullable(),
+      pending_interval: z.enum(['month', 'year']).nullable(),
+      /** The kids who keep Pro after a change that waits for the renewal. */
+      pending_kid_ids: z.array(z.uuid()).nullable(),
       auto_renew: z.boolean(),
     })
     .nullable(),
@@ -43,12 +50,6 @@ export type FamilyBillingFacts = z.infer<typeof familyBillingFacts>;
 /** The family's live Pro level; 0 when it is not paying. */
 export function liveLevel(facts: FamilyBillingFacts): number {
   return facts.subscription?.level ?? 0;
-}
-
-/** The level a family of `kids` kids must hold; null above Pro 3 (it must delete profiles first). */
-export function levelNeeded(kids: number): number | null {
-  if (kids <= 0) return 0;
-  return kids <= MAX_PRO_LEVEL ? kids : null;
 }
 
 // billing-grant ----------------------------------------------------------------------------------
@@ -88,9 +89,12 @@ export const parentBillingState = z.object({
   route: z.string().nullable(),
   status: z.string().nullable(),
   renews_at: timestamp.nullable(),
+  billing_interval: z.enum(['month', 'year']).nullable(),
+  /** False once the plan is cancelled: it ends at `renews_at`. */
+  auto_renew: z.boolean(),
   pending_level: z.number().int().nullable(),
-  /** The level the family's kids need now; null above Pro 3. */
-  level_needed: z.number().int().min(0).max(MAX_PRO_LEVEL).nullable(),
+  pending_interval: z.enum(['month', 'year']).nullable(),
+  moves_left: z.number().int().min(0),
   max_kids: z.number().int().min(1),
   kids: z.array(
     z.object({
@@ -98,6 +102,9 @@ export const parentBillingState = z.object({
       first_name: z.string().nullable(),
       access: z.enum(KID_ACCESS_KINDS),
       open: z.boolean(),
+      seat: z.boolean(),
+      /** Whether the kid has a seat after the waiting change; null when none waits. */
+      seat_after: z.boolean().nullable(),
       access_ends_at: timestamp.nullable(),
     }),
   ),
@@ -121,14 +128,19 @@ export function parentStateFrom(facts: FamilyBillingFacts): ParentBillingState {
     route: sub?.provider ?? null,
     status: sub?.status ?? null,
     renews_at: sub?.current_period_end ?? null,
+    billing_interval: sub?.billing_interval ?? null,
+    auto_renew: sub?.auto_renew ?? false,
     pending_level: sub?.pending_level ?? null,
-    level_needed: levelNeeded(facts.kids.length),
+    pending_interval: sub?.pending_interval ?? null,
+    moves_left: facts.moves_left,
     max_kids: facts.max_kids,
     kids: facts.kids.map((k) => ({
       id: k.id,
       first_name: k.first_name,
       access: k.access,
       open: facts.free_period || k.access !== 'none',
+      seat: k.seat,
+      seat_after: sub?.pending_kid_ids ? sub.pending_kid_ids.includes(k.id) : null,
       access_ends_at: k.access_ends_at,
     })),
   };

@@ -3,7 +3,7 @@
 // Pure: the server applies them, and amounts and plans always come from the database, never
 // from a client.
 import { z } from 'zod';
-import { levelNeeded, MAX_PRO_LEVEL } from './billing.ts';
+import { MAX_PRO_LEVEL } from './billing.ts';
 
 export const BILLING_INTERVALS = ['month', 'year'] as const;
 export type BillingInterval = (typeof BILLING_INTERVALS)[number];
@@ -17,53 +17,58 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const timestamp = z.string().min(1).max(64);
 const level = z.number().int().min(1).max(MAX_PRO_LEVEL);
 
-/** The six Pro plans: pro1.monthly ... pro3.yearly. */
-export const planCode = z.string().regex(/^pro[1-3]\.(monthly|yearly)$/);
+/** The Pro plans: pro1.monthly ... pro10.yearly, one for each number of kids. */
+export const planCode = z.string().regex(/^pro([1-9]|10)\.(monthly|yearly)$/);
+
+/** The plan for a number of kids: the parent chooses kids and a period, never a level. */
+export function planCodeFor(kids: number, interval: BillingInterval): string {
+  return `pro${kids}.${interval === 'year' ? 'yearly' : 'monthly'}`;
+}
 
 // Rules ------------------------------------------------------------------------------------------
 
-export type PurchaseRefusal = 'too_many_kids' | 'level_too_low';
-
-/** A level can be bought only when it covers every kid, and only by a family of at most 3. */
-export function purchaseRefusal(kids: number, planLevel: number): PurchaseRefusal | null {
-  const needed = levelNeeded(kids);
-  if (needed === null) return 'too_many_kids';
-  return planLevel < needed ? 'level_too_low' : null;
-}
-
-export interface PlanFacts {
-  code: string;
-  level: number;
+/** What the family has or chooses: the kids with Pro, and the period it pays for. */
+export interface ProChoice {
   interval: BillingInterval;
+  kids: readonly string[];
 }
 
 export type PlanChange =
+  /** More kids than are paid for: charged now, for the rest of the period. */
   | { kind: 'upgrade_now' }
+  /** Fewer kids or another period: from the renewal on. */
   | { kind: 'at_renewal' }
+  /** Back to what the family has now: the waiting change is dropped. */
   | { kind: 'clear_pending' }
-  | { kind: 'refused'; code: PurchaseRefusal | 'conflict' };
+  /** Other kids inside the plan that is paid, at once; each kid taken off is a move. */
+  | { kind: 'kids_now' }
+  | { kind: 'refused' };
+
+const sameKids = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((id) => b.includes(id));
 
 /**
- * A change of the family's web plan (design 6.1): a higher level in the same period is
- * immediate; a lower level or another period waits for the renewal; choosing the current plan
- * again takes back a waiting change. The target must cover every kid.
+ * A change of the family's web Pro (docs/adr/0127). `current.seats` is what is paid, which can be
+ * more than the kids who hold a seat. An upgrade only adds kids: taking one off at the same time
+ * would hide a move in it.
  */
 export function planChange(
-  current: PlanFacts,
-  pendingCode: string | null,
-  target: PlanFacts,
-  kids: number,
+  current: ProChoice & { seats: number },
+  pending: ProChoice | null,
+  target: ProChoice,
 ): PlanChange {
-  const refusal = purchaseRefusal(kids, target.level);
-  if (refusal) return { kind: 'refused', code: refusal };
-  if (target.code === current.code) {
-    return pendingCode ? { kind: 'clear_pending' } : { kind: 'refused', code: 'conflict' };
+  const same = (c: ProChoice) => c.interval === target.interval && sameKids(c.kids, target.kids);
+  if (target.kids.length === 0 || (pending && same(pending))) return { kind: 'refused' };
+  if (same(current) && (pending || target.kids.length === current.seats)) {
+    return { kind: pending ? 'clear_pending' : 'refused' };
   }
-  if (target.code === pendingCode) return { kind: 'refused', code: 'conflict' };
-  if (target.interval === current.interval && target.level > current.level) {
-    return { kind: 'upgrade_now' };
+  if (target.interval !== current.interval) return { kind: 'at_renewal' };
+  const added = target.kids.some((id) => !current.kids.includes(id));
+  if (target.kids.length > current.seats) {
+    const removed = current.kids.some((id) => !target.kids.includes(id));
+    return { kind: removed ? 'refused' : 'upgrade_now' };
   }
-  return { kind: 'at_renewal' };
+  return { kind: added ? 'kids_now' : 'at_renewal' };
 }
 
 /** `at` moved by whole months or years in UTC, the last day of a shorter month kept (as SQL does). */
@@ -129,9 +134,17 @@ export function refundablePayments(payments: WebPaymentFacts[], now: Date): WebP
 
 // Requests and answers ---------------------------------------------------------------------------
 
+const proKids = z
+  .array(z.uuid())
+  .min(1)
+  .max(MAX_PRO_LEVEL)
+  .refine((ids) => new Set(ids).size === ids.length);
+/** The kids who get Pro and the period; the plan follows from their number (docs/adr/0127). */
+const proChoice = { kid_ids: proKids, billing_interval: z.enum(BILLING_INTERVALS) };
+
 /** `apple` is answered not_configured until the Apple stage (P5). */
 export const billingIntentRequest = z.strictObject({
-  plan_code: planCode,
+  ...proChoice,
   provider: z.enum(['web', 'apple']),
 });
 export const billingIntentResponse = z.object({
@@ -152,9 +165,9 @@ export const webCheckoutRequest = z.strictObject({
 export const webCheckoutResponse = z.object({ checkout_url: z.url() });
 export type WebCheckoutResponse = z.infer<typeof webCheckoutResponse>;
 
-export const webChangePlanRequest = z.strictObject({ plan_code: planCode });
+export const webChangePlanRequest = z.strictObject(proChoice);
 export const webChangePlanResponse = z.object({
-  change: z.enum(['upgraded', 'at_renewal', 'pending_cleared']),
+  change: z.enum(['upgraded', 'at_renewal', 'pending_cleared', 'kids_changed']),
   level,
   pending_level: level.nullable(),
   renews_at: timestamp.nullable(),

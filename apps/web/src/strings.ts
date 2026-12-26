@@ -4,6 +4,13 @@ import type { ErrorCode } from '@ig-skool/shared';
 /** Where people write to us (docs/adr/0126). */
 const CONTACT_EMAIL = 'support@ig-skool.com';
 
+/** "Omar", "Omar and Sara", "Omar, Sara and Laila". */
+const listNames = (names: string[]) =>
+  names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+/** Piasters as whole pounds, or with the piasters when there are any: "1,500 EGP". */
+const egp = (cents: number) =>
+  `${(cents / 100).toLocaleString('en-GB', { minimumFractionDigits: cents % 100 ? 2 : 0 })} EGP`;
+
 export const strings = {
   appName: 'IG-Skool',
   meta: {
@@ -30,8 +37,8 @@ export const strings = {
     code_locked: 'Too many wrong tries. Ask for a new code.',
     last_step: 'Keep at least one second step. Add another one before removing this one.',
     unit_test_locked: 'Finish all the lessons in this unit to open the test.',
-    level_too_low: 'Choose a plan level that covers all your children.',
-    too_many_kids: 'A plan covers up to 3 children. Remove a child first.',
+    seat_moves_used:
+      'You have moved Pro between your children twice in the last 30 days. Try again later.',
     plan_elsewhere: 'Your plan is paid through Apple. Change it on the iPhone.',
     refund_closed: 'A refund is possible within 14 days of a first payment or a yearly renewal.',
     phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',
@@ -1915,6 +1922,83 @@ export const strings = {
       title: 'Subscribing is not open yet',
       body: 'You cannot subscribe on the website yet. The IG-Skool app shows your children what is open to them.',
     },
+    elsewhere: {
+      title: 'Your plan is paid in another place',
+      body: 'It was not bought on this website, so it cannot be changed here.',
+    },
+    noKids: {
+      title: 'Add a child first',
+      body: 'Pro is for a child, so your family needs at least one.',
+    },
+    ending: {
+      title: (names: string[]) => `Pro for ${listNames(names)} is cancelled`,
+      body: (date: string) =>
+        `It stays open until ${date}, with nothing more to pay. You can start Pro again after that day.`,
+    },
+    paid: 'Thank you. Pro starts as soon as the payment is confirmed, usually within a minute.',
+    choice: {
+      kids: 'Children with Pro',
+      granted: 'Has Pro from us already, with nothing to pay',
+      period: 'Pay',
+      periods: { month: 'Every month', year: 'Every year' },
+      price: {
+        month: (cents: number) => `${egp(cents)} a month`,
+        year: (cents: number) => `${egp(cents)} a year`,
+      },
+    },
+    buy: {
+      body: 'Pro opens every lesson, quiz and exam. The lessons marked free stay open to all your children.',
+      chooseOne: 'Choose at least one child.',
+      summary: (names: string[], price: string) =>
+        `Pro for ${listNames(names)}: ${price}. It renews by itself until you cancel.`,
+      submit: 'Continue to payment',
+      card: 'You type your card details on the payment provider’s page. We never see or keep them.',
+    },
+    manage: {
+      title: (names: string[]) =>
+        names.length === 0 ? 'No child has Pro' : `Pro for ${listNames(names)}`,
+      renews: (date: string) => `Renews on ${date}.`,
+      empty: (seats: number) =>
+        `You pay for ${seats} more ${seats === 1 ? 'child' : 'children'}. Choose who gets Pro at no extra cost.`,
+      failed: 'The last payment did not go through. We try again; Pro stays on meanwhile.',
+      pending: (names: string[], interval: 'month' | 'year') =>
+        `From the next renewal: Pro for ${listNames(names)}, paid every ${interval}.`,
+      save: 'Save changes',
+      confirmTitle: (names: string[]) => `Pro for ${listNames(names)}?`,
+      confirm: 'Confirm',
+      back: 'Go back',
+      close: 'OK',
+      refusedTitle: 'This cannot be saved in one step',
+      refused:
+        'Add children and take others off in two separate changes, or choose something different from what you have now.',
+      upgrade: (cents: number, price: string) =>
+        `We charge about ${egp(cents)} to your card now for the rest of this period. After that it is ${price}.`,
+      atRenewal: (date: string) =>
+        `This starts on ${date}, when your plan renews. Nothing changes before that day.`,
+      clear: 'This keeps what you have now and drops the change that was waiting.',
+      fill: 'This costs nothing more and starts at once.',
+      moves: (moves: number, left: number) =>
+        `This costs nothing more and starts at once. You can take Pro from a child twice in 30 days: this uses ${moves} of the ${left} you have left.`,
+      done: {
+        upgraded: 'Pro is on for the children you added',
+        at_renewal: 'Saved for your next renewal',
+        pending_cleared: 'Your plan stays as it is',
+        kids_changed: 'Pro is changed',
+      },
+    },
+    cancel: {
+      open: 'Cancel Pro',
+      title: 'Cancel Pro?',
+      body: (date: string) =>
+        `Pro stays open until ${date} and is not renewed. The free lessons stay open.`,
+      refund: 'Give my money back and stop now',
+      refundHint: 'Within 14 days of a first payment or a yearly renewal.',
+      refundBody: 'Your last payment is returned in full and Pro ends at once.',
+      confirm: 'Cancel Pro',
+      refundConfirm: 'Refund and cancel',
+      keep: 'Keep Pro',
+      done: { cancelled: 'Pro is cancelled', refunded: 'Pro is cancelled and refunded' },
+    },
   },
 
   // Development gallery (src/gallery.ts lists each feature's entries).
@@ -1950,6 +2034,10 @@ export const strings = {
       'parent-not-found': 'Parent, child not found',
       'plan-free': 'Plan, free for now',
       'plan-closed': 'Plan, payments not open',
+      'plan-choose': 'Plan, choosing children for Pro',
+      'plan-running': 'Plan, two children with Pro',
+      'plan-waiting': 'Plan, a change waits and a payment failed',
+      'plan-ending': 'Plan, cancelled and still running',
       'reset-email': 'Forgot password, the address',
       'reset-code': 'Forgot password, the code',
       'reset-code-wrong': 'Forgot password, wrong code',

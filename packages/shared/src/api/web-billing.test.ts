@@ -3,57 +3,63 @@ import {
   addInterval,
   billingIntentRequest,
   planChange,
+  planCode,
+  planCodeFor,
   prorateUpgrade,
-  purchaseRefusal,
   refundablePayments,
   webCancelRequest,
   webCheckoutRequest,
   type WebPaymentFacts,
 } from './web-billing.ts';
 
-const plan = (level: number, interval: 'month' | 'year') => ({
-  code: `pro${level}.${interval === 'month' ? 'monthly' : 'yearly'}`,
-  level,
-  interval,
-});
+const [A, B, C] = ['a', 'b', 'c'].map((x) => `10000000-0000-4000-8000-00000000000${x}`) as [
+  string,
+  string,
+  string,
+];
+const month = (...kids: string[]) => ({ interval: 'month' as const, kids });
+const year = (...kids: string[]) => ({ interval: 'year' as const, kids });
+const paid = (seats: number, ...kids: string[]) => ({ ...month(...kids), seats });
 
-describe('purchaseRefusal', () => {
-  it('needs a level that covers every kid, and at most 3 kids', () => {
-    expect(purchaseRefusal(0, 1)).toBeNull();
-    expect(purchaseRefusal(1, 1)).toBeNull();
-    expect(purchaseRefusal(2, 1)).toBe('level_too_low');
-    expect(purchaseRefusal(2, 3)).toBeNull();
-    expect(purchaseRefusal(4, 3)).toBe('too_many_kids');
+describe('planCodeFor', () => {
+  it('is a plan for each number of kids from 1 to 10', () => {
+    expect(planCodeFor(1, 'month')).toBe('pro1.monthly');
+    expect(planCodeFor(10, 'year')).toBe('pro10.yearly');
+    for (let n = 1; n <= 10; n++) {
+      expect(planCode.safeParse(planCodeFor(n, 'month')).success).toBe(true);
+    }
+    expect(planCode.safeParse('pro0.monthly').success).toBe(false);
+    expect(planCode.safeParse('pro11.monthly').success).toBe(false);
   });
 });
 
 describe('planChange', () => {
-  it('moves up at once in the same period', () => {
-    expect(planChange(plan(1, 'month'), null, plan(2, 'month'), 2)).toEqual({
-      kind: 'upgrade_now',
-    });
+  const kind = (...args: Parameters<typeof planChange>) => planChange(...args).kind;
+
+  it('charges now for more kids than are paid for, and only adds', () => {
+    expect(kind(paid(1, A), null, month(A, B))).toBe('upgrade_now');
+    expect(kind(paid(1, A), null, month(B, C))).toBe('refused');
+    expect(kind(paid(2, A), null, month(A, B, C))).toBe('upgrade_now');
   });
-  it('waits for the renewal to move down or to change the period', () => {
-    expect(planChange(plan(2, 'month'), null, plan(1, 'month'), 1).kind).toBe('at_renewal');
-    expect(planChange(plan(1, 'month'), null, plan(1, 'year'), 1).kind).toBe('at_renewal');
-    expect(planChange(plan(1, 'month'), null, plan(2, 'year'), 1).kind).toBe('at_renewal');
+  it('waits for the renewal to pay for fewer kids or another period', () => {
+    expect(kind(paid(2, A, B), null, month(B))).toBe('at_renewal');
+    expect(kind(paid(1, A), null, year(A))).toBe('at_renewal');
+    expect(kind(paid(1, A), null, year(A, B))).toBe('at_renewal');
+    // One of two seats is empty, and the parent wants to stop paying for it.
+    expect(kind(paid(2, A), null, month(A))).toBe('at_renewal');
   });
-  it('refuses a level below the number of kids, and more than 3 kids', () => {
-    expect(planChange(plan(2, 'month'), null, plan(1, 'month'), 2)).toEqual({
-      kind: 'refused',
-      code: 'level_too_low',
-    });
-    expect(planChange(plan(3, 'month'), null, plan(3, 'year'), 4)).toEqual({
-      kind: 'refused',
-      code: 'too_many_kids',
-    });
+  it('changes the kids inside the plan at once', () => {
+    expect(kind(paid(1, A), null, month(B))).toBe('kids_now');
+    expect(kind(paid(2, A), null, month(A, B))).toBe('kids_now');
+    expect(kind(paid(3, A), null, month(A, B))).toBe('kids_now');
+    expect(kind(paid(2, A, B), month(A), month(A, C))).toBe('kids_now');
   });
-  it('takes back a waiting change, and refuses a change to what is already there', () => {
-    expect(planChange(plan(2, 'month'), 'pro1.monthly', plan(2, 'month'), 1).kind).toBe(
-      'clear_pending',
-    );
-    expect(planChange(plan(2, 'month'), null, plan(2, 'month'), 1).kind).toBe('refused');
-    expect(planChange(plan(2, 'month'), 'pro1.monthly', plan(1, 'month'), 1).kind).toBe('refused');
+  it('takes back a waiting change, and refuses what is already so', () => {
+    expect(kind(paid(2, A, B), month(A), month(B, A))).toBe('clear_pending');
+    expect(kind(paid(2, A), year(A), month(A))).toBe('clear_pending');
+    expect(kind(paid(2, A, B), null, month(A, B))).toBe('refused');
+    expect(kind(paid(2, A, B), month(A), month(A))).toBe('refused');
+    expect(kind(paid(2, A, B), null, month())).toBe('refused');
   });
 });
 
@@ -148,17 +154,30 @@ describe('refundablePayments', () => {
 describe('requests', () => {
   it('refuse unknown fields, amounts and plan ids from the client', () => {
     expect(
-      billingIntentRequest.safeParse({ plan_code: 'pro2.monthly', provider: 'web' }).success,
+      billingIntentRequest.safeParse({
+        kid_ids: [A, B],
+        billing_interval: 'month',
+        provider: 'web',
+      }).success,
     ).toBe(true);
     expect(
-      billingIntentRequest.safeParse({ plan_code: 'pro2.monthly', provider: 'web', amount: 1 })
+      billingIntentRequest.safeParse({
+        kid_ids: [A],
+        billing_interval: 'month',
+        provider: 'web',
+        amount: 1,
+      }).success,
+    ).toBe(false);
+    expect(
+      billingIntentRequest.safeParse({
+        kid_ids: [A, A],
+        billing_interval: 'month',
+        provider: 'web',
+      }).success,
+    ).toBe(false);
+    expect(
+      billingIntentRequest.safeParse({ kid_ids: [A], billing_interval: 'month', provider: 'mock' })
         .success,
-    ).toBe(false);
-    expect(
-      billingIntentRequest.safeParse({ plan_code: 'pro4.monthly', provider: 'web' }).success,
-    ).toBe(false);
-    expect(
-      billingIntentRequest.safeParse({ plan_code: 'pro1.monthly', provider: 'mock' }).success,
     ).toBe(false);
     expect(webCancelRequest.safeParse({ refund: true, amount_cents: 1 }).success).toBe(false);
     expect(

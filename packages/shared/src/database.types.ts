@@ -511,7 +511,9 @@ export type Database = {
           amount_cents: number | null;
           created_at: string;
           expires_at: string;
+          from_plan_id: string | null;
           id: string;
+          kid_ids: string[];
           kind: string;
           parent_id: string;
           plan_id: string;
@@ -524,7 +526,9 @@ export type Database = {
           amount_cents?: number | null;
           created_at?: string;
           expires_at: string;
+          from_plan_id?: string | null;
           id?: string;
+          kid_ids?: string[];
           kind?: string;
           parent_id: string;
           plan_id: string;
@@ -536,7 +540,9 @@ export type Database = {
           amount_cents?: number | null;
           created_at?: string;
           expires_at?: string;
+          from_plan_id?: string | null;
           id?: string;
+          kid_ids?: string[];
           kind?: string;
           parent_id?: string;
           plan_id?: string;
@@ -545,6 +551,13 @@ export type Database = {
           used_at?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: 'billing_intents_from_plan_id_fkey';
+            columns: ['from_plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'plans';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'billing_intents_parent_id_fkey';
             columns: ['parent_id'];
@@ -2130,6 +2143,106 @@ export type Database = {
         };
         Relationships: [];
       };
+      pro_seat_moves: {
+        Row: { id: string; moved_at: string; parent_id: string };
+        ComputedFields: never;
+        Insert: { id?: string; moved_at?: string; parent_id: string };
+        Update: { id?: string; moved_at?: string; parent_id?: string };
+        Relationships: [
+          {
+            foreignKeyName: 'pro_seat_moves_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'pro_seat_moves_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'pro_seat_moves_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'pro_seat_moves_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
+      pro_seats: {
+        Row: { assigned_at: string; kid_id: string; parent_id: string };
+        ComputedFields: never;
+        Insert: { assigned_at?: string; kid_id: string; parent_id: string };
+        Update: { assigned_at?: string; kid_id?: string; parent_id?: string };
+        Relationships: [
+          {
+            foreignKeyName: 'pro_seats_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'pro_seats_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'pro_seats_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'pro_seats_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'pro_seats_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'pro_seats_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'pro_seats_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'pro_seats_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -2582,6 +2695,7 @@ export type Database = {
           id: string;
           last_event_at: string | null;
           parent_id: string;
+          pending_kid_ids: string[] | null;
           pending_plan_id: string | null;
           plan_id: string;
           provider: string | null;
@@ -2599,6 +2713,7 @@ export type Database = {
           id?: string;
           last_event_at?: string | null;
           parent_id: string;
+          pending_kid_ids?: string[] | null;
           pending_plan_id?: string | null;
           plan_id: string;
           provider?: string | null;
@@ -2615,6 +2730,7 @@ export type Database = {
           id?: string;
           last_event_at?: string | null;
           parent_id?: string;
+          pending_kid_ids?: string[] | null;
           pending_plan_id?: string | null;
           plan_id?: string;
           provider?: string | null;
@@ -3922,6 +4038,7 @@ export type Database = {
           weekly_email: boolean;
         }[];
       };
+      set_pro_seats: { Args: { p_kids: string[]; p_parent: string }; Returns: string };
       set_recap_covers: { Args: { p_lessons: string[]; p_recap: string }; Returns: number };
       setting_int: {
         Args: { p_default: number; p_key: string; p_max: number; p_min: number };
@@ -3966,6 +4083,18 @@ export type Database = {
       };
       web_billing_failed: { Args: { p_provider: string; p_txn: Json }; Returns: string };
       web_billing_interval: { Args: { p_plan: string }; Returns: string };
+      web_billing_open_upgrade: {
+        Args: {
+          p_amount: number;
+          p_expires: string;
+          p_kids: string[];
+          p_parent: string;
+          p_plan: string;
+          p_provider: string;
+          p_subscription: string;
+        };
+        Returns: string;
+      };
       web_billing_paid_intent: {
         Args: { p_environment: string; p_provider: string; p_txn: Json };
         Returns: string;
@@ -3976,7 +4105,13 @@ export type Database = {
       };
       web_billing_renewed: { Args: { p_provider: string; p_txn: Json }; Returns: string };
       web_billing_schedule: {
-        Args: { p_action: string; p_parent: string; p_plan: string; p_subscription: string };
+        Args: {
+          p_action: string;
+          p_kids?: string[];
+          p_parent: string;
+          p_plan: string;
+          p_subscription: string;
+        };
         Returns: string;
       };
       weekly_kid_summary: {
@@ -3995,6 +4130,10 @@ export type Database = {
         Returns: {
           parent_id: string;
         }[];
+      };
+      write_pro_seats: {
+        Args: { p_keep: boolean; p_kids: string[]; p_parent: string };
+        Returns: number;
       };
       year_allows_lesson: { Args: { lesson: string; user: string }; Returns: boolean };
       year_allows_section: { Args: { section: string; user: string }; Returns: boolean };

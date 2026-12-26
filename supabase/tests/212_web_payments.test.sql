@@ -50,6 +50,8 @@ insert into public.billing_intents (id, parent_id, plan_id, provider, kind, amou
   ('42000000-0000-4000-8000-000000000003', tests.uid('parent2'), tests.w142_plan('pro1.monthly'), 'mock', 'new', 50000, now() + interval '30 minutes'),
   ('42000000-0000-4000-8000-000000000004', tests.uid('parent2'), tests.w142_plan('pro1.monthly'), 'mock', 'new', 50000, now() + interval '30 minutes'),
   ('42000000-0000-4000-8000-000000000005', tests.uid('parent2'), tests.w142_plan('pro1.monthly'), 'mock', 'new', 50000, now() + interval '30 minutes');
+-- The kids chosen with each purchase (adr 0127).
+update public.billing_intents set kid_ids = array[tests.uid('kid1'), tests.uid('kid2')] where parent_id = tests.uid('parent1');
 
 select throws_ok(format($$ insert into public.billing_intents (parent_id, plan_id, provider, kind, amount_cents, expires_at)
   values (%L, %L, 'mock', 'upgrade', 100, now() + interval '5 minutes') $$, tests.uid('parent1'), tests.w142_plan('pro2.monthly')),
@@ -126,7 +128,7 @@ select public.web_billing_schedule(tests.uid('parent1'), (tests.w142_sub('s1')).
 select is(tests.w142_apply('e11', tests.w142_txn('t11', 'succeeded', null, 's1', 50000, now() + interval '3 days')),
   'applied', 'the renewal at the lower price');
 select is((tests.w142_sub('s1')).plan_id, tests.w142_plan('pro1.monthly'), 'starts the lower level');
-select is(tests.w142_pro(tests.uid('parent1')), 1::bigint, 'which covers the older kid only');
+select is(tests.w142_pro(tests.uid('parent1')), 1::bigint, 'which covers one kid only');
 
 insert into public.billing_intents (id, parent_id, plan_id, provider, kind, amount_cents, subscription_id, expires_at) values
   ('42000000-0000-4000-8000-000000000011', tests.uid('parent1'), tests.w142_plan('pro2.monthly'), 'mock', 'upgrade', 1234,

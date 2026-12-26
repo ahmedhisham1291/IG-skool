@@ -79,6 +79,9 @@ export const main: Shot[] = [
   { name: '61-make-pro', path: '/gallery/person-make-pro' },
   { name: '62-parent-disabled', path: '/gallery/person-parent-disabled' },
   { name: '63-disable-parent', path: '/gallery/person-disable' },
+  { name: '64-parent-plan-choose', path: '/gallery/plan-choose' },
+  { name: '65-parent-plan-running', path: '/gallery/plan-running' },
+  { name: '66-parent-plan-waiting', path: '/gallery/plan-waiting' },
 ];
 
 export const states: Shot[] = [
@@ -101,6 +104,13 @@ export const states: Shot[] = [
   },
   { name: 'parent-plan-phone', path: '/gallery/plan-free', viewport: phone, fullPage: true },
   { name: 'parent-plan-closed', path: '/gallery/plan-closed' },
+  { name: 'parent-plan-ending', path: '/gallery/plan-ending' },
+  {
+    name: 'parent-plan-running-phone',
+    path: '/gallery/plan-running',
+    viewport: phone,
+    fullPage: true,
+  },
   { name: 'parent-loading', path: '/gallery/parent-loading' },
   { name: 'parent-empty-phone', path: '/gallery/parent-empty', viewport: phone },
   { name: 'parent-child-phone', path: '/gallery/parent-child', viewport: phone, fullPage: true },

@@ -24,6 +24,8 @@ export interface IntentRow {
   kind: 'new' | 'upgrade';
   amount_cents: number | null;
   subscription_id: string | null;
+  /** The kids who get Pro with it. */
+  kid_ids: string[];
   expires_at: string;
   used_at: string | null;
 }
@@ -40,13 +42,13 @@ export interface SubscriptionRow {
   current_period_end: string | null;
 }
 
+/** A first purchase; an upgrade goes through openUpgrade(). */
 export interface NewIntent {
   parent_id: string;
   plan_id: string;
   provider: WebProviderId;
-  kind: 'new' | 'upgrade';
   amount_cents: number;
-  subscription_id: string | null;
+  kid_ids: string[];
   expires_at: string;
 }
 
@@ -56,6 +58,13 @@ export type ApplyResult = 'applied' | 'duplicate' | 'mismatch' | 'unknown' | 'ig
 export interface WebBillingStore {
   plan(by: { code: string } | { id: string }): Promise<PlanRow | null>;
   createIntent(intent: NewIntent): Promise<IntentRow>;
+  /**
+   * web_billing_open_upgrade(): the one open upgrade of an active subscription; null when another
+   * is open or the subscription is not the family's or not active.
+   */
+  openUpgrade(upgrade: NewIntent & { subscription_id: string }): Promise<{ id: string } | null>;
+  /** Ends an upgrade that was not charged, so that the parent can try again at once. */
+  closeIntent(id: string): Promise<void>;
   intent(id: string): Promise<IntentRow | null>;
   /** The family's newest subscription that still covers: live, or cancelled inside its period. */
   coveringSubscription(parentId: string): Promise<SubscriptionRow | null>;
@@ -72,6 +81,8 @@ export interface WebBillingStore {
   schedule(
     parentId: string,
     subscriptionId: string,
-    change: { action: 'pending'; planId: string } | { action: 'cancel' },
+    change: { action: 'pending'; planId: string; kidIds: string[] } | { action: 'cancel' },
   ): Promise<'applied' | 'conflict'>;
+  /** set_pro_seats(): the kids who hold the seats of the family's live plan. */
+  setSeats(parentId: string, kidIds: string[]): Promise<'applied' | 'conflict' | 'moves_used'>;
 }

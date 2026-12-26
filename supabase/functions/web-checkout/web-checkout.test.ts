@@ -10,6 +10,7 @@ import {
   setup,
   type TestEnv,
 } from '../_shared/testing/fakes.ts';
+import { choiceOf } from '../_shared/testing/web_billing_flow.ts';
 import { spec } from './logic.ts';
 
 const INTENT = '30000000-0000-4000-8000-000000000001';
@@ -26,7 +27,10 @@ abuseTests({
 async function withIntent(planCode = 'pro2.monthly'): Promise<{ env: TestEnv; intentId: string }> {
   const env = setup({ webPayments: true });
   env.webBilling.activatePlans();
-  const res = await call(intentSpec, env, 'parent1:aal2', { plan_code: planCode, provider: 'web' });
+  const res = await call(intentSpec, env, 'parent1:aal2', {
+    ...choiceOf(env, 'parent1:aal2', planCode),
+    provider: 'web',
+  });
   return { env, intentId: String(res.body.data?.intent_id) };
 }
 
@@ -90,17 +94,10 @@ Deno.test('web-checkout: an expired or used intent is refused', async () => {
 
 Deno.test('web-checkout: the family rules are checked again', async () => {
   const { env, intentId } = await withIntent();
-  env.world.profiles.set('10000000-0000-4000-8000-0000000000a1', {
-    id: '10000000-0000-4000-8000-0000000000a1',
-    role: 'kid',
-    display_name: 'Third',
-    username: 'third_kid',
-    parent_id: IDS.parent1,
-    deactivated_at: null,
-    school_year: 7,
-  });
+  // A chosen kid whose account is deleted meanwhile.
+  env.world.profiles.delete(IDS.kid2);
   const res = await call(spec, env, 'parent1:aal2', { intent_id: intentId, return_url: RETURN });
-  assert.equal(res.body.error?.code, 'level_too_low');
+  assert.equal(res.body.error?.code, 'not_found');
   const off = await withIntent();
   const offPlan = off.env.webBilling.plans.find((p) => p.code === 'pro2.monthly');
   if (offPlan) offPlan.active = false;

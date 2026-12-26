@@ -19,7 +19,7 @@ Deno.test('billing-state: while the free period is on, every kid is open', async
   assert.equal(parent.status, 200);
   assert.equal(parent.body.data?.free_period, true);
   assert.equal(parent.body.data?.level, 0);
-  assert.equal(parent.body.data?.level_needed, 2);
+  assert.equal(parent.body.data?.moves_left, 2);
   assert.equal(parent.body.data?.max_kids, 10);
   const kids = parent.body.data?.kids as { id: string; open: boolean }[];
   assert.deepEqual(

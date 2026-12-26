@@ -1,6 +1,11 @@
 // In-memory Store, AuthAdmin and token check for the Deno tests: two families, staff, and
 // access tokens for strong and weak sessions of each person.
-import { AppError, MAX_KIDS_PER_FAMILY, type Role } from '@ig-skool/shared';
+import {
+  AppError,
+  type FamilyBillingFacts,
+  MAX_KIDS_PER_FAMILY,
+  type Role,
+} from '@ig-skool/shared';
 import type { z } from 'zod';
 import { MockCaptchaVerifier } from '../captcha.ts';
 import { MockCodeSender } from '../code_sender.ts';
@@ -101,6 +106,10 @@ export class FakeWorld implements Store, AuthAdmin {
     ['feature.parent_invites', true],
     ['consent.guardian', { version: 'v1', text: 'I am the guardian and I agree.' }],
   ]);
+  /** pro_seats: the kids who hold a seat, the longest-held first. */
+  proSeats: string[] = [];
+  /** The family's live web subscription as family_billing_state() gives it (FakeWebBilling). */
+  webSubscription: (parentId: string) => FamilyBillingFacts['subscription'] = () => null;
   consents: Consent[] = [];
   kidSessions = new Map<string, KidSession>();
   codes: FakeCode[] = [];

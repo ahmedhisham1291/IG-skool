@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(79);
+select plan(80);
 
 select tests.make_world();
 
@@ -62,12 +62,12 @@ select has_table('public', 'family_billing', 'family_billing exists');
 select has_table('public', 'trial_memory', 'trial_memory exists');
 select has_table('public', 'billing_intents', 'billing_intents exists');
 select has_table('public', 'billing_events', 'billing_events exists');
-select is((select count(*) from public.plans where level between 1 and 3 and not active), 6::bigint,
-  'six inactive Pro plans');
+select is((select count(*) from public.plans where level between 1 and 10 and not active), 20::bigint,
+  'twenty inactive Pro plans');
 select results_eq(
   $$ select code, price_cents from public.plans where level is not null order by level, billing_interval $$,
-  $$ values ('pro1.monthly', 50000), ('pro1.yearly', 500000), ('pro2.monthly', 100000), ('pro2.yearly', 1000000),
-     ('pro3.monthly', 150000), ('pro3.yearly', 1500000) $$,
+  $$ select 'pro' || l || i.name, l * i.per_kid from generate_series(1, 10) as l
+     cross join (values ('.monthly', 50000), ('.yearly', 500000)) as i (name, per_kid) order by l, i.name $$,
   'Pro prices are 500 EGP a month and 5,000 a year per kid');
 
 -- free_period true: nothing changes -------------------------------------------------------------
@@ -120,18 +120,23 @@ update public.profiles set created_at = now() + interval '1 second' where id = '
 insert into public.subscriptions (id, parent_id, plan_id, status, provider, provider_ref, current_period_end)
 values ('40000000-0000-4000-8000-000000000150', tests.uid('parent1'),
   (select id from public.plans where code = 'pro2.monthly'), 'active', 'mock', 'mock one', now() + interval '20 days');
+select is(public.recompute_family_access(tests.uid('parent1')), 0, 'a plan covers nobody until its kids are chosen');
+insert into public.pro_seats (kid_id, parent_id, assigned_at) values
+  (tests.uid('kid1'), tests.uid('parent1'), now() - interval '3 days'),
+  (tests.uid('kid2'), tests.uid('parent1'), now() - interval '2 days'),
+  ('40000000-0000-4000-8000-000000000140', tests.uid('parent1'), now() - interval '1 day');
 select is(public.recompute_family_access(tests.uid('parent1')), 2, 'Pro 2 covers two kids');
 select ok(public.can_access_lesson(tests.uid('kid1'), tests.uid('lesson1')), 'the oldest kid is open');
 select ok(public.can_access_lesson(tests.uid('kid2'), tests.uid('lesson1')), 'the second kid is open');
 select is((select count(*) from public.entitlements where user_id = '40000000-0000-4000-8000-000000000140'), 0::bigint,
-  'the newest kid above the level is not covered');
+  'the seat above the level is not covered');
 select is(public.recompute_family_access(tests.uid('parent1')), 2, 'recomputing again changes nothing');
 select is((select count(*) from public.entitlements where kind = 'pro'), 2::bigint, 'and keeps one pro row per kid');
 select is(public.recompute_family_access(tests.uid('parent2')), 0, 'a family without Pro gets no pro rows');
 
 update public.subscriptions set plan_id = (select id from public.plans where code = 'pro3.monthly')
 where id = '40000000-0000-4000-8000-000000000150';
-select is(public.recompute_family_access(tests.uid('parent1')), 3, 'moving up to Pro 3 covers the newest kid at once');
+select is(public.recompute_family_access(tests.uid('parent1')), 3, 'moving up to Pro 3 covers the third seat at once');
 
 update public.subscriptions set pending_plan_id = (select id from public.plans where code = 'pro2.monthly'),
   grace_ends_at = now() + interval '36 days' where id = '40000000-0000-4000-8000-000000000150';
@@ -226,7 +231,7 @@ select is((select count(*) from public.entitlements), 0::bigint, 'a teacher read
 
 select tests.authenticate_as(tests.uid('admin'));
 select is((select count(*) from public.family_billing), 2::bigint, 'an admin reads every family row');
-select is((select count(*) from public.plans where level is not null), 6::bigint, 'and every plan');
+select is((select count(*) from public.plans where level is not null), 20::bigint, 'and every plan');
 
 select tests.clear_authentication();
 select ok(not has_table_privilege('authenticated', 'public.trial_memory', 'select,insert,update,delete'),

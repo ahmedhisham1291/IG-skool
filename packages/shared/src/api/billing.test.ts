@@ -3,7 +3,6 @@ import {
   type FamilyBillingFacts,
   billingStateResponse,
   kidStateFrom,
-  levelNeeded,
   parentStateFrom,
 } from './billing.ts';
 
@@ -17,11 +16,12 @@ function kid(id: string, access: 'trial' | 'pro' | 'grant' | 'none') {
     created_at: '2026-12-15T10:00:00Z',
     access,
     access_ends_at: access === 'none' ? null : '2026-12-22T10:00:00Z',
+    seat: access === 'pro',
   };
 }
 
 function facts(over: Partial<FamilyBillingFacts> = {}): FamilyBillingFacts {
-  return { free_period: false, max_kids: 10, subscription: null, kids: [], ...over };
+  return { free_period: false, max_kids: 10, moves_left: 2, subscription: null, kids: [], ...over };
 }
 
 const pro = (level: number) => ({
@@ -32,13 +32,9 @@ const pro = (level: number) => ({
   current_period_end: '2027-01-03T10:00:00Z',
   grace_ends_at: null,
   pending_level: null,
+  pending_interval: null,
+  pending_kid_ids: null as string[] | null,
   auto_renew: true,
-});
-
-describe('family levels', () => {
-  it('needs the level equal to the number of kids, up to Pro 3', () => {
-    expect([0, 1, 2, 3, 4].map(levelNeeded)).toEqual([0, 1, 2, 3, null]);
-  });
 });
 
 describe('billing-state answers', () => {
@@ -66,9 +62,26 @@ describe('billing-state answers', () => {
         kids: [kid(KID_A, 'pro'), kid(KID_B, 'trial')],
       }),
     );
-    expect(state).toMatchObject({ level: 1, route: 'mock', level_needed: 2 });
+    expect(state).toMatchObject({ level: 1, route: 'mock', moves_left: 2, auto_renew: true });
+    expect(state.kids.map((k) => [k.seat, k.seat_after])).toEqual([
+      [true, null],
+      [false, null],
+    ]);
     expect(state.kids.map((k) => k.open)).toEqual([true, true]);
     expect(billingStateResponse.parse(state)).toEqual(state);
+  });
+
+  it('the parent sees who keeps Pro after a change that waits', () => {
+    const state = parentStateFrom(
+      facts({
+        subscription: { ...pro(2), pending_level: 1, pending_kid_ids: [KID_B] },
+        kids: [kid(KID_A, 'pro'), kid(KID_B, 'pro')],
+      }),
+    );
+    expect(state.kids.map((k) => [k.seat, k.seat_after])).toEqual([
+      [true, false],
+      [true, true],
+    ]);
   });
 
   it('a kid answer carries no price, level or sibling', () => {

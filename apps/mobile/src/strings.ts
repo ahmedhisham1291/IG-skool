@@ -25,8 +25,7 @@ export const strings = {
     last_step: 'Keep at least one second step. Add another one before removing this one.',
     unit_test_locked: 'Finish all the lessons in this chapter to open the exam.',
     // The app sells nothing and never hints at where to pay (docs/adr/0127).
-    level_too_low: 'This is not possible in the app.',
-    too_many_kids: 'This is not possible in the app.',
+    seat_moves_used: 'This is not possible in the app.',
     plan_elsewhere: 'This is not possible in the app.',
     refund_closed: 'This is not possible in the app.',
     phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',

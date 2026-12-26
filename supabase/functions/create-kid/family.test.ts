@@ -46,21 +46,24 @@ Deno.test('create-kid: the family.max_kids setting is MAX_KIDS_PER_FAMILY', asyn
   assert.match(sql, new RegExp(`^\\s+${MAX_KIDS_PER_FAMILY}\\)$`, 'm'));
 });
 
-Deno.test('create-kid: a new kid of a paying family gets its paid place at once', async () => {
-  const env = setup();
-  env.world.settings.set('free_period', false);
-  env.billing.subscriptions.set(IDS.parent2, {
-    level: 2,
-    provider: 'mock',
-    periodEnd: '2027-01-01T00:00:00Z',
-  });
-  const res = await add(env, 'parent2:aal2', 'sara_a');
-  assert.equal(res.status, 200);
-  const id = (res.body.data?.kid as { id: string }).id;
-  assert.equal(env.billing.entitlements.find((e) => e.kidId === id)?.kind, 'pro');
-  const facts = await env.billing.familyFacts(IDS.parent2);
-  assert.equal(facts?.kids.find((k) => k.id === id)?.access, 'pro');
-});
+Deno.test(
+  'create-kid: a new kid of a paying family waits until the parent gives it a seat',
+  async () => {
+    const env = setup();
+    env.world.settings.set('free_period', false);
+    env.billing.subscriptions.set(IDS.parent2, {
+      level: 2,
+      provider: 'mock',
+      periodEnd: '2027-01-01T00:00:00Z',
+    });
+    const res = await add(env, 'parent2:aal2', 'sara_a');
+    assert.equal(res.status, 200);
+    const id = (res.body.data?.kid as { id: string }).id;
+    const facts = await env.billing.familyFacts(IDS.parent2);
+    assert.equal(facts?.kids.find((k) => k.id === id)?.access, 'none');
+    assert.equal(facts?.kids.find((k) => k.id === id)?.seat, false);
+  },
+);
 
 Deno.test('create-kid: a plan with every place taken never blocks adding a kid', async () => {
   const env = setup();

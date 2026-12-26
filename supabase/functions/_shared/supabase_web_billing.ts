@@ -15,7 +15,7 @@ import type { PaymentEnvironment, ProviderTransaction, WebProviderId } from './w
 
 const PLAN = 'id, code, level, billing_interval, price_cents, currency, active, provider';
 const INTENT =
-  'id, parent_id, plan_id, provider, kind, amount_cents, subscription_id, expires_at, used_at';
+  'id, parent_id, plan_id, provider, kind, amount_cents, subscription_id, kid_ids, expires_at, used_at';
 const SUBSCRIPTION =
   'id, parent_id, plan_id, pending_plan_id, provider, provider_ref, status, auto_renew, current_period_end';
 const RESULTS: readonly ApplyResult[] = ['applied', 'duplicate', 'mismatch', 'unknown', 'ignored'];
@@ -41,6 +41,31 @@ export class SupabaseWebBillingStore implements WebBillingStore {
   async createIntent(intent: NewIntent): Promise<IntentRow> {
     const res = await this.db.from('billing_intents').insert(intent).select(INTENT).single();
     return check(res, 'billing_intents.insert') as IntentRow;
+  }
+
+  async openUpgrade(
+    upgrade: NewIntent & { subscription_id: string },
+  ): Promise<{ id: string } | null> {
+    const res = await this.db.rpc('web_billing_open_upgrade', {
+      p_parent: upgrade.parent_id,
+      p_subscription: upgrade.subscription_id,
+      p_plan: upgrade.plan_id,
+      p_provider: upgrade.provider,
+      p_amount: upgrade.amount_cents,
+      p_kids: upgrade.kid_ids,
+      p_expires: upgrade.expires_at,
+    });
+    const id: unknown = check(res, 'web_billing_open_upgrade');
+    return typeof id === 'string' ? { id } : null;
+  }
+
+  async closeIntent(id: string): Promise<void> {
+    const res = await this.db
+      .from('billing_intents')
+      .update({ expires_at: new Date().toISOString() })
+      .eq('id', id)
+      .is('used_at', null);
+    check(res, 'billing_intents.close');
   }
 
   async intent(id: string): Promise<IntentRow | null> {
@@ -100,14 +125,24 @@ export class SupabaseWebBillingStore implements WebBillingStore {
   async schedule(
     parentId: string,
     subscriptionId: string,
-    change: { action: 'pending'; planId: string } | { action: 'cancel' },
+    change: { action: 'pending'; planId: string; kidIds: string[] } | { action: 'cancel' },
   ): Promise<'applied' | 'conflict'> {
     const res = await this.db.rpc('web_billing_schedule', {
       p_parent: parentId,
       p_subscription: subscriptionId,
       p_action: change.action,
       p_plan: change.action === 'pending' ? change.planId : null,
+      p_kids: change.action === 'pending' ? change.kidIds : null,
     });
     return check(res, 'web_billing_schedule') === 'applied' ? 'applied' : 'conflict';
+  }
+
+  async setSeats(
+    parentId: string,
+    kidIds: string[],
+  ): Promise<'applied' | 'conflict' | 'moves_used'> {
+    const res = await this.db.rpc('set_pro_seats', { p_parent: parentId, p_kids: kidIds });
+    const result: unknown = check(res, 'set_pro_seats');
+    return result === 'applied' || result === 'moves_used' ? result : 'conflict';
   }
 }

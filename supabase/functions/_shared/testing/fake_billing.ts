@@ -39,6 +39,7 @@ export class FakeBilling implements BillingStore {
     return Promise.resolve({
       free_period: this.world.settings.get('free_period') === true,
       max_kids: typeof max === 'number' ? max : MAX_KIDS_PER_FAMILY,
+      moves_left: 2,
       subscription: sub
         ? {
             level: sub.level,
@@ -48,9 +49,11 @@ export class FakeBilling implements BillingStore {
             current_period_end: sub.periodEnd,
             grace_ends_at: null,
             pending_level: null,
+            pending_interval: null,
+            pending_kid_ids: null,
             auto_renew: true,
           }
-        : null,
+        : this.world.webSubscription(parentId),
       kids: kids.map((k) => {
         const order = ['grant', 'pro', 'trial'];
         const current = this.current(k.id).sort(
@@ -60,6 +63,7 @@ export class FakeBilling implements BillingStore {
         return {
           id: k.id,
           first_name: k.display_name,
+          seat: this.world.proSeats.includes(k.id),
           created_at: this.now().toISOString(),
           access: current[0]?.kind ?? 'none',
           access_ends_at:
@@ -69,7 +73,7 @@ export class FakeBilling implements BillingStore {
     });
   }
 
-  /** The family's first `level` kids (creation order) get a `pro` row to the period end. */
+  /** The family's first `level` seats, the longest-held first, get a `pro` row to the period end. */
   recomputeFamily(parentId: string): Promise<number> {
     if (this.world.profiles.get(parentId)?.role !== 'parent') {
       return Promise.reject(new Error('not a parent'));
@@ -84,9 +88,9 @@ export class FakeBilling implements BillingStore {
     const now = this.now().toISOString();
     const sub = this.subscriptions.get(parentId);
     if (!sub || sub.periodEnd <= now) return Promise.resolve(0);
-    const covered = kids.slice(0, sub.level);
-    for (const k of covered) {
-      this.entitlements.push({ kidId: k.id, kind: 'pro', startsAt: now, endsAt: sub.periodEnd });
+    const covered = this.world.proSeats.filter((id) => family.has(id)).slice(0, sub.level);
+    for (const kidId of covered) {
+      this.entitlements.push({ kidId, kind: 'pro', startsAt: now, endsAt: sub.periodEnd });
     }
     return Promise.resolve(covered.length);
   }

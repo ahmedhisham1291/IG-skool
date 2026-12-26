@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spec as changeSpec } from '../web-change-plan/logic.ts';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { advance, call, KID1_SESSION, setup, type TestEnv } from '../_shared/testing/fakes.ts';
-import { buy, postWebhook } from '../_shared/testing/web_billing_flow.ts';
+import { addKids, buy, choiceOf, postWebhook } from '../_shared/testing/web_billing_flow.ts';
 import { spec } from './logic.ts';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -49,7 +49,13 @@ Deno.test(
   async () => {
     const env = await subscribed('pro2.monthly');
     advance(env, 3 * DAY);
-    const up = await call(changeSpec, env, 'parent1:aal2', { plan_code: 'pro3.monthly' });
+    addKids(env, 1);
+    const up = await call(
+      changeSpec,
+      env,
+      'parent1:aal2',
+      choiceOf(env, 'parent1:aal2', 'pro3.monthly'),
+    );
     const charged = Number(up.body.data?.charged_cents);
     advance(env, 10 * DAY);
     const res = await call(spec, env, 'parent1:aal2', { refund: true });

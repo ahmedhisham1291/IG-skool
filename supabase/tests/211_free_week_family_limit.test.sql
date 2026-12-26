@@ -48,7 +48,7 @@ select tests.create_user('50000000-0000-4000-8000-000000000144', 'kid', 't_kid_w
 
 -- family_billing_state --------------------------------------------------------------------------
 select is(public.family_billing_state(tests.uid('kid1')), null::jsonb, 'no facts for a kid id');
-select is(public.family_billing_state(tests.uid('parent2')) ->> 'trials_used', '1', 'free weeks used before');
+select ok(not public.family_billing_state(tests.uid('parent2')) ? 'trials_used', 'free weeks are no fact of a family any more');
 select is(public.family_billing_state(tests.uid('parent2')) -> 'free_period', 'true'::jsonb, 'the switch');
 select is(public.family_billing_state(tests.uid('parent2')) ->> 'max_kids', '10', 'the limit');
 select is(jsonb_array_length(public.family_billing_state(tests.uid('parent2')) -> 'kids'), 2,

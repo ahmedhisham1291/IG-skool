@@ -6,7 +6,7 @@ import { spec as checkoutSpec } from '../../web-checkout/logic.ts';
 import { createWebhookHandler } from '../../web-billing-webhook/logic.ts';
 import type { ProviderTransaction } from '../web_payment.ts';
 import { MOCK_SIGNATURE_HEADER } from '../web_payment_mock.ts';
-import { type Answer, call, PANEL_ORIGIN, type TestEnv } from './fakes.ts';
+import { type Answer, call, IDS, PANEL_ORIGIN, type TestEnv } from './fakes.ts';
 
 let eventSeq = 0;
 
@@ -39,13 +39,45 @@ export async function postWebhook(
   return { status: res.status, body: await res.json() };
 }
 
+/** The choice that leads to `planCode`: the first kids of the token's family, as many as it covers. */
+export function choiceOf(env: TestEnv, token: string, planCode: string) {
+  const parentId = token.startsWith('parent2') ? IDS.parent2 : IDS.parent1;
+  const kids = [...env.world.profiles.values()].filter((p) => p.parent_id === parentId);
+  const level = Number(/^pro(\d+)\./.exec(planCode)?.[1]);
+  assert.ok(kids.length >= level, 'the test family has too few kids');
+  return {
+    kid_ids: kids.slice(0, level).map((k) => k.id),
+    billing_interval: planCode.endsWith('.yearly') ? 'year' : 'month',
+  };
+}
+
+/** Adds kids to parent1's family, for the bigger plans. */
+export function addKids(env: TestEnv, count: number): string[] {
+  return Array.from({ length: count }, (_, i) => {
+    const id = `10000000-0000-4000-8000-0000000000a${i + 1}`;
+    env.world.profiles.set(id, {
+      id,
+      role: 'kid',
+      display_name: 'Extra',
+      username: `extra_${i + 1}`,
+      parent_id: IDS.parent1,
+      deactivated_at: null,
+      school_year: 7,
+    });
+    return id;
+  });
+}
+
 /** An intent and its checkout for `planCode`; the intent id. */
 export async function startCheckout(
   env: TestEnv,
   token: string,
   planCode: string,
 ): Promise<string> {
-  const intent = await call(intentSpec, env, token, { plan_code: planCode, provider: 'web' });
+  const intent = await call(intentSpec, env, token, {
+    ...choiceOf(env, token, planCode),
+    provider: 'web',
+  });
   assert.equal(intent.status, 200, JSON.stringify(intent.body));
   const intentId = String(intent.body.data?.intent_id);
   const checkout = await call(checkoutSpec, env, token, {

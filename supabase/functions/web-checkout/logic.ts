@@ -2,11 +2,11 @@
 // unused, unexpired intent. The amount and plan come from the intent and the plans table, never
 // from the request; the return address must be on the web panel's origin. The rules of
 // billing-intent are checked again, because the family may have changed since.
-import { AppError, purchaseRefusal } from '@ig-skool/shared';
+import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
-import { familyKids, refuseOtherRoute, sellablePlan, webRoute } from '../_shared/web_route.ts';
+import { familyOf, refuseOtherRoute, sellablePlan, webRoute } from '../_shared/web_route.ts';
 import { input, type output } from './schema.ts';
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
@@ -40,8 +40,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     if (plan.price_cents !== intent.amount_cents) {
       throw new AppError('conflict', 'The price has changed; start again.');
     }
-    const refusal = purchaseRefusal(await familyKids(ctx), plan.level);
-    if (refusal) throw new AppError(refusal);
+    if (intent.kid_ids.length !== plan.level) throw new AppError('conflict');
+    await familyOf(ctx, intent.kid_ids);
     const sub = await ctx.webBilling.coveringSubscription(ctx.caller.id);
     refuseOtherRoute(ctx, sub);
     if (sub) throw new AppError('conflict', 'The family already has Pro; change it instead.');

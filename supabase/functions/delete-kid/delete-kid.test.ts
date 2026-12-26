@@ -39,19 +39,23 @@ Deno.test("delete-kid: removes the kid's entries from Auth's audit trail", async
   assert.deepEqual(env.world.purgedAuthAudit, [IDS.kid2]);
 });
 
-Deno.test("delete-kid: a deleted kid's paid place moves to the next kid", async () => {
-  const env = setup();
-  env.billing.subscriptions.set(IDS.parent1, {
-    level: 1,
-    provider: 'mock',
-    periodEnd: '2027-01-01T00:00:00Z',
-  });
-  await env.billing.recomputeFamily(IDS.parent1);
-  const pro = () => env.billing.entitlements.filter((e) => e.kind === 'pro').map((e) => e.kidId);
-  assert.deepEqual(pro(), [IDS.kid1]);
-  assert.equal((await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid1 })).status, 200);
-  assert.deepEqual(pro(), [IDS.kid2]);
-});
+Deno.test(
+  'delete-kid: a deleted kid leaves an empty seat, which nobody gets by itself',
+  async () => {
+    const env = setup();
+    env.billing.subscriptions.set(IDS.parent1, {
+      level: 1,
+      provider: 'mock',
+      periodEnd: '2027-01-01T00:00:00Z',
+    });
+    env.world.proSeats = [IDS.kid1];
+    await env.billing.recomputeFamily(IDS.parent1);
+    const pro = () => env.billing.entitlements.filter((e) => e.kind === 'pro').map((e) => e.kidId);
+    assert.deepEqual(pro(), [IDS.kid1]);
+    assert.equal((await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid1 })).status, 200);
+    assert.deepEqual(pro(), []);
+  },
+);
 
 Deno.test('delete-kid: a failed recompute is logged and the deletion stands', async () => {
   const env = setup();

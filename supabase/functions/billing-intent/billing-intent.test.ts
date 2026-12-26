@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { call, IDS, KID1_SESSION, setup, type TestEnv } from '../_shared/testing/fakes.ts';
+import { addKids } from '../_shared/testing/web_billing_flow.ts';
 import { spec } from './logic.ts';
 
-const BODY = { plan_code: 'pro2.monthly', provider: 'web' };
+const BODY = { kid_ids: [IDS.kid1, IDS.kid2], billing_interval: 'month', provider: 'web' };
+const PARENT2 = { kid_ids: [IDS.kid3], billing_interval: 'month', provider: 'web' };
 const KID1 = `kid1:session:${KID1_SESSION}`;
 
 abuseTests({
@@ -18,18 +20,6 @@ function onSale(): TestEnv {
   const env = setup({ webPayments: true });
   env.webBilling.activatePlans();
   return env;
-}
-
-function addKid(env: TestEnv, id: string, parentId: string = IDS.parent1): void {
-  env.world.profiles.set(id, {
-    id,
-    role: 'kid',
-    display_name: 'Extra',
-    username: `extra_${id.slice(-4)}`,
-    parent_id: parentId,
-    deactivated_at: null,
-    school_year: 7,
-  });
 }
 
 Deno.test('billing-intent: today nothing is on sale and nothing is written', async () => {
@@ -69,19 +59,37 @@ Deno.test(
   },
 );
 
-Deno.test('billing-intent: the level must cover every kid, and at most 3 kids', async () => {
+Deno.test('billing-intent: the number of kids chosen is the plan, up to 10', async () => {
   const env = onSale();
-  const low = await call(spec, env, 'parent1:aal2', { ...BODY, plan_code: 'pro1.yearly' });
-  assert.equal(low.body.error?.code, 'level_too_low');
-  assert.equal(
-    (await call(spec, env, 'parent2:aal2', { ...BODY, plan_code: 'pro1.yearly' })).status,
-    200,
-  );
-  addKid(env, '10000000-0000-4000-8000-0000000000a1');
-  addKid(env, '10000000-0000-4000-8000-0000000000a2');
-  const four = await call(spec, env, 'parent1:aal2', { ...BODY, plan_code: 'pro3.monthly' });
-  assert.equal(four.body.error?.code, 'too_many_kids');
-  assert.equal(env.webBilling.intents.size, 1);
+  const one = { ...BODY, kid_ids: [IDS.kid2], billing_interval: 'year' };
+  const res = await call(spec, env, 'parent1:aal2', one);
+  assert.equal(res.body.data?.plan_code, 'pro1.yearly');
+  assert.equal(res.body.data?.amount_cents, 500000);
+  const intent = env.webBilling.intents.get(String(res.body.data?.intent_id));
+  assert.deepEqual(intent?.kid_ids, [IDS.kid2]);
+  const all = [IDS.kid1, IDS.kid2, ...addKids(env, 8)];
+  const ten = await call(spec, env, 'parent1:aal2', { ...BODY, kid_ids: all });
+  assert.equal(ten.body.data?.plan_code, 'pro10.monthly');
+  assert.equal(ten.body.data?.amount_cents, 500000);
+});
+
+Deno.test('billing-intent: only own kids, each once, and never a plan or a price', async () => {
+  const env = onSale();
+  const other = await call(spec, env, 'parent1:aal2', {
+    ...BODY,
+    kid_ids: [IDS.kid1, IDS.kid3],
+  });
+  assert.equal(other.body.error?.code, 'not_found');
+  for (const body of [
+    { ...BODY, kid_ids: [] },
+    { ...BODY, kid_ids: [IDS.kid1, IDS.kid1] },
+    { ...BODY, kid_ids: Array.from({ length: 11 }, () => crypto.randomUUID()) },
+    { ...BODY, plan_code: 'pro1.monthly' },
+    { ...BODY, amount_cents: 1 },
+  ]) {
+    assert.equal((await call(spec, env, 'parent1:aal2', body)).body.error?.code, 'bad_request');
+  }
+  assert.equal(env.webBilling.intents.size, 0);
 });
 
 Deno.test('billing-intent: one Pro per family, on one route', async () => {
@@ -106,7 +114,7 @@ Deno.test('billing-intent: one Pro per family, on one route', async () => {
   env.webBilling.subs[0].status = 'cancelled';
   const stillRunning = await call(spec, env, 'parent1:aal2', BODY);
   assert.equal(stillRunning.body.error?.code, 'conflict');
-  const otherFamily = await call(spec, env, 'parent2:aal2', { ...BODY, plan_code: 'pro1.monthly' });
+  const otherFamily = await call(spec, env, 'parent2:aal2', PARENT2);
   assert.equal(otherFamily.status, 200);
 });
 

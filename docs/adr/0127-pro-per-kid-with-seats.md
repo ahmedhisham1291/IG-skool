@@ -33,7 +33,8 @@ With `free_period` on: everyone sees everything, as today. With it off, a live l
 
 - **A plan is a number of seats.** `plans.level` is that number, 1 to 10: level 1 covers one kid, level 4 covers four. Each is monthly or yearly, so 20 plans in place of 6. Levels 4 to 10 continue the owner's price of 500 EGP a month or 5,000 EGP a year for each kid, and stay inactive like the first six.
 - **The parent never has to think in seats.** They choose kids, and the number of kids chosen is the plan. The words on screen are "Pro for Omar and Sara", not "level 2".
-- **`pro_seats(kid_id, parent_id, assigned_at)`** says which kids hold one: a kid has at most one seat, and only from their own parent. `recompute_family_access()` writes the `pro` entitlements for the kids with a seat, the longest-held first, up to the level. A waiting smaller plan ends the later seats at the renewal date. So `entitlements` stays the one source of access.
+- **`pro_seats(kid_id, parent_id, assigned_at)`** says which kids hold one: a kid has at most one seat, and only from their own parent. `recompute_family_access()` writes the `pro` entitlements for the kids with a seat, the longest-held first, up to the level. A smaller plan that waits for the renewal names the kids who stay (`subscriptions.pending_kid_ids`); the others keep Pro to the renewal date. So `entitlements` stays the one source of access.
+- **One request says it all: the kids and the period.** `billing-intent` and `web-change-plan` take no plan code; the number of kids is the plan. More kids than are paid for is charged now and may only add; fewer kids or another period waits for the renewal; other kids inside the plan is free and at once.
 - **The chosen kids travel with the purchase.** The intent carries them, checked to be the caller's own, and the seats are written in the same transaction that applies the payment. The provider only ever knows the plan.
 - **An empty seat is filled freely.** A seat is empty after a kid's account is deleted.
 - **Moving a seat is limited: 2 moves in any 30 days for a family.** Taking a seat from a kid who keeps their account is a move. The limit allows a mistake and a change of mind in the same month, and stops ten kids taking turns on one seat. The count is kept in `pro_seat_moves`, checked under the family's lock.
@@ -71,10 +72,9 @@ An entitlement of kind `grant` for one kid, with an optional end. It is a separa
 2. W243: kids an admin adds to their own account or under a parent, and parents invited by an admin.
 3. W244: an admin's grants.
 4. W245: free lessons, the access rules, and the panel's Free or Pro choice.
-5. W246: seats, the 20 plans and the choice of kids on the website, up to the provider line. It also drops `grant_free_week()` and `remember_family_trials()`, which W242 leaves answering "none" because the functions deployed before it still call them for some minutes.
+5. W246: seats, the 20 plans and the choice of kids on the website, up to the provider line. `grant_free_week()` and `remember_family_trials()`, which W242 leaves answering "none" for the functions deployed before it, are dropped later, once production has run W242.
 
 ## Consequences
 
-- Until W246 is merged the server still sells "the level covers every kid, at most 3". Nothing is on sale, so no parent can meet the old rule.
-- The parent's Plan page on the web (W240) shows whole-family plans; it changes to choosing kids in W246.
+- An upgrade can no longer charge twice (0085, "left for the stage that connects a real provider"): one open upgrade for a subscription, applied only to the plan its price came from, and refunded when it could not be applied. Still open there: what happens to a second first payment for the same family (`duplicate`) and to a paid transaction that matches nothing. Whether we refund those by ourselves or through support is the owner's decision.
 - The terms and the consent name no number of kids, so neither changes.

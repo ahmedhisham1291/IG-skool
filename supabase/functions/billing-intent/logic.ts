@@ -1,12 +1,12 @@
-// billing-intent (adr 0085, design 8.5): a parent's intent to buy a Pro plan, valid 30 minutes.
-// The family comes from the session; the plan from its code, its amount from the database. The
-// level must cover every kid, a family of more than 3 kids buys nothing, and a family whose Pro
-// still runs (on any route) changes it instead. The Apple route answers not_configured until P5.
-import { AppError, INTENT_MINUTES, purchaseRefusal } from '@ig-skool/shared';
+// billing-intent (adr 0085, design 8.5): a parent's intent to buy Pro for some of their kids, valid
+// 30 minutes. The family comes from the session, the plan from the number of kids chosen and its
+// amount from the database (adr 0127). A family whose Pro still runs (on any route) changes it
+// instead. The Apple route answers not_configured until P5.
+import { AppError, INTENT_MINUTES, planCodeFor } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
-import { familyKids, refuseOtherRoute, sellablePlan, webRoute } from '../_shared/web_route.ts';
+import { familyOf, refuseOtherRoute, sellablePlan, webRoute } from '../_shared/web_route.ts';
 import { input, type output } from './schema.ts';
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
@@ -19,9 +19,9 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       throw new AppError('not_configured', 'Apple purchases are not set up.');
     }
     const route = webRoute(ctx);
-    const plan = await sellablePlan(ctx, { code: body.plan_code });
-    const refusal = purchaseRefusal(await familyKids(ctx), plan.level);
-    if (refusal) throw new AppError(refusal);
+    const code = planCodeFor(body.kid_ids.length, body.billing_interval);
+    const plan = await sellablePlan(ctx, { code });
+    await familyOf(ctx, body.kid_ids);
     const sub = await ctx.webBilling.coveringSubscription(ctx.caller.id);
     refuseOtherRoute(ctx, sub);
     if (sub) throw new AppError('conflict', 'The family already has Pro; change it instead.');
@@ -30,9 +30,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       parent_id: ctx.caller.id,
       plan_id: plan.id,
       provider: route.provider.id,
-      kind: 'new',
       amount_cents: plan.price_cents,
-      subscription_id: null,
+      kid_ids: body.kid_ids,
       expires_at: new Date(ctx.now().getTime() + INTENT_MINUTES * 60_000).toISOString(),
     });
     await audit(ctx.store, ctx.caller, 'billing.intent', 'billing_intents', intent.id, {

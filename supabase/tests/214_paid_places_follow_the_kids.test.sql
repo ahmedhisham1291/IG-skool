@@ -1,11 +1,9 @@
--- Review 15 Dec night (adr 0085): a family's paid places follow its kids. create-kid
--- recomputes the family for every new kid, so a kid added to a family
--- that pays gets its place at once; delete-kid recomputes after the kid is gone, so the place moves
--- to the next kid in creation order. While free_period is true nothing changes for anyone.
+-- Review 15 Dec night (adr 0085) and seats (adr 0127): a family's paid places follow the kids its
+-- parent chose. A new kid waits for a seat, and a deleted kid leaves an empty one. While free_period is true nothing changes for anyone.
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(27);
+select plan(24);
 
 select tests.make_world();
 
@@ -45,45 +43,47 @@ select tests.create_user(tests.w214_id(2), 'parent');
 select tests.create_user(tests.w214_id(3), 'parent');
 select tests.create_user(tests.w214_id(4), 'parent');
 
--- Pro 2, one kid, all three free weeks used: the second kid gets the paid place -------------------
+create function tests.w214_seat(p_parent integer, variadic p_kids integer[]) returns text language sql as $$
+  select public.set_pro_seats(tests.w214_id(p_parent), array(select tests.w214_id(k) from unnest(p_kids) as k))
+$$;
+
+-- Pro 2, one kid: a second kid gets the empty seat when the parent gives it -----------------------
 select tests.w214_kid(11, 1, 0);
-select is(tests.w214_paying(1, 2, 3::smallint), 1, 'a family on Pro 2 with one kid covers that kid');
+select is(tests.w214_paying(1, 2, 3::smallint), 0, 'a plan covers nobody until its kids are chosen');
+select is(tests.w214_seat(1, 11), 'applied', 'the parent chooses the first kid');
+select ok(tests.w214_has(11, 'pro'), 'who has Pro at once');
 select tests.w214_kid(12, 1, 1);
-select is(public.recompute_family_access(tests.w214_id(1)), 2, 'create-kid recomputes the family for its second kid');
-select ok(tests.w214_has(12, 'pro'), 'which gets the paid place its family pays for at once');
+select is(public.recompute_family_access(tests.w214_id(1)), 1, 'a new kid is not given a seat by itself');
+update public.app_settings set value = 'false' where key = 'free_period';
+select ok(not public.can_access_lesson(tests.w214_id(12), tests.uid('lesson1')),
+  'with the free period off, the new kid opens no lesson that is not free');
+select is(tests.w214_seat(1, 11, 12), 'applied', 'the parent gives the empty seat to the new kid');
+select ok(public.can_access_lesson(tests.w214_id(12), tests.uid('lesson1')), 'who then opens lessons');
+update public.app_settings set value = 'true' where key = 'free_period';
 select is((select e.ends_at from public.entitlements e where e.user_id = tests.w214_id(12) and e.kind = 'pro'),
   (select s.current_period_end from public.subscriptions s where s.parent_id = tests.w214_id(1)),
   'to the end of the paid period');
-select ok(tests.w214_has(11, 'pro'), 'and the first kid keeps its place');
-update public.app_settings set value = 'false' where key = 'free_period';
-select ok(public.can_access_lesson(tests.w214_id(12), tests.uid('lesson1')),
-  'with the free period off, the new kid opens lessons');
-update public.app_settings set value = 'true' where key = 'free_period';
+select ok(tests.w214_has(11, 'pro'), 'and the first kid keeps Pro');
 
--- Pro 2, a second kid still in an old free week: both -------------------------------------------
+-- An old free week stays beside a seat -----------------------------------------------------------
 select tests.w214_kid(21, 2, 0);
-select is(tests.w214_paying(2, 2, 2::smallint), 1, 'a second family on Pro 2 with one kid');
-select tests.w214_kid(22, 2, 1);
+select tests.w214_paying(2, 2, 2::smallint);
 insert into public.entitlements (user_id, source, kind, starts_at, ends_at)
-values (tests.w214_id(22), 'free_week', 'trial', now(), now() + interval '5 days');
-select is(public.recompute_family_access(tests.w214_id(2)), 2, 'both kids are covered');
-select ok(tests.w214_has(22, 'trial'), 'the old free week stays');
-select ok(tests.w214_has(22, 'pro'), 'beside the paid place');
+values (tests.w214_id(21), 'free_week', 'trial', now(), now() + interval '5 days');
+select tests.w214_seat(2, 21);
+select ok(tests.w214_has(21, 'trial') and tests.w214_has(21, 'pro'), 'an old free week stays beside the seat');
 
--- Pro 1 at its limit: the extra kids get no paid place; a deleted kid's place moves on ------------
+-- A deleted kid leaves an empty seat; the parent says who gets it, and it is no move -------------
 select tests.w214_kid(31, 3, 0);
-select is(tests.w214_paying(3, 1, 3::smallint), 1, 'a family on Pro 1 with one kid');
+select tests.w214_paying(3, 1, 3::smallint);
 select tests.w214_kid(32, 3, 1);
-select tests.w214_kid(33, 3, 2);
-select is(public.recompute_family_access(tests.w214_id(3)), 1, 'two more kids: still one covered');
-select ok(not tests.w214_has(32, 'pro') and not tests.w214_has(33, 'pro'),
-  'and no paid place beyond the level the family pays for');
-select ok(tests.w214_has(31, 'pro'), 'the first kid keeps the one place');
+select tests.w214_seat(3, 31);
 -- delete-kid: the auth user goes (the database cascades), then the family is recomputed.
 delete from auth.users where id = tests.w214_id(31);
-select is(public.recompute_family_access(tests.w214_id(3)), 1, 'after a kid is deleted, the family is recomputed');
-select ok(tests.w214_has(32, 'pro'), 'and the next kid in creation order gets the place');
-select ok(not tests.w214_has(33, 'pro'), 'the kid after it still has none');
+select is(public.recompute_family_access(tests.w214_id(3)), 0, 'after a kid is deleted, its seat is empty');
+select is(tests.w214_seat(3, 32), 'applied', 'the parent fills it');
+select ok(tests.w214_has(32, 'pro'), 'and that kid has Pro');
+select is(public.family_billing_state(tests.w214_id(3)) ->> 'moves_left', '2', 'which is not counted as a move');
 
 -- No subscription: nothing -----------------------------------------------------------------------
 select tests.w214_kid(41, 4, 0);
