@@ -10,6 +10,6 @@ for (const [name, g] of Object.entries(ctx.window.D)) {
     `  modal ${g.label[g.modal]} | running ${g.running.join(', ')}, places ${g.places.join(' and ')} -> median in ${g.label[g.medianIn[0]]} | range ${g.high} - ${g.low} = ${g.range}`,
   );
   console.log(
-    `  ${g.mid.map((m, i) => `${m} x ${g.freq[i]}`).join(' + ')} = ${g.total}; / ${g.n} = mean ${g.mean} (starts: ${g.startTotal / g.n}; / classes: ${g.byClasses})`,
+    `  ${g.mid.map((m, i) => `${m} x ${g.freq[i]}`).join(' + ')} = ${g.total}; / ${g.n} = mean ${g.mean} (smallest values: ${g.startTotal / g.n}; greatest: ${g.endTotal / g.n})`,
   );
 }
