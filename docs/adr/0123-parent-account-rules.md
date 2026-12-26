@@ -1,4 +1,4 @@
-# 0123 Hard passwords typed twice, and one WhatsApp number per account
+# 0123 The owner's password policy, typed twice, and one WhatsApp number per account
 
 - Status: accepted
 - Date: 2026-12-26
@@ -11,7 +11,9 @@ The owner set the rules for parent accounts, the same in the phone app and on th
 ## Decision
 
 - **Typed twice.** `refineNewPassword()` in packages/shared is the one refinement: the policy under `password`, a difference under `confirm`. The phone app's sign-up, reset and change forms use it, and so do the panel's forms and, again, its server actions.
-- **Hard to guess.** The policy gains `too_easy`: a score under 3 of 4 from a small estimator of our own (`strength.ts`, no dependency). In the manner of zxcvbn it looks for the cheapest way to build a password from common words and names (also with look-alike digits), years, keyboard and number runs, repeats and single characters. zxcvbn itself brings large dictionaries into the phone bundle for what Supabase's leak check already covers. No symbols or capitals are forced: three plain words pass, `Password123!` does not. The meter turns green exactly when a password is accepted.
+- **The policy is the owner's.** On 26 December he replaced "10 characters, no forced symbols" with: at least 8 characters, a capital letter, a special character, and only good or very good passwords. A capital is A to Z. A special character is a sign of an English keyboard, the 32 of `PASSWORD_SPECIAL_CHARACTERS`; a space or a digit is not one.
+- **Good and very good** are scores 3 and 4 of a small estimator of our own (`strength.ts`, no dependency), named so in the meter; anything lower is refused as `too_easy`. In the manner of zxcvbn it looks for the cheapest way to build a password from common words and names (also with look-alike digits), years, keyboard and number runs, repeats and single characters. zxcvbn itself brings large dictionaries into the phone bundle for what Supabase's leak check already covers. The meter turns green exactly when a password is accepted.
+- **The trade-off.** Eight characters with a capital and a sign are weaker against guessing than a longer phrase without them, and people meet such rules in ways guessers know: `Password123!` satisfies all of them. So the composition rules are not what protects the account. The strength threshold and the leak check carry that load: an 8-character password passes only when it is close to random (`k7Q!2mVp`), and one built on a word has to be longer.
 - **New passwords only.** The policy runs where a password is chosen. Sign-in never checks it, so every current password keeps working until its owner changes it.
 - **Leaked passwords.** Supabase Auth checks them (`password_hibp_enabled`). The production script stops red without it; the test script asks for it and goes on when the plan has none. Auth's `weak_password` with the reason `pwned` becomes `password_leaked`, with its own words. On the phone the reset runs on a client of its own (`oneTimeClient`), so that after such a refusal the same code serves for the next password.
 - **One number per account.** A unique index on `whatsapp_steps.phone_e164`, which holds verified numbers only. Pending numbers are not unique, so starting a verification and leaving it blocks nobody: the first to prove a number gets it. The refusal is `phone_taken`.
@@ -21,17 +23,22 @@ The owner set the rules for parent accounts, the same in the phone app and on th
 
 ## Where strength is enforced
 
-The phone app talks to Supabase Auth directly for passwords, and no Auth hook receives a new password in the clear. So:
+| Rule                                | Supabase Auth, whoever calls it | Panel's server actions | Phone app |
+| ----------------------------------- | ------------------------------- | ---------------------- | --------- |
+| At least 8 characters               | yes                             | yes                    | yes       |
+| Not leaked                          | yes, on a paid plan             | through Auth           | through Auth |
+| Capital letter, special character   | no                              | yes                    | yes       |
+| Good or very good, no name in it    | no                              | yes                    | yes       |
 
-- Supabase Auth itself refuses fewer than 10 characters and leaked passwords, whoever calls it.
-- The panel's server actions refuse an easy password, a personal one and a mismatch.
-- In the phone app those three are checked by the app only. Someone who calls the Auth API by hand can give **their own** account a password that is easy to guess but not leaked. They cannot weaken anybody else's, and the second step still stands in front of the data. Closing this would mean forced character kinds in Auth (which `Password123!` satisfies) or sending every password through a function of ours while Auth's public endpoints stay open next to it; neither is worth it.
+The phone app gives passwords to Supabase Auth directly, and no Auth hook receives a new password in the clear, so the strength rule cannot run there. The capital and the sign almost could: Supabase's `password_required_characters` accepts only fixed values, and every one with a separate capital letter also forces a digit. The owner did not ask for a digit, and forcing it on the server alone would refuse passwords our screens accept. The setting is therefore empty, on purpose, in both scripts. If the owner accepts "and a number" as one more rule, Auth can enforce the composition for every caller.
+
+What the gap amounts to: someone who calls the Auth API by hand can give **their own** account a weaker password of 8 characters that is not leaked. They cannot weaken anybody else's, and the second step still stands in front of the data.
 
 ## What a refusal tells
 
 | Refusal                             | Who sees it                                        | What it tells                                       |
 | ----------------------------------- | -------------------------------------------------- | --------------------------------------------------- |
-| Too short, easy, personal, mismatch | The person typing                                  | Nothing about any account                           |
+| Any rule of the policy, mismatch | The person typing                                  | Nothing about any account                           |
 | Leaked password                     | The person typing                                  | The password is on a public list                    |
 | Email in use at sign-up             | Nobody                                             | Auth answers as for a new email; no code arrives    |
 | `phone_taken`                       | Only a caller who entered the code of that number  | A number in their own hands is on another account   |
@@ -43,4 +50,4 @@ Asking for a code answers the same for a free and a taken number.
 ## Consequences
 
 - A person who gets a recycled number that still sits on an old account cannot use it until an admin resets that account's second step (`reset-two-step`) or the account is deleted.
-- The estimator is a guide, not a proof: an unusual single word with a few digits and signs can pass.
+- The estimator is a guide, not a proof: an unusual long word with a few digits and signs can pass.

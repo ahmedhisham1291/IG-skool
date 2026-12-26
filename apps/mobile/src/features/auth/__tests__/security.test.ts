@@ -61,10 +61,10 @@ describe('security', () => {
     const schema = changePasswordSchema({ firstName: 'Mona' });
     const accepts = (current: string, password: string, confirm = password) =>
       schema.safeParse({ current, password, confirm }).success;
-    expect(accepts('', 'tall green river boats')).toBe(false);
-    expect(accepts('x', 'mona and the river')).toBe(false);
-    expect(accepts('x', 'tall green river boats')).toBe(true);
-    expect(accepts('x', 'tall green river boats', 'tall green river boat')).toBe(false);
+    expect(accepts('', 'Tall green river boats!')).toBe(false);
+    expect(accepts('x', 'Mona and the river!')).toBe(false);
+    expect(accepts('x', 'Tall green river boats!')).toBe(true);
+    expect(accepts('x', 'Tall green river boats!', 'Tall green river boat!')).toBe(false);
   });
 
   it('opens only for a strong parent or teacher', () => {

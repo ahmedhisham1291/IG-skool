@@ -19,7 +19,7 @@ wanted='disable_signup=false external_email_enabled=true mailer_autoconfirm=fals
   mailer_otp_exp=600 mailer_otp_length=6 mailer_secure_email_change_enabled=true
   smtp_max_frequency=60 external_phone_enabled=false sms_autoconfirm=false
   external_anonymous_users_enabled=false security_manual_linking_enabled=false
-  password_min_length=10 password_required_characters=
+  password_min_length=8 password_required_characters=
   security_update_password_require_current_password=true
   security_update_password_require_reauthentication=true
   refresh_token_rotation_enabled=true rate_limit_token_refresh=1800

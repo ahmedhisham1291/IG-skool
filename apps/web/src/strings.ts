@@ -16,7 +16,7 @@ export const strings = {
     conflict: 'This changed while you were working. Refresh and try again.',
     username_taken: 'This username is taken. Try another one.',
     password_weak:
-      'Choose a stronger password: at least 10 characters, without your name or username.',
+      'Choose a stronger password: at least 8 characters, with a capital letter and a special character, and without your name.',
     password_leaked:
       'This password has appeared in a data leak, so others can guess it. Choose a different one.',
     consent_required: 'Accept the guardian consent before adding a kid.',
@@ -46,7 +46,7 @@ export const strings = {
     password: {
       show: 'Show password',
       hide: 'Hide password',
-      strength: ['Too weak', 'Too weak', 'Weak', 'Good', 'Strong'],
+      strength: ['Too weak', 'Too weak', 'Weak', 'Good', 'Very good'],
       strengthLabel: (label: string) => `Strength: ${label.toLowerCase()}`,
     },
     code: {
@@ -158,7 +158,7 @@ export const strings = {
       body: (email: string) => `Choose a password for ${email}.`,
       label: 'New password',
       repeat: 'Repeat password',
-      hint: 'At least 10 characters. A few unrelated words work well.',
+      hint: 'At least 8 characters, with a capital letter and a special character, like ! @ # $ % & * ? - or _.',
       submit: 'Save password',
       saved: 'Password saved.',
     },
@@ -188,11 +188,13 @@ export const strings = {
       passwordRequired: 'Enter your password.',
       codeLength: 'Enter all 6 digits.',
       phoneInvalid: 'Enter the number with its country code, like +20 100 123 4567.',
-      passwordShort: 'Use at least 10 characters.',
+      passwordShort: 'Use at least 8 characters.',
+      passwordUppercase: 'Add a capital letter, A to Z.',
+      passwordSpecial: 'Add a special character, like ! @ # $ % & * ? - or _.',
       passwordLong: 'Use 72 characters or fewer.',
       passwordPersonal: 'Leave your name and email out of the password.',
       passwordEasy:
-        'This is easy to guess. Add two or three unrelated words, or more numbers and signs.',
+        'Not strong enough yet. Make it longer: add an unrelated word, or more numbers and signs.',
       passwordMismatch: 'The two passwords are not the same. Type it again.',
     },
     failures: {

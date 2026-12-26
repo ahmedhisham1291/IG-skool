@@ -22,7 +22,7 @@ import {
 // teacher whose link was used up gets back in with "Forgot password?". Runs with Turnstile off
 // and on (CI `e2e` job).
 
-const NEW_PASSWORD = 'amber kite over the delta 2093';
+const NEW_PASSWORD = 'Amber kite over the delta 2093!';
 
 async function choosePassword(page: Page) {
   await expect(page).toHaveURL(/\/set-password$/);

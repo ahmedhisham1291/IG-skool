@@ -110,7 +110,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
    - invites `admin_email` and makes it the admin. **No demo lessons and no demo users.**
    The run summary (Actions, the run, Summary) lists what is still off. A red run ends with one
    line saying what to do; fix it and run again.
-8. **You.** Open the invitation email, set a password (10 characters or more), sign in at
+8. **You.** Open the invitation email, set a password (8 characters or more, with a capital letter and a special character, typed twice), sign in at
    https://ig-skool.vercel.app/sign-in, add an authenticator app. You are the admin.
 
 ### E. Video

@@ -76,6 +76,8 @@ export type PhoneInput = z.input<typeof phoneSchema>;
 export function passwordProblemMessage(problem: NewPasswordProblem): string {
   if (problem === 'too_short') return v.passwordShort;
   if (problem === 'too_long') return v.passwordLong;
+  if (problem === 'no_uppercase') return v.passwordUppercase;
+  if (problem === 'no_special') return v.passwordSpecial;
   if (problem === 'too_easy') return v.passwordEasy;
   if (problem === 'mismatch') return v.passwordMismatch;
   return v.passwordPersonal;

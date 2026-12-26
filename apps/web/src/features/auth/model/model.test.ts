@@ -157,12 +157,16 @@ describe('security', () => {
         .safeParse({ current, password, confirm })
         .error?.issues.map((i) => i.message);
     const v = strings.auth.validation;
-    expect(messages('', 'a long new phrase')).toEqual([v.passwordRequired]);
-    expect(messages('old', 'a long new phrase')).toBeUndefined();
-    expect(messages('old', 'short one')).toEqual([v.passwordShort]);
-    expect(messages('old', 'summer sunshine')).toEqual([v.passwordEasy]);
-    expect(messages('old', 'mona by the river')).toEqual([v.passwordPersonal]);
-    expect(messages('old', 'a long new phrase', 'a long new phrasé')).toEqual([v.passwordMismatch]);
+    expect(messages('', 'A long new phrase!')).toEqual([v.passwordRequired]);
+    expect(messages('old', 'A long new phrase!')).toBeUndefined();
+    expect(messages('old', 'a long new phrase!')).toEqual([v.passwordUppercase]);
+    expect(messages('old', 'A long new phrase')).toEqual([v.passwordSpecial]);
+    expect(messages('old', 'Short!')).toEqual([v.passwordShort]);
+    expect(messages('old', 'Summer sunshine!')).toEqual([v.passwordEasy]);
+    expect(messages('old', 'Mona by the river!')).toEqual([v.passwordPersonal]);
+    expect(messages('old', 'A long new phrase!', 'A long new phrasé!')).toEqual([
+      v.passwordMismatch,
+    ]);
   });
 
   it('tells a leaked password from a weak one', () => {

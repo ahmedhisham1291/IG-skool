@@ -76,6 +76,9 @@ dry_body() {
 #   project may start with 8), both addresses asked on an email change, one email a minute.
 # - Phone provider off and phones never confirmed by themselves: with sms_autoconfirm on, a sign-up
 #   with a registered email answers "User already registered", which tells that it exists.
+# - Passwords of 8 characters at least. The capital letter and the special character of the policy
+#   cannot be set here: every value of password_required_characters with a capital letter also
+#   forces a digit, which the owner's policy does not (docs/adr/0123).
 # - No anonymous users, no manual linking, Supabase MFA off (our own second step).
 # - Token refreshes: 1800 per 5 minutes per address (Supabase's default is 150 with bursts of 30),
 #   for a large school behind one address (docs/SETUP.md, "Auth limits"; docs/adr/0077).
@@ -85,7 +88,7 @@ AUTH_SETTINGS='{
   "smtp_max_frequency": 60,
   "external_phone_enabled": false, "sms_autoconfirm": false,
   "external_anonymous_users_enabled": false, "security_manual_linking_enabled": false,
-  "password_min_length": 10, "password_required_characters": "",
+  "password_min_length": 8, "password_required_characters": "",
   "security_update_password_require_current_password": true,
   "security_update_password_require_reauthentication": true,
   "refresh_token_rotation_enabled": true, "rate_limit_token_refresh": 1800,

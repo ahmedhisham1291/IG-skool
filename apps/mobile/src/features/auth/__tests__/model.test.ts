@@ -42,9 +42,11 @@ describe('password words', () => {
     const messages = (password: string, confirm = password) =>
       schema.safeParse({ code: '123456', password, confirm }).error?.issues.map((i) => i.message);
     expect(messages(SAMPLE_SHORT_PASSWORD)).toEqual([strings.password.too_short]);
+    expect(messages('tall green river boats!')).toEqual([strings.password.no_uppercase]);
+    expect(messages('Tall green river boats')).toEqual([strings.password.no_special]);
     expect(messages(SAMPLE_NAMED_PASSPHRASE)).toEqual([strings.password.contains_email_name]);
     expect(messages(SAMPLE_EASY_PASSWORD)).toEqual([strings.password.too_easy]);
-    expect(messages(SAMPLE_PASSPHRASE, 'tall green river boat')).toEqual([
+    expect(messages(SAMPLE_PASSPHRASE, 'Tall green river boat!')).toEqual([
       strings.password.mismatch,
     ]);
     expect(messages(SAMPLE_PASSPHRASE)).toBeUndefined();
