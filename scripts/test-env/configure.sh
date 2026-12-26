@@ -39,18 +39,19 @@ push_schema
 generated_secrets
 
 step auth 'The auth settings were refused. Report the lines above to the developers.'
-# Token refreshes as in production: 1800 per 5 minutes per address, for a school behind one
-# address (docs/SETUP.md, "Auth limits"; docs/adr/0077). Email codes: 6 digits, as the apps expect.
+# The same settings as production (AUTH_SETTINGS of scripts/lib/hosted.sh); only the redirect
+# addresses are wider.
 redirects="igskool://auth/callback"
 [ -n "$PANEL_URL" ] && redirects="$PANEL_URL/auth/confirm,$PANEL_URL/**,$redirects"
-settings=$(jq -n --arg site "${PANEL_URL:-$URL}" --arg allow "$redirects" \
-  '{site_url: $site, uri_allow_list: $allow, mailer_otp_exp: 600, mailer_otp_length: 6,
-    password_min_length: 10,
-    refresh_token_rotation_enabled: true, security_update_password_require_reauthentication: true,
-    mfa_totp_enroll_enabled: false, mfa_totp_verify_enabled: false,
-    mfa_phone_enroll_enabled: false, mfa_phone_verify_enabled: false,
-    rate_limit_token_refresh: 1800}')
-api PATCH "/projects/$REF/config/auth" "$settings" >/dev/null
+set_auth_settings "$(jq -n --arg site "${PANEL_URL:-$URL}" --arg allow "$redirects" \
+  '{site_url: $site, uri_allow_list: $allow}')"
+# Leaked password protection as in production, where the plan has it (Pro or above): on a free
+# project it is refused, and the rest goes on without it (docs/adr/0123).
+if (api PATCH "/projects/$REF/config/auth" '{"password_hibp_enabled": true}') >/dev/null; then
+  echo "test-env.auth leaked_password_protection_on"
+else
+  echo "test-env.auth leaked_password_protection_unavailable (needs a paid plan)"
+fi
 # Free projects made since June 2026 keep Supabase's own email templates until custom SMTP is
 # set up (Resend, SETUP.md): then this is refused, and the rest goes on without it.
 set_templates

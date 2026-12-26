@@ -51,6 +51,23 @@ function makeClient(): AppSupabaseClient | null {
 export const supabase: AppSupabaseClient | null = makeClient();
 
 /**
+ * A client whose session lives in memory only and never becomes the app's own: the steps of a
+ * password reset run on it, so that a refused password leaves the person where they are.
+ */
+export function oneTimeClient(): AppSupabaseClient | null {
+  if (!env.supabase) return null;
+  return createClient<Database>(env.supabase.url, env.supabase.anonKey, {
+    auth: {
+      storageKey: 'one-time',
+      autoRefreshToken: false,
+      persistSession: false,
+      detectSessionInUrl: false,
+    },
+    global: { fetch: timedFetch },
+  });
+}
+
+/**
  * The user id of the session kept on this phone, read from storage without asking Auth. auth-js
  * answers "no session" while it cannot renew an expired access token (no connection, or Auth
  * refusing for load) although it keeps the session; the app then stays with that person and

@@ -1,8 +1,8 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { checkPassword, type PasswordContext } from '@ig-skool/shared';
-import { useCallback } from 'react';
+import type { PasswordContext } from '@ig-skool/shared';
+import { useCallback, useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
@@ -11,7 +11,6 @@ import { Button } from '@/ui/button';
 import { Notice } from '@/ui/notice';
 import { PasswordInput, strengthFor } from '@/ui/password-input';
 import { fail, type AuthFailure, type AuthResult } from '../model/failures';
-import { passwordProblemMessage } from '../model/schemas';
 import { changePasswordSchema, type ChangePasswordInput } from '../model/security';
 import { FailureNotice } from './failure-notice';
 
@@ -28,10 +27,11 @@ function ChangePasswordForm({ action, context, initialFailure }: ChangePasswordF
   const t = strings.security.password;
   const onThrow = useCallback(() => fail('network'), []);
   const { run, pending, result } = useServerAction(action, onThrow);
+  const schema = useMemo(() => changePasswordSchema(context), [context]);
   const form = useForm<ChangePasswordInput>({
-    resolver: zodResolver(changePasswordSchema),
+    resolver: zodResolver(schema),
     mode: 'onTouched',
-    defaultValues: { current: '', password: '' },
+    defaultValues: { current: '', password: '', confirm: '' },
   });
   const value = useWatch({ control: form.control, name: 'password' }) ?? '';
   const failure = result && !result.ok ? result.failure : initialFailure;
@@ -42,11 +42,6 @@ function ChangePasswordForm({ action, context, initialFailure }: ChangePasswordF
       noValidate
       className="flex flex-col gap-5"
       onSubmit={form.handleSubmit(async (values) => {
-        const problem = checkPassword(values.password, context).problems[0];
-        if (problem) {
-          form.setError('password', { message: passwordProblemMessage(problem) });
-          return;
-        }
         const done = await run(values);
         if (done?.ok) form.reset();
       })}
@@ -66,6 +61,12 @@ function ChangePasswordForm({ action, context, initialFailure }: ChangePasswordF
         strength={strengthFor(value, context)}
         error={form.formState.errors.password?.message}
         {...form.register('password')}
+      />
+      <PasswordInput
+        label={strings.auth.password.repeat}
+        autoComplete="new-password"
+        error={form.formState.errors.confirm?.message}
+        {...form.register('confirm')}
       />
       <Button type="submit" loading={pending} className="self-start">
         {t.submit}

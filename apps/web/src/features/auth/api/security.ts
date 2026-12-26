@@ -5,7 +5,6 @@
 // unless the session is strong (adr 0026), and a new password needs the current one.
 
 import { ROUTES } from '@/lib/access';
-import { checkPassword } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -19,8 +18,6 @@ const PAGE = '/account/security';
 
 /** A new password: checked by the shared policy, then by Auth (current password, leaks). */
 export async function changePassword(input: ChangePasswordInput): Promise<AuthResult> {
-  const parsed = changePasswordSchema.safeParse(input);
-  if (!parsed.success) return fail('weak_password');
   const supabase = await authClient();
   if (!supabase) return fail('not_configured');
 
@@ -32,12 +29,12 @@ export async function changePassword(input: ChangePasswordInput): Promise<AuthRe
     .select('display_name, username')
     .eq('id', user.id)
     .maybeSingle();
-  const policy = checkPassword(parsed.data.password, {
+  const parsed = changePasswordSchema({
     email: user.email,
     firstName: profile?.display_name,
     username: profile?.username,
-  });
-  if (!policy.ok) return fail('weak_password');
+  }).safeParse(input);
+  if (!parsed.success) return fail('weak_password');
 
   const { error } = await supabase.auth.updateUser({
     password: parsed.data.password,

@@ -33,6 +33,7 @@ export interface StepStore {
    * confirm_second_step(): the pending number or secret becomes the confirmed one, only while it
    * is still `pending` (the value whose code was checked, F-17). With `firstOnly`, only while the
    * user has no confirmed method. False when nothing matching is pending or the rule refuses.
+   * Throws `phone_taken` when the number is the verified one of another account.
    */
   confirm(
     userId: string,

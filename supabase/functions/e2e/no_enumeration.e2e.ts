@@ -18,6 +18,7 @@ import {
   rawAuth,
   sql,
   testEmail,
+  WHATSAPP_CODE,
   unique,
   wrongKidCode,
   kidEmail,
@@ -139,18 +140,61 @@ Deno.test('sign-up: a registered email gets the same answer as a new one', async
   assert.equal(known.data.user?.email, parent.email);
 });
 
-Deno.test('WhatsApp number: a number used by another account can still be added', async () => {
-  const first = await makeUser('parent', 'enumphone');
-  await addTotp(first.client);
-  await addWhatsapp(first.client, NUMBERS.enumeration);
-  const second = await makeUser('parent', 'enumphone');
-  await addTotp(second.client);
-  // Setting up the same number answers like any new number: nothing tells it is taken.
-  await clearSendLimits();
-  const started = await callFn(second.client, 'two-step-whatsapp', {
-    action: 'start',
-    phone: NUMBERS.enumeration,
-    turnstile_token: captchaToken,
-  });
-  assert.equal(started.status, 200, JSON.stringify(started.body));
+/** The answer with every value replaced by its type: ids, times and the address always differ. */
+function shapeOf(answer: unknown): unknown {
+  if (Array.isArray(answer)) return answer.map(shapeOf);
+  if (answer === null || typeof answer !== 'object') return typeof answer;
+  return Object.fromEntries(
+    Object.entries(answer)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([key, value]) => [key, shapeOf(value)]),
+  );
+}
+
+// Everything the apps read or show is the same. In the raw answer of Auth's public endpoint
+// Supabase leaves two fields empty for an address that is registered and confirmed, and no setting
+// changes that: an open gap (docs/adr/0123, docs/THREAT_MODEL.md). They are named here, so that
+// this test fails when Supabase closes it or adds a third.
+const KNOWN_DIFFERENCES = ['identities', 'user_metadata'];
+
+Deno.test('sign-up: a second sign-up with the same email looks like the first', async () => {
+  const email = testEmail('twice');
+  const signUp = () => rawAuth('/signup', { email, password: PASSWORD });
+  const first = await signUp();
+  // The address is registered and confirmed now, as a real parent's is.
+  await sql(`update auth.users set email_confirmed_at = now() where email = '${email}'`);
+  const second = await signUp();
+  assert.equal(first.status, 200, JSON.stringify(first.body));
+  assert.equal(second.status, first.status);
+  const [one, two] = [first.body, second.body].map(
+    (body) => shapeOf(body) as Record<string, unknown>,
+  );
+  const keys = [...new Set([...Object.keys(one!), ...Object.keys(two!)])].sort();
+  const different = keys.filter((k) => JSON.stringify(one![k]) !== JSON.stringify(two![k]));
+  assert.deepEqual(different, KNOWN_DIFFERENCES);
 });
+
+Deno.test(
+  'WhatsApp number: a number of another account is refused only after its code',
+  async () => {
+    const first = await makeUser('parent', 'enumphone');
+    await addTotp(first.client);
+    await addWhatsapp(first.client, NUMBERS.enumeration);
+    const second = await makeUser('parent', 'enumphone');
+    await addTotp(second.client);
+    // Setting up the same number answers like any new number: nothing tells it is taken.
+    await clearSendLimits();
+    const started = await callFn(second.client, 'two-step-whatsapp', {
+      action: 'start',
+      phone: NUMBERS.enumeration,
+      turnstile_token: captchaToken,
+    });
+    assert.equal(started.status, 200, JSON.stringify(started.body));
+    // Only the code from the phone itself brings the answer (docs/adr/0123).
+    const confirm = (code: string) =>
+      callFn(second.client, 'two-step-whatsapp', { action: 'confirm', code });
+    assert.equal((await confirm('000000')).status, 422);
+    const taken = await confirm(WHATSAPP_CODE);
+    assert.equal(taken.status, 409, JSON.stringify(taken.body));
+  },
+);

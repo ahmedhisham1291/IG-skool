@@ -5,7 +5,6 @@
 // browser's checks are only for comfort.
 
 import { ROUTES, destinationAfterSignIn, safeNextPath, withNext } from '@/lib/access';
-import { checkPassword } from '@ig-skool/shared';
 import { redirect } from 'next/navigation';
 
 import {
@@ -131,8 +130,6 @@ export async function startPhoneEnrolment(input: PhoneInput): Promise<AuthResult
 
 /** Set a password (an invited teacher, or after a reset link). Signs out every other session. */
 export async function setPassword(input: PasswordInput): Promise<AuthResult> {
-  const parsed = passwordSchema.safeParse(input);
-  if (!parsed.success) return fail('weak_password');
   const supabase = await client();
   if (!supabase) return fail('not_configured');
 
@@ -144,12 +141,12 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
     .select('display_name, username')
     .eq('id', user.id)
     .maybeSingle();
-  const check = checkPassword(parsed.data.password, {
+  const parsed = passwordSchema({
     email: user.email,
     firstName: profile?.display_name,
     username: profile?.username,
-  });
-  if (!check.ok) return fail('weak_password');
+  }).safeParse(input);
+  if (!parsed.success) return fail('weak_password');
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return fail(authFailureFrom(error));

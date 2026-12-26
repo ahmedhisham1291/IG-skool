@@ -5,8 +5,9 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { env } from '@/lib/env';
 import { legalPages, openLegalPage, type LegalPage } from '@/lib/legal';
 import { strings } from '@/strings';
-import { Button, Input, Notice, PasswordInput, Screen, Text, space } from '@/ui';
+import { Button, Input, Notice, Screen, Text, space } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
+import { NewPasswordFields } from '../components/NewPasswordFields';
 import { OrDivider } from '../components/OrDivider';
 import { useZodForm } from '../components/useZodForm';
 import { useAuthFlowStore } from '../hooks/sessionStore';
@@ -14,7 +15,6 @@ import { useCaptcha } from '../hooks/useCaptcha';
 import { useOAuthSignIn, useSignUp } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
 import type { OAuthProvider } from '../api/oauth';
-import { meterLevel } from '../model/password';
 import { offeredProviders } from '../model/providers';
 import { ROUTES } from '../model/route';
 import { signUpSchema, type SignUpValues } from '../model/schemas';
@@ -45,11 +45,15 @@ export function SignUpView(props: SignUpViewProps) {
   const words = strings.auth.signUp;
   const form = useZodForm(
     signUpSchema,
-    { email: props.initial?.email ?? '', password: props.initial?.password ?? '' },
+    {
+      email: props.initial?.email ?? '',
+      password: props.initial?.password ?? '',
+      confirm: props.initial?.confirm ?? '',
+    },
     props.validateOnMount,
   );
   const errors = form.formState.errors;
-  const [email, password] = useWatch({ control: form.control, name: ['email', 'password'] });
+  const email = useWatch({ control: form.control, name: 'email' });
   const submit = () => void form.handleSubmit(props.onSubmit)();
   const busy = props.submitting || props.providerBusy !== null;
   return (
@@ -81,23 +85,12 @@ export function SignUpView(props: SignUpViewProps) {
             />
           )}
         />
-        <Controller
+        <NewPasswordFields
           control={form.control}
-          name="password"
-          render={({ field }) => (
-            <PasswordInput
-              label={words.password}
-              purpose="new"
-              hint={words.passwordHint}
-              value={field.value}
-              onChangeText={field.onChange}
-              onBlur={field.onBlur}
-              error={errors.password?.message}
-              strength={meterLevel(password ?? '', { email })}
-              returnKeyType="go"
-              onSubmitEditing={submit}
-            />
-          )}
+          label={words.password}
+          context={{ email }}
+          errors={errors}
+          onSubmit={submit}
         />
         {props.captcha}
         <Button

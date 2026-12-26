@@ -7,6 +7,8 @@ export const SAMPLE_MASKED_PHONE = '+20 ••• ••• 4821';
 export const SAMPLE_PASSPHRASE = 'tall green river boats';
 /** Shorter than the policy allows. */
 export const SAMPLE_SHORT_PASSWORD = 'river';
+/** Long enough, but easy to guess: two common words. */
+export const SAMPLE_EASY_PASSWORD = 'summer sunshine';
 /** Contains the name part of SAMPLE_EMAIL, which the policy refuses. */
 export const SAMPLE_NAMED_PASSPHRASE = 'mona rides river boats';
 /** A made-up authenticator setup key in base32. */

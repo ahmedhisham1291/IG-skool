@@ -16,13 +16,15 @@ interface AuthLikeError {
   status?: number;
   name?: string;
   message?: string;
+  /** Why a password was refused (AuthWeakPasswordError). */
+  reasons?: readonly string[];
 }
 
 /** Map a Supabase Auth error; never keeps its message, which may echo input. */
 export function toAuthError(error: AuthLikeError): AppError {
   const reason = reasonFromSupabaseCode(error.code);
   if (reason) return new DetailedError(reason);
-  const shared = sharedCodeFromSupabase(error.code);
+  const shared = sharedCodeFromSupabase(error.code, error.reasons);
   if (shared) return new AppError(shared, error.code ?? shared);
   if (error.status === 429) return new AppError('rate_limited', 'auth rate limited');
   if (error.name === 'AuthRetryableFetchError' || error.status === 0) {

@@ -70,6 +70,41 @@ dry_body() {
   esac | sed 's/^/dry-run body: /' >&2
 }
 
+# The auth settings both hosted projects share, matching supabase/config.jsonc. Each value is named
+# even where it is Supabase's default today: a default is not a decision (docs/adr/0123).
+# - Email sign-up on and confirmed by a code of 6 digits (the only length the apps accept; a hosted
+#   project may start with 8), both addresses asked on an email change, one email a minute.
+# - Phone provider off and phones never confirmed by themselves: with sms_autoconfirm on, a sign-up
+#   with a registered email answers "User already registered", which tells that it exists.
+# - No anonymous users, no manual linking, Supabase MFA off (our own second step).
+# - Token refreshes: 1800 per 5 minutes per address (Supabase's default is 150 with bursts of 30),
+#   for a large school behind one address (docs/SETUP.md, "Auth limits"; docs/adr/0077).
+AUTH_SETTINGS='{
+  "disable_signup": false, "external_email_enabled": true, "mailer_autoconfirm": false,
+  "mailer_otp_exp": 600, "mailer_otp_length": 6, "mailer_secure_email_change_enabled": true,
+  "smtp_max_frequency": 60,
+  "external_phone_enabled": false, "sms_autoconfirm": false,
+  "external_anonymous_users_enabled": false, "security_manual_linking_enabled": false,
+  "password_min_length": 10, "password_required_characters": "",
+  "security_update_password_require_current_password": true,
+  "security_update_password_require_reauthentication": true,
+  "refresh_token_rotation_enabled": true, "rate_limit_token_refresh": 1800,
+  "mfa_totp_enroll_enabled": false, "mfa_totp_verify_enabled": false,
+  "mfa_phone_enroll_enabled": false, "mfa_phone_verify_enabled": false}'
+
+# Sends AUTH_SETTINGS with the project's own ($1, a JSON object) and prints one line with the
+# settings that were different before, so a run says what it corrected. Values are not secret.
+set_auth_settings() {
+  local before after wanted
+  wanted=$(jq -n --argjson common "$AUTH_SETTINGS" --argjson own "$1" '$common + $own')
+  before=$(api GET "/projects/$REF/config/auth")
+  after=$(api PATCH "/projects/$REF/config/auth" "$wanted")
+  jq -rn --argjson common "$AUTH_SETTINGS" --argjson before "${before:-null}" --arg log "$LOG" \
+    '[$common | keys[] | select(($before // {})[.] != $common[.]) | "\(.)=\(($before // {})[.])"]
+     | "\($log).auth settings_corrected (value before): \(if length == 0 then "none" else join(" ") end)"'
+  echo "$LOG.auth email_code_length $(jq -r '.mailer_otp_length // "unknown"' <<<"${after:-null}")"
+}
+
 api() { # method path [json body]: the Management API with the access token; prints the body
   if [ -n "$DRY_RUN" ]; then
     echo "dry-run: $1 $API${2%%\?*}" >&2

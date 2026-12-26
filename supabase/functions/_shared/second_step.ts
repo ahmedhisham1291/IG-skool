@@ -62,6 +62,16 @@ export async function isReviewAccount(ctx: Ctx): Promise<boolean> {
   return email === review.email;
 }
 
+/**
+ * The number kept for the store-review account. Its fixed code proves nothing, so the number a
+ * reviewer types must not count as verified and take it from its owner (one number per account,
+ * docs/adr/0123): a stand-in under +999, a country code that is not assigned, is kept instead.
+ */
+export function reviewNumber(userId: string): string {
+  const digits = BigInt(`0x${userId.replaceAll('-', '').slice(0, 16)}`) % 100_000_000_000n;
+  return `+999${digits.toString().padStart(11, '0')}`;
+}
+
 /** WhatsApp codes for everyone: a code sender (Twilio or the local mock) and its switch on. */
 export async function whatsappChannelOn(ctx: Pick<Deps, 'codeSender' | 'steps'>): Promise<boolean> {
   return ctx.codeSender !== null && (await ctx.steps.featureOn('whatsapp_codes'));

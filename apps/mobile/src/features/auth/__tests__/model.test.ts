@@ -1,17 +1,19 @@
 import { strings } from '@/strings';
 import { secondsLeft } from '../model/cooldown';
 import { isAuthReason, reasonFromSupabaseCode, sharedCodeFromSupabase } from '../model/errors';
-import { meterLevel, passwordMessage } from '../model/password';
+import { meterLevel } from '../model/password';
 import { toE164 } from '../model/phone';
 import {
   adultSignInSchema,
   codeSchema,
   kidSignInSchema,
+  newPasswordSchema,
   phoneSchema,
   signUpSchema,
 } from '../model/schemas';
 import { groupKey, isOtpauthUri } from '../model/totp';
 import {
+  SAMPLE_EASY_PASSWORD,
   SAMPLE_EMAIL,
   SAMPLE_NAMED_PASSPHRASE,
   SAMPLE_PASSPHRASE,
@@ -36,11 +38,16 @@ describe('phone numbers', () => {
 
 describe('password words', () => {
   it('uses the shared policy and our words', () => {
-    expect(passwordMessage(SAMPLE_SHORT_PASSWORD)).toBe(strings.password.too_short);
-    expect(passwordMessage(SAMPLE_NAMED_PASSPHRASE, { email: SAMPLE_EMAIL })).toBe(
-      strings.password.contains_email_name,
-    );
-    expect(passwordMessage(SAMPLE_PASSPHRASE)).toBeNull();
+    const schema = newPasswordSchema({ email: SAMPLE_EMAIL });
+    const messages = (password: string, confirm = password) =>
+      schema.safeParse({ code: '123456', password, confirm }).error?.issues.map((i) => i.message);
+    expect(messages(SAMPLE_SHORT_PASSWORD)).toEqual([strings.password.too_short]);
+    expect(messages(SAMPLE_NAMED_PASSPHRASE)).toEqual([strings.password.contains_email_name]);
+    expect(messages(SAMPLE_EASY_PASSWORD)).toEqual([strings.password.too_easy]);
+    expect(messages(SAMPLE_PASSPHRASE, 'tall green river boat')).toEqual([
+      strings.password.mismatch,
+    ]);
+    expect(messages(SAMPLE_PASSPHRASE)).toBeUndefined();
   });
 
   it('shows at least "Too weak" once something is typed', () => {
@@ -74,10 +81,15 @@ describe('form schemas', () => {
     const result = signUpSchema.safeParse({
       email: SAMPLE_EMAIL,
       password: SAMPLE_NAMED_PASSPHRASE,
+      confirm: SAMPLE_NAMED_PASSPHRASE,
     });
     expect(result.success).toBe(false);
     expect(
-      signUpSchema.safeParse({ email: 'Mona@Example.com', password: SAMPLE_PASSPHRASE }).success,
+      signUpSchema.safeParse({
+        email: 'Mona@Example.com',
+        password: SAMPLE_PASSPHRASE,
+        confirm: SAMPLE_PASSPHRASE,
+      }).success,
     ).toBe(true);
   });
 

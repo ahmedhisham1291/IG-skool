@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { KeyRound, LogOut, MessageCircle, Smartphone } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import { Controller, useWatch } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import type { PasswordContext } from '@ig-skool/shared';
 import { strings } from '@/strings';
@@ -18,6 +18,7 @@ import {
   Text,
   space,
 } from '@/ui';
+import { NewPasswordFields } from '../components/NewPasswordFields';
 import { useZodForm } from '../components/useZodForm';
 import {
   useChangePassword,
@@ -27,7 +28,6 @@ import {
 } from '../hooks/useAuthActions';
 import { useSessionGate } from '../hooks/useSessionGate';
 import { authMessage } from '../model/messages';
-import { meterLevel } from '../model/password';
 import { SECURITY_ROUTES } from '../model/route';
 import {
   canRemove,
@@ -75,9 +75,9 @@ function PasswordSection(props: SecurityViewProps) {
   const form = useZodForm(schema, {
     current: props.initial?.current ?? '',
     password: props.initial?.password ?? '',
+    confirm: props.initial?.confirm ?? '',
   });
   const errors = form.formState.errors;
-  const password = useWatch({ control: form.control, name: 'password' });
   const submit = () =>
     void form.handleSubmit((values) => props.onChangePassword(values, () => form.reset()))();
   return (
@@ -102,23 +102,12 @@ function PasswordSection(props: SecurityViewProps) {
           />
         )}
       />
-      <Controller
+      <NewPasswordFields
         control={form.control}
-        name="password"
-        render={({ field }) => (
-          <PasswordInput
-            label={words.next}
-            purpose="new"
-            hint={strings.auth.signUp.passwordHint}
-            value={field.value}
-            onChangeText={field.onChange}
-            onBlur={field.onBlur}
-            error={errors.password?.message}
-            strength={meterLevel(password ?? '', props.context)}
-            returnKeyType="go"
-            onSubmitEditing={submit}
-          />
-        )}
+        label={words.next}
+        context={props.context}
+        errors={errors}
+        onSubmit={submit}
       />
       <Button label={words.submit} variant="secondary" onPress={submit} loading={props.changing} />
     </View>

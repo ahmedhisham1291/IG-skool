@@ -6673,6 +6673,14 @@ CREATE INDEX "verified_sessions_user_id_idx" ON "public"."verified_sessions" USI
 
 
 
+CREATE UNIQUE INDEX "whatsapp_steps_phone_key" ON "public"."whatsapp_steps" USING "btree" ("phone_e164");
+
+
+
+COMMENT ON INDEX "public"."whatsapp_steps_phone_key" IS 'A verified WhatsApp number belongs to one account. Pending numbers are not unique on purpose.';
+
+
+
 CREATE OR REPLACE TRIGGER "app_settings_audit" AFTER INSERT OR DELETE OR UPDATE ON "public"."app_settings" FOR EACH ROW EXECUTE FUNCTION "public"."audit_settings_change"();
 
 

@@ -17,6 +17,8 @@ export const strings = {
     username_taken: 'This username is taken. Try another one.',
     password_weak:
       'Choose a stronger password: at least 10 characters, without your name or username.',
+    password_leaked:
+      'This password has appeared in a data leak, so others can guess it. Choose a different one.',
     consent_required: 'Accept the guardian consent before adding a kid.',
     consent_outdated: 'The guardian consent has changed. Please read it again.',
     code_invalid: 'That code is not right. Check it and try again.',
@@ -30,6 +32,7 @@ export const strings = {
     plan_elsewhere: 'Your plan is paid through Apple. Change it on the iPhone.',
     refund_closed: 'A refund is possible within 14 days of a first payment or a yearly renewal.',
     phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',
+    phone_taken: 'This number already belongs to another account. Use a different number.',
     rate_limited: 'Too many tries. Wait a few minutes and try again.',
     captcha_failed: 'We could not check that you are not a robot. Try again.',
     feature_off: 'This is not available yet.',
@@ -43,7 +46,7 @@ export const strings = {
     password: {
       show: 'Show password',
       hide: 'Hide password',
-      strength: ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'],
+      strength: ['Too weak', 'Too weak', 'Weak', 'Good', 'Strong'],
       strengthLabel: (label: string) => `Strength: ${label.toLowerCase()}`,
     },
     code: {
@@ -154,6 +157,7 @@ export const strings = {
       title: 'Set your password',
       body: (email: string) => `Choose a password for ${email}.`,
       label: 'New password',
+      repeat: 'Repeat password',
       hint: 'At least 10 characters. A few unrelated words work well.',
       submit: 'Save password',
       saved: 'Password saved.',
@@ -187,6 +191,9 @@ export const strings = {
       passwordShort: 'Use at least 10 characters.',
       passwordLong: 'Use 72 characters or fewer.',
       passwordPersonal: 'Leave your name and email out of the password.',
+      passwordEasy:
+        'This is easy to guess. Add two or three unrelated words, or more numbers and signs.',
+      passwordMismatch: 'The two passwords are not the same. Type it again.',
     },
     failures: {
       invalid_credentials: 'That email and password do not match. Check them and try again.',
@@ -202,11 +209,13 @@ export const strings = {
       reauthenticate: 'For safety, sign out and sign in again, then change your password.',
       last_method: 'Add another second step before you remove this one.',
       rate_limited: 'Too many tries. Wait a few minutes and try again.',
-      weak_password:
-        'That password is too easy to guess or has appeared in a leak. Choose another.',
+      weak_password: 'That password is too easy to guess. Choose a stronger one.',
+      leaked_password:
+        'This password has appeared in a data leak, so others can guess it. Choose a different one.',
       same_password: 'Choose a password you have not used here before.',
       phone_invalid: 'That number cannot receive WhatsApp codes. Check it and try again.',
       phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',
+      phone_taken: 'This number already belongs to another account. Use a different number.',
       step_unavailable:
         'This second step is not available right now. Use the other one, or try again later.',
       session_expired: 'Your sign-in has expired. Sign in again.',

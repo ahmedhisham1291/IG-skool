@@ -1,17 +1,17 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Controller, useWatch } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, CodeInput, Input, Notice, PasswordInput, Screen, space, toast } from '@/ui';
+import { Button, CodeInput, Input, Notice, Screen, space, toast } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
+import { NewPasswordFields } from '../components/NewPasswordFields';
 import { ResendButton } from '../components/ResendButton';
 import { useZodForm } from '../components/useZodForm';
 import { useCaptcha } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
 import { useResetPassword, useSendResetCode } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
-import { meterLevel } from '../model/password';
 import { ROUTES } from '../model/route';
 import { emailOnlySchema, newPasswordSchema, type NewPasswordValues } from '../model/schemas';
 
@@ -65,9 +65,8 @@ function EmailStep(props: ResetPasswordViewProps) {
 function NewPasswordStep(props: ResetPasswordViewProps & { email: string }) {
   const words = strings.auth.reset;
   const schema = useMemo(() => newPasswordSchema({ email: props.email }), [props.email]);
-  const form = useZodForm(schema, { code: '', password: '' });
+  const form = useZodForm(schema, { code: '', password: '', confirm: '' });
   const errors = form.formState.errors;
-  const password = useWatch({ control: form.control, name: 'password' });
   const submit = () => void form.handleSubmit(props.onSave)();
   return (
     <View style={styles.form}>
@@ -84,23 +83,12 @@ function NewPasswordStep(props: ResetPasswordViewProps & { email: string }) {
           />
         )}
       />
-      <Controller
+      <NewPasswordFields
         control={form.control}
-        name="password"
-        render={({ field }) => (
-          <PasswordInput
-            label={words.password}
-            purpose="new"
-            hint={strings.auth.signUp.passwordHint}
-            value={field.value}
-            onChangeText={field.onChange}
-            onBlur={field.onBlur}
-            error={errors.password?.message}
-            strength={meterLevel(password ?? '', { email: props.email })}
-            returnKeyType="go"
-            onSubmitEditing={submit}
-          />
-        )}
+        label={words.password}
+        context={{ email: props.email }}
+        errors={errors}
+        onSubmit={submit}
       />
       <Button label={words.submit} onPress={submit} loading={props.saving} />
       {props.captcha}

@@ -12,6 +12,7 @@ import { WebOnlyView } from './WebOnlyScreen';
 import { WelcomeView } from './WelcomeScreen';
 import { Splash } from '../components/Splash';
 import {
+  SAMPLE_EASY_PASSWORD,
   SAMPLE_EMAIL,
   SAMPLE_MASKED_PHONE,
   SAMPLE_PASSPHRASE,
@@ -168,7 +169,7 @@ export const authGallery: GalleryEntry[] = [
         error={null}
         onSignIn={noop}
         onBack={noop}
-        initial={{ email: SAMPLE_EMAIL, password: SAMPLE_PASSPHRASE }}
+        initial={{ email: SAMPLE_EMAIL, password: SAMPLE_PASSPHRASE, confirm: SAMPLE_PASSPHRASE }}
         legalPages={['privacy', 'terms']}
         onLegal={noop}
       />
@@ -209,6 +210,25 @@ export const authGallery: GalleryEntry[] = [
         onBack={noop}
         showApple={false}
         initial={{ email: 'mona@', password: SAMPLE_SHORT_PASSWORD }}
+        validateOnMount
+      />
+    ),
+  },
+  {
+    id: 'sign-up-easy',
+    title: 'Create account, a password that is easy to guess, typed differently',
+    group: g,
+    render: () => (
+      <SignUpView
+        onSubmit={noop}
+        onProvider={noop}
+        submitting={false}
+        providerBusy={null}
+        error={null}
+        onSignIn={noop}
+        onBack={noop}
+        showApple={false}
+        initial={{ email: SAMPLE_EMAIL, password: SAMPLE_EASY_PASSWORD, confirm: 'summer' }}
         validateOnMount
       />
     ),
