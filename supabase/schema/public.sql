@@ -3932,7 +3932,6 @@ $$;
 ALTER FUNCTION "public"."restore_kid_code"("p_code" "uuid") OWNER TO "postgres";
 
 
-
 CREATE OR REPLACE FUNCTION "public"."revoke_sessions"("p_user" "uuid", "p_keep" "uuid" DEFAULT NULL::"uuid") RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''

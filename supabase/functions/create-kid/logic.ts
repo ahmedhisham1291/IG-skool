@@ -45,7 +45,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'create-kid',
   guard: { roles: ['parent'] },
   input,
-  rateLimit: [{ max: 10, windowS: 3600 }],
+  // Room for a whole family of 10 in one sitting, with some mistakes.
+  rateLimit: [{ max: 20, windowS: 3600 }],
   async run(ctx, body) {
     const { store, auth, caller } = ctx;
     if (body.consent_text_version === '') throw new AppError('consent_required');
