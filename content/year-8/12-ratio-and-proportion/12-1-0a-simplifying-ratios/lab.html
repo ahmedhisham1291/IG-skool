@@ -1,0 +1,1690 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Simplifying ratios lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+    <style>
+      .eqline {
+        margin-bottom: 0;
+      }
+      .tab {
+        min-width: 46px;
+        padding: 6px 2px;
+      }
+      .order {
+        margin: 0 0 8px;
+        min-height: 20px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Simplifying ratios<small>Year 8, Unit 12</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Pack the party bags</h1>
+      <p class="intro">
+        Every bag must be the same, and nothing may be left over. Make as many bags as you can. Then
+        look inside one bag: it shows the ratio in its simplest form.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="two" aria-selected="true">
+          <span class="n">Step 1</span>Bags
+        </button>
+        <button class="tab" role="tab" data-tab="three" aria-selected="false">
+          <span class="n">Step 2</span>Three
+        </button>
+        <button class="tab" role="tab" data-tab="fix" aria-selected="false">
+          <span class="n">Step 3</span>Fix it
+        </button>
+        <button class="tab" role="tab" data-tab="stages" aria-selected="false">
+          <span class="n">Step 4</span>Stages
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Free
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="goal" id="goal"></p>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <p class="order" id="order"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg class="scene" id="table" viewBox="0 0 360 404" role="group"></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="two"><h2>As many bags as you can</h2></div>
+          <div data-panel="three" hidden><h2>Three kinds in every bag</h2></div>
+          <div data-panel="fix" hidden><h2>Omar left something out</h2></div>
+          <div data-panel="stages" hidden><h2>Big numbers, small steps</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden>
+            <h2>Fill your own bags</h2>
+            <p>Choose how many of each. Then make as many bags as you can.</p>
+            <div id="setup"></div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Ratio</b><span class="f">A way of comparing two or more quantities</span></li>
+          <li>
+            <b>Common factor</b
+            ><span class="f">A number that divides every number in the ratio</span>
+          </li>
+          <li>
+            <b>Highest common factor</b
+            ><span class="f">The biggest one: the most bags you can make</span>
+          </li>
+          <li>
+            <b>Simplify</b><span class="f">Divide every number by the highest common factor</span>
+          </li>
+          <li>
+            <b>In stages</b
+            ><span class="f">Divide by common factors until you cannot divide any more</span>
+          </li>
+          <li><b>Order</b><span class="f">The numbers follow the order of the words</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var DATA = Kit.data({
+          maxBags: 12,
+          cards: [2, 3, 5, 7],
+          steps: {
+            two: { kind: 'bags', n: [12, 18], names: ['chocolates', 'toffees'] },
+            three: { kind: 'bags', n: [16, 24, 40], names: ['balloons', 'stickers', 'sweets'] },
+            fix: { kind: 'bags', n: [8, 20, 6], names: ['pens', 'pencils', 'whistles'], start: 4 },
+            stages: { kind: 'stages', n: [60, 84], names: ['red beads', 'blue beads'] },
+          },
+          practice: [
+            { kind: 'bags', n: [16, 28], names: ['stamps', 'shells'] },
+            { kind: 'bags', n: [12, 27, 21], names: ['dates', 'nuts', 'figs'] },
+            { kind: 'bags', n: [12, 20, 10], names: ['cars', 'balls', 'drums'], start: 4 },
+            { kind: 'stages', n: [72, 40], names: ['red beads', 'blue beads'] },
+            { kind: 'bags', n: [27, 18], names: ['red roses', 'white roses'], swap: true },
+          ],
+        });
+        /* The colour of each thing, as its name says; the shape follows its place in the ratio. */
+        var COLOUR = {
+          chocolates: '#7a4b2f',
+          toffees: '#e0b04c',
+          balloons: '#c23b3b',
+          stickers: '#c9a35b',
+          sweets: '#1c6fb7',
+          pens: '#1c6fb7',
+          pencils: '#c9a35b',
+          whistles: '#c23b3b',
+          'red beads': '#c23b3b',
+          'blue beads': '#1c6fb7',
+          stamps: '#0e7a5b',
+          shells: '#f0c9b0',
+          dates: '#7a4b2f',
+          nuts: '#c8945a',
+          figs: '#6b4fa0',
+          cars: '#c23b3b',
+          balls: '#0e7a5b',
+          drums: '#1c6fb7',
+          'red roses': '#c23b3b',
+          'white roses': '#ffffff',
+        };
+        var INK = ' stroke="#0f2542" stroke-width="1.2"';
+
+        /* ---- Exact maths: every answer is computed from the data, and checked before use ---- */
+        function gcd(a, b) {
+          return b ? gcd(b, a % b) : a;
+        }
+        function hcf(list) {
+          return list.reduce(gcd);
+        }
+        function over(list, k) {
+          return list.map(function (v) {
+            return v / k;
+          });
+        }
+        function text(list) {
+          return list.join(' : ');
+        }
+        function divides(list, k) {
+          return list.every(function (v) {
+            return v % k === 0;
+          });
+        }
+        /* Every common factor bigger than 1, smallest first. */
+        function factors(list) {
+          var out = [];
+          for (var k = 2; k <= hcf(list); k += 1) if (divides(list, k)) out.push(k);
+          return out;
+        }
+        function sound(c) {
+          var h = hcf(c.n);
+          if (h < 2 || h > DATA.maxBags || hcf(over(c.n, h)) !== 1) return false;
+          if (c.names.length !== c.n.length) return false;
+          if (
+            !c.names.every(function (name) {
+              return COLOUR[name];
+            })
+          )
+            return false;
+          if (c.start) return !divides(c.n, c.start) && divides(c.n.slice(0, 2), c.start);
+          if (c.kind === 'stages') {
+            var left = h;
+            DATA.cards.forEach(function (k) {
+              while (left % k === 0) left /= k;
+            });
+            return left === 1;
+          }
+          return true;
+        }
+        var STEP_KEYS = ['two', 'three', 'fix', 'stages'];
+        var ALL = STEP_KEYS.map(function (k) {
+          return DATA.steps[k];
+        }).concat(DATA.practice);
+        if (!Kit.check('Simplifying ratios lab', ALL.map(sound))) return;
+
+        /* ---- State ---- */
+        var TOTAL = STEP_KEYS.length + DATA.practice.length;
+        var S;
+        function fresh() {
+          return { tab: 'two', pi: 0, free: [18, 24], cur: null, done: {} };
+        }
+        S = fresh();
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+        function markDone() {
+          if (S.tab === 'free') return;
+          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
+          if (S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(doneCount(), TOTAL);
+        }
+        function newCur(c) {
+          return {
+            c: c,
+            bags: c.kind === 'stages' ? 1 : c.start || 0,
+            found: [],
+            moves: [],
+            closed: false,
+            solved: false,
+          };
+        }
+
+        /* ================= The table ================= */
+        var svg = $('table');
+        var layer = {};
+        svg.appendChild(
+          Kit.el(
+            'g',
+            { 'aria-hidden': 'true' },
+            '<rect width="360" height="404" fill="#f3e8d6"/><path d="M0 14 Q45 34 90 14 T180 14 T270 14 T360 14" fill="none" stroke="#8a6a24" stroke-width="1.5"/>' +
+              [20, 60, 110, 150, 200, 240, 290, 330]
+                .map(function (x, i) {
+                  return (
+                    '<path d="M' +
+                    x +
+                    ' 20 l16 0 l-8 14 Z" fill="' +
+                    ['#c23b3b', '#1c6fb7', '#0e7a5b', '#c9a35b'][i % 4] +
+                    '"/>'
+                  );
+                })
+                .join('') +
+              '<rect x="6" y="42" width="348" height="74" rx="10" fill="#fffaf0" stroke="#dcc9a3"/><rect x="6" y="122" width="348" height="198" rx="10" fill="#e9dcc5" stroke="#dcc9a3"/><rect y="328" width="360" height="76" fill="#b8793f"/>',
+          ),
+        );
+        ['pile', 'bags', 'tray', 'drag'].forEach(function (k) {
+          layer[k] = Kit.el('g', k === 'drag' ? { 'pointer-events': 'none' } : {});
+          svg.appendChild(layer[k]);
+        });
+
+        /* One thing: a shape and a colour for each kind, so colour is never the only sign. */
+        function thing(k, x, y, r) {
+          var fill = ' fill="' + COLOUR[S.cur.c.names[k]] + '"' + INK;
+          if (k === 0)
+            return (
+              '<rect x="' +
+              (x - r) +
+              '" y="' +
+              (y - r) +
+              '" width="' +
+              2 * r +
+              '" height="' +
+              2 * r +
+              '" rx="1.5"' +
+              fill +
+              '/>'
+            );
+          if (k === 1) return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + fill + '/>';
+          return (
+            '<path d="M' +
+            x +
+            ' ' +
+            (y - r - 1) +
+            ' l' +
+            (r + 1) +
+            ' ' +
+            (2 * r + 1) +
+            ' h' +
+            -2 * (r + 1) +
+            ' Z"' +
+            fill +
+            '/>'
+          );
+        }
+        function label(x, y, size, value, fill) {
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="middle" font-family="Jost" font-weight="600" font-size="' +
+            size +
+            '" fill="' +
+            (fill || '#0f2542') +
+            '">' +
+            Kit.esc(value) +
+            '</text>'
+          );
+        }
+        function bagBody(x, y, w, h, closed) {
+          return (
+            '<path class="ring" d="M' +
+            (x - w / 2 + 3) +
+            ' ' +
+            (y - h / 2) +
+            ' h' +
+            (w - 6) +
+            ' l3 ' +
+            h +
+            ' h' +
+            -w +
+            ' Z" fill="#fff" stroke="#0f2542" stroke-width="1.5" stroke-linejoin="round"/>' +
+            (closed
+              ? '<path d="M' +
+                x +
+                ' ' +
+                (y - h / 2) +
+                ' q-13 -10 -13 0 q0 8 13 0 q13 -10 13 0 q0 8 -13 0" fill="#c23b3b" stroke="#0f2542"/>'
+              : '<path d="M' +
+                (x - 9) +
+                ' ' +
+                (y - h / 2) +
+                ' q9 -12 18 0" fill="none" stroke="#0f2542" stroke-width="1.5"/>')
+          );
+        }
+        /* What is left on the table when the things are shared into the bags. */
+        function left(s) {
+          return s.c.n.map(function (v) {
+            return s.bags ? v % s.bags : v;
+          });
+        }
+        function sum(list) {
+          return list.reduce(function (a, b) {
+            return a + b;
+          }, 0);
+        }
+        function fair(s) {
+          return s.bags > 0 && sum(left(s)) === 0;
+        }
+        function each(s) {
+          return s.c.n.map(function (v) {
+            return Math.floor(v / s.bags);
+          });
+        }
+        /* A line for each kind: its shape and name, then the ones that are not in a bag. */
+        function drawPile(s) {
+          var out = '';
+          var y = s.c.n.length === 3 ? 58 : 66;
+          left(s).forEach(function (v, k) {
+            out +=
+              thing(k, 20, y, 5) +
+              '<text x="31" y="' +
+              (y + 4) +
+              '" font-family="Inter" font-size="12" fill="#0f2542">' +
+              Kit.esc(s.c.names[k]) +
+              '</text>';
+            if (!v)
+              out +=
+                '<text x="108" y="' +
+                (y + 4) +
+                '" font-family="Inter" font-size="12" fill="#51607a">none left over</text>';
+            for (var i = 0; i < v; i += 1) {
+              if (i && i % 20 === 0) y += 13;
+              out += thing(k, 112 + (i % 20) * 12, y, 4.4);
+            }
+            y += s.c.n.length === 3 ? 16 : 22;
+          });
+          layer.pile.innerHTML = out;
+        }
+        function where(i, n) {
+          var per = n <= 3 ? n : n <= 6 ? 3 : 4;
+          var rows = Math.ceil(n / per);
+          var row = Math.floor(i / per);
+          var inRow = Math.min(per, n - row * per);
+          return {
+            x: 180 + (i - row * per - (inRow - 1) / 2) * 86,
+            y: 226 + (row - (rows - 1) / 2) * 63,
+          };
+        }
+        function drawBags(s) {
+          var out = '';
+          var e = s.bags ? each(s) : [];
+          var live = s.c.kind === 'bags' && !s.closed;
+          for (var i = 0; i < s.bags; i += 1) {
+            var p = where(i, s.bags);
+            out +=
+              '<g' +
+              (live
+                ? Kit.piece('bag', i, 'Bag ' + (i + 1) + '. Tap to take it away.')
+                : ' aria-hidden="true"') +
+              '>' +
+              bagBody(p.x, p.y + 4, 80, 48, s.closed);
+            e.forEach(function (v, k) {
+              var gap = e.length === 2 ? 36 : 25;
+              var x = p.x + (k - (e.length - 1) / 2) * gap;
+              if (k)
+                out +=
+                  '<path d="M' +
+                  (x - gap / 2) +
+                  ' ' +
+                  (p.y - 12) +
+                  ' v34" stroke="#dce2ea" stroke-width="1.5"/>';
+              out += thing(k, x, p.y - 6, 5) + label(x, p.y + 20, 16, v);
+            });
+            out += '</g>';
+          }
+          if (!s.bags)
+            out =
+              '<text x="180" y="224" text-anchor="middle" font-family="Inter" font-size="14" fill="#51607a">Drag a bag here</text>';
+          layer.bags.innerHTML = out;
+        }
+        function drawTray(s) {
+          var out = '';
+          if (s.closed) out = Kit.catBody(180, 392);
+          else if (s.c.kind === 'bags')
+            out =
+              '<g' +
+              Kit.piece('bag', 'new', 'A new bag. Tap to put it on the table.') +
+              '><rect x="120" y="334" width="120" height="64" fill="transparent"/>' +
+              bagBody(170, 368, 62, 44, false) +
+              bagBody(180, 370, 62, 44, false) +
+              label(180, 377, 18, '+ 1') +
+              '</g>';
+          else
+            DATA.cards.forEach(function (k, i) {
+              out +=
+                '<g' +
+                Kit.piece('num', k, 'Split every bag into ' + k) +
+                '><rect class="ring" x="' +
+                (24 + i * 80) +
+                '" y="340" width="72" height="52" rx="12" fill="#fff" stroke="#0f2542" stroke-width="1.5"/>' +
+                label(60 + i * 80, 374, 22, '÷ ' + k) +
+                '</g>';
+            });
+          layer.tray.innerHTML = out;
+          layer.drag.innerHTML = '';
+        }
+
+        /* ---- Words ---- */
+        function names(list) {
+          return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+        }
+        function leftText(s) {
+          var parts = [];
+          left(s).forEach(function (v, k) {
+            if (v) parts.push(v + ' ' + (v === 1 ? s.c.names[k].replace(/s$/, '') : s.c.names[k]));
+          });
+          return parts.length > 1 ? names(parts) : parts[0];
+        }
+        function bagWord(n) {
+          return n + (n === 1 ? ' bag' : ' bags');
+        }
+        function lines(s) {
+          var rows = [{ row: text(s.c.n) }];
+          if (s.c.kind === 'stages') {
+            var now = s.c.n;
+            s.moves.forEach(function (k) {
+              now = over(now, k);
+              rows.push({ row: '÷ ' + k + ' on every number' }, { row: text(now) });
+            });
+          } else if (fair(s) && s.bags > 1) {
+            rows.push({ row: '÷ ' + s.bags + ' on every number' }, { row: text(each(s)) });
+          }
+          if (s.solved) rows[rows.length - 1].ans = true;
+          return rows;
+        }
+
+        /* ---- Moves ---- */
+        function setBags(n) {
+          var s = S.cur;
+          if (s.closed || n < 0) return;
+          if (n > DATA.maxBags) {
+            say('omar', 'wow', 'The table is full. ' + DATA.maxBags + ' bags is the limit.');
+            return draw();
+          }
+          s.bags = n;
+          feedback('', '');
+          if (!n) say('omar', 'calm', 'All the bags are away. Drag one back.');
+          else if (n === 1) say('omar', 'think', 'One bag holds it all. Can we make more?');
+          else if (fair(s)) {
+            if (s.found.indexOf(n) < 0) s.found.push(n);
+            say(
+              'omar',
+              'happy',
+              bagWord(n) + ', all the same, nothing left over. So ' + n + ' is a common factor.',
+            );
+          } else
+            say(
+              'omar',
+              'think',
+              bagWord(n) + '? ' + leftText(s) + ' left over. ' + n + ' does not divide them all.',
+            );
+          draw();
+        }
+        function split(k) {
+          var s = S.cur;
+          if (s.closed) return;
+          var e = each(s);
+          var bad = e.filter(function (v) {
+            return v % k !== 0;
+          })[0];
+          if (bad !== undefined) {
+            say('omar', 'think', bad + ' things do not split into ' + k + ' equal bags.');
+            feedback('Choose a number that divides both ' + names(e) + '.', 'bad');
+            return draw();
+          }
+          s.bags *= k;
+          s.moves.push(k);
+          feedback('', '');
+          say(
+            'omar',
+            'happy',
+            'Every bag is split into ' + k + '. Now each holds ' + names(each(s)) + '.',
+          );
+          draw();
+        }
+        function close() {
+          var s = S.cur;
+          var e = each(s);
+          var more = hcf(e);
+          if (more > 1) {
+            say('cat', 'look', 'Meow. Somebody could open these again.');
+            feedback(
+              'The bags are the same, but ' +
+                more +
+                ' still divides ' +
+                names(e) +
+                '. You can make more bags.',
+              'bad',
+            );
+            return;
+          }
+          s.closed = true;
+          if (s.c.swap) {
+            say('omar', 'think', 'The question asks for ' + asked(s) + '. Which ratio is that?');
+            feedback('', '');
+          } else finish();
+          draw();
+        }
+        function asked(s) {
+          return s.c.names[1] + ' to ' + s.c.names[0];
+        }
+        function finish() {
+          var s = S.cur;
+          var e = each(s);
+          s.solved = true;
+          markDone();
+          say('cat', 'happy', 'Purr. Every bag has a ribbon. I counted them all.');
+          feedback(
+            s.bags === 1
+              ? 'No number bigger than 1 divides them all, so ' +
+                  text(e) +
+                  ' is already in its simplest form.'
+              : 'Why it works: every kind went into the same ' +
+                  s.bags +
+                  ' bags, so every number was divided by ' +
+                  s.bags +
+                  '. Nothing bigger than 1 divides ' +
+                  names(e) +
+                  ', so ' +
+                  text(s.c.swap ? e.slice().reverse() : e) +
+                  ' is the simplest form.',
+            'good',
+          );
+        }
+        function answerOrder(right) {
+          var s = S.cur;
+          if (!right) {
+            say('omar', 'think', 'Say the words with your finger on the numbers.');
+            return feedback(
+              'That is ' +
+                s.c.names[0] +
+                ' to ' +
+                s.c.names[1] +
+                '. The question asks for ' +
+                asked(s) +
+                '.',
+              'bad',
+            );
+          }
+          finish();
+          draw();
+        }
+
+        /* ---- The page ---- */
+        function current() {
+          if (S.tab === 'practice') return DATA.practice[S.pi];
+          if (S.tab === 'free')
+            return { kind: 'bags', n: S.free.slice(), names: ['chocolates', 'toffees'] };
+          return DATA.steps[S.tab];
+        }
+        function goal(s) {
+          var c = s.c;
+          if (c.swap)
+            return 'Pack the roses. Then write the ratio of ' + asked(s) + ' in its simplest form.';
+          if (c.start)
+            return (
+              'Omar made ' +
+              c.start +
+              ' bags. The ' +
+              c.names[2] +
+              ' do not fit. Find the number of bags that works for all three.'
+            );
+          if (c.kind === 'stages')
+            return (
+              'Simplify ' +
+              text(c.n) +
+              ' in stages. Drag a number onto the bags to split every one, until you cannot split any more.'
+            );
+          return (
+            'Pack ' +
+            names(
+              c.n.map(function (v, k) {
+                return v + ' ' + c.names[k];
+              }),
+            ) +
+            ' into as many bags as you can.'
+          );
+        }
+        function opening(s) {
+          if (s.c.start)
+            return [
+              'omar',
+              'think',
+              'My ' +
+                s.c.start +
+                ' bags are nearly the same. Can I just ignore the ' +
+                s.c.names[2] +
+                '?',
+            ];
+          if (s.c.kind === 'stages')
+            return ['omar', 'wow', 'So many beads. I cannot see the highest common factor.'];
+          if (S.tab === 'three')
+            return ['omar', 'calm', 'Three kinds now. Each bag needs all three.'];
+          return ['omar', 'calm', 'Every bag the same, nothing left over. How many can we make?'];
+        }
+        function open() {
+          S.cur = newCur(current());
+          feedback('', '');
+          say.apply(null, opening(S.cur));
+          draw();
+        }
+        function renderPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, n) {
+            var isDone = S.done['p' + n];
+            var b = button(
+              (isDone ? '✓ ' : '') + (n + 1),
+              n === S.pi ? 'chosen' : '',
+              function () {
+                S.pi = n;
+                open();
+              },
+              'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', n === S.pi ? 'true' : 'false');
+            pick.appendChild(b);
+          });
+          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
+        }
+        function renderSetup() {
+          var box = $('setup');
+          box.textContent = '';
+          ['Chocolates', 'Toffees'].forEach(function (name, k) {
+            var line = Kit.make('div', { cls: 'stepper' });
+            var change = function (d) {
+              var v = S.free[k] + d;
+              // Two equal numbers need more bags than the table holds, so step over them.
+              if (v === S.free[1 - k]) v += d;
+              if (v < 2 || v > 24) return;
+              S.free[k] = v;
+              open();
+            };
+            line.appendChild(Kit.make('span', {}, [name]));
+            line.appendChild(button(Kit.MINUS, '', change.bind(null, -1), 'Fewer: ' + name));
+            line.appendChild(Kit.make('output', {}, [String(S.free[k])]));
+            line.appendChild(button('+', '', change.bind(null, 1), 'More: ' + name));
+            box.appendChild(line);
+          });
+        }
+        function next() {
+          if (S.tab === 'free') return ['Pack them again', open];
+          if (S.tab === 'practice') {
+            if (S.pi < DATA.practice.length - 1)
+              return [
+                'Next challenge',
+                function () {
+                  S.pi += 1;
+                  open();
+                },
+              ];
+            return ['Go to free play', showTab.bind(null, 'free')];
+          }
+          var order = STEP_KEYS.concat('practice');
+          var to = order[order.indexOf(S.tab) + 1];
+          var title = {
+            three: 'Next: three kinds',
+            fix: 'Next: fix it',
+            stages: 'Next: stages',
+            practice: 'Next: practice',
+          };
+          return [title[to], showTab.bind(null, to)];
+        }
+        function actions(s) {
+          var act = $('act');
+          act.textContent = '';
+          if (s.solved) {
+            var n = next();
+            act.appendChild(button(n[0], 'primary wide', n[1]));
+          } else if (s.closed) {
+            var chips = Kit.make('div', {
+              cls: 'chips',
+              role: 'group',
+              'aria-label': 'Choose the ratio',
+            });
+            var e = each(s);
+            chips.appendChild(button(text(e), '', answerOrder.bind(null, false)));
+            chips.appendChild(button(text(e.slice().reverse()), '', answerOrder.bind(null, true)));
+            act.appendChild(chips);
+          } else if (fair(s) && (s.bags > 1 || hcf(s.c.n) === 1 || s.c.kind === 'stages'))
+            act.appendChild(button('Close the bags', 'primary wide', close));
+        }
+        function draw() {
+          var s = S.cur;
+          var ok = fair(s);
+          drawPile(s);
+          drawBags(s);
+          drawTray(s);
+          Kit.show(
+            $('eq'),
+            !s.bags || s.bags === 1
+              ? text(s.c.n)
+              : ok
+                ? [text(s.c.n) + ' ', { cls: 'rel-ok', t: '=' }, ' ' + text(each(s))]
+                : [{ cls: 'rel-bad', t: bagWord(s.bags) + ': ' + sum(left(s)) + ' left over' }],
+          );
+          // Under a ratio only; the line keeps its height, so the scene does not jump.
+          $('order').textContent = s.bags > 1 && !ok ? '' : s.c.names.join(' : ');
+          svg.setAttribute(
+            'aria-label',
+            'A party table with ' +
+              bagWord(s.bags) +
+              '. ' +
+              (s.bags ? 'Each bag holds ' + text(each(s)) + '. ' : '') +
+              (ok ? 'Nothing is left over.' : 'Left over: ' + leftText(s) + '.'),
+          );
+          var worked = s.found.length
+            ? 'Common factors so far: ' +
+              s.found
+                .slice()
+                .sort(function (a, b) {
+                  return a - b;
+                })
+                .join(', ') +
+              '.'
+            : '';
+          $('hintline').textContent = s.closed
+            ? 'One bag: ' +
+              names(
+                each(s).map(function (v, k) {
+                  return v + ' ' + s.c.names[k];
+                }),
+              ) +
+              '. ' +
+              worked
+            : s.c.kind === 'stages'
+              ? 'Drag a number onto the bags, or tap it.'
+              : worked || 'Drag a bag up, or tap it. Drag a bag back down to take it away.';
+          Kit.work(lines(s), s.solved && s.bags > 1 ? 'Highest common factor: ' + s.bags : '');
+          Kit.show($('goal'), goal(s));
+          actions(s);
+          $('hint').hidden = s.closed;
+          if (S.tab === 'practice') renderPick();
+          if (S.tab === 'free') renderSetup();
+        }
+        function hintText(s) {
+          if (s.c.kind === 'stages') {
+            var e = each(s);
+            var k = factors(e)[0];
+            return k
+              ? 'Does ' + k + ' divide both ' + names(e) + '? Try it.'
+              : 'Nothing bigger than 1 divides both ' + names(e) + '. Close the bags.';
+          }
+          if (fair(s) && s.bags > 1)
+            return hcf(each(s)) === 1
+              ? 'Look in one bag. Nothing bigger than 1 divides those numbers. Close the bags.'
+              : 'It works. Look in one bag: can those numbers be shared again?';
+          if (hcf(s.c.n) === 1) return 'Try 2, 3, 4 bags. If nothing works, one bag is the answer.';
+          return (
+            'The smallest number here is ' +
+            Math.min.apply(null, s.c.n) +
+            '. Which numbers divide it? Try those numbers of bags.'
+          );
+        }
+
+        var showTab = Kit.tabs(function (tab) {
+          S.tab = tab;
+          open();
+        });
+        $('hint').addEventListener('click', function () {
+          feedback(hintText(S.cur), '');
+        });
+        $('again').addEventListener('click', open);
+        $('reset').addEventListener('click', function () {
+          var done = S.done;
+          var tab = S.tab;
+          S = fresh();
+          S.done = done;
+          showTab(tab);
+        });
+
+        /* ---- Hands: a bag up or down, a number card onto the bags ---- */
+        Kit.pieces(svg, 'bag', {
+          tap: function (id) {
+            setBags(S.cur.bags + (id === 'new' ? 1 : -1));
+          },
+          move: function (p) {
+            layer.drag.innerHTML = bagBody(p.x, p.y, 66, 46, false);
+          },
+          drop: function (p, id) {
+            var onTable = p.y < 324;
+            if (id === 'new' && onTable) setBags(S.cur.bags + 1);
+            else if (id !== 'new' && !onTable) setBags(S.cur.bags - 1);
+            else draw();
+          },
+          cancel: draw,
+        });
+        Kit.pieces(svg, 'num', {
+          tap: function (id) {
+            split(Number(id));
+          },
+          move: function (p, id) {
+            layer.drag.innerHTML =
+              '<rect x="' +
+              (p.x - 36) +
+              '" y="' +
+              (p.y - 26) +
+              '" width="72" height="52" rx="12" fill="#fff" stroke="#1c6fb7" stroke-width="3"/>' +
+              label(p.x, p.y + 8, 22, '÷ ' + id);
+          },
+          drop: function (p, id) {
+            if (p.y < 324) split(Number(id));
+            else draw();
+          },
+          cancel: draw,
+        });
+
+        showTab('two');
+      })();
+    </script>
+  </body>
+</html>
