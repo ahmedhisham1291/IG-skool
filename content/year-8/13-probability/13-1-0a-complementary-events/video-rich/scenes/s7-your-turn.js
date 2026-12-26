@@ -10,8 +10,8 @@
       const C = D.chess,
         d = D.dec;
       const tY = S.said('Yassin plays'),
-        tWin = S.said('The probability that he wins'),
-        tDraw = S.said('The probability that he draws'),
+        tWin = S.said('zero point four'),
+        tDraw = S.said('zero point two five'),
         tFind = S.said('Find the probability'),
         tPause = S.said('work them out') + 0.9,
         tReady = S.said('Ready'),

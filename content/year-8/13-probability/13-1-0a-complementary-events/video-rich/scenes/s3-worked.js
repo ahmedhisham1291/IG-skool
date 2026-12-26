@@ -21,7 +21,7 @@
         tSum = S.said('Zero point one five plus'),
         tFull = S.said('The wheel is full'),
         tGreen = S.said('Now try green'),
-        tPg = S.said('The probability of green'),
+        tPg = S.said('zero point three'),
         tLg = S.said('Lift out the green'),
         tTg = S.said('One take away zero point three'),
         tAg = S.said('So the probability of not green'),
@@ -59,7 +59,7 @@
       const o1 = { out: tGreen - 0.1 };
       const kp = W.fadeIn(t, tP) * (1 - W.fadeIn(t, tGreen - 0.1, 0.35));
       if (kp > 0)
-        s += `<g opacity="${kp.toFixed(3)}"><text x="${X}" y="210" font-family="Jost" font-weight="600" font-size="104" fill="${W.INK}"><tspan fill="${W.SKY_D}">P</tspan>${t > tEv ? `<tspan>(</tspan><tspan fill="${W.BRASS_D}">gold</tspan><tspan>)</tspan>` : ''}${t > tSays ? `<tspan> = ${d(F.of('gold'))}</tspan>` : ''}</text></g>`;
+        s += `<g opacity="${kp.toFixed(3)}"><text x="${X}" y="210" font-family="Jost" font-weight="600" font-size="104" fill="${W.INK}"><tspan fill="${W.SKY_D}">P</tspan>${t > tEv ? `<tspan>(</tspan><tspan fill="${W.BRASS_D}">gold</tspan><tspan>)</tspan>` : ''}${t > S.said('zero point one five') ? `<tspan> = ${d(F.of('gold'))}</tspan>` : ''}</text></g>`;
       s += ink(t, tP, X, 285, 'P means "the probability of"', {
         size: 40,
         fill: W.SKY_D,

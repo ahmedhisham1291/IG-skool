@@ -10,8 +10,8 @@
       const M = D.team,
         d = D.dec;
       const tTeam = S.said("Omar's team"),
-        tWin = S.said('The probability that they win'),
-        tDraw = S.said('The probability that they draw'),
+        tWin = S.said('zero point five'),
+        tDraw = S.said('zero point two'),
         tSays = S.said('Omar says'),
         tHalf = S.said('That is zero point five'),
         tWrong = S.said('So we lose'),
