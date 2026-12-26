@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Frequency polygons",
     "summary": "Draw and read a frequency polygon.",
-    "notes_md": "## Remember\n\nA **frequency polygon** plots each **frequency** against the **midpoint** of its class, then joins the points with straight lines.\n\n## Key points\n\n- Midpoint: add the two ends of the class and halve.\n- The data values go across; the frequencies go up.\n- Draw two polygons on one grid to compare two sets.\n- The points do not show the single values.\n\n## Example\n\nClass ${20 \\le t < 30}$ with frequency $9$: midpoint ${(20 + 30) \\div 2 = 25}$, so plot ${(25, 9)}$.\n\n## Watch out\n\nPlot at the midpoint of the class, not at its start or its end.",
+    "notes_md": "## Remember\n\nA **frequency polygon** plots each **frequency** against the **midpoint** of its class, then joins the points with straight lines.\n\n## Key points\n\n- Midpoint: add the two ends of the class and halve.\n- The data values go across; the frequencies go up.\n- It shows the patterns, or trends, in the data.\n- Draw two polygons on one grid, with a key, to compare two sets.\n- The points do not show the single values.\n\n## Example\n\nClass ${20 \\le t < 30}$ with frequency $9$: midpoint ${(20 + 30) \\div 2 = 25}$, so plot ${(25, 9)}$.\n\n## Watch out\n\nPlot at the midpoint of the class, not at its start or its end.",
     "mistakes": [
       {
         "wrong_md": "Plot ${(20, 9)}$ for the class ${20 \\le t < 30}$.",
@@ -12,9 +12,9 @@
         "right_md": "Plot at the midpoint: ${(25, 9)}$."
       },
       {
-        "wrong_md": "The largest value is at the last point, $65$ kg.",
+        "wrong_md": "The last point is at ${(37.5, 4)}$, so the longest time is ${37.5}$ minutes.",
         "why_md": "Each point stands for a whole class.",
-        "right_md": "The largest value is somewhere in the last class."
+        "right_md": "The longest time is somewhere in the last class, ${35 \\le t < 40}$."
       },
       {
         "wrong_md": "Join the points with a smooth curve.",
@@ -27,12 +27,12 @@
     {
       "ref": "fp01-mid-mass",
       "type": "numeric",
-      "stem_md": "A frequency table shows the masses, $m$ kg, of some gym members. What is the midpoint of the class $60 \\le m < 70$, in kg?",
+      "stem_md": "A frequency table shows the masses, $m$ kg, of the suitcases on a flight. What is the midpoint of the class $18 \\le m < 24$, in kg?",
       "answer_key": {
-        "value": 65,
+        "value": 21,
         "units": ["kg"]
       },
-      "solution_md": "The midpoint is half way between the ends of the class: $(60 + 70) \\div 2 = 65$.\n\nSo the point for this class is plotted at **$65$** kg. The ends $60$ and $70$ are not the midpoint.",
+      "solution_md": "The midpoint is half way between the ends of the class: $(18 + 24) \\div 2 = 21$.\n\nSo the point for this class is plotted at **$21$** kg. The ends $18$ and $24$ are not the midpoint.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "midpoint", "frequency polygons"]
@@ -187,7 +187,7 @@
     {
       "ref": "fp08-steps",
       "type": "mcq",
-      "stem_md": "Yasmin has a grouped frequency table. Which steps draw its frequency polygon?",
+      "stem_md": "Nadeen has a grouped frequency table. Which steps draw its frequency polygon?",
       "options": [
         {
           "id": "a",
@@ -273,12 +273,12 @@
     {
       "ref": "fp12-total-plants",
       "type": "numeric",
-      "stem_md": "A frequency polygon shows the heights, in cm, of plants in a school garden. Its points are $(15, 5)$, $(25, 11)$, $(35, 8)$, $(45, 4)$. How many plants does it show?",
+      "stem_md": "A frequency polygon shows how long some candles burned, in minutes. Its points are $(40, 5)$, $(60, 11)$, $(80, 8)$, $(100, 4)$. How many candles does it show?",
       "answer_key": {
         "value": 28,
-        "units": ["plants"]
+        "units": ["candles"]
       },
-      "solution_md": "The second number of each point is a frequency. Add them: $5 + 11 + 8 + 4 = 28$.\n\nThe polygon shows **$28$** plants. Adding the midpoints gives a wrong answer.",
+      "solution_md": "The second number of each point is a frequency. Add them: $5 + 11 + 8 + 4 = 28$.\n\nThe polygon shows **$28$** candles. Adding the midpoints gives a wrong answer.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
@@ -322,29 +322,29 @@
     {
       "ref": "fp16-compare-clinics",
       "type": "mcq",
-      "stem_md": "Two clinics recorded how long patients waited, in minutes.\n\n- Clinic A: $0 \\le t < 10$: $20$; $10 \\le t < 20$: $12$; $20 \\le t < 30$: $6$; $30 \\le t < 40$: $2$\n- Clinic B: $0 \\le t < 10$: $5$; $10 \\le t < 20$: $10$; $20 \\le t < 30$: $16$; $30 \\le t < 40$: $9$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
+      "stem_md": "Two post offices recorded how long customers queued, in minutes.\n\n- The Nile Street office: $0 \\le t < 6$: $17$; $6 \\le t < 12$: $11$; $12 \\le t < 18$: $7$; $18 \\le t < 24$: $3$\n- The Garden Street office: $0 \\le t < 6$: $4$; $6 \\le t < 12$: $9$; $12 \\le t < 18$: $15$; $18 \\le t < 24$: $10$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "The Clinic A polygon peaks further to the right, so Clinic A waits are generally longer."
+          "text_md": "The highest points are at the same place, so the queues are about the same."
         },
         {
           "id": "b",
-          "text_md": "The Clinic B polygon peaks further to the right, so Clinic B waits are generally longer."
+          "text_md": "Two frequency polygons on the same grid cannot be compared."
         },
         {
           "id": "c",
-          "text_md": "The two sets of times are about the same."
+          "text_md": "The highest point for the Garden Street office is further to the right, so its queues are generally longer."
         },
         {
           "id": "d",
-          "text_md": "Polygons on the same grid cannot be compared."
+          "text_md": "The highest point for the Nile Street office is further to the right, so its queues are generally longer."
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "c"
       },
-      "solution_md": "The highest point of Clinic B is at the class $20 \\le t < 30$; for Clinic A it is at $0 \\le t < 10$. Both polygons are plotted at the same midpoints; only their heights differ. Clinic B's highest points are at the right, in the classes with the longer times, so more of its waits are long.\n\nSo **Clinic B's waits are generally longer**. Using the midpoints, the estimated means are $12.5$ minutes for Clinic A and $22.3$ minutes for Clinic B.",
+      "solution_md": "The highest point for the Garden Street office is at the midpoint of the class $12 \\le t < 18$. For the Nile Street office it is at the midpoint of $0 \\le t < 6$.\n\nFurther to the right means longer queues, so the queues for **the Garden Street office** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -356,25 +356,25 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The Shop P polygon peaks further to the right, so Shop P repairs are generally longer."
+          "text_md": "The highest point for Shop P is further to the right, so its repairs are generally longer."
         },
         {
           "id": "b",
-          "text_md": "The Shop Q polygon peaks further to the right, so Shop Q repairs are generally longer."
+          "text_md": "The highest point for Shop Q is further to the right, so its repairs are generally longer."
         },
         {
           "id": "c",
-          "text_md": "The two sets of times are about the same."
+          "text_md": "Two frequency polygons on the same grid cannot be compared."
         },
         {
           "id": "d",
-          "text_md": "Polygons on the same grid cannot be compared."
+          "text_md": "The highest points are at the same place, so the repairs are about the same."
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The highest point of Shop P is at the class $30 \\le t < 45$; for Shop Q it is at $0 \\le t < 15$. Both polygons are plotted at the same midpoints; only their heights differ. Shop P's highest points are at the right, in the classes with the longer times, so more of its repairs are long.\n\nSo **Shop P's repairs are generally longer**. Using the midpoints, the estimated means are $33.2$ minutes for Shop P and $20.8$ minutes for Shop Q.",
+      "solution_md": "The highest point for Shop P is at the midpoint of the class $30 \\le t < 45$. For Shop Q it is at the midpoint of $0 \\le t < 15$.\n\nFurther to the right means longer repairs, so the repairs for **Shop P** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -386,25 +386,25 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The Club X polygon peaks further to the right, so Club X times are generally longer."
+          "text_md": "The highest point for Club X is further to the right, so its times are generally longer."
         },
         {
           "id": "b",
-          "text_md": "The Club Y polygon peaks further to the right, so Club Y times are generally longer."
+          "text_md": "Two frequency polygons on the same grid cannot be compared."
         },
         {
           "id": "c",
-          "text_md": "The two sets of times are about the same."
+          "text_md": "The highest point for Club Y is further to the right, so its times are generally longer."
         },
         {
           "id": "d",
-          "text_md": "Polygons on the same grid cannot be compared."
+          "text_md": "The highest points are at the same place, so the times are about the same."
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The highest point of Club X is at the class $30 \\le t < 35$; for Club Y it is at $25 \\le t < 30$. Both polygons are plotted at the same midpoints; only their heights differ. Club X's highest points are at the right, in the classes with the longer times, so more of its times are long.\n\nSo **Club X's times are generally longer**. Using the midpoints, the estimated means are $31.7$ minutes for Club X and $27.3$ minutes for Club Y.",
+      "solution_md": "The highest point for Club X is at the midpoint of the class $30 \\le t < 35$. For Club Y it is at the midpoint of $25 \\le t < 30$.\n\nFurther to the right means longer times, so the times for **Club X** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -502,53 +502,53 @@
     {
       "ref": "fp22-mistake-mass",
       "type": "mcq",
-      "stem_md": "A frequency polygon shows the masses, $m$ kg, of a class. Its last point is at $(65, 8)$, for the class $60 \\le m < 70$. Arun says: \"The largest value is $65$ kg.\" Which statement is correct?",
+      "stem_md": "A frequency polygon shows the lengths, $l$ m, of the throws in a school contest. Its last point is at $(25.5, 5)$, for the class $24 \\le l < 27$. Yassin says: \"The longest throw was $25.5$ m.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Arun is right: the last point is at $65$."
+          "text_md": "Yassin is wrong: the polygon only shows that the greatest value is in the class $24 \\le l < 27$."
         },
         {
           "id": "b",
-          "text_md": "Arun is wrong: the largest value is $70$ kg."
+          "text_md": "Yassin is wrong: the greatest value is $5$ m."
         },
         {
           "id": "c",
-          "text_md": "Arun is wrong: the polygon only shows that the largest value is in $60 \\le m < 70$, not what it is."
+          "text_md": "Yassin is wrong: the greatest value is exactly $27$ m."
         },
         {
           "id": "d",
-          "text_md": "Arun is wrong: the largest value is $8$ kg."
+          "text_md": "Yassin is right: the last point is at $25.5$."
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "a"
       },
-      "solution_md": "Each point is plotted at the **midpoint** of its class, for the whole class. The data is grouped, so the exact values are not shown: the largest value is somewhere in $60 \\le m < 70$.\n\n$8$ is a frequency, not a value.",
+      "solution_md": "Each point is plotted at the **midpoint** of its class and stands for the whole class. The data is grouped, so the single values are not known: the greatest value is somewhere in **$24 \\le l < 27$**.\n\n$5$ is a frequency, not a value.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "reasoning", "frequency polygons"]
+      "tags": ["level-3", "reasoning", "find the mistake", "frequency polygons"]
     },
     {
       "ref": "fp23-mistake-time",
       "type": "mcq",
-      "stem_md": "A frequency polygon shows the minutes, $t$, that a class spent on homework. Its last point is at $(35, 5)$, for the class $30 \\le t < 40$. Laila says: \"The largest value is $35$ minutes.\" Which statement is correct?",
+      "stem_md": "A frequency polygon shows the minutes, $t$, that a class spent on homework. Its last point is at $(35, 5)$, for the class $30 \\le t < 40$. Layla says: \"The largest value is $35$ minutes.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Laila is right: the last point is at $35$."
+          "text_md": "Layla is right: the last point is at $35$."
         },
         {
           "id": "b",
-          "text_md": "Laila is wrong: the largest value is $40$ minutes."
+          "text_md": "Layla is wrong: the largest value is $40$ minutes."
         },
         {
           "id": "c",
-          "text_md": "Laila is wrong: the polygon only shows that the largest value is in $30 \\le t < 40$, not what it is."
+          "text_md": "Layla is wrong: the polygon only shows that the largest value is in $30 \\le t < 40$, not what it is."
         },
         {
           "id": "d",
-          "text_md": "Laila is wrong: the largest value is $5$ minutes."
+          "text_md": "Layla is wrong: the largest value is $5$ minutes."
         }
       ],
       "answer_key": {
@@ -619,11 +619,11 @@
     {
       "ref": "x15-fp-frac-travel",
       "type": "exact",
-      "stem_md": "A frequency polygon shows the minutes, $t$, that employees took to travel to work. Its classes are $0 \\le t < 15$, $15 \\le t < 30$ and so on, and its points are $(7.5, 6)$, $(22.5, 14)$, $(37.5, 7)$, $(52.5, 3)$.\n\nWhat fraction of the employees have a journey less than $30$? Give your answer as a fraction in its simplest form.",
+      "stem_md": "A frequency polygon shows how long, $t$ minutes, runners took to finish a park trail. Its classes are $10 \\le t < 22$, $22 \\le t < 34$ and so on, and its points are $(16, 5)$, $(28, 11)$, $(40, 6)$, $(52, 2)$.\n\nWhat fraction of the runners took less than $34$ minutes? Give your answer as a fraction in its simplest form.",
       "answer_key": {
         "accepted": ["2/3"]
       },
-      "solution_md": "Each point stands for the class around its midpoint. The points at $7.5$ and $22.5$ are the classes below $30$; they hold $6 + 14 = 20$ employees. In total there are $6 + 14 + 7 + 3 = 30$.\n\n$\\frac{20}{30} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
+      "solution_md": "Each point stands for the class around its midpoint. The points at $16$ and $28$ are the classes below $34$; they hold $5 + 11 = 16$ runners. In total there are $5 + 11 + 6 + 2 = 24$.\n\n$\\frac{16}{24} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
@@ -669,29 +669,29 @@
     {
       "ref": "x15-fp-compare-banks",
       "type": "mcq",
-      "stem_md": "Two banks recorded how long customers waited, in minutes.\n\n- Bank A: $0 \\le t < 5$: $3$; $5 \\le t < 10$: $6$; $10 \\le t < 15$: $11$; $15 \\le t < 20$: $10$\n- Bank B: $0 \\le t < 5$: $14$; $5 \\le t < 10$: $9$; $10 \\le t < 15$: $4$; $15 \\le t < 20$: $3$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
+      "stem_md": "Two libraries recorded how long visitors stayed, in minutes.\n\n- The City library: $0 \\le t < 20$: $3$; $20 \\le t < 40$: $6$; $40 \\le t < 60$: $11$; $60 \\le t < 80$: $10$\n- The School library: $0 \\le t < 20$: $14$; $20 \\le t < 40$: $9$; $40 \\le t < 60$: $4$; $60 \\le t < 80$: $3$\n\nBoth frequency polygons are drawn on the same grid. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "The Bank A polygon peaks further to the right, so Bank A waits are generally longer."
+          "text_md": "The highest point for the City library is further to the right, so its visits are generally longer."
         },
         {
           "id": "b",
-          "text_md": "The Bank B polygon peaks further to the right, so Bank B waits are generally longer."
+          "text_md": "The highest points are at the same place, so the visits are about the same."
         },
         {
           "id": "c",
-          "text_md": "The two sets of times are about the same."
+          "text_md": "The highest point for the School library is further to the right, so its visits are generally longer."
         },
         {
           "id": "d",
-          "text_md": "Polygons on the same grid cannot be compared."
+          "text_md": "Two frequency polygons on the same grid cannot be compared."
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The highest point of Bank A is at the class $10 \\le t < 15$; for Bank B it is at $0 \\le t < 5$. Both polygons are plotted at the same midpoints; only their heights differ. Bank A's highest points are at the right, in the classes with the longer times, so more of its waits are long.\n\nSo **Bank A's waits are generally longer**. Using the midpoints, the estimated means are $12.2$ minutes for Bank A and $6.8$ minutes for Bank B.",
+      "solution_md": "The highest point for the City library is at the midpoint of the class $40 \\le t < 60$. For the School library it is at the midpoint of $0 \\le t < 20$.\n\nFurther to the right means longer visits, so the visits for **the City library** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -703,25 +703,25 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The Line 1 polygon peaks further to the right, so Line 1 calls are generally longer."
+          "text_md": "The highest point for Line 1 is further to the right, so its calls are generally longer."
         },
         {
           "id": "b",
-          "text_md": "The Line 2 polygon peaks further to the right, so Line 2 calls are generally longer."
+          "text_md": "The highest point for Line 2 is further to the right, so its calls are generally longer."
         },
         {
           "id": "c",
-          "text_md": "The two sets of times are about the same."
+          "text_md": "The highest points are at the same place, so the calls are about the same."
         },
         {
           "id": "d",
-          "text_md": "Polygons on the same grid cannot be compared."
+          "text_md": "Two frequency polygons on the same grid cannot be compared."
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The highest point of Line 2 is at the class $8 \\le t < 12$; for Line 1 it is at $0 \\le t < 4$. Both polygons are plotted at the same midpoints; only their heights differ. Line 2's highest points are at the right, in the classes with the longer times, so more of its calls are long.\n\nSo **Line 2's calls are generally longer**. Using the midpoints, the estimated means are $5$ minutes for Line 1 and $9.4$ minutes for Line 2.",
+      "solution_md": "The highest point for Line 2 is at the midpoint of the class $8 \\le t < 12$. For Line 1 it is at the midpoint of $0 \\le t < 4$.\n\nFurther to the right means longer calls, so the calls for **Line 2** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
@@ -785,23 +785,23 @@
     {
       "ref": "x15-fp-mistake-sprint",
       "type": "mcq",
-      "stem_md": "A frequency polygon shows the times, $t$ seconds, of sprinters. Its last point is at $(14.5, 3)$, for the class $14 \\le t < 15$. Ziad says: \"The largest value is $14.5$ seconds.\" Which statement is correct?",
+      "stem_md": "A frequency polygon shows the times, $t$ seconds, of sprinters. Its last point is at $(14.5, 3)$, for the class $14 \\le t < 15$. Youssef says: \"The largest value is $14.5$ seconds.\" Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "Ziad is right: the last point is at $14.5$."
+          "text_md": "Youssef is right: the last point is at $14.5$."
         },
         {
           "id": "b",
-          "text_md": "Ziad is wrong: the largest value is $15$ seconds."
+          "text_md": "Youssef is wrong: the largest value is $15$ seconds."
         },
         {
           "id": "c",
-          "text_md": "Ziad is wrong: the polygon only shows that the largest value is in $14 \\le t < 15$, not what it is."
+          "text_md": "Youssef is wrong: the polygon only shows that the largest value is in $14 \\le t < 15$, not what it is."
         },
         {
           "id": "d",
-          "text_md": "Ziad is wrong: the largest value is $3$ seconds."
+          "text_md": "Youssef is wrong: the largest value is $3$ seconds."
         }
       ],
       "answer_key": {
@@ -811,6 +811,276 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "reasoning", "frequency polygons"]
+    },
+    {
+      "ref": "fp25-bar-top",
+      "type": "mcq",
+      "stem_md": "Layla draws a frequency diagram first, then the frequency polygon on top of it. The diagram shows how long, $t$ minutes, songs in a playlist last. The bar for the class $4 \\le t < 6$ is $14$ high. Where does the point for this bar go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At the middle of the top of the bar, $(5, 14)$"
+        },
+        {
+          "id": "b",
+          "text_md": "At the left corner of the top of the bar, $(4, 14)$"
+        },
+        {
+          "id": "c",
+          "text_md": "In the centre of the bar, $(5, 7)$"
+        },
+        {
+          "id": "d",
+          "text_md": "At the right corner of the top of the bar, $(6, 14)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Join the midpoints of the **tops** of the bars. Across, the midpoint is $(4 + 6) \\div 2 = 5$. Up, the top of the bar is at its frequency, $14$.\n\nSo the point is **$(5, 14)$**. The corners are the ends of the class, and the centre of the bar is only half as high as the frequency.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp26-bar-top-two",
+      "type": "mcq",
+      "stem_md": "Omar draws a frequency diagram first, then the frequency polygon on top of it. The diagram shows the masses, $m$ g, of the oranges in a box. The bar for the class $150 \\le m < 180$ is $16$ high. Where does the point for this bar go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "In the centre of the bar, $(165, 8)$"
+        },
+        {
+          "id": "b",
+          "text_md": "At the middle of the top of the bar, $(165, 16)$"
+        },
+        {
+          "id": "c",
+          "text_md": "At the right corner of the top of the bar, $(180, 16)$"
+        },
+        {
+          "id": "d",
+          "text_md": "At the left corner of the top of the bar, $(150, 16)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Join the midpoints of the **tops** of the bars. Across, the midpoint is $(150 + 180) \\div 2 = 165$. Up, the top of the bar is at its frequency, $16$.\n\nSo the point is **$(165, 16)$**. The corners are the ends of the class, and the centre of the bar is only half as high as the frequency.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp27-bar-top-three",
+      "type": "mcq",
+      "stem_md": "Talia draws a frequency diagram first, then the frequency polygon on top of it. The diagram shows the distances, $d$ km, that students live from school. The bar for the class $5 \\le d < 10$ is $18$ high. Where does the point for this bar go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At the left corner of the top of the bar, $(5, 18)$"
+        },
+        {
+          "id": "b",
+          "text_md": "At the middle of the top of the bar, $(7.5, 18)$"
+        },
+        {
+          "id": "c",
+          "text_md": "In the centre of the bar, $(7.5, 9)$"
+        },
+        {
+          "id": "d",
+          "text_md": "At the right corner of the top of the bar, $(10, 18)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Join the midpoints of the **tops** of the bars. Across, the midpoint is $(5 + 10) \\div 2 = 7.5$. Up, the top of the bar is at its frequency, $18$.\n\nSo the point is **$(7.5, 18)$**. The corners are the ends of the class, and the centre of the bar is only half as high as the frequency.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp28-two-methods",
+      "type": "mcq",
+      "stem_md": "Aya draws the frequency diagram first and joins the midpoints of the tops of the bars. Hussein works out the midpoints first, plots the points and joins them. They use the same frequency table. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only Aya is right: a polygon needs bars."
+        },
+        {
+          "id": "b",
+          "text_md": "Only Hussein is right: a polygon must never be drawn on bars."
+        },
+        {
+          "id": "c",
+          "text_md": "Aya's polygon is higher, because the bars lift the points."
+        },
+        {
+          "id": "d",
+          "text_md": "Both methods give the same frequency polygon."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The middle of the top of each bar is at the **midpoint** of the class and as high as the **frequency**. Those are the points Hussein plots.\n\nSo **both methods give the same frequency polygon**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp29-method-quicker",
+      "type": "mcq",
+      "stem_md": "Noha works out the midpoints first, and does not draw any bars. What is good about this method?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The points do not need the frequencies."
+        },
+        {
+          "id": "b",
+          "text_md": "The polygon shows every single value."
+        },
+        {
+          "id": "c",
+          "text_md": "The points do not need to be joined."
+        },
+        {
+          "id": "d",
+          "text_md": "There is less to draw, and the polygon is the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Without bars there is **less to draw**, and the points are the same: each frequency against its midpoint. The polygon still needs the frequencies and the straight lines, and it never shows the single values.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp30-method-bars-good",
+      "type": "mcq",
+      "stem_md": "Mahmoud draws the frequency diagram first, then the polygon on top. What must he join to get the frequency polygon?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The left corners of the tops of the bars"
+        },
+        {
+          "id": "b",
+          "text_md": "The midpoints of the tops of the bars"
+        },
+        {
+          "id": "c",
+          "text_md": "The midpoints of the bottoms of the bars"
+        },
+        {
+          "id": "d",
+          "text_md": "The right corners of the tops of the bars"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A frequency polygon has each **frequency** plotted against the **midpoint** of its class. On a frequency diagram that point is the **midpoint of the top of the bar**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp31-pattern-up",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the ages, in years, of the visitors to a chess museum. Its points are $(5, 2)$, $(15, 5)$, $(25, 9)$, $(35, 14)$, $(45, 20)$. Which describes the pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The frequency decreases as the ages increase."
+        },
+        {
+          "id": "b",
+          "text_md": "The frequency stays the same."
+        },
+        {
+          "id": "c",
+          "text_md": "The frequency increases as the ages increase."
+        },
+        {
+          "id": "d",
+          "text_md": "The frequency increases to a highest point, then decreases."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Read the points from left to right: the frequencies are $2$, $5$, $9$, $14$, $20$. They go up every time, so **the frequency increases as the ages increase**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp32-pattern-down",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows how late, in minutes, some trains were. Its points are $(2, 19)$, $(6, 13)$, $(10, 8)$, $(14, 4)$, $(18, 1)$. Which describes the pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The frequency increases as the times increase."
+        },
+        {
+          "id": "b",
+          "text_md": "The frequency increases to a highest point, then decreases."
+        },
+        {
+          "id": "c",
+          "text_md": "The frequency stays the same."
+        },
+        {
+          "id": "d",
+          "text_md": "The frequency decreases as the times increase."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Read the points from left to right: the frequencies are $19$, $13$, $8$, $4$, $1$. They go down every time, so **the frequency decreases as the times increase**. Long delays are rare.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reading charts", "frequency polygons"]
+    },
+    {
+      "ref": "fp33-pattern-hump",
+      "type": "mcq",
+      "stem_md": "A frequency polygon shows the scores of some players in a darts game. Its points are $(25, 3)$, $(35, 9)$, $(45, 16)$, $(55, 8)$, $(65, 2)$. Which describes the pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The frequency stays the same."
+        },
+        {
+          "id": "b",
+          "text_md": "The frequency increases as the scores increase."
+        },
+        {
+          "id": "c",
+          "text_md": "The frequency increases to a highest point, then decreases."
+        },
+        {
+          "id": "d",
+          "text_md": "The frequency decreases as the scores increase."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Read the points from left to right: the frequencies are $3$, $9$, $16$, $8$, $2$. They go up to $16$, then down, so **the frequency increases to a highest point, then decreases**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reading charts", "frequency polygons"]
     }
   ],
   "quiz": {
@@ -853,64 +1123,100 @@
         "slot": 3
       },
       {
-        "ref": "fp10-total-squad",
+        "ref": "fp25-bar-top",
         "slot": 4
+      },
+      {
+        "ref": "fp26-bar-top-two",
+        "slot": 4
+      },
+      {
+        "ref": "fp27-bar-top-three",
+        "slot": 4
+      },
+      {
+        "ref": "fp28-two-methods",
+        "slot": 5
+      },
+      {
+        "ref": "fp29-method-quicker",
+        "slot": 5
+      },
+      {
+        "ref": "fp30-method-bars-good",
+        "slot": 5
+      },
+      {
+        "ref": "fp10-total-squad",
+        "slot": 6
       },
       {
         "ref": "fp11-total-bus",
-        "slot": 4
+        "slot": 6
       },
       {
         "ref": "fp12-total-plants",
-        "slot": 4
+        "slot": 6
       },
       {
         "ref": "fp13-frac-gym",
-        "slot": 5
+        "slot": 7
       },
       {
         "ref": "fp14-frac-wait",
-        "slot": 5
+        "slot": 7
       },
       {
         "ref": "fp15-frac-swim",
-        "slot": 5
-      },
-      {
-        "ref": "fp16-compare-clinics",
-        "slot": 6
-      },
-      {
-        "ref": "fp17-compare-shops",
-        "slot": 6
-      },
-      {
-        "ref": "fp18-compare-runners",
-        "slot": 6
+        "slot": 7
       },
       {
         "ref": "fp19-modal-goals",
-        "slot": 7
+        "slot": 8
       },
       {
         "ref": "fp20-modal-mass",
-        "slot": 7
+        "slot": 8
       },
       {
         "ref": "fp21-modal-height",
-        "slot": 7
+        "slot": 8
+      },
+      {
+        "ref": "fp31-pattern-up",
+        "slot": 9
+      },
+      {
+        "ref": "fp32-pattern-down",
+        "slot": 9
+      },
+      {
+        "ref": "fp33-pattern-hump",
+        "slot": 9
+      },
+      {
+        "ref": "fp16-compare-clinics",
+        "slot": 10
+      },
+      {
+        "ref": "fp17-compare-shops",
+        "slot": 10
+      },
+      {
+        "ref": "fp18-compare-runners",
+        "slot": 10
       },
       {
         "ref": "fp22-mistake-mass",
-        "slot": 8
+        "slot": 11
       },
       {
         "ref": "fp23-mistake-time",
-        "slot": 8
+        "slot": 11
       },
       {
         "ref": "fp24-mistake-length",
-        "slot": 8
+        "slot": 11
       }
     ]
   }

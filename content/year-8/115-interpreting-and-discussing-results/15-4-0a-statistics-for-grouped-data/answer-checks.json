@@ -36,16 +36,16 @@
     "wrong": ["160", "25"]
   },
   "gd10-mean-wait": {
-    "right": ["20.25"],
-    "wrong": ["202.5", "20"]
+    "right": ["20", "20 minutes"],
+    "wrong": ["203", "15"]
   },
   "gd11-mean-mass": {
     "right": ["71"],
     "wrong": ["710", "70"]
   },
   "gd12-mean-phone": {
-    "right": ["4.36"],
-    "wrong": ["27.25", "4"]
+    "right": ["4.4", "4.4 hours"],
+    "wrong": ["27.3", "3.4"]
   },
   "gd13-range-height": {
     "right": ["40"],
@@ -68,20 +68,20 @@
     "wrong": ["a", "c", "d"]
   },
   "gd18-midpoint-stands": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
   "gd19-mean-height": {
-    "right": ["171.25"],
-    "wrong": ["1712.5", "170"]
+    "right": ["171", "171 cm"],
+    "wrong": ["1713", "166"]
   },
   "gd20-mean-travel": {
     "right": ["22"],
     "wrong": ["165", "30"]
   },
   "gd21-mean-bags": {
-    "right": ["5.64"],
-    "wrong": ["35.25", "6"]
+    "right": ["5.6", "5.6 kg"],
+    "wrong": ["35.3", "4.6"]
   },
   "gd22-mistake-start": {
     "right": ["b"],
@@ -127,14 +127,6 @@
     "right": ["20"],
     "wrong": ["9", "15"]
   },
-  "x15-gd-total-pool": {
-    "right": ["1860"],
-    "wrong": ["240", "30"]
-  },
-  "x15-gd-total-family": {
-    "right": ["270"],
-    "wrong": ["48", "28"]
-  },
   "x15-gd-meandiff-hospitals": {
     "right": ["2.5", "2.5 more", "2.5 more minutes", "2.5 minutes longer", "2.5 longer", "2 1/2"],
     "wrong": ["18.75", "16.25"]
@@ -148,6 +140,54 @@
     "wrong": ["a", "c", "d"]
   },
   "x15-gd-mistake-data": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "gd25-mean-music": {
+    "right": ["35", "35 minutes"],
+    "wrong": ["175", "25"]
+  },
+  "gd26-smallest-value": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "gd27-greatest-value": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "gd28-both-ends": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "gd29-compare-jumps": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "gd30-compare-batteries": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "gd31-compare-steps": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "gd32-prefer-barber": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "gd33-prefer-bakery": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "gd34-prefer-ride": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "x15-gd-compare-planes": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "x15-gd-compare-calls": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   }
