@@ -331,12 +331,12 @@
     {
       "ref": "e13-which-pattern",
       "type": "numeric",
-      "stem_md": "Pattern $n$ is a row of $n$ white tiles with a border of tiles all round, as in the lesson. It uses $2n + 6$ border tiles. Which pattern uses $48$ border tiles?",
+      "stem_md": "Pattern $n$ is a row of $n$ white square tiles with a border of grey square tiles, one tile wide, all round it, corners included. Pattern $1$ uses $8$ grey tiles, pattern $2$ uses $10$ and pattern $3$ uses $12$, so pattern $n$ uses $2n + 6$ grey tiles. Which pattern uses $48$ grey tiles?",
       "answer_key": {
         "value": 21,
         "kind": "position"
       },
-      "solution_md": "Solve $2n + 6 = 48$: $2n = 42$, so $n = 21$. Pattern $21$. Dividing $48$ by $2$ without taking away $6$ gives $24$, which is wrong: pattern $24$ uses $54$ border tiles.",
+      "solution_md": "Solve $2n + 6 = 48$: $2n = 42$, so $n = 21$. Pattern $21$. Dividing $48$ by $2$ without taking away $6$ gives $24$, which is wrong: pattern $24$ uses $54$ grey tiles.",
       "marks": 2,
       "calculator": false,
       "tags": ["sequences", "nth term", "level-2", "multi-step", "patterns"]

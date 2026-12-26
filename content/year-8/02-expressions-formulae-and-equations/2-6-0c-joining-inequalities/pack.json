@@ -196,7 +196,7 @@
       "answer_key": {
         "accepted": ["-7<n<-2", "-2>n>-7", "−7<n<−2", "−2>n>−7"]
       },
-      "solution_md": "$n > -7$ is the same as $-7 < n$, so the two join as $-7 < n < -2$. Neither end is included, so this is an open interval.",
+      "solution_md": "$n > -7$ is the same as $-7 < n$, so the two join as $-7 < n < -2$. Neither end is included, so both signs are $<$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "inequalities", "combining"]
@@ -362,29 +362,29 @@
     {
       "ref": "ie34-claim",
       "type": "mcq",
-      "stem_md": "Zainab says that $y > 7$ is equivalent to $y + 3 \\ge 10$. Which statement is correct?",
+      "stem_md": "Zainab says that $m > 12$ is equivalent to $m - 5 > 17$. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "She is right: she added $3$ to both sides."
+          "text_md": "She is right: she used $5$ on both sides."
         },
         {
           "id": "b",
-          "text_md": "She is wrong: it should be $y + 3 > 7$."
+          "text_md": "She is wrong: it should be $m - 5 > 12$."
         },
         {
           "id": "c",
-          "text_md": "She is wrong: it should be $3y > 10$."
+          "text_md": "She is wrong: it should be $m - 5 < 7$."
         },
         {
           "id": "d",
-          "text_md": "She is wrong: $y = 7$ fits $y + 3 \\ge 10$ but not $y > 7$, so it should be $y + 3 > 10$."
+          "text_md": "She is wrong: it should be $m - 5 > 7$."
         }
       ],
       "answer_key": {
         "correct": "d"
       },
-      "solution_md": "Adding $3$ to both sides keeps the sign: $y + 3 > 10$. The sign $\\ge$ lets in $y = 7$ ($7 + 3 = 10$, and $10 \\ge 10$ is true), but $7 > 7$ is false. Option b adds $3$ to one side only, and option c multiplies one side and adds to the other.",
+      "solution_md": "Subtract $5$ from both sides of $m > 12$: $m - 5 > 7$. Zainab subtracted $5$ on the left but added $5$ on the right: $12 + 5 = 17$. Check with $m = 15$: $15 > 12$ is true, but $15 - 5 = 10$ is not more than $17$. Option b changes the left side only, and option c turns the sign round.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "explain", "inequalities", "equivalent"]

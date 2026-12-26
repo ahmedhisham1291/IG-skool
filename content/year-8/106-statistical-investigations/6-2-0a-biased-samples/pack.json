@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Biased samples",
     "summary": "Spot a sample that is biased by place, time or who answers.",
-    "notes_md": "## Remember\n\nA **biased** sample does not represent the population because of **how it was chosen**. Its results are not reliable, however big it is.\n\n## Key points\n\n- Sources of bias: one place, one time, only volunteers, a low response rate.\n- A random sample from a full list helps avoid bias.\n- A representative sample gives each group its fair share.\n- Response rate ${= \\frac{\\text{replies}}{\\text{number asked}} \\times 100\\%}$.\n\n## Example\n\nA form goes to $400$ parents and $100$ reply.\n\nResponse rate ${= \\frac{100}{400} \\times 100 = 25\\%}$.\n\n## Watch out\n\nSize does not fix bias: asking more people at a metro station still leaves out drivers and walkers.\n",
+    "notes_md": "## Remember\n\nA **biased** sample does not represent the population because of **how it was chosen**. Its results are not reliable, however big it is.\n\n## Key points\n\n- Sources of bias: one place, one time, only volunteers, a low percentage of replies.\n- A random sample from a full list helps avoid bias.\n- A representative sample gives each group its fair share.\n- To find the percentage of replies, divide the replies by the number asked, then multiply by $100$.\n\n## Example\n\nA form goes to $400$ parents and $100$ reply.\n\nPercentage of replies ${= \\frac{100}{400} \\times 100 = 25\\%}$.\n\n## Watch out\n\nSize does not fix bias: asking more people at a metro station still leaves out drivers and walkers.\n",
     "mistakes": [
       {
         "wrong_md": "A big sample cannot be biased.",
@@ -57,12 +57,12 @@
     {
       "ref": "b-q02-response-rate",
       "type": "numeric",
-      "stem_md": "A school sends a form to $400$ parents and $100$ send it back. What is the response rate, as a percentage?",
+      "stem_md": "A school sends a form to $400$ parents and $100$ send it back. What is the percentage of replies?",
       "answer_key": {
         "value": 25,
         "units": ["%", "percent"]
       },
-      "solution_md": "Response rate $= \\frac{100}{400} \\times 100 = 25\\%$.",
+      "solution_md": "Percentage of replies $= \\frac{100}{400} \\times 100 = 25\\%$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "response rate"]
@@ -160,12 +160,12 @@
     {
       "ref": "b-q11-response-low",
       "type": "numeric",
-      "stem_md": "A gym asks $500$ members to fill in an online form, and $45$ reply. What is the response rate, as a percentage?",
+      "stem_md": "A gym asks $500$ members to fill in an online form, and $45$ reply. What is the percentage of replies?",
       "answer_key": {
         "value": 9,
         "units": ["%", "percent"]
       },
-      "solution_md": "$\\frac{45}{500} \\times 100 = 9\\%$. A response rate this low means the replies may not represent all members.",
+      "solution_md": "$\\frac{45}{500} \\times 100 = 9\\%$. A percentage this low means the replies may not represent all members.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "fluency", "response rate"]
@@ -173,11 +173,11 @@
     {
       "ref": "b-s01-supermarket",
       "type": "mcq",
-      "stem_md": "A survey about a new sports hall is done in a supermarket on a Wednesday morning. Which is a sensible improvement?",
+      "stem_md": "A survey to find out how much exercise the people of a town do is carried out at a swimming pool on a Saturday afternoon. Which is a sensible improvement?",
       "options": [
         {
           "id": "a",
-          "text_md": "Ask only on Wednesday mornings, but more people"
+          "text_md": "Ask only at the pool on Saturday afternoons, but more people"
         },
         {
           "id": "b",
@@ -189,13 +189,13 @@
         },
         {
           "id": "d",
-          "text_md": "Ask only people who already use a sports hall"
+          "text_md": "Ask only people who belong to a swimming club"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "Spreading the survey over places, days and times reaches people with different routines. More people at the same time and place is still biased, and choosing by sports bags or current users picks one kind of person.",
+      "solution_md": "Spreading the survey over places, days and times reaches people with different routines. People at a pool are already doing exercise, so asking more of them at the same time and place is still biased. Choosing by sports bags or by club picks one kind of person.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "bias", "planning"]
@@ -203,7 +203,7 @@
     {
       "ref": "b-s03-response",
       "type": "numeric",
-      "stem_md": "$640$ forms are sent and $96$ returned. What is the response rate, as a percentage?",
+      "stem_md": "$640$ forms are sent and $96$ returned. What is the percentage of replies?",
       "answer_key": {
         "value": 15,
         "units": ["%", "percent"]
@@ -216,15 +216,15 @@
     {
       "ref": "b-e01-library",
       "type": "mcq",
-      "stem_md": "Mona asks $60$ students in the school library whether the library should open on Saturdays. Why may her sample be biased?",
+      "stem_md": "Mona asks $45$ students at the lunchtime chess club whether the school should buy more board games. Why may her sample be biased?",
       "options": [
         {
           "id": "a",
-          "text_md": "$60$ students is too many"
+          "text_md": "$45$ students is too many"
         },
         {
           "id": "b",
-          "text_md": "Students in the library are more likely to use it, so they may want it open more"
+          "text_md": "Students at a chess club are more likely to enjoy board games, so they may say yes more often"
         },
         {
           "id": "c",
@@ -232,13 +232,13 @@
         },
         {
           "id": "d",
-          "text_md": "Saturday is a school day"
+          "text_md": "Lunchtime is too short for a survey"
         }
       ],
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "The place makes library users more likely to be asked, and they are likely to want longer opening. $60$ is not too many, and the other options have nothing to do with bias.",
+      "solution_md": "The place makes chess players more likely to be asked, and they are likely to want more board games. $45$ is not too many, and the other options do not explain the bias.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "reasoning", "bias", "place and time"]
@@ -246,7 +246,7 @@
     {
       "ref": "b-e02-response",
       "type": "numeric",
-      "stem_md": "A company sends $500$ questionnaires and gets $90$ back. What is the response rate, as a percentage?",
+      "stem_md": "A company sends $500$ questionnaires and gets $90$ back. What is the percentage of replies?",
       "answer_key": {
         "value": 18,
         "units": ["%", "percent"]
@@ -417,7 +417,7 @@
         },
         {
           "id": "b",
-          "text_md": "With an $8\\%$ response rate, the replies may come mainly from people with strong views, so they may not represent the town"
+          "text_md": "Only $8\\%$ of the forms came back, so the replies may come mainly from people with strong views, so they may not represent the town"
         },
         {
           "id": "c",
@@ -431,7 +431,7 @@
       "answer_key": {
         "correct": "b"
       },
-      "solution_md": "$\\frac{80}{1000} \\times 100 = 8\\%$ is a low response rate. People who feel strongly are more likely to reply, so the result may be biased. It is not a census, and nothing says the forms were long.",
+      "solution_md": "$\\frac{80}{1000} \\times 100 = 8\\%$ is a low percentage of replies. People who feel strongly are more likely to reply, so the result may be biased. It is not a census, and nothing says the forms were long.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "response rate", "bias"]
