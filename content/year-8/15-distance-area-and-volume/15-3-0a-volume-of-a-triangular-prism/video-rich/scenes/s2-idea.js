@@ -76,10 +76,31 @@
         });
         s += Camp.label(t, tRect + 0.4, F, [b / 2, h * 0.36], 74, 0, `${h} m`);
       }
-      s += Camp.label(t, tBackM + 0.3, F, [b, 0, 0.5], 70, 40, '1 m', 'plain', 46, tLen);
-      s += Camp.label(t, tLen, F, [b, 0, l / 2], 90, 60, `${l} m`);
-      if (t > tSl)
-        s += Camp.label(t, tSl + 0.4, F, [b / 2, h * 0.3], 0, 0, `${area} m³`, 'green', 62);
+      s += Camp.label(t, tBackM + 0.3, F, [b, 0, 0.5], 70, 40, '1 m', 'plain', 46, tFour);
+      s += Camp.label(t, tLen, F, [b, 0, l * 0.6], 110, 60, `${l} m`);
+      // the area sits on the face, the volume points into the one-metre slice
+      s += Camp.label(
+        t,
+        tA + 3,
+        F,
+        [b / 2, h * 0.3],
+        t < tBackM ? -62 : 0,
+        0,
+        `${area} m²`,
+        'brass',
+        t < tBackM ? 44 : 56,
+      );
+      s += Camp.callout(
+        t,
+        tSl + 0.4,
+        F,
+        [b * 0.62, h * 0.76, 0.5],
+        330,
+        250,
+        `1 slice: ${area} m³`,
+        'green',
+        56,
+      );
       s += Camp.card(1);
       const x = 1130;
       const L = (a, y, text, size, col = W.INK, out) =>

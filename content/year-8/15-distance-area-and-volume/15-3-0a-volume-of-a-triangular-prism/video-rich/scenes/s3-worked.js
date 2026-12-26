@@ -46,7 +46,17 @@
       s += Camp.label(t, tNo, F, [b / 4, h / 2], -40, -60, `${slope} m  ✗`, 'red', 50);
       s += Camp.seg(t, t2, F, [b, 0, 0], [b, 0, l], { col: '#1C6FB7' });
       s += Camp.label(t, t2 + 0.4, F, [b, 0, l / 2], 84, 56, `${l} m`, 'plain', 54);
-      s += Camp.label(t, tV, F, [b * 0.86, h * 0.62, l / 2], 0, 0, `${volume} m³`, 'green', 74);
+      s += Camp.callout(
+        t,
+        tV,
+        F,
+        [b * 0.62, h * 0.76, l * 0.45],
+        330,
+        250,
+        `V = ${volume} m³`,
+        'green',
+        70,
+      );
       s += Camp.card(1);
       const x = 1130;
       const L = (a, y, text, size, col = W.INK) => ink(t, a, x, y, text, J(size, col));

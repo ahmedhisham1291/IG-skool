@@ -25,8 +25,8 @@
       const F = Camp.frame(90, 800, 170);
       let s = Camp.land(t, 400);
       s += Camp.tent(F, Tn);
-      const kA = 1 - W.fadeIn(t, m2 - 0.4, 0.3),
-        kB = W.fadeIn(t, m2, 0.4);
+      const kA = 1 - W.fadeIn(t, m2 + 0.2, 0.3),
+        kB = W.fadeIn(t, m2 + 0.5, 0.4);
       s += Camp.label(t, 0.4, F, [b / 2, 0], 0, 48, `${b} m`, 'plain', 54);
       s += Camp.label(t, 0.4, F, [b, 0, l / 2], 84, 56, `${l} m`, 'plain', 54);
       const x = 1130;
@@ -43,17 +43,27 @@
             sw: 8,
             op: kb,
           });
-        g += Camp.label(t, tBox + 0.4, F, [b * 0.55, h, l / 2], 0, 0, `box: ${box} m³`, 'red', 60);
-        g += Camp.label(
+        g += Camp.callout(
+          t,
+          tBox + 0.4,
+          F,
+          [b * 0.4, h, l * 0.4],
+          330,
+          230,
+          `box: ${box} m³`,
+          'red',
+          60,
+        );
+        g += Camp.callout(
           t,
           t12,
           F,
-          [b * 0.62, h * 0.36, 0.6],
-          0,
-          0,
+          [b * 0.75, h * 0.5, l * 0.3],
+          610,
+          894,
           `tent: ${volume} m³`,
           'green',
-          60,
+          52,
         );
         g += L(m1, 130, 'Mistake 1', 64, W.INK2) + L(tFor, 210, 'no half', 64, W.INK2);
         g += L(m1 + 1, 350, `✗  ${b} × ${h} × ${l} = ${box} m³`, 72, W.RED_D);
@@ -84,17 +94,17 @@
         s += `<g opacity="${kB.toFixed(3)}">${g}</g>`;
       }
       s += Board.kid(t, 'ahmed', P('oops', 'oops', -20), {
-        x: 985,
+        x: 1022,
         y: 945,
-        h: 210,
+        h: 190,
         a: m1,
         out: tBox,
       });
       s += Board.kid(t, 'talia', P('oops', 'oops', -20), {
-        x: 985,
+        x: 1022,
         y: 945,
-        h: 210,
-        a: m2,
+        h: 190,
+        a: m2 + 0.5,
         out: tBut,
       });
       return s;
