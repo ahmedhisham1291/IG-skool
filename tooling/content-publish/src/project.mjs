@@ -97,8 +97,10 @@ export class MockProject {
       this.unitPublished.get(body.unit_key) === body.test_hash;
     const published = next.published || (body.publish && waiting === 0 && !keptHidden);
     if (published && body.publish) this.unitPublished.set(body.unit_key, body.test_hash);
+    // Imported without its marker: no longer withdrawn (adr 0129).
     this.unitTests.set(body.unit_key, {
       assessment_id: next.assessment_id,
+      withdrawn: null,
       test_hash: body.test_hash,
       published,
       request: body,
@@ -146,6 +148,19 @@ export class MockProject {
         };
       case 'unit_test':
         return this.unitTest(body, id);
+      case 'unit_test_withdraw': {
+        const test = this.unitTests.get(body.unit_key);
+        if (!test) throw new ProjectError('not_found', 'not imported');
+        Object.assign(test, { published: false, withdrawn: body.withdrawn });
+        this.unitPublished.delete(body.unit_key);
+        return { kind: 'unit_test_withdraw', assessment_id: test.assessment_id, changed: true };
+      }
+      case 'withdraw': {
+        const r = need();
+        Object.assign(r, { lesson_status: 'draft', withdrawn: body.withdrawn });
+        this.published.delete(body.source_key);
+        return { kind: 'withdraw', lesson_id: r.lesson_id, changed: true };
+      }
       case 'import': {
         const subject = this.subjects.get(body.subject.slug);
         if (subject && subject.year !== body.school_year)
@@ -165,7 +180,7 @@ export class MockProject {
           lesson_status: 'draft',
           video: null,
         };
-        this.rows.set(body.source_key, { ...next, pack_hash: body.pack_hash });
+        this.rows.set(body.source_key, { ...next, pack_hash: body.pack_hash, withdrawn: null });
         this.places.set(body.source_key, {
           section: body.section,
           position: body.position,
@@ -265,6 +280,7 @@ export class MockProject {
 
   /** Like publish_content_lesson: a hidden lesson whose hashes are the published ones stays hidden. */
   publish(r) {
+    if (r.withdrawn) return 'withdrawn';
     if (r.lesson_status === 'draft' && this.publishedIsCurrent(r.source_key)) return 'kept_hidden';
     r.lesson_status = 'published';
     this.published.set(r.source_key, { pack: r.pack_hash, video: r.video_hash });

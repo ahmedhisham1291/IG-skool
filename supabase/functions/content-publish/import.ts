@@ -35,6 +35,8 @@ function decodePictures(pictures: ImportInput['pictures']) {
 function checkedPack(body: ImportInput): { pack: LessonPack; pictures: PackPicture[] } {
   const parsed = parseLessonPack(body.pack_text);
   if (!parsed.ok) throw new AppError('bad_request', 'The pack does not pass the schema.');
+  if (parsed.pack.lesson.withdrawn)
+    throw new AppError('bad_request', 'A withdrawn pack is withdrawn, not imported (adr 0129).');
   const match = matchPackPictures(parsed.pack.lesson.notes_md ?? '', decodePictures(body.pictures));
   if (!match.ok) throw new AppError('bad_request', 'A picture of the notes is missing or wrong.');
   return { pack: parsed.pack, pictures: match.pictures };
@@ -202,6 +204,8 @@ export async function importLesson(
     lessonId = await firstImport(deps, body, pack, pictures);
   }
   await setCovers(deps, lessonId, pack);
+  // The pack no longer carries the marker: the normal publishing rules hold again (adr 0129).
+  await deps.content.endWithdrawal(lessonId);
   await deps.store.audit({
     actor_id: null,
     action: 'content.pack_published',

@@ -1,7 +1,8 @@
 // The real UnitTestStore on supabase-js with the service role (content-publish, W66c).
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Json } from '@ig-skool/shared';
+import type { Json, Withdrawn } from '@ig-skool/shared';
 import { contentRuleError } from './content_rules.ts';
+import { type WithdrawnColumns, withdrawnOf } from './supabase_content.ts';
 import type { UnitTestRow, UnitTestStore, UnitTestSyncItem } from './unit_test_ports.ts';
 
 type Result<T> = { data: T; error: { message: string; code?: string } | null };
@@ -16,7 +17,7 @@ interface Selected {
   unit_key: string;
   assessment_id: string;
   test_hash: string | null;
-  assessments: { published: boolean } | null;
+  assessments: ({ published: boolean } & WithdrawnColumns) | null;
 }
 
 export class SupabaseUnitTestStore implements UnitTestStore {
@@ -25,7 +26,9 @@ export class SupabaseUnitTestStore implements UnitTestStore {
   async unitTests(keys: string[]): Promise<UnitTestRow[]> {
     const res = await this.db
       .from('content_unit_tests')
-      .select('unit_key, assessment_id, test_hash, assessments(published)')
+      .select(
+        'unit_key, assessment_id, test_hash, assessments(published, withdrawn_reason, withdrawn_on)',
+      )
       .in('unit_key', keys);
     const rows = (check(res, 'content_unit_tests.select') ?? []) as unknown as Selected[];
     return rows.map((r) => ({
@@ -33,6 +36,7 @@ export class SupabaseUnitTestStore implements UnitTestStore {
       assessment_id: r.assessment_id,
       test_hash: r.test_hash,
       published: r.assessments?.published ?? false,
+      withdrawn: r.assessments ? withdrawnOf(r.assessments) : null,
     }));
   }
 
@@ -57,5 +61,19 @@ export class SupabaseUnitTestStore implements UnitTestStore {
   async publishUnitTest(assessmentId: string): Promise<number> {
     const res = await this.db.rpc('publish_unit_test', { p_assessment_id: assessmentId });
     return Number(check(res, 'publish_unit_test'));
+  }
+
+  async withdraw(assessmentId: string, withdrawn: Withdrawn): Promise<boolean> {
+    const res = await this.db.rpc('withdraw_unit_test', {
+      p_assessment_id: assessmentId,
+      p_reason: withdrawn.reason,
+      p_on: withdrawn.date,
+    });
+    return check(res, 'withdraw_unit_test') === true;
+  }
+
+  async endWithdrawal(assessmentId: string): Promise<boolean> {
+    const res = await this.db.rpc('restore_unit_test', { p_assessment_id: assessmentId });
+    return check(res, 'restore_unit_test') === true;
   }
 }

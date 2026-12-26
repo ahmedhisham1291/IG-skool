@@ -161,6 +161,7 @@ everywhere. Whole file at most 1 000 000 bytes. Enforced by: the schema in CI
 | `lesson.summary` | plain text | up to 500; no Markdown, no `$` (the four lessons: 148 to 252) |
 | `lesson.notes_md` | Markdown with LaTeX | up to 100 000 (the four lessons: about 7 000 to 8 200) |
 | `lesson.lab_slug` | text | leave out (section 2) |
+| `lesson.withdrawn` | `{ "reason", "date" }` | optional: takes the item out of what kids see; the reason names the book page (docs/CONTENT_PIPELINE.md, "Withdraw a lesson") |
 | `lesson.coming_soon` | `true` | optional: a lesson of the map with nothing yet; no quiz or exam (section 3, "Quiz and exam"; docs/adr/0117) |
 | `questions` | list | 1 to 200 |
 | `quiz` | `{ title, questions: [{ ref, marks?, slot? }] }` | 1 to 100 items |
@@ -817,6 +818,7 @@ check) and the publish run.
 | `format` | text | exactly `"ig-skool/unit-test"` |
 | `version` | number | exactly `1` |
 | `title` | plain text | 1 to 160 characters: `"Chapter <n>: <Unit title> exam"` (every file under `content/` today) |
+| `withdrawn` | `{ "reason", "date" }` | optional: takes the exam off (docs/CONTENT_PIPELINE.md, "Withdraw a lesson") |
 | `time_limit_s` | whole number | 60 to 14 400. Left out: the admin's exam default (30 minutes until changed). Always set it: `2700`, or `2100` for a smaller chapter (below) |
 | `max_attempts` | whole number | 1 to 10. Left out: the admin's default (2 until changed). Always set it: `2` |
 | `questions` | list | optional: the test's own questions, written exactly like a pack's questions (section 3), refs unique in the file |

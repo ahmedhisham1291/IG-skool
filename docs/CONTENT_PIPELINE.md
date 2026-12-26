@@ -62,7 +62,8 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**`, `tooling/
    video ready, the run removes an English track left on it and settles any other track with Mux:
    its real state is recorded, a track Mux lost or is stuck on is given again, and after 3 tries
    it is recorded as errored with a reason. The run log says `tracks=...`.
-9. **Publish.** A lesson is published (with its quiz, exam, section and subject, in one
+9. **Publish.** A lesson whose pack carries `withdrawn` skips steps 4 to 9: it is only withdrawn
+   (see "Withdraw a lesson"). Any other lesson is published (with its quiz, exam, section and subject, in one
    transaction: all of it or nothing) only when its pack and video are in place. A lesson already
    published stays published while it is updated. A lesson that staff set back to draft stays
    hidden while its pack and video are the ones last published (the run log says
@@ -307,9 +308,43 @@ when the new one is ready.
   account: a project in memory, a silent voice, a real render; needs ffmpeg and Chrome, set
   `CHROMIUM_PATH`).
 
+## Withdraw a lesson
+
+For content that must not be there, such as a topic neither book teaches (docs/adr/0129). Add the
+marker to `lesson` in the item's `pack.json` (a lesson or a recap item), and merge it:
+
+```json
+"withdrawn": {
+  "reason": "Learner 8, section 7.6, page 160: the book does not teach this.",
+  "date": "2026-12-26"
+}
+```
+
+- `reason`: at most 300 characters, with the book, the section and the page that decide it (a
+  reason without a page number fails the check). Staff read it in the panel, so it names no kid or
+  colleague. `date`: the day it was decided.
+- **In the same pull request**, take away what leads to it, or CI fails: its key in the `covers` of
+  a recap (or withdraw the recap too), its questions in the chapter's `unit-test.json`, and any
+  mention of its folder in another lesson's files (a link, its lab).
+- **A chapter left with too few questions for an exam**: put the same marker at the top of its
+  `unit-test.json`, beside `title`. The exam goes off; deleting the file would leave it on.
+- **A whole chapter**: mark each of its lessons and its `unit-test.json`. A chapter with no live
+  lesson is not shown.
+- **Keep the folder.** Deleting it hides nothing, and the marker goes with it.
+
+The merge starts "Publish lessons": the item is a draft on test within that run
+(`lesson=withdrawn_now` in the log, `lesson=withdrawn` in later runs), and on production when
+"Production follows test" starts its run (see "Production"). It stays withdrawn when its files
+change, and the panel shows it as "Withdrawn" with the reason and cannot publish it. Nothing is
+deleted: questions, video, attempts and progress are kept and not shown.
+
+**To bring it back**, remove the marker: the next run imports the pack and publishes it by the
+normal rules.
+
 ## Roll back a bad lesson
 
-- **Hide it now**: the panel, the lesson, set it to draft (kids stop seeing it at once). The next
+- **Hide it now** (a fault that cannot wait for a merge; for content that is not in the books use
+  "Withdraw a lesson"): on each project, the panel, the lesson, set it to draft (kids stop seeing it at once). The next
   run publishes it again only if its content changes, so fix it first. A run that only touches
   other lessons leaves it hidden; to show it again unchanged, publish it in the panel. The same
   holds for a unit test (unpublish it), and a unit or a subject that staff unpublish is never

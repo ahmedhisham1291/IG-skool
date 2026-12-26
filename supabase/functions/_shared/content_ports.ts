@@ -1,6 +1,6 @@
 // The data content-publish needs (W48), as one small interface. `supabase_content.ts` implements it
 // with the service role; `testing/fake_content.ts` in memory.
-import type { ImageKind, Json } from '@ig-skool/shared';
+import type { ImageKind, Json, Withdrawn } from '@ig-skool/shared';
 
 /** A content_sources row: which folder made which lesson, and what was last put on it. */
 export interface SourceRow {
@@ -40,8 +40,17 @@ export interface NarrationRow {
 
 export type LessonStatus = 'draft' | 'published';
 
-/** What setPublished did; kept_hidden: staff hid exactly the content the pipeline last published. */
-export type PublishOutcome = 'published' | 'kept_hidden' | 'unpublished';
+export interface LessonState {
+  status: LessonStatus;
+  /** The marker of adr 0129, or null. */
+  withdrawn: Withdrawn | null;
+}
+
+/**
+ * What setPublished did; kept_hidden: staff hid exactly the content the pipeline last published;
+ * withdrawn: the lesson carries the marker of its pack (adr 0129) and stays a draft.
+ */
+export type PublishOutcome = 'published' | 'kept_hidden' | 'unpublished' | 'withdrawn';
 
 export interface ContentStore {
   /** True when the SHA-256 of a run's key is in content_publish_tokens and not expired. */
@@ -49,8 +58,8 @@ export interface ContentStore {
   sources(keys: string[]): Promise<SourceRow[]>;
   /** Inserts or replaces the row of the folder. */
   saveSource(row: SourceRow): Promise<void>;
-  /** The lessons' status by id; a missing id was deleted. */
-  lessonStatus(lessonIds: string[]): Promise<Map<string, LessonStatus>>;
+  /** The lessons' state by id; a missing id was deleted. */
+  lessonStates(lessonIds: string[]): Promise<Map<string, LessonState>>;
   /**
    * The subject of the year with this slug, made unpublished when missing (at `position`, or after
    * every subject when it is left out); null when the slug belongs to another year.
@@ -121,6 +130,13 @@ export interface ContentStore {
    * pipeline last published it; or takes the lesson back to draft.
    */
   setPublished(lessonId: string, published: boolean): Promise<PublishOutcome>;
+  /**
+   * withdraw_content_lesson: a draft with this marker, logged in audit_log in the same
+   * transaction. False when the lesson already had it (adr 0129).
+   */
+  withdraw(lessonId: string, withdrawn: Withdrawn): Promise<boolean>;
+  /** restore_content_lesson: the marker taken off and logged; false when there was none. */
+  endWithdrawal(lessonId: string): Promise<boolean>;
   /**
    * True when the lesson's section or subject is unpublished: staff hid it after it had been live,
    * so publishing the lesson left it hidden (adr 0074).

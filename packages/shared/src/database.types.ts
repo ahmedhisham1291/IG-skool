@@ -84,6 +84,8 @@ export type Database = {
           time_limit_s: number | null;
           title: string;
           updated_at: string;
+          withdrawn_on: string | null;
+          withdrawn_reason: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -97,6 +99,8 @@ export type Database = {
           time_limit_s?: number | null;
           title: string;
           updated_at?: string;
+          withdrawn_on?: string | null;
+          withdrawn_reason?: string | null;
         };
         Update: {
           created_at?: string;
@@ -109,6 +113,8 @@ export type Database = {
           time_limit_s?: number | null;
           title?: string;
           updated_at?: string;
+          withdrawn_on?: string | null;
+          withdrawn_reason?: string | null;
         };
         Relationships: [
           {
@@ -1760,6 +1766,8 @@ export type Database = {
           summary: string;
           title: string;
           updated_at: string;
+          withdrawn_on: string | null;
+          withdrawn_reason: string | null;
           completable: boolean | null;
         };
         ComputedFields: 'completable';
@@ -1778,6 +1786,8 @@ export type Database = {
           summary?: string;
           title: string;
           updated_at?: string;
+          withdrawn_on?: string | null;
+          withdrawn_reason?: string | null;
         };
         Update: {
           created_at?: string;
@@ -1794,6 +1804,8 @@ export type Database = {
           summary?: string;
           title?: string;
           updated_at?: string;
+          withdrawn_on?: string | null;
+          withdrawn_reason?: string | null;
         };
         Relationships: [
           {
@@ -3765,7 +3777,9 @@ export type Database = {
         Returns: number;
       };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
+      restore_content_lesson: { Args: { p_lesson_id: string }; Returns: boolean };
       restore_kid_code: { Args: { p_code: string }; Returns: undefined };
+      restore_unit_test: { Args: { p_assessment_id: string }; Returns: boolean };
       revoke_sessions: { Args: { p_keep?: string; p_user: string }; Returns: number };
       save_assessment: {
         Args: {
@@ -3917,6 +3931,15 @@ export type Database = {
           parent_id: string;
         }[];
       };
+      withdraw_content_lesson: {
+        Args: { p_lesson_id: string; p_on: string; p_reason: string };
+        Returns: boolean;
+      };
+      withdraw_unit_test: {
+        Args: { p_assessment_id: string; p_on: string; p_reason: string };
+        Returns: boolean;
+      };
+      withdrawn_lesson_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       year_allows_lesson: { Args: { lesson: string; user: string }; Returns: boolean };
       year_allows_section: { Args: { section: string; user: string }; Returns: boolean };
       year_allows_subject: { Args: { subject: string; user: string }; Returns: boolean };

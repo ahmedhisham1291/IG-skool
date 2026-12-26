@@ -1,9 +1,10 @@
 // In-memory ContentStore for the content-publish tests. It models the parts of the SQL that the
 // function relies on: refs map to stable question ids, a sync keeps the lesson id, a deleted
 // lesson takes its source row with it. The SQL itself is tested in supabase/tests (pgTAP).
-import type { ImageKind, Json } from '@ig-skool/shared';
+import type { ImageKind, Json, Withdrawn } from '@ig-skool/shared';
 import {
   type ContentStore,
+  type LessonState,
   type LessonStatus,
   type NarrationRow,
   type PublishOutcome,
@@ -19,6 +20,7 @@ export interface FakeLesson {
   notes: string;
   title: string;
   published: { lesson: boolean; parents: boolean };
+  withdrawn?: Withdrawn | null;
 }
 
 type PackLike = { lesson: { title: string; notes_md?: string }; questions: { ref: string }[] };
@@ -70,12 +72,13 @@ export class FakeContentStore implements ContentStore {
     });
     return Promise.resolve();
   }
-  lessonStatus(ids: string[]) {
-    return Promise.resolve(
-      new Map(
-        ids.flatMap((id) => (this.lessons.has(id) ? [[id, this.lessons.get(id)!.status]] : [])),
-      ),
-    );
+  lessonStates(ids: string[]) {
+    const states = new Map<string, LessonState>();
+    for (const id of ids) {
+      const l = this.lessons.get(id);
+      if (l) states.set(id, { status: l.status, withdrawn: l.withdrawn ?? null });
+    }
+    return Promise.resolve(states);
   }
   ensureSubject(year: number, slug: string, title: string, position?: number) {
     const found = this.subjects.get(slug);
@@ -213,6 +216,7 @@ export class FakeContentStore implements ContentStore {
       lesson.published = { ...lesson.published, lesson: false };
       return Promise.resolve('unpublished');
     }
+    if (lesson.withdrawn) return Promise.resolve('withdrawn');
     const row = [...this.rows.values()].find((r) => r.lesson_id === lessonId)!;
     if (lesson.status === 'draft' && publishedIsCurrent(row)) return Promise.resolve('kept_hidden');
     if (lesson.status === 'draft') {
@@ -222,6 +226,28 @@ export class FakeContentStore implements ContentStore {
     row.published_pack_hash = row.pack_hash;
     row.published_video_hash = row.video_hash;
     return Promise.resolve('published');
+  }
+  /** What withdraw_content_lesson and restore_content_lesson wrote to audit_log. */
+  withdrawals: { lessonId: string; withdrawn: Withdrawn | null }[] = [];
+  withdraw(lessonId: string, withdrawn: Withdrawn) {
+    const lesson = this.lessons.get(lessonId)!;
+    const now = lesson.withdrawn;
+    if (now?.reason === withdrawn.reason && now.date === withdrawn.date)
+      return Promise.resolve(false);
+    lesson.status = 'draft';
+    lesson.withdrawn = { ...withdrawn };
+    const row = [...this.rows.values()].find((r) => r.lesson_id === lessonId)!;
+    row.published_pack_hash = null;
+    row.published_video_hash = null;
+    this.withdrawals.push({ lessonId, withdrawn });
+    return Promise.resolve(true);
+  }
+  endWithdrawal(lessonId: string) {
+    const lesson = this.lessons.get(lessonId);
+    if (!lesson?.withdrawn) return Promise.resolve(false);
+    lesson.withdrawn = null;
+    this.withdrawals.push({ lessonId, withdrawn: null });
+    return Promise.resolve(true);
   }
   unitHidden(lessonId: string) {
     return Promise.resolve(this.hiddenSections.has(this.lessons.get(lessonId)!.sectionId));

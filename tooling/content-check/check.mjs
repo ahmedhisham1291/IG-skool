@@ -13,6 +13,7 @@
 // - A few style rules catch maths that renders but reads wrong (see `mathStyle` and `textStyle`).
 // - No option is empty, only its id or a bare letter, and no question is tagged with a school year
 //   (W121). A single-choice question worth more than 1 mark is a warning, not a failure.
+// - Nothing that stays leads to a withdrawn item (withdrawn.mjs, docs/adr/0129).
 // - Every video/captions.vtt is WebVTT with cues in order, not overlapping, and slow enough to read;
 //   a video-rich/captions.vtt the same but for the speed (docs/adr/0116).
 // Node strips the types of the .ts files it imports (Node 22.18 or later).
@@ -35,6 +36,7 @@ import {
 import { groupSlots, poolReport } from '../../packages/shared/src/pools/index.ts';
 import { cardProblems } from './card.mjs';
 import { checksBeside, keyRuleProblems, noiseInText } from './keys.mjs';
+import { checkWithdrawn } from './withdrawn.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const katex = createRequire(join(ROOT, 'apps/mobile/package.json'))('katex');
@@ -436,9 +438,12 @@ function main() {
         `${relative(ROOT, file)}: floating-point noise (${n}): write the short decimal`,
       );
   }
+  const packFiles = contentFiles(join(ROOT, 'content'), 'pack.json');
+  const testFiles = contentFiles(join(ROOT, 'content'), 'unit-test.json');
+  failures.push(...checkWithdrawn(ROOT, packFiles, testFiles));
   const files = [
-    ...contentFiles(join(ROOT, 'content'), 'pack.json').map((f) => [f, packTexts]),
-    ...contentFiles(join(ROOT, 'content'), 'unit-test.json').map((f) => [f, unitTestTexts]),
+    ...packFiles.map((f) => [f, packTexts]),
+    ...testFiles.map((f) => [f, unitTestTexts]),
   ];
   for (const [file, textsOf] of files) {
     const where = relative(ROOT, file);

@@ -353,6 +353,16 @@ export const strings = {
       published: 'Published',
       hidden: 'Hidden',
       draft: 'Draft',
+      withdrawn: 'Withdrawn',
+    },
+    /** Taken out by its file in the repository (docs/adr/0129); the panel only shows it. */
+    withdrawn: {
+      reason: (date: string, reason: string) => `Withdrawn on ${date}. ${reason}`,
+      row: (reason: string) => `Withdrawn: ${reason}`,
+      lessonNote:
+        'Kids and parents do not see this lesson. The lesson files decide this, not the panel: it cannot be published, changed or deleted here. Its questions, video and every result are kept.',
+      testNote:
+        'Kids and parents do not see this exam. The lesson files decide this, not the panel: it cannot be published, changed or deleted here. Its questions and every result are kept.',
     },
     counts: {
       sections: (n: number) => `${n} ${n === 1 ? 'section' : 'sections'}`,
@@ -514,6 +524,8 @@ export const strings = {
       slug_taken: 'Another subject uses this web address. Choose another one.',
       in_use:
         'Kids have worked on this, so it cannot be deleted. Set it to draft instead to hide it from them.',
+      withdrawn:
+        'This is withdrawn in the lesson files, so it cannot be published here. Reload the page to see the reason.',
     },
     editor: {
       eyebrow: 'Lesson',

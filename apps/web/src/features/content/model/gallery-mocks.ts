@@ -96,6 +96,18 @@ export const mockSubjectTree: SubjectTree = {
           alsoIn: [],
           comingSoon: true,
         },
+        {
+          id: id(24),
+          title: 'Reordering to make wholes',
+          status: 'draft',
+          videoStatus: 'ready',
+          updatedAt: at,
+          alsoIn: [],
+          withdrawn: {
+            reason: 'Learner 8, section 7.6, page 160: the book does not teach it.',
+            date: '2026-12-26',
+          },
+        },
       ],
       unitTest: {
         id: id(30),

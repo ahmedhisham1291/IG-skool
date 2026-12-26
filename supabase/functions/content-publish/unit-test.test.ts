@@ -102,7 +102,13 @@ Deno.test(
     assert.equal(w.audits.at(-1)?.action, 'content.unit_test_published');
     const state = await w.send({ kind: 'unit_test_state', units: [UNIT, 'year-8/91-none'] });
     assert.deepEqual(state.data.units, [
-      { unit_key: UNIT, assessment_id: data.assessment_id, test_hash: H1, published: false },
+      {
+        unit_key: UNIT,
+        assessment_id: data.assessment_id,
+        test_hash: H1,
+        published: false,
+        withdrawn: null,
+      },
     ]);
   },
 );

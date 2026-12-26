@@ -47,7 +47,7 @@ function SectionCard({
 }: SectionCardProps) {
   const headingId = `section-${section.id}`;
   const name = unitName(section);
-  const count = t.counts.lessons(section.lessons.length);
+  const count = t.counts.lessons(section.lessons.filter((l) => !l.withdrawn).length);
   // Hiding a unit hides its lessons everywhere, the other book's units included (adr 0108):
   // name only those kids see there today.
   const seen = seenElsewhere(section.lessons, section.published && subjectPublished);
@@ -133,7 +133,7 @@ function UnitTestRow({ test }: { test: SectionUnitTest }) {
         {t.section.unitTestLine(test.questionCount)}
       </span>
       <StatusBadge
-        status={test.published ? 'published' : 'draft'}
+        status={test.withdrawn ? 'withdrawn' : test.published ? 'published' : 'draft'}
         className="w-[92px] justify-center"
       />
     </div>
@@ -160,7 +160,11 @@ function LessonRow({ lesson, handle, onSetFree }: LessonRowProps) {
         >
           {lesson.title}
         </Link>
-        {lesson.comingSoon ? (
+        {lesson.withdrawn ? (
+          <span className="text-text-muted type-caption">
+            {t.withdrawn.row(lesson.withdrawn.reason)}
+          </span>
+        ) : lesson.comingSoon ? (
           <span className="truncate text-text-muted type-caption">{t.lessonRow.comingSoon}</span>
         ) : null}
         {lesson.alsoIn.length > 0 ? (
@@ -183,7 +187,10 @@ function LessonRow({ lesson, handle, onSetFree }: LessonRowProps) {
         free={lesson.free === true}
         onChange={onSetFree && ((free) => onSetFree(lesson.id, free))}
       />
-      <StatusBadge status={lesson.status} className="w-[92px] justify-center" />
+      <StatusBadge
+        status={lesson.withdrawn ? 'withdrawn' : lesson.status}
+        className="w-[92px] justify-center"
+      />
     </div>
   );
 }

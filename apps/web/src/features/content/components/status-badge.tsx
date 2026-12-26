@@ -1,9 +1,9 @@
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 
-type Status = 'published' | 'hidden' | 'draft';
+type Status = 'published' | 'hidden' | 'draft' | 'withdrawn';
 
-/** A small round chip: published in the success colour, hidden and draft quiet. */
+/** A small round chip: published in the success colour, the others quiet. */
 function StatusBadge({ status, className }: { status: Status; className?: string }) {
   return (
     <span
