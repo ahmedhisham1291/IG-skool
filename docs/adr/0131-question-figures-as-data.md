@@ -15,7 +15,7 @@ they only say which kinds we must be able to draw.
 
 ## Decision
 
-**A figure is typed data in the pack**, next to its question: `"figure": { "kind": "bars", ... }`. There are 19
+**A figure is typed data in the pack**, next to its question: `"figure": { "kind": "bars", ... }`. There are 24
 kinds, or 2 to 4 of them as lettered panels ("which graph?", two pie charts). Three worked questions per
 kind are in [`examples.json`](../question-figures/examples.json). `solution_figure`, the same
 format, is shown with the worked solution.

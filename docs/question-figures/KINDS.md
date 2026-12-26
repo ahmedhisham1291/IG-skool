@@ -4,12 +4,12 @@ From the rendered exercise pages of the two live books (W251, docs/adr/0131). Pa
 only. They say which kinds of figure exist; the figures themselves are never copied. Three questions of our own per
 kind, in the proposed format, are in [`examples.json`](examples.json).
 
-I looked at 160 pages that the books' text pointed to as holding figures, at reduced size. I did not look at every page, so a rare figure may be missing.
+I looked at about 170 pages that the books' text pointed to as holding figures, at reduced size. I did not look at every page, so a rare figure may be missing.
 
 | Kind | What it draws | Learner 8 pages | Learner 9 pages |
 | --- | --- | --- | --- |
 | `grid` | Coordinate grid with points, segments, lines, curves, shapes, images and mirror lines; squared paper; journeys and other real-life graphs | 245, 252 to 255, 298, 303, 306 to 330 | 213, 218, 221, 227 to 231, 278, 286 to 297 |
-| `bars` | Bar chart up or across: single, dual, compound | 356, 357, 376 | 318 |
+| `bars` | Bar chart up or across: single, dual, compound | 356, 357, 376 | 135, 136, 318 |
 | `frequency` | Frequency diagram with class boundaries, and frequency polygons | 356, 360 | 320, 322, 323 |
 | `line` | Time series, one or more series | 362, 363 | |
 | `pie` | Pie chart with a key and angles; an unknown angle | 371, 372, 374 | 318 |
@@ -27,7 +27,35 @@ I looked at 160 pages that the books' text pointed to as holding figures, at red
 | `machine` | Function machine, its inverse, mapping diagram | 216, 218, 219, 221, 222 | 204, 205 |
 | `spinner` | Equal and unequal sectors | 280, 284 | 261, 339 |
 | `bricks` | Number pyramid | 153 | |
+| `strips` | Bars cut into equal or unequal parts, to one scale: ratio shares, a fraction of a bar, 100% beside 120% | 152; section 10.2 (from the review, page not seen) | |
+| `pattern` | Pattern 1, 2, 3 made of tiles in two colours, or of matchsticks | 198, 205, 208, 209 | 191 |
+| `outcomes` | All outcomes of two dice, spinners or coins, as crosses or totals, with loops | 278 | |
+| `family` | Names in rows joined to the ones below: the hierarchy of quadrilaterals, a flow chart | 179, 180 | |
+| `venn` | Sets, each inside the one before: natural numbers, integers, rational numbers | 23 | |
 
-Left out, because each is on a page or two and the app has no question for it: nested Venn circles (Learner 8, 23), a
-flow chart and a family tree of quadrilaterals (179, 180), bags and strips with lengths (152, 153), infographics (377), ring charts (Learner 9, 318), compass arcs
-(117). Each can be added later as a kind of its own.
+## Checked against the book reviews
+
+The three reviews of 26 December name the figures each chapter lacks. All are covered:
+
+| The review asks for | Kind |
+| --- | --- |
+| Angle diagrams, parallel lines, polygons | `lines`, `shape` |
+| Number lines with open and closed circles, and with endless ends | `number_line` |
+| Real-life graphs, straight lines, curves, two crossing lines, scale-free matching | `grid`, and panels |
+| Misleading charts | `bars` and `line`: an axis that does not start at 0, with the zigzag (honest) or without it (misleading) |
+| Transformations and enlargements to describe from a grid | `grid` |
+| Bearings and scale drawings | `bearings` |
+| Nets; shapes on dotty paper; plan and elevations | `net`, `solid`, `views` |
+| Bars cut into parts, 100% beside 120% | `strips` |
+| Two-colour patterns, matchsticks | `pattern` |
+| The grid of crosses with a loop, the table of totals | `outcomes` |
+| Function machine, its inverse, mapping diagram | `machine` |
+| The hierarchy and the flow chart of quadrilaterals | `family` |
+| Types of number in nested rings | `venn` |
+| Compound shapes with semicircles and quarter circles | `shape` |
+
+## Left out
+
+Teaching layouts belong to the notes, videos and labs, not to a question: the curved arrows of ratio and proportion,
+the arrows under a sequence, compass arcs. Drawing on paper cannot be marked by the app. Infographics (Learner 8, 377)
+and ring charts (Learner 9, 318) are on one page each. A kind can be added later on its own.
