@@ -76,7 +76,7 @@ select ok(pg_temp.src('housekeeping_if_due') !~ 'audit_log_entries',
 
 select is(
   public.prune_old_rows() - 'notifications' - 'notification_events' - 'push_tickets' - 'audit_log',
-  '{"device_codes": 1, "auth_audit_log": 1}'::jsonb,
+  '{"device_codes": 1, "auth_audit_log": 1, "trial_memory": 0}'::jsonb,
   'the daily prune deletes one old code and one old Auth audit entry'
 );
 select is(

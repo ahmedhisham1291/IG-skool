@@ -3322,6 +3322,7 @@ declare
   v_audit bigint;
   v_codes bigint;
   v_auth_audit bigint;
+  v_trial_memory bigint;
 begin
   delete from public.notifications n
   where n.created_at < now() - make_interval(days => public.setting_int('retention.notifications_days', 180, 30, 3650));
@@ -3346,13 +3347,17 @@ begin
   delete from auth.audit_log_entries e where e.created_at < now() - interval '90 days';
   get diagnostics v_auth_audit = row_count;
 
+  delete from public.trial_memory m where m.expires_at <= now();
+  get diagnostics v_trial_memory = row_count;
+
   return jsonb_build_object(
     'notifications', v_notifications,
     'notification_events', v_events,
     'push_tickets', v_tickets,
     'audit_log', v_audit,
     'device_codes', v_codes,
-    'auth_audit_log', v_auth_audit
+    'auth_audit_log', v_auth_audit,
+    'trial_memory', v_trial_memory
   );
 end;
 $$;
@@ -7503,15 +7508,7 @@ CREATE POLICY "push_tokens: own delete" ON "public"."push_tokens" FOR DELETE TO 
 
 
 
-CREATE POLICY "push_tokens: own insert" ON "public"."push_tokens" FOR INSERT TO "authenticated" WITH CHECK (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
-
-
-
 CREATE POLICY "push_tokens: own read" ON "public"."push_tokens" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
-
-
-
-CREATE POLICY "push_tokens: own update" ON "public"."push_tokens" FOR UPDATE TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid"))) WITH CHECK (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
 
 
 
@@ -7554,35 +7551,6 @@ CREATE POLICY "questions: editor update" ON "public"."questions" FOR UPDATE TO "
 
 
 ALTER TABLE "public"."rate_limits" ENABLE ROW LEVEL SECURITY;
-
-
-CREATE POLICY "school_year" ON "public"."assessments" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (
-CASE
-    WHEN ("lesson_id" IS NOT NULL) THEN ( SELECT "public"."year_allows_lesson"(( SELECT "auth"."uid"() AS "uid"), "assessments"."lesson_id") AS "year_allows_lesson")
-    WHEN ("section_id" IS NOT NULL) THEN ( SELECT "public"."year_allows_section"(( SELECT "auth"."uid"() AS "uid"), "assessments"."section_id") AS "year_allows_section")
-    ELSE true
-END);
-
-
-
-CREATE POLICY "school_year" ON "public"."attachments" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_lesson"(( SELECT "auth"."uid"() AS "uid"), "attachments"."lesson_id") AS "year_allows_lesson"));
-
-
-
-CREATE POLICY "school_year" ON "public"."lesson_videos" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_lesson"(( SELECT "auth"."uid"() AS "uid"), "lesson_videos"."lesson_id") AS "year_allows_lesson"));
-
-
-
-CREATE POLICY "school_year" ON "public"."lessons" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_section"(( SELECT "auth"."uid"() AS "uid"), "lessons"."section_id") AS "year_allows_section"));
-
-
-
-CREATE POLICY "school_year" ON "public"."sections" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_subject"(( SELECT "auth"."uid"() AS "uid"), "sections"."subject_id") AS "year_allows_subject"));
-
-
-
-CREATE POLICY "school_year" ON "public"."subjects" AS RESTRICTIVE FOR SELECT TO "authenticated" USING (( SELECT "public"."year_allows_subject"(( SELECT "auth"."uid"() AS "uid"), "subjects"."id") AS "year_allows_subject"));
-
 
 
 ALTER TABLE "public"."sections" ENABLE ROW LEVEL SECURITY;
@@ -9016,7 +8984,7 @@ GRANT ALL ON TABLE "public"."push_tickets" TO "service_role";
 
 
 GRANT ALL ON TABLE "public"."push_tokens" TO "service_role";
-GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."push_tokens" TO "authenticated";
+GRANT SELECT,DELETE ON TABLE "public"."push_tokens" TO "authenticated";
 
 
 

@@ -53,7 +53,7 @@ select set_eq(
     'notifications SELECT',
     'plans SELECT', 'plans INSERT', 'plans UPDATE', 'plans DELETE',
     'profiles SELECT',
-    'push_tokens SELECT', 'push_tokens INSERT', 'push_tokens UPDATE', 'push_tokens DELETE',
+    'push_tokens SELECT', 'push_tokens DELETE',
     'question_keys SELECT', 'question_keys INSERT', 'question_keys UPDATE', 'question_keys DELETE',
     'questions SELECT', 'questions INSERT', 'questions UPDATE', 'questions DELETE',
     'sections SELECT', 'sections INSERT', 'sections UPDATE', 'sections DELETE',
