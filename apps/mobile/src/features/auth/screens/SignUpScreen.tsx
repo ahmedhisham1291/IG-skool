@@ -172,7 +172,7 @@ export function SignUpScreen() {
   const router = useRouter();
   const signUp = useSignUp();
   const oauth = useOAuthSignIn();
-  const setPendingEmail = useAuthFlowStore((s) => s.setPendingEmail);
+  const setPendingSignUp = useAuthFlowStore((s) => s.setPendingSignUp);
   const error = signUp.error ?? oauth.error;
   const setPendingPhone = useAuthFlowStore((s) => s.setPendingPhone);
   const captcha = useCaptcha();
@@ -188,7 +188,7 @@ export function SignUpScreen() {
           {
             onSettled: captcha.renew,
             onSuccess: () => {
-              setPendingEmail(values.email);
+              setPendingSignUp({ email: values.email, password: values.password });
               setPendingPhone(whatsappOn ? values.phone : null);
               router.push(ROUTES.emailCode);
             },

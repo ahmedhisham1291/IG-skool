@@ -155,7 +155,8 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
   if (!parsed.success) return fail('weak_password');
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
-  if (error) return fail(authFailureFrom(error));
+  // The password it has already is this person's from now on too: the others are signed out below.
+  if (error && error.code !== 'same_password') return fail(authFailureFrom(error));
   await supabase.auth.signOut({ scope: 'others' });
 
   const access = await panelAccess(supabase);

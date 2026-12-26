@@ -112,3 +112,36 @@ test('an invited parent opens the link, chooses a password and is in', async ({ 
   await expect(page).toHaveURL(/\/sign-in/);
   await signIn(page, address);
 });
+
+test('a password planted by a stranger does not open the account its owner confirms', async ({
+  page,
+}) => {
+  const address = email('planted');
+  const auth = () => createClient(url, anonKey, options).auth;
+  const planted = 'Typed by a stranger 9!';
+  const asked = Date.now();
+  const signUp = await auth().signUp({
+    email: address,
+    password: planted,
+    options: { captchaToken },
+  });
+  expect(signUp.error).toBeNull();
+  // The owner has the code and comes without a password in the page: one is chosen before going on.
+  await page.goto('/sign-up/confirm');
+  await field(page, 'Email').fill(address);
+  await submitUntil(page, 'Send code', () =>
+    expect(page.getByLabel('6-digit code')).toBeVisible({ timeout: 3000 }),
+  );
+  await field(page, '6-digit code').fill(await signUpCode(address, asked));
+  await expect(page).toHaveURL(/\/set-password$/);
+  await field(page, 'New password').fill(PASSWORD);
+  await field(page, 'Repeat password').fill(PASSWORD);
+  await page.getByRole('button', { name: 'Save password' }).click();
+  await expect(page).toHaveURL(/\/family/);
+  const tryPlanted = await auth().signInWithPassword({
+    email: address,
+    password: planted,
+    options: { captchaToken },
+  });
+  expect(tryPlanted.error).not.toBeNull();
+});

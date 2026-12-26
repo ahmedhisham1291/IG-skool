@@ -57,6 +57,12 @@ mark=$(environment_mark)
 if [ "$mark" != production ] && [ "$(sql "select count(*)::int as n from auth.users where email like '%@example.com'" | jq -r '.[0].n')" != 0 ]; then
   fail 'This project holds the demo users of the test data. Use a new, empty project for production.'
 fi
+# Parents sign in with a password alone, and no account is locked after wrong ones: the robot check is
+# the brake, so production is never set up without it (docs/adr/0132).
+if [ -z "$(opt TURNSTILE_SECRET_KEY)" ]; then
+  echo 'prod-env.turnstile_secret_missing' >&2
+  fail 'TURNSTILE_SECRET_KEY is missing. Production does not run without the robot check: add it to the production environment on GitHub (docs/PRODUCTION_ENVIRONMENT.md, step 5), then run the workflow again.'
+fi
 # Never older server code over newer (docs/adr/0075).
 SERVER_TARGET=production WORKFLOW='Production environment'
 refuse_older_server_code
@@ -119,13 +125,9 @@ fi
 set_templates
 [ "$TEMPLATES" = set ] || MISSING+=('Email templates: refused while Supabase sends the emails itself; set up Resend and run again.')
 
-if [ -n "$(opt TURNSTILE_SECRET_KEY)" ]; then
-  captcha=$(jq -n --arg s "$TURNSTILE_SECRET_KEY" \
-    '{security_captcha_enabled: true, security_captcha_provider: "turnstile", security_captcha_secret: $s}')
-  api PATCH "/projects/$REF/config/auth" "$captcha" >/dev/null
-else
-  MISSING+=('CAPTCHA (TURNSTILE_SECRET_KEY): sign-up, sign-in and code requests have no bot check.')
-fi
+captcha=$(jq -n --arg s "$TURNSTILE_SECRET_KEY" \
+  '{security_captcha_enabled: true, security_captcha_provider: "turnstile", security_captcha_secret: $s}')
+api PATCH "/projects/$REF/config/auth" "$captcha" >/dev/null
 
 # Paid-plan settings: leaked password protection is required in production (a paid plan);
 # the password lock hook needs the Team plan and is only reported when refused.

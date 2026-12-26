@@ -22,7 +22,7 @@ interface SignUpFormProps {
   action: SignUpAction;
   siteKey: string | null;
   /** Called with the address once the server has answered; it never says if it is registered. */
-  onSent: (email: string) => void;
+  onSent: (email: string, password: string) => void;
   initialFailure?: AuthFailure;
   /** WhatsApp is offered: the number is asked here and verified after the email. */
   whatsappOn?: boolean;
@@ -62,7 +62,7 @@ function SignUpForm({
     setWaiting(false);
     const answer = await run({ ...values, captchaToken: captcha.token });
     captcha.renew();
-    if (answer?.ok) onSent(values.email.trim());
+    if (answer?.ok) onSent(values.email.trim(), values.password);
   };
 
   return (

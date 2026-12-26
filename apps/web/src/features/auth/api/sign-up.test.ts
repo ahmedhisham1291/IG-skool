@@ -26,6 +26,7 @@ const auth = {
   signUp: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
   resend: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
   verifyOtp: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
+  updateUser: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
   signOut: vi.fn(async () => ({ error: null })),
 };
 let role = 'parent';
@@ -68,6 +69,7 @@ beforeEach(() => {
   required = true;
   for (const call of [auth.signUp, auth.resend]) call.mockResolvedValue({ data: {}, error: null });
   auth.verifyOtp.mockResolvedValue({ data: { user: { id: 'someone' } }, error: null });
+  auth.updateUser.mockResolvedValue({ data: {}, error: null });
 });
 
 describe('signUp', () => {
@@ -168,11 +170,11 @@ describe('the code from the email', () => {
   });
 
   it('leads to the second step: set-up for a new account, the code for one that has it', async () => {
-    await expect(confirmEmailCode({ email, code: '123456' })).rejects.toThrow(
+    await expect(confirmEmailCode({ email, code: '123456', password: phrase })).rejects.toThrow(
       'redirect:/sign-in/setup',
     );
     hasSecondStep = true;
-    await expect(confirmEmailCode({ email, code: '123456' })).rejects.toThrow(
+    await expect(confirmEmailCode({ email, code: '123456', password: phrase })).rejects.toThrow(
       'redirect:/sign-in/verify',
     );
   });
@@ -180,18 +182,47 @@ describe('the code from the email', () => {
   it('leads straight in while parents have no second step, on the one session', async () => {
     required = false;
     callFunction.mockResolvedValueOnce({ ok: true });
-    await expect(confirmEmailCode({ email, code: '123456' })).rejects.toThrow('redirect:/family');
+    await expect(confirmEmailCode({ email, code: '123456', password: phrase })).rejects.toThrow(
+      'redirect:/family',
+    );
     expect(callFunction.mock.calls[0]?.slice(1, 3)).toEqual([
       'parent-session',
       { device_id: 'the id of this browser', platform: 'web' },
     ]);
     // It could not become the one session: signed out, never left half in.
     callFunction.mockRejectedValueOnce(new AppError('weak_session'));
-    await expect(confirmEmailCode({ email, code: '123456' })).resolves.toEqual({
+    await expect(confirmEmailCode({ email, code: '123456', password: phrase })).resolves.toEqual({
       ok: false,
       failure: 'session_expired',
     });
     expect(auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+
+  it('makes the password that of the person who has the code, and ends every other session', async () => {
+    const typed = { email, code: '123456', password: phrase };
+    await expect(confirmEmailCode(typed)).rejects.toThrow('redirect:/sign-in/setup');
+    expect(auth.updateUser).toHaveBeenCalledWith({ password: phrase });
+    expect(auth.signOut).toHaveBeenCalledWith({ scope: 'others' });
+    // Nobody else had signed up with the address: Auth says it is the same one.
+    const same = { code: 'same_password', status: 422 };
+    auth.updateUser.mockResolvedValue({ data: {}, error: same });
+    await expect(confirmEmailCode(typed)).rejects.toThrow('redirect:/sign-in/setup');
+  });
+
+  it('never goes on with a password that was not set: one is chosen first', async () => {
+    required = false;
+    // The page no longer holds it, or a caller sends one the policy refuses.
+    for (const password of [undefined, 'short', 'Nadia! nadia 12']) {
+      await expect(confirmEmailCode({ email, code: '123456', password })).rejects.toThrow(
+        'redirect:/set-password',
+      );
+    }
+    expect(auth.updateUser).not.toHaveBeenCalled();
+    auth.updateUser.mockResolvedValue({ data: {}, error: { status: 500 } });
+    await expect(confirmEmailCode({ email, code: '123456', password: phrase })).rejects.toThrow(
+      'redirect:/set-password',
+    );
+    expect(callFunction).not.toHaveBeenCalled();
   });
 
   it('answers one thing for a wrong, used or expired code and for an unknown address', async () => {

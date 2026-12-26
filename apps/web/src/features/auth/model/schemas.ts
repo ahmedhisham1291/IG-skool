@@ -76,9 +76,14 @@ export type ResetRequestInput = z.input<typeof resetRequestSchema>;
 export const resetCodeSchema = z.strictObject({ email: emailField, code: codeField });
 export type ResetCodeInput = z.input<typeof resetCodeSchema>;
 
-/** The code from the sign-up email: the same two fields. */
-export const emailCodeSchema = resetCodeSchema;
-export type EmailCodeInput = ResetCodeInput;
+/**
+ * The code from the sign-up email, with the password the parent has just typed while the page still
+ * holds it. Without one the password is chosen after the code (confirmEmailCode).
+ */
+export const emailCodeSchema = resetCodeSchema.extend({
+  password: z.string().min(1).max(1024).optional(),
+});
+export type EmailCodeInput = z.input<typeof emailCodeSchema>;
 
 /** A code of the second step: at sign-in, or the last step of a set-up. */
 export const verifySchema = z.strictObject({

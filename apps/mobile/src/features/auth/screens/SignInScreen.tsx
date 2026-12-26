@@ -233,7 +233,7 @@ export function SignInScreen() {
   const [who, setWho] = useState<Who>('kid');
   const kid = useKidSignIn();
   const adult = useAdultSignIn();
-  const setPendingEmail = useAuthFlowStore((s) => s.setPendingEmail);
+  const setPendingSignUp = useAuthFlowStore((s) => s.setPendingSignUp);
   const notice = useAuthFlowStore((s) => s.notice);
   const handoverCode = useAuthFlowStore((s) => s.handoverCode);
   const setHandoverCode = useAuthFlowStore((s) => s.setHandoverCode);
@@ -268,7 +268,7 @@ export function SignInScreen() {
             onError: (error) => {
               if (authReason(error) !== 'email_not_confirmed') return;
               if (values.identifier.kind !== 'email') return;
-              setPendingEmail(values.identifier.email);
+              setPendingSignUp({ email: values.identifier.email, password: values.password });
               router.push(ROUTES.emailCode);
             },
           },

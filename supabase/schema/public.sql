@@ -3416,7 +3416,7 @@ begin
   insert into public.audit_log (actor_id, action, entity, entity_id, data)
   values (p_user, 'account.' || p_kind, 'profiles', p_user::text, p_data)
   returning id into v_audit;
-  if exists (
+  if p_kind = 'password_changed' or exists (
     select 1 from public.app_settings s
     where s.key = 'feature.whatsapp_codes' and s.value = 'true'::jsonb
   ) then

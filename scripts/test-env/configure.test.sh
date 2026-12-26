@@ -26,7 +26,7 @@ wanted='disable_signup=false external_email_enabled=true mailer_autoconfirm=fals
   mfa_totp_enroll_enabled=false mfa_totp_verify_enabled=false
   mfa_phone_enroll_enabled=false mfa_phone_verify_enabled=false'
 test_out=$out
-prod_out=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 CONFIRM=production \
+prod_out=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 CONFIRM=production TURNSTILE_SECRET_KEY='a spaced phrase' \
   PANEL_URL=https://ig-skool.vercel.app bash scripts/prod-env/configure.sh 2>&1) || true
 for environment in test prod; do
   if [ "$environment" = test ]; then out=$test_out; else out=$prod_out; fi

@@ -14,9 +14,12 @@ import {
   NUMBERS,
   parentSecondStep,
   PASSWORD,
+  sendWhatsapp,
   sql,
   strong,
   testEmail,
+  totp,
+  verifyStep,
 } from './helpers.ts';
 
 const pass = captchaToken ? { turnstile_token: captchaToken } : {};
@@ -81,6 +84,59 @@ Deno.test(
     );
   },
 );
+
+/** The sign-up code of the newest email, once it is another one than `before`. */
+async function newerCode(email: string, before: string): Promise<string> {
+  for (let i = 0; i < 40; i++) {
+    const code = await emailCode(email, /confirmation code/i);
+    if (code !== before) return code;
+    await new Promise((done) => setTimeout(done, 250));
+  }
+  throw new Error('no second code arrived');
+}
+
+// Security review of pull request 389, B1: a password planted on an address before its owner
+// signs up must never open the account the owner then confirms.
+Deno.test('at launch: a password planted before the owner signs up opens nothing', async () => {
+  await parentSecondStep(false);
+  const email = testEmail('planted');
+  const options = { captchaToken };
+  const planted = 'Typed by a stranger 9!';
+  const signsIn = async (password: string) =>
+    (await anonClient().auth.signInWithPassword({ email, password, options })).error === null;
+
+  const first = await anonClient().auth.signUp({ email, password: planted, options });
+  assert.equal(first.error, null);
+  const oldCode = await emailCode(email, /confirmation code/i);
+  // As if the minute between two emails had passed.
+  await sql(
+    `update auth.users set confirmation_sent_at = now() - interval '2 minutes' where email = '${email}'`,
+  );
+  const owner = anonClient();
+  assert.equal((await owner.auth.signUp({ email, password: PASSWORD, options })).error, null);
+  const token = await newerCode(email, oldCode);
+  assert.equal((await owner.auth.verifyOtp({ email, token, type: 'email' })).error, null);
+
+  // What Auth does by itself: it kept the first password. This is why the apps set it again.
+  const before = [await signsIn(planted), await signsIn(PASSWORD)];
+  console.log(
+    `before the apps' step: planted password ${before[0]}, owner's password ${before[1]}`,
+  );
+  assert.deepEqual(before, [true, false], 'if Auth changes this, the step below can go');
+  const stranger = anonClient();
+  await stranger.auth.signInWithPassword({ email, password: planted, options });
+
+  // The apps' step right after the code (confirmSignUp on the phone, confirmEmailCode on the web).
+  assert.equal((await owner.auth.updateUser({ password: PASSWORD })).error, null);
+  assert.equal((await owner.auth.signOut({ scope: 'others' })).error, null);
+  assert.equal((await claimSession(owner, 'app')).status, 200);
+  assert.equal(await strong(owner), true);
+  assert.notEqual((await stranger.auth.refreshSession()).error, null, 'the stranger is out');
+  assert.equal((await claimSession(stranger, 'app')).body.error?.code, 'unauthenticated');
+  const after = [await signsIn(planted), await signsIn(PASSWORD)];
+  console.log(`after it: planted password ${after[0]}, owner's password ${after[1]}`);
+  assert.deepEqual(after, [false, true]);
+});
 
 Deno.test('one live session in total: the app, then the website, then the app', async () => {
   await parentSecondStep(false);
@@ -150,8 +206,20 @@ Deno.test(
       assert.equal(await strong(parent.client), false);
       const state = (await callFn(parent.client, 'two-step-state', {})).body.data;
       assert.deepEqual([state?.second_step_required, state?.can_claim], [true, false]);
-      await addTotp(parent.client);
+      const { secret } = await addTotp(parent.client);
       assert.equal(await strong(parent.client), true, 'enrolled from the same session');
+
+      // The next sign-in: no WhatsApp code can be sent, and the authenticator code lets them in.
+      const again = await signIn(parent.email);
+      assert.equal(await strong(again), false);
+      const next = (await callFn(again, 'two-step-state', {})).body.data;
+      assert.deepEqual(next?.methods, { whatsapp: null, totp: true });
+      assert.equal(next?.whatsapp_available, false);
+      assert.equal((await sendWhatsapp(again)).body.error?.code, 'not_configured');
+      // The step used at set-up is spent; the next one is accepted, as in flows.e2e.ts.
+      const passed = await verifyStep(again, 'totp', await totp(secret, Date.now() + 30_000));
+      assert.equal(passed.status, 200, JSON.stringify(passed.body));
+      assert.equal(await strong(again), true);
     } finally {
       await parentSecondStep(false);
     }

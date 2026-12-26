@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(19);
+select plan(20);
 
 select tests.make_world();
 
@@ -59,13 +59,24 @@ delete from public.notification_events;
 delete from public.app_settings where key = 'feature.whatsapp_codes';
 update auth.users set encrypted_password = 'a first hash' where id = tests.uid('parent1');
 delete from public.audit_log;
+delete from public.notification_events;
 update auth.users set encrypted_password = 'a second hash' where id = tests.uid('parent1');
 select is(
   (select count(*)::int from public.audit_log a
    where a.action = 'account.password_changed' and a.entity_id = tests.uid('parent1')::text),
   1, 'every new password is in the audit log'
 );
-select is((select count(*)::int from public.notification_events), 0, 'no notice while WhatsApp is off');
+select is(
+  (select array_agg(kind) from public.notification_events), array['password_changed'],
+  'and is told to its owner, also while WhatsApp is off'
+);
+select public.note_account_change(tests.uid('parent1'), 'number_changed');
+select is(
+  (select count(*)::int from public.notification_events where kind = 'number_changed'), 0,
+  'a number is not: it cannot be changed then'
+);
+delete from public.audit_log;
+delete from public.notification_events;
 insert into public.app_settings (key, value) values ('feature.whatsapp_codes', 'true');
 update auth.users set encrypted_password = 'a third hash' where id = tests.uid('parent1');
 select results_eq(

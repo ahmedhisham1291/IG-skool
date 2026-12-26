@@ -5,7 +5,12 @@
 // tells whether an address is registered. Auth makes every self-made account a parent's: the role
 // is never read from the request (handle_new_user() trusts app_metadata only).
 
+import { ROUTES } from '@/lib/access';
 import { env } from '@/lib/env';
+import { logger } from '@/lib/logger';
+import type { ServerSupabase } from '@/lib/supabase/server';
+import { checkPassword } from '@ig-skool/shared';
+import { redirect } from 'next/navigation';
 
 import { authFailureFrom, fail, type AuthResult } from '../model/failures';
 import {
@@ -59,7 +64,32 @@ export async function resendEmailCode(input: ResetRequestInput): Promise<AuthRes
   return codeRequestAnswer('A new email code failed', error);
 }
 
-/** Checks the code from the email: it starts a session, and the second step follows if there is one. */
+/**
+ * Makes the password the one of the person who has just proved the email. Anybody can sign up with
+ * somebody else's address, and Auth keeps the first password through every later sign-up until the
+ * address is confirmed: without this, the first person's would open the account (docs/adr/0132).
+ * True when it is; every other session of the account has then ended.
+ */
+async function ownPassword(
+  supabase: ServerSupabase,
+  email: string,
+  password: string | undefined,
+): Promise<boolean> {
+  if (!password || !checkPassword(password, { email }).ok) return false;
+  const { error } = await supabase.auth.updateUser({ password });
+  // Already this one: nobody else had signed up with the address.
+  if (error && error.code !== 'same_password') {
+    logger.error('The password of a new account was not set', { reason: error.code ?? 'unknown' });
+    return false;
+  }
+  await supabase.auth.signOut({ scope: 'others' });
+  return true;
+}
+
+/**
+ * Checks the code from the email: it starts a session. The password typed at sign-up is set again;
+ * without it (the page was left, or it could not be set) the parent chooses one before going on.
+ */
 export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResult> {
   if (!env.parentWeb) return fail('not_configured');
   const parsed = emailCodeSchema.safeParse(input);
@@ -78,5 +108,6 @@ export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResul
     await supabase.auth.signOut({ scope: 'local' });
     return fail('no_web_access');
   }
+  if (!(await ownPassword(supabase, email, parsed.data.password))) redirect(ROUTES.setPassword);
   return onward(supabase, null);
 }

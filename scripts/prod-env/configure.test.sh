@@ -32,8 +32,11 @@ check 'needs EMAIL_FROM with the Resend key' fails 'EMAIL_FROM is not' -- CONFIR
 check 'refuses a sender without an address' fails 'EMAIL_FROM is not an email' -- CONFIRM=production "$panel" \
   RESEND_API_KEY='a spaced phrase' EMAIL_FROM='IG-Skool'
 
+turnstile=TURNSTILE_SECRET_KEY='another spaced phrase'
+check 'refuses without the Turnstile secret' fails 'prod-env\.turnstile_secret_missing.*TURNSTILE_SECRET_KEY is missing' -- \
+  CONFIRM=production "$panel"
 all=(CONFIRM=production "$panel" RESEND_API_KEY='a spaced phrase' EMAIL_FROM='IG-Skool <no-reply@ig-skool.com>'
-  TURNSTILE_SECRET_KEY='another spaced phrase')
+  "$turnstile")
 check 'exact redirect addresses, no wildcard' ok '"uri_allow_list":"https://ig-skool.vercel.app/auth/confirm,igskool://auth/callback"' -- "${all[@]}"
 check 'email confirmation required' ok '"mailer_autoconfirm":false' -- "${all[@]}"
 check 'email codes of 6 digits, valid 10 minutes' ok '"mailer_otp_exp":600,"mailer_otp_length":6,' -- "${all[@]}"
@@ -55,7 +58,7 @@ check 'missing services reported' ok 'Video \(the five MUX_\*\)' -- "${all[@]}"
 check 'checks the deployed server code' ok 'dry-run: server-check deployable production' -- "${all[@]}"
 check 'refuses when the server runs newer server code' fails 'already runs newer server code.*Production environment' -- "${all[@]}" DRY_SERVER_STATE=superseded
 check 'refuses when GitHub cannot be read' fails 'GitHub could not be read.*Start the run again' -- "${all[@]}" DRY_SERVER_STATE=unreadable
-check 'without Resend, email sign-up reported off' ok 'parents cannot confirm an email sign-up' -- CONFIRM=production "$panel"
+check 'without Resend, email sign-up reported off' ok 'parents cannot confirm an email sign-up' -- CONFIRM=production "$panel" "$turnstile"
 
 # The project has applied a migration that this commit does not hold, or one after a new file of it.
 check 'refuses when a migration was renamed after production applied it' fails \
@@ -67,15 +70,26 @@ check 'refuses a new migration that sorts before the last one applied' fails \
 # migrations), with only the video keys among the optional ones, finishes; the guards still hold.
 mux=(MUX_TOKEN_ID='a spaced phrase' MUX_TOKEN_SECRET='a spaced phrase' MUX_SIGNING_KEY_ID='a spaced phrase'
   MUX_SIGNING_PRIVATE_KEY='a spaced phrase' MUX_WEBHOOK_SECRET='a spaced phrase')
-fresh=(CONFIRM=production "$panel" PROJECT_REF=abcdefghijklmnopqrst SUPABASE_DB_PASSWORD='a spaced phrase' DRY_PROJECT=empty "${mux[@]}")
+fresh=(CONFIRM=production "$panel" "$turnstile" PROJECT_REF=abcdefghijklmnopqrst SUPABASE_DB_PASSWORD='a spaced phrase' DRY_PROJECT=empty "${mux[@]}")
 check 'empty project: finishes' ok 'prod-env.done' -- "${fresh[@]}"
 check 'empty project: checked, then migrated, then the settings written' ok \
   'prod-env\.project.*dry-run: supabase db push.*prod-env\.settings.*prod-env\.done' -- "${fresh[@]}"
 check 'empty project: video keys set' ok '"MUX_TOKEN_ID","MUX_TOKEN_SECRET","MUX_SIGNING_KEY_ID","MUX_SIGNING_PRIVATE_KEY","MUX_WEBHOOK_SECRET"' -- "${fresh[@]}"
-check 'empty project: missing email and CAPTCHA reported' ok 'parents cannot confirm.*no bot check' -- "${fresh[@]}"
+check 'empty project: missing email reported' ok 'parents cannot confirm' -- "${fresh[@]}"
+check 'empty project: CAPTCHA on from the first run' ok '"security_captcha_enabled":true' -- "${fresh[@]}"
+check 'empty project: refused without the Turnstile secret, before anything is written' fails \
+  'prod-env\.turnstile_secret_missing' -- "${fresh[@]}" TURNSTILE_SECRET_KEY=
 check 'refuses a project marked test' fails 'marked as a test project' -- CONFIRM=production "$panel" DRY_MARK=test
 check 'refuses a project with the demo users' fails 'holds the demo users' -- CONFIRM=production "$panel" DRY_DEMO_USERS=3
-check 'a project marked production is run again' ok 'prod-env.done' -- CONFIRM=production "$panel" DRY_MARK=production DRY_DEMO_USERS=3
+check 'a project marked production is run again' ok 'prod-env.done' -- CONFIRM=production "$panel" "$turnstile" DRY_MARK=production DRY_DEMO_USERS=3
+
+out=$(env -u GITHUB_ACTIONS DRY_RUN=1 "${fresh[@]}" TURNSTILE_SECRET_KEY= bash "$script" 2>&1 || true)
+if grep -qE 'dry-run: (supabase db push|(PATCH|PUT|DELETE) )' <<<"$out"; then
+  echo "not ok - without the Turnstile secret nothing is changed"
+  failures=$((failures + 1))
+else
+  echo "ok - without the Turnstile secret nothing is changed"
+fi
 
 out=$(env -u GITHUB_ACTIONS DRY_RUN=1 "${all[@]}" bash "$script" 2>&1)
 if grep -zqE 'dry-run: server-check deployable production.*dry-run: supabase db push' <<<"$out"; then

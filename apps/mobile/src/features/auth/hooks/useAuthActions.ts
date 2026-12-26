@@ -65,7 +65,8 @@ export function useOAuthSignIn() {
 
 export function useVerifyEmail() {
   return useMutation({
-    mutationFn: (v: { email: string; code: string }) => auth.verifyEmailCode(v.email, v.code),
+    mutationFn: (v: { email: string; password: string; code: string }) =>
+      auth.confirmSignUp(v.email, v.code, v.password),
   });
 }
 

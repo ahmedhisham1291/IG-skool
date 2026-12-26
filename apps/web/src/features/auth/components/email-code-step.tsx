@@ -24,6 +24,8 @@ const RESEND_SECONDS = 60;
 
 interface EmailCodeStepProps {
   email: string;
+  /** What the parent typed on the form before this, held in this page's memory only. */
+  password?: string;
   confirm: ConfirmEmailAction;
   resend: ResetRequestAction;
   siteKey: string | null;
@@ -32,7 +34,14 @@ interface EmailCodeStepProps {
 }
 
 /** The 6-digit code from the sign-up email, and a new one after a minute. */
-function EmailCodeStep({ email, confirm, resend, siteKey, initialFailure }: EmailCodeStepProps) {
+function EmailCodeStep({
+  email,
+  password,
+  confirm,
+  resend,
+  siteKey,
+  initialFailure,
+}: EmailCodeStepProps) {
   const t = strings.auth.emailCode;
   const onThrow = useCallback(() => fail('network'), []);
   const checked = useServerAction(confirm, onThrow, { exclusive: true });
@@ -64,7 +73,7 @@ function EmailCodeStep({ email, confirm, resend, siteKey, initialFailure }: Emai
         submitLabel={t.submit}
         pending={checked.pending}
         failure={failure}
-        onSubmit={(code) => void checked.run({ email, code })}
+        onSubmit={(code) => void checked.run({ email, code, password })}
       />
       <p className="mt-6 text-text-muted type-body">{t.nothing}</p>
       <StepCaptcha captcha={captcha} action="email-code" />
