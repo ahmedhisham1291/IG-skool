@@ -17,6 +17,9 @@ export interface PasswordInputProps extends Omit<InputProps, 'secureTextEntry' |
   purpose?: 'new' | 'current';
 }
 
+/** What iOS makes a suggested password from (docs/adr/0123). */
+const NEW_PASSWORD_RULES = 'minlength: 8; maxlength: 72; required: upper; required: special;';
+
 const LEVEL_TONE: Record<StrengthLevel, ColorToken> = {
   0: 'line',
   1: 'danger',
@@ -67,7 +70,7 @@ export function PasswordInput({ strength, purpose = 'current', ...rest }: Passwo
       spellCheck={false}
       autoComplete={purpose === 'new' ? 'new-password' : 'current-password'}
       textContentType={purpose === 'new' ? 'newPassword' : 'password'}
-      passwordRules={purpose === 'new' ? 'minlength: 10; maxlength: 72;' : undefined}
+      passwordRules={purpose === 'new' ? NEW_PASSWORD_RULES : undefined}
       accessory={
         <Pressable
           onPress={() => setVisible((v) => !v)}

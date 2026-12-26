@@ -63,7 +63,8 @@ tests on the local stack in `supabase/functions/e2e/` (CI job `e2e`), Playwright
 
 | Threat | Control | Test |
 | --- | --- | --- |
-| Password guessing and stuffing | Turnstile, Auth rate limits, lock after 10 wrong passwords (Auth hook), leaked-password check | `e2e/locks.e2e.ts`, `e2e/captcha.e2e.ts` |
+| Finding out which emails are registered | The apps answer alike for every address; bot check and Auth limits on the endpoint. Open: Supabase's raw sign-up answer leaves two fields empty for a registered email (docs/adr/0123) | `e2e/no_enumeration.e2e.ts` |
+| Password guessing and stuffing | Turnstile, Auth rate limits, lock after 10 wrong passwords (Auth hook), leaked-password check, hard new passwords (docs/adr/0123) | `e2e/locks.e2e.ts`, `e2e/captcha.e2e.ts` |
 | Learning whether an email, username or number exists | Identical answers | `e2e/no_enumeration.e2e.ts` |
 | Second-step code guessing | Our functions count wrong codes per user and method: the 5th locks that method for 10 minutes and signs the session out (`second_step_try()`); Twilio's cap is a second line only | `two-step-verify`, `two-step-whatsapp` tests, `110_sign_in_locks`; `e2e/locks.e2e.ts` |
 | A caller with only the password adds their own second step | A first-step session may set up a method only while the account has none (`confirm_second_step()` under a row lock); every other add, change or removal needs a strong session; Supabase MFA is off, so no Auth factor or `aal2` exists | `two-step-whatsapp`, `two-step-app` tests, `150_own_second_step`; e2e `sign-up and sign-in with the authenticator app` |

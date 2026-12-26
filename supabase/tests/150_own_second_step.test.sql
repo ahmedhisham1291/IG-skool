@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(34);
+select plan(39);
 
 select tests.make_world();
 
@@ -121,6 +121,33 @@ select throws_ok(
   '23514', null, 'numbers are E.164'
 );
 
+-- One number per account (docs/adr/0123) ---------------------------------------------------------
+
+select lives_ok(
+  $$ insert into public.whatsapp_steps (user_id, pending_phone_e164, pending_expires_at) values
+     (tests.uid('admin'), '+201001234821', now() + interval '10 minutes'),
+     (tests.uid('teacher1'), '+201005550777', now() + interval '10 minutes'),
+     (tests.uid('parent1'), '+201005550777', now() + interval '10 minutes') $$,
+  'a pending number is no claim: it may be verified or pending elsewhere'
+);
+select throws_ok(
+  $$ select public.confirm_second_step(tests.uid('admin'), 'whatsapp', false, null, '+201001234821') $$,
+  '23505', null, 'a number verified by another account cannot be confirmed'
+);
+select ok(
+  public.confirm_second_step(tests.uid('parent1'), 'whatsapp', false, null, '+201005550777'),
+  'the first account to prove a number gets it, whoever started first'
+);
+select ok(
+  (select w.verified_at is null from public.whatsapp_steps w where w.user_id = tests.uid('admin')),
+  'the refused account has no verified number'
+);
+delete from public.whatsapp_steps w where w.user_id = tests.uid('parent1');
+select ok(
+  public.confirm_second_step(tests.uid('teacher1'), 'whatsapp', false, null, '+201005550777'),
+  'a number given up is free again'
+);
+
 -- Clean-up and cascades ------------------------------------------------------------------------
 
 insert into public.verified_sessions (session_id, user_id, method)
@@ -132,7 +159,7 @@ select ok(
 );
 select tests.create_user('60000000-0000-4000-8000-000000000009', 'parent');
 insert into public.whatsapp_steps (user_id, phone_e164, verified_at)
-values ('60000000-0000-4000-8000-000000000009', '+201001234821', now());
+values ('60000000-0000-4000-8000-000000000009', '+201005550888', now());
 insert into public.totp_steps (user_id, secret_enc, confirmed_at)
 values ('60000000-0000-4000-8000-000000000009', 'v1.sealed words', now());
 delete from auth.users where id = '60000000-0000-4000-8000-000000000009';

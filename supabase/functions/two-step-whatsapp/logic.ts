@@ -1,7 +1,9 @@
 // two-step-whatsapp: the WhatsApp number of an adult's second step (adr 0026).
 //   start   { phone }  keeps the number as pending and sends a code to it (set up or change)
 //   confirm { code }   checks the code against the pending number kept here, never one from the
-//                      request; at first set-up the session becomes strong
+//                      request; at first set-up the session becomes strong. A number verified by
+//                      another account is refused as phone_taken, and only here: the caller has
+//                      just proved that the number is in their hands (adr 0123)
 //   send               a sign-in code to the verified number
 //   remove             drops the number while an authenticator app stays
 // A first-step session may only set up the first method; anything else needs a strong session.
@@ -14,9 +16,11 @@ import {
   ADULT_ROLES,
   checkWhatsappCode,
   countryAllowed,
+  isReviewAccount,
   PENDING_MS,
   refuseWhileLocked,
   requireAvailable,
+  reviewNumber,
   sendWhatsappCode,
   setupMode,
   verifiedNumber,
@@ -35,7 +39,8 @@ async function start(ctx: Ctx, body: Extract<Input, { action: 'start' }>): Promi
   await refuseWhileLocked(ctx, 'whatsapp');
   await sendWhatsappCode(ctx, body.phone, body.turnstile_token);
   const expires = new Date(ctx.now().getTime() + PENDING_MS).toISOString();
-  await ctx.steps.setWhatsappPending(ctx.caller.id, body.phone, expires);
+  const number = (await isReviewAccount(ctx)) ? reviewNumber(ctx.caller.id) : body.phone;
+  await ctx.steps.setWhatsappPending(ctx.caller.id, number, expires);
   return { ok: true, masked: maskPhone(body.phone) };
 }
 

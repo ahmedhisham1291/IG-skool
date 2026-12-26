@@ -1,8 +1,17 @@
 // The real StepStore, on supabase-js with the service role and the SQL functions of migration
 // 20261210090000_own_second_step.sql.
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { type AppSettingRow, featureKey, isFeatureOn, readFeatureSwitches } from '@ig-skool/shared';
+import {
+  AppError,
+  type AppSettingRow,
+  featureKey,
+  isFeatureOn,
+  readFeatureSwitches,
+} from '@ig-skool/shared';
 import type { StepMethod, StepStore, TotpStep, TryResult, WhatsappStep } from './step_ports.ts';
+
+/** Postgres unique_violation: here, whatsapp_steps_phone_key (one number per account). */
+const UNIQUE_VIOLATION = '23505';
 
 function check<T>(result: { data: T; error: { message: string } | null }, what: string): T {
   if (result.error) throw new Error(`${what}: ${result.error.message}`);
@@ -70,6 +79,7 @@ export class SupabaseStepStore implements StepStore {
       p_last_step: lastStep,
       p_pending: pending,
     });
+    if (res.error?.code === UNIQUE_VIOLATION) throw new AppError('phone_taken');
     return check(res, 'confirm_second_step') === true;
   }
 

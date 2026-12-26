@@ -1,6 +1,6 @@
 // All user-facing text of the phone app lives here (see CLAUDE.md).
 // Plain words, sentence case, no exclamation marks, no emoji (docs/DESIGN.md, "Words").
-import type { ErrorCode, PasswordProblem } from '@ig-skool/shared';
+import type { ErrorCode, NewPasswordProblem } from '@ig-skool/shared';
 
 export const strings = {
   appName: 'IG-Skool',
@@ -13,7 +13,9 @@ export const strings = {
     conflict: 'This changed while you were working. Refresh and try again.',
     username_taken: 'This username is taken. Try another one.',
     password_weak:
-      'Choose a stronger password: at least 10 characters, without your name or username.',
+      'Choose a stronger password: at least 8 characters, with a capital letter and a special character, and without your name.',
+    password_leaked:
+      'This password has appeared in a data leak, so others can guess it. Choose a different one.',
     consent_required: 'Accept the guardian consent before adding a kid.',
     consent_outdated: 'The guardian consent has changed. Please read it again.',
     code_invalid: 'That code is not right. Check it and try again.',
@@ -27,6 +29,7 @@ export const strings = {
     plan_elsewhere: "Your family's plan is managed outside this app.",
     refund_closed: 'This request is no longer possible.',
     phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',
+    phone_taken: 'This number already belongs to another account. Use a different number.',
     rate_limited: 'Too many tries. Wait a few minutes and try again.',
     captcha_failed: 'We could not check that you are not a robot. Try again.',
     feature_off: 'This is not available yet.',
@@ -51,9 +54,9 @@ export const strings = {
       label: 'Password strength',
       0: '',
       1: 'Too weak',
-      2: 'Fair',
+      2: 'Weak',
       3: 'Good',
-      4: 'Strong',
+      4: 'Very good',
     },
     errorState: {
       title: 'This did not load',
@@ -113,7 +116,8 @@ export const strings = {
       subtitle: 'You add your children after this. Their accounts belong to yours.',
       email: 'Email',
       password: 'Password',
-      passwordHint: 'At least 10 characters. A short sentence is easy to remember.',
+      passwordHint:
+        'At least 8 characters, with a capital letter and a special character, like ! @ # $ % & * ? - or _.',
       submit: 'Create account',
       or: 'or',
       apple: 'Continue with Apple',
@@ -219,12 +223,18 @@ export const strings = {
     },
   },
   password: {
-    too_short: 'Use at least 10 characters.',
+    too_short: 'Use at least 8 characters.',
     too_long: 'Use fewer characters: 72 at most.',
     contains_username: 'Leave your username out of the password.',
     contains_email_name: 'Leave the first part of your email out of the password.',
     contains_first_name: 'Leave your first name out of the password.',
-  } satisfies Record<PasswordProblem, string>,
+    no_uppercase: 'Add a capital letter, A to Z.',
+    no_special: 'Add a special character, like ! @ # $ % & * ? - or _.',
+    too_easy:
+      'Not strong enough yet. Make it longer: add an unrelated word, or more numbers and signs.',
+    mismatch: 'The two passwords are not the same. Type it again.',
+    repeat: 'Repeat password',
+  } satisfies Record<NewPasswordProblem | 'repeat', string>,
   home: {
     greeting: (name: string | null, hour: number) => {
       const part = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';

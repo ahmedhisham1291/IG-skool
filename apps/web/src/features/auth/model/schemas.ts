@@ -7,10 +7,10 @@ import {
   e164Schema,
   SECOND_STEP_METHODS,
   toAsciiDigits,
-  PASSWORD_MAX_BYTES,
-  PASSWORD_MIN_LENGTH,
-  utf8ByteLength,
-  type PasswordProblem,
+  refineNewPassword,
+  type NewPasswordFields,
+  type NewPasswordProblem,
+  type PasswordContext,
 } from '@ig-skool/shared';
 import { strings } from '@/strings';
 
@@ -72,19 +72,33 @@ export const phoneSchema = z.strictObject({
 });
 export type PhoneInput = z.input<typeof phoneSchema>;
 
-// Length only: the full policy (checkPassword in packages/shared) needs the user's name and
-// email, so the form and the action run it with those.
-export const passwordSchema = z.strictObject({
-  password: z
-    .string()
-    .min(PASSWORD_MIN_LENGTH, v.passwordShort)
-    .refine((value) => utf8ByteLength(value) <= PASSWORD_MAX_BYTES, v.passwordLong),
-});
-
-/** The message for the first problem the shared password policy found. */
-export function passwordProblemMessage(problem: PasswordProblem): string {
+/** The words for a problem the shared password policy found. */
+export function passwordProblemMessage(problem: NewPasswordProblem): string {
   if (problem === 'too_short') return v.passwordShort;
   if (problem === 'too_long') return v.passwordLong;
+  if (problem === 'no_uppercase') return v.passwordUppercase;
+  if (problem === 'no_special') return v.passwordSpecial;
+  if (problem === 'too_easy') return v.passwordEasy;
+  if (problem === 'mismatch') return v.passwordMismatch;
   return v.passwordPersonal;
 }
-export type PasswordInput = z.input<typeof passwordSchema>;
+
+/** The shared check of a new password and its repeat, in the panel's words, for `superRefine`. */
+export function newPasswordRule<T extends NewPasswordFields>(
+  context: PasswordContext | ((values: T) => PasswordContext) = {},
+) {
+  return refineNewPassword<T>(passwordProblemMessage, context);
+}
+
+// Longer than any accepted password; the policy names the real limit.
+const passwordField = z.string().max(1024, v.passwordLong);
+export const newPasswordFields = z.strictObject({
+  password: passwordField,
+  confirm: passwordField,
+});
+
+/** Choosing a password: the form and the server action both check it, each with the context. */
+export function passwordSchema(context: PasswordContext) {
+  return newPasswordFields.superRefine(newPasswordRule(context));
+}
+export type PasswordInput = z.input<typeof newPasswordFields>;

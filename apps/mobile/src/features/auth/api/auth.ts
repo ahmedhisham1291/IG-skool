@@ -1,8 +1,9 @@
 // First step: passwords, email codes, Apple and Google, sign-out.
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
+import { AppError } from '@ig-skool/shared';
 import type { SessionInfo } from '../model/types';
 import { runBeforeSignOut } from '@/lib/signOutTasks';
-import { keptSessionUserId } from '@/lib/supabase';
+import { keptSessionUserId, oneTimeClient, type AppSupabaseClient } from '@/lib/supabase';
 import { check, client, toAuthError, unwrap } from './client';
 
 function toInfo(session: Session | null): SessionInfo | null {
@@ -69,12 +70,36 @@ export async function sendResetCode(email: string, captchaToken?: string): Promi
   check(await client().auth.resetPasswordForEmail(email, { captchaToken }));
 }
 
-/** Checks the reset code, sets the new password and signs out every other session. */
+/** A reset whose code was right and whose new password was refused: the code is spent by then. */
+let provenReset: { email: string; code: string; client: AppSupabaseClient } | null = null;
+
+async function proveReset(email: string, code: string): Promise<AppSupabaseClient> {
+  if (provenReset?.email === email && provenReset.code === code) return provenReset.client;
+  const fresh = oneTimeClient();
+  if (!fresh) throw new AppError('not_configured', 'supabase is not configured');
+  unwrap(await fresh.auth.verifyOtp({ email, token: code, type: 'recovery' }));
+  provenReset = { email, code, client: fresh };
+  return fresh;
+}
+
+/**
+ * Checks the reset code, sets the new password, signs out every other session and signs in here.
+ * Auth may refuse the password (leaked, or the one in use): the person then types another one
+ * with the same code.
+ */
 export async function resetPassword(email: string, code: string, password: string): Promise<void> {
-  const auth = client().auth;
-  unwrap(await auth.verifyOtp({ email, token: code, type: 'recovery' }));
-  unwrap(await auth.updateUser({ password }));
-  check(await auth.signOut({ scope: 'others' }));
+  const proven = await proveReset(email, code);
+  unwrap(await proven.auth.updateUser({ password }));
+  provenReset = null;
+  check(await proven.auth.signOut({ scope: 'others' }));
+  const { session } = unwrap(await proven.auth.getSession());
+  if (!session) throw new AppError('unauthenticated', 'no session after the reset');
+  unwrap(
+    await client().auth.setSession({
+      access_token: session.access_token,
+      refresh_token: session.refresh_token,
+    }),
+  );
 }
 
 /** A new password: Auth checks the current one; every other session then ends. */

@@ -1,20 +1,29 @@
 // The one password policy (see "Accounts and sign-in" in CLAUDE.md). The phone app, the web
 // panel and the Edge Functions all call these functions; nobody repeats the rules.
 // Pure TypeScript: no DOM, Node or React Native APIs.
+import { PASSWORD_MIN_STRENGTH, strengthScore, type PasswordStrength } from './strength.ts';
 
 /** Fewest characters a password may have. Matches `auth.minimum_password_length`. */
-export const PASSWORD_MIN_LENGTH = 10;
+export const PASSWORD_MIN_LENGTH = 8;
 /** Most UTF-8 bytes a password may have: bcrypt ignores everything after 72 bytes. */
 export const PASSWORD_MAX_BYTES = 72;
+/**
+ * The special characters: every sign of an English keyboard, the set Supabase Auth names. A space
+ * and letters of other alphabets do not count.
+ */
+export const PASSWORD_SPECIAL_CHARACTERS = '!@#$%^&*()_+-=[]{};\'\\:"|<>?,./`~';
 /** Names shorter than this are too common inside words to refuse (for example "al" or "jo"). */
 const MIN_NAME_PART = 3;
 
 export const PASSWORD_PROBLEMS = [
   'too_short',
   'too_long',
+  'no_uppercase',
+  'no_special',
   'contains_username',
   'contains_email_name',
   'contains_first_name',
+  'too_easy',
 ] as const;
 export type PasswordProblem = (typeof PASSWORD_PROBLEMS)[number];
 
@@ -63,54 +72,47 @@ function containsAny(password: string, parts: string[]): boolean {
   return parts.some((part) => pw.includes(part));
 }
 
-/**
- * Checks a password against the policy: 10 to 72 characters (at most 72 bytes), and none of the
- * username, the part of the email before the @, or the first name inside it. No forced symbols
- * or capitals. Leaked passwords are refused by the server (Supabase leaked password protection).
- */
-export function checkPassword(password: string, context: PasswordContext = {}): PasswordCheck {
+/** The rules other than strength. */
+function ruleProblems(password: string, context: PasswordContext): PasswordProblem[] {
   const problems: PasswordProblem[] = [];
   if (passwordLength(password) < PASSWORD_MIN_LENGTH) problems.push('too_short');
   if (utf8ByteLength(password) > PASSWORD_MAX_BYTES) problems.push('too_long');
+  if (!/[A-Z]/.test(password)) problems.push('no_uppercase');
+  if (!Array.from(password).some((char) => PASSWORD_SPECIAL_CHARACTERS.includes(char))) {
+    problems.push('no_special');
+  }
   if (containsAny(password, nameParts(context.username))) problems.push('contains_username');
   const emailName = context.email ? (context.email.split('@')[0] ?? '') : '';
   if (containsAny(password, nameParts(emailName))) problems.push('contains_email_name');
   if (containsAny(password, nameParts(context.firstName))) problems.push('contains_first_name');
-  return { ok: problems.length === 0, problems };
-}
-
-export type PasswordStrength = 0 | 1 | 2 | 3 | 4;
-
-/** Characters that carry little information: runs like "aaaa" and steps like "1234" or "abcd". */
-function predictableCount(chars: string[]): number {
-  let count = 0;
-  for (let i = 1; i < chars.length; i++) {
-    const prev = chars[i - 1]?.codePointAt(0) ?? 0;
-    const cur = chars[i]?.codePointAt(0) ?? 0;
-    if (cur === prev || Math.abs(cur - prev) === 1) count++;
-  }
-  return count;
+  return problems;
 }
 
 /**
- * A rough strength score for the meter, from 0 (weak) to 4 (strong). It rewards length first and
- * variety second, and discounts repeated and sequential characters. A password that fails the
- * policy is never above 1.
+ * Checks a new password against the owner's policy (docs/adr/0123): 8 to 72 characters (at most 72
+ * bytes), a capital letter from A to Z, a special character, none of the username, the part of the
+ * email before the @, or the first name inside it, and a strength of good or very good
+ * (strength.ts). Leaked passwords are refused by the server (Supabase leaked password
+ * protection). Only a password being chosen is checked, never one being typed to sign in.
+ */
+export function checkPassword(password: string, context: PasswordContext = {}): PasswordCheck {
+  const problems = ruleProblems(password, context);
+  if (problems.length === 0 && strengthScore(password) < PASSWORD_MIN_STRENGTH) {
+    problems.push('too_easy');
+  }
+  return { ok: problems.length === 0, problems };
+}
+
+/**
+ * The meter's score, from 0 (weak) to 4 (strong). A password that breaks a rule of the policy is
+ * never above 2, so the meter turns green only for a password that is accepted.
  */
 export function passwordStrength(
   password: string,
   context: PasswordContext = {},
 ): PasswordStrength {
-  const chars = Array.from(password);
-  if (chars.length === 0) return 0;
-  const classes = [/\p{Ll}/u, /\p{Lu}/u, /\p{N}/u, /[^\p{L}\p{N}\s]/u, /\s/u].filter((re) =>
-    re.test(password),
-  ).length;
-  const unique = new Set(chars.map((c) => c.toLowerCase())).size;
-  const effective = Math.min(chars.length - predictableCount(chars), unique * 2);
-  const points = effective + (classes - 1) * 2;
-  const check = checkPassword(password, context);
-  const score: PasswordStrength =
-    points >= 20 ? 4 : points >= 15 ? 3 : points >= 11 ? 2 : points >= 6 ? 1 : 0;
-  return check.ok ? score : (Math.min(score, 1) as PasswordStrength);
+  const score = strengthScore(password);
+  return ruleProblems(password, context).length === 0
+    ? score
+    : (Math.min(score, PASSWORD_MIN_STRENGTH - 1) as PasswordStrength);
 }

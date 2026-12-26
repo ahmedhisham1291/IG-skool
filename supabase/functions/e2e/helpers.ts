@@ -26,7 +26,7 @@ export const CAPTCHA_ON = Deno.env.get('E2E_CAPTCHA') === 'on';
 export const captchaToken: string | undefined = CAPTCHA_ON ? need('E2E_CAPTCHA_TOKEN') : undefined;
 
 /** A password that passes the policy and is not on any leaked list. */
-export const PASSWORD = 'quiet harbour lantern 4817';
+export const PASSWORD = 'Quiet harbour lantern 4817!';
 
 export function anonClient(): SupabaseClient {
   return createClient(URL, ANON, {

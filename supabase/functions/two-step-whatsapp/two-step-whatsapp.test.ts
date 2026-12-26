@@ -214,6 +214,38 @@ Deno.test(
   },
 );
 
+Deno.test(
+  'two-step-whatsapp: a number of another account is refused only after its code',
+  async () => {
+    const env = setup();
+    const start = await call(spec, env, 'teacher:aal1', { action: 'start', phone: PARENT1_PHONE });
+    const free = await call(spec, setup(), 'teacher:aal1', { action: 'start', phone: NEW_PHONE });
+    assert.equal(start.status, free.status);
+    assert.deepEqual(Object.keys(start.body.data ?? {}), Object.keys(free.body.data ?? {}));
+    // Without the code from the phone the answers are those of any number.
+    const wrong = await call(spec, env, 'teacher:aal1', { action: 'confirm', code: '111111' });
+    assert.equal(wrong.body.error?.code, 'code_invalid');
+    const taken = await call(spec, env, 'teacher:aal1', { action: 'confirm', code: '246810' });
+    assert.equal(taken.status, 409);
+    assert.equal(taken.body.error?.code, 'phone_taken');
+    assert.equal(env.steps.whatsapp.get(IDS.teacher)?.verified_at, null);
+    assert.equal(
+      env.steps.whatsapp.get(IDS.parent1)?.phone_e164,
+      PARENT1_PHONE,
+      'the owner keeps it',
+    );
+    assert.equal(await env.world.sessionStrength(IDS.teacher, WEAK_SESSION), 'weak');
+    assert.equal(env.world.auditLog.length, 0);
+  },
+);
+
+Deno.test('two-step-whatsapp: an account may verify its own number again', async () => {
+  const env = setup();
+  await call(spec, env, 'parent1:aal2', { action: 'start', phone: PARENT1_PHONE });
+  const ok = await call(spec, env, 'parent1:aal2', { action: 'confirm', code: '246810' });
+  assert.equal(ok.status, 200);
+});
+
 Deno.test('two-step-whatsapp: the review switch is off by default', async () => {
   const env = setup();
   await call(spec, env, 'parent2:aal1', { action: 'start', phone: NEW_PHONE });
@@ -231,6 +263,8 @@ Deno.test(
     assert.deepEqual(env.whatsapp.sent, []);
     const ok = await call(spec, env, 'parent2:aal1', { action: 'confirm', code: REVIEW.code });
     assert.equal(ok.status, 200);
+    // The fixed code proves nothing: the typed number stays free for its owner.
+    assert.match(env.steps.whatsapp.get(IDS.parent2)?.phone_e164 ?? '', /^\+999\d{11}$/);
     await call(spec, env, 'parent2:aal1', { action: 'send' });
     assert.deepEqual(env.whatsapp.sent, []);
     const signIn = await call(

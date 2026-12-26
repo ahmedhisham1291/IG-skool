@@ -139,7 +139,7 @@ export const authGallery: GalleryEntry[] = [
       action={mockSetPassword}
       email={mockUsers.teacher.email}
       context={{ email: mockUsers.teacher.email, firstName: 'Karim' }}
-      initialPassword="long walk by the nile"
+      initialPassword="Long walk by the Nile!"
     />
   )),
   galleryEntry('confirm-link', () => (

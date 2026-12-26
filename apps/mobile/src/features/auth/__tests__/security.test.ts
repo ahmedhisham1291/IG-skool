@@ -59,13 +59,12 @@ describe('security', () => {
 
   it('checks the new password with the shared policy and needs the current one', () => {
     const schema = changePasswordSchema({ firstName: 'Mona' });
-    expect(schema.safeParse({ current: '', password: 'tall green river boats' }).success).toBe(
-      false,
-    );
-    expect(schema.safeParse({ current: 'x', password: 'mona and the river' }).success).toBe(false);
-    expect(schema.safeParse({ current: 'x', password: 'tall green river boats' }).success).toBe(
-      true,
-    );
+    const accepts = (current: string, password: string, confirm = password) =>
+      schema.safeParse({ current, password, confirm }).success;
+    expect(accepts('', 'Tall green river boats!')).toBe(false);
+    expect(accepts('x', 'Mona and the river!')).toBe(false);
+    expect(accepts('x', 'Tall green river boats!')).toBe(true);
+    expect(accepts('x', 'Tall green river boats!', 'Tall green river boat!')).toBe(false);
   });
 
   it('opens only for a strong parent or teacher', () => {
@@ -100,6 +99,8 @@ describe('security', () => {
 
   it('maps the new Auth answers', () => {
     expect(sharedCodeFromSupabase('captcha_failed')).toBe('captcha_failed');
+    expect(sharedCodeFromSupabase('weak_password', ['length'])).toBe('password_weak');
+    expect(sharedCodeFromSupabase('weak_password', ['pwned'])).toBe('password_leaked');
     expect(reasonFromSupabaseCode('current_password_mismatch')).toBe('current_password_wrong');
     expect(reasonFromSupabaseCode('reauthentication_needed')).toBe('reauthentication_needed');
   });

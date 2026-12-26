@@ -91,31 +91,16 @@ if grep -qx WHATSAPP_MOCK_CODE <<<"$have"; then
 fi
 
 step auth 'The auth settings were refused. Report the lines above to the developers.'
-# Strict values (docs/PRODUCTION_ENVIRONMENT.md, "Test and production"): exact redirect
-# addresses, email confirmation required, no anonymous users, Supabase MFA off (our own second
-# step), IP forwarding for kid sign-in, one email a minute per address. Token refreshes: 1800 per
-# 5 minutes per address (Supabase's default is 150 with bursts of 30), so a large school behind one
-# address can open the app at the start of a lesson (docs/SETUP.md, "Auth limits"; docs/adr/0077).
-# Email codes: 6 digits, the only length the apps accept; a hosted project may start with 8.
+# Strict values (docs/PRODUCTION_ENVIRONMENT.md, "Test and production"): AUTH_SETTINGS of
+# scripts/lib/hosted.sh, exact redirect addresses and IP forwarding for kid sign-in.
 # Apple and Google sign-in are on only when SIGN_IN_PROVIDERS names them ("apple,google"), as in the
 # phone app (EXPO_PUBLIC_SIGN_IN_PROVIDERS); their keys stay in the dashboard (docs/adr/0125).
 providers=",$(opt SIGN_IN_PROVIDERS | tr -d '[:space:]'),"
-settings=$(jq -n --arg providers "$providers" --arg site "$PANEL_URL" --arg allow "$PANEL_URL/auth/confirm,igskool://auth/callback" \
-  '{site_url: $site, uri_allow_list: $allow, mailer_autoconfirm: false, mailer_otp_exp: 600,
-    mailer_otp_length: 6,
-    mailer_secure_email_change_enabled: true, smtp_max_frequency: 60,
-    password_min_length: 10, password_required_characters: "",
-    refresh_token_rotation_enabled: true, security_update_password_require_reauthentication: true,
-    security_update_password_require_current_password: true,
+set_auth_settings "$(jq -n --arg providers "$providers" --arg site "$PANEL_URL" \
+  --arg allow "$PANEL_URL/auth/confirm,igskool://auth/callback" \
+  '{site_url: $site, uri_allow_list: $allow, security_sb_forwarded_for_enabled: true,
     external_apple_enabled: ($providers | contains(",apple,")),
-    external_google_enabled: ($providers | contains(",google,")),
-    external_anonymous_users_enabled: false, security_manual_linking_enabled: false,
-    security_sb_forwarded_for_enabled: true,
-    mfa_totp_enroll_enabled: false, mfa_totp_verify_enabled: false,
-    mfa_phone_enroll_enabled: false, mfa_phone_verify_enabled: false,
-    rate_limit_token_refresh: 1800}')
-saved=$(api PATCH "/projects/$REF/config/auth" "$settings")
-echo "prod-env.auth email_code_length $(jq -r '.mailer_otp_length // "unknown"' <<<"$saved")"
+    external_google_enabled: ($providers | contains(",google,"))}')"
 
 # Parents confirm their email with a code: without custom SMTP, Supabase's own email reaches only
 # the members of the Supabase organisation, so a real parent cannot sign up by email.

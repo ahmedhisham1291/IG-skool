@@ -1,10 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { strings } from '@/strings';
 import { SignInView } from '../screens/SignInScreen';
 import { SignUpView } from '../screens/SignUpScreen';
 import { TwoStepView } from '../screens/TwoStepScreen';
 import { EmailCodeView } from '../screens/EmailCodeScreen';
-import { SAMPLE_EMAIL, SAMPLE_SHORT_PASSWORD } from '../model/samples';
+import { SAMPLE_EMAIL, SAMPLE_PASSPHRASE, SAMPLE_SHORT_PASSWORD } from '../model/samples';
 
 const words = strings.auth;
 
@@ -81,6 +81,31 @@ describe('SignUpView', () => {
     await fireEvent.press(screen.getByRole('button', { name: words.signUp.submit }));
     expect(await screen.findByText(strings.password.too_short)).toBeTruthy();
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('wants the same password twice, both fields open to password managers', async () => {
+    const onSubmit = jest.fn();
+    await render(
+      <SignUpView
+        onSubmit={onSubmit}
+        onProvider={jest.fn()}
+        submitting={false}
+        providerBusy={null}
+        error={null}
+        onSignIn={jest.fn()}
+        showApple={false}
+        initial={{ email: SAMPLE_EMAIL, password: SAMPLE_PASSPHRASE }}
+      />,
+    );
+    const repeat = screen.getByLabelText(strings.password.repeat);
+    expect(repeat.props.autoComplete).toBe('new-password');
+    expect(screen.getByLabelText(words.signUp.password).props.autoComplete).toBe('new-password');
+    await fireEvent.press(screen.getByRole('button', { name: words.signUp.submit }));
+    expect(await screen.findByText(strings.password.mismatch)).toBeTruthy();
+    expect(onSubmit).not.toHaveBeenCalled();
+    await fireEvent.changeText(repeat, SAMPLE_PASSPHRASE);
+    await fireEvent.press(screen.getByRole('button', { name: words.signUp.submit }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
   });
 });
 

@@ -2,11 +2,12 @@
 // The server enforces the rest (a strong session for every change, the current password for a
 // new one).
 
+import type { PasswordContext } from '@ig-skool/shared';
 import { z } from 'zod';
 
 import { strings } from '@/strings';
 import type { Method } from './factors';
-import { passwordSchema } from './schemas';
+import { newPasswordFields, newPasswordRule } from './schemas';
 
 export interface SecurityState {
   methods: Method[];
@@ -19,9 +20,11 @@ export interface SecurityState {
 /** The second-step rules, written once in @ig-skool/shared. */
 export { canRemoveSecondStep as canRemove, hasSecondStep as hasMethod } from '@ig-skool/shared';
 
-export const changePasswordSchema = passwordSchema.extend({
-  current: z.string().min(1, strings.auth.validation.passwordRequired).max(200),
-});
-export type ChangePasswordInput = z.input<typeof changePasswordSchema>;
+export function changePasswordSchema(context: PasswordContext) {
+  return newPasswordFields
+    .extend({ current: z.string().min(1, strings.auth.validation.passwordRequired).max(200) })
+    .superRefine(newPasswordRule(context));
+}
+export type ChangePasswordInput = z.input<ReturnType<typeof changePasswordSchema>>;
 
 export const methodSchema = z.strictObject({ kind: z.enum(['totp', 'whatsapp']) });

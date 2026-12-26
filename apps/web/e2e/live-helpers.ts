@@ -10,7 +10,7 @@ export const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
 const serviceKey = process.env.E2E_SERVICE_ROLE_KEY ?? '';
 export const captchaOn = process.env.E2E_CAPTCHA === 'on';
 export const captchaToken = captchaOn ? process.env.E2E_CAPTCHA_TOKEN : undefined;
-export const PASSWORD = 'quiet harbour lantern 4817';
+export const PASSWORD = 'Quiet harbour lantern 4817!';
 
 export const options = { auth: { persistSession: false, autoRefreshToken: false } };
 const mailpit = process.env.E2E_MAILPIT_URL ?? 'http://127.0.0.1:54324';

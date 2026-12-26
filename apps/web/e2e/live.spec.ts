@@ -30,6 +30,7 @@ test('an invited teacher reaches the set-password page from the email link', asy
   await expect(page).toHaveURL(/\/set-password$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Set your password' })).toBeVisible();
   await page.getByLabel('New password').filter({ visible: true }).fill(PASSWORD);
+  await page.getByLabel('Repeat password').filter({ visible: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Save password' }).click();
   await expect(page).toHaveURL(/\/sign-in\/setup/);
 });

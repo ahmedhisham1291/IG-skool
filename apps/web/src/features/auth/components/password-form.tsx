@@ -1,8 +1,8 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { checkPassword, type PasswordContext } from '@ig-skool/shared';
-import { useCallback } from 'react';
+import type { PasswordContext } from '@ig-skool/shared';
+import { useCallback, useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
@@ -10,11 +10,7 @@ import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { PasswordInput, strengthFor } from '@/ui/password-input';
 import { fail, type AuthFailure, type AuthResult } from '../model/failures';
-import {
-  passwordProblemMessage,
-  passwordSchema,
-  type PasswordInput as Input,
-} from '../model/schemas';
+import { passwordSchema, type PasswordInput as Input } from '../model/schemas';
 import { FailureNotice } from './failure-notice';
 
 export type SetPasswordAction = (input: Input) => Promise<AuthResult>;
@@ -36,10 +32,11 @@ function PasswordForm({
   const t = strings.auth.password;
   const onThrow = useCallback(() => fail('network'), []);
   const { run, pending, result } = useServerAction(action, onThrow);
+  const schema = useMemo(() => passwordSchema(context), [context]);
   const form = useForm<Input>({
-    resolver: zodResolver(passwordSchema),
+    resolver: zodResolver(schema),
     mode: 'onTouched',
-    defaultValues: { password: initialPassword },
+    defaultValues: { password: initialPassword, confirm: initialPassword },
   });
   const value = useWatch({ control: form.control, name: 'password' }) ?? '';
   const failure = result && !result.ok ? result.failure : initialFailure;
@@ -47,15 +44,8 @@ function PasswordForm({
   return (
     <form
       noValidate
-      onSubmit={form.handleSubmit((values) => {
-        const check = checkPassword(values.password, context);
-        const problem = check.problems[0];
-        if (problem) {
-          form.setError('password', { message: passwordProblemMessage(problem) });
-          return;
-        }
-        return run(values);
-      })}
+      className="flex flex-col gap-5"
+      onSubmit={form.handleSubmit((values) => run(values))}
     >
       <FailureNotice failure={failure} />
       <PasswordInput
@@ -66,7 +56,13 @@ function PasswordForm({
         error={form.formState.errors.password?.message}
         {...form.register('password')}
       />
-      <Button type="submit" size="lg" block loading={pending} className="mt-8">
+      <PasswordInput
+        label={t.repeat}
+        autoComplete="new-password"
+        error={form.formState.errors.confirm?.message}
+        {...form.register('confirm')}
+      />
+      <Button type="submit" size="lg" block loading={pending} className="mt-3">
         {t.submit}
       </Button>
     </form>

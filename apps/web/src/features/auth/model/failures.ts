@@ -16,9 +16,11 @@ export const AUTH_FAILURES = [
   'last_method',
   'rate_limited',
   'weak_password',
+  'leaked_password',
   'same_password',
   'phone_invalid',
   'phone_unsupported',
+  'phone_taken',
   'step_unavailable',
   'session_expired',
   'not_configured',
@@ -41,6 +43,8 @@ export interface AuthErrorLike {
   code?: string | undefined;
   status?: number | undefined;
   name?: string | undefined;
+  /** Why a password was refused (AuthWeakPasswordError); `pwned` is a leaked one. */
+  reasons?: readonly string[] | undefined;
 }
 
 /** Our functions' error codes (the second step, adr 0026) as failures of the sign-in pages. */
@@ -52,6 +56,7 @@ const BY_APP_CODE: Partial<Record<ErrorCode, AuthFailure>> = {
   captcha_failed: 'captcha_failed',
   last_step: 'last_method',
   phone_unsupported: 'phone_unsupported',
+  phone_taken: 'phone_taken',
   bad_request: 'phone_invalid',
   not_configured: 'step_unavailable',
   not_found: 'step_unavailable',
@@ -91,6 +96,7 @@ const BY_CODE: Record<string, AuthFailure> = {
 };
 
 export function authFailureFrom(error: AuthErrorLike): AuthFailure {
+  if (error.code === 'weak_password' && error.reasons?.includes('pwned')) return 'leaked_password';
   if (error.code && BY_CODE[error.code]) return BY_CODE[error.code] as AuthFailure;
   if (error.name === 'AuthRetryableFetchError') return 'network';
   if (error.name === 'AuthSessionMissingError') return 'session_expired';

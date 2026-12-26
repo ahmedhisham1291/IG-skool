@@ -31,8 +31,14 @@ export function reasonFromSupabaseCode(code: string | undefined): AuthReason | n
   }
 }
 
-/** Supabase Auth error codes that map to a shared error code. */
-export function sharedCodeFromSupabase(code: string | undefined): ErrorCode | null {
+/**
+ * Supabase Auth error codes that map to a shared error code. `reasons` comes with a refused
+ * password: `pwned` is Auth's leaked password protection.
+ */
+export function sharedCodeFromSupabase(
+  code: string | undefined,
+  reasons?: readonly string[],
+): ErrorCode | null {
   if (!code) return null;
   switch (code) {
     case 'otp_expired':
@@ -42,7 +48,7 @@ export function sharedCodeFromSupabase(code: string | undefined): ErrorCode | nu
     case 'invalid_otp':
       return 'code_invalid';
     case 'weak_password':
-      return 'password_weak';
+      return reasons?.includes('pwned') ? 'password_leaked' : 'password_weak';
     case 'captcha_failed':
       return 'captcha_failed';
     case 'mfa_verification_rejected':

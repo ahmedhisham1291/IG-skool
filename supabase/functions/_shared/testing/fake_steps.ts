@@ -1,6 +1,7 @@
 // In-memory StepStore for the Deno tests, with the rules of the SQL functions of migration
 // 20261210090000: the first-only rule, never the last method, a TOTP step used once, and the
 // lock after 5 wrong codes for 10 minutes.
+import { AppError } from '@ig-skool/shared';
 import type { StepMethod, StepStore, TotpStep, TryResult, WhatsappStep } from '../step_ports.ts';
 
 /** The session id of `<person>:aal2` test tokens, verified unless signed out or reset. */
@@ -86,6 +87,11 @@ export class FakeSteps implements StepStore {
         Date.parse(row.pending_expires_at ?? '') <= this.now()
       ) {
         return Promise.resolve(false);
+      }
+      for (const [other, theirs] of this.whatsapp) {
+        if (other !== userId && theirs.phone_e164 === pending) {
+          return Promise.reject(new AppError('phone_taken'));
+        }
       }
       this.whatsapp.set(userId, {
         phone_e164: pending,

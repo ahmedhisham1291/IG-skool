@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { strings } from '@/strings';
 import { kidCodeSchema, normalizeKidCode, oneTimeCodeSchema } from '@ig-skool/shared';
-import { passwordMessage } from './password';
+import { newPasswordRule } from './password';
 import { toE164 } from './phone';
 
 const v = strings.auth.validation;
@@ -29,21 +29,19 @@ export const adultSignInSchema = z.object({ email, password: currentPassword });
 export type AdultSignInValues = z.infer<typeof adultSignInSchema>;
 
 /** A new password, checked against the policy with the email as context. */
-export const signUpSchema = z.object({ email, password: z.string() }).superRefine((values, ctx) => {
-  const message = passwordMessage(values.password, { email: values.email });
-  if (message) ctx.addIssue({ code: 'custom', path: ['password'], message });
-});
+export const signUpSchema = z
+  .object({ email, password: z.string(), confirm: z.string() })
+  .superRefine(newPasswordRule((values) => ({ email: values.email })));
 export type SignUpValues = z.infer<typeof signUpSchema>;
 
 export const emailOnlySchema = z.object({ email });
 
 export function newPasswordSchema(context: { email?: string }) {
-  return z.object({ code: codeSchema, password: z.string() }).superRefine((values, ctx) => {
-    const message = passwordMessage(values.password, context);
-    if (message) ctx.addIssue({ code: 'custom', path: ['password'], message });
-  });
+  return z
+    .object({ code: codeSchema, password: z.string(), confirm: z.string() })
+    .superRefine(newPasswordRule(context));
 }
-export type NewPasswordValues = { code: string; password: string };
+export type NewPasswordValues = { code: string; password: string; confirm: string };
 
 export const phoneSchema = z.object({
   phone: z.string().transform((value, ctx) => {

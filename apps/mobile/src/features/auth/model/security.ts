@@ -3,7 +3,7 @@
 import type { PasswordContext } from '@ig-skool/shared';
 import { z } from 'zod';
 import { strings } from '@/strings';
-import { passwordMessage } from './password';
+import { newPasswordRule } from './password';
 
 export interface Method {
   kind: 'totp' | 'whatsapp';
@@ -19,10 +19,8 @@ export function changePasswordSchema(context: PasswordContext) {
     .object({
       current: z.string().min(1, { message: strings.auth.validation.passwordRequired }),
       password: z.string(),
+      confirm: z.string(),
     })
-    .superRefine((values, ctx) => {
-      const message = passwordMessage(values.password, context);
-      if (message) ctx.addIssue({ code: 'custom', path: ['password'], message });
-    });
+    .superRefine(newPasswordRule(context));
 }
-export type ChangePasswordValues = { current: string; password: string };
+export type ChangePasswordValues = { current: string; password: string; confirm: string };

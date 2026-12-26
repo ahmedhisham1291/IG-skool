@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { groupSecret } from './enrolment';
 import { AppError } from '@ig-skool/shared';
+import { strings } from '@/strings';
 import { allMethods, methodsFrom } from './factors';
 import { authFailureFrom, failureFromAppError } from './failures';
 import { formatCountdown, idlePhase } from './idle-timer';
@@ -150,13 +151,29 @@ describe('security', () => {
     );
   });
 
-  it('asks for the current password and a policy-length new one', () => {
-    expect(changePasswordSchema.safeParse({ current: '', password: 'x'.repeat(12) }).success).toBe(
-      false,
-    );
-    expect(
-      changePasswordSchema.safeParse({ current: 'old', password: 'a long new phrase' }).success,
-    ).toBe(true);
+  it('asks for the current password and a new one of the policy, typed twice', () => {
+    const messages = (current: string, password: string, confirm = password) =>
+      changePasswordSchema({ firstName: 'Mona' })
+        .safeParse({ current, password, confirm })
+        .error?.issues.map((i) => i.message);
+    const v = strings.auth.validation;
+    expect(messages('', 'A long new phrase!')).toEqual([v.passwordRequired]);
+    expect(messages('old', 'A long new phrase!')).toBeUndefined();
+    expect(messages('old', 'a long new phrase!')).toEqual([v.passwordUppercase]);
+    expect(messages('old', 'A long new phrase')).toEqual([v.passwordSpecial]);
+    expect(messages('old', 'Short!')).toEqual([v.passwordShort]);
+    expect(messages('old', 'Summer sunshine!')).toEqual([v.passwordEasy]);
+    expect(messages('old', 'Mona by the river!')).toEqual([v.passwordPersonal]);
+    expect(messages('old', 'A long new phrase!', 'A long new phrasé!')).toEqual([
+      v.passwordMismatch,
+    ]);
+  });
+
+  it('tells a leaked password from a weak one', () => {
+    const refused = { code: 'weak_password', status: 422 };
+    expect(authFailureFrom({ ...refused, reasons: ['pwned'] })).toBe('leaked_password');
+    expect(authFailureFrom({ ...refused, reasons: ['length'] })).toBe('weak_password');
+    expect(failureFromAppError(new AppError('phone_taken'))).toBe('phone_taken');
   });
 
   it('carries an optional Turnstile pass on sign-in', () => {
