@@ -2365,12 +2365,24 @@ export const BOOKS = [
           {
             number: '14.2',
             title: 'Calculating the surface area of triangular prisms, pyramids and cylinders',
-            lessons: one(
-              'a',
-              'Surface area of a cylinder',
-              'Work out the surface area of a cylinder from its net.',
-              V5,
-            ),
+            lessons: [
+              L(
+                'a',
+                'Surface area of a cylinder',
+                'Work out the surface area of a cylinder from its net.',
+                { from: V5 },
+              ),
+              L(
+                'b',
+                'Surface area of a triangular prism',
+                "Find a missing side with Pythagoras' theorem, then the surface area of a triangular prism.",
+              ),
+              L(
+                'c',
+                'Surface area of a pyramid',
+                'Work out the surface area of a pyramid from its net and compare it with a cylinder.',
+              ),
+            ],
           },
           {
             number: '14.3',

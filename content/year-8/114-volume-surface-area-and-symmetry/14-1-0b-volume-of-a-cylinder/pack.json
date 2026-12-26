@@ -4,12 +4,12 @@
   "lesson": {
     "title": "Volume of a cylinder",
     "summary": "Work out the volume of a cylinder with V = πr²h.",
-    "notes_md": "## Remember\n\nA cylinder is like a prism with a circle as its cross-section.\n\n$$V = \\pi r^2 h$$\n\n## Key points\n\n- Square the radius, then multiply by $\\pi$ and the height.\n- Halve a diameter first.\n- Exact answer: keep $\\pi$, such as ${45\\pi\\text{ cm}^3}$.\n- Rounded answer: use the $\\pi$ key and round at the end.\n- ${1\\text{ cm}^3 = 1\\text{ ml}}$, and ${1000\\text{ cm}^3}$ is $1$ litre.\n\n## Example\n\nRadius ${4\\text{ cm}}$, height ${7\\text{ cm}}$.\n\n${V = \\pi \\times 16 \\times 7 = 112\\pi = 351.9\\text{ cm}^3}$ (1 d.p.)\n\n## Watch out\n\n${2\\pi rh}$ is the curved surface, not the volume. The volume squares the radius: ${\\pi r^2 h}$.\n",
+    "notes_md": "## Remember\n\nA cylinder has the same circle all along its height, so its volume is area of circle × height.\n\n$$V = \\pi r^2 h$$\n\n## Key points\n\n- Square the radius, then multiply by $\\pi$ and the height.\n- Given a diameter? Halve it first.\n- Put all lengths in the same units before you start.\n- Use the $\\pi$ button and round only at the end.\n- ${1\\text{ cm}^3 = 1\\text{ mL}}$\n\n## Example\n\nRadius ${4\\text{ cm}}$, height ${7\\text{ cm}}$.\n\n${V = \\pi \\times 4^2 \\times 7 = 351.9\\text{ cm}^3}$ (1 d.p.)\n\n## Watch out\n\nRadius in mm and height in cm? Change one of them first, or the volume is wrong.\n",
     "mistakes": [
       {
-        "wrong_md": "Radius $3$, height $5$: ${V = \\pi \\times 3 \\times 5 = 15\\pi}$.",
-        "why_md": "The radius was not squared.",
-        "right_md": "${\\pi \\times 9 \\times 5 = 45\\pi\\text{ cm}^3}$"
+        "wrong_md": "Radius ${4\\text{ mm}}$, height ${3\\text{ cm}}$: ${V = \\pi \\times 4^2 \\times 3 = 150.8\\text{ cm}^3}$.",
+        "why_md": "The units are mixed: ${4\\text{ mm} = 0.4\\text{ cm}}$.",
+        "right_md": "${\\pi \\times 0.4^2 \\times 3 = 1.5\\text{ cm}^3}$ (1 d.p.)"
       },
       {
         "wrong_md": "Diameter ${10\\text{ cm}}$ used as $r$ in ${\\pi r^2 h}$.",
@@ -17,39 +17,96 @@
         "right_md": "Halve it first: ${r = 5\\text{ cm}}$."
       },
       {
-        "wrong_md": "${V = 2\\pi rh}$",
-        "why_md": "That is the area of the curved surface.",
-        "right_md": "${V = \\pi r^2 h}$"
+        "wrong_md": "Radius $3$, height $5$: ${V = \\pi \\times 3 \\times 5 = 47.1}$.",
+        "why_md": "The radius was not squared.",
+        "right_md": "${\\pi \\times 3^2 \\times 5 = 141.4\\text{ cm}^3}$ (1 d.p.)"
       }
     ]
   },
   "questions": [
     {
-      "ref": "q01-exact-volume",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $3$ cm and height $5$ cm. Find its volume. Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["45pi"],
-        "units": ["cm^3"]
-      },
-      "solution_md": "$V = \\pi r^2 h = \\pi \\times 3^2 \\times 5 = \\pi \\times 9 \\times 5 = 45\\pi$ cm$^3$. Forgetting to square the radius gives $15\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "cylinder", "in terms of pi"]
-    },
-    {
-      "ref": "q02-rounded-volume",
+      "ref": "cy14-rounded-two",
       "type": "numeric",
-      "stem_md": "A cylinder has radius $4$ cm and height $7$ cm. Find its volume, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "A cylinder has radius $6$ cm and height $5$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
       "answer_key": {
-        "value": 351.9,
+        "value": 565.5,
         "units": ["cm^3"],
         "decimal_places": 1
       },
-      "solution_md": "$V = \\pi \\times 4^2 \\times 7 = 112\\pi = 351.858...$, which is $351.9$ cm$^3$ to one decimal place. Using $3.14$ for $\\pi$ gives $351.7$, which is not accurate enough.",
+      "solution_md": "$V = \\pi \\times 6^2 \\times 5 = 180\\pi = 565.487\\ldots$\n\nCorrect to one decimal place: **$565.5$** cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "fluency", "cylinder", "rounding"]
+      "tags": ["level-2", "multi-step", "rounding", "volume", "cylinder"]
+    },
+    {
+      "ref": "cy06-rounded",
+      "type": "numeric",
+      "stem_md": "A cylinder has radius $5$ cm and height $8$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 628.3,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "$V = \\pi \\times 5^2 \\times 8 = 200\\pi = 628.319\\ldots$\n\nCorrect to one decimal place: **$628.3$** cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "rounding", "volume", "cylinder"]
+    },
+    {
+      "ref": "cl01-volume",
+      "type": "numeric",
+      "stem_md": "A cylinder has a radius of $7$ cm and a height of $4$ cm. Work out its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 615.8,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "$V = \\pi r^2 h = \\pi \\times 7^2 \\times 4 = 615.752...$, so the volume is $615.8$ cm$^3$. Remember to square the radius first.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "volume", "cylinder", "rounding"]
+    },
+    {
+      "ref": "q04-from-diameter",
+      "type": "numeric",
+      "stem_md": "A cylinder has a diameter of $10$ cm and a height of $6$ cm. Find its volume, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 471.2,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "The radius is half the diameter: $r = 10 \\div 2 = 5$ cm. $V = \\pi \\times 5^2 \\times 6 = 150\\pi = 471.238...$, so $471.2$ cm$^3$. Using $10$ as the radius gives $1885.0$, four times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "cylinder", "diameter"]
+    },
+    {
+      "ref": "cl02-diameter",
+      "type": "numeric",
+      "stem_md": "A cylinder has a diameter of $9$ cm and a height of $8$ cm. Work out its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 508.9,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "The radius is half the diameter: $9 \\div 2 = 4.5$ cm.\n\n$V = \\pi r^2 h = \\pi \\times 4.5^2 \\times 8 = 508.938...$, so the volume is $508.9$ cm$^3$. Using the diameter as the radius gives an answer four times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "volume", "cylinder", "rounding"]
+    },
+    {
+      "ref": "cl03-diameter-two",
+      "type": "numeric",
+      "stem_md": "A cylinder has a diameter of $12$ cm and a height of $3.5$ cm. Work out its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 395.8,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "The radius is half the diameter: $12 \\div 2 = 6$ cm.\n\n$V = \\pi r^2 h = \\pi \\times 6^2 \\times 3.5 = 395.840...$, so the volume is $395.8$ cm$^3$. Using the diameter as the radius gives an answer four times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "volume", "cylinder", "rounding"]
     },
     {
       "ref": "q03-which-formula",
@@ -82,18 +139,34 @@
       "tags": ["level-1", "fluency", "cylinder", "formula"]
     },
     {
-      "ref": "q04-from-diameter",
-      "type": "numeric",
-      "stem_md": "A cylinder has a diameter of $10$ cm and a height of $6$ cm. Find its volume, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "ref": "cy04-in-words",
+      "type": "mcq",
+      "stem_md": "Which describes the volume of a cylinder?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The circumference of the circle times the height"
+        },
+        {
+          "id": "b",
+          "text_md": "The area of the circle times the height"
+        },
+        {
+          "id": "c",
+          "text_md": "The diameter times the height"
+        },
+        {
+          "id": "d",
+          "text_md": "Half the area of the circle times the height"
+        }
+      ],
       "answer_key": {
-        "value": 471.2,
-        "units": ["cm^3"],
-        "decimal_places": 1
+        "correct": "b"
       },
-      "solution_md": "The radius is half the diameter: $r = 10 \\div 2 = 5$ cm. $V = \\pi \\times 5^2 \\times 6 = 150\\pi = 471.238...$, so $471.2$ cm$^3$. Using $10$ as the radius gives $1885.0$, four times too big.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "cylinder", "diameter"]
+      "solution_md": "A cylinder has the same circle all along its height, like a prism, so its volume is **the area of the circle times the height**: ${\\pi r^2 \\times h}$. The circumference times the height is the curved surface area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "volume", "cylinder"]
     },
     {
       "ref": "q05-why-it-works",
@@ -126,18 +199,46 @@
       "tags": ["level-2", "reasoning", "explain", "cylinder"]
     },
     {
-      "ref": "q06-jug-litres",
+      "ref": "cl04-mm",
       "type": "numeric",
-      "stem_md": "A cylindrical jug has radius $6$ cm and height $20$ cm. How many litres does it hold when full? Give your answer correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "A coin holder is a cylinder. It has a radius of $30$ mm and a height of $16$ mm. Work out its volume in mm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
       "answer_key": {
-        "value": 2.3,
-        "units": ["litres"],
+        "value": 45238.9,
+        "units": ["mm^3"],
         "decimal_places": 1
       },
-      "solution_md": "$V = \\pi \\times 6^2 \\times 20 = 720\\pi = 2261.9...$ cm$^3$. $1000$ cm$^3$ is $1$ litre, so this is $2.26...$ litres, which is $2.3$ litres to one decimal place.",
+      "solution_md": "$V = \\pi r^2 h = \\pi \\times 30^2 \\times 16 = 45238.934...$, so the volume is $45238.9$ mm$^3$. Remember to square the radius first.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "cylinder", "litres"]
+      "tags": ["level-1", "volume", "cylinder", "rounding"]
+    },
+    {
+      "ref": "cl05-m",
+      "type": "numeric",
+      "stem_md": "A water tank is a cylinder. It has a radius of $1.8$ m and a height of $3.2$ m. Work out its volume in m$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 32.6,
+        "units": ["m^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "$V = \\pi r^2 h = \\pi \\times 1.8^2 \\times 3.2 = 32.572...$, so the volume is $32.6$ m$^3$. Remember to square the radius first.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "volume", "cylinder", "rounding"]
+    },
+    {
+      "ref": "cl06-mm-two",
+      "type": "numeric",
+      "stem_md": "A battery is a cylinder. It has a radius of $15$ mm and a height of $24$ mm. Work out its volume in mm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 16964.6,
+        "units": ["mm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "$V = \\pi r^2 h = \\pi \\times 15^2 \\times 24 = 16964.600...$, so the volume is $16964.6$ mm$^3$. Remember to square the radius first.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "volume", "cylinder", "rounding"]
     },
     {
       "ref": "q07-mm-and-cm",
@@ -154,6 +255,34 @@
       "tags": ["level-2", "multi-step", "units", "cylinder"]
     },
     {
+      "ref": "s03-rod-mm",
+      "type": "numeric",
+      "stem_md": "A wooden rod is a cylinder with radius $8$ mm and length $25$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 50.3,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "$8$ mm $= 0.8$ cm. $V = \\pi \\times 0.8^2 \\times 25 = 16\\pi = 50.26...$, so $50.3$ cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "units", "cylinder"]
+    },
+    {
+      "ref": "cy10-pin",
+      "type": "numeric",
+      "stem_md": "A metal pin is a cylinder with radius $5$ mm and length $20$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 15.7,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "Change the radius to centimetres first: $5$ mm $= 0.5$ cm.\n\n$V = \\pi \\times 0.5^2 \\times 20 = 15.708\\ldots$, so **$15.7$** cm$^3$. Using $5$ with $20$ cm mixes units and gives a volume $100$ times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "units", "volume", "cylinder"]
+    },
+    {
       "ref": "q08-missing-height",
       "type": "numeric",
       "stem_md": "A cylinder has volume $500$ cm$^3$ and radius $4$ cm. Find its height, correct to one decimal place. Use the $\\pi$ key on your calculator.",
@@ -168,77 +297,32 @@
       "tags": ["level-2", "missing length", "cylinder", "rounding"]
     },
     {
-      "ref": "q09-exact-from-diameter",
-      "type": "exact",
-      "stem_md": "A cylinder has a diameter of $8$ cm and a height of $3$ cm. Find its volume in terms of $\\pi$.",
+      "ref": "cy15-height-two",
+      "type": "numeric",
+      "stem_md": "A cylinder has volume $750$ cm$^3$ and radius $6$ cm. Find its height in cm, correct to one decimal place. Use the $\\pi$ key on your calculator.",
       "answer_key": {
-        "accepted": ["48pi"],
-        "units": ["cm^3"]
+        "value": 6.6,
+        "units": ["cm"],
+        "decimal_places": 1
       },
-      "solution_md": "The radius is $8 \\div 2 = 4$ cm. $V = \\pi \\times 4^2 \\times 3 = 48\\pi$ cm$^3$. Using the diameter as the radius gives $192\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "cylinder", "diameter", "in terms of pi"]
-    },
-    {
-      "ref": "q10-which-holds-more",
-      "type": "mcq",
-      "stem_md": "Cylinder A has radius $2$ cm and height $10$ cm. Cylinder B has radius $4$ cm and height $2$ cm. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A and B hold the same."
-        },
-        {
-          "id": "b",
-          "text_md": "A holds more."
-        },
-        {
-          "id": "c",
-          "text_md": "B holds more."
-        },
-        {
-          "id": "d",
-          "text_md": "You cannot tell without a calculator."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A: $\\pi \\times 2^2 \\times 10 = 40\\pi$ cm$^3$. B: $\\pi \\times 4^2 \\times 2 = 32\\pi$ cm$^3$. $40\\pi$ is more than $32\\pi$, so A holds more. Doubling the radius makes the circle four times bigger, but B's height is only a fifth of A's. Writing both in terms of $\\pi$ compares them without a calculator.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "cylinder", "compare"]
-    },
-    {
-      "ref": "q11-find-the-mistake",
-      "type": "mcq",
-      "stem_md": "Ramy finds the volume of a cylinder with radius $5$ mm and height $3$ cm. He writes $V = \\pi \\times 5^2 \\times 3 = 75\\pi \\approx 235.6$ cm$^3$. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Ramy is right."
-        },
-        {
-          "id": "b",
-          "text_md": "He should use the diameter: $\\pi \\times 10^2 \\times 3$."
-        },
-        {
-          "id": "c",
-          "text_md": "He mixed units: $5$ mm is $0.5$ cm, so $V = 0.75\\pi \\approx 2.4$ cm$^3$."
-        },
-        {
-          "id": "d",
-          "text_md": "He should not square the radius: $\\pi \\times 5 \\times 3$."
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "The radius is in millimetres and the height in centimetres. Change $5$ mm to $0.5$ cm: $V = \\pi \\times 0.5^2 \\times 3 = 0.75\\pi = 2.356...$, about $2.4$ cm$^3$. The radius is given, so the diameter is not needed, and the radius must be squared.",
-      "marks": 1,
+      "solution_md": "$750 = \\pi \\times 6^2 \\times h$, so $h = 750 \\div (36\\pi) = 6.631\\ldots$\n\nThe height is **$6.6$** cm, correct to one decimal place.",
+      "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "find the mistake", "units", "cylinder"]
+      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
+    },
+    {
+      "ref": "cy09-height",
+      "type": "numeric",
+      "stem_md": "A cylinder has volume $1000$ cm$^3$ and radius $5$ cm. Find its height in cm, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 12.7,
+        "units": ["cm"],
+        "decimal_places": 1
+      },
+      "solution_md": "$1000 = \\pi \\times 5^2 \\times h$, so $h = 1000 \\div (25\\pi) = 12.732\\ldots$\n\nThe height is **$12.7$** cm, correct to one decimal place.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
     },
     {
       "ref": "q12-radius-from-volume",
@@ -255,58 +339,256 @@
       "tags": ["level-3", "problem solving", "missing length", "cylinder"]
     },
     {
-      "ref": "s01-exact-volume",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $7$ cm and height $2$ cm. Find its volume in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["98pi"],
-        "units": ["cm^3"]
-      },
-      "solution_md": "$V = \\pi \\times 7^2 \\times 2 = 98\\pi$ cm$^3$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "cylinder", "in terms of pi"]
-    },
-    {
-      "ref": "s02-pot-height",
+      "ref": "cl07-radius",
       "type": "numeric",
-      "stem_md": "A cooking pot is a cylinder with radius $9$ cm. It holds $3$ litres when full. Find its height, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "A cylinder has a volume of $700$ cm$^3$ and a height of $12$ cm. Work out its radius in cm, correct to one decimal place. Use the $\\pi$ button on your calculator.",
       "answer_key": {
-        "value": 11.8,
+        "value": 4.3,
         "units": ["cm"],
         "decimal_places": 1
       },
-      "solution_md": "$3$ litres $= 3000$ cm$^3$. The area of the circle is $\\pi \\times 9^2 = 81\\pi = 254.4...$ cm$^2$. $h = 3000 \\div 254.4... = 11.78...$, so $11.8$ cm.",
+      "solution_md": "$700 = \\pi \\times r^2 \\times 12$, so $r^2 = 700 \\div (\\pi \\times 12) = 18.568...$.\n\nTake the square root: $r = 4.309...$, which is $4.3$ cm to one decimal place. The answer $18.6$ stops at $r^2$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "missing length", "litres", "cylinder"]
+      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"]
     },
     {
-      "ref": "s03-rod-mm",
+      "ref": "cl08-radius-two",
       "type": "numeric",
-      "stem_md": "A wooden rod is a cylinder with radius $8$ mm and length $25$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "A cylinder has a volume of $260$ cm$^3$ and a height of $8$ cm. Work out its radius in cm, correct to one decimal place. Use the $\\pi$ button on your calculator.",
       "answer_key": {
-        "value": 50.3,
+        "value": 3.2,
+        "units": ["cm"],
+        "decimal_places": 1
+      },
+      "solution_md": "$260 = \\pi \\times r^2 \\times 8$, so $r^2 = 260 \\div (\\pi \\times 8) = 10.345...$.\n\nTake the square root: $r = 3.216...$, which is $3.2$ cm to one decimal place. The answer $10.3$ stops at $r^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"]
+    },
+    {
+      "ref": "cl09-circle-radius",
+      "type": "numeric",
+      "stem_md": "The circular end of a cylinder has an area of $40$ cm$^2$. Work out the radius of the circle in cm, correct to two decimal places. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 3.57,
+        "units": ["cm"],
+        "decimal_places": 2
+      },
+      "solution_md": "Area of circle $= \\pi r^2$, so $r^2 = 40 \\div \\pi = 12.732...$. Take the square root: $r = 3.568...$, which is $3.57$ cm to two decimal places.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "volume", "cylinder", "inverse operations", "rounding"]
+    },
+    {
+      "ref": "cl10-circle-radius-two",
+      "type": "numeric",
+      "stem_md": "The circular end of a cylinder has an area of $15$ m$^2$. Work out the radius of the circle in m, correct to two decimal places. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 2.19,
+        "units": ["m"],
+        "decimal_places": 2
+      },
+      "solution_md": "Area of circle $= \\pi r^2$, so $r^2 = 15 \\div \\pi = 4.774...$. Take the square root: $r = 2.185...$, which is $2.19$ m to two decimal places.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "volume", "cylinder", "inverse operations", "rounding"]
+    },
+    {
+      "ref": "cl11-circle-radius-three",
+      "type": "numeric",
+      "stem_md": "The circular end of a cylinder has an area of $90$ mm$^2$. Work out the radius of the circle in mm, correct to two decimal places. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 5.35,
+        "units": ["mm"],
+        "decimal_places": 2
+      },
+      "solution_md": "Area of circle $= \\pi r^2$, so $r^2 = 90 \\div \\pi = 28.647...$. Take the square root: $r = 5.352...$, which is $5.35$ mm to two decimal places.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "volume", "cylinder", "inverse operations", "rounding"]
+    },
+    {
+      "ref": "cl12-mixed",
+      "type": "numeric",
+      "stem_md": "A metal rod is a cylinder with radius $6$ mm and height $4$ cm. Omar writes: $V = \\pi \\times 6^2 \\times 4 = 452.4$ cm$^3$. Find the mistake and work out the correct volume in cm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 4.5,
         "units": ["cm^3"],
         "decimal_places": 1
       },
-      "solution_md": "$8$ mm $= 0.8$ cm. $V = \\pi \\times 0.8^2 \\times 25 = 16\\pi = 50.26...$, so $50.3$ cm$^3$.",
+      "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $6$ mm $= 0.6$ cm.\n\n$V = \\pi \\times 0.6^2 \\times 4 = 4.523...$, so the volume is $4.5$ cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "units", "cylinder"]
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
     },
     {
-      "ref": "e01-exact-volume",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $6$ cm and height $4$ cm. Find its volume in terms of $\\pi$.",
+      "ref": "cl13-mixed-two",
+      "type": "numeric",
+      "stem_md": "A lipstick is a cylinder with radius $8$ mm and height $5$ cm. Hana writes: $V = \\pi \\times 8^2 \\times 5 = 1005.3$ cm$^3$. Find the mistake and work out the correct volume in cm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
       "answer_key": {
-        "accepted": ["144pi"],
-        "units": ["cm^3"]
+        "value": 10.1,
+        "units": ["cm^3"],
+        "decimal_places": 1
       },
-      "solution_md": "$V = \\pi \\times 6^2 \\times 4 = \\pi \\times 36 \\times 4 = 144\\pi$ cm$^3$. Forgetting to square gives $24\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "cylinder", "in terms of pi"]
+      "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $8$ mm $= 0.8$ cm.\n\n$V = \\pi \\times 0.8^2 \\times 5 = 10.053...$, so the volume is $10.1$ cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
+    },
+    {
+      "ref": "cl14-mixed-three",
+      "type": "numeric",
+      "stem_md": "A candle is a cylinder with radius $9$ mm and height $7$ cm. Yassin writes: $V = \\pi \\times 9^2 \\times 7 = 1781.3$ cm$^3$. Find the mistake and work out the correct volume in cm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 17.8,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $9$ mm $= 0.9$ cm.\n\n$V = \\pi \\times 0.9^2 \\times 7 = 17.812...$, so the volume is $17.8$ cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
+    },
+    {
+      "ref": "cl15-space",
+      "type": "numeric",
+      "stem_md": "A vase is a cylinder with radius $7$ cm and height $16$ cm. Noha puts a solid cube with sides of $6$ cm inside, then pours in $1.8$ litres of water, which covers the cube. How much space is left, in cm$^3$, correct to the nearest whole number? Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 447,
+        "units": ["cm^3"],
+        "decimal_places": 0
+      },
+      "solution_md": "Volume of the cylinder $= \\pi \\times 7^2 \\times 16 = 2463.01$ cm$^3$ (to 2 d.p.). Volume of the cube $= 6^3 = 216$ cm$^3$.\n\n$1$ cm$^3 = 1$ mL, so $1.8$ litres $= 1800$ mL $= 1800$ cm$^3$.\n\nSpace left $= 2463.01 - 216 - 1800 = 447.01$, so $447$ cm$^3$. The water does not come over the top.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "problem solving", "capacity"]
+    },
+    {
+      "ref": "cl16-space-two",
+      "type": "numeric",
+      "stem_md": "A pot is a cylinder with radius $8$ cm and height $15$ cm. Ahmed puts a solid cube with sides of $7$ cm inside, then pours in $2.4$ litres of water, which covers the cube. How much space is left, in cm$^3$, correct to the nearest whole number? Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 273,
+        "units": ["cm^3"],
+        "decimal_places": 0
+      },
+      "solution_md": "Volume of the cylinder $= \\pi \\times 8^2 \\times 15 = 3015.93$ cm$^3$ (to 2 d.p.). Volume of the cube $= 7^3 = 343$ cm$^3$.\n\n$1$ cm$^3 = 1$ mL, so $2.4$ litres $= 2400$ mL $= 2400$ cm$^3$.\n\nSpace left $= 3015.93 - 343 - 2400 = 272.93$, so $273$ cm$^3$. The water does not come over the top.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "problem solving", "capacity"]
+    },
+    {
+      "ref": "cl17-space-three",
+      "type": "numeric",
+      "stem_md": "A jug is a cylinder with radius $5$ cm and height $20$ cm. Aya puts a solid cube with sides of $5$ cm inside, then pours in $1.2$ litres of water, which covers the cube. How much space is left, in cm$^3$, correct to the nearest whole number? Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 246,
+        "units": ["cm^3"],
+        "decimal_places": 0
+      },
+      "solution_md": "Volume of the cylinder $= \\pi \\times 5^2 \\times 20 = 1570.80$ cm$^3$ (to 2 d.p.). Volume of the cube $= 5^3 = 125$ cm$^3$.\n\n$1$ cm$^3 = 1$ mL, so $1.2$ litres $= 1200$ mL $= 1200$ cm$^3$.\n\nSpace left $= 1570.80 - 125 - 1200 = 245.80$, so $246$ cm$^3$. The water does not come over the top.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "problem solving", "capacity"]
+    },
+    {
+      "ref": "x14-cl-volume",
+      "type": "numeric",
+      "stem_md": "A cylinder has a radius of $5.5$ cm and a height of $9$ cm. Work out its volume in cm$^3$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 855,
+        "units": ["cm^3"],
+        "sig_figs": 3
+      },
+      "solution_md": "$V = \\pi r^2 h = \\pi \\times 5.5^2 \\times 9 = 855.298...$, so the volume is $855$ cm$^3$. Remember to square the radius first.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "volume", "cylinder", "rounding"]
+    },
+    {
+      "ref": "x14-cl-volume-two",
+      "type": "numeric",
+      "stem_md": "A cylinder has a radius of $6.5$ cm and a height of $8$ cm. Work out its volume in cm$^3$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 1060,
+        "units": ["cm^3"],
+        "sig_figs": 3
+      },
+      "solution_md": "$V = \\pi r^2 h = \\pi \\times 6.5^2 \\times 8 = 1061.858...$, so the volume is $1060$ cm$^3$. Remember to square the radius first.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "volume", "cylinder", "rounding"]
+    },
+    {
+      "ref": "x14-cl-radius",
+      "type": "numeric",
+      "stem_md": "A cylinder has a volume of $800$ cm$^3$ and a height of $11$ cm. Work out its radius in cm, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 4.8,
+        "units": ["cm"],
+        "decimal_places": 1
+      },
+      "solution_md": "$800 = \\pi \\times r^2 \\times 11$, so $r^2 = 800 \\div (\\pi \\times 11) = 23.149...$.\n\nTake the square root: $r = 4.811...$, which is $4.8$ cm to one decimal place. The answer $23.1$ stops at $r^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"]
+    },
+    {
+      "ref": "x14-cl-radius-two",
+      "type": "numeric",
+      "stem_md": "A cylinder has a volume of $620$ cm$^3$ and a height of $9$ cm. Work out its radius in cm, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 4.7,
+        "units": ["cm"],
+        "decimal_places": 1
+      },
+      "solution_md": "$620 = \\pi \\times r^2 \\times 9$, so $r^2 = 620 \\div (\\pi \\times 9) = 21.928...$.\n\nTake the square root: $r = 4.682...$, which is $4.7$ cm to one decimal place. The answer $21.9$ stops at $r^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"]
+    },
+    {
+      "ref": "x14-cl-mixed",
+      "type": "numeric",
+      "stem_md": "A pen is a cylinder with radius $7$ mm and height $6$ cm. Talia writes: $V = \\pi \\times 7^2 \\times 6 = 923.6$ cm$^3$. Find the mistake and work out the correct volume in cm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 9.2,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $7$ mm $= 0.7$ cm.\n\n$V = \\pi \\times 0.7^2 \\times 6 = 9.236...$, so the volume is $9.2$ cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
+    },
+    {
+      "ref": "x14-cl-mixed-two",
+      "type": "numeric",
+      "stem_md": "A whistle is a cylinder with radius $11$ mm and height $8$ cm. Mahmoud writes: $V = \\pi \\times 11^2 \\times 8 = 3041.1$ cm$^3$. Find the mistake and work out the correct volume in cm$^3$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 30.4,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $11$ mm $= 1.1$ cm.\n\n$V = \\pi \\times 1.1^2 \\times 8 = 30.410...$, so the volume is $30.4$ cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
+    },
+    {
+      "ref": "q02-rounded-volume",
+      "type": "numeric",
+      "stem_md": "A cylinder has radius $4$ cm and height $7$ cm. Find its volume, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 351.9,
+        "units": ["cm^3"],
+        "decimal_places": 1
+      },
+      "solution_md": "$V = \\pi \\times 4^2 \\times 7 = 112\\pi = 351.858...$, which is $351.9$ cm$^3$ to one decimal place. Using $3.14$ for $\\pi$ gives $351.7$, which is not accurate enough.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "fluency", "cylinder", "rounding"]
     },
     {
       "ref": "e02-rounded-volume",
@@ -394,20 +676,6 @@
       "tags": ["level-1", "fluency", "cylinder", "rounding"]
     },
     {
-      "ref": "e07-tank-litres",
-      "type": "numeric",
-      "stem_md": "A cylindrical water tank has radius $30$ cm and height $50$ cm. How many litres does it hold when full? Give your answer correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 141.4,
-        "units": ["litres"],
-        "decimal_places": 1
-      },
-      "solution_md": "$V = \\pi \\times 30^2 \\times 50 = 45\\,000\\pi = 141\\,371.6...$ cm$^3$. Divide by $1000$ for litres: $141.37...$, so $141.4$ litres. Multiplying by $1000$ instead gives a number far too big.",
-      "marks": 3,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "context", "litres", "cylinder"]
-    },
-    {
       "ref": "e08-missing-height",
       "type": "numeric",
       "stem_md": "A cylinder has volume $800$ cm$^3$ and radius $6$ cm. Find its height, correct to one decimal place. Use the $\\pi$ key on your calculator.",
@@ -422,6 +690,20 @@
       "tags": ["level-2", "missing length", "cylinder", "rounding"]
     },
     {
+      "ref": "x14-cy-height",
+      "type": "numeric",
+      "stem_md": "A cylinder has volume $1200$ cm$^3$ and radius $7$ cm. Find its height in cm, correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 7.8,
+        "units": ["cm"],
+        "decimal_places": 1
+      },
+      "solution_md": "$1200 = \\pi \\times 7^2 \\times h$, so $h = 1200 \\div (49\\pi) = 7.795\\ldots$\n\nThe height is **$7.8$** cm, correct to one decimal place.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
+    },
+    {
       "ref": "e09-mixed-units",
       "type": "numeric",
       "stem_md": "A cylinder has radius $2$ cm and height $45$ mm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
@@ -434,36 +716,6 @@
       "marks": 2,
       "calculator": true,
       "tags": ["level-2", "multi-step", "units", "cylinder"]
-    },
-    {
-      "ref": "e10-can-or-box",
-      "type": "mcq",
-      "stem_md": "A can is a cylinder with radius $4$ cm and height $9$ cm. A box is a cuboid $10$ cm by $7$ cm by $6$ cm. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The box holds about $32$ cm$^3$ more."
-        },
-        {
-          "id": "b",
-          "text_md": "They hold the same."
-        },
-        {
-          "id": "c",
-          "text_md": "The can holds about $32$ cm$^3$ more."
-        },
-        {
-          "id": "d",
-          "text_md": "The can holds about $1390$ cm$^3$ more."
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "Can: $\\pi \\times 4^2 \\times 9 = 144\\pi = 452.4$ cm$^3$. Box: $10 \\times 7 \\times 6 = 420$ cm$^3$. The can holds $452.4 - 420 = 32.4$, about $32$ cm$^3$ more. Using the can's diameter, $8$, as the radius would give about $1390$ more, which is wrong.",
-      "marks": 1,
-      "calculator": true,
-      "tags": ["level-3", "problem solving", "compare", "cylinder"]
     },
     {
       "ref": "e11-radius-from-volume",
@@ -494,63 +746,6 @@
       "tags": ["level-3", "problem solving", "context", "cylinder"]
     },
     {
-      "ref": "e13-diameter-mistake",
-      "type": "mcq",
-      "stem_md": "A cylinder has diameter $12$ cm and height $5$ cm. Bassel writes $V = \\pi \\times 12^2 \\times 5 = 720\\pi$ cm$^3$. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Bassel is right."
-        },
-        {
-          "id": "b",
-          "text_md": "He should halve his answer: $360\\pi$ cm$^3$."
-        },
-        {
-          "id": "c",
-          "text_md": "He should not square: $60\\pi$ cm$^3$."
-        },
-        {
-          "id": "d",
-          "text_md": "He should use the radius $6$ cm: $180\\pi$ cm$^3$."
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      },
-      "solution_md": "$12$ cm is the diameter, so $r = 6$ cm and $V = \\pi \\times 6^2 \\times 5 = 180\\pi$ cm$^3$. Bassel's answer is four times too big, not twice, because the radius is squared: halving it gives $360\\pi$, still wrong.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "find the mistake", "diameter", "cylinder"]
-    },
-    {
-      "ref": "e14-round-or-square-tin",
-      "type": "numeric",
-      "stem_md": "A round cake tin is a cylinder with diameter $20$ cm and depth $5$ cm. A square cake tin is $18$ cm by $18$ cm and $5$ cm deep. How many cm$^3$ more does the square tin hold? Give your answer to the nearest whole number. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 49,
-        "units": ["cm^3"],
-        "decimal_places": 0
-      },
-      "solution_md": "Round tin: $r = 10$ cm, $V = \\pi \\times 10^2 \\times 5 = 500\\pi = 1570.79...$ cm$^3$. Square tin: $18 \\times 18 \\times 5 = 1620$ cm$^3$. Difference: $1620 - 1570.79... = 49.2...$, so $49$ cm$^3$.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "compare", "cylinder"]
-    },
-    {
-      "ref": "e15-exact-from-diameter",
-      "type": "exact",
-      "stem_md": "A cylinder has a diameter of $10$ cm and a height of $7$ cm. Find its volume in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["175pi"],
-        "units": ["cm^3"]
-      },
-      "solution_md": "$r = 10 \\div 2 = 5$ cm. $V = \\pi \\times 5^2 \\times 7 = 175\\pi$ cm$^3$. Using $10$ as the radius gives $700\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "cylinder", "diameter", "in terms of pi"]
-    },
-    {
       "ref": "e16-area-times-height",
       "type": "numeric",
       "stem_md": "The circular end of a cylinder has an area of $28$ cm$^2$. The cylinder is $9$ cm high. Find its volume in cm$^3$.",
@@ -564,97 +759,14 @@
       "tags": ["level-1", "fluency", "cylinder"]
     },
     {
-      "ref": "e17-half-full-tank",
+      "ref": "x14-cy-area-times-height",
       "type": "numeric",
-      "stem_md": "A cylindrical tank has radius $50$ cm and height $80$ cm. It is half full of water. How many litres of water are in it? Give your answer correct to one decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "The circular end of a cylinder has an area of $35$ cm$^2$. The cylinder is $6$ cm high. Find its volume in cm$^3$.",
       "answer_key": {
-        "value": 314.2,
-        "units": ["litres"],
-        "decimal_places": 1
-      },
-      "solution_md": "Full: $\\pi \\times 50^2 \\times 80 = 200\\,000\\pi$ cm$^3$. Half: $100\\,000\\pi = 314\\,159.2...$ cm$^3$. Divide by $1000$: $314.159...$, so $314.2$ litres.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "context", "litres", "cylinder"]
-    },
-    {
-      "ref": "cy13-exact-two",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $3$ cm and a height of $8$ cm. Find its volume in terms of $\\pi$, in cm$^3$.",
-      "answer_key": {
-        "accepted": ["72pi"],
+        "value": 210,
         "units": ["cm^3"]
       },
-      "solution_md": "$V = \\pi r^2 h$: $\\pi \\times 3^2 \\times 8 = \\pi \\times 9 \\times 8 = 72\\pi$.\n\nThe volume is **$72\\pi$** cm$^3$. Doubling the radius instead of squaring it gives $48\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "exact", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy01-exact",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $5$ cm and a height of $2$ cm. Find its volume in terms of $\\pi$, in cm$^3$.",
-      "answer_key": {
-        "accepted": ["50pi"],
-        "units": ["cm^3"]
-      },
-      "solution_md": "$V = \\pi r^2 h$: $\\pi \\times 5^2 \\times 2 = \\pi \\times 25 \\times 2 = 50\\pi$.\n\nThe volume is **$50\\pi$** cm$^3$. Doubling the radius instead of squaring it gives $20\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "exact", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy02-exact-diameter",
-      "type": "exact",
-      "stem_md": "A cylinder has a diameter of $6$ cm and a height of $4$ cm. Find its volume in terms of $\\pi$, in cm$^3$.",
-      "answer_key": {
-        "accepted": ["36pi"],
-        "units": ["cm^3"]
-      },
-      "solution_md": "The radius is half the diameter: $6 \\div 2 = 3$ cm. $V = \\pi r^2 h$: $\\pi \\times 3^2 \\times 4 = \\pi \\times 9 \\times 4 = 36\\pi$.\n\nThe volume is **$36\\pi$** cm$^3$. Using the diameter as the radius gives $144\\pi$, four times too big.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "exact", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy03-exact-diameter-two",
-      "type": "exact",
-      "stem_md": "A cylinder has a diameter of $2$ cm and a height of $15$ cm. Find its volume in terms of $\\pi$, in cm$^3$.",
-      "answer_key": {
-        "accepted": ["15pi"],
-        "units": ["cm^3"]
-      },
-      "solution_md": "The radius is half the diameter: $2 \\div 2 = 1$ cm. $V = \\pi r^2 h$: $\\pi \\times 1^2 \\times 15 = \\pi \\times 1 \\times 15 = 15\\pi$.\n\nThe volume is **$15\\pi$** cm$^3$. Using the diameter as the radius gives $60\\pi$, four times too big.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "exact", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy04-in-words",
-      "type": "mcq",
-      "stem_md": "Which describes the volume of a cylinder?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The circumference of the circle times the height"
-        },
-        {
-          "id": "b",
-          "text_md": "The area of the circle times the height"
-        },
-        {
-          "id": "c",
-          "text_md": "The diameter times the height"
-        },
-        {
-          "id": "d",
-          "text_md": "Half the area of the circle times the height"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A cylinder has the same circle all along its height, like a prism, so its volume is **the area of the circle times the height**: ${\\pi r^2 \\times h}$. The circumference times the height is the curved surface area.",
+      "solution_md": "Volume $=$ area of the circle $\\times$ height: $35 \\times 6 = 210$, so **$210$** cm$^3$. The area already includes $\\pi$, so it is not used again.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "volume", "cylinder"]
@@ -688,275 +800,33 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy14-rounded-two",
-      "type": "numeric",
-      "stem_md": "A cylinder has radius $6$ cm and height $5$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 565.5,
-        "units": ["cm^3"],
-        "decimal_places": 1
-      },
-      "solution_md": "$V = \\pi \\times 6^2 \\times 5 = 180\\pi = 565.487\\ldots$\n\nCorrect to one decimal place: **$565.5$** cm$^3$.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy06-rounded",
-      "type": "numeric",
-      "stem_md": "A cylinder has radius $5$ cm and height $8$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 628.3,
-        "units": ["cm^3"],
-        "decimal_places": 1
-      },
-      "solution_md": "$V = \\pi \\times 5^2 \\times 8 = 200\\pi = 628.319\\ldots$\n\nCorrect to one decimal place: **$628.3$** cm$^3$.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy07-holds-more",
-      "type": "mcq",
-      "stem_md": "Cylinder A has radius $3$ cm and height $4$ cm. Cylinder B has radius $2$ cm and height $10$ cm. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A and B hold the same."
-        },
-        {
-          "id": "b",
-          "text_md": "A holds more."
-        },
-        {
-          "id": "c",
-          "text_md": "B holds more."
-        },
-        {
-          "id": "d",
-          "text_md": "You cannot tell without a calculator."
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "In terms of $\\pi$: A is $\\pi \\times 3^2 \\times 4 = 36\\pi$ and B is $\\pi \\times 2^2 \\times 10 = 40\\pi$ cm$^3$.\n\nSo **B holds more**. No calculator is needed: compare the numbers in front of $\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "compare", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy08-holds-same",
-      "type": "mcq",
-      "stem_md": "Cylinder A has radius $4$ cm and height $3$ cm. Cylinder B has radius $2$ cm and height $12$ cm. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A and B hold the same."
-        },
-        {
-          "id": "b",
-          "text_md": "A holds more."
-        },
-        {
-          "id": "c",
-          "text_md": "B holds more."
-        },
-        {
-          "id": "d",
-          "text_md": "You cannot tell without a calculator."
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "In terms of $\\pi$: A is $\\pi \\times 4^2 \\times 3 = 48\\pi$ and B is $\\pi \\times 2^2 \\times 12 = 48\\pi$ cm$^3$.\n\nSo **A and B hold the same**. No calculator is needed: compare the numbers in front of $\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "compare", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy15-height-two",
-      "type": "numeric",
-      "stem_md": "A cylinder has volume $750$ cm$^3$ and radius $6$ cm. Find its height in cm, correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 6.6,
-        "units": ["cm"],
-        "decimal_places": 1
-      },
-      "solution_md": "$750 = \\pi \\times 6^2 \\times h$, so $h = 750 \\div (36\\pi) = 6.631\\ldots$\n\nThe height is **$6.6$** cm, correct to one decimal place.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy09-height",
-      "type": "numeric",
-      "stem_md": "A cylinder has volume $1000$ cm$^3$ and radius $5$ cm. Find its height in cm, correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 12.7,
-        "units": ["cm"],
-        "decimal_places": 1
-      },
-      "solution_md": "$1000 = \\pi \\times 5^2 \\times h$, so $h = 1000 \\div (25\\pi) = 12.732\\ldots$\n\nThe height is **$12.7$** cm, correct to one decimal place.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy10-pin",
-      "type": "numeric",
-      "stem_md": "A metal pin is a cylinder with radius $5$ mm and length $20$ cm. Find its volume in cm$^3$, correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 15.7,
-        "units": ["cm^3"],
-        "decimal_places": 1
-      },
-      "solution_md": "Change the radius to centimetres first: $5$ mm $= 0.5$ cm.\n\n$V = \\pi \\times 0.5^2 \\times 20 = 15.708\\ldots$, so **$15.7$** cm$^3$. Using $5$ with $20$ cm mixes units and gives a volume $100$ times too big.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "units", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy11-bucket",
-      "type": "numeric",
-      "stem_md": "A bucket is a cylinder with radius $10$ cm and height $25$ cm. How many litres does it hold when full? Give your answer correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 7.9,
-        "units": ["litres"],
-        "decimal_places": 1
-      },
-      "solution_md": "$V = \\pi \\times 10^2 \\times 25 = 7853.98\\ldots$ cm$^3$.\n\n$1000$ cm$^3$ $=$ $1$ litre, so divide by $1000$: **$7.9$ litres**, correct to one decimal place.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "litres", "context", "volume", "cylinder"]
-    },
-    {
-      "ref": "cy12-vase",
-      "type": "numeric",
-      "stem_md": "A tall vase is a cylinder with radius $5$ cm and height $30$ cm. How many litres does it hold when full? Give your answer correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 2.4,
-        "units": ["litres"],
-        "decimal_places": 1
-      },
-      "solution_md": "$V = \\pi \\times 5^2 \\times 30 = 2356.19\\ldots$ cm$^3$.\n\n$1000$ cm$^3$ $=$ $1$ litre, so divide by $1000$: **$2.4$ litres**, correct to one decimal place.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "litres", "context", "volume", "cylinder"]
-    },
-    {
-      "ref": "x14-cy-exact",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $5$ cm and a height of $3$ cm. Find its volume in terms of $\\pi$, in cm$^3$.",
-      "answer_key": {
-        "accepted": ["75pi"],
-        "units": ["cm^3"]
-      },
-      "solution_md": "$V = \\pi r^2 h$: $\\pi \\times 5^2 \\times 3 = \\pi \\times 25 \\times 3 = 75\\pi$.\n\nThe volume is **$75\\pi$** cm$^3$. Doubling the radius instead of squaring it gives $30\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "exact", "volume", "cylinder"]
-    },
-    {
-      "ref": "x14-cy-diameter-mistake",
-      "type": "mcq",
-      "stem_md": "A cylinder has diameter $8$ cm and height $6$ cm. Mona writes $V = \\pi \\times 8^2 \\times 6 = 384\\pi$ cm$^3$. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Mona is right."
-        },
-        {
-          "id": "b",
-          "text_md": "She should use the radius $4$ cm: $96\\pi$ cm$^3$."
-        },
-        {
-          "id": "c",
-          "text_md": "She should halve her answer: $192\\pi$ cm$^3$."
-        },
-        {
-          "id": "d",
-          "text_md": "She should not square: $48\\pi$ cm$^3$."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "The formula uses the **radius**: $8 \\div 2 = 4$ cm. $\\pi \\times 4^2 \\times 6 = 96\\pi$ cm$^3$. Using the diameter makes the answer four times too big, not twice.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "find the mistake", "volume", "cylinder"]
-    },
-    {
-      "ref": "x14-cy-height",
-      "type": "numeric",
-      "stem_md": "A cylinder has volume $1200$ cm$^3$ and radius $7$ cm. Find its height in cm, correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 7.8,
-        "units": ["cm"],
-        "decimal_places": 1
-      },
-      "solution_md": "$1200 = \\pi \\times 7^2 \\times h$, so $h = 1200 \\div (49\\pi) = 7.795\\ldots$\n\nThe height is **$7.8$** cm, correct to one decimal place.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
-    },
-    {
-      "ref": "x14-cy-tank",
-      "type": "numeric",
-      "stem_md": "A water tank is a cylinder with radius $40$ cm and height $60$ cm. How many litres does it hold when full? Give your answer correct to one decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 301.6,
-        "units": ["litres"],
-        "decimal_places": 1
-      },
-      "solution_md": "$V = \\pi \\times 40^2 \\times 60 = 301592.89\\ldots$ cm$^3$.\n\n$1000$ cm$^3$ $=$ $1$ litre, so divide by $1000$: **$301.6$ litres**, correct to one decimal place.",
-      "marks": 3,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "litres", "context", "volume", "cylinder"]
-    },
-    {
-      "ref": "x14-cy-area-times-height",
-      "type": "numeric",
-      "stem_md": "The circular end of a cylinder has an area of $35$ cm$^2$. The cylinder is $6$ cm high. Find its volume in cm$^3$.",
-      "answer_key": {
-        "value": 210,
-        "units": ["cm^3"]
-      },
-      "solution_md": "Volume $=$ area of the circle $\\times$ height: $35 \\times 6 = 210$, so **$210$** cm$^3$. The area already includes $\\pi$, so it is not used again.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "cylinder"]
     }
   ],
   "quiz": {
     "title": "Volume of a cylinder: quiz",
     "questions": [
       {
-        "ref": "cy13-exact-two",
+        "ref": "cy14-rounded-two",
         "slot": 1
       },
       {
-        "ref": "s01-exact-volume",
+        "ref": "cy06-rounded",
         "slot": 1
       },
       {
-        "ref": "cy01-exact",
+        "ref": "cl01-volume",
         "slot": 1
       },
       {
-        "ref": "q09-exact-from-diameter",
+        "ref": "q04-from-diameter",
         "slot": 2
       },
       {
-        "ref": "cy02-exact-diameter",
+        "ref": "cl02-diameter",
         "slot": 2
       },
       {
-        "ref": "cy03-exact-diameter-two",
+        "ref": "cl03-diameter-two",
         "slot": 2
       },
       {
@@ -968,31 +838,31 @@
         "slot": 3
       },
       {
-        "ref": "cy05-which-calc",
+        "ref": "q05-why-it-works",
         "slot": 3
       },
       {
-        "ref": "cy14-rounded-two",
+        "ref": "cl04-mm",
         "slot": 4
       },
       {
-        "ref": "q04-from-diameter",
+        "ref": "cl05-m",
         "slot": 4
       },
       {
-        "ref": "cy06-rounded",
+        "ref": "cl06-mm-two",
         "slot": 4
       },
       {
-        "ref": "q10-which-holds-more",
+        "ref": "q07-mm-and-cm",
         "slot": 5
       },
       {
-        "ref": "cy07-holds-more",
+        "ref": "s03-rod-mm",
         "slot": 5
       },
       {
-        "ref": "cy08-holds-same",
+        "ref": "cy10-pin",
         "slot": 5
       },
       {
@@ -1008,28 +878,52 @@
         "slot": 6
       },
       {
-        "ref": "q07-mm-and-cm",
+        "ref": "q12-radius-from-volume",
         "slot": 7
       },
       {
-        "ref": "s03-rod-mm",
+        "ref": "cl07-radius",
         "slot": 7
       },
       {
-        "ref": "cy10-pin",
+        "ref": "cl08-radius-two",
         "slot": 7
       },
       {
-        "ref": "q06-jug-litres",
+        "ref": "cl09-circle-radius",
         "slot": 8
       },
       {
-        "ref": "cy11-bucket",
+        "ref": "cl10-circle-radius-two",
         "slot": 8
       },
       {
-        "ref": "cy12-vase",
+        "ref": "cl11-circle-radius-three",
         "slot": 8
+      },
+      {
+        "ref": "cl12-mixed",
+        "slot": 9
+      },
+      {
+        "ref": "cl13-mixed-two",
+        "slot": 9
+      },
+      {
+        "ref": "cl14-mixed-three",
+        "slot": 9
+      },
+      {
+        "ref": "cl15-space",
+        "slot": 10
+      },
+      {
+        "ref": "cl16-space-two",
+        "slot": 10
+      },
+      {
+        "ref": "cl17-space-three",
+        "slot": 10
       }
     ]
   }

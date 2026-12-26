@@ -1,19 +1,163 @@
 {
-  "q12-cube-planes": {
+  "ps24-what-is": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ps25-line-or-plane": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ps26-diagonal-cut": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
-  "q14-sq-pyramid-planes": {
-    "right": ["4", "4 planes", "4 planes of symmetry", "4planes", "4planes of symmetry"],
-    "wrong": ["2", "5", "8", "4 lines of symmetry"]
+  "ps27-cuboid": {
+    "right": ["3", "3 planes"],
+    "wrong": ["6", "9"]
   },
-  "q18-eleven-sided-prism-planes": {
-    "right": ["12", "12 planes", "12 planes of symmetry"],
-    "wrong": ["11", "13", "22", "2"]
+  "ps28-cuboid-two": {
+    "right": ["3", "3 planes"],
+    "wrong": ["6", "9"]
+  },
+  "ps29-cuboid-three": {
+    "right": ["3", "3 planes"],
+    "wrong": ["6", "9"]
+  },
+  "ps30-cube-total": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ps31-cube-edges": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ps32-cube-vertices": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ps01-seven-sided-prism": {
+    "right": ["8", "8 planes", "8 planes of symmetry", "8planes", "8planes of symmetry"],
+    "wrong": ["7", "14", "8 lines of symmetry"]
+  },
+  "ps34-fifteen": {
+    "right": ["16", "16 planes"],
+    "wrong": ["15", "30"]
+  },
+  "ps35-thirteen": {
+    "right": ["14", "14 planes"],
+    "wrong": ["13", "26"]
+  },
+  "ps36-pentagon": {
+    "right": ["6", "6 planes"],
+    "wrong": ["5"]
+  },
+  "ps37-hexagon": {
+    "right": ["7", "7 planes"],
+    "wrong": ["6"]
+  },
+  "ps38-octagon": {
+    "right": ["9", "9 planes"],
+    "wrong": ["8"]
+  },
+  "ps39-reverse": {
+    "right": ["8", "8 sides"],
+    "wrong": ["9", "10"]
+  },
+  "ps40-reverse-two": {
+    "right": ["11", "11 sides"],
+    "wrong": ["12", "13"]
+  },
+  "ps41-reverse-three": {
+    "right": ["18", "18 sides"],
+    "wrong": ["19", "20"]
+  },
+  "ps42-why-plus-one": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ps43-why-lines": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ps44-why-triangle": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ps45-describe-step": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ps46-describe-flat": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ps47-describe-sofa": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ps48-letter-t": {
+    "right": ["2", "2 planes"],
+    "wrong": ["1", "3"]
+  },
+  "ps49-letter-h": {
+    "right": ["3", "3 planes"],
+    "wrong": ["2", "4"]
+  },
+  "ps50-letter-e": {
+    "right": ["2", "2 planes"],
+    "wrong": ["1", "3"]
+  },
+  "ps51-cylinder-many": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ps52-cylinder-across": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ps53-cylinder-why": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
   "e15-cuboid-planes": {
     "right": ["3", "3 planes", "3 planes of symmetry", "3planes", "3planes of symmetry"],
     "wrong": ["9", "6", "4", "3 lines of symmetry"]
+  },
+  "x14-ps-cuboid-three": {
+    "right": ["3", "3 planes", "3 planes of symmetry", "3planes", "3planes of symmetry"],
+    "wrong": ["6", "9", "3 lines of symmetry"]
+  },
+  "x14-ps-nine": {
+    "right": ["10", "10 planes"],
+    "wrong": ["9", "18"]
+  },
+  "x14-ps-twenty-sided-prism": {
+    "right": ["21", "21 planes", "21 planes of symmetry", "21planes", "21planes of symmetry"],
+    "wrong": ["20", "40", "21 lines of symmetry"]
+  },
+  "x14-ps-letter-m": {
+    "right": ["2", "2 planes"],
+    "wrong": ["1", "3"]
+  },
+  "x14-ps-letter-i": {
+    "right": ["3", "3 planes"],
+    "wrong": ["2", "4"]
+  },
+  "x14-ps-describe": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "x14-ps-describe-two": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "q12-cube-planes": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "q18-eleven-sided-prism-planes": {
+    "right": ["12", "12 planes", "12 planes of symmetry"],
+    "wrong": ["11", "13", "22", "2"]
   },
   "e24-nine-sided-prism-planes": {
     "right": ["10", "10 planes", "10 planes of symmetry", "10planes", "10planes of symmetry"],
@@ -23,30 +167,6 @@
     "right": ["d"],
     "wrong": ["a", "b", "c"]
   },
-  "ps22-ten-sided-prism": {
-    "right": ["11", "11 planes", "11 planes of symmetry", "11planes", "11planes of symmetry"],
-    "wrong": ["10", "20", "11 lines of symmetry"]
-  },
-  "ps01-seven-sided-prism": {
-    "right": ["8", "8 planes", "8 planes of symmetry", "8planes", "8planes of symmetry"],
-    "wrong": ["7", "14", "8 lines of symmetry"]
-  },
-  "ps02-twelve-sided-prism": {
-    "right": ["13", "13 planes", "13 planes of symmetry", "13planes", "13planes of symmetry"],
-    "wrong": ["12", "24", "13 lines of symmetry"]
-  },
-  "ps03-hexagon-pyramid": {
-    "right": ["6", "6 planes", "6 planes of symmetry", "6planes", "6planes of symmetry"],
-    "wrong": ["7", "12", "6 lines of symmetry"]
-  },
-  "ps04-pentagon-pyramid": {
-    "right": ["5", "5 planes", "5 planes of symmetry", "5planes", "5planes of symmetry"],
-    "wrong": ["6", "10", "5 lines of symmetry"]
-  },
-  "ps23-cuboid-square-two": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
   "ps05-cuboid-three": {
     "right": ["a"],
     "wrong": ["b", "c", "d"]
@@ -55,41 +175,13 @@
     "right": ["c"],
     "wrong": ["a", "b", "d"]
   },
-  "ps07-infinite": {
+  "ps23-cuboid-square-two": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
-  },
-  "ps08-cone": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
-  "ps09-sphere": {
-    "right": ["d"],
-    "wrong": ["a", "b", "c"]
-  },
-  "ps10-isosceles-prism": {
-    "right": ["2", "2 planes", "2 planes of symmetry", "2planes", "2planes of symmetry"],
-    "wrong": ["1", "4", "2 lines of symmetry"]
-  },
-  "ps11-rhombus-prism": {
-    "right": ["3", "3 planes", "3 planes of symmetry", "3planes", "3planes of symmetry"],
-    "wrong": ["2", "4", "3 lines of symmetry"]
-  },
-  "ps12-trapezium-prism": {
-    "right": ["2", "2 planes", "2 planes of symmetry", "2planes", "2planes of symmetry"],
-    "wrong": ["1", "4", "2 lines of symmetry"]
-  },
-  "ps13-what-is": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
   },
   "ps14-equal-not-enough": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
-  },
-  "ps15-which-cut": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
   },
   "ps16-cube-cuboid": {
     "right": [
@@ -115,136 +207,16 @@
       "6 lines of symmetry"
     ]
   },
-  "ps17-prism-pyramid": {
-    "right": [
-      "3",
-      "3 more",
-      "3 more planes",
-      "3 planes more",
-      "3 planes",
-      "3 planes of symmetry",
-      "3 more planes of symmetry",
-      "3 planes of symmetry more",
-      "3 more plane of symmetry",
-      "3planes",
-      "3planes of symmetry"
-    ],
-    "wrong": [
-      "7",
-      "4",
-      "11",
-      "3 fewer planes of symmetry",
-      "3 planes fewer",
-      "3 fewer",
-      "3 lines of symmetry"
-    ]
-  },
-  "ps18-pentagon-pair": {
-    "right": [
-      "1",
-      "1 more",
-      "1 more planes",
-      "1 planes more",
-      "1 planes",
-      "1 planes of symmetry",
-      "1 more planes of symmetry",
-      "1 planes of symmetry more",
-      "1 more plane of symmetry",
-      "1planes",
-      "1planes of symmetry"
-    ],
-    "wrong": [
-      "6",
-      "5",
-      "11",
-      "1 fewer planes of symmetry",
-      "1 planes fewer",
-      "1 fewer",
-      "1 lines of symmetry"
-    ]
-  },
   "ps19-vertical-hexagon": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
-  },
-  "ps20-horizontal-pyramid": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
   },
   "ps21-horizontal-cuboid": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
-  "x14-ps-cuboid-three": {
-    "right": ["3", "3 planes", "3 planes of symmetry", "3planes", "3planes of symmetry"],
-    "wrong": ["6", "9", "3 lines of symmetry"]
-  },
-  "x14-ps-twenty-sided-prism": {
-    "right": ["21", "21 planes", "21 planes of symmetry", "21planes", "21planes of symmetry"],
-    "wrong": ["20", "40", "21 lines of symmetry"]
-  },
-  "x14-ps-kite-prism": {
-    "right": ["2", "2 planes", "2 planes of symmetry", "2planes", "2planes of symmetry"],
-    "wrong": ["1", "4", "2 lines of symmetry"]
-  },
   "x14-ps-rectangle-prism": {
     "right": ["3", "3 planes", "3 planes of symmetry", "3planes", "3planes of symmetry"],
     "wrong": ["2", "4", "3 lines of symmetry"]
-  },
-  "x14-ps-octagon-pyramid": {
-    "right": ["8", "8 planes", "8 planes of symmetry", "8planes", "8planes of symmetry"],
-    "wrong": ["9", "16", "8 lines of symmetry"]
-  },
-  "x14-ps-triangle-pyramid": {
-    "right": ["3", "3 planes", "3 planes of symmetry", "3planes", "3planes of symmetry"],
-    "wrong": ["4", "6", "3 lines of symmetry"]
-  },
-  "x14-ps-cube-pyramid": {
-    "right": [
-      "5",
-      "5 more",
-      "5 more planes",
-      "5 planes more",
-      "5 planes",
-      "5 planes of symmetry",
-      "5 more planes of symmetry",
-      "5 planes of symmetry more",
-      "5 more plane of symmetry",
-      "5planes",
-      "5planes of symmetry"
-    ],
-    "wrong": [
-      "9",
-      "4",
-      "13",
-      "5 fewer planes of symmetry",
-      "5 planes fewer",
-      "5 fewer",
-      "5 lines of symmetry"
-    ]
-  },
-  "x14-ps-triangle-cuboid": {
-    "right": [
-      "1",
-      "1 more",
-      "1 more planes",
-      "1 planes more",
-      "1 planes",
-      "1 planes of symmetry",
-      "1 more planes of symmetry",
-      "1 planes of symmetry more",
-      "1 more plane of symmetry",
-      "1planes",
-      "1planes of symmetry"
-    ],
-    "wrong": [
-      "4",
-      "3",
-      "7",
-      "1 fewer planes of symmetry",
-      "1 planes fewer",
-      "1 fewer",
-      "1 lines of symmetry"
-    ]
   }
 }

@@ -1,0 +1,702 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Surface area of a triangular prism",
+    "summary": "Find a missing side with Pythagoras' theorem, then the surface area of a triangular prism.",
+    "notes_md": "## Remember\n\nA triangular prism has **two triangles** and **three rectangles**. Add the areas of all five faces.\n\n$$a^2 + b^2 = c^2$$\n\n## Key points\n\n- Right-angled end with a side missing? Find it first with Pythagoras' theorem.\n- The hypotenuse $c$ is the longest side, opposite the right angle.\n- Each rectangle is as long as the prism and as wide as one side of the triangle.\n- Surface area is in cm² or m².\n\n## Example\n\nEnds with sides $3$, $4$ and hypotenuse ${\\sqrt{3^2 + 4^2} = 5\\text{ cm}}$; length ${10\\text{ cm}}$.\n\n${2 \\times 6 + 30 + 40 + 50 = 132\\text{ cm}^2}$\n\n## Watch out\n\nThe sloping rectangle is easy to forget, because its width is often not on the diagram.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Sides $3$ and $4$, length $10$: ${2 \\times 6 + 30 + 40 = 82\\text{ cm}^2}$.",
+        "why_md": "The sloping rectangle, ${5 \\times 10}$, was left out.",
+        "right_md": "${82 + 50 = 132\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Sides $3$ and $4$, so the hypotenuse is ${3 + 4 = 7}$.",
+        "why_md": "Add the squares, then take the square root.",
+        "right_md": "${\\sqrt{9 + 16} = 5\\text{ cm}}$"
+      },
+      {
+        "wrong_md": "Hypotenuse $17$, side $8$: the other side is ${\\sqrt{17^2 + 8^2}}$.",
+        "why_md": "The hypotenuse is the longest side, so subtract to find a shorter side.",
+        "right_md": "${\\sqrt{289 - 64} = 15}$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "tp01-missing-length",
+      "type": "mcq",
+      "stem_md": "The end of a prism is a right-angled triangle. You know the two sides at the right angle and the length of the prism. Which other length do you need for the surface area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The height of the prism above the table"
+        },
+        {
+          "id": "b",
+          "text_md": "The hypotenuse of the triangle"
+        },
+        {
+          "id": "c",
+          "text_md": "The perimeter of a rectangle"
+        },
+        {
+          "id": "d",
+          "text_md": "No other length"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The third rectangle is as wide as the sloping side of the triangle, **the hypotenuse**. Pythagoras' theorem gives it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp02-how-to-find",
+      "type": "mcq",
+      "stem_md": "You know the two shorter sides of a right-angled triangle, $a$ and $b$. How do you find the hypotenuse $c$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = a + b$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = a^2 + b^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = \\sqrt{a^2 + b^2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = \\sqrt{a + b}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Pythagoras' theorem says $a^2 + b^2 = c^2$. Take the square root to get $c$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp03-faces",
+      "type": "mcq",
+      "stem_md": "Which faces make up a triangular prism?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$ triangles and $3$ rectangles"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ triangles and $2$ rectangles"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$ triangle and $3$ rectangles"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ triangles and $1$ rectangle"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Two triangular ends, and one rectangle for each of the three sides of the triangle: $5$ faces.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "triangular prism", "net"]
+    },
+    {
+      "ref": "tp04-hyp",
+      "type": "numeric",
+      "stem_md": "The end of a prism is a right-angled triangle. The two sides that meet at the right angle are $8$ cm and $15$ cm. Work out the length of the hypotenuse in cm.",
+      "answer_key": {
+        "value": 17,
+        "units": ["cm"]
+      },
+      "solution_md": "By Pythagoras' theorem, the square of the hypotenuse is $8^2 + 15^2 = 64 + 225 = 289$.\n\n$\\sqrt{289} = 17$ cm. Adding the sides, $8 + 15 = 23$, is not the way.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp05-hyp-two",
+      "type": "numeric",
+      "stem_md": "The end of a prism is a right-angled triangle. The two sides that meet at the right angle are $7$ mm and $24$ mm. Work out the length of the hypotenuse in mm.",
+      "answer_key": {
+        "value": 25,
+        "units": ["mm"]
+      },
+      "solution_md": "By Pythagoras' theorem, the square of the hypotenuse is $7^2 + 24^2 = 49 + 576 = 625$.\n\n$\\sqrt{625} = 25$ mm. Adding the sides, $7 + 24 = 31$, is not the way.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp06-hyp-three",
+      "type": "numeric",
+      "stem_md": "The end of a prism is a right-angled triangle. The two sides that meet at the right angle are $12$ cm and $16$ cm. Work out the length of the hypotenuse in cm.",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm"]
+      },
+      "solution_md": "By Pythagoras' theorem, the square of the hypotenuse is $12^2 + 16^2 = 144 + 256 = 400$.\n\n$\\sqrt{400} = 20$ cm. Adding the sides, $12 + 16 = 28$, is not the way.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp07-side",
+      "type": "numeric",
+      "stem_md": "The end of a prism is a right-angled triangle. Its hypotenuse is $29$ cm and one shorter side is $20$ cm. Work out the length of the other shorter side in cm.",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm"]
+      },
+      "solution_md": "By Pythagoras' theorem, $20^2 +$ (missing side)$^2 = 29^2$. So (missing side)$^2 = 841 - 400 = 441$.\n\n$\\sqrt{441} = 21$ cm. Subtract, because the hypotenuse is the longest side.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp08-side-two",
+      "type": "numeric",
+      "stem_md": "The end of a prism is a right-angled triangle. Its hypotenuse is $25$ cm and one shorter side is $15$ cm. Work out the length of the other shorter side in cm.",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm"]
+      },
+      "solution_md": "By Pythagoras' theorem, $15^2 +$ (missing side)$^2 = 25^2$. So (missing side)$^2 = 625 - 225 = 400$.\n\n$\\sqrt{400} = 20$ cm. Subtract, because the hypotenuse is the longest side.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp09-side-three",
+      "type": "numeric",
+      "stem_md": "The end of a prism is a right-angled triangle. Its hypotenuse is $41$ mm and one shorter side is $9$ mm. Work out the length of the other shorter side in mm.",
+      "answer_key": {
+        "value": 40,
+        "units": ["mm"]
+      },
+      "solution_md": "By Pythagoras' theorem, $9^2 +$ (missing side)$^2 = 41^2$. So (missing side)$^2 = 1681 - 81 = 1600$.\n\n$\\sqrt{1600} = 40$ mm. Subtract, because the hypotenuse is the longest side.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp10-ends",
+      "type": "numeric",
+      "stem_md": "A triangular prism has two identical ends. Each end is a right-angled triangle whose two sides at the right angle are $7$ cm and $24$ cm. Work out the total area of the two ends in cm$^2$.",
+      "answer_key": {
+        "value": 168,
+        "units": ["cm^2"]
+      },
+      "solution_md": "One triangle: $\\frac{1}{2} \\times 7 \\times 24 = 84$ cm$^2$. Two ends: $2 \\times 84 = 168$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "triangular prism", "triangle"]
+    },
+    {
+      "ref": "tp11-ends-two",
+      "type": "numeric",
+      "stem_md": "A triangular prism has two identical ends. Each end is a right-angled triangle whose two sides at the right angle are $3$ m and $4$ m. Work out the total area of the two ends in m$^2$.",
+      "answer_key": {
+        "value": 12,
+        "units": ["m^2"]
+      },
+      "solution_md": "One triangle: $\\frac{1}{2} \\times 3 \\times 4 = 6$ m$^2$. Two ends: $2 \\times 6 = 12$ m$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "triangular prism", "triangle"]
+    },
+    {
+      "ref": "tp12-ends-three",
+      "type": "numeric",
+      "stem_md": "A triangular prism has two identical ends. Each end is a right-angled triangle whose two sides at the right angle are $9$ cm and $8$ cm. Work out the total area of the two ends in cm$^2$.",
+      "answer_key": {
+        "value": 72,
+        "units": ["cm^2"]
+      },
+      "solution_md": "One triangle: $\\frac{1}{2} \\times 9 \\times 8 = 36$ cm$^2$. Two ends: $2 \\times 36 = 72$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "triangular prism", "triangle"]
+    },
+    {
+      "ref": "tp13-rects",
+      "type": "numeric",
+      "stem_md": "The triangular end of a prism has sides $3$ cm, $4$ cm and $5$ cm. The prism is $9$ cm long. Work out the total area of its three rectangular faces in cm$^2$.",
+      "answer_key": {
+        "value": 108,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Each rectangle is $9$ cm long and as wide as one side of the triangle: $3 \\times 9 = 27$, $4 \\times 9 = 36$ and $5 \\times 9 = 45$.\n\nTotal $= 27 + 36 + 45 = 108$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "triangular prism", "net"]
+    },
+    {
+      "ref": "tp14-rects-two",
+      "type": "numeric",
+      "stem_md": "The triangular end of a prism has sides $8$ cm, $15$ cm and $17$ cm. The prism is $10$ cm long. Work out the total area of its three rectangular faces in cm$^2$.",
+      "answer_key": {
+        "value": 400,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Each rectangle is $10$ cm long and as wide as one side of the triangle: $8 \\times 10 = 80$, $15 \\times 10 = 150$ and $17 \\times 10 = 170$.\n\nTotal $= 80 + 150 + 170 = 400$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "triangular prism", "net"]
+    },
+    {
+      "ref": "tp15-rects-three",
+      "type": "numeric",
+      "stem_md": "The triangular end of a prism has sides $7$ mm, $24$ mm and $25$ mm. The prism is $5$ mm long. Work out the total area of its three rectangular faces in mm$^2$.",
+      "answer_key": {
+        "value": 280,
+        "units": ["mm^2"]
+      },
+      "solution_md": "Each rectangle is $5$ mm long and as wide as one side of the triangle: $7 \\times 5 = 35$, $24 \\times 5 = 120$ and $25 \\times 5 = 125$.\n\nTotal $= 35 + 120 + 125 = 280$ mm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "triangular prism", "net"]
+    },
+    {
+      "ref": "tp16-total",
+      "type": "numeric",
+      "stem_md": "A door wedge is a prism $12$ cm long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $8$ cm and $15$ cm. Work out the surface area of the prism in cm$^2$.",
+      "answer_key": {
+        "value": 600,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $8^2 + 15^2 = 289$, so the hypotenuse is $\\sqrt{289} = 17$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 8 \\times 15 = 120$ cm$^2$.\n\nThree rectangles, each $12$ cm long: $96 + 180 + 204 = 480$ cm$^2$.\n\nTotal $= 120 + 480 = 600$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp17-total-two",
+      "type": "numeric",
+      "stem_md": "A piece of cheese is a prism $7$ cm long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $3$ cm and $4$ cm. Work out the surface area of the prism in cm$^2$.",
+      "answer_key": {
+        "value": 96,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $3^2 + 4^2 = 25$, so the hypotenuse is $\\sqrt{25} = 5$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 3 \\times 4 = 12$ cm$^2$.\n\nThree rectangles, each $7$ cm long: $21 + 28 + 35 = 84$ cm$^2$.\n\nTotal $= 12 + 84 = 96$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp18-total-three",
+      "type": "numeric",
+      "stem_md": "A toy ramp is a prism $25$ mm long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $12$ mm and $16$ mm. Work out the surface area of the prism in mm$^2$.",
+      "answer_key": {
+        "value": 1392,
+        "units": ["mm^2"]
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $12^2 + 16^2 = 400$, so the hypotenuse is $\\sqrt{400} = 20$ mm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 12 \\times 16 = 192$ mm$^2$.\n\nThree rectangles, each $25$ mm long: $300 + 400 + 500 = 1200$ mm$^2$.\n\nTotal $= 192 + 1200 = 1392$ mm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp19-shorter",
+      "type": "numeric",
+      "stem_md": "A wooden block is a prism $20$ cm long. Its cross-section is a right-angled triangle. The hypotenuse is $17$ cm and one shorter side is $8$ cm. Work out the surface area of the prism in cm$^2$.",
+      "answer_key": {
+        "value": 920,
+        "units": ["cm^2"]
+      },
+      "solution_md": "One shorter side is missing. By Pythagoras' theorem, $17^2 - 8^2 = 225$, so it is $\\sqrt{225} = 15$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 8 \\times 15 = 120$ cm$^2$.\n\nThree rectangles, each $20$ cm long: $160 + 300 + 340 = 800$ cm$^2$.\n\nTotal $= 120 + 800 = 920$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp20-shorter-two",
+      "type": "numeric",
+      "stem_md": "A shelf bracket is a prism $10$ cm long. Its cross-section is a right-angled triangle. The hypotenuse is $25$ cm and one shorter side is $7$ cm. Work out the surface area of the prism in cm$^2$.",
+      "answer_key": {
+        "value": 728,
+        "units": ["cm^2"]
+      },
+      "solution_md": "One shorter side is missing. By Pythagoras' theorem, $25^2 - 7^2 = 576$, so it is $\\sqrt{576} = 24$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 7 \\times 24 = 168$ cm$^2$.\n\nThree rectangles, each $10$ cm long: $70 + 240 + 250 = 560$ cm$^2$.\n\nTotal $= 168 + 560 = 728$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp21-shorter-three",
+      "type": "numeric",
+      "stem_md": "A concrete ramp is a prism $6$ m long. Its cross-section is a right-angled triangle. The hypotenuse is $5$ m and one shorter side is $3$ m. Work out the surface area of the prism in m$^2$.",
+      "answer_key": {
+        "value": 84,
+        "units": ["m^2"]
+      },
+      "solution_md": "One shorter side is missing. By Pythagoras' theorem, $5^2 - 3^2 = 16$, so it is $\\sqrt{16} = 4$ m.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 3 \\times 4 = 12$ m$^2$.\n\nThree rectangles, each $6$ m long: $18 + 24 + 30 = 72$ m$^2$.\n\nTotal $= 12 + 72 = 84$ m$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp22-rounded",
+      "type": "numeric",
+      "stem_md": "A gift box is a prism $11$ cm long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $5$ cm and $7$ cm. Work out the surface area of the prism in cm$^2$, correct to one decimal place.",
+      "answer_key": {
+        "value": 261.6,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $5^2 + 7^2 = 74$, so the hypotenuse is $\\sqrt{74} = 8.602...$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 5 \\times 7 = 35.00$ cm$^2$.\n\nThree rectangles, each $11$ cm long: $55.00 + 77.00 + 94.63 = 226.63$ cm$^2$.\n\nTotal $= 35.00 + 226.63 = 261.63$, so $261.6$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp23-rounded-two",
+      "type": "numeric",
+      "stem_md": "A bike ramp is a prism $4$ m long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $2$ m and $3$ m. Work out the surface area of the prism in m$^2$, correct to one decimal place.",
+      "answer_key": {
+        "value": 40.4,
+        "units": ["m^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $2^2 + 3^2 = 13$, so the hypotenuse is $\\sqrt{13} = 3.605...$ m.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 2 \\times 3 = 6.00$ m$^2$.\n\nThree rectangles, each $4$ m long: $8.00 + 12.00 + 14.42 = 34.42$ m$^2$.\n\nTotal $= 6.00 + 34.42 = 40.42$, so $40.4$ m$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp24-rounded-three",
+      "type": "numeric",
+      "stem_md": "A slice of cake is a prism $9$ cm long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $4$ cm and $6$ cm. Work out the surface area of the prism in cm$^2$, correct to one decimal place.",
+      "answer_key": {
+        "value": 178.9,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $4^2 + 6^2 = 52$, so the hypotenuse is $\\sqrt{52} = 7.211...$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 4 \\times 6 = 24.00$ cm$^2$.\n\nThree rectangles, each $9$ cm long: $36.00 + 54.00 + 64.90 = 154.90$ cm$^2$.\n\nTotal $= 24.00 + 154.90 = 178.90$, so $178.9$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "tp25-mistake",
+      "type": "numeric",
+      "stem_md": "A prism is $8$ cm long. Its cross-section is a right-angled triangle whose two sides at the right angle are $3$ cm and $4$ cm. Mohamed says the surface area is $68$ cm$^2$, which is wrong. Work out the correct surface area in cm$^2$.",
+      "answer_key": {
+        "value": 108,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Mohamed left out the sloping rectangle, because its width is not on the diagram.\n\nBy Pythagoras' theorem the hypotenuse is $\\sqrt{25} = 5$ cm. Two triangles: $12$ cm$^2$. Three rectangles: $24 + 32 + 40 = 96$ cm$^2$.\n\nTotal $= 108$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "find the mistake", "pythagoras"]
+    },
+    {
+      "ref": "tp26-mistake-two",
+      "type": "numeric",
+      "stem_md": "A prism is $10$ cm long. Its cross-section is a right-angled triangle whose two sides at the right angle are $8$ cm and $15$ cm. Nadeen says the surface area is $460$ cm$^2$, which is wrong. Work out the correct surface area in cm$^2$.",
+      "answer_key": {
+        "value": 520,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Nadeen counted only one triangular end. A prism has two.\n\nBy Pythagoras' theorem the hypotenuse is $\\sqrt{289} = 17$ cm. Two triangles: $120$ cm$^2$. Three rectangles: $80 + 150 + 170 = 400$ cm$^2$.\n\nTotal $= 520$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "find the mistake", "pythagoras"]
+    },
+    {
+      "ref": "tp27-mistake-three",
+      "type": "numeric",
+      "stem_md": "A prism is $10$ cm long. Its cross-section is a right-angled triangle whose two sides at the right angle are $12$ cm and $16$ cm. Eslam says the surface area is $864$ cm$^2$, which is wrong. Work out the correct surface area in cm$^2$.",
+      "answer_key": {
+        "value": 672,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Eslam forgot the $\\frac{1}{2}$ in the area of each triangle.\n\nBy Pythagoras' theorem the hypotenuse is $\\sqrt{400} = 20$ cm. Two triangles: $192$ cm$^2$. Three rectangles: $120 + 160 + 200 = 480$ cm$^2$.\n\nTotal $= 672$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "find the mistake", "pythagoras"]
+    },
+    {
+      "ref": "tp28-boxes",
+      "type": "mcq",
+      "stem_md": "Two closed boxes both hold $960$ cm$^3$ of sweets. One is a cuboid $4$ cm by $8$ cm by $30$ cm. The other is a prism $10$ cm long whose ends are right-angled triangles with sides $12$ cm and $16$ cm at the right angle. Which box needs less card?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The cuboid, by $112$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "The prism, by $112$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "They need the same card, because they hold the same"
+        },
+        {
+          "id": "d",
+          "text_md": "The cuboid, by $304$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Cuboid: $2 \\times (32 + 240 + 120) = 784$ cm$^2$.\n\nPrism: the hypotenuse is $20$ cm, so the surface area is $192 + 480 = 672$ cm$^2$.\n\nThe prism needs $112$ cm$^2$ less card. The same volume does not mean the same surface area.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "problem solving", "compare"]
+    },
+    {
+      "ref": "tp29-boxes-two",
+      "type": "mcq",
+      "stem_md": "Two closed boxes both hold $840$ cm$^3$ of sweets. One is a cuboid $10$ cm by $12$ cm by $7$ cm. The other is a prism $14$ cm long whose ends are right-angled triangles with sides $8$ cm and $15$ cm at the right angle. Which box needs less card?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The cuboid, by $132$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "The prism, by $132$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "They need the same card, because they hold the same"
+        },
+        {
+          "id": "d",
+          "text_md": "The cuboid, by $252$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Cuboid: $2 \\times (120 + 84 + 70) = 548$ cm$^2$.\n\nPrism: the hypotenuse is $17$ cm, so the surface area is $120 + 560 = 680$ cm$^2$.\n\nThe cuboid needs $132$ cm$^2$ less card. The same volume does not mean the same surface area.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "problem solving", "compare"]
+    },
+    {
+      "ref": "tp30-boxes-three",
+      "type": "mcq",
+      "stem_md": "Two closed boxes both hold $840$ cm$^3$ of sweets. One is a cuboid $12$ cm by $10$ cm by $7$ cm. The other is a prism $10$ cm long whose ends are right-angled triangles with sides $7$ cm and $24$ cm at the right angle. Which box needs less card?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The cuboid, by $180$ cm$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "The prism, by $180$ cm$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "They need the same card, because they hold the same"
+        },
+        {
+          "id": "d",
+          "text_md": "The cuboid, by $348$ cm$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Cuboid: $2 \\times (120 + 70 + 84) = 548$ cm$^2$.\n\nPrism: the hypotenuse is $25$ cm, so the surface area is $168 + 560 = 728$ cm$^2$.\n\nThe cuboid needs $180$ cm$^2$ less card. The same volume does not mean the same surface area.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "problem solving", "compare"]
+    },
+    {
+      "ref": "x14-tp-total",
+      "type": "numeric",
+      "stem_md": "A wedge is a prism $10$ cm long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $9$ cm and $40$ cm. Work out the surface area of the prism in cm$^2$.",
+      "answer_key": {
+        "value": 1260,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $9^2 + 40^2 = 1681$, so the hypotenuse is $\\sqrt{1681} = 41$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 9 \\times 40 = 360$ cm$^2$.\n\nThree rectangles, each $10$ cm long: $90 + 400 + 410 = 900$ cm$^2$.\n\nTotal $= 360 + 900 = 1260$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "x14-tp-total-two",
+      "type": "numeric",
+      "stem_md": "A stand is a prism $10$ cm long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $20$ cm and $21$ cm. Work out the surface area of the prism in cm$^2$.",
+      "answer_key": {
+        "value": 1120,
+        "units": ["cm^2"]
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $20^2 + 21^2 = 841$, so the hypotenuse is $\\sqrt{841} = 29$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 20 \\times 21 = 420$ cm$^2$.\n\nThree rectangles, each $10$ cm long: $200 + 210 + 290 = 700$ cm$^2$.\n\nTotal $= 420 + 700 = 1120$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "x14-tp-rounded",
+      "type": "numeric",
+      "stem_md": "A block is a prism $10$ cm long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $4$ cm and $7$ cm. Work out the surface area of the prism in cm$^2$, correct to one decimal place.",
+      "answer_key": {
+        "value": 218.6,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $4^2 + 7^2 = 65$, so the hypotenuse is $\\sqrt{65} = 8.062...$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 4 \\times 7 = 28.00$ cm$^2$.\n\nThree rectangles, each $10$ cm long: $40.00 + 70.00 + 80.62 = 190.62$ cm$^2$.\n\nTotal $= 28.00 + 190.62 = 218.62$, so $218.6$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+    },
+    {
+      "ref": "x14-tp-rounded-two",
+      "type": "numeric",
+      "stem_md": "A case is a prism $13$ cm long. Its cross-section is a right-angled triangle. The two sides that meet at the right angle are $5$ cm and $8$ cm. Work out the surface area of the prism in cm$^2$, correct to one decimal place.",
+      "answer_key": {
+        "value": 331.6,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "The sloping side is missing. By Pythagoras' theorem, $5^2 + 8^2 = 89$, so the hypotenuse is $\\sqrt{89} = 9.433...$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 5 \\times 8 = 40.00$ cm$^2$.\n\nThree rectangles, each $13$ cm long: $65.00 + 104.00 + 122.64 = 291.64$ cm$^2$.\n\nTotal $= 40.00 + 291.64 = 331.64$, so $331.6$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+    }
+  ],
+  "quiz": {
+    "title": "Surface area of a triangular prism: quiz",
+    "questions": [
+      {
+        "ref": "tp01-missing-length",
+        "slot": 1
+      },
+      {
+        "ref": "tp02-how-to-find",
+        "slot": 1
+      },
+      {
+        "ref": "tp03-faces",
+        "slot": 1
+      },
+      {
+        "ref": "tp04-hyp",
+        "slot": 2
+      },
+      {
+        "ref": "tp05-hyp-two",
+        "slot": 2
+      },
+      {
+        "ref": "tp06-hyp-three",
+        "slot": 2
+      },
+      {
+        "ref": "tp07-side",
+        "slot": 3
+      },
+      {
+        "ref": "tp08-side-two",
+        "slot": 3
+      },
+      {
+        "ref": "tp09-side-three",
+        "slot": 3
+      },
+      {
+        "ref": "tp10-ends",
+        "slot": 4
+      },
+      {
+        "ref": "tp11-ends-two",
+        "slot": 4
+      },
+      {
+        "ref": "tp12-ends-three",
+        "slot": 4
+      },
+      {
+        "ref": "tp13-rects",
+        "slot": 5
+      },
+      {
+        "ref": "tp14-rects-two",
+        "slot": 5
+      },
+      {
+        "ref": "tp15-rects-three",
+        "slot": 5
+      },
+      {
+        "ref": "tp16-total",
+        "slot": 6
+      },
+      {
+        "ref": "tp17-total-two",
+        "slot": 6
+      },
+      {
+        "ref": "tp18-total-three",
+        "slot": 6
+      },
+      {
+        "ref": "tp19-shorter",
+        "slot": 7
+      },
+      {
+        "ref": "tp20-shorter-two",
+        "slot": 7
+      },
+      {
+        "ref": "tp21-shorter-three",
+        "slot": 7
+      },
+      {
+        "ref": "tp22-rounded",
+        "slot": 8
+      },
+      {
+        "ref": "tp23-rounded-two",
+        "slot": 8
+      },
+      {
+        "ref": "tp24-rounded-three",
+        "slot": 8
+      },
+      {
+        "ref": "tp25-mistake",
+        "slot": 9
+      },
+      {
+        "ref": "tp26-mistake-two",
+        "slot": 9
+      },
+      {
+        "ref": "tp27-mistake-three",
+        "slot": 9
+      },
+      {
+        "ref": "tp28-boxes",
+        "slot": 10
+      },
+      {
+        "ref": "tp29-boxes-two",
+        "slot": 10
+      },
+      {
+        "ref": "tp30-boxes-three",
+        "slot": 10
+      }
+    ]
+  }
+}
