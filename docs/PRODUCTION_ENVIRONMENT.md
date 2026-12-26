@@ -294,6 +294,7 @@ Everything the test project relaxes is strict in production:
 | Leaked password protection | Off (needs a paid plan) | On; the run fails if it is refused |
 | CAPTCHA | Off | On with Turnstile once `TURNSTILE_SECRET_KEY` is in the environment |
 | Email | Supabase's built-in email (organisation members only) | Resend over SMTP, own templates, 100 auth emails an hour, one a minute per address |
+| Email codes (sign-up, password reset) | 6 digits, valid 10 minutes, set by the workflow | The same: the apps accept only 6 digits, and a hosted project may start with 8 |
 | Email confirmation, anonymous users, account linking | Supabase defaults | Set explicitly: confirmation required, anonymous sign-in off, manual linking off, email change confirmed on both addresses, current password needed to change it |
 | IP forwarding for kid sign-in | Turned on by hand | Turned on by the workflow |
 | Password lock hook | Not set | Asked for; reported (not fatal) when the plan refuses it (Team plan) |

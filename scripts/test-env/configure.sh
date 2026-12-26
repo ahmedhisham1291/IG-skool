@@ -40,11 +40,12 @@ generated_secrets
 
 step auth 'The auth settings were refused. Report the lines above to the developers.'
 # Token refreshes as in production: 1800 per 5 minutes per address, for a school behind one
-# address (docs/SETUP.md, "Auth limits"; docs/adr/0077).
+# address (docs/SETUP.md, "Auth limits"; docs/adr/0077). Email codes: 6 digits, as the apps expect.
 redirects="igskool://auth/callback"
 [ -n "$PANEL_URL" ] && redirects="$PANEL_URL/auth/confirm,$PANEL_URL/**,$redirects"
 settings=$(jq -n --arg site "${PANEL_URL:-$URL}" --arg allow "$redirects" \
-  '{site_url: $site, uri_allow_list: $allow, mailer_otp_exp: 600, password_min_length: 10,
+  '{site_url: $site, uri_allow_list: $allow, mailer_otp_exp: 600, mailer_otp_length: 6,
+    password_min_length: 10,
     refresh_token_rotation_enabled: true, security_update_password_require_reauthentication: true,
     mfa_totp_enroll_enabled: false, mfa_totp_verify_enabled: false,
     mfa_phone_enroll_enabled: false, mfa_phone_verify_enabled: false,
