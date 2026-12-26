@@ -21,7 +21,7 @@
       s += Party.pack(t, {
         names: party.names,
         n: party.n,
-        r: 22,
+        r: 30,
         per: 5,
         size: 54,
         R: { x: 80, y: 130, w: 1180, h: 640 },
@@ -45,7 +45,7 @@
       tries.forEach(([a, b, ok, mark], i) => {
         const y = 170 + i * 78;
         s += Party.ink(t, a, 1370, y, `${b} bags`, { size: 60 });
-        s += Party.ink(t, mark, 1610, y, ok ? '✓ fair' : '✗ left over', {
+        s += Party.ink(t, mark, 1585, y, ok ? '✓ fair' : '✗ left over', {
           size: 48,
           fam: 'Inter',
           fill: ok ? W.GREEN_D : W.RED_D,
@@ -61,7 +61,7 @@
         names: party.names,
         nameSize: 34,
         namesAt: tEnd,
-        rows: [{ a: tEnd, v: party.out, ok: tEnd + 2 }],
+        rows: [{ a: tEnd, v: party.out, ok: tEnd + 1.2 }],
       });
       return s;
     },

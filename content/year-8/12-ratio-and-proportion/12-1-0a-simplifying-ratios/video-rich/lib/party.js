@@ -60,19 +60,21 @@ window.Party = (() => {
       }</g>`;
   }
   // Places of n bags in a region: one row up to `per`, then more rows.
-  function places(n, R, per = 5) {
+  // `tall(w)` is the height a bag of width w needs: a bag is never taller, and sits in the middle.
+  function places(n, R, per = 5, tall = null) {
     const rows = Math.ceil(n / per),
       cols = Math.ceil(n / rows);
     const gap = 26,
       w = Math.min(R.maxW || 470, (R.w - gap * (cols - 1)) / cols);
     const top = 46, // room for the handles
-      h = R.h / rows - top - 10;
+      room = R.h / rows - top - 10,
+      h = tall ? Math.min(room, tall(w)) : room;
     return Array.from({ length: n }, (_, i) => {
       const r = Math.floor(i / cols),
         inRow = Math.min(cols, n - r * cols);
       return {
         x: R.x + R.w / 2 + ((i % cols) - (inRow - 1) / 2) * (w + gap),
-        y: R.y + r * (R.h / rows) + top,
+        y: R.y + r * (R.h / rows) + top + (room - h) / 2,
         w,
         h,
       };
@@ -83,8 +85,13 @@ window.Party = (() => {
     const { names, n, R, r } = o;
     const out = [];
     const per = n.map((v, k) => (b && !aside.includes(names[k]) ? Math.floor(v / b) : 0));
-    const spots = b ? places(b, R, o.per) : [];
     const step = r * 2.45;
+    const tall = (w) => {
+      const cols = Math.max(1, Math.floor((w - 24) / step));
+      const rows = per.reduce((a, p) => a + Math.ceil(p / cols), 0);
+      return r * 1.5 + rows * step + (o.size || 58) * 1.25;
+    };
+    const spots = b ? places(b, R, o.per, tall) : [];
     let ty = 0,
       left = 0;
     n.forEach((v, k) => {
@@ -142,8 +149,14 @@ window.Party = (() => {
         s += `<g opacity="${(kb * kc).toFixed(3)}">`;
         shown.forEach(([nm, v], k) => {
           const x = p.x + (k - (shown.length - 1) / 2) * gap;
-          s += thing(nm, x - size * 0.38, p.y + p.h - size * 0.55, size * 0.26);
-          s += T(x + size * 0.32, p.y + p.h - size * 0.24, String(v), { size, fill: W.INK });
+          const half = HUD.tw(String(v), size) / 2;
+          s += thing(
+            nm,
+            x + size * 0.24 - half - size * 0.36,
+            p.y + p.h - size * 0.55,
+            size * 0.27,
+          );
+          s += T(x + size * 0.24, p.y + p.h - size * 0.24, String(v), { size, fill: W.INK });
         });
         s += '</g>';
       }
@@ -171,7 +184,7 @@ window.Party = (() => {
     const k = fi(t, a, 0.6) * (o.out == null ? 1 : 1 - fi(t, o.out, 0.4));
     if (k <= 0) return '';
     let s = `<g opacity="${k.toFixed(3)}">`;
-    for (const p of places(count, R, o.per || 6)) {
+    for (const p of places(count, R, o.per || 6, (w) => w * 0.95)) {
       const size = Math.min(o.size || 64, p.w * 0.27, p.h * 0.62);
       const mid = p.y + p.h / 2;
       s += bag(p.x, p.y, p.w, p.h, { sw: 3, ribbon: false });
@@ -219,7 +232,11 @@ window.Party = (() => {
             ? W.GREEN_D
             : W.INK;
         s += `<g opacity="${vk.toFixed(3)}">${T(cx(j), y, String(v), { size: size2, fill: col })}</g>`;
-        if (j) s += T(cx(j) - gx / 2, y - 4, ':', { size: size2 * 0.9, fill: W.INK2 });
+        if (j)
+          s += T(cx(j) - gx * (n === 3 ? 0.57 : 0.5), y - 4, ':', {
+            size: size2 * 0.9,
+            fill: W.INK2,
+          });
       });
       s += '</g>';
     });
@@ -233,7 +250,7 @@ window.Party = (() => {
         // on the outside of the first and the last number, and to the left of a middle one
         const side = j === n - 1 ? 1 : -1;
         const x = cx(j) + side * size * 0.66,
-          out = side * 46;
+          out = side * (j > 0 && j < n - 1 ? 28 : 46);
         s += `<g opacity="${k.toFixed(3)}"><path d="M ${f(x)} ${f(y0)} C ${f(x + out)} ${f(y0 + 14)} ${f(x + out)} ${f(y1 - 14)} ${f(x + side * 6)} ${f(y1)}" fill="none" stroke="#C23B3B" stroke-width="5"/><path d="M ${f(x + side * 24)} ${f(y1 - 18)} L ${f(x + side * 4)} ${f(y1)} L ${f(x + side * 28)} ${f(y1 + 10)}" fill="none" stroke="#C23B3B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
         const mid = j > 0 && j < n - 1;
         s += T(x + out + side * (mid ? 2 : 6), (y0 + y1) / 2 + 13, '÷' + d.k, {

@@ -31,9 +31,9 @@
       s += Party.ink(t, tWr + 1.8, 90, 900, 'in its simplest form.', { size: 56 });
       s += `<path d="M 910 90 V 900" stroke="${W.LINE}" stroke-width="3"/>`;
       s += Party.ladder(t, {
-        x: 1400,
+        x: 1395,
         y: 270,
-        gap: 270,
+        gap: 245,
         rh: 230,
         size: 136,
         divSize: 56,
@@ -47,16 +47,14 @@
       });
       s += HUD.pauseCard(t, tPause + 0.1, 5, 1400, 640);
       s += Party.ink(t, tTrap, 1400, 700, `÷ ${beads.trap} ?`, { size: 72, anchor: 'middle' });
-      s += Party.ink(t, tTrap + 1.8, 1400, 780, '24 ✓    36 ✓', {
-        size: 60,
+      const mark = (a, x, text, fill) =>
+        Party.ink(t, a, x, 790, text, { size: 60, anchor: 'middle', fam: 'Inter', fill });
+      s += mark(tTrap + 1.8, 1180, '24 ✓', W.GREEN_D);
+      s += mark(tTrap + 2.6, 1400, '36 ✓', W.GREEN_D);
+      s += mark(tNot, 1620, '20 ✗', W.RED_D);
+      s += Party.ink(t, tNot + 0.6, 1400, 870, '12 does not divide 20', {
+        size: 52,
         anchor: 'middle',
-        fam: 'Inter',
-        fill: W.GREEN_D,
-      });
-      s += Party.ink(t, tNot, 1400, 860, '20 ✗  12 does not divide 20', {
-        size: 56,
-        anchor: 'middle',
-        fam: 'Inter',
         fill: W.RED_D,
       });
       return s;

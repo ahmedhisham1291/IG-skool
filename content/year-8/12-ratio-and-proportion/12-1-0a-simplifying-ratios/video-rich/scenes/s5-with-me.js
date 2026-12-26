@@ -37,8 +37,8 @@
       s += Party.pack(t, {
         names: school.names,
         n: school.n,
-        r: 17,
-        cols: 35,
+        r: 22,
+        cols: 21,
         per: 7,
         size: 44,
         R: { x: 80, y: 500, w: 1760, h: 400 },

@@ -27,7 +27,7 @@
       s += Party.grid(
         t,
         tBags,
-        { x: 90, y: 620, w: 1240, h: 300 },
+        { x: 90, y: 620, w: 1130, h: 300 },
         party.h,
         party.names,
         party.out,
@@ -41,15 +41,15 @@
       s += HUD.timedPill(t, 1540, 420, 'Next: 4 m : 80 cm', tNext, { size: 48, tone: 'brass' });
       const ko = K.pop(t, tOh, 0.5);
       if (ko > 0) {
-        s += Party.bag(1720, 700, 190, 190, { op: Math.min(1, ko), fill: '#F3E8D6' });
+        s += Party.bag(1735, 700, 190, 190, { op: Math.min(1, ko), fill: '#F3E8D6' });
         s += [
-          [1600, 890, 'chocolates'],
+          [1700, 580, 'toffees'],
           [1660, 640, 'toffees'],
           [1780, 620, 'chocolates'],
-          [1590, 780, 'toffees'],
+          [1850, 660, 'toffees'],
         ]
           .map(([x, y, kd]) =>
-            Party.thing(kd, 1720 + (x - 1720) * ko, 700 + (y - 700) * ko, 30, Math.min(1, ko)),
+            Party.thing(kd, 1735 + (x - 1735) * ko, 700 + (y - 700) * ko, 30, Math.min(1, ko)),
           )
           .join('');
       }
@@ -61,7 +61,7 @@
           [tNext, P('stand', 'happy', -10)],
           [tOh, P('shrug', 'surprised', 30)],
         ]),
-        { x: 1450, a: tBags, h: 300 },
+        { x: 1430, a: tBags, h: 290 },
       );
       return s;
     },

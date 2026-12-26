@@ -23,7 +23,7 @@
       s += Party.pack(t, {
         names: party.names,
         n: party.n,
-        r: 24,
+        r: 30,
         cols: 12,
         R: { x: 90, y: 330, w: 1000, h: 540 },
         show: [tCh, tTo],
@@ -33,7 +33,7 @@
         ],
       });
       s += Party.ink(t, tDef - 1, 88, 160, 'A ratio compares two or more quantities.', {
-        size: 58,
+        size: 52,
       });
       s += Party.ink(t, tSo, 88, 240, 'chocolates : toffees', { size: 50, fill: W.BRASS_D });
       s += `<path d="M 1150 90 V 900" stroke="${W.LINE}" stroke-width="3"/>`;
