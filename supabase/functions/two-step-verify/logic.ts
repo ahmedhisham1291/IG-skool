@@ -33,9 +33,12 @@ async function checkTotp(ctx: Ctx, code: string): Promise<void> {
     code,
     ctx.now(),
   );
-  // A step is accepted once: a code seen on the screen or in transit cannot be replayed.
+  // A step opens one session: a code seen on the screen or in transit cannot be replayed on another.
   const fresh = step !== null && (await ctx.steps.useTotpStep(ctx.caller.id, step));
-  await countTry(ctx, 'totp', fresh);
+  // On a session that already passed, the right code again is a repeat after a lost answer: it
+  // gives nothing new, and counted as wrong it could sign that session out.
+  const repeated = step !== null && ctx.caller.strong;
+  await countTry(ctx, 'totp', fresh || repeated);
 }
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {

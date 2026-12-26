@@ -159,6 +159,7 @@ export interface AuthAdmin {
   /** Invites a user by email. Null when the email is taken. */
   inviteUser(email: string, displayName: string): Promise<{ id: string } | null>;
   updateUser(id: string, patch: { appMetadata: Record<string, string> }): Promise<void>;
+  /** Deletes the user; one that is already gone counts as deleted. */
   deleteUser(id: string): Promise<void>;
   getEmail(id: string): Promise<string | null>;
   /**
@@ -198,4 +199,5 @@ export interface TokenClaims {
   isAnonymous: boolean;
 }
 
+/** Null: the token itself is refused. A check that could not be made rejects (token_verifier.ts). */
 export type VerifyToken = (token: string) => Promise<TokenClaims | null>;

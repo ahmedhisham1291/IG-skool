@@ -35,3 +35,10 @@ The owner decided: "WhatsApp must go through Twilio, without monthly fees." The 
 - Losing or changing `SECOND_STEP_KEY` ends every authenticator app; an admin reset brings users back.
 - Every adult request still costs one primary-key lookup in `auth.sessions`, now plus one in `verified_sessions`.
 - Existing Supabase MFA factors are no longer read: adults who had them set up their second step again at their next sign-in (the app is not live yet).
+
+## Addendum, 26 December 2026 (night): the same authenticator code again on one session (review A-40)
+
+A step still opens one session only. When the calling session has already passed, a right code whose
+step is used answers ok and counts no wrong try: it is a repeat after a lost answer, and five of
+them signed out a session that had passed. The code is still checked, so a wrong code on a strong
+session is counted and refused as before.

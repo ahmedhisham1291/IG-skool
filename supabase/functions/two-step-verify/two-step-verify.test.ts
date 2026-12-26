@@ -62,6 +62,29 @@ Deno.test('two-step-verify: a used authenticator step is never accepted again', 
   assert.equal(next.status, 200);
 });
 
+Deno.test(
+  'two-step-verify: the same code again on the session it opened is no wrong try',
+  async () => {
+    const env = setup();
+    const code = await appCode(env);
+    // The first answer was lost on the way, so the parent presses again, more than once.
+    for (let i = 0; i < 6; i++) {
+      const res = await call(spec, env, 'parent1:aal1', { method: 'totp', code });
+      assert.deepEqual(res.body, { data: { ok: true } }, `press ${i + 1}`);
+    }
+    assert.equal(env.steps.wrong.size, 0, 'no wrong try counted');
+    assert.ok(!env.world.endedSessions.has(WEAK_SESSION), 'the session is not signed out');
+    // A wrong code is still a wrong code there, and the used one still opens no other session.
+    const wrong = await call(spec, env, 'parent1:aal1', { method: 'totp', code: '000000' });
+    assert.equal(wrong.body.error?.code, 'code_invalid');
+    const other = await call(spec, env, `parent1:session:${OTHER_SESSION}`, {
+      method: 'totp',
+      code,
+    });
+    assert.equal(other.body.error?.code, 'code_invalid');
+  },
+);
+
 Deno.test('two-step-verify: a WhatsApp code works once, on one session', async () => {
   const env = setup();
   assert.equal((await call(whatsappSpec, env, 'parent1:aal1', { action: 'send' })).status, 200);

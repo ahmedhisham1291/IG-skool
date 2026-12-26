@@ -115,6 +115,17 @@ async function deliver(
   if (dead.size > 0) stats.tokens_removed += await notify.removeTokens([...dead]);
 }
 
+/** Notes why an event failed; when that fails too it stays claimed and is retried after 5 minutes. */
+async function recordFailure(deps: ScheduledDeps, event: NotificationEvent, failure: unknown) {
+  try {
+    // last_error keeps the safe form too: messages can hold names, emails or rows.
+    const giveUp = event.tries >= MAX_EVENT_TRIES;
+    await deps.notify.finishEvent(event.id, safeFailureText(failure), giveUp);
+  } catch (error) {
+    deps.log.error('send-notification.record_failed', { event: event.id, ...safeFailure(error) });
+  }
+}
+
 /** Writes the inbox rows of one event and closes it. Null when it failed (it is then retried). */
 async function storeEvent(
   deps: ScheduledDeps,
@@ -132,8 +143,7 @@ async function storeEvent(
   } catch (error) {
     stats.failed_events++;
     deps.log.error('send-notification.event_failed', { event: event.id, ...safeFailure(error) });
-    // last_error keeps the safe form too: messages can hold names, emails or rows.
-    await notify.finishEvent(event.id, safeFailureText(error), event.tries >= MAX_EVENT_TRIES);
+    await recordFailure(deps, event, error);
     return null;
   }
 }

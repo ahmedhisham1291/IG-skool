@@ -409,3 +409,35 @@ Deno.test(
     assert.equal(env.sessions.ended.length, 1);
   },
 );
+
+Deno.test('kid-sign-in: a code used by a call whose answer was lost still works', async () => {
+  const env = setup();
+  const code = await codeFor(env);
+  const use = env.world.useKidCode.bind(env.world);
+  env.world.useKidCode = async (codeId, kidId) => {
+    await use(codeId, kidId);
+    throw new Error('a recognisable failure phrase');
+  };
+  const lost = await signIn(env, { code, device_id: DEVICE });
+  assert.equal(lost.body.error?.code, 'internal');
+  assert.equal(env.sessions.created.length, 0);
+  assert.ok(!JSON.stringify(env.errors).includes('recognisable'), 'no message is logged');
+  assertNothingSecretLogged(env, [code]);
+
+  env.world.useKidCode = use;
+  const again = await signIn(env, { code, device_id: DEVICE });
+  assert.equal(again.status, 200, JSON.stringify(again.body));
+});
+
+Deno.test('kid-sign-in: a code another call used first is not given back', async () => {
+  const env = setup();
+  const code = await codeFor(env);
+  const use = env.world.useKidCode.bind(env.world);
+  env.world.useKidCode = async (codeId, kidId) => {
+    await use(codeId, kidId);
+    return false;
+  };
+  const res = await signIn(env, { code, device_id: DEVICE });
+  assert.equal(res.body.error?.code, 'code_invalid');
+  assert.ok(env.world.codes[0]?.used_at, 'the code stays used');
+});

@@ -157,7 +157,15 @@ export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
     }
 
     // One call per code goes on to Auth: two magic-link tokens of one user replace each other.
-    if (!(await store.useKidCode(match.code_id, match.kid_id))) throw invalid();
+    let used;
+    try {
+      used = await store.useKidCode(match.code_id, match.kid_id);
+    } catch (error) {
+      // The code may have been used and only the answer lost: give it back for the next try.
+      await store.restoreKidCode(match.code_id);
+      throw error;
+    }
+    if (!used) throw invalid();
     let session;
     try {
       session = await ctx.sessions.create(email, ctx.clientIp);

@@ -10,7 +10,8 @@
 // parent able to try again.
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
-import type { FunctionSpec } from '../_shared/handler.ts';
+import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
+import { safeFailure } from '../_shared/log_safe.ts';
 import type { AuthAdmin, Store } from '../_shared/ports.ts';
 import { input, type output } from './schema.ts';
 
@@ -36,6 +37,19 @@ async function deleteKids(
   }
 }
 
+/**
+ * Auth keeps its own audit trail with the email of each sign-in: remove the deleted users'. The
+ * deletion stands without it, and the prune removes it; a failure must not hide the first one.
+ */
+async function purgeAuditTrail(ctx: Ctx, deleted: string[]): Promise<void> {
+  if (deleted.length === 0) return;
+  try {
+    await ctx.store.purgeAuthAudit(deleted);
+  } catch (error) {
+    ctx.log.error('delete-family.purge_failed', { ...safeFailure(error) });
+  }
+}
+
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'delete-family',
   guard: { roles: ['parent'] },
@@ -53,9 +67,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       await auth.deleteUser(caller.id);
       deleted.push(caller.id);
     } finally {
-      // Auth keeps its own audit trail with the email of each sign-in: remove the family's, also
-      // for the users deleted before a failure.
-      if (deleted.length > 0) await store.purgeAuthAudit(deleted);
+      // Also for the users deleted before a failure.
+      await purgeAuditTrail(ctx, deleted);
     }
     return { ok: true };
   },

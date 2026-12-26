@@ -57,3 +57,10 @@ when the child has a newer unused one: the code the parent made last is the one 
   replaced (a newer unused code exists). A code the parent cancelled while the call was in flight
   is given back only when the registration did not commit, exactly as after an Auth failure;
   `kid_sessions` then names no session of this call, and the ended session reaches nothing.
+
+## Addendum, 26 December 2026 (night): using the code fails (review A-41)
+
+When `use_kid_code()` throws, it may have committed with only its answer lost, so `kid-sign-in`
+gives the code back with `restore_kid_code()` and answers `internal`, as for the two steps after it.
+An answer of false (another call used the code, or it ran out) stays `code_invalid` and gives
+nothing back.
