@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Lists and tree diagrams lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+    <style>
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .two .btn {
+        text-align: center;
+        font-size: 20px;
+      }
+      .list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        margin: 8px 0 0;
+      }
+      .list .btn {
+        padding: 8px 2px;
+        text-align: center;
+        letter-spacing: 0.04em;
+      }
+      .list .btn:disabled {
+        opacity: 1;
+      }
+      .list .on {
+        background: #fbf0d9;
+        border-color: var(--brass-deep);
+        box-shadow: inset 0 0 0 1px var(--brass-deep);
+      }
+      .list .ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .tray-title {
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Lists and tree diagrams<small>Learner 8, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Every path has its own end</h1>
+      <p class="intro">
+        Teta has a tray of eight pieces of basbousa. Find every outcome, miss none, and win a piece
+        each time. The cat will walk the paths for you. Keep an eye on the cat.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="two" aria-selected="true">
+          <span class="n">Step 1</span>Two coins
+        </button>
+        <button class="tab" role="tab" data-tab="three" aria-selected="false">
+          <span class="n">Step 2</span>Three coins
+        </button>
+        <button class="tab" role="tab" data-tab="cards" aria-selected="false">
+          <span class="n">Step 3</span>Cards
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="game" aria-selected="false">
+          <span class="n">Your turn</span>Game
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <div class="say" id="say" aria-live="polite"></div>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The paths"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <div class="act" id="act"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="two"><h2>Walk every path</h2></div>
+          <div data-panel="three" hidden><h2>The path divides once more</h2></div>
+          <div data-panel="cards" hidden><h2>A list for cards</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="game" hidden><h2>Is the game fair?</h2></div>
+          <p class="goal" id="goal"></p>
+          <p class="count" id="found"></p>
+          <div class="list" id="list" role="group" aria-label="Your list of outcomes"></div>
+          <div class="work" id="work" aria-label="Working"></div>
+          <h2 class="tray-title">Basbousa <span class="count" id="pieces"></span></h2>
+          <svg class="scene" id="tray" viewBox="0 0 360 60" role="img" aria-label="The tray"></svg>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Tree diagram</b
+            ><span class="f">A path that divides for each coin; each end is one outcome</span>
+          </li>
+          <li>
+            <b>List</b><span class="f">In order: start with each letter or digit in turn</span>
+          </li>
+          <li>
+            <b>HT and TH</b><span class="f">Two different outcomes, at two different ends</span>
+          </li>
+          <li><b>Cards</b><span class="f">There is one of each card, so use it only once</span></li>
+          <li>
+            <b>Probability</b><span class="f">The outcomes you want, over all the outcomes</span>
+          </li>
+          <li>
+            <b>Tree, list and table</b><span class="f">They always show the same outcomes</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Kit.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        /* coins: `n` throws of an object with two `sides`. cards: `take` of the `digits`.
+           miss: the outcomes still to find, when the rest of the list is given.
+           kinds: how many different results there seem to be (the mistake "two coins have 3"). */
+        var DATA = Kit.data({
+          steps: {
+            two: {
+              kind: 'coins',
+              n: 2,
+              sides: ['H', 'T'],
+              names: ['Head', 'Tail'],
+              ev: ['count', 'H', 1],
+              ask: 'one of each',
+              kinds: 3,
+              options: ['1/3', '2/4', '1/4', '3/4'],
+              goal: 'Two fair coins. Send the cat along every path. Then find the probability of a head and a tail.',
+            },
+            three: {
+              kind: 'coins',
+              n: 3,
+              sides: ['H', 'T'],
+              names: ['Head', 'Tail'],
+              ev: ['count', 'T', 2],
+              ask: '1 head and 2 tails',
+              kinds: 4,
+              options: ['1/4', '3/5', '3/8', '1/2'],
+              goal: 'Three fair coins. Find every outcome. Then find the probability of 1 head and 2 tails.',
+            },
+            cards: {
+              kind: 'cards',
+              digits: ['4', '7', '9'],
+              take: 3,
+              ev: ['over', 500],
+              ask: 'more than 500',
+              options: ['4/2', '3/6', '5/6', '4/6'],
+              goal: 'Put the three cards side by side to make a 3-digit number. Find every number. Then find the probability that it is more than 500.',
+            },
+          },
+          practice: [
+            {
+              kind: 'cards',
+              digits: ['1', '5', '6', '9'],
+              take: 2,
+              ev: ['has', '9'],
+              ask: 'includes a 9',
+              options: ['3/12', '6/12', '6/6', '4/12'],
+              goal: 'Take two of the four cards to make a 2-digit number. Find the probability that it includes the digit 9.',
+            },
+            {
+              kind: 'coins',
+              n: 3,
+              sides: ['R', 'B'],
+              names: ['Red', 'Blue'],
+              ev: ['same'],
+              ask: 'all the same colour',
+              kinds: 4,
+              options: ['2/6', '1/8', '3/8', '2/8'],
+              goal: 'A fair counter is red on one side and blue on the other. Three are thrown. Find the probability that all three show the same colour.',
+            },
+            {
+              kind: 'coins',
+              n: 4,
+              sides: ['H', 'T'],
+              names: ['Head', 'Tail'],
+              miss: ['HTHH', 'HTTH', 'THHT', 'TTHT'],
+              ev: ['count', 'H', 3],
+              ask: '3 heads and 1 tail',
+              kinds: 5,
+              options: ['1/5', '4/12', '4/16', '3/16'],
+              goal: 'Four fair coins. The list has four gaps. Find them. Then find the probability of 3 heads and 1 tail.',
+            },
+            {
+              kind: 'cards',
+              digits: ['2', '3', '4', '9'],
+              take: 2,
+              ev: ['even'],
+              ask: 'even',
+              options: ['6/12', '5/12', '6/6', '8/12'],
+              goal: 'Take two of the four cards to make a 2-digit number. Find the probability that it is even.',
+            },
+            {
+              kind: 'cards',
+              digits: ['1', '3', '4', '6'],
+              take: 3,
+              miss: ['136', '361', '614'],
+              ev: ['under', 200],
+              ask: 'less than 200',
+              options: ['6/18', '6/24', '4/24', '3/24'],
+              goal: 'Take three of the four cards. The list has three gaps. Find them. Then find the probability that the number is less than 200.',
+            },
+          ],
+        });
+        var STEP_KEYS = ['two', 'three', 'cards'];
+        var TOTAL = STEP_KEYS.length + DATA.practice.length;
+
+        /* ---- Exact maths: the full list is made here, in order, and everything is counted from it ---- */
+        function all(c) {
+          var parts = c.kind === 'coins' ? c.sides : c.digits;
+          var len = c.kind === 'coins' ? c.n : c.take;
+          var out = [''];
+          for (var i = 0; i < len; i += 1) {
+            out = out.reduce(function (list, o) {
+              return list.concat(
+                parts
+                  .filter(function (p) {
+                    return c.kind === 'coins' || o.indexOf(p) < 0;
+                  })
+                  .map(function (p) {
+                    return o + p;
+                  }),
+              );
+            }, []);
+          }
+          return out;
+        }
+        function holds(c, o) {
+          var e = c.ev;
+          if (e[0] === 'count') return o.split(e[1]).length - 1 === e[2];
+          if (e[0] === 'same') return o.split(o[0]).length - 1 === o.length;
+          if (e[0] === 'has') return o.indexOf(e[1]) >= 0;
+          if (e[0] === 'even') return Number(o) % 2 === 0;
+          if (e[0] === 'over') return Number(o) > e[1];
+          return Number(o) < e[1];
+        }
+        function wanted(c) {
+          return all(c).filter(function (o) {
+            return holds(c, o);
+          });
+        }
+        function right(c) {
+          return wanted(c).length + '/' + all(c).length;
+        }
+        function same(a, b) {
+          var p = a.split('/').map(Number);
+          var q = b.split('/').map(Number);
+          return p[0] * q[1] === q[0] * p[1];
+        }
+        function sound(c) {
+          var list = all(c);
+          return (
+            c.options.filter(function (o) {
+              return same(o, right(c));
+            }).length === 1 &&
+            c.options.indexOf(right(c)) >= 0 &&
+            (c.miss || []).every(function (m) {
+              return list.indexOf(m) >= 0;
+            })
+          );
+        }
+        var ALL = STEP_KEYS.map(function (k) {
+          return DATA.steps[k];
+        }).concat(DATA.practice);
+        if (!Kit.check('Paths lab', ALL.map(sound))) return;
+        function gcd(a, b) {
+          return b ? gcd(b, a % b) : a;
+        }
+        function simpler(c) {
+          var k = wanted(c).length;
+          var n = all(c).length;
+          var g = gcd(k, n);
+          return g > 1 ? ' = ' + k / g + '/' + n / g : '';
+        }
+
+        /* ---- State ---- */
+        var S;
+        function fresh() {
+          return { tab: 'two', pi: 0, done: {}, cur: null, game: { cat: 0, omar: 0, last: '' } };
+        }
+        S = fresh();
+        function challenge() {
+          return S.tab === 'practice' ? DATA.practice[S.pi] : DATA.steps[S.tab];
+        }
+        function doneCount() {
+          return Object.keys(S.done).length;
+        }
+
+        /* ---- The tree: H above T at every fork, the ends evenly spaced ---- */
+        var svg = $('scene');
+        var X0 = 34;
+        var X1 = 288;
+        function text(x, y, size, str, fill, anchor) {
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (anchor || 'middle') +
+            '" font-family="Jost" font-weight="500" font-size="' +
+            size +
+            '" fill="' +
+            (fill || '#0f2542') +
+            '">' +
+            Kit.esc(str) +
+            '</text>'
+          );
+        }
+        function node(c, walk) {
+          var ends = Math.pow(2, c.n);
+          var first = 0;
+          for (var i = 0; i < walk.length; i += 1)
+            first += c.sides.indexOf(walk[i]) * Math.pow(2, c.n - 1 - i);
+          var span = Math.pow(2, c.n - walk.length);
+          return {
+            x: X0 + ((X1 - X0) * walk.length) / c.n,
+            y: 14 + (272 * (first + span / 2)) / ends,
+          };
+        }
+        function catAt(x, y) {
+          return (
+            '<g transform="translate(' +
+            x +
+            ' ' +
+            (y + 15) +
+            ') scale(0.62)">' +
+            Kit.catBody(0, 0) +
+            '</g>'
+          );
+        }
+        function drawTree(c, walk, found, live) {
+          var out = '<rect width="360" height="300" fill="#e6f1e4"/>';
+          var lines = '';
+          var labels = '';
+          var walkOf = function (o) {
+            return walk.indexOf(o) === 0;
+          };
+          var grow = function (o) {
+            if (o.length === c.n) {
+              if (found.indexOf(o) >= 0)
+                labels += text(
+                  X1 + 18,
+                  node(c, o).y + 5,
+                  c.n > 3 ? 13 : 16,
+                  o,
+                  o === walk ? '#0e7a5b' : '',
+                  'start',
+                );
+              return;
+            }
+            c.sides.forEach(function (side) {
+              var a = node(c, o);
+              var b = node(c, o + side);
+              var on = walkOf(o + side);
+              lines +=
+                '<path d="M' +
+                a.x +
+                ' ' +
+                a.y +
+                ' L' +
+                b.x +
+                ' ' +
+                b.y +
+                '" stroke="' +
+                (on ? '#c9a35b' : '#ffffff') +
+                '" stroke-width="' +
+                (c.n > 3 ? (on ? 7 : 5) : on ? 12 : 9) +
+                '" stroke-linecap="round"/><path d="M' +
+                a.x +
+                ' ' +
+                a.y +
+                ' L' +
+                b.x +
+                ' ' +
+                b.y +
+                '" stroke="#8a6a24" stroke-width="1.2" stroke-dasharray="3 5"/>';
+              if (c.n < 4 || o.length < 2)
+                labels += text(
+                  a.x + (b.x - a.x) * 0.62,
+                  a.y + (b.y - a.y) * 0.62 + (side === c.sides[0] ? -7 : 18),
+                  c.n > 2 ? 14 : 18,
+                  side,
+                  on ? '#8a6a24' : '',
+                );
+              grow(o + side);
+            });
+          };
+          grow('');
+          var p = node(c, walk);
+          out += lines + labels;
+          if (live)
+            out +=
+              '<g' +
+              Kit.piece(
+                'cat',
+                'cat',
+                'The cat, at ' +
+                  (walk || 'the start') +
+                  '. Drag it along a path, or use the buttons.',
+              ) +
+              '><circle cx="' +
+              p.x +
+              '" cy="' +
+              p.y +
+              '" r="30" fill="transparent"/><g class="ring">' +
+              catAt(p.x, p.y) +
+              '</g></g>';
+          else out += catAt(p.x, p.y);
+          svg.innerHTML = out;
+          svg.setAttribute(
+            'aria-label',
+            'A tree diagram with ' + c.n + ' coins. The cat is at ' + (walk || 'the start') + '.',
+          );
+        }
+
+        /* ---- The cards: tap a card to put it in the next place ---- */
+        function card(x, y, d, attrs, ghost) {
+          return (
+            '<g' +
+            attrs +
+            '><rect class="ring" x="' +
+            (x - 32) +
+            '" y="' +
+            y +
+            '" width="64" height="86" rx="10" fill="' +
+            (ghost ? 'none' : '#ffffff') +
+            '" stroke="' +
+            (ghost ? '#a58b5f' : '#0f2542') +
+            '" stroke-width="2"' +
+            (ghost ? ' stroke-dasharray="4 5"' : '') +
+            '/>' +
+            '<rect x="' +
+            (x - 32) +
+            '" y="' +
+            y +
+            '" width="64" height="86" fill="transparent"/>' +
+            text(x, y + 57, 40, d, ghost ? '#c0a877' : '') +
+            '</g>'
+          );
+        }
+        function drawCards(c, walk, live) {
+          var out =
+            '<rect width="360" height="300" fill="#f3e8d6"/>' +
+            text(180, 24, 14, 'your number', '#51607a');
+          for (var i = 0; i < c.take; i += 1) {
+            var x = 180 + (i - (c.take - 1) / 2) * 76;
+            out += walk[i]
+              ? card(x, 34, walk[i], ' aria-hidden="true"', false)
+              : '<rect x="' +
+                (x - 32) +
+                '" y="34" width="64" height="86" rx="10" fill="#fff" opacity="0.6" stroke="#a58b5f" stroke-dasharray="4 5"/>';
+          }
+          c.digits.forEach(function (d, k) {
+            var x2 = 180 + (k - (c.digits.length - 1) / 2) * 80;
+            var used = walk.indexOf(d) >= 0;
+            out += card(
+              x2,
+              186,
+              d,
+              live
+                ? Kit.piece('card', d, 'Card ' + d + (used ? ', used already' : '. Tap to use it.'))
+                : ' aria-hidden="true"',
+              used,
+            );
+          });
+          svg.innerHTML = out + catAt(28, 268);
+          svg.setAttribute(
+            'aria-label',
+            'Cards ' + c.digits.join(', ') + '. Your number so far: ' + (walk || 'none') + '.',
+          );
+        }
+
+        /* ---- One challenge: make the list, mark the outcomes wanted, choose the probability ---- */
+        function start() {
+          var c = challenge();
+          var found = c.miss
+            ? all(c).filter(function (o) {
+                return c.miss.indexOf(o) < 0;
+              })
+            : [];
+          S.cur = { c: c, walk: '', found: found, marked: {}, phase: 'list', busy: false };
+          feedback('', '');
+          $('goal').textContent = c.goal;
+          if (S.tab === 'two')
+            say('cat', 'look', 'Meow. Drag me to a head or a tail at every fork.');
+          else if (S.tab === 'three')
+            say('omar', 'think', 'Now each end divides again. How many ends will there be?');
+          else if (S.tab === 'cards')
+            say(
+              'teta',
+              'happy',
+              'A tree is good for coins. For cards, a list in order is quicker.',
+            );
+          else
+            say(
+              c.miss ? 'omar' : 'cat',
+              c.miss ? 'think' : 'look',
+              c.miss
+                ? 'My list has gaps. Which ones did I miss?'
+                : 'Meow. Another piece of basbousa.',
+            );
+          draw();
+        }
+        function step(part) {
+          var s = S.cur;
+          var c = s.c;
+          if (s.phase !== 'list' || s.busy) return;
+          if (c.kind === 'cards' && s.walk.indexOf(part) >= 0) {
+            feedback(
+              'There is only one card with a ' + part + ', and you have used it already.',
+              'bad',
+            );
+            return;
+          }
+          s.walk += part;
+          feedback('', '');
+          if (s.walk.length === (c.kind === 'coins' ? c.n : c.take)) arrive();
+          draw();
+        }
+        function arrive() {
+          var s = S.cur;
+          var o = s.walk;
+          if (s.found.indexOf(o) >= 0)
+            feedback(
+              o +
+                ' is in your list already. ' +
+                (s.c.kind === 'coins'
+                  ? 'Try a path the cat has not walked.'
+                  : 'Try another order.'),
+              '',
+            );
+          else {
+            s.found.push(o);
+            var back = o.split('').reverse().join('');
+            if (S.tab === 'two' && back !== o && s.found.indexOf(back) >= 0)
+              say(
+                'omar',
+                'wow',
+                o + ' ends at a different place from ' + back + '. Two different outcomes!',
+              );
+          }
+          s.busy = true;
+          setTimeout(
+            function () {
+              s.busy = false;
+              s.walk = '';
+              if (S.cur === s && S.tab !== 'game') draw();
+            },
+            Kit.reduced ? 0 : 650,
+          );
+        }
+        function inOrder(s) {
+          return all(s.c).filter(function (o) {
+            return s.found.indexOf(o) >= 0;
+          });
+        }
+        function finishList() {
+          var s = S.cur;
+          var left = all(s.c).filter(function (o) {
+            return s.found.indexOf(o) < 0;
+          });
+          if (left.length) {
+            feedback(
+              (left.length === 1 ? 'One outcome is' : left.length + ' outcomes are') +
+                ' missing. Look at the ones that start with ' +
+                left[0][0] +
+                '.',
+              'bad',
+            );
+            return;
+          }
+          s.phase = 'mark';
+          s.walk = '';
+          feedback('', '');
+          say(
+            'teta',
+            'happy',
+            all(s.c).length + ' outcomes, and none missing. They are equally likely.',
+          );
+          draw();
+        }
+        function mark(o) {
+          var s = S.cur;
+          if (s.phase !== 'mark') return;
+          if (s.marked[o]) delete s.marked[o];
+          else s.marked[o] = true;
+          feedback('', '');
+          draw();
+        }
+        function checkMarks() {
+          var s = S.cur;
+          var c = s.c;
+          var wrong = Object.keys(s.marked).filter(function (o) {
+            return !holds(c, o);
+          });
+          var left = wanted(c).filter(function (o) {
+            return !s.marked[o];
+          });
+          if (wrong.length)
+            feedback(
+              wrong[0] + ' does not belong to "' + c.ask + '". Tap it again to take it out.',
+              'bad',
+            );
+          else if (left.length)
+            feedback(
+              'What you marked is right. ' +
+                (left.length === 1 ? 'One is' : left.length + ' are') +
+                ' still missing. Read the whole list.',
+              'bad',
+            );
+          else {
+            s.phase = 'choose';
+            feedback('', '');
+            say('omar', 'happy', 'All marked. How many out of how many?');
+          }
+          draw();
+        }
+        function choose(v) {
+          var s = S.cur;
+          var c = s.c;
+          var n = all(c).length;
+          if (v === right(c)) {
+            s.phase = 'solved';
+            feedback(
+              'Why it works: the ' +
+                n +
+                ' outcomes are equally likely, and ' +
+                wanted(c).length +
+                ' of them give "' +
+                c.ask +
+                '".',
+              'good',
+            );
+            var before = doneCount();
+            S.done[S.tab === 'practice' ? 'p' + S.pi : S.tab] = true;
+            if (doneCount() > before) Kit.progress(doneCount(), TOTAL);
+            if (doneCount() === TOTAL)
+              say(
+                'cat',
+                'look',
+                'Meow. Eight pieces. I counted them. I am not going to eat them. Probably.',
+              );
+            else if (S.tab === 'two')
+              say(
+                'omar',
+                'happy',
+                'Two of the four ends. So one of each is as likely as matching coins.',
+              );
+            else say('teta', 'happy', 'Right! A piece of basbousa for you.');
+          } else {
+            var den = Number(v.split('/')[1]);
+            feedback(
+              c.kinds && v === '1/' + c.kinds
+                ? 'There seem to be ' +
+                    c.kinds +
+                    ' kinds of result, but they are not equally likely. Count the ends of the tree: ' +
+                    n +
+                    '.'
+                : den !== n
+                  ? 'The bottom number is all the outcomes in your list, the marked ones too: ' +
+                    n +
+                    '.'
+                  : 'The bottom number is right. Count the marked outcomes again.',
+              'bad',
+            );
+          }
+          draw();
+        }
+        function next() {
+          if (S.tab === 'practice') {
+            if (doneCount() === TOTAL) return open('game');
+            S.pi = (S.pi + 1) % DATA.practice.length;
+            start();
+          } else open({ two: 'three', three: 'cards', cards: 'practice' }[S.tab]);
+        }
+
+        function draw() {
+          var s = S.cur;
+          var c = s.c;
+          var live = s.phase === 'list' && !s.busy;
+          if (c.kind === 'coins') drawTree(c, s.walk, s.found, live);
+          else drawCards(c, s.walk, live);
+          var solved = s.phase === 'solved';
+          Kit.show(
+            $('eq'),
+            s.phase === 'list'
+              ? (c.kind === 'cards' ? 'Number: ' : 'Path: ') + (s.walk || '...')
+              : ['P(' + c.ask + ') = ', solved ? { cls: 'rel-ok', t: right(c) } : '?'],
+          );
+          $('hintline').textContent = {
+            list:
+              c.kind === 'coins'
+                ? 'Drag the cat along a path, or use the two buttons.'
+                : 'Tap the cards in the order you want.',
+            mark: 'In your list, tap every outcome that gives "' + c.ask + '".',
+            choose: '',
+            solved: '',
+          }[s.phase];
+          var act = $('act');
+          act.textContent = '';
+          var row = Kit.make('div', { cls: 'two', role: 'group' });
+          if (s.phase === 'list') {
+            if (c.kind === 'coins') {
+              c.sides.forEach(function (side, i) {
+                var b = button(
+                  c.names[i] + ' (' + side + ')',
+                  '',
+                  step.bind(null, side),
+                  c.names[i],
+                );
+                b.disabled = s.busy;
+                row.appendChild(b);
+              });
+              act.appendChild(row);
+            }
+            act.appendChild(button('I have them all', 'primary wide', finishList));
+          } else if (s.phase === 'mark')
+            act.appendChild(button('Check', 'primary wide', checkMarks));
+          else if (s.phase === 'choose') {
+            row.setAttribute('aria-label', 'Choose the probability');
+            c.options.forEach(function (v) {
+              row.appendChild(button(v, '', choose.bind(null, v)));
+            });
+            act.appendChild(row);
+          } else
+            act.appendChild(
+              button(
+                doneCount() === TOTAL && S.tab === 'practice' ? 'Go to the game' : 'Next piece',
+                'primary wide',
+                next,
+              ),
+            );
+          var list = $('list');
+          list.textContent = '';
+          inOrder(s).forEach(function (o) {
+            var b = button(
+              o,
+              s.phase === 'mark'
+                ? s.marked[o]
+                  ? 'on'
+                  : ''
+                : s.phase !== 'list' && holds(c, o)
+                  ? 'ok'
+                  : '',
+              mark.bind(null, o),
+              o + (s.marked[o] ? ', marked' : ''),
+            );
+            b.disabled = s.phase !== 'mark';
+            list.appendChild(b);
+          });
+          $('found').textContent =
+            'Your list: ' + s.found.length + (s.found.length === 1 ? ' outcome' : ' outcomes');
+          Kit.work(
+            solved ? [{ row: 'P(' + c.ask + ') = ' + right(c) + simpler(c), ans: true }] : [],
+            '',
+          );
+          drawPick();
+          drawTray();
+        }
+        function drawPick() {
+          var pick = $('pick');
+          pick.textContent = '';
+          DATA.practice.forEach(function (c, i) {
+            var done = S.done['p' + i];
+            pick.appendChild(
+              button(
+                String(i + 1) + (done ? ' ✓' : ''),
+                i === S.pi ? 'chosen' : '',
+                function () {
+                  S.pi = i;
+                  start();
+                },
+                'Challenge ' + (i + 1) + (done ? ', done' : ''),
+              ),
+            );
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + DATA.practice.length;
+        }
+        function drawTray() {
+          var n = doneCount();
+          var out =
+            '<rect x="2" y="4" width="356" height="52" rx="10" fill="#c3cad4" stroke="#0f2542" stroke-width="2"/>';
+          for (var i = 0; i < TOTAL; i += 1) {
+            var x = 12 + i * 42.5;
+            out +=
+              i < n
+                ? '<rect x="' +
+                  x +
+                  '" y="12" width="38" height="36" rx="4" fill="#e0a24a" stroke="#8a5a1c" stroke-width="2"/><ellipse cx="' +
+                  (x + 19) +
+                  '" cy="30" rx="5" ry="8" fill="#f7ead0" stroke="#8a5a1c" stroke-width="1.5"/>'
+                : '<rect x="' +
+                  x +
+                  '" y="12" width="38" height="36" rx="4" fill="none" stroke="#7b8797" stroke-width="1.5" stroke-dasharray="4 4"/>';
+          }
+          $('tray').innerHTML = out;
+          $('tray').setAttribute('aria-label', 'The tray: ' + n + ' of ' + TOTAL + ' pieces');
+          $('pieces').textContent = n + ' of ' + TOTAL;
+        }
+
+        /* ---- The game: two fair coins, thrown honestly; the cat wins when they match ---- */
+        var TWO = DATA.steps.two;
+        function toss(times) {
+          var g = S.game;
+          for (var i = 0; i < times; i += 1) {
+            g.last =
+              TWO.sides[Math.random() < 0.5 ? 0 : 1] + TWO.sides[Math.random() < 0.5 ? 0 : 1];
+            if (g.last[0] === g.last[1]) g.cat += 1;
+            else g.omar += 1;
+          }
+          if (times === 1)
+            say(
+              g.last[0] === g.last[1] ? 'cat' : 'omar',
+              g.last[0] === g.last[1] ? 'look' : 'happy',
+              g.last +
+                (g.last[0] === g.last[1]
+                  ? '. They match. Mine!'
+                  : '. They are different. My point!'),
+            );
+          else
+            say(
+              'teta',
+              'calm',
+              'The scores change from game to game, but each player has 2 of the 4 ends.',
+            );
+          drawGame();
+        }
+        function drawGame() {
+          var g = S.game;
+          var n = g.cat + g.omar;
+          drawTree(TWO, g.last, all(TWO), false);
+          Kit.show($('eq'), 'Cat ' + g.cat + ' : ' + g.omar + ' Omar');
+          $('hintline').textContent = n
+            ? n + (n === 1 ? ' game' : ' games')
+            : 'The coins match: the cat wins. They are different: Omar wins.';
+          $('goal').textContent =
+            'Omar says: "Two heads, two tails, or one of each. The cat has two ways to win, and I have one!" Is he right? Look at the four ends.';
+          $('found').textContent = '';
+          $('list').textContent = '';
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(button('Throw the coins', 'primary wide', toss.bind(null, 1)));
+          act.appendChild(button('Play 20 games', 'wide', toss.bind(null, 20)));
+          Kit.work([{ row: 'P(match) = 2/4: HH, TT' }, { row: 'P(different) = 2/4: HT, TH' }], '');
+          drawTray();
+        }
+
+        /* ---- Touch ---- */
+        Kit.pieces(svg, 'cat', {
+          tap: function () {
+            feedback('Drag the cat to the upper path or the lower path.', '');
+          },
+          move: function (p, id, from) {
+            var g = svg.querySelector('[data-cat] .ring');
+            if (g)
+              g.setAttribute(
+                'transform',
+                'translate(' + (p.x - from.x) + ' ' + (p.y - from.y) + ')',
+              );
+          },
+          drop: function (p, id, from) {
+            var s = S.cur;
+            var c = s.c;
+            if (p.x - from.x < 14 || s.walk.length >= c.n) return draw();
+            var a = Math.abs(p.y - node(c, s.walk + c.sides[0]).y);
+            var b = Math.abs(p.y - node(c, s.walk + c.sides[1]).y);
+            step(c.sides[a <= b ? 0 : 1]);
+          },
+          cancel: function () {
+            draw();
+          },
+        });
+        Kit.pieces(svg, 'card', {
+          tap: step,
+          drop: function (p, id) {
+            step(id);
+          },
+        });
+
+        $('hint').addEventListener('click', function () {
+          if (S.tab === 'game')
+            return feedback(
+              'HT and TH are two different ends. So Omar has two ways to win too.',
+              '',
+            );
+          var s = S.cur;
+          var c = s.c;
+          if (s.phase === 'solved')
+            return feedback('Done. Take the next piece when you are ready.', '');
+          if (s.phase === 'choose')
+            return feedback(
+              'Top number: the marked outcomes. Bottom number: all the outcomes.',
+              '',
+            );
+          if (s.phase === 'mark') return feedback('One of them is ' + wanted(c)[0] + '.', '');
+          var left = all(c).filter(function (o) {
+            return s.found.indexOf(o) < 0;
+          });
+          feedback(
+            left.length
+              ? 'Go in order: start with ' + left[0][0] + '. Have you got ' + left[0] + '?'
+              : 'Your list is complete.',
+            '',
+          );
+        });
+        $('again').addEventListener('click', function () {
+          if (S.tab !== 'game') return start();
+          S.game = fresh().game;
+          say('omar', 'think', 'A new match. First, look at the four ends.');
+          drawGame();
+        });
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          feedback('', '');
+          if (tab !== 'game') return start();
+          say(
+            'omar',
+            'think',
+            'The cat has two ways to win and I have one. That is not fair... is it?',
+          );
+          drawGame();
+        });
+        $('reset').addEventListener('click', function () {
+          S = fresh();
+          Kit.progress(0, TOTAL);
+          open('two');
+        });
+        open('two');
+      })();
+    </script>
+  </body>
+</html>

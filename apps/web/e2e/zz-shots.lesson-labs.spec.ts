@@ -1,0 +1,20 @@
+import { test } from '@playwright/test';
+import { openLab, touchTap } from './lab-helpers';
+test('shots', async ({ page }, info) => {
+  test.setTimeout(90000);
+  const O = '/home/claude/w300-notes/lab-13-1b/' + info.project.name + '-';
+  await openLab(page, 'y8-13-1-0b-equally-likely-outcomes');
+  const shot = async (n: string, sel = '.tabs') => { await page.locator(sel).evaluate((e) => e.scrollIntoView({ block: 'start' })); await page.waitForTimeout(300); await page.screenshot({ path: O + n + '.png' }); };
+  const press = async (n: string) => { await page.getByRole('button', { name: n, exact: true }).first().tap(); await page.waitForTimeout(100); };
+  const pl = async (a: number, u: number) => { await touchTap(page, `[data-place="${a - 1}-${u - 1}"]`); };
+  await page.waitForTimeout(300); await page.screenshot({ path: O + '1.png' });
+  await pl(5, 2); await shot('2');
+  await pl(2, 5); await pl(5, 2); await pl(4, 4); await press('Put a cross for every throw'); await press('36'); await press('Next step');
+  for (const i of [1, 2, 3, 4, 5, 6]) await pl(4, i);
+  await press('Check my loop'); await shot('3');
+  await pl(4, 4); for (const i of [1, 2, 3, 5, 6]) await pl(i, 4); await press('Check my loop'); await press('10/36'); await shot('4'); await press('Next step');
+  for (const i of [1, 2, 3, 4, 5, 6]) await pl(i, 7 - i);
+  await press('Check my loop'); await press('1/11'); await shot('5'); await press('6/36'); await press('Next step');
+  await press('Challenge 3'); await pl(1, 1); await pl(2, 2); await shot('6');
+  await page.getByRole('tab', { name: /Race/ }).tap(); await press('Camel 7'); await press('Run to the finish'); await page.getByRole('button', { name: 'Race again' }).waitFor({ timeout: 40000 }); await shot('7'); await shot('8', '[aria-label="Controls"]');
+});
