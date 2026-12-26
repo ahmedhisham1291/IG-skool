@@ -1,0 +1,705 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Surface area of a pyramid",
+    "summary": "Work out the surface area of a pyramid from its net and compare it with a cylinder.",
+    "notes_md": "## Remember\n\nThe net of a square-based pyramid is **one square** and **four triangles**.\n\n$$SA = \\text{base} + 4 \\times \\text{triangle}$$\n\n## Key points\n\n- Base: side × side.\n- Each triangle: ${\\frac{1}{2} \\times \\text{base} \\times \\text{height}}$. Use the height of the triangular face.\n- To compare two solids, work out both surface areas and show your working.\n- Surface area is in cm² or m².\n\n## Example\n\nBase sides ${4\\text{ cm}}$, triangular faces ${7\\text{ cm}}$ high.\n\n${4 \\times 4 + 4 \\times \\frac{1}{2} \\times 4 \\times 7 = 16 + 56 = 72\\text{ cm}^2}$\n\n## Watch out\n\nFour triangles, not one, and do not forget the square underneath.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Base $4$, faces $7$ high: ${4 \\times 14 = 56\\text{ cm}^2}$.",
+        "why_md": "The square base was left out.",
+        "right_md": "${16 + 56 = 72\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "The same pyramid: ${16 + 14 = 30\\text{ cm}^2}$.",
+        "why_md": "Only one triangle was counted. There are four.",
+        "right_md": "${16 + 4 \\times 14 = 72\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "Each triangle is ${4 \\times 7 = 28\\text{ cm}^2}$.",
+        "why_md": "The ${\\frac{1}{2}}$ was forgotten.",
+        "right_md": "${\\frac{1}{2} \\times 4 \\times 7 = 14\\text{ cm}^2}$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "py01-net",
+      "type": "mcq",
+      "stem_md": "Which shapes make the net of a square-based pyramid?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ square and $3$ triangles"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$ square and $4$ triangles"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$ squares and $4$ triangles"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$ triangle and $4$ squares"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "There is one square base and a triangle on each of its four sides.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py02-faces",
+      "type": "mcq",
+      "stem_md": "How many faces of a square-based pyramid are triangles?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The square base has four sides, and a triangle stands on each one: $4$ triangles. With the base there are $5$ faces.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py03-which-area",
+      "type": "mcq",
+      "stem_md": "What do you add to find the surface area of a square-based pyramid?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The four triangles only"
+        },
+        {
+          "id": "b",
+          "text_md": "The base and one triangle"
+        },
+        {
+          "id": "c",
+          "text_md": "The base and four triangles"
+        },
+        {
+          "id": "d",
+          "text_md": "The base times the height"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Surface area is the total area of **all** the faces: the square base and the four triangles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py04-face",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $8$ cm. Each triangular face is $11$ cm high, measured up the face. Work out the area of one triangular face in cm$^2$.",
+      "answer_key": {
+        "value": 44,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Area of triangle $= \\frac{1}{2} \\times$ base $\\times$ height $= \\frac{1}{2} \\times 8 \\times 11 = 44$ cm$^2$. The answer $88$ forgets the $\\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "pyramid", "triangle"]
+    },
+    {
+      "ref": "py05-face-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $5$ cm. Each triangular face is $12$ cm high, measured up the face. Work out the area of one triangular face in cm$^2$.",
+      "answer_key": {
+        "value": 30,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Area of triangle $= \\frac{1}{2} \\times$ base $\\times$ height $= \\frac{1}{2} \\times 5 \\times 12 = 30$ cm$^2$. The answer $60$ forgets the $\\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "pyramid", "triangle"]
+    },
+    {
+      "ref": "py06-face-three",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $14$ mm. Each triangular face is $9$ mm high, measured up the face. Work out the area of one triangular face in mm$^2$.",
+      "answer_key": {
+        "value": 63,
+        "units": ["mm^2"]
+      },
+      "solution_md": "Area of triangle $= \\frac{1}{2} \\times$ base $\\times$ height $= \\frac{1}{2} \\times 14 \\times 9 = 63$ mm$^2$. The answer $126$ forgets the $\\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "pyramid", "triangle"]
+    },
+    {
+      "ref": "py07-four",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $7$ cm. Its four triangular faces are the same size, each $10$ cm high, measured up the face. Work out the total area of the four triangular faces in cm$^2$.",
+      "answer_key": {
+        "value": 140,
+        "units": ["cm^2"]
+      },
+      "solution_md": "One triangle: $\\frac{1}{2} \\times 7 \\times 10 = 35$ cm$^2$. Four triangles: $4 \\times 35 = 140$ cm$^2$. The square base is not part of this total.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py08-four-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $9$ cm. Its four triangular faces are the same size, each $6$ cm high, measured up the face. Work out the total area of the four triangular faces in cm$^2$.",
+      "answer_key": {
+        "value": 108,
+        "units": ["cm^2"]
+      },
+      "solution_md": "One triangle: $\\frac{1}{2} \\times 9 \\times 6 = 27$ cm$^2$. Four triangles: $4 \\times 27 = 108$ cm$^2$. The square base is not part of this total.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py09-four-three",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $3$ m. Its four triangular faces are the same size, each $5$ m high, measured up the face. Work out the total area of the four triangular faces in m$^2$.",
+      "answer_key": {
+        "value": 30,
+        "units": ["m^2"]
+      },
+      "solution_md": "One triangle: $\\frac{1}{2} \\times 3 \\times 5 = 7.5$ m$^2$. Four triangles: $4 \\times 7.5 = 30$ m$^2$. The square base is not part of this total.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-1", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py10-total",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $5$ cm. Each triangular face is $9$ cm high, measured up the face. Work out its surface area in cm$^2$.",
+      "answer_key": {
+        "value": 115,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $5 \\times 5 = 25$ cm$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 5 \\times 9 = 22.5$ cm$^2$, so four triangles: $90$ cm$^2$.\n\nTotal $= 25 + 90 = 115$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py11-total-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $8$ cm. Each triangular face is $7$ cm high, measured up the face. Work out its surface area in cm$^2$.",
+      "answer_key": {
+        "value": 176,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $8 \\times 8 = 64$ cm$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 8 \\times 7 = 28$ cm$^2$, so four triangles: $112$ cm$^2$.\n\nTotal $= 64 + 112 = 176$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py12-total-three",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $12$ cm. Each triangular face is $11$ cm high, measured up the face. Work out its surface area in cm$^2$.",
+      "answer_key": {
+        "value": 408,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $12 \\times 12 = 144$ cm$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 12 \\times 11 = 66$ cm$^2$, so four triangles: $264$ cm$^2$.\n\nTotal $= 144 + 264 = 408$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py13-units",
+      "type": "numeric",
+      "stem_md": "A garden tent with a floor is a square-based pyramid. It has a base with sides of $2.5$ m. Each triangular face is $4$ m high, measured up the face. Work out its surface area in m$^2$.",
+      "answer_key": {
+        "value": 26.25,
+        "units": ["m^2"]
+      },
+      "solution_md": "Base: $2.5 \\times 2.5 = 6.25$ m$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 2.5 \\times 4 = 5$ m$^2$, so four triangles: $20$ m$^2$.\n\nTotal $= 6.25 + 20 = 26.25$ m$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py14-units-two",
+      "type": "numeric",
+      "stem_md": "A game piece is a square-based pyramid. It has a base with sides of $15$ mm. Each triangular face is $20$ mm high, measured up the face. Work out its surface area in mm$^2$.",
+      "answer_key": {
+        "value": 825,
+        "units": ["mm^2"]
+      },
+      "solution_md": "Base: $15 \\times 15 = 225$ mm$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 15 \\times 20 = 150$ mm$^2$, so four triangles: $600$ mm$^2$.\n\nTotal $= 225 + 600 = 825$ mm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py15-units-three",
+      "type": "numeric",
+      "stem_md": "A model of a pyramid is a square-based pyramid. It has a base with sides of $1.5$ m. Each triangular face is $2$ m high, measured up the face. Work out its surface area in m$^2$.",
+      "answer_key": {
+        "value": 8.25,
+        "units": ["m^2"]
+      },
+      "solution_md": "Base: $1.5 \\times 1.5 = 2.25$ m$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 1.5 \\times 2 = 1.5$ m$^2$, so four triangles: $6$ m$^2$.\n\nTotal $= 2.25 + 6 = 8.25$ m$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py16-box",
+      "type": "numeric",
+      "stem_md": "A gift box is a square-based pyramid. It has a base with sides of $9$ cm. Each triangular face is $14$ cm high, measured up the face. Work out the area of card needed to make it, in cm$^2$. Ignore any flaps.",
+      "answer_key": {
+        "value": 333,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $9 \\times 9 = 81$ cm$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 9 \\times 14 = 63$ cm$^2$, so four triangles: $252$ cm$^2$.\n\nTotal $= 81 + 252 = 333$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py17-box-two",
+      "type": "numeric",
+      "stem_md": "A sweet box is a square-based pyramid. It has a base with sides of $7$ cm. Each triangular face is $13$ cm high, measured up the face. Work out the area of card needed to make it, in cm$^2$. Ignore any flaps.",
+      "answer_key": {
+        "value": 231,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $7 \\times 7 = 49$ cm$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 7 \\times 13 = 45.5$ cm$^2$, so four triangles: $182$ cm$^2$.\n\nTotal $= 49 + 182 = 231$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py18-box-three",
+      "type": "numeric",
+      "stem_md": "A tea bag box is a square-based pyramid. It has a base with sides of $11$ cm. Each triangular face is $15$ cm high, measured up the face. Work out the area of card needed to make it, in cm$^2$. Ignore any flaps.",
+      "answer_key": {
+        "value": 451,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $11 \\times 11 = 121$ cm$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 11 \\times 15 = 82.5$ cm$^2$, so four triangles: $330$ cm$^2$.\n\nTotal $= 121 + 330 = 451$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "py19-mistake",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $6$ cm. Each triangular face is $10$ cm high, measured up the face. Mahmoud says its surface area is $120$ cm$^2$, which is wrong. Work out the correct surface area in cm$^2$.",
+      "answer_key": {
+        "value": 156,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Mahmoud left out the square base.\n\nBase: $36$ cm$^2$. Four triangles: $4 \\times \\frac{1}{2} \\times 6 \\times 10 = 120$ cm$^2$.\n\nTotal $= 36 + 120 = 156$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "surface area", "pyramid", "find the mistake"]
+    },
+    {
+      "ref": "py20-mistake-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $8$ cm. Each triangular face is $9$ cm high, measured up the face. Rehab says its surface area is $100$ cm$^2$, which is wrong. Work out the correct surface area in cm$^2$.",
+      "answer_key": {
+        "value": 208,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Rehab counted only one triangular face, but there are four.\n\nBase: $64$ cm$^2$. Four triangles: $4 \\times \\frac{1}{2} \\times 8 \\times 9 = 144$ cm$^2$.\n\nTotal $= 64 + 144 = 208$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "surface area", "pyramid", "find the mistake"]
+    },
+    {
+      "ref": "py21-mistake-three",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $10$ cm. Each triangular face is $7$ cm high, measured up the face. Yassir says its surface area is $380$ cm$^2$, which is wrong. Work out the correct surface area in cm$^2$.",
+      "answer_key": {
+        "value": 240,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Yassir forgot the $\\frac{1}{2}$ in the area of each triangle.\n\nBase: $100$ cm$^2$. Four triangles: $4 \\times \\frac{1}{2} \\times 10 \\times 7 = 140$ cm$^2$.\n\nTotal $= 100 + 140 = 240$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "surface area", "pyramid", "find the mistake"]
+    },
+    {
+      "ref": "py22-which",
+      "type": "mcq",
+      "stem_md": "A square-based pyramid has a base with sides of $7$ cm, and each triangular face is $9$ cm high, measured up the face. A closed cylinder has radius $3$ cm and height $6$ cm. Which has the greater surface area? Use the $\\pi$ button on your calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The pyramid"
+        },
+        {
+          "id": "b",
+          "text_md": "The cylinder"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without the volumes"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Pyramid: $49 + 4 \\times \\frac{1}{2} \\times 7 \\times 9 = 175$ cm$^2$.\n\nCylinder: circle $\\pi \\times 3^2 = 28.27$, circumference $\\pi \\times 6 = 18.85$, rectangle $18.85 \\times 6 = 113.10$. Total $2 \\times 28.27 + 113.10 = 169.64$ cm$^2$.\n\nThe **pyramid** has the greater surface area.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "pyramid", "cylinder", "compare"]
+    },
+    {
+      "ref": "py23-which-two",
+      "type": "mcq",
+      "stem_md": "A square-based pyramid has a base with sides of $9$ cm, and each triangular face is $11$ cm high, measured up the face. A closed cylinder has radius $4$ cm and height $8$ cm. Which has the greater surface area? Use the $\\pi$ button on your calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The pyramid"
+        },
+        {
+          "id": "b",
+          "text_md": "The cylinder"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without the volumes"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Pyramid: $81 + 4 \\times \\frac{1}{2} \\times 9 \\times 11 = 279$ cm$^2$.\n\nCylinder: circle $\\pi \\times 4^2 = 50.27$, circumference $\\pi \\times 8 = 25.13$, rectangle $25.13 \\times 8 = 201.04$. Total $2 \\times 50.27 + 201.04 = 301.58$ cm$^2$.\n\nThe **cylinder** has the greater surface area.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "pyramid", "cylinder", "compare"]
+    },
+    {
+      "ref": "py24-which-three",
+      "type": "mcq",
+      "stem_md": "A square-based pyramid has a base with sides of $5$ cm, and each triangular face is $8$ cm high, measured up the face. A closed cylinder has radius $2.5$ cm and height $4$ cm. Which has the greater surface area? Use the $\\pi$ button on your calculator.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The pyramid"
+        },
+        {
+          "id": "b",
+          "text_md": "The cylinder"
+        },
+        {
+          "id": "c",
+          "text_md": "They are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without the volumes"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Pyramid: $25 + 4 \\times \\frac{1}{2} \\times 5 \\times 8 = 105$ cm$^2$.\n\nCylinder: circle $\\pi \\times 2.5^2 = 19.63$, circumference $\\pi \\times 5 = 15.71$, rectangle $15.71 \\times 4 = 62.84$. Total $2 \\times 19.63 + 62.84 = 102.10$ cm$^2$.\n\nThe **pyramid** has the greater surface area.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "pyramid", "cylinder", "compare"]
+    },
+    {
+      "ref": "py25-how-much",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $9$ cm, and each triangular face is $10$ cm high, measured up the face. A closed cylinder has radius $3$ cm and height $7$ cm. How much greater is the surface area of the pyramid? Give your answer in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 72.5,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Pyramid: $81 + 4 \\times \\frac{1}{2} \\times 9 \\times 10 = 261$ cm$^2$.\n\nCylinder: circle $\\pi \\times 3^2 = 28.27$, circumference $\\pi \\times 6 = 18.85$, rectangle $18.85 \\times 7 = 131.95$. Total $2 \\times 28.27 + 131.95 = 188.49$ cm$^2$.\n\nDifference: $261 - 188.49 = 72.51$, so $72.5$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "pyramid", "cylinder", "compare", "rounding"]
+    },
+    {
+      "ref": "py26-how-much-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $7$ cm, and each triangular face is $8$ cm high, measured up the face. A closed cylinder has radius $4$ cm and height $6$ cm. How much greater is the surface area of the cylinder? Give your answer in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 90.3,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Pyramid: $49 + 4 \\times \\frac{1}{2} \\times 7 \\times 8 = 161$ cm$^2$.\n\nCylinder: circle $\\pi \\times 4^2 = 50.27$, circumference $\\pi \\times 8 = 25.13$, rectangle $25.13 \\times 6 = 150.78$. Total $2 \\times 50.27 + 150.78 = 251.32$ cm$^2$.\n\nDifference: $251.32 - 161 = 90.32$, so $90.3$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "pyramid", "cylinder", "compare", "rounding"]
+    },
+    {
+      "ref": "py27-how-much-three",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $12$ cm, and each triangular face is $9$ cm high, measured up the face. A closed cylinder has radius $5$ cm and height $6$ cm. How much greater is the surface area of the pyramid? Give your answer in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 14.4,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Pyramid: $144 + 4 \\times \\frac{1}{2} \\times 12 \\times 9 = 360$ cm$^2$.\n\nCylinder: circle $\\pi \\times 5^2 = 78.54$, circumference $\\pi \\times 10 = 31.42$, rectangle $31.42 \\times 6 = 188.52$. Total $2 \\times 78.54 + 188.52 = 345.60$ cm$^2$.\n\nDifference: $360 - 345.60 = 14.40$, so $14.4$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "pyramid", "cylinder", "compare", "rounding"]
+    },
+    {
+      "ref": "py28-diameter",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $8$ cm, and each triangular face is $10$ cm high, measured up the face. A closed cylinder has diameter $6$ cm and height $5$ cm. How much greater is the surface area of the pyramid? Give your answer in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 73.2,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Pyramid: $64 + 4 \\times \\frac{1}{2} \\times 8 \\times 10 = 224$ cm$^2$.\n\nCylinder: circle $\\pi \\times 3^2 = 28.27$, circumference $\\pi \\times 6 = 18.85$, rectangle $18.85 \\times 5 = 94.25$. Total $2 \\times 28.27 + 94.25 = 150.79$ cm$^2$.\n\nDifference: $224 - 150.79 = 73.21$, so $73.2$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "pyramid", "cylinder", "compare", "rounding"]
+    },
+    {
+      "ref": "py29-diameter-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $6$ cm, and each triangular face is $9$ cm high, measured up the face. A closed cylinder has diameter $5$ cm and height $8$ cm. How much greater is the surface area of the cylinder? Give your answer in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 20.9,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Pyramid: $36 + 4 \\times \\frac{1}{2} \\times 6 \\times 9 = 144$ cm$^2$.\n\nCylinder: circle $\\pi \\times 2.5^2 = 19.63$, circumference $\\pi \\times 5 = 15.71$, rectangle $15.71 \\times 8 = 125.68$. Total $2 \\times 19.63 + 125.68 = 164.94$ cm$^2$.\n\nDifference: $164.94 - 144 = 20.94$, so $20.9$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "pyramid", "cylinder", "compare", "rounding"]
+    },
+    {
+      "ref": "py30-diameter-three",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $11$ cm, and each triangular face is $8$ cm high, measured up the face. A closed cylinder has diameter $8$ cm and height $6$ cm. How much greater is the surface area of the pyramid? Give your answer in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 45.7,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Pyramid: $121 + 4 \\times \\frac{1}{2} \\times 11 \\times 8 = 297$ cm$^2$.\n\nCylinder: circle $\\pi \\times 4^2 = 50.27$, circumference $\\pi \\times 8 = 25.13$, rectangle $25.13 \\times 6 = 150.78$. Total $2 \\times 50.27 + 150.78 = 251.32$ cm$^2$.\n\nDifference: $297 - 251.32 = 45.68$, so $45.7$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "pyramid", "cylinder", "compare", "rounding"]
+    },
+    {
+      "ref": "x14-py-total",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $7$ cm. Each triangular face is $12$ cm high, measured up the face. Work out its surface area in cm$^2$.",
+      "answer_key": {
+        "value": 217,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $7 \\times 7 = 49$ cm$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 7 \\times 12 = 42$ cm$^2$, so four triangles: $168$ cm$^2$.\n\nTotal $= 49 + 168 = 217$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "x14-py-total-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $9$ cm. Each triangular face is $8$ cm high, measured up the face. Work out its surface area in cm$^2$.",
+      "answer_key": {
+        "value": 225,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Base: $9 \\times 9 = 81$ cm$^2$.\n\nOne triangle: $\\frac{1}{2} \\times 9 \\times 8 = 36$ cm$^2$, so four triangles: $144$ cm$^2$.\n\nTotal $= 81 + 144 = 225$ cm$^2$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "surface area", "pyramid", "net"]
+    },
+    {
+      "ref": "x14-py-compare",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $11$ cm, and each triangular face is $10$ cm high, measured up the face. A closed cylinder has radius $4$ cm and height $5$ cm. How much greater is the surface area of the pyramid? Give your answer in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 114.8,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Pyramid: $121 + 4 \\times \\frac{1}{2} \\times 11 \\times 10 = 341$ cm$^2$.\n\nCylinder: circle $\\pi \\times 4^2 = 50.27$, circumference $\\pi \\times 8 = 25.13$, rectangle $25.13 \\times 5 = 125.65$. Total $2 \\times 50.27 + 125.65 = 226.19$ cm$^2$.\n\nDifference: $341 - 226.19 = 114.81$, so $114.8$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "pyramid", "cylinder", "compare", "rounding"]
+    },
+    {
+      "ref": "x14-py-compare-two",
+      "type": "numeric",
+      "stem_md": "A square-based pyramid has a base with sides of $8$ cm, and each triangular face is $12$ cm high, measured up the face. A closed cylinder has radius $3.5$ cm and height $5$ cm. How much greater is the surface area of the pyramid? Give your answer in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 69.1,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Pyramid: $64 + 4 \\times \\frac{1}{2} \\times 8 \\times 12 = 256$ cm$^2$.\n\nCylinder: circle $\\pi \\times 3.5^2 = 38.48$, circumference $\\pi \\times 7 = 21.99$, rectangle $21.99 \\times 5 = 109.95$. Total $2 \\times 38.48 + 109.95 = 186.91$ cm$^2$.\n\nDifference: $256 - 186.91 = 69.09$, so $69.1$ cm$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "pyramid", "cylinder", "compare", "rounding"]
+    }
+  ],
+  "quiz": {
+    "title": "Surface area of a pyramid: quiz",
+    "questions": [
+      {
+        "ref": "py01-net",
+        "slot": 1
+      },
+      {
+        "ref": "py02-faces",
+        "slot": 1
+      },
+      {
+        "ref": "py03-which-area",
+        "slot": 1
+      },
+      {
+        "ref": "py04-face",
+        "slot": 2
+      },
+      {
+        "ref": "py05-face-two",
+        "slot": 2
+      },
+      {
+        "ref": "py06-face-three",
+        "slot": 2
+      },
+      {
+        "ref": "py07-four",
+        "slot": 3
+      },
+      {
+        "ref": "py08-four-two",
+        "slot": 3
+      },
+      {
+        "ref": "py09-four-three",
+        "slot": 3
+      },
+      {
+        "ref": "py10-total",
+        "slot": 4
+      },
+      {
+        "ref": "py11-total-two",
+        "slot": 4
+      },
+      {
+        "ref": "py12-total-three",
+        "slot": 4
+      },
+      {
+        "ref": "py13-units",
+        "slot": 5
+      },
+      {
+        "ref": "py14-units-two",
+        "slot": 5
+      },
+      {
+        "ref": "py15-units-three",
+        "slot": 5
+      },
+      {
+        "ref": "py16-box",
+        "slot": 6
+      },
+      {
+        "ref": "py17-box-two",
+        "slot": 6
+      },
+      {
+        "ref": "py18-box-three",
+        "slot": 6
+      },
+      {
+        "ref": "py19-mistake",
+        "slot": 7
+      },
+      {
+        "ref": "py20-mistake-two",
+        "slot": 7
+      },
+      {
+        "ref": "py21-mistake-three",
+        "slot": 7
+      },
+      {
+        "ref": "py22-which",
+        "slot": 8
+      },
+      {
+        "ref": "py23-which-two",
+        "slot": 8
+      },
+      {
+        "ref": "py24-which-three",
+        "slot": 8
+      },
+      {
+        "ref": "py25-how-much",
+        "slot": 9
+      },
+      {
+        "ref": "py26-how-much-two",
+        "slot": 9
+      },
+      {
+        "ref": "py27-how-much-three",
+        "slot": 9
+      },
+      {
+        "ref": "py28-diameter",
+        "slot": 10
+      },
+      {
+        "ref": "py29-diameter-two",
+        "slot": 10
+      },
+      {
+        "ref": "py30-diameter-three",
+        "slot": 10
+      }
+    ]
+  }
+}

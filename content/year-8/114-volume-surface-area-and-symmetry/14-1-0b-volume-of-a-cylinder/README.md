@@ -3,8 +3,9 @@
 One-topic lesson L9-14.1b (docs/adr/0112): Work out the volume of a cylinder with V = πr²h.
 
 - Notes: a revision card, and 3 common mistakes.
-- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 15 written for it; kept from this lesson: `s01-exact-volume`, `q09-exact-from-diameter`, `q03-which-formula`, `q04-from-diameter`, `q10-which-holds-more`, `q08-missing-height`, `q07-mm-and-cm`, `s03-rod-mm`, `q06-jug-litres`.
-- Chapter exam: 12 bank questions of this lesson in 6 slots of the chapter's `unit-test.json` (5 written for it; kept: `e01-exact-volume`, `e13-diameter-mistake`, `e02-rounded-volume`, `e06-tank-metres`, `e08-missing-height`, `e07-tank-litres`, `e16-area-times-height`).
+- Quiz: 10 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 30 questions.
+- Bank: 20 more questions of this lesson, for the chapter's `unit-test.json` and as spares.
+- Written in words until question pictures exist; a figure is wanted for: `cl01-volume`, `cl02-diameter`, `cl03-diameter-two`, `cl04-mm`, `cl05-m`, `cl06-mm-two`, `cl15-space`, `cl16-space-two`, `cl17-space-three`, `x14-cl-volume`, `x14-cl-volume-two`.
 - No video or lab yet: they come in a later work item.
 
-All questions, solutions and texts are our own work, written from the topic and standard facts.
+All questions, solutions and texts are our own work, with our own numbers and stories.

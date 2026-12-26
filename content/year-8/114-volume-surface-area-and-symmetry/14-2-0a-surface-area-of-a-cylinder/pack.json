@@ -4,474 +4,26 @@
   "lesson": {
     "title": "Surface area of a cylinder",
     "summary": "Work out the surface area of a cylinder from its net.",
-    "notes_md": "## Remember\n\nThe net of a cylinder is **two circles** and a **rectangle**. The rectangle is ${2\\pi r}$ wide and $h$ high.\n\n$$\\text{Surface area} = 2\\pi r^2 + 2\\pi rh$$\n\n## Key points\n\n- The rectangle wraps once round the circle, so its width is the circumference.\n- No lid: one circle only, ${\\pi r^2 + 2\\pi rh}$.\n- A tube with no ends: ${2\\pi rh}$.\n- Surface area is in cm² or m².\n\n## Example\n\nRadius ${2\\text{ cm}}$, height ${9\\text{ cm}}$.\n\nCurved surface ${= 2 \\times \\pi \\times 2 \\times 9 = 36\\pi\\text{ cm}^2}$.\n\n## Watch out\n\nCount both circles on a closed cylinder: ${2 \\times 25\\pi = 50\\pi}$, not ${25\\pi}$.\n",
+    "notes_md": "## Remember\n\nThe net of a cylinder is **two circles** and a **rectangle**. Add their areas.\n\n$$SA = 2\\pi r^2 + 2\\pi rh = 2\\pi r(r + h)$$\n\n## Key points\n\n- Area of one circle: ${\\pi r^2}$.\n- Length of the rectangle: the circumference, ${\\pi d}$. Its height is the height of the cylinder.\n- Area of the rectangle: circumference × height.\n- Total: 2 × circle + rectangle. Keep 2 decimal places, round at the end.\n\n## Example\n\nRadius ${2\\text{ cm}}$, height ${9\\text{ cm}}$: circle $12.57$, circumference $12.57$, rectangle $113.10$.\n\n${2 \\times 12.57 + 113.10 = 138.2\\text{ cm}^2}$ (1 d.p.)\n\n## Watch out\n\nA tube has no ends, so count only the rectangle. A closed cylinder needs both circles.\n",
     "mistakes": [
       {
-        "wrong_md": "Two ends of radius $5$: ${20\\pi\\text{ cm}^2}$.",
-        "why_md": "${2 \\times 5 \\times 2}$ doubles instead of squaring.",
-        "right_md": "${2 \\times \\pi \\times 5^2 = 50\\pi\\text{ cm}^2}$"
+        "wrong_md": "Radius $5$: the two ends are ${\\pi \\times 5^2 = 78.5\\text{ cm}^2}$.",
+        "why_md": "That is one circle. A closed cylinder has two.",
+        "right_md": "${2 \\times 78.54 = 157.1\\text{ cm}^2}$ (1 d.p.)"
       },
       {
-        "wrong_md": "The rectangle of a cylinder of radius $4$ is ${4\\pi}$ wide.",
-        "why_md": "Its width is the circumference, ${2\\pi r}$.",
-        "right_md": "${8\\pi\\text{ cm}}$"
+        "wrong_md": "Radius $4$: the rectangle is $8$ cm long.",
+        "why_md": "Its length is the circumference, not the diameter.",
+        "right_md": "${\\pi \\times 8 = 25.13\\text{ cm}}$ (2 d.p.)"
       },
       {
-        "wrong_md": "A cup with no lid has two circles.",
-        "why_md": "An open cylinder has only one end.",
-        "right_md": "${\\pi r^2 + 2\\pi rh}$"
+        "wrong_md": "Radius $3$: circumference ${= \\pi \\times 3}$.",
+        "why_md": "${\\pi d}$ needs the diameter: ${d = 6}$.",
+        "right_md": "${\\pi \\times 6 = 18.85}$ (2 d.p.)"
       }
     ]
   },
   "questions": [
-    {
-      "ref": "q07-two-circles",
-      "type": "exact",
-      "stem_md": "A closed cylinder has radius $5$ cm. Work out the total area of its two circular ends. Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["50pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "One circle: $\\pi \\times 5^2 = 25\\pi$ cm$^2$. Two: $50\\pi$ cm$^2$. The answer $20\\pi$ uses $2 \\times 5 \\times 2$ instead of squaring; $25\\pi$ is only one end.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "surface area", "cylinders"]
-    },
-    {
-      "ref": "q08-rectangle-width",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $4$ cm. Its net has a rectangle for the curved surface. How wide is that rectangle? Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["8pi"],
-        "units": ["cm"]
-      },
-      "solution_md": "The rectangle wraps once round the circle, so its width is the circumference: $2\\pi r = 2 \\times \\pi \\times 4 = 8\\pi$ cm. $16\\pi$ is the area of one circle, and $4\\pi$ uses $\\pi r$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "nets", "surface area", "cylinders"]
-    },
-    {
-      "ref": "q09-curved-surface",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $2$ cm and height $9$ cm. Work out its curved surface area in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["36pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "Curved surface $= 2\\pi rh = 2 \\times \\pi \\times 2 \\times 9 = 36\\pi$ cm$^2$. Forgetting the $2$ gives $18\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "surface area", "cylinders"]
-    },
-    {
-      "ref": "q10-cylinder-total-pi",
-      "type": "exact",
-      "stem_md": "A closed cylinder has radius $1$ cm and height $6$ cm. Work out its surface area in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["14pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "Two circles: $2 \\times \\pi \\times 1^2 = 2\\pi$. Curved surface: $2 \\times \\pi \\times 1 \\times 6 = 12\\pi$. Total: $2\\pi + 12\\pi = 14\\pi$ cm$^2$. The answer $12\\pi$ forgets the ends; $13\\pi$ has only one end.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "in terms of pi", "surface area", "cylinders"]
-    },
-    {
-      "ref": "q13-open-cylinder-pi",
-      "type": "exact",
-      "stem_md": "A cup is a cylinder with no lid. Its radius is $2$ cm and its height is $5$ cm. Work out the area of its outside surface in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["24pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "No lid, so one circle: $\\pi \\times 2^2 = 4\\pi$. Curved surface: $2 \\times \\pi \\times 2 \\times 5 = 20\\pi$. Total: $4\\pi + 20\\pi = 24\\pi$ cm$^2$. The answer $28\\pi$ counts a lid that is not there.",
-      "marks": 2,
-      "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "context",
-        "in terms of pi",
-        "surface area",
-        "cylinders"
-      ]
-    },
-    {
-      "ref": "s02-curved-surface",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $5$ cm and height $4$ cm. Work out its curved surface area in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["40pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "Curved surface $= 2\\pi rh = 2 \\times \\pi \\times 5 \\times 4 = 40\\pi$ cm$^2$. Forgetting the $2$ gives $20\\pi$; $100\\pi$ uses $r^2 \\times h$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "surface area", "cylinders"]
-    },
-    {
-      "ref": "s04-cylinder-rounded",
-      "type": "numeric",
-      "stem_md": "A closed cylinder has radius $2$ cm and height $11$ cm. Work out its surface area. Give your answer correct to $1$ decimal place. Use the π key on your calculator.",
-      "answer_key": {
-        "value": 163.4,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "solution_md": "Two circles: $2 \\times \\pi \\times 2^2 = 8\\pi$. Curved surface: $2 \\times \\pi \\times 2 \\times 11 = 44\\pi$. Total: $52\\pi = 163.36...$, so $163.4$ cm$^2$. The answer $138.2$ is the curved surface alone.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinders"]
-    },
-    {
-      "ref": "q15-tube-no-ends",
-      "type": "exact",
-      "stem_md": "A cardboard tube is a cylinder with no ends. Its radius is $2.5$ cm and its length is $12$ cm. Work out the area of card in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["60pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "A tube with no ends has only the curved surface: $2\\pi rh = 2 \\times \\pi \\times 2.5 \\times 12 = 60\\pi$ cm$^2$. Adding two circles, $12.5\\pi$, would give $72.5\\pi$, but the tube has no ends.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "cylinder", "surface area", "in terms of pi"]
-    },
-    {
-      "ref": "e01-cylinder-net",
-      "type": "mcq",
-      "stem_md": "Which shapes make the net of a closed cylinder?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$1$ circle and $1$ rectangle"
-        },
-        {
-          "id": "b",
-          "text_md": "$2$ circles and $1$ rectangle"
-        },
-        {
-          "id": "c",
-          "text_md": "$2$ circles and $2$ rectangles"
-        },
-        {
-          "id": "d",
-          "text_md": "$1$ circle and $2$ rectangles"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A closed cylinder has $2$ circle ends, and its curved surface unrolls into $1$ rectangle. $1$ circle and $1$ rectangle is the net of a cylinder with no lid.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "nets", "surface area", "cylinders"]
-    },
-    {
-      "ref": "e04-curved-surface",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $3$ cm and height $5$ cm. Work out its curved surface area in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["30pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "Curved surface $= 2\\pi rh = 2 \\times \\pi \\times 3 \\times 5 = 30\\pi$ cm$^2$. The answer $15\\pi$ forgets the $2$ in $2\\pi r$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "surface area", "cylinders"]
-    },
-    {
-      "ref": "e05-two-circles",
-      "type": "exact",
-      "stem_md": "A closed cylinder has radius $6$ cm. Work out the total area of its two circular ends in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["72pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "One circle: $\\pi \\times 6^2 = 36\\pi$. Two circles: $72\\pi$ cm$^2$. The answer $24\\pi$ multiplies $6$ by $2$ instead of squaring it.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "surface area", "cylinders"]
-    },
-    {
-      "ref": "e06-cylinder-formula",
-      "type": "mcq",
-      "stem_md": "Which formula gives the surface area of a closed cylinder with radius $r$ and height $h$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\pi r^2 + 2\\pi rh$"
-        },
-        {
-          "id": "b",
-          "text_md": "$2\\pi r + 2\\pi rh$"
-        },
-        {
-          "id": "c",
-          "text_md": "$2\\pi r^2 + 2\\pi rh$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\pi r^2 h$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "Two circles give $2\\pi r^2$, and the curved surface gives $2\\pi rh$. $\\pi r^2 + 2\\pi rh$ has only one circle (no lid); $2\\pi r$ is a length, not an area; $\\pi r^2 h$ is the volume.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinders"]
-    },
-    {
-      "ref": "e08-rectangle-width-diameter",
-      "type": "exact",
-      "stem_md": "A cylinder has diameter $10$ cm. Its net has a rectangle for the curved surface. How wide is that rectangle? Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["10pi"],
-        "units": ["cm"]
-      },
-      "solution_md": "The width is the circumference: $2\\pi r = \\pi d = \\pi \\times 10 = 10\\pi$ cm. Using the diameter as the radius gives $20\\pi$, twice too big.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "nets", "surface area", "cylinders"]
-    },
-    {
-      "ref": "e11-cylinder-rounded",
-      "type": "numeric",
-      "stem_md": "A closed cylinder has radius $4$ cm and height $6$ cm. Work out its surface area. Give your answer correct to $1$ decimal place. Use the π key on your calculator.",
-      "answer_key": {
-        "value": 251.3,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "solution_md": "Two circles: $2 \\times \\pi \\times 4^2 = 32\\pi$. Curved surface: $2 \\times \\pi \\times 4 \\times 6 = 48\\pi$. Total: $80\\pi = 251.327...$, so $251.3$ cm$^2$. The answer $201.1$ has only one circle; $150.8$ is the curved surface alone.",
-      "marks": 3,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinders"]
-    },
-    {
-      "ref": "e13-cylinder-diameter-pi",
-      "type": "exact",
-      "stem_md": "A cylinder has diameter $14$ cm and height $5$ cm. Work out its surface area in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["168pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "The radius is $7$ cm. Two circles: $2 \\times \\pi \\times 7^2 = 98\\pi$. Curved surface: $2 \\times \\pi \\times 7 \\times 5 = 70\\pi$. Total: $98\\pi + 70\\pi = 168\\pi$ cm$^2$. Using $14$ as the radius gives $532\\pi$.",
-      "marks": 3,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "in terms of pi", "surface area", "cylinders"]
-    },
-    {
-      "ref": "e14-cup-no-lid",
-      "type": "numeric",
-      "stem_md": "A cup is a cylinder with no lid. Its radius is $4$ cm and its height is $9$ cm. Work out the area of its outside surface. Give your answer correct to $1$ decimal place. Use the π key on your calculator.",
-      "answer_key": {
-        "value": 276.5,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "solution_md": "No lid, so one circle: $\\pi \\times 4^2 = 16\\pi$. Curved surface: $2 \\times \\pi \\times 4 \\times 9 = 72\\pi$. Total: $88\\pi = 276.46...$, so $276.5$ cm$^2$. Counting a lid as well gives $104\\pi = 326.7$, which is too much.",
-      "marks": 3,
-      "calculator": true,
-      "tags": ["level-3", "problem solving", "context", "rounding", "surface area", "cylinders"]
-    },
-    {
-      "ref": "e16-find-height",
-      "type": "numeric",
-      "stem_md": "A closed cylinder has radius $3$ cm. Its surface area is $60\\pi$ cm$^2$. Work out its height.",
-      "answer_key": {
-        "value": 7,
-        "units": ["cm"]
-      },
-      "solution_md": "Two circles: $2 \\times \\pi \\times 3^2 = 18\\pi$. So the curved surface is $60\\pi - 18\\pi = 42\\pi$. The curved surface is $2\\pi \\times 3 \\times h = 6\\pi h$, so $6h = 42$ and $h = 7$ cm. The answer $10$ forgets the circles ($60 \\div 6$); $8.5$ takes away only one circle.",
-      "marks": 3,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "surface area", "cylinders"]
-    },
-    {
-      "ref": "e17-formula-h-2r",
-      "type": "exact",
-      "stem_md": "A closed cylinder has radius $r$ and height $h = 2r$. Write its surface area in terms of $\\pi$ and $r$, in its simplest form.",
-      "answer_key": {
-        "accepted": ["6pir^2", "6r^2pi"]
-      },
-      "solution_md": "$2\\pi r^2 + 2\\pi rh = 2\\pi r^2 + 2\\pi r \\times 2r = 2\\pi r^2 + 4\\pi r^2 = 6\\pi r^2$. Or with the short form: $2\\pi r(r + 2r) = 2\\pi r \\times 3r = 6\\pi r^2$. $4\\pi r^2$ forgets the two circles.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-3", "reasoning", "formula", "cylinder"]
-    },
-    {
-      "ref": "cs17-circles-three",
-      "type": "exact",
-      "stem_md": "A closed cylinder has radius $8$ cm. Work out the total area of its two circular ends, in cm$^2$. Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["128pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "One end: $\\pi \\times 8^2 = 64\\pi$. Two ends: **$128\\pi$** cm$^2$. Counting one end only gives $64\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs01-circles",
-      "type": "exact",
-      "stem_md": "A closed cylinder has radius $3$ cm. Work out the total area of its two circular ends, in cm$^2$. Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["18pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "One end: $\\pi \\times 3^2 = 9\\pi$. Two ends: **$18\\pi$** cm$^2$. Counting one end only gives $9\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs02-circles-two",
-      "type": "exact",
-      "stem_md": "A closed cylinder has radius $7$ cm. Work out the total area of its two circular ends, in cm$^2$. Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["98pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "One end: $\\pi \\times 7^2 = 49\\pi$. Two ends: **$98\\pi$** cm$^2$. Counting one end only gives $49\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs18-width-three",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $11$ cm. Its net has a rectangle for the curved surface. How wide is that rectangle, in cm? Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["22pi"],
-        "units": ["cm"]
-      },
-      "solution_md": "The rectangle wraps once round the circle, so its width is the **circumference**: $2 \\times \\pi \\times 11 = 22\\pi$, so **$22\\pi$** cm. $121\\pi$ is the area of the circle, not its circumference.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs03-width",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $6$ cm. Its net has a rectangle for the curved surface. How wide is that rectangle, in cm? Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["12pi"],
-        "units": ["cm"]
-      },
-      "solution_md": "The rectangle wraps once round the circle, so its width is the **circumference**: $2 \\times \\pi \\times 6 = 12\\pi$, so **$12\\pi$** cm. $36\\pi$ is the area of the circle, not its circumference.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs04-width-two",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $2.5$ cm. Its net has a rectangle for the curved surface. How wide is that rectangle, in cm? Give your answer in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["5pi"],
-        "units": ["cm"]
-      },
-      "solution_md": "The rectangle wraps once round the circle, so its width is the **circumference**: $2 \\times \\pi \\times 2.5 = 5\\pi$, so **$5\\pi$** cm. $6.25\\pi$ is the area of the circle, not its circumference.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs19-curved",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $3$ cm and height $7$ cm. Work out its curved surface area in terms of $\\pi$, in cm$^2$.",
-      "answer_key": {
-        "accepted": ["42pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "The curved surface is a rectangle: circumference times height. $2 \\times \\pi \\times 3 \\times 7 = 42\\pi$, so **$42\\pi$** cm$^2$. Leaving out the $2$ gives $21\\pi$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs05-total",
-      "type": "exact",
-      "stem_md": "A closed cylinder has radius $2$ cm and height $5$ cm. Work out its surface area in terms of $\\pi$, in cm$^2$.",
-      "answer_key": {
-        "accepted": ["28pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "Two circles: $2 \\times \\pi \\times 2^2 = 8\\pi$. Curved surface: $2 \\times \\pi \\times 2 \\times 5 = 20\\pi$.\n\nTotal: $8\\pi + 20\\pi = 28\\pi$, so **$28\\pi$** cm$^2$. Leaving out one end gives $24\\pi$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs06-total-two",
-      "type": "exact",
-      "stem_md": "A closed cylinder has radius $3$ cm and height $4$ cm. Work out its surface area in terms of $\\pi$, in cm$^2$.",
-      "answer_key": {
-        "accepted": ["42pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "Two circles: $2 \\times \\pi \\times 3^2 = 18\\pi$. Curved surface: $2 \\times \\pi \\times 3 \\times 4 = 24\\pi$.\n\nTotal: $18\\pi + 24\\pi = 42\\pi$, so **$42\\pi$** cm$^2$. Leaving out one end gives $33\\pi$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs07-open-pot",
-      "type": "exact",
-      "stem_md": "A plant pot is a cylinder with no lid. Its radius is $3$ cm and its height is $6$ cm. Work out the area of its outside surface in terms of $\\pi$, in cm$^2$.",
-      "answer_key": {
-        "accepted": ["45pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "With no lid there is only **one** circle: $\\pi \\times 3^2 = 9\\pi$. Curved surface: $2 \\times \\pi \\times 3 \\times 6 = 36\\pi$.\n\nTotal: $9\\pi + 36\\pi = 45\\pi$, so **$45\\pi$** cm$^2$. Counting two circles gives $54\\pi$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "context", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs08-open-tin",
-      "type": "exact",
-      "stem_md": "A pencil tin is a cylinder with no lid. Its radius is $4$ cm and its height is $6$ cm. Work out the area of its outside surface in terms of $\\pi$, in cm$^2$.",
-      "answer_key": {
-        "accepted": ["64pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "With no lid there is only **one** circle: $\\pi \\times 4^2 = 16\\pi$. Curved surface: $2 \\times \\pi \\times 4 \\times 6 = 48\\pi$.\n\nTotal: $16\\pi + 48\\pi = 64\\pi$, so **$64\\pi$** cm$^2$. Counting two circles gives $80\\pi$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "context", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs09-rounded",
-      "type": "numeric",
-      "stem_md": "A closed cylinder has radius $3$ cm and height $7$ cm. Work out its surface area in cm$^2$. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 188.5,
-        "units": ["cm^2"],
-        "decimal_places": 1
-      },
-      "solution_md": "Two circles $2\\pi \\times 3^2 = 18\\pi$ and curved surface $2\\pi \\times 3 \\times 7 = 42\\pi$: $60\\pi = 188.496\\ldots$\n\nCorrect to one decimal place: **$188.5$** cm$^2$.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"]
-    },
-    {
-      "ref": "cs10-rounded-two",
-      "type": "numeric",
-      "stem_md": "A closed cylinder has radius $5$ cm and height $6$ cm. Work out its surface area in cm$^2$. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 345.6,
-        "units": ["cm^2"],
-        "decimal_places": 1
-      },
-      "solution_md": "Two circles $2\\pi \\times 5^2 = 50\\pi$ and curved surface $2\\pi \\times 5 \\times 6 = 60\\pi$: $110\\pi = 345.575\\ldots$\n\nCorrect to one decimal place: **$345.6$** cm$^2$.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"]
-    },
     {
       "ref": "cs11-unrolls",
       "type": "mcq",
@@ -533,17 +85,17 @@
       "tags": ["level-1", "fluency", "nets", "surface area", "cylinder"]
     },
     {
-      "ref": "cs13-net-no-lid",
+      "ref": "e01-cylinder-net",
       "type": "mcq",
-      "stem_md": "Which shapes make the net of a cylinder with no lid?",
+      "stem_md": "Which shapes make the net of a closed cylinder?",
       "options": [
         {
           "id": "a",
-          "text_md": "$2$ circles and $1$ rectangle"
+          "text_md": "$1$ circle and $1$ rectangle"
         },
         {
           "id": "b",
-          "text_md": "$1$ circle and $2$ rectangles"
+          "text_md": "$2$ circles and $1$ rectangle"
         },
         {
           "id": "c",
@@ -551,68 +103,509 @@
         },
         {
           "id": "d",
-          "text_md": "$1$ circle and $1$ rectangle"
+          "text_md": "$1$ circle and $2$ rectangles"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "b"
       },
-      "solution_md": "With no lid there is only the bottom circle, so the net is **$1$ circle and $1$ rectangle** for the curved surface.",
+      "solution_md": "A closed cylinder has $2$ circle ends, and its curved surface unrolls into $1$ rectangle. $1$ circle and $1$ rectangle is the net of a cylinder with no lid.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "nets", "surface area", "cylinder"]
+      "tags": ["level-1", "fluency", "nets", "surface area", "cylinders"]
     },
     {
-      "ref": "cs14-mistake-end",
-      "type": "exact",
-      "stem_md": "Sami works out the surface area of a closed cylinder with radius $4$ cm and height $5$ cm: $\\pi \\times 4^2 + 2\\pi \\times 4 \\times 5 = 56\\pi$ cm$^2$. Find the mistake and work out the correct surface area in terms of $\\pi$, in cm$^2$.",
+      "ref": "su01-ends",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $4$ cm. Work out the total area of its two circular ends in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
       "answer_key": {
-        "accepted": ["72pi"],
+        "value": 100.5,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Area of one circle $= \\pi \\times 4^2 = 50.27$ cm$^2$.\n\nTwo circles: $2 \\times 50.27 = 100.54$, so $100.5$ cm$^2$. One circle alone is $50.3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "surface area", "cylinder", "circle"]
+    },
+    {
+      "ref": "su02-ends-two",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $7$ cm. Work out the total area of its two circular ends in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 307.9,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Area of one circle $= \\pi \\times 7^2 = 153.94$ cm$^2$.\n\nTwo circles: $2 \\times 153.94 = 307.88$, so $307.9$ cm$^2$. One circle alone is $153.9$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "surface area", "cylinder", "circle"]
+    },
+    {
+      "ref": "su03-ends-three",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $2.5$ m. Work out the total area of its two circular ends in m$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 39.3,
+        "units": ["m^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Area of one circle $= \\pi \\times 2.5^2 = 19.63$ m$^2$.\n\nTwo circles: $2 \\times 19.63 = 39.26$, so $39.3$ m$^2$. One circle alone is $19.6$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-1", "surface area", "cylinder", "circle"]
+    },
+    {
+      "ref": "su04-rect-length",
+      "type": "numeric",
+      "stem_md": "A cylinder has radius $6$ cm and height $10$ cm. Its curved surface unfolds into a rectangle $10$ cm high. Work out the length of the rectangle in cm, correct to two decimal places. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 37.7,
+        "units": ["cm"],
+        "decimal_places": 2
+      },
+      "solution_md": "The length of the rectangle is the circumference of the circle, because it wraps once round it. Diameter $= 12$ cm, so the length is $\\pi \\times 12 = 37.699...$, which is $37.70$ cm.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "surface area", "cylinder", "net", "circumference"]
+    },
+    {
+      "ref": "su05-rect-length-two",
+      "type": "numeric",
+      "stem_md": "A cylinder has radius $3.5$ cm and height $8$ cm. Its curved surface unfolds into a rectangle $8$ cm high. Work out the length of the rectangle in cm, correct to two decimal places. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 21.99,
+        "units": ["cm"],
+        "decimal_places": 2
+      },
+      "solution_md": "The length of the rectangle is the circumference of the circle, because it wraps once round it. Diameter $= 7$ cm, so the length is $\\pi \\times 7 = 21.991...$, which is $21.99$ cm.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "surface area", "cylinder", "net", "circumference"]
+    },
+    {
+      "ref": "su06-rect-length-three",
+      "type": "numeric",
+      "stem_md": "A cylinder has radius $12$ mm and height $20$ mm. Its curved surface unfolds into a rectangle $20$ mm high. Work out the length of the rectangle in mm, correct to two decimal places. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 75.4,
+        "units": ["mm"],
+        "decimal_places": 2
+      },
+      "solution_md": "The length of the rectangle is the circumference of the circle, because it wraps once round it. Diameter $= 24$ mm, so the length is $\\pi \\times 24 = 75.398...$, which is $75.40$ mm.",
+      "marks": 1,
+      "calculator": true,
+      "tags": ["level-1", "surface area", "cylinder", "net", "circumference"]
+    },
+    {
+      "ref": "su07-curved",
+      "type": "numeric",
+      "stem_md": "A cylinder has radius $4$ cm and height $7$ cm. Work out the area of its curved surface in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 175.9,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "The curved surface unfolds into a rectangle. Its length is the circumference, $\\pi \\times 8 = 25.13$ cm, and its height is $7$ cm.\n\nArea $= 25.13 \\times 7 = 175.91$, so $175.9$ cm$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "su08-curved-two",
+      "type": "numeric",
+      "stem_md": "A cylinder has radius $5$ cm and height $4.5$ cm. Work out the area of its curved surface in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 141.4,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "The curved surface unfolds into a rectangle. Its length is the circumference, $\\pi \\times 10 = 31.42$ cm, and its height is $4.5$ cm.\n\nArea $= 31.42 \\times 4.5 = 141.39$, so $141.4$ cm$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "su09-curved-three",
+      "type": "numeric",
+      "stem_md": "A cylinder has radius $1.5$ m and height $6$ m. Work out the area of its curved surface in m$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 56.5,
+        "units": ["m^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "The curved surface unfolds into a rectangle. Its length is the circumference, $\\pi \\times 3 = 9.42$ m, and its height is $6$ m.\n\nArea $= 9.42 \\times 6 = 56.52$, so $56.5$ m$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "s04-cylinder-rounded",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $2$ cm and height $11$ cm. Work out its surface area. Give your answer correct to $1$ decimal place. Use the π key on your calculator.",
+      "answer_key": {
+        "value": 163.4,
+        "decimal_places": 1,
         "units": ["cm^2"]
       },
-      "solution_md": "Sami counted one circle; a closed cylinder has **two** ends.\n\n$2\\pi \\times 4^2 + 2\\pi \\times 4 \\times 5 = 32\\pi + 40\\pi = 72\\pi$, so **$72\\pi$** cm$^2$.",
+      "solution_md": "Two circles: $2 \\times \\pi \\times 2^2 = 8\\pi$. Curved surface: $2 \\times \\pi \\times 2 \\times 11 = 44\\pi$. Total: $52\\pi = 163.36...$, so $163.4$ cm$^2$. The answer $138.2$ is the curved surface alone.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinders"]
+    },
+    {
+      "ref": "cs09-rounded",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $3$ cm and height $7$ cm. Work out its surface area in cm$^2$. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 188.5,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Two circles $2\\pi \\times 3^2 = 18\\pi$ and curved surface $2\\pi \\times 3 \\times 7 = 42\\pi$: $60\\pi = 188.496\\ldots$\n\nCorrect to one decimal place: **$188.5$** cm$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"]
+    },
+    {
+      "ref": "cs10-rounded-two",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $5$ cm and height $6$ cm. Work out its surface area in cm$^2$. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 345.6,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Two circles $2\\pi \\times 5^2 = 50\\pi$ and curved surface $2\\pi \\times 5 \\times 6 = 60\\pi$: $110\\pi = 345.575\\ldots$\n\nCorrect to one decimal place: **$345.6$** cm$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"]
+    },
+    {
+      "ref": "su10-from-diameter",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has diameter $10$ cm and height $8$ cm. Work out its surface area in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 408.4,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Radius $= 10 \\div 2 = 5$ cm.\n\nArea of circle $= \\pi \\times 5^2 = 78.54$ cm$^2$.\n\nCircumference $= \\pi \\times 10 = 31.42$ cm.\n\nArea of rectangle $= 31.42 \\times 8 = 251.36$ cm$^2$.\n\nTotal area $= 2 \\times 78.54 + 251.36 = 408.44$, so $408.4$ cm$^2$. The curved surface alone is about $251$ cm$^2$: add both circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "su11-from-diameter-two",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has diameter $12$ mm and height $4$ mm. Work out its surface area in mm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 377,
+        "units": ["mm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Radius $= 12 \\div 2 = 6$ mm.\n\nArea of circle $= \\pi \\times 6^2 = 113.10$ mm$^2$.\n\nCircumference $= \\pi \\times 12 = 37.70$ mm.\n\nArea of rectangle $= 37.70 \\times 4 = 150.80$ mm$^2$.\n\nTotal area $= 2 \\times 113.10 + 150.80 = 377.00$, so $377.0$ mm$^2$. The curved surface alone is about $151$ mm$^2$: add both circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "su12-from-diameter-three",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has diameter $3$ m and height $2$ m. Work out its surface area in m$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 33,
+        "units": ["m^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Radius $= 3 \\div 2 = 1.5$ m.\n\nArea of circle $= \\pi \\times 1.5^2 = 7.07$ m$^2$.\n\nCircumference $= \\pi \\times 3 = 9.42$ m.\n\nArea of rectangle $= 9.42 \\times 2 = 18.84$ m$^2$.\n\nTotal area $= 2 \\times 7.07 + 18.84 = 32.98$, so $33.0$ m$^2$. The curved surface alone is about $19$ m$^2$: add both circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "su13-twice",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $5$ cm. Its height is twice its radius. Work out its surface area in cm$^2$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 471,
+        "units": ["cm^2"],
+        "sig_figs": 3
+      },
+      "solution_md": "Height $= 2 \\times 5 = 10$ cm.\n\nArea of circle $= \\pi \\times 5^2 = 78.54$ cm$^2$.\n\nCircumference $= \\pi \\times 10 = 31.42$ cm.\n\nArea of rectangle $= 31.42 \\times 10 = 314.20$ cm$^2$.\n\nTotal area $= 2 \\times 78.54 + 314.20 = 471.28$, so $471$ cm$^2$. The curved surface alone is about $314$ cm$^2$: add both circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "su14-four-times",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $2$ cm. Its height is four times its radius. Work out its surface area in cm$^2$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 126,
+        "units": ["cm^2"],
+        "sig_figs": 3
+      },
+      "solution_md": "Height $= 4 \\times 2 = 8$ cm.\n\nArea of circle $= \\pi \\times 2^2 = 12.57$ cm$^2$.\n\nCircumference $= \\pi \\times 4 = 12.57$ cm.\n\nArea of rectangle $= 12.57 \\times 8 = 100.56$ cm$^2$.\n\nTotal area $= 2 \\times 12.57 + 100.56 = 125.70$, so $126$ cm$^2$. The curved surface alone is about $101$ cm$^2$: add both circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "su15-five-times",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $4$ cm. Its height is five times its radius. Work out its surface area in cm$^2$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 603,
+        "units": ["cm^2"],
+        "sig_figs": 3
+      },
+      "solution_md": "Height $= 5 \\times 4 = 20$ cm.\n\nArea of circle $= \\pi \\times 4^2 = 50.27$ cm$^2$.\n\nCircumference $= \\pi \\times 8 = 25.13$ cm.\n\nArea of rectangle $= 25.13 \\times 20 = 502.60$ cm$^2$.\n\nTotal area $= 2 \\times 50.27 + 502.60 = 603.14$, so $603$ cm$^2$. The curved surface alone is about $503$ cm$^2$: add both circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "su16-pattern-six",
+      "type": "exact",
+      "stem_md": "The surface area of a closed cylinder is $SA = 2\\pi r(r + h)$. The height is $6$ times the radius, so $h = 6r$. Write the formula for $SA$ in terms of $\\pi$ and $r$, in its simplest form.",
+      "answer_key": {
+        "accepted": ["14pir^2", "SA = 14pir^2"]
+      },
+      "solution_md": "Replace $h$ with $6r$: $SA = 2\\pi r(r + 6r) = 2\\pi r \\times 7r = 14\\pi r^2$.\n\nPattern: when $h = 6r$, the number in front is $2 \\times (6 + 1) = 14$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "surface area", "cylinder"]
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
     },
     {
-      "ref": "cs15-mistake-diameter",
+      "ref": "su17-pattern-seven",
       "type": "exact",
-      "stem_md": "Noor works out the surface area of a closed cylinder with radius $3$ cm and height $2$ cm: $2 \\times \\pi \\times 6^2 + 2\\pi \\times 3 \\times 2 = 84\\pi$ cm$^2$. Find the mistake and work out the correct surface area in terms of $\\pi$, in cm$^2$.",
+      "stem_md": "The surface area of a closed cylinder is $SA = 2\\pi r(r + h)$. The height is $7$ times the radius, so $h = 7r$. Write the formula for $SA$ in terms of $\\pi$ and $r$, in its simplest form.",
       "answer_key": {
-        "accepted": ["30pi"],
-        "units": ["cm^2"]
+        "accepted": ["16pir^2", "SA = 16pir^2"]
       },
-      "solution_md": "Noor used the diameter $6$ cm in the area of the circles; the area uses the **radius** $3$ cm.\n\n$2\\pi \\times 3^2 + 2\\pi \\times 3 \\times 2 = 18\\pi + 12\\pi = 30\\pi$, so **$30\\pi$** cm$^2$.",
+      "solution_md": "Replace $h$ with $7r$: $SA = 2\\pi r(r + 7r) = 2\\pi r \\times 8r = 16\\pi r^2$.\n\nPattern: when $h = 7r$, the number in front is $2 \\times (7 + 1) = 16$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "surface area", "cylinder"]
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
     },
     {
-      "ref": "cs16-mistake-half",
+      "ref": "su18-pattern-nine",
       "type": "exact",
-      "stem_md": "Tarek works out the surface area of a closed cylinder with radius $2$ cm and height $7$ cm: $2 \\times \\pi \\times 2^2 + \\pi \\times 2 \\times 7 = 22\\pi$ cm$^2$. Find the mistake and work out the correct surface area in terms of $\\pi$, in cm$^2$.",
+      "stem_md": "The surface area of a closed cylinder is $SA = 2\\pi r(r + h)$. The height is $9$ times the radius, so $h = 9r$. Write the formula for $SA$ in terms of $\\pi$ and $r$, in its simplest form.",
       "answer_key": {
-        "accepted": ["36pi"],
-        "units": ["cm^2"]
+        "accepted": ["20pir^2", "SA = 20pir^2"]
       },
-      "solution_md": "Tarek left the $2$ out of the curved surface: its width is the circumference $2\\pi r$.\n\n$2\\pi \\times 2^2 + 2\\pi \\times 2 \\times 7 = 8\\pi + 28\\pi = 36\\pi$, so **$36\\pi$** cm$^2$.",
+      "solution_md": "Replace $h$ with $9r$: $SA = 2\\pi r(r + 9r) = 2\\pi r \\times 10r = 20\\pi r^2$.\n\nPattern: when $h = 9r$, the number in front is $2 \\times (9 + 1) = 20$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "surface area", "cylinder"]
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
     },
     {
-      "ref": "x14-cs-curved",
-      "type": "exact",
-      "stem_md": "A cylinder has radius $7$ cm and height $2$ cm. Work out its curved surface area in terms of $\\pi$, in cm$^2$.",
+      "ref": "su19-tube",
+      "type": "numeric",
+      "stem_md": "A poster tube is a cylinder with no ends. Its diameter is $5$ cm and its length is $28$ cm. Work out the area of card needed in cm$^2$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
       "answer_key": {
-        "accepted": ["28pi"],
-        "units": ["cm^2"]
+        "value": 440,
+        "units": ["cm^2"],
+        "sig_figs": 3
       },
-      "solution_md": "The curved surface is a rectangle: circumference times height. $2 \\times \\pi \\times 7 \\times 2 = 28\\pi$, so **$28\\pi$** cm$^2$. Leaving out the $2$ gives $14\\pi$.",
+      "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 5 \\times 28 = 439.822...$, so $440$ cm$^2$. Do not add the two circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+    },
+    {
+      "ref": "su20-tube-two",
+      "type": "numeric",
+      "stem_md": "A paper roll is a cylinder with no ends. Its diameter is $4$ cm and its length is $11$ cm. Work out the area of card needed in cm$^2$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 138,
+        "units": ["cm^2"],
+        "sig_figs": 3
+      },
+      "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 4 \\times 11 = 138.230...$, so $138$ cm$^2$. Do not add the two circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+    },
+    {
+      "ref": "su21-tube-three",
+      "type": "numeric",
+      "stem_md": "A card tunnel for a hamster is a cylinder with no ends. Its diameter is $8$ cm and its length is $35$ cm. Work out the area of card needed in cm$^2$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 880,
+        "units": ["cm^2"],
+        "sig_figs": 3
+      },
+      "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 8 \\times 35 = 879.645...$, so $880$ cm$^2$. Do not add the two circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+    },
+    {
+      "ref": "su22-labels",
+      "type": "numeric",
+      "stem_md": "A tin of tomatoes is a cylinder with diameter $7$ cm and height $10$ cm. A label covers its curved surface exactly, with no overlap. Labels are cut from a sheet of paper $70$ cm by $40$ cm. What is the greatest number of labels that can be cut from one sheet? Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 12,
+        "units": ["labels"]
+      },
+      "solution_md": "Unfolded, a label is a rectangle. Its length is the circumference, $\\pi \\times 7 = 21.99$ cm, and its height is $10$ cm.\n\nPut the length of each label along the $70$ cm side: $70 \\div 21.99 = 3.18$, so $3$ whole labels fit. Along the $40$ cm side: $40 \\div 10 = 4.00$, so $4$ rows fit.\n\n$3 \\times 4 = 12$ labels. No more can fit: the area of the sheet is less than $13$ labels.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "cylinder", "problem solving", "context"]
+    },
+    {
+      "ref": "su23-labels-two",
+      "type": "numeric",
+      "stem_md": "A jar of honey is a cylinder with diameter $6$ cm and height $12$ cm. A label covers its curved surface exactly, with no overlap. Labels are cut from a sheet of paper $60$ cm by $40$ cm. What is the greatest number of labels that can be cut from one sheet? Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 10,
+        "units": ["labels"]
+      },
+      "solution_md": "Unfolded, a label is a rectangle. Its length is the circumference, $\\pi \\times 6 = 18.85$ cm, and its height is $12$ cm.\n\nPut the length of each label along the $40$ cm side: $40 \\div 18.85 = 2.12$, so $2$ whole labels fit. Along the $60$ cm side: $60 \\div 12 = 5.00$, so $5$ rows fit.\n\n$2 \\times 5 = 10$ labels. No more can fit: the area of the sheet is less than $11$ labels.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "cylinder", "problem solving", "context"]
+    },
+    {
+      "ref": "su24-labels-three",
+      "type": "numeric",
+      "stem_md": "A tin of tuna is a cylinder with diameter $8$ cm and height $9$ cm. A label covers its curved surface exactly, with no overlap. Labels are cut from a sheet of paper $80$ cm by $45$ cm. What is the greatest number of labels that can be cut from one sheet? Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 15,
+        "units": ["labels"]
+      },
+      "solution_md": "Unfolded, a label is a rectangle. Its length is the circumference, $\\pi \\times 8 = 25.13$ cm, and its height is $9$ cm.\n\nPut the length of each label along the $80$ cm side: $80 \\div 25.13 = 3.18$, so $3$ whole labels fit. Along the $45$ cm side: $45 \\div 9 = 5.00$, so $5$ rows fit.\n\n$3 \\times 5 = 15$ labels. No more can fit: the area of the sheet is less than $16$ labels.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "surface area", "cylinder", "problem solving", "context"]
+    },
+    {
+      "ref": "x14-su-total",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $4.5$ cm and height $6$ cm. Work out its surface area in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 296.9,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Area of circle $= \\pi \\times 4.5^2 = 63.62$ cm$^2$.\n\nCircumference $= \\pi \\times 9 = 28.27$ cm.\n\nArea of rectangle $= 28.27 \\times 6 = 169.62$ cm$^2$.\n\nTotal area $= 2 \\times 63.62 + 169.62 = 296.86$, so $296.9$ cm$^2$. The curved surface alone is about $170$ cm$^2$: add both circles.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "x14-su-total-two",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $3.5$ cm and height $9$ cm. Work out its surface area in cm$^2$, correct to one decimal place. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 274.9,
+        "units": ["cm^2"],
+        "decimal_places": 1
+      },
+      "solution_md": "Area of circle $= \\pi \\times 3.5^2 = 38.48$ cm$^2$.\n\nCircumference $= \\pi \\times 7 = 21.99$ cm.\n\nArea of rectangle $= 21.99 \\times 9 = 197.91$ cm$^2$.\n\nTotal area $= 2 \\times 38.48 + 197.91 = 274.87$, so $274.9$ cm$^2$. The curved surface alone is about $198$ cm$^2$: add both circles.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+    },
+    {
+      "ref": "x14-su-pattern",
+      "type": "exact",
+      "stem_md": "The surface area of a closed cylinder is $SA = 2\\pi r(r + h)$. The height is $8$ times the radius, so $h = 8r$. Write the formula for $SA$ in terms of $\\pi$ and $r$, in its simplest form.",
+      "answer_key": {
+        "accepted": ["18pir^2", "SA = 18pir^2"]
+      },
+      "solution_md": "Replace $h$ with $8r$: $SA = 2\\pi r(r + 8r) = 2\\pi r \\times 9r = 18\\pi r^2$.\n\nPattern: when $h = 8r$, the number in front is $2 \\times (8 + 1) = 18$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
+    },
+    {
+      "ref": "x14-su-pattern-two",
+      "type": "exact",
+      "stem_md": "The surface area of a closed cylinder is $SA = 2\\pi r(r + h)$. The height is $10$ times the radius, so $h = 10r$. Write the formula for $SA$ in terms of $\\pi$ and $r$, in its simplest form.",
+      "answer_key": {
+        "accepted": ["22pir^2", "SA = 22pir^2"]
+      },
+      "solution_md": "Replace $h$ with $10r$: $SA = 2\\pi r(r + 10r) = 2\\pi r \\times 11r = 22\\pi r^2$.\n\nPattern: when $h = 10r$, the number in front is $2 \\times (10 + 1) = 22$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
+    },
+    {
+      "ref": "x14-su-tube",
+      "type": "numeric",
+      "stem_md": "A crayon tube is a cylinder with no ends. Its diameter is $7$ cm and its length is $24$ cm. Work out the area of card needed in cm$^2$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 528,
+        "units": ["cm^2"],
+        "sig_figs": 3
+      },
+      "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 7 \\times 24 = 527.787...$, so $528$ cm$^2$. Do not add the two circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+    },
+    {
+      "ref": "x14-su-tube-two",
+      "type": "numeric",
+      "stem_md": "A cardboard tube is a cylinder with no ends. Its diameter is $9$ cm and its length is $32$ cm. Work out the area of card needed in cm$^2$, correct to three significant figures. Use the $\\pi$ button on your calculator.",
+      "answer_key": {
+        "value": 905,
+        "units": ["cm^2"],
+        "sig_figs": 3
+      },
+      "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 9 \\times 32 = 904.778...$, so $905$ cm$^2$. Do not add the two circles.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+    },
+    {
+      "ref": "e06-cylinder-formula",
+      "type": "mcq",
+      "stem_md": "Which formula gives the surface area of a closed cylinder with radius $r$ and height $h$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\pi r^2 + 2\\pi rh$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2\\pi r + 2\\pi rh$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2\\pi r^2 + 2\\pi rh$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\pi r^2 h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Two circles give $2\\pi r^2$, and the curved surface gives $2\\pi rh$. $\\pi r^2 + 2\\pi rh$ has only one circle (no lid); $2\\pi r$ is a length, not an area; $\\pi r^2 h$ is the volume.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinder"]
+      "tags": ["level-1", "fluency", "surface area", "cylinders"]
+    },
+    {
+      "ref": "e11-cylinder-rounded",
+      "type": "numeric",
+      "stem_md": "A closed cylinder has radius $4$ cm and height $6$ cm. Work out its surface area. Give your answer correct to $1$ decimal place. Use the π key on your calculator.",
+      "answer_key": {
+        "value": 251.3,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Two circles: $2 \\times \\pi \\times 4^2 = 32\\pi$. Curved surface: $2 \\times \\pi \\times 4 \\times 6 = 48\\pi$. Total: $80\\pi = 251.327...$, so $251.3$ cm$^2$. The answer $201.1$ has only one circle; $150.8$ is the curved surface alone.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinders"]
     },
     {
       "ref": "x14-cs-rounded",
@@ -627,132 +620,130 @@
       "marks": 3,
       "calculator": true,
       "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"]
-    },
-    {
-      "ref": "x14-cs-diameter",
-      "type": "exact",
-      "stem_md": "A cylinder has diameter $10$ cm and height $6$ cm. Work out its surface area in terms of $\\pi$, in cm$^2$.",
-      "answer_key": {
-        "accepted": ["110pi"],
-        "units": ["cm^2"]
-      },
-      "solution_md": "Radius $= 10 \\div 2 = 5$ cm. Two circles: $2\\pi \\times 5^2 = 50\\pi$. Curved surface: $\\pi \\times 10 \\times 6 = 60\\pi$.\n\nTotal **$110\\pi$** cm$^2$. Using the diameter in the circles gives $260\\pi$.",
-      "marks": 3,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "surface area", "cylinder"]
-    },
-    {
-      "ref": "x14-cs-height",
-      "type": "numeric",
-      "stem_md": "A closed cylinder has radius $3$ cm. Its surface area is $54\\pi$ cm$^2$. Work out its height, in cm.",
-      "answer_key": {
-        "value": 6,
-        "units": ["cm"]
-      },
-      "solution_md": "Two circles: $2\\pi \\times 3^2 = 18\\pi$. So the curved surface is $54\\pi - 18\\pi = 36\\pi$.\n\n$2\\pi \\times 3 \\times h = 36\\pi$, so $h = 36 \\div 6 = 6$. The height is **$6$** cm.",
-      "marks": 3,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "surface area", "cylinder"]
     }
   ],
   "quiz": {
     "title": "Surface area of a cylinder: quiz",
     "questions": [
       {
-        "ref": "cs17-circles-three",
-        "slot": 1
-      },
-      {
-        "ref": "cs01-circles",
-        "slot": 1
-      },
-      {
-        "ref": "cs02-circles-two",
-        "slot": 1
-      },
-      {
-        "ref": "cs18-width-three",
-        "slot": 2
-      },
-      {
-        "ref": "cs03-width",
-        "slot": 2
-      },
-      {
-        "ref": "cs04-width-two",
-        "slot": 2
-      },
-      {
-        "ref": "cs19-curved",
-        "slot": 3
-      },
-      {
-        "ref": "s02-curved-surface",
-        "slot": 3
-      },
-      {
-        "ref": "q15-tube-no-ends",
-        "slot": 3
-      },
-      {
-        "ref": "q10-cylinder-total-pi",
-        "slot": 4
-      },
-      {
-        "ref": "cs05-total",
-        "slot": 4
-      },
-      {
-        "ref": "cs06-total-two",
-        "slot": 4
-      },
-      {
-        "ref": "q13-open-cylinder-pi",
-        "slot": 5
-      },
-      {
-        "ref": "cs07-open-pot",
-        "slot": 5
-      },
-      {
-        "ref": "cs08-open-tin",
-        "slot": 5
-      },
-      {
-        "ref": "s04-cylinder-rounded",
-        "slot": 6
-      },
-      {
-        "ref": "cs09-rounded",
-        "slot": 6
-      },
-      {
-        "ref": "cs10-rounded-two",
-        "slot": 6
-      },
-      {
         "ref": "cs11-unrolls",
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "cs12-net-circles",
+        "slot": 1
+      },
+      {
+        "ref": "e01-cylinder-net",
+        "slot": 1
+      },
+      {
+        "ref": "su01-ends",
+        "slot": 2
+      },
+      {
+        "ref": "su02-ends-two",
+        "slot": 2
+      },
+      {
+        "ref": "su03-ends-three",
+        "slot": 2
+      },
+      {
+        "ref": "su04-rect-length",
+        "slot": 3
+      },
+      {
+        "ref": "su05-rect-length-two",
+        "slot": 3
+      },
+      {
+        "ref": "su06-rect-length-three",
+        "slot": 3
+      },
+      {
+        "ref": "su07-curved",
+        "slot": 4
+      },
+      {
+        "ref": "su08-curved-two",
+        "slot": 4
+      },
+      {
+        "ref": "su09-curved-three",
+        "slot": 4
+      },
+      {
+        "ref": "s04-cylinder-rounded",
+        "slot": 5
+      },
+      {
+        "ref": "cs09-rounded",
+        "slot": 5
+      },
+      {
+        "ref": "cs10-rounded-two",
+        "slot": 5
+      },
+      {
+        "ref": "su10-from-diameter",
+        "slot": 6
+      },
+      {
+        "ref": "su11-from-diameter-two",
+        "slot": 6
+      },
+      {
+        "ref": "su12-from-diameter-three",
+        "slot": 6
+      },
+      {
+        "ref": "su13-twice",
         "slot": 7
       },
       {
-        "ref": "cs13-net-no-lid",
+        "ref": "su14-four-times",
         "slot": 7
       },
       {
-        "ref": "cs14-mistake-end",
+        "ref": "su15-five-times",
+        "slot": 7
+      },
+      {
+        "ref": "su16-pattern-six",
         "slot": 8
       },
       {
-        "ref": "cs15-mistake-diameter",
+        "ref": "su17-pattern-seven",
         "slot": 8
       },
       {
-        "ref": "cs16-mistake-half",
+        "ref": "su18-pattern-nine",
         "slot": 8
+      },
+      {
+        "ref": "su19-tube",
+        "slot": 9
+      },
+      {
+        "ref": "su20-tube-two",
+        "slot": 9
+      },
+      {
+        "ref": "su21-tube-three",
+        "slot": 9
+      },
+      {
+        "ref": "su22-labels",
+        "slot": 10
+      },
+      {
+        "ref": "su23-labels-two",
+        "slot": 10
+      },
+      {
+        "ref": "su24-labels-three",
+        "slot": 10
       }
     ]
   }
