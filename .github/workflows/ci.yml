@@ -401,7 +401,7 @@ jobs:
           psql "$E2E_DB_URL" -c "insert into public.app_settings (key, value) values ('feature.whatsapp_codes', 'true') on conflict (key) do update set value = excluded.value"
       - name: Flow tests (Deno)
         working-directory: supabase/functions
-        run: deno test --allow-all e2e/flows.e2e.ts e2e/locks.e2e.ts e2e/no_enumeration.e2e.ts e2e/captcha.e2e.ts e2e/abuse.e2e.ts e2e/notify_store.e2e.ts
+        run: deno test --allow-all e2e/flows.e2e.ts e2e/locks.e2e.ts e2e/no_enumeration.e2e.ts e2e/captcha.e2e.ts e2e/abuse.e2e.ts e2e/admin_family.e2e.ts e2e/notify_store.e2e.ts
       - name: Build the web panel against the stack
         run: |
           export NEXT_PUBLIC_SUPABASE_URL="$E2E_API_URL"

@@ -1,7 +1,7 @@
 // In-memory StepStore for the Deno tests, with the rules of the SQL functions of migration
 // 20261210090000: the first-only rule, never the last method, a TOTP step used once, and the
 // lock after 5 wrong codes for 10 minutes.
-import { AppError } from '@ig-skool/shared';
+import { featureKey, type FeatureName, isFeatureOn, readFeatureSwitches } from '@ig-skool/shared';
 import type { StepMethod, StepStore, TotpStep, TryResult, WhatsappStep } from '../step_ports.ts';
 
 /** The session id of `<person>:aal2` test tokens, verified unless signed out or reset. */
@@ -183,7 +183,8 @@ export class FakeSteps implements StepStore {
     return Promise.resolve(removed);
   }
 
-  featureOn(name: 'whatsapp_codes') {
-    return Promise.resolve(this.world.settings.get(`feature.${name}`) === true);
+  featureOn(name: FeatureName) {
+    const rows = [{ key: featureKey(name), value: this.world.settings.get(featureKey(name)) }];
+    return Promise.resolve(isFeatureOn(readFeatureSwitches(rows), name));
   }
 }

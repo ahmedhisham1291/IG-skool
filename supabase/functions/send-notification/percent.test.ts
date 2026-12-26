@@ -9,6 +9,7 @@ const PARENT = '00000000-0000-4000-8000-000000000002';
 
 function bodies(score: number, max: number): string[] {
   return buildNotifications(
+    'IG-Skool',
     { id: KID, kind: 'exam_result', entity_id: KID, tries: 1 },
     {
       kind: 'exam_result',

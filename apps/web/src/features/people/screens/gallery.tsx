@@ -1,13 +1,16 @@
 // The people pages in the gallery, inside the panel shell, with mock data and mock actions.
 import type * as React from 'react';
 
-import { mockInviteTeacher } from '../api/mock-actions';
+import { mockChildCode, mockInvitePerson } from '../api/mock-actions';
 import { parsePeopleFilters } from '../model/filters';
 import { PeopleScreen } from './people-screen';
 import { PersonScreen } from './person-screen';
 import {
   MOCK_ADMIN_ID,
+  mockConsentText,
+  mockInvitedParentDetail,
   mockKidDetail,
+  mockOwnChildrenDetail,
   mockPeopleState,
   mockPeopleWithTeachers,
   mockTeacherDetail,
@@ -27,7 +30,14 @@ const peopleActions = {
   setDeactivated: mockDone,
   resendInvite: mockDone,
   resetTwoStep: mockDone,
+  addChild: mockDone,
+  makeChildCode: mockChildCode,
+  signOutChild: mockDone,
+  deleteChild: mockDone,
 };
+
+const ownChildren = { adminId: MOCK_ADMIN_ID, addChild: mockDone, consent: mockConsentText };
+const newChild = { firstName: 'Salma', username: 'salma_h', schoolYear: '8', agreed: true };
 
 function Frame({ children, active }: { children: React.ReactNode; active: string }) {
   const items = navFor(allNavItems(strings.panel.nav), (href) => href.startsWith('/admin/'));
@@ -43,7 +53,12 @@ const at = '/admin/people';
 export const peopleGallery: GalleryEntry[] = [
   galleryEntry('people', () => (
     <Frame active={at}>
-      <PeopleScreen state={mockPeopleState} filters={parsePeopleFilters({})} />
+      <PeopleScreen
+        state={mockPeopleState}
+        filters={parsePeopleFilters({})}
+        inviteParent={mockInvitePerson}
+        ownChildren={ownChildren}
+      />
     </Frame>
   )),
   galleryEntry('people-invite', () => (
@@ -51,7 +66,7 @@ export const peopleGallery: GalleryEntry[] = [
       <PeopleScreen
         state={mockPeopleWithTeachers}
         filters={parsePeopleFilters({})}
-        inviteTeacher={mockInviteTeacher}
+        inviteTeacher={mockInvitePerson}
         initialInvite={{ values: { email: 'karim.f@school.example', displayName: 'Karim Fahmy' } }}
       />
     </Frame>
@@ -61,7 +76,7 @@ export const peopleGallery: GalleryEntry[] = [
       <PeopleScreen
         state={mockPeopleWithTeachers}
         filters={parsePeopleFilters({})}
-        inviteTeacher={mockInviteTeacher}
+        inviteTeacher={mockInvitePerson}
         initialInvite={{
           values: { email: 'mona.a@school.example', displayName: 'Mona Adel' },
           failure: { ok: false, code: 'conflict' },
@@ -84,7 +99,12 @@ export const peopleGallery: GalleryEntry[] = [
   )),
   galleryEntry('person-kid', () => (
     <Frame active={at}>
-      <PersonScreen detail={mockKidDetail} viewerId={MOCK_ADMIN_ID} actions={peopleActions} />
+      <PersonScreen
+        detail={mockKidDetail}
+        viewerId={MOCK_ADMIN_ID}
+        consent={mockConsentText}
+        actions={peopleActions}
+      />
     </Frame>
   )),
   galleryEntry('person-teacher', () => (
@@ -92,7 +112,76 @@ export const peopleGallery: GalleryEntry[] = [
       <PersonScreen
         detail={mockTeacherDetail}
         viewerId={MOCK_ADMIN_ID}
-        teachersOn
+        switches={{ teachersOn: true }}
+        consent={mockConsentText}
+        actions={peopleActions}
+      />
+    </Frame>
+  )),
+  galleryEntry('people-invite-parent', () => (
+    <Frame active={at}>
+      <PeopleScreen
+        state={mockPeopleState}
+        filters={parsePeopleFilters({})}
+        inviteParent={mockInvitePerson}
+        ownChildren={ownChildren}
+        initialParentInvite={{
+          values: { email: 'dina.s@family.example', displayName: 'Dina Sami' },
+        }}
+      />
+    </Frame>
+  )),
+  galleryEntry('people-add-child', () => (
+    <Frame active={at}>
+      <PeopleScreen
+        state={mockPeopleState}
+        filters={parsePeopleFilters({})}
+        inviteParent={mockInvitePerson}
+        ownChildren={ownChildren}
+        initialChild={{ values: newChild }}
+      />
+    </Frame>
+  )),
+  galleryEntry('person-parent-invited', () => (
+    <Frame active={at}>
+      <PersonScreen
+        detail={mockInvitedParentDetail}
+        viewerId={MOCK_ADMIN_ID}
+        switches={{ parentWebOn: true }}
+        consent={mockConsentText}
+        actions={peopleActions}
+      />
+    </Frame>
+  )),
+  galleryEntry('person-add-child', () => (
+    <Frame active={at}>
+      <PersonScreen
+        detail={mockInvitedParentDetail}
+        viewerId={MOCK_ADMIN_ID}
+        switches={{ parentWebOn: true }}
+        consent={mockConsentText}
+        actions={peopleActions}
+        initialChild={{ values: newChild }}
+      />
+    </Frame>
+  )),
+  galleryEntry('person-kid-code', () => (
+    <Frame active={at}>
+      <PersonScreen
+        detail={mockKidDetail}
+        viewerId={MOCK_ADMIN_ID}
+        consent={mockConsentText}
+        actions={peopleActions}
+        initialCode={{ code: '12121212', expiresAt: '2026-12-07T09:10:00Z' }}
+      />
+    </Frame>
+  )),
+  galleryEntry('person-own-children', () => (
+    <Frame active={at}>
+      <PersonScreen
+        detail={mockOwnChildrenDetail}
+        viewerId={MOCK_ADMIN_ID}
+        consent={mockConsentText}
         actions={peopleActions}
       />
     </Frame>

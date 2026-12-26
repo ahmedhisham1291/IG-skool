@@ -6,6 +6,7 @@ export const SIGN_IN_REASONS = [
   'signed_out',
   'refused',
   'link_invalid',
+  'parents_closed',
   'password_saved',
 ] as const;
 export type SignInReason = (typeof SIGN_IN_REASONS)[number];

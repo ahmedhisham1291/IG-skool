@@ -12,6 +12,8 @@ export const emailLinkSchema = z.strictObject({
     .max(256)
     .regex(/^[A-Za-z0-9_-]+$/),
   type: z.enum(EMAIL_LINK_TYPES),
+  /** An invitation of a parent (docs/adr/0130): held back while the parent area is closed. */
+  forParent: z.literal(true).optional(),
 });
 export type EmailLink = z.infer<typeof emailLinkSchema>;
 
@@ -19,6 +21,10 @@ export type EmailLink = z.infer<typeof emailLinkSchema>;
 export function readEmailLink(
   query: Record<string, string | string[] | undefined>,
 ): EmailLink | null {
-  const parsed = emailLinkSchema.safeParse({ tokenHash: query.token_hash, type: query.type });
+  const parsed = emailLinkSchema.safeParse({
+    tokenHash: query.token_hash,
+    type: query.type,
+    ...(query.for === 'parent' ? { forParent: true } : {}),
+  });
   return parsed.success ? parsed.data : null;
 }

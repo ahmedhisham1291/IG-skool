@@ -2,13 +2,20 @@
 // with a strong session). Throws an AppError when a read fails.
 
 import 'server-only';
-import type { Database } from '@ig-skool/shared';
+import { SETTING_KEYS, guardianConsentSchema, type Database } from '@ig-skool/shared';
 
 import { staffClient } from '@/lib/data/staff-client';
 import { fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { PEOPLE_PAGE_SIZE, type PeopleFilters } from '../model/filters';
-import type { Family, PeoplePage, Person, PersonDetail, SecondStep } from '../model/types';
+import type {
+  Family,
+  GuardianConsentText,
+  PeoplePage,
+  Person,
+  PersonDetail,
+  SecondStep,
+} from '../model/types';
 
 type Row = Database['public']['Functions']['admin_people']['Returns'][number];
 type Args = Database['public']['Functions']['admin_people']['Args'];
@@ -51,10 +58,12 @@ export async function listPeople(filters: PeopleFilters): Promise<PeoplePage> {
 }
 
 async function familyOf(supabase: ServerSupabase, person: Person): Promise<Family | null> {
-  const parentId = person.role === 'parent' ? person.id : person.parentId;
+  // An admin has a family page once they have added a child to their own account (adr 0130).
+  const owner = person.role === 'parent' || person.role === 'admin';
+  const parentId = owner ? person.id : person.parentId;
   if (!parentId) return null;
   const [parent, kids] = await Promise.all([
-    person.role === 'parent'
+    owner
       ? Promise.resolve(person)
       : people(supabase, { p_id: parentId }).then(({ rows }) =>
           rows[0] ? toPerson(rows[0]) : null,
@@ -72,4 +81,16 @@ export async function getPerson(id: string): Promise<PersonDetail | null> {
   if (!row) return null;
   const person = toPerson(row);
   return { person, family: await familyOf(supabase, person) };
+}
+
+/** The consent text a new child needs, or null when none is published. */
+export async function getGuardianConsent(): Promise<GuardianConsentText | null> {
+  const { supabase } = await staffClient(['admin']);
+  const { data, error } = await supabase
+    .from('app_settings')
+    .select('value')
+    .eq('key', SETTING_KEYS.guardianConsent)
+    .maybeSingle();
+  if (error) throw fromDbError('people: consent', error);
+  return guardianConsentSchema.safeParse(data?.value).data ?? null;
 }

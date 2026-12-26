@@ -1,4 +1,4 @@
-// delete-kid: a parent deletes one kid with all the kid's data (the database cascades from the
+// delete-kid: a parent (or an admin, for a kid of their own account) deletes one kid with all the kid's data (the database cascades from the
 // auth user to the profile and every row that belongs to the kid), then recomputes the family's
 // paid places so that the next kid in creation order takes a freed place (adr 0085).
 import type { z } from 'zod';
@@ -10,7 +10,7 @@ import { input, type output } from './schema.ts';
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'delete-kid',
-  guard: { roles: ['parent'] },
+  guard: { roles: ['parent', 'admin'] },
   input,
   rateLimit: [{ max: 20, windowS: 3600 }],
   async run(ctx, body) {
@@ -24,6 +24,8 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     } catch (error) {
       ctx.log.error('delete-kid.purge_failed', { ...safeFailure(error) });
     }
+    // An admin's own kids have no paid places (adr 0130).
+    if (caller.role === 'admin') return { ok: true };
     try {
       await ctx.billing.recomputeFamily(caller.id);
     } catch (error) {

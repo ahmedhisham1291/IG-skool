@@ -3,8 +3,10 @@ import type { NotificationKind, NotificationRow } from '@ig-skool/shared';
 import {
   BookOpen,
   ClipboardCheck,
+  KeyRound,
   Paperclip,
   Smartphone,
+  UserPlus,
   type LucideIcon,
 } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -18,6 +20,8 @@ const KIND_ICON: Record<NotificationKind, LucideIcon> = {
   attachment_added: Paperclip,
   exam_result: ClipboardCheck,
   kid_signed_in: Smartphone,
+  kid_added: UserPlus,
+  kid_code_made: KeyRound,
 };
 
 export interface InboxRowProps {

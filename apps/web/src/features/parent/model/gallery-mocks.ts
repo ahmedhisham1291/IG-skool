@@ -1,5 +1,10 @@
 // An invented family for the gallery and the tests. No real people.
-import type { AttemptHistoryRow, LessonProgressRow, SectionProgressRow } from '@ig-skool/shared';
+import type {
+  AttemptHistoryRow,
+  KidConsent,
+  LessonProgressRow,
+  SectionProgressRow,
+} from '@ig-skool/shared';
 
 import { childBooks } from './progress';
 import type { ChildDetail, ChildSummary, SubjectSummary } from './types';
@@ -179,9 +184,23 @@ const books = childBooks(
 
 const child = mockFamily[0]!;
 
-export const mockLessonsDetail: ChildDetail = { child, view: { tab: 'lessons', books } };
+/** Made-up words; the real ones are the consent text of the server. */
+const mockConsent: KidConsent = {
+  version: '2026-12-07',
+  words:
+    'Sample words: we keep the first name, username and school year you choose.\n\nSample words: you can see the progress, and delete the account at any time.',
+  accepted_at: '2026-12-08T10:00:00Z',
+  recorded_by_admin: true,
+};
+
+export const mockLessonsDetail: ChildDetail = {
+  child,
+  consent: mockConsent,
+  view: { tab: 'lessons', books },
+};
 
 export const mockAttemptsDetail: ChildDetail = {
+  consent: { ...mockConsent, recorded_by_admin: false },
   child,
   view: {
     tab: 'attempts',

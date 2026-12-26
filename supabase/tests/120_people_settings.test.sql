@@ -170,7 +170,7 @@ select throws_ok($$ select * from public.admin_usage_summary() $$, '42501', null
 select tests.authenticate_as(tests.uid('parent1'));
 select is(
   (select value ->> 'version' from public.app_settings where key = 'consent.guardian'),
-  '2026-12-26-4',
+  '2026-12-26-5',
   'parents read the guardian consent text and version'
 );
 select tests.clear_authentication();

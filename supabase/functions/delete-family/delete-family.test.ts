@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { call, IDS, setup } from '../_shared/testing/fakes.ts';
+import { spec as adminCreateKid } from '../admin-create-kid/logic.ts';
 import { spec } from './logic.ts';
 
 abuseTests({
@@ -20,6 +21,23 @@ Deno.test('delete-family: deletes every kid and then the parent, and nobody else
   for (const id of [IDS.parent2, IDS.kid3, IDS.admin])
     assert.equal(env.world.profiles.has(id), true);
   assert.deepEqual(env.world.auditLog[0]?.data, { kid_ids: [IDS.kid1, IDS.kid2] });
+});
+
+Deno.test('delete-family: kids an administrator added go with the family', async () => {
+  const env = setup();
+  const added = await call(adminCreateKid, env, 'admin:aal2', {
+    parent_id: IDS.parent1,
+    first_name: 'Sara',
+    username: 'sara_k',
+    school_year: 8,
+    consent_text_version: 'v1',
+    parent_agreed: true,
+  });
+  const id = (added.body.data?.kid as { id: string }).id;
+  assert.ok(env.world.profiles.has(id));
+  assert.equal((await call(spec, env, 'parent1:aal2', { confirm: 'DELETE' })).status, 200);
+  assert.equal(env.world.profiles.has(id), false);
+  assert.ok(env.world.profiles.has(IDS.admin));
 });
 
 Deno.test('delete-family: needs the exact confirm word', async () => {

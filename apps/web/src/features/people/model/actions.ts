@@ -1,16 +1,34 @@
-// The server actions the person page calls, passed in as props so the gallery and the tests can
+// The server actions the people pages call, passed in as props so the gallery and the tests can
 // use stand-ins.
 
 import type { ActionResult } from '@/lib/results';
-import type { InviteTeacherInput, PersonIdInput, SetDeactivatedInput } from './schemas';
+import type {
+  AddChildInput,
+  ChildIdInput,
+  InvitePersonInput,
+  PersonIdInput,
+  SetDeactivatedInput,
+} from './schemas';
+
+/** A sign-in code, answered once and kept nowhere. */
+export interface ChildCode {
+  code: string;
+  expiresAt: string;
+}
+
+export type AddChildAction = (input: AddChildInput) => Promise<ActionResult>;
 
 export interface PeopleActions {
   setDeactivated: (input: SetDeactivatedInput) => Promise<ActionResult>;
   resendInvite: (input: PersonIdInput) => Promise<ActionResult>;
   resetTwoStep: (input: PersonIdInput) => Promise<ActionResult>;
+  addChild: AddChildAction;
+  makeChildCode: (input: ChildIdInput) => Promise<ActionResult<ChildCode>>;
+  signOutChild: (input: ChildIdInput) => Promise<ActionResult>;
+  deleteChild: (input: ChildIdInput) => Promise<ActionResult>;
 }
 
-/** "Invite a teacher" on the People screen (review E-5). */
-export type InviteTeacherAction = (
-  input: InviteTeacherInput,
+/** "Invite a teacher" (review E-5) and "Invite a parent" on the People screen. */
+export type InvitePersonAction = (
+  input: InvitePersonInput,
 ) => Promise<ActionResult<{ userId: string }>>;

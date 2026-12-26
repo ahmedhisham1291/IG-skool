@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { MAX_KIDS_PER_FAMILY } from '@ig-skool/shared';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { call, IDS, setup } from '../_shared/testing/fakes.ts';
-import { MAX_KIDS, spec } from './logic.ts';
+import { spec } from './logic.ts';
 
 const body = {
   first_name: 'Sara',
@@ -15,7 +16,7 @@ abuseTests({
   body,
   goodToken: 'parent1:aal2',
   weakToken: 'parent1:aal1',
-  wrongRoleTokens: ['admin:aal2', 'teacher:aal2', 'editor:aal2', `kid1:aal2`],
+  wrongRoleTokens: ['teacher:aal2', 'editor:aal2', `kid1:aal2`],
 });
 
 Deno.test('create-kid: makes the kid, links it to the parent and stores the consent', async () => {
@@ -112,7 +113,7 @@ Deno.test('create-kid: refuses bad usernames and names', async () => {
 
 Deno.test('create-kid: caps the kids of a family', async () => {
   const env = setup();
-  for (let i = 0; i < MAX_KIDS - 2; i++) {
+  for (let i = 0; i < MAX_KIDS_PER_FAMILY - 2; i++) {
     assert.equal(
       (await call(spec, env, 'parent1:aal2', { ...body, username: `sara_${i}` })).status,
       200,
@@ -124,7 +125,7 @@ Deno.test('create-kid: caps the kids of a family', async () => {
 
 Deno.test('create-kid: removes the kid when the consent cannot be stored', async () => {
   const env = setup();
-  env.world.insertConsent = () => Promise.reject(new Error('db down'));
+  env.world.recordNewKid = () => Promise.reject(new Error('db down'));
   const res = await call(spec, env, 'parent1:aal2', body);
   assert.equal(res.status, 500);
   assert.deepEqual(res.body.error, { code: 'internal', message: 'internal' });
@@ -175,7 +176,7 @@ Deno.test('create-kid: no consent text set means no kid', async () => {
 
 Deno.test('create-kid: two calls at once at the limit make one kid', async () => {
   const env = setup();
-  for (let i = 0; i < MAX_KIDS - 3; i++) {
+  for (let i = 0; i < MAX_KIDS_PER_FAMILY - 3; i++) {
     assert.equal(
       (await call(spec, env, 'parent1:aal2', { ...body, username: `sara_${i}` })).status,
       200,
@@ -188,6 +189,6 @@ Deno.test('create-kid: two calls at once at the limit make one kid', async () =>
   assert.deepEqual([a.status, b.status].sort(), [200, 409]);
   assert.equal([a, b].find((r) => r.status === 409)?.body.error?.code, 'conflict');
   const kids = [...env.world.profiles.values()].filter((p) => p.parent_id === IDS.parent1);
-  assert.equal(kids.length, MAX_KIDS);
-  assert.equal(env.world.consents.length, MAX_KIDS - 2);
+  assert.equal(kids.length, MAX_KIDS_PER_FAMILY);
+  assert.equal(env.world.consents.length, MAX_KIDS_PER_FAMILY - 2);
 });

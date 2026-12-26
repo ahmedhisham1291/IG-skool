@@ -11,6 +11,7 @@ import type {
   InviteTarget,
   KidCodeMatch,
   KidSession,
+  NewKidRecord,
   KidSignInRecord,
   NewAuthUser,
   Profile,
@@ -119,8 +120,14 @@ export class SupabaseStore implements Store {
     return parsed.success ? parsed.data.version : null;
   }
 
-  async insertConsent(consent: Omit<Consent, 'id' | 'accepted_at'>): Promise<void> {
-    check(await this.db.from('consents').insert(consent), 'consents.insert');
+  async recordNewKid(kid: NewKidRecord): Promise<void> {
+    const res = await this.db.rpc('record_new_kid', {
+      p_kid: kid.kid_id,
+      p_by: kid.by,
+      p_school_year: kid.school_year,
+      p_version: kid.consent_text_version,
+    });
+    check(res, 'record_new_kid');
   }
 
   async getKidSession(kidId: string): Promise<KidSession | null> {
@@ -143,13 +150,13 @@ export class SupabaseStore implements Store {
     check(await this.db.from('kid_sessions').delete().eq('kid_id', kidId), 'kid_sessions.delete');
   }
 
-  async issueCode(kidId: string, parentId: string, codeHash: string): Promise<string | null> {
-    const res = await this.db.rpc('issue_device_code', {
+  async issueCode(kidId: string, by: string, codeHash: string): Promise<string | null> {
+    const res = await this.db.rpc('issue_kid_code', {
       p_kid: kidId,
-      p_parent: parentId,
+      p_by: by,
       p_hash: codeHash,
     });
-    const expires = check(res, 'issue_device_code') as string | null;
+    const expires = check(res, 'issue_kid_code') as string | null;
     return expires ? new Date(expires).toISOString() : null;
   }
 
@@ -253,9 +260,14 @@ export class SupabaseAuthAdmin implements AuthAdmin {
     return { id: data.user!.id };
   }
 
-  async inviteUser(email: string, displayName: string): Promise<{ id: string } | null> {
+  async inviteUser(
+    email: string,
+    displayName: string,
+    invitedAs?: 'parent',
+  ): Promise<{ id: string } | null> {
     const { data, error } = await this.db.auth.admin.inviteUserByEmail(email, {
-      data: { display_name: displayName },
+      // `invited_as` marks the link in supabase/templates/invite.html; it gives no right.
+      data: { display_name: displayName, ...(invitedAs ? { invited_as: invitedAs } : {}) },
     });
     if (error?.code && TAKEN.has(error.code)) return null;
     failOnAuthError(error, 'auth.invite');
@@ -284,7 +296,12 @@ export class SupabaseAuthAdmin implements AuthAdmin {
     const res = await this.db.rpc('invite_target', { p_email: email });
     const row = (check(res, 'invite_target') as InviteTargetRow[] | null)?.[0];
     if (!row) return null;
-    return { id: row.user_id, role: isRole(row.role) ? row.role : null, confirmed: row.confirmed };
+    return {
+      id: row.user_id,
+      role: isRole(row.role) ? row.role : null,
+      confirmed: row.confirmed,
+      invited: row.invited,
+    };
   }
 }
 
@@ -292,6 +309,7 @@ interface InviteTargetRow {
   user_id: string;
   role: string | null;
   confirmed: boolean;
+  invited: boolean;
 }
 
 /** Verifies an access token with Supabase Auth and returns its claims. */

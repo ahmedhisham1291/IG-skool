@@ -748,6 +748,13 @@ export const strings = {
       section: (done: number, total: number) => `${done} of ${total}`,
       /** A chapter row's grade: the best of its chapter exam (docs/adr/0112). */
       chapterExam: (pct: string) => `Chapter exam ${pct}`,
+      consent: {
+        title: 'Guardian consent',
+        accepted: (day: string) => `You accepted it on ${day}`,
+        recorded: (day: string) => `Recorded by IG-Skool on ${day}, with your agreement`,
+        show: 'Read what you agreed to',
+        hide: 'Hide the text',
+      },
       device: {
         title: 'Device',
         signedIn: (since: string) => `Signed in on a device since ${since}`,
@@ -857,6 +864,8 @@ export const strings = {
       attachment_added: 'New file',
       exam_result: 'Exam result',
       kid_signed_in: 'New device',
+      kid_added: 'Child added',
+      kid_code_made: 'Sign-in code',
     },
     push: {
       askTitle: 'Turn on notifications',

@@ -1,5 +1,6 @@
 // The real StepStore, on supabase-js with the service role and the SQL functions of migration
 // 20261210090000_own_second_step.sql.
+import type { FeatureName } from '@ig-skool/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   AppError,
@@ -153,7 +154,7 @@ export class SupabaseStepStore implements StepStore {
     return removed;
   }
 
-  async featureOn(name: 'whatsapp_codes' | 'teachers'): Promise<boolean> {
+  async featureOn(name: FeatureName): Promise<boolean> {
     const res = await this.db.from('app_settings').select('key, value').eq('key', featureKey(name));
     const rows = (check(res, 'app_settings.select') ?? []) as AppSettingRow[];
     return isFeatureOn(readFeatureSwitches(rows), name);
