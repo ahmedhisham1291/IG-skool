@@ -27,8 +27,10 @@ test('an admin creates a lesson, a question and a quiz, and reaches them from th
   await signInWithApp(page, address, secret);
   await expect(page).toHaveURL(/\/admin\/content$/);
 
-  // A lesson in the seeded section "Number" of "Mathematics".
-  await page.getByRole('link', { name: 'Mathematics', exact: true }).click();
+  // A lesson in the seeded section "Number" of "Mathematics", listed by its book (adr 0108).
+  await page.getByRole('link', { name: 'Learner 7', exact: true }).click();
+  await expect(page).toHaveURL(/\/admin\/content\/[0-9a-f-]{36}\?book=Learner(%20|\+)7$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Learner 7' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Number' })).toBeVisible();
   const number = page.locator('section', {
     has: page.getByRole('heading', { level: 2, name: 'Number' }),
