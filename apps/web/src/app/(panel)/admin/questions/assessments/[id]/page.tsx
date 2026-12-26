@@ -27,6 +27,7 @@ export default async function EditAssessmentPage({
       key={assessment.id}
       id={assessment.id}
       version={assessment.updatedAt}
+      withdrawn={assessment.withdrawn}
       initial={assessment.values}
       sections={sections}
       save={saveAssessment}

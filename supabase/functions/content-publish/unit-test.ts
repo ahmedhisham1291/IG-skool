@@ -32,6 +32,9 @@ async function resolveItems(
   const sources = new Map(
     (keys.length > 0 ? await deps.content.sources(keys) : []).map((s) => [s.source_key, s]),
   );
+  const lessons = await deps.content.lessonStates([...sources.values()].map((s) => s.lesson_id));
+  if ([...lessons.values()].some((l) => l.withdrawn))
+    throw new AppError('conflict', 'The unit test uses a question of a withdrawn lesson.');
   return items.map((item) => {
     const marks = item.marks === undefined ? {} : { marks: item.marks };
     // Always sent, null for none, so a slot taken out of the file is taken out of the exam.
@@ -47,10 +50,12 @@ async function resolveItems(
 export async function importUnitTest(deps: PublishDeps, body: Of<'unit_test'>): Promise<Output> {
   const parsed = parseUnitTest(body.test_text);
   if (!parsed.ok) throw new AppError('bad_request', 'The unit test does not pass the schema.');
+  if (parsed.test.withdrawn)
+    throw new AppError('bad_request', 'A withdrawn unit test is withdrawn, not imported.');
   const [known] = await deps.unitTests.unitTests([body.unit_key]);
   let assessmentId = known?.assessment_id ?? '';
   let created = false;
-  const changed = known?.test_hash !== body.test_hash;
+  const changed = known?.test_hash !== body.test_hash || Boolean(known?.withdrawn);
   if (changed) {
     const items = await resolveItems(deps, body.unit_key, parsed.test.items);
     const sectionId = await sectionFor(deps, body);
@@ -71,6 +76,8 @@ export async function importUnitTest(deps: PublishDeps, body: Of<'unit_test'>): 
       data: { source: body.unit_key, created },
     });
   }
+  // The file no longer carries the marker (adr 0129).
+  if (known?.withdrawn) await deps.unitTests.endWithdrawal(assessmentId);
   const waiting = body.publish ? await deps.unitTests.publishUnitTest(assessmentId) : null;
   const [after] = await deps.unitTests.unitTests([body.unit_key]);
   const published = after?.published ?? false;
@@ -84,4 +91,15 @@ export async function importUnitTest(deps: PublishDeps, body: Of<'unit_test'>): 
     // No lesson waits and the server left it unpublished: staff hid it (adr 0074).
     kept_hidden: waiting === 0 && !published,
   };
+}
+
+/** The marker of the unit's unit-test.json (adr 0129); withdraw_unit_test writes audit_log. */
+export async function withdrawUnitTest(
+  deps: PublishDeps,
+  body: Of<'unit_test_withdraw'>,
+): Promise<Output> {
+  const [known] = await deps.unitTests.unitTests([body.unit_key]);
+  if (!known) throw new AppError('not_found', 'This unit test has not been imported.');
+  const changed = await deps.unitTests.withdraw(known.assessment_id, body.withdrawn);
+  return { kind: 'unit_test_withdraw', assessment_id: known.assessment_id, changed };
 }

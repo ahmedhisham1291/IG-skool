@@ -4,6 +4,7 @@
 import { z } from 'zod';
 import { LESSON_PACK_MAX_BYTES } from '../lesson-pack/pack.ts';
 import { PACK_FILES_MAX } from '../lesson-pack/pack-files.ts';
+import { withdrawnSchema } from '../lesson-pack/withdrawn.ts';
 import { schoolYearSchema } from '../school-year.ts';
 import {
   position,
@@ -12,6 +13,7 @@ import {
   publishSubjectSchema,
   sha256Hex,
   SLUG_SOURCE,
+  withdrawnState,
 } from './content-publish-parts.ts';
 import { unitTestRequests, unitTestResponses } from './content-publish-units.ts';
 import { textTrackStatusSchema, videoStatusSchema } from './video.ts';
@@ -96,6 +98,15 @@ export const contentPublishRequest = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ kind: z.literal('publish'), source_key: sourceKey }),
   z.strictObject({ kind: z.literal('unpublish'), source_key: sourceKey }),
+  /**
+   * The lesson's pack carries `withdrawn` (docs/adr/0129): a draft nobody can publish until the
+   * pack is imported without it. Changes and logs nothing when the marker is already there.
+   */
+  z.strictObject({
+    kind: z.literal('withdraw'),
+    source_key: sourceKey,
+    withdrawn: withdrawnSchema,
+  }),
   ...unitTestRequests,
 ]);
 export type ContentPublishRequest = z.infer<typeof contentPublishRequest>;
@@ -111,6 +122,8 @@ export const contentSourceState = z.object({
   lesson_status: z.enum(['draft', 'published']),
   /** True when the pack and video hashes are the ones recorded when the pipeline last published it. */
   published_current: z.boolean(),
+  /** The marker the project holds (docs/adr/0129). Absent from a function deployed before it. */
+  withdrawn: withdrawnState,
   /**
    * The lesson's video: null without one. `replacing` while a newer upload is processed. `source`:
    * `pipeline` when its upload is the one this pipeline made, `manual` when someone uploaded it in
@@ -189,13 +202,22 @@ export const contentPublishResponse = z.discriminatedUnion('kind', [
     kind: z.enum(['publish', 'unpublish']),
     lesson_id: z.uuid(),
     status: z.enum(['draft', 'published']),
-    /** kept_hidden: staff set the lesson back to draft and its pack and video have not changed. */
-    outcome: z.enum(['published', 'kept_hidden', 'unpublished']),
+    /**
+     * kept_hidden: staff set the lesson back to draft and its pack and video have not changed.
+     * withdrawn: the lesson carries the marker, so it was not published.
+     */
+    outcome: z.enum(['published', 'kept_hidden', 'unpublished', 'withdrawn']),
     /**
      * True when the lesson was published inside a section or subject that staff hid: it stays
      * hidden until staff show it (adr 0074). Absent from a function deployed before that.
      */
     unit_hidden: z.boolean().default(false),
+  }),
+  z.object({
+    kind: z.literal('withdraw'),
+    lesson_id: z.uuid(),
+    /** False when the project already held this marker. */
+    changed: z.boolean(),
   }),
   ...unitTestResponses,
 ]);

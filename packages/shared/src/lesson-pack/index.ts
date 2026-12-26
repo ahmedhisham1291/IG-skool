@@ -50,6 +50,7 @@ export {
   lessonMistakeSchema,
   lessonMistakesSchema,
 } from './mistakes.ts';
+export { WITHDRAWN_REASON_MAX, withdrawnSchema, type Withdrawn } from './withdrawn.ts';
 export {
   answerChecksSchema,
   checkPackKeys,

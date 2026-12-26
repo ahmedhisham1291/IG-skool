@@ -7,10 +7,12 @@ import {
   type Json,
   LESSON_IMAGES_BUCKET,
   lessonImagePath,
+  type Withdrawn,
 } from '@ig-skool/shared';
 import { contentRuleError } from './content_rules.ts';
 import type {
   ContentStore,
+  LessonState,
   LessonStatus,
   NarrationRow,
   PublishOutcome,
@@ -25,6 +27,18 @@ function check<T>(result: Result<T>, what: string): T {
   if (result.error)
     throw contentRuleError(result.error) ?? new Error(`${what}: ${result.error.message}`);
   return result.data;
+}
+
+export interface WithdrawnColumns {
+  withdrawn_reason: string | null;
+  withdrawn_on: string | null;
+}
+
+/** The marker of a lessons or assessments row (adr 0129), or null. */
+export function withdrawnOf(row: WithdrawnColumns): Withdrawn | null {
+  return row.withdrawn_on === null || row.withdrawn_reason === null
+    ? null
+    : { reason: row.withdrawn_reason, date: row.withdrawn_on };
 }
 
 const SOURCE_COLUMNS =
@@ -62,11 +76,17 @@ export class SupabaseContentStore implements ContentStore {
     check(await this.db.from('content_sources').upsert(saved), 'content_sources.upsert');
   }
 
-  async lessonStatus(lessonIds: string[]): Promise<Map<string, LessonStatus>> {
+  async lessonStates(lessonIds: string[]): Promise<Map<string, LessonState>> {
     if (lessonIds.length === 0) return new Map();
-    const res = await this.db.from('lessons').select('id, status').in('id', lessonIds);
-    const rows = (check(res, 'lessons.select') ?? []) as { id: string; status: LessonStatus }[];
-    return new Map(rows.map((r) => [r.id, r.status]));
+    const res = await this.db
+      .from('lessons')
+      .select('id, status, withdrawn_reason, withdrawn_on')
+      .in('id', lessonIds);
+    const rows = (check(res, 'lessons.select') ?? []) as (WithdrawnColumns & {
+      id: string;
+      status: LessonStatus;
+    })[];
+    return new Map(rows.map((r) => [r.id, { status: r.status, withdrawn: withdrawnOf(r) }]));
   }
 
   async ensureSubject(
@@ -317,6 +337,20 @@ export class SupabaseContentStore implements ContentStore {
       'lessons.update',
     );
     return 'unpublished';
+  }
+
+  async withdraw(lessonId: string, withdrawn: Withdrawn): Promise<boolean> {
+    const res = await this.db.rpc('withdraw_content_lesson', {
+      p_lesson_id: lessonId,
+      p_reason: withdrawn.reason,
+      p_on: withdrawn.date,
+    });
+    return check(res, 'withdraw_content_lesson') === true;
+  }
+
+  async endWithdrawal(lessonId: string): Promise<boolean> {
+    const res = await this.db.rpc('restore_content_lesson', { p_lesson_id: lessonId });
+    return check(res, 'restore_content_lesson') === true;
   }
 
   async unitHidden(lessonId: string): Promise<boolean> {

@@ -85,6 +85,8 @@ export async function importLessonPack(form: FormData): Promise<ActionResult<Imp
     if (typeof text !== 'string') return fail('bad_request', 'file');
     const pack = parseLessonPack(text);
     if (!pack.ok) return fail('bad_request', 'file');
+    // A withdrawn pack belongs to the publishing pipeline alone (docs/adr/0129).
+    if (pack.pack.lesson.withdrawn) return fail('bad_request', 'file');
     const supplied = await suppliedFiles(form);
     if (!supplied) return fail('bad_request', 'pictures');
     const notes = pack.pack.lesson.notes_md ?? '';

@@ -85,6 +85,19 @@ export async function readUnitTest(unit, config, { publish }) {
   return { ...request, publish: Boolean(publish) };
 }
 
+/** A unit test whose file carries `withdrawn` (adr 0129): taken off the project, never imported. */
+async function withdrawTest(marker, unit, known, { project, options, log }) {
+  log(
+    `publish.withdrawn ${unit.key}/unit-test date=${marker.date} reason=${JSON.stringify(marker.reason)}`,
+  );
+  if (!known) return 'test=withdrawn(not_on_this_project)';
+  if (known.withdrawn?.reason === marker.reason && known.withdrawn.date === marker.date)
+    return 'test=withdrawn';
+  if (options.plan || !options.publish) return 'test=would_withdraw';
+  await project.call({ kind: 'unit_test_withdraw', unit_key: unit.key, withdrawn: marker });
+  return 'test=withdrawn_now';
+}
+
 /** Phase 7: the unit tests of the chosen lessons, after their lessons. Notes go in `report`. */
 export async function runUnitTests(lessons, deps, options, report) {
   const units = unitsOf(lessons);
@@ -99,10 +112,15 @@ export async function runUnitTests(lessons, deps, options, report) {
     const unitLessons = lessons.filter((l) => l.key.startsWith(`${unit.key}/`));
     const lessonFailed = unitLessons.some((l) => l.failed);
     try {
-      if (lessonFailed) throw new Error('a lesson of the unit failed in this run');
       const request = await readUnitTest(unit, deps.config, options);
       const known = state.get(unit.key);
-      const same = known?.test_hash === request.test_hash;
+      const marker = JSON.parse(request.test_text).withdrawn;
+      if (marker) {
+        entry.steps.push(await withdrawTest(marker, unit, known, { project, options, log }));
+        continue;
+      }
+      if (lessonFailed) throw new Error('a lesson of the unit failed in this run');
+      const same = known?.test_hash === request.test_hash && !known.withdrawn;
       if (same && (known.published || !options.publish)) {
         entry.steps.push('test=unchanged', `test=${known.published ? 'published' : 'draft'}`);
         continue;

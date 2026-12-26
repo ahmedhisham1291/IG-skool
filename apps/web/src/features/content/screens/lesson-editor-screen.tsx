@@ -32,6 +32,7 @@ import { contentPaths } from '../model/paths';
 import { unitList, visibleUnits } from '../model/units';
 import { lessonFormSchema, type LessonForm } from '../model/schemas';
 import type { ContentActions, LessonAccess, LessonDetail, LessonStatus } from '../model/types';
+import { WithdrawnLessonScreen } from './withdrawn-lesson-screen';
 
 const t = strings.content;
 const FORM_ID = 'lesson-form';
@@ -58,8 +59,23 @@ interface LessonEditorScreenProps {
   access: LessonAccess;
 }
 
+/** The lesson's overview: its editor, or for a withdrawn lesson the reason (docs/adr/0129). */
+function LessonEditorScreen(props: LessonEditorScreenProps) {
+  const { lesson, actions, tabs } = props;
+  return lesson.withdrawn ? (
+    <WithdrawnLessonScreen
+      lesson={lesson}
+      withdrawn={lesson.withdrawn}
+      signPictures={actions.signLessonImages}
+      tabs={tabs}
+    />
+  ) : (
+    <LessonEditor {...props} />
+  );
+}
+
 /** Title, summary, lab and notes with a live preview; draft and published. */
-function LessonEditorScreen({ lesson, actions, tabs, access }: LessonEditorScreenProps) {
+function LessonEditor({ lesson, actions, tabs, access }: LessonEditorScreenProps) {
   const router = useRouter();
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   const [status, setStatus] = React.useState<LessonStatus>(lesson.status);

@@ -27,6 +27,7 @@ Writing lessons? Start with docs/CONTENT_AGENT_BRIEF.md: every rule for content 
 | `lesson.kind`     | `"lesson"` or `"recap"`     | Optional, default `"lesson"`: a one-topic lesson. `"recap"` is an older video over several lessons, listed after the last of them (docs/adr/0112). |
 | `lesson.covers`   | list of lesson keys         | A recap item only: 1 to 20 keys `year-<n>/<unit folder>/<lesson folder>` of the lessons it covers. A key not published yet is added by a later run. |
 | `lesson.mistakes` | list                        | A one-topic lesson's common mistakes, 0 to 4 items `{ "wrong_md", "why_md", "right_md" }` (Markdown with `$...$`, each 1 to 2 000 characters). The app's Common mistakes tab shows them; empty hides it. |
+| `lesson.withdrawn`   | `{ reason, date }`        | Optional: takes the lesson or recap item out of what kids see on every project (docs/adr/0129; docs/CONTENT_PIPELINE.md, "Withdraw a lesson"). The reason names the page that decides it. |
 | `lesson.coming_soon` | `true`                    | Optional: a one-topic lesson of the map shown before it has anything in it (docs/adr/0117). It may have no questions and has no quiz or exam; remove it once the quiz has at least 3 questions. |
 | `questions`       | list                        | 1 to 200 questions (below).                                                                                          |
 | `quiz`            | object                      | Optional: `title` and `questions`, a list of `{ "ref", "marks"?, "slot"? }` (slots: see "Fresh questions on each try"). |
@@ -296,6 +297,7 @@ A unit can end with one test: `unit-test.json` in the unit folder, next to its l
 | `format`       | `"ig-skool/unit-test"`                                                                                    |
 | `version`      | `1`                                                                                                       |
 | `title`        | 1 to 160 characters, such as "Integers: end-of-unit test".                                                |
+| `withdrawn`    | Optional, `{ reason, date }`: the chapter has no exam for now (docs/adr/0129). |
 | `time_limit_s` | 60 to 14 400. Left out: the admin's exam default (30 minutes until changed). Set it for a longer test.   |
 | `max_attempts` | 1 to 10. Left out: the admin's default (2 until changed).                                                 |
 | `questions`    | Optional: the test's own questions, written exactly like a pack's (with `ref`, keys and solutions).      |

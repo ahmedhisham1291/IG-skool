@@ -12,6 +12,8 @@
 // - publish / unpublish: the lesson (with its quiz, exam, section and subject) goes live in one
 //   transaction, or back to draft. A lesson staff hid stays hidden while its pack and video are
 //   the ones last published (A-10, adr 0057). The workflow publishes only when every step succeeded.
+// - withdraw: the pack carries `withdrawn` (adr 0129): a draft nobody can publish until an import
+//   of the pack without it. Only a folder this pipeline imported can be withdrawn.
 import { AppError, CONTENT_PUBLISH_MAX_BODY_BYTES } from '@ig-skool/shared';
 import type { z } from 'zod';
 import {
@@ -27,7 +29,7 @@ import type { PublishDeps } from './deps.ts';
 import { importLesson } from './import.ts';
 import { narration, narrationCached, narrationUpload } from './narration.ts';
 import { input, type output } from './schema.ts';
-import { importUnitTest, unitTestState } from './unit-test.ts';
+import { importUnitTest, unitTestState, withdrawUnitTest } from './unit-test.ts';
 
 type Input = z.infer<typeof input>;
 type Output = z.infer<typeof output>;
@@ -57,11 +59,11 @@ async function known(deps: PublishDeps, key: string): Promise<SourceRow> {
 
 async function state(deps: PublishDeps, body: Of<'state'>): Promise<Output> {
   const rows = await deps.content.sources(body.sources);
-  const statuses = await deps.content.lessonStatus(rows.map((r) => r.lesson_id));
+  const lessons = await deps.content.lessonStates(rows.map((r) => r.lesson_id));
   const sources = [];
   for (const row of rows) {
-    const status = statuses.get(row.lesson_id);
-    if (!status) continue;
+    const lesson = lessons.get(row.lesson_id);
+    if (!lesson) continue;
     const video = await deps.video.videos.getVideo(row.lesson_id);
     sources.push({
       source_key: row.source_key,
@@ -69,7 +71,8 @@ async function state(deps: PublishDeps, body: Of<'state'>): Promise<Output> {
       pack_hash: row.pack_hash,
       video_hash: row.video_hash,
       captions_hash: row.captions_hash,
-      lesson_status: status,
+      lesson_status: lesson.status,
+      withdrawn: lesson.withdrawn,
       published_current: publishedIsCurrent(row),
       video: video
         ? {
@@ -158,6 +161,7 @@ const AUDIT_ACTION: Record<PublishOutcome, string> = {
   published: 'content.lesson_published',
   kept_hidden: 'content.lesson_kept_hidden',
   unpublished: 'content.lesson_unpublished',
+  withdrawn: 'content.lesson_kept_withdrawn',
 };
 
 async function setPublished(
@@ -183,6 +187,13 @@ async function setPublished(
     outcome,
     unit_hidden: unitHidden,
   };
+}
+
+/** The marker of the lesson's pack; withdraw_content_lesson writes audit_log with it. */
+async function withdraw(deps: PublishDeps, body: Of<'withdraw'>): Promise<Output> {
+  const row = await known(deps, body.source_key);
+  const changed = await deps.content.withdraw(row.lesson_id, body.withdrawn);
+  return { kind: 'withdraw', lesson_id: row.lesson_id, changed };
 }
 
 export const spec: PipelineSpec<typeof input, Output, PublishDeps> = {
@@ -211,10 +222,14 @@ export const spec: PipelineSpec<typeof input, Output, PublishDeps> = {
       case 'publish':
       case 'unpublish':
         return setPublished(deps, body);
+      case 'withdraw':
+        return withdraw(deps, body);
       case 'unit_test_state':
         return unitTestState(deps, body);
       case 'unit_test':
         return importUnitTest(deps, body);
+      case 'unit_test_withdraw':
+        return withdrawUnitTest(deps, body);
     }
   },
 };

@@ -1,7 +1,7 @@
 // Data shapes the question screens show. Answer keys appear only in QuestionDetail, which only
 // the editor's own pages receive.
 
-import type { ErrorCode, QuestionType } from '@ig-skool/shared';
+import type { ErrorCode, QuestionType, Withdrawn } from '@ig-skool/shared';
 
 import type { AssessmentFormValues, AssessmentKind } from './assessment-form';
 
@@ -56,6 +56,8 @@ export interface AssessmentDetail {
   values: AssessmentFormValues;
   /** The version the builder saves over (updated_at); a newer one refuses the save. */
   updatedAt: string;
+  /** Why and when its file in the repository took it out (docs/adr/0129). */
+  withdrawn?: Withdrawn | null;
 }
 
 /** What a save of a question, a quiz or an exam answers: the id and the new version. */

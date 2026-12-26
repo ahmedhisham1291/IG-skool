@@ -6,7 +6,7 @@ import { fromDbError, type DbErrorLike } from '@/lib/results';
 import { strings } from '@/strings';
 
 /** What a database error maps to in every content call. */
-export type DbFailure = ErrorCode | 'slug_taken';
+export type DbFailure = ErrorCode | 'slug_taken' | 'withdrawn';
 /** `in_use`: a delete refused because kids have worked on the item (removeContent only). */
 export type ContentFailure = DbFailure | 'in_use';
 
@@ -22,9 +22,11 @@ export const failed = (failure: ContentFailure): { ok: false; failure: ContentFa
 /**
  * A database error through the panel's one table (src/lib/results.ts). The one narrower meaning:
  * 23505 in content is always a subject's web address already taken (subjects.slug is the only
- * unique column the content actions write). An unknown code is logged and answers `internal`.
+ * unique column the content actions write). IG004 is a publish of withdrawn content (docs/adr/0129).
+ * An unknown code is logged and answers `internal`.
  */
 export function failureFrom(error: DbErrorLike): DbFailure {
+  if (error.code === 'IG004') return 'withdrawn';
   return error.code === '23505' ? 'slug_taken' : fromDbError('content', error).code;
 }
 
@@ -37,6 +39,7 @@ export function removeFailureFrom(error: DbErrorLike): ContentFailure {
 }
 
 export function failureMessage(failure: ContentFailure): string {
-  if (failure === 'slug_taken' || failure === 'in_use') return strings.content.failures[failure];
+  if (failure === 'slug_taken' || failure === 'in_use' || failure === 'withdrawn')
+    return strings.content.failures[failure];
   return strings.errors[failure];
 }

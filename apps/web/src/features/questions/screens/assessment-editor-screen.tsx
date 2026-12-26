@@ -4,6 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
+import type { Withdrawn } from '@ig-skool/shared';
 
 import { useEditorVersion } from '@/lib/use-editor-version';
 import { useServerAction } from '@/lib/use-server-action';
@@ -14,6 +15,7 @@ import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
 import { StaleNotice } from '@/ui/stale-notice';
 import { useToast } from '@/ui/toast';
+import { WithdrawnNotice } from '@/ui/withdrawn-notice';
 import { BuilderItems } from '../components/builder-items';
 import { ChoiceCards, FormSection } from '../components/controls';
 import { DeleteDialog } from '../components/delete-dialog';
@@ -62,6 +64,8 @@ export interface AssessmentEditorProps {
   initialResults?: QuestionListRow[];
   /** The lesson page's section for this quiz or exam, when it is attached to a lesson. */
   lessonHref?: string | null;
+  /** A chapter exam its file withdrew (docs/adr/0129): shown, never saved or deleted here. */
+  withdrawn?: Withdrawn | null;
 }
 
 /** Build a quiz or an exam: details, where it is attached, and its ordered questions. */
@@ -180,7 +184,11 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
           ) : undefined
         }
       />
+      {props.withdrawn ? (
+        <WithdrawnNotice withdrawn={props.withdrawn} note={strings.content.withdrawn.testNote} />
+      ) : null}
       <form
+        inert={Boolean(props.withdrawn)}
         onSubmit={onSubmit}
         noValidate
         className="flex max-w-[880px] flex-col gap-6"
@@ -257,7 +265,10 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
           <Notice tone="error">{failure}</Notice>
         ) : null}
 
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          hidden={Boolean(props.withdrawn)}
+          className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between [&[hidden]]:hidden"
+        >
           {id ? (
             <DeleteDialog
               trigger={t.delete}

@@ -1,10 +1,17 @@
 // Building blocks of the content-publish requests (content-publish.ts, content-publish-units.ts).
 import { z } from 'zod';
+import { WITHDRAWN_REASON_MAX } from '../lesson-pack/withdrawn.ts';
 
 export const sha256Hex = z.string().regex(/^[0-9a-f]{64}$/);
 export const SLUG_SOURCE = /[a-z0-9]+(-[a-z0-9]+)*/.source;
 export const position = z.number().int().min(0).max(10_000);
 export const title = z.string().trim().min(1).max(120);
+
+/** The `withdrawn` marker as a project holds it; null without one (docs/adr/0129). */
+export const withdrawnState = z
+  .object({ reason: z.string().max(WITHDRAWN_REASON_MAX), date: z.string() })
+  .nullable()
+  .default(null);
 
 /** The subject a lesson or unit test goes into: the year's main course or an extra one. */
 export const publishSubjectSchema = z.strictObject({

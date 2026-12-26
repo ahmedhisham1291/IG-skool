@@ -17,6 +17,7 @@ import {
   TIME_LIMIT_MAX_S,
   TIME_LIMIT_MIN_S,
 } from './pack.ts';
+import { withdrawnSchema } from './withdrawn.ts';
 
 export const UNIT_TEST_FILE = 'unit-test.json';
 export const UNIT_TEST_FORMAT = 'ig-skool/unit-test';
@@ -50,6 +51,8 @@ export const unitTestSchema = z
     format: z.literal(UNIT_TEST_FORMAT),
     version: z.literal(UNIT_TEST_VERSION),
     title: z.string().trim().min(1).max(160),
+    /** The chapter has no exam for now (docs/adr/0129). */
+    withdrawn: withdrawnSchema.optional(),
     /** Left out: the admin's exam default from the settings (30 minutes until changed). */
     time_limit_s: z.number().int().min(TIME_LIMIT_MIN_S).max(TIME_LIMIT_MAX_S).optional(),
     /** Left out: the admin's exam default from the settings (2 until changed). */
@@ -136,7 +139,8 @@ export function isLessonItem(
  * The problems of a unit test against the unit's lesson packs (by lesson folder): a folder that
  * is not a lesson of the unit, a ref that is not in the pack, a question of the lesson's quiz
  * (the database refuses a quiz question in an exam, so `reuse` cannot help) or a question of the
- * lesson's exam without `"reuse": true`.
+ * lesson's exam without `"reuse": true`, or a question of a withdrawn lesson (docs/adr/0129) while
+ * the unit test itself is not withdrawn.
  */
 export function checkUnitTestRefs(
   test: UnitTest,
@@ -150,6 +154,10 @@ export function checkUnitTestRefs(
     if (!pack) return problems.push(`${at}: no lesson folder ${item.lesson} in this unit`);
     if (!pack.questions.some((q) => q.ref === item.ref))
       return problems.push(`${at}: no question with this ref in the pack`);
+    if (pack.lesson.withdrawn && !test.withdrawn)
+      problems.push(
+        `${at}: the lesson is withdrawn; use a question of another lesson, or withdraw the unit test too`,
+      );
     const inLesson = (kind: 'quiz' | 'exam') =>
       pack[kind]?.questions.some((q) => q.ref === item.ref) ?? false;
     if (inLesson('quiz'))
