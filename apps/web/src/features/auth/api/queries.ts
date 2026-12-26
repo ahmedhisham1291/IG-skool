@@ -5,7 +5,7 @@ import { env } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { allMethods, methodsFrom, type Method } from '../model/factors';
 import type { SecurityState } from '../model/security';
-import { stepState } from './steps';
+import { panelAccess, stepState } from './steps';
 
 /** two-step-state of the signed-in user (adr 0026), or null when it cannot be read. */
 async function readState() {
@@ -16,6 +16,11 @@ async function readState() {
 /** Whether sign-in can work at all on this server. */
 export function isSignInConfigured(): boolean {
   return env.supabase !== null;
+}
+
+/** Whether parents may use the web (PARENT_WEB, docs/adr/0122). */
+export function areParentsWelcome(): boolean {
+  return env.parentWeb;
 }
 
 /** The Turnstile site key, or null while Turnstile is off (no key configured). */
@@ -48,11 +53,15 @@ export interface SetupContext {
   whatsappOn: boolean;
   /** The authenticator app is offered only while the server has SECOND_STEP_KEY. */
   totpOn: boolean;
+  /** A parent gives the WhatsApp number first while it is offered, as in the phone app. */
+  phoneFirst: boolean;
 }
 
 export async function getSetupContext(): Promise<SetupContext> {
-  const state = await readState();
+  const supabase = await createSupabaseServerClient();
+  const [state, access] = await Promise.all([readState(), panelAccess(supabase)]);
   return {
+    phoneFirst: access?.role === 'parent',
     whatsappOn: state?.whatsapp_available ?? false,
     totpOn: state?.totp_available ?? true,
   };

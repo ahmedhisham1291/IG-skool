@@ -32,6 +32,8 @@ interface SetupFlowProps {
   whatsappOn: boolean;
   /** The authenticator app is offered by the server; default on. */
   totpOn?: boolean;
+  /** A parent starts at the WhatsApp number while it is offered, as in the phone app. */
+  phoneFirst?: boolean;
   /** Turnstile site key for WhatsApp sends; null while Turnstile is off. */
   siteKey?: string | null;
   next?: string;
@@ -52,6 +54,7 @@ function SetupFlow({
   actions,
   whatsappOn,
   totpOn = true,
+  phoneFirst = false,
   siteKey = null,
   next,
   submitLabel,
@@ -61,7 +64,8 @@ function SetupFlow({
   const t = strings.auth.setup;
   const turnOn = submitLabel ?? t.turnOn;
   const both = whatsappOn && totpOn;
-  const firstStep: SetupStep = initial?.step ?? (both ? 'choose' : whatsappOn ? 'phone' : 'totp');
+  const offered: SetupStep = whatsappOn ? 'phone' : 'totp';
+  const firstStep: SetupStep = initial?.step ?? (both && !phoneFirst ? 'choose' : offered);
   const [step, setStep] = React.useState<SetupStep>(firstStep);
   const [choice, setChoice] = React.useState<MethodKind>('totp');
   const [totp, setTotp] = React.useState<TotpData | null>(initial?.totp ?? null);

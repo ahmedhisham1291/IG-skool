@@ -45,6 +45,10 @@ export type ResetRequestInput = z.input<typeof resetRequestSchema>;
 export const resetCodeSchema = z.strictObject({ email: emailField, code: codeField });
 export type ResetCodeInput = z.input<typeof resetCodeSchema>;
 
+/** The code from the sign-up email: the same two fields. */
+export const emailCodeSchema = resetCodeSchema;
+export type EmailCodeInput = ResetCodeInput;
+
 /** A code of the second step: at sign-in, or the last step of a set-up. */
 export const verifySchema = z.strictObject({
   method: z.enum(SECOND_STEP_METHODS),
@@ -102,3 +106,9 @@ export function passwordSchema(context: PasswordContext) {
   return newPasswordFields.superRefine(newPasswordRule(context));
 }
 export type PasswordInput = z.input<typeof newPasswordFields>;
+
+/** A parent's new account: the shared rule with the email typed in the same form. */
+export const signUpSchema = newPasswordFields
+  .extend({ email: emailField, captchaToken })
+  .superRefine(newPasswordRule((values) => ({ email: values.email })));
+export type SignUpInput = z.input<typeof signUpSchema>;

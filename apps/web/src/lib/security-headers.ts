@@ -97,6 +97,9 @@ export function buildCsp({
   return directives.join('; ');
 }
 
+/** For every response but the public pages (next.config.ts). */
+export const NOINDEX_HEADER = { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' };
+
 /** Headers for every response. */
 export const STATIC_SECURITY_HEADERS: ReadonlyArray<{ key: string; value: string }> = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
@@ -108,5 +111,4 @@ export const STATIC_SECURITY_HEADERS: ReadonlyArray<{ key: string; value: string
     value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
   },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-  { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
 ];

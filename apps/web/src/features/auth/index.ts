@@ -15,8 +15,10 @@ export {
 } from './api/actions';
 export { confirmEmailLink } from './api/confirm';
 export { requestPasswordReset, verifyResetCode } from './api/reset';
+export { confirmEmailCode, resendEmailCode, signUp } from './api/sign-up';
 export { readEmailLink } from './model/email-link';
 export {
+  areParentsWelcome,
   getPasswordContext,
   getSecurityContext,
   getSetupContext,
@@ -31,6 +33,7 @@ export { readSignInReason, type SignInReason } from './model/notices';
 export type { Method } from './model/factors';
 export type { PhoneEnrolment, TotpEnrolment } from './model/enrolment';
 export { SignInScreen } from './screens/sign-in-screen';
+export { SignUpScreen } from './screens/sign-up-screen';
 export { CaptchaScreen } from './screens/captcha-screen';
 export { VerifyScreen } from './screens/verify-screen';
 export { SetupScreen } from './screens/setup-screen';

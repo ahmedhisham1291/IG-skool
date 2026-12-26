@@ -23,6 +23,8 @@ interface SignInScreenProps {
   /** Null while Turnstile is off: the form then sends no pass. */
   turnstileSiteKey?: string | null;
   initialFailure?: AuthFailure;
+  /** Parents may use the web (PARENT_WEB): the page offers a new account. */
+  parents?: boolean;
 }
 
 function SignInScreen({
@@ -32,6 +34,7 @@ function SignInScreen({
   configured,
   turnstileSiteKey,
   initialFailure,
+  parents = false,
 }: SignInScreenProps) {
   const t = strings.auth.signIn;
   return (
@@ -53,6 +56,7 @@ function SignInScreen({
         siteKey={turnstileSiteKey ?? null}
         initialFailure={initialFailure}
         forgotHref={ROUTES.resetPassword}
+        parentLinks={parents ? { signUp: ROUTES.signUp, confirm: ROUTES.signUpConfirm } : undefined}
       />
     </AuthFrame>
   );

@@ -116,7 +116,7 @@ test('a teacher whose invite link was used up gets back in with "Forgot password
   await expect(page.getByRole('heading', { level: 1, name: 'Add a second step' })).toBeVisible();
 });
 
-test('"Forgot password?" says the same for an unknown address and gives a parent nothing', async ({
+test('"Forgot password?" says the same for an unknown address, and a parent gets back in', async ({
   page,
 }) => {
   await askForReset(page, email('nobody'));
@@ -135,16 +135,37 @@ test('"Forgot password?" says the same for an unknown address and gives a parent
     .getByLabel('6-digit code')
     .filter({ visible: true })
     .fill(await resetCode(parent, asked));
-  await expect(page).toHaveURL(/\/sign-in\?reason=refused$/);
+  await choosePassword(page);
+  // The code alone opens nothing: the second step comes first (docs/adr/0122).
+  await expect(page).toHaveURL(/\/sign-in\/setup/);
+  await page.goto('/family');
+  await expect(page).toHaveURL(/\/sign-in\/setup/);
+});
 
-  // Still signed out, and the parent's password is what it was.
+test('"Forgot password?" gives a kid nothing', async ({ page }) => {
+  const kid = email('kid');
+  const made = await admin.auth.admin.createUser({
+    email: kid,
+    email_confirm: true,
+    app_metadata: {
+      role: 'kid',
+      username: kid.split('@')[0]?.slice(0, 20),
+      parent_id: (
+        await admin.auth.admin.createUser({
+          email: email('kidparent'),
+          password: PASSWORD,
+          email_confirm: true,
+        })
+      ).data.user?.id,
+    },
+  });
+  expect(made.error).toBeNull();
+  const asked = await askForReset(page, kid);
+  await page
+    .getByLabel('6-digit code')
+    .filter({ visible: true })
+    .fill(await resetCode(kid, asked));
+  await expect(page).toHaveURL(/\/sign-in\?reason=refused$/);
   await page.goto('/set-password');
   await expect(page).toHaveURL(/\/sign-in$/);
-  const check = createClient(url, anonKey, options);
-  const signedIn = await check.auth.signInWithPassword({
-    email: parent,
-    password: PASSWORD,
-    options: { captchaToken: captchaOn ? process.env.E2E_CAPTCHA_TOKEN : undefined },
-  });
-  expect(signedIn.error).toBeNull();
 });

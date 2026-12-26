@@ -335,6 +335,7 @@ jobs:
     env:
       E2E_CAPTCHA: ${{ matrix.captcha }}
       E2E_WEB_PORT: '3000'
+      PARENT_WEB: 'on'
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -408,6 +409,8 @@ jobs:
           echo "NEXT_PUBLIC_SUPABASE_URL=$E2E_API_URL" >> "$GITHUB_ENV"
           echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$E2E_ANON_KEY" >> "$GITHUB_ENV"
           pnpm turbo run build --filter=@ig-skool/web
+      # Built and started with parents allowed on the web (docs/adr/0122); the smoke flow of
+      # web-build runs without PARENT_WEB, as staff only.
       - name: Web panel flows (Playwright)
         working-directory: apps/web
         run: pnpm e2e:live

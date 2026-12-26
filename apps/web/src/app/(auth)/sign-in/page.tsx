@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import {
   SignInScreen,
+  areParentsWelcome,
   getTurnstileSiteKey,
   isSignInConfigured,
   readSignInReason,
@@ -19,6 +20,7 @@ export default async function SignInPage({ searchParams }: PageProps<'/sign-in'>
       action={signIn}
       next={next}
       reason={readSignInReason(params.reason)}
+      parents={areParentsWelcome()}
       configured={isSignInConfigured()}
       turnstileSiteKey={getTurnstileSiteKey()}
     />

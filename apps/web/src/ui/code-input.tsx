@@ -64,17 +64,19 @@ function CodeInput({
   return (
     <Field label={label} hint={hint} error={error} id={id}>
       {(control) => (
-        <div className="relative w-fit">
-          <div className="flex items-center gap-2" aria-hidden>
+        <div className="relative w-full max-w-[356px]">
+          <div className="flex items-center gap-1.5 sm:gap-2" aria-hidden>
             {Array.from({ length: CODE_LENGTH }, (_, index) => {
               const char = digits[index] ?? '';
               const isActive = focused && index === active;
               return (
                 <React.Fragment key={index}>
-                  {index === CODE_LENGTH / 2 ? <span className="mx-1 h-px w-3 bg-line" /> : null}
+                  {index === CODE_LENGTH / 2 ? (
+                    <span className="h-px w-3 shrink-0 bg-line sm:mx-1" />
+                  ) : null}
                   <span
                     className={cn(
-                      'flex h-15 w-12 items-center justify-center rounded-control border bg-surface',
+                      'flex h-15 max-w-12 min-w-0 flex-1 items-center justify-center rounded-control border bg-surface',
                       'font-display text-2xl font-medium text-ink tabular-nums',
                       'transition-[border-color,box-shadow] duration-(--duration-press) ease-(--ease-out)',
                       char ? 'border-ink/40' : 'border-line',

@@ -47,6 +47,13 @@ The production environment (W54) is set up by the "Production environment" workf
 6. Site URL: the web panel address. Teacher invites from `invite-teacher` link there, so the web panel's set-password page must live under it.
 7. Edge Function secrets: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID` (WhatsApp codes for adults; kid codes are shown in the parent's app only), `RESEND_API_KEY`, `EMAIL_FROM` (the email after `reset-two-step`). `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are provided by Supabase: do not create them as secrets (the dashboard refuses any secret name that starts with `SUPABASE_`).
 
+## Parents on the web (W235)
+
+The public front page, parent accounts and the parent area (docs/adr/0122) are off until you switch them on. In the web hosting (Vercel, Settings, Environment Variables, Production):
+
+1. Set `PARENT_WEB` to `on`, then redeploy the latest production deployment. To close it again, remove the variable and redeploy. Admins are not affected either way.
+2. Optional, once the app is in a store: `APP_STORE_URL` (`https://apps.apple.com/...`) and `PLAY_STORE_URL` (`https://play.google.com/...`). Each shows its button on the front page; an address on another host stops the build.
+
 ## Web panel (W05)
 
 1. Hosting: set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` at build time (they are inlined). Leave `WEB_GALLERY` empty in production; `WEB_GALLERY=on` serves the development gallery at `/gallery`. Serve the panel over HTTPS only (cookies are `secure`, HSTS is sent).

@@ -2,12 +2,12 @@
 // refreshed session cookies. The idle timer is kept on the server (panel_access(), adr 0049).
 
 import 'server-only';
-import { isRole } from '@ig-skool/shared';
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { logger } from '@/lib/logger';
 import { REFRESH_REFUSED_HEADER, refreshRefusal } from '@/lib/supabase/client';
 import { createSupabaseProxyClient, type ProxySupabase } from '@/lib/supabase/proxy';
+import { admittedRole } from './admitted';
 import { busyDelayS, busyResponse } from './busy';
 import { decideAccess, type SessionState } from './decide';
 import { isSignOutRequest, signOutResponse } from './sign-out';
@@ -40,7 +40,7 @@ async function readSession(
   let role: SessionState['role'];
   if (error) role = undefined;
   else if (!access) role = null;
-  else role = isRole(access.role) ? access.role : null;
+  else role = admittedRole(access.role);
 
   return {
     strong: access?.strong === true,

@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-import { STATIC_SECURITY_HEADERS } from './src/lib/security-headers';
+import { NOINDEX_HEADER, STATIC_SECURITY_HEADERS } from './src/lib/security-headers';
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: [...STATIC_SECURITY_HEADERS] },
+      // Everything but the four public pages ("/", privacy, terms, support) is never indexed; those
+      // four carry their own robots metadata (src/lib/public-metadata.ts, docs/adr/0122).
+      { source: '/((?!privacy$|terms$|support$).+)', headers: [NOINDEX_HEADER] },
       // A bundled lab is framed by the lesson preview (docs/adr/0034); the later entry wins.
       {
         source: '/admin/content/labs/:slug',
