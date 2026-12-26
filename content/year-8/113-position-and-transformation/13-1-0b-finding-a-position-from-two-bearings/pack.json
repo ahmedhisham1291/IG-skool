@@ -1,0 +1,996 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Finding a position from two bearings",
+    "summary": "Use a bearing from each of two places to find a position on a scale drawing.",
+    "notes_md": "## Remember\n\nOne bearing gives a line. Two bearings from two places give two lines. The position is **where they cross**.\n\n## Key points\n\n- Draw the two known places to scale first.\n- Draw a north arrow at **each** place.\n- Measure each bearing clockwise at the place it is measured from.\n- Measure from the crossing point, then use the scale for the real distance.\n\n## Example\n\n$B$ is $60$ km east of $A$ and $1$ cm represents $10$ km: draw them ${60 \\div 10 = 6}$ cm apart. Draw $040^\\circ$ at $A$ and $320^\\circ$ at $B$.\n\n## Watch out\n\n\"On a bearing of $320^\\circ$ from $B$\" is measured at $B$, not at $A$.",
+    "mistakes": [
+      {
+        "wrong_md": "Both bearings are measured from the north arrow at $A$.",
+        "why_md": "The second bearing is measured from $B$.",
+        "right_md": "Draw a north arrow at $B$ too, and measure there."
+      },
+      {
+        "wrong_md": "The crossing point is $7$ cm from $A$, so it is $7$ km away.",
+        "why_md": "$7$ cm is the length on the drawing.",
+        "right_md": "With $1$ cm for $5$ km: ${7 \\times 5 = 35}$ km."
+      },
+      {
+        "wrong_md": "For $320^\\circ$, turn $320^\\circ$ anticlockwise.",
+        "why_md": "Bearings are measured clockwise from north.",
+        "right_md": "Turn $320^\\circ$ clockwise: the line points up and to the left."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "tb01-method-a",
+      "type": "mcq",
+      "stem_md": "A map shows a jetty and a tower. A kayak is on a bearing of $050^\\circ$ from a jetty and $310^\\circ$ from a tower. How do you find it on a scale drawing?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw both bearing lines from a jetty; it is at the end of the longer one"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw the line that joins the two places and mark its midpoint"
+        },
+        {
+          "id": "c",
+          "text_md": "Add the two bearings and draw one line on the answer"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw a north arrow and the bearing line at each place; it is where the two lines cross"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "One bearing gives a whole line of possible positions. The second bearing gives another line. Only one point is on **both** lines: **where they cross**.\n\nEach line starts at the place its bearing is measured **from**, so each place needs its own north arrow.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two bearings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "tb02-method-b",
+      "type": "mcq",
+      "stem_md": "A map shows a school and a mosque. A bus stop is on a bearing of $140^\\circ$ from a school and $235^\\circ$ from a mosque. How do you find it on a scale drawing?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw both bearing lines from a school; it is at the end of the longer one"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw a north arrow and the bearing line at each place; it is where the two lines cross"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw the line that joins the two places and mark its midpoint"
+        },
+        {
+          "id": "d",
+          "text_md": "Add the two bearings and draw one line on the answer"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "One bearing gives a whole line of possible positions. The second bearing gives another line. Only one point is on **both** lines: **where they cross**.\n\nEach line starts at the place its bearing is measured **from**, so each place needs its own north arrow.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two bearings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "tb03-method-c",
+      "type": "mcq",
+      "stem_md": "A map shows a camp and a well. A tent is on a bearing of $025^\\circ$ from a camp and $120^\\circ$ from a well. How do you find it on a scale drawing?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw both bearing lines from a camp; it is at the end of the longer one"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw the line that joins the two places and mark its midpoint"
+        },
+        {
+          "id": "c",
+          "text_md": "Add the two bearings and draw one line on the answer"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw a north arrow and the bearing line at each place; it is where the two lines cross"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "One bearing gives a whole line of possible positions. The second bearing gives another line. Only one point is on **both** lines: **where they cross**.\n\nEach line starts at the place its bearing is measured **from**, so each place needs its own north arrow.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two bearings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "tb22-apart-a",
+      "type": "numeric",
+      "stem_md": "Two places are $140$ km apart. You want to fix the position of a ship from its bearing from each place, on a drawing with a scale of $1 : 2\\,000\\,000$. How far apart must you draw the two places, in cm?",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "solution_md": "First change the scale: $1$ cm represents $2\\,000\\,000$ cm, which is $20$ km.\n\nThen divide: $140 \\div 20 = 7$, so draw them **$7$ cm** apart. Multiplying goes the wrong way: a drawing is smaller than real life.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two bearings", "scale drawings", "bearings", "ratio scale"]
+    },
+    {
+      "ref": "tb23-apart-b",
+      "type": "numeric",
+      "stem_md": "Two places are $26$ km apart. You want to fix the position of a drone from its bearing from each place, on a drawing with a scale of $1 : 400\\,000$. How far apart must you draw the two places, in cm?",
+      "answer_key": {
+        "value": 6.5,
+        "units": ["cm"],
+        "allow_fraction": true
+      },
+      "solution_md": "First change the scale: $1$ cm represents $400\\,000$ cm, which is $4$ km.\n\nThen divide: $26 \\div 4 = 6.5$, so draw them **$6.5$ cm** apart. Multiplying goes the wrong way: a drawing is smaller than real life.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two bearings", "scale drawings", "bearings", "ratio scale"]
+    },
+    {
+      "ref": "tb24-apart-c",
+      "type": "numeric",
+      "stem_md": "Two places are $75$ km apart. You want to fix the position of an oasis from its bearing from each place, on a drawing with a scale of $1 : 1\\,000\\,000$. How far apart must you draw the two places, in cm?",
+      "answer_key": {
+        "value": 7.5,
+        "units": ["cm"],
+        "allow_fraction": true
+      },
+      "solution_md": "First change the scale: $1$ cm represents $1\\,000\\,000$ cm, which is $10$ km.\n\nThen divide: $75 \\div 10 = 7.5$, so draw them **$7.5$ cm** apart. Multiplying goes the wrong way: a drawing is smaller than real life.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two bearings", "scale drawings", "bearings", "ratio scale"]
+    },
+    {
+      "ref": "tb04-north-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Fort B is $80$ km due north of fort A. A boat is on a bearing of $055^\\circ$ from fort A and $130^\\circ$ from fort B. Make a scale drawing, using $1$ cm to represent $10$ km, to show its position. How far is it from fort A in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 63,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "On the drawing fort B is $80 \\div 10 = 8$ cm from fort A.\n\nDraw a north arrow at each place, measure $055^\\circ$ clockwise at fort A and $130^\\circ$ clockwise at fort B, and draw both lines. They cross at the position.\n\nFrom fort A to the crossing point measures about $6.3$ cm, so the real distance is about $6.3 \\times 10 = 63$: **$63$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb05-north-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Camp B is $18$ km due north of camp A. A jeep is on a bearing of $040^\\circ$ from camp A and $105^\\circ$ from camp B. Make a scale drawing, using $1$ cm to represent $2$ km, to show its position. How far is it from camp A in real life, in km? Measuring is never perfect, so an answer up to $0.8$ km out is still marked right.",
+      "answer_key": {
+        "value": 19.2,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 0.8
+        }
+      },
+      "solution_md": "On the drawing camp B is $18 \\div 2 = 9$ cm from camp A.\n\nDraw a north arrow at each place, measure $040^\\circ$ clockwise at camp A and $105^\\circ$ clockwise at camp B, and draw both lines. They cross at the position.\n\nFrom camp A to the crossing point measures about $9.6$ cm, so the real distance is about $9.6 \\times 2 = 19.2$: **$19.2$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb06-north-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Tower B is $60$ km due north of tower A. A yacht is on a bearing of $300^\\circ$ from tower A and $240^\\circ$ from tower B. Make a scale drawing, using $1$ cm to represent $10$ km, to show its position. How far is it from tower A in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 60,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "On the drawing tower B is $60 \\div 10 = 6$ cm from tower A.\n\nDraw a north arrow at each place, measure $300^\\circ$ clockwise at tower A and $240^\\circ$ clockwise at tower B, and draw both lines. They cross at the position.\n\nFrom tower A to the crossing point measures about $6$ cm, so the real distance is about $6 \\times 10 = 60$: **$60$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb07-east-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A rock is $90$ km due east of a port. A ship is on a bearing of $040^\\circ$ from the port and $325^\\circ$ from the rock. Make a scale drawing, using $1$ cm to represent $10$ km, to show its position. How far is it from the port in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 76,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "On the drawing the rock is $90 \\div 10 = 9$ cm from the port.\n\nDraw a north arrow at each place, measure $040^\\circ$ clockwise at the port and $325^\\circ$ clockwise at the rock, and draw both lines. They cross at the position.\n\nFrom the port to the crossing point measures about $7.6$ cm, so the real distance is about $7.6 \\times 10 = 76$: **$76$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb08-east-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A well is $14$ km due east of a hut. A camel is on a bearing of $065^\\circ$ from the hut and $350^\\circ$ from the well. Make a scale drawing, using $1$ cm to represent $2$ km, to show its position. How far is it from the hut in real life, in km? Measuring is never perfect, so an answer up to $0.8$ km out is still marked right.",
+      "answer_key": {
+        "value": 14.2,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 0.8
+        }
+      },
+      "solution_md": "On the drawing the well is $14 \\div 2 = 7$ cm from the hut.\n\nDraw a north arrow at each place, measure $065^\\circ$ clockwise at the hut and $350^\\circ$ clockwise at the well, and draw both lines. They cross at the position.\n\nFrom the hut to the crossing point measures about $7.1$ cm, so the real distance is about $7.1 \\times 2 = 14.2$: **$14.2$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb09-east-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A pier is $50$ km due east of a cafe. A canoe is on a bearing of $130^\\circ$ from the cafe and $215^\\circ$ from the pier. Make a scale drawing, using $1$ cm to represent $5$ km, to show its position. How far is it from the cafe in real life, in km? Measuring is never perfect, so an answer up to $2$ km out is still marked right.",
+      "answer_key": {
+        "value": 41,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 2.0
+        }
+      },
+      "solution_md": "On the drawing the pier is $50 \\div 5 = 10$ cm from the cafe.\n\nDraw a north arrow at each place, measure $130^\\circ$ clockwise at the cafe and $215^\\circ$ clockwise at the pier, and draw both lines. They cross at the position.\n\nFrom the cafe to the crossing point measures about $8.2$ cm, so the real distance is about $8.2 \\times 5 = 41$: **$41$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb10-other-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. An island is $70$ km due east of a port. A yacht is on a bearing of $035^\\circ$ from the port and $310^\\circ$ from the island. Make a scale drawing, using $1$ cm to represent $10$ km, to show its position. How far is it from the island in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 58,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "On the drawing the island is $70 \\div 10 = 7$ cm from the port.\n\nDraw a north arrow at each place, measure $035^\\circ$ clockwise at the port and $310^\\circ$ clockwise at the island, and draw both lines. They cross at the position.\n\nFrom the island to the crossing point measures about $5.8$ cm, so the real distance is about $5.8 \\times 10 = 58$: **$58$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb11-other-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A farm is $16$ km due east of a village. A tractor is on a bearing of $125^\\circ$ from the village and $200^\\circ$ from the farm. Make a scale drawing, using $1$ cm to represent $2$ km, to show its position. How far is it from the farm in real life, in km? Measuring is never perfect, so an answer up to $0.8$ km out is still marked right.",
+      "answer_key": {
+        "value": 9.6,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 0.8
+        }
+      },
+      "solution_md": "On the drawing the farm is $16 \\div 2 = 8$ cm from the village.\n\nDraw a north arrow at each place, measure $125^\\circ$ clockwise at the village and $200^\\circ$ clockwise at the farm, and draw both lines. They cross at the position.\n\nFrom the farm to the crossing point measures about $4.8$ cm, so the real distance is about $4.8 \\times 2 = 9.6$: **$9.6$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb12-other-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Fort B is $40$ km due north of fort A. A balloon is on a bearing of $070^\\circ$ from fort A and $150^\\circ$ from fort B. Make a scale drawing, using $1$ cm to represent $5$ km, to show its position. How far is it from fort B in real life, in km? Measuring is never perfect, so an answer up to $2$ km out is still marked right.",
+      "answer_key": {
+        "value": 38,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 2.0
+        }
+      },
+      "solution_md": "On the drawing fort B is $40 \\div 5 = 8$ cm from fort A.\n\nDraw a north arrow at each place, measure $070^\\circ$ clockwise at fort A and $150^\\circ$ clockwise at fort B, and draw both lines. They cross at the position.\n\nFrom fort B to the crossing point measures about $7.6$ cm, so the real distance is about $7.6 \\times 5 = 38$: **$38$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb13-ratio-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Lighthouse B is $120$ km due north of lighthouse A. A ship is on a bearing of $060^\\circ$ from lighthouse A and $115^\\circ$ from lighthouse B. Make a scale drawing, using a scale of $1 : 2\\,000\\,000$, to show its position. How far is it from lighthouse A in real life, in km? Measuring is never perfect, so an answer up to $8$ km out is still marked right.",
+      "answer_key": {
+        "value": 132,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 8.0
+        }
+      },
+      "solution_md": "$1$ cm represents $2\\,000\\,000$ cm, which is $20$ km. On the drawing lighthouse B is $120 \\div 20 = 6$ cm from lighthouse A.\n\nDraw a north arrow at each place, measure $060^\\circ$ clockwise at lighthouse A and $115^\\circ$ clockwise at lighthouse B, and draw both lines. They cross at the position.\n\nFrom lighthouse A to the crossing point measures about $6.6$ cm, so the real distance is about $6.6 \\times 20 = 132$: **$132$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb14-ratio-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Mast B is $45$ km due east of mast A. A plane is on a bearing of $050^\\circ$ from mast A and $340^\\circ$ from mast B. Make a scale drawing, using a scale of $1 : 500\\,000$, to show its position. How far is it from mast A in real life, in km? Measuring is never perfect, so an answer up to $2$ km out is still marked right.",
+      "answer_key": {
+        "value": 45,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 2.0
+        }
+      },
+      "solution_md": "$1$ cm represents $500\\,000$ cm, which is $5$ km. On the drawing mast B is $45 \\div 5 = 9$ cm from mast A.\n\nDraw a north arrow at each place, measure $050^\\circ$ clockwise at mast A and $340^\\circ$ clockwise at mast B, and draw both lines. They cross at the position.\n\nFrom mast A to the crossing point measures about $9$ cm, so the real distance is about $9 \\times 5 = 45$: **$45$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb15-ratio-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A buoy is $60$ km due east of a harbour. A ferry is on a bearing of $025^\\circ$ from the harbour and $300^\\circ$ from the buoy. Make a scale drawing, using a scale of $1 : 1\\,000\\,000$, to show its position. How far is it from the buoy in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 55,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "$1$ cm represents $1\\,000\\,000$ cm, which is $10$ km. On the drawing the buoy is $60 \\div 10 = 6$ cm from the harbour.\n\nDraw a north arrow at each place, measure $025^\\circ$ clockwise at the harbour and $300^\\circ$ clockwise at the buoy, and draw both lines. They cross at the position.\n\nFrom the buoy to the crossing point measures about $5.5$ cm, so the real distance is about $5.5 \\times 10 = 55$: **$55$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb16-corner-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Mast Q is $12$ km east and $4$ km north of mast P. A shop is on a bearing of $020^\\circ$ from mast P and $280^\\circ$ from mast Q. Make a scale drawing, using a scale of $1 : 200\\,000$, to show its position. How far is it from mast P in real life, in km? Measuring is never perfect, so an answer up to $0.8$ km out is still marked right.",
+      "answer_key": {
+        "value": 6.2,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 0.8
+        }
+      },
+      "solution_md": "$1$ cm represents $200\\,000$ cm, which is $2$ km. On the drawing mast Q is $6$ cm right and $2$ cm up from mast P.\n\nDraw a north arrow at each place, measure $020^\\circ$ clockwise at mast P and $280^\\circ$ clockwise at mast Q, and draw both lines. They cross at the position.\n\nFrom mast P to the crossing point measures about $3.1$ cm, so the real distance is about $3.1 \\times 2 = 6.2$: **$6.2$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb17-corner-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Mast Q is $6$ km east and $5$ km north of mast P. A bridge is on a bearing of $080^\\circ$ from mast P and $160^\\circ$ from mast Q. Make a scale drawing, using a scale of $1 : 100\\,000$, to show its position. How far is it from mast Q in real life, in km? Measuring is never perfect, so an answer up to $0.4$ km out is still marked right.",
+      "answer_key": {
+        "value": 3.9,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 0.4
+        }
+      },
+      "solution_md": "$1$ cm represents $100\\,000$ cm, which is $1$ km. On the drawing mast Q is $6$ cm right and $5$ cm up from mast P.\n\nDraw a north arrow at each place, measure $080^\\circ$ clockwise at mast P and $160^\\circ$ clockwise at mast Q, and draw both lines. They cross at the position.\n\nFrom mast Q to the crossing point measures about $3.9$ cm, so the real distance is about $3.9 \\times 1 = 3.9$: **$3.9$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb18-corner-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Mast Q is $14$ km east and $6$ km north of mast P. A quarry is on a bearing of $100^\\circ$ from mast P and $190^\\circ$ from mast Q. Make a scale drawing, using a scale of $1 : 200\\,000$, to show its position. How far is it from mast P in real life, in km? Measuring is never perfect, so an answer up to $0.8$ km out is still marked right.",
+      "answer_key": {
+        "value": 12.8,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 0.8
+        }
+      },
+      "solution_md": "$1$ cm represents $200\\,000$ cm, which is $2$ km. On the drawing mast Q is $7$ cm right and $3$ cm up from mast P.\n\nDraw a north arrow at each place, measure $100^\\circ$ clockwise at mast P and $190^\\circ$ clockwise at mast Q, and draw both lines. They cross at the position.\n\nFrom mast P to the crossing point measures about $6.4$ cm, so the real distance is about $6.4 \\times 2 = 12.8$: **$12.8$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "tb19-meet-a",
+      "type": "mcq",
+      "stem_md": "A dinghy is $40$ km due west of a motorboat. The first travels on a bearing of $070^\\circ$ and the second on a bearing of $300^\\circ$. Could they meet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes: the two bearing lines cross south of the line joining them"
+        },
+        {
+          "id": "b",
+          "text_md": "No: the two lines never cross"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes: the two bearing lines cross north of the line joining them"
+        },
+        {
+          "id": "d",
+          "text_md": "No: things on different bearings never meet"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Sketch both lines. From the west, $070^\\circ$ points right and a little up. From the east, $300^\\circ$ points left and a little up. The lines lean towards each other above the joining line, so they **cross north of it**, and the two could meet there.\n\nMeeting also needs the right speeds: they must reach the crossing point at the same time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings", "explain"]
+    },
+    {
+      "ref": "tb20-meet-b",
+      "type": "mcq",
+      "stem_md": "A kite surfer is $30$ km due west of a rowing boat. The first travels on a bearing of $350^\\circ$ and the second on a bearing of $020^\\circ$. Could they meet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes: the two bearing lines cross north of the line joining them"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes: the two bearing lines cross south of the line joining them"
+        },
+        {
+          "id": "c",
+          "text_md": "No: things on different bearings never meet"
+        },
+        {
+          "id": "d",
+          "text_md": "No: the two lines never cross"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Sketch both lines. From the west, $350^\\circ$ points up and a little **left**. From the east, $020^\\circ$ points up and a little **right**. The lines lean away from each other, so they **never cross** and the two cannot meet.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings", "explain"]
+    },
+    {
+      "ref": "tb21-meet-c",
+      "type": "mcq",
+      "stem_md": "A dolphin is $50$ km due west of a sailing boat. The first travels on a bearing of $110^\\circ$ and the second on a bearing of $235^\\circ$. Could they meet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes: the two bearing lines cross north of the line joining them"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes: the two bearing lines cross south of the line joining them"
+        },
+        {
+          "id": "c",
+          "text_md": "No: the two lines never cross"
+        },
+        {
+          "id": "d",
+          "text_md": "No: things on different bearings never meet"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Sketch both lines. From the west, $110^\\circ$ points right and a little down. From the east, $235^\\circ$ points left and down. The lines come together below the joining line, so they **cross south of it**, and the two could meet there.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings", "explain"]
+    },
+    {
+      "ref": "tb25-mistake-a",
+      "type": "mcq",
+      "stem_md": "Eslam must find a boat from its bearings from two towers. Eslam draws one north arrow, at the first tower, and measures both bearings there. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: one north arrow is enough"
+        },
+        {
+          "id": "b",
+          "text_md": "Both bearings must be measured anticlockwise"
+        },
+        {
+          "id": "c",
+          "text_md": "The second bearing must be measured at the second tower, from its own north arrow"
+        },
+        {
+          "id": "d",
+          "text_md": "The two bearings must be subtracted first"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "\"On a bearing of ... **from the second tower**\" means the angle is measured **at** the second tower. It needs its own north arrow there. Drawn from one point, the two lines meet only at that point, which is the first tower itself.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "find the mistake"
+      ]
+    },
+    {
+      "ref": "tb26-mistake-b",
+      "type": "mcq",
+      "stem_md": "Nadeen must find a boat from its bearings from two towers. The crossing point measures $6$ cm from the first tower and $1$ cm represents $5$ km. Nadeen writes that the boat is $6$ km away. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The drawing length was not changed: the boat is $30$ km away"
+        },
+        {
+          "id": "b",
+          "text_md": "Nothing: the boat is $6$ km away"
+        },
+        {
+          "id": "c",
+          "text_md": "The boat is $1.2$ km away"
+        },
+        {
+          "id": "d",
+          "text_md": "The boat is $11$ km away"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$6$ cm is the length on the **drawing**. Each centimetre represents $5$ km, so the real distance is $6 \\times 5 = 30$ km: **$30$ km**. Dividing or adding does not use the scale correctly.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "find the mistake"
+      ]
+    },
+    {
+      "ref": "tb27-mistake-c",
+      "type": "mcq",
+      "stem_md": "Yassir must find a boat from its bearings from two towers. The bearing from the second tower is $310^\\circ$. Yassir measures $310^\\circ$ anticlockwise from north. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: both ways give the same line"
+        },
+        {
+          "id": "b",
+          "text_md": "$310^\\circ$ is too big to be a bearing"
+        },
+        {
+          "id": "c",
+          "text_md": "Bearings are measured clockwise, so the line points the wrong way"
+        },
+        {
+          "id": "d",
+          "text_md": "The angle must be measured from the line that joins the towers"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A bearing is always measured **clockwise** from north. $310^\\circ$ clockwise points up and to the left. $310^\\circ$ anticlockwise points up and to the right, so the two lines would cross in the wrong place, or not at all.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "two bearings",
+        "scale drawings",
+        "bearings",
+        "find the mistake"
+      ]
+    },
+    {
+      "ref": "tb28-side-a",
+      "type": "mcq",
+      "stem_md": "A reef is $20$ km due east of a pier. A boat is on a bearing of $075^\\circ$ from the pier and $330^\\circ$ from the reef. Sketch the two bearing lines. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The boat is north of the line joining them, and nearer to the reef"
+        },
+        {
+          "id": "b",
+          "text_md": "The boat is north of the line joining them, and nearer to the pier"
+        },
+        {
+          "id": "c",
+          "text_md": "The boat is south of the line joining them, and nearer to the reef"
+        },
+        {
+          "id": "d",
+          "text_md": "The boat is on the line joining them"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "From the pier the line on $075^\\circ$ points up and to the right. From the reef the line on $330^\\circ$ also points up, so the lines cross **north** of the joining line.\n\nThe line from the reef is the steeper one, so the crossing point is closer to that side. A scale drawing with $20$ km drawn as $10$ cm gives about $9$ cm from the pier and $2.7$ cm from the reef: it is **nearer to the reef**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "tb29-side-b",
+      "type": "mcq",
+      "stem_md": "A rock is $30$ km due east of a beach. A boat is on a bearing of $150^\\circ$ from the beach and $240^\\circ$ from the rock. Sketch the two bearing lines. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The boat is south of the line joining them, and nearer to the rock"
+        },
+        {
+          "id": "b",
+          "text_md": "The boat is north of the line joining them, and nearer to the beach"
+        },
+        {
+          "id": "c",
+          "text_md": "The boat is south of the line joining them, and nearer to the beach"
+        },
+        {
+          "id": "d",
+          "text_md": "The boat is on the line joining them"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "From the beach the line on $150^\\circ$ points down and to the right. From the rock the line on $240^\\circ$ also points down, so the lines cross **south** of the joining line.\n\nThe line from the beach is the steeper one, so the crossing point is closer to that side. A scale drawing with $30$ km drawn as $10$ cm gives about $5$ cm from the beach and $8.7$ cm from the rock: it is **nearer to the beach**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "tb30-side-c",
+      "type": "mcq",
+      "stem_md": "An island is $40$ km due east of a port. A boat is on a bearing of $025^\\circ$ from the port and $305^\\circ$ from the island. Sketch the two bearing lines. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The boat is north of the line joining them, and nearer to the island"
+        },
+        {
+          "id": "b",
+          "text_md": "The boat is south of the line joining them, and nearer to the port"
+        },
+        {
+          "id": "c",
+          "text_md": "The boat is on the line joining them"
+        },
+        {
+          "id": "d",
+          "text_md": "The boat is north of the line joining them, and nearer to the port"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "From the port the line on $025^\\circ$ points up and to the right. From the island the line on $305^\\circ$ also points up, so the lines cross **north** of the joining line.\n\nThe line from the port is the steeper one, so the crossing point is closer to that side. A scale drawing with $40$ km drawn as $10$ cm gives about $5.8$ cm from the port and $9.2$ cm from the island: it is **nearer to the port**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "x13-tb-meet-a",
+      "type": "mcq",
+      "stem_md": "A sailing boat is $60$ km due west of a fishing boat. The first travels on a bearing of $055^\\circ$ and the second on a bearing of $280^\\circ$. Could they meet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes: the two bearing lines cross south of the line joining them"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes: the two bearing lines cross north of the line joining them"
+        },
+        {
+          "id": "c",
+          "text_md": "No: the two lines never cross"
+        },
+        {
+          "id": "d",
+          "text_md": "No: things on different bearings never meet"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Sketch both lines. From the west, $055^\\circ$ points up and to the right. From the east, $280^\\circ$ points left and a little up. The lines come together above the joining line, so they **cross north of it**. The two could meet there if they arrive at the same time.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings", "explain"]
+    },
+    {
+      "ref": "x13-tb-meet-b",
+      "type": "mcq",
+      "stem_md": "A raft is $25$ km due west of a speedboat. The first travels on a bearing of $125^\\circ$ and the second on a bearing of $290^\\circ$. Could they meet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes: the two bearing lines cross south of the line joining them"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes: the two bearing lines cross north of the line joining them"
+        },
+        {
+          "id": "c",
+          "text_md": "No: the two lines never cross"
+        },
+        {
+          "id": "d",
+          "text_md": "No: things on different bearings never meet"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Sketch both lines. From the west, $125^\\circ$ points right and **down**. From the east, $290^\\circ$ points left and **up**. One line goes below the joining line and the other above it, so they **never cross** and the two cannot meet.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings", "explain"]
+    },
+    {
+      "ref": "fg06-two-towers",
+      "type": "numeric",
+      "stem_md": "The scale drawing shows two towers, $P$ and $Q$. $1$ cm represents $10$ km. A boat is on a bearing of $050^\\circ$ from $P$ and $320^\\circ$ from $Q$. Draw both lines. How far is the boat from $P$ in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 61,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4
+        }
+      },
+      "solution_md": "The two lines cross about $6.1$ cm from $P$. $6.1 \\times 10 = 61$, so about **$61$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two bearings", "bearings", "needs figure"]
+    }
+  ],
+  "quiz": {
+    "title": "Finding a position from two bearings: quiz",
+    "questions": [
+      {
+        "ref": "tb01-method-a",
+        "slot": 1
+      },
+      {
+        "ref": "tb02-method-b",
+        "slot": 1
+      },
+      {
+        "ref": "tb03-method-c",
+        "slot": 1
+      },
+      {
+        "ref": "tb22-apart-a",
+        "slot": 2
+      },
+      {
+        "ref": "tb23-apart-b",
+        "slot": 2
+      },
+      {
+        "ref": "tb24-apart-c",
+        "slot": 2
+      },
+      {
+        "ref": "tb04-north-a",
+        "slot": 3
+      },
+      {
+        "ref": "tb05-north-b",
+        "slot": 3
+      },
+      {
+        "ref": "tb06-north-c",
+        "slot": 3
+      },
+      {
+        "ref": "tb07-east-a",
+        "slot": 4
+      },
+      {
+        "ref": "tb08-east-b",
+        "slot": 4
+      },
+      {
+        "ref": "tb09-east-c",
+        "slot": 4
+      },
+      {
+        "ref": "tb10-other-a",
+        "slot": 5
+      },
+      {
+        "ref": "tb11-other-b",
+        "slot": 5
+      },
+      {
+        "ref": "tb12-other-c",
+        "slot": 5
+      },
+      {
+        "ref": "tb13-ratio-a",
+        "slot": 6
+      },
+      {
+        "ref": "tb14-ratio-b",
+        "slot": 6
+      },
+      {
+        "ref": "tb15-ratio-c",
+        "slot": 6
+      },
+      {
+        "ref": "tb16-corner-a",
+        "slot": 7
+      },
+      {
+        "ref": "tb17-corner-b",
+        "slot": 7
+      },
+      {
+        "ref": "tb18-corner-c",
+        "slot": 7
+      },
+      {
+        "ref": "tb19-meet-a",
+        "slot": 8
+      },
+      {
+        "ref": "tb20-meet-b",
+        "slot": 8
+      },
+      {
+        "ref": "tb21-meet-c",
+        "slot": 8
+      },
+      {
+        "ref": "tb25-mistake-a",
+        "slot": 9
+      },
+      {
+        "ref": "tb26-mistake-b",
+        "slot": 9
+      },
+      {
+        "ref": "tb27-mistake-c",
+        "slot": 9
+      },
+      {
+        "ref": "tb28-side-a",
+        "slot": 10
+      },
+      {
+        "ref": "tb29-side-b",
+        "slot": 10
+      },
+      {
+        "ref": "tb30-side-c",
+        "slot": 10
+      }
+    ]
+  }
+}

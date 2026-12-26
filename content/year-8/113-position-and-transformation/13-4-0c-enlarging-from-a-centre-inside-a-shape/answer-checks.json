@@ -1,0 +1,162 @@
+{
+  "ei09-closest-a": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ei10-closest-b": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ei11-closest-c": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ei06-count-a": {
+    "right": ["6", "6 squares"],
+    "wrong": ["5", "2"]
+  },
+  "ei07-count-b": {
+    "right": ["6", "6 squares"],
+    "wrong": ["5", "3"]
+  },
+  "ei08-count-c": {
+    "right": ["20", "20 squares"],
+    "wrong": ["9", "4"]
+  },
+  "ei00-vertex-a": {
+    "right": ["(9, 5)", "9, 5"],
+    "wrong": ["(12, 8)", "(12, 6)", "(5, 9)"]
+  },
+  "ei01-vertex-b": {
+    "right": ["(2, 9)", "2, 9"],
+    "wrong": ["(6, 12)", "(1, 12)", "(9, 2)"]
+  },
+  "ei02-vertex-c": {
+    "right": ["(5, -5)", "5, -5"],
+    "wrong": ["(15, 3)", "(5, -8)", "(-5, 5)"]
+  },
+  "de03-inside-square": {
+    "right": ["(8,8)", "8,8", "(8, 8)", "8, 8", "(8, 8)"],
+    "wrong": ["(18, 18)", "(9, 9)", "(-8, -8)"]
+  },
+  "de04-inside-rectangle": {
+    "right": ["(12,7)", "12,7", "(12, 7)", "12, 7", "(12, 7)"],
+    "wrong": ["(16, 10)", "(16, 9)", "(7, 12)", "(-12, -7)"]
+  },
+  "de05-inside-triangle": {
+    "right": ["(10,1)", "10,1", "(10, 1)", "10, 1", "(10, 1)"],
+    "wrong": ["(14, 4)", "(13, 0)", "(1, 10)", "(-10, -1)"]
+  },
+  "ei18-side-a": {
+    "right": ["12", "12 squares"],
+    "wrong": ["7"]
+  },
+  "ei19-side-b": {
+    "right": ["10", "10 squares"],
+    "wrong": ["7"]
+  },
+  "ei20-side-c": {
+    "right": ["10", "10 squares"],
+    "wrong": ["7"]
+  },
+  "ei12-whole-a": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ei13-whole-b": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ei14-whole-c": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "ei03-negative-a": {
+    "right": ["(-6, -5)", "-6, -5"],
+    "wrong": ["(-6, -3)", "(-8, -7)", "(-5, -6)"]
+  },
+  "ei04-negative-b": {
+    "right": ["(-7, -1)", "-7, -1"],
+    "wrong": ["(-8, 0)", "(-10, -2)", "(-1, -7)"]
+  },
+  "ei05-negative-c": {
+    "right": ["(7, 3)", "7, 3"],
+    "wrong": ["(4, 0)", "(9, 4)", "(3, 7)"]
+  },
+  "ei15-place-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ei16-place-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ei17-place-c": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "e21-origin-shortcut": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "de13-mistake-a": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "de14-mistake-b": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ei21-surround-a": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "ei22-surround-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "ei23-surround-c": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "de02-not-congruent": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ei24-angles-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "ei25-angles-b": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "x13-de-inside-a": {
+    "right": ["(7,-1)", "7,-1", "(7, -1)", "7, -1", "(7, −1)"],
+    "wrong": ["(16, 8)", "(8, -2)", "(-1, 7)", "(-7, 1)"]
+  },
+  "x13-de-inside-b": {
+    "right": ["(-1,1)", "-1,1", "(-1, 1)", "-1, 1", "(−1, 1)"],
+    "wrong": ["(2, 6)", "(-3, -1)", "(1, -1)"]
+  },
+  "x13-ei-vertex-a": {
+    "right": ["(1, 8)", "1, 8"],
+    "wrong": ["(9, 12)", "(0, 10)", "(8, 1)"]
+  },
+  "x13-ei-vertex-b": {
+    "right": ["(0, 2)", "0, 2"],
+    "wrong": ["(4, 6)", "(-2, 1)", "(2, 0)"]
+  },
+  "x13-ei-place-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "x13-ei-place-b": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "fg11-complete": {
+    "right": ["(9, 2)", "9, 2"],
+    "wrong": ["(12, 6)", "(2, 9)"]
+  }
+}

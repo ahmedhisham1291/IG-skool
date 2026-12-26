@@ -1,0 +1,964 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "The return journey",
+    "summary": "Find the distance and the bearing of the straight way back by measuring a scale drawing.",
+    "notes_md": "## Remember\n\nJoin the **end** of the journey to the **start**. Measure this line and its bearing.\n\n## Key points\n\n- Draw both parts of the journey to scale, with a north arrow at each point.\n- Distance back: measure the line, then use the scale.\n- Bearing back: draw a north arrow at the **end** and measure clockwise.\n- Choose a scale that fits the page and gives lines long enough to measure.\n\n## Example\n\n$1$ cm represents $20$ km and the line back measures $6.5$ cm: ${6.5 \\times 20 = 130}$ km.\n\n## Watch out\n\nThe straight way back is not the two parts added together.",
+    "mistakes": [
+      {
+        "wrong_md": "$50$ km, then $70$ km: the straight way back is $120$ km.",
+        "why_md": "That is the way back along the same path.",
+        "right_md": "Join the end to the start and measure that line."
+      },
+      {
+        "wrong_md": "The bearing back is measured at the start.",
+        "why_md": "The way back begins at the end of the journey.",
+        "right_md": "Draw a north arrow at the end and measure there."
+      },
+      {
+        "wrong_md": "The line back is $8$ cm, so the distance is $8$ km.",
+        "why_md": "$8$ cm is the length on the drawing.",
+        "right_md": "With $1$ cm for $10$ km: ${8 \\times 10 = 80}$ km."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "rj01-method-a",
+      "type": "mcq",
+      "stem_md": "A boat makes a journey in two parts. You have drawn it to scale. Which line shows the straight way back to the start?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The first part, drawn again"
+        },
+        {
+          "id": "b",
+          "text_md": "The line from the end of the second part to the start"
+        },
+        {
+          "id": "c",
+          "text_md": "The second part, drawn again"
+        },
+        {
+          "id": "d",
+          "text_md": "The line from the end of the first part to the start"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The boat is now at the **end of the second part**. The straight way back joins that point to the start. Measure this line for the distance.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "return journey", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "rj02-method-b",
+      "type": "mcq",
+      "stem_md": "You have drawn a two-part walk to scale. Where do you put the north arrow to measure the bearing of the way back?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At the start of the walk"
+        },
+        {
+          "id": "b",
+          "text_md": "At the turn"
+        },
+        {
+          "id": "c",
+          "text_md": "At the midpoint of the line back"
+        },
+        {
+          "id": "d",
+          "text_md": "At the end of the walk"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The way back **starts at the end of the walk**, and a bearing is measured at the point the journey starts from. So draw a north arrow at the end and measure clockwise to the line that goes back to the start.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "return journey", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "rj03-method-c",
+      "type": "mcq",
+      "stem_md": "You have drawn a two-part journey to scale and joined its end to its start. What gives the real distance of the way back?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add the two real distances of the journey"
+        },
+        {
+          "id": "b",
+          "text_md": "Measure the joining line, then multiply by what $1$ cm represents"
+        },
+        {
+          "id": "c",
+          "text_md": "Measure the joining line and write its length in km"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure the joining line, then divide by what $1$ cm represents"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The straight way back is one line on the drawing. **Measure it and use the scale**: each centimetre stands for a real distance, so multiply. Adding the two parts gives the way back along the same path, not the straight way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "return journey", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "rj16-measured-a",
+      "type": "numeric",
+      "stem_md": "Youssef has drawn a two-part boat trip. The drawing uses $1$ cm to represent $4$ km. The line from the end back to the start measures $7.5$ cm. How far is the straight way back in real life, in km?",
+      "answer_key": {
+        "value": 30,
+        "units": ["km"]
+      },
+      "solution_md": "Each centimetre is $4$ km, so multiply: $7.5 \\times 4 = 30$. The way back is **$30$ km**. Dividing goes the wrong way: real life is bigger than the drawing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "return journey", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "rj17-measured-b",
+      "type": "numeric",
+      "stem_md": "Noha has drawn a two-part hike. The drawing uses $1$ cm to represent $50$ m. The line from the end back to the start measures $9.4$ cm. How far is the straight way back in real life, in m?",
+      "answer_key": {
+        "value": 470,
+        "units": ["m"]
+      },
+      "solution_md": "Each centimetre is $50$ m, so multiply: $9.4 \\times 50 = 470$. The way back is **$470$ m**. Dividing goes the wrong way: real life is bigger than the drawing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "return journey", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "rj18-measured-c",
+      "type": "numeric",
+      "stem_md": "Mohamed has drawn a two-part flight. The drawing uses a scale of $1 : 2\\,000\\,000$. The line from the end back to the start measures $6.8$ cm. How far is the straight way back in real life, in km?",
+      "answer_key": {
+        "value": 136,
+        "units": ["km"]
+      },
+      "solution_md": "$1$ cm represents $2\\,000\\,000$ cm, which is $20$ km.\n\nEach centimetre is $20$ km, so multiply: $6.8 \\times 20 = 136$. The way back is **$136$ km**. Dividing goes the wrong way: real life is bigger than the drawing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "return journey", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "rj28-scale-a",
+      "type": "mcq",
+      "stem_md": "Noha wants to draw this journey: $180$ km on one bearing, then $120$ km on another. The page is about $20$ cm wide and $28$ cm long. Which scale is the most sensible?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ cm represents $2$ km"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$ cm represents $20$ km"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$ cm represents $1$ km"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$ cm represents $200$ km"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Divide by what $1$ cm represents. With $20$ km: $180 \\div 20 = 9$ cm and $120 \\div 20 = 6$ cm. Both lines fit, and they are long enough to measure accurately.\n\nWith $2$ km the first line is $90$ cm, and with $1$ km it is $180$ cm: too long for the page. With $200$ km it is less than $1$ cm: too short to measure well. So **$1$ cm represents $20$ km**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "choose a scale"]
+    },
+    {
+      "ref": "rj29-scale-b",
+      "type": "mcq",
+      "stem_md": "Mahmoud wants to draw this journey: $14$ km on one bearing, then $10$ km on another. The page is about $20$ cm wide and $28$ cm long. Which scale is the most sensible?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ cm represents $20$ km"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$ cm represents $14$ km"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$ cm represents $50$ km"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$ cm represents $2$ km"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Divide by what $1$ cm represents. With $2$ km: $14 \\div 2 = 7$ cm and $10 \\div 2 = 5$ cm. Both lines fit, and they are long enough to measure accurately.\n\nWith $14$, $20$ or $50$ km the longer line is only $1$ cm or less, too short to measure well. So **$1$ cm represents $2$ km**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "choose a scale"]
+    },
+    {
+      "ref": "rj30-scale-c",
+      "type": "mcq",
+      "stem_md": "Hadeer wants to draw this journey: $450$ km on one bearing, then $300$ km on another. The page is about $20$ cm wide and $28$ cm long. Which scale is the most sensible?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ cm represents $50$ km"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$ cm represents $5$ km"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$ cm represents $10$ km"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$ cm represents $450$ km"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Divide by what $1$ cm represents. With $50$ km: $450 \\div 50 = 9$ cm and $300 \\div 50 = 6$ cm. Both lines fit, and they are long enough to measure accurately.\n\nWith $5$ km the first line is $90$ cm, and with $10$ km it is $45$ cm: too long for the page. With $450$ km it is only $1$ cm. So **$1$ cm represents $50$ km**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "choose a scale"]
+    },
+    {
+      "ref": "rj04-dist-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A ship sails $60$ km on a bearing of $070^\\circ$, then $110$ km on a bearing of $160^\\circ$. Make a scale drawing, using $1$ cm to represent $10$ km. What is the straight distance back to the start in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 125,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "Draw $60 \\div 10 = 6$ cm on $070^\\circ$. At its end draw a new north arrow, then $110 \\div 10 = 11$ cm on $160^\\circ$. Join the end to the start.\n\nThe line back measures about $12.5$ cm, so the real distance is about $12.5 \\times 10 = 125$: **$125$ km**. $60 + 110 = 170$ km would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj05-dist-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Ahmed walks $500$ m on a bearing of $040^\\circ$, then $300$ m on a bearing of $130^\\circ$. Make a scale drawing, using $1$ cm to represent $50$ m. What is the straight distance back to the start in real life, in m? Measuring is never perfect, so an answer up to $20$ m out is still marked right.",
+      "answer_key": {
+        "value": 585,
+        "units": ["m"],
+        "tolerance": {
+          "abs": 20.0
+        }
+      },
+      "solution_md": "Draw $500 \\div 50 = 10$ cm on $040^\\circ$. At its end draw a new north arrow, then $300 \\div 50 = 6$ cm on $130^\\circ$. Join the end to the start.\n\nThe line back measures about $11.7$ cm, so the real distance is about $11.7 \\times 50 = 585$: **$585$ m**. $500 + 300 = 800$ m would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj06-dist-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A drone flies $70$ m on a bearing of $210^\\circ$, then $90$ m on a bearing of $300^\\circ$. Make a scale drawing, using $1$ cm to represent $10$ m. What is the straight distance back to the start in real life, in m? Measuring is never perfect, so an answer up to $4$ m out is still marked right.",
+      "answer_key": {
+        "value": 114,
+        "units": ["m"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "Draw $70 \\div 10 = 7$ cm on $210^\\circ$. At its end draw a new north arrow, then $90 \\div 10 = 9$ cm on $300^\\circ$. Join the end to the start.\n\nThe line back measures about $11.4$ cm, so the real distance is about $11.4 \\times 10 = 114$: **$114$ m**. $70 + 90 = 160$ m would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj07-far-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A yacht sails $50$ km on a bearing of $035^\\circ$, then $70$ km on a bearing of $110^\\circ$. Make a scale drawing, using $1$ cm to represent $10$ km. What is the straight distance back to the start in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 96,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "Draw $50 \\div 10 = 5$ cm on $035^\\circ$. At its end draw a new north arrow, then $70 \\div 10 = 7$ cm on $110^\\circ$. Join the end to the start.\n\nThe line back measures about $9.6$ cm, so the real distance is about $9.6 \\times 10 = 96$: **$96$ km**. $50 + 70 = 120$ km would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj08-far-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Hadeer cycles $16$ km on a bearing of $190^\\circ$, then $12$ km on a bearing of $255^\\circ$. Make a scale drawing, using $1$ cm to represent $2$ km. What is the straight distance back to the start in real life, in km? Measuring is never perfect, so an answer up to $0.8$ km out is still marked right.",
+      "answer_key": {
+        "value": 23.8,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 0.8
+        }
+      },
+      "solution_md": "Draw $16 \\div 2 = 8$ cm on $190^\\circ$. At its end draw a new north arrow, then $12 \\div 2 = 6$ cm on $255^\\circ$. Join the end to the start.\n\nThe line back measures about $11.9$ cm, so the real distance is about $11.9 \\times 2 = 23.8$: **$23.8$ km**. $16 + 12 = 28$ km would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj09-far-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A plane flies $300$ km on a bearing of $285^\\circ$, then $250$ km on a bearing of $020^\\circ$. Make a scale drawing, using $1$ cm to represent $50$ km. What is the straight distance back to the start in real life, in km? Measuring is never perfect, so an answer up to $20$ km out is still marked right.",
+      "answer_key": {
+        "value": 375,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 20.0
+        }
+      },
+      "solution_md": "Draw $300 \\div 50 = 6$ cm on $285^\\circ$. At its end draw a new north arrow, then $250 \\div 50 = 5$ cm on $020^\\circ$. Join the end to the start.\n\nThe line back measures about $7.5$ cm, so the real distance is about $7.5 \\times 50 = 375$: **$375$ km**. $300 + 250 = 550$ km would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj10-bearing-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A ship sails $90$ km on a bearing of $060^\\circ$, then $60$ km on a bearing of $150^\\circ$. Make a scale drawing, using $1$ cm to represent $10$ km. Measure the bearing of the straight way back to the start. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "answer_key": {
+        "value": 274,
+        "units": ["°"],
+        "tolerance": {
+          "abs": 3
+        },
+        "kind": "bearing"
+      },
+      "solution_md": "Draw $90 \\div 10 = 9$ cm on $060^\\circ$. At its end draw a new north arrow, then $60 \\div 10 = 6$ cm on $150^\\circ$. Join the end to the start.\n\nDraw a north arrow at the **end** of the journey and measure clockwise from it to the line back: about **$274^\\circ$**. Measuring at the start gives $094^\\circ$, which is the direction of the end from the start, not the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj11-bearing-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Omar walks $500$ m on a bearing of $020^\\circ$, then $400$ m on a bearing of $095^\\circ$. Make a scale drawing, using $1$ cm to represent $50$ m. Measure the bearing of the straight way back to the start. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "answer_key": {
+        "value": 233,
+        "units": ["°"],
+        "tolerance": {
+          "abs": 3
+        },
+        "kind": "bearing"
+      },
+      "solution_md": "Draw $500 \\div 50 = 10$ cm on $020^\\circ$. At its end draw a new north arrow, then $400 \\div 50 = 8$ cm on $095^\\circ$. Join the end to the start.\n\nDraw a north arrow at the **end** of the journey and measure clockwise from it to the line back: about **$233^\\circ$**. Measuring at the start gives $053^\\circ$, which is the direction of the end from the start, not the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj12-bearing-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A boat sails $40$ km on a bearing of $045^\\circ$, then $70$ km on a bearing of $130^\\circ$. Make a scale drawing, using $1$ cm to represent $10$ km. Measure the bearing of the straight way back to the start. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "answer_key": {
+        "value": 282,
+        "units": ["°"],
+        "tolerance": {
+          "abs": 3
+        },
+        "kind": "bearing"
+      },
+      "solution_md": "Draw $40 \\div 10 = 4$ cm on $045^\\circ$. At its end draw a new north arrow, then $70 \\div 10 = 7$ cm on $130^\\circ$. Join the end to the start.\n\nDraw a north arrow at the **end** of the journey and measure clockwise from it to the line back: about **$282^\\circ$**. Measuring at the start gives $102^\\circ$, which is the direction of the end from the start, not the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj13-turn-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A ferry sails $80$ km on a bearing of $200^\\circ$, then $60$ km on a bearing of $290^\\circ$. Make a scale drawing, using $1$ cm to represent $10$ km. Measure the bearing of the straight way back to the start. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "answer_key": {
+        "value": 57,
+        "units": ["°"],
+        "tolerance": {
+          "abs": 3
+        },
+        "kind": "bearing"
+      },
+      "solution_md": "Draw $80 \\div 10 = 8$ cm on $200^\\circ$. At its end draw a new north arrow, then $60 \\div 10 = 6$ cm on $290^\\circ$. Join the end to the start.\n\nDraw a north arrow at the **end** of the journey and measure clockwise from it to the line back: about **$057^\\circ$**. Measuring at the start gives $237^\\circ$, which is the direction of the end from the start, not the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj14-turn-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A jeep drives $14$ km on a bearing of $250^\\circ$, then $10$ km on a bearing of $330^\\circ$. Make a scale drawing, using $1$ cm to represent $2$ km. Measure the bearing of the straight way back to the start. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "answer_key": {
+        "value": 102,
+        "units": ["°"],
+        "tolerance": {
+          "abs": 3
+        },
+        "kind": "bearing"
+      },
+      "solution_md": "Draw $14 \\div 2 = 7$ cm on $250^\\circ$. At its end draw a new north arrow, then $10 \\div 2 = 5$ cm on $330^\\circ$. Join the end to the start.\n\nDraw a north arrow at the **end** of the journey and measure clockwise from it to the line back: about **$102^\\circ$**. Measuring at the start gives $282^\\circ$, which is the direction of the end from the start, not the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj15-turn-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Talia walks $450$ m on a bearing of $170^\\circ$, then $350$ m on a bearing of $240^\\circ$. Make a scale drawing, using $1$ cm to represent $50$ m. Measure the bearing of the straight way back to the start. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "answer_key": {
+        "value": 20,
+        "units": ["°"],
+        "tolerance": {
+          "abs": 3
+        },
+        "kind": "bearing"
+      },
+      "solution_md": "Draw $450 \\div 50 = 9$ cm on $170^\\circ$. At its end draw a new north arrow, then $350 \\div 50 = 7$ cm on $240^\\circ$. Join the end to the start.\n\nDraw a north arrow at the **end** of the journey and measure clockwise from it to the line back: about **$020^\\circ$**. Measuring at the start gives $200^\\circ$, which is the direction of the end from the start, not the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj19-ratio-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A ship sails $120$ km on a bearing of $050^\\circ$, then $80$ km on a bearing of $125^\\circ$. Make a scale drawing, using a scale of $1 : 2\\,000\\,000$. What is the straight distance back to the start in real life, in km? Measuring is never perfect, so an answer up to $8$ km out is still marked right.",
+      "answer_key": {
+        "value": 160,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 8.0
+        }
+      },
+      "solution_md": "$1$ cm represents $2\\,000\\,000$ cm, which is $20$ km. Draw $120 \\div 20 = 6$ cm on $050^\\circ$. At its end draw a new north arrow, then $80 \\div 20 = 4$ cm on $125^\\circ$. Join the end to the start.\n\nThe line back measures about $8$ cm, so the real distance is about $8 \\times 20 = 160$: **$160$ km**. $120 + 80 = 200$ km would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj20-ratio-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A train runs $35$ km on a bearing of $100^\\circ$, then $45$ km on a bearing of $175^\\circ$. Make a scale drawing, using a scale of $1 : 500\\,000$. What is the straight distance back to the start in real life, in km? Measuring is never perfect, so an answer up to $2$ km out is still marked right.",
+      "answer_key": {
+        "value": 64,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 2.0
+        }
+      },
+      "solution_md": "$1$ cm represents $500\\,000$ cm, which is $5$ km. Draw $35 \\div 5 = 7$ cm on $100^\\circ$. At its end draw a new north arrow, then $45 \\div 5 = 9$ cm on $175^\\circ$. Join the end to the start.\n\nThe line back measures about $12.8$ cm, so the real distance is about $12.8 \\times 5 = 64$: **$64$ km**. $35 + 45 = 80$ km would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj21-ratio-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A plane flies $70$ km on a bearing of $330^\\circ$, then $110$ km on a bearing of $060^\\circ$. Make a scale drawing, using a scale of $1 : 1\\,000\\,000$. What is the straight distance back to the start in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 130,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "$1$ cm represents $1\\,000\\,000$ cm, which is $10$ km. Draw $70 \\div 10 = 7$ cm on $330^\\circ$. At its end draw a new north arrow, then $110 \\div 10 = 11$ cm on $060^\\circ$. Join the end to the start.\n\nThe line back measures about $13$ cm, so the real distance is about $13 \\times 10 = 130$: **$130$ km**. $70 + 110 = 180$ km would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "rj22-mistake-a",
+      "type": "mcq",
+      "stem_md": "Rehab draws a two-part journey and measures the bearing of the line back at the **start**. She gets $064^\\circ$. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: a line has only one bearing"
+        },
+        {
+          "id": "b",
+          "text_md": "That is the bearing of the end from the start; she must measure at the end"
+        },
+        {
+          "id": "c",
+          "text_md": "She must subtract $064^\\circ$ from $360^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "She must measure at the turn"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The way back starts at the **end** of the journey. Its bearing is measured there, from a north arrow at the end. Measured at the start, the angle tells which way the end is, so it sends her away from home.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "return journey", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "rj23-mistake-b",
+      "type": "mcq",
+      "stem_md": "Yassin walks $300$ m, turns, and walks $400$ m. He says: \"The straight way back is $700$ m.\" What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: the way back is always the sum"
+        },
+        {
+          "id": "b",
+          "text_md": "He must subtract: it is $100$ m"
+        },
+        {
+          "id": "c",
+          "text_md": "He must halve the sum: it is $350$ m"
+        },
+        {
+          "id": "d",
+          "text_md": "He added the two parts; the straight way back is a different line and must be measured on the drawing"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$300 + 400 = 700$ m is the way back **along the same path**. The straight way back joins the end to the start and is shorter. Its length depends on how much he turned, so draw the journey to scale and **measure** the line.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "return journey", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "rj24-mistake-c",
+      "type": "mcq",
+      "stem_md": "Layla draws a two-part journey. For the second part she measures its bearing from the north arrow at the **start**, but draws the line from the end of the first part without a north arrow. What should she do instead?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Measure the second bearing from the first line"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw another north arrow at the end of the first part and measure there"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw both parts from the start"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure anticlockwise for the second part"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every bearing is measured from north **at the point where that part begins**. So she needs **another north arrow at the turn**. The way back comes out wrong if the second line points the wrong way.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "return journey", "scale drawings", "bearings"]
+    },
+    {
+      "ref": "rj25-total-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A boat sails $40$ km on a bearing of $080^\\circ$, then $60$ km on a bearing of $170^\\circ$. Make a scale drawing, using $1$ cm to represent $10$ km. The journey then goes straight back to the start. What is the total distance of all three parts in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 172,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "Draw $40 \\div 10 = 4$ cm on $080^\\circ$. At its end draw a new north arrow, then $60 \\div 10 = 6$ cm on $170^\\circ$. Join the end to the start.\n\nThe line back measures about $7.2$ cm, which is about $72$ km in real life.\n\nTotal: $40 + 60 + 72 = 172$, so about **$172$ km**. $100$ km leaves out the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "rj26-total-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. Aya jogs $400$ m on a bearing of $300^\\circ$, then $300$ m on a bearing of $045^\\circ$. Make a scale drawing, using $1$ cm to represent $50$ m. The journey then goes straight back to the start. What is the total distance of all three parts in real life, in m? Measuring is never perfect, so an answer up to $20$ m out is still marked right.",
+      "answer_key": {
+        "value": 1135,
+        "units": ["m"],
+        "tolerance": {
+          "abs": 20.0
+        }
+      },
+      "solution_md": "Draw $400 \\div 50 = 8$ cm on $300^\\circ$. At its end draw a new north arrow, then $300 \\div 50 = 6$ cm on $045^\\circ$. Join the end to the start.\n\nThe line back measures about $8.7$ cm, which is about $435$ m in real life.\n\nTotal: $400 + 300 + 435 = 1135$, so about **$1135$ m**. $700$ m leaves out the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "rj27-total-c",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A jeep drives $18$ km on a bearing of $025^\\circ$, then $14$ km on a bearing of $120^\\circ$. Make a scale drawing, using $1$ cm to represent $2$ km. The journey then goes straight back to the start. What is the total distance of all three parts in real life, in km? Measuring is never perfect, so an answer up to $0.8$ km out is still marked right.",
+      "answer_key": {
+        "value": 53.8,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 0.8
+        }
+      },
+      "solution_md": "Draw $18 \\div 2 = 9$ cm on $025^\\circ$. At its end draw a new north arrow, then $14 \\div 2 = 7$ cm on $120^\\circ$. Join the end to the start.\n\nThe line back measures about $10.9$ cm, which is about $21.8$ km in real life.\n\nTotal: $18 + 14 + 21.8 = 53.8$, so about **$53.8$ km**. $32$ km leaves out the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure",
+        "multi-step"
+      ]
+    },
+    {
+      "ref": "x13-rj-dist-a",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A ship sails $100$ km on a bearing of $075^\\circ$, then $70$ km on a bearing of $165^\\circ$. Make a scale drawing, using $1$ cm to represent $10$ km. What is the straight distance back to the start in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 122,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "Draw $100 \\div 10 = 10$ cm on $075^\\circ$. At its end draw a new north arrow, then $70 \\div 10 = 7$ cm on $165^\\circ$. Join the end to the start.\n\nThe line back measures about $12.2$ cm, so the real distance is about $12.2 \\times 10 = 122$: **$122$ km**. $100 + 70 = 170$ km would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "x13-rj-dist-b",
+      "type": "numeric",
+      "stem_md": "You need a ruler and a protractor. A yacht sails $80$ km on a bearing of $115^\\circ$, then $110$ km on a bearing of $205^\\circ$. Make a scale drawing, using $1$ cm to represent $10$ km. What is the straight distance back to the start in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "answer_key": {
+        "value": 136,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 4.0
+        }
+      },
+      "solution_md": "Draw $80 \\div 10 = 8$ cm on $115^\\circ$. At its end draw a new north arrow, then $110 \\div 10 = 11$ cm on $205^\\circ$. Join the end to the start.\n\nThe line back measures about $13.6$ cm, so the real distance is about $13.6 \\times 10 = 136$: **$136$ km**. $80 + 110 = 190$ km would be the way back along the same path.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "return journey",
+        "scale drawings",
+        "bearings",
+        "draw and measure"
+      ]
+    },
+    {
+      "ref": "fg04-back-d",
+      "type": "numeric",
+      "stem_md": "The scale drawing shows a two-part boat trip from the start to $E$. $1$ cm represents $5$ km. Measure the straight way back. How far is it in real life, in km? Measuring is never perfect, so an answer up to $2$ km out is still marked right.",
+      "answer_key": {
+        "value": 54,
+        "units": ["km"],
+        "tolerance": {
+          "abs": 2
+        }
+      },
+      "solution_md": "The line from $E$ to the start measures about $10.8$ cm. Each centimetre represents $5$ km: $10.8 \\times 5 = 54$, so about **$54$ km**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "return journey", "bearings", "needs figure"]
+    },
+    {
+      "ref": "fg05-back-b",
+      "type": "numeric",
+      "stem_md": "The scale drawing shows a two-part boat trip from the start to $E$. Measure the bearing of the straight way back to the start. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "answer_key": {
+        "value": 287,
+        "units": ["°"],
+        "tolerance": {
+          "abs": 3
+        },
+        "kind": "bearing"
+      },
+      "solution_md": "Join $E$ to the start and measure clockwise from the north arrow at $E$: **$287^\\circ$**. Measured at the start, the angle is the direction of $E$, not of the way back.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "return journey", "bearings", "needs figure"]
+    }
+  ],
+  "quiz": {
+    "title": "The return journey: quiz",
+    "questions": [
+      {
+        "ref": "rj01-method-a",
+        "slot": 1
+      },
+      {
+        "ref": "rj02-method-b",
+        "slot": 1
+      },
+      {
+        "ref": "rj03-method-c",
+        "slot": 1
+      },
+      {
+        "ref": "rj16-measured-a",
+        "slot": 2
+      },
+      {
+        "ref": "rj17-measured-b",
+        "slot": 2
+      },
+      {
+        "ref": "rj18-measured-c",
+        "slot": 2
+      },
+      {
+        "ref": "rj28-scale-a",
+        "slot": 3
+      },
+      {
+        "ref": "rj29-scale-b",
+        "slot": 3
+      },
+      {
+        "ref": "rj30-scale-c",
+        "slot": 3
+      },
+      {
+        "ref": "rj04-dist-a",
+        "slot": 4
+      },
+      {
+        "ref": "rj05-dist-b",
+        "slot": 4
+      },
+      {
+        "ref": "rj06-dist-c",
+        "slot": 4
+      },
+      {
+        "ref": "rj07-far-a",
+        "slot": 5
+      },
+      {
+        "ref": "rj08-far-b",
+        "slot": 5
+      },
+      {
+        "ref": "rj09-far-c",
+        "slot": 5
+      },
+      {
+        "ref": "rj10-bearing-a",
+        "slot": 6
+      },
+      {
+        "ref": "rj11-bearing-b",
+        "slot": 6
+      },
+      {
+        "ref": "rj12-bearing-c",
+        "slot": 6
+      },
+      {
+        "ref": "rj13-turn-a",
+        "slot": 7
+      },
+      {
+        "ref": "rj14-turn-b",
+        "slot": 7
+      },
+      {
+        "ref": "rj15-turn-c",
+        "slot": 7
+      },
+      {
+        "ref": "rj19-ratio-a",
+        "slot": 8
+      },
+      {
+        "ref": "rj20-ratio-b",
+        "slot": 8
+      },
+      {
+        "ref": "rj21-ratio-c",
+        "slot": 8
+      },
+      {
+        "ref": "rj22-mistake-a",
+        "slot": 9
+      },
+      {
+        "ref": "rj23-mistake-b",
+        "slot": 9
+      },
+      {
+        "ref": "rj24-mistake-c",
+        "slot": 9
+      },
+      {
+        "ref": "rj25-total-a",
+        "slot": 10
+      },
+      {
+        "ref": "rj26-total-b",
+        "slot": 10
+      },
+      {
+        "ref": "rj27-total-c",
+        "slot": 10
+      }
+    ]
+  }
+}

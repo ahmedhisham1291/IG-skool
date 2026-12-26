@@ -1,79 +1,15 @@
 {
-  "q07-half-length": {
-    "right": ["5", "5 cm", "5.0"],
-    "wrong": ["20", "9.5", "2"]
-  },
-  "q08-third-origin": {
-    "right": ["(2, 3)", "(2,3)", "2, 3", "B'(2, 3)", "B′(2, 3)", "B' = (2, 3)"],
-    "wrong": ["(18, 27)", "(3, 6)", "(2, 9)"]
-  },
-  "q09-half-meaning": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "q12-describe": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "q14-find-centre": {
-    "right": ["(2, 2)", "(2,2)", "2, 2", "centre (2, 2)", "Centre = (2, 2)"],
-    "wrong": ["(5, 8)", "(1, 2)", "(3.5, 5)"]
-  },
-  "s02-k-third": {
-    "right": ["1/3", "\\frac{1}{3}", "1 / 3", "k = 1/3", "SF = 1/3", "⅓"],
-    "wrong": ["3", "-8", "8", "2/6", "4/12", "0.33", "×3"]
-  },
-  "s04-which-centre": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
-  "e04-third-length": {
-    "right": ["6", "6 cm"],
-    "wrong": ["54", "15", "9"]
-  },
   "e06-full-description": {
     "right": ["c"],
     "wrong": ["a", "b", "d"]
-  },
-  "e10-find-centre": {
-    "right": ["(2, 2)", "(2,2)", "2, 2", "centre (2, 2)", "Centre = (2, 2)"],
-    "wrong": ["(8, 5)", "(5, 3.5)", "(2, 1)"]
-  },
-  "e13-half-centre-2-0": {
-    "right": ["(5, 3)", "(5,3)", "5, 3"],
-    "wrong": ["(4, 3)", "(3, 3)", "(14, 12)"]
-  },
-  "e14-centre-on-vertex": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "e18-find-mistake": {
-    "right": ["(3, 4)", "(3,4)", "3, 4"],
-    "wrong": ["(0.5, 2.5)", "(7, 4)", "(3, 2)"]
-  },
-  "e21-origin-shortcut": {
-    "right": ["d"],
-    "wrong": ["a", "b", "c"]
   },
   "de01-ray-lines": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
-  "de02-not-congruent": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "de03-inside-square": {
-    "right": ["(8,8)", "8,8", "(8, 8)", "8, 8", "(8, 8)"],
-    "wrong": ["(18, 18)", "(9, 9)", "(-8, -8)"]
-  },
-  "de04-inside-rectangle": {
-    "right": ["(12,7)", "12,7", "(12, 7)", "12, 7", "(12, 7)"],
-    "wrong": ["(16, 10)", "(16, 9)", "(7, 12)", "(-12, -7)"]
-  },
-  "de05-inside-triangle": {
-    "right": ["(10,1)", "10,1", "(10, 1)", "10, 1", "(10, 1)"],
-    "wrong": ["(14, 4)", "(13, 0)", "(1, 10)", "(-10, -1)"]
+  "de37-steps": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   },
   "de06-sf-a": {
     "right": ["3", "×3", "scale factor 3"],
@@ -87,42 +23,29 @@
     "right": ["5", "×5", "scale factor 5"],
     "wrong": ["4"]
   },
-  "de09-find-centre": {
-    "right": [
-      "(4,1)",
-      "4,1",
-      "(4, 1)",
-      "4, 1",
-      "(4, 1)",
-      "centre (4, 1)",
-      "Centre = (4, 1)",
-      "centre of enlargement (4, 1)"
-    ],
-    "wrong": ["(7, 2.5)", "(0, 0)", "(1, 4)", "(-4, -1)", "centre (1, 4)"]
+  "de22-factor-a": {
+    "right": ["2"],
+    "wrong": ["3"]
   },
-  "de18-describe-outside": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
+  "de23-factor-b": {
+    "right": ["4"],
+    "wrong": ["6"]
   },
-  "de10-describe-inside": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
+  "de24-factor-c": {
+    "right": ["3"],
+    "wrong": ["4"]
   },
-  "de11-which-centre-a": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
+  "de19-ray-centre-a": {
+    "right": ["(1, 1)", "1, 1"],
+    "wrong": ["(3, 2)", "(0, 0)"]
   },
-  "de12-which-centre-b": {
-    "right": ["d"],
-    "wrong": ["a", "b", "c"]
+  "de20-ray-centre-b": {
+    "right": ["(8, 1)", "8, 1"],
+    "wrong": ["(6, 2)", "(0, 0)", "(1, 8)"]
   },
-  "de13-mistake-a": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
-  },
-  "de14-mistake-b": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
+  "de21-ray-centre-c": {
+    "right": ["(-2, 0)", "-2, 0"],
+    "wrong": ["(-1, 1)", "(0, 0)", "(0, -2)"]
   },
   "de15-rect-centre-a": {
     "right": [
@@ -163,13 +86,65 @@
     ],
     "wrong": ["(0, 0)", "(3, 2)", "(3, 4)", "(-4, -3)", "centre (3, 4)"]
   },
-  "x13-de-inside-a": {
-    "right": ["(7,-1)", "7,-1", "(7, -1)", "7, -1", "(7, −1)"],
-    "wrong": ["(16, 8)", "(8, -2)", "(-1, 7)", "(-7, 1)"]
+  "q12-describe": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
-  "x13-de-inside-b": {
-    "right": ["(-1,1)", "-1,1", "(-1, 1)", "-1, 1", "(−1, 1)"],
-    "wrong": ["(2, 6)", "(-3, -1)", "(1, -1)"]
+  "de18-describe-outside": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "de10-describe-inside": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "de34-full-a": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "de35-full-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "de36-full-c": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "de28-missing-a": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "de29-missing-b": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "de30-missing-c": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "de31-slip-a": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "de32-slip-b": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "de33-slip-c": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "de25-conjecture-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "de26-conjecture-b": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "de27-conjecture-c": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
   "x13-de-sf-a": {
     "right": ["4", "×4", "scale factor 4"],
@@ -178,32 +153,6 @@
   "x13-de-sf-b": {
     "right": ["6", "×6", "scale factor 6"],
     "wrong": ["15"]
-  },
-  "x13-de-find-centre-a": {
-    "right": [
-      "(1,2)",
-      "1,2",
-      "(1, 2)",
-      "1, 2",
-      "(1, 2)",
-      "centre (1, 2)",
-      "Centre = (1, 2)",
-      "centre of enlargement (1, 2)"
-    ],
-    "wrong": ["(4, 6.5)", "(0, 0)", "(2, 1)", "(-1, -2)", "centre (2, 1)"]
-  },
-  "x13-de-find-centre-b": {
-    "right": [
-      "(2,1)",
-      "2,1",
-      "(2, 1)",
-      "2, 1",
-      "(2, 1)",
-      "centre (2, 1)",
-      "Centre = (2, 1)",
-      "centre of enlargement (2, 1)"
-    ],
-    "wrong": ["(6, 3)", "(0, 0)", "(1, 2)", "(-2, -1)", "centre (1, 2)"]
   },
   "x13-de-describe-a": {
     "right": ["c"],
@@ -239,12 +188,8 @@
     ],
     "wrong": ["(0, 0)", "(4, 3)", "(3, 5)", "(-5, -3)", "centre (3, 5)"]
   },
-  "x13-de-which-centre-a": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
-  "x13-de-which-centre-b": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
+  "fg12-ray-grid": {
+    "right": ["(2, 1)", "2, 1"],
+    "wrong": ["(0, 0)", "(1, 2)"]
   }
 }

@@ -2298,12 +2298,24 @@ export const BOOKS = [
           {
             number: '13.1',
             title: 'Bearings and scale drawings',
-            lessons: one(
-              'a',
-              'Bearings on a scale drawing',
-              'Use bearings and a scale to find a position on a map.',
-              P1,
-            ),
+            lessons: [
+              L(
+                'a',
+                'Bearings on a scale drawing',
+                'Use bearings and a scale to draw a journey and find a position.',
+                { from: P1 },
+              ),
+              L(
+                'b',
+                'Finding a position from two bearings',
+                'Use a bearing from each of two places to find a position on a scale drawing.',
+              ),
+              L(
+                'c',
+                'The return journey',
+                'Find the distance and the bearing of the straight way back by measuring a scale drawing.',
+              ),
+            ],
           },
           {
             number: '13.2',
@@ -2317,20 +2329,32 @@ export const BOOKS = [
           {
             number: '13.3',
             title: 'Transformations',
-            lessons: one(
-              'a',
-              'Combining transformations',
-              'Describe the result of two transformations together.',
-            ),
+            lessons: [
+              L(
+                'a',
+                'Combining transformations',
+                'Transform shapes by a combination of reflections, translations and rotations.',
+              ),
+              L(
+                'b',
+                'Describing transformations',
+                'Identify a transformation and describe it fully.',
+              ),
+            ],
           },
           {
             number: '13.4',
             title: 'Enlarging shapes',
             lessons: [
               L(
+                'c',
+                'Enlarging from a centre inside a shape',
+                'Enlarge a shape with a whole number scale factor from a centre inside it.',
+              ),
+              L(
                 'a',
                 'Describing an enlargement',
-                'Find the centre and scale factor of an enlargement.',
+                'Find the scale factor and the centre of an enlargement.',
                 { from: P9 },
               ),
               L(

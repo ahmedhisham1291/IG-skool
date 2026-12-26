@@ -1,10 +1,13 @@
 # Describing an enlargement
 
-One-topic lesson L9-13.4a (docs/adr/0112): Find the centre and scale factor of an enlargement.
+One-topic lesson L9-13.4a (docs/adr/0112): Find the scale factor and the centre of an enlargement.
 
+- Written from the learner's book pages 292, 293 and 296 to 299: every question kind of the exercise that can be asked without a printed picture has a slot.
 - Notes: a revision card, and 3 common mistakes.
-- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 18 written for it; kept from this lesson: `e06-full-description`, `q14-find-centre`, `e10-find-centre`, `q12-describe`, `s04-which-centre`, `e21-origin-shortcut`.
-- Chapter exam: 12 bank questions of this lesson in 6 slots of the chapter's `unit-test.json` (12 written for it).
+- Quiz: 10 slots of 3 alternatives (docs/adr/0115), 30 questions.
+- Chapter exam: 6 bank questions of this lesson in the chapter's `unit-test.json`.
+- Waiting for a figure (tag `needs figure`, in no quiz and no exam):
+  - `fg12-ray-grid`: Grid 0 to 12; F (4,2),(6,2),(6,3),(4,4); G is its image with scale factor 2, centre (2,1): (6,3),(10,3),(10,5),(6,7); three dashed ray lines through matching vertices, stopping just before the centre.
 - No video or lab yet: they come in a later work item.
 
-All questions, solutions and texts are our own work, written from the topic and standard facts.
+All questions, solutions and texts are our own work.

@@ -23,6 +23,18 @@
     "right": ["86", "86 km"],
     "wrong": ["0.215"]
   },
+  "sd21-one-cm-a": {
+    "right": ["6", "6 km"],
+    "wrong": ["6000", "60"]
+  },
+  "sd22-one-cm-b": {
+    "right": ["15", "15 km"],
+    "wrong": ["15000", "150"]
+  },
+  "sd23-one-cm-c": {
+    "right": ["35", "35 km"],
+    "wrong": ["35000", "350"]
+  },
   "q15-ratio-scale": {
     "right": ["1.5", "1.5 km", "1.5km", "1 1/2"],
     "wrong": ["150000", "150", "15", "1500"]
@@ -47,15 +59,15 @@
     "right": ["8", "8 cm"],
     "wrong": ["512"]
   },
-  "sd10-same-scale-a": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
+  "sd27-one-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
-  "sd11-same-scale-b": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
+  "sd28-one-b": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   },
-  "sd12-same-scale-c": {
+  "sd29-one-c": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
@@ -71,29 +83,41 @@
     "right": ["d"],
     "wrong": ["a", "b", "c"]
   },
-  "sd15-back-a": {
-    "right": ["244", "244°", "244 degrees"],
-    "wrong": ["296", "64"]
+  "sd24-gap-a": {
+    "right": ["114", "114 m", "117", "111"],
+    "wrong": ["11.4", "160"]
   },
-  "sd16-back-b": {
-    "right": ["025", "025°", "025 degrees"],
-    "wrong": ["155", "205", "25", "25°"]
+  "sd25-gap-b": {
+    "right": ["415", "415 m", "430", "400"],
+    "wrong": ["8.3", "650"]
   },
-  "sd17-back-c": {
-    "right": ["292", "292°", "292 degrees"],
-    "wrong": ["248", "112"]
+  "sd26-gap-c": {
+    "right": ["115", "115 m", "118", "112"],
+    "wrong": ["11.5", "140"]
   },
-  "sd18-turn-ship": {
-    "right": ["115", "115°", "115 degrees"],
-    "wrong": ["65"]
+  "sd30-place-a": {
+    "right": ["11.2", "11.2 km", "11.8", "10.6"],
+    "wrong": ["22"]
   },
-  "sd19-turn-walker": {
-    "right": ["45", "45°", "45 degrees", "045°"],
-    "wrong": ["225", "135"]
+  "sd31-place-b": {
+    "right": ["67", "67 km", "70", "64"],
+    "wrong": ["110"]
   },
-  "sd20-turn-plane": {
-    "right": ["55", "55°", "55 degrees", "055°"],
-    "wrong": ["125"]
+  "sd32-place-c": {
+    "right": ["24.4", "24.4 km", "25", "23.8"],
+    "wrong": ["28"]
+  },
+  "sd33-route-a": {
+    "right": ["330", "330 pounds"],
+    "wrong": ["165"]
+  },
+  "sd34-route-b": {
+    "right": ["480", "480 pounds"],
+    "wrong": ["96"]
+  },
+  "sd35-route-c": {
+    "right": ["660", "660 pounds"],
+    "wrong": ["220"]
   },
   "x13-sd-drawing-a": {
     "right": ["13.6", "13.6 cm"],
@@ -119,28 +143,24 @@
     "right": ["12.6", "12.6 km"],
     "wrong": ["1260000", "12600"]
   },
-  "x13-sd-same-scale-a": {
+  "x13-sd-second-a": {
     "right": ["d"],
     "wrong": ["a", "b", "c"]
   },
-  "x13-sd-same-scale-b": {
+  "x13-sd-second-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "fg01-sketch": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
-  "x13-sd-back-a": {
-    "right": ["308", "308°", "308 degrees"],
-    "wrong": ["232", "128"]
+  "fg02-map-a": {
+    "right": ["070", "070°", "073", "067"],
+    "wrong": []
   },
-  "x13-sd-back-b": {
-    "right": ["137", "137°", "137 degrees"],
-    "wrong": ["43", "317"]
-  },
-  "x13-sd-turn-a": {
-    "right": ["65", "65°", "65 degrees", "065°"],
-    "wrong": ["115"]
-  },
-  "x13-sd-turn-b": {
-    "right": ["50", "50°", "50 degrees", "050°"],
-    "wrong": ["130"]
+  "fg03-map-b": {
+    "right": ["200", "200°", "203", "197"],
+    "wrong": []
   }
 }

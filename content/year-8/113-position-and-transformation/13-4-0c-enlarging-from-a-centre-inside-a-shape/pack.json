@@ -1,0 +1,1011 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Enlarging from a centre inside a shape",
+    "summary": "Enlarge a shape with a whole number scale factor from a centre inside it.",
+    "notes_md": "## Remember\n\nCount from the centre to a vertex. Multiply both counts by the scale factor. Count again **from the centre**.\n\n## Key points\n\n- Start with the vertex closest to the centre.\n- Every side becomes the scale factor times as long.\n- The image goes all round the shape: leave enough space.\n- Angles stay the same; the image is not congruent to the shape.\n\n## Example\n\nCentre $(5, 4)$, scale factor $3$: the vertex $(4, 6)$ is $1$ left and $2$ up, so go $3$ left and $6$ up, to $(2, 10)$.\n\n## Watch out\n\nAn image of the right size can still be in the wrong place: use the centre.",
+    "mistakes": [
+      {
+        "wrong_md": "The image is the right size, so it is correct.",
+        "why_md": "Its place matters too: every vertex is counted from the centre.",
+        "right_md": "Check one vertex: count from the centre to it."
+      },
+      {
+        "wrong_md": "A vertex $2$ right of the centre, scale factor $3$: the image is $5$ right.",
+        "why_md": "An enlargement multiplies; it does not add.",
+        "right_md": "${2 \\times 3 = 6}$ right"
+      },
+      {
+        "wrong_md": "$(5, 6)$ with scale factor $2$, centre $(4, 4)$, becomes $(10, 12)$.",
+        "why_md": "That does not use the centre.",
+        "right_md": "$1$ right and $2$ up becomes $2$ right and $4$ up: $(6, 8)$."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "ei09-closest-a",
+      "type": "mcq",
+      "stem_md": "A quadrilateral has vertices $(1, 1)$, $(6, 1)$, $(7, 5)$, $(1, 4)$. The centre of enlargement is $(2, 2)$, inside the shape. To enlarge it by counting squares, start with the vertex closest to the centre. Which vertex is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(1, 1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(6, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(7, 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(1, 4)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Count from the centre $(2, 2)$ to each vertex: $(1, 1)$ is $1$ left and $1$ down, $(6, 1)$ is $4$ right and $1$ down, $(7, 5)$ is $5$ right and $3$ up, $(1, 4)$ is $1$ left and $2$ up.\n\nThe closest is **$(1, 1)$**. Its counts are the smallest, so they are the easiest to multiply. Any vertex would work, but a short count leaves less room for a slip.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei10-closest-b",
+      "type": "mcq",
+      "stem_md": "A quadrilateral has vertices $(2, 0)$, $(8, 0)$, $(8, 5)$, $(3, 6)$. The centre of enlargement is $(7, 4)$, inside the shape. To enlarge it by counting squares, start with the vertex closest to the centre. Which vertex is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(8, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(8, 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(3, 6)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Count from the centre $(7, 4)$ to each vertex: $(2, 0)$ is $5$ left and $4$ down, $(8, 0)$ is $1$ right and $4$ down, $(8, 5)$ is $1$ right and $1$ up, $(3, 6)$ is $4$ left and $2$ up.\n\nThe closest is **$(8, 5)$**. Its counts are the smallest, so they are the easiest to multiply. Any vertex would work, but a short count leaves less room for a slip.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei11-closest-c",
+      "type": "mcq",
+      "stem_md": "A quadrilateral has vertices $(0, 2)$, $(7, 1)$, $(6, 6)$, $(1, 7)$. The centre of enlargement is $(5, 5)$, inside the shape. To enlarge it by counting squares, start with the vertex closest to the centre. Which vertex is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(0, 2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(7, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(6, 6)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(1, 7)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Count from the centre $(5, 5)$ to each vertex: $(0, 2)$ is $5$ left and $3$ down, $(7, 1)$ is $2$ right and $4$ down, $(6, 6)$ is $1$ right and $1$ up, $(1, 7)$ is $4$ left and $2$ up.\n\nThe closest is **$(6, 6)$**. Its counts are the smallest, so they are the easiest to multiply. Any vertex would work, but a short count leaves less room for a slip.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei06-count-a",
+      "type": "numeric",
+      "stem_md": "The centre of enlargement is inside a shape on squared paper. From the centre, one vertex is $2$ left and $1$ up. The scale factor is $3$. How many squares to the left of the centre is the image of this vertex?",
+      "answer_key": {
+        "value": 6,
+        "units": ["squares"]
+      },
+      "solution_md": "The vertex is $2$ left and $1$ up from the centre. Multiply **both** counts by the scale factor $3$: $6$ left and $3$ up.\n\nSo the image is **$6$** squares to the left of the centre. Adding $3$ to the count gives $5$, which is wrong: an enlargement multiplies.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei07-count-b",
+      "type": "numeric",
+      "stem_md": "The centre of enlargement is inside a shape on squared paper. From the centre, one vertex is $1$ right and $3$ down. The scale factor is $2$. How many squares below the centre is the image of this vertex?",
+      "answer_key": {
+        "value": 6,
+        "units": ["squares"]
+      },
+      "solution_md": "The vertex is $1$ right and $3$ down from the centre. Multiply **both** counts by the scale factor $2$: $2$ right and $6$ down.\n\nSo the image is **$6$** squares below the centre. Adding $2$ to the count gives $5$, which is wrong: an enlargement multiplies.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei08-count-c",
+      "type": "numeric",
+      "stem_md": "The centre of enlargement is inside a shape on squared paper. From the centre, one vertex is $4$ right and $1$ down. The scale factor is $5$. How many squares to the right of the centre is the image of this vertex?",
+      "answer_key": {
+        "value": 20,
+        "units": ["squares"]
+      },
+      "solution_md": "The vertex is $4$ right and $1$ down from the centre. Multiply **both** counts by the scale factor $5$: $20$ right and $5$ down.\n\nSo the image is **$20$** squares to the right of the centre. Adding $5$ to the count gives $9$, which is wrong: an enlargement multiplies.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei00-vertex-a",
+      "type": "exact",
+      "stem_md": "A pentagon has vertices $(1, 1)$, $(5, 1)$, $(6, 4)$, $(3, 6)$, $(1, 4)$. It is enlarged with scale factor $2$. The centre of enlargement, $(3, 3)$, is inside the shape. Write the coordinates of the image of the vertex $(6, 4)$.",
+      "answer_key": {
+        "accepted": ["(9,5)", "9,5"]
+      },
+      "solution_md": "Count from the centre $(3, 3)$ to $(6, 4)$: $3$ right and $1$ up. Multiply by $2$: $6$ right and $2$ up.\n\nCount that from the centre: **$(9, 5)$**. Multiplying the coordinates gives $(12, 8)$, which does not use the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei01-vertex-b",
+      "type": "exact",
+      "stem_md": "A trapezium has vertices $(2, 2)$, $(8, 2)$, $(6, 6)$, $(3, 6)$. It is enlarged with scale factor $2$. The centre of enlargement, $(4, 3)$, is inside the shape. Write the coordinates of the image of the vertex $(3, 6)$.",
+      "answer_key": {
+        "accepted": ["(2,9)", "2,9"]
+      },
+      "solution_md": "Count from the centre $(4, 3)$ to $(3, 6)$: $1$ left and $3$ up. Multiply by $2$: $2$ left and $6$ up.\n\nCount that from the centre: **$(2, 9)$**. Multiplying the coordinates gives $(6, 12)$, which does not use the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei02-vertex-c",
+      "type": "exact",
+      "stem_md": "A kite has vertices $(5, 1)$, $(7, 4)$, $(5, 8)$, $(3, 4)$. It is enlarged with scale factor $3$. The centre of enlargement, $(5, 4)$, is inside the shape. Write the coordinates of the image of the vertex $(5, 1)$.",
+      "answer_key": {
+        "accepted": ["(5,-5)", "5,-5"]
+      },
+      "solution_md": "Count from the centre $(5, 4)$ to $(5, 1)$: $3$ down. Multiply by $3$: $9$ down.\n\nCount that from the centre: **$(5, -5)$**. Multiplying the coordinates gives $(15, 3)$, which does not use the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "de03-inside-square",
+      "type": "exact",
+      "stem_md": "A square has vertices $(4, 4)$, $(6, 4)$, $(6, 6)$, $(4, 6)$. It is enlarged with scale factor $3$, centre $(5, 5)$, which is inside the square. Write the coordinates of the image of the vertex $(6, 6)$.",
+      "answer_key": {
+        "accepted": ["(8,8)", "8,8"]
+      },
+      "solution_md": "From the centre $(5, 5)$ to $(6, 6)$ is $1$ right and $1$ up. Times $3$: $3$ right and $3$ up.\n\nCount that from the centre: **$(8, 8)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(18, 18)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de04-inside-rectangle",
+      "type": "exact",
+      "stem_md": "A rectangle has vertices $(2, 1)$, $(8, 1)$, $(8, 5)$, $(2, 5)$. It is enlarged with scale factor $2$, centre $(4, 3)$, which is inside the rectangle. Write the coordinates of the image of the vertex $(8, 5)$.",
+      "answer_key": {
+        "accepted": ["(12,7)", "12,7"]
+      },
+      "solution_md": "From the centre $(4, 3)$ to $(8, 5)$ is $4$ right and $2$ up. Times $2$: $8$ right and $4$ up.\n\nCount that from the centre: **$(12, 7)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(16, 10)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de05-inside-triangle",
+      "type": "exact",
+      "stem_md": "A triangle has vertices $(3, 2)$, $(7, 2)$, $(3, 6)$. It is enlarged with scale factor $2$, centre $(4, 3)$, which is inside the triangle. Write the coordinates of the image of the vertex $(7, 2)$.",
+      "answer_key": {
+        "accepted": ["(10,1)", "10,1"]
+      },
+      "solution_md": "From the centre $(4, 3)$ to $(7, 2)$ is $3$ right and $1$ down. Times $2$: $6$ right and $2$ down.\n\nCount that from the centre: **$(10, 1)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(14, 4)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "ei18-side-a",
+      "type": "numeric",
+      "stem_md": "A shape is enlarged with scale factor $4$ from a centre inside it. One side of the shape is $3$ squares long. How many squares long is the matching side of the image?",
+      "answer_key": {
+        "value": 12,
+        "units": ["squares"]
+      },
+      "solution_md": "Every side of the image is $4$ times as long as the matching side of the shape: $3 \\times 4 = 12$.\n\nSo it is **$12$** squares long. Adding the scale factor, $3 + 4 = 7$, is wrong: an enlargement multiplies every length.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei19-side-b",
+      "type": "numeric",
+      "stem_md": "A shape is enlarged with scale factor $2$ from a centre inside it. One side of the shape is $5$ squares long. How many squares long is the matching side of the image?",
+      "answer_key": {
+        "value": 10,
+        "units": ["squares"]
+      },
+      "solution_md": "Every side of the image is $2$ times as long as the matching side of the shape: $5 \\times 2 = 10$.\n\nSo it is **$10$** squares long. Adding the scale factor, $5 + 2 = 7$, is wrong: an enlargement multiplies every length.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei20-side-c",
+      "type": "numeric",
+      "stem_md": "A shape is enlarged with scale factor $5$ from a centre inside it. One side of the shape is $2$ squares long. How many squares long is the matching side of the image?",
+      "answer_key": {
+        "value": 10,
+        "units": ["squares"]
+      },
+      "solution_md": "Every side of the image is $5$ times as long as the matching side of the shape: $2 \\times 5 = 10$.\n\nSo it is **$10$** squares long. Adding the scale factor, $2 + 5 = 7$, is wrong: an enlargement multiplies every length.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei12-whole-a",
+      "type": "mcq",
+      "stem_md": "A square has vertices $(3, 3)$, $(5, 3)$, $(5, 5)$, $(3, 5)$. Draw it on a grid and enlarge it with scale factor $2$, centre $(4, 4)$. The centre is inside the shape. What are the vertices of the image?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(6, 6)$, $(10, 6)$, $(10, 10)$, $(6, 10)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(5, 5)$, $(7, 5)$, $(7, 7)$, $(5, 7)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(3, 3)$, $(7, 3)$, $(7, 7)$, $(3, 7)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(2, 2)$, $(6, 2)$, $(6, 6)$, $(2, 6)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "From the centre, $(3, 3)$ is $1$ left and $1$ down. Times $2$: $2$ left and $2$ down, which is $(2, 2)$. The other vertices are found in the same way: **$(2, 2)$, $(6, 2)$, $(6, 6)$, $(2, 6)$**.\n\nCheck: every side of the image is $2$ times as long as the matching side, and the image goes all the way round the shape. A shape of the right size in the wrong place does not use the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "draw"]
+    },
+    {
+      "ref": "ei13-whole-b",
+      "type": "mcq",
+      "stem_md": "A rectangle has vertices $(2, 3)$, $(6, 3)$, $(6, 5)$, $(2, 5)$. Draw it on a grid and enlarge it with scale factor $3$, centre $(3, 4)$. The centre is inside the shape. What are the vertices of the image?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(6, 9)$, $(18, 9)$, $(18, 15)$, $(6, 15)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(0, 1)$, $(12, 1)$, $(12, 7)$, $(0, 7)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(5, 6)$, $(9, 6)$, $(9, 8)$, $(5, 8)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(2, 3)$, $(14, 3)$, $(14, 9)$, $(2, 9)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "From the centre, $(2, 3)$ is $1$ left and $1$ down. Times $3$: $3$ left and $3$ down, which is $(0, 1)$. The other vertices are found in the same way: **$(0, 1)$, $(12, 1)$, $(12, 7)$, $(0, 7)$**.\n\nCheck: every side of the image is $3$ times as long as the matching side, and the image goes all the way round the shape. A shape of the right size in the wrong place does not use the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "draw"]
+    },
+    {
+      "ref": "ei14-whole-c",
+      "type": "mcq",
+      "stem_md": "A triangle has vertices $(1, 1)$, $(4, 1)$, $(1, 4)$. Draw it on a grid and enlarge it with scale factor $2$, centre $(2, 2)$. The centre is inside the shape. What are the vertices of the image?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 2)$, $(8, 2)$, $(2, 8)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(3, 3)$, $(6, 3)$, $(3, 6)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(1, 1)$, $(7, 1)$, $(1, 7)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0, 0)$, $(6, 0)$, $(0, 6)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "From the centre, $(1, 1)$ is $1$ left and $1$ down. Times $2$: $2$ left and $2$ down, which is $(0, 0)$. The other vertices are found in the same way: **$(0, 0)$, $(6, 0)$, $(0, 6)$**.\n\nCheck: every side of the image is $2$ times as long as the matching side, and the image goes all the way round the shape. A shape of the right size in the wrong place does not use the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "draw"]
+    },
+    {
+      "ref": "ei03-negative-a",
+      "type": "exact",
+      "stem_md": "A square has vertices $(-2, -1)$, $(2, -1)$, $(2, 3)$, $(-2, 3)$. It is enlarged with scale factor $3$. The centre of enlargement, $(0, 1)$, is inside the shape. Write the coordinates of the image of the vertex $(-2, -1)$.",
+      "answer_key": {
+        "accepted": ["(-6,-5)", "-6,-5"]
+      },
+      "solution_md": "Count from the centre $(0, 1)$ to $(-2, -1)$: $2$ left and $2$ down. Multiply by $3$: $6$ left and $6$ down.\n\nCount that from the centre: **$(-6, -5)$**. Multiplying the coordinates gives $(-6, -3)$, which does not use the centre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei04-negative-b",
+      "type": "exact",
+      "stem_md": "A triangle has vertices $(-4, 0)$, $(1, 0)$, $(-1, 4)$. It is enlarged with scale factor $2$. The centre of enlargement, $(-1, 1)$, is inside the shape. Write the coordinates of the image of the vertex $(-4, 0)$.",
+      "answer_key": {
+        "accepted": ["(-7,-1)", "-7,-1"]
+      },
+      "solution_md": "Count from the centre $(-1, 1)$ to $(-4, 0)$: $3$ left and $1$ down. Multiply by $2$: $6$ left and $2$ down.\n\nCount that from the centre: **$(-7, -1)$**. Multiplying the coordinates gives $(-8, 0)$, which does not use the centre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei05-negative-c",
+      "type": "exact",
+      "stem_md": "A rectangle has vertices $(-3, -2)$, $(1, -2)$, $(1, 0)$, $(-3, 0)$. It is enlarged with scale factor $4$. The centre of enlargement, $(-1, -1)$, is inside the shape. Write the coordinates of the image of the vertex $(1, 0)$.",
+      "answer_key": {
+        "accepted": ["(7,3)", "7,3"]
+      },
+      "solution_md": "Count from the centre $(-1, -1)$ to $(1, 0)$: $2$ right and $1$ up. Multiply by $4$: $8$ right and $4$ up.\n\nCount that from the centre: **$(7, 3)$**. Multiplying the coordinates gives $(4, 0)$, which does not use the centre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei15-place-a",
+      "type": "mcq",
+      "stem_md": "A square has vertices $(3, 3)$, $(5, 3)$, $(5, 5)$, $(3, 5)$. Eslam enlarges it with scale factor $3$, centre $(4, 4)$, which is inside the square. The image drawn has vertices $(3, 3)$, $(9, 3)$, $(9, 9)$, $(3, 9)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The image is correct"
+        },
+        {
+          "id": "b",
+          "text_md": "The image is the right size but in the wrong place: the centre was not used"
+        },
+        {
+          "id": "c",
+          "text_md": "The image is the wrong size: a side is not $3$ times as long"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement cannot have its centre inside the shape"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Size: a side of the square is $2$ and a side of the image is $6$. It should be $2 \\times 3 = 6$.\n\nPlace: from the centre, $(3, 3)$ is $1$ left and $1$ down, so its image is $(1, 1)$. In the drawing it is $(3, 3)$.\n\nSo the image is **the right size but in the wrong place**. The correct vertices are $(1, 1)$, $(7, 1)$, $(7, 7)$, $(1, 7)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+    },
+    {
+      "ref": "ei16-place-b",
+      "type": "mcq",
+      "stem_md": "A square has vertices $(2, 2)$, $(6, 2)$, $(6, 6)$, $(2, 6)$. Rehab enlarges it with scale factor $2$, centre $(3, 3)$, which is inside the square. The image drawn has vertices $(1, 1)$, $(9, 1)$, $(9, 9)$, $(1, 9)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The image is correct"
+        },
+        {
+          "id": "b",
+          "text_md": "The image is the right size but in the wrong place: the centre was not used"
+        },
+        {
+          "id": "c",
+          "text_md": "The image is the wrong size: a side is not $2$ times as long"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement cannot have its centre inside the shape"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Size: a side of the square is $4$ and a side of the image is $8$. It should be $4 \\times 2 = 8$.\n\nPlace: from the centre, $(2, 2)$ is $1$ left and $1$ down, so its image is $(1, 1)$. In the drawing it is $(1, 1)$.\n\nSo **the image is correct**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+    },
+    {
+      "ref": "ei17-place-c",
+      "type": "mcq",
+      "stem_md": "A square has vertices $(4, 1)$, $(6, 1)$, $(6, 3)$, $(4, 3)$. Yassin enlarges it with scale factor $4$, centre $(5, 2)$, which is inside the square. The image drawn has vertices $(2, -1)$, $(8, -1)$, $(8, 5)$, $(2, 5)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The image is correct"
+        },
+        {
+          "id": "b",
+          "text_md": "The image is the right size but in the wrong place: the centre was not used"
+        },
+        {
+          "id": "c",
+          "text_md": "The image is the wrong size: a side is not $4$ times as long"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement cannot have its centre inside the shape"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Size: a side of the square is $2$ and a side of the image is $6$. It should be $2 \\times 4 = 8$.\n\nPlace: from the centre, $(4, 1)$ is $1$ left and $1$ down, so its image is $(1, -2)$. In the drawing it is $(2, -1)$.\n\nSo the image is **the wrong size**. The correct vertices are $(1, -2)$, $(9, -2)$, $(9, 6)$, $(1, 6)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+    },
+    {
+      "ref": "e21-origin-shortcut",
+      "type": "mcq",
+      "stem_md": "Aya enlarges the triangle $(1, 2)$, $(3, 2)$, $(1, 4)$ with scale factor $2$, centre $(1, 1)$. She doubles every coordinate and gets $(2, 4)$, $(6, 4)$, $(2, 8)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Aya is right: an enlargement with scale factor $2$ doubles the coordinates."
+        },
+        {
+          "id": "b",
+          "text_md": "Aya is wrong: she should add $2$ to every coordinate, giving $(3, 4)$, $(5, 4)$, $(3, 6)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Aya is wrong: she should double only the $x$-coordinates."
+        },
+        {
+          "id": "d",
+          "text_md": "Aya is wrong: doubling the coordinates works only from the centre $(0, 0)$; the image is $(1, 3)$, $(5, 3)$, $(1, 7)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Double the moves from the centre $(1, 1)$, not the coordinates. $(1, 2)$ is $0$ right and $1$ up, so its image is $0$ right and $2$ up: $(1, 3)$. $(3, 2)$ is $2$ right and $1$ up, so $(1, 1) + (4, 2) = (5, 3)$. $(1, 4)$ is $3$ up, so $(1, 7)$. Aya's shortcut works only when the centre is $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "centre of enlargement"]
+    },
+    {
+      "ref": "de13-mistake-a",
+      "type": "mcq",
+      "stem_md": "Omar enlarges a shape with scale factor $2$, centre $(2, 4)$. For the vertex $(3, 6)$, Omar multiplies the coordinates by $2$ and gets $(6, 12)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar is right: an enlargement multiplies the coordinates."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar is wrong: Omar should add $2$ to each coordinate, giving $(5, 8)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Omar is wrong: from the centre the vertex is $1$ right and $2$ up, so the image is $(4, 8)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Omar is wrong: the image is $(5, 10)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Multiplying the coordinates works only when the centre is $(0, 0)$. Here, $(3, 6)$ is $1$ right and $2$ up from $(2, 4)$; times $2$ is $2$ right and $4$ up.\n\nSo Omar is wrong and the image is **$(4, 8)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "de14-mistake-b",
+      "type": "mcq",
+      "stem_md": "Nadeen enlarges a shape with scale factor $3$, centre $(2, 2)$. For the vertex $(3, 1)$, Nadeen multiplies the coordinates by $3$ and gets $(9, 3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nadeen is right: an enlargement multiplies the coordinates."
+        },
+        {
+          "id": "b",
+          "text_md": "Nadeen is wrong: from the centre the vertex is $1$ right and $1$ down, so the image is $(5, -1)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Nadeen is wrong: Nadeen should add $3$ to each coordinate, giving $(6, 4)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Nadeen is wrong: the image is $(5, 3)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Multiplying the coordinates works only when the centre is $(0, 0)$. Here, $(3, 1)$ is $1$ right and $1$ down from $(2, 2)$; times $3$ is $3$ right and $3$ down.\n\nSo Nadeen is wrong and the image is **$(5, -1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "ei21-surround-a",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $2$. The centre of enlargement is inside the shape. Where is the image?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Beside the shape, not touching it"
+        },
+        {
+          "id": "b",
+          "text_md": "Inside the shape"
+        },
+        {
+          "id": "c",
+          "text_md": "Around the shape, with the shape inside it"
+        },
+        {
+          "id": "d",
+          "text_md": "Above the shape, touching one side"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "From a centre inside, there are vertices to the left and right, above and below. Each one moves away from the centre in its own direction, so the image grows **all round the shape**. That is why you must leave enough space on every side before you start.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei22-surround-b",
+      "type": "mcq",
+      "stem_md": "Noha wants to enlarge a shape on squared paper, from a centre inside it. The shape is near the edge of the page. Why is this a problem?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The image grows on every side of the shape, so it may not fit"
+        },
+        {
+          "id": "b",
+          "text_md": "The scale factor changes near the edge"
+        },
+        {
+          "id": "c",
+          "text_md": "The centre must be outside the shape"
+        },
+        {
+          "id": "d",
+          "text_md": "The image will be smaller than the shape"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "With the centre inside, every vertex moves outwards, so the image spreads **on every side**. Leave enough space all round the shape before you begin.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "ei23-surround-c",
+      "type": "mcq",
+      "stem_md": "A square is enlarged with scale factor $3$. The centre is the point where its diagonals cross. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The image is a bigger square that shares one vertex with the shape"
+        },
+        {
+          "id": "b",
+          "text_md": "The image is a bigger square to the right of the shape"
+        },
+        {
+          "id": "c",
+          "text_md": "The image is a bigger square with the same centre point"
+        },
+        {
+          "id": "d",
+          "text_md": "The image is a rectangle, because the centre is inside"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "All four vertices are the same distance from this centre. Each image vertex is $3$ times as far, in the same direction. So the image is **a bigger square around the same centre point**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "de02-not-congruent",
+      "type": "mcq",
+      "stem_md": "A triangle is enlarged with scale factor $3$. Which statement about the triangle and its image is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They are congruent: the angles are the same."
+        },
+        {
+          "id": "b",
+          "text_md": "They are not congruent: the sides are different lengths, but the angles are the same."
+        },
+        {
+          "id": "c",
+          "text_md": "They are not congruent: the angles are $3$ times as big."
+        },
+        {
+          "id": "d",
+          "text_md": "They are congruent: only the position changes."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "An enlargement changes every length (here by $3$) but keeps every angle. Shapes of different sizes are **not congruent**. Reflections, rotations and translations give congruent images; an enlargement does not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "congruent", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "ei24-angles-a",
+      "type": "mcq",
+      "stem_md": "A trapezium is enlarged with scale factor $2$ from a centre inside it. Which statement about the shape and its image is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angles and the sides are both $2$ times as big"
+        },
+        {
+          "id": "b",
+          "text_md": "The angles are the same and every side is $2$ times as long"
+        },
+        {
+          "id": "c",
+          "text_md": "The sides are the same and the angles are $2$ times as big"
+        },
+        {
+          "id": "d",
+          "text_md": "The shape and its image are congruent"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "An enlargement multiplies every **length** by the scale factor and keeps every **angle**. The sizes are different, so the shape and its image are not congruent.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement", "congruent"]
+    },
+    {
+      "ref": "ei25-angles-b",
+      "type": "mcq",
+      "stem_md": "A kite is enlarged with scale factor $4$ from a centre inside it. Which statement about the shape and its image is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They are congruent, because the angles are the same"
+        },
+        {
+          "id": "b",
+          "text_md": "They are congruent, because the centre is inside"
+        },
+        {
+          "id": "c",
+          "text_md": "They are not congruent, because the angles are different"
+        },
+        {
+          "id": "d",
+          "text_md": "They are not congruent, because the sides have different lengths"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Congruent shapes are identical in shape **and** size. The image has the same angles, but every side is $4$ times as long, so they are **not congruent**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre inside", "enlargement", "congruent"]
+    },
+    {
+      "ref": "x13-de-inside-a",
+      "type": "exact",
+      "stem_md": "A square has vertices $(2, 2)$, $(4, 2)$, $(4, 4)$, $(2, 4)$. It is enlarged with scale factor $4$, centre $(3, 3)$, which is inside the square. Write the coordinates of the image of the vertex $(4, 2)$.",
+      "answer_key": {
+        "accepted": ["(7,-1)", "7,-1"]
+      },
+      "solution_md": "From the centre $(3, 3)$ to $(4, 2)$ is $1$ right and $1$ down. Times $4$: $4$ right and $4$ down.\n\nCount that from the centre: **$(7, -1)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(16, 8)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "x13-de-inside-b",
+      "type": "exact",
+      "stem_md": "A rectangle has vertices $(1, 3)$, $(7, 3)$, $(7, 7)$, $(1, 7)$. It is enlarged with scale factor $2$, centre $(3, 5)$, which is inside the rectangle. Write the coordinates of the image of the vertex $(1, 3)$.",
+      "answer_key": {
+        "accepted": ["(-1,1)", "-1,1"]
+      },
+      "solution_md": "From the centre $(3, 5)$ to $(1, 3)$ is $2$ left and $2$ down. Times $2$: $4$ left and $4$ down.\n\nCount that from the centre: **$(-1, 1)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(2, 6)$, which treats the centre as $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+    },
+    {
+      "ref": "x13-ei-vertex-a",
+      "type": "exact",
+      "stem_md": "A parallelogram has vertices $(1, 1)$, $(6, 1)$, $(8, 4)$, $(3, 4)$. It is enlarged with scale factor $3$. The centre of enlargement, $(4, 2)$, is inside the shape. Write the coordinates of the image of the vertex $(3, 4)$.",
+      "answer_key": {
+        "accepted": ["(1,8)", "1,8"]
+      },
+      "solution_md": "Count from the centre $(4, 2)$ to $(3, 4)$: $1$ left and $2$ up. Multiply by $3$: $3$ left and $6$ up.\n\nCount that from the centre: **$(1, 8)$**. Multiplying the coordinates gives $(9, 12)$, which does not use the centre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "x13-ei-vertex-b",
+      "type": "exact",
+      "stem_md": "A kite has vertices $(4, 1)$, $(6, 3)$, $(4, 7)$, $(2, 3)$. It is enlarged with scale factor $2$. The centre of enlargement, $(4, 4)$, is inside the shape. Write the coordinates of the image of the vertex $(2, 3)$.",
+      "answer_key": {
+        "accepted": ["(0,2)", "0,2"]
+      },
+      "solution_md": "Count from the centre $(4, 4)$ to $(2, 3)$: $2$ left and $1$ down. Multiply by $2$: $4$ left and $2$ down.\n\nCount that from the centre: **$(0, 2)$**. Multiplying the coordinates gives $(4, 6)$, which does not use the centre.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+    },
+    {
+      "ref": "x13-ei-place-a",
+      "type": "mcq",
+      "stem_md": "A square has vertices $(2, 3)$, $(4, 3)$, $(4, 5)$, $(2, 5)$. Omar enlarges it with scale factor $2$, centre $(3, 4)$, which is inside the square. The image drawn has vertices $(2, 3)$, $(6, 3)$, $(6, 7)$, $(2, 7)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The image is correct"
+        },
+        {
+          "id": "b",
+          "text_md": "The image is the right size but in the wrong place: the centre was not used"
+        },
+        {
+          "id": "c",
+          "text_md": "The image is the wrong size: a side is not $2$ times as long"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement cannot have its centre inside the shape"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Size: a side of the square is $2$ and a side of the image is $4$. It should be $2 \\times 2 = 4$.\n\nPlace: from the centre, $(2, 3)$ is $1$ left and $1$ down, so its image is $(1, 2)$. In the drawing it is $(2, 3)$.\n\nSo the image is **the right size but in the wrong place**. The correct vertices are $(1, 2)$, $(5, 2)$, $(5, 6)$, $(1, 6)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+    },
+    {
+      "ref": "x13-ei-place-b",
+      "type": "mcq",
+      "stem_md": "A square has vertices $(1, 1)$, $(5, 1)$, $(5, 5)$, $(1, 5)$. Hana enlarges it with scale factor $2$, centre $(4, 4)$, which is inside the square. The image drawn has vertices $(1, 1)$, $(9, 1)$, $(9, 9)$, $(1, 9)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The image is correct"
+        },
+        {
+          "id": "b",
+          "text_md": "The image is the right size but in the wrong place: the centre was not used"
+        },
+        {
+          "id": "c",
+          "text_md": "The image is the wrong size: a side is not $2$ times as long"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement cannot have its centre inside the shape"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Size: a side of the square is $4$ and a side of the image is $8$. It should be $4 \\times 2 = 8$.\n\nPlace: from the centre, $(1, 1)$ is $3$ left and $3$ down, so its image is $(-2, -2)$. In the drawing it is $(1, 1)$.\n\nSo the image is **the right size but in the wrong place**. The correct vertices are $(-2, -2)$, $(6, -2)$, $(6, 6)$, $(-2, 6)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+    },
+    {
+      "ref": "fg11-complete",
+      "type": "exact",
+      "stem_md": "The diagram shows a shape, a centre of enlargement inside it and part of its enlargement with scale factor $2$. Write the coordinates of the missing vertex of the image.",
+      "answer_key": {
+        "accepted": ["(9,2)", "9,2"]
+      },
+      "solution_md": "The missing vertex is the image of $(6, 3)$. From the centre $(3, 4)$ it is $3$ right and $1$ down. Times $2$: $6$ right and $2$ down, so **$(9, 2)$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "needs figure"]
+    }
+  ],
+  "quiz": {
+    "title": "Enlarging from a centre inside a shape: quiz",
+    "questions": [
+      {
+        "ref": "ei09-closest-a",
+        "slot": 1
+      },
+      {
+        "ref": "ei10-closest-b",
+        "slot": 1
+      },
+      {
+        "ref": "ei11-closest-c",
+        "slot": 1
+      },
+      {
+        "ref": "ei06-count-a",
+        "slot": 2
+      },
+      {
+        "ref": "ei07-count-b",
+        "slot": 2
+      },
+      {
+        "ref": "ei08-count-c",
+        "slot": 2
+      },
+      {
+        "ref": "ei00-vertex-a",
+        "slot": 3
+      },
+      {
+        "ref": "ei01-vertex-b",
+        "slot": 3
+      },
+      {
+        "ref": "ei02-vertex-c",
+        "slot": 3
+      },
+      {
+        "ref": "de03-inside-square",
+        "slot": 4
+      },
+      {
+        "ref": "de04-inside-rectangle",
+        "slot": 4
+      },
+      {
+        "ref": "de05-inside-triangle",
+        "slot": 4
+      },
+      {
+        "ref": "ei18-side-a",
+        "slot": 5
+      },
+      {
+        "ref": "ei19-side-b",
+        "slot": 5
+      },
+      {
+        "ref": "ei20-side-c",
+        "slot": 5
+      },
+      {
+        "ref": "ei12-whole-a",
+        "slot": 6
+      },
+      {
+        "ref": "ei13-whole-b",
+        "slot": 6
+      },
+      {
+        "ref": "ei14-whole-c",
+        "slot": 6
+      },
+      {
+        "ref": "ei03-negative-a",
+        "slot": 7
+      },
+      {
+        "ref": "ei04-negative-b",
+        "slot": 7
+      },
+      {
+        "ref": "ei05-negative-c",
+        "slot": 7
+      },
+      {
+        "ref": "ei15-place-a",
+        "slot": 8
+      },
+      {
+        "ref": "ei16-place-b",
+        "slot": 8
+      },
+      {
+        "ref": "ei17-place-c",
+        "slot": 8
+      },
+      {
+        "ref": "e21-origin-shortcut",
+        "slot": 9
+      },
+      {
+        "ref": "de13-mistake-a",
+        "slot": 9
+      },
+      {
+        "ref": "de14-mistake-b",
+        "slot": 9
+      },
+      {
+        "ref": "ei21-surround-a",
+        "slot": 10
+      },
+      {
+        "ref": "ei22-surround-b",
+        "slot": 10
+      },
+      {
+        "ref": "ei23-surround-c",
+        "slot": 10
+      },
+      {
+        "ref": "de02-not-congruent",
+        "slot": 11
+      },
+      {
+        "ref": "ei24-angles-a",
+        "slot": 11
+      },
+      {
+        "ref": "ei25-angles-b",
+        "slot": 11
+      }
+    ]
+  }
+}

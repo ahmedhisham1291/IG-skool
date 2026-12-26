@@ -1,10 +1,13 @@
 # Combining transformations
 
-One-topic lesson L9-13.3a (docs/adr/0112): Describe the result of two transformations together.
+One-topic lesson L9-13.3a (docs/adr/0112): Transform shapes by a combination of reflections, translations and rotations.
 
+- Written from the learner's book pages 284 to 287 and 289 to 291: every question kind of the exercise that can be asked without a printed picture has a slot.
 - Notes: a revision card, and 3 common mistakes.
-- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 24 written for it.
-- Chapter exam: 12 bank questions of this lesson in 6 slots of the chapter's `unit-test.json` (12 written for it).
+- Quiz: 10 slots of 3 alternatives (docs/adr/0115), 30 questions.
+- Chapter exam: 10 bank questions of this lesson in the chapter's `unit-test.json`.
+- Waiting for a figure (tag `needs figure`, in no quiz and no exam):
+  - `fg09-match`: Grid -5 to 5; A (1,2),(4,2),(1,4); P (2,-1),(5,-1),(2,1); Q (0,-1),(-3,-1),(0,1); R (-2,-5),(-5,-5),(-2,-3).
 - No video or lab yet: they come in a later work item.
 
-All questions, solutions and texts are our own work, written from the topic and standard facts.
+All questions, solutions and texts are our own work.

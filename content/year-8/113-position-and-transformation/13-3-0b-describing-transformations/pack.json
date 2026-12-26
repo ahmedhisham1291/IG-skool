@@ -1,0 +1,1155 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Describing transformations",
+    "summary": "Identify a transformation and describe it fully.",
+    "notes_md": "## Remember\n\nName the transformation, then give **every** detail.\n\n## Key points\n\n- Reflection: the equation of the mirror line.\n- Translation: the column vector.\n- Rotation: the centre, the angle and the direction, clockwise or anticlockwise.\n- For $180^\\circ$ the direction is not needed.\n- More than one combination can take one shape to another.\n\n## Example\n\n$(1, 2)$, $(3, 2)$ go to $(7, 2)$, $(5, 2)$. It is flipped, and halfway between $1$ and $7$ is $4$: a reflection in the line ${x = 4}$.\n\n## Watch out\n\n\"Rotation of ${90^\\circ}$\" is not enough: give the centre and the direction too.",
+    "mistakes": [
+      {
+        "wrong_md": "\"Rotation, ${90^\\circ}$ clockwise.\"",
+        "why_md": "The centre of rotation is missing.",
+        "right_md": "\"Rotation, ${90^\\circ}$ clockwise, centre $(2, 1)$\", for example."
+      },
+      {
+        "wrong_md": "$3$ left and $2$ up is ${\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix}}$.",
+        "why_md": "The top number is across and the bottom number is up.",
+        "right_md": "${\\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}}$"
+      },
+      {
+        "wrong_md": "A vertical mirror line through $4$ is ${y = 4}$.",
+        "why_md": "Every point on it has $x$-coordinate $4$.",
+        "right_md": "${x = 4}$"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "ct01-needs-reflection",
+      "type": "mcq",
+      "stem_md": "To describe a reflection fully, what must you give?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The column vector"
+        },
+        {
+          "id": "b",
+          "text_md": "The equation of the mirror line"
+        },
+        {
+          "id": "c",
+          "text_md": "The centre and the angle"
+        },
+        {
+          "id": "d",
+          "text_md": "The scale factor"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A reflection is described by its **mirror line**, given as an equation such as $x = 3$ or $y = 2$. A column vector describes a translation, a centre and an angle describe a rotation, and a scale factor belongs to an enlargement.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct02-needs-rotation",
+      "type": "mcq",
+      "stem_md": "To describe a $90^\\circ$ rotation fully, what must you give?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angle and the direction"
+        },
+        {
+          "id": "b",
+          "text_md": "The centre and the angle"
+        },
+        {
+          "id": "c",
+          "text_md": "The centre, the angle and the direction"
+        },
+        {
+          "id": "d",
+          "text_md": "The column vector and the angle"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A rotation needs **the centre, the angle and the direction** (clockwise or anticlockwise). Only for $180^\\circ$ can the direction be left out, because both ways give the same image.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "ct03-needs-translation",
+      "type": "mcq",
+      "stem_md": "To describe a translation fully, what must you give?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The column vector"
+        },
+        {
+          "id": "b",
+          "text_md": "The equation of a line"
+        },
+        {
+          "id": "c",
+          "text_md": "The centre of translation"
+        },
+        {
+          "id": "d",
+          "text_md": "The angle and the distance"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A translation is described by its **column vector**: the top number is the move right or left, the bottom number the move up or down. Nothing turns, so there is no centre and no angle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "dt10-kind-a",
+      "type": "mcq",
+      "stem_md": "Shape $P$ has vertices $(1, 1)$, $(4, 1)$, $(4, 2)$, $(1, 3)$. Shape $Q$ has vertices $(1, -1)$, $(1, -4)$, $(2, -4)$, $(3, -1)$, in the same order. Sketch both. What kind of transformation takes $P$ to $Q$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The shape is turned, not flipped: its horizontal sides become vertical.\n\nSo it is **a rotation**. The side lengths have not changed, so it cannot be an enlargement.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "transformations", "describe"]
+    },
+    {
+      "ref": "dt11-kind-b",
+      "type": "mcq",
+      "stem_md": "Shape $R$ has vertices $(2, 1)$, $(5, 1)$, $(4, 3)$, $(2, 3)$. Shape $S$ has vertices $(-2, 1)$, $(-5, 1)$, $(-4, 3)$, $(-2, 3)$, in the same order. Sketch both. What kind of transformation takes $R$ to $S$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The shape is flipped over: the $y$-coordinates stay the same, and left and right swap.\n\nSo it is **a reflection**. The side lengths have not changed, so it cannot be an enlargement.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "transformations", "describe"]
+    },
+    {
+      "ref": "dt12-kind-c",
+      "type": "mcq",
+      "stem_md": "Shape $T$ has vertices $(0, 0)$, $(3, 0)$, $(3, 2)$, $(1, 2)$. Shape $U$ has vertices $(-4, 1)$, $(-1, 1)$, $(-1, 3)$, $(-3, 3)$, in the same order. Sketch both. What kind of transformation takes $T$ to $U$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation"
+        },
+        {
+          "id": "d",
+          "text_md": "An enlargement"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Every vertex moves the same way: $4$ left and $1$ up. Nothing is turned or flipped.\n\nSo it is **a translation**. The side lengths have not changed, so it cannot be an enlargement.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "transformations", "describe"]
+    },
+    {
+      "ref": "ct19-describe-reflection",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(1, 2)$. Triangle $B$ has vertices $(1, 5)$, $(3, 5)$, $(1, 4)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $y = 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the line $x = 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$ about $(2, 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The $x$-coordinates stay the same and the triangle is flipped over: $(1, 2)$, the top vertex of $A$, becomes $(1, 4)$, the bottom vertex of $B$. So it is a reflection in a horizontal line, halfway between $(1, 1)$ and $(1, 5)$: $\\frac{1 + 5}{2} = 3$.\n\nIt is a **reflection in the line $y = 3$**. A translation by $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$ would keep $(1, 2)$ above $(1, 1)$; a half turn about $(2, 3)$ would also move the vertices across.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "dt01-reflection-b",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(2, 1)$, $(5, 1)$, $(5, 3)$. Triangle $B$ has vertices $(-4, 1)$, $(-7, 1)$, $(-7, 3)$, in the same order. Describe the single transformation that transforms $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $x = -1$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the line $y = -1$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} -6 \\\\ 0 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$, centre $(-1, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The $y$-coordinates stay the same and the shape is flipped, so it is a reflection in a vertical line. The mirror line is halfway between each vertex and its image: $x = -1$.\n\nIt is **a reflection in the line $x = -1$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"]
+    },
+    {
+      "ref": "dt02-reflection-c",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(-3, 2)$, $(-1, 2)$, $(-1, 5)$. Triangle $B$ has vertices $(-3, 0)$, $(-1, 0)$, $(-1, -3)$, in the same order. Describe the single transformation that transforms $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $x = 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the line $y = 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$, centre $(-2, 1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The $x$-coordinates stay the same and the shape is flipped, so it is a reflection in a horizontal line. The mirror line is halfway between each vertex and its image: $y = 1$.\n\nIt is **a reflection in the line $y = 1$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"]
+    },
+    {
+      "ref": "dt19-mirror-a",
+      "type": "exact",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(3, 4)$. Triangle $B$ has vertices $(7, 1)$, $(5, 1)$, $(5, 4)$, in the same order. $B$ is a reflection of $A$. Write the equation of the mirror line.",
+      "answer_key": {
+        "accepted": ["x=4"]
+      },
+      "solution_md": "The $y$-coordinates do not change, so the mirror line is vertical: its equation starts $x =$.\n\nIt is halfway between a vertex and its image. Halfway between $1$ and $7$ is $4$, so the mirror line is **$x = 4$**. $y = 4$ is a line in the other direction.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"]
+    },
+    {
+      "ref": "dt20-mirror-b",
+      "type": "exact",
+      "stem_md": "Triangle $A$ has vertices $(2, 5)$, $(5, 5)$, $(2, 7)$. Triangle $B$ has vertices $(2, 1)$, $(5, 1)$, $(2, -1)$, in the same order. $B$ is a reflection of $A$. Write the equation of the mirror line.",
+      "answer_key": {
+        "accepted": ["y=3"]
+      },
+      "solution_md": "The $x$-coordinates do not change, so the mirror line is horizontal: its equation starts $y =$.\n\nIt is halfway between a vertex and its image. Halfway between $5$ and $1$ is $3$, so the mirror line is **$y = 3$**. $x = 3$ is a line in the other direction.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"]
+    },
+    {
+      "ref": "dt21-mirror-c",
+      "type": "exact",
+      "stem_md": "Triangle $A$ has vertices $(-1, 2)$, $(-1, 4)$, $(1, 2)$. Triangle $B$ has vertices $(5, 2)$, $(5, 4)$, $(3, 2)$, in the same order. $B$ is a reflection of $A$. Write the equation of the mirror line.",
+      "answer_key": {
+        "accepted": ["x=2"]
+      },
+      "solution_md": "The $y$-coordinates do not change, so the mirror line is vertical: its equation starts $x =$.\n\nIt is halfway between a vertex and its image. Halfway between $-1$ and $5$ is $2$, so the mirror line is **$x = 2$**. $y = 2$ is a line in the other direction.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"]
+    },
+    {
+      "ref": "ct20-describe-translation",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(1, 2)$. Triangle $B$ has vertices $(-3, 3)$, $(-1, 3)$, $(-3, 4)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation by $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the line $x = -1$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} 2 \\\\ -4 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Every vertex moves the same way: $(1, 1) \\to (-3, 3)$ is $4$ left and $2$ up, and so are the others. The triangle is not turned or flipped.\n\nSo it is a **translation by $\\begin{pmatrix} -4 \\\\ 2 \\end{pmatrix}$**. $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$ is the way back from $B$ to $A$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "dt03-translation-b",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(0, 2)$, $(2, 2)$, $(0, 5)$. Triangle $B$ has vertices $(3, -2)$, $(5, -2)$, $(3, 1)$, in the same order. Describe the single transformation that transforms $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation by $\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A reflection in the line $x = 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Every vertex moves the same way: $3$ right and $4$ down. The shape is not turned or flipped, so it is a translation, described by its column vector.\n\nIt is **a translation by $\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "translation", "transformations", "describe"]
+    },
+    {
+      "ref": "dt04-translation-c",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(4, -1)$, $(6, -1)$, $(6, 1)$. Triangle $B$ has vertices $(-1, -3)$, $(1, -3)$, $(1, -1)$, in the same order. Describe the single transformation that transforms $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation by $\\begin{pmatrix} -5 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} 5 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} -2 \\\\ -5 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A reflection in the line $y = -2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Every vertex moves the same way: $5$ left and $2$ down. The shape is not turned or flipped, so it is a translation, described by its column vector.\n\nIt is **a translation by $\\begin{pmatrix} -5 \\\\ -2 \\end{pmatrix}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "translation", "transformations", "describe"]
+    },
+    {
+      "ref": "ct21-describe-rotation",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(1, 2)$. Triangle $B$ has vertices $(-1, -1)$, $(-3, -1)$, $(-1, -2)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $y = 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} -2 \\\\ -2 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Every coordinate changes sign: $(3, 1) \\to (-3, -1)$. The triangle is turned upside down, so it is a half turn, and the centre is the midpoint of each vertex and its image: $(0, 0)$.\n\nIt is a **rotation of $180^\\circ$ about $(0, 0)$**. A quarter turn would send $(3, 1)$ to $(1, -3)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "dt05-half-turn-b",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 2)$, $(3, 2)$, $(3, 3)$. Triangle $B$ has vertices $(-1, 0)$, $(-3, 0)$, $(-3, -1)$, in the same order. Describe the single transformation that transforms $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $180^\\circ$, centre $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the line $y = 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $180^\\circ$, centre $(0, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A reflection in the $y$-axis"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The shape is turned, not flipped. From the centre $(0, 1)$, the first vertex is $1$ right and $1$ up, and its image is $1$ left and $1$ down. The other vertices turn the same way.\n\nIt is **a rotation of $180^\\circ$, centre $(0, 1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"]
+    },
+    {
+      "ref": "dt06-half-turn-c",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(-4, 1)$, $(-2, 1)$, $(-4, 3)$. Triangle $B$ has vertices $(2, -1)$, $(0, -1)$, $(2, -3)$, in the same order. Describe the single transformation that transforms $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $180^\\circ$, centre $(-1, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $180^\\circ$, centre $(0, -1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the line $x = -1$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} 6 \\\\ -2 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The shape is turned, not flipped. From the centre $(-1, 0)$, the first vertex is $3$ left and $1$ up, and its image is $3$ right and $1$ down. The other vertices turn the same way.\n\nIt is **a rotation of $180^\\circ$, centre $(-1, 0)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"]
+    },
+    {
+      "ref": "dt07-quarter-a",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(4, 1)$, $(1, 2)$. Triangle $B$ has vertices $(-1, 1)$, $(-1, 4)$, $(-2, 1)$, in the same order. Describe the single transformation that transforms $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ clockwise, centre $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $180^\\circ$, centre $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise, centre $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A reflection in the $y$-axis"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The shape is turned, not flipped. From the centre $(0, 0)$, the first vertex is $1$ right and $1$ up, and its image is $1$ left and $1$ up. The other vertices turn the same way.\n\nIt is **a rotation of $90^\\circ$ anticlockwise, centre $(0, 0)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"]
+    },
+    {
+      "ref": "dt08-quarter-b",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(2, 3)$, $(2, 6)$, $(4, 3)$. Triangle $B$ has vertices $(3, 0)$, $(6, 0)$, $(3, -2)$, in the same order. Describe the single transformation that transforms $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ clockwise, centre $(1, 1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise, centre $(1, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $90^\\circ$ clockwise, centre $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} 1 \\\\ -3 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The shape is turned, not flipped. From the centre $(1, 1)$, the first vertex is $1$ right and $2$ up, and its image is $2$ right and $1$ down. The other vertices turn the same way.\n\nIt is **a rotation of $90^\\circ$ clockwise, centre $(1, 1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"]
+    },
+    {
+      "ref": "dt09-quarter-c",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(3, 0)$, $(5, 0)$, $(5, 1)$. Triangle $B$ has vertices $(1, 0)$, $(1, 2)$, $(0, 2)$, in the same order. Describe the single transformation that transforms $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ clockwise, centre $(2, -1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise, centre $(-1, 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise, centre $(2, -1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$, centre $(2, -1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The shape is turned, not flipped. From the centre $(2, -1)$, the first vertex is $1$ right and $1$ up, and its image is $1$ left and $1$ up. The other vertices turn the same way.\n\nIt is **a rotation of $90^\\circ$ anticlockwise, centre $(2, -1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"]
+    },
+    {
+      "ref": "dt13-missing-a",
+      "type": "mcq",
+      "stem_md": "Hussein describes a transformation like this: \"Rotation of $90^\\circ$, centre $(2, 1)$.\" What is missing from this description?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The column vector"
+        },
+        {
+          "id": "b",
+          "text_md": "The direction: clockwise or anticlockwise"
+        },
+        {
+          "id": "c",
+          "text_md": "The equation of a mirror line"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: it is complete"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A rotation of $90^\\circ$ clockwise and one of $90^\\circ$ anticlockwise give different images. So **the direction** is needed. Only for $180^\\circ$ can it be left out.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "transformations", "describe"]
+    },
+    {
+      "ref": "dt14-missing-b",
+      "type": "mcq",
+      "stem_md": "Rehab describes a transformation like this: \"Rotation of $180^\\circ$.\" What is missing from this description?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The direction of the rotation"
+        },
+        {
+          "id": "b",
+          "text_md": "The column vector"
+        },
+        {
+          "id": "c",
+          "text_md": "Nothing: it is complete"
+        },
+        {
+          "id": "d",
+          "text_md": "The centre of rotation"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Turning about a different point gives an image in a different place, so **the centre** is needed. The direction is not needed for $180^\\circ$: both ways give the same image.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "transformations", "describe"]
+    },
+    {
+      "ref": "dt15-missing-c",
+      "type": "mcq",
+      "stem_md": "Omar describes a transformation like this: \"Reflection in a vertical line.\" What is missing from this description?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angle of the reflection"
+        },
+        {
+          "id": "b",
+          "text_md": "The equation of the mirror line"
+        },
+        {
+          "id": "c",
+          "text_md": "The centre of the reflection"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: it is complete"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "There are many vertical lines, and each one gives a different image. So **the equation of the mirror line** is needed, for example $x = 3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "transformations", "describe"]
+    },
+    {
+      "ref": "dt16-back-a",
+      "type": "mcq",
+      "stem_md": "A translation by $\\begin{pmatrix} 4 \\\\ -3 \\end{pmatrix}$ takes triangle $A$ with vertices $(1, 2)$, $(3, 2)$, $(1, 5)$ to triangle $B$. Which single transformation takes $B$ **back** to $A$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation by $\\begin{pmatrix} 4 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the line $x = 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Triangle $B$ has vertices $(5, -1)$, $(7, -1)$, $(5, 2)$. To go back, every vertex moves the opposite way: $4$ left and $3$ up.\n\nSo it is **a translation by $\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}$**. Check one vertex: $(5, -1) \\to (1, 2)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "single transformation", "transformations", "describe"]
+    },
+    {
+      "ref": "dt17-back-b",
+      "type": "mcq",
+      "stem_md": "A rotation of $90^\\circ$ clockwise, centre $(1, 1)$ takes triangle $A$ with vertices $(2, 1)$, $(4, 1)$, $(4, 3)$ to triangle $B$. Which single transformation takes $B$ **back** to $A$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ clockwise, centre $(1, 1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise, centre $(1, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $180^\\circ$, centre $(1, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise, centre $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Triangle $B$ has vertices $(1, 0)$, $(1, -2)$, $(3, -2)$. Turn back through the same angle about the same centre, in the opposite direction.\n\nSo it is **a rotation of $90^\\circ$ anticlockwise, centre $(1, 1)$**. Check one vertex: $(1, 0) \\to (2, 1)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "single transformation", "transformations", "describe"]
+    },
+    {
+      "ref": "dt18-back-c",
+      "type": "mcq",
+      "stem_md": "A reflection in the line $x = 3$ takes triangle $A$ with vertices $(0, 1)$, $(2, 1)$, $(0, 3)$ to triangle $B$. Which single transformation takes $B$ **back** to $A$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $x = -3$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} -6 \\\\ 0 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $180^\\circ$, centre $(3, 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A reflection in the line $x = 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Triangle $B$ has vertices $(6, 1)$, $(4, 1)$, $(6, 3)$. Reflecting again in the same mirror line brings the shape back.\n\nSo it is **a reflection in the line $x = 3$**. Check one vertex: $(6, 1) \\to (0, 1)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "single transformation", "transformations", "describe"]
+    },
+    {
+      "ref": "dt22-combined-a",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(1, 2)$. Triangle $B$ has vertices $(-1, 3)$, $(-3, 3)$, $(-1, 4)$, in the same order. Which combined transformation transforms $A$ to $B$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the $y$-axis, followed by a translation by $\\begin{pmatrix} 0 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the $x$-axis, followed by a translation by $\\begin{pmatrix} 0 \\\\ 2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the $y$-axis, followed by a translation by $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ 2 \\end{pmatrix}$, followed by a reflection in the $x$-axis"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Test each combination on the vertices of $A$.\n\n**A reflection in the $y$-axis, followed by a translation by $\\begin{pmatrix} 0 \\\\ 2 \\end{pmatrix}$** gives $(-1, 1)$, $(-3, 1)$, $(-1, 2)$, then $(-1, 3)$, $(-3, 3)$, $(-1, 4)$, which is triangle $B$. The others end in a different place. This is not the only right combination: others can also take $A$ to $B$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "combined transformation",
+        "transformations",
+        "describe"
+      ]
+    },
+    {
+      "ref": "dt23-combined-b",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(2, 0)$, $(4, 0)$, $(4, 1)$. Triangle $B$ has vertices $(3, 2)$, $(3, 4)$, $(2, 4)$, in the same order. Which combined transformation transforms $A$ to $B$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ clockwise, centre $(0, 0)$, followed by a translation by $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$, followed by a rotation of $90^\\circ$ anticlockwise, centre $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise, centre $(0, 0)$, followed by a translation by $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise, centre $(0, 0)$, followed by a translation by $\\begin{pmatrix} 0 \\\\ 3 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Test each combination on the vertices of $A$.\n\n**A rotation of $90^\\circ$ anticlockwise, centre $(0, 0)$, followed by a translation by $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$** gives $(0, 2)$, $(0, 4)$, $(-1, 4)$, then $(3, 2)$, $(3, 4)$, $(2, 4)$, which is triangle $B$. The others end in a different place. This is not the only right combination: others can also take $A$ to $B$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "combined transformation",
+        "transformations",
+        "describe"
+      ]
+    },
+    {
+      "ref": "dt24-combined-c",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(-3, 1)$, $(-1, 1)$, $(-3, 4)$. Triangle $B$ has vertices $(-2, 3)$, $(0, 3)$, $(-2, 0)$, in the same order. Which combined transformation transforms $A$ to $B$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A translation by $\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$, followed by a reflection in the line $y = 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$, followed by a reflection in the line $x = 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the line $y = 1$, followed by a translation by $\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} -1 \\\\ 2 \\end{pmatrix}$, followed by a reflection in the line $y = 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Test each combination on the vertices of $A$.\n\n**A translation by $\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$, followed by a reflection in the line $y = 1$** gives $(-2, -1)$, $(0, -1)$, $(-2, 2)$, then $(-2, 3)$, $(0, 3)$, $(-2, 0)$, which is triangle $B$. The others end in a different place. This is not the only right combination: others can also take $A$ to $B$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "combined transformation",
+        "transformations",
+        "describe"
+      ]
+    },
+    {
+      "ref": "x13-ct-describe-reflection",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(2, 1)$, $(4, 1)$, $(4, 2)$. Triangle $B$ has vertices $(0, 1)$, $(-2, 1)$, $(-2, 2)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the line $y = 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "A translation by $\\begin{pmatrix} -4 \\\\ 0 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "d",
+          "text_md": "A reflection in the line $x = 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The $y$-coordinates stay the same and the triangle is flipped: $(4, 2)$, on the right of $A$, becomes $(-2, 2)$, on the left of $B$. The mirror line is vertical, halfway between $(2, 1)$ and $(0, 1)$: $\\frac{2 + 0}{2} = 1$.\n\nIt is a **reflection in the line $x = 1$**. The $y$-axis is $x = 0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "x13-ct-describe-rotation",
+      "type": "mcq",
+      "stem_md": "Triangle $A$ has vertices $(1, 2)$, $(4, 2)$, $(1, 3)$. Triangle $B$ has vertices $(1, -2)$, $(-2, -2)$, $(1, -3)$, in the same order. Describe the single transformation that maps $A$ to $B$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $180^\\circ$ about $(1, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the $x$-axis"
+        },
+        {
+          "id": "d",
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ -4 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$(4, 2)$, to the right of $(1, 2)$, becomes $(-2, -2)$, to the left of $(1, -2)$, and the triangle is upside down: a half turn. The centre is the midpoint of $(1, 2)$ and $(1, -2)$: $(1, 0)$.\n\nIt is a **rotation of $180^\\circ$ about $(1, 0)$**. A reflection in the $x$-axis would keep $(4, 2)$ on the right.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "reasoning",
+        "describe a transformation",
+        "transformations",
+        "combined transformations"
+      ]
+    },
+    {
+      "ref": "fg10-describe-grid",
+      "type": "mcq",
+      "stem_md": "The diagram shows shapes $G$ and $H$. Describe the single transformation that transforms $G$ to $H$.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise, centre $(1, 1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the line $x = 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "A translation by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $90^\\circ$ clockwise, centre $(1, 1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The shape is turned a quarter turn clockwise, not flipped. Tracing paper pinned at $(1, 1)$ takes each vertex of $G$ to its place in $H$. So it is **a rotation of $90^\\circ$ clockwise, centre $(1, 1)$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "transformations", "describe", "needs figure"]
+    }
+  ],
+  "quiz": {
+    "title": "Describing transformations: quiz",
+    "questions": [
+      {
+        "ref": "ct01-needs-reflection",
+        "slot": 1
+      },
+      {
+        "ref": "ct02-needs-rotation",
+        "slot": 1
+      },
+      {
+        "ref": "ct03-needs-translation",
+        "slot": 1
+      },
+      {
+        "ref": "dt10-kind-a",
+        "slot": 2
+      },
+      {
+        "ref": "dt11-kind-b",
+        "slot": 2
+      },
+      {
+        "ref": "dt12-kind-c",
+        "slot": 2
+      },
+      {
+        "ref": "ct19-describe-reflection",
+        "slot": 3
+      },
+      {
+        "ref": "dt01-reflection-b",
+        "slot": 3
+      },
+      {
+        "ref": "dt02-reflection-c",
+        "slot": 3
+      },
+      {
+        "ref": "dt19-mirror-a",
+        "slot": 4
+      },
+      {
+        "ref": "dt20-mirror-b",
+        "slot": 4
+      },
+      {
+        "ref": "dt21-mirror-c",
+        "slot": 4
+      },
+      {
+        "ref": "ct20-describe-translation",
+        "slot": 5
+      },
+      {
+        "ref": "dt03-translation-b",
+        "slot": 5
+      },
+      {
+        "ref": "dt04-translation-c",
+        "slot": 5
+      },
+      {
+        "ref": "ct21-describe-rotation",
+        "slot": 6
+      },
+      {
+        "ref": "dt05-half-turn-b",
+        "slot": 6
+      },
+      {
+        "ref": "dt06-half-turn-c",
+        "slot": 6
+      },
+      {
+        "ref": "dt07-quarter-a",
+        "slot": 7
+      },
+      {
+        "ref": "dt08-quarter-b",
+        "slot": 7
+      },
+      {
+        "ref": "dt09-quarter-c",
+        "slot": 7
+      },
+      {
+        "ref": "dt13-missing-a",
+        "slot": 8
+      },
+      {
+        "ref": "dt14-missing-b",
+        "slot": 8
+      },
+      {
+        "ref": "dt15-missing-c",
+        "slot": 8
+      },
+      {
+        "ref": "dt16-back-a",
+        "slot": 9
+      },
+      {
+        "ref": "dt17-back-b",
+        "slot": 9
+      },
+      {
+        "ref": "dt18-back-c",
+        "slot": 9
+      },
+      {
+        "ref": "dt22-combined-a",
+        "slot": 10
+      },
+      {
+        "ref": "dt23-combined-b",
+        "slot": 10
+      },
+      {
+        "ref": "dt24-combined-c",
+        "slot": 10
+      }
+    ]
+  }
+}

@@ -4,11 +4,11 @@
   "lesson": {
     "title": "Points on a line segment",
     "summary": "Find a point a given fraction along a line segment.",
-    "notes_md": "## Remember\n\nFor the point a fraction of the way along $AB$: take that fraction of the move across and of the move up, then add them to $A$.\n\n## Key points\n\n- Work out the $x$-coordinate and the $y$-coordinate separately.\n- From $(0, 0)$: multiply both coordinates of the end by the fraction.\n- From another start: take the fraction of each difference, then add the start.\n- $n$ equally spaced points between the ends make ${n + 1}$ equal parts.\n- Check that the point lies between the two ends.\n\n## Example\n\n$A(2, 3)$, $B(14, 11)$, one quarter: ${\\frac{1}{4} \\times 12 = 3}$ and ${\\frac{1}{4} \\times 8 = 2}$, so $(5, 5)$.\n\n## Watch out\n\nThe fraction of the move is not the point: add it to the start.",
+    "notes_md": "## Remember\n\nTake the fraction of the difference in $x$-coordinates and of the difference in $y$-coordinates, then **add the start**.\n\n## Key points\n\n- Work out the $x$-coordinate and the $y$-coordinate separately.\n- From $(0, 0)$: multiply both coordinates of the end by the fraction.\n- $n$ equally spaced points between the ends make ${n + 1}$ equal parts.\n- Check that the point lies between the two ends.\n\n## Example\n\n$A(2, 3)$, $B(14, 11)$, one quarter: ${\\frac{1}{4} \\times 12 = 3}$ and ${\\frac{1}{4} \\times 8 = 2}$, so $(5, 5)$.\n\n## Watch out\n\nThe fractions of the differences are not the point unless you start at $(0, 0)$.",
     "mistakes": [
       {
         "wrong_md": "$A(4, 1)$, $B(10, 13)$, one third of the way: $(2, 4)$.",
-        "why_md": "That is only the move from $A$.",
+        "why_md": "That is only how far across and up it is from $A$.",
         "right_md": "${(4 + 2, 1 + 4) = (6, 5)}$"
       },
       {
@@ -67,7 +67,7 @@
       "answer_key": {
         "accepted": ["(6,2)", "6,2"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{4}$ of each.\n\nAcross: $\\frac{1}{4} \\times 24 = 6$. Up: $\\frac{1}{4} \\times 8 = 2$.\n\nThe point is **$(6, 2)$**.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{4}$ of the difference in each.\n\nAcross: $\\frac{1}{4} \\times 24 = 6$. Up: $\\frac{1}{4} \\times 8 = 2$.\n\nThe point is **$(6, 2)$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
@@ -79,7 +79,7 @@
       "answer_key": {
         "accepted": ["(2,7)", "2,7"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{3}$ of each.\n\nAcross: $\\frac{1}{3} \\times 6 = 2$. Up: $\\frac{1}{3} \\times 21 = 7$.\n\nThe point is **$(2, 7)$**.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{3}$ of the difference in each.\n\nAcross: $\\frac{1}{3} \\times 6 = 2$. Up: $\\frac{1}{3} \\times 21 = 7$.\n\nThe point is **$(2, 7)$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
@@ -91,7 +91,7 @@
       "answer_key": {
         "accepted": ["(2,5)", "2,5"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{5}$ of each.\n\nAcross: $\\frac{1}{5} \\times 10 = 2$. Up: $\\frac{1}{5} \\times 25 = 5$.\n\nThe point is **$(2, 5)$**.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{5}$ of the difference in each.\n\nAcross: $\\frac{1}{5} \\times 10 = 2$. Up: $\\frac{1}{5} \\times 25 = 5$.\n\nThe point is **$(2, 5)$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
@@ -103,7 +103,7 @@
       "answer_key": {
         "accepted": ["(15,6)", "15,6"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{3}{4}$ of each.\n\nAcross: $\\frac{3}{4} \\times 20 = 15$. Up: $\\frac{3}{4} \\times 8 = 6$.\n\nThe point is **$(15, 6)$**.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{3}{4}$ of the difference in each.\n\nAcross: $\\frac{3}{4} \\times 20 = 15$. Up: $\\frac{3}{4} \\times 8 = 6$.\n\nThe point is **$(15, 6)$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
@@ -115,7 +115,7 @@
       "answer_key": {
         "accepted": ["(8,14)", "8,14"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{2}{3}$ of each.\n\nAcross: $\\frac{2}{3} \\times 12 = 8$. Up: $\\frac{2}{3} \\times 21 = 14$.\n\nThe point is **$(8, 14)$**.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{2}{3}$ of the difference in each.\n\nAcross: $\\frac{2}{3} \\times 12 = 8$. Up: $\\frac{2}{3} \\times 21 = 14$.\n\nThe point is **$(8, 14)$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
@@ -127,229 +127,10 @@
       "answer_key": {
         "accepted": ["(9,6)", "9,6"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{3}{5}$ of each.\n\nAcross: $\\frac{3}{5} \\times 15 = 9$. Up: $\\frac{3}{5} \\times 10 = 6$.\n\nThe point is **$(9, 6)$**.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{3}{5}$ of the difference in each.\n\nAcross: $\\frac{3}{5} \\times 15 = 9$. Up: $\\frac{3}{5} \\times 10 = 6$.\n\nThe point is **$(9, 6)$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls10-start-a",
-      "type": "exact",
-      "stem_md": "$A$ is the point $(3, 2)$ and $B$ is the point $(15, 10)$. Work out the coordinates of the point that lies one quarter of the way along $AB$.",
-      "answer_key": {
-        "accepted": ["(6,4)", "6,4"]
-      },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{4}$ of each.\n\nAcross: from $3$ to $15$ is $15 - 3 = 12$, and $\\frac{1}{4} \\times 12 = 3$, so $3 + 3 = 6$.\n\nUp: from $2$ to $10$ is $10 - 2 = 8$, and $\\frac{1}{4} \\times 8 = 2$, so $2 + 2 = 4$.\n\nThe point is **$(6, 4)$**. Leaving out the start gives $(3, 2)$: that is only the move from $A$, not the point.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls11-start-b",
-      "type": "exact",
-      "stem_md": "$C$ is the point $(4, 1)$ and $D$ is the point $(13, 7)$. Work out the coordinates of the point that lies one third of the way along $CD$.",
-      "answer_key": {
-        "accepted": ["(7,3)", "7,3"]
-      },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{3}$ of each.\n\nAcross: from $4$ to $13$ is $13 - 4 = 9$, and $\\frac{1}{3} \\times 9 = 3$, so $4 + 3 = 7$.\n\nUp: from $1$ to $7$ is $7 - 1 = 6$, and $\\frac{1}{3} \\times 6 = 2$, so $1 + 2 = 3$.\n\nThe point is **$(7, 3)$**. Leaving out the start gives $(3, 2)$: that is only the move from $C$, not the point.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls12-start-c",
-      "type": "exact",
-      "stem_md": "$E$ is the point $(1, 6)$ and $F$ is the point $(11, 21)$. Work out the coordinates of the point that lies one fifth of the way along $EF$.",
-      "answer_key": {
-        "accepted": ["(3,9)", "3,9"]
-      },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{5}$ of each.\n\nAcross: from $1$ to $11$ is $11 - 1 = 10$, and $\\frac{1}{5} \\times 10 = 2$, so $1 + 2 = 3$.\n\nUp: from $6$ to $21$ is $21 - 6 = 15$, and $\\frac{1}{5} \\times 15 = 3$, so $6 + 3 = 9$.\n\nThe point is **$(3, 9)$**. Leaving out the start gives $(2, 3)$: that is only the move from $E$, not the point.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls13-start-part-a",
-      "type": "exact",
-      "stem_md": "$G$ is the point $(3, 2)$ and $H$ is the point $(15, 18)$. Work out the coordinates of the point that lies three quarters of the way along $GH$.",
-      "answer_key": {
-        "accepted": ["(12,14)", "12,14"]
-      },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{3}{4}$ of each.\n\nAcross: from $3$ to $15$ is $15 - 3 = 12$, and $\\frac{3}{4} \\times 12 = 9$, so $3 + 9 = 12$.\n\nUp: from $2$ to $18$ is $18 - 2 = 16$, and $\\frac{3}{4} \\times 16 = 12$, so $2 + 12 = 14$.\n\nThe point is **$(12, 14)$**. Leaving out the start gives $(9, 12)$: that is only the move from $G$, not the point.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls14-start-part-b",
-      "type": "exact",
-      "stem_md": "$J$ is the point $(-2, 5)$ and $K$ is the point $(7, -1)$. Work out the coordinates of the point that lies two thirds of the way along $JK$.",
-      "answer_key": {
-        "accepted": ["(4,1)", "4,1"]
-      },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{2}{3}$ of each.\n\nAcross: from $-2$ to $7$ is $7 - (-2) = 9$, and $\\frac{2}{3} \\times 9 = 6$, so $-2 + 6 = 4$.\n\nUp: from $5$ to $-1$ is $-1 - 5 = -6$, and $\\frac{2}{3} \\times (-6) = -4$, so $5 + (-4) = 1$.\n\nThe point is **$(4, 1)$**. Leaving out the start gives $(6, -4)$: that is only the move from $J$, not the point.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls15-start-part-c",
-      "type": "exact",
-      "stem_md": "$U$ is the point $(1, -3)$ and $V$ is the point $(11, 12)$. Work out the coordinates of the point that lies two fifths of the way along $UV$.",
-      "answer_key": {
-        "accepted": ["(5,3)", "5,3"]
-      },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{2}{5}$ of each.\n\nAcross: from $1$ to $11$ is $11 - 1 = 10$, and $\\frac{2}{5} \\times 10 = 4$, so $1 + 4 = 5$.\n\nUp: from $-3$ to $12$ is $12 - (-3) = 15$, and $\\frac{2}{5} \\times 15 = 6$, so $-3 + 6 = 3$.\n\nThe point is **$(5, 3)$**. Leaving out the start gives $(4, 6)$: that is only the move from $U$, not the point.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls16-mistake-a",
-      "type": "mcq",
-      "stem_md": "$A$ is $(3, 1)$ and $B$ is $(9, 10)$. Bassem wants the point one third of the way along $AB$. Bassem writes: across $9 - 3 = 6$, up $10 - 1 = 9$, and $\\frac{1}{3}$ of these is $(2, 3)$. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Bassem is right."
-        },
-        {
-          "id": "b",
-          "text_md": "Bassem is wrong: Bassem must add the start, so the point is $(5, 4)$."
-        },
-        {
-          "id": "c",
-          "text_md": "Bassem is wrong: the point is $(7, 7)$."
-        },
-        {
-          "id": "d",
-          "text_md": "Bassem is wrong: the point is the midpoint, $(6, 5.5)$."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "$(2, 3)$ is only the move from $A$. The point is that move counted from $A$: $(3 + 2, 1 + 3) = (5, 4)$.\n\nSo Bassem is wrong; the point is **$(5, 4)$**. A quick check: the point must lie between $A$ and $B$, and $(2, 3)$ does not.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls17-mistake-b",
-      "type": "mcq",
-      "stem_md": "$A$ is $(2, 4)$ and $B$ is $(10, 16)$. Hala wants the point one quarter of the way along $AB$. Hala writes: across $10 - 2 = 8$, up $16 - 4 = 12$, and $\\frac{1}{4}$ of these is $(2, 3)$. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Hala is right."
-        },
-        {
-          "id": "b",
-          "text_md": "Hala is wrong: the point is $(8, 13)$."
-        },
-        {
-          "id": "c",
-          "text_md": "Hala is wrong: Hala must add the start, so the point is $(4, 7)$."
-        },
-        {
-          "id": "d",
-          "text_md": "Hala is wrong: the point is the midpoint, $(6, 10)$."
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "$(2, 3)$ is only the move from $A$. The point is that move counted from $A$: $(2 + 2, 4 + 3) = (4, 7)$.\n\nSo Hala is wrong; the point is **$(4, 7)$**. A quick check: the point must lie between $A$ and $B$, and $(2, 3)$ does not.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls18-mistake-c",
-      "type": "mcq",
-      "stem_md": "$A$ is $(5, 2)$ and $B$ is $(15, 7)$. Ziad wants the point one fifth of the way along $AB$. Ziad writes: across $15 - 5 = 10$, up $7 - 2 = 5$, and $\\frac{1}{5}$ of these is $(2, 1)$. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Ziad is wrong: Ziad must add the start, so the point is $(7, 3)$."
-        },
-        {
-          "id": "b",
-          "text_md": "Ziad is right."
-        },
-        {
-          "id": "c",
-          "text_md": "Ziad is wrong: the point is $(13, 6)$."
-        },
-        {
-          "id": "d",
-          "text_md": "Ziad is wrong: the point is the midpoint, $(10, 4.5)$."
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "$(2, 1)$ is only the move from $A$. The point is that move counted from $A$: $(5 + 2, 2 + 1) = (7, 3)$.\n\nSo Ziad is wrong; the point is **$(7, 3)$**. A quick check: the point must lie between $A$ and $B$, and $(2, 1)$ does not.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"]
-    },
-    {
-      "ref": "ls19-other-end-a",
-      "type": "exact",
-      "stem_md": "$A$ is the point $(1, 2)$. The point $C(3, 5)$ lies one third of the way along the line segment $AB$. Work out the coordinates of $B$.",
-      "answer_key": {
-        "accepted": ["(7,11)", "7,11", "B(7,11)", "B=(7,11)"]
-      },
-      "solution_md": "From $A$ to $C$ is $2$ across and $3$ up, and that is $\\frac{1}{3}$ of the whole move. The whole move is $3$ times as big: $2 \\times 3 = 6$ across and $3 \\times 3 = 9$ up.\n\nFrom $A$: **$(7, 11)$**. Check: $\\frac{1}{3}$ of the way from $(1, 2)$ to $(7, 11)$ is $(3, 5)$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "other end",
-        "line segments",
-        "coordinates",
-        "fractions"
-      ]
-    },
-    {
-      "ref": "ls20-other-end-b",
-      "type": "exact",
-      "stem_md": "$A$ is the point $(0, 4)$. The point $C(2, 5)$ lies one quarter of the way along the line segment $AB$. Work out the coordinates of $B$.",
-      "answer_key": {
-        "accepted": ["(8,8)", "8,8", "B(8,8)", "B=(8,8)"]
-      },
-      "solution_md": "From $A$ to $C$ is $2$ across and $1$ up, and that is $\\frac{1}{4}$ of the whole move. The whole move is $4$ times as big: $2 \\times 4 = 8$ across and $1 \\times 4 = 4$ up.\n\nFrom $A$: **$(8, 8)$**. Check: $\\frac{1}{4}$ of the way from $(0, 4)$ to $(8, 8)$ is $(2, 5)$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "other end",
-        "line segments",
-        "coordinates",
-        "fractions"
-      ]
-    },
-    {
-      "ref": "ls21-other-end-c",
-      "type": "exact",
-      "stem_md": "$A$ is the point $(2, 0)$. The point $C(6, 6)$ lies two thirds of the way along the line segment $AB$. Work out the coordinates of $B$.",
-      "answer_key": {
-        "accepted": ["(8,9)", "8,9", "B(8,9)", "B=(8,9)"]
-      },
-      "solution_md": "From $A$ to $C$ is $4$ across and $6$ up, and that is $\\frac{2}{3}$ of the whole move. The whole move is $1.5$ times as big: $4 \\times 1.5 = 6$ across and $6 \\times 1.5 = 9$ up.\n\nFrom $A$: **$(8, 9)$**. Check: $\\frac{2}{3}$ of the way from $(2, 0)$ to $(8, 9)$ is $(6, 6)$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "other end",
-        "line segments",
-        "coordinates",
-        "fractions"
-      ]
     },
     {
       "ref": "ls22-spaced-a",
@@ -409,13 +190,520 @@
       ]
     },
     {
+      "ref": "ls27-later-a",
+      "type": "exact",
+      "stem_md": "$O$ is the point $(0, 0)$ and $A$ is the point $(3, 2)$. The points $A$, $B$, $C$, $D$, ... continue along the same straight line, equally spaced, in the order of the alphabet, so that $OA = AB = BC$. $F$ is letter number $6$ of the alphabet. Work out the coordinates of $F$.",
+      "answer_key": {
+        "accepted": ["(18,12)", "18,12", "F(18,12)", "F=(18,12)"]
+      },
+      "solution_md": "$A$ is $1$ step from $O$, $B$ is $2$ steps and $C$ is $3$ steps. $F$ is letter number $6$, so it is $6$ steps from $O$.\n\nEach step is $3$ across and $2$ up: $6 \\times 3 = 18$ and $6 \\times 2 = 12$. So $F$ is **$(18, 12)$**. Adding $6$ to the coordinates of $A$ is wrong: every step is $3$ across and $2$ up, not $1$ and $1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls28-later-b",
+      "type": "exact",
+      "stem_md": "$O$ is the point $(0, 0)$ and $A$ is the point $(1, 4)$. The points $A$, $B$, $C$, $D$, ... continue along the same straight line, equally spaced, in the order of the alphabet, so that $OA = AB = BC$. $I$ is letter number $9$ of the alphabet. Work out the coordinates of $I$.",
+      "answer_key": {
+        "accepted": ["(9,36)", "9,36", "I(9,36)", "I=(9,36)"]
+      },
+      "solution_md": "$A$ is $1$ step from $O$, $B$ is $2$ steps and $C$ is $3$ steps. $I$ is letter number $9$, so it is $9$ steps from $O$.\n\nEach step is $1$ across and $4$ up: $9 \\times 1 = 9$ and $9 \\times 4 = 36$. So $I$ is **$(9, 36)$**. Adding $9$ to the coordinates of $A$ is wrong: every step is $1$ across and $4$ up, not $1$ and $1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls29-later-c",
+      "type": "exact",
+      "stem_md": "$O$ is the point $(0, 0)$ and $A$ is the point $(5, 3)$. The points $A$, $B$, $C$, $D$, ... continue along the same straight line, equally spaced, in the order of the alphabet, so that $OA = AB = BC$. $L$ is letter number $12$ of the alphabet. Work out the coordinates of $L$.",
+      "answer_key": {
+        "accepted": ["(60,36)", "60,36", "L(60,36)", "L=(60,36)"]
+      },
+      "solution_md": "$A$ is $1$ step from $O$, $B$ is $2$ steps and $C$ is $3$ steps. $L$ is letter number $12$, so it is $12$ steps from $O$.\n\nEach step is $5$ across and $3$ up: $12 \\times 5 = 60$ and $12 \\times 3 = 36$. So $L$ is **$(60, 36)$**. Adding $12$ to the coordinates of $A$ is wrong: every step is $5$ across and $3$ up, not $1$ and $1$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls36-nth-a",
+      "type": "exact",
+      "stem_md": "$O$ is the point $(0, 0)$ and the first point is $(4, 3)$. More points continue along the same straight line, equally spaced, so that the second point is $(8, 6)$ and the third point is $(12, 9)$. Write an expression for the coordinates of the $n$th point.",
+      "answer_key": {
+        "accepted": ["(4n,3n)", "4n,3n"]
+      },
+      "solution_md": "The $n$th point is $n$ steps from $O$. Each step is $4$ across and $3$ up.\n\nSo the $x$-coordinate is $n \\times 4$ and the $y$-coordinate is $n \\times 3$: **$(4n, 3n)$**. Check with $n = 3$: $(12, 9)$. Adding $n$, as in $(n + 4, n + 3)$, fails this check.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "equally spaced",
+        "nth term",
+        "line segment",
+        "coordinates"
+      ]
+    },
+    {
+      "ref": "ls37-nth-b",
+      "type": "exact",
+      "stem_md": "$O$ is the point $(0, 0)$ and the first point is $(2, 5)$. More points continue along the same straight line, equally spaced, so that the second point is $(4, 10)$ and the third point is $(6, 15)$. Write an expression for the coordinates of the $n$th point.",
+      "answer_key": {
+        "accepted": ["(2n,5n)", "2n,5n"]
+      },
+      "solution_md": "The $n$th point is $n$ steps from $O$. Each step is $2$ across and $5$ up.\n\nSo the $x$-coordinate is $n \\times 2$ and the $y$-coordinate is $n \\times 5$: **$(2n, 5n)$**. Check with $n = 3$: $(6, 15)$. Adding $n$, as in $(n + 2, n + 5)$, fails this check.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "equally spaced",
+        "nth term",
+        "line segment",
+        "coordinates"
+      ]
+    },
+    {
+      "ref": "ls38-nth-c",
+      "type": "exact",
+      "stem_md": "$O$ is the point $(0, 0)$ and the first point is $(7, 2)$. More points continue along the same straight line, equally spaced, so that the second point is $(14, 4)$ and the third point is $(21, 6)$. Write an expression for the coordinates of the $n$th point.",
+      "answer_key": {
+        "accepted": ["(7n,2n)", "7n,2n"]
+      },
+      "solution_md": "The $n$th point is $n$ steps from $O$. Each step is $7$ across and $2$ up.\n\nSo the $x$-coordinate is $n \\times 7$ and the $y$-coordinate is $n \\times 2$: **$(7n, 2n)$**. Check with $n = 3$: $(21, 6)$. Adding $n$, as in $(n + 7, n + 2)$, fails this check.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "equally spaced",
+        "nth term",
+        "line segment",
+        "coordinates"
+      ]
+    },
+    {
+      "ref": "ls39-claim-a",
+      "type": "mcq",
+      "stem_md": "$O$ is the point $(0, 0)$. $D$ is the point $(2, 5)$, and it lies one fifth of the way along the line segment $OE$. Aya says: \"$E$ is the point $(10, 25)$.\" Hussein says: \"The ratio of the lengths $OD : DE$ is $1 : 5$.\" Who is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only Aya is correct"
+        },
+        {
+          "id": "b",
+          "text_md": "Only Hussein is correct"
+        },
+        {
+          "id": "c",
+          "text_md": "Both are correct"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither is correct"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$E$ is $5$ times as far from $O$ as $D$. $5 \\times 2 = 10$ and $5 \\times 5 = 25$, so $E$ is $(10, 25)$: Aya is correct.\n\n$OD$ is $1$ part of $5$, and $DE$ is the other $4$, so $OD : DE = 1 : 4$: Hussein is wrong.\n\nSo **only Aya is correct**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "ratio", "explain", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls40-claim-b",
+      "type": "mcq",
+      "stem_md": "$O$ is the point $(0, 0)$. $D$ is the point $(4, 3)$, and it lies one third of the way along the line segment $OE$. Mohamed says: \"$E$ is the point $(12, 9)$.\" Noha says: \"The ratio of the lengths $OD : DE$ is $1 : 2$.\" Who is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only Mohamed is correct"
+        },
+        {
+          "id": "b",
+          "text_md": "Only Noha is correct"
+        },
+        {
+          "id": "c",
+          "text_md": "Both are correct"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither is correct"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$E$ is $3$ times as far from $O$ as $D$. $3 \\times 4 = 12$ and $3 \\times 3 = 9$, so $E$ is $(12, 9)$: Mohamed is correct.\n\n$OD$ is $1$ part of $3$, and $DE$ is the other $2$, so $OD : DE = 1 : 2$: Noha is correct.\n\nSo **both are correct**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "ratio", "explain", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls41-claim-c",
+      "type": "mcq",
+      "stem_md": "$O$ is the point $(0, 0)$. $D$ is the point $(5, 2)$, and it lies one quarter of the way along the line segment $OE$. Talia says: \"$E$ is the point $(9, 6)$.\" Yassir says: \"The ratio of the lengths $OD : DE$ is $1 : 3$.\" Who is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only Talia is correct"
+        },
+        {
+          "id": "b",
+          "text_md": "Only Yassir is correct"
+        },
+        {
+          "id": "c",
+          "text_md": "Both are correct"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither is correct"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$E$ is $4$ times as far from $O$ as $D$. $4 \\times 5 = 20$ and $4 \\times 2 = 8$, so $E$ is $(20, 8)$: Talia is wrong.\n\n$OD$ is $1$ part of $4$, and $DE$ is the other $3$, so $OD : DE = 1 : 3$: Yassir is correct.\n\nSo **only Yassir is correct**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "ratio", "explain", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls16-mistake-a",
+      "type": "mcq",
+      "stem_md": "$A$ is $(3, 1)$ and $B$ is $(9, 10)$. Yassir wants the point one third of the way along $AB$. Yassir writes: across $9 - 3 = 6$, up $10 - 1 = 9$, and $\\frac{1}{3}$ of these is $(2, 3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassir is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassir is wrong: Yassir must add the start, so the point is $(5, 4)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yassir is wrong: the point is $(7, 7)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Yassir is wrong: the point is the midpoint, $(6, 5.5)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$(2, 3)$ is only how far across and up the point is from $A$. Add it to $A$: $(3 + 2, 1 + 3) = (5, 4)$.\n\nSo Yassir is wrong; the point is **$(5, 4)$**. A quick check: the point must lie between $A$ and $B$, and $(2, 3)$ does not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"]
+    },
+    {
+      "ref": "ls17-mistake-b",
+      "type": "mcq",
+      "stem_md": "$A$ is $(2, 4)$ and $B$ is $(10, 16)$. Rehab wants the point one quarter of the way along $AB$. Rehab writes: across $10 - 2 = 8$, up $16 - 4 = 12$, and $\\frac{1}{4}$ of these is $(2, 3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rehab is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Rehab is wrong: the point is $(8, 13)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Rehab is wrong: Rehab must add the start, so the point is $(4, 7)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Rehab is wrong: the point is the midpoint, $(6, 10)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$(2, 3)$ is only how far across and up the point is from $A$. Add it to $A$: $(2 + 2, 4 + 3) = (4, 7)$.\n\nSo Rehab is wrong; the point is **$(4, 7)$**. A quick check: the point must lie between $A$ and $B$, and $(2, 3)$ does not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"]
+    },
+    {
+      "ref": "ls18-mistake-c",
+      "type": "mcq",
+      "stem_md": "$A$ is $(5, 2)$ and $B$ is $(15, 7)$. Youssef wants the point one fifth of the way along $AB$. Youssef writes: across $15 - 5 = 10$, up $7 - 2 = 5$, and $\\frac{1}{5}$ of these is $(2, 1)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef is wrong: Youssef must add the start, so the point is $(7, 3)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Youssef is right."
+        },
+        {
+          "id": "c",
+          "text_md": "Youssef is wrong: the point is $(13, 6)$."
+        },
+        {
+          "id": "d",
+          "text_md": "Youssef is wrong: the point is the midpoint, $(10, 4.5)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$(2, 1)$ is only how far across and up the point is from $A$. Add it to $A$: $(5 + 2, 2 + 1) = (7, 3)$.\n\nSo Youssef is wrong; the point is **$(7, 3)$**. A quick check: the point must lie between $A$ and $B$, and $(2, 1)$ does not.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"]
+    },
+    {
+      "ref": "ls10-start-a",
+      "type": "exact",
+      "stem_md": "$A$ is the point $(3, 2)$ and $B$ is the point $(15, 10)$. Work out the coordinates of the point that lies one quarter of the way along $AB$.",
+      "answer_key": {
+        "accepted": ["(6,4)", "6,4"]
+      },
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{4}$ of the difference in each.\n\nAcross: from $3$ to $15$ is $15 - 3 = 12$, and $\\frac{1}{4} \\times 12 = 3$, so $3 + 3 = 6$.\n\nUp: from $2$ to $10$ is $10 - 2 = 8$, and $\\frac{1}{4} \\times 8 = 2$, so $2 + 2 = 4$.\n\nThe point is **$(6, 4)$**. Leaving out the start gives $(3, 2)$: that is only the move from $A$, not the point.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+    },
+    {
+      "ref": "ls11-start-b",
+      "type": "exact",
+      "stem_md": "$C$ is the point $(4, 1)$ and $D$ is the point $(13, 7)$. Work out the coordinates of the point that lies one third of the way along $CD$.",
+      "answer_key": {
+        "accepted": ["(7,3)", "7,3"]
+      },
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{3}$ of the difference in each.\n\nAcross: from $4$ to $13$ is $13 - 4 = 9$, and $\\frac{1}{3} \\times 9 = 3$, so $4 + 3 = 7$.\n\nUp: from $1$ to $7$ is $7 - 1 = 6$, and $\\frac{1}{3} \\times 6 = 2$, so $1 + 2 = 3$.\n\nThe point is **$(7, 3)$**. Leaving out the start gives $(3, 2)$: that is only the move from $C$, not the point.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+    },
+    {
+      "ref": "ls12-start-c",
+      "type": "exact",
+      "stem_md": "$E$ is the point $(1, 6)$ and $F$ is the point $(11, 21)$. Work out the coordinates of the point that lies one fifth of the way along $EF$.",
+      "answer_key": {
+        "accepted": ["(3,9)", "3,9"]
+      },
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{5}$ of the difference in each.\n\nAcross: from $1$ to $11$ is $11 - 1 = 10$, and $\\frac{1}{5} \\times 10 = 2$, so $1 + 2 = 3$.\n\nUp: from $6$ to $21$ is $21 - 6 = 15$, and $\\frac{1}{5} \\times 15 = 3$, so $6 + 3 = 9$.\n\nThe point is **$(3, 9)$**. Leaving out the start gives $(2, 3)$: that is only the move from $E$, not the point.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+    },
+    {
+      "ref": "ls13-start-part-a",
+      "type": "exact",
+      "stem_md": "$G$ is the point $(3, 2)$ and $H$ is the point $(15, 18)$. Work out the coordinates of the point that lies three quarters of the way along $GH$.",
+      "answer_key": {
+        "accepted": ["(12,14)", "12,14"]
+      },
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{3}{4}$ of the difference in each.\n\nAcross: from $3$ to $15$ is $15 - 3 = 12$, and $\\frac{3}{4} \\times 12 = 9$, so $3 + 9 = 12$.\n\nUp: from $2$ to $18$ is $18 - 2 = 16$, and $\\frac{3}{4} \\times 16 = 12$, so $2 + 12 = 14$.\n\nThe point is **$(12, 14)$**. Leaving out the start gives $(9, 12)$: that is only the move from $G$, not the point.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+    },
+    {
+      "ref": "ls25-start-part-d",
+      "type": "exact",
+      "stem_md": "$J$ is the point $(2, 1)$ and $K$ is the point $(11, 7)$. Work out the coordinates of the point that lies two thirds of the way along $JK$.",
+      "answer_key": {
+        "accepted": ["(8,5)", "8,5"]
+      },
+      "solution_md": "Difference in $x$-coordinates: $11 - 2 = 9$, and $\\frac{2}{3} \\times 9 = 6$. Difference in $y$-coordinates: $7 - 1 = 6$, and $\\frac{2}{3} \\times 6 = 4$.\n\nAdd these to the start, $J$: $2 + 6 = 8$ and $1 + 4 = 5$.\n\nThe point is **$(8, 5)$**. $(6, 4)$ is only how far across and up it is from $J$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls26-start-part-e",
+      "type": "exact",
+      "stem_md": "$U$ is the point $(1, 3)$ and $V$ is the point $(16, 13)$. Work out the coordinates of the point that lies two fifths of the way along $UV$.",
+      "answer_key": {
+        "accepted": ["(7,7)", "7,7"]
+      },
+      "solution_md": "Difference in $x$-coordinates: $16 - 1 = 15$, and $\\frac{2}{5} \\times 15 = 6$. Difference in $y$-coordinates: $13 - 3 = 10$, and $\\frac{2}{5} \\times 10 = 4$.\n\nAdd these to the start, $U$: $1 + 6 = 7$ and $3 + 4 = 7$.\n\nThe point is **$(7, 7)$**. $(6, 4)$ is only how far across and up it is from $U$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "multi-step", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls30-ratio-a",
+      "type": "exact",
+      "stem_md": "The point $C$ lies two fifths of the way along the line segment $AB$. Write the ratio of the lengths $AC : AB$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["2:5"]
+      },
+      "solution_md": "Cut $AB$ into $5$ equal parts. $AC$ is $2$ of them and $CB$ is the other $3$.\n\nSo $AC : AB$ is **$2 : 5$**. $2 : 3$ compares $AC$ with $CB$, the other part, not with the whole.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls31-ratio-b",
+      "type": "exact",
+      "stem_md": "The point $C$ lies one sixth of the way along the line segment $AB$. Write the ratio of the lengths $AC : CB$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["1:5"]
+      },
+      "solution_md": "Cut $AB$ into $6$ equal parts. $AC$ is $1$ of them and $CB$ is the other $5$.\n\nSo $AC : CB$ is **$1 : 5$**. $1 : 6$ compares $AC$ with the whole of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls32-ratio-c",
+      "type": "exact",
+      "stem_md": "The point $C$ lies two thirds of the way along the line segment $AB$. Write the ratio of the lengths $AC : CB$ in its simplest form.",
+      "answer_key": {
+        "accepted": ["2:1"]
+      },
+      "solution_md": "Cut $AB$ into $3$ equal parts. $AC$ is $2$ of them and $CB$ is the other $1$.\n\nSo $AC : CB$ is **$2 : 1$**. $2 : 3$ compares $AC$ with the whole of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "ratio", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls33-same-a",
+      "type": "mcq",
+      "stem_md": "$P$ is the point $(6, 2)$ and $U$ is the point $(16, 17)$. The points $Q$, $R$, $S$, $T$, $U$ are equally spaced along the line $PU$, in this order, after $P$. Which point has an $x$-coordinate equal to its $y$-coordinate?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$Q$"
+        },
+        {
+          "id": "b",
+          "text_md": "$R$"
+        },
+        {
+          "id": "c",
+          "text_md": "$S$"
+        },
+        {
+          "id": "d",
+          "text_md": "$T$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "From $P$ to $U$ there are $5$ equal steps. Each step is $10 \\div 5 = 2$ across and $15 \\div 5 = 3$ up.\n\nCount from $(6, 2)$: $Q$ $(8, 5)$, $R$ $(10, 8)$, $S$ $(12, 11)$, $T$ $(14, 14)$, $U$ $(16, 17)$. So the point is **$T$**, at $(14, 14)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls34-same-b",
+      "type": "mcq",
+      "stem_md": "$A$ is the point $(1, 5)$ and $G$ is the point $(19, 17)$. The points $B$, $C$, $D$, $E$, $F$, $G$ are equally spaced along the line $AG$, in this order, after $A$. Which point has an $x$-coordinate equal to its $y$-coordinate?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$B$"
+        },
+        {
+          "id": "b",
+          "text_md": "$C$"
+        },
+        {
+          "id": "c",
+          "text_md": "$D$"
+        },
+        {
+          "id": "d",
+          "text_md": "$E$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "From $A$ to $G$ there are $6$ equal steps. Each step is $18 \\div 6 = 3$ across and $12 \\div 6 = 2$ up.\n\nCount from $(1, 5)$: $B$ $(4, 7)$, $C$ $(7, 9)$, $D$ $(10, 11)$, $E$ $(13, 13)$, $F$ $(16, 15)$, $G$ $(19, 17)$. So the point is **$E$**, at $(13, 13)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls35-same-c",
+      "type": "mcq",
+      "stem_md": "$J$ is the point $(9, 3)$ and $Q$ is the point $(21, 27)$. The points $K$, $L$, $M$, $N$, $P$, $Q$ are equally spaced along the line $JQ$, in this order, after $J$. Which point has an $x$-coordinate equal to its $y$-coordinate?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$K$"
+        },
+        {
+          "id": "b",
+          "text_md": "$L$"
+        },
+        {
+          "id": "c",
+          "text_md": "$M$"
+        },
+        {
+          "id": "d",
+          "text_md": "$N$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "From $J$ to $Q$ there are $6$ equal steps. Each step is $12 \\div 6 = 2$ across and $24 \\div 6 = 4$ up.\n\nCount from $(9, 3)$: $K$ $(11, 7)$, $L$ $(13, 11)$, $M$ $(15, 15)$, $N$ $(17, 19)$, $P$ $(19, 23)$, $Q$ $(21, 27)$. So the point is **$M$**, at $(15, 15)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls42-kite-a",
+      "type": "exact",
+      "stem_md": "A kite has vertices $A(1, 1)$, $B(3, 5)$, $C(9, 9)$ and $D(5, 3)$. Draw it on squared paper with its diagonals. They cross at $E$, the midpoint of $BD$. What fraction of the way along $AC$ is $E$? Give your answer in its simplest form.",
+      "answer_key": {
+        "accepted": ["3/8"]
+      },
+      "solution_md": "$E$ is the midpoint of $BD$, so $E$ is $(4, 4)$.\n\nAlong $AC$ the difference in $x$-coordinates is $9 - 1 = 8$. From $A$ to $E$ it is $4 - 1 = 3$.\n\nSo $E$ is $\\frac{3}{8}$ of the way: **$\\frac{3}{8}$**. The diagonals of a kite cross at the midpoint of one diagonal only, so the answer is not $\\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "kite", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls43-kite-b",
+      "type": "exact",
+      "stem_md": "A kite has vertices $A(1, 4)$, $B(4, 7)$, $C(11, 4)$ and $D(4, 1)$. Draw it on squared paper with its diagonals. They cross at $E$, the midpoint of $BD$. What fraction of the way along $AC$ is $E$? Give your answer in its simplest form.",
+      "answer_key": {
+        "accepted": ["3/10"]
+      },
+      "solution_md": "$E$ is the midpoint of $BD$, so $E$ is $(4, 4)$.\n\nAlong $AC$ the difference in $x$-coordinates is $11 - 1 = 10$. From $A$ to $E$ it is $4 - 1 = 3$.\n\nSo $E$ is $\\frac{3}{10}$ of the way: **$\\frac{3}{10}$**. The diagonals of a kite cross at the midpoint of one diagonal only, so the answer is not $\\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "kite", "line segment", "coordinates"]
+    },
+    {
+      "ref": "ls44-kite-c",
+      "type": "exact",
+      "stem_md": "A kite has vertices $A(5, 1)$, $B(2, 10)$, $C(5, 13)$ and $D(8, 10)$. Draw it on squared paper with its diagonals. They cross at $E$, the midpoint of $BD$. What fraction of the way along $AC$ is $E$? Give your answer in its simplest form.",
+      "answer_key": {
+        "accepted": ["3/4"]
+      },
+      "solution_md": "$E$ is the midpoint of $BD$, so $E$ is $(5, 10)$.\n\nAlong $AC$ the difference in $y$-coordinates is $13 - 1 = 12$. From $A$ to $E$ it is $10 - 1 = 9$.\n\nSo $E$ is $\\frac{9}{12}$ of the way: **$\\frac{3}{4}$**. The diagonals of a kite cross at the midpoint of one diagonal only, so the answer is not $\\frac{1}{2}$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "kite", "line segment", "coordinates"]
+    },
+    {
       "ref": "x13-ls-origin-a",
       "type": "exact",
       "stem_md": "$O$ is the point $(0, 0)$ and $M$ is the point $(28, 16)$. Work out the coordinates of the point that lies one quarter of the way along $OM$.",
       "answer_key": {
         "accepted": ["(7,4)", "7,4"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{4}$ of each.\n\nAcross: $\\frac{1}{4} \\times 28 = 7$. Up: $\\frac{1}{4} \\times 16 = 4$.\n\nThe point is **$(7, 4)$**.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{4}$ of the difference in each.\n\nAcross: $\\frac{1}{4} \\times 28 = 7$. Up: $\\frac{1}{4} \\times 16 = 4$.\n\nThe point is **$(7, 4)$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
@@ -427,7 +715,7 @@
       "answer_key": {
         "accepted": ["(6,2)", "6,2"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{3}$ of each.\n\nAcross: $\\frac{1}{3} \\times 18 = 6$. Up: $\\frac{1}{3} \\times 6 = 2$.\n\nThe point is **$(6, 2)$**.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{3}$ of the difference in each.\n\nAcross: $\\frac{1}{3} \\times 18 = 6$. Up: $\\frac{1}{3} \\times 6 = 2$.\n\nThe point is **$(6, 2)$**.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
@@ -439,7 +727,7 @@
       "answer_key": {
         "accepted": ["(6,6)", "6,6"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{5}$ of each.\n\nAcross: from $4$ to $14$ is $14 - 4 = 10$, and $\\frac{1}{5} \\times 10 = 2$, so $4 + 2 = 6$.\n\nUp: from $3$ to $18$ is $18 - 3 = 15$, and $\\frac{1}{5} \\times 15 = 3$, so $3 + 3 = 6$.\n\nThe point is **$(6, 6)$**. Leaving out the start gives $(2, 3)$: that is only the move from $J$, not the point.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{5}$ of the difference in each.\n\nAcross: from $4$ to $14$ is $14 - 4 = 10$, and $\\frac{1}{5} \\times 10 = 2$, so $4 + 2 = 6$.\n\nUp: from $3$ to $18$ is $18 - 3 = 15$, and $\\frac{1}{5} \\times 15 = 3$, so $3 + 3 = 6$.\n\nThe point is **$(6, 6)$**. Leaving out the start gives $(2, 3)$: that is only the move from $J$, not the point.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
@@ -451,7 +739,7 @@
       "answer_key": {
         "accepted": ["(7,3)", "7,3"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{1}{4}$ of each.\n\nAcross: from $5$ to $13$ is $13 - 5 = 8$, and $\\frac{1}{4} \\times 8 = 2$, so $5 + 2 = 7$.\n\nUp: from $1$ to $9$ is $9 - 1 = 8$, and $\\frac{1}{4} \\times 8 = 2$, so $1 + 2 = 3$.\n\nThe point is **$(7, 3)$**. Leaving out the start gives $(2, 2)$: that is only the move from $S$, not the point.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{4}$ of the difference in each.\n\nAcross: from $5$ to $13$ is $13 - 5 = 8$, and $\\frac{1}{4} \\times 8 = 2$, so $5 + 2 = 7$.\n\nUp: from $1$ to $9$ is $9 - 1 = 8$, and $\\frac{1}{4} \\times 8 = 2$, so $1 + 2 = 3$.\n\nThe point is **$(7, 3)$**. Leaving out the start gives $(2, 2)$: that is only the move from $S$, not the point.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
@@ -463,22 +751,22 @@
       "answer_key": {
         "accepted": ["(9,12)", "9,12"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{2}{3}$ of each.\n\nAcross: from $1$ to $13$ is $13 - 1 = 12$, and $\\frac{2}{3} \\times 12 = 8$, so $1 + 8 = 9$.\n\nUp: from $6$ to $15$ is $15 - 6 = 9$, and $\\frac{2}{3} \\times 9 = 6$, so $6 + 6 = 12$.\n\nThe point is **$(9, 12)$**. Leaving out the start gives $(8, 6)$: that is only the move from $P$, not the point.",
+      "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{2}{3}$ of the difference in each.\n\nAcross: from $1$ to $13$ is $13 - 1 = 12$, and $\\frac{2}{3} \\times 12 = 8$, so $1 + 8 = 9$.\n\nUp: from $6$ to $15$ is $15 - 6 = 9$, and $\\frac{2}{3} \\times 9 = 6$, so $6 + 6 = 12$.\n\nThe point is **$(9, 12)$**. Leaving out the start gives $(8, 6)$: that is only the move from $P$, not the point.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
     },
     {
-      "ref": "x13-ls-part-b",
+      "ref": "x13-ls-part-c",
       "type": "exact",
-      "stem_md": "$X$ is the point $(-1, 2)$ and $Y$ is the point $(9, 17)$. Work out the coordinates of the point that lies three fifths of the way along $XY$.",
+      "stem_md": "$X$ is the point $(2, 3)$ and $Y$ is the point $(12, 18)$. Work out the coordinates of the point that lies three fifths of the way along $XY$.",
       "answer_key": {
-        "accepted": ["(5,11)", "5,11"]
+        "accepted": ["(8,12)", "8,12"]
       },
-      "solution_md": "Work out the move across and the move up separately, and take $\\frac{3}{5}$ of each.\n\nAcross: from $-1$ to $9$ is $9 - (-1) = 10$, and $\\frac{3}{5} \\times 10 = 6$, so $-1 + 6 = 5$.\n\nUp: from $2$ to $17$ is $17 - 2 = 15$, and $\\frac{3}{5} \\times 15 = 9$, so $2 + 9 = 11$.\n\nThe point is **$(5, 11)$**. Leaving out the start gives $(6, 9)$: that is only the move from $X$, not the point.",
+      "solution_md": "Difference in $x$-coordinates: $12 - 2 = 10$, and $\\frac{3}{5} \\times 10 = 6$. Difference in $y$-coordinates: $18 - 3 = 15$, and $\\frac{3}{5} \\times 15 = 9$.\n\nAdd these to the start, $X$: $2 + 6 = 8$ and $3 + 9 = 12$.\n\nThe point is **$(8, 12)$**. $(6, 9)$ is only how far across and up it is from $X$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "reasoning", "multi-step", "line segment", "coordinates"]
     },
     {
       "ref": "x13-ls-ratio-a",
@@ -541,42 +829,70 @@
       "tags": ["level-2", "reasoning", "ratio", "line segments", "coordinates", "fractions"]
     },
     {
-      "ref": "x13-ls-other-end-a",
+      "ref": "x13-ls-spaced-a",
       "type": "exact",
-      "stem_md": "$A$ is the point $(2, 1)$. The point $C(4, 4)$ lies one quarter of the way along the line segment $AB$. Work out the coordinates of $B$.",
+      "stem_md": "$O$ is the point $(0, 0)$ and $E$ is the point $(30, 20)$. The points $A$, $B$, $C$ and $D$ lie in that order between $O$ and $E$, equally spaced along $OE$. Work out the coordinates of $C$.",
       "answer_key": {
-        "accepted": ["(10,13)", "10,13", "B(10,13)", "B=(10,13)"]
+        "accepted": ["(18,12)", "18,12", "C(18,12)", "C=(18,12)"]
       },
-      "solution_md": "From $A$ to $C$ is $2$ across and $3$ up, and that is $\\frac{1}{4}$ of the whole move. The whole move is $4$ times as big: $2 \\times 4 = 8$ across and $3 \\times 4 = 12$ up.\n\nFrom $A$: **$(10, 13)$**. Check: $\\frac{1}{4}$ of the way from $(2, 1)$ to $(10, 13)$ is $(4, 4)$.",
+      "solution_md": "$4$ points between $O$ and $E$ cut $OE$ into $5$ equal parts. $C$ is $3$ parts along, so it lies $\\frac{3}{5}$ of the way.\n\n$\\frac{3}{5} \\times 30 = 18$ and $\\frac{3}{5} \\times 20 = 12$, so $C$ is **$(18, 12)$**. $4$ points do not make $4$ parts: count the parts, not the points.",
       "marks": 2,
       "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "other end",
-        "line segments",
-        "coordinates",
-        "fractions"
-      ]
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
     },
     {
-      "ref": "x13-ls-other-end-b",
+      "ref": "x13-ls-spaced-b",
       "type": "exact",
-      "stem_md": "$A$ is the point $(-1, 3)$. The point $C(1, 7)$ lies two fifths of the way along the line segment $AB$. Work out the coordinates of $B$.",
+      "stem_md": "$O$ is the point $(0, 0)$ and $K$ is the point $(28, 12)$. The points $F$, $G$ and $H$ lie in that order between $O$ and $K$, equally spaced along $OK$. Work out the coordinates of $H$.",
       "answer_key": {
-        "accepted": ["(4,13)", "4,13", "B(4,13)", "B=(4,13)"]
+        "accepted": ["(21,9)", "21,9", "H(21,9)", "H=(21,9)"]
       },
-      "solution_md": "From $A$ to $C$ is $2$ across and $4$ up, and that is $\\frac{2}{5}$ of the whole move. The whole move is $2.5$ times as big: $2 \\times 2.5 = 5$ across and $4 \\times 2.5 = 10$ up.\n\nFrom $A$: **$(4, 13)$**. Check: $\\frac{2}{5}$ of the way from $(-1, 3)$ to $(4, 13)$ is $(1, 7)$.",
+      "solution_md": "$3$ points between $O$ and $K$ cut $OK$ into $4$ equal parts. $H$ is $3$ parts along, so it lies $\\frac{3}{4}$ of the way.\n\n$\\frac{3}{4} \\times 28 = 21$ and $\\frac{3}{4} \\times 12 = 9$, so $H$ is **$(21, 9)$**. $3$ points do not make $3$ parts: count the parts, not the points.",
       "marks": 2,
       "calculator": false,
-      "tags": [
-        "level-3",
-        "problem solving",
-        "other end",
-        "line segments",
-        "coordinates",
-        "fractions"
-      ]
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+    },
+    {
+      "ref": "fg07-read-grid",
+      "type": "exact",
+      "stem_md": "The diagram shows the line segment $AB$. Write the coordinates of the point that lies one third of the way along $AB$.",
+      "answer_key": {
+        "accepted": ["(3,4)", "3,4"]
+      },
+      "solution_md": "From the diagram, $A$ is $(1, 2)$ and $B$ is $(7, 8)$. The differences are $6$ and $6$, and one third of each is $2$. Add the start: $1 + 2 = 3$ and $2 + 2 = 4$, so **$(3, 4)$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "line segment", "coordinates", "needs figure"]
+    },
+    {
+      "ref": "fg08-which-cross",
+      "type": "mcq",
+      "stem_md": "The diagram shows the line segment $AB$ with four crosses on it. Which cross is three quarters of the way along $AB$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$P$"
+        },
+        {
+          "id": "b",
+          "text_md": "$Q$"
+        },
+        {
+          "id": "c",
+          "text_md": "$R$"
+        },
+        {
+          "id": "d",
+          "text_md": "$S$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$A$ is $(1, 1)$ and $B$ is $(9, 5)$. Three quarters of the differences $8$ and $4$ are $6$ and $3$. Add the start: $(7, 4)$, which is **$R$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "line segment", "coordinates", "needs figure"]
     }
   ],
   "quiz": {
@@ -619,64 +935,124 @@
         "slot": 3
       },
       {
-        "ref": "ls10-start-a",
-        "slot": 4
-      },
-      {
-        "ref": "ls11-start-b",
-        "slot": 4
-      },
-      {
-        "ref": "ls12-start-c",
-        "slot": 4
-      },
-      {
-        "ref": "ls13-start-part-a",
-        "slot": 5
-      },
-      {
-        "ref": "ls14-start-part-b",
-        "slot": 5
-      },
-      {
-        "ref": "ls15-start-part-c",
-        "slot": 5
-      },
-      {
-        "ref": "ls16-mistake-a",
-        "slot": 6
-      },
-      {
-        "ref": "ls17-mistake-b",
-        "slot": 6
-      },
-      {
-        "ref": "ls18-mistake-c",
-        "slot": 6
-      },
-      {
-        "ref": "ls19-other-end-a",
-        "slot": 7
-      },
-      {
-        "ref": "ls20-other-end-b",
-        "slot": 7
-      },
-      {
-        "ref": "ls21-other-end-c",
-        "slot": 7
-      },
-      {
         "ref": "ls22-spaced-a",
-        "slot": 8
+        "slot": 4
       },
       {
         "ref": "ls23-spaced-b",
-        "slot": 8
+        "slot": 4
       },
       {
         "ref": "ls24-spaced-c",
+        "slot": 4
+      },
+      {
+        "ref": "ls27-later-a",
+        "slot": 5
+      },
+      {
+        "ref": "ls28-later-b",
+        "slot": 5
+      },
+      {
+        "ref": "ls29-later-c",
+        "slot": 5
+      },
+      {
+        "ref": "ls36-nth-a",
+        "slot": 6
+      },
+      {
+        "ref": "ls37-nth-b",
+        "slot": 6
+      },
+      {
+        "ref": "ls38-nth-c",
+        "slot": 6
+      },
+      {
+        "ref": "ls39-claim-a",
+        "slot": 7
+      },
+      {
+        "ref": "ls40-claim-b",
+        "slot": 7
+      },
+      {
+        "ref": "ls41-claim-c",
+        "slot": 7
+      },
+      {
+        "ref": "ls16-mistake-a",
         "slot": 8
+      },
+      {
+        "ref": "ls17-mistake-b",
+        "slot": 8
+      },
+      {
+        "ref": "ls18-mistake-c",
+        "slot": 8
+      },
+      {
+        "ref": "ls10-start-a",
+        "slot": 9
+      },
+      {
+        "ref": "ls11-start-b",
+        "slot": 9
+      },
+      {
+        "ref": "ls12-start-c",
+        "slot": 9
+      },
+      {
+        "ref": "ls13-start-part-a",
+        "slot": 10
+      },
+      {
+        "ref": "ls25-start-part-d",
+        "slot": 10
+      },
+      {
+        "ref": "ls26-start-part-e",
+        "slot": 10
+      },
+      {
+        "ref": "ls30-ratio-a",
+        "slot": 11
+      },
+      {
+        "ref": "ls31-ratio-b",
+        "slot": 11
+      },
+      {
+        "ref": "ls32-ratio-c",
+        "slot": 11
+      },
+      {
+        "ref": "ls33-same-a",
+        "slot": 12
+      },
+      {
+        "ref": "ls34-same-b",
+        "slot": 12
+      },
+      {
+        "ref": "ls35-same-c",
+        "slot": 12
+      },
+      {
+        "ref": "ls42-kite-a",
+        "slot": 13
+      },
+      {
+        "ref": "ls43-kite-b",
+        "slot": 13
+      },
+      {
+        "ref": "ls44-kite-c",
+        "slot": 13
       }
     ]
   }
