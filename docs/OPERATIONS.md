@@ -99,11 +99,18 @@ An incident is anything that stops kids from learning or exposes data: the panel
   migration whose name sorts before the newest one already applied. CI builds a fresh database in
   name order and would stay green, so the `checks` job fails a branch whose new migration sorts
   before the newest one on `main` (`tooling/migration-order`). It cannot see a migration that
-  lands on `main` after the branch's last CI run: rebase and let CI run again just before merging
-  (CLAUDE.md, "Architecture rules"). If one slips through, "Deploy test server" turns red on that
-  merge (and a production deploy too); fix it with a new pull request that gives that migration
-  a later name, the one rename of a merged migration that is allowed, since no hosted database
-  holds it (the deploy refused it), and never with `--include-all` (docs/adr/0091). Any other
+  lands on `main` after the branch's last CI run: when `main` gained a migration since then,
+  rebase the pull request and let CI run again before merging (CLAUDE.md, "Architecture rules").
+  If one slips through, "Deploy test server" refuses it and CI on `main`, and on every branch that
+  holds the file, fails with "Migration reached main out of order" until it is renamed. Fix it at
+  once with a pull request that gives the migration a name after the newest one on `main`, content
+  unchanged, and never with `--include-all` (docs/adr/0091). This is the one rename of a merged
+  migration that is allowed, and it is safe because no hosted database holds the old name: the
+  test server refused it, and production deploys only a commit whose CI passed. Check first that
+  the "Deploy test server" run did refuse it: when two merges come close together, one deploy can
+  carry both and apply them in name order. Then the test database holds the old name, and the
+  rename also needs `supabase migration repair` there (old version `reverted`, new one `applied`).
+  The guard reads the last 50 commits of `main`, so do not leave the file standing. Any other
   edit, deletion or rename of a merged migration fails the same check, on `main` too: the hosted
   databases would skip it without a word, so the change goes in a new migration.
 - Order: server first, then the app that depends on it (docs/APP_UPDATES.md, "Release order").
