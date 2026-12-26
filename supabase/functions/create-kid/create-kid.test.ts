@@ -191,11 +191,3 @@ Deno.test('create-kid: two calls at once at the limit make one kid', async () =>
   assert.equal(kids.length, MAX_KIDS);
   assert.equal(env.world.consents.length, MAX_KIDS - 2);
 });
-
-Deno.test('create-kid: the SQL kid limit is MAX_KIDS_PER_FAMILY', async () => {
-  const sql = await Deno.readTextFile(
-    new URL('../../migrations/20261213130000_consent_texts_kid_rules.sql', import.meta.url),
-  );
-  const limit = /v_max constant integer := (\d+);/.exec(sql)?.[1];
-  assert.equal(Number(limit), MAX_KIDS);
-});

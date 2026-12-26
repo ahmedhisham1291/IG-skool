@@ -94,7 +94,7 @@ describe('the outline with the free period off', () => {
 });
 
 describe('the locked kid screen', () => {
-  it('asks the kid to ask the parent, with no price and no purchase control', async () => {
+  it('says the lessons are not included, with no price and no purchase control', async () => {
     await render(
       <LearnView
         title="Hi"
@@ -110,9 +110,9 @@ describe('the locked kid screen', () => {
     expect(screen.queryAllByLabelText(SALES)).toHaveLength(0);
   });
 
-  it('every kid lesson text says ask your parent and names no price or plan', () => {
+  it('no kid lesson text names a price or plan, or hints at who could pay', () => {
     const kidTexts = JSON.stringify(strings.learn);
     expect(kidTexts).not.toMatch(SALES);
-    expect(strings.learn.lockedNotice).toMatch(/ask your parent/i);
+    expect(kidTexts).not.toMatch(/ask (your|a) parent/i);
   });
 });

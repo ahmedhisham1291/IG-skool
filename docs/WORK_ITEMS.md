@@ -413,6 +413,10 @@ Wave 10. Depends on: W33 to W39. Build: no curriculum names in anything users or
 
 Content work for Year 8 ran in its own numbering (lessons 1.1 to 1.4 and the lesson videos, pull requests #45 to #48, #52 and #55); it is listed in docs/STATUS.md.
 
+## W242 to W247 Family accounts and Pro per kid
+
+Decided by the owner on 26 December 2026; ADR 0127. W242: the record, up to 10 kids per parent, no free week. W243: kids an admin adds to their own account or under a parent, and parents invited by an admin. W244: an admin makes a kid Pro. W247 (after W244): an admin disables an account. W245: free lessons and the access rules. W246: seats and the choice of kids on the website, up to the payment provider. Each depends on the one before.
+
 ## Held until after launch
 
-Payment through RevenueCat, video DRM, written answers marked by teachers, and more subjects.
+Video DRM, written answers marked by teachers, and more subjects.

@@ -7,7 +7,6 @@ import { createLogger, reporterFromEnv } from './monitoring.ts';
 import type { Deps, Logger } from './handler.ts';
 import { SupabaseLearningStore } from './supabase_learning.ts';
 import { SupabaseBillingStore } from './supabase_billing.ts';
-import { importTrialMemoryKey } from './trial_memory.ts';
 import { SupabaseWebBillingStore } from './supabase_web_billing.ts';
 import type { WebPaymentEnv } from './env.ts';
 import type { WebPayments } from './web_payment.ts';
@@ -60,7 +59,6 @@ export function liveDeps(): Deps {
     billing: new SupabaseBillingStore(db),
     webBilling: new SupabaseWebBillingStore(db),
     webPayments: webPaymentsFromEnv(env.webPayment),
-    trialMemoryKey: env.trialMemoryKey ? importTrialMemoryKey(env.trialMemoryKey) : null,
     auth: new SupabaseAuthAdmin(db),
     verifyToken: tokenVerifier(db),
     sessions: new SupabaseSessionMinter(

@@ -1,6 +1,6 @@
 # 0085 Payments: one family subscription in three levels, a server free week, one entitlement table
 
-- Status: accepted (built in stages; nothing changes for users until app_settings.free_period is turned off)
+- Status: accepted (built in stages; nothing changes for users until app_settings.free_period is turned off). The free week, who a plan covers, the family limit and where parents pay are replaced by [0127](0127-pro-per-kid-with-seats.md)
 - Date: 2026-12-15
 - Work items: W140 (schema and access), W141 (free week and family limit); later stages follow the design
 

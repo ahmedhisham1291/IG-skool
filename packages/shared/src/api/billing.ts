@@ -1,14 +1,11 @@
-// Payments (docs/adr/0085): the family rules in one place, for billing-state, create-kid and the
-// apps. Pure: the server decides access with can_access_lesson(); this only reads its facts.
+// Payments (docs/adr/0085): the family rules in one place, for billing-state and the apps. Pure: the server decides access with can_access_lesson(); this only reads its facts.
 // While app_settings.free_period is true every answer here is "open" and nothing is required.
 import { z } from 'zod';
 
 /** Pro 3 is the highest level: a family pays for at most 3 kids. */
 export const MAX_PRO_LEVEL = 3;
-/** Free weeks a family gets for life, one per kid profile. */
-export const FREE_WEEKS_PER_FAMILY = 3;
-export const FREE_WEEK_DAYS = 7;
 
+/** `trial` is a free week given before 26 December 2026: it runs to its end, no new one is given (adr 0127). */
 export const KID_ACCESS_KINDS = ['trial', 'pro', 'grant', 'none'] as const;
 export type KidAccessKind = (typeof KID_ACCESS_KINDS)[number];
 
@@ -19,7 +16,6 @@ export const familyKidFacts = z.object({
   id: z.uuid(),
   first_name: z.string().nullable(),
   created_at: timestamp,
-  free_until: timestamp.nullable(),
   access: z.enum(KID_ACCESS_KINDS),
   access_ends_at: timestamp.nullable(),
 });
@@ -28,7 +24,6 @@ export const familyKidFacts = z.object({
 export const familyBillingFacts = z.object({
   free_period: z.boolean(),
   max_kids: z.number().int().min(1),
-  trials_used: z.number().int().min(0).max(FREE_WEEKS_PER_FAMILY),
   subscription: z
     .object({
       level: z.number().int().min(1).max(MAX_PRO_LEVEL),
@@ -56,20 +51,6 @@ export function levelNeeded(kids: number): number | null {
   return kids <= MAX_PRO_LEVEL ? kids : null;
 }
 
-/**
- * create-kid's billing rule (design 5.3): a family on Pro with no free week left must move up
- * before adding a kid. Returns the level needed, or null when the kid may be added. Never while
- * the free period is on.
- */
-export function upgradeRequiredFor(facts: FamilyBillingFacts): number | null {
-  if (facts.free_period) return null;
-  if (facts.trials_used < FREE_WEEKS_PER_FAMILY) return null;
-  const level = liveLevel(facts);
-  if (level === 0) return null;
-  const needed = facts.kids.length + 1;
-  return level < needed ? Math.min(needed, MAX_PRO_LEVEL) : null;
-}
-
 // billing-state ----------------------------------------------------------------------------------
 
 export const billingStateRequest = z.strictObject({});
@@ -93,7 +74,6 @@ export const parentBillingState = z.object({
   pending_level: z.number().int().nullable(),
   /** The level the family's kids need now; null above Pro 3. */
   level_needed: z.number().int().min(0).max(MAX_PRO_LEVEL).nullable(),
-  free_weeks_left: z.number().int().min(0).max(FREE_WEEKS_PER_FAMILY),
   max_kids: z.number().int().min(1),
   kids: z.array(
     z.object({
@@ -101,7 +81,6 @@ export const parentBillingState = z.object({
       first_name: z.string().nullable(),
       access: z.enum(KID_ACCESS_KINDS),
       open: z.boolean(),
-      free_until: timestamp.nullable(),
       access_ends_at: timestamp.nullable(),
     }),
   ),
@@ -127,14 +106,12 @@ export function parentStateFrom(facts: FamilyBillingFacts): ParentBillingState {
     renews_at: sub?.current_period_end ?? null,
     pending_level: sub?.pending_level ?? null,
     level_needed: levelNeeded(facts.kids.length),
-    free_weeks_left: Math.max(0, FREE_WEEKS_PER_FAMILY - facts.trials_used),
     max_kids: facts.max_kids,
     kids: facts.kids.map((k) => ({
       id: k.id,
       first_name: k.first_name,
       access: k.access,
       open: facts.free_period || k.access !== 'none',
-      free_until: k.free_until,
       access_ends_at: k.access_ends_at,
     })),
   };

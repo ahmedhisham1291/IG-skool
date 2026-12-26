@@ -325,9 +325,6 @@ Everything the test project relaxes is strict in production:
 - [ ] Mux on; each Year 8 lesson plays in the production app.
 - [ ] Review switch off: no `REVIEW_ACCOUNT_EMAIL` / `REVIEW_ACCOUNT_CODE` in Edge Functions,
       Secrets, once the stores approved.
-- [ ] No `TRIAL_MEMORY_KEY` in Edge Functions, Secrets, unless the published privacy policy names
-      the 12-month hashes of a deleted family that it makes `delete-family` keep (SETUP.md, step 3a
-      of "Edge Function secrets of the second step").
 - [ ] Legal pages final at https://ig-skool.vercel.app/privacy and `/terms` (no draft notice), and
       the guardian consent text published in the panel, Settings.
 - [ ] Uptime checks on `https://ig-skool.vercel.app/api/health` and

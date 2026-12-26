@@ -123,7 +123,6 @@ Rotate on a schedule (every 12 months), when someone with access leaves, and at 
 | Expo access token | expo.dev, account settings. | `supabase secrets set EXPO_ACCESS_TOKEN=...` | Revoke the old token. |
 | Auth forwarding key | Supabase, Project Settings, API Keys: create a new secret key. | `supabase secrets set AUTH_FORWARDING_KEY=...` | Try a kid sign-in, then delete the old secret key. |
 | Cron secret | Make a long random value. | `supabase secrets set CRON_SECRET=...` and the scheduled jobs that send it. | Run `weekly-report` once by hand to check. |
-| Free-week memory key (`TRIAL_MEMORY_KEY`, only where it is set) | `openssl rand -base64 32`. | `supabase secrets set TRIAL_MEMORY_KEY=...`, and only on a project where it may be set: on production only once the published privacy policy names the 12-month hashes it makes `delete-family` keep (SETUP.md, step 3a of "Edge Function secrets of the second step"). | A new key forgets every remembered family: the hashes made with the old key no longer match, and they stop counting 12 months after they were kept. |
 | Sentry DSN | Sentry, project settings, Client Keys: new key, then disable the old one. | `SENTRY_DSN` on the functions and the web host, `EXPO_PUBLIC_SENTRY_DSN` in EAS. | A DSN is not secret, but rotating it stops events from an old build. |
 
 After a rotation, check the health endpoints and sign in once as an admin and as a parent.

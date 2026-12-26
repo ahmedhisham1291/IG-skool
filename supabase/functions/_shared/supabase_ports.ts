@@ -270,16 +270,6 @@ export class SupabaseAuthAdmin implements AuthAdmin {
     return data.user?.email ?? null;
   }
 
-  async getSignInFacts(id: string) {
-    const { data, error } = await this.db.auth.admin.getUserById(id);
-    failOnAuthError(error, 'auth.getUser');
-    const identities = (data.user?.identities ?? []).map((i) => ({
-      provider: i.provider,
-      subject: String(i.identity_data?.sub ?? i.id),
-    }));
-    return { email: data.user?.email ?? null, identities };
-  }
-
   async inviteTarget(email: string): Promise<InviteTarget | null> {
     const res = await this.db.rpc('invite_target', { p_email: email });
     const row = (check(res, 'invite_target') as InviteTargetRow[] | null)?.[0];

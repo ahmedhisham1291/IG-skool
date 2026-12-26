@@ -20,8 +20,7 @@ Deno.test('billing-state: while the free period is on, every kid is open', async
   assert.equal(parent.body.data?.free_period, true);
   assert.equal(parent.body.data?.level, 0);
   assert.equal(parent.body.data?.level_needed, 2);
-  assert.equal(parent.body.data?.free_weeks_left, 3);
-  assert.equal(parent.body.data?.max_kids, 8);
+  assert.equal(parent.body.data?.max_kids, 10);
   const kids = parent.body.data?.kids as { id: string; open: boolean }[];
   assert.deepEqual(
     kids.map((k) => [k.id, k.open]),
@@ -41,7 +40,13 @@ Deno.test(
     env.world.settings.set('free_period', false);
     const kid = await call(spec, env, KID1, {});
     assert.deepEqual(kid.body.data, { role: 'kid', access: 'ask_parent', ends_at: null });
-    await env.billing.grantFreeWeek(IDS.parent1, IDS.kid1, []);
+    // A free week given before 26 December 2026 still opens lessons until its own end.
+    env.billing.entitlements.push({
+      kidId: IDS.kid1,
+      kind: 'trial',
+      startsAt: env.world.clock.toISOString(),
+      endsAt: new Date(env.world.clock.getTime() + 60_000).toISOString(),
+    });
     const open = await call(spec, env, KID1, {});
     assert.equal(open.body.data?.access, 'open');
     assert.equal(typeof open.body.data?.ends_at, 'string');
@@ -54,7 +59,6 @@ Deno.test(
         ['none', false],
       ],
     );
-    assert.equal(parent.body.data?.free_weeks_left, 2);
   },
 );
 
@@ -96,5 +100,4 @@ Deno.test('billing-state: a repeated call answers the same and writes nothing', 
   const b = await call(spec, env, 'parent1:aal2', {});
   assert.deepEqual(a.body, b.body);
   assert.equal(env.world.auditLog.length, 0);
-  assert.equal(env.billing.trialsUsed.size, 0);
 });

@@ -3,23 +3,18 @@
 // stored in `consents`, linked to the new kid; without it no kid is made. Only the current
 // version of `consent.guardian`, read here, is accepted (adr 0033).
 //
-// Payments (adr 0085): the family limit is the `family.max_kids` setting (8 until the switch).
-// Each of a family's first 3 kids gets a free week, recorded in family_billing, which deleting a
-// kid does not undo; a kid this function undoes gives its week back first (review A-33). A family on Pro with no free week left must move up first
-// (`upgrade_required`); never while the free period is on.
+// The family limit is the `family.max_kids` setting (10, adr 0127). A new kid gets no free week:
+// without Pro it has the free lessons.
 import {
   AppError,
   type FamilyBillingFacts,
   MAX_KIDS_PER_FAMILY,
   kidAuthEmail,
-  upgradeRequiredFor,
 } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { audit } from '../_shared/audit.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import type { BillingStore } from '../_shared/billing_ports.ts';
-import { safeFailure } from '../_shared/log_safe.ts';
-import { callerMemoryHashes } from '../_shared/trial_memory.ts';
 import { input, type output } from './schema.ts';
 
 /** Most kids one family may have while `family.max_kids` is not set (packages/shared). */
@@ -60,9 +55,6 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
 
     const facts = await familyFacts(ctx.billing, caller.id);
     if (isFull(facts)) throw familyFull(facts);
-    const level = upgradeRequiredFor(facts);
-    if (level !== null)
-      throw new AppError('upgrade_required', `billing.upgrade_required: Pro ${level}`);
     if (await store.usernameExists(body.username)) throw new AppError('username_taken');
 
     let created: { id: string } | null;
@@ -84,7 +76,6 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     }
     if (!created) throw new AppError('username_taken');
 
-    let freeUntil: string | null;
     try {
       await store.updateProfile(created.id, { school_year: body.school_year });
       await store.insertConsent({
@@ -92,27 +83,15 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
         kid_id: created.id,
         text_version: body.consent_text_version,
       });
-      freeUntil = await ctx.billing.grantFreeWeek(
-        caller.id,
-        created.id,
-        await callerMemoryHashes(ctx),
-      );
+      await ctx.billing.recomputeFamily(caller.id);
     } catch (error) {
-      // No year, consent or free-week record stored, so no kid either. A grant that committed
-      // and lost its answer is given back first: the kid's deletion would take its trial row
-      // and leave the family's count one higher for life. Nothing to give back is no change.
-      try {
-        await ctx.billing.revokeFreeWeek(caller.id, created.id);
-      } catch (undo) {
-        ctx.log.error('create-kid.free_week_revoke_failed', { ...safeFailure(undo) });
-      }
+      // No year or consent stored, or the family's places not settled, so no kid either.
       await auth.deleteUser(created.id);
       throw error;
     }
     await audit(store, caller, 'kid.create', 'profiles', created.id, {
       consent_text_version: body.consent_text_version,
       school_year: body.school_year,
-      free_week: freeUntil !== null,
     });
     return { kid: { id: created.id, username: body.username, first_name: body.first_name } };
   },

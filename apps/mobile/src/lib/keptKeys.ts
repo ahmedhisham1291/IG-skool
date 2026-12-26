@@ -37,7 +37,7 @@ export const keptKeys = {
   openParts: (owner: string) => `learn-open-${owner}`,
 };
 
-/** The open parts' index keeps at most this many owners: eight kids, each on two pages, and more. */
+/** The open parts' index keeps at most this many owners: ten kids, each on two pages, and more. */
 export const OPEN_PARTS_OWNERS_MAX = 50;
 
 const OWNER_PATTERN = /^(parent-)?[\w-]{1,64}$/;

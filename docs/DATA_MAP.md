@@ -54,13 +54,13 @@ Answer keys and solutions are in `question_keys`, readable by editors and admins
 
 | Data | Where | Why | Kept | Who reads it |
 | --- | --- | --- | --- | --- |
-| Free weeks a family has used (0 to 3) | `family_billing` | Three free weeks per family for life, also after a child is removed | Until the parent is deleted (cascade) | The parent, admin; written by functions only |
+| Free weeks a family used before they were cancelled on 26 December 2026 (0 to 3) | `family_billing` | Old record; nothing writes it any more (adr 0127) | Until the parent is deleted (cascade) | The parent, admin |
 | A kid's access: kind (trial, pro, grant), dates | `entitlements` | Who may open content once `free_period` is off | Until the kid is deleted (cascade) | The kid, the parent, admin; written by functions only |
 | The family's subscription: plan, status, provider and its reference, dates | `subscriptions` | Paid places | Until the parent is deleted (cascade) | The parent, admin; written by functions only |
 | Payment intents: parent, plan, provider, amount, times | `billing_intents` | Binding a purchase to the family | Until the parent is deleted (cascade) | Functions only (service role) |
 | Payments: parent, plan, provider transaction reference, amount, currency, times | `billing_payments` | The family's payment record | Until the parent is deleted (cascade) | The parent, admin; written by functions only |
 | Provider events seen: provider, event id, kind, time (no person) | `billing_events` | A webhook is applied once | No retention yet | Functions only (service role) |
-| Keyed hashes (HMAC-SHA-256 under `TRIAL_MEMORY_KEY`) of a deleted parent's email, Apple or Google account and verified WhatsApp number, with the free weeks used (a family that used none leaves no row) | `trial_memory` | A new account of the same person does not get three more free weeks | Only while `TRIAL_MEMORY_KEY` is set (SETUP.md, step 3a: not on production before the privacy policy names it): 12 months after the deletion; an expired row is removed at the next remembered deletion, not by `prune_old_rows()` | Functions only (service role) |
+| Keyed hashes of a deleted parent's sign-in identities, with the free weeks used | `trial_memory` | Old record; nothing writes or reads it any more (adr 0127) | 12 months after the deletion | Functions only (service role) |
 
 ## Audit log
 
@@ -80,11 +80,7 @@ progress, class membership, attachments, notifications, push tokens and tickets,
 weekly reports, Auth identities, factors and sessions. The functions then remove the users'
 entries from Auth's audit trail, and the files of the kid's attachments are removed by
 storage-cleanup within about 10 minutes. What is kept: `audit_log` entries with ids only (above),
-and rate-limit windows for at most 2 days; and, only while `TRIAL_MEMORY_KEY` is set, the
-`trial_memory` hashes of the parent's email, Apple or Google account and verified WhatsApp number
-for 12 months, with the number of free weeks used and nothing else (Payments, above). Today's
-privacy policy does not name them, so the key stays unset on production until it does (SETUP.md,
-step 3a). The CI test `abuse: delete-family leaves no row...`
+and rate-limit windows for at most 2 days. The CI test `abuse: delete-family leaves no row...`
 checks every uuid column of every table in `public` and `auth` after a deletion.
 
 Backups of the hosted database keep deleted data until they expire (Supabase: 7 days on Pro,
