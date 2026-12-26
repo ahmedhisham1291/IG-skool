@@ -37,6 +37,7 @@ export type ContentState =
   | 'loading'
   | 'subject'
   | 'subject-books'
+  | 'subject-book'
   | 'lesson'
   | 'lesson-placed'
   | 'lesson-loading'
@@ -67,6 +68,8 @@ function Body({ state }: { state: ContentState }) {
       return <SubjectScreen subject={mockSubjectTree} actions={actions} />;
     case 'subject-books':
       return <SubjectScreen subject={mockBooksTree} actions={actions} />;
+    case 'subject-book':
+      return <SubjectScreen subject={mockBooksTree} book="Learner 9" actions={actions} />;
     case 'lesson':
       return (
         <LessonEditorScreen
@@ -153,6 +156,7 @@ export const contentGallery: GalleryEntry[] = [
   galleryEntry('content-loading', () => <GalleryContent state="loading" />),
   galleryEntry('content-subject', () => <GalleryContent state="subject" />),
   galleryEntry('content-subject-books', () => <GalleryContent state="subject-books" />),
+  galleryEntry('content-subject-book', () => <GalleryContent state="subject-book" />),
   galleryEntry('content-lesson', () => <GalleryContent state="lesson" />),
   galleryEntry('content-lesson-placed', () => <GalleryContent state="lesson-placed" />),
   galleryEntry('content-preview', () => <GalleryContent state="preview" />),

@@ -128,6 +128,8 @@ export const states: Shot[] = [
   { name: 'security-phone', path: '/gallery/security', viewport: phone, fullPage: true },
   { name: 'content-loading', path: '/gallery/content-loading' },
   { name: 'content-subject-books', path: '/gallery/content-subject-books' },
+  { name: 'content-subjects-phone', path: '/gallery/content-subjects', viewport: phone },
+  { name: 'content-subject-book-phone', path: '/gallery/content-subject-book', viewport: phone },
   { name: 'content-lesson-placed', path: '/gallery/content-lesson-placed' },
   { name: 'classes-teacher-empty', path: '/gallery/classes-teacher-empty' },
   { name: 'class-progress-empty', path: '/gallery/class-progress-empty' },

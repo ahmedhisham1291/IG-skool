@@ -10,11 +10,13 @@ import { Button } from '@/ui/button';
 import { EmptyState } from '@/ui/empty-state';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
+import { BookTabs } from '../components/book-tabs';
 import { DeleteDialog } from '../components/delete-dialog';
 import { SectionCard } from '../components/section-card';
 import { SortableList } from '../components/sortable-list';
 import { TitleDialog } from '../components/title-dialog';
 import { useContentAction } from '../hooks/use-content-action';
+import { orderWithin } from '../model/books';
 import { contentPaths } from '../model/paths';
 import type { ContentActions, SectionWithLessons, SubjectTree } from '../model/types';
 import { placedCount, seenElsewhere, unitList, unitName, unitsShowing } from '../model/units';
@@ -31,11 +33,13 @@ type DialogState =
 
 interface SubjectScreenProps {
   subject: SubjectTree;
+  /** Show only this book of the subject, one of its own (knownBook); null shows it whole. */
+  book?: string | null;
   actions: Pick<ContentActions, 'create' | 'rename' | 'setPublished' | 'reorder' | 'remove'>;
 }
 
-/** One subject: its sections in order, each with its lessons in order. */
-function SubjectScreen({ subject, actions }: SubjectScreenProps) {
+/** One subject, or one book of it: its sections in order, each with its lessons in order. */
+function SubjectScreen({ subject, book = null, actions }: SubjectScreenProps) {
   const router = useRouter();
   const [dialog, setDialog] = React.useState<DialogState>(null);
   const close = () => setDialog(null);
@@ -46,7 +50,16 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
   const reorder = useContentAction(actions.reorder);
   const remove = useContentAction(actions.remove, { success: t.toasts.deleted });
 
-  const lessonCount = subject.sections.reduce((sum, s) => sum + s.lessons.length, 0);
+  // Kept between renders: the list holds a new order for as long as its items are the same.
+  const sections = React.useMemo(
+    () => (book === null ? subject.sections : subject.sections.filter((s) => s.book === book)),
+    [subject.sections, book],
+  );
+  const { books } = subject;
+  // Only a part of the subject is on screen: the actions of the whole subject are kept off it.
+  const partial = sections.length < subject.sections.length;
+  const year = t.forms.year(subject.schoolYear);
+  const lessonCount = sections.reduce((sum, s) => sum + s.lessons.length, 0);
   const openAddSection = () => setDialog({ type: 'add-section' });
 
   return (
@@ -61,34 +74,49 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
             {t.crumb}
           </Link>
         }
-        title={subject.title}
-        description={t.counts.subjectLine(
-          t.forms.year(subject.schoolYear),
-          t.counts.sections(subject.sections.length),
-          t.counts.lessons(lessonCount),
-          subject.slug,
-        )}
+        title={book ?? subject.title}
+        description={
+          book === null
+            ? t.counts.subjectLine(
+                year,
+                t.counts.sections(sections.length),
+                t.counts.lessons(lessonCount),
+                subject.slug,
+              )
+            : t.subjects.bookLine(subject.title, year, t.counts.chapters(sections.length))
+        }
         actions={
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant="secondary" onClick={() => setDialog({ type: 'edit-subject' })}>
-              {t.subject.edit}
-            </Button>
-            <Button
-              variant="secondary"
-              loading={publish.pending}
-              onClick={() =>
-                void publish.run({ kind: 'subject', id: subject.id, published: !subject.published })
-              }
-            >
-              {subject.published ? t.subject.hide : t.subject.publish}
-            </Button>
+            {partial ? null : (
+              <>
+                <Button variant="secondary" onClick={() => setDialog({ type: 'edit-subject' })}>
+                  {t.subject.edit}
+                </Button>
+                <Button
+                  variant="secondary"
+                  loading={publish.pending}
+                  onClick={() =>
+                    void publish.run({
+                      kind: 'subject',
+                      id: subject.id,
+                      published: !subject.published,
+                    })
+                  }
+                >
+                  {subject.published ? t.subject.hide : t.subject.publish}
+                </Button>
+              </>
+            )}
             <Button onClick={openAddSection}>{t.subject.addSection}</Button>
           </div>
         }
       />
+      {partial || books.length > 1 ? (
+        <BookTabs subjectId={subject.id} books={books} current={book} />
+      ) : null}
       {subject.published ? null : <Notice className="mb-6">{t.subject.hiddenNote}</Notice>}
 
-      {subject.sections.length === 0 ? (
+      {sections.length === 0 ? (
         <EmptyState
           title={t.subject.emptyTitle}
           body={t.subject.emptyBody}
@@ -100,13 +128,19 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
         />
       ) : (
         <SortableList
-          items={subject.sections}
+          items={sections}
           getId={(s) => s.id}
           getLabel={unitName}
           label={t.subject.sectionsLabel}
           className="flex flex-col gap-4"
           onReorder={async (ids) =>
-            (await reorder.run({ kind: 'section', parentId: subject.id, ids }))?.ok ?? false
+            (
+              await reorder.run({
+                kind: 'section',
+                parentId: subject.id,
+                ids: orderWithin(subject.sections, book, ids),
+              })
+            )?.ok ?? false
           }
           renderItem={(section, handle) => (
             <SectionCard
@@ -152,12 +186,15 @@ function SubjectScreen({ subject, actions }: SubjectScreenProps) {
         open={dialog?.type === 'add-section'}
         onOpenChange={(open) => !open && close()}
         heading={t.dialogs.createSection}
-        description={t.dialogs.createSectionBody}
+        description={books.length > 0 ? t.dialogs.createSectionNoBook : t.dialogs.createSectionBody}
         submitLabel={t.subject.addSection}
         pending={create.pending}
-        onSubmit={async ({ title }) =>
-          (await create.run({ kind: 'section', parentId: subject.id, title }))?.ok ?? false
-        }
+        onSubmit={async ({ title }) => {
+          const result = await create.run({ kind: 'section', parentId: subject.id, title });
+          // The new section has no book yet, so a book's screen does not list it.
+          if (result?.ok && book !== null) router.push(contentPaths.subject(subject.id));
+          return result?.ok ?? false;
+        }}
       />
       <TitleDialog
         kind="lesson"

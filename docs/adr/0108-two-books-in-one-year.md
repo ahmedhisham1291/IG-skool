@@ -103,3 +103,18 @@ the main book's unit and its lessons would have gone to the other book.
   dropped in silence; the cost is one failed run for the changed lessons of such a year. A
   lesson whose pack is unchanged sends no request, so a merge that changes no Year 8 lesson
   meets neither case.
+
+## Addendum, 26 December 2026: the panel's content list is by book (W241)
+
+The content list showed subjects, so Learner 9 could not be found behind a second row called
+"Mathematics". The owner asked for Learner 7, Learner 8 and Learner 9 as entries.
+
+- Display only: a subject whose sections have books shows one row per book, and a row opens the
+  subject with `?book=<name>`, checked against the subject's own books (an unknown name shows the
+  whole subject). The order of the books is the apps' own (`booksOf()`, adr 0118). Sections without a book in such a subject keep a row of their own, so nothing is
+  out of reach.
+- Edit, publish, hide, delete and the order still belong to the subject. The row menu names the
+  whole subject, its books share one drag handle, and a book's screen that shows only a part of the
+  subject leaves those actions to the list and to the "Whole subject" tab.
+- The panel does not set a section's book (`books.json` does), so a section added from a book's
+  screen has none, and the screen moves to the whole subject to show it.

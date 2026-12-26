@@ -17,18 +17,24 @@ export const mockSubjects: SubjectSummary[] = [
     slug: 'mathematics',
     schoolYear: 7,
     title: 'Mathematics',
-    published: true,
-    sectionCount: 6,
-    lessonCount: 48,
+    published: false,
+    sectionCount: 16,
+    lessonCount: 118,
+    books: [{ title: 'Learner 7', sectionCount: 16, lessonCount: 118 }],
   },
+  // A year of two books (docs/adr/0108): one subject, a row for each book.
   {
     id: id(2),
-    slug: 'additional-mathematics',
-    schoolYear: 10,
-    title: 'Additional Mathematics',
-    published: false,
-    sectionCount: 2,
-    lessonCount: 9,
+    slug: 'mathematics-year-8',
+    schoolYear: 8,
+    title: 'Mathematics',
+    published: true,
+    sectionCount: 31,
+    lessonCount: 231,
+    books: [
+      { title: 'Learner 8', sectionCount: 16, lessonCount: 122 },
+      { title: 'Learner 9', sectionCount: 15, lessonCount: 109 },
+    ],
   },
   {
     id: id(3),
@@ -36,8 +42,9 @@ export const mockSubjects: SubjectSummary[] = [
     schoolYear: 12,
     title: 'Statistics',
     published: false,
-    sectionCount: 0,
-    lessonCount: 0,
+    sectionCount: 2,
+    lessonCount: 9,
+    books: [],
   },
 ];
 
@@ -47,6 +54,7 @@ export const mockSubjectTree: SubjectTree = {
   schoolYear: 7,
   title: 'Mathematics',
   published: true,
+  books: [],
   sections: [
     {
       id: id(10),
@@ -186,6 +194,10 @@ export const mockBooksTree: SubjectTree = {
   schoolYear: 8,
   title: 'Mathematics',
   published: true,
+  books: [
+    { title: 'Learner 8', sectionCount: 2, lessonCount: 3 },
+    { title: 'Learner 9', sectionCount: 2, lessonCount: 1 },
+  ],
   sections: [
     {
       ...l8Fractions,

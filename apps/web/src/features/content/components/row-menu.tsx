@@ -28,7 +28,7 @@ function RowMenu({ label, items }: { label: string; items: RowMenuItem[] }) {
           align="end"
           sideOffset={4}
           className={cn(
-            'z-50 min-w-[200px] rounded-control border border-line bg-surface p-2 shadow-float',
+            'z-50 max-w-[320px] min-w-[200px] rounded-control border border-line bg-surface p-2 shadow-float',
             'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
           )}
         >
@@ -37,8 +37,7 @@ function RowMenu({ label, items }: { label: string; items: RowMenuItem[] }) {
               key={item.label}
               onSelect={item.onSelect}
               className={cn(
-                'flex min-h-11 cursor-pointer flex-col justify-center rounded-[10px] px-3 outline-none type-body data-[highlighted]:bg-fill',
-                item.hint ? 'max-w-[320px] py-2' : '',
+                'flex min-h-11 cursor-pointer flex-col justify-center rounded-[10px] px-3 py-2 outline-none type-body data-[highlighted]:bg-fill',
                 item.danger ? 'text-danger' : 'text-ink',
               )}
             >

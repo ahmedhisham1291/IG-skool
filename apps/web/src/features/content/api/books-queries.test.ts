@@ -6,16 +6,20 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('server-only', () => ({}));
 
 let row: unknown = null;
+let rows: unknown[] = [];
 const chain = {
   select: () => chain,
   eq: () => chain,
+  // listSubjects orders by position, then by age: the second call ends its chain.
+  order: (column: string): unknown =>
+    column === 'created_at' ? Promise.resolve({ data: rows, error: null }) : chain,
   maybeSingle: async () => ({ data: row, error: null }),
 };
 vi.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: async () => ({ from: () => chain }),
 }));
 
-const { getLesson, getSubjectTree } = await import('./queries');
+const { getLesson, getSubjectTree, listSubjects } = await import('./queries');
 
 const lesson = (id: string, position: number, placedIn: string[] = []) => ({
   id,
@@ -50,6 +54,26 @@ const subject = (sections: unknown[]) => ({
   sections,
 });
 
+describe('listSubjects', () => {
+  it("brings each subject's books in the order the apps show them, with their counts", async () => {
+    rows = [
+      subject([
+        unit('l9-fractions', 'Fractions', 'Learner 9', 100, [lesson('a', 1)]),
+        unit('l8-graphs', 'Graphs', 'Learner 8', 2),
+        unit('l8-fractions', 'Fractions', 'Learner 8', 1, [lesson('b', 1), lesson('c', 2)]),
+      ]),
+      subject([unit('number', 'Number', null, 1, [lesson('d', 1)])]),
+    ];
+    const [books, plain] = await listSubjects();
+    expect(books).toMatchObject({ sectionCount: 3, lessonCount: 3 });
+    expect(books?.books).toEqual([
+      { title: 'Learner 8', sectionCount: 2, lessonCount: 2 },
+      { title: 'Learner 9', sectionCount: 1, lessonCount: 1 },
+    ]);
+    expect(plain).toMatchObject({ sectionCount: 1, lessonCount: 1, books: [] });
+  });
+});
+
 describe('getSubjectTree', () => {
   it("brings each unit's book and each lesson's other units, a book's units together", async () => {
     row = subject([
@@ -70,6 +94,10 @@ describe('getSubjectTree', () => {
       ['Learner 8', 'Ratio'],
       ['Learner 9', 'Fractions'],
       ['Learner 9', 'Graphs'],
+    ]);
+    expect(tree?.books.map((b) => [b.title, b.sectionCount])).toEqual([
+      ['Learner 8', 3],
+      ['Learner 9', 2],
     ]);
     const [placed, plain] = tree?.sections[0]?.lessons ?? [];
     expect(placed?.alsoIn).toEqual([

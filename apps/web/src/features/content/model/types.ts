@@ -15,6 +15,13 @@ import type {
 export type LessonStatus = Database['public']['Enums']['lesson_status'];
 export type VideoStatus = Database['public']['Enums']['video_status'];
 
+/** A book of a subject (docs/adr/0108), with its chapters (sections) and their own lessons. */
+export interface SubjectBook {
+  title: string;
+  sectionCount: number;
+  lessonCount: number;
+}
+
 export interface SubjectSummary {
   id: string;
   slug: string;
@@ -24,6 +31,8 @@ export interface SubjectSummary {
   published: boolean;
   sectionCount: number;
   lessonCount: number;
+  /** In the order the apps show them (docs/adr/0118); empty in a year without books. */
+  books: SubjectBook[];
 }
 
 /** A unit (section) as other places name it: its title and its book (docs/adr/0108). */
@@ -78,6 +87,8 @@ export interface SubjectTree {
   /** 7 to 12 (adr 0033). */
   schoolYear: number;
   published: boolean;
+  /** Empty in a year without books. */
+  books: SubjectBook[];
   sections: SectionWithLessons[];
 }
 
