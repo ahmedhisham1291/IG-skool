@@ -45,7 +45,7 @@ function SubjectItem({ subject, handle, onEdit, onTogglePublished, onDelete }: S
   return (
     <div className="divide-y divide-line">
       {subjectRows(subject).map((row, index) => (
-        <div key={row.key} className="flex min-h-18 items-center gap-3 py-3 pr-3 pl-2 sm:gap-4">
+        <div key={row.key} className="flex min-h-18 items-center gap-2 py-3 pr-3 pl-2 sm:gap-4">
           {index === 0 ? handle : <span className="size-11 shrink-0" aria-hidden />}
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <Link
