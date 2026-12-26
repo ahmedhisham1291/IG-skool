@@ -1,10 +1,10 @@
 # App Store checklist (iPhone)
 
-Every field App Store Connect asks for before "Submit for review", in the order the pages show them, with the value to paste or the answer to choose. The app record already exists (App Store Connect app id 6847022331) and build 0.1.0 (1) is on TestFlight.
+Every field App Store Connect asks for before "Submit for review", in the order the pages show them, with the value to paste or the answer to choose. The app record already exists (App Store Connect app id 6847022331) and the 0.1.0 builds on TestFlight are test builds; the store gets a production build of version 1.0.0.
 
 Apple's rules were checked on Apple's own pages on **14 December 2026** (list at the end). Apple changes these pages; if a field below no longer matches what you see, follow the page and tell the team.
 
-Launch configuration this checklist is written for: no WhatsApp codes (the Twilio variables are not set), so parents use an authenticator app as their second step; the privacy policy and terms at `/privacy` and `/terms` are the launch texts; published lessons are Year 8 only (Year 8 units, each lesson with a video, notes and a quiz; a chapter's exam opens when its lessons are completed; more lessons are published as they are finished).
+Launch configuration this checklist is written for: no WhatsApp codes (the Twilio variables are not set), so parents use an authenticator app as their second step; the privacy policy and terms at `/privacy` and `/terms` are the launch texts; the published lessons are two books, for Years 8 and 9 (finished lessons have notes and a quiz, some also a video and a lab, others are marked Coming soon; a chapter's exam opens when its lessons are completed; more lessons are published as they are finished). The Year 7 book and the Apple and Google sign-in buttons are hidden (docs/adr/0125).
 
 ## Needs the owner
 
@@ -24,7 +24,7 @@ Publisher details (given by you): name **vehiclecoders**, email **info@vehicleco
 
 - [ ] In the production Supabase project: `SECOND_STEP_KEY` is set (without it parents have no second step and cannot sign in), and the review switch secrets `REVIEW_ACCOUNT_EMAIL` and `REVIEW_ACCOUNT_CODE` are set (docs/SETUP.md, "Release"). The Twilio variables stay unset.
 - [ ] The review family exists and you walked the reviewer's path once (docs/RELEASE.md, step 7, and "Review account" below).
-- [ ] Sign in with Apple and Google work in the production app (docs/SETUP.md, "Sign-in settings"): the reviewer sees both buttons on the iPhone sign-up screen and may try them.
+- [ ] The iPhone sign-up screen shows email and password only, no Apple or Google button (Guideline 4.8 then asks for nothing). If you turn them on later, set up and try both first (docs/adr/0125).
 - [ ] The web panel is online and `/privacy` and `/terms` open, with the publisher details filled in.
 - [ ] iPad is supported (section 9): upload the `ipad-13/` set.
 - [ ] Compare the texts you paste (`store/listing.md`, `store/review-notes.md`) with the production panel (Content) before pasting: they must name only what is published there.
@@ -106,7 +106,7 @@ Not collected at launch: phone number (only collected when WhatsApp codes are sw
 
 Where this comes from: docs/DATA_MAP.md, the app's code (`apps/mobile/src/lib/deviceId.ts`, `observe.ts`, `monitoring.ts`), docs/store/families-audit.md and Expo's declaration for its update service (https://docs.expo.dev/eas-update/store-privacy-declarations/: device id, crash data). Device ID is answered "linked" because our own copy is tied to the child's account; Apple's form takes one answer per type. The Google Play answers are in docs/store/play-console.md.
 
-## 5. Version page ("iOS App", version 0.1.0)
+## 5. Version page ("iOS App", version 1.0.0)
 
 | Field | What to enter |
 | --- | --- |
@@ -116,7 +116,7 @@ Where this comes from: docs/DATA_MAP.md, the app's code (`apps/mobile/src/lib/de
 | Keywords (100 bytes at most) | listing.md, "App Store keywords" |
 | Support URL | `https://ig-skool.vercel.app/privacy#contact` (needs the owner, item 2). Apple requires that it leads to contact details: the privacy page's "Contact" section with info@vehiclecoders.com. |
 | Marketing URL (optional) | Leave empty (needs the owner, item 2) |
-| Version | 0.1.0 (from the build) |
+| Version | 1.0.0 (from the build) |
 | Copyright | `2026 vehiclecoders` (needs the owner, item 3) |
 | Routing app coverage file | None |
 | Build | Section 7 |
@@ -141,7 +141,7 @@ So: set the two secrets **before** you sign up the review account, then sign up 
 
 ## 7. Build
 
-- Choose the TestFlight build. Build 0.1.0 (1) supports iPad (section 9).
+- Choose the newest production build, version 1.0.0. Never choose a 0.1.0 build: they talk to the test server.
 - Export compliance: already answered in the build. `apps/mobile/app.config.ts` sets `ios.config.usesNonExemptEncryption: false`, which Expo writes as `ITSAppUsesNonExemptEncryption` = NO in the app's Info.plist, so the question does not appear for each build. This is truthful: the app uses only the encryption built into iOS (HTTPS) and standard hashing; it has no encryption of its own. If App Store Connect still asks, answer: uses encryption: Yes; exempt: Yes, "only standard encryption within Apple's operating system".
 
 ## 8. Submit

@@ -693,7 +693,8 @@ export const strings = {
       username: 'Username',
       usernameHint: '3 to 30 lowercase letters, digits, dots or underscores.',
       schoolYear: 'School year',
-      schoolYearHint: 'You can change it later. Every child can open the books of every year.',
+      schoolYearHint:
+        'You can change it later. Every child can open every book, whatever their year.',
       year: (year: number) => `Year ${year}`,
       add: 'Add child',
       editTitle: 'Edit details',

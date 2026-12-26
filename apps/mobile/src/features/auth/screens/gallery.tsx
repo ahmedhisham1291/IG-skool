@@ -168,8 +168,27 @@ export const authGallery: GalleryEntry[] = [
         error={null}
         onSignIn={noop}
         onBack={noop}
-        showApple
         initial={{ email: SAMPLE_EMAIL, password: SAMPLE_PASSPHRASE }}
+        legalPages={['privacy', 'terms']}
+        onLegal={noop}
+      />
+    ),
+  },
+  {
+    id: 'sign-up-providers',
+    title: 'Create a parent account, with Apple and Google sign-in set up',
+    group: g,
+    render: () => (
+      <SignUpView
+        onSubmit={noop}
+        onProvider={noop}
+        submitting={false}
+        providerBusy={null}
+        error={null}
+        onSignIn={noop}
+        onBack={noop}
+        showApple
+        showGoogle
         legalPages={['privacy', 'terms']}
         onLegal={noop}
       />

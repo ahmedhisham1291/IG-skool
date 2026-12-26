@@ -75,7 +75,7 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
     name,
     slug: 'ig-skool',
     scheme: 'igskool',
-    version: '0.1.0',
+    version: '1.0.0',
     orientation: 'portrait',
     userInterfaceStyle: 'light',
     icon: './assets/images/icon.png',

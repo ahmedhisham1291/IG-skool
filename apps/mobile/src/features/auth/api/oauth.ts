@@ -2,9 +2,10 @@
 // back to the app's scheme; only that exact URL is accepted (deep links are validated).
 import { AppError } from '@ig-skool/shared';
 import * as WebBrowser from 'expo-web-browser';
+import type { SignInProvider } from '@/lib/env';
 import { client, unwrap } from './client';
 
-export type OAuthProvider = 'apple' | 'google';
+export type OAuthProvider = SignInProvider;
 
 export const OAUTH_REDIRECT = 'igskool://auth/callback';
 

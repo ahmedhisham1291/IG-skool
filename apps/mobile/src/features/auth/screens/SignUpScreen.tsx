@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Controller, useWatch } from 'react-hook-form';
 import { Platform, StyleSheet, View } from 'react-native';
+import { env } from '@/lib/env';
 import { legalPages, openLegalPage, type LegalPage } from '@/lib/legal';
 import { strings } from '@/strings';
 import { Button, Input, Notice, PasswordInput, Screen, Text, space } from '@/ui';
@@ -14,6 +15,7 @@ import { useOAuthSignIn, useSignUp } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
 import type { OAuthProvider } from '../api/oauth';
 import { meterLevel } from '../model/password';
+import { offeredProviders } from '../model/providers';
 import { ROUTES } from '../model/route';
 import { signUpSchema, type SignUpValues } from '../model/schemas';
 
@@ -26,8 +28,9 @@ export interface SignUpViewProps {
   error: string | null;
   onSignIn: () => void;
   onBack?: () => void;
-  /** Apple sign-in is offered on iOS (App Store rule) and hidden on Android. */
-  showApple: boolean;
+  /** Apple and Google sign-in, shown only where they are offered (model/providers.ts). */
+  showApple?: boolean;
+  showGoogle?: boolean;
   initial?: Partial<SignUpValues>;
   validateOnMount?: boolean;
   /** The Turnstile widget while Turnstile is on (W24). */
@@ -104,25 +107,31 @@ export function SignUpView(props: SignUpViewProps) {
           disabled={busy || props.captchaReady === false}
         />
       </View>
-      <OrDivider label={words.or} />
-      <View style={styles.providers}>
-        {props.showApple ? (
-          <Button
-            label={words.apple}
-            variant="secondary"
-            onPress={() => props.onProvider('apple')}
-            loading={props.providerBusy === 'apple'}
-            disabled={busy}
-          />
-        ) : null}
-        <Button
-          label={words.google}
-          variant="secondary"
-          onPress={() => props.onProvider('google')}
-          loading={props.providerBusy === 'google'}
-          disabled={busy}
-        />
-      </View>
+      {props.showApple || props.showGoogle ? (
+        <>
+          <OrDivider label={words.or} />
+          <View style={styles.providers}>
+            {props.showApple ? (
+              <Button
+                label={words.apple}
+                variant="secondary"
+                onPress={() => props.onProvider('apple')}
+                loading={props.providerBusy === 'apple'}
+                disabled={busy}
+              />
+            ) : null}
+            {props.showGoogle ? (
+              <Button
+                label={words.google}
+                variant="secondary"
+                onPress={() => props.onProvider('google')}
+                loading={props.providerBusy === 'google'}
+                disabled={busy}
+              />
+            ) : null}
+          </View>
+        </>
+      ) : null}
       <Text variant="caption" tone="textMuted">
         {words.terms}
       </Text>
@@ -172,7 +181,7 @@ export function SignUpScreen() {
       error={error ? authMessage(error) : null}
       onSignIn={() => router.replace(ROUTES.signIn)}
       onBack={router.canGoBack() ? () => router.back() : undefined}
-      showApple={Platform.OS !== 'android'}
+      {...offeredProviders(env.signInProviders, Platform.OS)}
       captcha={<CaptchaView captcha={captcha} />}
       captchaReady={captcha.ready}
       legalPages={legalPages()}

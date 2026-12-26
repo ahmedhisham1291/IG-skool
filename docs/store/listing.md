@@ -4,7 +4,7 @@ Texts for the App Store and Google Play. Plain and honest: every line describes 
 
 Publisher: vehiclecoders, Giza, Egypt, info@vehiclecoders.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
 
-What is published: Year 8 units, and more Year 8 lessons are added as they are finished ("Publish lessons to production" publishes everything under `content/`). Each lesson has a video with captions in the picture, notes and a quiz, and most have an interactive lab; the exam belongs to the chapter: a chapter may end with a timed chapter exam that opens when the chapter's lessons are completed. The app can hold Years 7 to 12, but the texts below promise only what is published; update the "Lessons today" line and the name when other years are published. Adults' second step at launch is an authenticator app (no WhatsApp codes until Twilio is set up).
+What is published: two books, for Years 8 and 9 (the Year 7 book is hidden until it has more lessons, docs/adr/0125). Finished lessons have notes and a quiz; only some have a video or an interactive lab yet, and lessons still being made are shown as "Coming soon", so the texts never promise a video or a lab in every lesson. A chapter may end with a timed chapter exam that opens when its lessons are completed. The app can hold Years 7 to 12, but the texts below promise only what is published; update the "Lessons today" line when other books are published. Adults' second step at launch is an authenticator app (no WhatsApp codes until Twilio is set up).
 
 No exam board, curriculum body or syllabus is named anywhere in the listing, the keywords, the screenshots or the review notes (owner's decision, W40): the text describes what the app does, and the "independent study aid" line says it is not affiliated with anyone. Do not add words such as "official" or "approved".
 
@@ -27,31 +27,30 @@ Countries: **Egypt only** on both stores at launch.
 
 ## App Store promotional text (170 at most)
 
-`Watch a short lesson, try its interactive lab, practise with a quiz that explains every answer, then sit a timed exam. Parents follow each child's progress.` (156)
+`Read clear notes, practise with quizzes that explain every answer, watch lesson videos and sit timed chapter exams. Parents follow each child's progress.` (153)
 
 ## Full description (App Store and Google Play, 4000 at most)
 
 ```
 IG-Skool helps students learn maths, one lesson at a time. Every child can open every published lesson, whatever their school year.
 
-Lessons today: Year 8 maths, unit by unit, with more lessons added as they are ready.
+Lessons today: two maths books for Years 8 and 9, chapter by chapter. Lessons that are still being made are marked Coming soon.
 
-Each lesson has:
-- a short video with captions
+A lesson can have:
 - notes with the maths set clearly
-- in most lessons, an interactive lab to try the ideas step by step
 - a quiz you can try as often as you like, with feedback and a worked solution after every answer
+- a short video with captions
+- an interactive lab to try the ideas step by step
+
+Some chapters also have recap videos.
 
 A chapter can end with a timed chapter exam, which opens once all of the chapter's lessons are completed. It is marked as soon as you submit, with the solutions afterwards.
 
 Progress you can see
-Every lesson and section shows how far you have come. A lesson is complete when you have watched its video and handed in its quiz. Your best quiz result is your grade for the lesson, and your best chapter exam result is your grade for the chapter.
+Every lesson and section shows how far you have come. A lesson is complete when you have watched its video, if it has one, and handed in its quiz. Your best quiz result is your grade for the lesson, and your best chapter exam result is your grade for the chapter.
 
 For parents
 A parent creates the family account and adds each child with a username, a first name and their school year; children need no email, phone number or password. A child signs in with a one-time code from the parent's app, on one phone at a time. In the parent's area you see each child's progress, grades and exam answers. Adults sign in with two steps, using an authenticator app.
-
-For teachers
-Teachers invited to IG-Skool see the children in their classes, their progress and their exam results, and can add files and links to a lesson.
 
 Private by design
 No advertising and no tracking. A child's account holds only a username, a first name and a school year. You can delete the whole family account, with all its data, from Settings in the app.
@@ -79,7 +78,7 @@ Do not add other companies', exam boards' or apps' names (App Review Guideline 2
 First release:
 
 ```
-First release of IG-Skool: Year 8 maths lessons with video, notes, labs, quizzes with worked solutions and timed exams, progress and grades, and a parent area with two-step sign-in.
+First release of IG-Skool: maths lessons for Years 8 and 9 with notes, quizzes with worked solutions, videos, labs and timed chapter exams, plus a parent area with two-step sign-in.
 ```
 
 Later releases: one or two plain sentences on what changed for the user, for example "Lessons now remember where you stopped in the video." No marketing words, no emoji.
@@ -99,8 +98,8 @@ The app runs on phones and tablets (owner's decision, 16 December 2026; docs/adr
 | Google Play, phone | Yes, 2 to 8 | PNG or JPEG up to 8 MB, each side 320 to 3,840 px, 9:16 or 16:9 | `android/phone/` | 1080 x 1920 |
 | Google Play, 7-inch tablet | Optional, needed to be featured on tablets | at least 4 recommended, each side 1,080 to 7,680 px, 9:16 or 16:9 | `android/tablet-7/` | 1224 x 2176 |
 | Google Play, 10-inch tablet | Optional, as above | as above | `android/tablet-10/` | 1620 x 2880 |
-| Google Play, feature graphic | Yes | 1024 x 500, JPEG or 24-bit PNG, no alpha | not made yet | |
+| Google Play, feature graphic | Yes | 1024 x 500, JPEG or 24-bit PNG, no alpha | `graphics/play-feature-graphic.png` (the store icon is `graphics/play-icon-512.png`) | 1024 x 500 |
 
 Sources: Apple, https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications ("required if the app runs on iPad: 13-inch display"); Google, https://support.google.com/googleplay/android-developer/answer/1078870. The iPhone 6.3-inch pictures are taller than 2:1, so use the `android/phone/` set on Google Play, not the iPhone set.
 
-Order in every folder: 01 learn home, 02 lesson with video and notes, 03 quiz answer, 04 exam question, 05 lab, 06 a parent's view of a child (app-store-checklist.md, section 9). The feature graphic (ink background with the arc mark from `apps/mobile/assets/images/icon.svg`) is still to be made.
+Order in every folder: 01 learn home, 02 lesson with video and notes, 03 quiz answer, 04 exam question, 05 lab, 06 a parent's view of a child (app-store-checklist.md, section 9).
