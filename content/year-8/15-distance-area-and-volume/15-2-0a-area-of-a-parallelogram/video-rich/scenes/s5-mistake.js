@@ -28,8 +28,8 @@
         tSo = S.said('So no sloping');
       const { b, h, lean, slope } = Ct;
       let s = Gd.tarmac();
-      const kA = 1 - W.fadeIn(t, m2 - 0.4, 0.3),
-        kB = W.fadeIn(t, m2, 0.4);
+      const kA = 1 - W.fadeIn(t, m2 + 1.7, 0.3),
+        kB = W.fadeIn(t, m2 + 2, 0.4);
       const L = (a, x, y, text, size, col = W.INK, out) =>
         ink(t, a, x, y, text, { ...J(size, col), out });
       if (kA > 0) {

@@ -58,7 +58,7 @@
         [tHad, P('present', 'worried', -20)],
         [tHow, P('think', 'thinking', -20)],
       ]);
-      s += HUD.timedPill(t, 1240, 860, `${Ct.b} × ${Ct.slope} = ${Wr.slope}?`, tFifty, {
+      s += HUD.timedPill(t, 1268, 860, `${Ct.b} × ${Ct.slope} = ${Wr.slope} m²?`, tFifty, {
         size: 56,
         out: tHow - 0.2,
       });

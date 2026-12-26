@@ -30,8 +30,8 @@
         tChk = S.said('Check'),
         tGood = S.said('Good', tChk);
       let s = Board.board(t, { label: 'With me' });
-      const kA = 1 - W.fadeIn(t, n2 - 0.35, 0.3),
-        kB = W.fadeIn(t, n2, 0.4);
+      const kA = 1 - W.fadeIn(t, n2 + 1.7, 0.3),
+        kB = W.fadeIn(t, n2 + 2, 0.4);
       const X = 1080;
       const L = (a, y, text, size = 76, col = W.INK, x = X) => ink(t, a, x, y, text, J(size, col));
       const line = `<path d="M 1010 120 V 900" stroke="${W.LINE}" stroke-width="4"/>`;
@@ -75,8 +75,8 @@
         a += L(tEq, 330, `${Gn.area} = b × ${Gn.h}`, 88);
         a += L(tDiv, 470, `b = ${Gn.area} ÷ ${Gn.h}`, 88, W.SKY_D);
         a += L(tAns, 630, `b = ${Gn.b} m`, 108, W.GREEN_D);
-        a += L(tChk, 780, `Check: ${Gn.b} × ${Gn.h} = ${Gn.area}`, 64, W.INK2);
-        a += L(tGood, 780, '✓', 72, W.GREEN_D, 1740);
+        a += L(tChk, 780, `Check: ${Gn.b} × ${Gn.h} = ${Gn.area} m²`, 60, W.INK2);
+        a += L(tGood, 780, '✓', 66, W.GREEN_D, 1776);
         s += `<g opacity="${kB.toFixed(3)}">${a}</g>`;
       }
       return s;

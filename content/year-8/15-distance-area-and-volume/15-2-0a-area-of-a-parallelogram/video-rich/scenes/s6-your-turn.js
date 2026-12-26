@@ -125,8 +125,8 @@
       s +=
         w(b1 + 0.4, 1, 780, `b = ${B.area} ÷ ${B.h}`) +
         w(b2, 1, 870, `b = ${B.b} m`, W.GREEN_D, 72);
-      s += w(c1, 2, 690, `P: ${C.p.b} × ${C.p.h} = ${C.p.area}`, W.SKY_D);
-      s += w(c2, 2, 780, `Q: ${C.q.b} × ${C.q.h} = ${C.q.area}`, W.BRASS_D);
+      s += w(c1, 2, 690, `P: ${C.p.b} × ${C.p.h} = ${C.p.area} cm²`, W.SKY_D, 52);
+      s += w(c2, 2, 780, `Q: ${C.q.b} × ${C.q.h} = ${C.q.area} cm²`, W.BRASS_D, 52);
       s += w(c3, 2, 870, `Q, by ${C.more} cm²`, W.GREEN_D, 72);
       s += HUD.pauseCard(t, tPause, 5, 960, 740);
       return s;

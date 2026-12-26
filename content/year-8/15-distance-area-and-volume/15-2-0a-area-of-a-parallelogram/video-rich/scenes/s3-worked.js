@@ -49,7 +49,7 @@
       if (push > 0)
         s += Gd.label(t, tPush + 0.3, F.X(k) + 90, F.Y(h) - 60, 'push  →', 'brass', 48, tBase);
       s += Gd.card(1, 400);
-      const go = 1 - W.fadeIn(t, tPush - 0.3, 0.3);
+      const go = 1 - W.fadeIn(t, tPush + 1.7, 0.3);
       const L = (a, y, text, size = 66, col = W.INK) => ink(t, a, 120, y, text, J(size, col));
       if (go > 0) {
         let a = ink(t, tWhat, 120, 118, 'What is the area?', J(58, W.INK2));
@@ -74,7 +74,7 @@
       }
       const mid = (a, y, text, size, col) =>
         ink(t, a, 960, y, text, { anchor: 'middle', ...J(size, col) });
-      s += mid(tPush, 120, 'Push the top along: it leans more', 62, W.INK2);
+      s += mid(tPush + 2, 120, 'Push the top along: it leans more', 62, W.INK2);
       s += ink(t, tBase, 330, 236, `Same base: ${b} m`, J(66));
       s += ink(t, tHt, 1010, 236, `Same height: ${h} m`, J(66));
       s += mid(tStill, 364, `Same area: ${b} × ${h} = ${Ct.area} m²`, 86, W.GREEN_D);
