@@ -106,7 +106,7 @@
       const L = (a, y, text, size, col = W.INK, out) =>
         ink(t, a, x, y, text, { ...J(size, col), out });
       const o1 = tArea - 0.2,
-        o2 = tRule - 0.2;
+        o2 = tRule + 1.8;
       s += L(tFront, 150, 'The same triangle', 74, W.INK, o1);
       s += L(tFront, 240, 'all the way along', 74, W.INK, o1);
       s += L(tPrism, 420, 'A prism', 110, W.SKY_D, o1);
@@ -120,8 +120,10 @@
       s += L(tSl, 570, `${area} m³`, 86, W.GREEN_D, o2);
       s += L(tFour, 690, `${l} slices`, 60, W.INK2, o2);
       s += L(tMul, 800, `${area} × ${l} = ${Tn.volume} m³`, 92, W.GREEN_D, o2);
-      s += L(tRule, 170, 'Volume of a prism', 78, W.INK2);
-      s += L(tV, 340, 'area of', 86, W.BRASS_D) + L(tV, 440, 'cross-section', 86, W.BRASS_D);
+      s += L(o2 + 0.3, 170, 'Volume of a prism', 78, W.INK2);
+      s +=
+        L(o2 + 0.3, 340, 'area of', 86, W.BRASS_D) +
+        L(o2 + 0.3, 440, 'cross-section', 86, W.BRASS_D);
       s += L(tV + 2, 570, '× length', 98, W.SKY_D);
       s += L(tV + 2.6, 760, `${area} × ${l} = ${Tn.volume} m³`, 88, W.GREEN_D);
       return s;

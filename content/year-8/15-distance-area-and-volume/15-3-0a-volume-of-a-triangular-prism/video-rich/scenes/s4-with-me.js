@@ -27,8 +27,8 @@
         tDiv = S.said('So divide'),
         tSix = S.said('The trough holds');
       let s = Board.board(t, { label: 'With me' });
-      const kA = 1 - W.fadeIn(t, n2 - 0.35, 0.3),
-        kB = W.fadeIn(t, n2, 0.4);
+      const kA = 1 - W.fadeIn(t, n2 + 1.7, 0.3),
+        kB = W.fadeIn(t, n2 + 2, 0.4);
       const X = 1040;
       const L = (at, y, text, size = 70, col = W.INK, x = X, out) =>
         ink(t, at, x, y, text, { ...J(size, col), out });

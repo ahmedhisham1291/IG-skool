@@ -25,8 +25,8 @@
       const F = Camp.frame(90, 800, 170);
       let s = Camp.land(t, 400);
       s += Camp.tent(F, Tn);
-      const kA = 1 - W.fadeIn(t, m2 + 0.2, 0.3),
-        kB = W.fadeIn(t, m2 + 0.5, 0.4);
+      const kA = 1 - W.fadeIn(t, m2 + 1.9, 0.3),
+        kB = W.fadeIn(t, m2 + 2.2, 0.4);
       s += Camp.label(t, 0.4, F, [b / 2, 0], 0, 48, `${b} m`, 'plain', 54);
       s += Camp.label(t, 0.4, F, [b, 0, l / 2], 84, 56, `${l} m`, 'plain', 54);
       const x = 1130;
@@ -104,7 +104,7 @@
         x: 1022,
         y: 945,
         h: 190,
-        a: m2 + 0.5,
+        a: m2 + 2.2,
         out: tBut,
       });
       return s;
