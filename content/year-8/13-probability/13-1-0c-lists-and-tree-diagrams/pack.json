@@ -1,0 +1,1092 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Lists and tree diagrams",
+    "summary": "List all the outcomes in order, or draw a tree diagram, and find probabilities.",
+    "notes_md": "## Remember\n\nA list or a tree diagram shows all the outcomes. When they are equally likely:\n\n$$P(\\text{event}) = \\frac{\\text{number of outcomes in the event}}{\\text{number of all outcomes}}$$\n\n## Key points\n\n- List in order: start with each letter or digit in turn.\n- Tree diagram: draw a branch for each side of the first coin, then divide again for the next coin.\n- Follow each path to its end to read one outcome.\n- HT and TH are two different outcomes.\n\n## Example\n\nCards $1$, $4$ and $6$ make $146$, $164$, $416$, $461$, $614$ and $641$. Four are even, so ${P(\\text{even}) = \\frac{4}{6} = \\frac{2}{3}}$.\n\n## Watch out\n\nTwo coins have $4$ outcomes, not $3$: a head and a tail can happen in two ways.",
+    "mistakes": [
+      {
+        "wrong_md": "Two coins have $3$ outcomes: two heads, two tails, or one of each.",
+        "why_md": "One of each can happen in two ways: HT and TH.",
+        "right_md": "There are $4$ outcomes: HH, HT, TH and TT."
+      },
+      {
+        "wrong_md": "The cards $2$, $5$ and $9$ make $5$ numbers: $259$, $295$, $529$, $592$ and $925$.",
+        "why_md": "$952$ is missing. List the numbers with each digit first in turn.",
+        "right_md": "There are $6$ numbers: $259$, $295$, $529$, $592$, $925$ and $952$."
+      },
+      {
+        "wrong_md": "Two of the cards $2$, $5$ and $9$ can make $55$.",
+        "why_md": "There is only one card with a $5$, so it cannot be used twice.",
+        "right_md": "There are $6$ numbers: $25$, $29$, $52$, $59$, $92$ and $95$."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "lt01-list-coins",
+      "type": "mcq",
+      "stem_md": "Two fair coins are thrown. Which list shows all the possible outcomes?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "HH, HT, TT"
+        },
+        {
+          "id": "b",
+          "text_md": "HH, TT"
+        },
+        {
+          "id": "c",
+          "text_md": "H, T, HT"
+        },
+        {
+          "id": "d",
+          "text_md": "HH, HT, TH, TT"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Start with H on the first coin: HH, HT. Then start with T: TH, TT.\n\nThe full list is **HH, HT, TH, TT**. HT and TH are different outcomes, so both must be in the list.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "listing",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt02-list-counters",
+      "type": "mcq",
+      "stem_md": "A counter is red (R) on one side and blue (B) on the other. It is thrown twice. Which list shows all the possible outcomes?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "RR, RB, BR, BB"
+        },
+        {
+          "id": "b",
+          "text_md": "RR, BB"
+        },
+        {
+          "id": "c",
+          "text_md": "RR, RB, BB"
+        },
+        {
+          "id": "d",
+          "text_md": "RB, BR"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Start with R on the first throw: RR, RB. Then start with B: BR, BB.\n\nThe full list is **RR, RB, BR, BB**. RB and BR are different outcomes, so both must be in the list.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "listing",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt03-list-two-cards",
+      "type": "mcq",
+      "stem_md": "Three cards show the digits $2$, $5$ and $8$. Two of the cards are taken at random and put side by side to make a 2-digit number. Which list shows all the possible numbers?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$25$, $28$, $58$"
+        },
+        {
+          "id": "b",
+          "text_md": "$25$, $28$, $52$, $58$, $82$, $85$"
+        },
+        {
+          "id": "c",
+          "text_md": "$22$, $25$, $28$, $52$, $55$, $58$, $82$, $85$, $88$"
+        },
+        {
+          "id": "d",
+          "text_md": "$25$, $28$, $52$, $58$, $82$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Start with each digit in turn: $25$, $28$, then $52$, $58$, then $82$, $85$.\n\nThe full list is **$25$**, **$28$**, **$52$**, **$58$**, **$82$**, **$85$**. There is only one card with each digit, so a number such as $22$ cannot be made.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "listing",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt04-missing-149",
+      "type": "numeric",
+      "stem_md": "Rehab puts the digits $1$, $4$ and $9$ in every possible order to make 3-digit numbers. Here is the list so far.\n\n$149$, $941$, $194$, $914$, $419$\n\nOne number is missing. Which number is it?",
+      "answer_key": {
+        "value": 491
+      },
+      "solution_md": "Write the list in order, starting with each digit in turn.\n\n- Starting with $1$: $149$, $194$\n- Starting with $4$: $419$, $491$\n- Starting with $9$: $914$, $941$\n\nThe missing number is **$491$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt05-missing-358",
+      "type": "numeric",
+      "stem_md": "Yassir puts the digits $3$, $5$ and $8$ in every possible order to make 3-digit numbers. Here is the list so far.\n\n$358$, $853$, $385$, $835$, $538$\n\nOne number is missing. Which number is it?",
+      "answer_key": {
+        "value": 583
+      },
+      "solution_md": "Write the list in order, starting with each digit in turn.\n\n- Starting with $3$: $358$, $385$\n- Starting with $5$: $538$, $583$\n- Starting with $8$: $835$, $853$\n\nThe missing number is **$583$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt06-missing-267",
+      "type": "numeric",
+      "stem_md": "Noha puts the digits $2$, $6$ and $7$ in every possible order to make 3-digit numbers. Here is the list so far.\n\n$672$, $267$, $762$, $276$, $627$\n\nOne number is missing. Which number is it?",
+      "answer_key": {
+        "value": 726
+      },
+      "solution_md": "Write the list in order, starting with each digit in turn.\n\n- Starting with $2$: $267$, $276$\n- Starting with $6$: $627$, $672$\n- Starting with $7$: $726$, $762$\n\nThe missing number is **$726$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt07-two-tails",
+      "type": "numeric",
+      "stem_md": "Two fair coins are thrown. Find the probability of $2$ tails. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with H. A tree diagram gives the same list: HH, HT, TH, TT.\n\nThere are $4$ equally likely outcomes. $1$ of them gives $2$ tails: TT.\n\nThe probability is **$\\frac{1}{4}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "listing",
+        "coins",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt08-head-and-tail",
+      "type": "numeric",
+      "stem_md": "Two fair coins are thrown. Find the probability of a head and a tail. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with H. A tree diagram gives the same list: HH, HT, TH, TT.\n\nThere are $4$ equally likely outcomes. $2$ of them give a head and a tail: HT, TH.\n\nThe probability is $\\frac{2}{4}$, which is equivalent to **$\\frac{1}{2}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "listing",
+        "coins",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt09-not-two-reds",
+      "type": "numeric",
+      "stem_md": "A fair counter is red (R) on one side and blue (B) on the other. Two of these counters are thrown. Find the probability of not getting $2$ reds. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.75,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with R. A tree diagram gives the same list: RR, RB, BR, BB.\n\nThere are $4$ equally likely outcomes. $3$ of them do not give $2$ reds: RB, BR, BB.\n\nThe probability is **$\\frac{3}{4}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "fluency",
+        "listing",
+        "counters",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt10-two-blues-one-red",
+      "type": "numeric",
+      "stem_md": "A fair counter is red (R) on one side and blue (B) on the other. Three of these counters are thrown. List all the possible outcomes, then find the probability of $2$ blues and $1$ red. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.375,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with R. A tree diagram gives the same list: RRR, RRB, RBR, RBB, BRR, BRB, BBR, BBB.\n\nThere are $8$ equally likely outcomes. $3$ of them give $2$ blues and $1$ red: RBB, BRB, BBR.\n\nThe probability is **$\\frac{3}{8}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "counters",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt11-not-three-tails",
+      "type": "numeric",
+      "stem_md": "Three fair coins are thrown. List all the possible outcomes, then find the probability of not getting $3$ tails. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.875,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with H. A tree diagram gives the same list: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT.\n\nThere are $8$ equally likely outcomes. $7$ of them do not give $3$ tails: HHH, HHT, HTH, HTT, THH, THT, TTH.\n\nThe probability is **$\\frac{7}{8}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "coins",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt12-more-tails",
+      "type": "numeric",
+      "stem_md": "Three fair coins are thrown. List all the possible outcomes, then find the probability of more tails than heads. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with H. A tree diagram gives the same list: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT.\n\nThere are $8$ equally likely outcomes. $4$ of them give more tails than heads: HTT, THT, TTH, TTT.\n\nThe probability is $\\frac{4}{8}$, which is equivalent to **$\\frac{1}{2}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "coins",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt13-tree-path",
+      "type": "mcq",
+      "stem_md": "A tree diagram shows two coins. The first pair of branches is the first coin and the second pair is the second coin. Which path leads to the outcome TH?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "First the H branch, then the T branch"
+        },
+        {
+          "id": "b",
+          "text_md": "First the T branch, then the H branch"
+        },
+        {
+          "id": "c",
+          "text_md": "The T branch twice"
+        },
+        {
+          "id": "d",
+          "text_md": "The H branch, then stop"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Read the outcome in the order of the coins: the first letter is the first coin and the second letter is the second coin.\n\nTH is **the T branch, then the H branch**. The H branch and then the T branch leads to HT, a different outcome.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "reasoning",
+        "tree diagram",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt14-tree-ends",
+      "type": "mcq",
+      "stem_md": "A tree diagram shows two coins, with a pair of branches, H and T, at the end of each branch of the first coin. Now a third coin is added in the same way. Which outcomes start with HT?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "HTH only"
+        },
+        {
+          "id": "b",
+          "text_md": "HHT and THT"
+        },
+        {
+          "id": "c",
+          "text_md": "HTH and HTT"
+        },
+        {
+          "id": "d",
+          "text_md": "HTT and THT"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Walk along H for the first coin, then T for the second coin. The path then divides again for the third coin: H or T.\n\nThe two ends are **HTH and HTT**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "reasoning",
+        "tree diagram",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt15-tree-and-table",
+      "type": "mcq",
+      "stem_md": "Hadeer shows the outcomes of two coins in a table and in a tree diagram. How do they show the same outcomes?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Each path through the tree matches one cell of the table."
+        },
+        {
+          "id": "b",
+          "text_md": "Each branch of the tree matches one row and one column."
+        },
+        {
+          "id": "c",
+          "text_md": "The tree has only the outcomes with a head."
+        },
+        {
+          "id": "d",
+          "text_md": "The table has more outcomes than the tree."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The table has four cells: HH, HT, TH and TT. The tree has four ends: HH, HT, TH and TT.\n\n**Each path through the tree matches one cell of the table.**",
+      "marks": 1,
+      "calculator": false,
+      "tags": [
+        "level-1",
+        "reasoning",
+        "tree diagram",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt16-mistake-two-coins",
+      "type": "mcq",
+      "stem_md": "Two fair coins are thrown. Mahmoud says: \"There can be $2$ heads, $2$ tails, or one of each. So the probability of one of each is $\\frac{1}{3}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mahmoud is right: there are three outcomes."
+        },
+        {
+          "id": "b",
+          "text_md": "Mahmoud is wrong: the probability is $\\frac{1}{4}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Mahmoud is wrong: one of each comes in two ways, so the probability is $\\frac{1}{2}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Mahmoud is wrong: the probability is $\\frac{2}{3}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The equally likely outcomes are HH, HT, TH and TT. One of each comes in two ways, HT and TH, so the probability is $\\frac{2}{4}$, which is equivalent to $\\frac{1}{2}$. **Mahmoud is wrong.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "find the mistake",
+        "listing",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt17-mistake-three-coins",
+      "type": "mcq",
+      "stem_md": "Three fair coins are thrown. Talia says: \"There can be $3$, $2$, $1$ or $0$ heads. So the probability of $3$ heads is $\\frac{1}{4}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Talia is right: there are four outcomes."
+        },
+        {
+          "id": "b",
+          "text_md": "Talia is wrong: there are $8$ equally likely outcomes, so the probability is $\\frac{1}{8}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Talia is wrong: the probability is $\\frac{1}{3}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Talia is wrong: the probability is $\\frac{3}{8}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The equally likely outcomes are HHH, HHT, HTH, HTT, THH, THT, TTH, TTT. Only HHH has $3$ heads, so the probability is $\\frac{1}{8}$. **Talia is wrong.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "find the mistake",
+        "listing",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt18-mistake-cards",
+      "type": "mcq",
+      "stem_md": "Four cards show the digits $1$, $2$, $3$ and $4$. Two are taken at random to make a 2-digit number. Hussein says: \"The first digit can be $1$, $2$, $3$ or $4$. So the probability of making $12$ is $\\frac{1}{4}$.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hussein is right: there are four cards."
+        },
+        {
+          "id": "b",
+          "text_md": "Hussein is wrong: the probability is $\\frac{2}{4}$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hussein is wrong: there are $16$ possible numbers, so the probability is $\\frac{1}{16}$."
+        },
+        {
+          "id": "d",
+          "text_md": "Hussein is wrong: there are $12$ possible numbers, so the probability is $\\frac{1}{12}$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "List the numbers: $12$, $13$, $14$, $21$, $23$, $24$, $31$, $32$, $34$, $41$, $42$, $43$. There are $12$ equally likely numbers and only one of them is $12$. The probability is $\\frac{1}{12}$. **Hussein is wrong.**",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "find the mistake",
+        "listing",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt19-cards-over-300",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $1$, $3$ and $7$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is more than $300$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.6666666666666666,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $1$: $137$, $173$\n- Starting with $3$: $317$, $371$\n- Starting with $7$: $713$, $731$\n\nThere are $6$ equally likely numbers. $4$ of them are more than $300$: $317$, $371$, $713$, $731$.\n\nThe probability is $\\frac{4}{6}$, which is equivalent to **$\\frac{2}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt20-cards-even",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $1$, $3$ and $8$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is an even number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.3333333333333333,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $1$: $138$, $183$\n- Starting with $3$: $318$, $381$\n- Starting with $8$: $813$, $831$\n\nThere are $6$ equally likely numbers. $2$ of them are even: $138$, $318$.\n\nThe probability is $\\frac{2}{6}$, which is equivalent to **$\\frac{1}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt21-cards-under-500",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $2$, $5$ and $7$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is less than $500$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.3333333333333333,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $2$: $257$, $275$\n- Starting with $5$: $527$, $572$\n- Starting with $7$: $725$, $752$\n\nThere are $6$ equally likely numbers. $2$ of them are less than $500$: $257$, $275$.\n\nThe probability is $\\frac{2}{6}$, which is equivalent to **$\\frac{1}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt22-four-cards-even",
+      "type": "numeric",
+      "stem_md": "Four cards show the digits $1$, $3$, $6$ and $7$. Two of the cards are taken at random and put side by side to make a 2-digit number. Find the probability that the number is an even number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $1$: $13$, $16$, $17$\n- Starting with $3$: $31$, $36$, $37$\n- Starting with $6$: $61$, $63$, $67$\n- Starting with $7$: $71$, $73$, $76$\n\nThere are $12$ equally likely numbers. $3$ of them are even: $16$, $36$, $76$.\n\nThe probability is $\\frac{3}{12}$, which is equivalent to **$\\frac{1}{4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt23-four-cards-includes-5",
+      "type": "numeric",
+      "stem_md": "Four cards show the digits $2$, $3$, $5$ and $9$. Two of the cards are taken at random and put side by side to make a 2-digit number. Find the probability that the number includes the digit $5$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $2$: $23$, $25$, $29$\n- Starting with $3$: $32$, $35$, $39$\n- Starting with $5$: $52$, $53$, $59$\n- Starting with $9$: $92$, $93$, $95$\n\nThere are $12$ equally likely numbers. $6$ of them include the digit $5$: $25$, $35$, $52$, $53$, $59$, $95$.\n\nThe probability is $\\frac{6}{12}$, which is equivalent to **$\\frac{1}{2}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt24-four-cards-not-81",
+      "type": "numeric",
+      "stem_md": "Four cards show the digits $1$, $4$, $7$ and $8$. Two of the cards are taken at random and put side by side to make a 2-digit number. Find the probability that the number is not $81$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.9166666666666666,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $1$: $14$, $17$, $18$\n- Starting with $4$: $41$, $47$, $48$\n- Starting with $7$: $71$, $74$, $78$\n- Starting with $8$: $81$, $84$, $87$\n\nThere are $12$ equally likely numbers. $11$ of them are not $81$.\n\nThe probability is **$\\frac{11}{12}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt25-three-of-four-odd",
+      "type": "numeric",
+      "stem_md": "Four cards show the digits $1$, $2$, $6$ and $9$. Three of the cards are taken at random and put side by side to make a 3-digit number. Find the probability that the number is an odd number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $1$: $126$, $129$, $162$, $169$, $192$, $196$\n- Starting with $2$: $216$, $219$, $261$, $269$, $291$, $296$\n- Starting with $6$: $612$, $619$, $621$, $629$, $691$, $692$\n- Starting with $9$: $912$, $916$, $921$, $926$, $961$, $962$\n\nThere are $24$ equally likely numbers. $12$ of them are odd.\n\nThe probability is $\\frac{12}{24}$, which is equivalent to **$\\frac{1}{2}$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt26-three-of-four-under-400",
+      "type": "numeric",
+      "stem_md": "Four cards show the digits $3$, $4$, $7$ and $8$. Three of the cards are taken at random and put side by side to make a 3-digit number. Find the probability that the number is less than $400$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $3$: $347$, $348$, $374$, $378$, $384$, $387$\n- Starting with $4$: $437$, $438$, $473$, $478$, $483$, $487$\n- Starting with $7$: $734$, $738$, $743$, $748$, $783$, $784$\n- Starting with $8$: $834$, $837$, $843$, $847$, $873$, $874$\n\nThere are $24$ equally likely numbers. $6$ of them are less than $400$: $347$, $348$, $374$, $378$, $384$, $387$.\n\nThe probability is $\\frac{6}{24}$, which is equivalent to **$\\frac{1}{4}$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt27-three-of-four-even",
+      "type": "numeric",
+      "stem_md": "Four cards show the digits $2$, $5$, $6$ and $8$. Three of the cards are taken at random and put side by side to make a 3-digit number. Find the probability that the number is an even number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.75,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $2$: $256$, $258$, $265$, $268$, $285$, $286$\n- Starting with $5$: $526$, $528$, $562$, $568$, $582$, $586$\n- Starting with $6$: $625$, $628$, $652$, $658$, $682$, $685$\n- Starting with $8$: $825$, $826$, $852$, $856$, $862$, $865$\n\nThere are $24$ equally likely numbers. $18$ of them are even.\n\nThe probability is $\\frac{18}{24}$, which is equivalent to **$\\frac{3}{4}$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt28-four-coins-two-two",
+      "type": "numeric",
+      "stem_md": "Four fair coins are thrown. List all the possible outcomes, then find the probability of $2$ heads and $2$ tails. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.375,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with H. A tree diagram gives the same list: HHHH, HHHT, HHTH, HHTT, HTHH, HTHT, HTTH, HTTT, THHH, THHT, THTH, THTT, TTHH, TTHT, TTTH, TTTT.\n\nThere are $16$ equally likely outcomes. $6$ of them give $2$ heads and $2$ tails: HHTT, HTHT, HTTH, THHT, THTH, TTHH.\n\nThe probability is $\\frac{6}{16}$, which is equivalent to **$\\frac{3}{8}$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "coins",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt29-four-coins-one-tail",
+      "type": "numeric",
+      "stem_md": "Four fair coins are thrown. List all the possible outcomes, then find the probability of $3$ heads and $1$ tail. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with H. A tree diagram gives the same list: HHHH, HHHT, HHTH, HHTT, HTHH, HTHT, HTTH, HTTT, THHH, THHT, THTH, THTT, TTHH, TTHT, TTTH, TTTT.\n\nThere are $16$ equally likely outcomes. $4$ of them give $3$ heads and $1$ tail: HHHT, HHTH, HTHH, THHH.\n\nThe probability is $\\frac{4}{16}$, which is equivalent to **$\\frac{1}{4}$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "coins",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "lt30-four-coins-not-all-heads",
+      "type": "numeric",
+      "stem_md": "Four fair coins are thrown. List all the possible outcomes, then find the probability of not getting $4$ heads. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.9375,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with H. A tree diagram gives the same list: HHHH, HHHT, HHTH, HHTT, HTHH, HTHT, HTTH, HTTT, THHH, THHT, THTH, THTT, TTHH, TTHT, TTTH, TTTT.\n\nThere are $16$ equally likely outcomes. $15$ of them do not give $4$ heads.\n\nThe probability is **$\\frac{15}{16}$**.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "listing",
+        "coins",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "x13-lt-two-heads-one-tail",
+      "type": "numeric",
+      "stem_md": "Three fair coins are thrown. List all the possible outcomes, then find the probability of $2$ heads and $1$ tail. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.375,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with H. A tree diagram gives the same list: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT.\n\nThere are $8$ equally likely outcomes. $3$ of them give $2$ heads and $1$ tail: HHT, HTH, THH.\n\nThe probability is **$\\frac{3}{8}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "coins",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "x13-lt-two-reds-one-blue",
+      "type": "numeric",
+      "stem_md": "A fair counter is red (R) on one side and blue (B) on the other. Three of these counters are thrown. List all the possible outcomes, then find the probability of $2$ reds and $1$ blue. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.375,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with R. A tree diagram gives the same list: RRR, RRB, RBR, RBB, BRR, BRB, BBR, BBB.\n\nThere are $8$ equally likely outcomes. $3$ of them give $2$ reds and $1$ blue: RRB, RBR, BRR.\n\nThe probability is **$\\frac{3}{8}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "counters",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "x13-lt-cards-over-600",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $4$, $6$ and $9$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is more than $600$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.6666666666666666,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $4$: $469$, $496$\n- Starting with $6$: $649$, $694$\n- Starting with $9$: $946$, $964$\n\nThere are $6$ equally likely numbers. $4$ of them are more than $600$: $649$, $694$, $946$, $964$.\n\nThe probability is $\\frac{4}{6}$, which is equivalent to **$\\frac{2}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "x13-lt-cards-odd",
+      "type": "numeric",
+      "stem_md": "Three cards show the digits $1$, $5$ and $8$. They are put side by side in a random order to make a 3-digit number. Find the probability that the number is an odd number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.6666666666666666,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $1$: $158$, $185$\n- Starting with $5$: $518$, $581$\n- Starting with $8$: $815$, $851$\n\nThere are $6$ equally likely numbers. $4$ of them are odd: $185$, $581$, $815$, $851$.\n\nThe probability is $\\frac{4}{6}$, which is equivalent to **$\\frac{2}{3}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "x13-lt-four-cards-odd",
+      "type": "numeric",
+      "stem_md": "Four cards show the digits $1$, $4$, $7$ and $9$. Two of the cards are taken at random and put side by side to make a 2-digit number. Find the probability that the number is an odd number. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.75,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $1$: $14$, $17$, $19$\n- Starting with $4$: $41$, $47$, $49$\n- Starting with $7$: $71$, $74$, $79$\n- Starting with $9$: $91$, $94$, $97$\n\nThere are $12$ equally likely numbers. $9$ of them are odd.\n\nThe probability is $\\frac{9}{12}$, which is equivalent to **$\\frac{3}{4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "x13-lt-four-cards-over-60",
+      "type": "numeric",
+      "stem_md": "Four cards show the digits $1$, $5$, $6$ and $8$. Two of the cards are taken at random and put side by side to make a 2-digit number. Find the probability that the number is more than $60$. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      },
+      "solution_md": "List the numbers in order, starting with each digit in turn.\n\n- Starting with $1$: $15$, $16$, $18$\n- Starting with $5$: $51$, $56$, $58$\n- Starting with $6$: $61$, $65$, $68$\n- Starting with $8$: $81$, $85$, $86$\n\nThere are $12$ equally likely numbers. $6$ of them are more than $60$: $61$, $65$, $68$, $81$, $85$, $86$.\n\nThe probability is $\\frac{6}{12}$, which is equivalent to **$\\frac{1}{2}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "digit cards",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "x13-lt-four-coins-three-tails",
+      "type": "numeric",
+      "stem_md": "Four fair coins are thrown. List all the possible outcomes, then find the probability of $1$ head and $3$ tails. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with H. A tree diagram gives the same list: HHHH, HHHT, HHTH, HHTT, HTHH, HTHT, HTTH, HTTT, THHH, THHT, THTH, THTT, TTHH, TTHT, TTTH, TTTT.\n\nThere are $16$ equally likely outcomes. $4$ of them give $1$ head and $3$ tails: HTTT, THTT, TTHT, TTTH.\n\nThe probability is $\\frac{4}{16}$, which is equivalent to **$\\frac{1}{4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "coins",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    },
+    {
+      "ref": "x13-lt-four-counters",
+      "type": "numeric",
+      "stem_md": "A fair counter is red (R) on one side and blue (B) on the other. Four of these counters are thrown. List all the possible outcomes, then find the probability of $1$ red and $3$ blues. Give your answer as a fraction.",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true
+      },
+      "solution_md": "List the outcomes in order, starting with R. A tree diagram gives the same list: RRRR, RRRB, RRBR, RRBB, RBRR, RBRB, RBBR, RBBB, BRRR, BRRB, BRBR, BRBB, BBRR, BBRB, BBBR, BBBB.\n\nThere are $16$ equally likely outcomes. $4$ of them give $1$ red and $3$ blues: RBBB, BRBB, BBRB, BBBR.\n\nThe probability is $\\frac{4}{16}$, which is equivalent to **$\\frac{1}{4}$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": [
+        "level-2",
+        "fluency",
+        "listing",
+        "counters",
+        "probability",
+        "lists and tree diagrams",
+        "outcomes"
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Lists and tree diagrams: quiz",
+    "questions": [
+      {
+        "ref": "lt01-list-coins",
+        "slot": 1
+      },
+      {
+        "ref": "lt02-list-counters",
+        "slot": 1
+      },
+      {
+        "ref": "lt03-list-two-cards",
+        "slot": 1
+      },
+      {
+        "ref": "lt04-missing-149",
+        "slot": 2
+      },
+      {
+        "ref": "lt05-missing-358",
+        "slot": 2
+      },
+      {
+        "ref": "lt06-missing-267",
+        "slot": 2
+      },
+      {
+        "ref": "lt07-two-tails",
+        "slot": 3
+      },
+      {
+        "ref": "lt08-head-and-tail",
+        "slot": 3
+      },
+      {
+        "ref": "lt09-not-two-reds",
+        "slot": 3
+      },
+      {
+        "ref": "lt13-tree-path",
+        "slot": 4
+      },
+      {
+        "ref": "lt14-tree-ends",
+        "slot": 4
+      },
+      {
+        "ref": "lt15-tree-and-table",
+        "slot": 4
+      },
+      {
+        "ref": "lt16-mistake-two-coins",
+        "slot": 5
+      },
+      {
+        "ref": "lt17-mistake-three-coins",
+        "slot": 5
+      },
+      {
+        "ref": "lt18-mistake-cards",
+        "slot": 5
+      },
+      {
+        "ref": "lt10-two-blues-one-red",
+        "slot": 6
+      },
+      {
+        "ref": "lt11-not-three-tails",
+        "slot": 6
+      },
+      {
+        "ref": "lt12-more-tails",
+        "slot": 6
+      },
+      {
+        "ref": "lt19-cards-over-300",
+        "slot": 7
+      },
+      {
+        "ref": "lt20-cards-even",
+        "slot": 7
+      },
+      {
+        "ref": "lt21-cards-under-500",
+        "slot": 7
+      },
+      {
+        "ref": "lt22-four-cards-even",
+        "slot": 8
+      },
+      {
+        "ref": "lt23-four-cards-includes-5",
+        "slot": 8
+      },
+      {
+        "ref": "lt24-four-cards-not-81",
+        "slot": 8
+      },
+      {
+        "ref": "lt25-three-of-four-odd",
+        "slot": 9
+      },
+      {
+        "ref": "lt26-three-of-four-under-400",
+        "slot": 9
+      },
+      {
+        "ref": "lt27-three-of-four-even",
+        "slot": 9
+      },
+      {
+        "ref": "lt28-four-coins-two-two",
+        "slot": 10
+      },
+      {
+        "ref": "lt29-four-coins-one-tail",
+        "slot": 10
+      },
+      {
+        "ref": "lt30-four-coins-not-all-heads",
+        "slot": 10
+      }
+    ]
+  }
+}

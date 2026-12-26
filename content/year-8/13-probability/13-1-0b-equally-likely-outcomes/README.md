@@ -1,10 +1,10 @@
 # Equally likely outcomes
 
-One-topic lesson L8-13.1b (docs/adr/0112): List outcomes in a list or diagram and find probabilities.
+One-topic lesson L8-13.1b (docs/adr/0112): Show the outcomes of two objects in a grid or a table and find probabilities.
 
 - Notes: a revision card, and 3 common mistakes.
-- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 24 written for it.
-- Chapter exam: 16 bank questions of this lesson in 8 slots of the chapter's `unit-test.json` (16 written for it).
+- Quiz: 11 slots, 36 questions, on this lesson's topic only (docs/adr/0115).
+- Chapter exam: 12 questions in 6 slots of the chapter's `unit-test.json`. Spare questions: 4.
 - No video or lab yet: they come in a later work item.
 
-All questions, solutions and texts are our own work, written from the topic and standard facts.
+All questions, solutions and texts are our own work, with our own numbers, names and stories.
