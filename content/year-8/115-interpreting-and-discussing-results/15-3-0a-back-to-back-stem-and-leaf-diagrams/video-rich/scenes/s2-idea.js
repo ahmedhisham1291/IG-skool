@@ -132,7 +132,12 @@
         fill: W.SKY_D,
         out: tR,
       });
-      s += ink(t, tTo - 0.2, 880, 740, `to ${Q.max}`, { j: 1, size: 76, fill: W.BRASS_D, out: tR });
+      s += ink(t, tTo - 0.2, 880, 740, `to ${Q.max} seconds`, {
+        j: 1,
+        size: 76,
+        fill: W.BRASS_D,
+        out: tR,
+      });
       s += ink(t, tStem + 0.8, 865, 850, 'The stem is the tens: 3, 4, 5', {
         anchor: 'middle',
         j: 1,

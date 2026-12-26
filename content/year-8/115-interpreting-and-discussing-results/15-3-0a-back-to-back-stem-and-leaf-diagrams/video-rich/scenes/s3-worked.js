@@ -80,10 +80,16 @@
       // one line of working at a time
       const work = (at, out, txt, col = W.INK) =>
         ink(t, at, 1030, 600, txt, { anchor: 'middle', j: 1, size: 58, fill: col, out });
+      // a working whose result waits until the voice says it
+      const sum = (at, out, left, res, right, col) => {
+        const x = 1030 - HUD.tw(left + right, 58) / 2;
+        const o = { j: 1, size: 58, fill: col, out };
+        return ink(t, at, x, 600, left, o) + ink(t, res, x + HUD.tw(left, 58), 600, right, o);
+      };
       s += work(t1, t1f, 'Mode: the most common value');
       s +=
-        work(t1f, t1s, `${F.modes[0]} appears twice`, W.SKY_D) +
-        work(t1s, t2, `${Q.modes[0]} appears three times`, W.BRASS_D);
+        work(t1f, t1s, `${F.modes[0]} seconds appears twice`, W.SKY_D) +
+        work(t1s, t2, `${Q.modes[0]} seconds appears three times`, W.BRASS_D);
       s += work(t2, t2n, 'Median: the middle value');
       s += work(t2n, t2s, `${F.n} laps: the ${F.middle[0]}th value is the middle`, W.SKY_D);
       s += work(
@@ -92,20 +98,50 @@
         `${Q.n} laps: halfway between the ${Q.middle[0]}th and ${Q.middle[1]}th`,
         W.BRASS_D,
       );
-      s += work(
+      s += sum(
         t2t,
         t3,
-        `halfway between ${Q.ordered[5]} and ${Q.ordered[6]} is ${Q.median}`,
+        `halfway between ${Q.ordered[5]} and ${Q.ordered[6]} `,
+        t2r,
+        `is ${Q.median} seconds`,
         W.BRASS_D,
       );
       s += work(t3, t3f, 'Range: largest − smallest');
       s +=
-        work(t3f, t3s, `${F.max} − ${F.min} = ${F.range}`, W.SKY_D) +
-        work(t3s, t4, `${Q.max} − ${Q.min} = ${Q.range}`, W.BRASS_D);
+        sum(
+          t3f,
+          t3s,
+          `${F.max} − ${F.min} `,
+          S.said('is twenty', t3f),
+          `= ${F.range} seconds`,
+          W.SKY_D,
+        ) +
+        sum(
+          t3s,
+          t4,
+          `${Q.max} − ${Q.min} `,
+          S.said('is eleven', t3s),
+          `= ${Q.range} seconds`,
+          W.BRASS_D,
+        );
       s += work(t4, t4f, 'Mean: total ÷ how many');
       s +=
-        work(t4f, t4s, `${F.total} ÷ ${F.n} = ${F.mean}`, W.SKY_D) +
-        work(t4s, null, `${Q.total} ÷ ${Q.n} = ${Q.mean}`, W.BRASS_D);
+        sum(
+          t4f,
+          t4s,
+          `${F.total} ÷ ${F.n} `,
+          S.said('is forty-eight', t4f),
+          `= ${F.mean} seconds`,
+          W.SKY_D,
+        ) +
+        sum(
+          t4s,
+          null,
+          `${Q.total} ÷ ${Q.n} `,
+          S.said('is fifty-four', t4s),
+          `= ${Q.mean} seconds`,
+          W.BRASS_D,
+        );
       // the answers, kept in a table
       const from = [0, t1, t2, t3, t4, 1e9];
       const when = [
@@ -120,13 +156,16 @@
         size: 66,
         hs: 40,
         cols: [
-          { w: 330, head: 'Seconds', at: tEach },
+          { w: 330, head: 'Team', at: tEach },
           { w: 270, head: 'Mode', at: tCols[0] },
           { w: 270, head: 'Median', at: tCols[1] },
           { w: 270, head: 'Range', at: tCols[2] },
           { w: 270, head: 'Mean', at: tCols[3] },
         ],
-        rows: [F, Q].map((d) => [d.name, d.modes[0], d.median, d.range, d.mean]),
+        rows: [F, Q].map((d) => [
+          d.name,
+          ...[d.modes[0], d.median, d.range, d.mean].map((v) => `${v} s`),
+        ]),
         at: (r, c) => when[r][c],
         col: (r) => (r ? W.BRASS_D : W.SKY_D),
         hl: (r, c) => (c > 0 && t > from[c] && t < from[c + 1] ? W.BRASS_L : null),

@@ -59,7 +59,7 @@
       const k1 = 1 - W.fadeIn(t, tMore - 0.2, 0.4);
       if (k1 > 0) {
         let a = ink(t, 0.4, 90, 170, 'Falcons, stem 5:', { j: 1, size: 60, fill: W.SKY_D });
-        a += ink(t, tTimes, 580, 170, F.ordered.filter((v) => v >= 50).join(', '), {
+        a += ink(t, tTimes, 580, 170, `${F.ordered.filter((v) => v >= 50).join(', ')} seconds`, {
           j: 1,
           size: 60,
         });

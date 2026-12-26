@@ -96,21 +96,21 @@
         ink(t, when, x, y, txt, { j: 1, size, fill });
       const tag = (when, y, l) => ink(t, when, 960, y, `(${l})`, { size: 46, fill: W.INK2 });
       s +=
-        tag(aa, 160, 'a') + J(tFifth, 162, `${A.n} values: the median is the ${A.middle[0]}th`, 50);
+        tag(aa, 150, 'a') + J(tFifth, 152, `${A.n} values: the median is the ${A.middle[0]}th`, 50);
       s +=
-        J(tP24, 236, `Class P: ${A.median}`, 58, W.SKY_D) +
-        J(tQ33, 236, `Class Q: ${B.median}`, 58, W.BRASS_D, 1440);
-      s += tag(ab, 350, 'b');
+        J(tP24, 218, `Class P: ${A.median} sit-ups`, 54, W.SKY_D) +
+        J(tQ33, 284, `Class Q: ${B.median} sit-ups`, 54, W.BRASS_D);
+      s += tag(ab, 380, 'b');
       s +=
-        J(bP, 352, `Class P: ${A.max} − ${A.min}`, 54, W.SKY_D) +
-        J(b17, 352, `= ${A.range}`, 54, W.SKY_D, 1510);
+        J(bP, 382, `Class P: ${A.max} − ${A.min}`, 54, W.SKY_D) +
+        J(b17, 382, `= ${A.range} sit-ups`, 54, W.SKY_D, 1510);
       s +=
-        J(bQ, 426, `Class Q: ${B.max} − ${B.min}`, 54, W.BRASS_D) +
-        J(b22, 426, `= ${B.range}`, 54, W.BRASS_D, 1510);
-      s += tag(ac, 540, 'c');
+        J(bQ, 448, `Class Q: ${B.max} − ${B.min}`, 54, W.BRASS_D) +
+        J(b22, 448, `= ${B.range} sit-ups`, 54, W.BRASS_D, 1510);
+      s += tag(ac, 544, 'c');
       s +=
-        J(ac + 0.6, 542, 'Q has the higher median:', 50) +
-        J(cAvg, 604, 'more sit-ups, on average.', 54, W.BRASS_D);
+        J(ac + 0.6, 546, 'Q has the higher median:', 50) +
+        J(cAvg, 608, 'more sit-ups, on average.', 54, W.BRASS_D);
       s +=
         J(cP, 692, 'P has the smaller range:', 50) + J(cCon, 754, 'more consistent.', 54, W.SKY_D);
       s += HUD.timedPill(t, 1390, 860, 'Sit-ups: higher is better', tThis, {

@@ -62,11 +62,11 @@
           size: 44,
           fill: W.BRASS_D,
         });
-        a += ink(t, tCmp, 1010, 790, `Medians: ${D.falcons.median} and ${D.sharks.median}`, {
+        a += ink(t, tCmp, 1010, 790, `Medians: ${D.falcons.median} s and ${D.sharks.median} s`, {
           j: 1,
           size: 54,
         });
-        a += ink(t, tRan, 1010, 865, `Ranges: ${D.falcons.range} and ${D.sharks.range}`, {
+        a += ink(t, tRan, 1010, 865, `Ranges: ${D.falcons.range} s and ${D.sharks.range} s`, {
           j: 1,
           size: 54,
         });
