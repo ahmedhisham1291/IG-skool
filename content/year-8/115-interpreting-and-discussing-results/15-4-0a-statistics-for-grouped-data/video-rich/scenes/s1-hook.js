@@ -73,18 +73,17 @@
           y: 110,
           out: tMo - 0.2,
         });
-        s += HUD.timedPill(t, 960, 270, '7:10   The bus is late', tLate, {
-          tone: 'dark',
-          size: 48,
-          out: tMo - 0.2,
-        });
-        const over = (id, a, text, tone, out) => {
-          const kid = kids[Kids.ids.indexOf(id)];
-          return HUD.timedPill(t, kid.head.x, kid.head.y - 110, text, a, { tone, size: 44, out });
+        // A speech bubble above a kid's head, at full size from its first frame (it only fades).
+        const say = (id, a, text, out, dx = 0) => {
+          const k = Math.min(W.fadeIn(t, a, 0.25), 1 - W.fadeIn(t, out, 0.25));
+          if (k <= 0) return '';
+          const { x, y } = kids[Kids.ids.indexOf(id)].head;
+          return `<g opacity="${k.toFixed(3)}">${HUD.bubble(9, 0, text, x + dx, y - 190, x, y - 50, { size: 72 })}</g>`;
         };
-        s += over('mohamed', tMo, 'Always late', 'plain', tHa - 0.1);
+        s += say('nadeen', tLate, '7:10. The bus is late!', tMo - 0.3, -240);
+        s += say('mohamed', tMo, 'Always late!', tHow - 0.3);
         s += HUD.timedPill(t, 960, 120, 'How late, on average?', tHow, { tone: 'brass', size: 60 });
-        s += over('nadeen', tNa, `A log of ${B.n} mornings`, 'sky', SWITCH);
+        s += say('nadeen', tNa, `A log of ${B.n} mornings`, SWITCH, -240);
       }
       const kb = Board.fi(t, SWITCH, 0.6);
       if (kb <= 0) return s;
