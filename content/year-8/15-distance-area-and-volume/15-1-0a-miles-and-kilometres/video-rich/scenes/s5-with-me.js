@@ -76,13 +76,13 @@
           W.SKY_D,
         );
         g += L(tWorth, 300, 'Each group is worth …?', W.INK2, 50, tF16 - 0.1);
-        g += L(tF16, 300, `2 × 8 = ${cm.km}`, W.BRASS_D, 60);
+        g += L(tF16, 300, `2 × 8 = ${cm.km} km`, W.BRASS_D, 60);
         g += Rd.math(
           t,
           tFif,
-          560,
+          590,
           300,
-          [[cm.n, 5], ` of 8 = ${cm.plus}`, [cm.over, 5]],
+          [[cm.n, 5], ` of 8 = ${cm.plus}`, [cm.over, 5], ' km'],
           60,
           W.BRASS_D,
         );

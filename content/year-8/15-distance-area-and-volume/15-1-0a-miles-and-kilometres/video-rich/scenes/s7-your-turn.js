@@ -84,23 +84,23 @@
         milometer(t, bE, X[1] + 28, 394, B.end, 'Evening');
       s += q(bH, 1, 520, 'How many km that day?');
       s += q(bMix, 1, 574, 'Answer: a mixed number.');
-      s += w(b1 + 1.4, 1, 648, `${B.end} − ${B.start} = ${B.miles} miles`, W.SKY_D, 48);
+      s += w(b1 + 1.4, 1, 640, `${B.end} − ${B.start} = ${B.miles} miles`, W.SKY_D, 46);
       s += Rd.math(
         t,
         b2,
         X[1] + 28,
-        722,
+        700,
         [`${B.miles} ÷ 5 = ${bm.whole}`, [bm.n, 5], ' groups'],
-        50,
+        46,
         W.SKY_D,
       );
-      s += w(b3, 1, 796, `${bm.whole} × 8 = ${bm.km}`, W.SKY_D, 46);
+      s += w(b3, 1, 758, `${bm.whole} × 8 = ${bm.km} km`, W.SKY_D, 46);
       s += Rd.math(
         t,
         b5,
-        X[1] + 290,
-        796,
-        [[bm.n, 5], ` of 8 = ${bm.plus}`, [bm.over, 5]],
+        X[1] + 28,
+        818,
+        [[bm.n, 5], ` of 8 = ${bm.plus}`, [bm.over, 5], ' km'],
         46,
         W.SKY_D,
       );
@@ -108,7 +108,7 @@
         t,
         b6,
         X[1] + 28,
-        888,
+        896,
         [`✓  ${bm.km + bm.plus}`, [bm.over, 5], ' km'],
         68,
         W.GREEN_D,
