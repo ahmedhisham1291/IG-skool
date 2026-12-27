@@ -19,7 +19,7 @@ export const URL = need('E2E_API_URL', 'API_URL');
 export const ANON = need('E2E_ANON_KEY', 'ANON_KEY', 'PUBLISHABLE_KEY');
 const SERVICE = need('E2E_SERVICE_ROLE_KEY', 'SERVICE_ROLE_KEY');
 const DB_URL = need('E2E_DB_URL', 'DB_URL');
-const MAILPIT = Deno.env.get('E2E_MAILPIT_URL') ?? 'http://127.0.0.1:54324';
+const MAILPIT = Deno.env.get('E2E_MAILPIT_URL') ?? 'http://127.0.0.1:24324';
 
 export const CAPTCHA_ON = Deno.env.get('E2E_CAPTCHA') === 'on';
 /** The pass to send: Cloudflare's dummy token while CAPTCHA is on, nothing while it is off. */

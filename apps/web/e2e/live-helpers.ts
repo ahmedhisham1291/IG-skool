@@ -13,7 +13,7 @@ export const captchaToken = captchaOn ? process.env.E2E_CAPTCHA_TOKEN : undefine
 export const PASSWORD = 'Quiet harbour lantern 4817!';
 
 export const options = { auth: { persistSession: false, autoRefreshToken: false } };
-const mailpit = process.env.E2E_MAILPIT_URL ?? 'http://127.0.0.1:54324';
+const mailpit = process.env.E2E_MAILPIT_URL ?? 'http://127.0.0.1:24324';
 export const admin = createClient(url, serviceKey, options);
 
 /** Teachers and classes are off by default (docs/adr/0124): a flow about them turns them on. */
