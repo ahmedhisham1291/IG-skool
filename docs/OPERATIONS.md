@@ -167,7 +167,7 @@ Maestro needs a simulator or a device, so it does not run in CI. The flows are i
 
 1. Install Maestro (`curl -fsSL "https://get.maestro.mobile.dev" | bash`) and Java 17.
 2. Start the local stack with the seed and the functions: `supabase start`, `supabase db reset`, `supabase functions serve`.
-3. Build and start a development build pointed at it (`EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` from `supabase status`; on Android use `http://10.0.2.2:54321`).
+3. Build and start a development build pointed at it (`EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` from `supabase status`; on Android use `http://10.0.2.2:24321`).
 4. Run `maestro test apps/mobile/.maestro -e APP_ID=<bundle id>`. The first run on a device asks for a device code: run once, read the code in the parent's app (sign in as `parent@example.com`, open Sam, "Code for a new device", then "Show a code") and run again with `-e DEVICE_CODE=<code>`.
 5. The exam allows 2 attempts: `supabase db reset` before running the exam flow a third time. Without Mux the video flow checks the lesson and its notes only.
 
@@ -181,4 +181,6 @@ CI prints a coverage table in the job summary of `checks` (shared package, web p
 
 ## CI and the local stack's ports
 
-The local Supabase stack uses ports 54320 to 54329, which are inside Linux's ephemeral port range. The `db` and `e2e` jobs reserve them (`net.ipv4.ip_local_reserved_ports`) before `supabase start`, so no outgoing connection can take one of them as its source port while the containers start. If a job still fails with "address already in use", look for a second `supabase start` or a stack left running in the same job, not for a rerun. On a Linux computer that shows the same error, run the same `sysctl` once.
+The local Supabase stack uses ports 24320 to 24329 (`supabase/config.jsonc`), not the CLI's default 54320 to 54329. The defaults lie inside Linux's ephemeral port range (32768 to 60999), so any outgoing connection, such as a download in an earlier step, can hold one as its source port while it is open and for about 60 seconds after it closes. The next container then fails with "address already in use". Reserving the ports with `net.ipv4.ip_local_reserved_ports` was not enough: it stops new connections from taking them, but does not free one that is already taken. Keep the stack's ports below 32768.
+
+If a job still fails with "address already in use", read its "Show the stack's ports" step, which lists any holder, and look for a second `supabase start` in the same job. On a computer where the stack was running on the old ports, run `supabase stop` before pulling this change, then `supabase start`, and update any local `.env` that names port 54321.

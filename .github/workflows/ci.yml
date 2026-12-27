@@ -156,7 +156,7 @@ jobs:
       # build output (W20, tooling/scan-secrets).
       - run: pnpm turbo run build --filter=@ig-skool/web
         env:
-          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:24321
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-publishable-key
           SUPABASE_SERVICE_ROLE_KEY: canary-service-role-not-a-secret
           MUX_TOKEN_SECRET: canary-mux-token-not-a-secret
@@ -244,13 +244,14 @@ jobs:
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           version: 3.5.0
-      # The stack's ports (54320 to 54329, supabase/config.jsonc) lie inside Linux's ephemeral port
-      # range (32768 to 60999). An outgoing connection made while the stack starts (an image pull,
-      # the CLI's own connection to the database) can be given one of them as its source port, and
-      # the next container then fails with "address already in use". Reserving the range keeps the
-      # kernel from handing those ports out; explicit binds by the containers still work.
-      - name: Reserve the stack's ports
-        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+      # The stack's ports (24320 to 24329, supabase/config.jsonc) lie below Linux's ephemeral port
+      # range (32768 to 60999), so no outgoing connection can hold one when a container binds it
+      # (docs/OPERATIONS.md, "CI and the local stack's ports"). This prints the range and any holder.
+      - name: Show the stack's ports
+        run: |
+          echo "Ephemeral range: $(cat /proc/sys/net/ipv4/ip_local_port_range); TCP sockets open or closing: $(ss -Htan | wc -l)"
+          echo "Sockets on ports 24320 to 24329 (none expected):"
+          sudo ss -Htanp 'sport >= :24320 and sport <= :24329'
       # Only the services the database tests need: Postgres, plus auth and storage because
       # their schemas (auth.users, storage.buckets) are created by those services.
       - name: Start the local Supabase stack
@@ -370,13 +371,14 @@ jobs:
         run: |
           echo 'MUX_WEBHOOK_SECRET="an e2e webhook phrase"' >> supabase/functions/.env
           echo "E2E_MUX_WEBHOOK_SECRET=an e2e webhook phrase" >> "$GITHUB_ENV"
-      # The stack's ports (54320 to 54329, supabase/config.jsonc) lie inside Linux's ephemeral port
-      # range (32768 to 60999). An outgoing connection made while the stack starts (an image pull,
-      # the CLI's own connection to the database) can be given one of them as its source port, and
-      # the next container then fails with "address already in use". Reserving the range keeps the
-      # kernel from handing those ports out; explicit binds by the containers still work.
-      - name: Reserve the stack's ports
-        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+      # The stack's ports (24320 to 24329, supabase/config.jsonc) lie below Linux's ephemeral port
+      # range (32768 to 60999), so no outgoing connection can hold one when a container binds it
+      # (docs/OPERATIONS.md, "CI and the local stack's ports"). This prints the range and any holder.
+      - name: Show the stack's ports
+        run: |
+          echo "Ephemeral range: $(cat /proc/sys/net/ipv4/ip_local_port_range); TCP sockets open or closing: $(ss -Htan | wc -l)"
+          echo "Sockets on ports 24320 to 24329 (none expected):"
+          sudo ss -Htanp 'sport >= :24320 and sport <= :24329'
       - name: Start the local Supabase stack
         run: supabase start -x studio,imgproxy,logflare,vector,supavisor,realtime,postgres-meta,edge-runtime
       # The functions import packages/shared through the copy under supabase/functions/_vendor
@@ -387,7 +389,7 @@ jobs:
           touch supabase/functions/.env
           nohup supabase functions serve --env-file supabase/functions/.env > "$RUNNER_TEMP/functions.log" 2>&1 &
           for i in $(seq 1 60); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:54321/functions/v1/kid-sign-in || true)
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:24321/functions/v1/kid-sign-in || true)
             [ "$code" = "204" ] && exit 0
             sleep 2
           done
@@ -421,7 +423,7 @@ jobs:
         run: |
           pkill -f "supabase functions serve" || true
           for i in $(seq 1 30); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:54321/functions/v1/kid-sign-in || true)
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:24321/functions/v1/kid-sign-in || true)
             [ "$code" != "204" ] && break
             sleep 1
           done
@@ -429,7 +431,7 @@ jobs:
           grep -v '^WHATSAPP_MOCK_CODE=' supabase/functions/.env > "$RUNNER_TEMP/functions-off.env"
           nohup supabase functions serve --env-file "$RUNNER_TEMP/functions-off.env" > "$RUNNER_TEMP/functions.log" 2>&1 &
           for i in $(seq 1 60); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:54321/functions/v1/kid-sign-in || true)
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:24321/functions/v1/kid-sign-in || true)
             [ "$code" = "204" ] && exit 0
             sleep 2
           done
