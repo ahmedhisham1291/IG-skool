@@ -8,7 +8,8 @@ import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 
 // A floating layer (docs/DESIGN.md): the one elevation, no blur. A destructive dialog asks once,
-// names the thing, and can be cancelled: put the thing's name in the title.
+// names the thing, and can be cancelled: put the thing's name in the title. A dialog taller than the
+// screen scrolls inside its card, and the close button stays in its corner.
 
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
@@ -31,8 +32,8 @@ function DialogContent({
       />
       <DialogPrimitive.Content
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 w-[calc(100%-48px)] max-w-[480px] -translate-x-1/2 -translate-y-1/2',
-          'rounded-card border border-line bg-surface p-8 shadow-float outline-none',
+          'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-48px)] w-[calc(100%-48px)] max-w-[480px] -translate-x-1/2 -translate-y-1/2',
+          'flex-col overflow-hidden rounded-card border border-line bg-surface shadow-float outline-none',
           'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98]',
           'data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
           'duration-(--duration-screen) ease-(--ease-out)',
@@ -40,11 +41,11 @@ function DialogContent({
         )}
         {...props}
       >
-        {children}
+        <div className="min-h-0 overflow-y-auto overscroll-contain p-6 sm:p-8">{children}</div>
         {hideClose ? null : (
           <DialogPrimitive.Close
             aria-label={strings.ui.dialog.close}
-            className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-[10px] text-text-muted transition-colors hover:bg-fill hover:text-ink"
+            className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-[10px] bg-surface text-text-muted transition-colors hover:bg-fill hover:text-ink"
           >
             <X className="size-5" strokeWidth={1.5} aria-hidden />
           </DialogPrimitive.Close>
