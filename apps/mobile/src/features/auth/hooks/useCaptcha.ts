@@ -1,8 +1,13 @@
 // The Turnstile pass of one form. While Turnstile is off (no site key or web address), `ready`
 // is always true and `token` stays undefined, so every request goes without one.
-// A widget that does not load is loaded again by itself a few times, then `failed` offers Retry.
+// A widget that does not load is loaded again by itself a few times, then `failure` offers Retry.
+// One that loads and never answers offers it after PASS_TIMEOUT_MS: no endless spinner.
+import { AppError, type ErrorCode, type ShownError } from '@ig-skool/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { env } from '@/lib/env';
+import { showError } from '@/lib/errors';
+import { logger } from '@/lib/logger';
+import { strings } from '@/strings';
 import { captchaConfig, type CaptchaConfig } from '../model/captcha';
 
 export interface Captcha {
@@ -17,9 +22,11 @@ export interface Captcha {
   /** A fresh widget, after a pass was used or for Retry. */
   renew: () => void;
   /** The widget did not load or did not work: another round follows after a pause. */
-  fail: () => void;
-  /** It kept failing: nothing is loading, and Retry is offered. */
-  failed: boolean;
+  fail: (code: ErrorCode) => void;
+  /** It kept failing or never answered: nothing is loading, and Retry is offered with this. */
+  failure: ShownError | null;
+  /** A frame inside the page was refused; `address` is a scheme and host only. */
+  blocked: (address: string) => void;
   /** Runs with a pass: now, or as soon as the widget has one. The latest call wins. */
   withPass: (run: (token: string | undefined) => void) => void;
   /** A call of `withPass` waits for the widget. */
@@ -29,6 +36,17 @@ export interface Captcha {
 /** The pause before each round that follows a failed one; after the last, the person decides. */
 const ROUND_PAUSES_MS = [3_000, 6_000, 12_000];
 
+/** How long one widget may take before Retry is offered. */
+export const PASS_TIMEOUT_MS = 25_000;
+
+function shownFailure(code: ErrorCode, blockedAddress: string | null): ShownError {
+  const words = strings.auth.captcha;
+  const message = code === 'network' || code === 'unavailable' ? words.failed : words.stuck;
+  const shown = showError(new AppError(code, 'captcha'), { message });
+  // Signed out, no log leaves the phone (docs/adr/0105), so the screen names what was refused.
+  return blockedAddress ? { ...shown, help: words.blocked(blockedAddress) } : shown;
+}
+
 const APP_CAPTCHA = captchaConfig(env.webUrl, env.turnstile?.siteKey ?? null);
 
 /** `config` is for tests and the gallery; the app uses its environment. */
@@ -37,7 +55,8 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   const [token, setTokenState] = useState<string | null>(null);
   const [round, setRound] = useState(0);
   const [waiting, setWaiting] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failure, setFailure] = useState<ShownError | null>(null);
+  const blockedAddress = useRef<string | null>(null);
   const failures = useRef(0);
   const nextRound = useRef<ReturnType<typeof setTimeout> | null>(null);
   const queued = useRef<((token: string | undefined) => void) | null>(null);
@@ -45,7 +64,8 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     if (nextRound.current) clearTimeout(nextRound.current);
     nextRound.current = null;
     failures.current = 0;
-    setFailed(false);
+    blockedAddress.current = null;
+    setFailure(null);
   }, []);
   useEffect(() => startOver, [startOver]);
   const setToken = useCallback(
@@ -65,29 +85,45 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     setTokenState(null);
     setRound((n) => n + 1);
   }, [startOver]);
-  const fail = useCallback(() => {
-    setTokenState(null);
-    if (nextRound.current) return;
-    const pause = ROUND_PAUSES_MS[failures.current];
-    failures.current += 1;
-    if (pause === undefined) {
-      // What waited for a pass is let go, so its button is a button again; nothing typed is lost.
-      queued.current = null;
-      setWaiting(false);
-      setFailed(true);
-      return;
-    }
-    nextRound.current = setTimeout(() => {
-      nextRound.current = null;
-      setRound((n) => n + 1);
-    }, pause);
+  const giveUp = useCallback((code: ErrorCode) => {
+    if (nextRound.current) clearTimeout(nextRound.current);
+    nextRound.current = null;
+    // What waited for a pass is let go, so its button is a button again; nothing typed is lost.
+    queued.current = null;
+    setWaiting(false);
+    setFailure(shownFailure(code, blockedAddress.current));
   }, []);
+  const fail = useCallback(
+    (code: ErrorCode) => {
+      setTokenState(null);
+      if (nextRound.current) return;
+      const pause = ROUND_PAUSES_MS[failures.current];
+      failures.current += 1;
+      if (pause === undefined) return giveUp(code);
+      nextRound.current = setTimeout(() => {
+        nextRound.current = null;
+        setRound((n) => n + 1);
+      }, pause);
+    },
+    [giveUp],
+  );
+  const blocked = useCallback((address: string) => {
+    blockedAddress.current = address;
+    logger.error('captcha.frame_blocked', { where: address });
+  }, []);
+  const isOn = stable !== null;
+  const isWaitingForPass = isOn && token === null && failure === null;
+  useEffect(() => {
+    if (!isWaitingForPass) return;
+    const timer = setTimeout(() => giveUp('captcha_unavailable'), PASS_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [isWaitingForPass, round, giveUp]);
   const ready = !stable || token !== null;
   const withPass = (run: (token: string | undefined) => void) => {
     if (ready) return run(stable && token ? token : undefined);
     queued.current = run;
     setWaiting(true);
-    if (failed) renew();
+    if (failure) renew();
   };
   return {
     config: stable,
@@ -97,7 +133,8 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     setToken,
     renew,
     fail,
-    failed,
+    failure,
+    blocked,
     withPass,
     waiting,
   };

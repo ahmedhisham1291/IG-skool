@@ -35,10 +35,22 @@ export function captchaConfig(webUrl: string | null, siteKey: string | null): Ca
   return { origin, pageUrl: `${origin}${CAPTCHA_PAGE_PATH}?sitekey=${siteKey}` };
 }
 
+/** The empty documents Cloudflare builds its challenge in; they load nothing by themselves. */
+const EMPTY_DOCUMENT = /^about:(blank|srcdoc)([?#]|$)/i;
+
 /** The WebView may open the captcha page itself, and Cloudflare's challenge inside it. */
 export function allowNavigation(config: CaptchaConfig, url: string, isTopFrame: boolean): boolean {
+  if (EMPTY_DOCUMENT.test(url)) return true;
   if (isTopFrame) return originOf(url) === config.origin && pathOf(url) === CAPTCHA_PAGE_PATH;
-  return originOf(url) === TURNSTILE_ORIGIN || url === 'about:blank' || url === 'about:srcdoc';
+  return originOf(url) === TURNSTILE_ORIGIN;
+}
+
+/** The scheme and host of a refused address, for the log and for support: never its path. */
+export function addressForLog(url: string): string {
+  const [, scheme = 'unknown', host = ''] =
+    /^([a-z][a-z0-9+.-]*):(?:\/\/([^/?#\s]*))?/i.exec(url) ?? [];
+  const bareHost = host.slice(host.lastIndexOf('@') + 1);
+  return bareHost ? `${scheme}://${bareHost}` : `${scheme}:`;
 }
 
 /** A message from the WebView, only when it comes from the captcha page and is one of ours. */

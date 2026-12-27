@@ -1,4 +1,9 @@
-import { allowNavigation, captchaConfig, readCaptchaMessage } from '../model/captcha';
+import {
+  addressForLog,
+  allowNavigation,
+  captchaConfig,
+  readCaptchaMessage,
+} from '../model/captcha';
 import { canOpenSecurity, SECURITY_ROUTES } from '../model/route';
 import { canRemove, changePasswordSchema, hasMethod, type Method } from '../model/security';
 import type { Gate } from '../model/types';
@@ -27,6 +32,37 @@ describe('captcha', () => {
       true,
     );
     expect(allowNavigation(config, 'https://evil.example.com/', false)).toBe(false);
+  });
+
+  it.each([
+    ['about:blank', true],
+    ['about:srcdoc', true],
+    ['about:blank#x', true],
+    ['about:config', false],
+    ['about:blankets', false],
+    ['http://challenges.cloudflare.com/x', false],
+    ['https://challenges.cloudflare.com.evil.example/x', false],
+    ['https://challenges.cloudflare.com@evil.example/x', false],
+    ['blob:https://challenges.cloudflare.com/x', false],
+    ['data:text/html,x', false],
+    ['javascript:alert(1)', false],
+    ['tel:123', false],
+    ['', false],
+  ])('answers %s the same in a frame and at top level', (url, allowed) => {
+    expect(allowNavigation(config, url, false)).toBe(allowed);
+    expect(allowNavigation(config, url, true)).toBe(allowed);
+  });
+
+  it('keeps the captcha page out of frames', () => {
+    expect(allowNavigation(config, config.pageUrl, false)).toBe(false);
+  });
+
+  it('names a refused address by scheme and host only', () => {
+    expect(addressForLog('https://a.example.com/p/secret?t=1#x')).toBe('https://a.example.com');
+    expect(addressForLog('https://user:word@a.example.com/')).toBe('https://a.example.com');
+    expect(addressForLog('blob:https://a.example.com/id')).toBe('blob:');
+    expect(addressForLog('data:text/html,private')).toBe('data:');
+    expect(addressForLog('nonsense')).toBe('unknown:');
   });
 
   it('reads only our messages from the captcha page', () => {

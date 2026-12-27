@@ -104,6 +104,10 @@ const ROBOT_CHECK_DOWN = {
   help: strings.errorNotes.help,
   code: displayCode('captcha_unavailable', 'KTRWMX'),
 };
+const ROBOT_CHECK_STUCK = {
+  message: strings.auth.captcha.stuck,
+  code: displayCode('captcha_unavailable', 'KTRWMX'),
+};
 const SIGN_UP_DOWN = {
   message: strings.errorNotes.signUpDown,
   help: strings.errorNotes.help,
@@ -132,7 +136,7 @@ export const authGallery: GalleryEntry[] = [
       <SignInView
         {...signIn}
         who="kid"
-        captcha={<CaptchaRetry onRetry={noop} />}
+        captcha={<CaptchaRetry error={ROBOT_CHECK_STUCK} onRetry={noop} />}
         captchaReady={false}
       />
     ),
