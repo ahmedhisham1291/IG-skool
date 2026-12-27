@@ -12,7 +12,7 @@ export {
   type FigureKind,
   figureSchema,
 } from './schema/index.ts';
-export { compileFigure, FigureError } from './compile/index.ts';
+export { compileFigure, FigureError, repeatable } from './compile/index.ts';
 export { type FigureCheck, figureCheckSchema } from './check/schema.ts';
 export { figureKeyProblem } from './check/index.ts';
 export { layoutProblems } from './layout.ts';
@@ -20,6 +20,7 @@ export {
   checkQuestionFigures,
   type PackFigureFields,
   packFigureFieldsSchema,
+  legibleFigure,
   type StoredFigures,
   withStoredFigures,
 } from './pack-fields.ts';

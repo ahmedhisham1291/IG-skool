@@ -13,6 +13,7 @@ import {
   split,
   twoNames,
 } from './corners.ts';
+import type { RandomSource } from './random.ts';
 import { sketchShape, type Unknowns } from './shape-sketch.ts';
 import { degrees, FigureError, readLabel, withUnit } from './text.ts';
 import type { Compiled } from './types.ts';
@@ -37,7 +38,7 @@ export const rims = (f: ShapeFigure, s: Placed): Point[] =>
     );
   });
 
-export function compileShape(f: ShapeFigure): Compiled<'shape'> {
+export function compileShape(f: ShapeFigure, random: RandomSource): Compiled<'shape'> {
   const real = place(f);
   const unknowns: Unknowns = { angles: new Set(), lengths: new Set() };
   const letters: string[] = [];
@@ -103,7 +104,7 @@ export function compileShape(f: ShapeFigure): Compiled<'shape'> {
   checkMarks(f, real);
 
   const sketch = f.scale === 'sketch';
-  const s = sketch ? sketchShape(f, unknowns) : real;
+  const s = sketch ? sketchShape(f, unknowns, random) : real;
   const { to, k } = proportions([...s.corners.flat(), ...s.points.values(), ...rims(f, s)]);
   const drawn: DrawnOf<'shape'> = {
     kind: 'shape',

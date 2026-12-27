@@ -4,9 +4,10 @@
 import { z } from 'zod';
 import type { AuthoredQuestion } from '../lesson-pack/question.ts';
 import { figureKeyProblem } from './check/index.ts';
-import { acceptedNumber } from './check/key.ts';
+import { acceptedNumber, numbersIn } from './check/key.ts';
 import { figureCheckSchema } from './check/schema.ts';
-import { compileFigure, FigureError } from './compile/index.ts';
+import { compileFigure, FigureError, repeatable } from './compile/index.ts';
+import type { RandomSource } from './compile/random.ts';
 import { layoutProblems } from './layout.ts';
 import type { DrawnFigure } from './schema/drawn.ts';
 import { type Figure, FIGURE_MAX_BYTES, figureSchema } from './schema/index.ts';
@@ -41,21 +42,31 @@ export type PackFigureFields = z.output<typeof packFigureFieldsSchema>;
 
 type Keyed = Pick<AuthoredQuestion, 'type' | 'answer_key' | 'options'>;
 
-/** The numbers a typed answer may be: the value, or each accepted form that is a number. */
-function keyNumbers(q: Keyed): number[] {
-  if (q.type === 'numeric') return [(q.answer_key as { value: number }).value];
-  if (q.type === 'mcq') return [];
+/**
+ * Each way the answer can be put in numbers: the value, an accepted form that is a number, or all the
+ * numbers of the right option's text (`$x = 5$`, `$4 \le m < 6$`).
+ */
+function keyNumbers(q: Keyed): number[][] {
+  if (q.type === 'numeric') return [[(q.answer_key as { value: number }).value]];
+  if (q.type === 'mcq') {
+    const { correct } = q.answer_key as { correct: string };
+    const right = q.options?.find((o) => o.id === correct);
+    // The 8 of "Class 8B" is part of a name.
+    const numbers = numbersIn((right?.text_md ?? '').replace(/\d{1,9}[A-Z]/g, ''));
+    return numbers.length > 0 ? [numbers] : [];
+  }
   return (q.answer_key as { accepted: string[] }).accepted
     .map(acceptedNumber)
-    .filter((v) => !Number.isNaN(v));
+    .flatMap((v) => (Number.isNaN(v) ? [] : [[v]]));
 }
 
 /** Measures that a ruler or a protractor would find on a figure drawn to scale. */
 const HIDDEN = ['angle', 'length', 'sector_angle'];
 
+/** Whether a figure can be drawn does not depend on chance, so any numbers do for the asking. */
 const tryCompile = (f: Figure) => {
   try {
-    return { ok: true as const, ...compileFigure(f) };
+    return { ok: true as const, ...compileFigure(f, repeatable()) };
   } catch (error) {
     if (error instanceof FigureError) return { ok: false as const, message: error.message };
     throw error;
@@ -107,15 +118,25 @@ export function figureFieldProblems(
   if (asked === 'bearing' && !drawn.sketch)
     say('figure', 'The bearing asked for can be measured: use "scale": "sketch"');
   const shown = figureNumbers(drawn.figure);
-  const given = keyNumbers(q).find((k) =>
-    shown.some((v) => Math.abs(v - k) < 1e-9 * Math.max(1, Math.abs(k))),
-  );
-  if (given !== undefined)
+  const stands = (k: number) =>
+    shown.some((v) => Math.abs(v - k) < 1e-9 * Math.max(1, Math.abs(k)));
+  const given = keyNumbers(q).find((numbers) => numbers.every(stands));
+  if (given)
     say(
       'figure',
-      `The answer ${given} stands in the figure; if reading it off is the task, say "figure_reads_answer": true`,
+      `The answer ${given.join(', ')} stands in the figure; if reading it off is the task, say "figure_reads_answer": true`,
     );
   return out;
+}
+
+/** How often a sketch is drawn again when its texts would touch. */
+const DRAWS = 30;
+/** The drawn form, with the first of a few random sketches on which every text can be read. */
+export function legibleFigure(f: Figure, random: RandomSource): DrawnFigure {
+  let drawn = compileFigure(f, random);
+  for (let i = 1; drawn.sketch && i < DRAWS && layoutProblems(drawn.figure).length > 0; i++)
+    drawn = compileFigure(f, random);
+  return drawn.figure;
 }
 
 /** What CI says of a question's figures beside that: its key, and texts that cannot be read. */
@@ -128,7 +149,7 @@ export function checkQuestionFigures(q: Keyed & PackFigureFields): string[] {
   for (const field of ['figure', 'solution_figure'] as const) {
     const figure = q[field];
     if (figure)
-      out.push(...layoutProblems(compileFigure(figure).figure).map((p) => `${field} ${p}`));
+      out.push(...layoutProblems(legibleFigure(figure, repeatable())).map((p) => `${field} ${p}`));
   }
   return out;
 }
@@ -145,13 +166,15 @@ export interface StoredFigures {
 
 /**
  * A pack or unit test as the database takes it: the figures drawn, the author's form apart. A pack
- * without figures is returned as it is.
+ * without figures is returned as it is. `random` must be a cryptographic source: it decides how each
+ * sketch is out of scale, and what is stored is what every kid sees from then on.
  */
 export function withStoredFigures<
   Q extends PackFigureFields,
   P extends { questions?: Q[] | undefined },
 >(
   pack: P,
+  random: RandomSource,
 ): Omit<P, 'questions'> & {
   questions?: (Omit<Q, keyof PackFigureFields> & Partial<StoredFigures>)[];
 } {
@@ -170,8 +193,8 @@ export function withStoredFigures<
       };
       return {
         ...body,
-        figure: figure ? compileFigure(figure).figure : null,
-        solution_figure: solution_figure ? compileFigure(solution_figure).figure : null,
+        figure: figure ? legibleFigure(figure, random) : null,
+        solution_figure: solution_figure ? legibleFigure(solution_figure, random) : null,
         figure_source: source,
       };
     }),

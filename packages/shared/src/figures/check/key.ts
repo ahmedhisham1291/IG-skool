@@ -31,7 +31,7 @@ const plain = (text: string) =>
     '.',
   );
 /** The numbers of an option, with their signs; a minus between two numbers is a dash. */
-function numbersIn(text: string): number[] {
+export function numbersIn(text: string): number[] {
   const t = text
     .replace(/[−–]/g, '-')
     .replace(/\\d?frac\{(\d+)\}\{(\d+)\}/g, '$1/$2')

@@ -3,8 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import { readDrawnFigure } from './client.ts';
 import { angleAt, len } from './geometry.ts';
-import { withStoredFigures } from './pack-fields.ts';
-import type { FigureInput } from './schema/index.ts';
+import { repeatable } from './compile/index.ts';
+import { layoutProblems } from './layout.ts';
+import { legibleFigure, withStoredFigures } from './pack-fields.ts';
+import { type FigureInput, figureSchema } from './schema/index.ts';
 import { draw, drawnOf, example, goodPack, RAW, refusal, without } from '../../test/figures.ts';
 
 const keysIn = (value: unknown): string[] =>
@@ -14,7 +16,7 @@ const keysIn = (value: unknown): string[] =>
       ? Object.entries(value).flatMap(([k, v]) => [k, ...keysIn(v)])
       : [];
 const stored = (ref: string) => {
-  const [q] = withStoredFigures(goodPack([example(ref)])).questions ?? [];
+  const [q] = withStoredFigures(goodPack([example(ref)]), repeatable()).questions ?? [];
   if (!q?.figure) throw new Error(ref);
   return q;
 };
@@ -287,6 +289,146 @@ describe('"Not drawn to scale" is really out of scale', () => {
   });
 });
 
+describe('a sketch cannot be undone', () => {
+  const DRAWS = 300;
+  const LEAST = 10;
+  const wedge = (true_: number) =>
+    ({
+      kind: 'pie',
+      scale: 'sketch',
+      sectors: [
+        { name: 'A', value: 360 - 90 - true_, show: 'angle' },
+        { name: 'B', value: true_, text: 'x' },
+        { name: 'C', value: 90 },
+      ],
+    }) as FigureInput;
+  const point = (true_: number) =>
+    ({
+      kind: 'lines',
+      scale: 'sketch',
+      figure: {
+        form: 'point',
+        angles: [{ size: 80 }, { size: true_, text: 'x' }, { size: 280 - true_ }],
+      },
+    }) as FigureInput;
+  const cross = (true_: number) =>
+    ({
+      kind: 'lines',
+      scale: 'sketch',
+      figure: { form: 'cross', angle: true_, labels: [{ spot: 'above_right', text: 'x' }] },
+    }) as FigureInput;
+  const leg = (true_: number) =>
+    ({
+      kind: 'bearings',
+      scale: 'sketch',
+      start: 'A',
+      legs: [{ from: 'A', to: 'B', bearing: true_, distance: 6 }],
+      north: ['A'],
+      angles: [{ at: 'A', to: 'B', text: 'x' }],
+    }) as FigureInput;
+  const triangle = (true_: number) =>
+    ({
+      kind: 'shape',
+      scale: 'sketch',
+      parts: [{ shape: 'triangle', given: { base: 8, left_angle: true_, right_angle: 90 } }],
+      angles: [
+        { at: 'BAC', text: 'x' },
+        { at: 'ABC', right: true },
+      ],
+    }) as FigureInput;
+  const size = (f: ReturnType<typeof draw>): number => {
+    if ('panels' in f) throw new Error('panels');
+    const g = f.figure;
+    if (g.kind === 'pie') return g.sectors[1]?.sweep ?? 0;
+    if (g.kind === 'lines')
+      return g.figure.form === 'point' ? (g.figure.angles[1]?.size ?? 0) : g.figure.angle;
+    if (g.kind === 'bearings') {
+      const [a, b] = g.places.map((x) => x.at);
+      const turn =
+        (Math.atan2((b?.[1] ?? 0) - (a?.[1] ?? 0), (b?.[0] ?? 0) - (a?.[0] ?? 0)) * 180) / Math.PI;
+      return (450 - turn) % 360;
+    }
+    if (g.kind === 'shape') return angleAt(g.at.B ?? [0, 0], g.at.A ?? [0, 0], g.at.C ?? [0, 0]);
+    throw new Error(g.kind);
+  };
+  const KINDS: [string, (a: number) => FigureInput, number[]][] = [
+    ['a pie', wedge, [50, 120, 140]],
+    ['angles at a point', point, [50, 125, 140]],
+    ['crossing lines', cross, [54, 62, 125]],
+    ['a bearing', leg, [50, 120, 225]],
+    ['a triangle', triangle, [40, 45, 52]],
+  ];
+  const offs = (make: (a: number) => FigureInput, a: number) =>
+    Array.from({ length: DRAWS }, (_, seed) => size(draw(make(a), seed + 1)) - a);
+
+  it.each(KINDS)(
+    '%s: always off by the least move, both ways, by many amounts',
+    (_, make, angles) => {
+      for (const a of angles) {
+        const by = offs(make, a);
+        expect(Math.min(...by.map(Math.abs))).toBeGreaterThanOrEqual(LEAST - 0.2);
+        // Up and down, each often: neither can be guessed.
+        for (const side of [by.filter((v) => v > 0), by.filter((v) => v < 0)])
+          expect(side.length).toBeGreaterThan(DRAWS / 10);
+        expect(Math.max(...by) - Math.min(...by)).toBeGreaterThan(24);
+        // The commonest offset, to a degree, is still rare: no constant gives the answer back.
+        const often = new Map<number, number>();
+        for (const v of by) often.set(Math.round(v), (often.get(Math.round(v)) ?? 0) + 1);
+        expect(Math.max(...often.values())).toBeLessThan(DRAWS / 5);
+      }
+    },
+  );
+
+  it('draws one picture from truths far apart, so that a picture does not tell the truth', () => {
+    for (const [, make, [a = 0]] of KINDS) {
+      const from = (t: number) => offs(make, t).map((v) => t + v);
+      const [here, there] = [from(a), from(a + 14)];
+      const common = here.filter((x) => there.some((y) => Math.abs(x - y) < 0.5));
+      expect(common.length).toBeGreaterThan(DRAWS / 20);
+    }
+  });
+
+  it('stretches an unknown length by many factors, longer and shorter', () => {
+    const f = {
+      kind: 'solid',
+      scale: 'sketch',
+      solid: { form: 'cylinder', radius: 4, height: 10 },
+      show: { radius: true, height: 'h' },
+    } as FigureInput;
+    const factors = Array.from({ length: DRAWS }, (_, seed) => {
+      const { solid } = drawnOf(f, 'solid', seed + 1);
+      return solid.form === 'cylinder' ? solid.height / solid.radius / 2.5 : 1;
+    });
+    expect(Math.min(...factors.map((k) => Math.abs(Math.log(k))))).toBeGreaterThan(0.14);
+    expect(factors.filter((k) => k > 1).length).toBeGreaterThan(DRAWS / 10);
+    expect(factors.filter((k) => k < 1).length).toBeGreaterThan(DRAWS / 10);
+    expect(new Set(factors.map((k) => k.toFixed(2))).size).toBeGreaterThan(40);
+  });
+
+  it('is drawn whatever the chance, or refused whatever the chance', () => {
+    const fixed = {
+      kind: 'shape',
+      scale: 'sketch',
+      parts: [{ shape: 'regular', sides: 3, side: 5 }],
+      angles: [{ at: 'BAC', text: 'x' }],
+      equal: [['AB', 'BC', 'CA']],
+    } as FigureInput;
+    for (let seed = 1; seed <= 60; seed++) {
+      expect(() => draw(fixed, seed)).toThrow('cannot be drawn out of scale');
+      for (const q of RAW) expect(() => draw(q.figure as FigureInput, seed)).not.toThrow();
+    }
+  });
+
+  it('is stored so that every text can be read', () => {
+    for (let seed = 1; seed <= 40; seed++)
+      for (const q of RAW)
+        expect(
+          layoutProblems(legibleFigure(figureSchema.parse(q.figure), repeatable(seed))),
+          q.ref,
+        ).toEqual([]);
+  });
+});
+
 describe('a pack is refused when its figure gives the answer away', () => {
   it('a letter on a figure drawn to scale', () => {
     const q = example('shape-exterior');
@@ -357,6 +499,26 @@ describe('a pack is refused when its figure gives the answer away', () => {
     expect(refusal({ ...example('scatter-outlier'), figure_reads_answer: undefined })).toContain(
       'The answer 8',
     );
+  });
+
+  it('the right option among its numbers too', () => {
+    const pyramid = (top: string | null) => ({
+      ref: 'top',
+      type: 'mcq',
+      stem_md: 'What number goes on top?',
+      options: [
+        { id: 'a', text_md: '$7$' },
+        { id: 'b', text_md: '$9$' },
+      ],
+      answer_key: { correct: 'a' },
+      figure: { kind: 'bricks', rule: 'add', rows: [[top], ['2', '5']] },
+      figure_check: { measure: 'brick', row: 0, column: 0 },
+    });
+    expect(refusal(pyramid(null))).toBe('');
+    expect(refusal(pyramid('7'))).toContain('The answer 7 stands in the figure');
+    expect(refusal({ ...pyramid('7'), figure_reads_answer: true })).toBe('');
+    // A name with a number in it is not an answer in numbers.
+    expect(refusal(example('stem-back-to-back'))).toBe('');
   });
 
   it('a typed number that the figure contradicts', () => {

@@ -4,7 +4,8 @@ import type { Point } from '../scene.ts';
 import { type DrawnOf, FULL } from '../schema/drawn.ts';
 import type { FigureOf } from '../schema/index.ts';
 import { viewsOf, visibleFaces } from './cubes.ts';
-import { LEAST_STRETCH } from './shape-sketch.ts';
+import { jitter, type RandomSource, shuffled } from './random.ts';
+import { FACTORS, LEAST_STRETCH } from './shape-sketch.ts';
 import { proportions } from './shape.ts';
 import { FigureError, readLabel, withUnit } from './text.ts';
 import type { Compiled } from './types.ts';
@@ -15,6 +16,8 @@ export type Measured = Solid | Net;
 type Dims = Record<string, number>;
 
 const ACROSS = 2 * Math.PI;
+/** How much longer or shorter a cylinder's rectangle is drawn on a sketch. */
+const ACROSS_FACTORS = [0.6, 0.68, 0.76, 0.82, 1.25, 1.35, 1.45];
 /** Every measure that can be written on a solid or its net. */
 export function measuresOf(s: Measured, net = false): Dims {
   switch (s.form) {
@@ -100,12 +103,12 @@ function sketchSolid(
   unknown: string[],
   given: string[],
   net: boolean,
+  random: RandomSource,
 ): { solid: Measured; across: number } {
   const real = measuresOf(s, net);
-  const across = unknown.includes('across') ? 0.78 : 1;
   const targets =
     unknown.length > 0 ? unknown.filter((u) => u !== 'across') : Object.keys(real).slice(0, 1);
-  for (const k of [1.3, 0.75, 1.5, 0.62]) {
+  const attempt = (k: number, across: number) => {
     const solid = targets.reduce((t, u) => stretched(t, u, k), s);
     const now = measuresOf(solid, net);
     if (now.across) now.across *= across;
@@ -115,8 +118,20 @@ function sketchSolid(
         return Math.abs(Math.log(ratio)) >= LEAST_STRETCH;
       }),
     );
-    if (hidden) return { solid, across };
-  }
+    return hidden ? { solid, across } : null;
+  };
+  const wide = unknown.includes('across') ? shuffled(ACROSS_FACTORS, random) : [1];
+  for (const k of shuffled(FACTORS, random))
+    for (const across of wide)
+      if (attempt(k, across)) {
+        const near = (v: number) => v * Math.exp(jitter(0.05, random));
+        return (
+          attempt(near(k), across === 1 ? 1 : near(across)) ?? {
+            solid: attempt(k, across)?.solid ?? s,
+            across,
+          }
+        );
+      }
   throw new FigureError(
     'This solid cannot be drawn out of scale: a given measure fixes the unknown one',
   );
@@ -177,7 +192,7 @@ function shrink(
   };
 }
 
-export function compileSolid(f: FigureOf<'solid'>): Compiled<'solid'> {
+export function compileSolid(f: FigureOf<'solid'>, random: RandomSource): Compiled<'solid'> {
   const s = f.solid;
   if (s.form === 'cubes') {
     if (Object.keys(f.show).length > 0)
@@ -191,7 +206,7 @@ export function compileSolid(f: FigureOf<'solid'>): Compiled<'solid'> {
   }
   const l = labels(f.show, s.form === 'prism' ? s.sides : [], measuresOf(s), f.unit);
   const sketch = f.scale === 'sketch';
-  const shown = sketch ? (sketchSolid(s, l.unknown, l.given, false).solid as Solid) : s;
+  const shown = sketch ? (sketchSolid(s, l.unknown, l.given, false, random).solid as Solid) : s;
   const solid = shrink(shown, l.sides, null) as DrawnOf<'solid'>['solid'];
   return {
     drawn: { kind: 'solid', sketch, solid, show: l.show, shade: f.shade },
@@ -199,7 +214,7 @@ export function compileSolid(f: FigureOf<'solid'>): Compiled<'solid'> {
   };
 }
 
-export function compileNet(f: FigureOf<'net'>): Compiled<'net'> {
+export function compileNet(f: FigureOf<'net'>, random: RandomSource): Compiled<'net'> {
   const s = f.net;
   if (s.form === 'squares') {
     if (Object.keys(f.show).length > 0) throw new FigureError('Joined squares have no labels');
@@ -208,7 +223,7 @@ export function compileNet(f: FigureOf<'net'>): Compiled<'net'> {
   const l = labels(f.show, [], measuresOf(s, true), f.unit);
   const sketch = f.scale === 'sketch';
   const { solid, across } = sketch
-    ? sketchSolid(s, l.unknown, l.given, true)
+    ? sketchSolid(s, l.unknown, l.given, true, random)
     : { solid: s as Measured, across: 1 };
   const wide = solid.form === 'cylinder' ? ACROSS * solid.radius * across : null;
   const net = shrink(solid, [], wide) as DrawnOf<'net'>['net'];

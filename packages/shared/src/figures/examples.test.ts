@@ -2,6 +2,7 @@
 // pack goes through: the schema, the drawn form, the key worked out again, and the overlap check.
 import { describe, expect, it } from 'vitest';
 import { checkPackKeys } from '../lesson-pack/key-check.ts';
+import { repeatable } from './compile/index.ts';
 import { withStoredFigures } from './pack-fields.ts';
 import { drawnFigureSchema } from './schema/drawn.ts';
 import { FIGURE_MAX_BYTES, singleFigureSchema } from './schema/index.ts';
@@ -25,7 +26,7 @@ describe('the worked examples', () => {
   });
 
   it('are stored as drawn forms of at most 8 KB, which their own schema reads back unchanged', () => {
-    const { questions = [] } = withStoredFigures(goodPack(RAW));
+    const { questions = [] } = withStoredFigures(goodPack(RAW), repeatable());
     for (const q of questions) {
       for (const f of [q.figure, q.solution_figure]) {
         if (!f) continue;

@@ -10,12 +10,14 @@ import {
 } from '../schema/drawn.ts';
 import type { Figure, FigureOf, Single } from '../schema/index.ts';
 import { compileBearings, compileLines } from './lines.ts';
+import type { RandomSource } from './random.ts';
 import { compileShape } from './shape.ts';
 import { moveAngles } from './sizes.ts';
 import { compileNet, compileSolid, compileViews } from './solids.ts';
 import { degrees, FigureError, readLabel, withUnit } from './text.ts';
 import type { Compiled, CompiledSingle } from './types.ts';
 
+export { repeatable } from './random.ts';
 export { FigureError } from './text.ts';
 
 const round = (v: number, step = 1e4) => Math.round(v * step) / step + 0;
@@ -71,15 +73,19 @@ function compileGrid(f: FigureOf<'grid'>): Compiled<'grid'> {
   return { drawn: { ...f, lines, curves }, letters: [] };
 }
 
-function compilePie(f: FigureOf<'pie'>): Compiled<'pie'> {
+function compilePie(f: FigureOf<'pie'>, random: RandomSource): Compiled<'pie'> {
   const total = f.sectors.reduce((t, s) => t + s.value, 0);
   const angles = f.sectors.map((s) => (s.value / total) * 360);
   const letters: string[] = [];
+  const unknown = f.sectors.map(() => false);
   const texts = f.sectors.map((s, i) => {
     const angle = angles[i] ?? 0;
     if (s.text !== undefined) {
       const label = readLabel(s.text, angle, degrees(angle), `The sector ${s.name}`);
-      if (label.unknown) letters.push(label.text);
+      if (label.unknown) {
+        letters.push(label.text);
+        unknown[i] = true;
+      }
       return label.text;
     }
     return {
@@ -90,7 +96,7 @@ function compilePie(f: FigureOf<'pie'>): Compiled<'pie'> {
     }[s.show];
   });
   const sketch = f.scale === 'sketch';
-  const sweeps = sketch ? moveAngles(angles, 'This pie chart') : angles;
+  const sweeps = sketch ? moveAngles(angles, unknown, 'This pie chart', random) : angles;
   const sectors = f.sectors.map((s, i) => {
     const text = texts[i];
     return {
@@ -139,22 +145,22 @@ function compileSpinner(f: FigureOf<'spinner'>): Compiled<'spinner'> {
   return { drawn: { kind: 'spinner', sectors, pointer: f.pointer }, letters: [] };
 }
 
-function compileSingle(f: Single): CompiledSingle {
+function compileSingle(f: Single, random: RandomSource): CompiledSingle {
   switch (f.kind) {
     case 'grid':
       return compileGrid(f);
     case 'pie':
-      return compilePie(f);
+      return compilePie(f, random);
     case 'shape':
-      return compileShape(f);
+      return compileShape(f, random);
     case 'lines':
-      return compileLines(f);
+      return compileLines(f, random);
     case 'bearings':
-      return compileBearings(f);
+      return compileBearings(f, random);
     case 'solid':
-      return compileSolid(f);
+      return compileSolid(f, random);
     case 'net':
-      return compileNet(f);
+      return compileNet(f, random);
     case 'views':
       return compileViews(f);
     case 'machine':
@@ -190,10 +196,16 @@ export interface CompiledFigure {
   /** Whether any of it is drawn out of scale. */
   sketch: boolean;
 }
-/** Compiles a figure, or throws a FigureError that says what is wrong with it. */
-export function compileFigure(f: Figure): CompiledFigure {
+/**
+ * Compiles a figure, or throws a FigureError that says what is wrong with it. `random` decides how a
+ * sketch is out of scale; whether it can be drawn at all does not depend on it.
+ */
+export function compileFigure(f: Figure, random: RandomSource): CompiledFigure {
   const v = DRAWN_VERSION;
-  const parts = 'panels' in f ? f.panels.map((p) => compileSingle(p.figure)) : [compileSingle(f)];
+  const parts =
+    'panels' in f
+      ? f.panels.map((p) => compileSingle(p.figure, random))
+      : [compileSingle(f, random)];
   const [first] = parts;
   if (!first) throw new FigureError('An empty figure');
   const raw =

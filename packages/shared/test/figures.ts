@@ -1,7 +1,7 @@
 // The worked examples of docs/question-figures/examples.json, for the tests of src/figures. It is not under src, so it is not copied to the functions.
 import { type LessonPack, parseLessonPack, type PackQuestion } from '../src/lesson-pack/pack.ts';
 import examples from '../../../docs/question-figures/examples.json' with { type: 'json' };
-import { compileFigure } from '../src/figures/compile/index.ts';
+import { compileFigure, repeatable } from '../src/figures/compile/index.ts';
 import type { DrawnFigure } from '../src/figures/schema/drawn.ts';
 import { type FigureInput, figureSchema } from '../src/figures/schema/index.ts';
 
@@ -40,11 +40,11 @@ export function refusal(q: unknown): string {
   const parsed = packOf([q]);
   return parsed.ok ? '' : parsed.issues.map((i) => `${i.path}: ${i.message}`).join('\n');
 }
-export const draw = (figure: FigureInput): DrawnFigure =>
-  compileFigure(figureSchema.parse(figure)).figure;
+export const draw = (figure: FigureInput, seed = 1): DrawnFigure =>
+  compileFigure(figureSchema.parse(figure), repeatable(seed)).figure;
 /** The single drawn figure of a kind. */
-export function drawnOf<K extends string>(figure: FigureInput, kind: K) {
-  const f = draw(figure);
+export function drawnOf<K extends string>(figure: FigureInput, kind: K, seed = 1) {
+  const f = draw(figure, seed);
   if ('panels' in f || f.figure.kind !== kind) throw new Error(`Not one ${kind}`);
   return f.figure as Extract<typeof f.figure, { kind: K }>;
 }

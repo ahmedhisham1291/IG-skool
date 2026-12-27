@@ -1,13 +1,14 @@
 // "Not drawn to scale", really: a shape is stretched until nothing the kid must work out can be
 // measured on it. Right angles, equal sides and parallel lines stay true (docs/adr/0135).
-import { angleAt, foot, heading, len } from '../geometry.ts';
+import { angleAt, bounds, foot, heading, len } from '../geometry.ts';
 import type { Point } from '../scene.ts';
 import { ends, get, isRound, type Placed, place, type ShapeFigure, split } from './corners.ts';
+import { jitter, type RandomSource, shuffled } from './random.ts';
 import { LEAST_MOVE } from './sizes.ts';
 import { FigureError } from './text.ts';
 
 /** Least change of a length next to every given one: a ruler must not find it. */
-export const LEAST_STRETCH = 0.08;
+export const LEAST_STRETCH = 0.15;
 
 export interface Unknowns {
   angles: Set<string>;
@@ -66,7 +67,7 @@ function keepsMarks(f: ShapeFigure, was: Placed, now: Placed): boolean {
   return square && marked && equal && parallel && feet;
 }
 
-/** The cost of a sketch, or null when something unknown could still be measured on it. */
+/** How odd a sketch looks, 0 for not at all; null when something unknown could be measured on it. */
 function cost(f: ShapeFigure, u: Unknowns, was: Placed, now: Placed): number | null {
   let price = 0;
   for (const a of f.angles) {
@@ -82,7 +83,7 @@ function cost(f: ShapeFigure, u: Unknowns, was: Placed, now: Placed): number | n
     for (const [g, w] of before) {
       if (g === k || u.lengths.has(g)) continue;
       const change = (after.get(k) ?? 0) / (after.get(g) ?? 1) / (v / w);
-      if (u.lengths.has(k) && Math.abs(Math.log(change)) < LEAST_STRETCH) return null;
+      if (u.lengths.has(k) && !(Math.abs(Math.log(change)) >= LEAST_STRETCH)) return null;
       // A longer side drawn shorter than a shorter one is out of scale, but odd to look at.
       if (v > w && (after.get(k) ?? 0) < (after.get(g) ?? 0)) price += 1.5;
     }
@@ -90,15 +91,18 @@ function cost(f: ShapeFigure, u: Unknowns, was: Placed, now: Placed): number | n
   return price;
 }
 
+/** A way to change the shape, by a factor that a small jitter may still move. */
 interface Change {
-  move: (p: Point) => Point;
-  grow?: (part: number) => number;
-  price: number;
+  k: number;
+  make: (k: number) => { move?: (p: Point) => Point; grow?: (part: number) => number };
 }
 /** Bounds on the search, so that no figure of a pack can hold the import up. */
 const MOST_DIRECTIONS = 40;
 const MOST_STOPS = 9;
-const STRETCHES = [1.25, 0.8, 1.4, 0.7, 1.6, 0.6];
+/** The factors tried, longer and shorter alike. */
+export const FACTORS = [1.2, 1.35, 1.5, 1.7, 1.95, 2.2].flatMap((k) => [k, 1 / k]);
+const WARPS = [1.4, 1.8, 1 / 1.4, 1 / 1.8];
+const JITTER = 0.05;
 
 /** Stretched along a direction of the figure, about any point: parallel lines stay parallel. */
 function stretches(was: Placed): Change[] {
@@ -111,17 +115,17 @@ function stretches(was: Placed): Change[] {
   );
   return [...directions].slice(0, MOST_DIRECTIONS).flatMap((d) => {
     const [c, s] = [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)];
-    return STRETCHES.map((k): Change => ({
-      price: Math.abs(Math.log(k)),
+    const make: Change['make'] = (k) => ({
       move: ([x, y]) => {
         const along = (x * c + y * s) * (k - 1);
         return [x + along * c, y + along * s];
       },
-    }));
+    });
+    return FACTORS.map((k) => ({ k, make }));
   });
 }
 
-/** One stretch between two corners made longer or shorter, across or up: for steps and notches. */
+/** The stretch between two corners made longer or shorter, across or up: for steps and notches. */
 function warps(was: Placed, axis: 0 | 1): Change[] {
   const stops = [
     ...new Set(
@@ -129,17 +133,14 @@ function warps(was: Placed, axis: 0 | 1): Change[] {
     ),
   ].sort((a, b) => a - b);
   if (stops.length > MOST_STOPS) return [];
-  const out: Change[] = [];
-  for (let i = 0; i + 1 < stops.length; i++)
-    for (const k of [1.4, 0.65, 1.8]) {
-      const [lo, hi] = [stops[i] ?? 0, stops[i + 1] ?? 0];
+  return stops.slice(1).flatMap((hi, i) => {
+    const lo = stops[i] ?? hi;
+    const make: Change['make'] = (k) => {
       const along = (v: number) => v + (Math.min(Math.max(v, lo), hi) - lo) * (k - 1);
-      out.push({
-        price: 0.3 + Math.abs(Math.log(k)),
-        move: (p) => (axis === 0 ? [along(p[0]), p[1]] : [p[0], along(p[1])]),
-      });
-    }
-  return out;
+      return { move: (p) => (axis === 0 ? [along(p[0]), p[1]] : [p[0], along(p[1])]) };
+    };
+    return WARPS.map((k) => ({ k, make }));
+  });
 }
 
 function changes(f: ShapeFigure, was: Placed): Change[] {
@@ -147,38 +148,59 @@ function changes(f: ShapeFigure, was: Placed): Change[] {
   if (f.parts.some(isRound))
     return f.parts.flatMap((p, i) =>
       p.shape === 'circle'
-        ? [0.82, 0.7, 1.2].map((k): Change => ({
-            move: (q) => q,
-            grow: (part) => (part === i ? k : 1),
-            price: Math.abs(Math.log(k)),
+        ? FACTORS.map((k) => ({
+            k,
+            make: (by: number) => ({ grow: (n: number) => (n === i ? by : 1) }),
           }))
         : [],
     );
-  const one = [...stretches(was), ...warps(was, 0), ...warps(was, 1)];
-  const both = warps(was, 0).flatMap((a) =>
-    warps(was, 1).map((b): Change => ({
-      price: a.price + b.price,
-      move: (p) => b.move(a.move(p)),
+  const up = warps(was, 1);
+  const across = warps(was, 0);
+  const both = across.flatMap((a) =>
+    up.map((b): Change => ({
+      k: a.k,
+      make: (k) => ({ move: (p) => b.make(b.k).move?.(a.make(k).move?.(p) ?? p) ?? p }),
     })),
   );
-  return [...one, ...both];
+  return [...stretches(was), ...across, ...up, ...both];
 }
 
-/** The mildest change after which nothing unknown can be measured. */
-export function sketchShape(f: ShapeFigure, unknowns: Unknowns): Placed {
+/** A circle that was inside the straight-sided parts stays inside them. */
+function staysInside(was: Placed, now: Placed): boolean {
+  const corners = was.corners.flat();
+  if (corners.length === 0) return true;
+  const b = bounds(corners);
+  const inside = (r: { centre: Point; radius: number }) =>
+    r.centre[0] - r.radius > b.x0 &&
+    r.centre[0] + r.radius < b.x1 &&
+    r.centre[1] - r.radius > b.y0 &&
+    r.centre[1] + r.radius < b.y1;
+  return [...was.rounds].every(([i, r]) => {
+    const after = now.rounds.get(i);
+    return !inside(r) || (after !== undefined && inside(after));
+  });
+}
+
+/** One of the changes after which nothing unknown can be measured, at random; the least odd first. */
+export function sketchShape(f: ShapeFigure, unknowns: Unknowns, random: RandomSource): Placed {
   const was = place(f);
-  let best: { price: number; now: Placed } | null = null;
-  for (const c of changes(f, was)) {
-    if (best && c.price >= best.price) continue;
-    const now = place(f, c.move, c.grow);
-    if (!keepsMarks(f, was, now)) continue;
-    const more = cost(f, unknowns, was, now);
-    if (more !== null && (!best || c.price + more < best.price))
-      best = { price: c.price + more, now };
+  const attempt = (c: Change, k: number) => {
+    const { move, grow } = c.make(k);
+    const now = place(f, move, grow);
+    if (!keepsMarks(f, was, now) || !staysInside(was, now)) return null;
+    const odd = cost(f, unknowns, was, now);
+    return odd === null ? null : { now, odd };
+  };
+  let best: { change: Change; now: Placed; odd: number } | null = null;
+  for (const change of shuffled(changes(f, was), random)) {
+    const found = attempt(change, change.k);
+    if (found && (!best || found.odd < best.odd)) best = { change, ...found };
+    if (best?.odd === 0) break;
   }
   if (!best)
     throw new FigureError(
       'This shape cannot be drawn out of scale: its marks fix it, or its circle does. Draw it to scale and say "figure_reads_answer": true, or change the marks',
     );
-  return best.now;
+  const fine = attempt(best.change, best.change.k * Math.exp(jitter(JITTER, random)));
+  return fine && fine.odd <= best.odd ? fine.now : best.now;
 }
