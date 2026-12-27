@@ -1568,6 +1568,31 @@ $$;
 ALTER FUNCTION "public"."lesson_mistakes_ok"("p" "jsonb") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."live_lesson_ids"() RETURNS "uuid"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if (select auth.uid()) is not null and not public.strong_session() then
+    return '{}';
+  end if;
+  return array(
+    select l.lesson_id from public.v_lesson_state l
+    where l.published
+      and (not (select public.complete_lessons_only())
+        or l.lesson_id = any ((select public.complete_lesson_ids())::uuid[]))
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."live_lesson_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."live_lesson_ids"() IS 'Every lesson lesson_is_live() says yes to (adr 0137), for the read policies: worked out once per statement. Nothing for a signed-in caller whose session is not strong.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."assessments" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "kind" "public"."assessment_kind" NOT NULL,
@@ -1825,7 +1850,7 @@ CREATE OR REPLACE VIEW "public"."v_completable_lessons" WITH ("security_invoker"
            FROM "public"."lesson_videos" "v"
           WHERE (("v"."lesson_id" = "l"."id") AND ("v"."status" = 'ready'::"public"."video_status") AND (COALESCE("v"."duration_s", (0)::numeric) > (0)::numeric)))) OR (EXISTS ( SELECT 1
            FROM "public"."assessments" "a"
-          WHERE (("a"."lesson_id" = "l"."id") AND ("a"."kind" = 'quiz'::"public"."assessment_kind") AND "a"."published")))) AND ((NOT ( SELECT "public"."complete_lessons_only"() AS "complete_lessons_only")) OR "public"."lesson_is_complete"("id")));
+          WHERE (("a"."lesson_id" = "l"."id") AND ("a"."kind" = 'quiz'::"public"."assessment_kind") AND "a"."published")))) AND ((NOT ( SELECT "public"."complete_lessons_only"() AS "complete_lessons_only")) OR ("id" = ANY (( SELECT "public"."live_lesson_ids"() AS "live_lesson_ids")::"uuid"[])) OR "public"."lesson_is_complete"("id")));
 
 
 ALTER VIEW "public"."v_completable_lessons" OWNER TO "postgres";
@@ -2031,6 +2056,26 @@ $$;
 
 
 ALTER FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "uuid", "p_device" "text", "p_session" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."complete_lesson_ids"() RETURNS "uuid"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  return array(
+    select l.lesson_id from public.v_lesson_state l
+    where l.in_use and l.has_video and l.has_notes and l.has_quiz and l.has_lab
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."complete_lesson_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."complete_lesson_ids"() IS 'Every lesson lesson_is_complete() says yes to (adr 0137). For the other set functions: it also names lessons of unpublished units, so no client may call it.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."confirm_second_step"("p_user" "uuid", "p_method" "text", "p_first_only" boolean, "p_last_step" bigint, "p_pending" "text") RETURNS boolean
@@ -2454,8 +2499,8 @@ CREATE OR REPLACE FUNCTION "public"."fresh_question_assessments"() RETURNS TABLE
   where public.strong_session()
     and a.published
     and case
-      when a.lesson_id is not null then public.lesson_is_live(a.lesson_id)
-      when a.section_id is not null then public.section_exam_is_live(a.section_id)
+      when a.lesson_id is not null then a.lesson_id = any ((select public.live_lesson_ids())::uuid[])
+      when a.section_id is not null then a.section_id = any ((select public.live_exam_section_ids())::uuid[])
       else true
     end
   order by a.id
@@ -3497,13 +3542,7 @@ CREATE OR REPLACE FUNCTION "public"."lesson_is_published"("p_lesson" "uuid") RET
     SET "search_path" TO ''
     AS $$
 begin
-  return exists (
-    select 1
-    from public.lessons l
-    join public.sections s on s.id = l.section_id
-    join public.subjects su on su.id = s.subject_id
-    where l.id = p_lesson and l.status = 'published' and s.published and su.published
-  );
+  return exists (select 1 from public.v_lesson_state l where l.lesson_id = p_lesson and l.published);
 end;
 $$;
 
@@ -3518,18 +3557,13 @@ CREATE OR REPLACE FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") RE
 begin
   return (
     select array_remove(array[
-      case when not exists (
-        select 1 from public.lesson_videos v
-        where v.lesson_id = l.id and v.status = 'ready' and coalesce(v.duration_s, 0) > 0) then 'video' end,
-      case when l.notes_md !~ '\S' then 'notes' end,
-      case when l.kind <> 'recap' and not exists (
-        select 1 from public.assessments a
-        join public.assessment_questions aq on aq.assessment_id = a.id
-        where a.lesson_id = l.id and a.kind = 'quiz' and a.published) then 'quiz' end,
-      case when l.lab_slug is null then 'lab' end
+      case when not l.has_video then 'video' end,
+      case when not l.has_notes then 'notes' end,
+      case when not l.has_quiz then 'quiz' end,
+      case when not l.has_lab then 'lab' end
     ], null)
-    from public.lessons l
-    where l.id = p_lesson
+    from public.v_lesson_state l
+    where l.lesson_id = p_lesson
   );
 end;
 $$;
@@ -3632,6 +3666,75 @@ ALTER FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject"
 
 
 COMMENT ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") IS 'The rows of v_lesson_progress for a list of kids (and a subject), reading the lesson side once; the caller''s policies apply. Kept equal to the view by pgTAP 221 (adr 0111).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."live_exam_section_ids"() RETURNS "uuid"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if (select auth.uid()) is not null and not public.strong_session() then
+    return '{}';
+  end if;
+  return array(
+    select s.id
+    from public.sections s
+    join public.subjects su on su.id = s.subject_id
+    where s.published and su.published
+      and (not (select public.complete_lessons_only()) or s.id in (
+        select shown.section_id
+        from (
+          select l.section_id, l.id as lesson_id from public.lessons l
+          union all
+          select lp.section_id, lp.lesson_id from public.lesson_placements lp
+        ) shown
+        join public.v_lesson_state l on l.lesson_id = shown.lesson_id
+        where l.published and l.kind <> 'recap'
+        group by shown.section_id
+        having bool_and(l.lesson_id = any ((select public.complete_lesson_ids())::uuid[]))
+      ))
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."live_exam_section_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."live_exam_section_ids"() IS 'Every unit section_exam_is_live() says yes to (adr 0137), for the read policy of assessments: worked out once per statement. Nothing for a signed-in caller whose session is not strong.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."live_section_ids"() RETURNS "uuid"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if (select auth.uid()) is not null and not public.strong_session() then
+    return '{}';
+  end if;
+  return array(
+    select s.id
+    from public.sections s
+    join public.subjects su on su.id = s.subject_id
+    where s.published and su.published
+      and (not (select public.complete_lessons_only()) or s.id in (
+        select l.section_id from public.lessons l
+        where l.id = any ((select public.live_lesson_ids())::uuid[])
+        union all
+        select lp.section_id from public.lesson_placements lp
+        where lp.lesson_id = any ((select public.live_lesson_ids())::uuid[])
+      ))
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."live_section_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."live_section_ids"() IS 'Every unit section_is_live() says yes to (adr 0137), for the read policy of sections: worked out once per statement. Nothing for a signed-in caller whose session is not strong.';
 
 
 
@@ -7386,6 +7489,33 @@ CREATE OR REPLACE VIEW "public"."v_lesson_grades" WITH ("security_invoker"='true
 ALTER VIEW "public"."v_lesson_grades" OWNER TO "postgres";
 
 
+CREATE OR REPLACE VIEW "public"."v_lesson_state" WITH ("security_invoker"='true') AS
+ SELECT "l"."id" AS "lesson_id",
+    "l"."section_id",
+    "l"."kind",
+    (("l"."status" = 'published'::"public"."lesson_status") AND "s"."published" AND "su"."published") AS "published",
+    (("l"."status" = 'published'::"public"."lesson_status") AND ("l"."withdrawn_on" IS NULL)) AS "in_use",
+    (EXISTS ( SELECT 1
+           FROM "public"."lesson_videos" "v"
+          WHERE (("v"."lesson_id" = "l"."id") AND ("v"."status" = 'ready'::"public"."video_status") AND (COALESCE("v"."duration_s", (0)::numeric) > (0)::numeric)))) AS "has_video",
+    ("l"."notes_md" ~ '\S'::"text") AS "has_notes",
+    (("l"."kind" = 'recap'::"text") OR (EXISTS ( SELECT 1
+           FROM ("public"."assessments" "a"
+             JOIN "public"."assessment_questions" "aq" ON (("aq"."assessment_id" = "a"."id")))
+          WHERE (("a"."lesson_id" = "l"."id") AND ("a"."kind" = 'quiz'::"public"."assessment_kind") AND "a"."published")))) AS "has_quiz",
+    ("l"."lab_slug" IS NOT NULL) AS "has_lab"
+   FROM (("public"."lessons" "l"
+     LEFT JOIN "public"."sections" "s" ON (("s"."id" = "l"."section_id")))
+     LEFT JOIN "public"."subjects" "su" ON (("su"."id" = "s"."subject_id")));
+
+
+ALTER VIEW "public"."v_lesson_state" OWNER TO "postgres";
+
+
+COMMENT ON VIEW "public"."v_lesson_state" IS 'What the rule of adr 0137 knows of each lesson: published in a published unit and subject, in use (published, not withdrawn), and which parts it has; a recap item needs no quiz. Read by the lesson_is_ helpers and the live_ set functions only: no role but the owner may select it.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."verified_sessions" (
     "session_id" "uuid" NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -8669,8 +8799,8 @@ CREATE POLICY "assessments: editor update" ON "public"."assessments" FOR UPDATE 
 
 CREATE POLICY "assessments: published or editor read" ON "public"."assessments" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ("published" AND (
 CASE
-    WHEN ("lesson_id" IS NOT NULL) THEN ( SELECT "public"."lesson_is_live"("assessments"."lesson_id") AS "lesson_is_live")
-    WHEN ("section_id" IS NOT NULL) THEN ( SELECT "public"."section_exam_is_live"("assessments"."section_id") AS "section_exam_is_live")
+    WHEN ("lesson_id" IS NOT NULL) THEN ("lesson_id" = ANY (( SELECT "public"."live_lesson_ids"() AS "live_lesson_ids")::"uuid"[]))
+    WHEN ("section_id" IS NOT NULL) THEN ("section_id" = ANY (( SELECT "public"."live_exam_section_ids"() AS "live_exam_section_ids")::"uuid"[]))
     ELSE true
 END OR ("id" = ANY (( SELECT "public"."my_open_assessment_ids"() AS "my_open_assessment_ids")::"uuid"[]))))));
 
@@ -8889,7 +9019,7 @@ CREATE POLICY "lesson_recap_covers: read with both lessons" ON "public"."lesson_
 ALTER TABLE "public"."lesson_videos" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "lesson_videos: live or editor read" ON "public"."lesson_videos" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ( SELECT "public"."lesson_is_live"("lesson_videos"."lesson_id") AS "lesson_is_live")));
+CREATE POLICY "lesson_videos: live or editor read" ON "public"."lesson_videos" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ("lesson_id" = ANY (( SELECT "public"."live_lesson_ids"() AS "live_lesson_ids")::"uuid"[]))));
 
 
 
@@ -8908,7 +9038,7 @@ CREATE POLICY "lessons: editor update" ON "public"."lessons" FOR UPDATE TO "auth
 
 
 
-CREATE POLICY "lessons: live or editor read" ON "public"."lessons" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ( SELECT "public"."lesson_is_live"("lessons"."id") AS "lesson_is_live")));
+CREATE POLICY "lessons: live or editor read" ON "public"."lessons" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ("id" = ANY (( SELECT "public"."live_lesson_ids"() AS "live_lesson_ids")::"uuid"[]))));
 
 
 
@@ -9050,7 +9180,7 @@ CREATE POLICY "sections: editor update" ON "public"."sections" FOR UPDATE TO "au
 
 
 
-CREATE POLICY "sections: live or editor read" ON "public"."sections" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ( SELECT "public"."section_is_live"("sections"."id") AS "section_is_live")));
+CREATE POLICY "sections: live or editor read" ON "public"."sections" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ("id" = ANY (( SELECT "public"."live_section_ids"() AS "live_section_ids")::"uuid"[]))));
 
 
 
@@ -9588,6 +9718,12 @@ GRANT ALL ON FUNCTION "public"."lesson_mistakes_ok"("p" "jsonb") TO "service_rol
 
 
 
+REVOKE ALL ON FUNCTION "public"."live_lesson_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."live_lesson_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."live_lesson_ids"() TO "service_role";
+
+
+
 GRANT ALL ON TABLE "public"."assessments" TO "service_role";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."assessments" TO "authenticated";
 
@@ -9667,6 +9803,10 @@ GRANT ALL ON FUNCTION "public"."completable"("l" "public"."lessons") TO "service
 
 REVOKE ALL ON FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "uuid", "p_device" "text", "p_session" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."complete_kid_sign_in"("p_code" "uuid", "p_kid" "uuid", "p_device" "text", "p_session" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."complete_lesson_ids"() FROM PUBLIC;
 
 
 
@@ -9990,6 +10130,18 @@ GRANT ALL ON FUNCTION "public"."lesson_open_to"("user" "uuid", "lesson" "uuid", 
 REVOKE ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."live_exam_section_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."live_exam_section_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."live_exam_section_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."live_section_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."live_section_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."live_section_ids"() TO "service_role";
 
 
 
