@@ -1,134 +1,133 @@
-// Scene 5, the common mistake: the biggest rise is not where the graph is highest. Padel club
-// members Sep to Feb: 14, 22, 25, 27, 38, 40. Noha points at the highest point (Jan to Feb);
-// Aya works out each change, +8, +3, +2, +11, +2: the biggest rise is Dec to Jan.
+// Scene 5, the common mistake: the highest point is not the biggest rise. The cat's page went 20, 60,
+// 130, 150, 160: up 40, 70, 20, 10. The last month has the most followers and the smallest rise.
 (() => {
-  const { ease, prog, mix } = K;
-  const P = D.padel;
+  const W = Work;
+  const { P, by, g } = St;
+  const G = Graphs.cat;
+  const pts = D.cat.map((v, i) => [i + 1, v]);
+  const UP = D.steps(D.cat);
   Lesson.add({
     id: 's5',
-    lines: [
-      'Now a classic mistake.',
-      'The school padel club records its members at the end of each month.',
-      {
-        text: 'Fourteen, twenty-two, twenty-five, twenty-seven, thirty-eight and forty.',
-        hold: 0.4,
-      },
-      'The question: between which two months did the members go up the most?',
-      {
-        text: 'Noha points straight at the highest point. January to February, obviously.',
-        hold: 0.5,
-      },
-      'But the highest point shows the most members, not the biggest rise.',
-      'Aya works out each change. Up eight, up three, up two, up eleven, up two.',
-      { text: 'The biggest rise is eleven, from December to January.', hold: 0.3 },
-      { text: 'January to February was a rise of only two.', hold: 0.4 },
-      'So look for the steepest line going up, not the highest point.',
-      { text: 'Aya, one. Noha, nil.', hold: 0.8 },
-    ],
     draw(t, S) {
-      const tClub = S.said('The school padel'),
-        tQ = S.said('The question'),
-        tNoha = S.said('Noha points'),
-        tBut = S.said('But the highest'),
-        tAya = S.said('Aya works out'),
+      const tCat = S.said('The school cat'),
+        tCount = S.said('Aya counts'),
+        at = [
+          S.said('Twenty Sixty'),
+          S.said('Sixty One'),
+          S.said('One hundred and thirty'),
+          S.said('One hundred and fifty'),
+          S.said('One hundred and sixty'),
+        ],
+        tQ = S.said('In which month'),
+        tM = S.said('Mahmoud points'),
+        tLast = S.said('The last month'),
+        tR = S.said('Is he right'),
+        tCh = S.said("Let's check"),
+        up = [
+          S.said('is up forty'),
+          S.said('is up seventy'),
+          S.said('Then up twenty'),
+          S.said('Then up only'),
+        ],
         tBig = S.said('The biggest rise'),
-        tOnly = S.said('January to February was'),
-        tSo = S.said('So look for'),
-        tScore = S.said('Aya, one');
-      const pts = [
-        'Fourteen,',
-        'twenty-two,',
-        'twenty-five,',
-        'twenty-seven,',
-        'thirty-eight and',
-        'forty.',
-      ].map((w) => S.said(w, 2) + 0.2);
-      const chg = ['Up eight,', 'up three,', 'up two,', 'up eleven,', 'up two.'].map(
-        (w) => S.said(w, 6) + 0.2,
+        tFrom = S.said('from month two'),
+        tHas = S.said('The last month has'),
+        tBut = S.said('But it has'),
+        tHi = S.said('So the highest'),
+        tSt = S.said('The steepest line'),
+        tC = S.said('The cat does');
+      let s = Board.board(t, { label: t < tCat ? 'A common mistake' : '' });
+      s += g(
+        W.fadeIn(t, tCat) * (1 - W.fadeIn(t, tCount - 0.1)),
+        Draw.cat(720, 840, 1.9, t) +
+          Draw.phone(
+            1240,
+            500,
+            1.6,
+            Draw.cat(0, 50, 0.42, t) +
+              HUD.T(0, -112, 'School cat', { size: 32 }) +
+              HUD.T(0, 112, 'followers', { size: 30, fam: 'Inter', weight: 500 }),
+          ),
       );
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.6, 1.8, -8.2], [-0.9, 1.65, -7.4], k1),
-        tgt: [-0.9, 1.15, 2],
-        fov: 40,
-        cx: 500,
-        cy: 520,
+      const k = W.fadeIn(t, tCount) * (1 - W.fadeIn(t, tC - 0.2));
+      let a = G.ys(1) + G.xs(1) + G.across(1) + G.up(1);
+      for (let i = 0; i < 4; i++) {
+        const u = K.ease.io(K.prog(t, at[i + 1] + 0.3, 0.5));
+        const hot = (t > tBig && t < tHas && i === 1) || (t > tSt && i === 1),
+          low = t > tBut && t < tHi && i === 3;
+        a += G.seg(
+          pts[i],
+          pts[i + 1],
+          u,
+          hot ? W.BRASS : low ? W.RED_D : W.SKY_D,
+          hot || low ? 18 : 9,
+        );
+        a += g(
+          W.fadeIn(t, up[i], 0.3),
+          HUD.T(
+            G.X(i + 1.5) - (i < 2 ? (hot ? 104 : 66) : 0),
+            (G.Y(D.cat[i]) + G.Y(D.cat[i + 1])) / 2 - (i < 2 ? 14 : 44),
+            `+${UP[i]}`,
+            { size: hot ? 84 : 58, fill: hot ? W.BRASS_D : low ? W.RED_D : W.INK2 },
+          ),
+        );
+      }
+      pts.forEach((p, i) => {
+        a += G.dot(p, K.pop(t, at[i] + 0.2, 0.4), i === 4 && t > tM ? '#C8504F' : W.SKY_D);
+        a += g(
+          W.fadeIn(t, at[i] + 0.2),
+          HUD.T(
+            G.X(p[0]) + [14, 40, 66, 40, 14][i],
+            G.Y(p[1]) + [62, 54, 40, 58, 88][i],
+            String(p[1]),
+            { size: 46, fill: W.SKY_D },
+          ),
+        );
       });
-      const Pi = Pl.pitch(C, t, { benchZ: 1.8, ballX: -0.2, ballZ: -0.6 });
-      const nPose =
-        t < tNoha
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: 25 }
-          : t < tBut
-            ? { ...Cast.pose('point'), face: 'smug', turn: 35 }
-            : t < tScore
-              ? { ...Cast.pose('handsOnHips'), face: 'oops', turn: 25 }
-              : { ...Cast.pose('shrug'), face: 'deadpan', turn: 25 };
-      const aPose =
-        t < tAya
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: 25 }
-          : t < tScore
-            ? { ...Kids.holding('marker'), face: 'explaining', turn: 35 }
-            : { ...Cast.pose('armsFolded'), face: 'smug', turn: 25 };
-      const mPose = {
-        ...Kids.holding('clipboard'),
-        face: t < tBut ? 'listening' : 'thinking',
-        turn: 20,
-      };
-      let s =
-        Pi.bg +
-        W3.paint([
-          ...Pi.items,
-          Kids.at(C, 'mahmoud', -2.8, 0.6, t, mPose),
-          Kids.at(C, 'noha', -1.4, 0.1, t, nPose),
-          Kids.at(C, 'aya', 0.1, 0.5, t, aPose),
-        ]);
-      s += Work.sheet(1040, 40, 840, 860, Work.fadeIn(t, tClub - 0.2, 0.6));
-      s += TS.graph(t, {
-        x: 1220,
-        y: 200,
-        w: 610,
-        h: 500,
-        n: 6,
-        xs: P.t,
-        vals: P.v,
-        yMax: 40,
-        yStep: 10,
-        xLabel: 'Month',
-        yLabel: 'Members',
-        yLabGap: 90,
-        title: 'Padel club members',
-        colour: Work.SKY_D,
-        at: {
-          axes: tClub,
-          xLab: tClub + 0.6,
-          yLab: tClub + 0.8,
-          title: tClub + 0.3,
-          pts,
-          join: pts[5] + 0.5,
-        },
-        ring: { i: P.top, a: tNoha + 1.0, col: Work.RED_D },
-        chg: { a: chg, text: (d) => `+${d}`, flip: [false, false, false, false, true] },
-        hl: { seg: P.rise, a: tBig, col: Work.GREEN_D },
+      const ring =
+        W.fadeIn(t, tM + 0.6) * (1 - W.fadeIn(t, tCh)) + W.fadeIn(t, tHas) * (1 - W.fadeIn(t, tSt));
+      a += g(
+        Math.min(1, ring),
+        `<circle cx="${G.X(5)}" cy="${G.Y(160)}" r="38" fill="none" stroke="${W.RED_D}" stroke-width="8"/>`,
+      );
+      s += g(k, a);
+      const pill = (a_, out, y, txt, tone, size = 50) =>
+        HUD.timedPill(t, 1600, y, txt, a_, { tone, size, out });
+      s += pill(tQ, tCh - 0.1, 160, 'Grew the most?', 'dark', 56);
+      s += HUD.bubble(t, tLast, 'The last month!', 1590, 330, 1720, 590, {
+        size: 52,
+        out: tCh - 0.1,
       });
-      s += HUD.bubble(t, tNoha + 1.6, 'Jan to Feb!', 760, 170, 640, 330, {
-        size: 40,
-        out: tBut + 0.6,
-      });
-      if (t > tBut + 0.3 && t < tAya)
-        s += HUD.timedPill(t, 1450, 850, 'Highest point = most members', tBut + 0.3, {
-          tone: 'red',
-          size: 30,
-        });
-      s += HUD.timedPill(t, 1450, 850, 'Biggest rise: Dec to Jan, +11', tBig, {
-        tone: 'green',
-        size: 30,
-        out: tSo - 0.2,
-      });
-      s += HUD.timedPill(t, 1450, 850, 'Steepest line up, not highest point', tSo, {
-        tone: 'brass',
-        size: 28,
-      });
-      s += HUD.timedPill(t, 540, 110, 'Aya 1 – 0 Noha', tScore, { tone: 'dark', size: 44 });
+      s += pill(tCh, tBig - 0.1, 160, 'Check every step', 'dark', 54);
+      s += pill(tBig, tHas - 0.1, 160, 'biggest rise: 70', 'brass', 56);
+      s += pill(tFrom, tHas - 0.1, 285, 'month 2 to month 3', 'sky', 48);
+      s += pill(tHas, tHi - 0.1, 160, 'last: the most, 160', 'sky', 50);
+      s += pill(tBut, tHi - 0.1, 285, 'but the smallest rise', 'red', 46);
+      s += pill(tHi, tC - 0.2, 160, 'highest: the most', 'red', 52);
+      s += pill(tSt, tC - 0.2, 285, 'steepest:', 'brass', 52);
+      s += pill(tSt + 0.5, tC - 0.2, 390, 'the biggest change', 'brass', 48);
+      s += g(W.fadeIn(t, tC), Draw.cat(960, 850, 2.2, t));
+      s += Board.kid(
+        t,
+        'aya',
+        by(t, [
+          [0, P('stand', 'happy', -15)],
+          [tCh, P('point', 'happy', -20)],
+          [tHas, P('explain', 'happy', -15)],
+        ]),
+        { x: 1500, a: tCat, h: 300, out: tC - 0.2 },
+      );
+      s += Board.kid(
+        t,
+        'mahmoud',
+        by(t, [
+          [0, P('point', 'proud', -20)],
+          [tR, P('think', 'thinking', -20)],
+          [tHas, P('stand', 'surprised', -20)],
+          [tHi, P('stand', 'happy', -15)],
+        ]),
+        { x: 1740, a: tM, h: 300, out: tC - 0.2 },
+      );
       return s;
     },
   });

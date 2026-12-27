@@ -1,105 +1,105 @@
-// Scene 2, the idea: draw Noha's time series graph step by step. Time (weeks 1 to 6) on the
-// horizontal axis; screen time up the vertical axis, 0 to 30 hours in steps of 5; each point
-// plotted, then joined with straight lines in order; title and labels. One small rise, but the
-// line goes down overall: the trend.
+// Scene 2, the idea: one hour is one block. Six towers of blocks in the order of the weeks, a ball on
+// each tower, a string through the balls; the towers go away and a time series graph is left.
 (() => {
-  const { ease, prog, mix } = K;
-  const S1 = D.screen;
-  const PT = ['Week one,', 'Week two,', 'Week three,', 'Week four,', 'Week five,', 'Week six,'];
+  const W = Work;
+  const { P, by, g } = St;
+  const X = (i) => 250 + i * 225,
+    BASE = 850,
+    BH = 22,
+    BW = 130;
+  const top = (v) => BASE - v * BH;
   Lesson.add({
     id: 's2',
-    lines: [
-      'A time series graph shows how something changes over time.',
-      'Time always goes on the horizontal axis. Here, the weeks, one to six.',
-      'Screen time goes up the vertical axis, with a sensible scale.',
-      { text: 'Zero to thirty hours, in steps of five, is easy to read.', hold: 0.3 },
-      'Now plot each point accurately. Week one, twenty-eight hours.',
-      'Week two, twenty-five. Week three, twenty-six.',
-      { text: 'Week four, twenty-one. Week five, eighteen. Week six, sixteen.', hold: 0.3 },
-      { text: 'Then join the points with straight lines, in order.', hold: 0.4 },
-      { text: 'Last, a title, and a label on each axis, with the units.', hold: 0.4 },
-      'Now the pattern is easy to see.',
-      { text: 'One small rise, but overall, the line goes down.', hold: 0.4 },
-      'That overall direction is called the trend.',
-      { text: "Noha's trend: her screen time is going down.", hold: 0.8 },
-    ],
     draw(t, S) {
-      const tHor = S.said('Time always'),
-        tVert = S.said('Screen time goes up'),
-        tScale = S.said('Zero to thirty'),
-        tJoin = S.said('Then join'),
-        tTitle = S.said('Last, a title'),
-        tPat = S.said('Now the pattern'),
-        tRise = S.said('One small rise'),
-        tDown = S.said('the line goes down'),
-        tTrend = S.said('called the trend'),
-        tNoha = S.said("Noha's trend");
-      const pts = PT.map((w) => S.said(w, 4) + 0.5);
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.6, 1.7, -7.2], [-0.8, 1.65, -6.7], k1),
-        tgt: [-0.8, 1.2, 3],
-        fov: 42,
-        cx: 480,
-        cy: 430,
+      const tOne = S.said('One hour is'),
+        t1 = S.said('In week one'),
+        tB = S.said('So we build'),
+        at = [
+          tB,
+          S.said('Week two'),
+          S.said('Week three'),
+          S.said('Then twenty-one'),
+          S.said('Then eighteen'),
+          S.said('Then sixteen'),
+        ],
+        tOrd = S.said('The towers stand'),
+        tCan = S.said('You cannot'),
+        tBall = S.said('Now put a ball'),
+        tStr = S.said('Tie a string'),
+        tAway = S.said('And take the towers'),
+        tBalls = S.said('The balls show'),
+        tShow = S.said('The string shows'),
+        tName = S.said('This picture'),
+        tOver = S.said('It shows how something');
+      let s = Board.board(t);
+      // one block, large
+      s += g(
+        W.fadeIn(t, tOne) * (1 - W.fadeIn(t, tB - 0.2)),
+        `<rect x="700" y="330" width="520" height="150" rx="14" fill="#BBD9F0" stroke="${W.INK}" stroke-width="6"/>` +
+          HUD.T(960, 430, '1 hour', { size: 88 }) +
+          HUD.timedPill(t, 960, 620, 'week 1: 28 hours', t1, { tone: 'sky', size: 64 }),
+      );
+      s += g(
+        W.fadeIn(t, tB),
+        `<path d="M 130 ${BASE} H 1500" stroke="${W.INK}" stroke-width="5"/>`,
+      );
+      const away = 1 - K.ease.io(K.prog(t, tAway + 0.3, 1.3));
+      const swap = K.prog(t, tCan, 0.7) * (1 - K.prog(t, tBall - 0.7, 0.5));
+      D.hours.forEach((v, i) => {
+        const n = Math.round(v * K.ease.io(K.prog(t, at[i] + 0.1, i ? 1 : 2)));
+        const wrong = i === 4 ? swap * Math.sin(t * 9) * 5 : 0;
+        s += g(away, Draw.tower(X(i) + wrong, BASE, n, BW, BH));
+        s += g(
+          W.fadeIn(t, at[i] + 0.2),
+          HUD.T(X(i), BASE + 58, `week ${i + 1}`, {
+            size: 42,
+            fam: 'Inter',
+            weight: 500,
+            fill: i === 4 && swap > 0.1 ? W.RED_D : W.INK,
+          }),
+        );
+        s += g(
+          W.fadeIn(t, at[i] + (i ? 0.8 : 1.8)),
+          HUD.T(X(i), top(v) - 44, String(v), { size: 58, fill: W.SKY_D }),
+        );
       });
-      const R = Pl.classroom(C, t);
-      const aPose =
-        t < tJoin
-          ? { ...Kids.holding('marker'), face: 'explaining', turn: 30 }
-          : t < tPat
-            ? { ...Cast.pose('present'), face: 'explaining', turn: 30 }
-            : { ...Cast.pose('point'), face: 'determined', turn: 35 };
-      const nPose =
-        t < tNoha
-          ? { ...Cast.pose('armsFolded'), face: 'listening', turn: 25 }
-          : { ...Cast.pose('handsOnHips'), face: 'smug', turn: 25 };
-      const mPose =
-        t < tRise
-          ? { ...Cast.pose('stand'), face: 'listening', turn: 20 }
-          : { ...Cast.pose('think'), face: 'thinking', turn: 20 };
-      let s =
-        R.bg +
-        W3.paint([
-          ...R.items,
-          Kids.at(C, 'mahmoud', -2.4, 0.9, t, mPose),
-          Kids.at(C, 'noha', -1.1, 0.5, t, nPose),
-          Kids.at(C, 'aya', 0.3, 0.2, t, aPose),
-        ]);
-      s += Work.sheet(1040, 40, 840, 860, Work.fadeIn(t, 0.4, 0.6));
-      s += TS.graph(t, {
-        x: 1230,
-        y: 200,
-        w: 600,
-        h: 500,
-        n: 6,
-        xs: S1.t,
-        vals: S1.v,
-        yMax: 30,
-        yStep: 5,
-        xLabel: 'Week',
-        yLabel: 'Screen time (hours)',
-        title: "Noha's weekly screen time",
-        guides: true,
-        at: {
-          axes: tHor + 0.6,
-          scale: tVert + 0.3,
-          xLab: tTitle + 1.4,
-          yLab: tTitle + 1.9,
-          title: tTitle + 0.6,
-          pts,
-          join: tJoin + 0.4,
-        },
-        ring: { i: 2, a: tRise + 0.2, col: Work.GREEN_D },
-      });
-      if (t > tScale)
-        s += `<g opacity="${Work.fadeIn(t, tScale).toFixed(3)}">${HUD.T(1460, 850, 'Even steps of 5', { fam: 'Inter', weight: 500, size: 28, fill: Work.INK2 })}</g>`;
-      if (t > tDown) {
-        // the trend: a soft brass arrow over the whole line
-        const u = ease.io(prog(t, tDown, 1.2));
-        s += `<path d="M 1290 190 L ${(1290 + 500 * u).toFixed(1)} ${(190 + 200 * u).toFixed(1)}" stroke="${Work.BRASS}" stroke-width="10" stroke-linecap="round" opacity="0.75"/>`;
+      for (let i = 0; i < 5; i++) {
+        const u = K.clamp(K.prog(t, tStr + 0.1, 1.8) * 5 - i);
+        if (u > 0)
+          s += `<path d="M ${X(i)} ${top(D.hours[i]) - 16} L ${K.lerp(X(i), X(i + 1), u).toFixed(1)} ${(K.lerp(top(D.hours[i]), top(D.hours[i + 1]), u) - 16).toFixed(1)}" stroke="${t > tShow && t < tName ? W.BRASS : W.SKY_D}" stroke-width="${t > tShow && t < tName ? 14 : 9}" stroke-linecap="round"/>`;
       }
-      s += HUD.timedPill(t, 540, 110, 'Trend: going down', tTrend, { tone: 'dark', size: 44 });
+      D.hours.forEach((v, i) => {
+        const a = tBall + 0.3 + i * 0.3,
+          k = K.prog(t, a, 0.45);
+        if (k > 0) {
+          const big = t > tBalls && t < tShow ? 24 : 18;
+          s += `<circle cx="${X(i)}" cy="${(top(v) - 16 - 200 * (1 - K.ease.in(k))).toFixed(1)}" r="${big}" fill="#C8504F" stroke="${W.INK}" stroke-width="4"/>`;
+        }
+      });
+      const pill = (a, out, y, txt, tone, size = 48) =>
+        HUD.timedPill(t, 1645, y, txt, a, { tone, size, out });
+      s += pill(tB, tOrd - 0.1, 200, '1 block = 1 hour', 'sky', 44);
+      s += pill(tOrd, tBall - 0.1, 200, 'weeks in order', 'brass', 50);
+      s += pill(tCan, tBall - 0.1, 320, 'not 5 before 2!', 'red', 46);
+      s += pill(tBalls, tName - 0.1, 200, 'ball: how many', 'red', 48);
+      s += pill(tShow, tName - 0.1, 320, 'string: the change', 'brass', 44);
+      s += HUD.timedPill(t, 1310, 90, 'Time series graph', tName, { tone: 'dark', size: 72 });
+      s += HUD.timedPill(t, 1330, 208, 'how something changes over time', tOver, {
+        tone: 'brass',
+        size: 52,
+      });
+      s += Board.kid(
+        t,
+        'noha',
+        by(t, [
+          [0, P('stand', 'happy', -15)],
+          [tOne, P('point', 'happy', -20)],
+          [tOrd, P('stand', 'thinking', -20)],
+          [tBall, P('point', 'happy', -20)],
+          [tName, P('cheer', 'happy', -15)],
+        ]),
+        { x: 1690, a: 0.4, h: 320 },
+      );
       return s;
     },
   });
