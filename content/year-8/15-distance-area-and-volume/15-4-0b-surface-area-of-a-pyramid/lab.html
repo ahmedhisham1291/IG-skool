@@ -1553,10 +1553,10 @@
               '<g' +
               (st.done ? '' : Kit.piece('tag', id, name)) +
               '><rect x="' +
-              (cx - 40) +
+              (cx - 48) +
               '" y="' +
-              (cy - 23) +
-              '" width="80" height="46" fill="transparent"/><rect class="ring" x="' +
+              (cy - 29) +
+              '" width="96" height="58" fill="transparent"/><rect class="ring" x="' +
               (cx - 34) +
               '" y="' +
               (cy - 16) +
@@ -1677,7 +1677,7 @@
         }
         function drawSum() {
           var st = S.cur;
-          var N = netOf(180, 146, 92, 74);
+          var N = netOf(180, 138, 92, 77);
           var h = drawNet(
             N,
             function (id) {
@@ -1687,11 +1687,10 @@
               return st.q === 0 ? id === 'A' : st.q === 1 && id === 'B';
             },
           );
-          h +=
-            text(268, 84, '18 cm', { size: 16, fill: '#51607a' }) +
-            path('M180 192 V266', SKY, 2, ' stroke-dasharray="6 5"') +
-            text(228, 250, '15 cm', { anchor: 'start', size: 16, fill: SKY }) +
-            path('M224 245 H184', SKY, 1);
+          h += text(180, 292, 'base side 18 cm, height of a face 15 cm', {
+            size: 17,
+            fill: '#51607a',
+          });
           paint(h);
           Kit.show(
             $('eq'),
@@ -1769,13 +1768,12 @@
         function drawThree() {
           var st = S.cur;
           var tall = st.q > 1;
-          var t = tall ? 88 : 62;
+          var t = tall ? 120 : 70;
           var cx = 180;
-          var cy = 150;
-          var r = 70;
-          var a = [cx - r * 0.87 + 0, cy + 36];
-          var b = [cx + r * 0.87, cy + 36];
-          var c = [cx, cy - 69];
+          var cy = 124;
+          var a = [cx - 40, cy + 23];
+          var b = [cx + 40, cy + 23];
+          var c = [cx, cy - 47];
           var out = function (p, q, len) {
             var m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
             var d = [m[0] - cx, m[1] - cy];
@@ -1801,7 +1799,7 @@
             h +
               text(
                 180,
-                24,
+                292,
                 tall ? 'sides: base 4 cm, height 6 cm' : 'every face: base 4 cm, height 3.5 cm',
                 { size: 17, fill: '#51607a' },
               ),
@@ -1891,7 +1889,7 @@
             draw: function (st) {
               return (
                 drawNet(
-                  netOf(180, 136, 66, 72),
+                  netOf(180, 136, 66, 75),
                   function (id) {
                     return id === 'A' ? (st.finished ? '49' : '?') : '28';
                   },
