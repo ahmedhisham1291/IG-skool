@@ -1730,8 +1730,8 @@ export const BOOKS = [
             title: 'Stem-and-leaf diagrams',
             lessons: one(
               'a',
-              'Stem-and-leaf diagrams',
-              'Draw and read an ordered stem-and-leaf diagram.',
+              'Stem-and-leaf diagrams: build and read',
+              'Build an ordered stem-and-leaf diagram, and read the mode, median and range from it.',
               D9,
             ),
           },

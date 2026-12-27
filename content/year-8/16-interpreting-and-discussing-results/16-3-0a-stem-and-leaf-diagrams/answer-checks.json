@@ -1,8 +1,4 @@
 {
-  "rd15-stem-key": {
-    "right": ["3.8", "3.8 kg", "3.8kg"],
-    "wrong": ["38", "3.08", "0.38", "4.6"]
-  },
   "sl01-key-jump": {
     "right": ["170"],
     "wrong": ["17", "170.1", "1.7"]
@@ -11,17 +7,45 @@
     "right": ["10"],
     "wrong": ["1", "0.1"]
   },
-  "sl23-why-ordered": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
+  "sr01-key-zero": {
+    "right": ["6", "6 points"],
+    "wrong": ["60", "16"]
+  },
+  "sr02-split-value": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "sr03-one-digit": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
   "sl03-needs-key": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
+  "sl20-order-3": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "sl21-order-5": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "sl22-order-2": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "sl23-why-ordered": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
   "sl04-why-in-line": {
     "right": ["a"],
     "wrong": ["b", "c", "d"]
+  },
+  "sr04-build-row": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   },
   "sl05-count-a": {
     "right": ["15"],
@@ -83,17 +107,17 @@
     "right": ["4"],
     "wrong": ["5", "12"]
   },
-  "sl20-order-3": {
+  "sr05-leaf-alone": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "sr06-lost-leaf": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
-  "sl21-order-5": {
-    "right": ["d"],
-    "wrong": ["a", "b", "c"]
-  },
-  "sl22-order-2": {
-    "right": ["c"],
-    "wrong": ["a", "b", "d"]
+  "sr07-less-than": {
+    "right": ["5", "5 students"],
+    "wrong": ["6", "3", "4"]
   },
   "rd46-stem-leaf-median": {
     "right": ["27", "27 minutes", "27 min", "27 mins"],
