@@ -130,8 +130,31 @@ December). Review finding C-W1.
   file under that name: that, and the refusal of the test server, is what "no hosted database holds
   it" above rests on.
 - **Limits.** The arrival is read from the last 200 commits of `main` (50 until 27 December 2026);
-  after that the guard cannot know and passes a file still there. One that was renamed on `main` is
-  refused while the oldest commit read still holds the old name: it looks like any merged migration.
-  That made `main` red on 27 December, with 50 commits read. Read more commits; do not restore it. The test server does not wait for CI, and its newest waiting deploy replaces an
+  after that the guard cannot know and passes a file still there. One that was renamed on `main` was
+  refused while the oldest commit read still held the old name; the next addendum ends that. The test server does not wait for CI, and its newest waiting deploy replaces an
   older one, so one deploy can carry both merges and apply the file in name order: look at that run
   before the rename.
+
+## Addendum, 27 December 2026: a rename that `main` itself made is recognised
+
+- **What happened.** With `main` at 5749e03 the guard failed on every checkout, `main`'s own
+  included: "`20261226213000_free_lessons.sql` is on main and missing here". No migration was wrong.
+  The oldest of the 50 commits read held that name without its arrival, so the guard took the
+  repair of #396 for a deletion. #442 made CI read 200 commits, which only puts the same alarm off
+  until the window starts there again.
+- **The rule.** A file of the oldest commit read that `main`'s tip lacks counts as renamed by
+  `main` when one commit took the old name away and brought a file with the same content, byte for
+  byte, numbered after everything `main` held; `main`'s tip still holds that file unchanged; the
+  old file was not the newest of the oldest commit read (then it cannot have come out of order);
+  and the rename is at most 20 commits after that oldest commit. A checkout must then hold the new
+  name: a branch that deletes, edits or renames it again is refused under that name.
+- **Why 20 commits.** From the oldest commit alone, a repair cannot be told from a forbidden rename
+  of an applied migration that was merged in spite of a red check. A misplaced file keeps `main`
+  red and is renamed soon (two commits later on 26 December), so a rename far from the oldest
+  commit is not excused: a forbidden one keeps `main` red for about 180 merges, until the window
+  starts within 20 commits of it. After that only the deploys refuse it, on the applied version
+  that no file holds. A misplaced file left for more than 20 merges can still raise the old alarm.
+- **The way out for a branch.** A branch that still holds a name `main` renamed or deleted is
+  refused with "rebase this branch on origin/main", not "rename it".
+- `deployable.mjs` compares the files with the project's own list of applied migrations and
+  `recheck.mjs` with the files `main` holds now. Neither reads history, so neither has this fault.

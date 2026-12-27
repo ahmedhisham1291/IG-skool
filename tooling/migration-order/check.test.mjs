@@ -1,13 +1,10 @@
 // The migration order check (tooling/migration-order/check.mjs). Run by CI (the checks job).
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { after, test } from 'node:test';
+import { test } from 'node:test';
 
 import * as check from './check.mjs';
 import { earlyMigrations } from './check.mjs';
+import { A, B, BASE, DIR, branch, guard, passes, refused, repo, shallow } from './test-repo.mjs';
 
 const MAIN = ['20261214090000_a.sql', '20261215090300_b.sql', '20261215120000_c.sql'];
 
@@ -39,65 +36,6 @@ test('with no migration on main, nothing is early', () => {
     early: [],
   });
 });
-
-// Merged migrations are never edited (docs/adr/0091): the check run in small git repositories,
-// whose origin/main is set by hand, as CI runs it after fetching main.
-const CHECK = join(import.meta.dirname, 'check.mjs');
-const DIR = 'supabase/migrations';
-const A = '20261214090000_a.sql';
-const B = '20261215120000_b.sql';
-const BASE = { [A]: 'create table a ();\n', [B]: 'create table b ();\n' };
-const roots = [];
-after(() => roots.forEach((root) => rmSync(root, { recursive: true, force: true })));
-
-/** A repository whose main took `steps` (file to content, null deletes), with origin/main there. */
-function repo(...steps) {
-  const root = mkdtempSync(join(tmpdir(), 'migration-order-'));
-  roots.push(root);
-  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
-  git('init', '-q', '-b', 'main');
-  git('config', 'user.email', 'ci@example.invalid');
-  git('config', 'user.name', 'ci');
-  git('config', 'commit.gpgsign', 'false');
-  mkdirSync(join(root, DIR), { recursive: true });
-  const commit = (files) => {
-    for (const [file, content] of Object.entries(files)) {
-      if (content === null) rmSync(join(root, DIR, file));
-      else writeFileSync(join(root, DIR, file), content);
-    }
-    git('add', '-A');
-    git('commit', '-q', '--allow-empty', '-m', 'step');
-  };
-  steps.forEach(commit);
-  git('update-ref', 'refs/remotes/origin/main', 'HEAD');
-  return { root, git, commit };
-}
-
-/** A branch cut from main's tip with one commit of `files`. */
-function branch(files, ...mainSteps) {
-  const r = repo(BASE, ...mainSteps);
-  r.git('checkout', '-q', '-b', 'topic');
-  r.commit(files);
-  return r.root;
-}
-
-function guard(root) {
-  const run = spawnSync(process.execPath, [CHECK], { cwd: root, encoding: 'utf8' });
-  return { status: run.status, out: run.stdout };
-}
-
-function refused(root, ...words) {
-  const { status, out } = guard(root);
-  assert.equal(status, 1, out);
-  for (const word of [...words, 'Merged migration edited', 'write the change as a new migration']) {
-    assert.ok(out.includes(word), `${word} missing in: ${out}`);
-  }
-}
-
-function passes(root) {
-  const { status, out } = guard(root);
-  assert.equal(status, 0, out);
-}
 
 test('a branch that edits a merged migration fails, and names it', () => {
   refused(
@@ -164,14 +102,10 @@ test('a branch behind main by more than the fetched history passes', () => {
   r.git('checkout', '-q', '-b', 'topic', 'HEAD~1');
   r.commit({ '20261215210000_d.sql': 'create table d ();\n' });
   // As in CI: main and the branch fetched one commit deep, so main's history is its tip alone.
-  const clone = mkdtempSync(join(tmpdir(), 'migration-order-'));
-  roots.push(clone);
-  const git = (...args) =>
-    execFileSync('git', args, { cwd: clone, encoding: 'utf8', stdio: 'pipe' });
-  git('clone', '-q', '--depth=1', '--branch', 'main', `file://${r.root}`, '.');
-  git('fetch', '-q', '--depth=1', 'origin', 'topic');
-  git('checkout', '-q', 'FETCH_HEAD');
-  passes(clone);
+  const clone = shallow(r.root, 1);
+  clone.git('fetch', '-q', '--depth=1', 'origin', 'topic');
+  clone.git('checkout', '-q', 'FETCH_HEAD');
+  passes(clone.root);
 });
 
 test('on main, a merged edit fails on every later run until it is reverted', () => {
@@ -263,21 +197,4 @@ test('a migration out of order and edited in place must be renamed, not restored
 test('a migration that the oldest commit read already holds is not judged', () => {
   // Also when more than 50 later commits hide its arrival: the guard cannot know any more.
   passes(repo({ ...BASE, ...FIVE, [LATE]: SQL }, {}).root);
-});
-
-test("a rename on main passes when the old file's arrival is read, and is refused when it is not", () => {
-  // 27 December 2026: the oldest of the 50 commits read held the old name, its arrival was one
-  // commit earlier. The guard cannot tell such a rename from a forbidden one, so it refuses, and
-  // CI reads enough history to see the arrival.
-  const renamed = { [LATE]: null, '20261226230000_free_lessons.sql': SQL };
-  const r = repo({ ...BASE, ...FIVE }, { [LATE]: SQL }, {}, renamed, {});
-  passes(r.root);
-  const clone = mkdtempSync(join(tmpdir(), 'migration-order-'));
-  roots.push(clone);
-  const git = (...args) =>
-    execFileSync('git', args, { cwd: clone, encoding: 'utf8', stdio: 'pipe' });
-  git('clone', '-q', '--depth=3', '--branch', 'main', `file://${r.root}`, '.');
-  refused(clone, `${DIR}/${LATE} is on main and missing here`);
-  git('fetch', '-q', '--depth=5', 'origin', '+refs/heads/main:refs/remotes/origin/main');
-  passes(clone);
 });

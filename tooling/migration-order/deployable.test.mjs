@@ -22,3 +22,13 @@ test('an applied version that the checkout no longer holds is refused', () => {
   assert.equal(lines.length, 1);
   assert.match(lines[0], /Migration 20261214100000 is applied there and no file here/);
 });
+
+test('a migration that main renamed: the new name may go, an applied old name stops the push', () => {
+  // The project's own list decides, not the history of main, so no fetch depth plays a part.
+  const files = ['20261226220400_n.sql', '20261226230000_free_lessons.sql'];
+  assert.deepEqual(obstacles(files, ['20261226220400']), []);
+  assert.deepEqual(obstacles(files, ['20261226220400', '20261226230000']), []);
+  const lines = obstacles(files, ['20261226213000', '20261226220400']);
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /Migration 20261226213000 is applied there and no file here/);
+});
