@@ -46,3 +46,27 @@ the lesson has video, quiz, notes, lab, then make it appear to kids."
   announces nothing (as in 0117).
 - The helpers asked per row are PL/pgSQL, which keeps their plans. At production's size (287 lessons,
   40 shown) a kid's lesson list took 36 ms locally, against 86 ms with the switch off.
+
+## Addendum (review of 27 December): what the rule reads, and what else follows it
+
+- **One chapter's exam asks about that chapter's lessons (P-20).** `section_exam_is_live()` joined the
+  chapter's lessons to `lessons`, and the planner read the whole table for every chapter. It now looks
+  up each lesson of the chapter; `chapter_exam_bests()` asks only for the exams the kids handed in, and
+  `weekly_kid_summary()` reads the lessons once for all its kids. The answers are the same. pgTAP 354
+  counts the calls. A list that filters by one of these helpers after a `distinct` keeps the `distinct`
+  in a CTE of its own: the planner otherwise asks the helper before it, once per row.
+- **An open attempt keeps its row (B-32).** The phone reads the exam's row before it asks
+  `start-attempt` to resume, and the policy of `assessments` hid it. The policy now also returns the
+  published quiz or exam of the caller's own open attempt that `can_finish_attempt()` allows
+  (`my_open_assessment_ids()`, looked up once per statement). So the chapter's list shows that exam as
+  in progress until it is handed in, and the kid's history shows their tries at it. The lesson and
+  everything else stay hidden. The parent is not included: a parent resumes nothing.
+- **Results of a hidden exam are not told (A-49).** `notification_audience('exam_result')` names nobody
+  while the exam's lesson or chapter is hidden (`assessment_is_live()`), as a hidden lesson is announced
+  to nobody; such a result is not announced later either. A note already written is left out of the
+  inbox and its number by the attempt it names (`hidden_exam_attempt_ids()`), and the weekly report
+  leaves the result out with the grade. Notes, report and grade come back with the chapter.
+- **A lesson that is not complete is not completed (A-50).** `completeIfDone()` asks
+  `lessons.completable` instead of its own copy of the rule, so a quiz handed in after the lesson lost
+  its video is graded and does not complete the lesson. When the lesson is whole again, the next saved
+  watch or the next quiz completes it, if both parts are done.

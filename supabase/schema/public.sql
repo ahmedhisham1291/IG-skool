@@ -487,6 +487,31 @@ $$;
 ALTER FUNCTION "public"."assert_strong_user"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."assessment_is_live"("p_assessment" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  return coalesce((
+    select case
+      when a.lesson_id is not null then public.lesson_is_live(a.lesson_id)
+      when a.section_id is not null then public.section_exam_is_live(a.section_id)
+      else true
+    end
+    from public.assessments a
+    where a.id = p_assessment
+  ), false);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."assessment_is_live"("p_assessment" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."assessment_is_live"("p_assessment" "uuid") IS 'Whether the lesson or the chapter of a quiz or an exam is shown to kids and parents (lesson_is_live, section_exam_is_live, adr 0137). Says nothing of whether the assessment itself is published.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."attachment_may_add"("p_user" "uuid", "p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -998,25 +1023,32 @@ CREATE OR REPLACE FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) RETU
     AS $$
   -- The one rule of the chapter grade: the best submitted attempt of a published section exam
   -- (not a lesson's), per kid and section, as v_unit_test_progress.best_pct. Runs as the caller, so
-  -- the policies decide. As in lesson_progress_of_kids() (adr 0111), the exams are read once and
-  -- each kid's attempts by key (attempts_kid_idx), so a parent's or a class's read never touches
-  -- another family's attempts, whatever the statistics say.
-  with exams as materialized (
+  -- the policies decide. As in lesson_progress_of_kids() (adr 0111), each kid's attempts are read by
+  -- key (attempts_kid_idx), so a parent's or a class's read never touches another family's attempts,
+  -- whatever the statistics say. Then the exams these kids handed in are read once, by id: whether a
+  -- chapter's exam is live (adr 0137) is asked for those only, not for the whole catalogue.
+  with handed_in as materialized (
+    select k.id as kid_id, b.assessment_id, b.best_pct
+    from (select distinct u.id from unnest(p_kids) as u(id)) k
+    cross join lateral (
+      select t.assessment_id, max(round(100 * t.score / t.max_score, 2)) as best_pct
+      from public.attempts t
+      where t.kid_id = k.id
+        and t.status = 'submitted' and t.score is not null and t.max_score > 0
+      group by t.assessment_id
+    ) b
+  ),
+  exams as materialized (
     select a.id, a.section_id
     from public.assessments a
-    where a.section_id is not null and a.lesson_id is null and a.kind = 'exam' and a.published
+    where a.id = any (array(select distinct h.assessment_id from handed_in h))
+      and a.section_id is not null and a.lesson_id is null and a.kind = 'exam' and a.published
       and (not (select public.complete_lessons_only()) or public.section_exam_is_live(a.section_id))
   )
-  select k.id, b.section_id, b.best_pct
-  from (select distinct u.id from unnest(p_kids) as u(id)) k
-  cross join lateral (
-    select e.section_id, max(round(100 * t.score / t.max_score, 2)) as best_pct
-    from public.attempts t
-    join exams e on e.id = t.assessment_id
-    where t.kid_id = k.id
-      and t.status = 'submitted' and t.score is not null and t.max_score > 0
-    group by e.section_id
-  ) b
+  select h.kid_id, e.section_id, max(h.best_pct)
+  from handed_in h
+  join exams e on e.id = h.assessment_id
+  group by h.kid_id, e.section_id
 $$;
 
 
@@ -1031,11 +1063,19 @@ CREATE OR REPLACE FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subje
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
     AS $$
+  with bests as materialized (
+    select b.kid_id, b.section_id, b.best_pct from public.chapter_exam_bests(p_kids) b
+  ),
+  graded as materialized (
+    select s.id
+    from public.sections s
+    join public.subjects su on su.id = s.subject_id and su.published
+    where s.id = any (array(select distinct b.section_id from bests b))
+      and s.published and (p_subject is null or s.subject_id = p_subject)
+  )
   select b.kid_id, round(avg(b.best_pct), 2)
-  from public.chapter_exam_bests(p_kids) b
-  join public.sections s on s.id = b.section_id and s.published
-  join public.subjects su on su.id = s.subject_id and su.published
-  where p_subject is null or su.id = p_subject
+  from bests b
+  join graded g on g.id = b.section_id
   group by b.kid_id
 $$;
 
@@ -1123,6 +1163,46 @@ $$;
 
 
 ALTER FUNCTION "public"."check_class_roles"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."check_exam_attempt_limit"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_max integer;
+begin
+  select a.max_attempts into v_max
+  from public.assessments a
+  where a.id = new.assessment_id and a.kind = 'exam';
+  if v_max is null then
+    return new;
+  end if;
+  -- One start at a time per kid: the count below sees what the start before this one stored.
+  -- "no key" lets other rows that only refer to the kid be written meanwhile.
+  perform 1 from public.profiles p where p.id = new.kid_id for no key update;
+  -- Beside an open attempt this one is refused by attempts_one_open_idx, and start-attempt then
+  -- gives the open one back. The lock waits for a hand-in under way and keeps the next one out.
+  perform 1 from public.attempts t
+  where t.kid_id = new.kid_id and t.assessment_id = new.assessment_id and t.status = 'in_progress'
+  for share;
+  if found then
+    return new;
+  end if;
+  if v_max <= (select count(*) from public.attempts t
+    where t.kid_id = new.kid_id and t.assessment_id = new.assessment_id) then
+    raise exception 'no attempts left at this exam' using errcode = 'IG005';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_exam_attempt_limit"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."check_exam_attempt_limit"() IS 'Refuses an attempt past assessments.max_attempts of an exam, under the kid''s row lock (adr 0070, addendum). start-attempt answers IG005 as conflict.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."check_exam_key_revealed"() RETURNS "trigger"
@@ -2585,6 +2665,35 @@ $$;
 ALTER FUNCTION "public"."handle_user_app_metadata"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."hidden_exam_attempt_ids"() RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- visible_kid_ids() is the kid or the parent's kids, and empty for a session that is not strong.
+  with sat as materialized (
+    select t.id, t.assessment_id
+    from public.attempts t
+    join public.assessments a on a.id = t.assessment_id and a.kind = 'exam'
+    where t.kid_id = any ((select public.visible_kid_ids())::uuid[]) and t.status = 'submitted'
+  ),
+  -- Asked once per exam: without a CTE of its own the planner asks before the distinct.
+  exams as materialized (
+    select distinct s.assessment_id as id from sat s
+  ),
+  hidden as materialized (
+    select e.id from exams e where not public.assessment_is_live(e.id)
+  )
+  select array(select s.id::text from sat s join hidden h on h.id = s.assessment_id)
+$$;
+
+
+ALTER FUNCTION "public"."hidden_exam_attempt_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."hidden_exam_attempt_ids"() IS 'The handed-in exam attempts of the caller, or of the caller''s kids, whose lesson or chapter is hidden (assessment_is_live): their result notes are left out of the inbox (adr 0137).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."hook_password_verification_attempt"("event" "jsonb") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -3619,6 +3728,7 @@ CREATE OR REPLACE FUNCTION "public"."my_notifications"("p_limit" integer DEFAULT
 declare
   v_user uuid := public.assert_strong_user();
   v_withdrawn text[] := public.withdrawn_lesson_ids();
+  v_hidden text[] := public.hidden_exam_attempt_ids();
 begin
   if p_limit is null or p_limit < 1 or p_limit > 100 then
     raise exception 'p_limit must be between 1 and 100' using errcode = '22023';
@@ -3632,6 +3742,7 @@ begin
     where n.user_id = v_user and (p_before is null or n.created_at < p_before)
       and n.kind = any (public.inbox_kinds(p_kinds))
       and coalesce(n.data ->> 'lesson_id', '') <> all (v_withdrawn)
+      and coalesce(n.data ->> 'attempt_id', '') <> all (v_hidden)
     order by n.created_at desc, n.id desc
     limit p_limit;
 end;
@@ -3639,6 +3750,27 @@ $$;
 
 
 ALTER FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" timestamp with time zone, "p_kinds" "text"[]) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."my_open_assessment_ids"() RETURNS "uuid"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select array(
+    select t.assessment_id
+    from public.attempts t
+    where t.kid_id = (select auth.uid()) and t.status = 'in_progress'
+      and public.strong_session()
+      and public.can_finish_attempt(t.kid_id, t.id)
+  )
+$$;
+
+
+ALTER FUNCTION "public"."my_open_assessment_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_open_assessment_ids"() IS 'The quizzes and exams of the caller''s own open attempts that they may finish (can_finish_attempt, adr 0137). Asked once per statement by the policy of assessments; empty for everyone but the kid.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."my_session_replaced"() RETURNS boolean
@@ -3715,6 +3847,7 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
     join public.assessments s on s.id = t.assessment_id and s.kind = 'exam'
     join public.profiles k on k.id = t.kid_id and k.role = 'kid' and k.deactivated_at is null
     where p_kind = 'exam_result' and t.id = p_entity and t.status = 'submitted'
+      and public.assessment_is_live(t.assessment_id)
   )
   select kids.id, 'kid', kids.id, kids.display_name from kids
   union all
@@ -5192,10 +5325,10 @@ CREATE OR REPLACE FUNCTION "public"."section_exam_is_live"("p_section" "uuid") R
 begin
   return public.section_is_published(p_section)
     and (not public.complete_lessons_only() or coalesce((
-      select bool_and(public.lesson_is_complete(l.id))
+      select bool_and(public.lesson_is_complete(x.id))
       from public.section_lesson_ids(p_section) as x(id)
-      join public.lessons l on l.id = x.id
-      where l.kind <> 'recap' and public.lesson_is_published(l.id)
+      where (select l.kind from public.lessons l where l.id = x.id) <> 'recap'
+        and public.lesson_is_published(x.id)
     ), false));
 end;
 $$;
@@ -5261,12 +5394,15 @@ ALTER FUNCTION "public"."section_is_published"("p_section" "uuid") OWNER TO "pos
 
 
 CREATE OR REPLACE FUNCTION "public"."section_lesson_ids"("p_section" "uuid") RETURNS SETOF "uuid"
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER ROWS 20
     SET "search_path" TO ''
     AS $$
-  select l.id from public.lessons l where l.section_id = p_section
-  union
-  select lp.lesson_id from public.lesson_placements lp where lp.section_id = p_section
+begin
+  return query
+    select l.id from public.lessons l where l.section_id = p_section
+    union
+    select lp.lesson_id from public.lesson_placements lp where lp.section_id = p_section;
+end;
 $$;
 
 
@@ -5823,13 +5959,15 @@ CREATE OR REPLACE FUNCTION "public"."unread_notification_count"("p_kinds" "text"
 declare
   v_user uuid := public.assert_strong_user();
   v_withdrawn text[] := public.withdrawn_lesson_ids();
+  v_hidden text[] := public.hidden_exam_attempt_ids();
 begin
   if cardinality(p_kinds) > 50 then
     raise exception 'at most 50 kinds' using errcode = '22023';
   end if;
   return (select count(*)::integer from public.notifications n
     where n.user_id = v_user and n.read_at is null and n.kind = any (public.inbox_kinds(p_kinds))
-      and coalesce(n.data ->> 'lesson_id', '') <> all (v_withdrawn));
+      and coalesce(n.data ->> 'lesson_id', '') <> all (v_withdrawn)
+      and coalesce(n.data ->> 'attempt_id', '') <> all (v_hidden));
 end;
 $$;
 
@@ -6253,6 +6391,25 @@ CREATE OR REPLACE FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_s
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
     AS $$
+  with counted as materialized (
+    select lp.kid_id,
+      count(*) as total,
+      count(lp.completed_at) as completed,
+      count(*) filter (where lp.completed_at >= p_since and lp.completed_at < p_until) as week
+    from public.lesson_progress_of_kids(p_kids) lp
+    where lp.completable
+    group by lp.kid_id
+  ),
+  -- Each exam of the week is asked once: a CTE of its own, or the planner asks before the distinct.
+  sat as materialized (
+    select distinct t.assessment_id as id
+    from public.attempts t
+    join public.assessments a on a.id = t.assessment_id and a.kind = 'exam'
+    where t.kid_id = any (p_kids) and t.submitted_at >= p_since and t.submitted_at < p_until
+  ),
+  shown as materialized (
+    select s.id from sat s where public.assessment_is_live(s.id)
+  )
   select
     k.id,
     coalesce(l.total, 0)::integer,
@@ -6261,20 +6418,14 @@ CREATE OR REPLACE FUNCTION "public"."weekly_kid_summary"("p_kids" "uuid"[], "p_s
     coalesce(l.week, 0)::integer,
     coalesce(e.pcts, '{}'::numeric[])
   from unnest(p_kids) as k(id)
-  left join lateral (
-    select
-      count(*) as total,
-      count(lp.completed_at) as completed,
-      count(*) filter (where lp.completed_at >= p_since and lp.completed_at < p_until) as week
-    from public.v_lesson_progress lp
-    where lp.kid_id = k.id and lp.completable
-  ) l on true
+  left join counted l on l.kid_id = k.id
   left join public.chapter_grades(p_kids) g on g.kid_id = k.id
   left join lateral (
     select array_agg(h.percent order by h.submitted_at) filter (where h.percent is not null) as pcts
     from public.v_attempt_history h
     where h.kid_id = k.id and h.kind = 'exam' and h.counts_for_grade
       and h.submitted_at >= p_since and h.submitted_at < p_until
+      and h.assessment_id in (select shown.id from shown)
   ) e on true
 $$;
 
@@ -7952,6 +8103,10 @@ CREATE OR REPLACE TRIGGER "attachments_queue_file" AFTER DELETE ON "public"."att
 
 
 
+CREATE OR REPLACE TRIGGER "attempts_exam_limit" BEFORE INSERT ON "public"."attempts" FOR EACH ROW EXECUTE FUNCTION "public"."check_exam_attempt_limit"();
+
+
+
 CREATE OR REPLACE TRIGGER "attempts_notify" AFTER INSERT OR UPDATE OF "status" ON "public"."attempts" FOR EACH ROW EXECUTE FUNCTION "public"."notify_exam_result"();
 
 
@@ -8512,12 +8667,12 @@ CREATE POLICY "assessments: editor update" ON "public"."assessments" FOR UPDATE 
 
 
 
-CREATE POLICY "assessments: published or editor read" ON "public"."assessments" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ("published" AND
+CREATE POLICY "assessments: published or editor read" ON "public"."assessments" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ("published" AND (
 CASE
     WHEN ("lesson_id" IS NOT NULL) THEN ( SELECT "public"."lesson_is_live"("assessments"."lesson_id") AS "lesson_is_live")
     WHEN ("section_id" IS NOT NULL) THEN ( SELECT "public"."section_exam_is_live"("assessments"."section_id") AS "section_exam_is_live")
     ELSE true
-END)));
+END OR ("id" = ANY (( SELECT "public"."my_open_assessment_ids"() AS "my_open_assessment_ids")::"uuid"[]))))));
 
 
 
@@ -9238,6 +9393,11 @@ GRANT ALL ON FUNCTION "public"."assert_strong_user"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."assessment_is_live"("p_assessment" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."assessment_is_live"("p_assessment" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."attachment_may_add"("p_user" "uuid", "p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."attachment_may_add"("p_user" "uuid", "p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid") TO "service_role";
 
@@ -9358,6 +9518,11 @@ GRANT ALL ON FUNCTION "public"."check_app_setting"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."check_class_roles"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."check_class_roles"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."check_exam_attempt_limit"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."check_exam_attempt_limit"() TO "service_role";
 
 
 
@@ -9627,6 +9792,12 @@ GRANT ALL ON FUNCTION "public"."handle_user_app_metadata"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."hidden_exam_attempt_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."hidden_exam_attempt_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."hidden_exam_attempt_ids"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."hook_password_verification_attempt"("event" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."hook_password_verification_attempt"("event" "jsonb") TO "service_role";
 GRANT ALL ON FUNCTION "public"."hook_password_verification_attempt"("event" "jsonb") TO "supabase_auth_admin";
@@ -9854,6 +10025,12 @@ GRANT ALL ON FUNCTION "public"."my_notification_prefs"() TO "service_role";
 REVOKE ALL ON FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" timestamp with time zone, "p_kinds" "text"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" timestamp with time zone, "p_kinds" "text"[]) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" timestamp with time zone, "p_kinds" "text"[]) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_open_assessment_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_open_assessment_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."my_open_assessment_ids"() TO "service_role";
 
 
 

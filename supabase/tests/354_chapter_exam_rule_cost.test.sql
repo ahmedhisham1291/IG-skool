@@ -98,7 +98,7 @@ select cmp_ok(pg_temp.calls(format('select * from public.kid_unit_test_progress(
   'nor does the list of chapter exams');
 select tests.clear_authentication();
 select cmp_ok(pg_temp.calls(format('select * from public.weekly_kid_summary(array[%L, %L, %L]::uuid[], now() - interval ''7 days'', now())',
-  tests.uid('kid1'), tests.uid('kid2'), tests.uid('kid3')), 'parts'), '<=', 600::bigint,
+  tests.uid('kid1'), tests.uid('kid2'), tests.uid('kid3')), 'parts'), '<=', 450::bigint,
   'the weekly report asks for the parts of a lesson once and of the exams'' chapters twice, not once per kid');
 
 -- The rule is the same ------------------------------------------------------------------------------
