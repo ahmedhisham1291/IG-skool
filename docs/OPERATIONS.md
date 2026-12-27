@@ -113,7 +113,9 @@ An incident is anything that stops kids from learning or exposes data: the panel
   it, and production deploys only a commit whose CI passed. Check first that "Deploy test server"
   did refuse it: one deploy that carries both merges applies them in name order. Any other
   edit, deletion or rename of a merged migration fails the same check, on `main` too: the hosted
-  databases would skip it without a word, so the change goes in a new migration.
+  databases would skip it without a word, so the change goes in a new migration. A branch that
+  still holds the old name after such a rename is told to rebase: do that, and do not number the
+  file again.
 - Order: server first, then the app that depends on it (docs/APP_UPDATES.md, "Release order").
   "App update" and "App build" stop when the target server is older than server code changed
   before the commit they send (docs/adr/0068).

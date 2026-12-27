@@ -20,6 +20,21 @@ test('only a pull request whose own migration is not after main is overtaken', (
   ]);
 });
 
+test('after main renamed a migration, only a pull request that brings the old name is overtaken', () => {
+  // Main is its checked-out files here, not its history, so no fetch depth plays a part.
+  const main = ['20261226220400_n.sql', '20261226230000_free_lessons.sql'];
+  const old = '20261226213000_free_lessons.sql';
+  const pulls = [
+    { number: 1, sha: 'one', files: [file(old)] },
+    { number: 2, sha: 'two', files: [file(old, 'removed'), file(main[1], 'renamed')] },
+    { number: 3, sha: 'three', files: [file('20261227080000_new.sql')] },
+  ];
+  assert.deepEqual(
+    overtaken(pulls, main).map((p) => p.number),
+    [1],
+  );
+});
+
 test('the overtaken head gets a failed check that says what to do, and no other does', async () => {
   const posted = [];
   const api = async (method, path, body) => {
