@@ -92,6 +92,14 @@ export const strings = {
       failed: 'This picture did not load.',
       retry: 'Load the picture again',
     },
+    figure: {
+      update: 'Update the app to see this picture.',
+      failed: 'This picture cannot be shown.',
+      open: 'Opens the picture full screen',
+      title: 'Picture',
+      zoomIn: 'Make the picture larger',
+      zoomOut: 'Make the picture smaller',
+    },
   },
   boundary: {
     title: 'Something went wrong',

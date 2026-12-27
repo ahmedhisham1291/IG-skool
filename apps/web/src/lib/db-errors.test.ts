@@ -20,6 +20,7 @@ const MEANING: [string, ErrorCode][] = [
   ['PT409', 'conflict'],
   ['PT429', 'rate_limited'],
   ['IG002', 'conflict'],
+  ['IG005', 'conflict'],
   ['PGRST301', 'unauthenticated'],
   ['PGRST303', 'unauthenticated'],
   // And the ones they agreed on.

@@ -23,6 +23,7 @@ export const ERROR_REASONS = [
   'slug_taken',
   'in_use',
   'withdrawn',
+  'figure_key',
   'upload_failed',
 ] as const;
 
@@ -82,6 +83,7 @@ export const DISPLAY_CODES = {
   slug_taken: 'LS-102',
   in_use: 'LS-103',
   withdrawn: 'LS-104',
+  figure_key: 'LS-105',
   // FL: files.
   upload_failed: 'FL-101',
   // PL: plans.

@@ -1,4 +1,6 @@
 // The question bank, builder and packs in the gallery, with mock data and mock actions.
+import { UNKNOWN_FIGURE } from '@ig-skool/shared';
+
 import { parseFilters } from '../model/filters';
 import { emptyQuestionValues } from '../model/question-form';
 import { AssessmentEditorScreen } from './assessment-editor-screen';
@@ -9,6 +11,9 @@ import { QuestionBankScreen } from './question-bank-screen';
 import { QuestionEditorScreen } from './question-editor-screen';
 import { PanelShell, allNavItems, mockSignOut, mockUsers, navFor } from '@/features/panel';
 import { strings } from '@/strings';
+import { Figure } from '@/ui/figure';
+import { sampleFigure, sampleFigures } from '@/ui/gallery/figures';
+import { MathMarkdown } from '@/ui/math-markdown';
 import { galleryEntry, type GalleryEntry } from '@/ui/gallery/entry';
 import {
   mockDelete,
@@ -39,6 +44,8 @@ export type QuestionsGalleryId =
   | 'question-editor'
   | 'question-editor-errors'
   | 'question-editor-numeric'
+  | 'question-editor-figure'
+  | 'question-figures'
   | 'assessments'
   | 'assessment-builder'
   | 'packs'
@@ -47,6 +54,25 @@ export type QuestionsGalleryId =
 
 const noImage = { url: null, stored: false };
 const MOCK_VERSION = '2026-12-07T10:00:00.000000+00:00';
+
+const withFigure = sampleFigure('grid');
+
+/** One worked example of each kind of figure, as a student's question shows it. */
+function EveryFigure() {
+  return (
+    <ul className="grid gap-8 lg:grid-cols-2">
+      {sampleFigures.map(({ kind, question }) => (
+        <li key={kind} className="flex min-w-0 flex-col gap-4">
+          <MathMarkdown source={question.stem_md} className="type-body" />
+          {question.figure ? <Figure figure={question.figure} /> : null}
+        </li>
+      ))}
+      <li>
+        <Figure figure={UNKNOWN_FIGURE} />
+      </li>
+    </ul>
+  );
+}
 
 function Screen({ id }: { id: QuestionsGalleryId }) {
   const filters = parseFilters({});
@@ -106,6 +132,24 @@ function Screen({ id }: { id: QuestionsGalleryId }) {
           initialAnswer="63.62 cm²"
         />
       );
+    case 'question-editor-figure':
+      return (
+        <QuestionEditorScreen
+          id={mockBankRows[2]?.id ?? null}
+          version={MOCK_VERSION}
+          initial={{ ...mockNumericValues, stem_md: withFigure.question.stem_md }}
+          image={noImage}
+          figures={{
+            figure: withFigure.question.figure ?? null,
+            solutionFigure: withFigure.solutionFigure,
+          }}
+          usedIn={1}
+          save={mockSaveQuestion}
+          remove={mockDelete}
+        />
+      );
+    case 'question-figures':
+      return <EveryFigure />;
     case 'assessments':
       return <AssessmentsScreen state={{ kind: 'ready', rows: mockAssessments }} />;
     case 'assessment-builder':
@@ -172,6 +216,8 @@ export const questionsGallery: GalleryEntry[] = [
   galleryEntry('question-editor', () => <GalleryQuestions id="question-editor" />),
   galleryEntry('question-editor-errors', () => <GalleryQuestions id="question-editor-errors" />),
   galleryEntry('question-editor-numeric', () => <GalleryQuestions id="question-editor-numeric" />),
+  galleryEntry('question-editor-figure', () => <GalleryQuestions id="question-editor-figure" />),
+  galleryEntry('question-figures', () => <GalleryQuestions id="question-figures" />),
   galleryEntry('assessments', () => <GalleryQuestions id="assessments" />),
   galleryEntry('assessment-builder', () => <GalleryQuestions id="assessment-builder" />),
   galleryEntry('packs', () => <GalleryQuestions id="packs" />),

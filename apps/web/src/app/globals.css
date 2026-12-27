@@ -34,6 +34,15 @@
   --on-ink-fill: rgb(255 255 255 / 0.06);
   /* The viewer's name over a video: neutral grey at 70%, faint on purpose (docs/adr/0065). */
   --watermark: rgb(128 128 128 / 0.7);
+  /* Question figures (docs/DESIGN.md): the second colour is brass deep, as brass on white is below
+   * 3:1, then the rules of a table and the five fills. */
+  --figure-accent: var(--brass-deep);
+  --figure-rule: #a9b5c6;
+  --figure-fill-1: #e4ebf3;
+  --figure-fill-2: #ead9b4;
+  --figure-fill-3: #a9c3dd;
+  --figure-fill-4: #c3cbd6;
+  --figure-fill-5: #f0f3f7;
   /* A quiet fill for hover and skeletons on light surfaces. */
   --fill: #edf1f6;
 
@@ -83,6 +92,13 @@
   --color-on-ink-fill: var(--on-ink-fill);
   --color-watermark: var(--watermark);
   --color-fill: var(--fill);
+  --color-figure-accent: var(--figure-accent);
+  --color-figure-rule: var(--figure-rule);
+  --color-figure-fill-1: var(--figure-fill-1);
+  --color-figure-fill-2: var(--figure-fill-2);
+  --color-figure-fill-3: var(--figure-fill-3);
+  --color-figure-fill-4: var(--figure-fill-4);
+  --color-figure-fill-5: var(--figure-fill-5);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

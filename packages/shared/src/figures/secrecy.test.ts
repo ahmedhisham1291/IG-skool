@@ -419,14 +419,20 @@ describe('a sketch cannot be undone', () => {
     }
   });
 
-  it('is stored so that every text can be read', () => {
-    for (let seed = 1; seed <= 40; seed++)
-      for (const q of RAW)
-        expect(
-          layoutProblems(legibleFigure(figureSchema.parse(q.figure), repeatable(seed))),
-          q.ref,
-        ).toEqual([]);
-  });
+  // Chance changes only the sketches: a drawing that comes out the same again is measured once.
+  it.each(RAW.map((q) => [q.ref, q.figure as FigureInput] as const))(
+    '%s is stored so that every text can be read, at 40 throws of chance',
+    (_ref, input) => {
+      const measured = new Set<string>();
+      for (let seed = 1; seed <= 40; seed++) {
+        const drawn = legibleFigure(figureSchema.parse(input), repeatable(seed));
+        const form = JSON.stringify(drawn);
+        if (measured.has(form)) continue;
+        measured.add(form);
+        expect(layoutProblems(drawn), `seed ${seed}`).toEqual([]);
+      }
+    },
+  );
 });
 
 describe('a pack is refused when its figure gives the answer away', () => {

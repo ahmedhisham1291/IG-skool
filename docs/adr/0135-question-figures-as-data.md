@@ -140,3 +140,24 @@ Left for later, from the security review of 27 December:
   ask for its name. A sketch defeats a protractor only when wrong options lie near: options far apart can still be told by eye.
 - **For part 2, with the panel's preview.** The panel's question form does not show a figure, so an editor who changes the key keeps the old
   picture: `save_question` must then refuse a changed key on a question with a figure.
+
+## Addendum, 27 December 2026: the screens (W356)
+
+The phone app and the website draw figures now. The switch stays off, and no pack has a figure.
+
+- **One rule for the size, `fitFigure()`** in the shared package. A figure is drawn at 312 to 512 points and at 100% to 160% text, the range the overlap
+  check stands for, then scaled down to a narrower column (inside the solution's card). At 200% device text a figure's texts stay at 160%; full screen
+  enlarges the drawing up to three times. The check now draws every figure at both widths and at 100%, 130% and 160%.
+  On the website's narrowest columns at 200% a figure is scaled down with its card; the people who use it there are staff, mostly on large screens.
+- **In an exam the timer stays in view** in the header of the full-screen picture.
+- **Labels are SVG text elements** in both apps: no HTML, no WebView. The words for a screen reader are `describeFigure()` of the drawn form.
+- **The second line colour is brass deep**, not brass, for the 3:1 contrast that a line needs.
+- **An app that is too old** says "Update the app to see this picture" for a kind it does not know. Apps from before W352 leave the field out and open the
+  attempt. A figure that cannot be drawn shows a line of words, and only the event name is logged. Figures live in memory: the phone keeps answers, not questions.
+- **The panel shows figures and does not edit them.** `save_question` refuses another answer key while the stored question or its solution has a figure and the
+  caller sends none (`IG005`, shown as LS-105). Another text for the right option counts as another answer.
+  The words and the wrong options can still be changed. Keys are compared as stored, so a key with a flag written out as `false`, which the form leaves out, would
+  be refused without need; no pack has one, and changing the pack is the way round it.
+- **The export carries the author's form**, its four known fields only, so an exported and imported lesson keeps its figures; a sketch is drawn anew.
+- **`holdUnits()` is not applied to the question's text**: stems write numbers as maths (`$5$ cm`), which it does not reach, and it would change questions without a figure.
+- **The galleries** draw one worked example of each kind from `figureSamples.generated.json` in each app, which a test of the shared package writes from the examples.

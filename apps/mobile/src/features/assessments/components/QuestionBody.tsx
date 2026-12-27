@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { MathView, RemoteImage, Text, space } from '@/ui';
+import { Figure, MathView, RemoteImage, Text, space } from '@/ui';
 import { useQuestionPicture } from '../hooks/useQuestionImages';
 import type { AttemptQuestion } from '../model/types';
 
@@ -18,6 +18,7 @@ export interface QuestionBodyProps {
     | 'image_path'
     | 'image_url'
     | 'image_expires_at'
+    | 'figure'
   >;
   number: number;
   total: number;
@@ -51,6 +52,7 @@ export function QuestionBody({ question, number, total, aside, children }: Quest
           testID="question-picture"
         />
       ) : null}
+      {question.figure ? <Figure figure={question.figure} testID="question-figure" /> : null}
       {children}
     </View>
   );

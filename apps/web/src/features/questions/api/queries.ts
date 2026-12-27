@@ -2,7 +2,7 @@
 // session, and only the editor's own pages receive answer keys.
 
 import 'server-only';
-import type { QuestionType } from '@ig-skool/shared';
+import { clientFigureSchema, type QuestionType } from '@ig-skool/shared';
 
 import { readAllRows } from '@/lib/data/all-rows';
 import { withdrawnOf } from '@/lib/data/withdrawn';
@@ -84,12 +84,16 @@ export async function searchQuestions(text: string): Promise<QuestionListRow[]> 
   }));
 }
 
+/** A stored figure as the apps read it; null without one. */
+const figureOf = (stored: unknown) =>
+  stored === null || stored === undefined ? null : clientFigureSchema.parse(stored);
+
 export async function getQuestion(id: string): Promise<QuestionDetail | null> {
   const supabase = await editorClient();
   const { data, error } = await supabase
     .from('questions')
     .select(
-      'id, type, stem_md, options, marks, calculator, tags, image_path, updated_at, question_keys(answer_key, solution_md), assessment_questions(assessment_id)',
+      'id, type, stem_md, options, marks, calculator, tags, image_path, figure, updated_at, question_keys(answer_key, solution_md, solution_figure), assessment_questions(assessment_id)',
     )
     .eq('id', id)
     .maybeSingle();
@@ -114,6 +118,8 @@ export async function getQuestion(id: string): Promise<QuestionDetail | null> {
     solution_md: data.question_keys?.solution_md ?? '',
     imageUrl,
     hasImage: Boolean(data.image_path),
+    figure: figureOf(data.figure),
+    solutionFigure: figureOf(data.question_keys?.solution_figure),
     usedIn: data.assessment_questions.length,
     updatedAt: data.updated_at,
   };

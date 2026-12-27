@@ -23,6 +23,7 @@ export default async function EditQuestionPage({ params }: PageProps<'/admin/que
       version={question.updatedAt}
       initial={toFormValues(question)}
       image={{ url: question.imageUrl, stored: question.hasImage }}
+      figures={{ figure: question.figure, solutionFigure: question.solutionFigure }}
       usedIn={question.usedIn}
       save={saveQuestion}
       remove={deleteQuestion}

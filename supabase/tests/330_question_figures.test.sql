@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(35);
+select plan(45);
 
 select tests.make_world();
 create temporary table saved (name text primary key, id uuid) on commit drop;
@@ -119,6 +119,65 @@ select isnt_empty('select 1 from public.question_keys where figure_source is not
 select tests.authenticate_anon();
 select throws_ok('select figure from public.questions', '42501', null, 'anonymous callers have no access to questions');
 select throws_ok('select figure_source from public.question_keys', '42501', null, 'nor to the keys');
+
+-- The panel cannot change the answer under a figure (W356) --------------------------------------------
+select tests.clear_authentication();
+insert into saved select 'guarded', (public.save_question(
+  jsonb_build_object('type', 'numeric', 'stem_md', 'The top brick?', 'marks', 1, 'calculator', false,
+    'figure', (select body from figures where name = 'drawn'),
+    'figure_source', (select body from figures where name = 'source')),
+  '{"value": 7}', 'Add.') ->> 'id')::uuid;
+insert into saved select 'solved', (public.save_question(
+  jsonb_build_object('type', 'numeric', 'stem_md', 'Only the solution has one', 'marks', 1, 'calculator', false,
+    'figure', null, 'solution_figure', (select body from figures where name = 'solution'),
+    'figure_source', (select body from figures where name = 'source')),
+  '{"value": 7}', 'Add.') ->> 'id')::uuid;
+insert into saved select 'plain', (public.save_question(
+  '{"type": "numeric", "stem_md": "No figure", "marks": 1, "calculator": false}', '{"value": 7}', '') ->> 'id')::uuid;
+insert into saved select 'choice', (public.save_question(
+  jsonb_build_object('type', 'mcq', 'stem_md', 'The top brick?', 'marks', 1, 'calculator', false,
+    'options', '[{"id": "a", "text_md": "7"}, {"id": "b", "text_md": "9"}]'::jsonb,
+    'figure', (select body from figures where name = 'drawn'),
+    'figure_source', (select body from figures where name = 'source')),
+  '{"correct": "a"}', '') ->> 'id')::uuid;
+select tests.authenticate_as(tests.uid('editor'));
+select throws_ok(
+  $$ select public.save_question('{"type": "mcq", "stem_md": "The top brick?", "marks": 1, "calculator": false,
+       "options": [{"id": "a", "text_md": "8"}, {"id": "b", "text_md": "9"}]}',
+     '{"correct": "a"}', '', (select id from saved where name = 'choice')) $$,
+  'IG005', null, 'another text for the right option is another answer, under the same letter');
+select is((select options -> 0 ->> 'text_md' from public.questions where id = (select id from saved where name = 'choice')),
+  '7', 'and the option keeps its text');
+select lives_ok(
+  $$ select public.save_question('{"type": "mcq", "stem_md": "The top brick?", "marks": 1, "calculator": false,
+       "options": [{"id": "a", "text_md": "7"}, {"id": "b", "text_md": "10"}]}',
+     '{"correct": "a"}', '', (select id from saved where name = 'choice')) $$,
+  'a wrong option may get another text');
+select throws_ok(
+  $$ select public.save_question('{"type": "numeric", "stem_md": "New words", "marks": 1, "calculator": false}',
+     '{"value": 8}', 'Add.', (select id from saved where name = 'guarded')) $$,
+  'IG005', null, 'another answer is refused while the question has a figure');
+select is((select stem_md from public.questions where id = (select id from saved where name = 'guarded')),
+  'The top brick?', 'and nothing of that save is kept');
+select throws_ok(
+  $$ select public.save_question('{"type": "numeric", "stem_md": "x", "marks": 1, "calculator": false}',
+     '{"value": 8}', '', (select id from saved where name = 'solved')) $$,
+  'IG005', null, 'also when only the solution has a figure');
+select lives_ok(
+  $$ select public.save_question('{"type": "numeric", "stem_md": "New words", "marks": 2, "calculator": false}',
+     '{"value": 7}', 'Better words.', (select id from saved where name = 'guarded')) $$,
+  'the words may change while the answer stays');
+select isnt((select figure from public.questions where id = (select id from saved where name = 'guarded')),
+  null, 'and the figure stays');
+select lives_ok(
+  $$ select public.save_question('{"type": "numeric", "stem_md": "No figure", "marks": 1, "calculator": false}',
+     '{"value": 8}', '', (select id from saved where name = 'plain')) $$,
+  'a question without a figure takes another answer as before');
+select tests.clear_authentication();
+select lives_ok(
+  $$ select public.save_question('{"type": "numeric", "stem_md": "x", "marks": 1, "calculator": false, "figure": null}',
+     '{"value": 9}', '', (select id from saved where name = 'guarded')) $$,
+  'a caller that sends the figure, or none, changes both together');
 
 -- A pack replaces the figures, by ref --------------------------------------------------------------
 select tests.clear_authentication();

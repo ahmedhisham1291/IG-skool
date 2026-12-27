@@ -1,9 +1,9 @@
 // Feedback after an answer and the worked solution.
 import { CircleCheck, CircleX } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import type { MarkFeedback } from '@ig-skool/shared';
+import type { ClientFigure, MarkFeedback } from '@ig-skool/shared';
 import { strings } from '@/strings';
-import { Icon, MathView, Text, colors, layout, radius, space } from '@/ui';
+import { Figure, Icon, MathView, Text, colors, layout, radius, space } from '@/ui';
 
 export interface VerdictLineProps {
   isCorrect: boolean;
@@ -32,11 +32,21 @@ export function VerdictLine({ isCorrect, feedback, marksAwarded, maxMarks }: Ver
   );
 }
 
-export function SolutionCard({ solution }: { solution: string }) {
+export interface SolutionCardProps {
+  /** Its words; a solution may be its figure alone. */
+  solution?: string | undefined;
+  /** The figure of the solution, when it has one. */
+  figure?: ClientFigure | undefined;
+}
+
+/** The worked solution: nothing while the server sends neither words nor a figure. */
+export function SolutionCard({ solution, figure }: SolutionCardProps) {
+  if (!solution && !figure) return null;
   return (
     <View style={styles.card}>
       <Text variant="heading">{strings.assessments.solution}</Text>
-      <MathView content={solution} variant="body" />
+      {figure ? <Figure figure={figure} framed={false} testID="solution-figure" /> : null}
+      {solution ? <MathView content={solution} variant="body" /> : null}
     </View>
   );
 }

@@ -1,6 +1,6 @@
 // The overlap check, and the three open points of docs/adr/0135.
 import { describe, expect, it } from 'vitest';
-import { overlap, textBox } from './boxes.ts';
+import { crosses, overlap, textBox } from './boxes.ts';
 import { drawFigure } from './draw/index.ts';
 import { layoutProblems } from './layout.ts';
 import type { FigureInput } from './schema/index.ts';
@@ -21,6 +21,21 @@ const named = (s: Scene, text: string) => {
 };
 
 describe('the drawing', () => {
+  it('keeps the height of a small prism clear of its edges', () => {
+    for (const fontScale of [1, 1.6]) {
+      const s = sceneOf(example('solid-prism-volume').figure as FigureInput, fontScale);
+      const box = named(s, '4 cm');
+      const edges = s.items.flatMap((i) => {
+        if (i.t !== 'path' || i.stroke !== 'ink') return [];
+        const at = [...i.d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(
+          (m) => [Number(m[1]), Number(m[2])] as const,
+        );
+        return at.slice(1).map((q, k) => [at[k] ?? q, q] as const);
+      });
+      expect(edges.length).toBeGreaterThan(5);
+      expect(edges.filter((e) => crosses(e, box))).toEqual([]);
+    }
+  });
   it('has only finite numbers, at every width and size', () => {
     for (const q of RAW)
       for (const width of [140, 264, 312, 600])
