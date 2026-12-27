@@ -124,7 +124,7 @@ describe('failures', () => {
     expect(failureFrom({ code: '23505' })).toBe('slug_taken');
     expect(failureFrom({ code: '42501' })).toBe('forbidden');
     expect(failureFrom({ code: 'XX000' })).toBe('internal');
-    expect(failureFrom({})).toBe('internal');
+    expect(failureFrom({})).toBe('unavailable');
     expect(failureMessage('slug_taken')).toMatch(/web address/);
     expect(failureMessage('forbidden')).toMatch(/access/);
   });
