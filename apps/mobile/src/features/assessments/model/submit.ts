@@ -38,7 +38,8 @@ export function autoSubmitDelayMs(random = Math.random): number {
 /** Failures worth another try: the network, a busy or failing server, a rate limit. */
 export function isRetryable(error: unknown): boolean {
   return (
-    isAppError(error) && (['network', 'internal', 'rate_limited'] as string[]).includes(error.code)
+    isAppError(error) &&
+    (['network', 'internal', 'unavailable', 'rate_limited'] as string[]).includes(error.code)
   );
 }
 

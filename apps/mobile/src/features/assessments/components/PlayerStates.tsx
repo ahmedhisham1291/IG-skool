@@ -1,6 +1,14 @@
 // Loading and failure of a player screen, in the shape of a question.
 import { StyleSheet, View } from 'react-native';
-import { ErrorState, Screen, Skeleton, SkeletonGroup, SkeletonText, space } from '@/ui';
+import {
+  ErrorState,
+  Screen,
+  Skeleton,
+  SkeletonGroup,
+  SkeletonText,
+  space,
+  type ErrorWords,
+} from '@/ui';
 import { PlayerHeader } from './PlayerHeader';
 
 export function PlayerLoading({ title, onClose }: { title: string; onClose: () => void }) {
@@ -34,7 +42,7 @@ export function PlayerError({
 }: {
   title: string;
   onClose: () => void;
-  message: string;
+  message: ErrorWords;
   offline: boolean;
   onRetry: () => void;
   retrying: boolean;

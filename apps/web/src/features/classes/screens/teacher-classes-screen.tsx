@@ -15,14 +15,18 @@ import type { TeacherClassCard } from '../model/types';
 const t = strings.classes;
 
 export type TeacherClassesState =
-  { kind: 'ready'; classes: TeacherClassCard[] } | { kind: 'loading' } | { kind: 'error' };
+  | { kind: 'ready'; classes: TeacherClassCard[] }
+  | { kind: 'loading' }
+  | { kind: 'error'; code?: string };
 
 /** The teacher's home: each class with its size, average completion and average grade. */
 function TeacherClassesScreen({ state }: { state: TeacherClassesState }) {
   return (
     <>
       <PageHeader title={t.title} description={t.teacherDescription} />
-      {state.kind === 'error' ? <RetryError title={t.errorTitle} body={t.errorBody} /> : null}
+      {state.kind === 'error' ? (
+        <RetryError title={t.errorTitle} body={t.errorBody} code={state.code} />
+      ) : null}
       {state.kind === 'loading' ? <ClassRowsSkeleton /> : null}
       {state.kind === 'ready' && state.classes.length === 0 ? (
         <EmptyState title={t.teacherEmptyTitle} body={t.teacherEmptyBody} />

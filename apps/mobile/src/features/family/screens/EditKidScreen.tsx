@@ -4,7 +4,7 @@ import type { SchoolYear } from '@ig-skool/shared';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import { useZodForm } from '@/features/auth';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import {
@@ -17,6 +17,7 @@ import {
   SkeletonGroup,
   space,
   toast,
+  type ErrorWords,
 } from '@/ui';
 import { KidGate } from '../components/KidGate';
 import { SchoolYearPicker } from '../components/SchoolYearPicker';
@@ -34,7 +35,7 @@ export interface EditKidViewProps {
   onRetry: () => void;
   onSubmit: (values: EditKidValues) => void;
   submitting: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   onBack: () => void;
   validateOnMount?: boolean;
 }
@@ -125,7 +126,7 @@ export function EditKidScreen({ kidId }: { kidId: string }) {
           schoolYear={toViewState(year)}
           onRetry={() => void year.refetch()}
           submitting={update.isPending}
-          error={update.error ? userMessage(update.error) : null}
+          error={update.error ? showError(update.error) : null}
           onBack={back}
           onSubmit={(values) =>
             update.mutate(values, {

@@ -13,7 +13,7 @@ import {
   type PhoneEnrolment,
   type TotpEnrolment,
 } from '../model/enrolment';
-import { authFailureFrom, fail, type AuthResult } from '../model/failures';
+import { fail, type AuthResult } from '../model/failures';
 import {
   passwordSchema,
   phoneSchema,
@@ -27,6 +27,7 @@ import {
   type VerifyInput,
 } from '../model/schemas';
 import { withNotice } from '../model/notices';
+import { failedAuthCall, fault } from './failure-from';
 import { afterFirstStep, enterAsParent, missesRobotCheck, onward } from './first-step';
 import { authClient } from './server-client';
 import { forgetSignUpPhone } from './sign-up-phone';
@@ -52,7 +53,7 @@ export async function signIn(input: SignInInput): Promise<AuthResult> {
   const { email, password, next, captchaToken } = parsed.data;
   if (missesRobotCheck(captchaToken)) return fail('captcha_failed');
   const supabase = await client();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
 
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
@@ -61,7 +62,7 @@ export async function signIn(input: SignInInput): Promise<AuthResult> {
   });
   // Auth says this only after the right password, so it tells a stranger nothing.
   if (error?.code === 'email_not_confirmed') return fail('email_unconfirmed');
-  if (error || !data.user) return fail(error ? authFailureFrom(error) : 'internal');
+  if (error || !data.user) return failedAuthCall(error);
   return afterFirstStep(supabase, data.user.id, next);
 }
 
@@ -70,7 +71,7 @@ export async function sendCode(input: SendInput): Promise<AuthResult<PhoneEnrolm
   const parsed = sendSchema.safeParse(input);
   if (!parsed.success) return fail('session_expired');
   const supabase = await client();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
   const result = await whatsappSend(supabase, parsed.data.captchaToken);
   if (!result.ok) return result;
   return { ok: true, data: { maskedPhone: result.data.masked ?? '' } };
@@ -80,7 +81,7 @@ async function verifyAndGo(input: VerifyInput, enrolment: boolean): Promise<Auth
   const parsed = verifySchema.safeParse(input);
   if (!parsed.success) return fail('code_wrong');
   const supabase = await client();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
 
   const { method, code, next } = parsed.data;
   const checked = enrolment
@@ -115,11 +116,11 @@ export async function finishEnrolment(input: VerifyInput): Promise<AuthResult> {
 /** Start adding an authenticator app: a new key and its QR code, made by two-step-app. */
 export async function startTotpEnrolment(): Promise<AuthResult<TotpEnrolment>> {
   const supabase = await client();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
   const result = await appStart(supabase);
   if (!result.ok) return result;
   const { secret, qr_svg } = result.data;
-  if (!secret || !qr_svg) return fail('internal');
+  if (!secret || !qr_svg) return fault('internal');
   return { ok: true, data: { qrCode: svgDataUrl(qr_svg), secret: groupSecret(secret) } };
 }
 
@@ -128,7 +129,7 @@ export async function startPhoneEnrolment(input: PhoneInput): Promise<AuthResult
   const parsed = phoneSchema.safeParse(input);
   if (!parsed.success) return fail('phone_invalid');
   const supabase = await client();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
   const result = await whatsappStart(supabase, parsed.data.phone, parsed.data.captchaToken);
   if (!result.ok) return result;
   return { ok: true, data: { maskedPhone: result.data.masked ?? '' } };
@@ -137,7 +138,7 @@ export async function startPhoneEnrolment(input: PhoneInput): Promise<AuthResult
 /** Set a password (an invited teacher, or after a reset code). Signs out every other session. */
 export async function setPassword(input: PasswordInput): Promise<AuthResult> {
   const supabase = await client();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
 
   const { data: userData, error: userError } = await supabase.auth.getUser();
   if (userError || !userData.user) return fail('session_expired');
@@ -156,10 +157,10 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   // The same one again is a second try after only the sign-out below failed.
-  if (error && error.code !== 'same_password') return fail(authFailureFrom(error));
+  if (error && error.code !== 'same_password') return failedAuthCall(error);
   // A password is only this person's own once every other session has ended.
   const others = await supabase.auth.signOut({ scope: 'others' });
-  if (others.error) return fail(authFailureFrom(others.error));
+  if (others.error) return failedAuthCall(others.error);
 
   const access = await panelAccess(supabase);
   if (access?.strong) {

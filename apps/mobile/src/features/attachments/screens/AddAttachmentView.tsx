@@ -16,6 +16,7 @@ import {
   Skeleton,
   SkeletonGroup,
   space,
+  type ErrorWords,
 } from '@/ui';
 import { ChoiceSheet } from '../components/ChoiceSheet';
 import { FileField, SelectField } from '../components/Fields';
@@ -50,7 +51,7 @@ export interface AddAttachmentViewProps {
   onSubmit: (request: AttachRequest) => void;
   sending: boolean;
   /** A failure from the server, in the user's words. */
-  serverError: string | null;
+  serverError: ErrorWords | null;
   onRetry: () => void;
   onBack: () => void;
   /** Gallery states: errors shown at once, a sheet open. */

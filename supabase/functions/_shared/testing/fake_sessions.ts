@@ -2,7 +2,7 @@
 // handler that kid-sign-in uses.
 import type { EmailCodePurpose } from '@ig-skool/shared';
 import type { z } from 'zod';
-import type { NewSession, SessionMinter, SignInCall } from '../ports.ts';
+import type { NewSession, SessionMinter, SignInCall, SignInRefusal } from '../ports.ts';
 import { createPublicHandler, type PublicSpec } from '../public_handler.ts';
 import type { Answer, TestEnv } from './fakes.ts';
 
@@ -39,11 +39,7 @@ export class FakeSessions implements SessionMinter {
   /** Auth's own CAPTCHA is on: a call that names no checked pass needs this token. */
   authCaptcha: string | null = null;
 
-  signIn(
-    email: string,
-    password: string,
-    call: SignInCall,
-  ): Promise<NewSession | 'refused' | 'captcha_failed'> {
+  signIn(email: string, password: string, call: SignInCall): Promise<NewSession | SignInRefusal> {
     if (this.failing) return Promise.reject(new Error('auth.signInWithPassword: failed'));
     this.tries.push({ email, ...call });
     if (this.authCaptcha && !call.captcha.checked && call.captcha.token !== this.authCaptcha)

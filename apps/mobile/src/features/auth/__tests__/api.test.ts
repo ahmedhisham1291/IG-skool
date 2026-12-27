@@ -1,7 +1,7 @@
 import { AppError } from '@ig-skool/shared';
 
 import { DetailedError } from '@/lib/functions';
-import { toAuthError } from '../api/client';
+import { toAuthError } from '../api/authErrors';
 import { fetchSecondStep, removeMethod, sendSignInCode, startTotp, verifyStep } from '../api/mfa';
 import { codeFromRedirect } from '../api/oauth';
 import { signInWithKidCode } from '../api/kidSignIn';
@@ -53,8 +53,10 @@ describe('signInWithKidCode', () => {
   it('words a code that did not work for the kid', async () => {
     mockCallFunction.mockRejectedValue(new AppError('code_invalid'));
     const error = await signInWithKidCode('00000000').catch((e: unknown) => e);
-    expect(authMessage(error, 'kid')).toBe(strings.auth.signIn.codeInvalid);
-    expect(authMessage(new AppError('rate_limited'), 'kid')).toBe(strings.errors.rate_limited);
+    expect(authMessage(error, 'kid').message).toBe(strings.auth.signIn.codeInvalid);
+    expect(authMessage(new AppError('rate_limited'), 'kid').message).toBe(
+      strings.errors.rate_limited,
+    );
   });
 });
 
@@ -66,7 +68,10 @@ describe('Supabase Auth errors', () => {
       message: 'Invalid login credentials',
     });
     expect(wrong).toBeInstanceOf(DetailedError);
-    expect(authMessage(wrong, 'adult')).toBe(strings.auth.signIn.failedAdult);
+    expect(authMessage(wrong, 'adult')).toEqual({
+      message: strings.auth.signIn.failedAdult,
+      code: 'SI-101',
+    });
     expect(toAuthError({ code: 'otp_expired' }).code).toBe('code_expired');
     expect(toAuthError({ status: 429 }).code).toBe('rate_limited');
     expect(toAuthError({ name: 'AuthRetryableFetchError', status: 0 }).code).toBe('network');

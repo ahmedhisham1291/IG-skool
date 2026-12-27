@@ -7,10 +7,21 @@ import { useState } from 'react';
 import { Share, StyleSheet, View } from 'react-native';
 import { useHandOverToKid } from '@/features/auth';
 import { formatClock } from '@/lib/format';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { logger } from '@/lib/logger';
 import { strings } from '@/strings';
-import { Arc, Button, Card, EmptyState, Notice, Screen, Sheet, Text, space } from '@/ui';
+import {
+  Arc,
+  Button,
+  Card,
+  EmptyState,
+  Notice,
+  Screen,
+  Sheet,
+  Text,
+  space,
+  type ErrorWords,
+} from '@/ui';
 import { KidGate } from '../components/KidGate';
 import { useBack } from '../hooks/useBack';
 import { useKid } from '../hooks/useFamily';
@@ -28,7 +39,7 @@ export interface DeviceCodeViewProps {
   issued: IssuedCode | null;
   now: number;
   loading: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   onRequest: () => void;
   onShare: (code: string) => void;
   onUseHere: (code: string) => void;
@@ -161,7 +172,7 @@ export function DeviceCodeScreen({ kidId }: { kidId: string }) {
           issued={code.data ?? null}
           now={now}
           loading={code.isPending}
-          error={failure ? userMessage(failure) : null}
+          error={failure ? showError(failure) : null}
           onRequest={() => code.mutate()}
           onShare={(value) =>
             Share.share({ message: words.shareMessage(kidName(kid), formatKidCode(value)) }).catch(

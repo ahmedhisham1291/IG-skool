@@ -12,6 +12,7 @@ import { Clock, Lock, VideoOff } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import { strings } from '@/strings';
+import { showError } from '@/lib/errors';
 import { formatClock } from '@/lib/format';
 import { useHeartbeat } from '../hooks/useHeartbeat';
 import type { MiniVideo } from '../hooks/useMiniPlayer';
@@ -142,7 +143,9 @@ export function LessonVideo(props: LessonVideoProps) {
         message={
           <VideoMessage
             icon={VideoOff}
-            message={known ?? (code === 'conflict' ? words.noVideo : words.failed)}
+            message={showError(playback.error, {
+              message: known ?? (code === 'conflict' ? words.noVideo : words.failed),
+            })}
             onRetry={known || code === 'conflict' ? undefined : () => void playback.refetch()}
             retrying={playback.isFetching}
           />

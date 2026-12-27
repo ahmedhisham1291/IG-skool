@@ -18,6 +18,7 @@ import {
   radius,
   space,
   toast,
+  type ErrorWords,
 } from '@/ui';
 import type { TotpSetup } from '../api/mfa';
 import { CodeStep } from '../components/CodeStep';
@@ -30,7 +31,7 @@ import { groupKey, isOtpauthUri } from '../model/totp';
 
 export type SetupState =
   | { status: 'loading' }
-  | { status: 'error'; message: string }
+  | { status: 'error'; message: ErrorWords }
   | { status: 'ready'; setup: TotpSetup };
 
 export interface AddAuthenticatorViewProps {
@@ -39,7 +40,7 @@ export interface AddAuthenticatorViewProps {
   onOpenApp: () => void;
   onVerify: (code: string) => void;
   verifying: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   /** Shown when WhatsApp is offered. */
   onUseWhatsapp?: () => void;
   /** Open the QR sheet at once (gallery). */

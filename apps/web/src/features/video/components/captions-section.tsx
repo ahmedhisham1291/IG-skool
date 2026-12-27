@@ -4,7 +4,8 @@ import { MAX_CAPTIONS_BYTES, type LessonVideoRow, type TextTrack } from '@ig-sko
 import { X } from 'lucide-react';
 import * as React from 'react';
 
-import { fail } from '@/lib/results';
+import { shownFailure } from '@/lib/errors';
+import { failureOfThrow } from '@/lib/results';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -15,7 +16,6 @@ import { isCaptionFile } from '../model/status';
 import type { VideoActions } from '../model/types';
 import { FileButton } from './file-button';
 
-const networkFailure = () => fail('network');
 const t = strings.video.captions;
 const TONE = {
   ready: 'success',
@@ -40,8 +40,8 @@ function CaptionsSection({
   onRow: (row: LessonVideoRow | null) => void;
 }) {
   const toast = useToast();
-  const add = useServerAction(actions.addCaptions, networkFailure);
-  const remove = useServerAction(actions.removeCaptions, networkFailure);
+  const add = useServerAction(actions.addCaptions, failureOfThrow);
+  const remove = useServerAction(actions.removeCaptions, failureOfThrow);
   const [removing, setRemoving] = React.useState<TextTrack | null>(null);
 
   const report = (
@@ -54,7 +54,8 @@ function CaptionsSection({
       toast({ title: success, tone: 'success' });
       return true;
     }
-    toast({ title: strings.video.failed, description: strings.errors[result.code], tone: 'error' });
+    const { message, code } = shownFailure(result);
+    toast({ title: strings.video.failed, description: message, code, tone: 'error' });
     return false;
   };
 

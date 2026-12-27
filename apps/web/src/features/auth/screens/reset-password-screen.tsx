@@ -1,7 +1,7 @@
 import { ROUTES } from '@/lib/access/routes';
 import { AuthFrame } from '../components/auth-frame';
 import { ResetFlow, type ResetActions, type ResetStep } from '../components/reset-flow';
-import type { AuthFailure } from '../model/failures';
+import { type ShownFailure } from '../model/failures';
 
 interface ResetPasswordScreenProps {
   actions: ResetActions;
@@ -10,7 +10,7 @@ interface ResetPasswordScreenProps {
   /** Null while Turnstile is off: the form then sends no pass. */
   turnstileSiteKey?: string | null;
   initial?: ResetStep;
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
   initialChannel?: 'email' | 'whatsapp';
 }
 

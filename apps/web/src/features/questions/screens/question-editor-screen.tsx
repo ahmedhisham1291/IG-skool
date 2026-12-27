@@ -6,12 +6,14 @@ import { useRouter } from 'next/navigation';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { QUESTION_TYPES, type QuestionType } from '@ig-skool/shared';
 
+import { shownFailure } from '@/lib/errors';
+import { failureOfThrow } from '@/lib/results';
 import { useEditorVersion } from '@/lib/use-editor-version';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
+import { ErrorNotice } from '@/ui/error-notice';
 import { Field, TextField } from '@/ui/field';
-import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
 import { StaleNotice } from '@/ui/stale-notice';
 import { useToast } from '@/ui/toast';
@@ -40,8 +42,6 @@ const resolver: Resolver<QuestionFormValues> = (values) => {
   );
   return { values: {}, errors };
 };
-
-const networkFailure = (): ActionResult<never> => ({ ok: false, code: 'network' });
 
 export interface QuestionEditorProps {
   id: string | null;
@@ -73,8 +73,8 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
   const [imageChoice, setImageChoice] = React.useState<ImageChoice>({ file: null, remove: false });
   const localUrl = useObjectUrl(imageChoice.file);
   const previewUrl = localUrl ?? (imageChoice.remove ? null : image.url);
-  const saving = useServerAction(props.save, networkFailure, { exclusive: true });
-  const deleting = useServerAction(props.remove, networkFailure);
+  const saving = useServerAction(props.save, failureOfThrow, { exclusive: true });
+  const deleting = useServerAction(props.remove, failureOfThrow);
   // Only the last action's failure shows: saving and deleting each clear the other's result.
   const failed =
     saving.result?.ok === false
@@ -212,11 +212,14 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
           {isStaleSave(saving.result) ? (
             <StaleNotice onReload={reload} />
           ) : failed && !imageError ? (
-            <Notice tone="error">
-              {id && failed.code === 'conflict' && deleting.result?.ok === false
-                ? t.deleteInUse(usedIn)
-                : strings.errors[failed.code]}
-            </Notice>
+            <ErrorNotice
+              error={shownFailure(
+                failed,
+                id && failed.code === 'conflict' && deleting.result?.ok === false
+                  ? t.deleteInUse(usedIn)
+                  : undefined,
+              )}
+            />
           ) : null}
 
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">

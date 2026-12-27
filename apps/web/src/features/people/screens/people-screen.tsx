@@ -115,7 +115,7 @@ function PeopleScreen({
       />
       <PeopleFiltersBar filters={filters} teachers={inviteTeacher !== undefined} />
       {state.kind === 'error' ? (
-        <RetryError title={t.errorTitle} body={t.errorBody} />
+        <RetryError title={t.errorTitle} body={t.errorBody} code={state.code} />
       ) : (
         <>
           <PeopleTable

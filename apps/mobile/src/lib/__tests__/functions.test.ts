@@ -50,6 +50,19 @@ describe('callFunction', () => {
     expect((error as AppError).code).toBe('network');
   });
 
+  it('reports a function that is missing or down as unavailable', async () => {
+    const answers = [
+      new Response(JSON.stringify({ code: 'NOT_FOUND', message: 'x' }), { status: 404 }),
+      new Response('bad gateway', { status: 502 }),
+    ];
+    for (const response of answers) {
+      mockInvoke.mockResolvedValue({ data: null, error: new FunctionsHttpError(response) });
+      await expect(callFunction('email-code', {}, { parse })).rejects.toMatchObject({
+        code: 'unavailable',
+      });
+    }
+  });
+
   it('refuses an answer without `data`', async () => {
     mockInvoke.mockResolvedValue({ data: { status: 'registered' }, error: null });
     await expect(callFunction('x', {}, { parse })).rejects.toMatchObject({ code: 'internal' });

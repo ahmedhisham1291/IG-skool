@@ -28,7 +28,7 @@ function AuditScreen({
       <ReportsTabs current="audit" />
       <AuditFiltersBar filters={filters} actorName={actorName} />
       {state.kind === 'error' ? (
-        <RetryError title={t.audit.errorTitle} body={t.audit.errorBody} />
+        <RetryError title={t.audit.errorTitle} body={t.audit.errorBody} code={state.code} />
       ) : (
         <>
           <AuditTable

@@ -6,6 +6,7 @@
 // signed links of IMAGE_LINK_SECONDS; kids get theirs from the image-url function.
 
 import {
+  AppError,
   IMAGE_LINK_SECONDS,
   isImageObjectName,
   LESSON_IMAGES_BUCKET,
@@ -17,7 +18,7 @@ import { z } from 'zod';
 import { readLessonImage, storeLessonImage } from '@/lib/data/lesson-images';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { pictureLinks, type PictureLink } from '../model/pictures';
-import { done, failed, type ContentResult } from '../model/result';
+import { failedBy, done, failed, type ContentResult } from '../model/result';
 import { editorSession } from './session';
 
 export interface LessonPicture {
@@ -38,7 +39,7 @@ export async function uploadLessonImage(form: FormData): Promise<ContentResult<L
   const name = await storeLessonImage(supabase, lessonId.data, image);
   if (!name) return failed('bad_request');
   const [link] = await signed(supabase, lessonId.data, [name]);
-  return link ? done(link) : failed('internal');
+  return link ? done(link) : failedBy(new AppError('internal'));
 }
 
 const signSchema = z.strictObject({

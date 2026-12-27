@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect } from 'react';
+import { useEffect } from 'react';
 
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
@@ -8,7 +8,7 @@ import { Button } from '@/ui/button';
 import { Notice } from '@/ui/notice';
 import { useCooldown } from '../hooks/use-cooldown';
 import { useStepCaptcha } from '../hooks/use-step-captcha';
-import { fail, type AuthFailure, type AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import { formatCountdown } from '../model/idle-timer';
 import type { EmailCodeInput } from '../model/schemas';
 import { AuthHeading } from './auth-frame';
@@ -30,7 +30,7 @@ interface EmailCodeStepProps {
   resend: ResetRequestAction;
   siteKey: string | null;
   /** For the gallery: the page after a failed try. */
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
 }
 
 /** The 6-digit code from the sign-up email, and a new one after a minute. */
@@ -43,9 +43,8 @@ function EmailCodeStep({
   initialFailure,
 }: EmailCodeStepProps) {
   const t = strings.auth.emailCode;
-  const onThrow = useCallback(() => fail('network'), []);
-  const checked = useServerAction(confirm, onThrow, { exclusive: true });
-  const sent = useServerAction(resend, onThrow, { exclusive: true });
+  const checked = useServerAction(confirm, failureOfThrow, { exclusive: true });
+  const sent = useServerAction(resend, failureOfThrow, { exclusive: true });
   const captcha = useStepCaptcha(siteKey);
   const { remainingMs, start } = useCooldown(RESEND_SECONDS);
   useEffect(start, [start]);

@@ -6,12 +6,14 @@ import {
   emailCodeSession,
   emailCodeStarted,
   type EmailCodePurpose,
+  type EmailCodeRequest,
 } from '@ig-skool/shared';
 import type { SessionInfo } from '../model/types';
 import { callFunction } from '@/lib/functions';
 import { runBeforeSignOut } from '@/lib/signOutTasks';
 import { keptSessionUserId, oneTimeClient, type AppSupabaseClient } from '@/lib/supabase';
-import { check, client, toAuthError, unwrap } from './client';
+import { toAuthError, toEmailCodeError } from './authErrors';
+import { check, client, unwrap } from './client';
 
 function toInfo(session: Session | null): SessionInfo | null {
   return session ? { userId: session.user.id } : null;
@@ -25,7 +27,7 @@ function toInfo(session: Session | null): SessionInfo | null {
  */
 export async function getSession(): Promise<SessionInfo | null> {
   const result = await client().auth.getSession();
-  if (result.error && toAuthError(result.error).code === 'network') {
+  if (result.error && ['network', 'unavailable'].includes(toAuthError(result.error).code)) {
     const kept = await keptSessionUserId();
     if (kept) return { userId: kept };
   }
@@ -66,11 +68,17 @@ export async function sendEmailCode(
   email: string,
   captchaToken?: string,
 ): Promise<void> {
-  await callFunction(
-    'email-code',
-    emailCodeRequest.parse({ action: 'start', purpose, email, ...pass(captchaToken) }),
-    { parse: (data) => emailCodeStarted.parse(data) },
-  );
+  const body = { action: 'start', purpose, email, ...pass(captchaToken) } as const;
+  await callEmailCode(body, (data) => emailCodeStarted.parse(data));
+}
+
+async function callEmailCode<T>(body: EmailCodeRequest, parse: (data: unknown) => T): Promise<T> {
+  client(); // An app without a server says "not set up", not that no email was sent.
+  try {
+    return await callFunction('email-code', emailCodeRequest.parse(body), { parse });
+  } catch (error) {
+    throw toEmailCodeError(error, body.purpose);
+  }
 }
 
 /** A right code whose password was then refused or not set: the code is spent by then. */
@@ -91,10 +99,8 @@ async function prove(
     return proven.client;
   const fresh = oneTimeClient();
   if (!fresh) throw new AppError('not_configured', 'supabase is not configured');
-  const body = { action: 'check', purpose, email, code, ...pass(captchaToken) };
-  const tokens = await callFunction('email-code', emailCodeRequest.parse(body), {
-    parse: (data) => emailCodeSession.parse(data),
-  });
+  const body = { action: 'check', purpose, email, code, ...pass(captchaToken) } as const;
+  const tokens = await callEmailCode(body, (data) => emailCodeSession.parse(data));
   unwrap(await fresh.auth.setSession(tokens));
   proven = { purpose, email, code, client: fresh };
   return fresh;

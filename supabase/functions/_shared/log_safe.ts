@@ -51,8 +51,15 @@ export async function refusalType(
   }
 }
 
+/** Codes that say a service of ours failed; the person can only be told so. */
+const SERVICE_CODES: ReadonlySet<string> = new Set(['captcha_unavailable', 'email_failed']);
+
 /** The error's class and the `step:` prefix our ports put on their errors, or `unknown`. */
 export function safeFailure(error: unknown): SafeFailure {
+  // A service that failed under a code of ours: the log names the service.
+  if (error instanceof AppError && error.cause !== undefined && SERVICE_CODES.has(error.code)) {
+    return safeFailure(error.cause);
+  }
   const name =
     error instanceof Error && /^[A-Za-z]{1,40}$/.test(error.name) ? error.name : 'unknown';
   const message = error instanceof Error ? error.message : '';
@@ -78,9 +85,10 @@ export function safeFailureText(error: unknown): string {
 }
 
 /**
- * True for a failure the frames log: anything that is not an AppError, and an `internal` AppError
- * (such as a MarkingError for a broken answer key), which the caller cannot fix and staff must see.
+ * True for a failure the frames log: anything that is not an AppError, an `internal` AppError (such
+ * as a MarkingError for a broken answer key) and a service of ours that failed: the caller cannot
+ * fix them and staff must see them.
  */
 export function isUnexpected(error: unknown): boolean {
-  return !(error instanceof AppError) || error.code === 'internal';
+  return !(error instanceof AppError) || error.code === 'internal' || SERVICE_CODES.has(error.code);
 }

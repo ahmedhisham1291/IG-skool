@@ -6,6 +6,7 @@ import {
   parseFilters,
   type BankState,
 } from '@/features/questions';
+import { shownCode } from '@/lib/errors';
 import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.questions.title };
@@ -14,7 +15,7 @@ export default async function QuestionsPage({ searchParams }: PageProps<'/admin/
   const filters = parseFilters(await searchParams);
   const state: BankState = await listQuestions(filters).then(
     (page): BankState => ({ kind: 'ready', page }),
-    (): BankState => ({ kind: 'error' }),
+    (error): BankState => ({ kind: 'error', code: shownCode(error) }),
   );
   return <QuestionBankScreen state={state} filters={filters} />;
 }

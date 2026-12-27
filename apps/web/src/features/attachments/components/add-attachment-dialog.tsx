@@ -1,7 +1,10 @@
 'use client';
 
+import { displayCode, type ShownError } from '@ig-skool/shared';
 import * as React from 'react';
 
+import { shownFailure } from '@/lib/errors';
+import { failureOfThrow } from '@/lib/results';
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -100,12 +103,8 @@ function AddAttachmentForm({
     return next;
   }
 
-  function failed(code: keyof typeof strings.errors | 'upload') {
-    toast({
-      title: t.toasts.failed,
-      description: code === 'upload' ? t.toasts.uploadFailed : strings.errors[code],
-      tone: 'error',
-    });
+  function failed({ message, code }: ShownError) {
+    toast({ title: t.toasts.failed, description: message, code, tone: 'error' });
   }
 
   async function submit(event: React.FormEvent) {
@@ -128,21 +127,21 @@ function AddAttachmentForm({
           { fileName, contentType: check.contentType, sizeBytes: file.size },
           target,
         );
-        if (!link.ok) return failed(link.code);
+        if (!link.ok) return failed(shownFailure(link));
         const upload = actions.upload ?? uploadToSignedUrl;
         if (!(await upload(link.data.uploadUrl, file, check.contentType))) {
-          return failed('upload');
+          return failed({ message: t.toasts.uploadFailed, code: displayCode('upload_failed') });
         }
         result = await actions.addFile(
           { storagePath: link.data.storagePath, fileName, note },
           target,
         );
       }
-      if (!result.ok) return failed(result.code);
+      if (!result.ok) return failed(shownFailure(result));
       toast({ title: t.toasts.added, tone: 'success' });
       onOpenChange(false);
-    } catch {
-      failed('network');
+    } catch (error) {
+      failed(shownFailure(failureOfThrow(error)));
     } finally {
       setPending(false);
     }

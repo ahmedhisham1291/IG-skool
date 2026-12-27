@@ -2,14 +2,14 @@
 
 // Run a server action that returns an ActionResult from a client component: the pending state,
 // a toast for the outcome (the message comes from strings.errors by code), and a dropped
-// connection as a `network` failure.
+// connection as a `network` failure (results.ts, failureOfThrow).
 
 import type { ErrorCode } from '@ig-skool/shared';
 import { useCallback } from 'react';
 
-import { fail, type ActionResult } from '@/lib/results';
+import { shownFailure } from '@/lib/errors';
+import { failureOfThrow, type ActionResult } from '@/lib/results';
 import { useServerAction } from '@/lib/use-server-action';
-import { strings } from '@/strings';
 import { useToast } from './toast';
 
 interface Options<T> {
@@ -23,14 +23,12 @@ interface Options<T> {
   messages?: Partial<Record<ErrorCode, string>>;
 }
 
-const onThrow = () => fail('network');
-
 export function useAction<I, T>(
   action: (input: I) => Promise<ActionResult<T>>,
   { success, failure, exclusive, messages }: Options<T>,
 ) {
   const toast = useToast();
-  const { run, pending } = useServerAction(action, onThrow, { exclusive });
+  const { run, pending } = useServerAction(action, failureOfThrow, { exclusive });
 
   const execute = useCallback(
     async (input: I): Promise<ActionResult<T> | null> => {
@@ -42,8 +40,8 @@ export function useAction<I, T>(
           toast({ title, tone: 'success' });
         }
       } else {
-        const description = messages?.[result.code] ?? strings.errors[result.code];
-        toast({ title: failure, description, tone: 'error' });
+        const { message, code } = shownFailure(result, messages?.[result.code]);
+        toast({ title: failure, description: message, code, tone: 'error' });
       }
       return result;
     },

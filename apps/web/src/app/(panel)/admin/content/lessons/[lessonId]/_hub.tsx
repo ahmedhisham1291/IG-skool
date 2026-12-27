@@ -4,6 +4,7 @@
 import 'server-only';
 import { z } from 'zod';
 
+import { shownCode } from '@/lib/errors';
 import { canManageAllAttachments } from '@/features/attachments';
 import { getLesson, type LessonDetail } from '@/features/content';
 import {
@@ -42,7 +43,7 @@ export async function AssessmentSection({
 }) {
   const state = await getLessonAssessment(lessonId, kind).then(
     (assessment): LessonAssessmentState => ({ kind: 'ready', assessment }),
-    (): LessonAssessmentState => ({ kind: 'error' }),
+    (error): LessonAssessmentState => ({ kind: 'error', code: shownCode(error) }),
   );
   return <LessonAssessmentPanel lessonId={lessonId} kind={kind} state={state} />;
 }

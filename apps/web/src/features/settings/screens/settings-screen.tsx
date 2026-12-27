@@ -5,7 +5,8 @@ import { FEATURE_NAMES, consentNeedsNewVersion, type AdminSettings } from '@ig-s
 import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
-import { fail } from '@/lib/results';
+import { shownFailure } from '@/lib/errors';
+import { failureOfThrow } from '@/lib/results';
 import { useEditorVersion } from '@/lib/use-editor-version';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
@@ -19,7 +20,6 @@ import { useToast } from '@/ui/toast';
 import { fromForm, settingsFormSchema, toForm, type SettingsForm } from '../model/form';
 import type { SaveSettings } from '../model/types';
 
-const networkFailure = () => fail('network');
 const t = strings.settings;
 const FORM_ID = 'settings-form';
 
@@ -46,7 +46,7 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
   const [version, text] = useWatch({ control: form.control, name: ['version', 'text'] });
   const needsVersion = consentNeedsNewVersion(saved.guardian_consent, { version, text });
   const toast = useToast();
-  const { run, pending } = useServerAction(save, networkFailure);
+  const { run, pending } = useServerAction(save, failureOfThrow);
   // Fresh page data is taken while the form holds no edits (docs/adr/0072).
   const editor = useEditorVersion({
     loaded: JSON.stringify(settings),
@@ -80,7 +80,8 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
       form.setError('version', { message: t.consent.versionUsed });
     } else if (result.code !== 'conflict') {
       // A conflict shows the stale notice below; what was typed stays in the form.
-      toast({ title: t.failed, description: strings.errors[result.code], tone: 'error' });
+      const { message, code } = shownFailure(result);
+      toast({ title: t.failed, description: message, code, tone: 'error' });
     }
   });
 

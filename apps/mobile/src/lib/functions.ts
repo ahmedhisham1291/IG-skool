@@ -1,7 +1,7 @@
 // Calls an Edge Function and reads its answer: `{ data }` or `{ error: { code, message } }`
 // (docs/ARCHITECTURE.md, "Errors"). Features call this from their api/ folder only.
 
-import { AppError, fromErrorBody } from '@ig-skool/shared';
+import { AppError, fromFailedAnswer } from '@ig-skool/shared';
 import { FunctionsFetchError, FunctionsHttpError } from '@supabase/supabase-js';
 import { DetailedError } from './errors';
 import { supabase } from './supabase';
@@ -20,15 +20,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
-async function readBody(response: unknown): Promise<unknown> {
-  if (response instanceof Response) {
-    try {
-      return await response.json();
-    } catch {
-      return undefined;
-    }
-  }
-  return undefined;
+async function failedAnswer(response: unknown): Promise<AppError> {
+  if (!(response instanceof Response)) return new AppError('internal', 'no response');
+  const body: unknown = await response.json().catch(() => undefined);
+  const retryAfter = response.headers.get('retry-after');
+  return fromFailedAnswer({ status: response.status, body, retryAfter });
 }
 
 export async function callFunction<T>(
@@ -44,9 +40,9 @@ export async function callFunction<T>(
   if (error) {
     if (error instanceof FunctionsFetchError) throw new AppError('network', 'function unreachable');
     if (error instanceof FunctionsHttpError) {
-      throw fromErrorBody(await readBody(error.context));
+      throw await failedAnswer(error.context);
     }
-    throw new AppError('internal', 'function relay failed', { cause: error });
+    throw new AppError('unavailable', 'function relay failed', { cause: error });
   }
   if (!isRecord(data) || !('data' in data)) {
     throw new AppError('internal', 'unexpected function answer');

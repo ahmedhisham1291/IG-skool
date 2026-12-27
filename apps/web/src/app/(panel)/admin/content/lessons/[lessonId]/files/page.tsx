@@ -12,6 +12,7 @@ import {
 } from '@/features/attachments';
 import { ContentNotFound, LessonHubScreen } from '@/features/content';
 import { requireRole } from '@/lib/access';
+import { shownCode } from '@/lib/errors';
 import { strings } from '@/strings';
 import { lessonHub } from '../_hub';
 
@@ -27,7 +28,7 @@ export default async function LessonFilesPage({
   const filters = lessonFilters(hub.lesson.id);
   const state = await getAdminAttachments(filters).then(
     (page): AdminAttachmentsState => ({ kind: 'ready', page }),
-    (): AdminAttachmentsState => ({ kind: 'error', filters }),
+    (error): AdminAttachmentsState => ({ kind: 'error', code: shownCode(error), filters }),
   );
   return (
     <LessonHubScreen lesson={hub.lesson} current="files" files={hub.files} exam={hub.exam}>

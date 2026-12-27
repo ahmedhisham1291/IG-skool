@@ -3,7 +3,7 @@ import { Controller } from 'react-hook-form';
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, Input, Notice, Screen, space } from '@/ui';
+import { Button, Input, Notice, Screen, space, type ErrorWords } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
 import { CodeStep } from '../components/CodeStep';
 import { ResendButton } from '../components/ResendButton';
@@ -29,7 +29,7 @@ export interface VerifyWhatsappViewProps {
   resendIn: number;
   onChangeNumber: () => void;
   onUseAuthenticator: () => void;
-  error: string | null;
+  error: ErrorWords | null;
   initialPhone?: string;
   validateOnMount?: boolean;
   /** A back control on the number step, when opened from the Security screen. */

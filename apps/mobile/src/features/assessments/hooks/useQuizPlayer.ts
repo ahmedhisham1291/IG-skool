@@ -1,8 +1,8 @@
 // One quiz attempt: answer one question at a time, feedback after each, then the results.
-import { isAppError } from '@ig-skool/shared';
+import { isAppError, type ShownError } from '@ig-skool/shared';
 import { router } from 'expo-router';
 import { useReducer, useState } from 'react';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
 import { haptics } from '@/ui';
 import { toAnswerInput, type Draft } from '../model/answers';
@@ -13,9 +13,11 @@ import type { StartAttemptResponse } from '../model/types';
 import { useAnswerQuestion } from './useAttempts';
 
 /** A refused answer says why when the quiz's lesson is no longer open to the kid. */
-function answerMessage(error: unknown): string {
-  if (isAppError(error) && error.code === 'forbidden') return strings.assessments.quiz.noAccess;
-  return userMessage(error);
+function answerMessage(error: unknown): ShownError {
+  if (isAppError(error) && error.code === 'forbidden') {
+    return showError(error, { message: strings.assessments.quiz.noAccess });
+  }
+  return showError(error);
 }
 
 /** Mount once per attempt (keyed by its id): a resumed quiz starts from its answers. */

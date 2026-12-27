@@ -5,7 +5,7 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { done, failed, failureFrom, type ContentResult } from '../model/result';
+import { refused, done, failed, type ContentResult } from '../model/result';
 import { lessonsFreeSchema, type LessonsFreeInput } from '../model/schemas';
 import { adminSession } from './session';
 
@@ -22,7 +22,7 @@ export async function setLessonsFree(
     p_free: free,
     ...(kind === 'lesson' ? { p_lesson: id } : { p_section: id }),
   });
-  if (error) return failed(failureFrom(error));
+  if (error) return refused(error);
   revalidatePath('/admin/content', 'layout');
   return done({ changed: data });
 }

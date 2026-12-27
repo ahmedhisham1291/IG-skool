@@ -14,6 +14,7 @@ import {
   space,
   toast,
   type InputProps,
+  type ErrorWords,
 } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
 import { NewPasswordFields } from '../components/NewPasswordFields';
@@ -41,7 +42,7 @@ export interface ResetPasswordViewProps {
   onSave: (values: NewPasswordValues) => void;
   saving: boolean;
   resendIn: number;
-  error: string | null;
+  error: ErrorWords | null;
   onBack?: () => void;
   /** WhatsApp is offered: the parent chooses where the code goes (docs/adr/0131). */
   whatsappOn?: boolean;

@@ -5,7 +5,7 @@ import type { FetchFn } from './time_limit.ts';
 
 // Which key a sign-in by number reaches Auth with (docs/adr/0131): Auth skips its own CAPTCHA for
 // the service role, so that key goes out only after our function has checked the pass.
-async function asked(call: SignInCall, code = 'invalid_credentials') {
+async function asked(call: SignInCall, code = 'invalid_credentials', message = 'refused') {
   const seen: { key: string | null; body: Record<string, unknown> }[] = [];
   const fetchFn: FetchFn = (_url, init) => {
     const key = new Headers(init?.headers).get('apikey');
@@ -15,7 +15,7 @@ async function asked(call: SignInCall, code = 'invalid_credentials') {
       'x-supabase-api-version': '2024-01-01',
     };
     return Promise.resolve(
-      new Response(JSON.stringify({ code, message: 'refused' }), { status: 400, headers }),
+      new Response(JSON.stringify({ code, message }), { status: 400, headers }),
     );
   };
   const minter = new SupabaseSessionMinter(
@@ -42,6 +42,9 @@ Deno.test('signIn: the service role only after our own robot check', async () =>
 Deno.test("signIn: Auth's own refusal of the robot check is told as that", async () => {
   const call: SignInCall = { clientIp: null, captcha: { checked: false, token: undefined } };
   assert.equal((await asked(call, 'captcha_failed')).result, 'captcha_failed');
+  const wrongSecret = 'captcha protection: request disallowed (invalid-input-secret)';
+  const ours = await asked(call, 'captcha_failed', wrongSecret);
+  assert.equal(ours.result, 'captcha_unavailable');
 });
 
 // The session after a right code by email (docs/adr/0136): made on the server from a link that is

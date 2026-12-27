@@ -1,8 +1,8 @@
 import { isAppError } from '@ig-skool/shared';
 import { BookOpenCheck } from 'lucide-react-native';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
-import { Arc, Button, EmptyState, Notice, Screen } from '@/ui';
+import { Arc, Button, EmptyState, Notice, Screen, type ErrorWords } from '@/ui';
 import { AnswerBox } from '../components/AnswerBox';
 import { ChoiceList } from '../components/ChoiceList';
 import { MathKeypad, type KeypadPage } from '../components/MathKeypad';
@@ -37,7 +37,7 @@ export interface QuizViewProps {
   onKeyboard: (on: boolean) => void;
   onCheck: () => void;
   checking: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   isLast: boolean;
   onNext: () => void;
   onFinish: () => void;
@@ -185,7 +185,7 @@ export function QuizScreen({ assessmentId }: { assessmentId: string }) {
       <PlayerError
         title={words.title}
         onClose={leave}
-        message={userMessage(start.error)}
+        message={showError(start.error)}
         offline={isAppError(start.error) && start.error.code === 'network'}
         onRetry={() => void start.refetch()}
         retrying={start.isFetching}

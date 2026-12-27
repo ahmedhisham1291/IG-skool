@@ -3,12 +3,20 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { FileUp } from 'lucide-react';
-import { parseLessonPack, packPictureLinks, type PackParseResult } from '@ig-skool/shared';
+import {
+  parseLessonPack,
+  packPictureLinks,
+  type PackParseResult,
+  type ErrorCode,
+} from '@ig-skool/shared';
 
+import { shownFailure } from '@/lib/errors';
+import { failureOfThrow } from '@/lib/results';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { EmptyState } from '@/ui/empty-state';
+import { ErrorNotice } from '@/ui/error-notice';
 import { Field, FieldMessage, Label } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
@@ -21,7 +29,6 @@ import { QUESTION_ROUTES } from '../model/routes';
 import type { ActionResult, SectionOption } from '../model/types';
 
 const t = strings.questions.packs;
-const networkFailure = (): ActionResult<never> => ({ ok: false, code: 'network' });
 
 type ImportAction = (form: FormData) => Promise<ActionResult<{ lessonId: string; title: string }>>;
 
@@ -64,10 +71,12 @@ function CheckResult({ check }: { check: PackParseResult }) {
   );
 }
 
-function importError(result: { code: keyof typeof strings.errors; field?: string }) {
-  if (result.field === 'pictures') return t.picturesRefused;
-  if (result.field === 'pictureStore') return t.pictureStoreFailed;
-  return strings.errors[result.code];
+function importError(result: { code: ErrorCode; ref?: string; field?: string }) {
+  const own: Record<string, string> = {
+    pictures: t.picturesRefused,
+    pictureStore: t.pictureStoreFailed,
+  };
+  return shownFailure(result, own[result.field ?? '']);
 }
 
 function LinkIssues({ issues }: { issues: string[] }) {
@@ -93,7 +102,7 @@ function ImportCard({ sections, importPack, initialFile, initialPictures }: Pack
   const links = React.useMemo(() => packPictureLinks(notes), [notes]);
   const match = React.useMemo(() => matchPackPictures(notes, pictures), [notes, pictures]);
   const problems = match.ok ? [] : match.problems;
-  const importing = useServerAction(importPack, networkFailure, { exclusive: true });
+  const importing = useServerAction(importPack, failureOfThrow, { exclusive: true });
   const inputRef = React.useRef<HTMLInputElement>(null);
   const fileId = React.useId();
 
@@ -183,7 +192,7 @@ function ImportCard({ sections, importPack, initialFile, initialPictures }: Pack
             </Notice>
           ) : null}
           {importing.result?.ok === false ? (
-            <Notice tone="error">{importError(importing.result)}</Notice>
+            <ErrorNotice error={importError(importing.result)} />
           ) : null}
         </div>
         <Button

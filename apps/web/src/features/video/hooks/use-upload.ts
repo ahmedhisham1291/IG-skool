@@ -7,6 +7,7 @@ import type { ErrorCode } from '@ig-skool/shared';
 import { isAppError } from '@ig-skool/shared';
 import * as React from 'react';
 
+import { failureOfThrow } from '@/lib/results';
 import type { UploadFile, VideoActions } from '../model/types';
 
 export type UploadState =
@@ -15,7 +16,7 @@ export type UploadState =
   | { kind: 'sending'; fileName: string; progress: number; replacing: boolean }
   | { kind: 'sent'; replacing: boolean }
   | { kind: 'cancelled' }
-  | { kind: 'failed'; code: ErrorCode | 'upload' | 'not_video' };
+  | { kind: 'failed'; code: ErrorCode | 'upload' | 'not_video'; ref?: string };
 
 export function useUpload(
   lessonId: string,
@@ -31,9 +32,10 @@ export function useUpload(
   const start = React.useCallback(
     async (file: File) => {
       setState({ kind: 'starting', fileName: file.name });
-      const started = await startUpload(lessonId).catch(() => null);
-      if (!started) return setState({ kind: 'failed', code: 'network' });
-      if (!started.ok) return setState({ kind: 'failed', code: started.code });
+      const started = await startUpload(lessonId).catch(failureOfThrow);
+      if (!started.ok) {
+        return setState({ kind: 'failed', code: started.code, ref: started.ref });
+      }
       const { uploadUrl, replacing } = started.data;
       const controller = new AbortController();
       abort.current = controller;

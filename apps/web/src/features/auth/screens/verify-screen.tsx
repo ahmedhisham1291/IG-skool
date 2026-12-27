@@ -9,7 +9,7 @@ import { AuthFrame, AuthHeading } from '../components/auth-frame';
 import { VerifyForm, type SendCodeAction, type VerifyCodeAction } from '../components/verify-form';
 import { SetupFlow, type SetupActions } from '../components/setup-flow';
 import type { Method } from '../model/factors';
-import type { AuthFailure } from '../model/failures';
+import { type ShownFailure } from '../model/failures';
 import { SecondStepFooter } from './second-step-footer';
 
 interface VerifyScreenProps {
@@ -18,7 +18,7 @@ interface VerifyScreenProps {
   verifyCode: VerifyCodeAction;
   signOut: () => Promise<void>;
   next?: string;
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
   autoSend?: boolean;
   siteKey?: string | null;
   /** A parent who lost the phone proves a new number in place of the code (docs/adr/0131). */

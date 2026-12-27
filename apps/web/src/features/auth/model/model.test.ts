@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { groupSecret } from './enrolment';
-import { AppError } from '@ig-skool/shared';
 import { strings } from '@/strings';
 import { allMethods, methodsFrom } from './factors';
-import { authFailureFrom, failureFromAppError } from './failures';
 import { formatCountdown, idlePhase } from './idle-timer';
 import { readNotice, readSignInReason, withNotice } from './notices';
 import {
@@ -15,24 +13,6 @@ import {
   verifySchema,
 } from './schemas';
 import { canRemove, changePasswordSchema, hasMethod } from './security';
-
-describe('authFailureFrom', () => {
-  it('maps Supabase codes to messages that do not reveal accounts', () => {
-    expect(authFailureFrom({ code: 'invalid_credentials', status: 400 })).toBe(
-      'invalid_credentials',
-    );
-    expect(authFailureFrom({ code: 'user_not_found' })).toBe('invalid_credentials');
-    expect(authFailureFrom({ code: 'otp_expired' })).toBe('code_expired');
-    expect(authFailureFrom({ code: 'weak_password' })).toBe('weak_password');
-  });
-
-  it('falls back on status and error names', () => {
-    expect(authFailureFrom({ status: 429 })).toBe('rate_limited');
-    expect(authFailureFrom({ name: 'AuthRetryableFetchError' })).toBe('network');
-    expect(authFailureFrom({ name: 'AuthSessionMissingError' })).toBe('session_expired');
-    expect(authFailureFrom({ code: 'something_new', status: 500 })).toBe('internal');
-  });
-});
 
 describe('methodsFrom', () => {
   const state = {
@@ -59,17 +39,6 @@ describe('methodsFrom', () => {
       'whatsapp',
     ]);
     expect(allMethods({ ...state, whatsapp_available: false })).toHaveLength(2);
-  });
-});
-
-describe('failureFromAppError', () => {
-  it('maps the second-step functions to words the user can act on', () => {
-    expect(failureFromAppError(new AppError('code_invalid'))).toBe('code_wrong');
-    expect(failureFromAppError(new AppError('code_locked'))).toBe('code_locked');
-    expect(failureFromAppError(new AppError('last_step'))).toBe('last_method');
-    expect(failureFromAppError(new AppError('phone_unsupported'))).toBe('phone_unsupported');
-    expect(failureFromAppError(new AppError('not_configured'))).toBe('step_unavailable');
-    expect(failureFromAppError(new Error('boom'))).toBe('internal');
   });
 });
 
@@ -170,16 +139,6 @@ describe('security', () => {
     expect(hasMethod([phone], 'totp')).toBe(false);
   });
 
-  it('maps the new Auth answers to words the user can act on', () => {
-    expect(authFailureFrom({ code: 'captcha_failed', status: 400 })).toBe('captcha_failed');
-    expect(authFailureFrom({ code: 'current_password_mismatch', status: 400 })).toBe(
-      'current_wrong',
-    );
-    expect(authFailureFrom({ code: 'reauthentication_needed', status: 400 })).toBe(
-      'reauthenticate',
-    );
-  });
-
   it('asks for the current password and a new one of the policy, typed twice', () => {
     const messages = (current: string, password: string, confirm = password) =>
       changePasswordSchema({ firstName: 'Mona' })
@@ -196,13 +155,6 @@ describe('security', () => {
     expect(messages('old', 'A long new phrase!', 'A long new phrasé!')).toEqual([
       v.passwordMismatch,
     ]);
-  });
-
-  it('tells a leaked password from a weak one', () => {
-    const refused = { code: 'weak_password', status: 422 };
-    expect(authFailureFrom({ ...refused, reasons: ['pwned'] })).toBe('leaked_password');
-    expect(authFailureFrom({ ...refused, reasons: ['length'] })).toBe('weak_password');
-    expect(failureFromAppError(new AppError('phone_taken'))).toBe('phone_taken');
   });
 
   it('carries an optional Turnstile pass on sign-in', () => {

@@ -30,8 +30,11 @@ export const ERROR_CODES = [
   'refund_closed',
   'rate_limited',
   'captcha_failed',
+  'captcha_unavailable',
+  'email_failed',
   'feature_off',
   'not_configured',
+  'unavailable',
   'network',
   'internal',
 ] as const;
@@ -67,8 +70,11 @@ export const ERROR_STATUS: Record<ErrorCode, number> = {
   refund_closed: 409,
   rate_limited: 429,
   captcha_failed: 400,
+  captcha_unavailable: 503,
+  email_failed: 503,
   feature_off: 404,
   not_configured: 503,
+  unavailable: 503,
   network: 503,
   internal: 500,
 };
@@ -79,7 +85,7 @@ export function isErrorCode(value: unknown): value is ErrorCode {
 
 export interface AppErrorOptions {
   cause?: unknown;
-  /** Seconds until it is worth trying again, where the server knows (`email_code_locked`). */
+  /** Seconds until it is worth trying again, where the server knows (a lock, a limit). */
   retryAfterS?: number;
 }
 
@@ -137,6 +143,31 @@ export function fromErrorBody(body: unknown): AppError {
     return new AppError(inner.code, message, known ? { retryAfterS: wait } : {});
   }
   return new AppError('internal', 'unexpected error body', { cause: body });
+}
+
+/** A failed HTTP answer of a function, or of the gateway in front of it. */
+export interface FailedAnswer {
+  status: number;
+  /** The parsed body; undefined when it is not JSON. */
+  body: unknown;
+  /** The `Retry-After` header. */
+  retryAfter?: string | null;
+}
+
+/**
+ * The error of a failed call. Our own body decides. Without one the answer is the gateway's: a
+ * function that is not there yet (404) or is down (5xx) is `unavailable`, never "unknown".
+ */
+export function fromFailedAnswer({ status, body, retryAfter }: FailedAnswer): AppError {
+  const inner = isRecord(body) ? body.error : undefined;
+  if (isRecord(inner) && isErrorCode(inner.code)) return fromErrorBody(body);
+  if (status === 429) {
+    const wait = Number(retryAfter);
+    const known = Number.isFinite(wait) && wait > 0;
+    return new AppError('rate_limited', 'status 429', known ? { retryAfterS: wait } : {});
+  }
+  if (status === 404 || status >= 500) return new AppError('unavailable', `status ${status}`);
+  return new AppError('internal', `unexpected answer, status ${status}`);
 }
 
 /** Turn any thrown value into an `AppError`. */

@@ -1,24 +1,9 @@
-import { strings } from '@/strings';
-import { Notice } from '@/ui/notice';
-import type { AuthFailure, FailedAuth } from '../model/failures';
+import { ErrorNotice } from '@/ui/error-notice';
+import { showFailure, type ShownFailure } from '../model/failures';
 
-/** A failure by its name, or a failed answer with what goes with it. */
-export type ShownFailure = AuthFailure | FailedAuth | null | undefined;
-
-function failureWords(failure: AuthFailure | FailedAuth): string {
-  if (typeof failure === 'string') return strings.auth.failures[failure];
-  if (failure.failure === 'email_code_locked' && failure.minutes)
-    return strings.auth.emailCode.locked(failure.minutes);
-  return strings.auth.failures[failure.failure];
-}
-
+/** Why the last try failed, with its code for support (docs/ERROR_CODES.md). */
 function FailureNotice({ failure }: { failure: ShownFailure }) {
-  if (!failure) return null;
-  return (
-    <Notice tone="error" className="mb-6">
-      {failureWords(failure)}
-    </Notice>
-  );
+  return failure ? <ErrorNotice error={showFailure(failure)} className="mb-6" /> : null;
 }
 
 export { FailureNotice };

@@ -1,11 +1,11 @@
 // What a screen shows for a server read: loading, an error with Retry, or the data. Views take
 // this as a plain prop, so the gallery can show every state with mock data.
-import { toAppError } from '@ig-skool/shared';
-import { userMessage } from './errors';
+import { toAppError, type ShownError } from '@ig-skool/shared';
+import { showError } from './errors';
 
 export type ViewState<T> =
   | { status: 'loading' }
-  | { status: 'error'; message: string; offline: boolean; retrying: boolean }
+  | { status: 'error'; message: string | ShownError; offline: boolean; retrying: boolean }
   | { status: 'ready'; data: T };
 
 interface QueryLike<T> {
@@ -20,7 +20,7 @@ export function toViewState<T>(query: QueryLike<T>): ViewState<T> {
   if (query.error) {
     return {
       status: 'error',
-      message: userMessage(query.error),
+      message: showError(query.error),
       offline: toAppError(query.error).code === 'network',
       retrying: query.isFetching,
     };

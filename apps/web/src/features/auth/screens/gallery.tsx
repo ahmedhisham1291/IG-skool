@@ -81,6 +81,14 @@ export const authGallery: GalleryEntry[] = [
   galleryEntry('sign-in-failed', () => (
     <SignInScreen action={mockSignIn} configured initialFailure="invalid_credentials" />
   )),
+  galleryEntry('sign-in-robot-check-down', () => (
+    <SignInScreen
+      action={mockSignIn}
+      configured
+      parents
+      initialFailure={{ ok: false, failure: 'captcha_unavailable', ref: 'KTRWMX' }}
+    />
+  )),
   galleryEntry('sign-in-idle', () => <SignInScreen action={mockSignIn} configured reason="idle" />),
   galleryEntry('verify-totp', () => (
     <VerifyScreen
@@ -159,6 +167,14 @@ export const authGallery: GalleryEntry[] = [
     />
   )),
   galleryEntry('sign-up', () => <SignUpScreen actions={signUpActions} configured siteKey={null} />),
+  galleryEntry('sign-up-service-down', () => (
+    <SignUpScreen
+      actions={signUpActions}
+      configured
+      siteKey={null}
+      initialFailure={{ ok: false, failure: 'sign_up_unavailable', ref: 'KTRWMX' }}
+    />
+  )),
   galleryEntry('sign-up-code', () => (
     <SignUpScreen actions={signUpActions} configured siteKey={null} initial={signUpSent} />
   )),

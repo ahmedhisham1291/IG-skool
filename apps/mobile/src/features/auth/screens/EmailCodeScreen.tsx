@@ -2,7 +2,7 @@ import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, Notice, Screen, space, toast } from '@/ui';
+import { Button, Notice, Screen, space, toast, type ErrorWords } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
 import { CodeStep } from '../components/CodeStep';
 import { NewPasswordFields } from '../components/NewPasswordFields';
@@ -20,7 +20,7 @@ export interface EmailCodeViewProps {
   email: string;
   onSubmit: (code: string) => void;
   submitting: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   onResend: () => void;
   resending: boolean;
   resendIn: number;

@@ -102,7 +102,14 @@ describe('signUp', () => {
     emailCode.mockRejectedValueOnce(new AppError('rate_limited'));
     await expect(signUp(account)).resolves.toEqual({ ok: false, failure: 'rate_limited' });
     emailCode.mockRejectedValueOnce(new AppError('not_configured'));
-    await expect(signUp(account)).resolves.toEqual({ ok: false, failure: 'not_configured' });
+    await expect(signUp(account)).resolves.toMatchObject({ ok: false, failure: 'email_failed' });
+    // The website went live before its server had the function (27 December 2026).
+    emailCode.mockRejectedValueOnce(new AppError('unavailable', 'status 404'));
+    await expect(signUp(account)).resolves.toEqual({
+      ok: false,
+      failure: 'sign_up_unavailable',
+      ref: expect.stringMatching(/^[A-Z]{6}$/),
+    });
   });
 
   it('refuses a weak, oversized or mistyped password before a code is asked for', async () => {
@@ -170,7 +177,7 @@ describe('signUp', () => {
       await resendEmailCode({ email }),
       await confirmEmailCode({ email, code: '123456' }),
     ]) {
-      expect(answer).toEqual({ ok: false, failure: 'not_configured' });
+      expect(answer).toMatchObject({ ok: false, failure: 'not_configured' });
     }
     expect(emailCode).not.toHaveBeenCalled();
   });

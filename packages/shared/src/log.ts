@@ -13,11 +13,15 @@ export interface LogContext {
   where?: string;
   /** An error's class name, never its message. */
   name?: string;
+  /** The code the person sees (error-codes.ts), without the reference. */
+  shown?: string;
+  /** The random reference printed after it, so support finds this line. */
+  ref?: string;
 }
 
 export type LogFields = Readonly<Record<string, string | number | boolean | null>>;
 
-const ALLOWED = new Set<string>(['reason', 'status', 'where', 'name']);
+const ALLOWED = new Set<string>(['reason', 'status', 'where', 'name', 'shown', 'ref']);
 const SENSITIVE =
   /token|secret|password|passwd|code|otp|authorization|auth|cookie|session|phone|email|key/i;
 const MAX_VALUE = 80;

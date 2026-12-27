@@ -13,6 +13,7 @@ import {
 import { getCurrentStaff } from '@/lib/access';
 import { env } from '@/lib/env';
 import { featureOn } from '@/lib/feature-switches';
+import { shownCode } from '@/lib/errors';
 import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.people.title };
@@ -22,7 +23,7 @@ export default async function PeoplePage({ searchParams }: PageProps<'/admin/peo
   const [state, teachersOn, invitesOn, staff, consent] = await Promise.all([
     listPeople(filters).then(
       (page): PeopleState => ({ kind: 'ready', page }),
-      (): PeopleState => ({ kind: 'error' }),
+      (error): PeopleState => ({ kind: 'error', code: shownCode(error) }),
     ),
     featureOn('teachers'),
     featureOn('parent_invites'),

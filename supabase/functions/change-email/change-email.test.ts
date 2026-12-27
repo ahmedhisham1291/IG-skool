@@ -86,3 +86,11 @@ Deno.test('change-email: off without email or WhatsApp', async () => {
   assert.equal((await start(setup({ email: false }))).body.error?.code, 'not_configured');
   assert.equal((await start(setup({ whatsapp: false }))).body.error?.code, 'not_configured');
 });
+
+Deno.test('change-email: an email that did not leave is told, with a code of its own', async () => {
+  const env = setup();
+  env.email.send = () => Promise.reject(new Error('resend.send: refused'));
+  const answer = await start(env);
+  assert.equal(answer.status, 503);
+  assert.equal(answer.body.error?.code, 'email_failed');
+});

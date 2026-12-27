@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { Plus, Search } from 'lucide-react';
 
+import { failureOfThrow } from '@/lib/results';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -12,7 +13,6 @@ import { Notice } from '@/ui/notice';
 import type { ActionResult, QuestionListRow } from '../model/types';
 
 const t = strings.questions.builder;
-const networkFailure = (): ActionResult<never> => ({ ok: false, code: 'network' });
 
 /** Search the bank and add questions to the quiz or exam being built. */
 function QuestionPicker({
@@ -27,7 +27,7 @@ function QuestionPicker({
   initialResults?: QuestionListRow[];
 }) {
   const [text, setText] = React.useState('');
-  const search = useServerAction(find, networkFailure);
+  const search = useServerAction(find, failureOfThrow);
   const id = React.useId();
   const results = search.result?.ok ? search.result.data : (initialResults ?? null);
 

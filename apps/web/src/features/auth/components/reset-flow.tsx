@@ -1,15 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Notice } from '@/ui/notice';
 import { useStepCaptcha } from '../hooks/use-step-captcha';
-import { fail, type AuthFailure, type AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import type { ResetCodeInput } from '../model/schemas';
+import { FailureNotice } from './failure-notice';
 import { AuthHeading } from './auth-frame';
 import { ChannelChoice, type ResetChannel } from './channel-choice';
 import { CodeForm } from './code-form';
@@ -36,7 +37,7 @@ interface ResetFlowProps {
   signInHref: string;
   /** For the gallery: start at a given step, or after a failed try. */
   initial?: ResetStep;
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
   initialChannel?: ResetChannel;
 }
 
@@ -55,8 +56,7 @@ function ResetFlow({
   const choice = actions.phone ? <ChannelChoice value={channel} onChange={setChannel} /> : null;
   const [state, setState] = useState<ResetStep>(initial ?? { step: 'email' });
   const [email, setEmail] = useState(state.step === 'code' ? state.email : '');
-  const onThrow = useCallback(() => fail('network'), []);
-  const verify = useServerAction(actions.verify, onThrow, { exclusive: true });
+  const verify = useServerAction(actions.verify, failureOfThrow, { exclusive: true });
   const captcha = useStepCaptcha(siteKey);
   const verifyFailure = verify.result && !verify.result.ok ? verify.result : initialFailure;
 
@@ -83,11 +83,7 @@ function ResetFlow({
       <div className="flex flex-col">
         <AuthHeading title={t.title} body={actions.phone ? t.bodyChoice : t.body} />
         {choice}
-        {configured ? null : (
-          <Notice tone="error" className="mb-6">
-            {strings.auth.failures.not_configured}
-          </Notice>
-        )}
+        {configured ? null : <FailureNotice failure="not_configured" />}
         <ResetRequestForm
           action={actions.request}
           siteKey={siteKey}

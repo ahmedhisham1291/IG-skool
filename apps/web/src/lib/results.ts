@@ -2,19 +2,32 @@
 // Server actions return a result instead of throwing, so the client can show the message for
 // its code (strings.errors) and keep what the user typed.
 
-import { AppError, isAppError, type ErrorCode } from '@ig-skool/shared';
+import { AppError, toAppError, type ErrorCode } from '@ig-skool/shared';
 
+import { codeOfThrow, faultRef } from './errors';
 import { logger } from './logger';
 
-export type ActionResult<T = undefined> = { ok: true; data: T } | { ok: false; code: ErrorCode };
+export interface Failure {
+  ok: false;
+  code: ErrorCode;
+  /** The reference of a fault on our side, as in the server's log. */
+  ref?: string;
+}
+
+export type ActionResult<T = undefined> = { ok: true; data: T } | Failure;
 
 export const ok = <T>(data: T): { ok: true; data: T } => ({ ok: true, data });
-export const fail = (code: ErrorCode): { ok: false; code: ErrorCode } => ({ ok: false, code });
+export const fail = (code: ErrorCode): Failure => ({ ok: false, code });
 
 /** Any thrown value as a failed result: an AppError keeps its code, anything else is internal. */
-export function failureOf(error: unknown): { ok: false; code: ErrorCode } {
-  return fail(isAppError(error) ? error.code : 'internal');
+export function failureOf(error: unknown): Failure {
+  const { code } = toAppError(error);
+  const ref = faultRef(error, code);
+  return { ...fail(code), ...(ref ? { ref } : {}) };
 }
+
+/** For a server action that threw instead of answering. */
+export const failureOfThrow = (error: unknown): Failure => fail(codeOfThrow(error));
 
 /** The parts of a Supabase (PostgREST) error we read. */
 export interface DbErrorLike {

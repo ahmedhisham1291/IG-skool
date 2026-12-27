@@ -40,7 +40,7 @@ describe('resetPassword', () => {
     const refused = await resetPassword(SAMPLE_EMAIL, '123456', SAMPLE_EASY_PASSWORD).catch(
       (e: unknown) => e,
     );
-    expect(authMessage(refused)).toBe(strings.errors.password_leaked);
+    expect(authMessage(refused).message).toBe(strings.errors.password_leaked);
     expect(mockOwn.setSession).not.toHaveBeenCalled();
 
     mockOnce.updateUser.mockResolvedValue({ data: {}, error: null });
@@ -103,7 +103,7 @@ describe('locked codes', () => {
       () => sendEmailCode('reset', SAMPLE_EMAIL),
     ]) {
       const refused = await call().catch((e: unknown) => e);
-      expect(authMessage(refused)).toBe(strings.auth.emailCode.locked(15));
+      expect(authMessage(refused).message).toBe(strings.auth.emailCode.locked(15));
     }
     expect(mockCall.mock.calls[0]?.[1]).toMatchObject({ turnstile_token: 'a pass' });
     expect(mockOwn.setSession).not.toHaveBeenCalled();

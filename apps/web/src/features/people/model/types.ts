@@ -46,4 +46,4 @@ export interface PersonDetail {
 }
 
 export type PeopleState =
-  { kind: 'ready'; page: PeoplePage } | { kind: 'loading' } | { kind: 'error' };
+  { kind: 'ready'; page: PeoplePage } | { kind: 'loading' } | { kind: 'error'; code?: string };

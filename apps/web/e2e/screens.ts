@@ -16,6 +16,11 @@ const phone = { width: 390, height: 844 };
 export const main: Shot[] = [
   { name: '01-sign-in', path: '/gallery/sign-in' },
   { name: '02-sign-in-phone', path: '/gallery/sign-in', viewport: phone },
+  {
+    name: '02-sign-in-robot-check-down',
+    path: '/gallery/sign-in-robot-check-down',
+    viewport: phone,
+  },
   { name: '03-second-step', path: '/gallery/verify-totp' },
   { name: '04-add-authenticator', path: '/gallery/setup-totp' },
   { name: '05-set-password', path: '/gallery/set-password' },
@@ -109,6 +114,7 @@ export const states: Shot[] = [
   },
   { name: 'parent-not-found', path: '/gallery/parent-not-found' },
   { name: 'sign-in-failed', path: '/gallery/sign-in-failed' },
+  { name: 'sign-up-service-down', path: '/gallery/sign-up-service-down' },
   { name: 'sign-in-idle', path: '/gallery/sign-in-idle' },
   { name: 'emailed-link-phone', path: '/gallery/confirm-link', viewport: phone },
   { name: 'forgot-password', path: '/gallery/reset-email' },

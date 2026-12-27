@@ -5,7 +5,7 @@ import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import { useZodForm } from '@/features/auth';
 import { strings } from '@/strings';
-import { Button, Input, Notice, Screen, space } from '@/ui';
+import { Button, Input, Notice, Screen, space, type ErrorWords } from '@/ui';
 import { addKidSchema, type AddKidValues } from '../model/schemas';
 import type { KidField } from '../model/errors';
 import { SchoolYearPicker } from './SchoolYearPicker';
@@ -16,7 +16,7 @@ export interface KidDetailsStepProps {
   onSubmit: (values: AddKidValues) => void;
   submitting: boolean;
   /** A refusal that belongs to no field. */
-  error: string | null;
+  error: ErrorWords | null;
   /** A refusal that belongs to one field, shown under it. */
   fieldError: { field: KidField; message: string } | null;
   onBack: () => void;

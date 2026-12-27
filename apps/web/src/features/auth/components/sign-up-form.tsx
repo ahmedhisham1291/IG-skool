@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
@@ -11,7 +11,7 @@ import { TextField } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { PasswordInput, strengthFor } from '@/ui/password-input';
 import { useStepCaptcha } from '../hooks/use-step-captcha';
-import { fail, type AuthFailure, type AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import { signUpSchema, type SignUpInput } from '../model/schemas';
 import { FailureNotice } from './failure-notice';
 import { StepCaptcha } from './step-captcha';
@@ -23,7 +23,7 @@ interface SignUpFormProps {
   siteKey: string | null;
   /** Called with the address once the server has answered; it never says if it is registered. */
   onSent: (email: string, password: string) => void;
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
   /** WhatsApp is offered: the number is asked here and verified after the email. */
   whatsappOn?: boolean;
 }
@@ -37,8 +37,7 @@ function SignUpForm({
   whatsappOn = false,
 }: SignUpFormProps) {
   const t = strings.auth.signUp;
-  const onThrow = useCallback(() => fail('network'), []);
-  const { run, pending, result } = useServerAction(action, onThrow, { exclusive: true });
+  const { run, pending, result } = useServerAction(action, failureOfThrow, { exclusive: true });
   const captcha = useStepCaptcha(siteKey);
   const [waiting, setWaiting] = useState(false);
   const schema = useMemo(() => signUpSchema(whatsappOn), [whatsappOn]);

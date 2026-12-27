@@ -61,7 +61,7 @@ function UsageScreen({ state }: { state: UsageState }) {
       <PageHeader title={t.title} description={t.description} />
       <ReportsTabs current="usage" />
       {state.kind === 'error' ? (
-        <RetryError title={t.usage.errorTitle} body={t.usage.errorBody} />
+        <RetryError title={t.usage.errorTitle} body={t.usage.errorBody} code={state.code} />
       ) : (
         <div className="flex flex-col gap-8">
           {state.kind === 'ready' ? (

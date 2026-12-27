@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { PasswordContext } from '@ig-skool/shared';
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
@@ -10,7 +10,7 @@ import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Notice } from '@/ui/notice';
 import { PasswordInput, strengthFor } from '@/ui/password-input';
-import { fail, type AuthFailure, type AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import { changePasswordSchema, type ChangePasswordInput } from '../model/security';
 import { FailureNotice } from './failure-notice';
 
@@ -19,14 +19,13 @@ export type ChangePasswordAction = (input: ChangePasswordInput) => Promise<AuthR
 interface ChangePasswordFormProps {
   action: ChangePasswordAction;
   context: PasswordContext;
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
 }
 
 /** Current password, then the new one with its strength. Other sessions end on success. */
 function ChangePasswordForm({ action, context, initialFailure }: ChangePasswordFormProps) {
   const t = strings.security.password;
-  const onThrow = useCallback(() => fail('network'), []);
-  const { run, pending, result } = useServerAction(action, onThrow);
+  const { run, pending, result } = useServerAction(action, failureOfThrow);
   const schema = useMemo(() => changePasswordSchema(context), [context]);
   const form = useForm<ChangePasswordInput>({
     resolver: zodResolver(schema),
@@ -34,7 +33,7 @@ function ChangePasswordForm({ action, context, initialFailure }: ChangePasswordF
     defaultValues: { current: '', password: '', confirm: '' },
   });
   const value = useWatch({ control: form.control, name: 'password' }) ?? '';
-  const failure = result && !result.ok ? result.failure : initialFailure;
+  const failure = result && !result.ok ? result : initialFailure;
   const saved = result?.ok === true;
 
   return (

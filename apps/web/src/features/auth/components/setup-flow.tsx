@@ -9,7 +9,7 @@ import { Button } from '@/ui/button';
 import { TextField } from '@/ui/field';
 import type { PhoneEnrolment, TotpEnrolment as TotpData } from '../model/enrolment';
 import type { MethodKind } from '../model/factors';
-import type { AuthFailure, AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import { useStepCaptcha } from '../hooks/use-step-captcha';
 import { phoneSchema, type PhoneInput, type VerifyInput } from '../model/schemas';
 import { AuthHeading } from './auth-frame';
@@ -48,7 +48,7 @@ interface SetupFlowProps {
     step: SetupStep;
     totp?: TotpData;
     phone?: PhoneEnrolment;
-    failure?: AuthFailure;
+    failure?: ShownFailure;
   };
 }
 
@@ -73,7 +73,7 @@ function SetupFlow({
   const [choice, setChoice] = React.useState<MethodKind>('totp');
   const [totp, setTotp] = React.useState<TotpData | null>(initial?.totp ?? null);
   const [phone, setPhone] = React.useState<PhoneEnrolment | null>(initial?.phone ?? null);
-  const [failure, setFailure] = React.useState<AuthFailure | null>(initial?.failure ?? null);
+  const [failure, setFailure] = React.useState<ShownFailure>(initial?.failure ?? null);
   const [pending, startTransition] = React.useTransition();
 
   const { startTotp } = actions;
@@ -84,9 +84,9 @@ function SetupFlow({
     startTotp()
       .then((result) => {
         if (result.ok) setTotp(result.data);
-        else setFailure(result.failure);
+        else setFailure(result);
       })
-      .catch(() => setFailure('network'));
+      .catch((error: unknown) => setFailure(failureOfThrow(error)));
   }, [step, startTotp]);
 
   function go(next: SetupStep) {
@@ -98,10 +98,10 @@ function SetupFlow({
     startTransition(async () => {
       try {
         const result = await actions.finish({ method, code, next });
-        if (!result.ok) setFailure(result.failure);
+        if (!result.ok) setFailure(result);
         else onDone?.();
-      } catch {
-        setFailure('network');
+      } catch (error) {
+        setFailure(failureOfThrow(error));
       }
     });
   }
@@ -193,12 +193,12 @@ function PhoneStep({
   startPhone: SetupActions['startPhone'];
   siteKey: string | null;
   knownPhone?: string;
-  initialFailure: AuthFailure | null;
+  initialFailure: ShownFailure;
   onSent: (enrolment: PhoneEnrolment) => void;
   back: React.ReactNode;
 }) {
   const t = strings.auth.setup;
-  const [failure, setFailure] = React.useState<AuthFailure | null>(initialFailure);
+  const [failure, setFailure] = React.useState<ShownFailure>(initialFailure);
   const [pending, startTransition] = React.useTransition();
   const captcha = useStepCaptcha(siteKey);
   const form = useForm<PhoneInput>({
@@ -217,9 +217,9 @@ function PhoneStep({
             try {
               const result = await startPhone({ ...values, captchaToken: captcha.token });
               if (result.ok) onSent(result.data);
-              else setFailure(result.failure);
-            } catch {
-              setFailure('network');
+              else setFailure(result);
+            } catch (error) {
+              setFailure(failureOfThrow(error));
             } finally {
               captcha.renew();
             }

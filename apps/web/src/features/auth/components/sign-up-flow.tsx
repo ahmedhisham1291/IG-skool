@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 import { strings } from '@/strings';
-import { Notice } from '@/ui/notice';
-import type { AuthFailure } from '../model/failures';
+import { type ShownFailure } from '../model/failures';
+import { FailureNotice } from './failure-notice';
 import { AuthHeading } from './auth-frame';
 import { EmailCodeStep, type ConfirmEmailAction } from './email-code-step';
 import { ResetRequestForm, type ResetRequestAction } from './reset-request-form';
@@ -33,7 +33,7 @@ interface SignUpFlowProps {
   whatsappOn?: boolean;
   initial?: SignUpStep;
   /** For the gallery: the page after a failed try. */
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
 }
 
 function SignUpFlow({
@@ -68,11 +68,7 @@ function SignUpFlow({
             title={state.step === 'email' ? code.askTitle : t.title}
             body={state.step === 'email' ? code.askBody : t.body}
           />
-          {configured ? null : (
-            <Notice tone="error" className="mb-6">
-              {strings.auth.failures.not_configured}
-            </Notice>
-          )}
+          {configured ? null : <FailureNotice failure="not_configured" />}
           {state.step === 'email' ? (
             <ResetRequestForm
               action={actions.resend}

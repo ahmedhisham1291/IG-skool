@@ -8,7 +8,7 @@ import { useCooldown } from '../hooks/use-cooldown';
 import { useStepCaptcha } from '../hooks/use-step-captcha';
 import type { PhoneEnrolment } from '../model/enrolment';
 import type { Method } from '../model/factors';
-import type { AuthFailure, AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import { formatCountdown } from '../model/idle-timer';
 import type { SendInput, VerifyInput } from '../model/schemas';
 import { AuthHeading } from './auth-frame';
@@ -26,7 +26,7 @@ interface VerifyFormProps {
   verifyCode: VerifyCodeAction;
   next?: string;
   /** For the gallery. */
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
   /** For the gallery: do not send a WhatsApp code on arrival. */
   autoSend?: boolean;
   /** Turnstile site key; null while Turnstile is off. */
@@ -45,7 +45,7 @@ function VerifyForm({
   const t = strings.auth.verify;
   const [index, setIndex] = React.useState(0);
   const captcha = useStepCaptcha(siteKey);
-  const [failure, setFailure] = React.useState<AuthFailure | null>(initialFailure ?? null);
+  const [failure, setFailure] = React.useState<ShownFailure>(initialFailure ?? null);
   const [pending, startTransition] = React.useTransition();
   const [sending, setSending] = React.useState(false);
   const [sentCount, setSentCount] = React.useState(0);
@@ -63,10 +63,10 @@ function VerifyForm({
         setSentCount((n) => n + 1);
         setFailure(null);
       } else {
-        setFailure(result.failure);
+        setFailure(result);
       }
-    } catch {
-      setFailure('network');
+    } catch (error) {
+      setFailure(failureOfThrow(error));
     } finally {
       setSending(false);
       renew();
@@ -88,7 +88,7 @@ function VerifyForm({
     if (!method) return;
     startTransition(async () => {
       const result = await verifyCode({ method: method.kind, code, next });
-      if (!result.ok) setFailure(result.failure);
+      if (!result.ok) setFailure(result);
     });
   }
 

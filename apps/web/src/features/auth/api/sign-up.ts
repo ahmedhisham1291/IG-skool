@@ -22,6 +22,7 @@ import {
   type ResetRequestInput,
   type SignUpInput,
 } from '../model/schemas';
+import { fault } from './failure-from';
 import { onward } from './first-step';
 import { isWhatsappOffered } from './queries';
 import { authClient } from './server-client';
@@ -34,7 +35,7 @@ import { webRole } from './web-role';
  * the page keeps it and sends it with the code.
  */
 export async function signUp(input: SignUpInput): Promise<AuthResult> {
-  if (!env.parentWeb) return fail('not_configured');
+  if (!env.parentWeb) return fault('not_configured');
   // The server, not the form, says whether a number belongs to a sign-up now.
   const parsed = signUpSchema(await isWhatsappOffered()).safeParse(input);
   if (!parsed.success) {
@@ -45,7 +46,7 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
   const { email, phone, captchaToken } = parsed.data;
   if (env.turnstile && !captchaToken) return fail('captcha_failed');
   const supabase = await authClient();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
 
   const sent = await emailCodeStart(supabase, 'sign_up', email, captchaToken);
   // Also after an error: a cookie set for some addresses only would tell them apart.
@@ -55,13 +56,13 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
 
 /** Emails a new code to an address that has not been confirmed yet. */
 export async function resendEmailCode(input: ResetRequestInput): Promise<AuthResult> {
-  if (!env.parentWeb) return fail('not_configured');
+  if (!env.parentWeb) return fault('not_configured');
   const parsed = resetRequestSchema.safeParse(input);
   if (!parsed.success) return fail('email_invalid');
   const { email, captchaToken } = parsed.data;
   if (env.turnstile && !captchaToken) return fail('captcha_failed');
   const supabase = await authClient();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
 
   return emailCodeStart(supabase, 'sign_up', email, captchaToken);
 }
@@ -97,12 +98,12 @@ async function ownPassword(
  * without it (the page was left, or it could not be set) the parent chooses one before going on.
  */
 export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResult> {
-  if (!env.parentWeb) return fail('not_configured');
+  if (!env.parentWeb) return fault('not_configured');
   const parsed = emailCodeSchema.safeParse(input);
   if (!parsed.success) return fail('code_wrong');
   if (env.turnstile && !parsed.data.captchaToken) return fail('captcha_failed');
   const supabase = await authClient();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
 
   const { email, password, ...typed } = parsed.data;
   const proven = await emailCodeCheck(supabase, 'sign_up', { email, ...typed });

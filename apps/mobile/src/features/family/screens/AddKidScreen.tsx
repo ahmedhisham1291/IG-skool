@@ -3,7 +3,7 @@
 // create-kid refuses it and the parent reads the new words.
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { askForPushAfter } from '@/lib/pushPrompt';
 import { toViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
@@ -43,12 +43,12 @@ export function AddKidScreen() {
   }
 
   const field = create.error ? fieldOfError(create.error) : null;
-  const message = create.error ? userMessage(create.error) : null;
+  const message = create.error ? showError(create.error) : null;
   return (
     <KidDetailsStep
       submitting={create.isPending}
       error={field ? null : message}
-      fieldError={field && message ? { field, message } : null}
+      fieldError={field && message ? { field, message: message.message } : null}
       onBack={() => setAcceptedVersion(null)}
       onSubmit={(values) =>
         create.mutate(

@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
@@ -11,7 +11,7 @@ import { TextField } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { Turnstile } from '@/ui/turnstile';
 import { useStepCaptcha } from '../hooks/use-step-captcha';
-import { fail, type AuthFailure, type AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import { resetRequestSchema, type ResetRequestInput } from '../model/schemas';
 import { FailureNotice } from './failure-notice';
 
@@ -25,7 +25,7 @@ interface ResetRequestFormProps {
   defaultEmail: string;
   /** Called with the address once the server has answered; it never says if it is registered. */
   onSent: (email: string) => void;
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
 }
 
 /** The address an emailed code goes to (a reset, a new sign-up code), with the robot check while Turnstile is on. */
@@ -38,8 +38,7 @@ function ResetRequestForm({
   initialFailure,
 }: ResetRequestFormProps) {
   const t = strings.auth.reset;
-  const onThrow = useCallback(() => fail('network'), []);
-  const { run, pending, result } = useServerAction(action, onThrow, { exclusive: true });
+  const { run, pending, result } = useServerAction(action, failureOfThrow, { exclusive: true });
   const captcha = useStepCaptcha(siteKey);
   const [waiting, setWaiting] = useState(false);
   const form = useForm<ResetRequestInput>({

@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, Notice, Screen, Segmented, Text, space, toast } from '@/ui';
+import { Button, Notice, Screen, Segmented, Text, space, toast, type ErrorWords } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
 import { CodeStep } from '../components/CodeStep';
 import { ResendButton } from '../components/ResendButton';
@@ -27,7 +27,7 @@ export interface TwoStepViewProps {
   resendIn: number;
   onVerify: (code: string) => void;
   verifying: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   /** Too many wrong codes: the method is locked and the session is gone, so only the way back is offered. */
   locked?: boolean;
   onSignOut: () => void;

@@ -2,7 +2,7 @@
 import { isAppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
 import {
@@ -130,7 +130,7 @@ export function ResultsScreen({ attemptId }: { attemptId: string }) {
     return (
       <Screen onBack={leave}>
         <ErrorState
-          message={userMessage(review.error)}
+          message={showError(review.error)}
           offline={isAppError(review.error) && review.error.code === 'network'}
           onRetry={() => void review.refetch()}
           retrying={review.isFetching}

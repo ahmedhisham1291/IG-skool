@@ -1,11 +1,13 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { ShownError } from '@ig-skool/shared';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
 
-import { fail, type ActionResult } from '@/lib/results';
+import { shownFailure } from '@/lib/errors';
+import { failureOfThrow, type ActionResult } from '@/lib/results';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -19,7 +21,7 @@ import {
   DialogTitle,
 } from '@/ui/dialog';
 import { TextField } from '@/ui/field';
-import { Notice } from '@/ui/notice';
+import { ErrorNotice } from '@/ui/error-notice';
 import { useToast } from '@/ui/toast';
 import type { InvitePersonAction } from '../model/actions';
 import {
@@ -37,9 +39,9 @@ type Who = keyof typeof WORDS;
 const EMPTY: InvitePersonInput = { email: '', displayName: '' };
 const FORMS = { teacher: inviteFormSchema(false), parent: inviteFormSchema(true) };
 
-function failureText(who: Who, result: ActionResult<unknown> | null): string | null {
+function shownResult(who: Who, result: ActionResult<unknown> | null): ShownError | null {
   if (!result || result.ok) return null;
-  return WORDS[who].failures[result.code] ?? strings.errors[result.code];
+  return shownFailure(result, WORDS[who].failures[result.code]);
 }
 
 interface InvitePersonProps {
@@ -76,15 +78,14 @@ function InviteForm({
 }: Pick<InvitePersonProps, 'who' | 'action' | 'initial'> & { onDone: () => void }) {
   const router = useRouter();
   const toast = useToast();
-  const onThrow = React.useCallback(() => fail('network'), []);
-  const { run, pending, result } = useServerAction(action, onThrow, { exclusive: true });
+  const { run, pending, result } = useServerAction(action, failureOfThrow, { exclusive: true });
   const form = useForm<InviteValues>({
     resolver: zodResolver(FORMS[who]),
     mode: 'onTouched',
     defaultValues: { ...(initial?.values ?? EMPTY), repeatEmail: initial?.values.email ?? '' },
   });
   const { errors } = form.formState;
-  const message = failureText(who, result ?? initial?.failure ?? null);
+  const failure = shownResult(who, result ?? initial?.failure ?? null);
 
   const submit = async ({ email, displayName }: InviteValues) => {
     const answer = await run({ email, displayName });
@@ -100,11 +101,7 @@ function InviteForm({
         <DialogTitle>{WORDS[who].title}</DialogTitle>
         <DialogDescription>{WORDS[who].body}</DialogDescription>
       </DialogHeader>
-      {message ? (
-        <Notice tone="error" className="mt-6">
-          {message}
-        </Notice>
-      ) : null}
+      {failure ? <ErrorNotice error={failure} className="mt-6" /> : null}
       <div className="mt-6 flex flex-col gap-5">
         <TextField
           label={t.email}

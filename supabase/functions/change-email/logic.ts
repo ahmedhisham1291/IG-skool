@@ -6,7 +6,7 @@
 // That an address belongs to another account is said only after its code: the caller reads its mail.
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
-import type { EmailSender } from '../_shared/email.ts';
+import type { EmailMessage, EmailSender } from '../_shared/email.ts';
 import {
   checkEmailCode,
   EMAIL_SENDS,
@@ -29,6 +29,15 @@ const codeHash = (ctx: Ctx, email: string, code: string) =>
 /** The lock on wrong codes is the account's, whatever new address was typed. */
 const lockKey = (ctx: Ctx) => keyed(ctx.codeSecret, `email-change-account:v1:${ctx.caller.id}`);
 
+/** Only a signed-in parent asks, so that the email was not sent may be said. */
+async function sendCode(mail: EmailSender, message: EmailMessage): Promise<void> {
+  try {
+    await mail.send(message);
+  } catch (cause) {
+    throw new AppError('email_failed', 'the email was not sent', { cause });
+  }
+}
+
 async function start(ctx: Ctx, mail: EmailSender, email: string): Promise<Output> {
   if (email === (await ctx.auth.getEmail(ctx.caller.id))?.toLowerCase()) {
     throw new AppError('conflict');
@@ -43,7 +52,7 @@ async function start(ctx: Ctx, mail: EmailSender, email: string): Promise<Output
   const expires_at = new Date(ctx.now().getTime() + PENDING_MS).toISOString();
   await keepEmailCode(ctx, account, code_hash, expires_at);
   await ctx.steps.saveEmailChange(ctx.caller.id, { new_email: email, code_hash, expires_at });
-  await mail.send({
+  await sendCode(mail, {
     to: email,
     subject: `Your ${ctx.appName} code`,
     text: [
