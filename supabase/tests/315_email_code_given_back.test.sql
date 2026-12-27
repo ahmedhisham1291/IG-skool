@@ -40,7 +40,7 @@ select is(pg_temp.restore('1'), false, 'also when the lock is over');
 
 -- Newer code, age ---------------------------------------------------------------------------------
 select pg_temp.save('1');
-select pg_temp.try('1');
+select pg_temp.try('1') = 'ok'; -- a bare ok would read as a test
 select pg_temp.save('3');
 select is(pg_temp.restore('1'), false, 'a newer code wins');
 select is(pg_temp.try('3'), 'ok', 'and works');

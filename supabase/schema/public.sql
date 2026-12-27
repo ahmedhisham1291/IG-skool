@@ -1308,6 +1308,7 @@ $$;
 
 ALTER FUNCTION "public"."check_rate_limit"("key" "text", "max" integer, "window_s" integer) OWNER TO "postgres";
 
+
 SET default_tablespace = '';
 
 SET default_table_access_method = "heap";
@@ -1882,6 +1883,7 @@ CREATE OR REPLACE FUNCTION "public"."clear_password_lock"() RETURNS "trigger"
 begin
   delete from public.rate_limits r
   where r.key in ('auth-lock:password:' || new.id::text, 'auth-fail:password:' || new.id::text);
+  delete from public.password_resets r where r.user_id = new.id;
   if coalesce(new.encrypted_password, '') <> '' and (
     coalesce(old.encrypted_password, '') <> ''
     or exists (
@@ -2114,6 +2116,26 @@ $$;
 ALTER FUNCTION "public"."email_code_locked_for"("p_address" "text") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."end_reset_ticket"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if tg_op = 'DELETE' or new.phone_e164 is distinct from old.phone_e164 then
+    delete from public.password_resets r where r.user_id = old.user_id;
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."end_reset_ticket"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."end_reset_ticket"() IS 'A verified number that ends takes the reset ticket sent to it along (docs/adr/0131).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -2124,6 +2146,29 @@ $$;
 
 
 ALTER FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."end_sign_up_name"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  update public.profiles p
+    set display_name = left(new.raw_app_meta_data ->> 'display_name', 80)
+    where p.id = new.id and p.role <> 'kid';
+  update auth.users u
+    set raw_user_meta_data = u.raw_user_meta_data - array['display_name', 'full_name', 'name']
+    where u.id = new.id and u.raw_user_meta_data ?| array['display_name', 'full_name', 'name'];
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."end_sign_up_name"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."end_sign_up_name"() IS 'A name given before the address was confirmed is nobody''s: it ends with the confirmation (docs/adr/0132).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."end_sign_up_password"() RETURNS "trigger"
@@ -4567,6 +4612,35 @@ $$;
 ALTER FUNCTION "public"."require_admin"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."reset_second_step"("p_user" "uuid", "p_admin" "uuid") RETURNS "text"[]
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_removed text[];
+begin
+  perform 1 from public.profiles p where p.id = p_user for update;
+  select array_remove(array[
+    case when exists (select 1 from public.whatsapp_steps w
+      where w.user_id = p_user and w.verified_at is not null) then 'whatsapp' end,
+    case when exists (select 1 from public.totp_steps t
+      where t.user_id = p_user and t.confirmed_at is not null) then 'totp' end
+  ], null) into v_removed;
+  delete from public.whatsapp_steps w where w.user_id = p_user;
+  delete from public.totp_steps t where t.user_id = p_user;
+  -- Every session, with its row in verified_sessions.
+  perform public.revoke_sessions(p_user, null);
+  insert into public.audit_log (actor_id, action, entity, entity_id, data)
+  values (p_admin, 'user.reset_two_step', 'profiles', p_user::text,
+    jsonb_build_object('removed_methods', v_removed));
+  return v_removed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."reset_second_step"("p_user" "uuid", "p_admin" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") RETURNS boolean
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -4588,6 +4662,23 @@ $$;
 
 
 ALTER FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  update public.email_codes c
+    set code_hash = c.spent_hash, spent_hash = null, updated_at = now()
+    where c.address_hash = p_address and c.spent_hash = p_code_hash
+      and c.expires_at > now() and (c.locked_until is null or c.locked_until <= now());
+  return found;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."restore_kid_code"("p_code" "uuid") RETURNS "void"
@@ -4746,7 +4837,10 @@ begin
   insert into public.email_codes as c (address_hash, code_hash, expires_at)
   values (p_address, p_code_hash, p_expires_at)
   on conflict (address_hash) do update
-    set code_hash = excluded.code_hash, expires_at = excluded.expires_at, updated_at = now()
+    set code_hash = excluded.code_hash, expires_at = excluded.expires_at, updated_at = now(),
+        wrong_tries = case when c.spent_hash is null then c.wrong_tries else 0 end,
+        last_wrong_at = case when c.spent_hash is null then c.last_wrong_at end,
+        spent_hash = null
     where c.locked_until is null or c.locked_until <= now()
   returning true into v_saved;
   return coalesce(v_saved, false);
@@ -5697,8 +5791,7 @@ begin
   end if;
   if v_row.code_hash = p_code_hash then
     update public.email_codes c
-      set code_hash = null, expires_at = null, wrong_tries = 0, last_wrong_at = null,
-          locked_until = null, updated_at = now()
+      set code_hash = null, spent_hash = v_row.code_hash, locked_until = null, updated_at = now()
       where c.address_hash = p_address;
     return query select 'ok', false, 0;
     return;
@@ -6747,8 +6840,11 @@ CREATE TABLE IF NOT EXISTS "public"."email_codes" (
     "last_wrong_at" timestamp with time zone,
     "locked_until" timestamp with time zone,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "spent_hash" "text",
     CONSTRAINT "email_codes_address_hash_check" CHECK (("address_hash" ~ '^[0-9a-f]{64}$'::"text")),
     CONSTRAINT "email_codes_code_hash_check" CHECK (("code_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "email_codes_live_or_spent" CHECK ((("code_hash" IS NULL) OR ("spent_hash" IS NULL))),
+    CONSTRAINT "email_codes_spent_hash_check" CHECK (("spent_hash" ~ '^[0-9a-f]{64}$'::"text")),
     CONSTRAINT "email_codes_wrong_tries_check" CHECK ((("wrong_tries" >= 0) AND ("wrong_tries" <= 2)))
 );
 
@@ -6759,6 +6855,8 @@ ALTER TABLE "public"."email_codes" OWNER TO "postgres";
 COMMENT ON TABLE "public"."email_codes" IS 'The live email code of an address and the lock after 3 wrong ones (docs/adr/0136). Functions only.';
 
 
+
+COMMENT ON COLUMN "public"."email_codes"."spent_hash" IS 'The right code last used, until a new one is saved. Only restore_email_code() makes it live again.';
 
 CREATE TABLE IF NOT EXISTS "public"."entitlements" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -7187,6 +7285,10 @@ COMMENT ON TABLE "public"."whatsapp_steps" IS 'The verified WhatsApp number of a
 
 ALTER TABLE ONLY "public"."app_settings"
     ADD CONSTRAINT "app_settings_pkey" PRIMARY KEY ("key");
+
+
+
+CREATE OR REPLACE TRIGGER "whatsapp_steps_end_reset_ticket" AFTER DELETE OR UPDATE OF "phone_e164" ON "public"."whatsapp_steps" FOR EACH ROW EXECUTE FUNCTION "public"."end_reset_ticket"();
 
 
 
@@ -9439,8 +9541,18 @@ GRANT ALL ON FUNCTION "public"."email_code_locked_for"("p_address" "text") TO "s
 
 
 
+REVOKE ALL ON FUNCTION "public"."end_reset_ticket"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."end_reset_ticket"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."end_sign_up_name"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."end_sign_up_name"() TO "service_role";
 
 
 
@@ -9925,8 +10037,18 @@ GRANT ALL ON FUNCTION "public"."require_admin"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."reset_second_step"("p_user" "uuid", "p_admin" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."reset_second_step"("p_user" "uuid", "p_admin" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text") TO "service_role";
 
 
 
