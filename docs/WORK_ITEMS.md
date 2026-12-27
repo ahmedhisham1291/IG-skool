@@ -425,6 +425,10 @@ Decided by the owner on 26 December 2026: only what the books teach is shown. Bu
 
 Asked by the owner on 26 December 2026; ADR 0133. Build: one lab for each of the chapter's lessons, in the world of its video, from guided steps to free play, with the story part of the lab kit. First the area of a parallelogram, then the others in the same pattern. Done when: each lab has its maths test and its touch test, CI is green and the lab is published.
 
+## W280 Learner 8 chapter 14 from the book
+
+Questions, notes and the chapter exam of chapter 14 written again from the book's section: what the book does not teach is out, its missing kinds are in, reflections and rotations are two lessons each. Videos, labs and questions with a figure follow in later items.
+
 ## Held until after launch
 
 Video DRM, written answers marked by teachers, and more subjects.
