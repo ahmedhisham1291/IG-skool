@@ -2,28 +2,84 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Comparing with averages and range",
-    "summary": "Compare two sets of data using an average and the range.",
-    "notes_md": "## Remember\n\nCompare two sets of data with an **average** (mode, median or mean) and the **range**. The larger range shows the more varied set.\n\n## Key points\n\n- Mean: add the values, then divide by how many there are.\n- Median: the middle value once the values are in order.\n- Mode: the most common value. Range: largest minus smallest.\n- A smaller range means more consistent values.\n- One extreme value pulls the mean, but not the median.\n\n## Example\n\nTeam A scored $2$, $3$, $1$ goals; Team B $4$, $0$, $5$.\n\nMeans $2$ and $3$: B scores more on average. Ranges $2$ and $5$: B is more varied.\n\n## Watch out\n\nWhen the groups are different sizes, compare means, not totals.",
+    "title": "Using statistics: the mean and the range",
+    "summary": "Compare two sets of data with the mean and the range.",
+    "notes_md": "## Remember\n\nThe **mean** shares the total equally. The **range** shows how spread out the values are.\n\n## Key points\n\n- Mean: add up all the values, then divide by how many there are. A $0$ counts too.\n- Range: the largest value take away the smallest value.\n- The higher mean is higher **on average**.\n- A smaller range is more **consistent**. A larger range is more **varied**.\n\n## Example\n\nHadeer: $12$, $15$, $12$, $14$, $12$ points. Eslam: $84$ points in $7$ games.\n\nMeans: ${65 \\div 5 = 13}$ and ${84 \\div 7 = 12}$. Hadeer scores more on average.\n\nHadeer’s range: ${15 - 12 = 3}$.\n\n## Watch out\n\nWhen the groups have different sizes, compare **means**, not totals.\n",
     "mistakes": [
       {
-        "wrong_md": "Team B scored more goals in total, so it scores more on average.",
-        "why_md": "The teams played different numbers of matches.",
-        "right_md": "Divide each total by its number of matches and compare the means."
+        "wrong_md": "${84 > 65}$, so Eslam scores more in a game.",
+        "why_md": "He played $7$ games and Hadeer played $5$.",
+        "right_md": "${84 \\div 7 = 12}$ and ${65 \\div 5 = 13}$: Hadeer scores more on average."
       },
       {
-        "wrong_md": "Class A has the higher mean, so its marks are more consistent.",
-        "why_md": "An average says which is higher, not how spread out the values are.",
-        "right_md": "Compare the ranges: the smaller range is more consistent."
+        "wrong_md": "The mean of $4$, $0$ and $5$ is ${9 \\div 2}$.",
+        "why_md": "The $0$ is a value too.",
+        "right_md": "${9 \\div 3 = 3}$"
       },
       {
-        "wrong_md": "The median of $9$, $3$, $7$, $5$ is ${(3 + 7) \\div 2 = 5}$.",
-        "why_md": "The values must be put in order first.",
-        "right_md": "In order: $3$, $5$, $7$, $9$; the median is ${(5 + 7) \\div 2 = 6}$."
+        "wrong_md": "The higher mean is more consistent.",
+        "why_md": "The mean says nothing about the spread.",
+        "right_md": "Look at the range: the smaller range is more consistent."
       }
     ]
   },
   "questions": [
+    {
+      "ref": "us01-level-towers",
+      "type": "numeric",
+      "stem_md": "Noha makes four towers of coins with $3$, $7$, $5$, $9$ coins. She moves coins until all four towers have the same height. How many coins are in each tower?",
+      "answer_key": {
+        "value": 6,
+        "units": ["coins"]
+      },
+      "solution_md": "All the coins together: $24$. Share them between $4$ towers: $24 \\div 4 = 6$.\n\nThis is the **mean**: $6$ coins.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mean", "statistics"]
+    },
+    {
+      "ref": "us02-share-stickers",
+      "type": "numeric",
+      "stem_md": "Three friends have $2$, $10$, $3$ stickers. They put them all together and share them equally. How many stickers does each friend get?",
+      "answer_key": {
+        "value": 5,
+        "units": ["stickers"]
+      },
+      "solution_md": "$15 \\div 3 = 5$. Each friend gets **$5$** stickers, and $5$ is the mean of the three numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mean", "statistics"]
+    },
+    {
+      "ref": "us03-mean-means",
+      "type": "mcq",
+      "stem_md": "The mean number of goals in a player’s games is $2$. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The player scored $2$ goals in every game."
+        },
+        {
+          "id": "b",
+          "text_md": "If every game had the same number of goals, it would be $2$."
+        },
+        {
+          "id": "c",
+          "text_md": "The player scored $2$ goals in total."
+        },
+        {
+          "id": "d",
+          "text_md": "The most goals in one game was $2$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The mean shares the total equally between the games. The real games can be different: $0$, $1$, $5$ and $2$ also have the mean $2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mean", "statistics"]
+    },
     {
       "ref": "av01-mean-goals",
       "type": "numeric",
@@ -64,82 +120,60 @@
       "tags": ["level-1", "fluency", "averages", "comparing data"]
     },
     {
-      "ref": "av04-median-laps",
+      "ref": "us04-zero-goals",
       "type": "numeric",
-      "stem_md": "Six swimmers swam these numbers of lengths: $14$, $9$, $11$, $20$, $16$, $12$. Find the median.",
+      "stem_md": "A team scored these goals in four matches: $4$, $0$, $6$, $2$. Work out the mean.",
       "answer_key": {
-        "value": 13,
-        "units": ["lengths"]
-      },
-      "solution_md": "Write the values in order: $9$, $11$, $12$, $14$, $16$, $20$.\n\nThere are $6$ values, so the median is half way between the $3$rd and $4$th: $(12 + 14) \\div 2 = 13$.\n\nThe median is **$13$** lengths. Taking the middle of the list before ordering it gives a wrong answer.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "averages", "comparing data"]
-    },
-    {
-      "ref": "av05-median-times",
-      "type": "numeric",
-      "stem_md": "Six runners took these times, in seconds: $21$, $18$, $25$, $19$, $23$, $24$. Find the median.",
-      "answer_key": {
-        "value": 22,
-        "units": ["seconds"]
-      },
-      "solution_md": "Write the values in order: $18$, $19$, $21$, $23$, $24$, $25$.\n\nThere are $6$ values, so the median is half way between the $3$rd and $4$th: $(21 + 23) \\div 2 = 22$.\n\nThe median is **$22$** seconds. Taking the middle of the list before ordering it gives a wrong answer.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "averages", "comparing data"]
-    },
-    {
-      "ref": "av06-median-minutes",
-      "type": "numeric",
-      "stem_md": "Eight students spent these minutes on a revision app: $30$, $45$, $25$, $50$, $40$, $35$, $20$, $55$. Find the median.",
-      "answer_key": {
-        "value": 37.5,
-        "units": ["minutes"],
-        "allow_fraction": true
-      },
-      "solution_md": "Write the values in order: $20$, $25$, $30$, $35$, $40$, $45$, $50$, $55$.\n\nThere are $8$ values, so the median is half way between the $4$th and $5$th: $(35 + 40) \\div 2 = 37.5$.\n\nThe median is **$37.5$** minutes. Taking the middle of the list before ordering it gives a wrong answer.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "averages", "comparing data"]
-    },
-    {
-      "ref": "av07-mode-goals",
-      "type": "numeric",
-      "stem_md": "A team scored these goals in seven matches: $4$, $7$, $5$, $7$, $3$, $7$, $5$. What is the mode?",
-      "answer_key": {
-        "value": 7,
+        "value": 3,
         "units": ["goals"]
       },
-      "solution_md": "The mode is the most common value. $7$ appears $3$ times, more than any other value.\n\nThe mode is **$7$** goals. The number of times it appears ($3$) is not the mode.",
+      "solution_md": "The total is $12$. There are $4$ matches, and the match with $0$ goals counts too: $12 \\div 4 = 3$.\n\nThe mean is **$3$** goals. Dividing by $3$ leaves out a match.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "averages", "comparing data"]
+      "tags": ["level-1", "fluency", "mean", "statistics"]
     },
     {
-      "ref": "av08-mode-shoes",
+      "ref": "us05-zero-late",
       "type": "numeric",
-      "stem_md": "A sports shop sold trainers in these sizes one morning: $39$, $41$, $40$, $41$, $42$, $39$, $41$. What is the mode?",
+      "stem_md": "A school bus was these minutes late on five days: $0$, $5$, $0$, $10$, $5$. Work out the mean.",
       "answer_key": {
-        "value": 41
+        "value": 4,
+        "units": ["minutes"]
       },
-      "solution_md": "The mode is the most common value. $41$ appears $3$ times, more than any other value.\n\nThe mode is **$41$**. The number of times it appears ($3$) is not the mode.",
+      "solution_md": "The total is $20$ and there are $5$ days: $20 \\div 5 = 4$.\n\nThe mean is **$4$** minutes. The days with $0$ are days too.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "averages", "comparing data"]
+      "tags": ["level-1", "fluency", "mean", "statistics"]
     },
     {
-      "ref": "av09-mode-siblings",
-      "type": "numeric",
-      "stem_md": "Eight friends have these numbers of brothers and sisters: $2$, $0$, $1$, $2$, $3$, $1$, $1$, $4$. What is the mode?",
+      "ref": "us06-why-zero",
+      "type": "mcq",
+      "stem_md": "Omar works out the mean of $6$, $0$, $3$ and $3$. He says: \"$0$ is nothing, so I divide $12$ by $3$.\" What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide by $4$, because $0$ is one of the four values."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar is right: the mean is $4$."
+        },
+        {
+          "id": "c",
+          "text_md": "Divide by $2$, because $3$ comes twice."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot find a mean with a $0$."
+        }
+      ],
       "answer_key": {
-        "value": 1,
-        "units": ["siblings"]
+        "correct": "a"
       },
-      "solution_md": "The mode is the most common value. $1$ appears $3$ times, more than any other value.\n\nThe mode is **$1$** siblings. The number of times it appears ($3$) is not the mode.",
+      "solution_md": "There are four values, and $0$ is one of them. The mean is $12 \\div 4 = 3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "averages", "comparing data"]
+      "tags": ["level-2", "reasoning", "mean", "statistics"]
     },
     {
       "ref": "av10-range-scores",
@@ -219,6 +253,186 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "averages", "comparing data"]
+    },
+    {
+      "ref": "us07-consistent-darts",
+      "type": "mcq",
+      "stem_md": "Two friends play darts:\n\n- Talia: $41$, $45$, $38$, $44$\n- Hana: $20$, $60$, $35$, $53$\n\nWhich is more **consistent**, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana, because the range is larger"
+        },
+        {
+          "id": "b",
+          "text_md": "Hana, because the range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Talia, because the range is larger"
+        },
+        {
+          "id": "d",
+          "text_md": "Talia, because the range is smaller"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Talia: $45 - 38 = 7$. Hana: $60 - 20 = 40$.\n\nThe smaller range means the values are closer together, so **Talia** is more consistent.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "range", "statistics"]
+    },
+    {
+      "ref": "us08-consistent-battery",
+      "type": "mcq",
+      "stem_md": "The hours that two phones run on one charge, on five days:\n\n- Phone A: $9$, $14$, $11$, $7$, $15$\n- Phone B: $10$, $12$, $11$, $10$, $12$\n\nWhich is more **consistent**, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Phone A, because the range is larger"
+        },
+        {
+          "id": "b",
+          "text_md": "Phone A, because the range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Phone B, because the range is smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Phone B, because the range is larger"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Phone A: $15 - 7 = 8$. Phone B: $12 - 10 = 2$.\n\nThe smaller range means the values are closer together, so **Phone B** is more consistent.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "range", "statistics"]
+    },
+    {
+      "ref": "us09-consistent-bread",
+      "type": "mcq",
+      "stem_md": "The mass in grams of loaves from two bakeries:\n\n- Bakery P: $400$, $405$, $398$, $402$\n- Bakery Q: $380$, $430$, $395$, $410$\n\nWhich is more **consistent**, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Bakery Q, because the range is larger"
+        },
+        {
+          "id": "b",
+          "text_md": "Bakery P, because the range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Bakery Q, because the range is smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Bakery P, because the range is larger"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Bakery P: $405 - 398 = 7$. Bakery Q: $430 - 380 = 50$.\n\nThe smaller range means the values are closer together, so **Bakery P** is more consistent.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "range", "statistics"]
+    },
+    {
+      "ref": "us10-word-varied",
+      "type": "mcq",
+      "stem_md": "The range of set A is $4$. The range of set B is $15$. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The values in B are more varied."
+        },
+        {
+          "id": "b",
+          "text_md": "The values in B are more consistent."
+        },
+        {
+          "id": "c",
+          "text_md": "The values in B are higher on average."
+        },
+        {
+          "id": "d",
+          "text_md": "Set B has more values."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The range shows how spread out the values are. A larger range means **more varied**. It does not tell you which set is higher on average.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "range", "statistics"]
+    },
+    {
+      "ref": "us11-word-average",
+      "type": "mcq",
+      "stem_md": "Class 8A has a mean of $62$ marks and a range of $30$. Class 8B has a mean of $55$ marks and a range of $12$. Which class did better on average?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Class 8A, because its range is larger"
+        },
+        {
+          "id": "b",
+          "text_md": "Class 8B, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Class 8B, because its marks are consistent"
+        },
+        {
+          "id": "d",
+          "text_md": "Class 8A, because its mean is higher"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "\"On average\" is about the **mean**: $62$ is more than $55$. The range tells you that 8B is more consistent, and that is another question.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comparing", "statistics"]
+    },
+    {
+      "ref": "us12-range-how",
+      "type": "mcq",
+      "stem_md": "How do you find the range?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add up the values, then divide by how many there are"
+        },
+        {
+          "id": "b",
+          "text_md": "Last value take away first value"
+        },
+        {
+          "id": "c",
+          "text_md": "Largest value take away smallest value"
+        },
+        {
+          "id": "d",
+          "text_md": "Take the value in the middle"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The range is the **largest** value take away the **smallest** value. The first and the last value in a list can be any size, so look at all of them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "range", "statistics"]
     },
     {
       "ref": "av16-both-players",
@@ -399,6 +613,174 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "averages", "comparing data"]
+    },
+    {
+      "ref": "us13-decide-taxi",
+      "type": "mcq",
+      "stem_md": "Two taxi apps take these minutes to send a car:\n\n- App A: $5$, $6$, $5$, $4$\n- App B: $1$, $12$, $2$, $5$\n\nYou must not be late. Which app is better, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "App B: the means are the same, but B is more varied."
+        },
+        {
+          "id": "b",
+          "text_md": "App A: the means are the same, but A is more consistent."
+        },
+        {
+          "id": "c",
+          "text_md": "App A: its mean is lower."
+        },
+        {
+          "id": "d",
+          "text_md": "App B: it has the shortest time, $1$ minute."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Both means are $20 \\div 4 = 5$ minutes. The range of A is $2$, and the range of B is $11$. With A you know when the car comes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comparing", "statistics"]
+    },
+    {
+      "ref": "us14-decide-swim",
+      "type": "mcq",
+      "stem_md": "A coach needs one swimmer who scores high **and** is consistent. The points in the last races:\n\n- Nadeen: $14$, $16$, $15$\n- Rehab: $9$, $22$, $11$, $14$\n\nWho should the coach choose?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nadeen: her mean is higher and her range is smaller."
+        },
+        {
+          "id": "b",
+          "text_md": "Rehab: her total is higher."
+        },
+        {
+          "id": "c",
+          "text_md": "Rehab: she has the best race, $22$ points."
+        },
+        {
+          "id": "d",
+          "text_md": "Nadeen: she swam fewer races."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Nadeen: $45 \\div 3 = 15$, range $2$. Rehab: $56 \\div 4 = 14$, range $13$.\n\nRehab’s total is higher only because she swam one more race.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comparing", "statistics"]
+    },
+    {
+      "ref": "us15-decide-both",
+      "type": "mcq",
+      "stem_md": "Two shops sell these numbers of juices in four days:\n\n- Shop A: $30$, $32$, $31$, $31$\n- Shop B: $20$, $45$, $38$, $37$\n\nWhich sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A sells more on average, and A is more consistent."
+        },
+        {
+          "id": "b",
+          "text_md": "B sells more on average, and B is more consistent."
+        },
+        {
+          "id": "c",
+          "text_md": "A sells more on average, but B is more consistent."
+        },
+        {
+          "id": "d",
+          "text_md": "B sells more on average, but A is more consistent."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Means: $124 \\div 4 = 31$ and $140 \\div 4 = 35$. Ranges: $2$ and $25$.\n\nThe mean says who sells more, and the range says who is more consistent.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comparing", "statistics"]
+    },
+    {
+      "ref": "av04-median-laps",
+      "type": "numeric",
+      "stem_md": "Six swimmers swam these numbers of lengths: $14$, $9$, $11$, $20$, $16$, $12$. Find the median.",
+      "answer_key": {
+        "value": 13,
+        "units": ["lengths"]
+      },
+      "solution_md": "Write the values in order: $9$, $11$, $12$, $14$, $16$, $20$.\n\nThere are $6$ values, so the median is half way between the $3$rd and $4$th: $(12 + 14) \\div 2 = 13$.\n\nThe median is **$13$** lengths. Taking the middle of the list before ordering it gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av05-median-times",
+      "type": "numeric",
+      "stem_md": "Six runners took these times, in seconds: $21$, $18$, $25$, $19$, $23$, $24$. Find the median.",
+      "answer_key": {
+        "value": 22,
+        "units": ["seconds"]
+      },
+      "solution_md": "Write the values in order: $18$, $19$, $21$, $23$, $24$, $25$.\n\nThere are $6$ values, so the median is half way between the $3$rd and $4$th: $(21 + 23) \\div 2 = 22$.\n\nThe median is **$22$** seconds. Taking the middle of the list before ordering it gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av06-median-minutes",
+      "type": "numeric",
+      "stem_md": "Eight students spent these minutes on a revision app: $30$, $45$, $25$, $50$, $40$, $35$, $20$, $55$. Find the median.",
+      "answer_key": {
+        "value": 37.5,
+        "units": ["minutes"],
+        "allow_fraction": true
+      },
+      "solution_md": "Write the values in order: $20$, $25$, $30$, $35$, $40$, $45$, $50$, $55$.\n\nThere are $8$ values, so the median is half way between the $4$th and $5$th: $(35 + 40) \\div 2 = 37.5$.\n\nThe median is **$37.5$** minutes. Taking the middle of the list before ordering it gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av07-mode-goals",
+      "type": "numeric",
+      "stem_md": "A team scored these goals in seven matches: $4$, $7$, $5$, $7$, $3$, $7$, $5$. What is the mode?",
+      "answer_key": {
+        "value": 7,
+        "units": ["goals"]
+      },
+      "solution_md": "The mode is the most common value. $7$ appears $3$ times, more than any other value.\n\nThe mode is **$7$** goals. The number of times it appears ($3$) is not the mode.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av08-mode-shoes",
+      "type": "numeric",
+      "stem_md": "A sports shop sold trainers in these sizes one morning: $39$, $41$, $40$, $41$, $42$, $39$, $41$. What is the mode?",
+      "answer_key": {
+        "value": 41
+      },
+      "solution_md": "The mode is the most common value. $41$ appears $3$ times, more than any other value.\n\nThe mode is **$41$**. The number of times it appears ($3$) is not the mode.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av09-mode-siblings",
+      "type": "numeric",
+      "stem_md": "Eight friends have these numbers of brothers and sisters: $2$, $0$, $1$, $2$, $3$, $1$, $1$, $4$. What is the mode?",
+      "answer_key": {
+        "value": 1,
+        "units": ["siblings"]
+      },
+      "solution_md": "The mode is the most common value. $1$ appears $3$ times, more than any other value.\n\nThe mode is **$1$** siblings. The number of times it appears ($3$) is not the mode.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
     },
     {
       "ref": "av22-best-pocket",
@@ -621,42 +1003,42 @@
     }
   ],
   "quiz": {
-    "title": "Comparing with averages and range: quiz",
+    "title": "Using statistics: the mean and the range: quiz",
     "questions": [
       {
-        "ref": "av01-mean-goals",
+        "ref": "us01-level-towers",
         "slot": 1
+      },
+      {
+        "ref": "us02-share-stickers",
+        "slot": 1
+      },
+      {
+        "ref": "us03-mean-means",
+        "slot": 1
+      },
+      {
+        "ref": "av01-mean-goals",
+        "slot": 2
       },
       {
         "ref": "av02-mean-screen",
-        "slot": 1
+        "slot": 2
       },
       {
         "ref": "av03-mean-points",
-        "slot": 1
-      },
-      {
-        "ref": "av04-median-laps",
         "slot": 2
       },
       {
-        "ref": "av05-median-times",
-        "slot": 2
-      },
-      {
-        "ref": "av06-median-minutes",
-        "slot": 2
-      },
-      {
-        "ref": "av07-mode-goals",
+        "ref": "us04-zero-goals",
         "slot": 3
       },
       {
-        "ref": "av08-mode-shoes",
+        "ref": "us05-zero-late",
         "slot": 3
       },
       {
-        "ref": "av09-mode-siblings",
+        "ref": "us06-why-zero",
         "slot": 3
       },
       {
@@ -684,40 +1066,64 @@
         "slot": 5
       },
       {
-        "ref": "av16-both-players",
+        "ref": "us07-consistent-darts",
         "slot": 6
+      },
+      {
+        "ref": "us08-consistent-battery",
+        "slot": 6
+      },
+      {
+        "ref": "us09-consistent-bread",
+        "slot": 6
+      },
+      {
+        "ref": "us10-word-varied",
+        "slot": 7
+      },
+      {
+        "ref": "us11-word-average",
+        "slot": 7
+      },
+      {
+        "ref": "us12-range-how",
+        "slot": 7
+      },
+      {
+        "ref": "av16-both-players",
+        "slot": 8
       },
       {
         "ref": "av17-both-cities",
-        "slot": 6
+        "slot": 8
       },
       {
         "ref": "av18-both-classes",
-        "slot": 6
+        "slot": 8
       },
       {
         "ref": "av19-totals-delivery",
-        "slot": 7
+        "slot": 9
       },
       {
         "ref": "av20-totals-goals",
-        "slot": 7
+        "slot": 9
       },
       {
         "ref": "av21-totals-books",
-        "slot": 7
+        "slot": 9
       },
       {
-        "ref": "av22-best-pocket",
-        "slot": 8
+        "ref": "us13-decide-taxi",
+        "slot": 10
       },
       {
-        "ref": "av23-best-level",
-        "slot": 8
+        "ref": "us14-decide-swim",
+        "slot": 10
       },
       {
-        "ref": "av24-best-sizes",
-        "slot": 8
+        "ref": "us15-decide-both",
+        "slot": 10
       }
     ]
   }
