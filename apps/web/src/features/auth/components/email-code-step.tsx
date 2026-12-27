@@ -81,7 +81,7 @@ function EmailCodeStep({
       />
       {captcha.waiting ? (
         <Notice tone="info" className="mt-4">
-          {t.captchaWait}
+          {captcha.needsTap ? strings.auth.signIn.captchaTap : t.captchaWait}
         </Notice>
       ) : null}
       <p className="mt-6 text-text-muted type-body">{t.nothing}</p>

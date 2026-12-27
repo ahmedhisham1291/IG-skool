@@ -109,11 +109,14 @@ it('shows markup in a label as the characters it is', async () => {
   expect([...types].filter((type) => !/^(View|RNSVG\w+)$/.test(type))).toEqual([]);
 });
 
-it('asks for an update when the figure is newer than the app, and keeps the question', async () => {
+it('promises nothing for a figure that is too new or switched off, and keeps the question', async () => {
   await render(
     <QuestionBody question={{ ...question, figure: { unknown: true } }} number={1} total={2} />,
   );
-  expect(screen.getByText(words.update)).toBeTruthy();
+  // An update does not bring back a figure that is switched off (docs/adr/0135).
+  expect(
+    screen.getByText('This picture cannot be shown right now. Updating the app may help.'),
+  ).toBeTruthy();
   expect(screen.getByTestId('question-stem')).toBeTruthy();
 });
 

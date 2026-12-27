@@ -74,7 +74,7 @@ export const strings = {
       label: '6-digit code',
     },
     figure: {
-      update: 'This page is too old to show this picture. Load the page again.',
+      update: 'This picture cannot be shown right now. Loading the page again may help.',
       failed: 'This picture cannot be shown.',
       open: 'Show the picture larger',
       title: 'Picture',
@@ -127,6 +127,7 @@ export const strings = {
       forgot: 'Forgot password?',
       captcha: 'Check that you are not a robot',
       captchaWait: 'Wait for the robot check to finish, then sign in.',
+      captchaTap: 'Tick the box to show you are not a robot.',
     },
     // A parent's new account (docs/adr/0122).
     signUp: {

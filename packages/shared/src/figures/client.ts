@@ -13,8 +13,8 @@ export function readDrawnFigure(stored: unknown): DrawnFigure | null {
 }
 
 /**
- * A kind this version of the app cannot draw: it shows "Update the app to see this picture". The
- * functions also send it for a stored figure they may not send (unreadable, or switched off).
+ * A kind this version of the app cannot draw. The functions also send it for a stored figure they
+ * may not send (unreadable, or switched off), so the notice the apps show promises nothing.
  */
 export const UNKNOWN_FIGURE = { unknown: true } as const;
 export type ClientFigure = DrawnFigure | typeof UNKNOWN_FIGURE;

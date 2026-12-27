@@ -50,7 +50,7 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
       />
       {captcha.ready ? null : (
         <Text variant="caption" tone="textMuted">
-          {strings.auth.captcha.wait}
+          {captcha.needsTap ? strings.auth.captcha.tap : strings.auth.captcha.wait}
         </Text>
       )}
     </View>

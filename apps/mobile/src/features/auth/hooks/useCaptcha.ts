@@ -26,6 +26,8 @@ export interface Captcha {
   fail: (code: ErrorCode) => void;
   /** Cloudflare asks the person for a tap: this round gets the time a person needs. */
   asksForTap: () => void;
+  /** That tap has not come yet, so the caption asks for it. */
+  needsTap: boolean;
   /** It kept failing or never answered: nothing is loading, and Retry is offered with this. */
   failure: ShownError | null;
   /** A frame inside the page was refused; `address` is a scheme and host only. */
@@ -106,6 +108,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   const fail = useCallback(
     (code: ErrorCode) => {
       setTokenState(null);
+      setTapRound(null);
       if (nextRound.current) return;
       const pause = ROUND_PAUSES_MS[failures.current];
       failures.current += 1;
@@ -124,7 +127,8 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   }, []);
   const isOn = stable !== null;
   const isWaitingForPass = isOn && token === null && failure === null;
-  const limit = tapRound === round ? TAP_TIMEOUT_MS : PASS_TIMEOUT_MS;
+  const needsTap = isWaitingForPass && tapRound === round;
+  const limit = needsTap ? TAP_TIMEOUT_MS : PASS_TIMEOUT_MS;
   useEffect(() => {
     if (!isWaitingForPass) return;
     const timer = setTimeout(() => giveUp('captcha_unavailable'), limit);
@@ -146,6 +150,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     renew,
     fail,
     asksForTap,
+    needsTap,
     failure,
     blocked,
     withPass,

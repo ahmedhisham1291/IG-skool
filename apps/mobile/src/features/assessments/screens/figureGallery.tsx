@@ -211,7 +211,7 @@ export const figureGallery: GalleryEntry[] = [
   },
   {
     id: 'figure-unknown',
-    title: 'Figure, app too old for it',
+    title: 'Figure, too new for the app or switched off',
     group,
     render: () => quiz({ question: { ...grid.question, figure: { unknown: true } } }),
   },
