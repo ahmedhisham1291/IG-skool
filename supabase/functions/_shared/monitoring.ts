@@ -3,19 +3,13 @@
 // built and scrubbed by packages/shared (docs/adr/0024-error-monitoring.md); never a message,
 // body, id or anything else a log line may carry.
 import { buildSentryRequest, parseSentryDsn, type SentryDsn, toEventId } from '@ig-skool/shared';
+import { inBackground } from './background.ts';
 import type { SentryEnv } from './env.ts';
 import type { Logger } from './handler.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
 export interface ErrorReporter {
   report(event: string, data?: Record<string, unknown>): void;
-}
-
-/** Keeps the function alive until a background promise settles, where the runtime allows it. */
-function inBackground(task: Promise<unknown>): void {
-  const runtime = (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } })
-    .EdgeRuntime;
-  runtime?.waitUntil?.(task);
 }
 
 export class SentryReporter implements ErrorReporter {

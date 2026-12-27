@@ -10,6 +10,13 @@ export const EMAIL_SENDS = [
   { max: 10, windowS: 24 * 60 * 60 },
 ] as const;
 
+/**
+ * Emails of email-code to all addresses together, as Auth was capped before (`rate_limit_email_sent`
+ * in scripts/prod-env/configure.sh): a flood cannot use up the month's emails or the good name of
+ * the sending domain.
+ */
+export const TOTAL_EMAIL_SENDS = { max: 500, windowS: 60 * 60 } as const;
+
 /** HMAC-SHA-256 with a server secret that is not in the database, so a leaked table has no codes. */
 export async function keyed(secret: string, text: string): Promise<string> {
   const encoder = new TextEncoder();
