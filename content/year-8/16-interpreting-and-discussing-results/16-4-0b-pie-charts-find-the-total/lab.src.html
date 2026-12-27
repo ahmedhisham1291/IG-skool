@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Pie charts: find the total lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Find the total<small>Learner 8, Chapter 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The missing total</h1>
+      <p class="intro">
+        One sector and one number are enough. Copy the piece, fill the circle, find the total, and
+        keep the hungry cat away from the pizza.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="copy" aria-selected="true">
+          <span class="n">Step 1</span>Copy
+        </button>
+        <button class="tab" role="tab" data-tab="table" aria-selected="false">
+          <span class="n">Step 2</span>Table
+        </button>
+        <button class="tab" role="tab" data-tab="same" aria-selected="false">
+          <span class="n">Step 3</span>Same
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Cat
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The pie charts"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="copy"><h2>Fill the circle with copies</h2></div>
+          <div data-panel="table" hidden><h2>How many degrees for one?</h2></div>
+          <div data-panel="same" hidden><h2>The same number, another total</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Save the pizza</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Copies</b><span class="f">360° ÷ the angle of the sector</span></li>
+          <li><b>Total</b><span class="f">Copies × the number of the sector</span></li>
+          <li><b>Degrees for one</b><span class="f">360° ÷ the total</span></li>
+          <li>
+            <b>The same number in two charts</b
+            ><span class="f">Double the angle, half the total</span>
+          </li>
+          <li><b>Different numbers</b><span class="f">No rule: find the fraction</span></li>
+          <li><b>Percentages</b><span class="f">The whole circle is 100%</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story hana mohamed nadeen -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          copy: { deg: 60, n: 7, copies: 6, total: 42 },
+          table: {
+            total: 40,
+            one: 9,
+            rows: [
+              ['football', 90, 10],
+              ['tennis', 126, 14],
+              ['swimming', 144, 16],
+            ],
+          },
+          same: {
+            n: 24,
+            a: 120,
+            totalA: 72,
+            stops: [
+              30, 36, 40, 45, 48, 60, 72, 80, 90, 96, 120, 144, 160, 180, 192, 216, 240, 270, 288,
+              320,
+            ],
+            start: 180,
+            goal: 60,
+            totalB: 144,
+          },
+          practice: {
+            songs: { deg: 40, n: 5, ans: 45 },
+            trap: { a: 90, na: 8, ta: 32, b: 45, nb: 3, ans: 24 },
+            percent: { pct: 30, total: 90, ans: 27 },
+            bigger: { n: 10, P: 30, Q: 90 },
+          },
+          cat: {
+            angles: [180, 120, 90, 72, 60, 45, 40, 36, 30],
+            least: 2,
+            most: 11,
+            rounds: 6,
+            steps: 3,
+          },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        /** The total, when a sector of deg stands for n. */
+        function whole(deg, n) {
+          return (360 * n) / deg;
+        }
+        var P = DATA.practice;
+        var CP = DATA.copy;
+        var TB = DATA.table;
+        var SM = DATA.same;
+        var ok = [
+          360 / CP.deg === CP.copies && whole(CP.deg, CP.n) === CP.total,
+          360 / TB.total === TB.one,
+          TB.rows.every(function (r) {
+            return r[1] / TB.one === r[2];
+          }),
+          TB.rows[0][1] + TB.rows[1][1] + TB.rows[2][1] === 360,
+          whole(SM.a, SM.n) === SM.totalA &&
+            whole(SM.goal, SM.n) === SM.totalB &&
+            SM.totalB === 2 * SM.totalA,
+          SM.stops.every(function (d) {
+            return whole(d, SM.n) % 1 === 0;
+          }),
+          whole(P.songs.deg, P.songs.n) === P.songs.ans,
+          whole(P.trap.a, P.trap.na) === P.trap.ta && whole(P.trap.b, P.trap.nb) === P.trap.ans,
+          (P.percent.pct * P.percent.total) / 100 === P.percent.ans,
+          DATA.cat.angles.every(function (d) {
+            return 360 % d === 0;
+          }),
+        ];
+        if (!Kit.check('Find the total lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['copy', 'table', 'same'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'copy', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        var BLUE = '#8ec5ee';
+        var PALE = '#eef2f7';
+        var GOLD = '#f0d48f';
+        var RED = '#b23434';
+        /** A sector of a circle, from angle a to b; 0 is the top and it goes clockwise. */
+        function sector(cx, cy, r, a, b, fill) {
+          function at(d) {
+            var t = ((d - 90) * Math.PI) / 180;
+            return (cx + r * Math.cos(t)).toFixed(2) + ' ' + (cy + r * Math.sin(t)).toFixed(2);
+          }
+          if (b - a >= 359.9)
+            return (
+              '<circle cx="' +
+              cx +
+              '" cy="' +
+              cy +
+              '" r="' +
+              r +
+              '" fill="' +
+              fill +
+              '" stroke="#0f2542" stroke-width="2"/>'
+            );
+          return (
+            '<path d="M' +
+            cx +
+            ' ' +
+            cy +
+            ' L' +
+            at(a) +
+            ' A' +
+            r +
+            ' ' +
+            r +
+            ' 0 ' +
+            (b - a > 180 ? 1 : 0) +
+            ' 1 ' +
+            at(b) +
+            ' Z" fill="' +
+            fill +
+            '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/>'
+          );
+        }
+        /* The reward: a pie chart of its own; one more sector for every finished task. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h =
+            '<circle cx="50" cy="50" r="38" fill="#ffffff" stroke="#0f2542" stroke-width="1.5"/>';
+          for (var i = 0; i < done; i += 1)
+            h += sector(
+              50,
+              50,
+              38,
+              (i * 360) / TOTAL,
+              ((i + 1) * 360) / TOTAL,
+              [BLUE, GOLD, '#a9d8be'][i % 3],
+            );
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The pizza is safe!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        function pie(cx, cy, r, deg, o) {
+          var mid = ((deg / 2 - 90) * Math.PI) / 180;
+          var h = sector(cx, cy, r, 0, deg, o.fill || BLUE) + sector(cx, cy, r, deg, 360, PALE);
+          if (o.label)
+            h += text(cx + r * 0.6 * Math.cos(mid), cy + r * 0.6 * Math.sin(mid) + 6, o.label, {
+              size: o.size || 17,
+            });
+          if (o.name) h += text(cx, o.nameY || cy - r - 14, o.name, { size: 18 });
+          if (o.under)
+            h += text(cx, o.underY || cy + r + 24, o.under, { size: 17, fill: o.col || '#8a6a24' });
+          return h;
+        }
+
+        function rim(c, deg, r) {
+          var t = ((deg - 90) * Math.PI) / 180;
+          return { x: c.cx + (r || c.r) * Math.cos(t), y: c.cy + (r || c.r) * Math.sin(t) };
+        }
+        function duo(l, r, tapOn, hot) {
+          return [
+            ['P', l, 92],
+            ['Q', r, 268],
+          ]
+            .map(function (c) {
+              var body = pie(c[2], 140, 76, c[1].deg, {
+                fill: hot === c[0] ? '#5fb0ec' : BLUE,
+                label: c[1].deg + '°',
+                name: c[1].name,
+                nameY: 34,
+                under: c[1].under,
+                underY: 244,
+                col: c[1].col,
+              });
+              return tapOn
+                ? '<g' +
+                    Kit.piece('pie', c[0], c[1].name + ', ' + c[1].deg + ' degrees') +
+                    '><rect x="' +
+                    (c[2] - 84) +
+                    '" y="12" width="168" height="244" rx="14" fill="transparent"/>' +
+                    body +
+                    '</g>'
+                : body;
+            })
+            .join('');
+        }
+        /* ================= Step 1: copies of one sector fill the circle ================= */
+        function drawCopy() {
+          var st = S.cur;
+          var h =
+            '<circle cx="180" cy="150" r="116" fill="#ffffff" stroke="#9fb0c6" stroke-width="2" stroke-dasharray="7 6"/>';
+          for (var i = 0; i < st.n; i += 1) {
+            var mid = ((i * CP.deg + CP.deg / 2 - 90) * Math.PI) / 180;
+            h +=
+              sector(180, 150, 116, i * CP.deg, (i + 1) * CP.deg, i ? '#cde4f5' : BLUE) +
+              text(180 + 74 * Math.cos(mid), 158 + 74 * Math.sin(mid), CP.n, { size: 26 });
+          }
+          if (st.n < CP.copies) {
+            var next = ((st.n * CP.deg + CP.deg / 2 - 90) * Math.PI) / 180;
+            var x = 180 + 74 * Math.cos(next);
+            var y = 150 + 74 * Math.sin(next);
+            h +=
+              '<g' +
+              Kit.piece('spot', 's', 'Put the next copy here') +
+              '><circle cx="' +
+              x +
+              '" cy="' +
+              y +
+              '" r="30" fill="transparent"/><circle class="ring" cx="' +
+              x +
+              '" cy="' +
+              y +
+              '" r="20" fill="#fbf4e6" stroke="#8a6a24" stroke-width="2" stroke-dasharray="5 4"/>' +
+              text(x, y + 8, '+', { size: 26, fill: '#8a6a24' }) +
+              '</g>';
+          }
+          paint(h + text(180, 292, 'every sector: 60°, 7 cookies', { size: 17, fill: '#51607a' }));
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '6 × 7 = 42 cookies' }
+              : st.n === CP.copies
+                ? 'Full! How many cookies?'
+                : st.n + ' × 60° = ' + st.n * 60 + '°',
+          );
+          $('hintline').textContent =
+            st.n < CP.copies ? 'Tap the plus to put a copy next to the last one.' : '';
+        }
+        function addCopy() {
+          var st = S.cur;
+          if (st.n >= CP.copies) return;
+          st.n += 1;
+          if (st.n === CP.copies) {
+            feedback('The circle is full: 6 × 60° = 360°.', 'good');
+            say('hana', 'happy', 'Six copies, and seven cookies in each one!');
+            copyAct();
+          } else feedback(st.n + ' sectors make ' + st.n * CP.deg + '°.', '');
+          drawCopy();
+        }
+        function copyAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('table');
+          $('act').textContent = '';
+          if (st.n === CP.copies)
+            $('act').appendChild(
+              Story.pad({
+                before: 'Total:',
+                after: 'cookies',
+                label: 'The total number of cookies',
+                go: 'Check',
+                enter: function (n) {
+                  if (n !== CP.total)
+                    return feedback(
+                      n === 67 || n === 13
+                        ? 'Do not add. Six sectors, seven cookies each.'
+                        : 'Six sectors with 7 cookies each.',
+                      'bad',
+                    );
+                  st.finished = true;
+                  markDone();
+                  feedback('Yes. One sector and one number gave you the total.', 'good');
+                  say('mohamed', 'happy', '42 cookies! I can help you count them. With my mouth.');
+                  drawCopy();
+                  return nextStep('table');
+                },
+              }),
+            );
+          return undefined;
+        }
+
+        /* ================= Step 2: the table; degrees for one ================= */
+        var ASK = [
+          {
+            before: 'One kid:',
+            after: '°',
+            label: 'Degrees for one kid',
+            ans: TB.one,
+            good: 'Yes. 90° ÷ 10 = 9° for each kid.',
+            bad: function (n) {
+              return n === 40
+                ? '40 is the total. We want the degrees for one kid.'
+                : 'Ten kids have 90° together. How many degrees for one?';
+            },
+          },
+          {
+            before: 'Tennis:',
+            after: 'kids',
+            label: 'How many kids play tennis',
+            ans: TB.rows[1][2],
+            good: 'Yes. 126 ÷ 9 = 14.',
+            bad: function (n) {
+              return n === 126
+                ? '126 is the angle. Every kid has 9° of it.'
+                : 'How many times does 9 fit into 126? 10 × 9 = 90, and 36 more.';
+            },
+          },
+          {
+            before: 'Swimming:',
+            after: 'kids',
+            label: 'How many kids swim',
+            ans: TB.rows[2][2],
+            good: 'Yes. 144 ÷ 9 = 16. And 10 + 14 + 16 = 40.',
+            bad: function (n) {
+              return n === 144
+                ? '144 is the angle. Every kid has 9° of it.'
+                : '144 ÷ 9. Try 9 × 15 first.';
+            },
+          },
+        ];
+        function drawTable() {
+          var st = S.cur;
+          var h = '<rect x="14" y="24" width="332" height="46" rx="10" fill="#eef2f7"/>';
+          ['sport', 'angle', 'kids'].forEach(function (n, i) {
+            h += text([84, 196, 296][i], 54, n, { size: 18, fill: '#51607a' });
+          });
+          TB.rows.concat([['total', 360, 40]]).forEach(function (r, i) {
+            var y = 104 + i * 48;
+            var known = i === 0 || (i === 3 ? st.q > 2 : st.q > i);
+            if (i && i < 3 && st.q === i)
+              h +=
+                '<rect x="14" y="' +
+                (y - 30) +
+                '" width="332" height="44" rx="10" fill="#fbf4e6"/>';
+            h +=
+              text(84, y, r[0], { size: 21 }) +
+              text(196, y, r[1] + '°', { size: 23 }) +
+              text(296, y, known ? r[2] : '?', {
+                size: 23,
+                fill: known && i ? '#0e7a5b' : known ? INK : RED,
+              });
+            h += path('M14 ' + (y + 16) + ' H346', '#dce2ea', 1.5);
+          });
+          paint(
+            h + text(180, 290, st.q ? '1 kid = 9°' : '1 kid = ?', { size: 21, fill: '#8a6a24' }),
+          );
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '10 + 14 + 16 = 40 kids' }
+              : ['How many degrees for one kid?', 'How many play tennis?', 'How many swim?'][st.q],
+          );
+          $('hintline').textContent = '';
+        }
+        function tableAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('same');
+          var c = ASK[st.q];
+          $('act').textContent = '';
+          $('act').appendChild(
+            Story.pad({
+              before: c.before,
+              after: c.after,
+              label: c.label,
+              go: 'Check',
+              enter: function (n) {
+                if (n !== c.ans) return feedback(c.bad(n), 'bad');
+                st.q += 1;
+                feedback(c.good, 'good');
+                if (st.q === 3) {
+                  st.finished = true;
+                  markDone();
+                  say('nadeen', 'happy', '40 kids and 360 degrees. Everything fits!');
+                }
+                drawTable();
+                return tableAct();
+              },
+            }),
+          );
+          return undefined;
+        }
+
+        /* ================= Step 3: 24 kids in both; turn the second sector ================= */
+        var C2 = { cx: 262, cy: 140, r: 78 };
+        function drawSame() {
+          var st = S.cur;
+          var p = rim(C2, st.deg);
+          var h =
+            pie(88, 140, 78, SM.a, {
+              name: 'Year 8',
+              nameY: 34,
+              label: '24 kids',
+              size: 16,
+              under: 'total: ' + SM.totalA,
+              underY: 252,
+              col: '#0e7a5b',
+            }) +
+            pie(C2.cx, C2.cy, C2.r, st.deg, {
+              name: 'Year 9',
+              nameY: 34,
+              under: 'total: ' + whole(st.deg, SM.n),
+              underY: 252,
+              col: '#0e7a5b',
+            }) +
+            text(180, 284, 'blue: 24 kids in both charts', { size: 17, fill: '#1c6fb7' });
+          if (!st.reached)
+            h +=
+              '<g' +
+              Kit.piece(
+                'edge',
+                'h',
+                'The edge of the sector. Drag it round, or tap to make it smaller.',
+              ) +
+              '><circle cx="' +
+              p.x +
+              '" cy="' +
+              p.y +
+              '" r="29" fill="transparent"/>' +
+              dot(p.x, p.y, 13, '#c9a35b') +
+              '</g>';
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Half the angle, double the total' }
+              : 'Year 8: 120°. Year 9: ' + st.deg + '°',
+          );
+          $('hintline').textContent = st.reached ? '' : 'Drag the brass dot. Always 24 kids!';
+        }
+        function edgeTo(deg, drop) {
+          var st = S.cur;
+          if (st.reached) return;
+          st.deg = SM.stops.reduce(function (best, d) {
+            return Math.abs(d - deg) < Math.abs(best - deg) ? d : best;
+          });
+          if (drop) {
+            if (st.deg === SM.goal) {
+              st.reached = true;
+              feedback('Yes. 60° is half of 120°, and 144 is double 72.', 'good');
+              say(
+                'mohamed',
+                'happy',
+                'Half the angle, double the total! I will use this rule everywhere.',
+              );
+              sameAct();
+            } else feedback('Total ' + whole(st.deg, SM.n) + '. We want 144.', '');
+          }
+          drawSame();
+        }
+        function sameAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          $('act').textContent = '';
+          if (st.reached)
+            $('act').appendChild(
+              chips(
+                'Can Mohamed use the rule everywhere?',
+                [
+                  ['yes', 'Yes, everywhere'],
+                  ['same', 'Only if the number is the same'],
+                ],
+                function (v) {
+                  if (v !== 'same')
+                    return feedback(
+                      'It worked because both sectors are 24 kids. With other numbers it breaks.',
+                      'bad',
+                    );
+                  st.finished = true;
+                  markDone();
+                  feedback('Right. The same number first, then the rule.', 'good');
+                  say('mohamed', 'calm', 'OK, not everywhere. First I look at the numbers.');
+                  drawSame();
+                  return nextStep('practice');
+                },
+              ),
+            );
+          return undefined;
+        }
+
+        /* ================= Practice ================= */
+        var CHALLENGE = [
+          {
+            goal: 'Find the total number of songs.',
+            hello: ['hana', 'happy', 'My playlist! The rap sector is 40°, and that is 5 songs.'],
+            draw: function (st) {
+              var h = '';
+              if (st.finished)
+                for (var i = 0; i < 9; i += 1)
+                  h += sector(180, 150, 108, i * 40, (i + 1) * 40, i ? '#cde4f5' : BLUE);
+              else h = pie(180, 150, 108, 40, { label: '40°' });
+              return h + text(180, 288, 'blue: rap, 5 songs', { size: 18, fill: '#1c6fb7' });
+            },
+            pad: {
+              before: 'Total:',
+              after: 'songs',
+              label: 'The total number of songs',
+              ans: P.songs.ans,
+            },
+            wrong: function (n) {
+              return n === 200
+                ? '40 × 5? How many sectors of 40° fit into 360°?'
+                : n === 9
+                  ? 'Nine copies, yes. And 5 songs in each one?'
+                  : 'First find how many times 40° fits into 360°.';
+            },
+            right: '9 × 5 = 45',
+            hint: '9 × 40 = 360.',
+          },
+          {
+            goal: 'Find the total of club B.',
+            hello: [
+              'mohamed',
+              'think',
+              'Club A has 32 people. Half the angle, so 64 in club B? Hmm. Look at the numbers!',
+            ],
+            draw: function () {
+              return duo(
+                { deg: 90, name: 'Club A', under: '8 people, total 32' },
+                { deg: 45, name: 'Club B', under: '3 people, total ?', col: RED },
+              );
+            },
+            pad: {
+              before: 'Total of B:',
+              after: 'people',
+              label: 'The total of club B',
+              ans: P.trap.ans,
+            },
+            wrong: function (n) {
+              return n === 64
+                ? 'The numbers are 8 and 3, not the same. So no rule here!'
+                : '45° fits eight times into the circle.';
+            },
+            right: '8 × 3 = 24',
+            hint: 'Forget club A. How many times does 45° fit into 360°?',
+          },
+          {
+            goal: 'How many of the 90 kites are big?',
+            hello: ['nadeen', 'happy', 'This chart has percentages. The whole circle is 100%.'],
+            draw: function () {
+              return (
+                pie(180, 150, 108, 108, { label: '30%', size: 24 }) +
+                text(180, 288, 'blue sector: big kites. All: 90 kites', {
+                  size: 17,
+                  fill: '#1c6fb7',
+                })
+              );
+            },
+            pad: {
+              before: 'Big kites:',
+              after: '',
+              label: 'The number of big kites',
+              ans: P.percent.ans,
+            },
+            wrong: function (n) {
+              return n === 30
+                ? '30% of 100 is 30. But there are 90 kites.'
+                : n === 9
+                  ? 'That is 10%. You need 30%.'
+                  : 'Find 10% of 90 first.';
+            },
+            right: '10% is 9, so 30% is 27',
+            hint: '10% of 90 is 9.',
+          },
+          {
+            goal: 'Ten kids are blue in both charts. Tap the bigger group.',
+            hello: [
+              'hana',
+              'think',
+              'In both schools, 10 kids have a cat. Which school is bigger?',
+            ],
+            chips: [],
+            draw: function (st) {
+              return duo(
+                {
+                  deg: 30,
+                  name: 'School P',
+                  under: st.finished ? '12 × 10 = 120' : '10 kids are blue',
+                },
+                {
+                  deg: 90,
+                  name: 'School Q',
+                  under: st.finished ? '4 × 10 = 40' : '10 kids are blue',
+                },
+                !st.finished,
+                st.finished ? 'P' : '',
+              );
+            },
+            hint: 'Ten kids are a small part of a big school.',
+          },
+        ];
+        function pickPie(id) {
+          if (S.tab !== 'practice' || S.pi !== 3 || S.cur.finished) return undefined;
+          if (id !== 'P')
+            return feedback(
+              'There, 10 kids are a quarter of the school. So it has only 40 kids.',
+              'bad',
+            );
+          S.cur.finished = true;
+          feedback('Yes. A small sector for the same 10 kids: 120 kids in all.', 'good');
+          return finishPractice();
+        }
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          S.cur.finished = true;
+          markDone();
+          say(
+            ['hana', 'mohamed', 'nadeen', 'hana'][S.pi],
+            'happy',
+            [
+              '45 songs, and I know all of them. Next one?',
+              '24, not 64. My rule needs the same number! Next one?',
+              '27 big kites in the sky. Next one?',
+              'You are ready. Save the pizza!',
+            ][S.pi],
+          );
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            S.pi < 3
+              ? button('Next challenge', 'primary wide', function () {
+                  S.pi += 1;
+                  load();
+                })
+              : button('Save the pizza', 'primary wide', function () {
+                  open('free');
+                }),
+          );
+          drawPractice();
+        }
+        function practiceAct() {
+          var st = S.cur;
+          var c = CHALLENGE[S.pi];
+          $('act').textContent = '';
+          if (st.finished) return finishPractice();
+          function answer(v, ans, text) {
+            if (v !== ans) return feedback(c.wrong(v), 'bad');
+            feedback(text, 'good');
+            return finishPractice();
+          }
+          $('act').appendChild(
+            c.pad
+              ? Story.pad({
+                  before: c.pad.before,
+                  after: c.pad.after,
+                  label: c.pad.label,
+                  go: 'Check',
+                  enter: function (n) {
+                    if (n === c.pad.ans) st.lines = [{ row: c.right }];
+                    return answer(n, c.pad.ans, 'Yes: ' + c.right + '.');
+                  },
+                })
+              : chips(c.goal, c.chips, function (v) {
+                  return answer(v, c.ans, c.right);
+                }),
+          );
+          return undefined;
+        }
+
+        /* ================= Your turn: a right total keeps the cat away from the pizza ================= */
+        var G = DATA.cat;
+        function ask() {
+          return {
+            deg: G.angles[Math.floor(Math.random() * G.angles.length)],
+            n: G.least + Math.floor(Math.random() * (G.most - G.least + 1)),
+          };
+        }
+        function catAt(x, y, full) {
+          return (
+            '<g transform="translate(' +
+            x +
+            ' ' +
+            y +
+            ')" stroke="#0f2542" stroke-width="2" stroke-linejoin="round">' +
+            '<path d="M22 -4 q22 0 18 -20" fill="none" stroke="#8d7a6b" stroke-width="7" stroke-linecap="round"/><path d="M-22 0 Q-26 -36 -10 -44 H10 Q26 -36 22 0 Z" fill="#8d7a6b"/>' +
+            '<path d="M-20 -62 L-18 -82 L-6 -72 Z M20 -62 L18 -82 L6 -72 Z" fill="#8d7a6b"/><ellipse cy="-56" rx="23" ry="20" fill="#8d7a6b"/>' +
+            (full
+              ? '<path d="M-13 -58 q4 4 8 0 M5 -58 q4 4 8 0" fill="none"/>'
+              : '<circle cx="-9" cy="-58" r="5" fill="#d7e24a"/><circle cx="9" cy="-58" r="5" fill="#d7e24a"/><circle cx="-10" cy="-58" r="1.6" fill="#0f2542"/><circle cx="8" cy="-58" r="1.6" fill="#0f2542"/>') +
+            '<path d="M-4 -49 q4 5 8 0" fill="none"/></g>'
+          );
+        }
+        function drawFree() {
+          var st = S.cur;
+          var q = st.q;
+          var h = '';
+          if (st.over)
+            h += text(
+              180,
+              60,
+              st.steps < G.steps ? 'The pizza is safe!' : 'The cat had a great dinner.',
+              { size: 24, fill: st.steps < G.steps ? '#0e7a5b' : RED },
+            );
+          else
+            h +=
+              pie(96, 104, 78, q.deg, { label: q.deg < 40 ? '' : q.deg + '°', size: 18 }) +
+              text(270, 78, q.deg + '° is', { size: 22 }) +
+              text(270, 112, q.n + ' slices', { size: 26, fill: '#1c6fb7' }) +
+              text(270, 146, 'Total?', { size: 22, fill: RED });
+          h += '<path d="M10 284 H350" stroke="#b9814b" stroke-width="6" stroke-linecap="round"/>';
+          if (st.steps < G.steps)
+            h +=
+              '<circle cx="48" cy="250" r="28" fill="#f6ce6b" stroke="#d99a4e" stroke-width="6"/><circle cx="40" cy="242" r="5" fill="#d2584a"/><circle cx="56" cy="250" r="5" fill="#d2584a"/><circle cx="43" cy="260" r="5" fill="#d2584a"/>';
+          h += catAt(318 - st.steps * 74, 281, st.over && st.steps >= G.steps);
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' totals right' }
+              : 'Order ' + (st.round + 1) + ' of ' + G.rounds,
+          );
+          $('hintline').textContent = st.over ? '' : 'A wrong total, and the cat comes closer.';
+        }
+        function freeAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (st.over) return act.appendChild(button('Play again', 'primary wide', again));
+          return act.appendChild(
+            Story.pad({
+              before: 'Total:',
+              after: 'slices',
+              label: 'The total number of slices',
+              go: 'Check',
+              enter: function (n) {
+                var q = st.q;
+                var right = whole(q.deg, q.n);
+                var line = 360 / q.deg + ' × ' + q.n + ' = ' + right;
+                st.round += 1;
+                if (n === right) {
+                  st.right += 1;
+                  feedback('Yes: ' + line + '.', 'good');
+                } else {
+                  st.steps += 1;
+                  feedback('No: ' + line + '. The cat takes a step!', 'bad');
+                }
+                if (st.round === G.rounds || st.steps === G.steps) {
+                  st.over = true;
+                  if (st.steps === G.steps)
+                    say('mohamed', 'wow', 'My pizza! That cat is faster than me.');
+                  else
+                    say(
+                      'hana',
+                      'happy',
+                      st.steps
+                        ? 'Close! The cat is still looking at us.'
+                        : 'Perfect! The cat did not move at all.',
+                    );
+                } else st.q = ask();
+                drawFree();
+                return freeAct();
+              },
+            }),
+          );
+        }
+
+        /* ================= Steps ================= */
+        var GOALS = {
+          copy: 'Fill the circle with copies, then find the total.',
+          table: 'Find the three missing numbers.',
+          same: 'Make the total of Year 9 double: 144.',
+          free: 'Six orders. Find each total, or the cat comes closer.',
+        };
+        var HELLO = {
+          copy: [
+            'hana',
+            'happy',
+            'One sector is 60°, and it is 7 cookies. Can we find all the cookies?',
+          ],
+          table: [
+            'nadeen',
+            'think',
+            '10 kids play football, and their sector is 90°. What about the others?',
+          ],
+          same: [
+            'mohamed',
+            'think',
+            '24 kids like maths in both years. Turn the sector of Year 9 and watch the total.',
+          ],
+          free: ['mohamed', 'wow', 'The cat wants my pizza! Every right total keeps it away.'],
+        };
+        var FRESH = {
+          copy: function () {
+            return { n: 1, finished: false };
+          },
+          table: function () {
+            return { q: 0, finished: false };
+          },
+          same: function () {
+            return { deg: SM.start, reached: false, finished: false };
+          },
+          practice: function () {
+            return { lines: [], finished: false };
+          },
+          free: function () {
+            return { q: ask(), round: 0, right: 0, steps: 0, over: false };
+          },
+        };
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
+          say(hello[0], hello[1], hello[2]);
+          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
+          showReward();
+          drawPick();
+          if (S.tab === 'copy') {
+            drawCopy();
+            copyAct();
+          } else if (S.tab === 'table') {
+            drawTable();
+            tableAct();
+          } else if (S.tab === 'same') {
+            drawSame();
+            sameAct();
+          } else if (S.tab === 'practice') {
+            drawPractice();
+            practiceAct();
+          } else {
+            drawFree();
+            freeAct();
+          }
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          say(
+            'nadeen',
+            'think',
+            S.tab === 'practice'
+              ? CHALLENGE[S.pi].hint
+              : {
+                  copy:
+                    S.cur.n < CP.copies
+                      ? 'Six times 60 is 360.'
+                      : 'Every sector has 7 cookies, and there are 6 sectors.',
+                  table: ['90 ÷ 10 = ?', '126 ÷ 9 = ?', '144 ÷ 9 = ?', 'All done!'][S.cur.q],
+                  same: 'A bigger total needs a smaller sector.',
+                  free: 'First: how many times does the sector fit into 360°?',
+                }[S.tab],
+          );
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        function angleAt(c, p) {
+          var d = (Math.atan2(p.x - c.cx, c.cy - p.y) * 180) / Math.PI;
+          return d < 0 ? d + 360 : d;
+        }
+        Kit.pieces(svg, 'spot', { tap: addCopy, drop: function () {} });
+        Kit.pieces(svg, 'edge', {
+          tap: function () {
+            var i = SM.stops.indexOf(S.cur.deg);
+            edgeTo(SM.stops[i ? i - 1 : SM.stops.length - 1], true);
+          },
+          move: function (p) {
+            edgeTo(angleAt(C2, p), false);
+          },
+          drop: function (p) {
+            edgeTo(angleAt(C2, p), true);
+          },
+          cancel: function () {
+            drawSame();
+          },
+        });
+        Kit.pieces(svg, 'pie', {
+          tap: function (id) {
+            pickPie(id);
+          },
+          drop: function () {},
+        });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open('copy');
+        });
+        open('copy');
+      })();
+    </script>
+  </body>
+</html>
