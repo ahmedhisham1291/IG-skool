@@ -96,8 +96,19 @@ Deno.test('at launch: a password planted before the owner signs up opens nothing
   const signsIn = async (password: string) =>
     (await anonClient().auth.signInWithPassword({ email, password, options })).error === null;
 
-  const first = await anonClient().auth.signUp({ email, password: planted, options });
+  const data = { display_name: 'Words of a stranger', full_name: 'More words' };
+  const first = await anonClient().auth.signUp({
+    email,
+    password: planted,
+    options: { ...options, data },
+  });
   assert.equal(first.error, null);
+  const names = () =>
+    sql(
+      `select concat_ws(' ', coalesce(p.display_name, 'none'), u.raw_user_meta_data ->> 'full_name')
+       from public.profiles p join auth.users u on u.id = p.id where u.email = '${email}'`,
+    );
+  assert.equal(await names(), 'Words of a stranger More words');
   const token = await askEmailCode('sign_up', email);
   const owner = await enterEmailCode('sign_up', email, token);
 
@@ -112,6 +123,7 @@ Deno.test('at launch: a password planted before the owner signs up opens nothing
     '',
     'stored as for a kid: no password',
   );
+  assert.equal(await names(), 'none', 'nor a name of a sign-up, in the profile or at Auth');
 
   await setOwnPassword(owner);
   assert.equal((await claimSession(owner, 'app')).status, 200);
