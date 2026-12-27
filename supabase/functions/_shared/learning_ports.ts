@@ -146,7 +146,10 @@ export interface LearningStore {
   /** Every attempt of one kid at one assessment, any status. */
   listAttempts(assessmentId: string, kidId: string): Promise<Attempt[]>;
   hasSubmittedAttempt(assessmentId: string, kidId: string): Promise<boolean>;
-  /** Null when another open attempt exists (the one-open-attempt index refused it). */
+  /**
+   * Null when another open attempt exists (the one-open-attempt index refused it). Throws `conflict`
+   * when the exam's max_attempts are used up (check_exam_attempt_limit() in SQL, adr 0070).
+   */
   insertAttempt(row: NewAttempt): Promise<Attempt | null>;
   listAnswers(attemptId: string): Promise<StoredAnswer[]>;
   /**

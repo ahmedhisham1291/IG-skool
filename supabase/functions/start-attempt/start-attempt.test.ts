@@ -102,6 +102,39 @@ Deno.test('start-attempt: an exam allows max_attempts attempts', async () => {
   assert.equal(env.learning.attempts.length, 2);
 });
 
+Deno.test('start-attempt: a start timed against a start and a hand-in opens no third', async () => {
+  const env = setup();
+  const { learning } = env;
+  const first = await start(env, LEARN.exam1);
+  await submit(env, first.attempt.id, []);
+  // Another call starts and hands in the last attempt after this one has read the list.
+  const read = learning.listAttempts.bind(learning);
+  learning.listAttempts = async (assessmentId, kidId) => {
+    const seen = await read(assessmentId, kidId);
+    learning.attempts.push({ ...learning.attempts[0]!, id: crypto.randomUUID() });
+    return seen;
+  };
+  const res = await call(spec, env, KID1, { assessment_id: LEARN.exam1 });
+  assert.equal(res.status, 409, JSON.stringify(res.body));
+  assert.equal(res.body.error?.code, 'conflict');
+  assert.equal(learning.attempts.length, 2);
+});
+
+Deno.test('start-attempt: a new attempt is counted from the list it reads (P-18)', async () => {
+  const env = setup();
+  let counts = 0;
+  const count = env.learning.countAttempts.bind(env.learning);
+  env.learning.countAttempts = (assessmentId, kidId) => {
+    counts++;
+    return count(assessmentId, kidId);
+  };
+  const first = await start(env, LEARN.exam1);
+  await submit(env, first.attempt.id, []);
+  const second = await start(env, LEARN.exam1);
+  assert.deepEqual([first.attempt_number, second.attempt_number, counts], [1, 2, 0]);
+  assert.equal((await start(env, LEARN.exam1)).attempt_number, 2, 'a resumed one is counted');
+});
+
 Deno.test('start-attempt: an exam left past its deadline expires and uses an attempt', async () => {
   const env = setup();
   const one = await start(env, LEARN.exam1);

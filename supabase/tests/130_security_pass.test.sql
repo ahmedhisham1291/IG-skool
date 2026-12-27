@@ -40,7 +40,7 @@ select set_eq(
     'class_progress_by_kid(p_class uuid)',
     'visible_kid_ids()', 'lesson_progress_of_kids(p_kids uuid[], p_subject uuid)',
     'assert_strong_user()', 'unread_notification_count(p_kinds text[])', 'unregister_push_token(p_token text)',
-    'withdrawn_lesson_ids()',
+    'withdrawn_lesson_ids()', 'hidden_exam_attempt_ids()', 'my_open_assessment_ids()',
     'my_notifications(p_limit integer, p_before timestamp with time zone, p_kinds text[])', 'inbox_kinds(p_kinds text[])',
     'register_push_token(p_token text, p_platform push_platform)', 'mark_notifications_read(p_ids uuid[])',
     'my_notification_prefs()', 'set_notification_prefs(p_push boolean, p_weekly_email boolean)',

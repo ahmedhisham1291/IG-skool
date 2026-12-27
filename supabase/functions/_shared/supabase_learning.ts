@@ -1,5 +1,5 @@
 // The real LearningStore on supabase-js with the service role.
-import { readAllRows } from '@ig-skool/shared';
+import { AppError, readAllRows } from '@ig-skool/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type {
   ImageBucket,
@@ -250,6 +250,9 @@ export class SupabaseLearningStore implements LearningStore {
   async insertAttempt(row: NewAttempt): Promise<Attempt | null> {
     const res = await this.db.from('attempts').insert(row).select(ATTEMPT_COLUMNS).single();
     if (res.error?.code === '23505') return null;
+    // check_exam_attempt_limit(): a start timed against this one took the last attempt (adr 0070).
+    if (res.error?.code === 'IG005')
+      throw new AppError('conflict', 'No attempts left at this exam.');
     return toAttempt(check(res, 'attempts.insert') as Record<string, unknown>);
   }
 

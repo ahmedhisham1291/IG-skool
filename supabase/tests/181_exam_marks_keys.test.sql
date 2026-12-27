@@ -126,6 +126,9 @@ insert into public.assessment_questions (assessment_id, question_id, position, m
   ('41000000-0000-4000-8000-0000000000e1', '41000000-0000-4000-8000-0000000000a1', 1, 2),
   ('41000000-0000-4000-8000-0000000000e1', '41000000-0000-4000-8000-0000000000a2', 2, 3);
 
+-- One kid takes it more than once below.
+update public.assessments set max_attempts = 5 where id = '41000000-0000-4000-8000-0000000000e1';
+
 -- T1 starts with qa and qb, answers both right; qb is removed and qc added before it is handed in.
 insert into public.attempts (id, assessment_id, kid_id, max_score, question_ids) values
   ('41000000-0000-4000-8000-0000000000f1', '41000000-0000-4000-8000-0000000000e1', tests.uid('kid1'), 5,

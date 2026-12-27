@@ -37,6 +37,14 @@ import { input, type output } from './schema.ts';
 
 type Output = z.infer<typeof output>;
 
+interface Opened {
+  attempt: Attempt;
+  resumed: boolean;
+  answers?: StoredAnswer[];
+  /** Which attempt of the kid's it is, when the list of the earlier ones was read. */
+  number?: number;
+}
+
 async function openOrNew(
   learning: LearningStore,
   assessment: Assessment,
@@ -44,7 +52,7 @@ async function openOrNew(
   pool: AssessmentQuestion[],
   now: Date,
   resumeOnly: boolean,
-): Promise<{ attempt: Attempt; resumed: boolean; answers?: StoredAnswer[] }> {
+): Promise<Opened> {
   const open = await learning.openAttempt(assessment.id, kidId);
   if (open) {
     const settled = await settleOverdue(learning, open, now);
@@ -70,17 +78,15 @@ async function openOrNew(
   if (resumeOnly) throw new AppError('conflict', 'No open attempt to resume.');
   if (!assessment.lesson_id && (await learning.unitTestLocked(kidId, assessment.id)))
     throw new AppError('unit_test_locked', 'Lessons of the unit are not completed yet.');
-  if (assessment.kind === 'exam') {
-    const used = await learning.countAttempts(assessment.id, kidId);
-    // The exam_limits constraint keeps max_attempts set on exams; unset counts as closed.
-    if (!canStartAttempt(used, assessment.max_attempts ?? 0))
-      throw new AppError('conflict', 'No attempts left at this exam.');
-  }
+  const earlier = await learning.listAttempts(assessment.id, kidId);
+  // The exam_limits constraint keeps max_attempts set on exams; unset counts as closed. The database
+  // holds the limit when starts and hand-ins are timed against each other (insertAttempt).
+  if (assessment.kind === 'exam' && !canStartAttempt(earlier.length, assessment.max_attempts ?? 0))
+    throw new AppError('conflict', 'No attempts left at this exam.');
   const deadline =
     assessment.kind === 'exam'
       ? new Date(now.getTime() + (assessment.time_limit_s ?? 0) * 1000).toISOString()
       : null;
-  const earlier = await learning.listAttempts(assessment.id, kidId);
   // A completion cut short after an earlier quiz closed is done before the kid takes it again.
   const handedIn = earlier.find((a) => a.status === 'submitted');
   if (handedIn) await completeByQuiz(learning, handedIn, assessment, now);
@@ -93,7 +99,7 @@ async function openOrNew(
     max_score: drawn.reduce((sum, q) => sum + q.marks, 0),
     question_ids: drawn.map((q) => q.question_id),
   });
-  if (created) return { attempt: created, resumed: false };
+  if (created) return { attempt: created, resumed: false, number: earlier.length + 1 };
   // A call at the same moment opened one first: return that one.
   const raced = await learning.openAttempt(assessment.id, kidId);
   if (!raced) throw new AppError('conflict', 'Try again.');
@@ -125,7 +131,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
     const pool = await learning.listQuestions(assessment.id);
     if (pool.length === 0) throw new AppError('not_found', 'The assessment has no questions.');
 
-    const { attempt, resumed, answers } = await openOrNew(
+    const { attempt, resumed, answers, number } = await openOrNew(
       learning,
       assessment,
       caller.id,
@@ -154,7 +160,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
       attempt: toSummary(attempt, assessment),
       resumed,
       server_now: now.toISOString(),
-      attempt_number: await learning.countAttempts(assessment.id, caller.id),
+      attempt_number: number ?? (await learning.countAttempts(assessment.id, caller.id)),
       max_attempts: assessment.kind === 'exam' ? assessment.max_attempts : null,
       questions: await withImageLinks(learning, questions.map(toPublicQuestion), now),
       answered,

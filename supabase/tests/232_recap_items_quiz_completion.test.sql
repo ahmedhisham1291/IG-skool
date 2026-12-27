@@ -91,7 +91,7 @@ insert into public.assessments (id, kind, lesson_id, title, published) values
 select ok(public.lesson_completable('23200000-0000-4000-8000-000000000002'), 'a published quiz does');
 
 insert into public.assessments (id, kind, section_id, title, published, max_attempts) values
-  ('23200000-0000-4000-8000-000000000031', 'exam', tests.uid('section'), 'Chapter exam', true, 2);
+  ('23200000-0000-4000-8000-000000000031', 'exam', tests.uid('section'), 'Chapter exam', true, 3);
 insert into public.attempts (assessment_id, kid_id, status, started_at, submitted_at, score, max_score) values
   ('23200000-0000-4000-8000-000000000031', tests.uid('kid1'), 'submitted', now() - interval '2 hours', now() - interval '1 hour', 24, 40),
   ('23200000-0000-4000-8000-000000000031', tests.uid('kid1'), 'submitted', now() - interval '30 minutes', now(), 34, 40);

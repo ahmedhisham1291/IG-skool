@@ -15,7 +15,7 @@ import type {
   WatchOutcome,
   WatchWrite,
 } from '../learning_ports.ts';
-import { addCapped, coveredSeconds, type WatchRange } from '@ig-skool/shared';
+import { addCapped, AppError, coveredSeconds, type WatchRange } from '@ig-skool/shared';
 import { IDS } from './fakes.ts';
 
 export const LEARN = {
@@ -289,6 +289,13 @@ export class FakeLearning implements LearningStore {
         x.status === 'in_progress',
     );
     if (open) return Promise.resolve(null);
+    // Like check_exam_attempt_limit(): the limit holds at the insert.
+    const of = this.assessments.get(row.assessment_id);
+    const used = this.attempts.filter(
+      (x) => x.assessment_id === row.assessment_id && x.kid_id === row.kid_id,
+    ).length;
+    if (of?.kind === 'exam' && used >= (of.max_attempts ?? 0))
+      return Promise.reject(new AppError('conflict', 'No attempts left at this exam.'));
     const a: Attempt = {
       ...row,
       id: newId(),
