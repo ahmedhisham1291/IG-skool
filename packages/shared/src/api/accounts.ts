@@ -84,7 +84,15 @@ export const kidSignOutResponse = z.object({ ok });
 // device-code ----------------------------------------------------------------------------------
 
 export const deviceCodeRequest = z.strictObject({ kid_id: z.uuid() });
-export const deviceCodeResponse = z.object({ code: kidCodeSchema, expires_at: z.string() });
+export const deviceCodeResponse = z.object({
+  code: kidCodeSchema,
+  expires_at: z.string(),
+  /**
+   * How long the code still lives, in seconds, for a client that counts from its arrival and does
+   * not trust its own clock (adr 0142). Missing from a server before it.
+   */
+  expires_in_s: z.number().int().min(0).optional(),
+});
 
 // Kids -----------------------------------------------------------------------------------------
 

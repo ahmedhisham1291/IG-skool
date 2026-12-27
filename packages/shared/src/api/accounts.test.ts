@@ -3,6 +3,7 @@ import {
   createKidRequest,
   deleteFamilyRequest,
   deviceCodeRequest,
+  deviceCodeResponse,
   inviteTeacherRequest,
   kidAuthEmail,
   formatKidCode,
@@ -163,6 +164,13 @@ describe('the other requests', () => {
     expect(deviceCodeRequest.safeParse({ kid_id: 'kid1' }).success).toBe(false);
     expect(kidSignOutRequest.safeParse({ kid_id: 'kid1' }).success).toBe(false);
     expect(kidSignOutRequest.safeParse({ kid_id: KID }).success).toBe(true);
+  });
+
+  it('reads a new code with and without its lifetime in seconds', () => {
+    const answer = { code: '48207153', expires_at: '2026-12-07T09:10:00Z' };
+    expect(deviceCodeResponse.parse(answer)).toEqual(answer);
+    expect(deviceCodeResponse.parse({ ...answer, expires_in_s: 600 }).expires_in_s).toBe(600);
+    expect(deviceCodeResponse.safeParse({ ...answer, expires_in_s: -1 }).success).toBe(false);
   });
 
   it('builds the internal kid address from random digits, never a username', () => {

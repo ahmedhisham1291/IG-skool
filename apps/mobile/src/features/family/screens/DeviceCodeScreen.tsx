@@ -6,6 +6,7 @@ import { KeyRound } from 'lucide-react-native';
 import { useState } from 'react';
 import { Share, StyleSheet, View } from 'react-native';
 import { useHandOverToKid } from '@/features/auth';
+import type { DeviceTime } from '@/lib/deviceTime';
 import { formatClock } from '@/lib/format';
 import { showError } from '@/lib/errors';
 import { logger } from '@/lib/logger';
@@ -37,7 +38,7 @@ const LAST_MINUTE = 60;
 export interface DeviceCodeViewProps {
   name: string;
   issued: IssuedCode | null;
-  now: number;
+  now: DeviceTime;
   loading: boolean;
   error: ErrorWords | null;
   onRequest: () => void;
@@ -49,8 +50,8 @@ export interface DeviceCodeViewProps {
   confirmOpen?: boolean;
 }
 
-function CodeCard({ issued, now }: { issued: IssuedCode; now: number }) {
-  const left = secondsLeft(issued.expiresAt, now);
+function CodeCard({ issued, now }: { issued: IssuedCode; now: DeviceTime }) {
+  const left = secondsLeft(issued, now);
   const time = formatClock(left);
   return (
     <Card style={styles.card} testID="device-code">
@@ -113,7 +114,7 @@ function Actions(props: DeviceCodeViewProps & { live: IssuedCode | null }) {
 export function DeviceCodeView(props: DeviceCodeViewProps) {
   const { name, issued, now, error } = props;
   const [confirm, setConfirm] = useState(props.confirmOpen ?? false);
-  const live = issued !== null && secondsLeft(issued.expiresAt, now) > 0 ? issued : null;
+  const live = issued !== null && secondsLeft(issued, now) > 0 ? issued : null;
   const expired = issued !== null && !live;
   return (
     <Screen

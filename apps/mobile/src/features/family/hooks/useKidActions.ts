@@ -1,9 +1,10 @@
 // Changes to the family as TanStack mutations. Screens call these; none touches Supabase.
 import type { CreateKidRequest, SchoolYear } from '@ig-skool/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { deviceTime } from '@/lib/deviceTime';
 import { familyKeys } from '../api/keys';
 import { createKid, deleteKid, requestDeviceCode, signOutKidDevice, updateKid } from '../api/kids';
-import type { IssuedCode } from '../model/deviceCode';
+import { toIssuedCode, type IssuedCode } from '../model/deviceCode';
 
 function useRefreshKids() {
   const queryClient = useQueryClient();
@@ -55,7 +56,7 @@ export function useDeviceCode(kidId: string) {
   return useMutation({
     mutationFn: async (): Promise<IssuedCode> => {
       const answer = await requestDeviceCode(kidId);
-      return { code: answer.code, expiresAt: answer.expires_at, issuedAt: Date.now() };
+      return toIssuedCode(answer, deviceTime());
     },
   });
 }

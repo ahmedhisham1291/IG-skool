@@ -341,12 +341,8 @@ describe('KidDevice', () => {
 });
 
 describe('DeviceCodeView', () => {
-  const now = SAMPLE_NOW.getTime();
-  const live = {
-    code: '48207153',
-    expiresAt: new Date(now + 582_000).toISOString(),
-    issuedAt: now - 18_000,
-  };
+  const now = { mono: 18_000, wall: 18_000 };
+  const live = { code: '48207153', lifetimeMs: 600_000, issuedAt: { mono: 0, wall: 0 } };
   function props() {
     return {
       name: 'Laila',
@@ -384,7 +380,7 @@ describe('DeviceCodeView', () => {
 
   it('says when the code has expired and offers a new one', async () => {
     const p = props();
-    const issued = { ...live, expiresAt: new Date(now - 1_000).toISOString() };
+    const issued = { ...live, lifetimeMs: 17_000 };
     await render(<DeviceCodeView {...p} issued={issued} />);
     expect(screen.queryByText('4820 7153')).toBeNull();
     expect(screen.queryByRole('button', { name: words.device.share })).toBeNull();

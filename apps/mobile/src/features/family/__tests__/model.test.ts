@@ -1,5 +1,5 @@
 import { strings } from '@/strings';
-import { secondsLeft, shareLeft, spokenCode } from '../model/deviceCode';
+import { secondsLeft, shareLeft, spokenCode, toIssuedCode } from '../model/deviceCode';
 import { consentParagraphs, isConsentOutdated } from '../model/consent';
 import { fieldOfError } from '../model/errors';
 import { chapterPlace, lessonGrade, lessonStatus, lessonsOf } from '../model/progress';
@@ -46,24 +46,28 @@ describe('family summary', () => {
 });
 
 describe('code for a new device', () => {
-  const issuedAt = SAMPLE_NOW.getTime();
-  const issued = {
-    code: '482913',
-    expiresAt: new Date(issuedAt + 600_000).toISOString(),
-    issuedAt,
-  };
+  // The server's time and the phone's: this phone is an hour ahead.
+  const at = { mono: 5_000, wall: SAMPLE_NOW.getTime() };
+  const expires_at = new Date(at.wall - 3_600_000 + 600_000).toISOString();
+  const issued = toIssuedCode({ code: '48291300', expires_at, expires_in_s: 600 }, at);
+  const later = (mono: number, wall = mono) => ({ mono: at.mono + mono, wall: at.wall + wall });
 
-  it('counts down from the server time and never below zero', () => {
-    expect(secondsLeft(issued.expiresAt, issuedAt)).toBe(600);
-    expect(secondsLeft(issued.expiresAt, issuedAt + 599_500)).toBe(1);
-    expect(secondsLeft(issued.expiresAt, issuedAt + 700_000)).toBe(0);
+  it('counts down from its arrival and never below zero', () => {
+    expect(secondsLeft(issued, at)).toBe(600);
+    expect(secondsLeft(issued, later(599_500))).toBe(1);
+    expect(secondsLeft(issued, later(700_000))).toBe(0);
+  });
+
+  it('keeps counting when the clock is set back, and when the phone slept', () => {
+    expect(secondsLeft(issued, later(60_000, -3_600_000))).toBe(540);
+    expect(secondsLeft(issued, later(1_000, 600_000))).toBe(0);
   });
 
   it('draws the share of the lifetime left', () => {
-    expect(shareLeft(issued, issuedAt)).toBe(1);
-    expect(shareLeft(issued, issuedAt + 300_000)).toBeCloseTo(0.5);
-    expect(shareLeft(issued, issuedAt + 900_000)).toBe(0);
-    expect(shareLeft({ ...issued, issuedAt: issuedAt + 700_000 }, issuedAt)).toBe(0);
+    expect(shareLeft(issued, at)).toBe(1);
+    expect(shareLeft(issued, later(300_000))).toBeCloseTo(0.5);
+    expect(shareLeft(issued, later(900_000))).toBe(0);
+    expect(shareLeft(toIssuedCode({ code: '48291300', expires_at }, at), at)).toBe(0);
   });
 
   it('groups the digits to read and spells them for a screen reader', () => {
