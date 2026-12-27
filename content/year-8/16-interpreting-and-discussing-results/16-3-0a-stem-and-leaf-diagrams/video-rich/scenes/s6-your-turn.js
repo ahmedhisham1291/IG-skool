@@ -1,117 +1,101 @@
-// Scene 6, your turn, exam style [3 marks]: seconds 14 students took to finish a game level,
-// 4|5 8, 5|0 2 2 6 9, 6|1 3 3 3 7, 7|0 4. Mode 63 s; median half way between the 7th (59) and
-// 8th (61): 60 s; range 74 - 45 = 29 s. One mark each.
+// Scene 6, your turn [4 marks]: fourteen typing times. (A) mode 63 s; (B) median half way between 59 and
+// 61, 60 s; (C) range 74 - 41 = 33 s; (D) seven students took more than 60 s.
 (() => {
-  const { ease, prog, mix } = K;
-  const G = D.level;
+  const W = Work;
+  const { P, by, g } = St;
+  const STEMS = D.typingStems,
+    ROWS = D.rows(D.typing, STEMS);
+  const X = 200,
+    Y = 330,
+    RH = 140;
+  const place = (r, c) => ROWS.slice(0, r).reduce((a, q) => a + q.length, 0) + c + 1;
   Lesson.add({
     id: 's6',
-    lines: [
-      'Your turn. This one is exam style.',
-      'The diagram shows the time, in seconds, that fourteen students took to finish a game level.',
-      { text: 'Key: five and two means fifty-two seconds.', hold: 0.3 },
-      { text: 'Find the mode, the median and the range. Three marks.', hold: 0.4 },
-      { text: 'Pause the video now, and work it out.', hold: 5.0 },
-      'Ready? The mode: sixty-three appears three times. Sixty-three seconds.',
-      'The median: fourteen values, so the seventh and the eighth.',
-      {
-        text: 'The seventh is fifty-nine and the eighth is sixty-one. Half way between is sixty.',
-        hold: 0.4,
-      },
-      { text: 'The range: seventy-four take away forty-five is twenty-nine seconds.', hold: 0.4 },
-      { text: 'One mark each, and always with the units.', hold: 0.8 },
-    ],
     draw(t, S) {
-      const tShows = S.said('The diagram shows'),
-        tKey = S.said('Key: five'),
-        tFind = S.said('Find the mode'),
+      const tKey = S.said('The key says'),
+        q = ['Part A', 'Part B', 'Part C', 'Part D'].map((p) => S.said(p)),
         tPause = S.said('Pause the video'),
-        tReady = S.said('Ready?'),
-        tMed = S.said('The median:'),
-        t7 = S.said('The seventh'),
-        tHalf = S.said('Half way between'),
-        tRange = S.said('The range:'),
-        tEach = S.said('One mark each');
-      const DG = { x: 160, y: 300, rh: 104, size: 80, sw: 100, cw: 88, w: 700 };
-      let s = Board.board(t, { label: 'Exam style' });
-      if (t > tShows) {
-        const k = Work.fadeIn(t, tShows);
-        s += `<g opacity="${k.toFixed(3)}">${HUD.T(88, 160, '5', { anchor: 'start', size: 54 })}${HUD.T(150, 160, 'Time to finish a game level (seconds)', { anchor: 'start', fam: 'Inter', weight: 500, size: 44 })}</g>`;
-      }
-      s += SL.diagram(t, {
-        ...DG,
-        rows: G.rows,
-        at: { frame: tShows + 0.5 },
-        leafAt: (r, i) => tShows + 1.1 + r * 0.3 + i * 0.08,
-        key: { a: tKey, size: 38, dy: -20, text: 'Key: 5 | 2 means 52 seconds' },
-        ring: [
-          ...[1, 2, 3].map((i) => ({ r: 2, i, a: tReady + 1.0 + i * 0.25, col: Work.BRASS_D })),
-          { r: 1, i: 4, a: t7 + 0.3, col: Work.SKY_D },
-          { r: 2, i: 0, a: t7 + 1.6, col: Work.SKY_D },
-          { r: 0, i: 0, a: tRange + 0.6, col: Work.RED_D },
-          { r: 3, i: 1, a: tRange + 1.0, col: Work.RED_D },
-        ],
-        count: { a: tMed + 0.6, d: 0.15, upto: 8, size: 34 },
-      });
-      const part = (a, y, txt, mk) =>
-        t < a
-          ? ''
-          : `<g opacity="${Work.fadeIn(t, a).toFixed(3)}">${HUD.T(160, y, txt, { anchor: 'start', fam: 'Inter', weight: 500, size: 40 })}${HUD.T(760, y, mk, { anchor: 'end', fam: 'Inter', weight: 500, size: 36, fill: Work.INK2 })}</g>`;
-      s += part(tFind, 800, '(a) the mode', '[1]');
-      s += part(tFind + 0.6, 854, '(b) the median', '[1]');
-      s += part(tFind + 1.2, 908, '(c) the range', '[1]');
-      s += HUD.timedPill(t, 1320, 300, 'Your turn', 0.4, {
-        tone: 'dark',
-        size: 56,
-        out: tPause - 0.3,
-      });
-      s += HUD.pauseCard(t, tPause, S.lines[4].end - tPause, 1320, 420);
-      s += HUD.card(t, {
-        a: tReady + 0.4,
-        x: 880,
-        y: 190,
-        w: 960,
-        title: 'Answer',
-        rows: [
-          {
-            a: tReady + 1.8,
-            segs: [
-              ['(a)  ', HUD.C.muted],
-              ['Mode = 63 s', HUD.C.white],
-            ],
-            size: 52,
-          },
-          {
-            a: tHalf,
-            segs: [
-              ['(b)  ', HUD.C.muted],
-              ['(59 + 61) ÷ 2 = 60 s', HUD.C.white],
-            ],
-            size: 52,
-          },
-          {
-            a: tRange + 1.4,
-            segs: [
-              ['(c)  ', HUD.C.muted],
-              ['74 − 45 = 29 s', HUD.C.white],
-            ],
-            size: 52,
-          },
-          { a: tEach + 0.6, segs: [['Three marks, with the units', HUD.C.successInk]], size: 44 },
-        ],
-      });
-      s += Board.kid(
-        t,
-        'ahmed',
-        { ...Cast.pose('think'), face: 'thinking', turn: -20 },
-        { x: 1790, a: tPause, out: tReady },
+        tReady = S.said('Ready'),
+        r = ['Part A', 'Part B', 'Part C', 'Part D'].map((p) => S.said(p, tReady)),
+        t3 = S.said('the leaf three', tReady),
+        a1 = S.said('The mode is', tReady),
+        t78 = S.said('so we need', tReady),
+        t59 = S.said('Fifty-nine', tReady),
+        t61 = S.said('and sixty-one', tReady),
+        a2 = S.said('Half way', tReady),
+        t74 = S.said('Seventy-four take', tReady),
+        t41 = S.said('forty-one is', tReady),
+        a3 = S.said('is thirty-three', tReady),
+        c1 = S.said('Sixty-one three', tReady),
+        c2 = S.said('three sixty-threes', tReady),
+        c3 = ['seventy seventy-two', 'seventy-two', 'seventy-four Seven'].map((p) => S.said(p, c2)),
+        a4 = S.said('Seven students', tReady),
+        tUnit = S.said("Don't forget", tReady);
+      let s = Board.board(t);
+      s += HUD.timedPill(t, 960, 200, 'Your turn', 0.8, { tone: 'dark', size: 90, out: 2 });
+      const mark = (rr, c) => {
+        const n = place(rr, c),
+          v = ROWS[rr][c];
+        if (t < r[0]) return null;
+        if (t < r[1]) return t > t3 && rr === 2 && v === 3 ? '#F6DC98' : null;
+        if (t < r[2])
+          return (n === 7 && t > t59) || (n === 8 && t > t61)
+            ? '#F6DC98'
+            : n < 7 && t > t78
+              ? '#E8EEF5'
+              : n > 8 && t > t78
+                ? '#E8EEF5'
+                : null;
+        if (t < r[3]) return (n === 14 && t > t74) || (n === 1 && t > t41) ? '#F6DC98' : null;
+        const at = n === 8 ? c1 : n < 12 && n > 8 ? c2 : n >= 12 ? c3[n - 12] : null;
+        return at && t > at ? '#BFE8D8' : null;
+      };
+      s += g(
+        W.fadeIn(t, 2.2),
+        HUD.T(560, 120, 'Time to type a message', { size: 56 }) +
+          HUD.T(560, 180, 'in seconds', { size: 40, fam: 'Inter', weight: 500, fill: W.INK2 }) +
+          StemLeaf({ x: X, y: Y, rh: RH, stems: STEMS, rows: ROWS, mark }),
       );
-      s += Board.kid(
-        t,
-        'talia',
-        { ...Cast.pose('thumbsUp'), face: 'happy', turn: -20 },
-        { x: 1790, a: tEach },
-      );
+      s += StemLeaf.key(t, tKey, 130, 830, 'Key: 4 | 1 means 41 seconds', 50);
+      const TXT = [
+        'Find the mode.',
+        'Find the median.',
+        'Find the range.',
+        'How many took more than 60 s?',
+      ];
+      const ANS = ['63 seconds', '60 seconds', '74 − 41 = 33 seconds', '7 students'],
+        AT = [a1, a2, a3, a4];
+      TXT.forEach((x, i) => {
+        const y = 60 + i * 216,
+          on = t > r[i] && t < (r[i + 1] ?? 99);
+        s += g(
+          W.fadeIn(t, q[i]),
+          `<rect x="1080" y="${y}" width="770" height="196" rx="24" fill="${on ? '#FBF4E6' : '#F5F7FA'}" stroke="${on ? W.BRASS_D : W.LINE}" stroke-width="5"/>` +
+            HUD.T(1132, y + 74, 'ABCD'[i], { size: 62, fill: W.BRASS_D }) +
+            HUD.T(1826, y + 62, '[1]', {
+              size: 34,
+              fam: 'Inter',
+              weight: 500,
+              fill: W.INK2,
+              anchor: 'end',
+            }) +
+            HUD.T(1180, y + 70, x, { size: 36, fam: 'Inter', weight: 500, anchor: 'start' }) +
+            HUD.timedPill(t, 1465, y + 140, ANS[i], AT[i], { tone: 'green', size: 50 }),
+        );
+      });
+      s += HUD.timedPill(t, 1465, 60 + 216 + 140, '7th: 59   8th: 61', t59, {
+        tone: 'sky',
+        size: 46,
+        out: a2 - 0.1,
+      });
+      s += HUD.timedPill(t, 850, 236, 'write the unit: seconds', tUnit, { tone: 'red', size: 40 });
+      s += `<g transform="translate(915 640) scale(0.6)">${HUD.pauseCard(t, tPause + 0.5, tReady - tPause - 1.1, 0, 0)}</g>`;
+      s += Board.kid(t, 'talia', by(t, [[0, P('wave', 'happy', 0)]]), {
+        x: 960,
+        a: 0.6,
+        out: 2,
+        h: 480,
+      });
       return s;
     },
   });

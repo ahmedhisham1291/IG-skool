@@ -1,9 +1,10 @@
-# Stem-and-leaf diagrams
+# Stem-and-leaf diagrams: build and read
 
-One-topic lesson L8-16.3a (docs/adr/0112): Draw and read an ordered stem-and-leaf diagram.
+One-topic lesson L8-16.3a (docs/adr/0112): Build an ordered stem-and-leaf diagram, and read the mode, median and range from it.
 
 - Notes: a revision card, and 3 common mistakes.
-- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 23 written for it; moved in: `rd15-stem-key` (moved from `16-9-representing-data`).
+- Quiz: 10 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 30 questions, all
+  written for it. The question with a decimal key left: decimal keys are in the next book.
 - Chapter exam: 4 bank questions of this lesson in 2 slots of the chapter's `unit-test.json` (3 written for it; kept: `rd46-stem-leaf-median` (moved from `16-9-representing-data`)).
 - Video: `video-rich/`, the rich 2D Stem-and-leaf diagrams video in the cast's natural motion and the Year 8
   tone (Ahmed, Talia and Yassir: `Cast.choose(190, 3)`), rendered by `tooling/rich-video` from its kept
@@ -11,6 +12,7 @@ One-topic lesson L8-16.3a (docs/adr/0112): Draw and read an ordered stem-and-lea
   the page stops if one changes. All script, drawings and animation are our own work; fonts
   Jost and Inter (SIL Open Font License 1.1) from npm; the voice is one take in the owner's
   designed voice, recorded on his account.
-- No lab yet.
+- Lab: "Paper planes on hooks" (`lab.src.html`, built by `tooling/labs/kit.mjs`): hang the cards,
+  order the leaves, the key, mode, median and range, four challenges and the hidden clock.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

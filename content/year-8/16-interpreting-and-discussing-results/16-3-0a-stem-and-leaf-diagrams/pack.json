@@ -2,9 +2,9 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Stem-and-leaf diagrams",
-    "summary": "Draw and read an ordered stem-and-leaf diagram.",
-    "notes_md": "## Remember\n\nA **stem-and-leaf diagram** shows every value in order of size. The **key** says how to read it: ${2 \\mid 3}$ means $23$.\n\n## Key points\n\n- Write the leaves from smallest to largest.\n- Keep the leaves lined up in columns.\n- Always write a key.\n- Read the mode, median and range from the ordered diagram.\n\n## Example\n\n${1 \\mid 4\\ 6\\ 6}$ and ${2 \\mid 0\\ 5}$, with key ${1 \\mid 4}$ means $14$.\n\nValues: $14$, $16$, $16$, $20$, $25$. Median $16$; range ${25 - 14 = 11}$.\n\n## Watch out\n\nA leaf is only the last digit: with the key, ${3 \\mid 8}$ is $38$, not $8$.",
+    "title": "Stem-and-leaf diagrams: build and read",
+    "summary": "Build an ordered stem-and-leaf diagram, and read the mode, median and range from it.",
+    "notes_md": "## Remember\n\nA **stem-and-leaf diagram** keeps every value, in order of size. The **stem** is the tens and the **leaf** is the units.\n\n## Key points\n\n- Write the leaves from smallest to largest, in straight columns.\n- A value that comes twice has two leaves. A value with no tens has stem $0$.\n- Always write a key: ${2 \\mid 3}$ means $23$.\n- Then read the mode, the median and the range.\n\n## Example\n\n${1 \\mid 4\\ 6\\ 6}$ and ${2 \\mid 0\\ 5}$, with key ${1 \\mid 4}$ means $14$.\n\nValues: $14$, $16$, $16$, $20$, $25$. Mode $16$; median $16$; range ${25 - 14 = 11}$.\n\n## Watch out\n\nA leaf without its stem means nothing: ${3 \\mid 8}$ is $38$, not $8$.",
     "mistakes": [
       {
         "wrong_md": "${3 \\mid 4\\ 1\\ 1}$ in an ordered diagram.",
@@ -24,19 +24,6 @@
     ]
   },
   "questions": [
-    {
-      "ref": "rd15-stem-key",
-      "type": "numeric",
-      "stem_md": "In a stem-and-leaf diagram of the masses of some puppies, the key says $4 \\mid 6$ means $4.6$ kg. What mass does $3 \\mid 8$ show, in kg?",
-      "answer_key": {
-        "value": 3.8,
-        "units": ["kg"]
-      },
-      "solution_md": "The key shows the stem is the whole kilograms and the leaf the tenths, so $3 \\mid 8$ means $3.8$ kg. Reading it as $38$ ignores the key.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "stem-and-leaf", "key"]
-    },
     {
       "ref": "sl01-key-jump",
       "type": "numeric",
@@ -62,6 +49,199 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "key", "stem-and-leaf"]
+    },
+    {
+      "ref": "sr01-key-zero",
+      "type": "numeric",
+      "stem_md": "In a stem-and-leaf diagram of quiz points, the key says $4 \\mid 1$ means $41$ points. What does $0 \\mid 6$ show, in points?",
+      "answer_key": {
+        "value": 6,
+        "units": ["points"]
+      },
+      "solution_md": "The stem is the tens and the leaf is the units. The stem $0$ means no tens, so $0 \\mid 6$ is **$6$** points.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "key", "stem-and-leaf"]
+    },
+    {
+      "ref": "sr02-split-value",
+      "type": "mcq",
+      "stem_md": "You put the value $58$ in a stem-and-leaf diagram. The stems are the tens. What do you write?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Stem $8$, leaf $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "Stem $5$, leaf $8$"
+        },
+        {
+          "id": "c",
+          "text_md": "Stem $50$, leaf $58$"
+        },
+        {
+          "id": "d",
+          "text_md": "Stem $0$, leaf $58$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$58$ has $5$ tens and $8$ units. The tens are the **stem** and the units are the **leaf**: $5 \\mid 8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sr03-one-digit",
+      "type": "mcq",
+      "stem_md": "Hussein scored $9$ points. The other scores have two digits. The stems are the tens. Where does his score go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Stem $0$, leaf $9$"
+        },
+        {
+          "id": "b",
+          "text_md": "Stem $9$, leaf $0$"
+        },
+        {
+          "id": "c",
+          "text_md": "Stem $1$, leaf $9$"
+        },
+        {
+          "id": "d",
+          "text_md": "It cannot go in the diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$9$ has no tens, so its stem is $0$ and its leaf is $9$: $0 \\mid 9$. Every value has a place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl03-needs-key",
+      "type": "mcq",
+      "stem_md": "Nadeen draws a stem-and-leaf diagram of the masses of some parcels. One row is $2 \\mid 3\\ 5\\ 8$. What must she add so that a reader knows whether $2 \\mid 3$ means $23$ kg or $230$ kg?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A title"
+        },
+        {
+          "id": "b",
+          "text_md": "A key"
+        },
+        {
+          "id": "c",
+          "text_md": "More rows"
+        },
+        {
+          "id": "d",
+          "text_md": "A tally column"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A **key** such as \"$2 \\mid 3$ means $23$ kg\" tells the reader how to read every stem and leaf. A title says what the data is, but not how big the values are.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "key", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl20-order-3",
+      "type": "mcq",
+      "stem_md": "In an unordered stem-and-leaf diagram, one row is $3 \\mid 8\\ 1\\ 6\\ 1\\ 4$. What is this row in the ordered diagram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3 \\mid 1\\ 4\\ 6\\ 8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3 \\mid 1\\ 1\\ 4\\ 6\\ 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3 \\mid 1\\ 6\\ 1\\ 4\\ 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3 \\mid 8\\ 6\\ 4\\ 1\\ 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "\"Ordered\" means the leaves go from the **smallest to the largest**, and every leaf stays: a value that appears twice keeps both leaves.\n\nSo the row is $3 \\mid 1\\ 1\\ 4\\ 6\\ 8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl21-order-5",
+      "type": "mcq",
+      "stem_md": "In an unordered stem-and-leaf diagram, one row is $5 \\mid 9\\ 0\\ 3\\ 7\\ 3$. What is this row in the ordered diagram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5 \\mid 0\\ 3\\ 7\\ 3\\ 9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 \\mid 9\\ 7\\ 3\\ 3\\ 0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5 \\mid 0\\ 3\\ 7\\ 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 \\mid 0\\ 3\\ 3\\ 7\\ 9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "\"Ordered\" means the leaves go from the **smallest to the largest**, and every leaf stays: a value that appears twice keeps both leaves.\n\nSo the row is $5 \\mid 0\\ 3\\ 3\\ 7\\ 9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sl22-order-2",
+      "type": "mcq",
+      "stem_md": "In an unordered stem-and-leaf diagram, one row is $2 \\mid 6\\ 2\\ 9\\ 0\\ 5\\ 2$. What is this row in the ordered diagram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 \\mid 9\\ 6\\ 5\\ 2\\ 2\\ 0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2 \\mid 0\\ 2\\ 5\\ 6\\ 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2 \\mid 0\\ 2\\ 2\\ 5\\ 6\\ 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\mid 2\\ 9\\ 0\\ 5\\ 2\\ 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "\"Ordered\" means the leaves go from the **smallest to the largest**, and every leaf stays: a value that appears twice keeps both leaves.\n\nSo the row is $2 \\mid 0\\ 2\\ 2\\ 5\\ 6\\ 9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
     },
     {
       "ref": "sl23-why-ordered",
@@ -94,36 +274,6 @@
       "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
     },
     {
-      "ref": "sl03-needs-key",
-      "type": "mcq",
-      "stem_md": "Amr draws a stem-and-leaf diagram of the masses of some parcels. One row is $2 \\mid 3\\ 5\\ 8$. What must he add so that a reader knows whether $2 \\mid 3$ means $23$ kg, $2.3$ kg or $230$ kg?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A title"
-        },
-        {
-          "id": "b",
-          "text_md": "A key"
-        },
-        {
-          "id": "c",
-          "text_md": "More rows"
-        },
-        {
-          "id": "d",
-          "text_md": "A tally column"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A **key** such as \"$2 \\mid 3$ means $2.3$ kg\" tells the reader how to read every stem and leaf. A title says what the data is, but not where the decimal point goes.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "key", "stem-and-leaf"]
-    },
-    {
       "ref": "sl04-why-in-line",
       "type": "mcq",
       "stem_md": "Why should the leaves of a stem-and-leaf diagram be kept in line, in columns, with the same space for each leaf?",
@@ -152,6 +302,36 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sr04-build-row",
+      "type": "mcq",
+      "stem_md": "Rehab counts the birds in the park on seven days:\n\n$34,\\ 27,\\ 41,\\ 22,\\ 36,\\ 27,\\ 30$\n\nWhat is the row with stem $2$ in the **ordered** diagram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 \\mid 2\\ 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2 \\mid 7\\ 2\\ 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2 \\mid 7\\ 7\\ 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\mid 2\\ 7\\ 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The values with $2$ tens are $27$, $22$ and $27$. Write the smallest leaf first, and write the $7$ **twice**, because $27$ comes twice: $2 \\mid 2\\ 7\\ 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "drawing charts", "stem-and-leaf"]
     },
     {
       "ref": "sl05-count-a",
@@ -350,94 +530,77 @@
       "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf"]
     },
     {
-      "ref": "sl20-order-3",
+      "ref": "sr05-leaf-alone",
       "type": "mcq",
-      "stem_md": "In an unordered stem-and-leaf diagram, one row is $3 \\mid 8\\ 1\\ 6\\ 1\\ 4$. What is this row in the ordered diagram?",
+      "stem_md": "The diagram shows the points of ten players:\n\n- $1 \\mid 4\\ 7\\ 7$\n- $2 \\mid 3\\ 7$\n- $3 \\mid 1\\ 7\\ 7\\ 7$\n- $4 \\mid 5$\n- Key: $2 \\mid 3$ means $23$ points\n\nTalia says: \"The leaf $7$ comes six times, so the mode is $7$.\" What is right?",
       "options": [
         {
           "id": "a",
-          "text_md": "$3 \\mid 1\\ 4\\ 6\\ 8$"
+          "text_md": "The mode is $7$ points."
         },
         {
           "id": "b",
-          "text_md": "$3 \\mid 1\\ 1\\ 4\\ 6\\ 8$"
+          "text_md": "The mode is $17$ points."
         },
         {
           "id": "c",
-          "text_md": "$3 \\mid 1\\ 6\\ 1\\ 4\\ 8$"
+          "text_md": "The mode is $37$ points."
         },
         {
           "id": "d",
-          "text_md": "$3 \\mid 8\\ 6\\ 4\\ 1\\ 1$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "\"Ordered\" means the leaves go from the **smallest to the largest**, and every leaf stays: a value that appears twice keeps both leaves.\n\nSo the row is $3 \\mid 1\\ 1\\ 4\\ 6\\ 8$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
-    },
-    {
-      "ref": "sl21-order-5",
-      "type": "mcq",
-      "stem_md": "In an unordered stem-and-leaf diagram, one row is $5 \\mid 9\\ 0\\ 3\\ 7\\ 3$. What is this row in the ordered diagram?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$5 \\mid 0\\ 3\\ 7\\ 3\\ 9$"
-        },
-        {
-          "id": "b",
-          "text_md": "$5 \\mid 9\\ 7\\ 3\\ 3\\ 0$"
-        },
-        {
-          "id": "c",
-          "text_md": "$5 \\mid 0\\ 3\\ 7\\ 9$"
-        },
-        {
-          "id": "d",
-          "text_md": "$5 \\mid 0\\ 3\\ 3\\ 7\\ 9$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      },
-      "solution_md": "\"Ordered\" means the leaves go from the **smallest to the largest**, and every leaf stays: a value that appears twice keeps both leaves.\n\nSo the row is $5 \\mid 0\\ 3\\ 3\\ 7\\ 9$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
-    },
-    {
-      "ref": "sl22-order-2",
-      "type": "mcq",
-      "stem_md": "In an unordered stem-and-leaf diagram, one row is $2 \\mid 6\\ 2\\ 9\\ 0\\ 5\\ 2$. What is this row in the ordered diagram?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$2 \\mid 9\\ 6\\ 5\\ 2\\ 2\\ 0$"
-        },
-        {
-          "id": "b",
-          "text_md": "$2 \\mid 0\\ 2\\ 5\\ 6\\ 9$"
-        },
-        {
-          "id": "c",
-          "text_md": "$2 \\mid 0\\ 2\\ 2\\ 5\\ 6\\ 9$"
-        },
-        {
-          "id": "d",
-          "text_md": "$2 \\mid 2\\ 9\\ 0\\ 5\\ 2\\ 6$"
+          "text_md": "There is no mode."
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "\"Ordered\" means the leaves go from the **smallest to the largest**, and every leaf stays: a value that appears twice keeps both leaves.\n\nSo the row is $2 \\mid 0\\ 2\\ 2\\ 5\\ 6\\ 9$.",
+      "solution_md": "The six leaves $7$ are on different stems: $17$ comes $2$ times, $27$ once and $37$ **three** times. A leaf without its stem means nothing. The mode is **$37$** points.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+      "tags": ["level-2", "reasoning", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sr06-lost-leaf",
+      "type": "mcq",
+      "stem_md": "Mohamed writes the values $35,\\ 26,\\ 42,\\ 31,\\ 35$ in a diagram:\n\n- $2 \\mid 6$\n- $3 \\mid 1\\ 5$\n- $4 \\mid 2$\n- Key: $2 \\mid 6$ means $26$\n\nWhat is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The leaves are not in order."
+        },
+        {
+          "id": "b",
+          "text_md": "One leaf is missing: $35$ comes twice."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no key."
+        },
+        {
+          "id": "d",
+          "text_md": "The stem $3$ must be written twice."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "There are $5$ values, but only $4$ leaves. $35$ comes twice, so its leaf is written twice: $3 \\mid 1\\ 5\\ 5$. Count the leaves to check.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sr07-less-than",
+      "type": "numeric",
+      "stem_md": "The diagram shows how many minutes some students walk to school:\n\n- $0 \\mid 8$\n- $1 \\mid 2\\ 5$\n- $2 \\mid 1\\ 4\\ 6$\n- $3 \\mid 3\\ 8$\n- $4 \\mid 0$\n- Key: $1 \\mid 2$ means $12$ minutes\n\nHow many students walk for **less than** $25$ minutes?",
+      "answer_key": {
+        "value": 5,
+        "units": ["students", "student"]
+      },
+      "solution_md": "Read each leaf with its stem: $8$, $12$, $15$, $21$, $24$ are less than $25$. That is **$5$** students. $26$ is in the same row as $24$, but it is more than $25$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reading charts", "stem-and-leaf"]
     },
     {
       "ref": "rd46-stem-leaf-median",
@@ -494,12 +657,8 @@
     }
   ],
   "quiz": {
-    "title": "Stem-and-leaf diagrams: quiz",
+    "title": "Stem-and-leaf diagrams: build and read: quiz",
     "questions": [
-      {
-        "ref": "rd15-stem-key",
-        "slot": 1
-      },
       {
         "ref": "sl01-key-jump",
         "slot": 1
@@ -509,7 +668,15 @@
         "slot": 1
       },
       {
-        "ref": "sl23-why-ordered",
+        "ref": "sr01-key-zero",
+        "slot": 1
+      },
+      {
+        "ref": "sr02-split-value",
+        "slot": 2
+      },
+      {
+        "ref": "sr03-one-digit",
         "slot": 2
       },
       {
@@ -517,80 +684,100 @@
         "slot": 2
       },
       {
-        "ref": "sl04-why-in-line",
-        "slot": 2
-      },
-      {
-        "ref": "sl05-count-a",
-        "slot": 3
-      },
-      {
-        "ref": "sl06-count-b",
-        "slot": 3
-      },
-      {
-        "ref": "sl07-count-c",
-        "slot": 3
-      },
-      {
-        "ref": "sl08-mode-a",
-        "slot": 4
-      },
-      {
-        "ref": "sl09-mode-b",
-        "slot": 4
-      },
-      {
-        "ref": "sl10-mode-c",
-        "slot": 4
-      },
-      {
-        "ref": "sl11-median-a",
-        "slot": 5
-      },
-      {
-        "ref": "sl12-median-b",
-        "slot": 5
-      },
-      {
-        "ref": "sl13-median-c",
-        "slot": 5
-      },
-      {
-        "ref": "sl14-range-a",
-        "slot": 6
-      },
-      {
-        "ref": "sl15-range-b",
-        "slot": 6
-      },
-      {
-        "ref": "sl16-range-c",
-        "slot": 6
-      },
-      {
-        "ref": "sl17-over-a",
-        "slot": 7
-      },
-      {
-        "ref": "sl18-over-b",
-        "slot": 7
-      },
-      {
-        "ref": "sl19-over-c",
-        "slot": 7
-      },
-      {
         "ref": "sl20-order-3",
-        "slot": 8
+        "slot": 3
       },
       {
         "ref": "sl21-order-5",
-        "slot": 8
+        "slot": 3
       },
       {
         "ref": "sl22-order-2",
+        "slot": 3
+      },
+      {
+        "ref": "sl23-why-ordered",
+        "slot": 4
+      },
+      {
+        "ref": "sl04-why-in-line",
+        "slot": 4
+      },
+      {
+        "ref": "sr04-build-row",
+        "slot": 4
+      },
+      {
+        "ref": "sl05-count-a",
+        "slot": 5
+      },
+      {
+        "ref": "sl06-count-b",
+        "slot": 5
+      },
+      {
+        "ref": "sl07-count-c",
+        "slot": 5
+      },
+      {
+        "ref": "sl08-mode-a",
+        "slot": 6
+      },
+      {
+        "ref": "sl09-mode-b",
+        "slot": 6
+      },
+      {
+        "ref": "sl10-mode-c",
+        "slot": 6
+      },
+      {
+        "ref": "sl11-median-a",
+        "slot": 7
+      },
+      {
+        "ref": "sl12-median-b",
+        "slot": 7
+      },
+      {
+        "ref": "sl13-median-c",
+        "slot": 7
+      },
+      {
+        "ref": "sl14-range-a",
         "slot": 8
+      },
+      {
+        "ref": "sl15-range-b",
+        "slot": 8
+      },
+      {
+        "ref": "sl16-range-c",
+        "slot": 8
+      },
+      {
+        "ref": "sl17-over-a",
+        "slot": 9
+      },
+      {
+        "ref": "sl18-over-b",
+        "slot": 9
+      },
+      {
+        "ref": "sl19-over-c",
+        "slot": 9
+      },
+      {
+        "ref": "sr05-leaf-alone",
+        "slot": 10
+      },
+      {
+        "ref": "sr06-lost-leaf",
+        "slot": 10
+      },
+      {
+        "ref": "sr07-less-than",
+        "slot": 10
       }
     ]
   }

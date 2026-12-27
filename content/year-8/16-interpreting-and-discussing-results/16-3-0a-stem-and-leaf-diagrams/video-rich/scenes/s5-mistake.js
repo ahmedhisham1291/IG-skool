@@ -1,88 +1,99 @@
-// Scene 5, the common mistake: the mode read as a leaf. Quiz scores out of 50:
-// 1|8 9, 2|4 5 5, 3|0 2 5 5 5 7, 4|1 3 5. Ahmed says the mode is 5 (the leaf 5 appears six
-// times, in three rows). Read with the stem: 25 twice, 35 three times. The mode is 35.
+// Scene 5, the common mistake: a leaf alone means nothing. Six leaves are 5, but they are 15, 25, 25,
+// 35, 35 and 35. The mode is 35; nobody got 5.
 (() => {
-  const { ease, prog, mix } = K;
-  const Q = D.quiz;
-  const isFive = (r, i) => Q.rows[r].leaves[i] === 5;
+  const W = Work;
+  const { P, by, g } = St;
+  const STEMS = D.spellStems,
+    ROWS = D.rows(D.spell, STEMS);
+  const X = 240,
+    Y = 260,
+    RH = 150;
   Lesson.add({
     id: 's5',
-    lines: [
-      'Now a mistake that costs marks.',
-      'This diagram shows the scores of fourteen students in a class quiz, out of fifty.',
-      { text: 'Key: three and five means thirty-five.', hold: 0.3 },
-      {
-        text: 'The question asks for the mode. Ahmed answers in two seconds. The mode is five.',
-        hold: 0.5,
-      },
-      'He has counted leaves. The leaf five appears six times, in three different rows.',
-      { text: 'But a leaf on its own is not a value. Nobody scored five.', hold: 0.4 },
-      'Read each leaf with its stem. Twenty-five appears twice. Thirty-five appears three times.',
-      { text: 'So the mode is thirty-five.', hold: 0.4 },
-      { text: 'Talia, one. Ahmed, nil.', hold: 0.8 },
-    ],
     draw(t, S) {
-      const tShows = S.said('This diagram'),
-        tKey = S.said('Key: three'),
-        tAh = S.said('The mode is five'),
-        tCounted = S.said('He has counted'),
-        tBut = S.said('But a leaf'),
-        tRead = S.said('Read each leaf'),
-        t25 = S.said('Twenty-five appears'),
-        t35 = S.said('Thirty-five appears'),
-        tSo = S.said('So the mode'),
-        tScore = S.said('Talia, one');
-      const DG = { x: 260, y: 300, rh: 140, size: 112, sw: 124, cw: 120, w: 1000 };
-      let s = Board.board(t, {
-        label: 'Class quiz scores (out of 50)',
-        k: Work.fadeIn(t, tShows - 0.6, 0.6),
+      const tTen = S.said('Ten students'),
+        tThis = S.said('This is the diagram'),
+        tKey = S.said('Three line five'),
+        tQ = S.said('What is the mode'),
+        tY = S.said('Yassir answers'),
+        tFive = S.said('Five I can'),
+        tSix = S.said('I can see'),
+        tRight = S.said('He is right'),
+        tAre = S.said('There are six'),
+        tWho = S.said('But who got'),
+        tNob = S.said('Nobody'),
+        tDiff = S.said('Those leaves'),
+        t15 = S.said('One of them'),
+        t25 = S.said('Two of them'),
+        t35 = S.said('And three of'),
+        tSo = S.said('So the score'),
+        tMode = S.said('The mode is thirty-five'),
+        tAlone = S.said('A leaf without'),
+        tAlways = S.said('Always read');
+      let s = Board.board(t, { label: t < tTen ? 'A mistake that costs marks' : '' });
+      const five = (r, c) => ROWS[r][c] === 5;
+      const at = [t15, t25, t35];
+      const COL = ['#F6DC98', '#CDE6F7', '#BFE8D8'];
+      s += g(
+        W.fadeIn(t, tThis - 0.3),
+        StemLeaf({
+          x: X,
+          y: Y,
+          rh: RH,
+          stems: STEMS,
+          rows: ROWS,
+          hot: (r, c) => (t > tSix && t < tDiff && five(r, c) ? W.RED_D : null),
+          mark: (r, c) => {
+            if (!five(r, c)) return null;
+            if (t > tSix && t < tDiff) return '#FBEAEA';
+            if (t < tDiff) return null;
+            if (t > tSo) return r === 2 ? COL[2] : null;
+            return t > at[r] ? COL[r] : null;
+          },
+          hotStem: (r) =>
+            t > tDiff && t < tSo && r < 3 && t > at[r]
+              ? COL[r]
+              : t > tSo && r === 2
+                ? COL[2]
+                : null,
+        }),
+      );
+      s += StemLeaf.key(t, tKey, 180, 800, 'Key: 3 | 5 means 35 points', 50);
+      [15, 25, 35].forEach((v, r) => {
+        s += HUD.timedPill(
+          t,
+          1015,
+          Y + r * RH - 24,
+          `${v}${r ? `, ${r + 1} times` : ', once'}`,
+          at[r],
+          { tone: r === 2 && t > tSo ? 'green' : 'brass', size: 48 },
+        );
       });
-      const col = (r, i) => {
-        if (!isFive(r, i)) return Work.SKY_D;
-        if (t > tRead) return Q.rows[r].stem === 3 ? Work.GREEN_D : Work.INK2;
-        if (t > tCounted) return Work.RED_D;
-        return Work.SKY_D;
-      };
-      const fives = [];
-      Q.rows.forEach((row, r) => row.leaves.forEach((l, i) => l === 5 && fives.push({ r, i })));
-      s += SL.diagram(t, {
-        ...DG,
-        rows: Q.rows,
-        at: { frame: tShows + 0.4 },
-        leafAt: (r, i) => tShows + 1.0 + r * 0.25 + i * 0.07,
-        leafCol: col,
-        key: { a: tKey, size: 48, dy: -40, text: 'Key: 3 | 5 means 35' },
-        ring:
-          t < tRead
-            ? fives.map((p, k) => ({ ...p, a: tCounted + 0.8 + k * 0.25, col: Work.RED_D }))
-            : fives
-                .filter((p) => Q.rows[p.r].stem === 3)
-                .map((p) => ({ ...p, a: t35, col: Work.GREEN_D })),
-        rowMark: t > t35 ? { r: 2, a: t35, col: Work.GREEN_D } : null,
-      });
-      s += HUD.timedPill(t, 1480, 300, 'Nobody scored 5', tBut + 1.2, {
-        tone: 'red',
-        size: 44,
-        out: t25 - 0.2,
-      });
-      s += HUD.timedPill(t, 1480, 300, '25 twice, 35 three times', t25, {
-        tone: 'sky',
-        size: 40,
-        out: tSo - 0.2,
-      });
-      s += HUD.timedPill(t, 1480, 300, 'Mode = 35', tSo, { tone: 'green', size: 56 });
-      s += HUD.timedPill(t, 1480, 440, 'Talia 1 – 0 Ahmed', tScore, { tone: 'dark', size: 48 });
-      const aPose =
-        t < tBut
-          ? { ...Cast.pose('point'), face: 'smug', turn: -30 }
-          : { ...Cast.pose('shrug'), face: 'oops', turn: -25 };
-      s += Board.kid(t, 'ahmed', aPose, { x: 1790, a: tAh - 1.2, out: tRead - 0.2 });
-      s += HUD.bubble(t, tAh, 'Mode = 5', 1560, 640, 1760, 720, { size: 52, out: tRead });
-      const tPose =
-        t < tScore
-          ? { ...Kids.holding('marker'), face: 'explaining', turn: -30 }
-          : { ...Cast.pose('armsFolded'), face: 'smug', turn: -25 };
-      s += Board.kid(t, 'talia', tPose, { x: 1790, a: tRead });
+      const pill = (a, out, y, txt, tone, size = 56) =>
+        HUD.timedPill(t, 1530, y, txt, a, { tone, size, out });
+      s += pill(tTen, tThis - 0.1, 200, '10 students, a spelling test', 'dark', 44);
+      s += pill(tQ, tMode - 0.1, 140, 'What is the mode?', 'dark', 60);
+      s += HUD.bubble(t, tFive, 'Five!', 1430, 330, 1600, 560, { size: 80, out: tRight - 0.1 });
+      s += pill(tAre, tDiff - 0.1, 270, 'yes, six fives', 'brass', 52);
+      s += pill(tWho, tDiff - 0.1, 390, 'but who got 5 points?', 'red', 48);
+      s += pill(tNob, tDiff - 0.1, 510, 'Nobody!', 'red', 66);
+      s += pill(tDiff, tSo - 0.1, 270, 'different hooks', 'dark', 56);
+      s += pill(tSo, tMode - 0.1, 270, 'most often: 35', 'green', 58);
+      s += pill(tMode, tAlone - 0.1, 200, 'mode = 35, not 5', 'green', 62);
+      s += pill(tAlone, null, 170, 'a leaf alone', 'dark', 60);
+      s += pill(tAlone + 0.6, null, 285, 'means nothing', 'red', 60);
+      s += pill(tAlways, null, 410, 'stem and leaf together', 'green', 50);
+      s += Board.kid(
+        t,
+        'yassir',
+        by(t, [
+          [0, P('point', 'proud', -20)],
+          [tWho, P('think', 'thinking', -20)],
+          [tNob, P('stand', 'surprised', -20)],
+          [tMode, P('stand', 'happy', -15)],
+        ]),
+        { x: 1650, a: tY, h: 340 },
+      );
       return s;
     },
   });

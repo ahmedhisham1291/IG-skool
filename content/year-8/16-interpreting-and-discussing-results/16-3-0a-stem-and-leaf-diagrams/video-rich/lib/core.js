@@ -1,9 +1,8 @@
-// Core of the Stem-and-leaf diagrams lesson (rich look, Year 8 tone): easing, the scene list and the caption clock.
-// Every scene lists its narration lines; their times come from the reading pace (130 words a
-// minute), so a picture is timed to the words it goes with: S.said('phrase') is when the phrase
-// is read. Runs in the browser and in Node (check.mjs, captions.mjs).
+// Core of the lesson "Stem-and-leaf diagrams: build and read" (rich look, Year 8 tone): easing, the scene list and the
+// clock. Every time in a scene comes from the recorded voice (lib/voice.js, the take's own word
+// times): S.said('phrase') is when the voice starts the phrase, S.end('phrase') when it ends it,
+// so the picture follows the voice. The captions are the voice's words, chunk by chunk.
 (function (root) {
-  const WPM = 130;
   const ease = {
     io: (p) => (p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2),
     out: (p) => 1 - (1 - p) ** 3,
@@ -20,53 +19,27 @@
   // 0 before a, then a calm ease to 1 over d seconds (no overshoot or bounce: the Year 8 look).
   const pop = (t, a, d = 0.45) => (t < a ? 0 : ease.out(prog(t, a, d)));
   const fade = (t, a, d = 0.5) => ease.out(prog(t, a, d));
-  const words = (s) => s.split(/\s+/).filter(Boolean).length;
+  const norm = (w) => w.toLowerCase().replace(/[^a-z0-9'-]/g, '');
 
-  // A scene: { id, lines: [text | { text, hold, gap }], lead, tail, draw(t, S) }.
   function build(def) {
-    let t = def.lead ?? 0.8;
-    const lines = def.lines.map((l) => {
-      const o = typeof l === 'string' ? { text: l } : l;
-      const dur = Math.max(1.0, (words(o.text) * 60) / WPM + 0.08);
-      const a = t;
-      t = a + dur + (o.hold || 0) + (o.gap ?? 0.15);
-      return { text: o.text, a, b: a + dur, end: a + dur + (o.hold || 0), n: words(o.text) };
-    });
-    let dur = Math.round((t + (def.tail ?? 1.5)) * 30) / 30;
-    // With the recorded voice (lib/voice.js), each line and each sentence in it starts when the
-    // voice says it, and the scene is as long as its narration with its pauses.
     const V = root.VOICE && root.VOICE[def.id];
-    if (V) {
-      if (V.lines.length !== lines.length) throw new Error(`${def.id}: voice has other lines`);
-      V.lines.forEach((v, i) => {
-        const L = lines[i];
-        if (v.sents.map((x) => x[2]).join(' ') !== L.text)
-          throw new Error(`${def.id}: voice line ${i} differs`);
-        Object.assign(L, { a: v.a, b: v.b, end: v.end, sents: v.sents });
-      });
-      dur = V.dur;
-    }
-    // The second at which word k of line L is said: by words within its sentence.
-    const wordAt = (L, k) => {
-      if (!L.sents) return L.a + ((L.b - L.a) * k) / L.n;
-      let w0 = 0;
-      for (const [a, b, text] of L.sents) {
-        const n = words(text);
-        if (k < w0 + n) return a + ((b - a) * (k - w0)) / n;
-        w0 += n;
+    if (!V) throw new Error(`${def.id}: no voice`);
+    const words = V.words.map(([a, b, w]) => ({ a, b, w: norm(w) }));
+    // The first place, at or after `from` seconds, where the voice says the phrase.
+    const find = (phrase, from = 0) => {
+      const p = phrase.split(/\s+/).map(norm);
+      for (let i = 0; i < words.length; i++) {
+        if (words[i].a < from) continue;
+        if (p.every((w, k) => words[i + k] && words[i + k].w === w)) return [i, i + p.length - 1];
       }
-      return L.b;
+      throw new Error(`${def.id}: the voice never says "${phrase}"`);
     };
-    const said = (phrase, from = 0) => {
-      for (let i = from; i < lines.length; i++) {
-        const L = lines[i],
-          k = L.text.indexOf(phrase);
-        if (k >= 0) return wordAt(L, words(L.text.slice(0, k)));
-      }
-      throw new Error(`${def.id}: no line says "${phrase}"`);
+    const S = {
+      dur: V.dur,
+      said: (phrase, from) => words[find(phrase, from)[0]].a,
+      end: (phrase, from) => words[find(phrase, from)[1]].b,
     };
-    const line = (i) => lines[i];
-    return { ...def, lines, dur, S: { said, line, dur, lines } };
+    return { ...def, dur: V.dur, caps: V.caps, S };
   }
 
   const scenes = [];
@@ -75,7 +48,6 @@
     scenes,
     durations: () => scenes.map((s) => s.dur),
     total: () => scenes.reduce((a, s) => a + s.dur, 0),
-    // Which scene and local time a global time falls in.
     at(t) {
       let a = 0;
       for (const s of scenes) {
@@ -86,10 +58,10 @@
       return { s, t: s.dur - 1e-3, start: a - s.dur };
     },
     caption(s, t) {
-      const L = s.lines.find((l) => t >= l.a && t < l.end + (l === s.lines.at(-1) ? 1.2 : 0.25));
-      return L ? L.text : '';
+      const c = s.caps.find(([a, b]) => t >= a && t < b);
+      return c ? c[2] : '';
     },
   };
-  root.K = { ease, clamp, prog, lerp, mix, pop, fade, words, WPM };
+  root.K = { ease, clamp, prog, lerp, mix, pop, fade };
   root.Lesson = Lesson;
 })(typeof window !== 'undefined' ? window : globalThis);
