@@ -73,6 +73,28 @@ Deno.test('a quiz open when its lesson is hidden is resumed, finished and graded
   assert.equal(next.body.error?.code, 'forbidden', 'and no new one starts');
 });
 
+Deno.test(
+  'a quiz handed in after its lesson lost the video does not complete it unwatched',
+  async () => {
+    const env = setup();
+    const { attempt } = await start(env, LEARN.quiz1);
+    env.learning.videos.delete(LEARN.lesson1);
+    env.learning.hideIncomplete(LEARN.lesson1);
+    for (const q of [LEARN.qMcq, LEARN.qNum]) await answer(env, attempt.id, q, RIGHT[q]);
+    assert.equal(env.learning.attempts[0]?.status, 'submitted', 'the quiz is handed in and graded');
+    const progress = () => env.learning.progress.get(`${IDS.kid1}:${LEARN.lesson1}`);
+    assert.ok(!progress()?.completed_at, 'the lesson is not completed');
+
+    // Once the lesson is whole again, the kid completes it by watching: the quiz is not asked twice.
+    env.learning.videos.set(LEARN.lesson1, { duration_s: 10, status: 'ready' });
+    env.learning.incomplete.delete(LEARN.lesson1);
+    env.learning.accessible.add(LEARN.lesson1);
+    const watched = { lesson_id: LEARN.lesson1, ranges: [[0, 10]], position_s: 10 };
+    assert.equal((await call(saveProgress, env, KID1, watched)).status, 200);
+    assert.ok(progress()?.completed_at, 'then it is');
+  },
+);
+
 Deno.test('an exam open when its lesson is hidden is handed in with every mark', async () => {
   const env = setup();
   const { attempt } = await start(env, LEARN.exam1);

@@ -1,5 +1,5 @@
 // The real LearningStore on supabase-js with the service role.
-import { readAllRows } from '@ig-skool/shared';
+import { AppError, readAllRows } from '@ig-skool/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type {
   ImageBucket,
@@ -84,9 +84,14 @@ export class SupabaseLearningStore implements LearningStore {
     return check(res, 'assessments.quiz') as Assessment | null;
   }
 
-  async isRecap(lessonId: string): Promise<boolean> {
-    const res = await this.db.from('lessons').select('kind').eq('id', lessonId).maybeSingle();
-    return (check(res, 'lessons.kind') as { kind: string } | null)?.kind === 'recap';
+  async isCompletable(lessonId: string): Promise<boolean> {
+    const res = await this.db
+      .from('lessons')
+      .select('completable')
+      .eq('id', lessonId)
+      .maybeSingle();
+    const row = check(res, 'lessons.completable') as { completable: boolean | null } | null;
+    return row?.completable === true;
   }
 
   async listSharingExams(
@@ -245,6 +250,9 @@ export class SupabaseLearningStore implements LearningStore {
   async insertAttempt(row: NewAttempt): Promise<Attempt | null> {
     const res = await this.db.from('attempts').insert(row).select(ATTEMPT_COLUMNS).single();
     if (res.error?.code === '23505') return null;
+    // check_exam_attempt_limit(): a start timed against this one took the last attempt (adr 0070).
+    if (res.error?.code === 'IG006')
+      throw new AppError('conflict', 'No attempts left at this exam.');
     return toAttempt(check(res, 'attempts.insert') as Record<string, unknown>);
   }
 

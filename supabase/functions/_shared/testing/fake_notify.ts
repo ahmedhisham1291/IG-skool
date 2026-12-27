@@ -90,6 +90,8 @@ export class FakeNotify implements NotifyStore {
     [N.examKid1, { kid_id: IDS.kid1, title: 'Fractions exam', score: 8, max_score: 10 }],
     [N.examKid3, { kid_id: IDS.kid3, title: 'Fractions exam', score: 5, max_score: 10 }],
   ]);
+  /** Attempts at an exam whose lesson or chapter is hidden (adr 0137): told to nobody. */
+  hiddenExams = new Set<string>();
   /** Used kid sign-in codes and their kid. */
   /** The kid of a `kid_code_made` event, by its audit row. */
   adminCodes = new Map<string, string>();
@@ -203,7 +205,7 @@ export class FakeNotify implements NotifyStore {
       }
     }
     if (event.kind === 'exam_result') {
-      const x = this.exams.get(event.entity_id);
+      const x = this.hiddenExams.has(event.entity_id) ? undefined : this.exams.get(event.entity_id);
       picked = active.filter((k) => k.id === x?.kid_id).map((kid) => ({ kid, withParent: true }));
     }
     const out: Recipient[] = [];

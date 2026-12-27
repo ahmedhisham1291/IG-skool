@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(61);
+select plan(62);
 
 select tests.make_world();
 
@@ -181,7 +181,10 @@ select is(array[pg_temp.exam_open('kid1', pg_temp.id(1)), public.section_is_live
   'one incomplete lesson closes the exam; the chapter stays');
 select is_empty($$ select 1 from public.chapter_exam_bests(array[tests.uid('kid1')]) $$, 'its grade waits with it');
 select tests.authenticate_kid(tests.uid('kid1'));
-select is(pg_temp.chapters(), 'Test section, Two lessons | no exam', 'the kid sees no exam then');
+select is(pg_temp.chapters(), 'Test section, Two lessons | Chapter exam',
+  'the kid still sees the exam they have open (355)');
+select tests.authenticate_as(tests.uid('parent1'));
+select is(pg_temp.chapters(), 'Test section, Two lessons | no exam', 'the parent sees no exam then');
 select tests.clear_authentication();
 update public.lessons set lab_slug = null where id = pg_temp.id(11);
 

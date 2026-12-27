@@ -3524,6 +3524,7 @@ export type Database = {
       };
       assert_can_see_kid: { Args: { p_kid: string }; Returns: undefined };
       assert_strong_user: { Args: Record<PropertyKey, never>; Returns: string };
+      assessment_is_live: { Args: { p_assessment: string }; Returns: boolean };
       attachment_may_add: {
         Args: { p_class: string; p_kid: string; p_lesson: string; p_user: string };
         Returns: boolean;
@@ -3710,6 +3711,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      hidden_exam_attempt_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       hook_password_verification_attempt: { Args: { event: Json }; Returns: Json };
       housekeeping_if_due: { Args: Record<PropertyKey, never>; Returns: number };
       import_lesson_pack: { Args: { p_pack: Json; p_section_id: string }; Returns: string };
@@ -3985,6 +3987,7 @@ export type Database = {
           title: string;
         }[];
       };
+      my_open_assessment_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       my_session_replaced: { Args: Record<PropertyKey, never>; Returns: boolean };
       note_account_change: {
         Args: { p_data?: Json; p_kind: string; p_user: string };

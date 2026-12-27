@@ -113,6 +113,23 @@ Deno.test(
   },
 );
 
+Deno.test('send-notification: the result of a hidden chapter exam is told to nobody', async () => {
+  const env = notifySetup();
+  withTokens(env);
+  env.notify.hiddenExams.add(N.examKid1);
+  env.notify.addEvent('exam_result', N.examKid1);
+  env.notify.addEvent('exam_result', N.examKid3);
+  const stats = await run(env);
+  assert.equal(stats.events, 2);
+  assert.equal(inbox(env, IDS.kid1).length + inbox(env, IDS.parent1).length, 0);
+  assert.equal(inbox(env, IDS.kid3).length, 1, 'the other exam is announced');
+  assert.ok(!env.push.sent.some((m) => [token('kid1'), token('parent1')].includes(m.to)));
+  assert.ok(
+    env.notify.events.every((e) => e.processed),
+    'and the event is closed',
+  );
+});
+
 Deno.test('send-notification: without Expo configured the inbox still fills', async () => {
   const env = notifySetup({ push: false });
   withTokens(env);

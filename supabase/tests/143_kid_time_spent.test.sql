@@ -6,6 +6,7 @@ create extension if not exists pgtap with schema extensions;
 select plan(9);
 
 select tests.make_world();
+update public.assessments set max_attempts = 3 where id = tests.uid('exam1');
 update public.attempts set started_at = submitted_at - interval '10 minutes' where id = tests.uid('attempt1');
 
 select tests.authenticate_as(tests.uid('parent1'));

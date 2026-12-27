@@ -48,6 +48,53 @@ Deno.test('SupabaseLearningStore.listAttempts refuses a list whose count disagre
   await assert.rejects(learning.listAttempts(QUIZ, KID), /incomplete read/);
 });
 
+Deno.test(
+  'SupabaseLearningStore.insertAttempt tells an open attempt from no attempt left',
+  async () => {
+    let code = '23505';
+    const db = fakeClient(
+      () =>
+        new Response(JSON.stringify({ code, message: 'refused', details: null, hint: null }), {
+          status: code === '23505' ? 409 : 400,
+          headers: { 'content-type': 'application/json' },
+        }),
+    );
+    const learning = new SupabaseLearningStore(db);
+    const row = {
+      assessment_id: QUIZ,
+      kid_id: KID,
+      started_at: new Date(0).toISOString(),
+      deadline_at: null,
+      max_score: 1,
+      question_ids: [],
+    };
+    assert.equal(await learning.insertAttempt(row), null);
+    code = 'IG006';
+    await assert.rejects(learning.insertAttempt(row), { code: 'conflict' });
+  },
+);
+
+Deno.test(
+  'SupabaseLearningStore.isCompletable asks the computed field, not its parts',
+  async () => {
+    const asked: string[] = [];
+    const answers = [{ completable: true }, { completable: false }, null];
+    const db = fakeClient((req) => {
+      const url = new URL(req.url);
+      asked.push(`${url.pathname.split('/').at(-1)} ${url.searchParams.get('select')}`);
+      const row = answers[asked.length - 1];
+      return new Response(JSON.stringify(row ? [row] : []), {
+        headers: { 'content-type': 'application/json' },
+      });
+    });
+    const learning = new SupabaseLearningStore(db);
+    const got = [];
+    for (let i = 0; i < answers.length; i++) got.push(await learning.isCompletable(QUIZ));
+    assert.deepEqual(got, [true, false, false], 'an unknown lesson has nothing to complete');
+    assert.deepEqual(new Set(asked), new Set(['lessons completable']));
+  },
+);
+
 Deno.test('SupabaseLearningStore.listSharingExams reads every sharing exam', async () => {
   const rows = Array.from({ length: 1200 }, (_, i) => ({
     question_id: id('73000000', i % 100),

@@ -15,7 +15,7 @@ import type {
   WatchOutcome,
   WatchWrite,
 } from '../learning_ports.ts';
-import { addCapped, coveredSeconds, type WatchRange } from '@ig-skool/shared';
+import { addCapped, AppError, coveredSeconds, type WatchRange } from '@ig-skool/shared';
 import { IDS } from './fakes.ts';
 
 export const LEARN = {
@@ -199,8 +199,11 @@ export class FakeLearning implements LearningStore {
   }
   /** Lessons that are recap items (adr 0112). */
   readonly recaps = new Set<string>();
-  isRecap(lessonId: string) {
-    return Promise.resolve(this.recaps.has(lessonId));
+  async isCompletable(lessonId: string) {
+    if (this.recaps.has(lessonId) || this.incomplete.has(lessonId)) return false;
+    const video = this.videos.get(lessonId);
+    const watchable = video?.status === 'ready' && (video.duration_s ?? 0) > 0;
+    return watchable || (await this.getLessonQuiz(lessonId)) !== null;
   }
   listQuestions(assessmentId: string) {
     const rows = [...(this.links.get(assessmentId) ?? [])].sort((a, b) => a.position - b.position);
@@ -286,6 +289,13 @@ export class FakeLearning implements LearningStore {
         x.status === 'in_progress',
     );
     if (open) return Promise.resolve(null);
+    // Like check_exam_attempt_limit(): the limit holds at the insert.
+    const of = this.assessments.get(row.assessment_id);
+    const used = this.attempts.filter(
+      (x) => x.assessment_id === row.assessment_id && x.kid_id === row.kid_id,
+    ).length;
+    if (of?.kind === 'exam' && used >= (of.max_attempts ?? 0))
+      return Promise.reject(new AppError('conflict', 'No attempts left at this exam.'));
     const a: Attempt = {
       ...row,
       id: newId(),
