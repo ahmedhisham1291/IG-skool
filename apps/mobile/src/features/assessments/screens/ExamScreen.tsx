@@ -27,15 +27,19 @@ const words = strings.assessments.exam;
 export interface ExamSubmitViewProps {
   phase: Exclude<SubmitPhase, 'running'>;
   error: ErrorWords | null;
+  /** The server refused the answers for good: nothing is kept on the phone. */
+  refused: boolean;
   onRetry: () => void;
+  onBack: () => void;
 }
 
 /** While the answers are sent: by the kid, by the timer, or after a failed send. */
-export function ExamSubmitView({ phase, error, onRetry }: ExamSubmitViewProps) {
+export function ExamSubmitView({ phase, error, refused, onRetry, onBack }: ExamSubmitViewProps) {
   const timeUp = phase === 'timeUp';
   return (
     <Screen
       testID="exam-submit"
+      onBack={phase === 'failed' ? onBack : undefined}
       footer={
         <Button
           label={words.retrySubmit}
@@ -50,10 +54,10 @@ export function ExamSubmitView({ phase, error, onRetry }: ExamSubmitViewProps) {
           <Icon icon={timeUp ? TimerOff : Send} tone={timeUp ? 'danger' : 'text'} size={32} />
         </View>
         <Text variant="title" align="center">
-          {timeUp ? words.timeUp : words.submittingTitle}
+          {refused ? words.refusedTitle : timeUp ? words.timeUp : words.submittingTitle}
         </Text>
         <Text variant="bodyLarge" tone="textMuted" align="center">
-          {words.submittingBody}
+          {refused ? words.refusedBody : words.submittingBody}
         </Text>
       </View>
       {phase === 'failed' ? <Notice tone="danger" message={error ?? words.submitFailed} /> : null}
@@ -65,14 +69,17 @@ function ExamSession({ data, saved }: { data: StartedAttempt; saved: SavedExam |
   const e = useExamPlayer(data, saved);
   if (e.phase !== 'running') {
     const failure = e.submitError ? showError(e.submitError) : null;
-    const message = failure
-      ? { ...failure, message: `${failure.message} ${words.submitFailed}` }
-      : words.submitFailed;
+    const message =
+      failure && !e.refused
+        ? { ...failure, message: `${failure.message} ${words.submitFailed}` }
+        : (failure ?? words.submitFailed);
     return (
       <ExamSubmitView
         phase={e.phase}
         error={e.phase === 'failed' ? message : null}
+        refused={e.refused}
         onRetry={e.send}
+        onBack={leave}
       />
     );
   }

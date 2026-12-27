@@ -38,6 +38,8 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
   const [sheet, setSheet] = useState<ExamSheet>('none');
   const [keyboard, setKeyboard] = useState(false);
   const [failure, setFailure] = useState<AppError | null>(null);
+  /** The server refused the answers for good, so the phone keeps them no longer. */
+  const [refused, setRefused] = useState(false);
   const deliver = useDeliverSubmit();
   const sending = useRef(false);
 
@@ -77,6 +79,7 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
     }
     sending.current = false;
     setFailure(result.error);
+    setRefused(result.dropped);
     setPhase('failed');
   };
 
@@ -86,6 +89,7 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
     sending.current = true;
     setSheet('none');
     setFailure(null);
+    setRefused(false);
     setPhase(byTimer ? 'timeUp' : 'submitting');
     void queued().then((q) => deliverQueued(q, delayMs));
   };
@@ -150,6 +154,7 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
     totalMs,
     phase,
     submitError: phase === 'failed' ? failure : null,
+    refused,
     sheet,
     setSheet,
     keyboard,

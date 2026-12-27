@@ -175,6 +175,25 @@ it('sends a submission left queued when the app closed, as soon as the exam open
   expect(await queuedSubmits()).toEqual([]);
 });
 
+it('tells a refusal for good, which drops the entry, from a send that failed (D-41)', async () => {
+  submit
+    .mockRejectedValueOnce(new AppError('network'))
+    .mockRejectedValue(new AppError('forbidden'));
+  const { result } = await renderHook(() => useExamPlayer(started(600_000), null), { wrapper });
+  await act(async () => result.current.send());
+  expect(result.current.refused).toBe(false);
+  await wait(10_000);
+  expect(result.current.phase).toBe('failed');
+  expect(result.current.refused).toBe(true);
+  expect(await queuedSubmits()).toEqual([]);
+  submit.mockReset();
+  submit.mockRejectedValue(new AppError('unauthenticated'));
+  await act(async () => result.current.send());
+  await wait(10);
+  expect(result.current.phase).toBe('failed');
+  expect(result.current.refused).toBe(false);
+});
+
 it('keeps the answers and offers to send again when the send fails', async () => {
   submit.mockRejectedValueOnce(new AppError('unauthenticated'));
   const data = started(600_000);

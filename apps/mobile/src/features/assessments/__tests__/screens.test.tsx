@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { strings } from '@/strings';
 import { EMPTY_EXAM } from '../model/exam';
+import { ExamSubmitView } from '../screens/ExamScreen';
 import { ExamView, type ExamViewProps } from '../screens/ExamView';
 import { QuizView, type QuizViewProps } from '../screens/QuizScreen';
 import { ResultsView } from '../screens/ResultsScreen';
@@ -158,5 +159,27 @@ describe('the results screen', () => {
   it('shows a dash while there is no score', async () => {
     await show(null);
     expect(screen.getByText('–')).toBeTruthy();
+  });
+});
+
+describe('a hand-in that did not arrive (D-41)', () => {
+  const words = strings.assessments.exam;
+  const view = { error: null, onRetry: jest.fn(), onBack: jest.fn() };
+
+  it('has a way back beside Send answers, and none while it is sending', async () => {
+    const shown = await render(<ExamSubmitView {...view} phase="submitting" refused={false} />);
+    expect(screen.queryByRole('button', { name: strings.kit.back })).toBeNull();
+    await shown.rerender(<ExamSubmitView {...view} phase="failed" refused={false} />);
+    expect(screen.getByText(words.submittingBody)).toBeTruthy();
+    expect(screen.getByRole('button', { name: words.retrySubmit })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: strings.kit.back }));
+    expect(view.onBack).toHaveBeenCalled();
+  });
+
+  it('never says that refused answers are saved on the phone', async () => {
+    const error = strings.errors.forbidden;
+    await render(<ExamSubmitView {...view} phase="failed" refused error={error} />);
+    expect(screen.getByText(words.refusedTitle)).toBeTruthy();
+    expect(screen.queryByText(/are saved on this phone/)).toBeNull();
   });
 });

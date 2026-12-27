@@ -5,7 +5,9 @@ import { useRouter } from 'expo-router';
 import { ChartLine, ListChecks } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
+  countsText,
   learnRoutes,
+  sectionCounts,
   useOutline,
   type Outline,
   type OutlineBook,
@@ -61,11 +63,13 @@ function Failed({ state, onRetry }: { state: ViewState<unknown>; onRetry: () => 
 /**
  * The section's share of lessons done, then its grade once: the chapter grade is the best chapter
  * exam (docs/adr/0112), so a section with its exam says it on the exam line ("Chapter exam: 80%"),
- * and only a section without one carries a grade on the first line.
+ * and only a section without one carries a grade on the first line. One with nothing to complete,
+ * recap videos only for example, says what it holds, in the words of the Learn page.
  */
 function sectionLines(s: OutlineSection): string[] {
   const words = strings.progress;
   const pct = (value: number | null) => (value === null ? null : formatPercent(value));
+  if (s.lessonsTotal === 0) return [countsText(sectionCounts(s))];
   if (!s.unitTest)
     return [words.sectionSubtitle(s.lessonsCompleted, s.lessonsTotal, pct(s.avgGradePct))];
   return [
@@ -89,11 +93,13 @@ function SectionGrades({ books, onOpen }: { books: OutlineBook[]; onOpen: (id: s
                 title={title}
                 subtitle={sectionLines(s)}
                 trailing={
-                  <Arc
-                    progress={s.lessonsCompleted / Math.max(1, s.lessonsTotal)}
-                    size={32}
-                    accessibilityLabel={words.sectionArc(title)}
-                  />
+                  s.lessonsTotal === 0 ? undefined : (
+                    <Arc
+                      progress={s.lessonsCompleted / s.lessonsTotal}
+                      size={32}
+                      accessibilityLabel={words.sectionArc(title)}
+                    />
+                  )
                 }
                 onPress={() => onOpen(s.id)}
                 last={i === book.sections.length - 1}

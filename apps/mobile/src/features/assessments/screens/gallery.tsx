@@ -89,6 +89,8 @@ const exam: ExamViewProps = {
 const intro = { onStart: noop, starting: false, onSeeResults: noop, onBack: noop };
 const results = { onReview: noop, onDone: noop, animate: false };
 
+const submit = { refused: false, onRetry: noop, onBack: noop };
+
 export const assessmentsGallery: GalleryEntry[] = [
   {
     id: 'quiz-choice',
@@ -263,7 +265,7 @@ export const assessmentsGallery: GalleryEntry[] = [
     id: 'exam-time-up',
     title: 'Exam, time is up',
     group: g,
-    render: () => <ExamSubmitView phase="timeUp" error={null} onRetry={noop} />,
+    render: () => <ExamSubmitView phase="timeUp" error={null} {...submit} />,
   },
   {
     id: 'exam-submit-failed',
@@ -273,8 +275,16 @@ export const assessmentsGallery: GalleryEntry[] = [
       <ExamSubmitView
         phase="failed"
         error={`${strings.errors.network} ${strings.assessments.exam.submitFailed}`}
-        onRetry={noop}
+        {...submit}
       />
+    ),
+  },
+  {
+    id: 'exam-submit-refused',
+    title: 'Exam, the answers were refused',
+    group: g,
+    render: () => (
+      <ExamSubmitView phase="failed" error={strings.errors.forbidden} {...submit} refused />
     ),
   },
   {

@@ -428,6 +428,9 @@ export const strings = {
       submitFailed:
         'Your answers are saved on this phone. They are sent by themselves when the app opens again, or send them now.',
       retrySubmit: 'Send answers',
+      refusedTitle: 'Your exam was not handed in',
+      refusedBody:
+        'These answers were not accepted, and they are no longer saved on this phone. You can send them once more from here.',
     },
     results: {
       quizTitle: 'Quiz complete',
@@ -806,6 +809,8 @@ export const strings = {
       },
       more: 'Show more',
       section: (done: number, total: number) => `${done} of ${total}`,
+      /** A chapter or book with recap videos only, or with lessons that are coming soon. */
+      nothingYet: 'No lessons to finish yet',
       /** A chapter row's grade: the best of its chapter exam (docs/adr/0112). */
       chapterExam: (pct: string) => `Chapter exam ${pct}`,
       consent: {

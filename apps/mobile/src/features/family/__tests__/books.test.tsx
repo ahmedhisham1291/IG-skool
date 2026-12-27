@@ -22,4 +22,16 @@ describe("the parent's page of a child", () => {
     expect(screen.getByText('Chapter 2: Expressions, formulae and equations')).toBeTruthy();
     expect(screen.queryByText(/Number$/)).toBeNull();
   });
+
+  it('does not promise lessons in a chapter that has nothing to finish (D-41)', async () => {
+    const other = '80000000-0000-4000-8000-000000000009'; // Another child: every book is closed.
+    const none = { lessons_total: 0, lessons_completed: 0 };
+    const recaps = { ...rows[0]!, ...none, kid_id: other, book: 'Learner 7' };
+    await render(<SectionRows sections={[recaps]} onOpen={jest.fn()} />);
+    await fireEvent.press(
+      screen.getByRole('button', { name: strings.kit.disclosure.expand('Learner 7') }),
+    );
+    expect(screen.queryByText(strings.family.lesson.comingSoon)).toBeNull();
+    expect(screen.getAllByText('No lessons to finish yet')).toHaveLength(2);
+  });
 });

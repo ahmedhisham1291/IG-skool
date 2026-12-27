@@ -47,7 +47,7 @@ export function SectionRows({
             level="book"
             title={group.book}
             subtitle={
-              total === 0 ? words.lesson.comingSoon : strings.learn.outline.bookValue(done, total)
+              total === 0 ? words.kid.nothingYet : strings.learn.outline.bookValue(done, total)
             }
             open={isOpen(open, key)}
             onToggle={() => toggle(key)}
@@ -70,10 +70,11 @@ function SectionLine({
   onOpen: (sectionId: string) => void;
   last: boolean;
 }) {
-  // A chapter with only coming-soon lessons has nothing to count: no share, no arc (adr 0117).
-  const soon = section.lessons_total === 0;
-  const value = soon
-    ? words.lesson.comingSoon
+  // Recap videos only (adr 0137) or lessons that are coming soon (adr 0117): the row does not say
+  // which, so the words are true of both. Nothing to count: no share, no arc.
+  const empty = section.lessons_total === 0;
+  const value = empty
+    ? words.kid.nothingYet
     : words.kid.section(section.lessons_completed, section.lessons_total);
   const title = strings.learn.chapter(
     chapterNumber(section.section_position),
@@ -89,7 +90,7 @@ function SectionLine({
       }
       value={value}
       trailing={
-        soon ? undefined : (
+        empty ? undefined : (
           <Arc
             progress={section.completed_pct / 100}
             size={32}

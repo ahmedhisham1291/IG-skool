@@ -67,6 +67,16 @@ describe('summary', () => {
   });
 });
 
+it('names a chapter with recap videos only as Learn does, with nothing counted (D-41)', async () => {
+  const outline = sampleOutline();
+  const [book] = outline.books;
+  const only = { ...book!.sections[0]!, lessonsTotal: 0, lessonsCompleted: 0, lessonsPlanned: 0 };
+  const data = { ...outline, books: [{ ...book!, sections: [{ ...only, unitTest: null }] }] };
+  await render(<ProgressView {...props({ state: { status: 'ready', data } })} />);
+  expect(screen.getByText(strings.learn.recapsOnly)).toBeTruthy();
+  expect(screen.queryByText(/0 of 0/)).toBeNull();
+});
+
 function props(overrides: Partial<ProgressViewProps> = {}): ProgressViewProps {
   return {
     state: { status: 'ready', data: sampleOutline() },
