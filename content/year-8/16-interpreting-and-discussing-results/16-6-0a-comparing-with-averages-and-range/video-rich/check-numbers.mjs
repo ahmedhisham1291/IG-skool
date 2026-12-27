@@ -4,7 +4,10 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const ctx = { window: {} };
 vm.runInNewContext(readFileSync(new URL('./lib/data.js', import.meta.url), 'utf8'), ctx);
-for (const [name, s] of Object.entries(ctx.window.D))
+const { total, mean, range, ...D } = ctx.window.D;
+for (const name of ['hadeer', 'eslam', 'busA', 'busB']) {
+  const a = D[name];
   console.log(
-    `${name}: ${s.values.join(', ')} | total ${s.total} / ${s.n} = mean ${s.mean} | in order ${s.ordered.join(', ')} -> median ${s.median} | ${s.modeCount > 1 ? `mode ${s.modes.join(' and ')} (x${s.modeCount})` : 'no mode'} | range ${s.max} - ${s.min} = ${s.range}`,
+    `${name}: ${a.join(', ')}; total ${total(a)}, ${a.length} values, mean ${mean(a)}, range ${range(a)}`,
   );
+}
