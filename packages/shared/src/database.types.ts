@@ -4184,6 +4184,14 @@ export type Database = {
       teachers_on: { Args: Record<PropertyKey, never>; Returns: boolean };
       teaches_class: { Args: { class: string }; Returns: boolean };
       teaches_kid: { Args: { kid: string }; Returns: boolean };
+      try_email_code: {
+        Args: { p_address: string; p_code_hash: string };
+        Returns: {
+          just_locked: boolean;
+          locked_for_s: number;
+          result: string;
+        }[];
+      };
       unread_notification_count: { Args: { p_kinds?: string[] }; Returns: number };
       unregister_push_token: { Args: { p_token: string }; Returns: boolean };
       use_kid_code: { Args: { p_code: string; p_kid: string }; Returns: boolean };
