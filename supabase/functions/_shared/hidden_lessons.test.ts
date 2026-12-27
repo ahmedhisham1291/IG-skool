@@ -26,19 +26,21 @@ Deno.test('a hidden lesson: no video, no progress, no pictures, no new attempt',
   const env = setup();
   env.learning.hideIncomplete(LEARN.lesson1);
   const lesson = { lesson_id: LEARN.lesson1 };
-  const refused = [
-    [playbackToken(() => setupVideo().deps), KID1, lesson],
-    [saveProgress, KID1, { ...lesson, ranges: [[0, 10]], position_s: 10 }],
-    [imageUrl, KID1, { kind: 'lesson', ...lesson }],
-    [imageUrl, PARENT, { kind: 'lesson', ...lesson }],
-    [startAttempt, KID1, { assessment_id: LEARN.quiz1 }],
-    [startAttempt, KID1, { assessment_id: LEARN.exam1 }],
-    [startAttempt, KID1, { assessment_id: LEARN.exam1, resume_only: true }],
-  ] as const;
-  for (const [spec, token, body] of refused) {
-    const res = await call(spec, env, token, body);
-    assert.ok([403, 404].includes(res.status), `${spec.name}: ${res.status}`);
-    assert.equal(res.body.data, undefined, spec.name);
+  const play = playbackToken(() => setupVideo().deps);
+  const refused = {
+    video: () => call(play, env, KID1, lesson),
+    progress: () => call(saveProgress, env, KID1, { ...lesson, ranges: [[0, 10]], position_s: 10 }),
+    'pictures (kid)': () => call(imageUrl, env, KID1, { kind: 'lesson', ...lesson }),
+    'pictures (parent)': () => call(imageUrl, env, PARENT, { kind: 'lesson', ...lesson }),
+    quiz: () => call(startAttempt, env, KID1, { assessment_id: LEARN.quiz1 }),
+    exam: () => call(startAttempt, env, KID1, { assessment_id: LEARN.exam1 }),
+    'exam (resume)': () =>
+      call(startAttempt, env, KID1, { assessment_id: LEARN.exam1, resume_only: true }),
+  };
+  for (const [name, request] of Object.entries(refused)) {
+    const res = await request();
+    assert.ok([403, 404].includes(res.status), `${name}: ${res.status}`);
+    assert.equal(res.body.data, undefined, name);
   }
   assert.equal(env.learning.attempts.length, 0);
   assert.equal(env.learning.progress.size, 0);

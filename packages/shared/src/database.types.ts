@@ -3897,10 +3897,7 @@ export type Database = {
       lesson_is_published: { Args: { p_lesson: string }; Returns: boolean };
       lesson_missing_parts: { Args: { p_lesson: string }; Returns: string[] };
       lesson_mistakes_ok: { Args: { p: Json }; Returns: boolean };
-      lesson_open_to: {
-        Args: { lesson: string; shown: boolean; user: string };
-        Returns: boolean;
-      };
+      lesson_open_to: { Args: { lesson: string; shown: boolean; user: string }; Returns: boolean };
       lesson_progress_of_kids: {
         Args: { p_kids: string[]; p_subject?: string };
         Returns: {
