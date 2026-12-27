@@ -15,8 +15,12 @@ const chain = {
     column === 'created_at' ? Promise.resolve({ data: rows, error: null }) : chain,
   maybeSingle: async () => ({ data: row, error: null }),
 };
+const rpc = vi.fn(async (name: string, args: { p_section: string }) => ({
+  data: name === 'section_exam_is_live' && args.p_section === 'seen',
+  error: null,
+}));
 vi.mock('@/lib/supabase/server', () => ({
-  createSupabaseServerClient: async () => ({ from: () => chain }),
+  createSupabaseServerClient: async () => ({ from: () => chain, rpc }),
 }));
 
 const { getLesson, getSubjectTree, listSubjects } = await import('./queries');
@@ -140,6 +144,42 @@ describe('getSubjectTree', () => {
   });
 });
 
+describe('what kids do not see (docs/adr/0137)', () => {
+  const exam = (published: boolean) => ({
+    id: 'exam',
+    title: 'End-of-unit test',
+    kind: 'exam',
+    lesson_id: null,
+    published,
+    withdrawn_reason: null,
+    withdrawn_on: null,
+    assessment_questions: [],
+  });
+  const withExam = (id: string, sectionPublished: boolean, examPublished: boolean) => ({
+    ...unit(id, id, null, 1),
+    published: sectionPublished,
+    assessments: [exam(examPublished)],
+  });
+
+  it('asks the server which published exams are not shown, and only about those', async () => {
+    rpc.mockClear();
+    row = subject([
+      withExam('seen', true, true),
+      withExam('unseen', true, true),
+      withExam('draft-exam', true, false),
+      withExam('hidden-section', false, true),
+    ]);
+    const tree = await getSubjectTree('subject');
+    expect(tree?.sections.map((s) => [s.id, s.unitTest?.hidden])).toEqual([
+      ['seen', false],
+      ['unseen', true],
+      ['draft-exam', false],
+      ['hidden-section', false],
+    ]);
+    expect(rpc.mock.calls.map(([, args]) => args.p_section)).toEqual(['seen', 'unseen']);
+  });
+});
+
 describe('getLesson', () => {
   const lessonRow = (placements: unknown[], book: string | null) => ({
     id: 'a',
@@ -193,6 +233,13 @@ describe('getLesson', () => {
       { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9', published: true },
       { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9', published: false },
     ]);
+  });
+
+  it('brings what the lesson misses, and nothing while the rule is off', async () => {
+    row = { ...lessonRow([], null), missing_parts: ['lab'] };
+    expect((await getLesson('a'))?.missingParts).toEqual(['lab']);
+    row = { ...lessonRow([], null), missing_parts: null };
+    expect((await getLesson('a'))?.missingParts).toEqual([]);
   });
 
   it('reads a lesson of a year without books as before', async () => {

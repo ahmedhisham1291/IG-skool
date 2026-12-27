@@ -91,6 +91,23 @@ function unitTestOf(
   };
 }
 
+type Reader = Awaited<ReturnType<typeof createSupabaseServerClient>>;
+
+/**
+ * Of the sections whose exam is published, the ones whose exam kids and parents do not see yet.
+ * Asked of the server's own rule, one short call each, so the rule is not repeated here (adr 0137).
+ */
+async function hiddenExams(supabase: Reader, sectionIds: string[]): Promise<Set<string>> {
+  const answers = await Promise.all(
+    sectionIds.map(async (id) => {
+      const { data, error } = await supabase.rpc('section_exam_is_live', { p_section: id });
+      if (error) fail(error);
+      return data ? [] : [id];
+    }),
+  );
+  return new Set(answers.flat());
+}
+
 /** One subject with its sections and their lessons in order, or null when it does not exist. */
 export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const supabase = await createSupabaseServerClient();
@@ -115,6 +132,20 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const alsoIn = (placements: { section_id: string }[]): UnitRef[] =>
     units.filter((unit) => placements.some((p) => p.section_id === unit.id));
 
+  const unitTests = new Map(ordered.map((s) => [s.id, unitTestOf(s.assessments)]));
+  // In a hidden section or subject nothing is seen, and its own label says so.
+  const examsHidden = await hiddenExams(
+    supabase,
+    ordered
+      .filter((s) => data.published && s.published)
+      .map((s) => s.id)
+      .filter((id) => unitTests.get(id)?.published && !unitTests.get(id)?.withdrawn),
+  );
+  const withVisibility = (sectionId: string): SectionUnitTest | null => {
+    const test = unitTests.get(sectionId);
+    return test ? { ...test, hidden: examsHidden.has(sectionId) } : null;
+  };
+
   const sections: SectionWithLessons[] = ordered.map((section) => ({
     id: section.id,
     title: section.title,
@@ -132,7 +163,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
       hiddenFor: lesson.status === 'published' ? (lesson.missing_parts ?? []) : [],
       withdrawn: withdrawnOf(lesson),
     })),
-    unitTest: unitTestOf(section.assessments),
+    unitTest: withVisibility(section.id),
   }));
   return {
     id: data.id,
@@ -157,7 +188,7 @@ export async function getLesson(id: string): Promise<LessonDetail | null> {
   const { data, error } = await supabase
     .from('lessons')
     .select(
-      'id, title, summary, notes_md, kind, lab_slug, status, is_free, withdrawn_reason, withdrawn_on, published_at, updated_at, sections(id, title, book, published, subjects(id, title, published)), lesson_placements(sections(id, title, book, position, published)), lesson_videos(status, duration_s)',
+      'id, title, summary, notes_md, kind, lab_slug, status, is_free, withdrawn_reason, withdrawn_on, missing_parts, published_at, updated_at, sections(id, title, book, published, subjects(id, title, published)), lesson_placements(sections(id, title, book, position, published)), lesson_videos(status, duration_s)',
     )
     .eq('id', id)
     .maybeSingle();
@@ -176,6 +207,7 @@ export async function getLesson(id: string): Promise<LessonDetail | null> {
     labSlug: data.lab_slug,
     status: data.status,
     free: data.is_free,
+    missingParts: data.missing_parts ?? [],
     withdrawn: withdrawnOf(data),
     publishedAt: data.published_at,
     updatedAt: data.updated_at,

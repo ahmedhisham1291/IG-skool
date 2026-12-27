@@ -475,6 +475,9 @@ export const strings = {
       unitTest: 'Unit test',
       unitTestLine: (questions: number) =>
         `${questions} ${questions === 1 ? 'question' : 'questions'}`,
+      /** A published unit test kids and parents do not see yet (docs/adr/0137). */
+      unitTestHidden:
+        'Hidden from kids until the section has a published lesson and all of them are complete',
       unitTestOpen: (title: string) => `Open the unit test ${title}`,
     },
     lessonRow: {
@@ -2004,6 +2007,8 @@ export const strings = {
       'content-subject-book': 'Content, one book of a year with two',
       'content-lesson': 'Content, lesson editor',
       'content-lesson-placed': 'Content, a lesson also shown in another book',
+      'content-lesson-incomplete': 'Content, a published lesson that misses parts',
+      'content-preview-incomplete': 'Student preview, a lesson that misses parts',
       'content-lesson-withdrawn': 'Content, a withdrawn lesson',
       'content-preview': 'Content, student preview',
       'content-preview-card': 'Content, student preview of a revision card',

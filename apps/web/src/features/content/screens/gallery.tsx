@@ -27,6 +27,7 @@ import {
   mockLesson,
   mockCardLesson,
   mockRecapCardLesson,
+  mockIncompleteLesson,
   mockPlacedLesson,
   mockWithdrawnLesson,
   mockSubjects,
@@ -42,9 +43,11 @@ export type ContentState =
   | 'subject-book'
   | 'lesson'
   | 'lesson-placed'
+  | 'lesson-incomplete'
   | 'lesson-withdrawn'
   | 'lesson-loading'
   | 'preview'
+  | 'preview-incomplete'
   | 'preview-card'
   | 'preview-recap-card';
 
@@ -101,6 +104,17 @@ function Body({ state }: { state: ContentState }) {
           tabs={<LessonTabs lessonId={mockPlacedLesson.id} current="overview" files exam={false} />}
         />
       );
+    case 'lesson-incomplete':
+      return (
+        <LessonEditorScreen
+          lesson={mockIncompleteLesson}
+          actions={actions}
+          access={access}
+          tabs={
+            <LessonTabs lessonId={mockIncompleteLesson.id} current="overview" files exam={false} />
+          }
+        />
+      );
     case 'lesson-withdrawn':
       return (
         <LessonEditorScreen
@@ -116,6 +130,10 @@ function Body({ state }: { state: ContentState }) {
       return <LessonHubSkeleton />;
     case 'preview':
       return <LessonPreviewScreen lesson={mockLesson} signPictures={mockSignLessonImages} />;
+    case 'preview-incomplete':
+      return (
+        <LessonPreviewScreen lesson={mockIncompleteLesson} signPictures={mockSignLessonImages} />
+      );
     case 'preview-card':
       return <LessonPreviewScreen lesson={mockCardLesson} signPictures={mockSignLessonImages} />;
     case 'preview-recap-card':
@@ -185,8 +203,10 @@ export const contentGallery: GalleryEntry[] = [
   galleryEntry('content-subject-book', () => <GalleryContent state="subject-book" />),
   galleryEntry('content-lesson', () => <GalleryContent state="lesson" />),
   galleryEntry('content-lesson-placed', () => <GalleryContent state="lesson-placed" />),
+  galleryEntry('content-lesson-incomplete', () => <GalleryContent state="lesson-incomplete" />),
   galleryEntry('content-lesson-withdrawn', () => <GalleryContent state="lesson-withdrawn" />),
   galleryEntry('content-preview', () => <GalleryContent state="preview" />),
+  galleryEntry('content-preview-incomplete', () => <GalleryContent state="preview-incomplete" />),
   galleryEntry('content-preview-card', () => <GalleryContent state="preview-card" />),
   galleryEntry('content-preview-recap-card', () => <GalleryContent state="preview-recap-card" />),
   galleryEntry('lesson-loading', () => <GalleryContent state="lesson-loading" />),

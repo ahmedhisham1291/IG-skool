@@ -38,22 +38,24 @@ export function placedCount(lessons: { alsoIn: UnitRef[] }[]): number {
 
 /**
  * The units of `units` where kids see the lesson today: only when the lesson is live (published,
- * its home unit and subject published, `live`), and only the units that are published themselves.
- * A placement adds no visibility of its own (lesson_is_live, adr 0108).
+ * complete, its home unit and subject published, `live`), and only the units that are published themselves.
+ * A placement adds no visibility of its own (lesson_is_live, adr 0108, 0137).
  */
 export function visibleUnits(units: UnitRef[], live: boolean): UnitRef[] {
   return live ? units.filter((unit) => unit.published) : [];
 }
 
 /** The lessons kids see today in another unit, each with only those units (see visibleUnits). */
-export function seenElsewhere<T extends { status: string; alsoIn: UnitRef[] }>(
-  lessons: T[],
-  homeLive: boolean,
-): T[] {
+export function seenElsewhere<
+  T extends { status: string; hiddenFor?: string[]; alsoIn: UnitRef[] },
+>(lessons: T[], homeLive: boolean): T[] {
   return lessons
     .map((lesson) => ({
       ...lesson,
-      alsoIn: visibleUnits(lesson.alsoIn, homeLive && lesson.status === 'published'),
+      alsoIn: visibleUnits(
+        lesson.alsoIn,
+        homeLive && lesson.status === 'published' && !lesson.hiddenFor?.length,
+      ),
     }))
     .filter((lesson) => lesson.alsoIn.length > 0);
 }

@@ -118,17 +118,22 @@ function UnitTestRow({ test }: { test: SectionUnitTest }) {
   return (
     <div className="flex min-h-14 items-center gap-3 border-t border-line py-1.5 pr-4 pl-6 sm:gap-4">
       <span className="text-text-muted type-caption">{t.section.unitTest}</span>
-      {test.href ? (
-        <Link
-          href={test.href}
-          aria-label={t.section.unitTestOpen(test.title)}
-          className="min-w-0 flex-1 truncate text-ink type-body hover:underline hover:underline-offset-4"
-        >
-          {test.title}
-        </Link>
-      ) : (
-        <span className="min-w-0 flex-1 truncate text-ink type-body">{test.title}</span>
-      )}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {test.href ? (
+          <Link
+            href={test.href}
+            aria-label={t.section.unitTestOpen(test.title)}
+            className="truncate text-ink type-body hover:underline hover:underline-offset-4"
+          >
+            {test.title}
+          </Link>
+        ) : (
+          <span className="truncate text-ink type-body">{test.title}</span>
+        )}
+        {test.hidden ? (
+          <span className="text-text-muted type-caption">{t.section.unitTestHidden}</span>
+        ) : null}
+      </div>
       <span className="hidden text-text-muted tabular-nums type-caption sm:inline">
         {t.section.unitTestLine(test.questionCount)}
       </span>

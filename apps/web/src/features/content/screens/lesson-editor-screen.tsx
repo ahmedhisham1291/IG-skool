@@ -30,6 +30,7 @@ import { useContentAction } from '../hooks/use-content-action';
 import { useSetLessonsFree } from '../hooks/use-set-lessons-free';
 import { contentPaths } from '../model/paths';
 import { unitList, visibleUnits } from '../model/units';
+import { hiddenNote } from '../model/visibility';
 import { lessonFormSchema, type LessonForm } from '../model/schemas';
 import type { ContentActions, LessonAccess, LessonDetail, LessonStatus } from '../model/types';
 import { WithdrawnLessonScreen } from './withdrawn-lesson-screen';
@@ -161,9 +162,10 @@ function LessonEditor({ lesson, actions, tabs, access }: LessonEditorScreenProps
 
   const published = status === 'published';
   // The other units that show this lesson lose it too when it is drafted or deleted; kids see it
-  // there only while it is live and that unit is published (adr 0108).
+  // there only while it is live and that unit is published (adr 0108, 0137).
+  const hidden = hiddenNote(lesson);
   const placed = lesson.alsoIn.length > 0 ? unitList(lesson.alsoIn) : null;
-  const seenIn = visibleUnits(lesson.alsoIn, published && lesson.parentsPublished);
+  const seenIn = visibleUnits(lesson.alsoIn, published && hidden === null);
   const seen = seenIn.length > 0 ? unitList(seenIn) : null;
 
   return (
@@ -229,12 +231,8 @@ function LessonEditor({ lesson, actions, tabs, access }: LessonEditorScreenProps
           onSubmit={submit(status)}
         >
           {stale ? <StaleNotice onReload={reload} /> : null}
-          <Notice tone={published && lesson.parentsPublished ? 'success' : 'info'}>
-            {published
-              ? lesson.parentsPublished
-                ? t.editor.liveNote
-                : t.editor.hiddenParentNote
-              : t.editor.draftNote}
+          <Notice tone={published && hidden === null ? 'success' : 'info'}>
+            {published ? (hidden ?? t.editor.liveNote) : t.editor.draftNote}
             {seen ? ` ${t.editor.alsoShown(seen)}` : placed ? ` ${t.editor.alsoIn(placed)}` : null}
           </Notice>
           <TextField

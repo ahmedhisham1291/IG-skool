@@ -14,6 +14,7 @@ import { NotesPreview } from '../components/notes-preview';
 import { useLessonPictures, type SignPictures } from '../hooks/use-lesson-pictures';
 import { contentPaths } from '../model/paths';
 import type { LessonDetail } from '../model/types';
+import { hiddenNote } from '../model/visibility';
 
 const t = strings.content.preview;
 const TABS = ['notes', 'quiz', 'lab', 'files'] as const;
@@ -33,7 +34,7 @@ function LessonPreviewScreen({
   const [tab, setTab] = React.useState<Tab>('notes');
   const pictures = useLessonPictures(lesson.id, lesson.notesMd, signPictures);
   const videoReady = lesson.video?.status === 'ready';
-  const live = lesson.status === 'published' && lesson.parentsPublished;
+  const unseen = lesson.status === 'published' ? hiddenNote(lesson) : t.draftBadge;
   const lab = isBundledLab(lesson.labSlug) ? lesson.labSlug : null;
   const tabs = TABS.filter((key) => key !== 'lab' || lab !== null);
 
@@ -52,7 +53,7 @@ function LessonPreviewScreen({
         title={t.title}
         description={t.description}
       />
-      {live ? null : <Notice className="mb-8 max-w-[640px]">{t.draftBadge}</Notice>}
+      {unseen ? <Notice className="mb-8 max-w-[640px]">{unseen}</Notice> : null}
 
       <figure
         aria-label={t.frameLabel}

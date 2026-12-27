@@ -101,6 +101,7 @@ export const mockSubjectTree: SubjectTree = {
         id: id(30),
         title: 'Mensuration: end-of-unit test',
         published: true,
+        hidden: true,
         questionCount: 18,
         href: '/admin/questions/assessments/unit-test',
       },
@@ -241,6 +242,15 @@ export const mockPlacedLesson: LessonDetail = {
   publishedAt: at,
   section: l8Fractions,
   alsoIn: [l9Fractions],
+};
+
+/** Published without everything a lesson needs: kids and parents do not see it (docs/adr/0137). */
+export const mockIncompleteLesson: LessonDetail = {
+  ...mockPlacedLesson,
+  id: id(55),
+  title: 'Subtracting mixed numbers',
+  missingParts: ['video', 'lab'],
+  video: null,
 };
 
 /** A lesson its file in the repository withdrew (docs/adr/0129). */
