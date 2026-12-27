@@ -444,3 +444,7 @@ Asked by the owner on 27 December 2026: one chapter at a time, finished complete
 ## W425 security.txt and robots.txt on the website
 
 Asked by the owner on 27 December 2026 after an outside look at ig-skool.com: `/.well-known/security.txt` (RFC 9116) names where to report a flaw and points to `SECURITY.md`; `/robots.txt` lets a search engine read the four public pages while the web is open to parents and nothing else. Both are served by name without the proxy. Done when: both answer 200 as plain text, every other path under `/.well-known/` still goes through the guard, and CI is green.
+
+## W426 Tighten the RPC surface of two internal guard functions
+
+Asked by the owner on 27 December 2026 after the production security review of the 42 SECURITY DEFINER functions the Supabase linter (0029) flags. The finding is by design: `anon` can call none of them, the sensitive `admin_*` ones are guarded by `require_admin()`, and the rest are needed by RLS policies, views and the apps, so a blanket revoke would lock the app out. Only two are pure internal guards used nowhere but inside other SECURITY DEFINER functions — `assert_strong_user()` and `require_admin()` — so their `authenticated`/`anon` execute grant is revoked, taking them off the hand-callable RPC surface with no change to behaviour. A new abuse test (`131_admin_rpc_guards`) proves the admin RPCs refuse a signed-in editor and parent and that the two guards are no longer client-callable; the allow-list in `130_security_pass` is updated to match. Done when CI is green.
