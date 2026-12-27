@@ -46,8 +46,7 @@
       });
       D.wrong.forEach(([p, q], c) => {
         const k = W.fadeIn(t, tw[c]);
-        const hi =
-          (c === 0 && t > tFst && t < tTwice) || (c === 1 && t > tSnd && t < tTwice);
+        const hi = (c === 0 && t > tFst && t < tTwice) || (c === 1 && t > tSnd && t < tTwice);
         // two heights in turn, so that two boxes over one place can both be seen
         const h = K.lerp(c % 2 ? 236 : 316, 276, fix),
           pad = c % 2 ? 34 : 39;
@@ -92,7 +91,7 @@
       );
       s += g(
         W.fadeIn(t, tChk + 0.9),
-        HUD.T(1190, y, `= ${D.sum(D.freq)} ✓`, { size: 110, fill: W.GREEN_D }),
+        HUD.T(1260, y, `= ${D.sum(D.freq)} ✓`, { size: 110, fill: W.GREEN_D }),
       );
       const right = (at, out, txt, size) =>
         HUD.timedPill(t, 1540, y - 34, txt, at, { tone: 'red', size, out });

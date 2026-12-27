@@ -8,7 +8,7 @@
   const G = Bars({
     x: 230,
     y: 772,
-    w: 960,
+    w: 890,
     h: 600,
     max: 12,
     step: 1,
@@ -17,7 +17,8 @@
     xTitle: 'Number of episodes',
     yTitle: 'Frequency (people)',
   });
-  const X = 1340;
+  const X = 1270;
+  const XL = 1196;
   Lesson.add({
     id: 's7',
     draw(t, S) {
@@ -49,7 +50,7 @@
         t > tEv + 0.2 + i * 0.25;
       let s = Board.board(t, {});
       s += g(
-        1 - W.fadeIn(t, tHere - 0.1),
+        1 - W.fadeIn(t, tHere - 0.7),
         HUD.T(960, 260, 'Your turn', { size: 120 }) +
           ink(t, tAsk, 960, 390, 'Hadeer asked her cousins and friends:', {
             size: 54,
@@ -69,14 +70,14 @@
       s += G.read(2, F[2], until(tGo, ab));
       s += G.read(0, F[0], until(tS, ac)) + G.read(1, F[1], until(tS + 0.4, ac));
       const part = (at, y, l, one, two) =>
-        ink(t, at, 1262, y + 10, l, { j: 1, size: 60, fill: W.BRASS_D }) +
+        ink(t, at, XL, y + 10, l, { j: 1, size: 60, fill: W.BRASS_D }) +
         ink(t, at, X, y, one, { size: 42 }) +
         ink(t, at + 0.9, X, y + 52, two, { size: 42 }) +
-        ink(t, at + 0.9, 1840, y + 52, '[1]', { size: 40, fill: W.INK2, anchor: 'end' });
+        ink(t, at + 0.9, 1852, y + 52, '[1]', { size: 40, fill: W.INK2, anchor: 'end' });
       s += part(qa, 130, 'A', 'How many people watched', '20 to 29 episodes?');
       s += part(qb, 330, 'B', 'How many people watched', 'fewer than 20 episodes?');
       s += part(qc, 530, 'C', 'How many people did', 'Hadeer ask?');
-      s += HUD.pauseCard(t, tPause + 0.5, tReady - tPause - 1.1, 1560, 770);
+      s += HUD.pauseCard(t, tPause + 0.5, tReady - tPause - 1.1, 1520, 770);
       s += sum(t, X, 260, [[t7, `${F[2]} people`, W.GREEN_D]], { size: 64 });
       s += sum(
         t,
@@ -90,7 +91,7 @@
       );
       s += sum(
         t,
-        1262,
+        XL,
         672,
         [
           [tAll, `${F[0]}`],
@@ -101,11 +102,11 @@
         ],
         { size: 66 },
       );
-      s += HUD.timedPill(t, 1480, 790, '4 bars, not 4 people!', tCo, { tone: 'red', size: 44 });
+      s += HUD.timedPill(t, 1440, 790, '4 bars, not 4 people!', tCo, { tone: 'red', size: 44 });
       s += Board.kid(t, 'hadeer', H('clipboard', 'happy', 0), {
         x: 960,
         a: tAsk,
-        out: tHere - 0.4,
+        out: tHere - 0.6,
         h: 340,
         y: 930,
       });

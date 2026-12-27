@@ -49,7 +49,7 @@
         tMean = S.said('Frequency means');
       const early = { 0: t3b, 1: t7, 7: t17 };
       const rest = D.pencils.map((_, i) => i).filter((i) => !(i in early));
-      const t0 = t17 + 0.7;
+      const t0 = t17 + 1.1;
       const land = (i) => early[i] ?? t0 + (rest.indexOf(i) * (tDown - 0.5 - t0)) / 16;
       const counted = (r) => t > tCount + 0.15 + r * 0.24;
       let s = Board.board(t, { label: t < tPush ? 'One block for each student' : '' });
@@ -92,9 +92,17 @@
         });
       }
       D.classes.forEach((_, c) => {
-        a += BL.box(mid(c) - half, mid(c) + half, FLOOR, 560, W.fadeIn(t, tc[c]), W.BRASS_D, {
-          fill: t > tHigh && c === 0 ? W.BRASS_L : 'none',
-        });
+        a += BL.box(
+          mid(c) - half,
+          mid(c) + half,
+          FLOOR,
+          c === 1 ? 560 : 345,
+          W.fadeIn(t, tc[c]),
+          W.BRASS_D,
+          {
+            fill: t > tHigh && c === 0 ? W.BRASS_L : 'none',
+          },
+        );
         a += g(
           W.fadeIn(t, tc[c] + 1),
           HUD.T(mid(c), FLOOR + 118, D.label(D.classes[c]), { size: 60 }),
@@ -138,7 +146,7 @@
       s += HUD.timedPill(t, 960, 130, 'Push the neighbours together', tPush, {
         tone: 'brass',
         size: 58,
-        out: tShape - 0.1,
+        out: tShape - 0.4,
       });
       s += top(tShape, tWhy, 'Now we see a shape', 'sky');
       s += top(tWhy, tGr, 'That is why we group', 'brass');
@@ -162,12 +170,12 @@
         h: 420,
         y: 840,
       });
-      s += Board.kid(t, 'eslam', P('stand', 'proud', 0), {
-        x: 1640,
+      s += Board.kid(t, 'eslam', P('point', 'proud', 20), {
+        x: 1330,
         a: tE,
-        out: tAll - 0.2,
+        out: t17 + 0.9,
         h: 330,
-        y: 620,
+        y: FLOOR + 4,
       });
       return s;
     },

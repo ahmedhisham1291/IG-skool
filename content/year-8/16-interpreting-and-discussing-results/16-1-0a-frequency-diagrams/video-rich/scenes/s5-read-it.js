@@ -63,8 +63,8 @@
         out: tMore - 0.3,
       });
       s += q(tMost, tMore, 600, 'the most common answer', muted);
-      s += q(tMore, t10, 200, 'How many more students', { size: 52 });
-      s += q(tMore + 1.6, t10, 268, 'in 5–9 than in 10–14?', { size: 52 });
+      s += q(tMore, t10, 200, 'How many more students', { size: 48 });
+      s += q(tMore + 1.6, t10, 268, 'in 5–9 than in 10–14?', { size: 48 });
       s += q(tRead, t10, 380, 'Read both bars.', muted);
       s += sum(
         t,
@@ -79,8 +79,8 @@
         { size: 110, out: t10 - 0.25 },
       );
       s += q(tFive, t10, 640, '5 more students', { fill: W.GREEN_D });
-      s += q(t10, tNorm, 200, 'How many students lost', { size: 52 });
-      s += q(t10 + 1, tNorm, 268, '10 pencils or more?', { size: 52 });
+      s += q(t10, tNorm, 200, 'How many students lost', { size: 48 });
+      s += q(t10 + 1, tNorm, 268, '10 pencils or more?', { size: 48 });
       s += q(tWhich, tNorm, 370, 'Which bars?', muted);
       s += HUD.timedPill(t, 1380, 470, '10–14', tA, { tone: 'brass', size: 60, out: tNorm - 0.3 });
       s += HUD.timedPill(t, 1660, 470, '15–19', tB, { tone: 'brass', size: 60, out: tNorm - 0.3 });

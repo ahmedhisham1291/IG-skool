@@ -22,7 +22,8 @@ window.Blocks = (() => {
       `<path d="M ${f(xa)} ${f(y - h)} V ${f(y)} H ${f(xb)} V ${f(y - h)}" fill="${o.fill || 'none'}" stroke="${col}" stroke-width="${o.w || 9}" stroke-linejoin="round" stroke-linecap="round"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}/>`,
     );
   // Where a block sits in its own place's pile and in its class's pile (0 is the lowest).
-  const rank = (list, same) => list.map((v, i) => list.slice(0, i).filter((q) => same(q, v)).length);
+  const rank = (list, same) =>
+    list.map((v, i) => list.slice(0, i).filter((q) => same(q, v)).length);
   const onPlace = rank(D.pencils, (a, b) => a === b);
   const inClass = D.pencils.map(
     (_, i) => D.classOf.slice(0, i).filter((c) => c === D.classOf[i]).length,

@@ -130,7 +130,7 @@
                 .join(''),
             )
             .join('') +
-          HUD.T(500, 680, 'wider: catches more', { size: 48, fill: W.RED_D }) +
+          HUD.T(490, 680, 'wider: catches more', { size: 44, fill: W.RED_D }) +
           HUD.timedPill(t, 390, 800, 'Not fair!', tFair, { tone: 'red', size: 64 }),
       );
       s += g(
@@ -199,7 +199,7 @@
         size: 54,
       });
       s += ink(t, tThese, 1675, 84, 'how many', { size: 40, fill: W.SKY_D, anchor: 'middle' });
-      const small = { x: 640, h: 180, y: 938 };
+      const small = { x: 640, h: 162, y: 942 };
       s += Board.kid(t, 'eslam', P('wave', 'happy', -10), {
         ...small,
         a: tHello - 0.4,

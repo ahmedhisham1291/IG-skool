@@ -6,7 +6,7 @@
   const FLY = [
     [700, 330, -24, '#E8B33F'],
     [1230, 300, 18, '#5DAE5B'],
-    [610, 600, 12, '#C8504F'],
+    [640, 560, 12, '#C8504F'],
     [1330, 560, -14, '#3E86BD'],
   ];
   Lesson.add({
@@ -33,22 +33,19 @@
         Draw.pot(960, 850, 1.5) +
           FLY.map(([x, y, r, c], i) => {
             const u = K.prog(t, tWhere + i * 0.25, 1.6);
-            return g(
-              1 - u,
-              Draw.pencil(x + (x < 960 ? -1 : 1) * 420 * u, y - 160 * u, 1.15, r, c),
-            );
+            return g(1 - u, Draw.pencil(x + (x < 960 ? 40 : 60) * u, y - 380 * u, 1.15, r, c));
           }).join('') +
           HUD.timedPill(t, 960, 150, 'Where do all the pencils go?', tWhere, {
             tone: 'dark',
             size: 64,
           }) +
           HUD.T(330, 440, 'Youssef', { size: 60, fill: W.INK2 }) +
-          Board.kid(
-            t,
-            'youssef',
-            t < tMys ? P('wave', 'happy', 20) : P('think', 'puzzled', 20),
-            { x: 330, a: 0, h: 400, y: 900 },
-          ),
+          Board.kid(t, 'youssef', t < tMys ? P('wave', 'happy', 20) : P('think', 'puzzled', 20), {
+            x: 330,
+            a: 0,
+            h: 400,
+            y: 900,
+          }),
       );
       const k2 = W.fadeIn(t, tAsk) * (1 - W.fadeIn(t, tHere - 0.2, 0.4));
       s += g(
@@ -65,7 +62,11 @@
           HUD.bubble(t, t17, '17!', 1160, 430, 1010, 570, { size: 100, out: tNorm }) +
           HUD.bubble(t, tNorm, 'That is normal!', 560, 450, 850, 600, { size: 62 }) +
           ink(t, tAll, 560, 600, '“Everybody loses', { size: 44, fill: W.INK2, anchor: 'middle' }) +
-          ink(t, tAll + 0.4, 560, 656, 'that many.”', { size: 44, fill: W.INK2, anchor: 'middle' }) +
+          ink(t, tAll + 0.4, 560, 656, 'that many.”', {
+            size: 44,
+            fill: W.INK2,
+            anchor: 'middle',
+          }) +
           HUD.timedPill(t, 1440, 560, 'Is he right?', tIs, { tone: 'dark', size: 74 }),
       );
       s += Board.kid(

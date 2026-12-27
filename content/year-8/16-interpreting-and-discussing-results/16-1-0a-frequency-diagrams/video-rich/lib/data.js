@@ -41,7 +41,11 @@
   eq([freq[0] + freq[1], freq[0] + freq[1] + freq[2]], [14, 18], 'running total');
   const same = (v) => pencils.filter((p) => p === v).length;
   eq(Math.max(...pencils.map(same)), 2, 'no pile is higher than two');
-  eq(classes.map(([a, b]) => b - a + 1), [5, 5, 5, 5], 'each class holds five numbers');
+  eq(
+    classes.map(([a, b]) => b - a + 1),
+    [5, 5, 5, 5],
+    'each class holds five numbers',
+  );
   eq(pencils.slice(0, 9).filter((_, i) => classOf[i] === 1).length, 5, 'the fifth line is the 8');
   eq([pencils[7], classOf[7]], [17, 3], "Eslam's number");
   eq(pencils[17], 0, "Hadeer's number");

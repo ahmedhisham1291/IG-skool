@@ -31,7 +31,10 @@
         t0 = S.said('Zero to four has'),
         t5 = S.said('So go up to five'),
         tBl = S.said('just like five'),
-        tb = [t0, ...['Five to nine', 'Ten to fourteen', 'Fifteen to nineteen'].map((p) => S.said(p))],
+        tb = [
+          t0,
+          ...['Five to nine', 'Ten to fourteen', 'Fifteen to nineteen'].map((p) => S.said(p)),
+        ],
         tSame = S.said('The bars all'),
         tGap = S.said('And there is a gap'),
         tWhy = S.said('Why'),
@@ -71,14 +74,10 @@
       // the five blocks slide in, stack up and become the first bar
       for (let r = 0; r < D.freq[0]; r++) {
         const u = K.ease.io(K.prog(t, t0 + 0.7 + r * 0.24, 0.8));
-        a += BL.block(
-          K.lerp(1400, G.X(0), u),
-          BASE - r * 60,
-          G.bw,
-          60,
-          null,
-          { k: until(t0 + 0.6 + r * 0.24, top[0] + 0.2), col: BL.GOLD },
-        );
+        a += BL.block(K.lerp(1400, G.X(0), u), BASE - r * 60, G.bw, 60, null, {
+          k: until(t0 + 0.6 + r * 0.24, top[0] + 0.2),
+          col: BL.GOLD,
+        });
       }
       a += G.read(0, 5, until(t5, tb[1]));
       a += G.read(1, 9, until(top[1], tb[2]));
@@ -104,6 +103,11 @@
       s += note(tBig + 0.5, t0 - 0.3, 560, 'so 10 is enough.', { j: 1, size: 54, fill: W.INK });
       s += pill(t0 + 1.9, tb[1] - 0.2, 250, '5 students', 'brass', 64);
       s += pill(tBl, tb[1] - 0.2, 390, '5 blocks high', 'sky', 58);
+      [1, 2, 3].forEach((i) => {
+        const out = (tb[i + 1] ?? tSame) - 0.3;
+        s += pill(tb[i], out, 250, `${D.label(D.classes[i])} pencils`, 'brass', 60);
+        s += pill(top[i], out, 390, `up to ${D.freq[i]}`, 'sky', 64);
+      });
       s += pill(tSame, tGap - 0.3, 250, 'All the same width', 'red', 54);
       s += pill(tGap, tWhy - 0.3, 250, 'A gap between them', 'brass', 54);
       s += pill(tWhy, tDis - 0.2, 150, 'Why a gap?', 'dark', 62);

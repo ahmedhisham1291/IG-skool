@@ -11,14 +11,16 @@ window.Bars = (o) => {
   const lab = { fam: 'Inter', weight: 500, size: 34, fill: W.INK2 };
   const line = (d, k, col = W.INK, w2 = 5) =>
     St.g(k, `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w2}"/>`);
-  const across = (u, col, w2) => line(`M ${x} ${y} H ${f(x + (w + 10) * u)}`, u > 0 ? 1 : 0, col, w2);
+  const across = (u, col, w2) =>
+    line(`M ${x} ${y} H ${f(x + (w + 10) * u)}`, u > 0 ? 1 : 0, col, w2);
   const up = (u, col, w2) => line(`M ${x} ${y} V ${f(y - (h + 14) * u)}`, u > 0 ? 1 : 0, col, w2);
   function scale(k) {
     let s = '';
     for (let v = 0; v <= max; v += step)
       s +=
-        (v ? `<path d="M ${x} ${f(Y(v))} H ${x + w}" stroke="${W.LINE}" stroke-width="2.5"/>` : '') +
-        HUD.T(x - 18, Y(v) + 12, String(v), { ...lab, anchor: 'end' });
+        (v
+          ? `<path d="M ${x} ${f(Y(v))} H ${x + w}" stroke="${W.LINE}" stroke-width="2.5"/>`
+          : '') + HUD.T(x - 18, Y(v) + 12, String(v), { ...lab, anchor: 'end' });
     return St.g(k, s);
   }
   const name = (i, k, col = W.INK) =>
