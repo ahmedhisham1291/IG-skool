@@ -66,13 +66,13 @@
           .map((v, i) => {
             const on = (i < 3 && t > c0) || (i >= 3 && i < 10 && t > c1);
             const mid = (i === 9 && t > a10) || (i === 10 && t > a11);
-            return `<rect x="${72 + i * 88}" y="716" width="80" height="92" rx="14" fill="${mid ? '#BFE8D8' : on ? '#DCEBF7' : '#FFFDF5'}" stroke="#0A1A30" stroke-width="4"/>${HUD.T(112 + i * 88, 782, String(v), { size: 56 })}`;
+            return `<rect x="${72 + i * 88}" y="748" width="80" height="92" rx="14" fill="${mid ? '#BFE8D8' : on ? '#DCEBF7' : '#FFFDF5'}" stroke="#0A1A30" stroke-width="4"/>${HUD.T(112 + i * 88, 814, String(v), { size: 56 })}`;
           })
           .join('') +
           g(
             W.fadeIn(t, t1011),
-            HUD.T(72 + 9 * 88 + 40, 862, '10th', { size: 40, fill: W.GREEN_D }) +
-              HUD.T(72 + 10 * 88 + 44, 862, '11th', { size: 40, fill: W.GREEN_D }),
+            HUD.T(72 + 9 * 88 + 40, 892, '10th', { size: 40, fill: W.GREEN_D }) +
+              HUD.T(72 + 10 * 88 + 44, 892, '11th', { size: 40, fill: W.GREEN_D }),
           ),
       );
       const pill = (a, out, y, txt, tone, size = 56) =>

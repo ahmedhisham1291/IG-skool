@@ -104,7 +104,7 @@
         p(775, c3, c4 - 0.1, 'total: 90', 'sky', 52) +
         p(775, c4, null, 'mean: 90 ÷ 5 = 18', 'red', 52);
       s += p(866, a3, null, 'the median is better', 'green', 46, 1420);
-      s += p(520, tFour, null, '4 of 5 are much faster than 18', 'sky', 46, 470);
+      s += p(520, tFour, null, '4 of 5 are much faster than 18', 'sky', 46, 420);
       s += p(640, tLast, null, 'one very nice cat …', 'brass', 50, 420);
       s += `<g transform="translate(420 680) scale(0.9)">${HUD.pauseCard(t, tPause + 0.5, tR - tPause - 1.1, 0, 0)}</g>`;
       s += Board.kid(t, 'eslam', by(t, [[0, P('wave', 'happy', 0)]]), {

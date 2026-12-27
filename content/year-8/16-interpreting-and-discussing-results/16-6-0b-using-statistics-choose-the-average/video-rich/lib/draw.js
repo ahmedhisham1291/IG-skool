@@ -13,7 +13,10 @@ window.Draw = (() => {
       x,
       y,
       z,
-      `<path d="M -66 0 V -70 Q -66 -118 0 -118 Q 66 -118 66 -70 V 0 Z" fill="${TOPS[i % 7]}" ${st}/><circle cy="-164" r="52" fill="${SKIN[i % 7]}" ${st}/>` +
+      (i % 2
+        ? `<path d="M -58 -176 Q -78 -100 -62 -84 H 62 Q 78 -100 58 -176 Z" fill="#2B2320" ${st}/>`
+        : '') +
+        `<path d="M -66 0 V -70 Q -66 -118 0 -118 Q 66 -118 66 -70 V 0 Z" fill="${TOPS[i % 7]}" ${st}/><circle cy="-164" r="52" fill="${SKIN[i % 7]}" ${st}/>` +
         `<path d="M -52 -168 Q -54 -226 0 -224 Q 54 -226 52 -168 Q 26 -200 -52 -168 Z" fill="#2B2320" ${st}/>` +
         `<circle cx="-18" cy="-158" r="5" fill="${OUT}"/><circle cx="18" cy="-158" r="5" fill="${OUT}"/><path d="M -14 -136 q 14 ${o.sad ? -10 : 12} 28 0" fill="none" ${st}/>`,
     );

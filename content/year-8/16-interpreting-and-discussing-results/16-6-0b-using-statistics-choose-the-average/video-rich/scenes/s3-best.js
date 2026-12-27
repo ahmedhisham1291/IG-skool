@@ -81,7 +81,7 @@
       s += pill(tBot, tMed - 0.1, 'the bottom, not a normal value', 'red', 54);
       s += pill(tMed, tMid - 0.1, 'the median?', 'dark');
       s += pill(tMid, tBest - 0.1, '70 is in the middle', 'sky');
-      s += pill(tL, tFar - 0.1, '3 less', 'sky', 50, 330, 590);
+      s += pill(tL, tFar - 0.1, '3 less', 'sky', 50, 262, 590);
       s += pill(tR, tFar - 0.1, '3 more', 'brass', 50, 900, 590);
       s += pill(tBest, tFar - 0.1, 'here, the median is best', 'green', 66);
       s += pill(tFar, tSor - 0.1, 'one value far away: careful with the mean', 'red', 50);
@@ -95,7 +95,7 @@
           [tBest, P('stand', 'happy', -10)],
           [tEs, P('cheer', 'happy', -10)],
         ]),
-        { x: 1720, a: 0.4, h: 300, y: 430 },
+        { x: 1190, a: 0.4, h: 215, y: 738 },
       );
       return s;
     },
