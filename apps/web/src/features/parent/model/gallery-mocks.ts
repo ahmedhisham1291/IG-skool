@@ -159,8 +159,29 @@ const books = childBooks(
       completed_pct: 0,
       avg_best_exam_pct: null,
     }),
+    // Recap videos and no lesson yet (docs/adr/0137).
+    mockSection({
+      section_id: mockId(23),
+      section_title: 'Angles',
+      section_position: 4,
+      lessons_total: 0,
+      lessons_completed: 0,
+      completed_pct: 0,
+      avg_best_exam_pct: null,
+    }),
   ],
   [
+    mockLesson({
+      section_id: mockId(23),
+      section_position: 4,
+      lesson_id: mockId(33),
+      lesson_title: 'Recap: Angles',
+      kind: 'recap',
+      completable: false,
+      status: 'not_started',
+      watched_pct: 0,
+      ...open,
+    }),
     mockLesson(),
     mockLesson({
       lesson_id: mockId(31),

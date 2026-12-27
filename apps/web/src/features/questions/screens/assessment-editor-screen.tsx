@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import type { Withdrawn } from '@ig-skool/shared';
 
+import { beginSave } from '@/lib/begin-save';
 import { shownFailure } from '@/lib/errors';
 import { failureOfThrow } from '@/lib/results';
 import { useEditorVersion } from '@/lib/use-editor-version';
@@ -88,6 +89,8 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
   const values = useWatch({ control: form.control }) as typeof props.initial;
   const errors = form.formState.errors;
   const saving = useServerAction(props.save, failureOfThrow, { exclusive: true });
+  // A new item opens on its own page once it is created: nothing typed until then would come along.
+  const creating = !id && (saving.pending || saving.result?.ok === true);
   const deleting = useServerAction(props.remove, failureOfThrow);
   // Only the last action's failure shows: saving and deleting each clear the other's result.
   const failed =
@@ -122,11 +125,12 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
     const check = checkAssessment(submitted, id, id ? version : null);
     if (!check.ok) return;
     deleting.reset();
+    const settle = beginSave(form);
     const result = await saving.run(check.input);
     if (!result?.ok) return;
     toast({ title: t.saved, tone: 'success' });
     saved(result.data.updatedAt);
-    form.reset(submitted);
+    settle(submitted);
     if (id) {
       router.refresh();
     } else {
@@ -189,7 +193,7 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
         <WithdrawnNotice withdrawn={props.withdrawn} note={strings.content.withdrawn.testNote} />
       ) : null}
       <form
-        inert={Boolean(props.withdrawn)}
+        inert={creating || Boolean(props.withdrawn)}
         onSubmit={onSubmit}
         noValidate
         className="flex max-w-[880px] flex-col gap-6"

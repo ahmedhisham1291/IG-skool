@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 
+import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { useCooldown } from '../hooks/use-cooldown';
@@ -46,7 +47,7 @@ function VerifyForm({
   const [index, setIndex] = React.useState(0);
   const captcha = useStepCaptcha(siteKey);
   const [failure, setFailure] = React.useState<ShownFailure>(initialFailure ?? null);
-  const [pending, startTransition] = React.useTransition();
+  const { run, pending } = useServerAction(verifyCode, failureOfThrow);
   const [sending, setSending] = React.useState(false);
   const [sentCount, setSentCount] = React.useState(0);
   const { remainingMs: resendMs, start: startCooldown } = useCooldown(RESEND_SECONDS);
@@ -84,12 +85,10 @@ function VerifyForm({
 
   if (!method) return null;
 
-  function submit(code: string) {
+  async function submit(code: string) {
     if (!method) return;
-    startTransition(async () => {
-      const result = await verifyCode({ method: method.kind, code, next });
-      if (!result.ok) setFailure(result);
-    });
+    const result = await run({ method: method.kind, code, next });
+    if (result?.ok === false) setFailure(result);
   }
 
   function switchMethod() {
@@ -109,7 +108,7 @@ function VerifyForm({
     <div>
       <AuthHeading title={t.title} body={body} />
       <CodeForm
-        onSubmit={submit}
+        onSubmit={(code) => void submit(code)}
         pending={pending}
         failure={failure}
         submitLabel={t.submit}

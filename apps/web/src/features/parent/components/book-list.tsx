@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react';
 import { strings } from '@/strings';
 import { Arc } from '@/ui/arc';
 import { EmptyState } from '@/ui/empty-state';
-import { lessonGradeText, lessonStatusText, percentText } from '../model/progress';
+import { chapterText, lessonGradeText, lessonStatusText } from '../model/progress';
 import type { Book, Chapter } from '../model/types';
 
 const t = strings.parent;
@@ -12,7 +12,6 @@ const t = strings.parent;
 /** A chapter that opens to its lessons; it works without a script. */
 function ChapterRow({ chapter }: { chapter: Chapter }) {
   const { section, lessons } = chapter;
-  const soon = section.lessons_total === 0;
   return (
     <details className="group">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-4 px-5 py-3 [&::-webkit-details-marker]:hidden">
@@ -21,16 +20,7 @@ function ChapterRow({ chapter }: { chapter: Chapter }) {
           <span className="text-ink type-body-lg">
             {t.chapter(chapterNumber(section.section_position), section.section_title)}
           </span>
-          <span className="text-text-muted tabular-nums type-caption">
-            {soon
-              ? t.lesson.comingSoon
-              : t.chapterFacts(
-                  t.of(section.lessons_completed, section.lessons_total),
-                  section.avg_best_exam_pct === null
-                    ? null
-                    : percentText(section.avg_best_exam_pct),
-                )}
-          </span>
+          <span className="text-text-muted tabular-nums type-caption">{chapterText(chapter)}</span>
         </span>
         <ChevronDown
           className="size-5 shrink-0 text-text-muted transition-transform duration-(--duration-press) group-open:rotate-180"

@@ -27,7 +27,9 @@ export interface ChildSummary extends Child {
 /** A chapter with the lessons it shows. */
 export interface Chapter {
   section: SectionProgressRow;
+  /** Its lessons; in a chapter that shows no lesson, its recap videos (docs/adr/0137). */
   lessons: LessonProgressRow[];
+  recapsOnly: boolean;
 }
 
 export interface Book {

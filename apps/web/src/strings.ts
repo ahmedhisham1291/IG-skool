@@ -361,6 +361,10 @@ export const strings = {
       `For safety you will be signed out in ${time}. Any unsaved changes on this page will be lost.`,
     stay: 'Stay signed in',
     signOut: 'Sign out now',
+    expiredTitle: 'This page is closed',
+    expiredBody:
+      'There was no activity for 30 minutes, so you are being signed out. Without a connection this finishes when you are back online.',
+    toSignIn: 'Go to sign in',
   },
 
   // The panel shell (features/panel).
@@ -475,12 +479,15 @@ export const strings = {
       unitTest: 'Unit test',
       unitTestLine: (questions: number) =>
         `${questions} ${questions === 1 ? 'question' : 'questions'}`,
+      /** A published unit test kids and parents do not see yet (docs/adr/0137). */
+      unitTestHidden:
+        'Hidden from kids until the section has a published lesson and all of them are complete',
       unitTestOpen: (title: string) => `Open the unit test ${title}`,
     },
     lessonRow: {
       edit: (title: string) => `Edit ${title}`,
       noVideo: 'No video',
-      /** Nothing to complete yet: kids see it as coming soon (docs/adr/0117). */
+      /** Nothing in the lesson to complete yet (docs/adr/0117). */
       comingSoon: 'Coming soon: no video or quiz yet',
       /** Why kids and parents do not see a published lesson (docs/adr/0137). */
       hiddenFromKids: (parts: string[]) =>
@@ -1572,6 +1579,7 @@ export const strings = {
         attachment: 'Files',
         settings: 'Settings',
         accounts: 'Accounts and sign-in',
+        payments: 'Payments and plans',
       },
       from: 'From',
       to: 'To',
@@ -1904,6 +1912,8 @@ export const strings = {
     chapter: (number: number, title: string) => `Chapter ${number}: ${title}`,
     chapterFacts: (lessons: string, exam: string | null) =>
       exam ? `${lessons} lessons, chapter exam ${exam}` : `${lessons} lessons`,
+    /** A chapter that shows recap videos and no lesson yet (docs/adr/0137). */
+    recapsOnly: 'Recap videos',
     noLessons: {
       title: 'No lessons yet',
       body: 'The lessons of this child will show here when they open.',
@@ -1993,6 +2003,7 @@ export const strings = {
       'panel-loading': 'Panel, loading',
       'panel-error': 'Panel, error',
       'idle-warning': 'Idle warning',
+      'idle-expired': 'Idle limit reached, page hidden',
       security: 'Security, both second steps',
       'security-one': 'Security, one second step',
       'security-remove': 'Security, remove a second step',
@@ -2004,6 +2015,8 @@ export const strings = {
       'content-subject-book': 'Content, one book of a year with two',
       'content-lesson': 'Content, lesson editor',
       'content-lesson-placed': 'Content, a lesson also shown in another book',
+      'content-lesson-incomplete': 'Content, a published lesson that misses parts',
+      'content-preview-incomplete': 'Student preview, a lesson that misses parts',
       'content-lesson-withdrawn': 'Content, a withdrawn lesson',
       'content-preview': 'Content, student preview',
       'content-preview-card': 'Content, student preview of a revision card',

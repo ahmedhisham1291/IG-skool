@@ -5,6 +5,7 @@ import { FEATURE_NAMES, consentNeedsNewVersion, type AdminSettings } from '@ig-s
 import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
+import { beginSave } from '@/lib/begin-save';
 import { shownFailure } from '@/lib/errors';
 import { failureOfThrow } from '@/lib/results';
 import { useEditorVersion } from '@/lib/use-editor-version';
@@ -63,6 +64,7 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
       form.setError('version', { message: t.consent.newVersionNeeded });
       return;
     }
+    const settle = beginSave(form);
     const result = await run({ loaded: saved, wanted: fromForm(values, saved) });
     if (!result) return;
     // Another admin changed a setting this page changed too.
@@ -70,7 +72,7 @@ function SettingsScreen({ settings, save }: { settings: AdminSettings; save: Sav
     if (result.ok) {
       setSaved(result.data);
       editor.saved(JSON.stringify(result.data));
-      form.reset(toForm(result.data));
+      settle(toForm(result.data));
       toast({ title: t.saved, tone: 'success' });
     } else if (
       result.code === 'bad_request' &&

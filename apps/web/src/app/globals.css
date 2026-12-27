@@ -216,6 +216,11 @@
   }
 }
 
+/* At the idle limit nothing of the page can be read any more (use-leave-when-idle.ts). */
+html[data-idle-expired] body > :not([data-idle-cover]) {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
 
+import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { TextField } from '@/ui/field';
@@ -74,7 +75,9 @@ function SetupFlow({
   const [totp, setTotp] = React.useState<TotpData | null>(initial?.totp ?? null);
   const [phone, setPhone] = React.useState<PhoneEnrolment | null>(initial?.phone ?? null);
   const [failure, setFailure] = React.useState<ShownFailure>(initial?.failure ?? null);
-  const [pending, startTransition] = React.useTransition();
+  // A right code ends in a redirect, which must not be taken for a failure (use-server-action.ts).
+  const finishing = useServerAction(actions.finish, failureOfThrow);
+  const { pending } = finishing;
 
   const { startTotp } = actions;
   const requested = React.useRef(Boolean(initial?.totp));
@@ -94,16 +97,10 @@ function SetupFlow({
     setStep(next);
   }
 
-  function finish(method: MethodKind, code: string) {
-    startTransition(async () => {
-      try {
-        const result = await actions.finish({ method, code, next });
-        if (!result.ok) setFailure(result);
-        else onDone?.();
-      } catch (error) {
-        setFailure(failureOfThrow(error));
-      }
-    });
+  async function finish(method: MethodKind, code: string) {
+    const result = await finishing.run({ method, code, next });
+    if (result?.ok === false) setFailure(result);
+    else if (result) onDone?.();
   }
 
   const back = both ? (
@@ -137,7 +134,7 @@ function SetupFlow({
         <TotpEnrolment enrolment={totp} />
         <div className="mt-8">
           <CodeForm
-            onSubmit={(code) => totp && finish('totp', code)}
+            onSubmit={(code) => void (totp && finish('totp', code))}
             pending={pending}
             failure={failure}
             submitLabel={turnOn}
@@ -154,7 +151,7 @@ function SetupFlow({
       <div>
         <AuthHeading title={strings.auth.verify.title} body={t.phoneCodeBody(phone.maskedPhone)} />
         <CodeForm
-          onSubmit={(code) => finish('whatsapp', code)}
+          onSubmit={(code) => void finish('whatsapp', code)}
           pending={pending}
           failure={failure}
           submitLabel={turnOn}

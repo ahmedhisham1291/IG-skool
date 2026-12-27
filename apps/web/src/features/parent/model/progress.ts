@@ -5,6 +5,7 @@ import {
   booksOf,
   countedLessons,
   isComingSoonLesson,
+  isCountedLesson,
   lessonGradePct,
   lessonsOfSection,
   wholePercent,
@@ -16,7 +17,7 @@ import {
 } from '@ig-skool/shared';
 
 import { strings } from '@/strings';
-import type { Book } from './types';
+import type { Book, Chapter } from './types';
 
 const t = strings.parent;
 
@@ -27,17 +28,29 @@ export function childBooks(
   placements: readonly LessonPlacementRow[],
 ): Book[] {
   const counted = countedLessons(lessons);
+  const others = lessons.filter((lesson) => !isCountedLesson(lesson));
   return booksOf(sections, (s) => ({
     book: s.book ?? null,
     position: s.section_position,
     title: s.section_title,
   })).map(({ book, units }) => ({
     title: book,
-    chapters: units.map((section) => ({
-      section,
-      lessons: lessonsOfSection(counted, placements, section.section_id),
-    })),
+    chapters: units.map((section) => {
+      const own = lessonsOfSection(counted, placements, section.section_id);
+      const recaps = own.length > 0 ? [] : lessonsOfSection(others, placements, section.section_id);
+      return { section, lessons: own.concat(recaps), recapsOnly: recaps.length > 0 };
+    }),
   }));
+}
+
+/** "4 of 5 lessons, chapter exam 90%"; "Recap videos" or "Coming soon" where no lesson counts. */
+export function chapterText({ section, recapsOnly }: Chapter): string {
+  if (recapsOnly) return t.recapsOnly;
+  if (section.lessons_total === 0) return t.lesson.comingSoon;
+  return t.chapterFacts(
+    t.of(section.lessons_completed, section.lessons_total),
+    section.avg_best_exam_pct === null ? null : percentText(section.avg_best_exam_pct),
+  );
 }
 
 export function percentText(value: number | null): string {

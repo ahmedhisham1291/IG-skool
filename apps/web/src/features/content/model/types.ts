@@ -55,8 +55,8 @@ export interface LessonSummary {
   /** The other units the lesson is also shown in (lesson_placements), in tree order. */
   alsoIn: UnitRef[];
   /**
-   * A one-topic lesson with nothing to complete yet (no ready video, no published quiz), shown to
-   * kids as coming soon: the server's lesson_completable() (docs/adr/0117).
+   * A one-topic lesson with nothing to complete yet (no ready video, no published quiz):
+   * isComingSoon() in visibility.ts (docs/adr/0117).
    */
   comingSoon?: boolean;
   /**
@@ -76,6 +76,11 @@ export interface SectionUnitTest {
   title: string;
   published: boolean;
   questionCount: number;
+  /**
+   * Published, yet kids and parents do not see it: a lesson of the chapter is not complete, or it
+   * has none. The server's section_exam_is_live() (docs/adr/0137).
+   */
+  hidden?: boolean;
   /** As for a lesson (docs/adr/0129). */
   withdrawn?: Withdrawn | null;
   /** The exam in the builder; set by the route (docs/adr/0053), null when it has no link. */
@@ -128,6 +133,11 @@ export interface LessonDetail {
   /** The other units the lesson is also shown in (lesson_placements). */
   alsoIn: UnitRef[];
   video: LessonVideo | null;
+  /**
+   * The parts the lesson misses, whatever its status: once it is published, kids and parents do
+   * not see it until this is empty (lesson_missing_parts(), docs/adr/0137).
+   */
+  missingParts?: string[];
   /** Open to every kid, also without Pro (docs/adr/0127). */
   free?: boolean;
   /** Why and when its file in the repository took it out (docs/adr/0129). */
