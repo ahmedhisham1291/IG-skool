@@ -30,6 +30,11 @@ const MEANING: [string, ErrorCode][] = [
   ['42501', 'forbidden'],
   ['PGRST116', 'not_found'],
   ['XX000', 'internal'],
+  // The Data API answered, but could not reach the database (docs/adr/0138).
+  ['PGRST000', 'unavailable'],
+  ['PGRST001', 'unavailable'],
+  ['PGRST002', 'unavailable'],
+  ['PGRST003', 'unavailable'],
 ];
 
 describe.each(MEANING)('database error %s', (sqlstate, meaning) => {
@@ -54,9 +59,17 @@ describe('the narrower meanings content keeps', () => {
     expect(removeFailureFrom({ code: '23503' })).toBe('in_use');
   });
 
-  it('an error without a code is internal', () => {
-    expect(failureFrom({})).toBe('internal');
-    expect(dbErrorCode({})).toBe('internal');
+  it('an error without a code is a call that did not reach the database, and is logged', () => {
+    const sink = vi.fn();
+    logger.setSink(sink);
+    // A gateway's page carries no code at all; a refused connection an empty one.
+    expect(failureFrom({})).toBe('unavailable');
+    expect(dbErrorCode({ code: '' })).toBe('unavailable');
+    expect(fromDbError('test', { code: '' }).code).toBe('unavailable');
+    expect(sink.mock.calls).toEqual([
+      ['A database call failed', { where: 'content', reason: 'no_code' }],
+      ['A database call failed', { where: 'test', reason: 'no_code' }],
+    ]);
   });
 
   it('an unknown code is logged with its code only, as in every feature', () => {

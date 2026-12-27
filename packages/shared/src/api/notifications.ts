@@ -15,8 +15,6 @@ export const NOTIFICATIONS_RPC = {
   setPrefs: 'set_notification_prefs',
 } as const;
 
-/** Error code the client calls raise on a weak session or without a user. */
-export const NOTIFICATIONS_FORBIDDEN_SQLSTATE = '42501';
 /** Error code for a bad argument (not an Expo token, a page too big, too many ids). */
 export const NOTIFICATIONS_BAD_ARGUMENT_SQLSTATE = '22023';
 
@@ -68,7 +66,6 @@ export const registerPushTokenArgs = z.strictObject({
   p_token: expoPushTokenSchema,
   p_platform: pushPlatformSchema,
 });
-export const unregisterPushTokenArgs = z.strictObject({ p_token: z.string().min(1).max(300) });
 export const listNotificationsArgs = z.strictObject({
   p_limit: z.number().int().min(1).max(MAX_NOTIFICATIONS_PAGE).optional(),
   /** Pages back: pass the created_at of the last row of the previous page. */

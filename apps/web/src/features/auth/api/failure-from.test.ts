@@ -85,6 +85,8 @@ describe('failedCall', () => {
     ['email_failed', 'email_failed'],
     ['unavailable', 'unavailable'],
     ['conflict', 'internal'],
+    // Only a call that sends a number says that the number is wrong (steps.test.ts).
+    ['bad_request', 'internal'],
   ] as const)('%s is %s', (code, failure) => {
     expect(failedCall(new AppError(code)).failure).toBe(failure);
   });

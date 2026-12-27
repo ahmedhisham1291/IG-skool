@@ -10,7 +10,6 @@ import {
   moveSlot,
   newAssessmentValues,
   setSlotMarks,
-  totalMarks,
   type AssessmentFormValues,
   type BuilderItem,
 } from './assessment-form';
@@ -113,13 +112,13 @@ describe('list helpers', () => {
   });
 
   it('totals the marks typed', () => {
-    expect(totalMarks(exam().items)).toBe(4);
-    expect(totalMarks([{ questionId: Q1, stem: '', type: 'mcq', marks: '' }])).toBe(0);
+    expect(builderSize(exam().items).marks).toBe(4);
+    expect(builderSize([{ questionId: Q1, stem: '', type: 'mcq', marks: '' }]).marks).toBe(0);
   });
 
   it('reads limits and marks typed with Arabic-Indic digits', () => {
     const items = [{ questionId: Q1, stem: 'One', type: 'mcq' as const, marks: '٣' }];
-    expect(totalMarks(items)).toBe(3);
+    expect(builderSize(items).marks).toBe(3);
     expect(
       checkAssessment(exam({ timeLimitMin: '٢٠', maxAttempts: '۲', items }), null),
     ).toMatchObject({
@@ -173,7 +172,6 @@ describe('slots', () => {
   ];
 
   it('counts one question and the marks of one alternative per slot', () => {
-    expect(totalMarks(pooled)).toBe(8);
     expect(builderSize(pooled)).toEqual({ questions: 4, alternatives: 7, marks: 8 });
   });
 

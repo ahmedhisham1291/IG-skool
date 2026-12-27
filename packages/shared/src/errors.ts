@@ -170,6 +170,21 @@ export function fromFailedAnswer({ status, body, retryAfter }: FailedAnswer): Ap
   return new AppError('internal', `unexpected answer, status ${status}`);
 }
 
+/**
+ * The Data API's own codes for "no connection to the database" (PostgREST documentation, group
+ * "Connection": 000 to 002 answer 503, 003 answers 504).
+ */
+const DB_CONNECTION_CODES = ['PGRST000', 'PGRST001', 'PGRST002', 'PGRST003'];
+
+/**
+ * Whether a database error means that the database was not reached (docs/adr/0138). An error of
+ * Postgres or of the Data API always has a code; supabase-js gives none when the request got no
+ * answer or the gateway's.
+ */
+export function isDbUnreached(code: string | null | undefined): boolean {
+  return !code || DB_CONNECTION_CODES.includes(code);
+}
+
 /** Turn any thrown value into an `AppError`. */
 export function toAppError(error: unknown): AppError {
   if (isAppError(error)) return error;

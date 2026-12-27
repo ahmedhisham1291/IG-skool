@@ -1,5 +1,5 @@
 // The text of /.well-known/security.txt (RFC 9116) and of /robots.txt. Both are public by
-// name: they say where to report a flaw and which pages a search engine may read, nothing else.
+// name: they say where to report a flaw and whether a search engine may visit, nothing else.
 // The reporting rules themselves live once, in SECURITY.md.
 
 /** Where a researcher writes; the same address as SECURITY.md and the support page. */
@@ -22,15 +22,16 @@ export function securityTxt(now: Date): string {
   ].join('\n');
 }
 
-/** The four public pages while the web is open to parents (docs/adr/0122); nothing otherwise. */
-export const PUBLIC_PAGES = ['/$', '/privacy$', '/terms$', '/support$'] as const;
-
+/**
+ * Everything is closed while the web is not open to parents (docs/adr/0122). While it is, nothing
+ * is: a crawler has to fetch a page to see its `noindex` (next.config.ts), and a blocked address
+ * that the front page links to may be listed without it. The public pages also need their styles
+ * and scripts.
+ */
 export function robotsRules(parentWeb: boolean): {
   userAgent: string;
-  allow?: string[];
-  disallow: string;
+  allow?: string;
+  disallow?: string;
 } {
-  return parentWeb
-    ? { userAgent: '*', allow: [...PUBLIC_PAGES], disallow: '/' }
-    : { userAgent: '*', disallow: '/' };
+  return parentWeb ? { userAgent: '*', allow: '/' } : { userAgent: '*', disallow: '/' };
 }

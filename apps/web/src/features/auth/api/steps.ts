@@ -39,6 +39,12 @@ async function step<S extends z.ZodType>(
   }
 }
 
+/**
+ * For the calls that send a number. A refused body of any other call is a fault of ours: the forms
+ * check what a person types, so the website and the function are of different versions.
+ */
+const SENDS_NUMBER = { bad_request: 'phone_invalid' } as const;
+
 const pass = (captchaToken?: string) => (captchaToken ? { turnstile_token: captchaToken } : {});
 
 /** Makes this the parent's one session: the older one, on a phone or a browser, ends. */
@@ -60,7 +66,7 @@ export function phoneSignIn(
   captchaToken?: string,
 ) {
   const body = { phone, password, ...pass(captchaToken) };
-  return step(supabase, 'phone-sign-in', body, phoneSignInResponse);
+  return step(supabase, 'phone-sign-in', body, phoneSignInResponse, SENDS_NUMBER);
 }
 
 /** What a failure of email-code means: no second step is involved, but an email is. */
@@ -110,6 +116,7 @@ export function whatsappReset(
     'whatsapp-reset',
     { ...body, ...pass(captchaToken) },
     whatsappResetResponse,
+    'phone' in body ? SENDS_NUMBER : undefined,
   );
 }
 
@@ -119,6 +126,7 @@ export function whatsappStart(supabase: ServerSupabase, phone: string, captchaTo
     'two-step-whatsapp',
     { action: 'start', phone, ...pass(captchaToken) },
     twoStepWhatsappResponse,
+    SENDS_NUMBER,
   );
 }
 

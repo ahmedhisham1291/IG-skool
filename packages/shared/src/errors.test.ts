@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { AppError, ERROR_CODES, fromErrorBody, toAppError, toErrorBody } from './errors.ts';
+import {
+  AppError,
+  ERROR_CODES,
+  fromErrorBody,
+  isDbUnreached,
+  toAppError,
+  toErrorBody,
+} from './errors.ts';
 
 describe('AppError', () => {
   it('carries a code and the matching status', () => {
@@ -12,6 +19,17 @@ describe('AppError', () => {
 
   it('has a status for every code', () => {
     for (const code of ERROR_CODES) expect(new AppError(code).status).toBeGreaterThanOrEqual(400);
+  });
+});
+
+describe('isDbUnreached', () => {
+  it('is an error without a code, or with a connection code of the Data API', () => {
+    for (const code of [undefined, null, '', 'PGRST000', 'PGRST003']) {
+      expect(isDbUnreached(code)).toBe(true);
+    }
+    for (const code of ['42501', 'XX000', 'PGRST116', 'PGRST301']) {
+      expect(isDbUnreached(code)).toBe(false);
+    }
   });
 });
 
