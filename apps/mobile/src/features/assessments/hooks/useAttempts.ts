@@ -110,15 +110,15 @@ export function useAttemptReview(attemptId: string) {
 }
 
 /**
- * The exam start screen, and what its button does as of the moment it was read. A cached value
- * shows first; only one with `isFetchedAfterMount` may resume an attempt by itself (adr 0054).
+ * The exam start screen, and what its button does. A cached value shows first; only one with
+ * `isFetchedAfterMount` may resume an attempt by itself (adr 0054).
  */
 export function useExamIntro(assessmentId: string) {
   return useQuery({
     queryKey: assessmentKeys.examIntro(assessmentId),
     queryFn: async (): Promise<{ intro: ExamIntro; action: IntroAction }> => {
       const intro = await fetchExamIntro(assessmentId);
-      return { intro, action: introAction(intro, Date.now()) };
+      return { intro, action: introAction(intro) };
     },
     refetchOnMount: 'always',
     // Read when the screen opens; while an exam runs on it, coming back to the app must not
