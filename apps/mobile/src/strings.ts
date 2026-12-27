@@ -21,6 +21,8 @@ export const strings = {
     code_invalid: 'That code is not right. Check it and try again.',
     code_expired: 'That code has expired or was already used. Ask for a new one.',
     code_locked: 'Too many wrong tries. Ask for a new code.',
+    email_code_locked:
+      'Too many wrong codes. To keep the account safe, no code works for the next 15 minutes. Then ask for a new code.',
     last_step: 'Keep at least one second step. Add another one before removing this one.',
     unit_test_locked: 'Finish all the lessons in this chapter to open the exam.',
     // The app sells nothing and never hints at where to pay (docs/adr/0127).
@@ -135,6 +137,10 @@ export const strings = {
     emailCode: {
       title: 'Check your email',
       subtitle: (email: string) => `We sent a 6-digit code to ${email}.`,
+      locked: (minutes: number) =>
+        `Too many wrong codes. To keep the account safe, no code works for the next ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}. Then ask for a new code. If you have a password, you can still sign in with it.`,
+      otherPassword: 'Your email is confirmed. Choose another password to finish.',
+      savePassword: 'Save password',
       code: 'Code from the email',
       submit: 'Confirm email',
       resend: 'Send a new code',

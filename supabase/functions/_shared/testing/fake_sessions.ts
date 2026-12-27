@@ -1,5 +1,6 @@
 // Kid sign-in in the Deno tests: a fake of the session minter, and calls through the public
 // handler that kid-sign-in uses.
+import type { EmailCodePurpose } from '@ig-skool/shared';
 import type { z } from 'zod';
 import type { NewSession, SessionMinter, SignInCall } from '../ports.ts';
 import { createPublicHandler, type PublicSpec } from '../public_handler.ts';
@@ -22,6 +23,14 @@ export class FakeSessions implements SessionMinter {
     };
     this.created.push({ email, session, clientIp });
     return Promise.resolve(session);
+  }
+
+  /** Addresses confirmed by a code, with what it was for. */
+  proven: { email: string; purpose: EmailCodePurpose }[] = [];
+
+  fromEmail(email: string, purpose: EmailCodePurpose, clientIp: string | null) {
+    this.proven.push({ email, purpose });
+    return this.create(email, clientIp);
   }
 
   /** Email and password pairs Auth accepts; every try is kept. */

@@ -27,15 +27,9 @@ The owner's decisions for the launch, in his words: "Keep parents register using
 **A stolen or guessed password is enough to read a family's data** (children's first names, usernames, school years and progress), to change what a parent can change, and to delete the family account. This is the owner's decision for the launch. What stands in front: the password policy and the list of leaked passwords (0123), Turnstile, the notice of a new device and of a changed password, the one session (the parent is signed out, so a stranger's sign-in does not go unseen), and the end of every other session when the password changes. **The lock of an account after 10 wrong passwords is not among them on production**: it needs an Auth hook of Supabase's Team plan, and production refuses it today. 
 **The real numbers.** Auth has no limit of its own for wrong passwords: they share one limit per address with the token refreshes, and both hosted projects set it to **1800 in 5 minutes** (`rate_limit_token_refresh`, ADR 0077, for a school behind one address). One address may therefore try about half a million passwords a day, against one account too, and no account is locked on production. **Turnstile is the brake**: every try needs a fresh pass. `scripts/prod-env/configure.sh` refuses to set production up without its secret (`prod-env.turnstile_secret_missing`). A pass can be bought cheaply, so a password reused from another site's leak that is not on the leaked list stays the realistic way in.
 
-## Open, owner to decide: guessing the email code
+## Guessing the email code
 
-A session that began with a code by email counts as proven too, so a guessed code opens the account without the password. The code has 6 digits (the owner's choice) and lives 10 minutes. Supabase Auth allows 30 guesses in 5 minutes per address and counts none per code or per account, and Turnstile is asked when a code is sent, not when it is typed. One address gets about 60 to 90 tries in a million for each code; with a thousand rented addresses that is several per cent for each code, so an account could fall within hours. Every new code costs the attacker a Turnstile pass and sends the parent an email.
-
-1. Accept it, as today.
-2. Codes of 8 digits: a hundred times harder. It changes `mailer_otp_length`, the code fields of both apps and the email templates.
-3. A lower limit of checks per address (`rate_limit_verify`). Kid sign-in uses the same limit, so a school behind one address would feel it.
-
-Until this is decided, option 1 stands.
+Owner decided (27 December 2026): 6 digits, with the lock of [0136](0136-email-codes-checked-by-us.md). A session that began with a code by email counts as proven too, so a guessed code opens the account without the password. Our own function now makes and checks the codes: the 3rd wrong try voids the code and locks the account's email codes for 15 minutes, and a direct call to Supabase Auth cannot go around it.
 
 The second step comes back with WhatsApp: set up Twilio (docs/SETUP.md, "Sign-in hardening"), then turn on `whatsapp_codes` and `parent_second_step` together. Parents without a number are then asked for one in the session they have, and lose nothing. A parent who still has an authenticator app from before is asked for that.
 

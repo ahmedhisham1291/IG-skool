@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
-import { type EmailMessage, MockEmailSender, ResendSender } from './email.ts';
+import {
+  type EmailMessage,
+  emailSenderFromEnv,
+  MailCatcherSender,
+  MockEmailSender,
+  ResendSender,
+} from './email.ts';
 
 const ENV = { apiKey: 'a test resend phrase', from: 'IG Skoool <hello@example.com>' };
 const MESSAGE: EmailMessage = { to: 'parent@example.com', subject: 's', text: 't' };
@@ -46,4 +52,17 @@ Deno.test('Resend: a key already used for this email (409) means it was sent', a
     () => busy.send({ ...MESSAGE, idempotencyKey: 'weekly-report/abc' }),
     /code concurrent_idempotent_requests/,
   );
+});
+
+Deno.test('the mail catcher: only without Resend, and only where it is named', async () => {
+  assert.equal(emailSenderFromEnv(null), null);
+  assert.ok(emailSenderFromEnv(ENV, 'http://catcher:8025') instanceof ResendSender);
+  let body: Record<string, unknown> = {};
+  const sender = new MailCatcherSender('http://catcher:8025', (url, init) => {
+    assert.equal(String(url), 'http://catcher:8025/api/v1/send');
+    body = JSON.parse(String(init?.body));
+    return Promise.resolve(new Response('{}'));
+  });
+  await sender.send({ to: 'a@example.com', subject: 'Hello', text: 'Words' });
+  assert.deepEqual(body.To, [{ Email: 'a@example.com' }]);
 });

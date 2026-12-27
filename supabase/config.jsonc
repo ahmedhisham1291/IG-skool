@@ -273,8 +273,8 @@
       // Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
       // W24: one email code a minute per address, and codes last 10 minutes (CLAUDE.md).
       "max_frequency": "60s",
-      // Number of characters used in the email OTP.
-      "otp_length": 6,
+      // The longest Auth allows. Nobody types these codes: ours have 6 digits and lock (docs/adr/0136).
+      "otp_length": 10,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "otp_expiry": 600,
 
@@ -289,17 +289,29 @@
       //   "sender_name": "Admin"
       // },
 
-      // Parents confirm their email and reset their password with the 6-digit code ({{ .Token }}).
+      // Only the invitation carries something to use: the codes of a sign-up and a reset are sent by
+      // our own function (email-code, docs/adr/0136).
       "template": {
         "confirmation": {
-          "subject": "Your confirmation code",
-          "content_path": "./supabase/templates/confirmation.html"
+          "subject": "There is no code in this email",
+          "content_path": "./supabase/templates/no_code.html"
         },
         "recovery": {
-          "subject": "Your password reset code",
-          "content_path": "./supabase/templates/recovery.html"
+          "subject": "There is no code in this email",
+          "content_path": "./supabase/templates/no_code.html"
         },
-        // Teacher invites open the web panel's /auth/confirm, which leads to the set-password page.
+        "magic_link": {
+          "subject": "There is no code in this email",
+          "content_path": "./supabase/templates/no_code.html"
+        },
+        "email_change": {
+          "subject": "There is no code in this email",
+          "content_path": "./supabase/templates/no_code.html"
+        },
+        "reauthentication": {
+          "subject": "There is no code in this email",
+          "content_path": "./supabase/templates/no_code.html"
+        },
         "invite": {
           "subject": "You are invited to IG-Skool",
           "content_path": "./supabase/templates/invite.html"
@@ -550,6 +562,8 @@
     // web-billing-webhook is called by the payment provider, which signs its requests; the
     // function verifies the signature and the signed time itself (adr 0085).
     "web-billing-webhook": { "import_map": "./functions/deno.json", "verify_jwt": false },
+    // email-code: a signed-out parent's code by email (docs/adr/0136).
+    "email-code": { "import_map": "./functions/deno.json", "verify_jwt": false },
     "whatsapp-reset": { "import_map": "./functions/deno.json", "verify_jwt": false },
     "weekly-report": { "import_map": "./functions/deno.json", "verify_jwt": false },
   },

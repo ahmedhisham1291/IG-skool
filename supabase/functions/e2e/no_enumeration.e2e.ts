@@ -12,6 +12,7 @@ import {
   kidCode,
   kidCodeSignIn,
   makeKid,
+  emailCodeCall,
   makeUser,
   NUMBERS,
   PASSWORD,
@@ -138,6 +139,27 @@ Deno.test('sign-up: a registered email gets the same answer as a new one', async
   assert.equal(known.data.session, null);
   assert.equal(unknown.data.session, null);
   assert.equal(known.data.user?.email, parent.email);
+});
+
+Deno.test('email codes: a registered and an unknown address answer and lock the same', async () => {
+  const parent = await makeUser('parent', 'enumcode');
+  const walk = async (email: string, purpose: 'sign_up' | 'reset') => {
+    await sql(`delete from public.rate_limits where key like 'email-code-send:%'`);
+    await sql('delete from public.email_codes');
+    const started = Date.now();
+    const answers = [await emailCodeCall('start', purpose, email)];
+    const took = Date.now() - started;
+    for (let i = 0; i < 3; i++)
+      answers.push(await emailCodeCall('check', purpose, email, '000000'));
+    return { answers, took };
+  };
+  for (const purpose of ['sign_up', 'reset'] as const) {
+    const known = await walk(parent.email, purpose);
+    const unknown = await walk(testEmail('nobody'), purpose);
+    assert.deepEqual(known.answers, unknown.answers);
+    assert.equal(known.answers.at(-1)?.body.error?.code, 'email_code_locked');
+    assert.ok(Math.min(known.took, unknown.took) >= 1500, 'both take the same least time');
+  }
 });
 
 /** The answer with every value replaced by its type: ids, times and the address always differ. */

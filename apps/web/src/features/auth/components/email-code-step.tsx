@@ -19,7 +19,7 @@ import { StepCaptcha } from './step-captcha';
 
 export type ConfirmEmailAction = (input: EmailCodeInput) => Promise<AuthResult>;
 
-/** Auth sends one email a minute to an address. */
+/** One email a minute goes to an address. */
 const RESEND_SECONDS = 60;
 
 interface EmailCodeStepProps {
@@ -49,7 +49,12 @@ function EmailCodeStep({
   const captcha = useStepCaptcha(siteKey);
   const { remainingMs, start } = useCooldown(RESEND_SECONDS);
   useEffect(start, [start]);
-  const failure = checked.result && !checked.result.ok ? checked.result.failure : initialFailure;
+  const failure = checked.result && !checked.result.ok ? checked.result : initialFailure;
+
+  const check = (code: string) =>
+    captcha.withPass((captchaToken) => {
+      void checked.run({ email, code, password, captchaToken }).then(captcha.renew);
+    });
 
   async function sendAgain() {
     const answer = await sent.run({ email, captchaToken: captcha.token });
@@ -63,7 +68,7 @@ function EmailCodeStep({
   return (
     <div>
       <AuthHeading title={t.title} body={<span data-testid="email-sent">{t.body(email)}</span>} />
-      {sent.result && !sent.result.ok ? <FailureNotice failure={sent.result.failure} /> : null}
+      {sent.result && !sent.result.ok ? <FailureNotice failure={sent.result} /> : null}
       {sent.result?.ok ? (
         <Notice tone="success" className="mb-6">
           {t.sent}
@@ -73,15 +78,20 @@ function EmailCodeStep({
         submitLabel={t.submit}
         pending={checked.pending}
         failure={failure}
-        onSubmit={(code) => void checked.run({ email, code, password })}
+        onSubmit={check}
       />
+      {captcha.waiting ? (
+        <Notice tone="info" className="mt-4">
+          {t.captchaWait}
+        </Notice>
+      ) : null}
       <p className="mt-6 text-text-muted type-body">{t.nothing}</p>
       <StepCaptcha captcha={captcha} action="email-code" />
       <Button
         type="button"
         variant="tertiary"
         className="mt-2"
-        disabled={remainingMs > 0 || sent.pending || !captcha.ready}
+        disabled={remainingMs > 0 || sent.pending || checked.pending || !captcha.ready}
         onClick={() => void sendAgain()}
       >
         {remainingMs > 0 ? t.resendIn(formatCountdown(remainingMs)) : t.resend}

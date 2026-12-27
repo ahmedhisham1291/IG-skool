@@ -8,7 +8,8 @@ import {
   callFn,
   captchaToken,
   clearSendLimits,
-  emailCode,
+  askEmailCode,
+  enterEmailCode,
   makeUser,
   NUMBERS,
   PASSWORD,
@@ -96,14 +97,8 @@ Deno.test('a parent without the phone comes back by email and proves a new numbe
   });
   assert.equal(refused.body.error?.code, 'weak_session');
 
-  const client = anonClient();
-  await client.auth.resetPasswordForEmail(parent.email, { captchaToken });
-  const verified = await client.auth.verifyOtp({
-    email: parent.email,
-    token: await emailCode(parent.email, /password reset/i),
-    type: 'recovery',
-  });
-  assert.equal(verified.error, null);
+  const code = await askEmailCode('reset', parent.email);
+  const client = await enterEmailCode('reset', parent.email, code);
   assert.equal((await client.auth.updateUser({ password: NEW_PASSWORD })).error, null);
   const state = await callFn(client, 'two-step-state', {});
   assert.equal(state.body.data?.can_replace_number, true);

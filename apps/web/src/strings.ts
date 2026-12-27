@@ -27,6 +27,8 @@ export const strings = {
     code_invalid: 'That code is not right. Check it and try again.',
     code_expired: 'That code has expired or was already used. Ask for a new one.',
     code_locked: 'Too many wrong tries. Ask for a new code.',
+    email_code_locked:
+      'Too many wrong codes. To keep the account safe, no code works for the next 15 minutes. Then ask for a new code.',
     last_step: 'Keep at least one second step. Add another one before removing this one.',
     unit_test_locked: 'Finish all the lessons in this unit to open the test.',
     level_too_low: 'Choose a plan level that covers all your children.',
@@ -125,6 +127,9 @@ export const strings = {
       resend: 'Send a new code',
       resendIn: (time: string) => `Send a new code in ${time}`,
       sent: 'New code sent.',
+      captchaWait: 'Checking that you are not a robot. Your code goes on by itself after that.',
+      locked: (minutes: number) =>
+        `Too many wrong codes. To keep the account safe, no code works for the next ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}. Then ask for a new code. If you have a password, you can still sign in with it.`,
       nothing:
         'No email? Look in your spam folder. If you already have an account, sign in or reset your password.',
       askTitle: 'Confirm your email',
@@ -256,6 +261,8 @@ export const strings = {
       code_expired: 'That code has expired. Send a new one.',
       code_locked:
         'Too many wrong codes. This second step is locked for 10 minutes and you have been signed out.',
+      email_code_locked:
+        'Too many wrong codes. To keep the account safe, no code works for the next 15 minutes. Then ask for a new code.',
       captcha_failed: 'We could not check that you are not a robot. Try again.',
       current_wrong: 'Your current password is not right. Check it and try again.',
       reauthenticate: 'For safety, sign out and sign in again, then change your password.',
@@ -1912,6 +1919,7 @@ export const strings = {
       'sign-up': 'Parent account, sign up',
       'sign-up-code': 'Parent account, the code from the email',
       'sign-up-code-wrong': 'Parent account, wrong code',
+      'sign-up-code-locked': 'Parent account, codes locked',
       front: 'Front page',
       'front-stores': 'Front page, with store links',
       'parent-home': 'Parent, two children',
@@ -1927,6 +1935,7 @@ export const strings = {
       'sign-in-number': 'Sign in by email or WhatsApp number',
       'reset-code': 'Forgot password, the code',
       'reset-code-wrong': 'Forgot password, wrong code',
+      'reset-code-locked': 'Forgot password, codes locked',
       'panel-admin': 'Panel, admin placeholder',
       'panel-teacher': 'Panel, teacher placeholder',
       'panel-table': 'Panel, a table page',

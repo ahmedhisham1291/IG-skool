@@ -12,6 +12,7 @@ import {
 } from '@ig-skool/shared';
 import type {
   EmailChange,
+  EmailCodeTry,
   ParentClaim,
   StepMethod,
   StepStore,
@@ -183,6 +184,32 @@ export class SupabaseStepStore implements StepStore {
   async deleteEmailChange(userId: string): Promise<void> {
     const res = await this.db.from('email_changes').delete().eq('user_id', userId);
     check(res, 'email_changes.delete');
+  }
+
+  async emailCodeLockedFor(account: string): Promise<number> {
+    const res = await this.db.rpc('email_code_locked_for', { p_address: account });
+    return Number(check(res, 'email_code_locked_for'));
+  }
+
+  async saveEmailCode(account: string, codeHash: string, expiresAt: string): Promise<boolean> {
+    const res = await this.db.rpc('save_email_code', {
+      p_address: account,
+      p_code_hash: codeHash,
+      p_expires_at: expiresAt,
+    });
+    return check(res, 'save_email_code') === true;
+  }
+
+  async tryEmailCode(account: string, codeHash: string): Promise<EmailCodeTry> {
+    const res = await this.db
+      .rpc('try_email_code', { p_address: account, p_code_hash: codeHash })
+      .single();
+    const row = check(res, 'try_email_code') as {
+      result: EmailCodeTry['result'];
+      just_locked: boolean;
+      locked_for_s: number;
+    };
+    return { result: row.result, justLocked: row.just_locked, lockedForS: row.locked_for_s };
   }
 
   async markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void> {

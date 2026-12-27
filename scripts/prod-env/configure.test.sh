@@ -39,7 +39,8 @@ all=(CONFIRM=production "$panel" RESEND_API_KEY='a spaced phrase' EMAIL_FROM='IG
   "$turnstile")
 check 'exact redirect addresses, no wildcard' ok '"uri_allow_list":"https://ig-skool.vercel.app/auth/confirm,igskool://auth/callback"' -- "${all[@]}"
 check 'email confirmation required' ok '"mailer_autoconfirm":false' -- "${all[@]}"
-check 'email codes of 6 digits, valid 10 minutes' ok '"mailer_otp_exp":600,"mailer_otp_length":6,' -- "${all[@]}"
+check 'the codes of Auth itself, which nobody is sent, have 10 digits' ok '"mailer_otp_exp":600,"mailer_otp_length":10,' -- "${all[@]}"
+check 'the emails of Auth itself say that they hold no code' ok '"mailer_subjects_recovery":"There is no code in this email"' -- "${all[@]}"
 check 'Supabase MFA off' ok '"mfa_totp_enroll_enabled":false,"mfa_totp_verify_enabled":false' -- "${all[@]}"
 check 'IP forwarding on' ok '"security_sb_forwarded_for_enabled":true' -- "${all[@]}"
 check 'token refreshes sized for a school behind one address' ok '"rate_limit_token_refresh":1800' -- "${all[@]}"

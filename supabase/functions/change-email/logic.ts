@@ -6,8 +6,15 @@
 // That an address belongs to another account is said only after its code: the caller reads its mail.
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
-import { timingSafeEqual } from '../_shared/codes.ts';
 import type { EmailSender } from '../_shared/email.ts';
+import {
+  checkEmailCode,
+  EMAIL_SENDS,
+  keepEmailCode,
+  keyed,
+  newEmailCode,
+  refuseWhileLocked,
+} from '../_shared/email_codes.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
 import { enforceRateLimit } from '../_shared/rate_limit.ts';
@@ -16,52 +23,26 @@ import { input, type output } from './schema.ts';
 
 type Output = z.infer<typeof output>;
 
-/** Codes sent, per parent and per address: the limits of the WhatsApp codes. */
-export const EMAIL_SENDS = [
-  { max: 1, windowS: 60 },
-  { max: 3, windowS: 15 * 60 },
-  { max: 10, windowS: 24 * 60 * 60 },
-] as const;
-export const WRONG_CODES = { max: 5, windowS: 600 } as const;
-
-async function keyed(secret: string, text: string): Promise<string> {
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign'],
-  );
-  const mac = await crypto.subtle.sign('HMAC', key, encoder.encode(text));
-  return Array.from(new Uint8Array(mac), (b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-function newCode(): string {
-  // Values above the last full million are drawn again, so every code is equally likely.
-  const limit = 4_294_000_000;
-  let value: number;
-  do value = crypto.getRandomValues(new Uint32Array(1))[0]!;
-  while (value >= limit);
-  return String(value % 1_000_000).padStart(6, '0');
-}
-
 const codeHash = (ctx: Ctx, email: string, code: string) =>
   keyed(ctx.codeSecret, `email-change:v1:${ctx.caller.id}:${email}:${code}`);
+
+/** The lock on wrong codes is the account's, whatever new address was typed. */
+const lockKey = (ctx: Ctx) => keyed(ctx.codeSecret, `email-change-account:v1:${ctx.caller.id}`);
 
 async function start(ctx: Ctx, mail: EmailSender, email: string): Promise<Output> {
   if (email === (await ctx.auth.getEmail(ctx.caller.id))?.toLowerCase()) {
     throw new AppError('conflict');
   }
+  const account = await lockKey(ctx);
+  await refuseWhileLocked(ctx, account);
   const address = await keyed(ctx.codeSecret, `email-send:v1:${email}`);
   await enforceRateLimit(ctx.store, `email-change:user:${ctx.caller.id}`, EMAIL_SENDS);
   await enforceRateLimit(ctx.store, `email-change:to:${address}`, EMAIL_SENDS);
-  const code = newCode();
-  await ctx.steps.saveEmailChange(ctx.caller.id, {
-    new_email: email,
-    code_hash: await codeHash(ctx, email, code),
-    expires_at: new Date(ctx.now().getTime() + PENDING_MS).toISOString(),
-  });
+  const code = newEmailCode();
+  const code_hash = await codeHash(ctx, email, code);
+  const expires_at = new Date(ctx.now().getTime() + PENDING_MS).toISOString();
+  await keepEmailCode(ctx, account, code_hash, expires_at);
+  await ctx.steps.saveEmailChange(ctx.caller.id, { new_email: email, code_hash, expires_at });
   await mail.send({
     to: email,
     subject: `Your ${ctx.appName} code`,
@@ -91,19 +72,20 @@ async function tellOldAddress(ctx: Ctx, mail: EmailSender, to: string): Promise<
 
 async function confirm(ctx: Ctx, mail: EmailSender, code: string): Promise<Output> {
   const change = await ctx.steps.getEmailChange(ctx.caller.id);
-  if (!change || Date.parse(change.expires_at) <= ctx.now().getTime()) {
-    throw new AppError('code_expired');
-  }
-  const tries = `email-change:check:${ctx.caller.id}`;
-  if (!(await ctx.store.rateLimit(tries, WRONG_CODES.max, WRONG_CODES.windowS))) {
-    // The code is spent with its tries: a new window does not give it five more.
+  const account = await lockKey(ctx);
+  // Without a change nothing can be right; a lock that lasts is still told.
+  const typed = await codeHash(ctx, change?.new_email ?? '', code);
+  await checkEmailCode(ctx, account, typed, async () => {
     await ctx.steps.deleteEmailChange(ctx.caller.id);
-    throw new AppError('code_locked');
-  }
-  if (!timingSafeEqual(await codeHash(ctx, change.new_email, code), change.code_hash)) {
-    throw new AppError('code_invalid');
-  }
-  await ctx.store.releaseRateLimit(tries, WRONG_CODES.windowS);
+    await ctx.store.audit({
+      actor_id: ctx.caller.id,
+      action: 'email_code.locked',
+      entity: 'email_codes',
+      entity_id: ctx.caller.id,
+      data: { purpose: 'email_change', minutes: 15 },
+    });
+  });
+  if (!change) throw new AppError('code_expired');
   await ctx.steps.deleteEmailChange(ctx.caller.id);
   const old = await ctx.auth.getEmail(ctx.caller.id);
   if (!(await ctx.auth.changeEmail(ctx.caller.id, change.new_email))) {

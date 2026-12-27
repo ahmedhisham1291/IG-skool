@@ -8,7 +8,13 @@
 // AUTH_FORWARDING_KEY or the platform's SUPABASE_SECRET_KEYS) and IP forwarding on in the
 // project, the exchange carries the kid's address in `sb-forwarded-for`, so the limit counts each kid's address (docs/SETUP.md, "Kid sign-in at
 // scale"). Without the key the shared limit applies and must be raised in the dashboard.
-import { createClient, type EmailOtpType, type SupabaseClient } from '@supabase/supabase-js';
+import type { EmailCodePurpose } from '@ig-skool/shared';
+import {
+  createClient,
+  type EmailOtpType,
+  type GenerateLinkResponse,
+  type SupabaseClient,
+} from '@supabase/supabase-js';
 import type { NewSession, SessionMinter, SignInCall } from './ports.ts';
 import { serviceClient } from './supabase_ports.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
@@ -58,6 +64,29 @@ export class SupabaseSessionMinter implements SessionMinter {
 
   async create(email: string, clientIp: string | null): Promise<NewSession> {
     const link = await this.admin.auth.admin.generateLink({ type: 'magiclink', email });
+    return this.exchange(link, clientIp);
+  }
+
+  async fromEmail(
+    email: string,
+    purpose: EmailCodePurpose,
+    clientIp: string | null,
+  ): Promise<NewSession | null> {
+    if (purpose === 'reset') {
+      const link = await this.admin.auth.admin.generateLink({ type: 'recovery', email });
+      return this.exchange(link, clientIp);
+    }
+    // Auth wants a password for a new account. This one is known to nobody and ends with the
+    // confirmation a moment later, as every password set before it does (docs/adr/0132).
+    const password = `Aa!${crypto.randomUUID()}`;
+    const link = await this.admin.auth.admin.generateLink({ type: 'signup', email, password });
+    if (link.error?.code === 'email_exists' || link.error?.code === 'user_already_exists')
+      return null;
+    return this.exchange(link, clientIp);
+  }
+
+  /** The hash of a link that is never sent becomes a session at once, inside the function. */
+  private async exchange(link: GenerateLinkResponse, clientIp: string | null): Promise<NewSession> {
     if (link.error || !link.data.properties?.hashed_token) {
       throw new Error(`auth.generateLink: ${link.error?.code ?? 'no token'}`);
     }

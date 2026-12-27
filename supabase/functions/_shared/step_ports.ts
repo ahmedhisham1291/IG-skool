@@ -37,6 +37,13 @@ export interface EmailChange {
   expires_at: string;
 }
 
+/** try_email_code() in SQL. */
+export interface EmailCodeTry {
+  result: 'ok' | 'wrong' | 'locked' | 'expired';
+  justLocked: boolean;
+  lockedForS: number;
+}
+
 export interface StepStore {
   getWhatsapp(userId: string): Promise<WhatsappStep | null>;
   /** Keeps a number being set up, replacing an older pending one. */
@@ -81,6 +88,12 @@ export interface StepStore {
   saveEmailChange(userId: string, change: EmailChange): Promise<void>;
   getEmailChange(userId: string): Promise<EmailChange | null>;
   deleteEmailChange(userId: string): Promise<void>;
+  /** email_code_locked_for(): seconds, 0 when the address is not locked. */
+  emailCodeLockedFor(account: string): Promise<number>;
+  /** save_email_code(): false while the address is locked. */
+  saveEmailCode(account: string, codeHash: string, expiresAt: string): Promise<boolean>;
+  /** try_email_code(): checks and counts in one step; the 3rd wrong try locks for 15 minutes. */
+  tryEmailCode(account: string, codeHash: string): Promise<EmailCodeTry>;
   /** Records that this session passed the second step. */
   markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void>;
   /** end_session(): signs one session out. */

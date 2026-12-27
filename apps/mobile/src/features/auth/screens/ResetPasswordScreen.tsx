@@ -243,18 +243,21 @@ export function ResetPasswordScreen() {
       sending={send.isPending}
       onSave={(values) =>
         sentTo &&
-        reset.mutate(
-          { to: sentTo, ...values },
-          {
-            onSuccess: () => {
-              // The email way ends signed in; the WhatsApp way ends every session.
-              toast.show(sentTo.kind === 'email' ? words.done : words.doneSignIn, 'success');
-              router.replace(ROUTES.signIn);
+        captcha.withPass((captchaToken) =>
+          reset.mutate(
+            { to: sentTo, ...values, captchaToken },
+            {
+              onSettled: captcha.renew,
+              onSuccess: () => {
+                // The email way ends signed in; the WhatsApp way ends every session.
+                toast.show(sentTo.kind === 'email' ? words.done : words.doneSignIn, 'success');
+                router.replace(ROUTES.signIn);
+              },
             },
-          },
+          ),
         )
       }
-      saving={reset.isPending}
+      saving={reset.isPending || captcha.waiting}
       resendIn={cooldown.left}
       error={error ? authMessage(error) : null}
       onBack={() => (sentTo ? setSentTo(null) : router.back())}

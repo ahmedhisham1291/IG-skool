@@ -8,7 +8,7 @@ import { e164Schema } from './second-step.ts';
 /** What a parent types to say who they are: the account's email or its WhatsApp number. */
 export type Identifier = { kind: 'email'; email: string } | { kind: 'phone'; phone: string };
 
-const emailSchema = z.string().trim().toLowerCase().max(254).pipe(z.email());
+export const emailSchema = z.string().trim().toLowerCase().max(254).pipe(z.email());
 
 /** A number as people type it, in E.164: a leading 00 is a plus, Arabic digits are digits. */
 export function readPhone(value: string): string | null {

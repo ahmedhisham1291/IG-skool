@@ -71,7 +71,7 @@ export function liveDeps(): Deps {
       env.secondStep.mockCode,
     ),
     captcha: captchaFromEnv(env.turnstile),
-    email: emailSenderFromEnv(env.resend),
+    email: emailSenderFromEnv(env.resend, env.mailCatcher),
     // The key of the kid code hashes is derived from it (codes.ts); it is never stored.
     codeSecret: env.serviceRoleKey,
     appName: env.appName,

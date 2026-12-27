@@ -1,0 +1,44 @@
+# 0136 Email codes are ours: 3 wrong ones void the code and lock it for 15 minutes
+
+- Status: accepted
+- Date: 2026-12-27
+- Work item: W351
+- Changes: 0132 (its open question on guessing the email code), 0059 (who sends the reset code)
+
+## Context
+
+The owner's decisions: the code by email stays 6 digits. "If someone is trying to guess the code not getting the email, we should not keeping him trying and then we have to block the account 15 minutes, and the old code should be invalid." "The honest parent mistyped 2 times, he still has third try, if typed correct then clear the block count for sure."
+
+Until now Supabase Auth made and checked the code. Its verify endpoint takes calls from anyone with the public key, limits them per client address only (30 in 5 minutes) and counts nothing per code or per account. A lock in front of it, in the apps or in a function, is passed by calling Auth directly.
+
+## Decision
+
+- **Our function `email-code` makes, sends and checks the codes** of a sign-up and of a forgotten password. `start` sends one through the email port (Resend); `check` answers a session for the right one. Both ask for a Turnstile pass. The address and the code are stored as keyed hashes in `email_codes`; a code lives 10 minutes and works once.
+- **The rule**, in `try_email_code()`, one statement under a row lock, so tries sent at once are counted one by one:
+  - The 3rd wrong try voids the code for good and locks the account's email codes for 15 minutes. While it lasts no code is accepted, a right one included, and a request for a new one sends nothing and says how many minutes are left. Afterwards only a new code works.
+  - The count is per account (the address), whatever the device, the network, the purpose or the code.
+  - **What clears the count**: a right code, also after two wrong ones; the end of a lock; and 24 hours without a wrong try, so that a parent who gave up and comes back weeks later has three tries again. A new code, another device or an expired code does not. A try while no code is live is refused and not counted: there is nothing to guess.
+- **Auth's own codes cannot be used instead.** No email of Auth carries a code or a link, the invitation aside: `supabase/templates/no_code.html` says so to whoever is sent one by a direct call. They have 10 digits, the most Auth allows, and are not shown to anyone.
+- **The session after a right code** is made on the server, as for the kids: a link that is never sent is exchanged at once. For a sign-up the account is made only then, with a random password that `on_auth_user_confirmed` ends in the confirming statement, together with any password a stranger planted (0132). The apps then set the parent's password as before.
+- **Nothing tells whether an address is registered.** An unknown address is counted, limited and locked like any other, its code can never be right, and `start` takes the same least time. At sign-up, a registered address is sent "You already have an account" while the page says what it says to everyone. Codes asked for too often may now be told, because the limit counts every address alike.
+- **Sends**: one a minute, 3 in 15 minutes and 10 a day per address, as for the other codes.
+- `change-email` (off at launch) uses the same lock, per account. Kid codes, WhatsApp codes and the second step keep their rules.
+- Each lock is written to `audit_log` (`email_code.locked`), without the code or the address.
+
+## What a locked parent sees and can do
+
+"Too many wrong codes. To keep the account safe, no code works for the next 12 minutes. Then ask for a new code. If you have a password, you can still sign in with it."
+
+A stranger can cause this on purpose: ask for a code for the parent's address and type three wrong ones. That costs four Turnstile passes, sends the parent an email, and has to be repeated every 15 minutes, for at most 10 codes a day. It touches codes only: password sign-in, the session the parent has and the children's sign-in go on. The same limits mean a stranger can use up the 10 codes of a day; a parent who forgot the password then waits, or an admin helps. Counting per device instead would remove this and give a guesser with many devices as many tries as he likes.
+
+## The numbers
+
+- Through our function: 3 tries for each code and 10 codes a day, so at most 30 tries a day in a million, 1 in 33,000 a day for one account, from any number of addresses.
+- Around it, at Auth: 10 digits and 30 tries in 5 minutes per address. One address has a chance of about 1 in 1.2 million a day. A thousand rented addresses trying round the clock have about 1 in 1,200 a day, and must keep a code of Auth alive meanwhile: at least 144 Turnstile passes and 144 emails to the parent a day. **This is what remains**, and it cannot be hidden from the parent.
+
+## Considered
+
+- A lock in a function in front of Auth's own check: passed by a direct call.
+- Database triggers that make every code of Auth dead on arrival unless one of our functions asked for it. It would close the rest, but it rests on the inner tables of Auth and stands in the way of the kids' sign-in and the invitations. The next step if the remaining risk is not accepted.
+- Turning sign-ups by the public key off at Auth: they open nothing now, and Apple and Google sign-up need them later.
+- Codes of 8 digits: refused by the owner.

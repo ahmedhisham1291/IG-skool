@@ -66,6 +66,36 @@ export class MockEmailSender implements EmailSender {
   }
 }
 
-export function emailSenderFromEnv(resend: ResendEnv | null): EmailSender | null {
-  return resend ? new ResendSender(resend) : null;
+/** Puts emails into Mailpit, the mail catcher of the local stack (EMAIL_MOCK_URL), for the e2e job. */
+export class MailCatcherSender implements EmailSender {
+  readonly #url: string;
+  readonly #fetch: FetchFn;
+
+  constructor(url: string, fetchFn: FetchFn = fetch) {
+    this.#url = url;
+    this.#fetch = withTimeLimit(fetchFn, TIME_LIMIT_MS.email);
+  }
+
+  async send(message: EmailMessage): Promise<void> {
+    const res = await this.#fetch(`${this.#url}/api/v1/send`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        From: { Email: 'functions@example.com' },
+        To: [{ Email: message.to }],
+        Subject: message.subject,
+        Text: message.text,
+      }),
+    });
+    await res.body?.cancel();
+    if (!res.ok) throw new ServiceRefusal('mailpit.send', res.status);
+  }
+}
+
+export function emailSenderFromEnv(
+  resend: ResendEnv | null,
+  mailCatcher: string | null = null,
+): EmailSender | null {
+  if (resend) return new ResendSender(resend);
+  return mailCatcher ? new MailCatcherSender(mailCatcher) : null;
 }

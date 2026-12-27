@@ -16,7 +16,7 @@ check 'says what it corrected' '^test-env\.auth settings_corrected'
 # Every auth setting that docs/adr/0123 names is sent by both environments, with the value of
 # supabase/config.jsonc. A setting left out of the shared list would fall back to a default.
 wanted='disable_signup=false external_email_enabled=true mailer_autoconfirm=false
-  mailer_otp_exp=600 mailer_otp_length=6 mailer_secure_email_change_enabled=true
+  mailer_otp_exp=600 mailer_otp_length=10 mailer_secure_email_change_enabled=true
   smtp_max_frequency=60 external_phone_enabled=false sms_autoconfirm=false
   external_anonymous_users_enabled=false security_manual_linking_enabled=false
   password_min_length=8 password_required_characters=

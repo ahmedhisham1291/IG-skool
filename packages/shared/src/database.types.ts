@@ -1330,6 +1330,37 @@ export type Database = {
           },
         ];
       };
+      email_codes: {
+        Row: {
+          address_hash: string;
+          code_hash: string | null;
+          expires_at: string | null;
+          last_wrong_at: string | null;
+          locked_until: string | null;
+          updated_at: string;
+          wrong_tries: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          address_hash: string;
+          code_hash?: string | null;
+          expires_at?: string | null;
+          last_wrong_at?: string | null;
+          locked_until?: string | null;
+          updated_at?: string;
+          wrong_tries?: number;
+        };
+        Update: {
+          address_hash?: string;
+          code_hash?: string | null;
+          expires_at?: string | null;
+          last_wrong_at?: string | null;
+          locked_until?: string | null;
+          updated_at?: string;
+          wrong_tries?: number;
+        };
+        Relationships: [];
+      };
       entitlements: {
         Row: {
           created_at: string;
@@ -3627,6 +3658,7 @@ export type Database = {
       };
       discard_lesson_import: { Args: { p_lesson_id: string }; Returns: undefined };
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
+      email_code_locked_for: { Args: { p_address: string }; Returns: number };
       end_session: { Args: { p_session: string; p_user: string }; Returns: undefined };
       exam_key_revealed: { Args: { p_exam: string; p_question?: string }; Returns: boolean };
       family_billing_state: { Args: { p_parent: string }; Returns: Json };
@@ -4046,6 +4078,10 @@ export type Database = {
           p_questions: Json;
         };
         Returns: Json;
+      };
+      save_email_code: {
+        Args: { p_address: string; p_code_hash: string; p_expires_at: string };
+        Returns: boolean;
       };
       save_pack_assessments: {
         Args: { p_lesson: string; p_pack: Json; p_refs: Json };

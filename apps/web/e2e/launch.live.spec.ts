@@ -12,6 +12,7 @@ import {
   inviteLink,
   options,
   PASSWORD,
+  resetCode,
   signUpCode,
   submitUntil,
   url,
@@ -144,4 +145,41 @@ test('a password planted by a stranger does not open the account its owner confi
     options: { captchaToken },
   });
   expect(tryPlanted.error).not.toBeNull();
+});
+
+test('three wrong codes void the code and lock it for 15 minutes', async ({ page }) => {
+  const address = email('guessed');
+  await admin.auth.admin.createUser({ email: address, password: PASSWORD, email_confirm: true });
+  const askAtReset = async () => {
+    await page.goto('/sign-in/reset');
+    await field(page, 'Email').fill(address);
+  };
+  await askAtReset();
+  const asked = Date.now();
+  await submitUntil(page, 'Send code', () =>
+    expect(page.getByLabel('6-digit code')).toBeVisible({ timeout: 3000 }),
+  );
+  const right = await resetCode(address, asked);
+  const wrong = String((Number(right) + 1) % 1_000_000).padStart(6, '0');
+  const locked = page.getByText(/no code works for the next 1[45] minutes/);
+  // The page sends the code by itself at the 6th digit, once it has a Turnstile pass.
+  const type = async (code: string) => {
+    const answered = page.waitForResponse((r) => r.request().method() === 'POST');
+    await field(page, '6-digit code').fill('');
+    await field(page, '6-digit code').fill(code);
+    await answered;
+    await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled();
+  };
+  await type(wrong);
+  await type(wrong);
+  await expect(page.getByText('That code is not right.')).toBeVisible();
+  await type(wrong);
+  await expect(locked).toBeVisible();
+  await type(right);
+  await expect(locked).toBeVisible();
+  await expect(page).toHaveURL(/\/sign-in\/reset/);
+  // Asking again sends nothing and says the same; the password still signs in.
+  await askAtReset();
+  await submitUntil(page, 'Send code', () => expect(locked).toBeVisible({ timeout: 3000 }));
+  await signIn(page, address);
 });

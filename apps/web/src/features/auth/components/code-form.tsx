@@ -5,8 +5,7 @@ import * as React from 'react';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { CODE_LENGTH, CodeInput } from '@/ui/code-input';
-import type { AuthFailure } from '../model/failures';
-import { FailureNotice } from './failure-notice';
+import { FailureNotice, type ShownFailure } from './failure-notice';
 
 // The code field with its submit button. Submits by itself once all six digits are in; keeps
 // what was typed after a wrong code so the user can correct one digit.
@@ -14,7 +13,7 @@ import { FailureNotice } from './failure-notice';
 interface CodeFormProps {
   onSubmit: (code: string) => void;
   pending: boolean;
-  failure?: AuthFailure | null;
+  failure?: ShownFailure;
   submitLabel: string;
   disabled?: boolean;
   /** Changing this key clears the field (for example after a new code is sent). */

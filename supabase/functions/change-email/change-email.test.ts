@@ -65,10 +65,13 @@ Deno.test('change-email: wrong codes lock, codes expire, sends are limited', asy
   await start(env);
   const code = sentCode(env);
   const wrong = code === '000000' ? '111111' : '000000';
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 2; i++) {
     assert.equal((await confirm(env, wrong)).body.error?.code, 'code_invalid');
   }
-  assert.equal((await confirm(env, code)).body.error?.code, 'code_locked');
+  assert.equal((await confirm(env, wrong)).body.error?.code, 'email_code_locked', 'the 3rd');
+  assert.equal((await confirm(env, code)).body.error?.code, 'email_code_locked');
+  assert.equal((await start(env)).body.error?.code, 'email_code_locked', 'no new code either');
+  advance(env, 15 * 60_000);
   assert.equal((await confirm(env, code)).body.error?.code, 'code_expired', 'the code is gone');
   const late = setup();
   await start(late);

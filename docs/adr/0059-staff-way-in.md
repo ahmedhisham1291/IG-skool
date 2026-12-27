@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-12-14
 - Work item: review of 14 Dec (E-2, E-5)
+- Changed by: [0136](0136-email-codes-checked-by-us.md) (our own function sends and checks the reset code)
 
 ## Context
 

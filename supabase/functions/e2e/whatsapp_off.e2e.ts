@@ -9,7 +9,8 @@ import {
   callFn,
   captchaToken,
   claimSession,
-  emailCode,
+  askEmailCode,
+  enterEmailCode,
   makeUser,
   NUMBERS,
   parentSecondStep,
@@ -42,17 +43,15 @@ Deno.test(
   async () => {
     await parentSecondStep(false);
     const email = testEmail('launchparent');
-    const client = anonClient();
     const options = { captchaToken };
-    assert.equal((await client.auth.signUp({ email, password: PASSWORD, options })).error, null);
+    const token = await askEmailCode('sign_up', email);
     const early = await anonClient().auth.signInWithPassword({
       email,
       password: PASSWORD,
       options,
     });
     assert.notEqual(early.error, null, 'an unconfirmed email does not sign in');
-    const token = await emailCode(email, /confirmation code/i);
-    assert.equal((await client.auth.verifyOtp({ email, token, type: 'email' })).error, null);
+    const client = await enterEmailCode('sign_up', email, token);
     await setOwnPassword(client);
 
     assert.equal(await strong(client), false, 'not before the session is the one session');
@@ -87,16 +86,6 @@ Deno.test(
   },
 );
 
-/** The sign-up code of the newest email, once it is another one than `before`. */
-async function newerCode(email: string, before: string): Promise<string> {
-  for (let i = 0; i < 40; i++) {
-    const code = await emailCode(email, /confirmation code/i);
-    if (code !== before) return code;
-    await new Promise((done) => setTimeout(done, 250));
-  }
-  throw new Error('no second code arrived');
-}
-
 // Security review of pull request 389, B1: a password planted on an address before its owner
 // signs up must never open the account the owner then confirms.
 Deno.test('at launch: a password planted before the owner signs up opens nothing', async () => {
@@ -109,15 +98,8 @@ Deno.test('at launch: a password planted before the owner signs up opens nothing
 
   const first = await anonClient().auth.signUp({ email, password: planted, options });
   assert.equal(first.error, null);
-  const oldCode = await emailCode(email, /confirmation code/i);
-  // As if the minute between two emails had passed.
-  await sql(
-    `update auth.users set confirmation_sent_at = now() - interval '2 minutes' where email = '${email}'`,
-  );
-  const owner = anonClient();
-  assert.equal((await owner.auth.signUp({ email, password: PASSWORD, options })).error, null);
-  const token = await newerCode(email, oldCode);
-  assert.equal((await owner.auth.verifyOtp({ email, token, type: 'email' })).error, null);
+  const token = await askEmailCode('sign_up', email);
+  const owner = await enterEmailCode('sign_up', email, token);
 
   // The server alone, before the apps have done anything: no password of a sign-up is left.
   const before = [await signsIn(planted), await signsIn(PASSWORD)];
@@ -156,20 +138,13 @@ Deno.test(
     const options = { captchaToken };
     const signsIn = async (password: string) =>
       (await anonClient().auth.signInWithPassword({ email, password, options })).error === null;
-    const caller = anonClient();
-    assert.equal((await caller.auth.signUp({ email, password: PASSWORD, options })).error, null);
-    const token = await emailCode(email, /confirmation code/i);
-    // The public key and the code, and no step of an app after it.
-    assert.equal((await caller.auth.verifyOtp({ email, token, type: 'email' })).error, null);
+    // The code typed right, and no step of an app after it.
+    await enterEmailCode('sign_up', email, await askEmailCode('sign_up', email));
     assert.equal(await signsIn(PASSWORD), false, 'not even the password of the sign-up');
     assert.equal(await signsIn(''), false, 'nor an empty one');
 
     // "Forgot password" is the way in for a parent whose app did not finish.
-    const reset = anonClient();
-    assert.equal((await reset.auth.resetPasswordForEmail(email, options)).error, null);
-    const code = await emailCode(email, /password reset code/i);
-    const opened = await reset.auth.verifyOtp({ email, token: code, type: 'recovery' });
-    assert.equal(opened.error, null);
+    const reset = await enterEmailCode('reset', email, await askEmailCode('reset', email));
     const chosen = 'Amber kite over the delta 2093!';
     assert.equal((await reset.auth.updateUser({ password: chosen })).error, null);
     assert.equal(await signsIn(chosen), true);
@@ -183,10 +158,7 @@ Deno.test('a reset on an address never confirmed ends a planted password too', a
   const options = { captchaToken };
   const planted = 'Typed by a stranger 9!';
   await anonClient().auth.signUp({ email, password: planted, options });
-  const owner = anonClient();
-  assert.equal((await owner.auth.resetPasswordForEmail(email, options)).error, null);
-  const code = await emailCode(email, /password reset code/i);
-  assert.equal((await owner.auth.verifyOtp({ email, token: code, type: 'recovery' })).error, null);
+  await enterEmailCode('reset', email, await askEmailCode('reset', email));
   const tried = await anonClient().auth.signInWithPassword({ email, password: planted, options });
   assert.notEqual(tried.error, null, 'also before a new one is chosen');
 });

@@ -17,6 +17,7 @@ export const ERROR_CODES = [
   'code_invalid',
   'code_expired',
   'code_locked',
+  'email_code_locked',
   'last_step',
   'phone_unsupported',
   'phone_taken',
@@ -53,6 +54,7 @@ export const ERROR_STATUS: Record<ErrorCode, number> = {
   code_invalid: 422,
   code_expired: 410,
   code_locked: 423,
+  email_code_locked: 423,
   last_step: 409,
   phone_unsupported: 422,
   phone_taken: 409,
@@ -75,13 +77,21 @@ export function isErrorCode(value: unknown): value is ErrorCode {
   return typeof value === 'string' && (ERROR_CODES as readonly string[]).includes(value);
 }
 
+export interface AppErrorOptions {
+  cause?: unknown;
+  /** Seconds until it is worth trying again, where the server knows (`email_code_locked`). */
+  retryAfterS?: number;
+}
+
 export class AppError extends Error {
   readonly code: ErrorCode;
+  readonly retryAfterS: number | undefined;
 
-  constructor(code: ErrorCode, message: string = code, options?: { cause?: unknown }) {
-    super(message, options);
+  constructor(code: ErrorCode, message: string = code, options: AppErrorOptions = {}) {
+    super(message, 'cause' in options ? { cause: options.cause } : undefined);
     this.name = 'AppError';
     this.code = code;
+    this.retryAfterS = options.retryAfterS;
   }
 
   get status(): number {
@@ -95,7 +105,7 @@ export function isAppError(value: unknown): value is AppError {
 
 /** The body a function sends on failure. `message` is for developers, never shown to users. */
 export interface ErrorBody {
-  error: { code: ErrorCode; message: string };
+  error: { code: ErrorCode; message: string; retry_after_s?: number };
 }
 
 /**
@@ -103,7 +113,10 @@ export interface ErrorBody {
  * becomes `internal` without details, so no internal text leaks to a client.
  */
 export function toErrorBody(error: unknown): ErrorBody {
-  if (isAppError(error)) return { error: { code: error.code, message: error.message } };
+  if (isAppError(error)) {
+    const { code, message, retryAfterS } = error;
+    return { error: { code, message, ...(retryAfterS ? { retry_after_s: retryAfterS } : {}) } };
+  }
   return { error: { code: 'internal', message: 'internal' } };
 }
 
@@ -119,7 +132,9 @@ export function fromErrorBody(body: unknown): AppError {
   const inner = isRecord(body) ? body.error : undefined;
   if (isRecord(inner) && isErrorCode(inner.code)) {
     const message = typeof inner.message === 'string' ? inner.message : inner.code;
-    return new AppError(inner.code, message);
+    const wait = inner.retry_after_s;
+    const known = typeof wait === 'number' && Number.isFinite(wait) && wait > 0;
+    return new AppError(inner.code, message, known ? { retryAfterS: wait } : {});
   }
   return new AppError('internal', 'unexpected error body', { cause: body });
 }

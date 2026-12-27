@@ -1,7 +1,7 @@
 // What can go wrong while signing in, in words the user can act on (strings.auth.failures).
 // Supabase errors are mapped here once; messages never reveal whether an account exists.
 
-import { isAppError, type ErrorCode } from '@ig-skool/shared';
+import { isAppError, minutesLeft, type ErrorCode } from '@ig-skool/shared';
 
 export const AUTH_FAILURES = [
   'invalid_credentials',
@@ -12,6 +12,7 @@ export const AUTH_FAILURES = [
   'code_wrong',
   'code_expired',
   'code_locked',
+  'email_code_locked',
   'captcha_failed',
   'current_wrong',
   'reauthenticate',
@@ -33,12 +34,16 @@ export const AUTH_FAILURES = [
 export type AuthFailure = (typeof AUTH_FAILURES)[number];
 
 /** The result of every auth action. `data` comes back on success. */
-export type AuthResult<T = undefined> = { ok: true; data: T } | { ok: false; failure: AuthFailure };
+export type AuthResult<T = undefined> = { ok: true; data: T } | FailedAuth;
 
-export const fail = (failure: AuthFailure): { ok: false; failure: AuthFailure } => ({
-  ok: false,
-  failure,
-});
+export interface FailedAuth {
+  ok: false;
+  failure: AuthFailure;
+  /** How long a lock still lasts (`email_code_locked`). */
+  minutes?: number;
+}
+
+export const fail = (failure: AuthFailure): FailedAuth => ({ ok: false, failure });
 
 /** The parts of a Supabase AuthError we read. */
 export interface AuthErrorLike {
@@ -54,6 +59,7 @@ const BY_APP_CODE: Partial<Record<ErrorCode, AuthFailure>> = {
   code_invalid: 'code_wrong',
   code_expired: 'code_expired',
   code_locked: 'code_locked',
+  email_code_locked: 'email_code_locked',
   rate_limited: 'rate_limited',
   captcha_failed: 'captcha_failed',
   last_step: 'last_method',
@@ -73,6 +79,13 @@ const BY_APP_CODE: Partial<Record<ErrorCode, AuthFailure>> = {
 
 export function failureFromAppError(error: unknown): AuthFailure {
   return (isAppError(error) && BY_APP_CODE[error.code]) || 'internal';
+}
+
+/** A failed call of one of our functions, with the minutes of a lock. */
+export function failedCall(error: unknown): FailedAuth {
+  const failed = fail(failureFromAppError(error));
+  if (failed.failure !== 'email_code_locked') return failed;
+  return { ...failed, minutes: minutesLeft(isAppError(error) ? error.retryAfterS : undefined) };
 }
 
 const BY_CODE: Record<string, AuthFailure> = {

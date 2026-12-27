@@ -47,7 +47,7 @@ function ResetRequestForm({
     mode: 'onTouched',
     defaultValues: { email: defaultEmail },
   });
-  const failure = result && !result.ok ? result.failure : initialFailure;
+  const failure = result && !result.ok ? result : initialFailure;
 
   const submit = async (values: ResetRequestInput) => {
     if (!captcha.ready) {

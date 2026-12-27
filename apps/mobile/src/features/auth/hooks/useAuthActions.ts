@@ -54,8 +54,8 @@ export function useAdultSignIn() {
 
 export function useSignUp() {
   return useMutation({
-    mutationFn: (v: { email: string; password: string; captchaToken?: string }) =>
-      auth.signUpParent(v.email, v.password, v.captchaToken),
+    mutationFn: (v: { email: string; captchaToken?: string }) =>
+      auth.sendEmailCode('sign_up', v.email, v.captchaToken),
   });
 }
 
@@ -65,15 +65,15 @@ export function useOAuthSignIn() {
 
 export function useVerifyEmail() {
   return useMutation({
-    mutationFn: (v: { email: string; password: string; code: string }) =>
-      auth.confirmSignUp(v.email, v.code, v.password),
+    mutationFn: (v: { email: string; password: string; code: string; captchaToken?: string }) =>
+      auth.confirmSignUp(v.email, v.code, v.password, v.captchaToken),
   });
 }
 
 export function useResendEmail() {
   return useMutation({
     mutationFn: (v: { email: string; captchaToken?: string }) =>
-      auth.resendEmailCode(v.email, v.captchaToken),
+      auth.sendEmailCode('sign_up', v.email, v.captchaToken),
   });
 }
 
@@ -82,16 +82,16 @@ export function useSendResetCode() {
     mutationFn: (v: { to: Identifier; captchaToken?: string }) =>
       v.to.kind === 'phone'
         ? recovery.sendWhatsappReset(v.to.phone, v.captchaToken)
-        : auth.sendResetCode(v.to.email, v.captchaToken),
+        : auth.sendEmailCode('reset', v.to.email, v.captchaToken),
   });
 }
 
 export function useResetPassword() {
   return useMutation({
-    mutationFn: (v: { to: Identifier; code: string; password: string }) =>
+    mutationFn: (v: { to: Identifier; code: string; password: string; captchaToken?: string }) =>
       v.to.kind === 'phone'
         ? recovery.resetByWhatsapp(v.to.phone, v.code, v.password)
-        : auth.resetPassword(v.to.email, v.code, v.password),
+        : auth.resetPassword(v.to.email, v.code, v.password, v.captchaToken),
   });
 }
 

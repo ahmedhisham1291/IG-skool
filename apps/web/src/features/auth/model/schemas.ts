@@ -73,7 +73,7 @@ export const resetRequestSchema = z.strictObject({ email: emailField, captchaTok
 export type ResetRequestInput = z.input<typeof resetRequestSchema>;
 
 /** The reset code from the email, with the address it was sent to. */
-export const resetCodeSchema = z.strictObject({ email: emailField, code: codeField });
+export const resetCodeSchema = z.strictObject({ email: emailField, code: codeField, captchaToken });
 export type ResetCodeInput = z.input<typeof resetCodeSchema>;
 
 /**

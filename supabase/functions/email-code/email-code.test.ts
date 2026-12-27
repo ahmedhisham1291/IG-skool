@@ -1,0 +1,240 @@
+import assert from 'node:assert/strict';
+import { advance, IDS, setup, type TestEnv } from '../_shared/testing/fakes.ts';
+import { callPublic } from '../_shared/testing/fake_sessions.ts';
+import { PUBLIC_CALLS } from '../_shared/public_limits.ts';
+import { spec } from './logic.ts';
+
+const KNOWN = 'parent1@example.com';
+const UNKNOWN = 'nobody.here@example.com';
+type Purpose = 'sign_up' | 'reset';
+
+const start = (env: TestEnv, email = KNOWN, purpose: Purpose = 'reset') =>
+  callPublic(spec, env, { action: 'start', purpose, email });
+const check = (env: TestEnv, code: string, email = KNOWN, purpose: Purpose = 'reset', from = '') =>
+  callPublic(
+    spec,
+    env,
+    { action: 'check', purpose, email, code },
+    from ? { headers: { 'cf-connecting-ip': from } } : {},
+  );
+const errorOf = (answer: Awaited<ReturnType<typeof start>>) => answer.body.error?.code;
+const sentCode = (env: TestEnv) => /code is (\d{6})\./.exec(env.email.sent.at(-1)?.text ?? '')![1]!;
+/** A code that is not this one. */
+const other = (code: string, by = 1) => String((Number(code) + by) % 1_000_000).padStart(6, '0');
+
+function fresh(options: Parameters<typeof setup>[0] = {}): TestEnv {
+  const env = setup(options);
+  env.world.windowedRateLimits = true;
+  return env;
+}
+
+/** Three wrong tries on the live code. */
+async function lock(env: TestEnv, code: string) {
+  const answers = [];
+  for (let i = 1; i <= 3; i++) answers.push(await check(env, other(code, i)));
+  return answers;
+}
+
+Deno.test('email-code: a reset sends 6 digits, and the right ones answer a session', async () => {
+  const env = fresh();
+  assert.deepEqual((await start(env)).body, { data: { ok: true } });
+  assert.equal(env.email.sent[0]?.to, KNOWN);
+  const code = sentCode(env);
+  const stored = JSON.stringify([...env.steps.emailCodes]);
+  assert.ok(!stored.includes(code) && !stored.includes(KNOWN), 'only hashes are kept');
+  const opened = await check(env, code);
+  assert.deepEqual(Object.keys(opened.body.data ?? {}), ['access_token', 'refresh_token']);
+  assert.deepEqual(env.sessions.proven, [{ email: KNOWN, purpose: 'reset' }]);
+  assert.equal(errorOf(await check(env, code)), 'code_expired', 'a code works once');
+});
+
+Deno.test('email-code: a sign-up makes no account before the right code', async () => {
+  const env = fresh();
+  await start(env, UNKNOWN, 'sign_up');
+  assert.equal(env.world.created.length + env.sessions.proven.length, 0);
+  const code = sentCode(env);
+  assert.equal(errorOf(await check(env, code, UNKNOWN, 'reset')), 'code_invalid', 'sign-up only');
+  assert.equal((await check(env, code, UNKNOWN, 'sign_up')).status, 200);
+  assert.deepEqual(env.sessions.proven, [{ email: UNKNOWN, purpose: 'sign_up' }]);
+});
+
+Deno.test('email-code: the 3rd wrong code locks; the right one is refused then', async () => {
+  const env = fresh();
+  await start(env);
+  const code = sentCode(env);
+  const [first, second, third] = await lock(env, code);
+  assert.deepEqual([errorOf(first!), errorOf(second!)], ['code_invalid', 'code_invalid']);
+  assert.equal(third!.status, 423);
+  assert.deepEqual(third!.body.error, {
+    code: 'email_code_locked',
+    message: 'email_code_locked',
+    retry_after_s: 900,
+  });
+  assert.equal(errorOf(await check(env, code)), 'email_code_locked');
+  assert.equal(env.sessions.proven.length, 0);
+  const entry = env.world.auditLog.at(-1);
+  assert.deepEqual(
+    [entry?.action, entry?.entity_id, entry?.actor_id],
+    ['email_code.locked', IDS.parent1, null],
+  );
+  assert.ok(!JSON.stringify([env.world.auditLog, env.errors]).includes(code));
+});
+
+Deno.test('email-code: during the lock a request sends nothing and says how long', async () => {
+  const env = fresh();
+  await start(env);
+  await lock(env, sentCode(env));
+  const sent = env.email.sent.length;
+  advance(env, 5 * 60_000);
+  assert.deepEqual((await start(env)).body.error, {
+    code: 'email_code_locked',
+    message: 'email_code_locked',
+    retry_after_s: 600,
+  });
+  assert.equal(errorOf(await start(env, KNOWN, 'sign_up')), 'email_code_locked', 'nor for sign-up');
+  assert.equal(env.email.sent.length, sent);
+});
+
+Deno.test('email-code: after 15 minutes the old code stays dead and a new one works', async () => {
+  const env = fresh();
+  await start(env);
+  const old = sentCode(env);
+  await lock(env, old);
+  advance(env, 15 * 60_000 - 1000);
+  assert.equal(errorOf(await check(env, old)), 'email_code_locked');
+  advance(env, 1000);
+  assert.equal(errorOf(await check(env, old)), 'code_expired');
+  assert.equal((await start(env)).status, 200);
+  const code = sentCode(env);
+  // The count is zero again: two more slips are allowed.
+  await check(env, other(code));
+  assert.equal(errorOf(await check(env, other(code))), 'code_invalid');
+  assert.equal((await check(env, code)).status, 200);
+});
+
+Deno.test('email-code: a right code after two wrong ones clears the count', async () => {
+  const env = fresh();
+  for (let round = 0; round < 2; round++) {
+    await start(env);
+    const code = sentCode(env);
+    await check(env, other(code));
+    await check(env, other(code, 2));
+    assert.equal((await check(env, code)).status, 200, `round ${round}`);
+    advance(env, 61_000);
+  }
+});
+
+Deno.test('email-code: neither a fresh code nor an expired one clears the count', async () => {
+  for (const wait of [61_000, 11 * 60_000]) {
+    const env = fresh();
+    for (const expected of ['code_invalid', 'code_invalid', 'email_code_locked']) {
+      assert.equal((await start(env)).status, 200);
+      assert.equal(errorOf(await check(env, other(sentCode(env)))), expected);
+      advance(env, wait);
+    }
+  }
+});
+
+Deno.test('email-code: 24 hours without a wrong try clear the count, 23 do not', async () => {
+  for (const [hours, expected] of [
+    [23, 'email_code_locked'],
+    [24, 'code_invalid'],
+  ] as const) {
+    const env = fresh();
+    await start(env);
+    await check(env, other(sentCode(env)));
+    await check(env, other(sentCode(env)));
+    advance(env, hours * 60 * 60_000);
+    await start(env);
+    assert.equal(errorOf(await check(env, other(sentCode(env)))), expected);
+  }
+});
+
+Deno.test('email-code: the count is per account, not per device or address', async () => {
+  const env = fresh();
+  await start(env);
+  const code = sentCode(env);
+  await check(env, other(code), KNOWN, 'reset', '198.51.100.1');
+  await check(env, other(code), KNOWN, 'reset', '198.51.100.2');
+  const third = await check(env, other(code), KNOWN, 'reset', '203.0.113.9');
+  assert.equal(errorOf(third), 'email_code_locked');
+  assert.equal((await start(env, 'parent2@example.com')).status, 200, 'other accounts go on');
+});
+
+Deno.test(
+  'email-code: an address without an account answers and locks like a known one',
+  async () => {
+    for (const purpose of ['reset', 'sign_up'] as const) {
+      const walk = async (email: string) => {
+        const env = fresh();
+        const answers = [await start(env, email, purpose), await start(env, email, purpose)];
+        for (let i = 0; i < 4; i++) answers.push(await check(env, '000000', email, purpose));
+        answers.push(await start(env, email, purpose));
+        return answers;
+      };
+      assert.deepEqual(await walk(UNKNOWN), await walk(KNOWN), purpose);
+    }
+  },
+);
+
+Deno.test('email-code: who gets which email', async () => {
+  const env = fresh();
+  await start(env, UNKNOWN, 'reset');
+  assert.equal(env.email.sent.length, 0, 'a reset of an unknown address sends nothing');
+  await start(env, KNOWN, 'sign_up');
+  assert.match(env.email.sent[0]?.subject ?? '', /already have/);
+  assert.ok(!/\d{6}/.test(env.email.sent[0]?.text ?? ''), 'and there is no code to guess');
+  const waiting = 'waiting@example.com';
+  env.world.addUnconfirmed(waiting, 'parent');
+  await start(env, waiting, 'sign_up');
+  assert.equal((await check(env, sentCode(env), waiting, 'sign_up')).status, 200);
+});
+
+Deno.test('email-code: codes expire, sends are limited', async () => {
+  const env = fresh();
+  await start(env);
+  assert.equal(errorOf(await start(env)), 'rate_limited', 'one a minute');
+  const code = sentCode(env);
+  advance(env, 10 * 60_000 + 1);
+  assert.equal(errorOf(await check(env, code)), 'code_expired');
+  assert.equal(errorOf(await check(fresh(), '123456')), 'code_expired', 'never asked for');
+});
+
+Deno.test('email-code: a failed send is logged, not told', async () => {
+  const env = fresh();
+  env.email.send = () => Promise.reject(new Error('resend is down'));
+  assert.equal((await start(env)).status, 200);
+  assert.equal(env.errors[0]?.event, 'email-code.send_failed');
+  assert.ok(!JSON.stringify(env.errors).includes(KNOWN));
+});
+
+Deno.test('email-code: a robot check on both calls, before anything is counted', async () => {
+  const env = fresh({ captcha: true });
+  const token = { turnstile_token: 'test pass token' };
+  const send = { action: 'start', purpose: 'reset', email: KNOWN };
+  assert.equal(errorOf(await callPublic(spec, env, send)), 'captcha_failed');
+  assert.equal((await callPublic(spec, env, { ...send, ...token })).status, 200);
+  const code = sentCode(env);
+  const type = { action: 'check', purpose: 'reset', email: KNOWN, code };
+  for (let i = 0; i < PUBLIC_CALLS.address.max + 5; i++) {
+    const guess = { ...type, code: other(code), turnstile_token: 'made up' };
+    assert.equal(errorOf(await callPublic(spec, env, guess)), 'captcha_failed');
+  }
+  assert.equal((await callPublic(spec, env, { ...type, ...token })).status, 200, 'not locked');
+});
+
+Deno.test('email-code: strict input, and off without email', async () => {
+  const env = fresh();
+  const good = { action: 'check', purpose: 'reset', email: KNOWN, code: '123456' };
+  for (const bad of [
+    { ...good, user_id: IDS.parent2 },
+    { ...good, code: '12345' },
+    { ...good, code: '1234567890' },
+    { ...good, purpose: 'magiclink' },
+    { ...good, email: `${'x'.repeat(300)}@example.com` },
+    { action: 'unlock', email: KNOWN },
+  ]) {
+    assert.equal(errorOf(await callPublic(spec, env, bad)), 'bad_request');
+  }
+  assert.equal(errorOf(await start(fresh({ email: false }))), 'not_configured');
+});

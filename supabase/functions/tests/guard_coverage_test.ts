@@ -5,8 +5,8 @@
 //   createWebhookHandler   mux-webhook and web-billing-webhook: the signature and timestamp
 //                          before anything is read
 //   createHealthHandler    health only: public for an uptime monitor, GET or HEAD, no input (W21)
-//   createPublicHandler    kid-sign-in, phone-sign-in and whatsapp-reset: no session yet, strict
-//                          input, and Turnstile and the limits in their logic
+//   createPublicHandler    kid-sign-in, phone-sign-in, whatsapp-reset and email-code: no session
+//                          yet, strict input, and Turnstile and the limits in their logic
 //   createPipelineHandler  content-publish only: the key of one publishing run, a rate limit,
 //                          strict input (W48)
 import assert from 'node:assert/strict';
@@ -17,7 +17,7 @@ import { looseObjects } from './strict_schema.ts';
 const SCHEDULED = new Set(['send-notification', 'weekly-report', 'storage-cleanup']);
 const WEBHOOKS = new Set(['mux-webhook', 'web-billing-webhook']);
 const PUBLIC = new Set(['health']);
-const CODE_SIGN_IN = new Set(['kid-sign-in', 'phone-sign-in', 'whatsapp-reset']);
+const CODE_SIGN_IN = new Set(['kid-sign-in', 'phone-sign-in', 'whatsapp-reset', 'email-code']);
 const PIPELINE = new Set(['content-publish']);
 /**
  * Functions that send a message, create an account, check a code or move money (CLAUDE.md, rate
@@ -229,5 +229,25 @@ Deno.test(
         assert.match(line, /log:\s*liveLogger\(\)/, `${name}/index.ts: ${line.trim()}`);
       }
     }
+  },
+);
+
+Deno.test(
+  'email-code: strict, with a robot check, limits per address and an even answer',
+  async () => {
+    const { spec } = await import(new URL('email-code/logic.ts', root).href);
+    assert.deepEqual(looseObjects(spec.input), []);
+    const { EMAIL_SENDS } = await import(new URL('_shared/email_codes.ts', root).href);
+    assert.ok(
+      EMAIL_SENDS.some((l: { max: number; windowS: number }) => l.max <= 10 && l.windowS >= 86_400),
+    );
+    const logic = await Deno.readTextFile(new URL('email-code/logic.ts', root));
+    const inOrder = ['await requireCaptcha(', 'await countPublicCall(', 'start(ctx, mail, body)'];
+    const places = inOrder.map((call) => logic.indexOf(call));
+    assert.ok(
+      places.every((at, i) => at > (places[i - 1] ?? -1)),
+      'checked before anything runs',
+    );
+    assert.ok(logic.includes('atLeast('));
   },
 );
