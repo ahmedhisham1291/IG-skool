@@ -18,7 +18,7 @@ function ErrorNotice({ error, className }: { error: ShownError; className?: stri
   return (
     <Notice tone="error" className={className}>
       <p>{error.message}</p>
-      {error.help ? <p className="mt-2">{error.help}</p> : null}
+      {error.help ? <p className="mt-2 whitespace-pre-line">{error.help}</p> : null}
       <ErrorCode code={error.code} className="mt-2" />
     </Notice>
   );

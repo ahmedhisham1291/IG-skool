@@ -56,7 +56,8 @@ export const strings = {
   /** What stands with an error message (docs/ERROR_CODES.md). */
   errorNotes: {
     code: (code: string) => `Code: ${code}`,
-    help: `If it goes on, write to ${CONTACT_EMAIL} and give the code below.`,
+    /** The address has a line of its own, so that it never breaks at its hyphen. */
+    help: `If it goes on, send the code below to\n${CONTACT_EMAIL}`,
     waitMinutes: (minutes: number) =>
       `Too many tries. Wait ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} and try again.`,
   },
