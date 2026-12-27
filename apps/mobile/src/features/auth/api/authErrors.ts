@@ -19,6 +19,7 @@ const REASONS: Record<string, AuthReason> = {
   reauthentication_needed: 'reauthentication_needed',
   current_password_mismatch: 'current_password_wrong',
   current_password_required: 'current_password_wrong',
+  same_password: 'same_password',
 };
 
 const SHARED: Record<string, ErrorCode> = {

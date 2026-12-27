@@ -1,10 +1,10 @@
 import { AppError } from '@ig-skool/shared';
 import { strings } from '@/strings';
-import { confirmSignUp, resetPassword, sendEmailCode } from '../api/auth';
+import { changePassword, confirmSignUp, resetPassword, sendEmailCode } from '../api/auth';
 import { authMessage } from '../model/messages';
 import { SAMPLE_EASY_PASSWORD, SAMPLE_EMAIL, SAMPLE_PASSPHRASE } from '../model/samples';
 
-const mockOwn = { setSession: jest.fn() };
+const mockOwn = { setSession: jest.fn(), updateUser: jest.fn(), signOut: jest.fn() };
 const mockOnce = {
   setSession: jest.fn(),
   updateUser: jest.fn(),
@@ -52,6 +52,50 @@ describe('resetPassword', () => {
     // The next reset proves its own code again.
     await resetPassword(SAMPLE_EMAIL, '654321', SAMPLE_PASSPHRASE);
     expect(mockCall).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('the password that is in use already (D-38)', () => {
+  const session = { access_token: 'a', refresh_token: 'b' };
+  const same = { data: null, error: { code: 'same_password', status: 422 } };
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockCall.mockResolvedValue(session);
+    mockOnce.setSession.mockResolvedValue({ data: {}, error: null });
+    mockOnce.signOut.mockResolvedValue({ error: null });
+    mockOnce.getSession.mockResolvedValue({ data: { session }, error: null });
+    mockOnce.updateUser.mockResolvedValue(same);
+    mockOwn.setSession.mockResolvedValue({ data: {}, error: null });
+  });
+
+  it('signs in after a reset to it: the mailbox is proven and it is set', async () => {
+    await resetPassword(SAMPLE_EMAIL, '777777', SAMPLE_PASSPHRASE);
+    expect(mockOnce.signOut).toHaveBeenCalledWith({ scope: 'others' });
+    expect(mockOwn.setSession).toHaveBeenCalledWith(session);
+  });
+
+  it('goes on after a reset whose sign-out of the others failed, with the same code', async () => {
+    mockOnce.updateUser.mockResolvedValueOnce({ data: {}, error: null });
+    mockOnce.signOut.mockResolvedValueOnce({
+      error: { name: 'AuthRetryableFetchError', status: 0 },
+    });
+    const press = () => resetPassword(SAMPLE_EMAIL, '888888', SAMPLE_PASSPHRASE);
+    await expect(press()).rejects.toMatchObject({ code: 'network' });
+    expect(mockOwn.setSession).not.toHaveBeenCalled();
+    await press();
+    expect(mockCall).toHaveBeenCalledTimes(1);
+    expect(mockOwn.setSession).toHaveBeenCalledWith(session);
+  });
+
+  it('is refused in words of its own when a signed-in parent changes to it', async () => {
+    mockOwn.updateUser.mockResolvedValue(same);
+    const refused = await changePassword(SAMPLE_PASSPHRASE, SAMPLE_PASSPHRASE).catch(
+      (e: unknown) => e,
+    );
+    expect(authMessage(refused)).toEqual({
+      message: 'This is your password already. Choose a different one.',
+      code: 'PW-103',
+    });
   });
 });
 

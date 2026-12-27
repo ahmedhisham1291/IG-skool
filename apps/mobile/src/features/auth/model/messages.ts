@@ -20,6 +20,7 @@ const REASON_WORDS: Record<AuthReason, string> = {
   invalid_credentials: strings.auth.signIn.failedAdult,
   email_not_confirmed: strings.auth.emailNotConfirmed,
   current_password_wrong: strings.security.currentWrong,
+  same_password: strings.security.samePassword,
   reauthentication_needed: strings.security.reauthenticate,
   sign_up_unavailable: strings.errorNotes.signUpDown,
 };

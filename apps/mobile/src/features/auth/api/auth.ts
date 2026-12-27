@@ -112,6 +112,15 @@ async function prove(
 }
 
 /**
+ * Sets the password after a right code. The one in use already is as good: the mailbox is proven,
+ * and it is what a second try finds after only a later step of the first one failed.
+ */
+async function setPassword(own: AppSupabaseClient, password: string): Promise<void> {
+  const { error } = await own.auth.updateUser({ password });
+  if (error && error.code !== 'same_password') throw toAuthError(error);
+}
+
+/**
  * Signs every other session out and signs in here with the session that has just proved itself.
  * The proof is kept until that is done, so a press after a lost connection goes on from it.
  */
@@ -136,15 +145,13 @@ export async function confirmSignUp(
   captchaToken?: string,
 ): Promise<void> {
   const own = await prove('sign_up', email, code, captchaToken);
-  const { error } = await own.auth.updateUser({ password });
-  // A second try after only the sign-out of the others failed.
-  if (error && error.code !== 'same_password') throw toAuthError(error);
+  await setPassword(own, password);
   await enterWith(own);
 }
 
 /**
  * Checks the reset code, sets the new password, signs out every other session and signs in here.
- * Auth may refuse the password (leaked, or the one in use): the person then types another one
+ * Auth may refuse the password (leaked): the person then types another one
  * with the same code.
  */
 export async function resetPassword(
@@ -154,7 +161,7 @@ export async function resetPassword(
   captchaToken?: string,
 ): Promise<void> {
   const own = await prove('reset', email, code, captchaToken);
-  unwrap(await own.auth.updateUser({ password }));
+  await setPassword(own, password);
   await enterWith(own);
 }
 

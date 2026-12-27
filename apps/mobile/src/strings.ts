@@ -959,6 +959,7 @@ export const strings = {
     subtitlePassword: 'Your password and where you are signed in.',
     cancel: 'Cancel',
     currentWrong: 'Your current password is not right. Check it and try again.',
+    samePassword: 'This is your password already. Choose a different one.',
     reauthenticate: 'For safety, sign out and sign in again, then change your password.',
     password: {
       title: 'Password',
