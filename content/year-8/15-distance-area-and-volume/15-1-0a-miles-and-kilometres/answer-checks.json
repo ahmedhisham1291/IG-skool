@@ -24,12 +24,12 @@
     "wrong": ["b", "c", "d"]
   },
   "mk07-km-to-miles": {
-    "right": ["30"],
-    "wrong": ["76.8", "240", "6"]
+    "right": ["80"],
+    "wrong": ["204.8", "640", "16"]
   },
   "mk08-km-to-miles-trip": {
-    "right": ["40"],
-    "wrong": ["102.4", "320", "8"]
+    "right": ["90"],
+    "wrong": ["230.4", "720", "18"]
   },
   "mk09-km-to-miles-ride": {
     "right": ["55"],
@@ -48,16 +48,16 @@
     "wrong": ["37.5", "480"]
   },
   "mk13-mixed-miles": {
-    "right": ["27.2", "27 1/5", "136/5"],
-    "wrong": ["10.625", "27"]
+    "right": ["28.8", "28 4/5", "144/5"],
+    "wrong": ["11.25", "28"]
   },
   "mk14-mixed-km": {
-    "right": ["17.5", "17 1/2", "35/2", "17 1/2"],
-    "wrong": ["44.8", "17"]
+    "right": ["22.5", "22 1/2", "45/2"],
+    "wrong": ["57.6", "22"]
   },
   "mk15-mixed-miles-two": {
-    "right": ["52.8", "52 4/5", "264/5"],
-    "wrong": ["20.625", "52"]
+    "right": ["59.2", "59 1/5", "296/5"],
+    "wrong": ["23.125", "59"]
   },
   "mk16-compare-km": {
     "right": ["a"],
@@ -100,24 +100,24 @@
     "wrong": ["166.4", "520", "13"]
   },
   "x15-mk-km-miles-b": {
-    "right": ["60"],
-    "wrong": ["153.6", "480", "12"]
+    "right": ["100"],
+    "wrong": ["256", "800", "20"]
   },
   "x15-mk-miles-km-a": {
     "right": ["40"],
     "wrong": ["15.625", "200"]
   },
   "x15-mk-miles-km-b": {
-    "right": ["88"],
-    "wrong": ["34.375", "440"]
+    "right": ["120"],
+    "wrong": ["46.875", "600", "15"]
   },
   "x15-mk-mixed-a": {
-    "right": ["26.25", "26 1/4", "105/4"],
-    "wrong": ["67.2", "26"]
+    "right": ["27.5", "27 1/2", "55/2"],
+    "wrong": ["70.4", "27"]
   },
   "x15-mk-mixed-b": {
-    "right": ["36.8", "36 4/5", "184/5"],
-    "wrong": ["14.375", "36"]
+    "right": ["41.6", "41 3/5", "208/5"],
+    "wrong": ["16.25", "41"]
   },
   "x15-mk-further-a": {
     "right": ["6", "6 km further", "6 further"],
@@ -126,5 +126,41 @@
   "x15-mk-further-b": {
     "right": ["16", "16 km shorter", "16 shorter"],
     "wrong": ["85", "184", "16 km longer", "16 longer"]
+  },
+  "mk25-easier-miles": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "mk26-easier-km": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "mk27-easier-miles-two": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "mk28-milometer-pay": {
+    "right": ["240"],
+    "wrong": ["150", "80"]
+  },
+  "mk29-milometer-fuel": {
+    "right": ["480"],
+    "wrong": ["300", "120"]
+  },
+  "mk30-milometer-hire": {
+    "right": ["280"],
+    "wrong": ["175", "56"]
+  },
+  "mk31-fit-miles": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "mk32-fit-km": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "mk33-fit-miles-two": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   }
 }

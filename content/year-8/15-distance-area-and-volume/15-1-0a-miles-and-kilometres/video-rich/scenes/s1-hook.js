@@ -1,23 +1,22 @@
-// Scene 1, hook: a school trip in the UK. The sign says Seaview 65. Omar reads kilometres; Layla
-// knows that the UK's signs are in miles; a mile is longer. Scene mode: the coach drives across
+// Scene 1, hook: a coach in the UK. The sign says Seaview 65, with no unit. Omar reads
+// kilometres; Layla knows that the signs there are in miles. How far is it, really? Scene mode: the coach drives across
 // the whole screen with the three kids at its windows, and the sign comes up on the verge.
 (() => {
-  const { P, by, ink } = St;
-  const { J } = Rd;
+  const { P, by } = St;
   Lesson.add({
     id: 's1',
     draw(t, S) {
-      const tSign = S.said('The coach comes up'),
+      const tSign = S.said('A road sign'),
         tSea = S.said('Seaview,'),
-        tOmar = S.said('Omar does'),
         tKm = S.said('Sixty-five kilometres'),
         tLunch = S.said('We will be'),
-        tLay = S.said('Layla sees'),
-        tMiles = S.said('In the UK', tLay),
-        tSays = S.said('Omar says'),
-        tReh = S.said('Rehab says'),
-        tLong = S.said('A mile is longer'),
-        tHow = S.said('So how far');
+        tLay = S.said('Layla shakes'),
+        tNot = S.said('Here, road signs'),
+        tMiles = S.said('They use miles'),
+        tSays = S.said('Omar shrugs'),
+        tIs = S.said('Is it?'),
+        tHow = S.said('How far is'),
+        tToday = S.said('Today we find');
       // the drive: the land rolls by, then slows as the sign arrives
       const v = K.ease.out(K.prog(t, 0, tSea + 0.8));
       const scroll = 2600 * v + 26 * t;
@@ -39,21 +38,21 @@
         rehab: by(t, [
           [0, P('stand', 'happy', 25)],
           [tLay, P('stand', 'listening', 35)],
-          [tReh, P('stand', 'explaining', 25)],
-          [tHow, P('stand', 'thinking', 20)],
+          [tIs, P('stand', 'thinking', 20)],
+          [tToday, P('stand', 'excited', 15)],
         ]),
         omar: by(t, [
           [0, P('stand', 'happy', 25)],
-          [tOmar, P('stand', 'thinking', 30)],
-          [tKm, P('stand', 'smug', 15)],
+          [tSea, P('stand', 'thinking', 30)],
+          [tKm - 0.6, P('stand', 'smug', 15)],
           [tLay, P('stand', 'listening', 35)],
           [tSays, P('stand', 'smug', 10)],
-          [tReh, P('stand', 'deadpan', -30)],
-          [tLong, P('stand', 'surprised', 15)],
+          [tIs, P('stand', 'puzzled', 15)],
         ]),
         layla: by(t, [
           [0, P('stand', 'listening', 25)],
-          [tLay, P('stand', 'explaining', -20)],
+          [tLay, P('stand', 'deadpan', -25)],
+          [tNot, P('stand', 'explaining', -20)],
           [tSays, P('stand', 'deadpan', -25)],
           [tHow, P('stand', 'thinking', 20)],
         ]),
@@ -66,26 +65,20 @@
       const say = (x, a, text, out, tone = 'plain') =>
         HUD.timedPill(t, x, 330, text, a, { size: 48, tone, out });
       s += say(655, tKm, '65 kilometres!', tLunch - 0.1);
-      s += say(655, tLunch, 'In time for lunch', tLay - 0.1);
-      s += say(1015, tMiles, 'UK signs: miles', tSays - 0.1, 'sky');
-      s += say(655, tSays, '65 is 65', tReh - 0.1);
-      s += say(295, tReh, 'It is not', tLong - 0.1, 'red');
+      s += say(655, tLunch, 'There for lunch!', tLay - 0.1);
+      s += say(1015, tNot, 'Not kilometres', tMiles - 0.1, 'red');
+      s += say(1015, tMiles, 'They use miles', tSays - 0.1, 'sky');
+      s += say(655, tSays + 0.5, '65 is 65', tIs - 0.1);
       s += HUD.banner(t, 0.2, 'Miles and kilometres', {
         size: 76,
         y: 130,
         x: 700,
-        out: tMiles - 0.2,
+        out: tHow - 0.3,
       });
-      s += HUD.timedPill(t, 700, 110, 'A mile is longer than a kilometre', tLong, {
-        size: 58,
+      s += HUD.timedPill(t, 700, 130, 'How far is Seaview, really?', tHow, {
+        size: 66,
         tone: 'dark',
       });
-      s += HUD.timedPill(t, 700, 225, 'How far is it, really?', tHow, { size: 54, tone: 'brass' });
-      if (t > tMiles)
-        s += ink(t, tMiles + 0.8, sx + 210, 640, 'miles', {
-          anchor: 'middle',
-          ...J(84, '#FFFFFF'),
-        });
       return s;
     },
   });
