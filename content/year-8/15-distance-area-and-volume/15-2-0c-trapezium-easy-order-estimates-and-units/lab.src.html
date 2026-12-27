@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Trapezium: easy order, estimates and units lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Easy order, estimates<small>Learner 8, Chapter 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The boat yard</h1>
+      <p class="intro">
+        Three friends paint a boat. Halve the easy number, estimate first, check the units, and keep
+        the sea out.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="halve" aria-selected="true">
+          <span class="n">Step 1</span>Halve</button
+        ><button class="tab" role="tab" data-tab="guess" aria-selected="false">
+          <span class="n">Step 2</span>Estimate</button
+        ><button class="tab" role="tab" data-tab="units" aria-selected="false">
+          <span class="n">Step 3</span>Units</button
+        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice</button
+        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Sea
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The boat"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="halve"><h2>Which number is easy to halve?</h2></div>
+          <div data-panel="guess" hidden><h2>A quick answer that is close</h2></div>
+          <div data-panel="units" hidden><h2>One of them is different</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Keep the sea out</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Area</b><span class="f">A = 1/2 × (a + b) × h</span></li>
+          <li><b>Halve once</b><span class="f">At any step, but only once</span></li>
+          <li><b>The easy way</b><span class="f">Halve the even number</span></li>
+          <li><b>Estimate</b><span class="f">Round each number to one significant figure</span></li>
+          <li><b>Check</b><span class="f">Is the exact answer close to the estimate?</span></li>
+          <li><b>Units</b><span class="f">10 mm = 1 cm. The same unit for all three</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story eslam aya mahmoud -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          halve: [
+            { a: 6, b: 11, h: 4, easy: 'h', area: 34 },
+            { a: 5, b: 9, h: 3, easy: 's', area: 21 },
+            { a: 2, b: 7, h: 3, easy: 'n', area: 13.5 },
+          ],
+          guess: {
+            nums: [3.2, 6.9, 4.8],
+            round: [3, 7, 5],
+            about: 25,
+            exact: 24.24,
+            twice: 48.48,
+            small: 2.424,
+          },
+          units: { a: 4, b: 8, mm: 50, h: 5, area: 30, wrong: 300 },
+          practice: {
+            sail: { a: 2.1, b: 5.8, h: 3.9, about: 16, exact: 15.405, twice: 30.81, other: 45.5 },
+            flag: { mm: 40, a: 4, b: 6, h: 7, area: 35 },
+            two: { base: 8, mm: 50, par: 40, a: 3, b: 7, h: 6, trap: 30, diff: 10 },
+            once: { a: 4, b: 8, h: 6, area: 36, wrong: 18 },
+          },
+          sea: { least: 2, most: 8, rounds: 6, waves: 3 },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        function area(a, b, h) {
+          return ((a + b) * h) / 2;
+        }
+        /** A positive number rounded to one significant figure. */
+        function sig(n) {
+          var p = Math.pow(10, Math.floor(Math.log(n) / Math.LN10));
+          return Math.round(n / p) * p;
+        }
+        function near(x, y) {
+          return Math.abs(x - y) < 1e-9;
+        }
+        var H = DATA.halve;
+        var E = DATA.guess;
+        var U = DATA.units;
+        var P = DATA.practice;
+        var G = DATA.sea;
+        var ok = [
+          H.every(function (r) {
+            var even = [(r.a + r.b) % 2 === 0, r.h % 2 === 0];
+            return (
+              area(r.a, r.b, r.h) === r.area &&
+              r.easy === (even[0] ? 's' : even[1] ? 'h' : 'n') &&
+              !(even[0] && even[1])
+            );
+          }),
+          E.nums.every(function (n, i) {
+            return sig(n) === E.round[i];
+          }),
+          area(E.round[0], E.round[1], E.round[2]) === E.about &&
+            near(area(E.nums[0], E.nums[1], E.nums[2]), E.exact) &&
+            near(2 * E.exact, E.twice),
+          U.mm / 10 === U.h && area(U.a, U.b, U.h) === U.area && area(U.a, U.b, U.mm) === U.wrong,
+          area(sig(P.sail.a), sig(P.sail.b), sig(P.sail.h)) === P.sail.about &&
+            near(area(P.sail.a, P.sail.b, P.sail.h), P.sail.exact) &&
+            near(2 * P.sail.exact, P.sail.twice),
+          P.flag.mm / 10 === P.flag.a && area(P.flag.a, P.flag.b, P.flag.h) === P.flag.area,
+          (P.two.base * P.two.mm) / 10 === P.two.par &&
+            area(P.two.a, P.two.b, P.two.h) === P.two.trap &&
+            P.two.par - P.two.trap === P.two.diff,
+          area(P.once.a, P.once.b, P.once.h) === P.once.area && P.once.wrong === P.once.area / 2,
+        ];
+        if (!Kit.check('Easy order lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['halve', 'guess', 'units'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'halve', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        var CHEESE = '#f7dc8a';
+        var RED = '#b23434';
+        var GREEN = '#0e7a5b';
+        var SKY = '#1c6fb7';
+        /** A solid with the front face pts (clockwise) pushed back by e; hidden faces are left out. */
+        function solid(pts, e, fill, side) {
+          var face = function (list, col) {
+            return (
+              '<path d="M' +
+              list
+                .map(function (q) {
+                  return q.join(' ');
+                })
+                .join(' L') +
+              ' Z" fill="' +
+              col +
+              '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/>'
+            );
+          };
+          var h = '';
+          pts.forEach(function (p, i) {
+            var q = pts[(i + 1) % pts.length];
+            if ((q[1] - p[1]) * e[0] - (q[0] - p[0]) * e[1] > 0)
+              h += face([p, q, [q[0] + e[0], q[1] + e[1]], [p[0] + e[0], p[1] + e[1]]], side);
+          });
+          return h + face(pts, fill);
+        }
+        /** The triangle with its base from x to x + w on y, its top at part a of the base, h high. */
+        function tri(x, y, w, h, a) {
+          return [
+            [x, y],
+            [x + a * w, y - h],
+            [x + w, y],
+          ];
+        }
+        /** The dashed perpendicular height with its right angle. */
+        function up(x, y, h, label, o) {
+          o = o || {};
+          return (
+            path('M' + x + ' ' + y + ' V' + (y - h), o.col || SKY, 2, ' stroke-dasharray="6 5"') +
+            path('M' + x + ' ' + (y - 10) + ' h10 v10', o.col || SKY, 1.5) +
+            text(x + (o.dx || -8), y - h * 0.3, label, {
+              anchor: o.anchor || 'end',
+              size: o.size || 18,
+              fill: o.col || SKY,
+            })
+          );
+        }
+        var WOOD = '#ecca96';
+        var SEA = '#8ec5ee';
+        /** A trapezium: a on top, b below, its top pushed in by lean; u pixels for each metre. */
+        function trap(x, y, a, b, h, lean, u) {
+          return [
+            [x, y],
+            [x + lean * u, y - h * u],
+            [x + (lean + a) * u, y - h * u],
+            [x + b * u, y],
+          ];
+        }
+        function flat(pts, fill) {
+          return (
+            '<path d="M' +
+            pts
+              .map(function (q) {
+                return q.join(' ');
+              })
+              .join(' L') +
+            ' Z" fill="' +
+            fill +
+            '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/>'
+          );
+        }
+        /* The reward: the lab's own picture, filled one task at a time. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h = '<path d="M14 60 H86 L74 76 H26 Z" fill="#ecca96" stroke="#0f2542"/>';
+          for (var i = 0; i < done; i += 1)
+            h +=
+              '<path d="M50 ' +
+              (56 - i * 6) +
+              ' v-6 h' +
+              (32 - i * 4.4) +
+              ' l4 6 Z" fill="' +
+              (i % 2 ? '#ffffff' : '#e58a5a') +
+              '" stroke="#0f2542" stroke-width="0.8"/>';
+          return h + '<path d="M50 60 V12" stroke="#0f2542" stroke-width="2"/>';
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The boat is ready!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /** A number pad with one right answer: p = [before, after, label, answer]. */
+        function ask(p, wrong, right, done) {
+          return Story.pad({
+            before: p[0],
+            after: p[1],
+            label: p[2],
+            go: 'Check',
+            enter: function (n) {
+              if (n !== p[3]) return feedback(wrong(n), 'bad');
+              feedback('Yes: ' + right, 'good');
+              S.cur.lines = [{ row: right }];
+              return done();
+            },
+          });
+        }
+        function put(node) {
+          $('act').textContent = '';
+          if (node) $('act').appendChild(node);
+        }
+        /** A trapezium with its three numbers written on it. */
+        function shape(a, b, h, la, lb, lh, o) {
+          var u = Math.min(o.w / b, o.t / h);
+          var lean = (b - a) / 2;
+          return (
+            flat(trap(o.x, o.y, a, b, h, lean, u), o.fill || WOOD) +
+            up(o.x + lean * u, o.y, h * u, lh, { dx: 7, anchor: 'start', size: 17, col: o.col }) +
+            text(o.x + (b * u) / 2, o.y - h * u - 9, la, { size: 19 }) +
+            text(o.x + (b * u) / 2, o.y + 24, lb, { size: 19 })
+          );
+        }
+
+        /* ================= Step 1: halve the easy number ================= */
+        function drawHalve() {
+          var st = S.cur;
+          var r = H[Math.min(st.n, 2)];
+          paint(
+            shape(r.a, r.b, r.h, r.a + ' m', r.b + ' m', r.h + ' m', {
+              x: 60,
+              y: 190,
+              w: 240,
+              t: 130,
+            }) + text(180, 256, 'A = 1/2 × ' + (r.a + r.b) + ' × ' + r.h, { size: 25 }),
+          );
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Halve once, where it is easy' }
+              : st.way
+                ? 'Good. Now the area!'
+                : 'What is easy to halve?',
+          );
+          $('hintline').textContent = 'Shape ' + Math.min(st.n + 1, 3) + ' of 3';
+        }
+        function halveAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('guess');
+          var r = H[st.n];
+          var s = r.a + r.b;
+          if (!st.way)
+            return put(
+              chips(
+                'What do you halve?',
+                [
+                  ['s', 'Halve ' + s],
+                  ['h', 'Halve ' + r.h],
+                  ['n', 'Multiply first'],
+                ],
+                function (v) {
+                  if (v !== r.easy)
+                    return feedback(
+                      v === 'n'
+                        ? 'That works too, but one of the numbers is even. Halving it first is quicker.'
+                        : 'Half of ' +
+                            (v === 's' ? s : r.h) +
+                            ' is ' +
+                            (v === 's' ? s : r.h) / 2 +
+                            '. It works, but it is not the easiest way.',
+                      '',
+                    );
+                  st.way = true;
+                  feedback(
+                    {
+                      s: 'Yes: half of ' + s + ' is ' + s / 2 + '.',
+                      h: 'Yes: half of ' + r.h + ' is ' + r.h / 2 + '.',
+                      n: 'Yes. Both are odd, so multiply first and halve at the end.',
+                    }[v],
+                    'good',
+                  );
+                  drawHalve();
+                  return halveAct();
+                },
+              ),
+            );
+          return put(
+            ask(
+              ['Area:', 'm²', 'The area of the shape', r.area],
+              function (n) {
+                return n === 2 * r.area
+                  ? 'Where is the half?'
+                  : n === r.area / 2
+                    ? 'You halved twice. Only once!'
+                    : {
+                        s: s / 2 + ' × ' + r.h,
+                        h: s + ' × ' + r.h / 2,
+                        n: s + ' × ' + r.h + ', then half',
+                      }[r.easy] + ' = ?';
+              },
+              { s: s / 2 + ' × ' + r.h, h: s + ' × ' + r.h / 2, n: 'half of ' + s * r.h }[r.easy] +
+                ' = ' +
+                r.area,
+              function () {
+                st.n += 1;
+                st.way = false;
+                if (st.n === H.length) {
+                  st.finished = true;
+                  markDone();
+                  say('mahmoud', 'happy', 'My way, your way, the last way: always the same area!');
+                } else
+                  say(
+                    ['', 'aya', 'eslam'][st.n],
+                    'think',
+                    [
+                      '',
+                      'Next one. Look for an even number again.',
+                      'And this one? Is there an even number at all?',
+                    ][st.n],
+                  );
+                drawHalve();
+                return halveAct();
+              },
+            ),
+          );
+        }
+
+        /* ================= Step 2: round, estimate, choose the exact answer ================= */
+        function drawGuess() {
+          var st = S.cur;
+          var lab = function (i) {
+            return E.nums[i] + (st.q > i ? ' ≈ ' + E.round[i] : ' m');
+          };
+          paint(
+            shape(E.nums[0], E.nums[1], E.nums[2], lab(0), lab(1), lab(2), {
+              x: 66,
+              y: 200,
+              w: 228,
+              t: 150,
+            }) +
+              (st.q > 2
+                ? text(180, 264, st.q > 3 ? 'estimate: about 25 m²' : '1/2 × (3 + 7) × 5 = ?', {
+                    size: 23,
+                    fill: st.q > 3 ? GREEN : INK,
+                  })
+                : text(180, 264, 'Now: ' + E.nums[st.q], { size: 23, fill: '#8a6a24' })),
+          );
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '24.24 is close to 25' }
+              : st.q < 3
+                ? 'One significant figure'
+                : st.q === 3
+                  ? 'Now the estimate'
+                  : 'Which one is the exact area?',
+          );
+          $('hintline').textContent = '';
+        }
+        function guessAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('units');
+          if (st.q < 3)
+            return put(
+              ask(
+                [E.nums[st.q] + ' is about', 'm', 'The rounded number', E.round[st.q]],
+                function (n) {
+                  return n === E.nums[st.q]
+                    ? 'Round it. Keep only the first digit.'
+                    : 'Look at the digit after the point. Five or more: round up. Less than five: leave it.';
+                },
+                E.nums[st.q] + ' rounds to ' + E.round[st.q],
+                function () {
+                  st.q += 1;
+                  drawGuess();
+                  return guessAct();
+                },
+              ),
+            );
+          if (st.q === 3)
+            return put(
+              ask(
+                ['Estimate:', 'm²', 'The estimate of the area', E.about],
+                function (n) {
+                  return n === 50 ? 'Take half of 50.' : '3 + 7 = 10. Half of 10 is 5.';
+                },
+                '5 × 5 = 25',
+                function () {
+                  st.q = 4;
+                  say(
+                    'eslam',
+                    'think',
+                    'Three of us used a calculator, and we got three answers. Which one can be right?',
+                  );
+                  drawGuess();
+                  return guessAct();
+                },
+              ),
+            );
+          return put(
+            chips(
+              'Which answer is exact?',
+              [
+                ['t', E.twice + ' m²'],
+                ['e', E.exact + ' m²'],
+                ['s', E.small + ' m²'],
+              ],
+              function (v) {
+                if (v !== 'e')
+                  return feedback(
+                    v === 't'
+                      ? 'That is about double the estimate. Somebody forgot the half!'
+                      : 'Much too small. Our estimate is 25.',
+                    'bad',
+                  );
+                st.finished = true;
+                markDone();
+                feedback('Yes: 1/2 × 10.1 × 4.8 = 24.24, close to 25.', 'good');
+                say(
+                  'eslam',
+                  'happy',
+                  'So 48.48 was me: I forgot the half. Good thing we made an estimate!',
+                );
+                drawGuess();
+                return nextStep('units');
+              },
+            ),
+          );
+        }
+
+        /* ================= Step 3: find the number with another unit ================= */
+        function drawUnits() {
+          var st = S.cur;
+          var tag = function (id, cx, cy, s, name) {
+            return (
+              '<g' +
+              (st.q ? '' : Kit.piece('tag', id, name)) +
+              '><rect x="' +
+              (cx - 44) +
+              '" y="' +
+              (cy - 23) +
+              '" width="88" height="46" fill="transparent"/><rect class="ring" x="' +
+              (cx - 37) +
+              '" y="' +
+              (cy - 16) +
+              '" width="74" height="32" rx="9" fill="#ffffff" stroke="' +
+              (st.q ? '#dce2ea' : '#8a6a24') +
+              '" stroke-width="1.5"/>' +
+              text(cx, cy + 6, s, {
+                size: 17,
+                fill: id === 'h' && st.q ? (st.q > 1 ? GREEN : RED) : INK,
+              }) +
+              '</g>'
+            );
+          };
+          var h =
+            flat(
+              [
+                [60, 216],
+                [120, 66],
+                [240, 66],
+                [300, 216],
+              ],
+              WOOD,
+            ) +
+            path('M120 216 V66', SKY, 2, ' stroke-dasharray="6 5"') +
+            path('M120 206 h10 v10', SKY, 1.5);
+          paint(
+            h +
+              tag('a', 180, 66, '4 cm', 'The top side, 4 cm') +
+              tag('b', 180, 216, '8 cm', 'The bottom side, 8 cm') +
+              tag('h', 124, 144, st.q > 1 ? '5 cm' : '50 mm', 'The height, 50 mm'),
+          );
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '1/2 × (4 + 8) × 5 = 30 cm²' }
+              : ['Tap the one that is different', '50 mm = ? cm', 'Now all are in cm'][st.q],
+          );
+          $('hintline').textContent = '';
+        }
+        function tagTap(id) {
+          if (S.tab !== 'units' || S.cur.q) return;
+          if (id !== 'h') return void feedback('That one is in cm. Look for another unit.', 'bad');
+          S.cur.q = 1;
+          feedback('Yes, the height is in millimetres.', 'good');
+          say('aya', 'happy', 'Good eyes! Change it before you multiply.');
+          drawUnits();
+          unitsAct();
+        }
+        function unitsAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          if (!st.q) return put(null);
+          if (st.q === 1)
+            return put(
+              ask(
+                ['50 mm =', 'cm', 'The height in centimetres', U.h],
+                function () {
+                  return '10 mm make 1 cm.';
+                },
+                '50 ÷ 10 = 5',
+                function () {
+                  st.q = 2;
+                  drawUnits();
+                  return unitsAct();
+                },
+              ),
+            );
+          return put(
+            ask(
+              ['Area:', 'cm²', 'The area of the shape', U.area],
+              function (n) {
+                return n === U.wrong
+                  ? 'Use 5 cm for the height, not 50.'
+                  : n === 60
+                    ? 'Where is the half?'
+                    : 'Half of 12 is 6. Then times 5.';
+              },
+              '6 × 5 = 30',
+              function () {
+                st.finished = true;
+                markDone();
+                say('mahmoud', 'happy', '30, not 300! I nearly bought ten times too much paint.');
+                drawUnits();
+                return nextStep('practice');
+              },
+            ),
+          );
+        }
+
+        /* ================= The four challenges ================= */
+        var CHALLENGE = [
+          {
+            goal: 'Estimate only. Which card shows the area of the sail?',
+            hello: [
+              'aya',
+              'think',
+              'No calculator this time. Round the three numbers and make a quick estimate.',
+            ],
+            draw: function (st) {
+              return (
+                shape(P.sail.a, P.sail.b, P.sail.h, '2.1 m', '5.8 m', '3.9 m', {
+                  x: 66,
+                  y: 220,
+                  w: 228,
+                  t: 160,
+                  fill: '#ffffff',
+                }) +
+                (st.finished
+                  ? text(180, 280, 'about 1/2 × (2 + 6) × 4 = 16', { size: 19, fill: GREEN })
+                  : '')
+              );
+            },
+            chips: [
+              ['o', '45.5 m²'],
+              ['t', '30.81 m²'],
+              ['e', '15.405 m²'],
+            ],
+            ans: 'e',
+            wrong: function (v) {
+              return v === 't'
+                ? 'That is about double. Keep the half.'
+                : 'Much too big. Round: 2, 6 and 4.';
+            },
+            right: 'Yes. The estimate is 16, and 15.405 is close to it.',
+            hint: '2 + 6 = 8. Half of 8 is 4. Then 4 × 4.',
+            bye: ['aya', 'Quick and right! Next one?'],
+          },
+          {
+            goal: 'Work out the area of the flag, in cm².',
+            hello: [
+              'mahmoud',
+              'think',
+              'This time I read the units first. One of these is in millimetres.',
+            ],
+            draw: function (st) {
+              return shape(4, 6, 7, st.finished ? '4 cm' : '40 mm', '6 cm', '7 cm', {
+                x: 102,
+                y: 236,
+                w: 156,
+                t: 182,
+                fill: '#f6c9a8',
+              });
+            },
+            pad: ['Area:', 'cm²', 'The area of the flag', P.flag.area],
+            wrong: function (n) {
+              return n === 161
+                ? '40 mm is not 40 cm. Change it first.'
+                : n === 70
+                  ? 'Now take half.'
+                  : '40 mm is 4 cm. Then 4 + 6 = 10.';
+            },
+            right: 'half of 10 is 5, and 5 × 7 = 35',
+            hint: '40 mm = 4 cm.',
+            bye: ['mahmoud', 'The flag is ready. It says: careful, painters! Next one?'],
+          },
+          {
+            goal: 'What is the difference between the two areas?',
+            hello: [
+              'eslam',
+              'think',
+              'Two pieces of wood. Find both areas, and look at the units.',
+            ],
+            draw: function (st) {
+              return (
+                flat(
+                  [
+                    [14, 190],
+                    [44, 110],
+                    [166, 110],
+                    [136, 190],
+                  ],
+                  WOOD,
+                ) +
+                up(44, 190, 80, st.finished ? '5 cm' : '50 mm', {
+                  dx: 6,
+                  anchor: 'start',
+                  size: 16,
+                }) +
+                text(75, 214, '8 cm', { size: 18 }) +
+                shape(P.two.a, P.two.b, P.two.h, '3 cm', '7 cm', '6 cm', {
+                  x: 212,
+                  y: 190,
+                  w: 130,
+                  t: 110,
+                }) +
+                (st.finished
+                  ? text(90, 254, '40 cm²', { size: 21, fill: GREEN }) +
+                    text(277, 254, '30 cm²', { size: 21, fill: GREEN })
+                  : '')
+              );
+            },
+            pad: ['Difference:', 'cm²', 'The difference between the areas', P.two.diff],
+            wrong: function (n) {
+              return n === 370
+                ? 'The parallelogram is 8 cm × 5 cm, not 8 × 50.'
+                : n === 20
+                  ? 'The trapezium needs the half.'
+                  : 'Parallelogram: 8 × 5. Trapezium: 1/2 × (3 + 7) × 6.';
+            },
+            right: '40 − 30 = 10',
+            hint: '50 mm = 5 cm, so the parallelogram is 40 cm².',
+            bye: ['eslam', '10 square centimetres. One small piece for a bird house! Next one?'],
+          },
+          {
+            goal: 'One of these ways is wrong. Which one?',
+            hello: [
+              'aya',
+              'think',
+              'We got 36, 36 and 18 for the same shape. Whose way does not work?',
+            ],
+            draw: function (st) {
+              return (
+                shape(P.once.a, P.once.b, P.once.h, '4 m', '8 m', '6 m', {
+                  x: 84,
+                  y: 214,
+                  w: 192,
+                  t: 150,
+                }) +
+                (st.finished
+                  ? text(180, 274, 'half of a half is a quarter', { size: 20, fill: RED })
+                  : '')
+              );
+            },
+            chips: [
+              ['s', '6 × 6 = 36'],
+              ['b', '6 × 3 = 18'],
+              ['h', '12 × 3 = 36'],
+            ],
+            ans: 'b',
+            wrong: function (v) {
+              return v === 's'
+                ? 'Half of 12 is 6, then times the height 6. That works.'
+                : 'Half of the height is 3, then 12 times 3. That works.';
+            },
+            right: 'Yes. That way halves the 12 and the height: two halves.',
+            hint: '4 + 8 = 12, and the height is 6. How many times was something halved?',
+            bye: ['aya', 'Only once! Now the boat goes to the sea.'],
+          },
+        ];
+
+        /* ================= Your turn: a wrong area, and the sea comes higher ================= */
+        function piece() {
+          var pick = function () {
+            return G.least + Math.floor(Math.random() * (G.most - G.least + 1));
+          };
+          var a = pick();
+          return {
+            a: a,
+            b: a + 1 + Math.floor(Math.random() * 5),
+            h: pick(),
+            mm: Math.random() < 0.34,
+          };
+        }
+        function drawSea() {
+          var st = S.cur;
+          var q = st.q;
+          var up3 = st.waves * 9;
+          var bob = 246 - up3;
+          var h = '<rect width="360" height="300" fill="#eef5fb"/>';
+          if (st.over)
+            h += text(180, 80, st.waves < G.waves ? 'The boat is dry!' : 'Splash! Wet socks.', {
+              size: 26,
+              fill: st.waves < G.waves ? GREEN : SKY,
+            });
+          else
+            h +=
+              flat(
+                [
+                  [84, 136],
+                  [118, 46],
+                  [206, 46],
+                  [240, 136],
+                ],
+                '#ffffff',
+              ) +
+              path('M118 136 V46', SKY, 2, ' stroke-dasharray="6 5"') +
+              path('M118 126 h10 v10', SKY, 1.5) +
+              text(162, 38, q.a + ' cm', { size: 20 }) +
+              text(162, 160, q.b + ' cm', { size: 20 }) +
+              text(126, 104, q.mm ? q.h * 10 + ' mm' : q.h + ' cm', {
+                anchor: 'start',
+                size: 19,
+                fill: q.mm ? RED : SKY,
+              });
+          h +=
+            '<g transform="translate(290 ' +
+            bob +
+            ')" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"><path d="M-46 -26 H46 L30 6 H-30 Z" fill="' +
+            WOOD +
+            '"/><path d="M0 -26 V-84" fill="none"/><path d="M4 -80 L36 -34 H4 Z" fill="#e58a5a"/></g>';
+          h +=
+            '<path d="M0 ' +
+            (bob - 4) +
+            ' q22 -12 45 0 t45 0 t45 0 t45 0 t45 0 t45 0 t45 0 t45 0 V300 H0 Z" fill="' +
+            SEA +
+            '" stroke="#1c6fb7" stroke-width="2"/><circle cx="70" cy="' +
+            (bob + 18) +
+            '" r="3" fill="#0f2542"/><circle cx="90" cy="' +
+            (bob + 18) +
+            '" r="3" fill="#0f2542"/>' +
+            path('M73 ' + (bob + 27) + ' q7 7 14 0', INK, 2);
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' pieces right' }
+              : 'Piece ' + (st.round + 1) + ' of ' + G.rounds,
+          );
+          $('hintline').textContent = st.over
+            ? ''
+            : 'Not drawn to scale. A wrong area, and the sea comes higher.';
+        }
+        function seaAct() {
+          var st = S.cur;
+          if (st.over) return put(button('Play again', 'primary wide', again));
+          var q = st.q;
+          var ans = area(q.a, q.b, q.h);
+          var line = '1/2 × (' + q.a + ' + ' + q.b + ') × ' + q.h + ' = ' + ans;
+          return put(
+            Story.pad({
+              before: 'Area:',
+              after: 'cm²',
+              label: 'The area of the piece',
+              go: 'Check',
+              enter: function (n) {
+                st.round += 1;
+                if (n === ans) st.right += 1;
+                else st.waves += 1;
+                feedback(
+                  (n === ans ? 'Yes: ' : 'No: ') +
+                    line +
+                    (n === ans ? '.' : '. The sea comes higher!'),
+                  n === ans ? 'good' : 'bad',
+                );
+                st.over = st.round === G.rounds || st.waves === G.waves;
+                if (st.over)
+                  say(
+                    'mahmoud',
+                    st.waves < G.waves ? 'happy' : 'wow',
+                    !st.waves
+                      ? 'Six out of six! I am the sea, and I am very calm today.'
+                      : st.waves < G.waves
+                        ? 'The boat is dry! I was a very polite sea.'
+                        : 'Sorry! I am the sea, and I got too excited. Again?',
+                  );
+                else st.q = piece();
+                drawSea();
+                return seaAct();
+              },
+            }),
+          );
+        }
+
+        var STEP = {
+          halve: {
+            goal: 'Three shapes. Choose what to halve, then find the area.',
+            hello: [
+              'mahmoud',
+              'happy',
+              'You can take the half at any step, but only once. Which number is easy to halve?',
+            ],
+            draw: drawHalve,
+            act: halveAct,
+            hint: function (st) {
+              return st.finished
+                ? 'All done!'
+                : 'Even numbers are easy to halve: 2, 4, 6, 8 and so on.';
+            },
+            fresh: function () {
+              return { n: 0, way: false, finished: false };
+            },
+          },
+          guess: {
+            goal: 'Round, estimate, then find the exact answer.',
+            hello: [
+              'eslam',
+              'think',
+              'These numbers are not easy. Round each one to one significant figure first.',
+            ],
+            draw: drawGuess,
+            act: guessAct,
+            hint: function (st) {
+              return st.q < 3
+                ? 'Is ' +
+                    E.nums[st.q] +
+                    ' closer to ' +
+                    Math.floor(E.nums[st.q]) +
+                    ' or to ' +
+                    (Math.floor(E.nums[st.q]) + 1) +
+                    '?'
+                : st.q === 3
+                  ? '3 + 7 = 10, half is 5, then times 5.'
+                  : 'The exact answer must be close to 25.';
+            },
+            fresh: function () {
+              return { q: 0, finished: false };
+            },
+          },
+          units: {
+            goal: 'Find the different unit, change it, find the area in cm².',
+            hello: ['aya', 'think', 'Stop! Look at the units before you do anything.'],
+            draw: drawUnits,
+            act: unitsAct,
+            hint: function (st) {
+              return ['cm, cm and ... ?', '10 mm = 1 cm.', '4 + 8 = 12.'][st.q];
+            },
+            fresh: function () {
+              return { q: 0, finished: false };
+            },
+          },
+          free: {
+            goal: 'Six pieces of the boat. Find each area, or the sea comes higher.',
+            hello: [
+              'mahmoud',
+              'wow',
+              'I am the sea! Every wrong area makes me bigger. Watch the units!',
+            ],
+            draw: drawSea,
+            act: seaAct,
+            hint: 'Same units first. Then halve the even number. If both are odd, halve at the end.',
+            fresh: function () {
+              return { q: piece(), round: 0, right: 0, waves: 0, over: false };
+            },
+          },
+        };
+
+        /* ================= Practice ================= */
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          var c = CHALLENGE[S.pi];
+          var last = S.pi === CHALLENGE.length - 1;
+          S.cur.finished = true;
+          markDone();
+          say(c.bye[0], 'happy', c.bye[1]);
+          $('act').textContent = '';
+          $('act').appendChild(
+            button(last ? 'Keep the sea out' : 'Next challenge', 'primary wide', function () {
+              if (last) return open('free');
+              S.pi += 1;
+              return load();
+            }),
+          );
+          drawPractice();
+        }
+        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
+        function tapPractice(id) {
+          var c = CHALLENGE[S.pi];
+          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
+          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
+          feedback(c.right, 'good');
+          return finishPractice();
+        }
+        function practiceAct() {
+          var c = CHALLENGE[S.pi];
+          $('act').textContent = '';
+          if (S.cur.finished) return finishPractice();
+          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
+          else if (c.chips)
+            $('act').appendChild(
+              chips(c.goal, c.chips, function (v) {
+                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
+                feedback(c.right, 'good');
+                return finishPractice();
+              }),
+            );
+          return undefined;
+        }
+        /* ================= Steps ================= */
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          var step = STEP[S.tab];
+          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var c = step || CHALLENGE[S.pi];
+          say(c.hello[0], c.hello[1], c.hello[2]);
+          $('goal').textContent = c.goal;
+          showReward();
+          drawPick();
+          (step ? step.draw : drawPractice)();
+          (step ? step.act : practiceAct)();
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          var c = STEP[S.tab] || CHALLENGE[S.pi];
+          say('aya', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'tag', { tap: tagTap, drop: function () {} });
+
+        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open(STEPS[0]);
+        });
+        open(STEPS[0]);
+      })();
+    </script>
+  </body>
+</html>
