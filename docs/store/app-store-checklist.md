@@ -4,17 +4,35 @@ Every field App Store Connect asks for before "Submit for review", in the order 
 
 Apple's rules were checked on Apple's own pages on **14 December 2026** (list at the end). Apple changes these pages; if a field below no longer matches what you see, follow the page and tell the team.
 
-Launch configuration this checklist is written for: no WhatsApp codes (the Twilio variables are not set), so parents use an authenticator app as their second step; the privacy policy and terms at `/privacy` and `/terms` are the launch texts; the published lessons are two books, for Years 8 and 9 (finished lessons have notes and a quiz, some also a video and a lab, others are marked Coming soon; a chapter's exam opens when its lessons are completed; more lessons are published as they are finished). The Year 7 book and the Apple and Google sign-in buttons are hidden (docs/adr/0125).
+Launch configuration this checklist is written for: parents sign up with an email address and a password (a 6-digit code by email, at sign-up only) and sign in with those two; no second step, no WhatsApp, no authenticator app (docs/adr/0132); only parents, students and admins; students and parents see complete lessons only (docs/adr/0137), in the books Learner 8 and Learner 9. The Learner 7 book and the Apple and Google sign-in buttons are hidden (docs/adr/0125).
+
+## State on 27 December 2026
+
+**Done**
+- `version` is 1.0.0 in `apps/mobile/app.config.ts`; export compliance is answered in the build.
+- The content switches of production are as this checklist says (read there today): second step for parents off, teachers off, complete lessons only on, free period on. Published and visible: 21 lessons (15 in Learner 8, 6 in Learner 9), 26 recap videos, 2 chapter exams.
+- The texts in `listing.md` and `review-notes.md` match that. The website is https://ig-skool.com, with `/privacy`, `/terms` and `/support`.
+- Decided: seller Ahmed Hisham, copyright `2026 Ahmed Hisham`, review account `review@ig-skool.com` (its mail is forwarded to the owner).
+
+**To do by the team**
+1. Check the expo.dev `production` variables (section 7).
+2. Start a new production build: the only one so far (build 3, version 0.1.0, 14 December) is too old to show pictures in questions or to receive app updates. Then check it (section 7).
+3. Correct the sample data of the store pictures and take them again (section 9).
+
+**To do by the owner**, after the new build is on TestFlight
+1. Create the review family and walk the reviewer's path (docs/RELEASE.md, step 7).
+2. Fill in App Store Connect from sections 1 to 6; type the phone number and the password there, never in this repository.
+3. Upload the pictures, choose the build, press "Submit for Review".
 
 ## Needs the owner
 
-These are still open. Everything else below is decided.
+Everything is decided; these need the owner's hands.
 
-1. **Seller name.** Decided: there is no company (docs/adr/0126), so the app goes out from your personal account and the App Store shows your own legal name as the seller. If it is spelled differently from "Ahmed Hisham" on the legal pages, tell the team.
-2. **Web addresses.** Use now: privacy policy `https://ig-skool.vercel.app/privacy`, support `https://ig-skool.vercel.app/privacy#contact`, marketing: leave empty. If you move the web panel to an ig-skool.com address, switch all three (for example `https://<that address>/privacy`) in App Information and in the version page; no new build is needed for that, but the phone app's own links follow `EXPO_PUBLIC_WEB_URL` and change only with a new build or update.
-3. **Copyright line.** Proposed: `2026 Ahmed Hisham` (Apple adds the © sign itself). Confirm it.
-4. **Review contact phone.** A phone number in international form (`+20 ...`) that you answer while the app is in review.
-5. **Review account email.** An address you read, used only for the review family, for example `review@ig-skool.com` if you can create it; otherwise any other address of yours.
+1. **Seller name.** There is no company (docs/adr/0126), so the app goes out from your personal account and the App Store shows your own legal name as the seller. If it is spelled differently from "Ahmed Hisham" on the legal pages, tell the team.
+2. **Web addresses.** Privacy policy `https://ig-skool.com/privacy`, support `https://ig-skool.com/support`, marketing: leave empty.
+3. **Copyright line.** `2026 Ahmed Hisham` (the year the rights began and the person who holds them; Apple adds the © sign itself).
+4. **Review contact phone.** The owner's phone number, typed by him in App Store Connect in international form, and answered while the app is in review. It is not written in this public repository.
+5. **Review account email.** `review@ig-skool.com`. It becomes a parent account on production, so no other account can use it, and its emails (the sign-up code, notices of a new device) reach the owner by forwarding. The public support address stays `support@ig-skool.com`.
 
 Risk noted: no lawyer has reviewed the legal texts, the consent text or the store answers (your decision, 14 December 2026).
 
@@ -22,10 +40,10 @@ Publisher details (given by you): **Ahmed Hisham**, an individual, email **suppo
 
 ## Before you start
 
-- [ ] In the production Supabase project: `SECOND_STEP_KEY` is set (without it parents have no second step and cannot sign in), and the review switch secrets `REVIEW_ACCOUNT_EMAIL` and `REVIEW_ACCOUNT_CODE` are set (docs/SETUP.md, "Release"). The Twilio variables stay unset.
+- [ ] `feature.parent_second_step` is still off in production. The review switch secrets (`REVIEW_ACCOUNT_EMAIL`, `REVIEW_ACCOUNT_CODE`) are not needed and stay unset: they only pass the second step, which parents do not have.
 - [ ] The review family exists and you walked the reviewer's path once (docs/RELEASE.md, step 7, and "Review account" below).
 - [ ] The iPhone sign-up screen shows email and password only, no Apple or Google button (Guideline 4.8 then asks for nothing). If you turn them on later, set up and try both first (docs/adr/0125).
-- [ ] The web panel is online and `/privacy` and `/terms` open, with the publisher details filled in.
+- [ ] https://ig-skool.com is online and `/privacy`, `/terms` and `/support` open without signing in, with the publisher details filled in.
 - [ ] iPad is supported (section 9): upload the `ipad-13/` set.
 - [ ] Compare the texts you paste (`store/listing.md`, `store/review-notes.md`) with the production panel (Content) before pasting: they must name only what is published there.
 
@@ -39,8 +57,8 @@ Publisher details (given by you): **Ahmed Hisham**, an individual, email **suppo
 | Secondary category | None | |
 | Content rights | "No, it does not contain, show, or access third-party content." The lessons, videos and questions are made by the publisher. | |
 | Age rating | Section 3 below | |
-| Privacy policy URL | `https://ig-skool.vercel.app/privacy` (needs the owner, item 2) | |
-| User privacy choices URL (if shown) | `https://ig-skool.vercel.app/privacy#choices` | The privacy page's "Deleting data and your choices" section |
+| Privacy policy URL | `https://ig-skool.com/privacy` | |
+| User privacy choices URL (if shown) | `https://ig-skool.com/privacy#choices` | The privacy page's "Deleting data and your choices" section |
 | License agreement | Leave Apple's standard licence | docs/RELEASE.md, section 10 |
 
 ## 2. Pricing and Availability
@@ -48,6 +66,7 @@ Publisher details (given by you): **Ahmed Hisham**, an individual, email **suppo
 - Price: **Free** (USD 0.00). No in-app purchases are set up; leave that page empty.
 - Availability: **Egypt only** at launch (recommended): the app is built for IG schools in Egypt, and no lawyer has checked other countries' rules for children's data. You can add countries later without a new build.
 - Pre-order: no.
+- If App Store Connect asks for a trader status (European Union law): the app is not offered in the European Union. Answer it before you ever add an EU country.
 
 ## 3. Age rating questionnaire
 
@@ -88,7 +107,7 @@ Privacy policy URL as in section 1. Then "Get started":
 
 | Data type | What it is in IG-Skool | Purposes | Linked to the user |
 | --- | --- | --- | --- |
-| Contact info: Name | Parent's name, child's first name | App functionality | Yes |
+| Contact info: Name | The child's first name (parents are not asked for a name) | App functionality | Yes |
 | Contact info: Email address | Parent's sign-in email (children have none) | App functionality | Yes |
 | User content: Other user content | Quiz and exam answers; files and links our staff add | App functionality | Yes |
 | Identifiers: User ID | Account id and the child's username | App functionality | Yes |
@@ -114,10 +133,10 @@ Where this comes from: docs/DATA_MAP.md, the app's code (`apps/mobile/src/lib/de
 | Promotional text (170 at most, optional) | listing.md, "App Store promotional text" |
 | Description (4000 at most) | listing.md, "Full description" |
 | Keywords (100 bytes at most) | listing.md, "App Store keywords" |
-| Support URL | `https://ig-skool.vercel.app/privacy#contact` (needs the owner, item 2). Apple requires that it leads to contact details: the privacy page's "Contact" section with support@ig-skool.com. |
-| Marketing URL (optional) | Leave empty (needs the owner, item 2) |
+| Support URL | `https://ig-skool.com/support`. Apple requires that it leads to contact details: the page shows support@ig-skool.com. |
+| Marketing URL (optional) | Leave empty |
 | Version | 1.0.0 (from the build) |
-| Copyright | `2026 Ahmed Hisham` (needs the owner, item 3) |
+| Copyright | `2026 Ahmed Hisham` |
 | Routing app coverage file | None |
 | Build | Section 7 |
 | Game Center | Off |
@@ -127,21 +146,42 @@ Where this comes from: docs/DATA_MAP.md, the app's code (`apps/mobile/src/lib/de
 ## 6. App Review Information (on the version page)
 
 - **Sign-in required**: ticked.
-- **User name**: the review parent's email (needs the owner, item 5).
-- **Password**: the review parent's password.
-- **Contact**: first and last name: yours. Phone: needs the owner, item 4 (international form, with +). Email: `support@ig-skool.com`.
-- **Notes** (4000 bytes at most): the text of `docs/store/review-notes.md`, with the values in angle brackets filled in. The fixed code is the `REVIEW_ACCOUNT_CODE` secret.
+- **User name**: `review@ig-skool.com`.
+- **Password**: the review parent's password, typed by the owner here and nowhere else.
+- **Contact**: first and last name: yours. Phone: the owner's phone number, typed by him in App Store Connect (international form, with +). Email: `support@ig-skool.com`.
+- **Notes** (4000 bytes at most): the text of `docs/store/review-notes.md`, with the values in angle brackets filled in.
 - **Attachment**: none.
 
-### Review account: how Apple passes the second step
+### Review account: how Apple gets in
 
-Checked in the code on 14 December 2026: with `REVIEW_ACCOUNT_EMAIL` and `REVIEW_ACCOUNT_CODE` set, the review parent (and only that parent) is offered WhatsApp as its second step even while the Twilio variables are missing; no message is sent, and the fixed code is accepted both to set it up and at every sign-in (`supabase/functions/_shared/second_step.ts`: `availability()`, `sendWhatsappCode()`, `checkWhatsappCode()`; tests `two-step-state: the review account sees WhatsApp, no one else does` and `two-step-whatsapp: the review account sends nothing and takes the fixed code`). Every other parent sees only the authenticator app.
+Read in the code on 27 December 2026. One phone or iPad is enough:
 
-So: set the two secrets **before** you sign up the review account, then sign up in the app with the review email, confirm it, and on "WhatsApp number" enter any number you hold (no message is sent), then the fixed code. Unset both secrets after approval (docs/RELEASE.md, step 7).
+1. **Parent**: "Parent" on the sign-in screen, email and password. No code is asked: the email was confirmed when the owner made the account.
+2. **Student**: a student has no password, and a code lives 10 minutes, so no code can be put in the notes. The reviewer makes one: Family tab, the child, "Code for a new device", "Show a code", then "Use on this phone". That signs the parent out and the student in on the same device.
+3. **Robot check** (Cloudflare Turnstile, mode Managed): on every sign-in, parent or student. It normally passes by itself; Cloudflare may ask for one tap. It can block everyone, the reviewer included, if the build lacks the production site key, if https://ig-skool.com/captcha does not open, or if the widget does not list the hostname ig-skool.com. A sign-in on the new build proves all three.
+
+**Keep out of the review family while the app is in review.** A parent has one live session in total, app and website together, and a child one device: if you sign in as the review parent, the reviewer is signed out. Do not change its password either. A child gets at most 3 codes in 15 minutes and 10 a day.
 
 ## 7. Build
 
-- Choose the newest production build, version 1.0.0. Never choose a 0.1.0 build: they talk to the test server.
+- Choose the newest production build, version 1.0.0. Never choose a 0.1.0 build: all but one are test builds that talk to the test server, and production build 3 (14 December) is out of date.
+- Before the build, the team checks the environment `production` on expo.dev (project `ig-skool`, Environment variables):
+
+| Variable | Value for production |
+| --- | --- |
+| `EXPO_PUBLIC_SUPABASE_URL` | `https://yaaqlrpwuoafjiwggedc.supabase.co` (never the test project's address) |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | The publishable key of that same project (Supabase, Settings, API keys). It is public, but copy it from there |
+| `EXPO_PUBLIC_WEB_URL` | `https://ig-skool.com` (legal links and the robot check) |
+| `EXPO_PUBLIC_TURNSTILE_SITE_KEY` | `0x4AAAAAAHChJgqHWlqf2fvf` ("IG-Skool production") |
+| `EAS_PROJECT_ID` | The EAS project id, the same as in `preview` |
+| `APP_NAME` | Not set, or `IG-Skool` |
+| `APP_BUNDLE_ID` | Not set, or `com.igskool.app` |
+| `EXPO_PUBLIC_SENTRY_DSN` | Optional; not set means no error reports |
+| `EXPO_PUBLIC_SIGN_IN_PROVIDERS`, `EXPO_PUBLIC_GALLERY`, `APP_OBSERVE` | Not set |
+
+  `APP_VARIANT` comes from `eas.json`. GitHub holds `EXPO_TOKEN` (secret), `EAS_PROJECT_ID` and `ASC_APP_ID` (6847022331). The "App build" workflow refuses a production build when one of the first five is missing or the Supabase address is the test project's; it does not check that the key, the site key or the web address is the right one.
+- Start it: GitHub, Actions, "App build", branch `main`, target `production`, platform `ios`, confirm `production`. It goes to TestFlight by itself.
+- Check it on a phone: the name is "IG-Skool"; the review parent signs in; a lesson of production plays; a quiz question with a picture shows it; the privacy and terms links open ig-skool.com.
 - Export compliance: already answered in the build. `apps/mobile/app.config.ts` sets `ios.config.usesNonExemptEncryption: false`, which Expo writes as `ITSAppUsesNonExemptEncryption` = NO in the app's Info.plist, so the question does not appear for each build. This is truthful: the app uses only the encryption built into iOS (HTTPS) and standard hashing; it has no encryption of its own. If App Store Connect still asks, answer: uses encryption: Yes; exempt: Yes, "only standard encryption within Apple's operating system".
 
 ## 8. Submit
@@ -166,14 +206,44 @@ Upload the files in this order (drag the whole folder into the matching size in 
 | 2 | `02-lesson-notes.jpg` | A lesson: the video with the student's username over it, what completes the lesson, and the notes with maths |
 | 3 | `03-quiz-correct.jpg` | A quiz answer marked correct, with its worked solution |
 | 4 | `04-exam-question.jpg` | A timed exam question with a diagram and the maths keypad |
-| 5 | `05-lab-ready.jpg` | The interactive lab of the Year 8 lesson "Square roots and cube roots" |
+| 5 | `05-lab-ready.jpg` | An interactive lab |
 | 6 | `06-kid-page.jpg` | The parent's view of a child: lessons done, average grade, time spent, progress by section |
 
-How they were made: `pnpm --filter @ig-skool/mobile screenshots --store` renders the app's real screens from the development gallery (the same tooling as `docs/screenshots/mobile/`) in Chromium at Apple's sizes, with invented sample data (names such as Omar and Laila, no real person). Limits: the screens are the web rendering of the phone screens, without the iPhone status bar; the video is the gallery's still frame (the gallery cannot play Mux video); the sample sections and lesson titles (Number, Algebra, Geometry, Circles) are examples, not the four published Year 8 lessons, apart from the lab. When a real phone build signed in to the review family is available, you may replace them with pictures from the iOS Simulator (`xcrun simctl io booted screenshot`, the app blocks screenshots only on real phones).
+How they were made: `pnpm --filter @ig-skool/mobile screenshots --store` renders the app's real screens from the development gallery (the same tooling as `docs/screenshots/mobile/`) in Chromium at Apple's sizes, with invented sample data (names such as Omar and Laila, no real person). Limits: the screens are the web rendering of the phone screens, without the iPhone status bar; the video is the gallery's still frame (the gallery cannot play Mux video).
+
+**Looked at on 27 December 2026: not ready to upload.** No picture shows teachers, an old app name or a removed screen, but the sample lessons are not the ones in the app, and Apple asks for pictures that show the app as it is (Guideline 2.3):
+
+| # | Verdict |
+| --- | --- |
+| 1 | Wrong: "Chapter 1: Number" with Percentages, Standard form, Surds and others, none of them published |
+| 2 | Small fix: "The area of a circle" is a real lesson, but its chapter is "Shapes and measurements", not "Number"; the video is a dark empty frame |
+| 3 | Good |
+| 4 | Wrong: a question on surds (not taught in the app) beside a triangle that has nothing to do with it |
+| 5 | Wrong: the lab of a lesson students cannot see now (only its recap video is shown); take a lab of Chapter 16 |
+| 6 | Small fix: "9 of 27 lessons" of Learner 8, which has 15 |
+
+The same holds for the iPad set. Running the script again takes about two minutes and changes nothing by itself: the gallery's sample data has to be corrected first. Or replace them with pictures from the iOS Simulator with a build signed in to the review family (`xcrun simctl io booted screenshot`; the app blocks screenshots only on real phones).
 
 **iPad: on (owner's decision, 16 December 2026).** `apps/mobile/app.config.ts` keeps `supportsTablet: true`, so the app runs as an iPad app, App Review may test it on an iPad, and the `ipad-13/` set must be uploaded. Expo then declares all four iPad orientations (Apple requires them for iPad multitasking), so the app also runs turned and in split view: the reading column stays centred at 560 points and the lesson video is capped (docs/adr/0106). Not checked on a real iPad yet: see docs/SETUP.md, "Tablets".
 
-## Apple pages checked (14 December 2026)
+## App Review risks (checked 27 December 2026)
+
+| Subject | Guideline | Verdict |
+| --- | --- | --- |
+| Used by children, outside the Kids Category | 1.3, 2.3.8, 5.1.4 | Fine: no ads, no third-party analytics, no "for kids" wording |
+| Child accounts made by a parent with consent | 5.1.4 | Fine: consent is stored; a child gives no email or birth date |
+| Account deletion in the app | 5.1.1(v) | Fine: Settings, "Delete family account"; also one child |
+| Sign-in needed before anything can be seen | 5.1.1(v) | Fine: progress and the parent's view need accounts; the notes say so |
+| The student's one-time code | 2.1 | Notes changed: the reviewer makes the code on the same device. This is the likeliest cause of a question from Apple |
+| Little content | 2.1, 4.2 | Moderate risk. Texts changed: they say how much there is, and unfinished lessons are hidden, so nothing looks like a placeholder. Every lesson finished before the submission helps |
+| Pictures that do not match the app | 2.3, 2.3.3 | Change needed: section 9 |
+| No in-app purchase | 3.1.1 | Fine while everything is free. The app must not mention payment on the website |
+| Login with Apple | 4.8 | Fine: no third-party login is offered |
+| Export compliance | - | Fine: answered in the build |
+| Privacy answers | 5.1.1(i), 5.1.2 | Fine with the table in section 4; Supabase, Mux, Resend, Cloudflare, Expo and Sentry are service providers, no tracking |
+| Age rating questions, social media included | - | Fine: all answered No; compulsory since September 2026 |
+
+## Apple pages checked (14 December 2026; the guidelines and [upcoming requirements](https://developer.apple.com/support/upcoming-requirements/) again on 27 December)
 
 - Screenshot specifications: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications (sizes, formats, 1 to 10, required sizes, iPad 13-inch rule)
 - Age ratings: https://developer.apple.com/help/app-store-connect/reference/age-ratings (questionnaire items, what each rating contains)
