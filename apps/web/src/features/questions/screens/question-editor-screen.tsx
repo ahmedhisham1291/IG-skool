@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { displayCode, QUESTION_TYPES, type QuestionType } from '@ig-skool/shared';
 
+import { beginSave } from '@/lib/begin-save';
 import { shownFailure } from '@/lib/errors';
 import { failureOfThrow } from '@/lib/results';
 import { useEditorVersion } from '@/lib/use-editor-version';
@@ -76,6 +77,8 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
   const localUrl = useObjectUrl(imageChoice.file);
   const previewUrl = localUrl ?? (imageChoice.remove ? null : image.url);
   const saving = useServerAction(props.save, failureOfThrow, { exclusive: true });
+  // A new question opens on its own page once it is created: nothing typed until then would come along.
+  const creating = !id && (saving.pending || saving.result?.ok === true);
   const deleting = useServerAction(props.remove, failureOfThrow);
   // Only the last action's failure shows: saving and deleting each clear the other's result.
   const failed =
@@ -111,12 +114,14 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
     if (imageChoice.file) data.set('image', imageChoice.file);
     if (imageChoice.remove) data.set('removeImage', '1');
     deleting.reset();
+    const settle = beginSave(form);
     const result = await saving.run(data);
     if (!result?.ok) return;
     toast({ title: t.saved, tone: 'success' });
     saved(result.data.updatedAt);
-    form.reset(submitted);
-    setImageChoice({ file: null, remove: false });
+    settle(submitted);
+    // A picture chosen while this one was sent stays chosen.
+    setImageChoice((now) => (now === imageChoice ? { file: null, remove: false } : now));
     if (id) {
       router.refresh();
     } else {
@@ -154,6 +159,7 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
       />
       <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,640px)_minmax(0,1fr)]">
         <form
+          inert={creating}
           onSubmit={onSubmit}
           noValidate
           className="flex flex-col gap-6"

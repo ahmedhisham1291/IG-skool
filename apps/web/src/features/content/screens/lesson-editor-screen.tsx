@@ -7,6 +7,7 @@ import * as React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { IMAGE_MAX_BYTES, LAB_SLUGS } from '@ig-skool/shared';
 
+import { beginSave } from '@/lib/begin-save';
 import { useEditorVersion } from '@/lib/use-editor-version';
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
@@ -146,6 +147,7 @@ function LessonEditor({ lesson, actions, tabs, access }: LessonEditorScreenProps
   const submit = (next: LessonStatus) =>
     form.handleSubmit(async (values) => {
       setTarget(next);
+      const settle = beginSave(form);
       const result = await save.run({
         id: lesson.id,
         status: next,
@@ -157,7 +159,7 @@ function LessonEditor({ lesson, actions, tabs, access }: LessonEditorScreenProps
       toast({ title: savedToast(status, next), tone: 'success' });
       setStatus(next);
       saved(result.data.updatedAt);
-      form.reset(values);
+      settle(values);
     });
 
   const published = status === 'published';
