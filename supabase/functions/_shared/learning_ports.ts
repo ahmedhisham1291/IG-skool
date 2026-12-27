@@ -114,8 +114,11 @@ export interface LearningStore {
   getAssessment(id: string): Promise<Assessment | null>;
   /** The published quiz of a lesson, if any (completion, adr 0112). */
   getLessonQuiz(lessonId: string): Promise<Assessment | null>;
-  /** Whether the lesson is a recap item, which never completes (adr 0112). */
-  isRecap(lessonId: string): Promise<boolean>;
+  /**
+   * lessons.completable (lesson_completable() in SQL): the lesson has something to complete, and no
+   * part missing while kids see complete lessons only (adr 0112, 0137). Never a recap item.
+   */
+  isCompletable(lessonId: string): Promise<boolean>;
   /** Every question of the assessment (the whole pool), in order of position. */
   listQuestions(assessmentId: string): Promise<AssessmentQuestion[]>;
   getKeys(questionIds: string[]): Promise<Map<string, QuestionKey>>;

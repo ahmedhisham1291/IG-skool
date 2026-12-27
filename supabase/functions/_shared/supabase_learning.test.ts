@@ -48,6 +48,24 @@ Deno.test('SupabaseLearningStore.listAttempts refuses a list whose count disagre
   await assert.rejects(learning.listAttempts(QUIZ, KID), /incomplete read/);
 });
 
+Deno.test('SupabaseLearningStore.isCompletable asks the computed field, not its parts', async () => {
+  const asked: string[] = [];
+  const answers = [{ completable: true }, { completable: false }, null];
+  const db = fakeClient((req) => {
+    const url = new URL(req.url);
+    asked.push(`${url.pathname.split('/').at(-1)} ${url.searchParams.get('select')}`);
+    const row = answers[asked.length - 1];
+    return new Response(JSON.stringify(row ? [row] : []), {
+      headers: { 'content-type': 'application/json' },
+    });
+  });
+  const learning = new SupabaseLearningStore(db);
+  const got = [];
+  for (let i = 0; i < answers.length; i++) got.push(await learning.isCompletable(QUIZ));
+  assert.deepEqual(got, [true, false, false], 'an unknown lesson has nothing to complete');
+  assert.deepEqual(new Set(asked), new Set(['lessons completable']));
+});
+
 Deno.test('SupabaseLearningStore.listSharingExams reads every sharing exam', async () => {
   const rows = Array.from({ length: 1200 }, (_, i) => ({
     question_id: id('73000000', i % 100),

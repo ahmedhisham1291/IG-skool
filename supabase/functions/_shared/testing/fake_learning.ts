@@ -199,8 +199,11 @@ export class FakeLearning implements LearningStore {
   }
   /** Lessons that are recap items (adr 0112). */
   readonly recaps = new Set<string>();
-  isRecap(lessonId: string) {
-    return Promise.resolve(this.recaps.has(lessonId));
+  async isCompletable(lessonId: string) {
+    if (this.recaps.has(lessonId) || this.incomplete.has(lessonId)) return false;
+    const video = this.videos.get(lessonId);
+    const watchable = video?.status === 'ready' && (video.duration_s ?? 0) > 0;
+    return watchable || (await this.getLessonQuiz(lessonId)) !== null;
   }
   listQuestions(assessmentId: string) {
     const rows = [...(this.links.get(assessmentId) ?? [])].sort((a, b) => a.position - b.position);

@@ -84,9 +84,14 @@ export class SupabaseLearningStore implements LearningStore {
     return check(res, 'assessments.quiz') as Assessment | null;
   }
 
-  async isRecap(lessonId: string): Promise<boolean> {
-    const res = await this.db.from('lessons').select('kind').eq('id', lessonId).maybeSingle();
-    return (check(res, 'lessons.kind') as { kind: string } | null)?.kind === 'recap';
+  async isCompletable(lessonId: string): Promise<boolean> {
+    const res = await this.db
+      .from('lessons')
+      .select('completable')
+      .eq('id', lessonId)
+      .maybeSingle();
+    const row = check(res, 'lessons.completable') as { completable: boolean | null } | null;
+    return row?.completable === true;
   }
 
   async listSharingExams(
