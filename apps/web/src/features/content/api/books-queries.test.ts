@@ -180,6 +180,29 @@ describe('what kids do not see (docs/adr/0137)', () => {
   });
 });
 
+describe('a lesson coming soon (docs/adr/0117)', () => {
+  const rowOf = (over: Record<string, unknown>) => ({
+    ...lesson('a', 1),
+    kind: 'lesson',
+    completable: false,
+    ...over,
+  });
+  // completable is false for every draft since docs/adr/0137, so it cannot answer this alone.
+  it.each([
+    ['a complete draft', { status: 'draft', missing_parts: [] }, false],
+    ['a draft that misses its lab', { status: 'draft', missing_parts: ['lab'] }, false],
+    ['a draft with a quiz and no video', { status: 'draft', missing_parts: ['video'] }, false],
+    ['an empty draft', { status: 'draft', missing_parts: ['video', 'quiz', 'lab'] }, true],
+    ['an empty recap item', { kind: 'recap', missing_parts: ['video', 'lab'] }, false],
+    ['nothing to complete, the rule off', { missing_parts: null }, true],
+    ['something to complete, the rule off', { missing_parts: null, completable: true }, false],
+  ])('%s', async (_name, over, comingSoon) => {
+    row = subject([{ ...unit('u', 'Unit', null, 1), lessons: [rowOf(over)] }]);
+    const tree = await getSubjectTree('subject');
+    expect(tree?.sections[0]?.lessons[0]?.comingSoon).toBe(comingSoon);
+  });
+});
+
 describe('getLesson', () => {
   const lessonRow = (placements: unknown[], book: string | null) => ({
     id: 'a',

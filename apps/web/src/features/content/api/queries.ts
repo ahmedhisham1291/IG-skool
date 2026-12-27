@@ -20,6 +20,7 @@ import type {
   UnitRef,
 } from '../model/types';
 import { groupByBook } from '../model/units';
+import { isComingSoon } from '../model/visibility';
 
 function fail(error: { code?: string }): never {
   const failure = failureFrom(error);
@@ -159,7 +160,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
       updatedAt: lesson.updated_at,
       alsoIn: alsoIn(lesson.lesson_placements),
       free: lesson.is_free,
-      comingSoon: lesson.kind === 'lesson' && lesson.completable === false,
+      comingSoon: isComingSoon(lesson),
       hiddenFor: lesson.status === 'published' ? (lesson.missing_parts ?? []) : [],
       withdrawn: withdrawnOf(lesson),
     })),

@@ -483,7 +483,7 @@ export const strings = {
     lessonRow: {
       edit: (title: string) => `Edit ${title}`,
       noVideo: 'No video',
-      /** Nothing to complete yet: kids see it as coming soon (docs/adr/0117). */
+      /** Nothing in the lesson to complete yet (docs/adr/0117). */
       comingSoon: 'Coming soon: no video or quiz yet',
       /** Why kids and parents do not see a published lesson (docs/adr/0137). */
       hiddenFromKids: (parts: string[]) =>

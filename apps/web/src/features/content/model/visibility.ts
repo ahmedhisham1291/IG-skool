@@ -1,5 +1,6 @@
-// Why students do not see a published lesson, in the words of the panel. The rule itself is the
-// server's (lesson_is_live, docs/adr/0137): the panel reads what the lesson still misses.
+// What the panel says about a lesson that students do not see or that has nothing in it yet. The
+// rules are the server's (lesson_is_live, lesson_missing_parts, docs/adr/0137): the panel reads
+// what the lesson still misses.
 
 import { strings } from '@/strings';
 import type { LessonDetail } from './types';
@@ -15,4 +16,21 @@ export function hiddenNote(
     ...(lesson.missingParts?.length ? [`${t.lessonRow.hiddenFromKids(lesson.missingParts)}.`] : []),
   ];
   return notes.length > 0 ? notes.join(' ') : null;
+}
+
+/**
+ * A one-topic lesson with nothing to complete yet: no ready video and no published quiz
+ * (docs/adr/0117). The missing parts say it for a draft too; `completable`, which is false for
+ * every draft since docs/adr/0137, answers only while that rule is off and names no parts.
+ */
+export function isComingSoon(lesson: {
+  kind: string;
+  completable: boolean | null;
+  missing_parts: string[] | null;
+}): boolean {
+  if (lesson.kind !== 'lesson') return false;
+  const missing = lesson.missing_parts;
+  return missing
+    ? missing.includes('video') && missing.includes('quiz')
+    : lesson.completable === false;
 }
