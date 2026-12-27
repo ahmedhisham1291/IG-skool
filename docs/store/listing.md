@@ -4,7 +4,7 @@ Texts for the App Store and Google Play. Plain and honest: every line describes 
 
 Publisher: Ahmed Hisham, an individual, Giza, Egypt, support@ig-skool.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
 
-What is published: two books, for Years 8 and 9 (the Year 7 book is hidden until it has more lessons, docs/adr/0125). Finished lessons have notes and a quiz; only some have a video or an interactive lab yet, and lessons still being made are shown as "Coming soon", so the texts never promise a video or a lab in every lesson. A chapter may end with a timed chapter exam that opens when its lessons are completed. The app can hold Years 7 to 12, but the texts below promise only what is published; update the "Lessons today" line when other books are published. Adults' second step at launch is an authenticator app (no WhatsApp codes until Twilio is set up).
+What is published (read on production on 27 December 2026): in Learner 8, 15 lessons, 8 recap videos and the exam of Chapter 16; in Learner 9, 6 lessons, 18 recap videos and the exam of Chapter 15. Every lesson shown has a video, notes, a quiz and a lab; unfinished lessons and the Learner 7 book are hidden (docs/adr/0137, 0125). Most lessons are on statistics (charts, graphs, averages). The texts below give no exact number, because lessons are added every day; they must not claim whole books. Parents sign in with email and password only (docs/adr/0132).
 
 No exam board, curriculum body or syllabus is named anywhere in the listing, the keywords, the screenshots or the review notes (owner's decision, W40): the text describes what the app does, and the "independent study aid" line says it is not affiliated with anyone. Do not add words such as "official" or "approved".
 
@@ -27,30 +27,28 @@ Countries: **Egypt only** on both stores at launch.
 
 ## App Store promotional text (170 at most)
 
-`Read clear notes, practise with quizzes that explain every answer, watch lesson videos and sit timed chapter exams. Parents follow each child's progress.` (153)
+`Watch short lessons, read clear notes, try the labs and practise with quizzes that explain every answer. Parents follow each child's progress.` (142)
 
 ## Full description (App Store and Google Play, 4000 at most)
 
 ```
 IG-Skool helps students learn maths, one lesson at a time. Every child can open every published lesson, whatever their school year.
 
-Lessons today: two maths books for Years 8 and 9, chapter by chapter. Lessons that are still being made are marked Coming soon.
+Lessons today: a first set for Years 8 and 9. The chapters on charts, graphs and comparing data are complete, with single lessons on decimals, ratio, equations, area and probability, and recap videos for many other chapters. New lessons are added as they are finished.
 
-A lesson can have:
+Every lesson has:
+- a short video with captions
 - notes with the maths set clearly
 - a quiz you can try as often as you like, with feedback and a worked solution after every answer
-- a short video with captions
 - an interactive lab to try the ideas step by step
 
-Some chapters also have recap videos.
-
-A chapter can end with a timed chapter exam, which opens once all of the chapter's lessons are completed. It is marked as soon as you submit, with the solutions afterwards.
+A finished chapter can end with a timed chapter exam, which opens once all of the chapter's lessons are completed. It is marked as soon as you submit, with the solutions afterwards.
 
 Progress you can see
-Every lesson and section shows how far you have come. A lesson is complete when you have watched its video, if it has one, and handed in its quiz. Your best quiz result is your grade for the lesson, and your best chapter exam result is your grade for the chapter.
+Every lesson and section shows how far you have come. A lesson is complete when you have watched its video and handed in its quiz. Your best quiz result is your grade for the lesson, and your best chapter exam result is your grade for the chapter.
 
 For parents
-A parent creates the family account and adds each child with a username, a first name and their school year; children need no email, phone number or password. A child signs in with a one-time code from the parent's app, on one phone at a time. In the parent's area you see each child's progress, grades and exam answers. Adults sign in with two steps, using an authenticator app.
+A parent creates the family account and adds each child with a username, a first name and their school year; children need no email, phone number or password. A child signs in with a one-time code from the parent's app, on one phone at a time. In the parent's area you see each child's progress, grades and exam answers. Parents sign in with an email address and a password.
 
 Private by design
 No advertising and no tracking. A child's account holds only a username, a first name and a school year. You can delete the whole family account, with all its data, from Settings in the app.
@@ -64,7 +62,7 @@ About 1,800 characters. The weekly email summary is left out until Resend is set
 
 ## App Store keywords (100 at most, commas without spaces)
 
-`school,secondary,maths,math,integers,indices,roots,primes,revision,exam,quiz,lessons,study,parent` (97)
+`school,secondary,maths,math,statistics,graphs,charts,ratio,decimals,area,revision,exam,study,parent` (99)
 
 Do not add other companies', exam boards' or apps' names (App Review Guideline 2.3.7).
 
@@ -78,12 +76,14 @@ Do not add other companies', exam boards' or apps' names (App Review Guideline 2
 First release:
 
 ```
-First release of IG-Skool: maths lessons for Years 8 and 9 with notes, quizzes with worked solutions, videos, labs and timed chapter exams, plus a parent area with two-step sign-in.
+First release of IG-Skool: a first set of maths lessons for Years 8 and 9 with videos, notes, labs and quizzes with worked solutions, two timed chapter exams, and a parent area.
 ```
 
 Later releases: one or two plain sentences on what changed for the user, for example "Lessons now remember where you stopped in the video." No marketing words, no emoji.
 
 ## Screenshots
+
+The present pictures show sample lessons that are not in the app: correct them before uploading (app-store-checklist.md, section 9).
 
 All sets are made from the app's real screens with `pnpm --filter @ig-skool/mobile screenshots --store` (web render of the development gallery with invented sample data) into `screenshots/`. The app blocks screenshots on real phones, so pictures of a real build come from the iOS Simulator or an Android emulator.
 

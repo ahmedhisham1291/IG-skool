@@ -1,36 +1,34 @@
 # Review notes
 
-Paste into App Store Connect (App Review Information, Notes, 4000 bytes at most) and Google Play (App access, instructions), after filling in the values in angle brackets. If the web panel moves to another address, change the privacy policy line. The account is the review parent on the production backend, with the review account switch on (docs/RELEASE.md, step 7). Never put these values in the repository.
+Paste into App Store Connect (App Review Information, Notes, 4000 bytes at most) and Google Play (App access, instructions), after filling in the values in angle brackets. The account is the review parent on production (docs/RELEASE.md, step 7); no review switch is needed. Never put the password or a phone number in the repository. Compare the lesson named under "What to try" with the app before pasting.
 
 ```
-IG-Skool is a maths learning app for school Years 7 to 12. Today it has two maths books for Years 8 and 9. Finished lessons have notes and a quiz; some also have a video and an interactive lab. Lessons marked Coming soon show the course plan and open as they are finished. Some chapters end with a timed exam that opens when the chapter's lessons are completed. A parent creates the family account and the accounts of their children (ages about 11 to 18), each with a school year; every child can open every published lesson. Adults sign in with two steps. Children have no password: they sign in with a one-time code from their parent's app.
+IG-Skool is a maths learning app for school students, used through a parent's account. Today it holds a first set of lessons for Years 8 and 9, about 20, plus recap videos and two chapter exams; new lessons are added as they are finished. Every lesson has a video, notes, a quiz and an interactive lab. A parent creates the family account and the accounts of their children (ages about 11 to 18). Children have no email and no password: they sign in with a one-time code from their parent's app.
 
-PARENT ACCOUNT
-Email: <review parent email>
+You need only ONE device. Please start as the parent.
+
+1. PARENT ACCOUNT
+On the sign-in screen choose "Parent".
+Email: review@ig-skool.com
 Password: <review parent password>
-Second step: on "Confirm it is you", tap "Send code" (no message is sent to this review account) and enter <fixed review code>. This code works only for this review account. Other accounts use an authenticator app as their second step, so a new account made during review needs one; please use this account instead.
+No code is asked for this account. A short robot check runs above the button; if it shows a box, tap it once.
 
-CHILD ACCOUNT (the demo child "<first name>", Year 8, in the parent's family)
-1. Signed in as the parent, open the Family tab, tap the child, then "Code for a new device" and "Show a code". Note the 8-digit code (valid 10 minutes, used once).
-2. Sign out (Settings tab > Sign out).
-3. On the sign-in screen choose "Student" under "Who is signing in" and enter the code from step 1.
-Shortcut for steps 2 and 3: tap "Use on this phone" under the code; after one confirmation the parent is signed out and the child is signed in on this phone.
-To switch back, sign out and sign in as the parent again. A new code is needed for each student sign-in.
+2. CHILD ACCOUNT (the demo child "<first name>", in the parent's family)
+Signed in as the parent: Family tab > the child > "Code for a new device" > "Show a code" > "Use on this phone" > confirm. The parent is signed out and the child is signed in on the same device.
+We cannot give you a code here, because each code works once and for 10 minutes. (With two devices: choose "Student" on the second one and type the 8 digits.) If you need another code, please wait: at most 3 codes in 15 minutes and 10 a day.
+To go back: sign out, choose "Parent" and sign in again. The parent account works on one device at a time; a newer sign-in ends the older one.
 
 WHAT TO TRY
-- Student: Learn tab > Learner 8 > Chapter 16 > "Frequency diagrams": video (captions are part of the picture), notes, Lab (an interactive page; it does not count towards the grade) and quiz (feedback and a worked solution after each answer). Once the chapter's lessons are completed, its chapter exam opens (timed, marked on submit).
-- Parent: Family tab > the child: progress, grades and exam answers.
+- Child: Learn tab > Learner 8 > Chapter 16 > "Frequency diagrams: counted data": video, notes, lab and quiz (feedback and a worked solution after each answer). A chapter exam opens once all lessons of its chapter are completed; until then it is shown as locked.
+- Parent: Family tab > the child: progress, grades and answers.
 
-ACCOUNT DELETION
-Signed in as the parent: Settings tab > "Delete family account" > type DELETE > "Delete family account". This deletes the parent and every child with their data. One child alone: Family tab > the child > "Remove <name>". Please do not delete the review family, or tell us so that we can create it again.
+ACCOUNT CREATION AND DELETION
+A new parent signs up with an email address, a 6-digit code sent to it, and a password, and accepts the guardian consent before adding a child.
+Signed in as the parent: Settings tab > "Delete family account" > type DELETE. This deletes the parent and every child with their data. One child alone: Family tab > the child > "Remove <name>". Please do not delete this review family, or tell us so that we can create it again.
 
-SIGN-IN
-Accounts use an email address and a password. The app offers no Apple, Google or other third-party sign-in.
-
-SCREENSHOTS
-The app blocks screenshots and screen recording to protect the lessons, so screenshots taken during review show a blank screen. This is intended.
-
-The app is free, has no purchases, no advertising and no tracking. Privacy policy: https://ig-skool.vercel.app/privacy
-IG-Skool is operated by Ahmed Hisham, an individual based in Giza, Egypt.
-Contact during review: <contact name>, <phone number>, support@ig-skool.com
+GOOD TO KNOW
+- The app offers no Apple, Google or other third-party sign-in.
+- The app blocks screenshots and screen recording to protect the lessons, so they show a blank screen. This is intended.
+- The app is free, has no purchases, no advertising and no tracking. Privacy policy: https://ig-skool.com/privacy
+- IG-Skool is operated by Ahmed Hisham, an individual based in Giza, Egypt. Contact: support@ig-skool.com, or the phone number in the contact fields.
 ```

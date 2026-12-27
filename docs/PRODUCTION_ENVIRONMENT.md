@@ -151,7 +151,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
     ```
     EXPO_PUBLIC_SUPABASE_URL=https://<reference id>.supabase.co
     EXPO_PUBLIC_SUPABASE_ANON_KEY=<production publishable key>
-    EXPO_PUBLIC_WEB_URL=https://ig-skool.vercel.app
+    EXPO_PUBLIC_WEB_URL=https://ig-skool.com
     EXPO_PUBLIC_TURNSTILE_SITE_KEY=<site key of step 5>
     EAS_PROJECT_ID=<the same line as in ig-skool-test.env>
     ```
