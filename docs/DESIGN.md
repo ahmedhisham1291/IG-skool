@@ -28,6 +28,20 @@ Components use token names, never a hex value, so that a dark theme can follow.
 | `success`, `success-soft` | `#0E7A5B`, `#E3F6EF` | Correct, done. On ink use `#6EE7B7` |
 | `danger`, `danger-soft` | `#C23B3B`, `#FBEAEA` | Errors, destructive actions. On ink use `#FF8585` |
 
+Question figures ([ADR 0135](adr/0135-question-figures-as-data.md)) use these tokens beside the ones above:
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| `figure-fill-1` | `#E4EBF3` | Soft ink: shapes, faces, histogram bars, the third sector or series |
+| `figure-fill-2` | `#EAD9B4` | Brass: the second sector or series, an image, a cross-section |
+| `figure-fill-3` | `#A9C3DD` | Blue: the first sector or series, shaded parts |
+| `figure-fill-4` | `#C3CBD6` | Grey: the fourth sector or series |
+| `figure-fill-5` | `#F0F3F7` | The heads of a table, the fifth sector |
+| `figure-rule` | `#A9B5C6` | The rules of a table |
+| `figure-accent` | `#8A6A24` | The second line colour. It is `brass-deep`: `brass` on white is 2.4:1, below the 3:1 a line needs |
+
+Their other lines and letters are `ink`, `text-muted`, `line` (the squares of a grid) and `sky-deep`. Every fill has an `ink` outline, so no part is told by its colour alone.
+
 Rules:
 
 - Text is `ink`, never pure black.
@@ -57,6 +71,7 @@ Rules:
 
 - Sentence case everywhere. No all-caps labels, no letter-spaced small headings, no weight above 600.
 - Tabular figures for grades, timers and table columns.
+- Letters that stand for numbers on a question's figure are Inter Italic, bundled like the others. Nothing else is italic.
 - Lesson notes keep lines under 70 characters. Maths is set by KaTeX at the size of the text around it.
 - Text follows the device size setting up to 200% without clipping or overlap.
 
@@ -100,6 +115,7 @@ Left aligned. A large title at the top left, then the one thing the user came fo
 
 - One primary action per screen: a full-width button, `ink` with a white label (white with an `ink` label on ink surfaces). Secondary actions are outlined, third-level actions are text in `sky-deep`.
 - Lesson screen: the video edge to edge at the top, the title, then one segmented control (Notes, Quiz, Exam, Files).
+- A question's figure stands in a white card that reaches 12 into the side padding, so that the drawing has the whole column. A tap opens it full screen, where two buttons enlarge it up to three times. Its texts follow the device size up to 160%; above that, full screen makes them larger.
 - Parent and teacher screens lead with a short summary, then rows or a table.
 - Web panel: an `ink` sidebar 248 wide, content on `paper`, tables with hairline rows 44 high and a sticky header, forms in one column up to 640 wide. Brass marks only the active item of the sidebar.
 

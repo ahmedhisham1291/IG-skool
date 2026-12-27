@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
-import { QUESTION_TYPES, type QuestionType } from '@ig-skool/shared';
+import { displayCode, QUESTION_TYPES, type QuestionType } from '@ig-skool/shared';
 
 import { shownFailure } from '@/lib/errors';
 import { failureOfThrow } from '@/lib/results';
@@ -22,7 +22,7 @@ import { DeleteDialog } from '../components/delete-dialog';
 import { ImageField, useObjectUrl, type ImageChoice } from '../components/image-field';
 import { KeyFields } from '../components/key-fields';
 import { useNewItemRound } from '../hooks/use-new-item-round';
-import { QuestionPreview } from '../components/question-preview';
+import { QuestionPreview, type QuestionFigures } from '../components/question-preview';
 import { TryItPanel } from '../components/try-it-panel';
 import { checkQuestion, type QuestionField, type QuestionFormValues } from '../model/question-form';
 import { QUESTION_ROUTES } from '../model/routes';
@@ -49,6 +49,8 @@ export interface QuestionEditorProps {
   version: string | null;
   initial: QuestionFormValues;
   image: { url: string | null; stored: boolean };
+  /** The stored figures of the question, for the preview. */
+  figures?: QuestionFigures;
   usedIn: number;
   save: (form: FormData) => Promise<ActionResult<SavedItem>>;
   remove: (input: { id: string }) => Promise<ActionResult>;
@@ -213,12 +215,16 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
             <StaleNotice onReload={reload} />
           ) : failed && !imageError ? (
             <ErrorNotice
-              error={shownFailure(
-                failed,
-                id && failed.code === 'conflict' && deleting.result?.ok === false
-                  ? t.deleteInUse(usedIn)
-                  : undefined,
-              )}
+              error={
+                failed.field === 'figureKey'
+                  ? { message: t.errors.figureKey, code: displayCode('figure_key') }
+                  : shownFailure(
+                      failed,
+                      id && failed.code === 'conflict' && deleting.result?.ok === false
+                        ? t.deleteInUse(usedIn)
+                        : undefined,
+                    )
+              }
             />
           ) : null}
 
@@ -249,7 +255,7 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
 
         <aside className="flex flex-col gap-6 xl:sticky xl:top-8" aria-label={t.preview}>
           <FormSection title={t.preview}>
-            <QuestionPreview values={values} imageUrl={previewUrl} />
+            <QuestionPreview values={values} imageUrl={previewUrl} figures={props.figures} />
           </FormSection>
           <FormSection
             title={strings.questions.tryIt.title}

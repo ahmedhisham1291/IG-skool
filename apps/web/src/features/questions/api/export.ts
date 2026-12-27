@@ -20,7 +20,7 @@ export async function exportLessonPack(
        assessments(kind, title, time_limit_s, max_attempts,
          assessment_questions(position, marks, slot,
            questions(id, type, stem_md, options, marks, calculator, tags,
-             question_keys(answer_key, solution_md))))`,
+             question_keys(answer_key, solution_md, figure_source))))`,
     )
     .eq('id', lessonId)
     .maybeSingle();
@@ -50,6 +50,7 @@ export async function exportLessonPack(
                   tags: aq.questions.tags,
                   answer_key: aq.questions.question_keys?.answer_key ?? null,
                   solution_md: aq.questions.question_keys?.solution_md ?? '',
+                  figure_source: aq.questions.question_keys?.figure_source ?? null,
                 },
               },
             ]

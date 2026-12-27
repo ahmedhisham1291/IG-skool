@@ -70,7 +70,7 @@ would show as typed and on the rules above that a script can see. It also checks
 | `tags`        | list of text                      | Up to 12; lower-case letters, digits, spaces and hyphens. Default none.                                                                                                                                                           |
 
 A question may also have a figure ([ADR 0135](adr/0135-question-figures-as-data.md)). While the switch
-`feature.question_figures` is off, a pack with one is refused, because the apps cannot draw it yet.
+`feature.question_figures` is off, a pack with one is refused: it goes on once the app version that draws figures is on the phones.
 
 - `figure`: the picture as data, one of the 24 kinds of [`KINDS.md`](question-figures/KINDS.md) or 2 to 4 lettered
   panels, at most 8 KB. [`examples.json`](question-figures/examples.json) has three questions for each kind.
@@ -172,7 +172,8 @@ when they have been checked.
 ## What a pack leaves out
 
 - Question images. Add them in the question editor after the import.
-- Figures on export: the panel's export leaves a question's figure out until the panel can show it.
+- Figures on export: a question is exported with the figures and the check of its pack, in the author's form.
+- A question's figure is changed in the pack only. The panel shows it, and refuses another answer key for a question that has one (LS-105).
 - Pictures on export: an exported pack's notes keep their `lesson-image:` links, which only work
   in the lesson they came from.
 - The lab page itself. A pack only names a lab by `lab_slug`; the page ships with the apps from

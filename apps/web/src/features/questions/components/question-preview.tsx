@@ -1,14 +1,21 @@
 import { strings } from '@/strings';
+import { Figure } from '@/ui/figure';
 import { MathMarkdown } from '@/ui/math-markdown';
 import type { QuestionFormValues } from '../model/question-form';
+import type { QuestionDetail } from '../model/types';
+
+export type QuestionFigures = Pick<QuestionDetail, 'figure' | 'solutionFigure'>;
 
 /** The question as students see it, from the form as it is now. */
 function QuestionPreview({
   values,
   imageUrl,
+  figures,
 }: {
   values: QuestionFormValues;
   imageUrl: string | null;
+  /** Stored figures: this form shows them and never changes them. */
+  figures?: QuestionFigures | undefined;
 }) {
   const t = strings.questions.form;
   if (!values.stem_md.trim()) {
@@ -26,6 +33,7 @@ function QuestionPreview({
           className="max-h-64 w-auto max-w-full self-start rounded-control border border-line"
         />
       ) : null}
+      {figures?.figure ? <Figure figure={figures.figure} /> : null}
       {values.type === 'mcq' ? (
         <ul className="flex flex-col gap-2">
           {values.options.map((option) => (
@@ -38,6 +46,15 @@ function QuestionPreview({
             </li>
           ))}
         </ul>
+      ) : null}
+      {figures?.solutionFigure ? (
+        <div className="flex flex-col gap-2 border-t border-line pt-4">
+          <p className="text-text-muted type-label">{t.solutionFigure}</p>
+          <Figure figure={figures.solutionFigure} />
+        </div>
+      ) : null}
+      {figures?.figure || figures?.solutionFigure ? (
+        <p className="text-text-muted type-caption">{t.figureNote}</p>
       ) : null}
     </div>
   );

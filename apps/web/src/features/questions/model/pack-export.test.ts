@@ -1,7 +1,9 @@
-import { parseLessonPack } from '@ig-skool/shared';
+import { parseLessonPack, withStoredFigures, type QuestionType } from '@ig-skool/shared';
 import { describe, expect, it } from 'vitest';
 
+import examples from '../../../../../../docs/question-figures/examples.json';
 import { buildLessonPack, packFileName, type ExportQuestion } from './pack-export';
+import { checkQuestion, toFormValues } from './question-form';
 
 const q = (id: string, change: Partial<ExportQuestion> = {}): ExportQuestion => ({
   id,
@@ -13,6 +15,7 @@ const q = (id: string, change: Partial<ExportQuestion> = {}): ExportQuestion => 
   tags: ['t'],
   answer_key: { value: 1 },
   solution_md: 'S',
+  figure_source: null,
   ...change,
 });
 
@@ -122,5 +125,68 @@ describe('buildLessonPack', () => {
   it('names the file after the lesson', () => {
     expect(packFileName('Área of a circle!')).toBe('area-of-a-circle.lesson-pack.json');
     expect(packFileName('***')).toBe('lesson.lesson-pack.json');
+  });
+});
+
+describe('a question with a figure', () => {
+  const authored = Object.values(examples).flat();
+  const packOf = (questions: unknown) => {
+    const parsed = parseLessonPack(
+      JSON.stringify({
+        format: 'ig-skool/lesson-pack',
+        version: 1,
+        lesson: { title: 'Figures' },
+        questions,
+      }),
+    );
+    if (!parsed.ok) throw new Error(JSON.stringify(parsed.issues));
+    return parsed.pack.questions;
+  };
+  const imported = packOf(authored);
+  // As the import stores them: the figures drawn, the author's own form beside the key.
+  const stored = (withStoredFigures({ questions: imported }, () => 0.5).questions ?? []).map(
+    (question, i): ExportQuestion => ({
+      ...(question as unknown as ExportQuestion),
+      id: `id-${i}`,
+      type: imported[i]?.type as QuestionType,
+      figure_source: question.figure_source ?? null,
+    }),
+  );
+
+  it('is exported with the figures of its pack, so an import gives the same question', () => {
+    const pack = buildLessonPack({
+      title: 'Figures',
+      summary: '',
+      notes_md: '',
+      lab_slug: null,
+      assessments: [
+        {
+          kind: 'quiz',
+          title: 'Quiz',
+          time_limit_s: null,
+          max_attempts: null,
+          items: stored.map((question) => ({ question, marks: question.marks })),
+        },
+      ],
+    });
+    const bare = (qs: readonly { ref: string }[]) => qs.map((x) => ({ ...x, ref: '' }));
+    expect(bare(packOf(pack.questions))).toEqual(bare(imported));
+  });
+
+  it('keeps its answer key when an editor saves only other words, so the guard stays quiet', () => {
+    for (const question of stored) {
+      const check = checkQuestion(
+        toFormValues({
+          ...question,
+          imageUrl: null,
+          hasImage: false,
+          figure: null,
+          solutionFigure: null,
+          usedIn: 0,
+          updatedAt: '',
+        }),
+      );
+      expect(check.ok && check.question.answer_key, question.stem_md).toEqual(question.answer_key);
+    }
   });
 });

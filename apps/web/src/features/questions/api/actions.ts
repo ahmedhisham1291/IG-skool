@@ -94,6 +94,8 @@ export async function saveQuestion(form: FormData): Promise<ActionResult<SavedIt
     });
     if (error) {
       if (newPath) await supabase.storage.from(IMAGE_BUCKET).remove([newPath]);
+      // The question has a figure, which shows the old answer's numbers (docs/adr/0135).
+      if (error.code === 'IG005') return fail('conflict', 'figureKey');
       throw fromDbError('saveQuestion', error);
     }
     if (oldPath && oldPath !== imagePath) {

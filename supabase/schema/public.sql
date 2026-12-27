@@ -4884,6 +4884,14 @@ begin
       end if;
       raise exception 'question not found' using errcode = 'P0002';
     end if;
+    if not v_figures and exists (
+      select 1 from public.question_keys k join public.questions q on q.id = k.question_id
+      where k.question_id = p_id
+        and k.answer_key is distinct from p_answer_key
+        and (q.figure is not null or k.solution_figure is not null)
+    ) then
+      raise exception 'the question has a figure that belongs to its answer' using errcode = 'IG005';
+    end if;
   end if;
 
   insert into public.question_keys as k (question_id, answer_key, solution_md, figure_source, solution_figure)

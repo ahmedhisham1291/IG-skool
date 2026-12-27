@@ -2,6 +2,7 @@
 // example of each of the 24 kinds and one with panels, in the drawn form a phone gets. After a change
 // to the examples or the drawn form, write the file anew with `pnpm vitest run samples -u`.
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import { goodPack, RAW } from '../../test/figures.ts';
 import { attemptQuestion } from '../api/attempts.ts';
 import { repeatable } from './compile/index.ts';
@@ -51,6 +52,29 @@ describe('the sample figures of the galleries', () => {
     }
     const lines = all.map((s) => JSON.stringify(s)).join(',\n');
     await expect(`[\n${lines}\n]\n`).toMatchFileSnapshot('../../samples/question-figures.json');
+  });
+});
+
+describe('an app that is older than the server', () => {
+  const [sample] = samples();
+  if (!sample) throw new Error('no sample');
+
+  it('from before figures opens an attempt that carries one, and leaves it out', () => {
+    // What the apps before W352 read: the same schema without the field.
+    const before = z.object(attemptQuestion.omit({ figure: true }).shape);
+    const { figure, ...rest } = sample.question;
+    expect(figure).toBeDefined();
+    expect(before.parse(sample.question)).toEqual(rest);
+  });
+  it('reads a newer figure, or a newer version, as one it cannot draw, and the question stays', () => {
+    for (const figure of [
+      { v: 1, figure: { kind: 'hologram', size: 3 } },
+      { v: 2, figure: { kind: 'bricks', rows: [[null], ['2', '5']] } },
+    ]) {
+      const read = attemptQuestion.parse({ ...sample.question, figure });
+      expect(read.figure).toEqual({ unknown: true });
+      expect(read.stem_md).toBe(sample.question.stem_md);
+    }
   });
 });
 

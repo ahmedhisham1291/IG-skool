@@ -1,6 +1,9 @@
 // The class pages in the gallery, inside the panel shell, with mock data and mock actions.
 import { AdminClassScreen } from './admin-class-screen';
 import { AdminClassesScreen } from './admin-classes-screen';
+import type { ReviewQuestion } from '@ig-skool/shared';
+
+import { sampleFigure } from '@/ui/gallery/figures';
 import { AttemptReviewScreen } from './attempt-review-screen';
 import { ClassScreen } from './class-screen';
 import { ClassNotFound, ClassSkeleton } from './class-states';
@@ -40,7 +43,8 @@ export type ClassesGalleryId =
   | 'class-loading'
   | 'class-not-found'
   | 'kid-detail'
-  | 'attempt-review';
+  | 'attempt-review'
+  | 'attempt-review-figure';
 
 const adminActions = {
   create: mockClassCreate,
@@ -50,6 +54,21 @@ const adminActions = {
   addMember: mockClassChange,
   removeMember: mockClassChange,
 };
+
+/** A question with a figure and a solution with one, answered wrongly. */
+function reviewedFigure(): ReviewQuestion {
+  const { question, solutionMd, solutionFigure } = sampleFigure('grid');
+  return {
+    ...question,
+    answer: { text: '(2, 1)' },
+    is_correct: false,
+    feedback: 'incorrect',
+    marks_awarded: 0,
+    correct_choice: null,
+    solution_md: solutionMd,
+    ...(solutionFigure ? { solution_figure: solutionFigure } : {}),
+  };
+}
 
 function Body({ id }: { id: ClassesGalleryId }) {
   switch (id) {
@@ -94,6 +113,16 @@ function Body({ id }: { id: ClassesGalleryId }) {
           data={{ info: mockKidDetail.info, kid: mockKidDetail.kid, review: mockAttemptReview }}
         />
       );
+    case 'attempt-review-figure':
+      return (
+        <AttemptReviewScreen
+          data={{
+            info: mockKidDetail.info,
+            kid: mockKidDetail.kid,
+            review: { ...mockAttemptReview, questions: [reviewedFigure()] },
+          }}
+        />
+      );
   }
 }
 
@@ -131,6 +160,7 @@ export const classesGallery: GalleryEntry[] = [
   galleryEntry('class-not-found', () => <GalleryClasses id="class-not-found" />),
   galleryEntry('kid-detail', () => <GalleryClasses id="kid-detail" />),
   galleryEntry('attempt-review', () => <GalleryClasses id="attempt-review" />),
+  galleryEntry('attempt-review-figure', () => <GalleryClasses id="attempt-review-figure" />),
   // The panel's first page for a teacher.
   galleryEntry('panel-teacher', () => <GalleryClasses id="classes-teacher" />),
 ];

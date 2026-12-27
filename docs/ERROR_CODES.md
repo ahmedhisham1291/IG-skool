@@ -61,6 +61,7 @@ Under every error message the website and the phone app show a short code, for e
 | LS-102 | The web address of the subject is taken (panel) | Choose another one |
 | LS-103 | Cannot be deleted: children have worked on it (panel) | Set it to draft instead |
 | LS-104 | Withdrawn content cannot be published (panel) | The marker in the content file (ADR 0129) |
+| LS-105 | Another answer for a question that has a figure (panel) | Change the answer and the figure together in the lesson pack (ADR 0135) |
 | FL-101 | A file did not reach the storage (panel) | Their connection, the size; then the storage logs |
 | PL-101 | The plan level does not cover the children | The plan of the family |
 | PL-102 | More children than the plan covers | The seats of the plan |

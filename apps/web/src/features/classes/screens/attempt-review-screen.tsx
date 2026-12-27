@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Arc } from '@/ui/arc';
+import { Figure } from '@/ui/figure';
 import { MathMarkdown } from '@/ui/math-markdown';
 import { Notice } from '@/ui/notice';
 import { LocalTime } from '@/ui/local-time';
@@ -114,6 +115,7 @@ function QuestionCard({ question: q, number }: { question: ReviewQuestion; numbe
         </span>
       </div>
       <MathMarkdown source={q.stem_md} />
+      {q.figure ? <Figure figure={q.figure} /> : null}
       <dl className="grid gap-3 border-t border-line pt-4 sm:grid-cols-[160px_1fr]">
         <dt className="text-text-muted type-label">{r.answer}</dt>
         <dd className="text-ink type-body">
@@ -134,7 +136,8 @@ function QuestionCard({ question: q, number }: { question: ReviewQuestion; numbe
         {q.solution_md === undefined ? null : (
           <>
             <dt className="text-text-muted type-label">{r.solution}</dt>
-            <dd>
+            <dd className="flex min-w-0 flex-col gap-3">
+              {q.solution_figure ? <Figure figure={q.solution_figure} /> : null}
               <MathMarkdown source={q.solution_md} className="type-body" />
             </dd>
           </>

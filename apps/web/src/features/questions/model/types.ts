@@ -1,7 +1,7 @@
 // Data shapes the question screens show. Answer keys appear only in QuestionDetail, which only
 // the editor's own pages receive.
 
-import type { ErrorCode, QuestionType, Withdrawn } from '@ig-skool/shared';
+import type { ClientFigure, ErrorCode, QuestionType, Withdrawn } from '@ig-skool/shared';
 
 import type { AssessmentFormValues, AssessmentKind } from './assessment-form';
 
@@ -32,6 +32,9 @@ export interface QuestionDetail {
   /** A signed link that lasts 10 minutes, or null. */
   imageUrl: string | null;
   hasImage: boolean;
+  /** The figures as students see them, or null; they are written in the lesson's file only. */
+  figure: ClientFigure | null;
+  solutionFigure: ClientFigure | null;
   usedIn: number;
   /** The version the editor saves over (updated_at); a newer one refuses the save. */
   updatedAt: string;

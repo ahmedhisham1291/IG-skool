@@ -21,6 +21,11 @@ afterEach(() => {
 const t = strings.questions.form;
 const QID = '40000000-0000-4000-8000-000000000001';
 
+const drawn = {
+  v: 1 as const,
+  figure: { kind: 'bricks' as const, rows: [[null], ['2', '5']] },
+};
+
 function setup() {
   const save = vi.fn(async (form: FormData) => {
     void form;
@@ -77,5 +82,38 @@ describe('QuestionEditorScreen', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: strings.questions.tryIt.check }));
     expect(await screen.findByText(strings.questions.tryIt.result.correct)).toBeTruthy();
+  });
+
+  it('shows the stored figures, and says why another answer is refused', async () => {
+    const save = vi.fn(async () => ({
+      ok: false as const,
+      code: 'conflict' as const,
+      field: 'figureKey',
+    }));
+    render(
+      <ToastProvider>
+        <QuestionEditorScreen
+          id={QID}
+          version="2026-12-07T10:00:00.000000+00:00"
+          initial={{
+            ...emptyQuestionValues('numeric'),
+            stem_md: 'The top brick?',
+            value: '8',
+            marks: '1',
+          }}
+          image={{ url: null, stored: false }}
+          figures={{ figure: drawn, solutionFigure: drawn }}
+          usedIn={1}
+          save={save}
+          remove={vi.fn()}
+        />
+      </ToastProvider>,
+    );
+    expect(screen.getAllByText('5')).toHaveLength(2);
+    expect(screen.getByText(t.solutionFigure)).toBeTruthy();
+    expect(screen.getByText(t.figureNote)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    expect(await screen.findByText(t.errors.figureKey)).toBeTruthy();
+    expect(screen.getByText(/LS-105/)).toBeTruthy();
   });
 });

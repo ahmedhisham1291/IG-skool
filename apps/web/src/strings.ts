@@ -73,6 +73,12 @@ export const strings = {
     code: {
       label: '6-digit code',
     },
+    figure: {
+      update: 'This page is too old to show this picture. Load the page again.',
+      failed: 'This picture cannot be shown.',
+      open: 'Opens larger.',
+      title: 'Picture',
+    },
     dialog: {
       close: 'Close',
       cancel: 'Cancel',
@@ -794,6 +800,9 @@ export const strings = {
       cancel: 'Cancel',
       preview: 'Preview',
       previewEmpty: 'The question appears here as students see it.',
+      solutionFigure: 'Picture with the solution',
+      figureNote:
+        'This picture is drawn from the lesson pack. To change it, or an answer it belongs to, change the pack and import or publish it again.',
       errors: {
         stem_md: 'Write the question.',
         marks: 'Enter whole marks from 1 to 100.',
@@ -808,6 +817,8 @@ export const strings = {
         units: 'Enter the units, separated by commas.',
         solution_md: 'Keep the solution under 10 000 characters.',
         image: 'Choose a PNG, JPEG or WebP image of 2 MB or less.',
+        figureKey:
+          'This question has a picture that belongs to its present answer. Change the answer and the picture together in the lesson pack.',
       },
     },
     tryIt: {
@@ -2006,6 +2017,8 @@ export const strings = {
       'questions-bank-loading': 'Question bank, loading',
       'question-editor': 'Question editor',
       'question-editor-errors': 'Question editor, errors',
+      'question-editor-figure': 'Question editor, question with a figure',
+      'question-figures': 'Question figures, every kind',
       'question-editor-numeric': 'Question editor, numeric',
       assessments: 'Quizzes and exams',
       'assessment-builder': 'Exam builder',
@@ -2026,6 +2039,7 @@ export const strings = {
       'class-not-found': 'Class not found',
       'kid-detail': 'Student detail',
       'attempt-review': 'Attempt review',
+      'attempt-review-figure': 'Attempt review, question with a figure',
       attachments: 'Attachments of a lesson',
       'attachments-empty': 'Attachments, none yet',
       'attachment-add': 'Add an attachment, link error',

@@ -52,6 +52,8 @@ const BY_SQLSTATE: Record<string, ErrorCode> = {
   IG002: 'conflict',
   // Content withdrawn by its file in the repository (docs/adr/0129).
   IG004: 'conflict',
+  // Another answer for a question that has a figure (docs/adr/0135).
+  IG005: 'conflict',
   PT429: 'rate_limited',
   PGRST116: 'not_found',
   PGRST301: 'unauthenticated',

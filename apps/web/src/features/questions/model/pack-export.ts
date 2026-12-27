@@ -5,6 +5,7 @@ import {
   LESSON_PACK_FORMAT,
   LESSON_PACK_VERSION,
   type LessonPackInput,
+  type PackFigureFields,
   type QuestionType,
 } from '@ig-skool/shared';
 
@@ -18,6 +19,8 @@ export interface ExportQuestion {
   tags: string[];
   answer_key: unknown;
   solution_md: string;
+  /** The author's own form of its figures, as the pack had it (docs/adr/0135); null without one. */
+  figure_source: unknown;
 }
 
 export interface ExportAssessment {
@@ -52,6 +55,7 @@ function packQuestion(ref: string, q: ExportQuestion): PackQuestionInput {
     marks: q.marks,
     calculator: q.calculator,
     tags: q.tags,
+    ...(q.figure_source as PackFigureFields | null),
   } as PackQuestionInput;
 }
 
