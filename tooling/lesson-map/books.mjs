@@ -1728,12 +1728,20 @@ export const BOOKS = [
           {
             number: '16.3',
             title: 'Stem-and-leaf diagrams',
-            lessons: one(
-              'a',
-              'Stem-and-leaf diagrams: build and read',
-              'Build an ordered stem-and-leaf diagram, and read the mode, median and range from it.',
-              D9,
-            ),
+            lessons: [
+              L(
+                'a',
+                'Stem-and-leaf diagrams: build and read',
+                'Build an ordered stem-and-leaf diagram, and read the mode, median and range from it.',
+                { from: D9 },
+              ),
+              L(
+                'b',
+                'Stem-and-leaf diagrams: the best average',
+                'Find the mean from a stem-and-leaf diagram, choose the best average, and find a percentage of the values.',
+                { from: D9 },
+              ),
+            ],
           },
           {
             number: '16.4',
