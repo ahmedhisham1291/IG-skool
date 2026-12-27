@@ -83,14 +83,14 @@ December). Review finding C-W1.
   holds has other content (white space included), is missing, or is back under a new name. An
   edit or a rename gets "restore it exactly as on main and write a new migration"; a missing file
   gets both readings in order: rebase on `origin/main` if the branch is behind it, else restore
-  the file and write a new migration. What `main` holds is read from its last 50 commits (the
+  the file and write a new migration. What `main` holds is read from its last 200 commits (the
   step fetches them), each file at the first content seen there, not from the tip alone: on a
   push to `main` the tip is the commit itself, and the run of the commit that brought an edit may
   have been cancelled by a newer merge, so every later run on `main` stays red until the edit is
-  reverted or the editing commit is older than the 50 commits read (then the edit is the first
+  reverted or the editing commit is older than the 200 commits read (then the edit is the first
   content seen and `main` turns green without a revert; production deploys only a commit whose
-  CI passed, so those 50 merges are the window to notice and revert it). A branch behind `main`
-  (also by more than 50 commits; the CI checkout of a branch is one commit deep, so there is no
+  CI passed, so those 200 merges are the window to notice and revert it). A branch behind `main`
+  (also by more than 200 commits; the CI checkout of a branch is one commit deep, so there is no
   merge base to read) lacks newer migrations: a missing file that sorts after every file of the
   branch that `main` also holds counts as not yet there, whatever new migrations the branch adds
   itself (only on the tip of `main` is every missing file refused). A missing file whose content
@@ -129,7 +129,9 @@ December). Review finding C-W1.
   place or not, until it is renamed or deleted. Production needs a green CI, so it cannot apply the
   file under that name: that, and the refusal of the test server, is what "no hosted database holds
   it" above rests on.
-- **Limits.** The arrival is read from the last 50 commits of `main`; after that the guard cannot
-  know and passes. The test server does not wait for CI, and its newest waiting deploy replaces an
+- **Limits.** The arrival is read from the last 200 commits of `main` (50 until 27 December 2026);
+  after that the guard cannot know and passes a file still there. One that was renamed on `main` is
+  refused while the oldest commit read still holds the old name: it looks like any merged migration.
+  That made `main` red on 27 December, with 50 commits read. Read more commits; do not restore it. The test server does not wait for CI, and its newest waiting deploy replaces an
   older one, so one deploy can carry both merges and apply the file in name order: look at that run
   before the rename.
