@@ -2,7 +2,7 @@
 
 From the rendered exercise pages of the two live books (W251, docs/adr/0135). Page numbers are the PDF's pages, examples
 only. They say which kinds of figure exist; the figures themselves are never copied. Three questions of our own per
-kind, in the proposed format, are in [`examples.json`](examples.json).
+kind are in [`examples.json`](examples.json); how to use them is in [`GUIDE.md`](GUIDE.md).
 
 I looked at about 170 pages that the books' text pointed to as holding figures, at reduced size. I did not look at every page, so a rare figure may be missing.
 
