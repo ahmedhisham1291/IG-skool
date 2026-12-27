@@ -4095,6 +4095,7 @@ export type Database = {
         Returns: number;
       };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
+      reset_second_step: { Args: { p_admin: string; p_user: string }; Returns: string[] };
       restore_content_lesson: { Args: { p_lesson_id: string }; Returns: boolean };
       restore_email_code: {
         Args: { p_address: string; p_code_hash: string };

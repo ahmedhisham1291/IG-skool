@@ -24,7 +24,6 @@ Deno.test(
     assert.deepEqual(env.world.revoked, [{ userId: IDS.parent1, keep: null }]);
     assert.deepEqual(env.world.auditLog[0]?.data, {
       removed_methods: ['whatsapp', 'totp'],
-      emailed: true,
     });
     assert.equal(env.email.sent[0]?.to, 'parent1@example.com');
     assert.match(env.email.sent[0]?.subject ?? '', /two-step sign-in was reset/);
@@ -37,10 +36,28 @@ Deno.test('reset-two-step: works without email set up, and on a repeated call', 
   assert.equal((await call(spec, env, 'admin:aal2', { user_id: IDS.parent1 })).status, 200);
   assert.deepEqual(env.world.auditLog[0]?.data, {
     removed_methods: ['whatsapp', 'totp'],
-    emailed: false,
   });
-  assert.deepEqual(env.world.auditLog[1]?.data, { removed_methods: [], emailed: false });
+  assert.deepEqual(env.world.auditLog[1]?.data, { removed_methods: [] });
+  assert.equal(env.world.revoked.length, 2, 'a repeat signs out again');
 });
+
+Deno.test(
+  'reset-two-step: a reset that fails is repeated, and the audit names it all',
+  async () => {
+    const env = setup();
+    const revoke = env.world.revokeSessions.bind(env.world);
+    env.world.revokeSessions = () => Promise.reject(new Error('revoke_sessions: 08006'));
+    assert.equal((await call(spec, env, 'admin:aal2', { user_id: IDS.parent1 })).status, 500);
+    env.world.revokeSessions = revoke;
+    assert.equal((await call(spec, env, 'admin:aal2', { user_id: IDS.parent1 })).status, 200);
+    assert.deepEqual(
+      env.world.auditLog.map((row) => [row.actor_id, row.entity_id, row.data?.removed_methods]),
+      [[IDS.admin, IDS.parent1, ['whatsapp', 'totp']]],
+    );
+    assert.equal(env.world.revoked.length, 1);
+    assert.equal(env.email.sent.length, 1, 'told once, of the reset that happened');
+  },
+);
 
 Deno.test('reset-two-step: a failed email does not undo the reset', async () => {
   const env = setup();

@@ -103,8 +103,11 @@ export interface StepStore {
   markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void>;
   /** end_session(): signs one session out. */
   endSession(userId: string, sessionId: string): Promise<void>;
-  /** Deletes both methods and every verified session of the user (reset-two-step). */
-  resetAll(userId: string): Promise<StepMethod[]>;
+  /**
+   * reset_second_step(): removes both methods, ends every session of the user and writes the audit
+   * row with the methods removed, all of it or nothing (reset-two-step).
+   */
+  resetSecondStep(userId: string, adminId: string): Promise<void>;
   /** The `feature.<name>` switch of app_settings, with its default (FEATURE_DEFAULTS). */
   featureOn(name: FeatureName): Promise<boolean>;
   /** parent_session_proven(): this parent's session proved who it is. */

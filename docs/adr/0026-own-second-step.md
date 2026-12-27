@@ -42,3 +42,9 @@ A step still opens one session only. When the calling session has already passed
 step is used answers ok and counts no wrong try: it is a repeat after a lost answer, and five of
 them signed out a session that had passed. The code is still checked, so a wrong code on a strong
 session is counted and refused as before.
+
+## Addendum, 27 December 2026: a reset is one transaction with its audit row (review A-47)
+
+`reset-two-step` removed the methods, ended the sessions, sent the email and wrote the audit row one after the other. When a step after the first failed, the methods were gone with no row, and the admin's second try recorded `removed_methods: []`. `reset_second_step()` now does all but the email in one transaction. One function in SQL was chosen over a safer order of the same calls, because no order covers a call that commits and loses its answer; here the first row is already right, and the repeat signs the person out once more and records an empty list.
+
+The email leaves after the commit, so the audit row no longer says whether it did: a failed one is in the log as `reset-two-step.email_failed`, and a repeat of the reset sends it again.

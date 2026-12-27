@@ -10,6 +10,7 @@ import {
   readFeatureSwitches,
   type Role,
 } from '@ig-skool/shared';
+import type { AuditEntry } from '../ports.ts';
 import type {
   EmailChange,
   EmailCodeTry,
@@ -36,6 +37,8 @@ export interface StepWorld {
   /** The one session of a parent (parent_sessions). */
   parentSessions: Map<string, string>;
   profiles: Map<string, { id: string; role: Role; deactivated_at: string | null }>;
+  revokeSessions(userId: string, keep: string | null): Promise<void>;
+  audit(entry: AuditEntry): Promise<void>;
 }
 
 export class FakeSteps implements StepStore {
@@ -305,7 +308,9 @@ export class FakeSteps implements StepStore {
     return Promise.resolve();
   }
 
-  resetAll(userId: string) {
+  /** One transaction, as in the database: the sessions, the methods and the audit row, or nothing. */
+  async resetSecondStep(userId: string, adminId: string) {
+    await this.world.revokeSessions(userId, null);
     const has = this.has(userId);
     const removed: StepMethod[] = [];
     if (has.whatsapp) removed.push('whatsapp');
@@ -316,7 +321,13 @@ export class FakeSteps implements StepStore {
     for (const entry of [...this.world.verified]) {
       if (entry.startsWith(`${userId}|`)) this.world.verified.delete(entry);
     }
-    return Promise.resolve(removed);
+    await this.world.audit({
+      actor_id: adminId,
+      action: 'user.reset_two_step',
+      entity: 'profiles',
+      entity_id: userId,
+      data: { removed_methods: removed },
+    });
   }
 
   featureOn(name: FeatureName) {
