@@ -1,5 +1,7 @@
 # Year 8, lesson 14.9: Enlarging shapes
 
+Withdrawn on 27 December 2026 (docs/adr/0129): The video and lab also teach scale factor one half; both learner's books use positive whole number scale factors only (Learner 8 section 14.6, page 324; Learner 9 section 13.4, page 292). To be remade; nothing is deleted, and the lab and the video stay here.
+
 This folder holds the complete lesson 14.9 "Enlarging shapes" of Year 8, Unit 14 Position and
 transformation, with the matching Year 9 section taught in the same lesson. `pack.json` is the
 lesson pack: notes with 7 worked examples, 43 questions with worked solutions, a 15-question
