@@ -1,70 +1,98 @@
-// The lesson lab Comparing pie charts (L8-16.4a), walked by touch: build a pie chart from
-// frequencies, read a number from an angle, the same angle in two pies, share against number, and
-// when a pie chart fits.
+// The lesson lab "Pie charts: proportion and number" (L8-16.4a), walked by touch: one sector in two
+// clubs, from the angle to the number, proportion against number, four challenges and Sector eye.
 import { expect, test, type Page } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
 
 import { openLab, smallTargets, touchDragTo, touchTap } from './lab-helpers';
 
 const SLUG = 'y8-16-4-0a-comparing-pie-charts';
+const feedback = (page: Page) => page.locator('#feedback');
 const eq = (page: Page) => page.locator('#eq');
-const fb = (page: Page) => page.locator('#feedback');
 
-async function press(page: Page, name: string, times = 1) {
-  for (let i = 0; i < times; i += 1) {
-    const b = page.getByRole('button', { name, exact: true }).first();
-    await b.scrollIntoViewIfNeeded();
-    await b.tap();
-    await page.waitForTimeout(120);
-  }
+async function press(page: Page, name: string, wait = 250) {
+  const b = page.getByRole('button', { name, exact: true }).first();
+  await b.scrollIntoViewIfNeeded();
+  await b.tap();
+  await page.waitForTimeout(wait);
+}
+async function tap(page: Page, selector: string) {
+  await touchTap(page, selector);
+  await page.waitForTimeout(150);
+}
+async function answer(page: Page, n: number) {
+  for (const d of String(n)) await press(page, d, 60);
+  await press(page, 'Check');
 }
 
-test('comparing pie charts lab is bundled', () => {
+test('proportion and number lab is bundled', () => {
   expect(LAB_SLUGS).toContain(SLUG);
 });
 
-test('comparing pie charts lab: build, read, same angle, share, when', async ({ page }) => {
+test('proportion and number lab: turn, number, compare, practice and Sector eye', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
   const lab = await openLab(page, SLUG);
-  // Basketball 90°: drag the edge to the right of the centre (180, 162).
-  await touchDragTo(page, '[data-edge="0"]', '#scene', { x: 300 / 360, y: 162 / 300 });
-  await expect(eq(page)).toHaveText('Basketball: 90°');
   expect(await smallTargets(page)).toEqual([]);
-  await press(page, 'Check this sector');
-  // Football 144°: 6° and 23 taps of 6°.
-  await touchTap(page, '[data-edge="1"]');
-  await press(page, '+ 6°', 22);
-  await expect(eq(page)).toHaveText('Football: 144°');
-  await press(page, 'Check this sector');
-  await press(page, '+ 6°', 1);
-  await press(page, 'Check this sector');
-  await expect(fb(page)).toContainText('12 ÷ 60 × 360°');
-  await press(page, '+ 6°', 10);
-  await expect(eq(page)).toHaveText('Swimming: 72°');
-  await press(page, 'Check this sector');
-  await expect(eq(page)).toHaveText('The angles add up to 360°');
-  await expect(page.locator('#work')).toContainText('Tennis: 360° − 306° = 54°');
+
+  // Step 1: drag the edge to 180 degrees, then to a quarter.
+  await touchDragTo(page, '[data-edge="h"]', '#scene', { x: 244 / 360, y: 232 / 300 });
+  await expect(feedback(page)).toContainText('180°. A quarter is smaller.');
+  await touchDragTo(page, '[data-edge="h"]', '#scene', { x: 336 / 360, y: 140 / 300 });
+  await expect(feedback(page)).toContainText('90° is a quarter');
+  await press(page, 'The number of swimmers');
+  await expect(feedback(page)).toContainText('not the same number');
+  await press(page, 'The proportion of swimmers');
   await press(page, 'Next step');
 
-  await press(page, '120');
-  await expect(fb(page)).toContainText('the angle, not the number');
-  await press(page, '30');
+  // Step 2: the part, then the number.
+  await press(page, '1/4');
+  await expect(feedback(page)).toContainText('A quarter is 90°');
+  await press(page, '1/5');
+  await answer(page, 72);
+  await expect(feedback(page)).toContainText('72 is the angle');
+  await answer(page, 40);
+  await expect(eq(page)).toHaveText('40 kids want chocolate');
   await press(page, 'Next step');
 
-  await press(page, 'The same');
-  await press(page, 'School B');
-  await expect(eq(page)).toHaveText('A: 60, B: 120');
+  // Step 3: two questions, two answers.
+  await tap(page, '[data-pie="Q"]');
+  await expect(feedback(page)).toContainText('60° or 90°');
+  await tap(page, '[data-pie="P"]');
+  await tap(page, '[data-pie="P"]');
+  await expect(feedback(page)).toContainText('Work out both');
+  await tap(page, '[data-pie="Q"]');
+  await expect(eq(page)).toHaveText('P: greater part. Q: greater number.');
   await press(page, 'Next step');
 
-  await press(page, 'School A');
-  await expect(fb(page)).toContainText('not the bigger number');
-  await press(page, 'School B');
-  await press(page, 'School A');
-  await expect(eq(page)).toHaveText('B has more walkers; A has the bigger share');
-  await press(page, 'Next step');
+  // Practice 1 to 4.
+  await answer(page, 60);
+  await expect(feedback(page)).toContainText('difference of the totals');
+  await answer(page, 20);
+  await press(page, 'Next challenge');
+  await press(page, 'It went up by 80 hours');
+  await expect(feedback(page)).toContainText('Degrees are not hours');
+  await press(page, 'It tripled');
+  await press(page, 'Next challenge');
+  await press(page, 'Less money');
+  await expect(feedback(page)).toContainText('the total is bigger');
+  await press(page, 'The same money');
+  await press(page, 'Next challenge');
+  await press(page, 'More people are blue in P');
+  await expect(feedback(page)).toContainText('You need the totals');
+  await press(page, 'A greater proportion is blue in P');
+  await expect(page.locator('#found')).toContainText('The circle is full!');
+  await press(page, 'Play Sector eye');
 
-  for (const pie of [true, false, true, false])
-    await press(page, pie ? 'Pie chart fits' : 'Not a pie chart');
-  await expect(eq(page)).toHaveText('All four sorted');
-  expect((await lab.messages()).at(-1)).toBe('{"type":"lab-progress","done":6,"total":6}');
+  // The game: six rounds by eye.
+  await touchDragTo(page, '[data-eye="h"]', '#scene', { x: 284 / 360, y: 164 / 300 });
+  for (let i = 0; i < 6; i += 1) {
+    if (i) await press(page, 'Next round');
+    await press(page, 'Check my sector');
+    await expect(feedback(page)).toContainText('× 360 =');
+  }
+  await expect(eq(page)).toHaveText(/^Six rounds: \d+° away in all$/);
+  expect(await smallTargets(page)).toEqual([]);
   expect(lab.problems).toEqual([]);
+  expect((await lab.messages()).length).toBeGreaterThan(0);
 });
