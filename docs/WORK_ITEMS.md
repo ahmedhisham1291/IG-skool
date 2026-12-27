@@ -421,6 +421,10 @@ Decided by the owner on 26 December 2026; ADR 0127. W242: the record, up to 10 k
 
 Decided by the owner on 26 December 2026: only what the books teach is shown. Build: a `withdrawn` marker in a pack or a unit test, carried out by the publishing runs on both projects; ADR 0129. Done when: CI is green.
 
+## W260 Labs for Learner 8 chapter 15
+
+Asked by the owner on 26 December 2026; ADR 0133. Build: one lab for each of the chapter's lessons, in the world of its video, from guided steps to free play, with the story part of the lab kit. First the area of a parallelogram, then the others in the same pattern. Done when: each lab has its maths test and its touch test, CI is green and the lab is published.
+
 ## Held until after launch
 
 Video DRM, written answers marked by teachers, and more subjects.

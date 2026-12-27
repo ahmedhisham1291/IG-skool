@@ -3,6 +3,9 @@
 // with two markers, and this script writes the self-contained lab.html that labs.mjs bundles:
 //   <!-- lab-kit: css -->   in the head, before the lab's own <style>
 //   <!-- lab-kit: js -->    in the body, before the lab's own <script>
+// A lab that tells a story with the kids of its video adds a third one after them; it then also gets
+// kit/story.css and kit/story.js (`Story`) and the portraits of the kids it names (cast.mjs):
+//   <!-- lab-kit: story yassin youssef hadeer -->
 //
 //   node tooling/labs/kit.mjs           write every lab.html from its lab.src.html
 //   node tooling/labs/kit.mjs --check   CI: fail when a lab.html is not what its source builds to
@@ -11,14 +14,21 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { portraits } from './cast.mjs';
+
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
 const DIRS = ['content'];
 const NOTE =
   '<!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->';
 
+const STORY = /<!-- lab-kit: story((?: [a-z]+)+) -->/;
+
 /** The lab page with the kit put in place of its markers. */
-export function buildLab(src, css, js) {
+export function buildLab(source, css, js, story = { css: '', js: '' }) {
+  const told = STORY.exec(source);
+  const src = source.replace(STORY, '');
+  if (STORY.test(src)) throw new Error('needs at most one <!-- lab-kit: story ... --> marker');
   for (const marker of ['css', 'js']) {
     const count = src.split(`<!-- lab-kit: ${marker} -->`).length - 1;
     if (count !== 1) throw new Error(`needs exactly one <!-- lab-kit: ${marker} --> marker`);
@@ -29,12 +39,16 @@ export function buildLab(src, css, js) {
       .split('\n')
       .map((l) => (l ? pad + l : l))
       .join('\n');
+  const cast = told ? JSON.stringify(portraits(told[1].trim().split(' '))) : '';
+  const allCss = told ? `${css}\n${story.css}` : css;
+  // The portraits are drawings from this repository; "</" is written so that no tag can close.
+  const allJs = told ? `${js}\nvar LabCast = ${cast.replaceAll('</', '<\\/')};\n${story.js}` : js;
   return src
     .replace(
       '<!-- lab-kit: css -->',
-      () => `${NOTE}\n    <style>\n${indent(css, '      ')}\n    </style>`,
+      () => `${NOTE}\n    <style>\n${indent(allCss, '      ')}\n    </style>`,
     )
-    .replace('<!-- lab-kit: js -->', () => `<script>\n${indent(js, '      ')}\n    </script>`);
+    .replace('<!-- lab-kit: js -->', () => `<script>\n${indent(allJs, '      ')}\n    </script>`);
 }
 
 function findSources(dir) {
@@ -64,11 +78,15 @@ async function main() {
   const check = process.argv.includes('--check');
   const css = readFileSync(join(HERE, 'kit', 'kit.css'), 'utf8');
   const js = readFileSync(join(HERE, 'kit', 'kit.js'), 'utf8');
+  const story = {
+    css: readFileSync(join(HERE, 'kit', 'story.css'), 'utf8'),
+    js: readFileSync(join(HERE, 'kit', 'story.js'), 'utf8'),
+  };
   const stale = [];
   const sources = DIRS.flatMap((d) => findSources(join(ROOT, d))).sort();
   for (const src of sources) {
     const target = join(dirname(src), 'lab.html');
-    const built = await format(buildLab(readFileSync(src, 'utf8'), css, js), target);
+    const built = await format(buildLab(readFileSync(src, 'utf8'), css, js, story), target);
     let current = null;
     try {
       current = readFileSync(target, 'utf8');
