@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { labParts, labProblems } from '../../../../tooling/labs/labs.mjs';
 
 const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
 const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
@@ -17,10 +17,11 @@ test('the lab follows the lab rules', () => {
   assert.match(html, /<html lang="en">/);
 });
 
-test('every script of the page parses', () => {
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  assert.equal(scripts.length, 2);
-  for (const code of scripts) assert.doesNotThrow(() => new Function(code));
+// A quote in a sentence once stopped the whole page: the numbers were right and nothing was drawn.
+test('the code of the page parses', () => {
+  const { code } = labParts(html);
+  assert.ok(code.includes('Kit.data('));
+  assert.doesNotThrow(() => new Function(code));
 });
 
 test('every line can be drawn exactly: half centimetres and 5 degree steps', () => {
