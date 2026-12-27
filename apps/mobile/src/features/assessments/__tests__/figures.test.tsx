@@ -1,7 +1,7 @@
 // Question figures on the phone (docs/adr/0135): labels are SVG texts and never a page, the words for
 // a screen reader come from the drawn form, and nothing of a figure is kept on the phone or logged.
 import { describeFigure, fitFigure, type ClientFigure, type DrawnFigure } from '@ig-skool/shared';
-import samples from '@ig-skool/shared/samples/question-figures.json';
+import samples from '../screens/figureSamples.generated.json';
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import { logger } from '@/lib/logger';
 import { strings } from '@/strings';

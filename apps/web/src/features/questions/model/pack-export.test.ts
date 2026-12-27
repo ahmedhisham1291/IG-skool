@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { parseLessonPack, withStoredFigures, type QuestionType } from '@ig-skool/shared';
 import { describe, expect, it } from 'vitest';
 
-import examples from '../../../../../../docs/question-figures/examples.json';
 import { buildLessonPack, packFileName, type ExportQuestion } from './pack-export';
 import { checkQuestion, toFormValues } from './question-form';
 
@@ -129,6 +130,11 @@ describe('buildLessonPack', () => {
 });
 
 describe('a question with a figure', () => {
+  const file = new URL('../../../../../../docs/question-figures/examples.json', import.meta.url);
+  const examples = JSON.parse(readFileSync(fileURLToPath(file), 'utf8')) as Record<
+    string,
+    unknown[]
+  >;
   const authored = Object.values(examples).flat();
   const packOf = (questions: unknown) => {
     const parsed = parseLessonPack(

@@ -1,4 +1,4 @@
-// The sample questions that both apps' galleries draw (samples/question-figures.json): one worked
+// The sample questions that both apps' galleries draw (figureSamples.generated.json, one copy in each): one worked
 // example of each of the 24 kinds and one with panels, in the drawn form a phone gets. After a change
 // to the examples or the drawn form, write the file anew with `pnpm vitest run samples -u`.
 import { describe, expect, it } from 'vitest';
@@ -10,6 +10,12 @@ import { readDrawnFigure } from './client.ts';
 import { fitFigure } from './layout.ts';
 import { legibleFigure } from './pack-fields.ts';
 import { singleFigureSchema } from './schema/index.ts';
+
+const APPS = '../../../../apps';
+const COPIES = [
+  `${APPS}/mobile/src/features/assessments/screens/figureSamples.generated.json`,
+  `${APPS}/web/src/ui/gallery/figureSamples.generated.json`,
+];
 
 const kinds = singleFigureSchema.options.map((o) => o.shape.kind.value);
 const kindOf = (q: (typeof RAW)[number]) => (q.figure as { kind?: string } | undefined)?.kind;
@@ -51,7 +57,7 @@ describe('the sample figures of the galleries', () => {
       expect(readDrawnFigure(s.question.figure)).not.toBeNull();
     }
     const lines = all.map((s) => JSON.stringify(s)).join(',\n');
-    await expect(`[\n${lines}\n]\n`).toMatchFileSnapshot('../../samples/question-figures.json');
+    for (const copy of COPIES) await expect(`[\n${lines}\n]\n`).toMatchFileSnapshot(copy);
   });
 });
 

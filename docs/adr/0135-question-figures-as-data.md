@@ -156,4 +156,4 @@ The phone app and the website draw figures now. The switch stays off, and no pac
   caller sends none (`IG005`, shown as LS-105). The words can still be changed. A changed option text with the same right letter is not caught.
 - **The export carries the author's form**, so an exported and imported lesson keeps its figures; a sketch is drawn anew.
 - **`holdUnits()` is not applied to the question's text**: stems write numbers as maths (`$5$ cm`), which it does not reach, and it would change questions without a figure.
-- **The galleries** draw one worked example of each kind from `packages/shared/samples/question-figures.json`, which a test writes from the examples.
+- **The galleries** draw one worked example of each kind from `figureSamples.generated.json` in each app, which a test of the shared package writes from the examples.

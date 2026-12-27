@@ -1,7 +1,7 @@
 // Question figures in the gallery: a worked example of each of the 24 kinds in the quiz, as a phone
 // gets it, then the other places and states of a figure. The samples are written by a test of the
 // shared package from docs/question-figures/examples.json.
-import samples from '@ig-skool/shared/samples/question-figures.json';
+import samples from './figureSamples.generated.json';
 import { attemptQuestion, clientFigureSchema, describeFigure } from '@ig-skool/shared';
 import { FigurePage, type GalleryEntry } from '@/ui';
 import type { MarkedAnswer, ReviewQuestion } from '../model/types';
