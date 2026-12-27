@@ -89,6 +89,25 @@ export const sampleSections: SectionProgressRow[] = [
   section(3, 'Geometry', 0, 6, null),
 ];
 
+/** The parent's page of the store pictures: the lessons complete on 27 December 2026. */
+export const storeKid: KidSummaryRow = {
+  ...sampleKids[0]!,
+  lessons_total: 23,
+  lessons_completed: 5,
+  completed_pct: 21.74,
+  avg_best_exam_pct: 88,
+};
+
+export const storeSections: SectionProgressRow[] = [
+  { ...section(30, 'Shapes, area and volume', 0, 1, null), book: 'Learner 7' },
+  section(31, 'Interpreting and discussing results', 5, 16, 88),
+  {
+    ...section(32, 'Interpreting and discussing results', 0, 6, null),
+    section_position: 115,
+    book: 'Learner 9',
+  },
+];
+
 export const SAMPLE_SECTION_ID = SECTION(1);
 
 const YEAR7 = '00000000-0000-4000-8000-000000000702';

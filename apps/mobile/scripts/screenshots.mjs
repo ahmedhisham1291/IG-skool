@@ -29,12 +29,12 @@ const tablet = args.includes('--tablet');
 // gallery page it shows, then Apple's portrait sizes in points with the scale that gives the
 // accepted pixel size.
 const STORE_PAGES = [
-  { file: 'learn-home', id: 'learn-chapter-open' },
-  { file: 'lesson-notes', id: 'lesson-notes-card' },
-  { file: 'quiz-correct', id: 'quiz-correct' },
-  { file: 'exam-question', id: 'exam-question' },
-  { file: 'lab-ready', id: 'lab-ready' },
-  { file: 'kid-page', id: 'kid-page' },
+  { file: 'learn-home', id: 'store-learn' },
+  { file: 'lesson-notes', id: 'store-lesson' },
+  { file: 'quiz-correct', id: 'store-quiz' },
+  { file: 'exam-question', id: 'store-exam' },
+  { file: 'lab-ready', id: 'store-lab' },
+  { file: 'kid-page', id: 'store-kid' },
 ];
 // Google Play: 9:16, each side 1,080 to 3,840 px (docs/store/listing.md, "Screenshots").
 const STORE_SIZES = [
