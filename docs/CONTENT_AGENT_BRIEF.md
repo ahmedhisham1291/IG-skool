@@ -192,8 +192,12 @@ A question:
   slots with at least 2 alternatives each (3 preferred, so 16 to 24 quiz questions); a chapter
   exam totals 40 marks a try with at least 2 alternatives a slot (80 marks of exam questions).
 - Quiz title: `"<Lesson title>: practice"` (the four lessons).
-- Question images: a pack cannot carry them. Put pictures in the notes, or describe the figure in
-  the stem.
+- Question figures: a pack can carry them as data (`figure`, `solution_figure`, `figure_check`,
+  `figure_reads_answer`; docs/adr/0135), but **not yet**: while `feature.question_figures` is off, a pack
+  with one is refused when it is published. Until the coordinator says it is on, describe the figure in the
+  stem. Then follow [`question-figures/GUIDE.md`](question-figures/GUIDE.md): which kind when, to scale or a
+  sketch, and what gives the answer away. Image files are still not possible; pictures of that sort
+  belong in the notes. Enforced: schema, key check and overlap check; the guide's section 6 by eye.
 
 ### Answer keys and marking
 
