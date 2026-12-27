@@ -35,11 +35,12 @@
         lab(a2, [0, C.h / 2], -90, 0, `${C.h} cm`);
       s += lab(a4 + 1.6, [C.w / 2, C.h / 2], 0, 0, `${C.cuboid} cm³`, 'brass');
       const y = C.h + up;
-      s += Wrap.seg(t, b2, F, [C.w / 2, y, 0], [C.w / 2, y + C.r, 0], {
-        col: Wrap.OUT,
-        dash: '16 12',
-        sw: 7,
-      });
+      if (t < c2)
+        s += Wrap.seg(t, b2, F, [C.w / 2, y, 0], [C.w / 2, y + C.r, 0], {
+          col: Wrap.OUT,
+          dash: '16 12',
+          sw: 7,
+        });
       s +=
         lab(b1, [C.w / 2, y], -10, 34, `${C.w} cm`, 'plain', c0 - 0.2) +
         lab(b2 + 0.3, [0, y + C.r * 0.6], -40, 0, `${C.r} cm`, 'plain', c2 - 0.2);

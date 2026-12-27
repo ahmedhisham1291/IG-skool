@@ -59,7 +59,7 @@
             fill: W.INK2,
           });
       });
-      const q = (at, i, y, text) => ink(t, at, X[i] + 28, y, text, { size: 40 });
+      const q = (at, i, y, text) => ink(t, at, X[i] + 28, y, text, { size: 37 });
       const w = (at, i, y, text, col = W.INK, size = 50) =>
         ink(t, at, X[i] + 28, y, text, J(size, col));
       const lab = (at, F, p, dx, dy, text, size = 38) => {
@@ -68,7 +68,7 @@
       };
       const show = (at, g) => `<g opacity="${W.fadeIn(t, at, 0.4).toFixed(3)}">${g}</g>`;
       s += q(aW, 0, 234, 'Work out the volume.');
-      const FA = Wrap.frame(X[0] + 90, 540, 22);
+      const FA = Wrap.frame(X[0] + 104, 540, 22);
       s += show(a0 + 0.6, Carton.solid(FA, A));
       s +=
         lab(aL + 1, FA, [A.w, 0, A.l / 2], 62, 26, `${A.l} cm`) +
@@ -109,17 +109,17 @@
         w(r1, 0, 676, `${A.w} × ${A.h} = ${A.rect} cm²`) +
         w(r2, 0, 744, `½ × ${A.w} × ${A.r} = ${A.tri} cm²`) +
         w(r3, 0, 812, `${A.rect} + ${A.tri} = ${A.front} cm²`) +
-        w(r4, 0, 894, `${A.front} × ${A.l} = ${A.total} cm³`, W.GREEN_D, 62);
+        w(r4, 0, 894, `${A.front} × ${A.l} = ${A.total} cm³`, W.GREEN_D, 58);
       s +=
         w(q1, 1, 676, `½ × ${B1.b} × ${B1.h} = ${B1.area} cm²`) +
         w(q2, 1, 744, `${B1.area} × ${B1.l} = ${B1.v} cm³`) +
         w(q3, 1, 812, `½ × ${B2.b} × ${B2.h} = ${B2.area} cm²`) +
-        w(q4, 1, 894, `${B1.v} ÷ ${B2.area} = ${B2.l} cm`, W.GREEN_D, 62);
+        w(q4, 1, 894, `${B1.v} ÷ ${B2.area} = ${B2.l} cm`, W.GREEN_D, 58);
       s +=
         w(z1, 2, 676, `${M.e} × ${M.e} × ${M.e} = ${M.c} cm³`) +
         w(z2, 2, 744, `${M.v} ÷ ${M.c} ≈ ${M.about}`) +
         w(z3, 2, 812, 'round down', W.INK2, 46) +
-        w(z3, 2, 894, `${M.n} whole cubes`, W.GREEN_D, 62);
+        w(z3, 2, 894, `${M.n} whole cubes`, W.GREEN_D, 58);
       s += HUD.pauseCard(t, tPause, 5, 960, 765);
       return s;
     },

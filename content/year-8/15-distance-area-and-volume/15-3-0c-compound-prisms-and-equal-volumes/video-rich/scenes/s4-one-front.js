@@ -6,10 +6,10 @@
     id: 's4',
     draw(t, S) {
       const tLook = S.said('Look at the front'),
-        tCross = S.said('so it is the cross'),
+        tCross = S.said('so it is the cross-section'),
         tRT = S.said('It is a rectangle'),
         a1 = S.said('The rectangle is six'),
-        a2 = S.said('That is forty'),
+        a2 = S.said('That is forty-eight'),
         a3 = S.said('The triangle is'),
         a4 = S.said('Together'),
         b1 = S.said('Now multiply'),
@@ -48,7 +48,17 @@
       s +=
         lab(a2 + 0.6, [C.w / 2, C.h / 2], 0, 0, `${C.rect} cm²`, 'brass') +
         lab(a3 + 0.8, [C.w / 2, C.h + 1.5], 0, 0, `${C.tri} cm²`, 'sky');
-      s += Wrap.label(t, b1 + 0.6, F, [C.w, 0, C.l / 2], -10, 70, `${C.l} cm`, 'plain', 48);
+      s += Wrap.label(
+        t,
+        b1 + 0.6,
+        F,
+        [C.w / 2, C.h + C.r, C.l / 2],
+        -40,
+        -34,
+        `${C.l} cm`,
+        'plain',
+        48,
+      );
       s += Carton.rows(
         t,
         1060,

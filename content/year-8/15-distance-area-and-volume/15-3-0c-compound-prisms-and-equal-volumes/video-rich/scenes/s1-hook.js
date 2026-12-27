@@ -40,8 +40,8 @@
       const top = (at, text, tone, out, size = 62) =>
         HUD.timedPill(t, 1390, 260, text, at, { size, tone, out });
       s += HUD.banner(t, 0.2, "Hana's juice stand", { x: 1390, y: 280, size: 66, out: tTop - 0.2 });
-      s += top(tRoof, 'a roof, like a little house', 'plain', tHow - 0.1);
-      s += top(tHow, 'How much juice fits inside?', 'dark', t13 - 0.1);
+      s += top(tRoof, 'a roof, like a little house', 'plain', tHow - 0.55);
+      s += top(tHow, 'How much juice fits inside?', 'dark', t13 - 0.55);
       s += top(t13, `${C.h} + ${C.r} = ${C.high} cm high`, 'brass', tReal - 0.1);
       s += HUD.timedPill(t, 1390, 380, `${C.l} × ${C.w} × ${C.high}`, tBox, {
         size: 62,

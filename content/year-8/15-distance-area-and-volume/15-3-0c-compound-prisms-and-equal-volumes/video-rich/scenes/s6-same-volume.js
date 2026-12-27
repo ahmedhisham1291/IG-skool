@@ -56,7 +56,7 @@
         g +=
           lab(G, b1 + 0.3, [A.b / 2, 0], 0, 34, `${B.b} cm`) +
           lab(G, b1 + 1.5, [A.b, 0, B.l / 2], 84, 30, `${B.l} cm`) +
-          lab(G, b3 + 1.6, [A.b * 0.5, B.h * 0.42], 0, 0, `${B.h} cm`);
+          lab(G, b3 + 1.6, [A.b * 0.25, B.h * 0.5], -62, -14, `${B.h} cm`);
         g +=
           Wrap.pill(t, b2, 860, 560, '2 times too much', 'red', 50, b3 + 0.4) +
           Wrap.pill(t, b6, 860, 460, 'the same volume', 'green', 54);

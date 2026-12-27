@@ -18,7 +18,7 @@
         b0 = S.said('And the second'),
         b1 = S.said('A triangle'),
         b2 = S.said('A half'),
-        c1 = S.said('Together'),
+        c1 = S.said('Together', b2),
         d0 = S.said('Now the length'),
         d1 = S.said('Three point five times');
       let s = Board.board(t, { label: 'With me' });
@@ -43,7 +43,7 @@
       s +=
         lab(t1, [R.a / 2, 0], 0, 52, `${R.a} m`) +
         lab(t2, [R.a + R.b / 2, 0], 0, 52, `${R.b} m`) +
-        lab(t3, [0, R.h / 2], -20, 0, `${R.h} m`) +
+        lab(t3, [0, R.h / 2], -44, 0, `${R.h} m`) +
         lab(t4, [R.a + R.b, 0, R.l / 2], 70, 34, `${R.l} m`);
       s += Wrap.seg(t, tH, F, [R.a, -0.25, 0], [R.a, R.h + 0.25, 0], {
         col: '#C23B3B',
@@ -52,7 +52,7 @@
       });
       s += Wrap.pill(t, tW, 560, 270, 'Where do we cut?', 'dark', 62, a0 - 0.1);
       s +=
-        lab(a2 + 1.2, [R.a / 2, R.h / 2], 0, 0, `${R.rect} m²`, 'brass') +
+        lab(a2 + 1.2, [R.a / 2, R.h / 2], 22, 0, `${R.rect} m²`, 'brass') +
         lab(b2 + 2.2, [R.a + R.b * 0.3, R.h * 0.3], 0, 0, `${R.tri} m²`, 'sky');
       s += Carton.rows(
         t,
