@@ -1180,12 +1180,15 @@ begin
     return new;
   end if;
   select p.role into v_parent_role from public.profiles p where p.id = new.parent_id for update;
-  -- An admin's own kids are made there; a parent's kid is never moved under an admin.
-  if not coalesce(public.may_have_kids(v_parent_role), false)
-     or (v_parent_role = 'admin' and tg_op = 'UPDATE') then
+  if not coalesce(public.may_have_kids(v_parent_role), false) then
     raise exception 'a kid''s parent must be a parent or an admin' using errcode = '23514';
   end if;
   if v_parent_role = 'admin' then
+    -- Auth makes a kid in two statements, so a new kid arrives here as an update of a profile that
+    -- is not a kid's yet. One that is a kid's already belongs to somebody and is never moved here.
+    if tg_op = 'UPDATE' and old.role = 'kid' then
+      raise exception 'a kid is not moved under an admin' using errcode = '23514';
+    end if;
     return new;
   end if;
   if (select count(*) from public.profiles k

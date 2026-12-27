@@ -106,7 +106,7 @@ An incident is anything that stops kids from learning or exposes data: the panel
   overtaken. If one slips through, the `checks` job of `main`, "Deploy test server", "Publish
   lessons" and a production deploy all turn red until it is renamed. The deploys read the
   project's applied migrations first and change nothing when the commit's do not follow them
-  (`tooling/migration-order/deployable.mjs`). Fix it at once (the guard reads only the last 50
+  (`tooling/migration-order/deployable.mjs`). Fix it at once (the guard reads only the last 200
   commits of `main`) with a new pull request that gives that migration a later name, content
   unchanged, and never with `--include-all` (docs/adr/0091). It is the one rename of a merged
   migration that is allowed, since no hosted database holds the old name: the test server refused

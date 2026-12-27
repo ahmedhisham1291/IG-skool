@@ -264,3 +264,20 @@ test('a migration that the oldest commit read already holds is not judged', () =
   // Also when more than 50 later commits hide its arrival: the guard cannot know any more.
   passes(repo({ ...BASE, ...FIVE, [LATE]: SQL }, {}).root);
 });
+
+test("a rename on main passes when the old file's arrival is read, and is refused when it is not", () => {
+  // 27 December 2026: the oldest of the 50 commits read held the old name, its arrival was one
+  // commit earlier. The guard cannot tell such a rename from a forbidden one, so it refuses, and
+  // CI reads enough history to see the arrival.
+  const renamed = { [LATE]: null, '20261226230000_free_lessons.sql': SQL };
+  const r = repo({ ...BASE, ...FIVE }, { [LATE]: SQL }, {}, renamed, {});
+  passes(r.root);
+  const clone = mkdtempSync(join(tmpdir(), 'migration-order-'));
+  roots.push(clone);
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: clone, encoding: 'utf8', stdio: 'pipe' });
+  git('clone', '-q', '--depth=3', '--branch', 'main', `file://${r.root}`, '.');
+  refused(clone, `${DIR}/${LATE} is on main and missing here`);
+  git('fetch', '-q', '--depth=5', 'origin', '+refs/heads/main:refs/remotes/origin/main');
+  passes(clone);
+});

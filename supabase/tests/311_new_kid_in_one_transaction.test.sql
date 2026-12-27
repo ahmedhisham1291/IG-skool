@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(22);
+select plan(37);
 
 select tests.make_world();
 
@@ -63,6 +63,50 @@ select is((select raw_app_meta_data::text ~ tests.uid('admin')::text from auth.u
   false, 'the kid''s tokens do not name the admin');
 select tests.a38_insert(3, tests.a38_meta(3, tests.uid('admin'), tests.uid('admin')));
 select is((select method from public.consents where kid_id = tests.a38_id(3)), 'parent', 'an admin''s own kid works too');
+
+-- The same as Auth really does it, in two statements: the adder's own kid is first a parent's
+-- profile, which the second statement makes a kid under the admin (W416).
+update public.app_settings set value = '1' where key = 'family.max_kids';
+select lives_ok($$ select tests.a38_make(6, tests.a38_meta(6, tests.uid('admin'), tests.uid('admin'))) $$,
+  'an admin adds a kid to their own account the way Auth makes it');
+select results_eq(
+  $$ select role::text, username, parent_id, school_year::integer from public.profiles where id = tests.a38_id(6) $$,
+  $$ values ('kid', 't_a38_6', tests.uid('admin'), 9) $$, 'the kid is the admin''s, with its year');
+select results_eq(
+  $$ select parent_id, method, recorded_by from public.consents where kid_id = tests.a38_id(6) $$,
+  $$ values (tests.uid('admin'), 'parent', null::uuid) $$, 'with the admin''s own consent');
+select results_eq(
+  $$ select action, actor_id from public.audit_log where entity_id = tests.a38_id(6)::text $$,
+  $$ values ('kid.create', tests.uid('admin')) $$, 'and the audit row');
+select lives_ok($$ select tests.a38_make(7, tests.a38_meta(7, tests.uid('admin'), tests.uid('admin'))) $$,
+  'and one more than a family may have');
+select throws_ok($$ select tests.a38_make(8, tests.a38_meta(8, tests.uid('parent2'), tests.uid('parent2'))) $$,
+  '23514', 'a family can have at most 1 kids', 'a parent at the limit is still refused');
+select throws_ok($$ select tests.a38_make(8, tests.a38_meta(8, tests.uid('parent2'), tests.uid('admin'))) $$,
+  '23514', 'a family can have at most 1 kids', 'also when an admin adds the kid');
+update public.app_settings set value = '10' where key = 'family.max_kids';
+select throws_ok($$ select tests.a38_make(8, tests.a38_meta(8, tests.uid('editor'), tests.uid('editor'))) $$,
+  '23514', 'a kid''s parent must be a parent or an admin', 'an editor cannot have kids');
+select throws_ok($$ select tests.a38_make(8, tests.a38_meta(8, tests.uid('kid1'), tests.uid('admin'))) $$,
+  '23514', 'a kid''s parent must be a parent or an admin', 'nor can a kid');
+select is_empty($$ select 1 from auth.users where id = tests.a38_id(8) $$, 'and nothing of these is left');
+
+-- A kid that exists is never moved under an admin, whoever made it ---------------------------------
+select throws_ok($$ update public.profiles set parent_id = tests.uid('admin') where id = tests.a38_id(1) $$,
+  '23514', 'a kid is not moved under an admin', 'not a parent''s kid');
+select throws_ok($$ update public.profiles set parent_id = tests.uid('admin') where id = tests.a38_id(2) $$,
+  '23514', 'a kid is not moved under an admin', 'nor one an admin added under a parent');
+select tests.create_user(tests.a38_id(9), 'admin');
+select throws_ok($$ update public.profiles set parent_id = tests.a38_id(9) where id = tests.a38_id(6) $$,
+  '23514', 'a kid is not moved under an admin', 'nor one admin''s kid under another');
+-- Nobody signed in can write the two columns, so nobody can turn an account into a kid.
+select tests.authenticate_as(tests.uid('admin'));
+select throws_ok($$ update public.profiles set role = 'kid', parent_id = tests.uid('admin'), username = 't_a38_x'
+  where id = tests.uid('parent2') $$, '42501', null, 'an admin cannot make a parent a kid');
+select tests.authenticate_as(tests.uid('parent2'));
+select throws_ok($$ update public.profiles set role = 'kid', parent_id = tests.uid('admin'), username = 't_a38_x'
+  where id = tests.uid('parent2') $$, '42501', null, 'nor can a parent themselves');
+select tests.clear_authentication();
 
 -- Auth may one day insert the user with its app_metadata in one statement --------------------------
 select tests.a38_insert(4, tests.a38_meta(4, tests.uid('parent2'), tests.uid('parent2')));

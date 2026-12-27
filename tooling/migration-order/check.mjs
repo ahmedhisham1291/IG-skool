@@ -7,21 +7,21 @@
 //    migration that lands on main after this run: check again before merging. When that happens
 //    all the same, recheck.mjs marks the open pull requests that main has overtaken, and main's
 //    own run fails while it holds a migration that arrived out of order. Its arrival is read from
-//    the fetched history: once that commit is older than the 50 fetched, the guard cannot know.
+//    the fetched history: once that commit is older than the 200 fetched, the guard cannot know.
 // 2. Merged migrations are never edited. Fails when a migration that main holds has different
 //    content here (white space included), was deleted or was renamed: the hosted databases have
 //    applied that name, so `db push` would skip an edit without a word. What main holds is read
 //    from the fetched history of main, each file at the first content seen there, so an edit that
 //    reached main also fails main's later runs (a run cancelled by a newer merge does not hide
 //    it) until it is reverted or leaves the fetched history.
-//   git fetch --no-tags --depth=50 origin +refs/heads/main:refs/remotes/origin/main
+//   git fetch --no-tags --depth=200 origin +refs/heads/main:refs/remotes/origin/main
 //   node tooling/migration-order/check.mjs
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const DIR = 'supabase/migrations';
-const FETCH = 'git fetch --no-tags --depth=50 origin +refs/heads/main:refs/remotes/origin/main';
+const FETCH = 'git fetch --no-tags --depth=200 origin +refs/heads/main:refs/remotes/origin/main';
 
 /** The version of a migration file: the digits before the first underscore. */
 const version = (file) => file.split('_')[0];
