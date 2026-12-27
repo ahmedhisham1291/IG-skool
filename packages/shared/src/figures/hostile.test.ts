@@ -17,8 +17,11 @@ import { figureNumbers } from './secrecy.ts';
 import { draw, example, refusal } from '../../test/figures.ts';
 
 const LONG = 50_000;
-/** A quadratic pattern takes seconds on these; one pass takes a few milliseconds. */
-const QUICK_MS = 20;
+/**
+ * On these texts the patterns this code once had took about a second each. One pass takes a few
+ * milliseconds, and up to 30 on a CI machine that measures coverage at the same time.
+ */
+const QUICK_MS = 100;
 /** The best of three runs, so that a busy machine does not fail the test. */
 function quickly<T>(work: () => T): T {
   let [best, result] = [Infinity, work()];

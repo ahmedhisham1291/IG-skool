@@ -13,11 +13,9 @@ import {
   type MarkFeedback,
   mark,
   MarkingError,
-  readDrawnFigure,
-  UNKNOWN_FIGURE,
-  type ClientFigure,
 } from '@ig-skool/shared';
 import { everyAnswered } from './attempt_questions.ts';
+import { publicFigure, solutionOf } from './figures.ts';
 import type { Ctx } from './handler.ts';
 import type {
   Assessment,
@@ -56,25 +54,6 @@ function mcqOptions(options: unknown): { id: string; text_md: string }[] {
       ? [{ id: o.id, text_md: o.text_md }]
       : [],
   );
-}
-
-/**
- * A stored figure as a client may see it, null without one. Only a drawn form passes, read again
- * by its strict schema (adr 0135): an author's form or an unknown field in the row is not sent, and
- * the app shows that it cannot draw the picture.
- */
-export function publicFigure(stored: unknown): ClientFigure | null {
-  if (stored === null || stored === undefined) return null;
-  return readDrawnFigure(stored) ?? UNKNOWN_FIGURE;
-}
-
-/** The worked solution, with its picture when it has one: they are always sent together. */
-export function solutionOf(key: QuestionKey): {
-  solution_md: string;
-  solution_figure?: ClientFigure;
-} {
-  const figure = publicFigure(key.solution_figure);
-  return { solution_md: key.solution_md, ...(figure ? { solution_figure: figure } : {}) };
 }
 
 /** A question as a kid may see it: only the fields below, and mcq options without extras. */

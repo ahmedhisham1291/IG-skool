@@ -24,6 +24,7 @@ import {
   withImageLinks,
 } from '../_shared/attempts.ts';
 import { cryptoRandom, drawFor, questionsOf } from '../_shared/attempt_questions.ts';
+import { withSendableFigures, withSendableSolutions } from '../_shared/figures.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import type {
   Assessment,
@@ -132,12 +133,17 @@ export const spec: FunctionSpec<typeof input, Output> = {
       now,
       body.resume_only === true || !open,
     );
-    const questions = questionsOf(pool, attempt.question_ids);
+    const drawn = questionsOf(pool, attempt.question_ids);
+    const questions = await withSendableFigures(ctx, 'start-attempt', drawn);
 
     let answered: Output['answered'] = [];
     if (assessment.kind === 'quiz' && resumed) {
       const stored = answers ?? (await learning.listAnswers(attempt.id));
-      const keys = await learning.getKeys(stored.map((a) => a.question_id));
+      const keys = await withSendableSolutions(
+        ctx,
+        'start-attempt',
+        await learning.getKeys(stored.map((a) => a.question_id)),
+      );
       const byId = new Map(questions.map((q) => [q.question_id, q]));
       answered = stored.flatMap((a) => {
         const q = byId.get(a.question_id);

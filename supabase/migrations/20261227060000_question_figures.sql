@@ -143,3 +143,9 @@ begin
   return v_refs;
 end;
 $$;
+
+-- The switch: off until the apps can draw figures. While off, the publishing function and the panel
+-- refuse a pack that has one, and the attempt functions send none.
+insert into public.app_settings (key, value, is_public)
+values ('feature.question_figures', 'false'::jsonb, true)
+on conflict (key) do nothing;

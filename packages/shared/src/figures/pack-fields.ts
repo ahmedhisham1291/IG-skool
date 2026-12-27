@@ -154,6 +154,10 @@ export function checkQuestionFigures(q: Keyed & PackFigureFields): string[] {
   return out;
 }
 
+/** Whether any question of a pack or unit test has a figure (feature.question_figures). */
+export const carriesFigure = (questions: readonly PackFigureFields[] | undefined): boolean =>
+  (questions ?? []).some((q) => q.figure !== undefined || q.solution_figure !== undefined);
+
 /** What the import stores of a question's figures. */
 export interface StoredFigures {
   /** `questions.figure`: what a kid may see before answering. */

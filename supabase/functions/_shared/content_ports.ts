@@ -1,6 +1,6 @@
 // The data content-publish needs (W48), as one small interface. `supabase_content.ts` implements it
 // with the service role; `testing/fake_content.ts` in memory.
-import type { ImageKind, Json, Withdrawn } from '@ig-skool/shared';
+import type { FeatureName, ImageKind, Json, Withdrawn } from '@ig-skool/shared';
 
 /** A content_sources row: which folder made which lesson, and what was last put on it. */
 export interface SourceRow {
@@ -55,6 +55,8 @@ export type PublishOutcome = 'published' | 'kept_hidden' | 'unpublished' | 'with
 export interface ContentStore {
   /** True when the SHA-256 of a run's key is in content_publish_tokens and not expired. */
   publishTokenLive(tokenHash: string): Promise<boolean>;
+  /** The `feature.<name>` switch of app_settings, with its default (FEATURE_DEFAULTS). */
+  featureOn(name: FeatureName): Promise<boolean>;
   sources(keys: string[]): Promise<SourceRow[]>;
   /** Inserts or replaces the row of the folder. */
   saveSource(row: SourceRow): Promise<void>;

@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(34);
+select plan(35);
 
 select tests.make_world();
 create temporary table saved (name text primary key, id uuid) on commit drop;
@@ -25,6 +25,11 @@ select is(
   (select count(*) from information_schema.columns
    where table_schema = 'public' and column_name in ('figure', 'figure_source', 'solution_figure')),
   3::bigint, 'no view or other table shows a figure column'
+);
+
+select results_eq(
+  $$ select value, is_public from public.app_settings where key = 'feature.question_figures' $$,
+  $$ values ('false'::jsonb, true) $$, 'figures are switched off until the apps can draw them'
 );
 
 -- An editor saves a question with its figures -----------------------------------------------------

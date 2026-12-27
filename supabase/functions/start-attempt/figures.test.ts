@@ -8,6 +8,7 @@ import {
   attemptReviewResponse,
   compileFigure,
   figureSchema,
+  repeatable,
   startAttemptResponse,
   UNKNOWN_FIGURE,
 } from '@ig-skool/shared';
@@ -49,7 +50,7 @@ const TOWERS = {
     ],
   },
 };
-const drawn = (figure: unknown) => compileFigure(figureSchema.parse(figure)).figure;
+const drawn = (figure: unknown) => compileFigure(figureSchema.parse(figure), repeatable()).figure;
 
 const SECRETS =
   /110|solution_|figure_source|figure_check|figure_reads_answer|left_angle|given|"heights":\[\[|"scale"|answer_key|by_eye/;
@@ -57,6 +58,7 @@ const SECRETS =
 /** Puts the two figure questions in the quiz and in the exam of lesson 1. */
 function world(): TestEnv {
   const env = setup();
+  env.world.settings.set('feature.question_figures', true);
   const add = (id: string, figure: unknown, value: number, solution: unknown) => {
     env.learning.extraQuestions.set(id, {
       question_id: id,
@@ -214,6 +216,12 @@ Deno.test("figures: an author's form in the row never leaves, in either column",
     const { questions } = startAttemptResponse.parse(data);
     assert.deepEqual(questions.find((q) => q.question_id === TRIANGLE)?.figure, UNKNOWN_FIGURE);
   }
+  // One line each: the event and the question's id, and nothing of the figure.
+  assert.deepEqual(
+    env.errors,
+    bad.map(() => ({ event: 'start-attempt.figure_unreadable', data: { question: TRIANGLE } })),
+  );
+  env.errors.length = 0;
   const key = env.learning.keys.get(TRIANGLE)!;
   env.learning.keys.set(TRIANGLE, { ...key, solution_figure: { figure: SOLUTION } });
   const { attempt } = await start(env, LEARN.quiz1);
@@ -221,6 +229,36 @@ Deno.test("figures: an author's form in the row never leaves, in either column",
   assert.deepEqual(resultOf(res).solution_figure, UNKNOWN_FIGURE);
   assert.doesNotMatch(JSON.stringify(res.body), /left_angle/);
 });
+
+Deno.test(
+  'figures: while the switch is off no function sends one, in a quiz or an exam',
+  async () => {
+    const env = world();
+    env.world.settings.set('feature.question_figures', false);
+    const none = (value: unknown, where: string) =>
+      assert.doesNotMatch(JSON.stringify(value), /"figure"|solution_figure|"v":1|unknown/, where);
+    const quiz = await start(env, LEARN.quiz1);
+    none(quiz, 'a new quiz');
+    assert.equal(
+      startAttemptResponse.parse(quiz).questions.length,
+      2,
+      'the questions are still sent',
+    );
+    none((await answer(env, quiz.attempt.id, TRIANGLE, { text: '1' })).body, 'an answer');
+    none(await start(env, LEARN.quiz1), 'a resumed quiz with its solution');
+    for (let i = 0; i < 2; i++) {
+      const exam = await start(env, LEARN.exam1);
+      none(exam, 'an exam');
+      await submit(env, exam.attempt.id, []);
+      const { raw, data } = await reviewed(env, KID1, exam.attempt.id);
+      none(JSON.parse(raw), 'a review');
+      assert.equal(data.solutions_open, i === 1);
+    }
+    // A missing row reads as off.
+    env.world.settings.delete('feature.question_figures');
+    none(await start(env, LEARN.quiz1), 'without the row');
+  },
+);
 
 Deno.test('figures: the wrong role, another family and bad input get no figure', async () => {
   const env = world();

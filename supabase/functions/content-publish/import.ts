@@ -15,9 +15,11 @@ import {
   withStoredFigures,
 } from '@ig-skool/shared';
 import type { z } from 'zod';
+import { cryptoRandom } from '../_shared/attempt_questions.ts';
 import type { SourceRow } from '../_shared/content_ports.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
 import type { PublishDeps } from './deps.ts';
+import { requireFiguresOn } from './figures.ts';
 import type { input } from './schema.ts';
 
 type ImportInput = Extract<z.infer<typeof input>, { kind: 'import' }>;
@@ -122,7 +124,7 @@ async function firstImport(
     );
   const { lessonId, refs } = await deps.content.importPack(
     place.sectionId,
-    withStoredFigures(pack) as unknown as Json,
+    withStoredFigures(pack, cryptoRandom) as unknown as Json,
   );
   // Recorded before the pictures: if they fail, the next run updates this lesson (a draft).
   const row: SourceRow = {
@@ -158,7 +160,7 @@ async function update(
   try {
     const place = await placement(deps, body);
     const lesson = { ...pack.lesson, notes_md: notes };
-    const rewritten = { ...withStoredFigures(pack), lesson };
+    const rewritten = { ...withStoredFigures(pack, cryptoRandom), lesson };
     refs = await deps.content.syncPack(lessonId, rewritten as unknown as Json, known.question_refs);
     await deps.content.placeLesson(lessonId, place);
     await placeAlso(deps, body, lessonId);
@@ -196,6 +198,7 @@ export async function importLesson(
   body: ImportInput,
 ): Promise<{ kind: 'import'; lesson_id: string; created: boolean }> {
   const { pack, pictures } = checkedPack(body);
+  await requireFiguresOn(deps, pack.questions);
   // A deleted lesson takes its content_sources row with it (on delete cascade): imported anew.
   const [known] = await deps.content.sources([body.source_key]);
   let lessonId: string;

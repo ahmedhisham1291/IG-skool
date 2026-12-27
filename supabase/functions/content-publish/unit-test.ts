@@ -12,8 +12,10 @@ import {
   withStoredFigures,
 } from '@ig-skool/shared';
 import type { z } from 'zod';
+import { cryptoRandom } from '../_shared/attempt_questions.ts';
 import type { UnitTestSyncItem } from '../_shared/unit_test_ports.ts';
 import type { PublishDeps } from './deps.ts';
+import { requireFiguresOn } from './figures.ts';
 import { sectionFor } from './import.ts';
 import type { input, output } from './schema.ts';
 
@@ -59,6 +61,7 @@ export async function importUnitTest(deps: PublishDeps, body: Of<'unit_test'>): 
   if (!parsed.ok) throw new AppError('bad_request', 'The unit test does not pass the schema.');
   if (parsed.test.withdrawn)
     throw new AppError('bad_request', 'A withdrawn unit test is withdrawn, not imported.');
+  await requireFiguresOn(deps, parsed.test.questions);
   const [known] = await deps.unitTests.unitTests([body.unit_key]);
   let assessmentId = known?.assessment_id ?? '';
   let created = false;
@@ -69,7 +72,7 @@ export async function importUnitTest(deps: PublishDeps, body: Of<'unit_test'>): 
     const saved = await deps.unitTests.syncUnitTest(
       body.unit_key,
       sectionId,
-      withStoredFigures(parsed.test) as unknown as Json,
+      withStoredFigures(parsed.test, cryptoRandom) as unknown as Json,
       items,
       body.test_hash,
     );

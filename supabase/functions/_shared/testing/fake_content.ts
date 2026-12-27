@@ -120,6 +120,11 @@ export class FakeContentStore implements ContentStore {
     );
     return Promise.resolve();
   }
+  /** Feature switches turned on (feature.question_figures is off by default). */
+  features = new Set<string>();
+  featureOn(name: string) {
+    return Promise.resolve(this.features.has(name));
+  }
   /** The questions of the last pack, as the database was sent them. */
   lastQuestions: PackLike['questions'] = [];
   #saveQuestions(pack: PackLike, refs: Record<string, string>) {

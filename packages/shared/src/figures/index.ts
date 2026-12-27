@@ -17,6 +17,7 @@ export { type FigureCheck, figureCheckSchema } from './check/schema.ts';
 export { figureKeyProblem } from './check/index.ts';
 export { layoutProblems } from './layout.ts';
 export {
+  carriesFigure,
   checkQuestionFigures,
   type PackFigureFields,
   packFigureFieldsSchema,

@@ -69,8 +69,8 @@ would show as typed and on the rules above that a script can see. It also checks
 | `calculator`  | true or false                     | Whether a calculator is allowed. Default true.                                                                                                                                                                                    |
 | `tags`        | list of text                      | Up to 12; lower-case letters, digits, spaces and hyphens. Default none.                                                                                                                                                           |
 
-A question may also have a figure ([ADR 0135](adr/0135-question-figures-as-data.md); no pack uses one before
-the apps can draw it):
+A question may also have a figure ([ADR 0135](adr/0135-question-figures-as-data.md)). While the switch
+`feature.question_figures` is off, a pack with one is refused, because the apps cannot draw it yet.
 
 - `figure`: the picture as data, one of the 24 kinds of [`KINDS.md`](question-figures/KINDS.md) or 2 to 4 lettered
   panels, at most 8 KB. [`examples.json`](question-figures/examples.json) has three questions for each kind.

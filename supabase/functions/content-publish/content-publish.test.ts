@@ -752,6 +752,7 @@ function figurePack(more: Record<string, unknown> = {}) {
 
 Deno.test('content-publish: a figure is stored drawn, with its source beside the key', async () => {
   const w = await world();
+  w.content.features.add('question_figures');
   await imported(w, importBody({ pack_text: figurePack() }));
   const [first] = w.content.lastQuestions as unknown as Record<string, unknown>[];
   assert.deepEqual(first?.figure, { v: 1, figure: { kind: 'bricks', rows: FIGURE.rows } });
@@ -772,6 +773,7 @@ Deno.test(
   'content-publish: a figure that gives the answer away is refused, and nothing is written',
   async () => {
     const w = await world();
+    w.content.features.add('question_figures');
     const bad = [
       { figure: { ...FIGURE, rows: [['7'], ['2', '5']] } },
       { figure: { ...FIGURE, note: 'seven' } },
@@ -785,3 +787,45 @@ Deno.test(
     assert.equal(w.content.lessons.size, 0);
   },
 );
+
+Deno.test(
+  'content-publish: while the switch is off a pack with a figure is refused by name',
+  async () => {
+    const w = await world();
+    const more = [{}, { figure: undefined, figure_check: undefined }];
+    for (const m of more) {
+      const res = await send(w, importBody({ pack_text: figurePack(m) }));
+      assert.equal(res.code, 'feature_off');
+      assert.match(res.body.error.message, /feature\.question_figures is off/);
+    }
+    assert.equal(w.content.lessons.size, 0, 'nothing was written');
+    assert.equal((await send(w, importBody())).status, 200, 'a pack without one is imported');
+  },
+);
+
+Deno.test('content-publish: a sketch is drawn anew at random each time it is stored', async () => {
+  const w = await world();
+  w.content.features.add('question_figures');
+  const sectors = [
+    { name: 'Tea', value: 150, show: 'angle' },
+    { name: 'Juice', value: 120, text: 'x' },
+    { name: 'Milk', value: 90, show: 'angle' },
+  ];
+  const sketch = {
+    answer_key: { value: 120 },
+    figure: { kind: 'pie', scale: 'sketch', sectors },
+    solution_figure: undefined,
+    figure_check: { measure: 'sector_angle', of: 'Juice' },
+  };
+  const seen = new Set<number>();
+  for (let i = 0; i < 12; i++) {
+    await imported(w, importBody({ pack_text: figurePack(sketch) }));
+    const [q] = w.content.lastQuestions as unknown as {
+      figure: { figure: { sectors: { sweep: number }[] } };
+    }[];
+    const sweep = q!.figure.figure.sectors[1]!.sweep;
+    assert.ok(Math.abs(sweep - 120) >= 9.8, `drawn ${sweep}`);
+    seen.add(sweep);
+  }
+  assert.ok(seen.size > 6, 'not the same picture each time');
+});
