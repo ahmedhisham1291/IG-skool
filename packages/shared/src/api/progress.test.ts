@@ -3,7 +3,6 @@ import {
   attemptHistoryRow,
   classKidLessonsRow,
   countedLessons,
-  examAttemptsLeft,
   isComingSoonLesson,
   isCountedLesson,
   isTrackedLesson,
@@ -135,14 +134,6 @@ describe('lessonGradePct', () => {
     const examOnly = lessonProgressRow.parse({ ...lesson, best_quiz_pct: null, best_exam_pct: 90 });
     expect(lessonGradePct(quizOnly)).toBe(80);
     expect(lessonGradePct(examOnly)).toBeNull();
-  });
-});
-
-describe('examAttemptsLeft', () => {
-  it('counts what is left and never goes below zero', () => {
-    expect(examAttemptsLeft({ exam_attempts_used: 1, exam_max_attempts: 2 })).toBe(1);
-    expect(examAttemptsLeft({ exam_attempts_used: 3, exam_max_attempts: 2 })).toBe(0);
-    expect(examAttemptsLeft({ exam_attempts_used: 0, exam_max_attempts: null })).toBeNull();
   });
 });
 

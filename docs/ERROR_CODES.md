@@ -54,7 +54,7 @@ Under every error message the website and the phone app show a short code, for e
 | RC-201 | The robot check cannot work: our secret is wrong or missing, or Cloudflare is down. In the phone app also: the check gave no answer within 25 seconds | Turnstile secret in Supabase Auth (Attack protection) **and** in the function secret `TURNSTILE_SECRET_KEY`: both must belong to the site key of the website; then cloudflarestatus.com |
 | EM-201 | An email could not be sent | `RESEND_API_KEY`, `EMAIL_FROM`, the domain and the daily limit at Resend |
 | NT-101 | The device has no connection | Their internet; another network |
-| SV-201 | Our server or one function did not answer | Is a release running? Supabase status; the function named in the logs |
+| SV-201 | Our server, the database or one function did not answer | Is a release running? Supabase status; the function named in the logs, or `A database call failed` with the reason `no_code` or `PGRST000` to `PGRST003` |
 | SV-202 | A service is not set up on this server | The environment variables of the feature (`docs/SETUP.md`) |
 | SV-203 | Something we did not foresee | The log line with the six letters; then a work item |
 | LS-101 | The chapter's lessons are not finished yet | Which lessons are open |

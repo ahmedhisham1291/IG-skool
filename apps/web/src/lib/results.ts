@@ -2,7 +2,7 @@
 // Server actions return a result instead of throwing, so the client can show the message for
 // its code (strings.errors) and keep what the user typed.
 
-import { AppError, toAppError, type ErrorCode } from '@ig-skool/shared';
+import { AppError, isDbUnreached, toAppError, type ErrorCode } from '@ig-skool/shared';
 
 import { codeOfThrow, faultRef } from './errors';
 import { logger } from './logger';
@@ -60,16 +60,21 @@ const BY_SQLSTATE: Record<string, ErrorCode> = {
   PGRST303: 'unauthenticated',
 };
 
-/** The error code for a database error; `internal` when the table does not know it. */
+/**
+ * The error code for a database error: `unavailable` when the database was not reached, `internal`
+ * when the table does not know it.
+ */
 export function dbErrorCode(error: DbErrorLike): ErrorCode {
+  if (isDbUnreached(error.code)) return 'unavailable';
   return (error.code && BY_SQLSTATE[error.code]) || 'internal';
 }
 
 /** A Supabase error as an AppError. Only the event name and the code are logged. */
 export function fromDbError(where: string, error: DbErrorLike): AppError {
   const code = dbErrorCode(error);
-  if (code === 'internal') {
-    logger.error('A database call failed', { where, reason: error.code ?? 'unknown' });
+  const reason = error.code || 'no_code';
+  if (code === 'internal' || code === 'unavailable') {
+    logger.error('A database call failed', { where, reason });
   }
-  return new AppError(code, `${where}: ${error.code ?? 'unknown'}`);
+  return new AppError(code, `${where}: ${reason}`);
 }

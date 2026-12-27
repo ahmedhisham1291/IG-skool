@@ -229,13 +229,9 @@ export function builderSlots(items: readonly BuilderItem[]): BuilderItem[][] {
   return groupSlots(asSlotItems(items)).map((group) => group.map((g) => g.item));
 }
 
+/** What one attempt holds, as typed so far; unreadable marks count as 0. */
 export function builderSize(items: readonly BuilderItem[]): PoolSize {
   return poolSize(asSlotItems(items));
-}
-
-/** The marks of one attempt as typed so far; unreadable marks count as 0. */
-export function totalMarks(items: ReadonlyArray<BuilderItem>): number {
-  return builderSize(items).marks;
 }
 
 /** Moves one slot, with all its alternatives, up (-1) or down (+1). */

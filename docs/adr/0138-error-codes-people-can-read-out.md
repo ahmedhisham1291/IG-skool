@@ -15,7 +15,7 @@ On 27 December the owner met two errors on the website. "Something went wrong on
 - **New error codes** `unavailable` (a function that is missing or down: the gateway's 404 or 5xx without a body of ours), `captcha_unavailable` (the robot check cannot run) and `email_failed`. An older phone app reads them as `internal`, as every unknown code.
 - **Auth's message is read, in one shared function** (`authServiceError`), because Auth gives one code to a bad pass and to a wrong secret of ours. It is never shown, kept or logged. Our own functions tell the two apart from Turnstile's `error-codes`.
 - **Each app maps answers to failures in one file** of its auth feature: `api/failure-from.ts` on the website, `api/authErrors.ts` on the phone.
-- **"No connection" is only said when it is true.** The website's server calls Supabase, so a call it cannot make is `unavailable`. In the browser, only a `TypeError` of `fetch` means no connection.
+- **"No connection" is only said when it is true.** The website's server calls Supabase, so a call it cannot make is `unavailable`. In the browser, only a `TypeError` of `fetch` means no connection. A database error without a code (the gateway's page, or no answer at all) or with a connection code of the Data API (`PGRST000` to `PGRST003`) is `unavailable` too, by one rule in `packages/shared` (`isDbUnreached`); on the phone a request that never left it is still `network`.
 - **The support address** stands under a fault on our side on the sign-in screens, as plain text.
 - Nothing new tells whether an address is registered: codes follow the messages, which were already alike.
 

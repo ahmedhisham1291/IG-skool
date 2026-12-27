@@ -32,7 +32,6 @@ const BY_APP_CODE: Partial<Record<ErrorCode, AuthFailure>> = {
   credentials_wrong: 'number_or_password',
   password_weak: 'weak_password',
   password_leaked: 'leaked_password',
-  bad_request: 'phone_invalid',
   not_configured: 'step_unavailable',
   not_found: 'step_unavailable',
   weak_session: 'session_expired',

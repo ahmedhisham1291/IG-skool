@@ -1,6 +1,6 @@
-// /robots.txt: a search engine may read the four public pages while the web is open to parents
-// (docs/adr/0122) and nothing else. This only asks; the noindex header and the sign-in guard
-// are what keep the panel out (next.config.ts, src/proxy.ts).
+// /robots.txt: a search engine may visit while the web is open to parents (docs/adr/0122). What it
+// lists is not decided here: the noindex header keeps all but the four public pages out, and the
+// sign-in guard keeps the panel closed (next.config.ts, src/proxy.ts).
 
 import type { MetadataRoute } from 'next';
 import { connection } from 'next/server';

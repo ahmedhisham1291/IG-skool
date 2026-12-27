@@ -24,11 +24,7 @@ describe('robotsRules', () => {
     expect(robotsRules(false)).toEqual({ userAgent: '*', disallow: '/' });
   });
 
-  it('opens only the four public pages when it is', () => {
-    expect(robotsRules(true)).toEqual({
-      userAgent: '*',
-      allow: ['/$', '/privacy$', '/terms$', '/support$'],
-      disallow: '/',
-    });
+  it('blocks nothing when it is, so that a crawler can read the noindex of the other pages', () => {
+    expect(robotsRules(true)).toEqual({ userAgent: '*', allow: '/' });
   });
 });

@@ -4,7 +4,6 @@
 // written twice. Percentages have 2 decimals; times are ISO 8601 strings in UTC.
 import { z } from 'zod';
 import { assessmentKindSchema, attemptStatusSchema } from './attempts.ts';
-import { attemptsLeft } from './exam-attempts.ts';
 
 /** Names of the functions, for `supabase.rpc(PROGRESS_RPC.kidLessons, args)`. */
 export const PROGRESS_RPC = {
@@ -22,7 +21,6 @@ export const PROGRESS_RPC = {
 
 /** Most rows one kid_attempt_history call returns; the function refuses more. */
 export const MAX_HISTORY_PAGE = 200;
-export const DEFAULT_HISTORY_PAGE = 50;
 
 /** Error code the functions raise when the caller may not read the kid or class (or the session is weak). */
 export const PROGRESS_FORBIDDEN_SQLSTATE = '42501';
@@ -41,7 +39,6 @@ export type LessonKind = z.infer<typeof lessonKindSchema>;
 // Arguments (strict: unknown fields refused) -------------------------------------------------
 
 export const kidProgressArgs = z.strictObject({ p_kid: z.uuid(), p_subject: z.uuid().optional() });
-export const kidSubjectsArgs = z.strictObject({ p_kid: z.uuid() });
 export const kidAttemptsArgs = z.strictObject({
   p_kid: z.uuid(),
   p_lesson: z.uuid().optional(),
@@ -53,7 +50,6 @@ export const kidsSummaryArgs = z.strictObject({
   p_class: z.uuid().optional(),
   p_subject: z.uuid().optional(),
 });
-export const classLessonsArgs = z.strictObject({ p_class: z.uuid() });
 
 // Rows -------------------------------------------------------------------------------------------
 
@@ -242,11 +238,4 @@ export function trackedLessons<
  */
 export function lessonGradePct(row: { best_quiz_pct: number | null }): number | null {
   return row.best_quiz_pct;
-}
-
-/** Exam attempts the kid may still start; null when the lesson has no exam. */
-export function examAttemptsLeft(
-  row: Pick<LessonProgressRow, 'exam_attempts_used' | 'exam_max_attempts'>,
-): number | null {
-  return attemptsLeft(row.exam_attempts_used, row.exam_max_attempts);
 }

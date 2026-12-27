@@ -1,7 +1,7 @@
 // Plumbing for a feature's api/ folder: the Supabase client or "not configured", and rows read
 // with a shared zod schema, so a shape the app does not expect fails in one place.
 
-import { AppError, type PageAnswer, readAllRows } from '@ig-skool/shared';
+import { AppError, isDbUnreached, type PageAnswer, readAllRows } from '@ig-skool/shared';
 import { z } from 'zod';
 import { logger } from './logger';
 import { supabase, type AppSupabaseClient } from './supabase';
@@ -24,13 +24,15 @@ const UNREACHABLE = /network request failed|failed to fetch|fetch failed|aborter
 
 /**
  * Turns a PostgREST error into an AppError: 42501 is "not allowed", no connection is
- * "network", anything else internal.
+ * "network", a server that could not reach the database is "unavailable" (docs/adr/0138), anything
+ * else internal.
  */
 export function dbError(error: DbError, where: string): AppError {
   if (error.code === '42501') return new AppError('forbidden', `${where} refused`);
   if (!error.code && UNREACHABLE.test(error.message ?? '')) {
     return new AppError('network', `${where} unreachable`);
   }
+  if (isDbUnreached(error.code)) return new AppError('unavailable', `${where} unavailable`);
   return new AppError('internal', `${where} failed`);
 }
 

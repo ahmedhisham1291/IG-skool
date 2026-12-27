@@ -16,7 +16,7 @@ An architecture review found rules written more than once and checks that nothin
 
 ## Decision
 
-- `packages/shared/src/api/exam-attempts.ts` holds the rule: `attemptsLeft`, `canStartAttempt` and `examFinished`. `examAttemptsLeft` delegates to it. The phone and `start-attempt` call it. The phone has no limits of its own: an exam row comes with both (constraint `assessments_exam_limits`), and a row without them is an error.
+- `packages/shared/src/api/exam-attempts.ts` holds the rule: `attemptsLeft`, `canStartAttempt` and `examFinished`. The phone and `start-attempt` call it. The phone has no limits of its own: an exam row comes with both (constraint `assessments_exam_limits`), and a row without them is an error.
 - The settings are the one source of exam defaults. The builder starts with empty limit fields and sends `null` for an empty one; a lesson pack may leave the limits out. The trigger fills them from the settings. `EXAM_DEFAULTS` stays only as the fallback when a setting row is missing, the same one the trigger uses.
 - `cleanFileName` (attachments) and `hasSecondStep` / `canRemoveSecondStep` live in `packages/shared`; the apps re-export them under their old names.
 - `pnpm functions:deploy` (`tooling/functions-deploy/deploy.mjs`) is the one deploy path: it syncs, compares a hash of `packages/shared/src` with the copy and refuses to deploy on a difference. `functions:check` in CI makes the same comparison. The Test environment workflow uses the script.
