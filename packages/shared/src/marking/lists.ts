@@ -9,7 +9,7 @@ type Normalise = (text: string) => string;
 const WORD_SEPARATOR = /^\s(?:or|and)\s/i;
 
 /** The text split at `,`, `،`, `;`, ` or ` and ` and ` outside brackets. A plain scan, linear. */
-function splitItems(text: string): string[] {
+export function splitItems(text: string): string[] {
   const parts: string[] = [];
   let depth = 0;
   let start = 0;

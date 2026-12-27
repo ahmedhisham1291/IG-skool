@@ -238,6 +238,10 @@ the same:
 - a mixed number `1 3/5`, `1  3/5`, `1\frac{3}{5}` (whole number, space, proper fraction); `-1 3/5`
   is minus all of it. It is not `13/5`, nor `8/5` nor `1+3/5`: list those forms too if you accept them.
 
+A name and `=` before a right answer (`V = 144π`), a label before a right point (`centre (3, 2)`,
+`M = (7, 5)`) and `x = 3, y = 2` for `(3,2)` are read (docs/adr/0139): do not list them. If the name
+must count (the equation of a line), list only the form with it, `y = 5`.
+
 Equations, coordinates and ratios keep their order: `x = 3` is not `3 = x`. Words are read as
 letters with no order, so an accepted form `-4 and 3` would also accept `-3 and 4`: write the list
 with commas instead. A comma list with no brackets (`2, 3, 5, 7`) also accepts `2, 3, 5 and 7` in

@@ -22,7 +22,7 @@ The rules live once, in `packages/shared/src/marking/`:
   Latin or Greek letters (`x`, `V`, `θ`, `gradient`, `SF`, `scale factor`, `y-intercept`), with an
   optional subscript (`x_1`, `x₁`), then `=`, then text with no other `=`, is read as that text.
   `2x = 4`, `x² = 4`, `x2 = 4` (may mean x²), `x = y = 4` and `4 = x` are not read. Exact answers
-  are untouched: there `x = 3` is an equation and stays apart from `3`.
+  are untouched: there `x = 3` is an equation and stays apart from `3` (replaced by 0139).
 - **Words around a position or a multiplier** need the key to ask for them with
   `"kind": "position"` (`8th`, `the 8th`, `22nd term`, `position 8`, `pattern 10`, `term 8`; the
   ordinal ending must be the right one, so `8nd` is refused) or `"kind": "multiplier"` (`×3`,

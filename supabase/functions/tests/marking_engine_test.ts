@@ -28,6 +28,17 @@ Deno.test('marks each question type under Deno', () => {
     mark({ type: 'exact', marks: 2 }, { accepted: ['25pi'] }, { text: '78.5' }).marksAwarded,
     0,
   );
+  // A name or a label before a right exact answer (docs/adr/0139).
+  assert.equal(
+    mark({ type: 'exact', marks: 2 }, { accepted: ['25pi'] }, { text: 'A = 25π' }).marksAwarded,
+    2,
+  );
+  const point = { accepted: ['(3,2)'] };
+  assert.equal(
+    mark({ type: 'exact', marks: 1 }, point, { text: 'centre (3, 2)' }).feedback,
+    'correct',
+  );
+  assert.equal(mark({ type: 'exact', marks: 1 }, point, { text: '(2, 3)' }).feedback, 'incorrect');
 });
 
 Deno.test('asks for three figures under a bearing key (W134)', () => {

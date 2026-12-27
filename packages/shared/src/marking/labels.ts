@@ -1,5 +1,6 @@
 // What may stand around the number of a numeric answer (W120, docs/adr/README.md "Named numeric
-// answers"). Always: one name and `=` before it (`x = 4`, `θ = 60`, `gradient = 2`, `SF = 3`).
+// answers"). Always: one name and `=` before it (`x = 4`, `θ = 60`, `gradient = 2`, `SF = 3`), the
+// one reading an exact answer shares (names.ts, docs/adr/0139).
 // Only when the key asks for it with `kind`: the words of a position (`8th`, `position 8`,
 // `22nd term`) or of a multiplier (`×3`, `x3`, `scale factor 3`, `3 times`, `3x`). A bearing key
 // (W134) reads no extra words; `hasThreeFigures` checks its form.
@@ -12,19 +13,24 @@ const MAX_NAME = 30;
 // One to three words of letters (Latin or Greek), joined by a space or a hyphen, with an optional
 // subscript (`x_1`, `x_{1}`, `x₁`), then `=`. A bare digit after the name is not a subscript:
 // `x2 = 16` may mean x² and stays unread. Anchored, with no overlapping repeats.
-const NAME_RE =
-  /^(?:[A-Za-z]+|[\u0370-\u03ff]+)(?:[ -](?:[A-Za-z]+|[\u0370-\u03ff]+)){0,2}(?:_\{?\d{1,2}\}?|[₀-₉]{1,2})? ?= ?/;
+export const NAME = String.raw`(?:[A-Za-z]+|[\u0370-\u03ff]+)(?:[ -](?:[A-Za-z]+|[\u0370-\u03ff]+)){0,2}(?:_\{?\d{1,2}\}?|[₀-₉]{1,2})?`;
+const NAME_RE = new RegExp(`^(${NAME}) ?= ?`);
 
 /**
- * `x = 4` → `4`, `gradient = -2` → `-2`. The text after `=` must hold no other `=`. Only the
- * numeric marker calls this: an exact answer keeps its `x = …` (`x = 3` is an equation there).
+ * `x = 4` → `x` and `4`, `gradient = -2` → `gradient` and `-2`; null when the text does not start
+ * with a name and `=`. The text after `=` must hold no other `=`.
  */
-export function dropName(text: string): string {
+export function splitName(text: string): { name: string; value: string } | null {
   const s = text.replace(/\s+/g, ' ').trim();
   const m = NAME_RE.exec(s);
-  if (!m || m[0].length > MAX_NAME + 6) return text;
-  const rest = s.slice(m[0].length);
-  return rest === '' || rest.includes('=') ? text : rest;
+  if (!m || m[0].length > MAX_NAME + 6) return null;
+  const value = s.slice(m[0].length);
+  return value === '' || value.includes('=') ? null : { name: m[1] as string, value };
+}
+
+/** `x = 4` → `4`; the text as it is when it has no name. */
+function dropName(text: string): string {
+  return splitName(text)?.value ?? text;
 }
 
 const POSITION_WORD = '(?:position|pattern|term|diagram|step)';
