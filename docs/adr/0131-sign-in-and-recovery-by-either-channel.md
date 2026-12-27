@@ -54,3 +54,7 @@ What limits the damage: the account holds no payment card data, children appear 
 Anyone who knows a number can also use up its reset codes for a day, and its password tries by number for 15 minutes at a time. Signing in and resetting by email stay open meanwhile, and so do the sign-in codes while the reset service of its own is set.
 
 **The WhatsApp message does not say what its code is for.** Twilio takes custom templates for SMS and voice only; on WhatsApp the text is Meta's fixed one. A parent talked into reading out a reset code loses the password. The separate service keeps a sign-in code from being used for a reset.
+
+## Addendum, 27 December 2026: a reset ticket ends with the number and with the password (review B-31)
+
+A ticket lived its 10 minutes even when the parent replaced a stolen number in between, so the thief could still set the password (not pass a second step). Two triggers end it now: one on `whatsapp_steps`, for every way a number ends (another one confirmed, removed, an admin's reset), and the one that already runs at every change of a password. A password that Auth refuses changes nothing and keeps the ticket, as before. If a new password is stored and only the answer is lost, the ticket is used: the parent signs in with that password.
