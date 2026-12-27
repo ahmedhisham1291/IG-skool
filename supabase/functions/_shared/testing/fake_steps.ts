@@ -186,7 +186,14 @@ export class FakeSteps implements StepStore {
   /** email_codes, with the rules of try_email_code(). */
   emailCodes = new Map<
     string,
-    { hash: string | null; expires: number; wrong: number; wrongAt: number; lockedUntil: number }
+    {
+      hash: string | null;
+      spent: string | null;
+      expires: number;
+      wrong: number;
+      wrongAt: number;
+      lockedUntil: number;
+    }
   >();
 
   emailCodeLockedFor(account: string) {
@@ -196,8 +203,16 @@ export class FakeSteps implements StepStore {
 
   async saveEmailCode(account: string, codeHash: string, expiresAt: string) {
     if ((await this.emailCodeLockedFor(account)) > 0) return false;
-    const old = this.emailCodes.get(account) ?? { wrong: 0, wrongAt: 0, lockedUntil: 0 };
-    this.emailCodes.set(account, { ...old, hash: codeHash, expires: Date.parse(expiresAt) });
+    const old = this.emailCodes.get(account);
+    const { wrong, wrongAt } = old && !old.spent ? old : { wrong: 0, wrongAt: 0 };
+    this.emailCodes.set(account, {
+      hash: codeHash,
+      spent: null,
+      expires: Date.parse(expiresAt),
+      wrong,
+      wrongAt,
+      lockedUntil: old?.lockedUntil ?? 0,
+    });
     return true;
   }
 
@@ -212,7 +227,7 @@ export class FakeSteps implements StepStore {
     const row = this.emailCodes.get(account);
     if (!row?.hash || row.expires <= this.now()) return answer('expired');
     if (row.hash === codeHash) {
-      Object.assign(row, { hash: null, wrong: 0 });
+      Object.assign(row, { hash: null, spent: codeHash });
       return answer('ok');
     }
     const wrong = 1 + (this.now() - row.wrongAt < 24 * 60 * 60_000 ? row.wrong : 0);
@@ -222,6 +237,14 @@ export class FakeSteps implements StepStore {
     }
     Object.assign(row, { hash: null, wrong: 0, lockedUntil: this.now() + 15 * 60_000 });
     return answer('locked', 900, true);
+  }
+
+  async restoreEmailCode(account: string, codeHash: string) {
+    const row = this.emailCodes.get(account);
+    if (row?.spent !== codeHash || row.expires <= this.now()) return false;
+    if ((await this.emailCodeLockedFor(account)) > 0) return false;
+    Object.assign(row, { hash: codeHash, spent: null });
+    return true;
   }
 
   findParentByPhone(phone: string) {

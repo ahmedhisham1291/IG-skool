@@ -49,6 +49,77 @@ Deno.test('email-code: a reset sends 6 digits, and the right ones answer a sessi
   assert.equal(errorOf(await check(env, code)), 'code_expired', 'a code works once');
 });
 
+/** The right code while Auth refuses, times out or limits the exchange. */
+async function failOnce(env: TestEnv, code: string, meanwhile = () => Promise.resolve()) {
+  const make = env.sessions.fromEmail;
+  env.sessions.fromEmail = async () => {
+    await meanwhile();
+    throw new Error('auth.verifyOtp: over_request_rate_limit');
+  };
+  const answer = await check(env, code);
+  env.sessions.fromEmail = make;
+  return answer;
+}
+
+Deno.test('email-code: a right code is not lost when Auth makes no session', async () => {
+  const env = fresh();
+  await start(env);
+  const code = sentCode(env);
+  env.sessions.failing = true;
+  assert.equal(errorOf(await check(env, code)), 'internal');
+  env.sessions.failing = false;
+  assert.equal((await check(env, code)).status, 200, 'the same code, once Auth answers');
+  assert.equal(errorOf(await check(env, code)), 'code_expired', 'and once only');
+});
+
+Deno.test('email-code: a code given back brings its wrong tries with it', async () => {
+  const env = fresh();
+  await start(env);
+  const code = sentCode(env);
+  await check(env, other(code, 1));
+  await check(env, other(code, 2));
+  assert.equal(errorOf(await failOnce(env, code)), 'internal');
+  assert.equal(errorOf(await check(env, other(code, 3))), 'email_code_locked', 'the 3rd in all');
+  assert.equal(errorOf(await check(env, code)), 'email_code_locked');
+});
+
+Deno.test('email-code: a newer code, a lock or its age keeps a used code used', async () => {
+  const newer = fresh();
+  await start(newer);
+  const old = sentCode(newer);
+  advance(newer, 61_000);
+  await failOnce(newer, old, async () => void (await start(newer)));
+  assert.equal(errorOf(await check(newer, old)), 'code_invalid', 'replaced');
+  assert.equal((await check(newer, sentCode(newer))).status, 200);
+
+  const locked = fresh();
+  await start(locked);
+  const first = sentCode(locked);
+  advance(locked, 61_000);
+  await failOnce(locked, first, async () => {
+    await start(locked);
+    await lock(locked, sentCode(locked));
+  });
+  assert.equal(errorOf(await check(locked, first)), 'email_code_locked');
+  advance(locked, 15 * 60_000);
+  assert.equal(errorOf(await check(locked, first)), 'code_expired', 'nor after the lock');
+
+  const aged = fresh();
+  await start(aged);
+  const late = sentCode(aged);
+  await failOnce(aged, late, () => Promise.resolve(advance(aged, 10 * 60_000)));
+  assert.equal(errorOf(await check(aged, late)), 'code_expired');
+});
+
+Deno.test('email-code: a failed restore is logged and the answer stays the same', async () => {
+  const env = fresh();
+  await start(env);
+  env.steps.restoreEmailCode = () => Promise.reject(new Error('restore_email_code: 08006'));
+  assert.equal(errorOf(await failOnce(env, sentCode(env))), 'internal');
+  assert.ok(env.errors.some((e) => e.event === 'email-code.restore_failed'));
+  assert.equal((await start(env)).status, 429);
+});
+
 Deno.test('email-code: a sign-up makes no account before the right code', async () => {
   const env = fresh();
   await start(env, UNKNOWN, 'sign_up');

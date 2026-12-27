@@ -212,6 +212,14 @@ export class SupabaseStepStore implements StepStore {
     return { result: row.result, justLocked: row.just_locked, lockedForS: row.locked_for_s };
   }
 
+  async restoreEmailCode(account: string, codeHash: string): Promise<boolean> {
+    const res = await this.db.rpc('restore_email_code', {
+      p_address: account,
+      p_code_hash: codeHash,
+    });
+    return check(res, 'restore_email_code') === true;
+  }
+
   async markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void> {
     const res = await this.db
       .from('verified_sessions')

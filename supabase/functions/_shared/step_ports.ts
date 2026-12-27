@@ -94,6 +94,11 @@ export interface StepStore {
   saveEmailCode(account: string, codeHash: string, expiresAt: string): Promise<boolean>;
   /** try_email_code(): checks and counts in one step; the 3rd wrong try locks for 15 minutes. */
   tryEmailCode(account: string, codeHash: string): Promise<EmailCodeTry>;
+  /**
+   * restore_email_code(): a right code that led to no session is live again, with the wrong tries
+   * it had. False when a newer code, a lock or its own expiry came first.
+   */
+  restoreEmailCode(account: string, codeHash: string): Promise<boolean>;
   /** Records that this session passed the second step. */
   markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void>;
   /** end_session(): signs one session out. */

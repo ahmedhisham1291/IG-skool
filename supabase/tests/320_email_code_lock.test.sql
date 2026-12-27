@@ -57,8 +57,8 @@ select is(pg_temp.try('2'), 'wrong', 'the end of the lock started the count agai
 select is(pg_temp.try('6'), 'ok', 'a new code works');
 
 -- What else resets the count: a right code (above) and 24 quiet hours
-select is((select wrong_tries from public.email_codes), 0::smallint, 'a right code clears the count');
 select pg_temp.save('7');
+select is((select wrong_tries from public.email_codes), 0::smallint, 'a right code clears the count');
 select pg_temp.try('2'), pg_temp.try('2');
 update public.email_codes set last_wrong_at = now() - interval '23 hours';
 select is(pg_temp.try('2'), 'locked now', '23 hours are not enough');

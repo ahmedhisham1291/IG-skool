@@ -49,3 +49,12 @@ What an admin sees: one row an hour in `audit_log`, `email_code.total_limit`, an
 - Database triggers that make every code of Auth dead on arrival unless one of our functions asked for it. It would close the rest, but it rests on the inner tables of Auth and stands in the way of the kids' sign-in and the invitations. The next step if the remaining risk is not accepted.
 - Turning sign-ups by the public key off at Auth: they open nothing now, and Apple and Google sign-up need them later.
 - Codes of 8 digits: refused by the owner.
+
+## Addendum, 27 December 2026: a right code is given back when Auth makes no session (review A-46)
+
+`check` used the code up and then asked Auth for the session. When Auth refused (429), failed or timed out there, the parent read an internal error, the same code answered "expired", and a new one could be refused by the limit on sends. Now the code is live again, as a kid's code is (`restore_kid_code()`).
+
+- **What comes back is what was there.** A right code moves to `email_codes.spent_hash` and the row keeps its expiry and its count of wrong tries until the next code is saved; `restore_email_code()` moves it back. So the code still ends 10 minutes after it was sent, and two wrong tries before it stay two: the next wrong one locks. The count a right code clears is cleared with the next code, which nobody can tell from outside, because a try without a live code is refused and never counted.
+- **It does not come back** when a newer code was saved, when the account is locked, when its time is over, or when the session was made. Only the call that used the code may give it back, and a code is used by one call at a time.
+- **A guesser gains nothing**: a wrong code never reaches Auth, and a right one is the end of guessing with or without this.
+- **What remains**: when Auth confirmed a new account and only its answer was lost, the code comes back, but Auth makes no second sign-up for a confirmed account, so the repeat answers "expired". The account exists and has no password: asking for a sign-up code sends "You already have an account", and "Forgot password?" is the way in, as before.
