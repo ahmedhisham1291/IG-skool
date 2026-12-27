@@ -161,3 +161,9 @@ The phone app and the website draw figures now. The switch stays off, and no pac
 - **The export carries the author's form**, its four known fields only, so an exported and imported lesson keeps its figures; a sketch is drawn anew.
 - **`holdUnits()` is not applied to the question's text**: stems write numbers as maths (`$5$ cm`), which it does not reach, and it would change questions without a figure.
 - **The galleries** draw one worked example of each kind from `figureSamples.generated.json` in each app, which a test of the shared package writes from the examples.
+
+## Addendum, 27 December 2026: a notice while the switch is off (review M-3)
+
+While `feature.question_figures` is off, the attempt functions send `UNKNOWN_FIGURE` (`{ "unknown": true }`) in place of each stored figure, a solution's
+figure included, where they used to leave the field out: a question that says "The diagram shows" came with no diagram and no word about it. No drawn figure
+leaves while the switch is off, a question without a figure is unchanged, and nothing is logged for it. The apps show the notice they have for a picture they cannot draw.

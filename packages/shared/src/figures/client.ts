@@ -12,7 +12,10 @@ export function readDrawnFigure(stored: unknown): DrawnFigure | null {
   return parsed.success ? parsed.data : null;
 }
 
-/** A kind this version of the app cannot draw: it shows "Update the app to see this picture". */
+/**
+ * A kind this version of the app cannot draw: it shows "Update the app to see this picture". The
+ * functions also send it for a stored figure they may not send (unreadable, or switched off).
+ */
 export const UNKNOWN_FIGURE = { unknown: true } as const;
 export type ClientFigure = DrawnFigure | typeof UNKNOWN_FIGURE;
 /** What a client reads: a newer figure never fails the attempt it comes with. */
