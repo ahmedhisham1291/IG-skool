@@ -4,7 +4,12 @@ import { isAppError, type AnswerInput } from '@ig-skool/shared';
 import { resultsChanged } from '@/lib/resultsChanged';
 import { backoffMs } from '@/lib/retry';
 import { answerQuestion, getAttemptReview, startAttempt } from '../api/attempts';
-import { deliverSubmit, type DeliverOptions, type Delivery } from '../api/deliverSubmit';
+import {
+  deliverSubmit,
+  wasHandedIn,
+  type DeliverOptions,
+  type Delivery,
+} from '../api/deliverSubmit';
 import { fetchExamIntro } from '../api/examIntro';
 import { assessmentKeys } from '../api/keys';
 import { loadSavedExam } from '../api/savedExam';
@@ -108,6 +113,14 @@ export function useAttemptReview(attemptId: string) {
     queryFn: () => getAttemptReview(attemptId),
     staleTime: 5 * 60_000,
   });
+}
+
+/**
+ * Whether this phone has just handed the attempt in and only its result cannot be seen: a kid may
+ * finish an exam whose chapter was taken back, but the review follows the chapter (docs/adr/0137).
+ */
+export function handedInUnseen(attemptId: string, error: unknown): boolean {
+  return isAppError(error) && error.code === 'not_found' && wasHandedIn(attemptId);
 }
 
 /**

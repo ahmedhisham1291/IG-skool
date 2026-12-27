@@ -1,6 +1,7 @@
 // After a quiz or an exam: the grade in the arc, the numbers, and the way to the solutions.
 import { isAppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
+import { Send } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { showError } from '@/lib/errors';
 import { formatPercent } from '@/lib/format';
@@ -8,6 +9,7 @@ import { strings } from '@/strings';
 import {
   Arc,
   Button,
+  EmptyState,
   ErrorState,
   Hero,
   Notice,
@@ -19,7 +21,7 @@ import {
   Text,
   space,
 } from '@/ui';
-import { useAttemptReview } from '../hooks/useAttempts';
+import { handedInUnseen, useAttemptReview } from '../hooks/useAttempts';
 import { leave } from '../hooks/useLeave';
 import { gradeShare, summarise, type ResultSummary } from '../model/results';
 import { assessmentRoutes } from '../model/routes';
@@ -123,10 +125,27 @@ export function ResultsLoading() {
   );
 }
 
+/** The hand-in arrived, and its result cannot be shown while the chapter is closed. */
+export function HandedInView({ onDone }: { onDone: () => void }) {
+  const handedIn = strings.assessments.handedIn;
+  return (
+    <Screen testID="handed-in" onBack={onDone}>
+      <EmptyState
+        icon={Send}
+        title={handedIn.title}
+        body={handedIn.body}
+        actionLabel={handedIn.done}
+        onAction={onDone}
+      />
+    </Screen>
+  );
+}
+
 export function ResultsScreen({ attemptId }: { attemptId: string }) {
   const review = useAttemptReview(attemptId);
   // A failed refresh keeps what is on screen; the error shows only when there is nothing yet.
   if (review.error && !review.data) {
+    if (handedInUnseen(attemptId, review.error)) return <HandedInView onDone={leave} />;
     return (
       <Screen onBack={leave}>
         <ErrorState

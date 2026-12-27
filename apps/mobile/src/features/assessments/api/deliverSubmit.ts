@@ -22,6 +22,13 @@ export type Delivery =
 
 const running = new Set<string>();
 
+/** The attempts whose answers the server took from this phone, since the app started. */
+const taken = new Set<string>();
+
+export function wasHandedIn(attemptId: string): boolean {
+  return taken.has(attemptId);
+}
+
 /** The attempt is closed for this phone: its queued submission and its saved answers go. */
 async function settle(attemptId: string): Promise<void> {
   await clearSubmit(attemptId);
@@ -52,6 +59,7 @@ export async function deliverSubmit(
     };
     try {
       const attempt = await withRetry(send, { ...options, retryable: isRetryable });
+      taken.add(id);
       await settle(id);
       return { status: 'done', attempt };
     } catch (error) {

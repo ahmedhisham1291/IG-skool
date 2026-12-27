@@ -444,6 +444,12 @@ export const strings = {
       tryAgain: 'Try the quiz again',
       done: 'Back to lesson',
     },
+    /** The server has the answers, but the chapter is not shown right now (docs/adr/0137). */
+    handedIn: {
+      title: 'Your answers are handed in',
+      body: 'This chapter is closed for now. Your result will show when it is open again.',
+      done: 'Go back',
+    },
     review: {
       title: 'Review',
       filter: 'Show',

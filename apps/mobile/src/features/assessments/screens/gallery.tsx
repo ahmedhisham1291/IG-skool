@@ -8,7 +8,7 @@ import { ExamIntroView } from './ExamIntroView';
 import { ExamSubmitView } from './ExamScreen';
 import { ExamView, type ExamViewProps } from './ExamView';
 import { QuizEmptyView, QuizView, type QuizViewProps } from './QuizScreen';
-import { ResultsLoading, ResultsView } from './ResultsScreen';
+import { HandedInView, ResultsLoading, ResultsView } from './ResultsScreen';
 import { ReviewLoading, ReviewView } from './ReviewScreen';
 import {
   SAMPLE_IDS,
@@ -307,6 +307,12 @@ export const assessmentsGallery: GalleryEntry[] = [
         onTryAgain={noop}
       />
     ),
+  },
+  {
+    id: 'handed-in',
+    title: 'Handed in, the chapter is closed for now',
+    group: g,
+    render: () => <HandedInView onDone={noop} />,
   },
   { id: 'results-loading', title: 'Results, loading', group: g, render: () => <ResultsLoading /> },
   {
