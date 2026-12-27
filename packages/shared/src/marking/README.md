@@ -144,8 +144,14 @@ What counts as the same:
 Equations, coordinates and ratios keep their order: `x = 3` is not `3 = x`. Text that cannot be read
 as maths (coordinates, inequalities) goes through the same clean-up (`cleanMathText`: digits,
 dashes, `،`, primes, vulgar fractions) and is then compared as lower-case text without spaces, so
-`(١,٥)` and `(1،5)` are `(1,5)`, `x>–4` is `x>-4` and `(2½, 3)` is `(2 1/2, 3)`. A numeric answer's `x = …` is read as its
-number; an exact answer's is not.
+`(١,٥)` and `(1،5)` are `(1,5)`, `x>–4` is `x>-4` and `(2½, 3)` is `(2 1/2, 3)`.
+
+A name or a label before an answer that is right without it (`names.ts`, docs/adr/0139): `V = 144π`
+and `Volume = 144π cm^3` are read as `144π`, with the names a numeric answer may have. Where an
+accepted form is a point, `centre (3, 2)`, `M = (3, 2)`, `A'(3, 2)` and `x = 3, y = 2` are read as
+`(3,2)`, and a wrong point is `incorrect`, not `invalid`. The name is not checked, so a key that needs
+it lists only forms with it: `x = 5` is wrong for `y = 5` and right for `5`. Two `=`, an inequality
+and a letter that stands in its own value (`x = 3x + 4`) are not read.
 
 Two values in words (`lists.ts`, W120): when an accepted form holds `±`, `8 or -8`, `-8 and 8`,
 `8, -8`, `x = 8 or x = -8`, `x=8 and x=-8` and `x = 8 or -8` (a name on one item names both) are

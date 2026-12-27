@@ -61,11 +61,11 @@ describe('a name and = before a numeric answer (review notes, 15 Dec)', () => {
     'x = 4 or x = -4',
   ])('does not read %s', (text) => expect(feedback({ value: 4 }, text)).not.toBe('correct'));
 
-  it('leaves exact answers as they were: x = 3 is an equation there', () => {
-    expect(feedback({ accepted: ['3'] }, 'x = 3', exact)).toBe('incorrect');
+  it('reads an exact answer the same way; a key that is an equation keeps its name (0139)', () => {
+    expect(feedback({ accepted: ['3'] }, 'x = 3', exact)).toBe('correct');
     expect(feedback({ accepted: ['x = 3'] }, 'x = 3', exact)).toBe('correct');
     expect(feedback({ accepted: ['x = 3'] }, '3', exact)).toBe('incorrect');
-    expect(feedback({ accepted: ['2x+1'] }, 'y = 2x+1', exact)).toBe('incorrect');
+    expect(feedback({ accepted: ['2x+1'] }, 'y = 2x+1', exact)).toBe('correct');
   });
 });
 

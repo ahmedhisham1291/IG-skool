@@ -75,8 +75,9 @@ describe('M-2: a name on one item of a ± pair names both', () => {
   ])('x = ±13 refuses %s', (text) =>
     expect(exactRight({ accepted: ['x = ±13'] }, text)).toBe(false),
   );
-  it('a bare ± key still refuses a named pair', () => {
-    expect(exactRight({ accepted: ['±13'] }, 'x = 13 or -13')).toBe(false);
+  it('a bare ± key reads one name before the pair (0139), not a name on each value', () => {
+    expect(exactRight({ accepted: ['±13'] }, 'x = 13 or -13')).toBe(true);
+    expect(exactRight({ accepted: ['±13'] }, 'x = 13 or x = -13')).toBe(false);
   });
 });
 

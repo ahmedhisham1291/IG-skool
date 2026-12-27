@@ -30,6 +30,10 @@ const ATTACKS: Record<string, string> = {
   'many minus signs': fit(fill('', '-', '1')),
   'many powers': fit(fill('x', '^x')),
   'many commands': fit(fill('', '\\frac{')),
+  'many words before a point': fit(fill('', 'centre of ', '(1,2')),
+  'many ands between coordinates': fit(fill('x = 1', ' and y')),
+  'many spaces in a name': fit(fill('x', ' ', '= 1')),
+  'one long name': fit(fill('', 'a', '=')),
   'unit-like tail': fit(fill('1', 'cm2', '?')),
 };
 
@@ -46,6 +50,7 @@ const QUESTIONS = [
     { type: 'exact', marks: 1 },
     { accepted: ['25pi', 'x = 2 or x = -3'], units: ['cm^2'] },
   ],
+  [{ type: 'exact', marks: 1 }, { accepted: ['(1,2)', '1,2'] }],
 ] as const;
 
 // Limits are generous on purpose. A linear scan takes a few milliseconds even on a busy CI
