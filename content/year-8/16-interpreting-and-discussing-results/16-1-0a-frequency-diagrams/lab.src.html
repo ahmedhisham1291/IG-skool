@@ -7,72 +7,65 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
     />
-    <title>Frequency diagrams lab</title>
+    <title>Frequency diagrams: counted data lab</title>
     <!-- lab-kit: css -->
     <style>
-      .table {
-        border-collapse: collapse;
-        margin: 8px 0 12px;
-        font-family: var(--font);
+      .scene .lifted {
+        opacity: 1;
       }
-      .table th,
-      .table td {
-        border-bottom: 1px solid var(--line);
-        padding: 6px 14px 6px 0;
-        text-align: left;
-        font-weight: 400;
-      }
-      .table th {
-        color: var(--muted);
+      .act .tapper {
+        min-height: 120px;
+        font-size: 30px;
+        text-align: center;
       }
     </style>
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">Frequency diagrams<small>Year 8, Unit 16</small></div>
+        <div class="brand">Counted data<small>Learner 8, Chapter 16</small></div>
         <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
       </div>
     </header>
     <main>
-      <h1>How often, at a glance</h1>
+      <h1>The lonely socks</h1>
       <p class="intro">
-        A frequency diagram shows how often values occur. Every value goes in exactly one class, the
-        height of each bar is the frequency, and measured data have bars that touch.
+        One block is one friend. Push the blocks together until you see a shape, and give every
+        number exactly one home.
       </p>
 
       <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="sort" aria-selected="true">
-          <span class="n">Step 1</span>Sort
+        <button class="tab" role="tab" data-tab="shape" aria-selected="true">
+          <span class="n">Step 1</span>Shape
         </button>
-        <button class="tab" role="tab" data-tab="build" aria-selected="false">
-          <span class="n">Step 2</span>Build
+        <button class="tab" role="tab" data-tab="home" aria-selected="false">
+          <span class="n">Step 2</span>One home
         </button>
-        <button class="tab" role="tab" data-tab="read" aria-selected="false">
-          <span class="n">Step 3</span>Read
+        <button class="tab" role="tab" data-tab="draw" aria-selected="false">
+          <span class="n">Step 3</span>Draw it
         </button>
-        <button class="tab" role="tab" data-tab="claims" aria-selected="false">
-          <span class="n">Step 4</span>True or not
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
         </button>
-        <button class="tab" role="tab" data-tab="gaps" aria-selected="false">
-          <span class="n">Step 5</span>Gaps
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Tap race
         </button>
       </div>
 
       <div class="layout">
         <section class="card stage" aria-label="Drawing">
-          <p class="eqline" id="eq" aria-live="polite"></p>
           <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
           <svg
             class="scene"
             id="scene"
             viewBox="0 0 360 300"
             role="group"
-            aria-label="A frequency diagram"
+            aria-label="The blocks and the boxes"
           ></svg>
           <p class="hintline" id="hintline"></p>
-          <div class="act" id="act"></div>
           <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
           <div class="actions">
             <button type="button" class="btn" id="hint">Hint</button>
             <button type="button" class="btn" id="again">Start this one again</button>
@@ -80,49 +73,21 @@
         </section>
 
         <section class="card" aria-label="Controls">
-          <div data-panel="sort">
-            <h2>The paper plane contest</h2>
-            <p>It is the school fair. Eleven planes fly. Put each distance in its class.</p>
+          <div data-panel="shape"><h2>Socks with no partner</h2></div>
+          <div data-panel="home" hidden><h2>Youssef counted 19 friends</h2></div>
+          <div data-panel="draw" hidden><h2>Eslam’s jokes</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
           </div>
-          <div data-panel="build" hidden>
-            <h2>The koshari queue</h2>
-            <table class="table" aria-label="Waiting times of 24 people">
-              <tr>
-                <th scope="col">Time, <i>t</i> (minutes)</th>
-                <th scope="col">Frequency</th>
-              </tr>
-              <tr>
-                <td>0 &lt; <i>t</i> ≤ 5</td>
-                <td>5</td>
-              </tr>
-              <tr>
-                <td>5 &lt; <i>t</i> ≤ 10</td>
-                <td>8</td>
-              </tr>
-              <tr>
-                <td>10 &lt; <i>t</i> ≤ 15</td>
-                <td>7</td>
-              </tr>
-              <tr>
-                <td>15 &lt; <i>t</i> ≤ 20</td>
-                <td>4</td>
-              </tr>
-            </table>
+          <div data-panel="free" hidden><h2>How many taps in 3 seconds?</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
           </div>
-          <div data-panel="read" hidden>
-            <h2>The ring toss</h2>
-            <p>Tap a bar to read its frequency off the axis.</p>
-          </div>
-          <div data-panel="claims" hidden>
-            <h2>True, false or can’t tell?</h2>
-            <p>The diagram shows how long each racer took in the sack race.</p>
-          </div>
-          <div data-panel="gaps" hidden>
-            <h2>Gaps or no gaps?</h2>
-            <p>Counted data have gaps between the bars. Measured data have bars that touch.</p>
-          </div>
-          <p class="goal" id="goal"></p>
-          <p class="count" id="count"></p>
           <div class="work" id="work" aria-label="Working"></div>
         </section>
       </div>
@@ -130,777 +95,1013 @@
       <section class="card ref" aria-label="Words and rules">
         <h2>Words and rules</h2>
         <ul>
-          <li><b>Frequency</b><span class="f">How many values are in a class</span></li>
+          <li><b>Discrete data</b><span class="f">Data that you count: 0, 1, 2, 3</span></li>
+          <li><b>Class</b><span class="f">A group of values that sit together</span></li>
+          <li><b>Class intervals</b><span class="f">Make them equal</span></li>
+          <li><b>Frequency</b><span class="f">How many values are in the class</span></li>
+          <li><b>One home</b><span class="f">Every value goes in exactly one class</span></li>
           <li>
-            <b>Classes</b><span class="f">Equal widths; every value in exactly one class</span>
-          </li>
-          <li><b>10 &lt; d ≤ 15</b><span class="f">More than 10, up to and including 15</span></li>
-          <li><b>Counted data</b><span class="f">Bars the same width, equal gaps</span></li>
-          <li><b>Measured data</b><span class="f">No gaps: the bars touch</span></li>
-          <li>
-            <b>Every diagram</b><span class="f">A title, both axes labelled, sensible scales</span>
+            <b>The diagram</b
+            ><span class="f">Bars of the same width, equal gaps, a title and two labels</span>
           </li>
         </ul>
       </section>
     </main>
 
     <!-- lab-kit: js -->
+    <!-- lab-kit: story youssef hadeer eslam -->
     <script>
       (function () {
         'use strict';
         var $ = Kit.$;
-        var say = Kit.say;
+        var say = Story.say;
         var feedback = Kit.feedback;
         var button = Kit.button;
+        var INK = '#0f2542';
         var DATA = Kit.data({
-          sort: {
-            edges: [5, 10, 15, 20],
-            flights: [8, 12, 10, 14, 17, 6, 15, 11, 9, 19, 16],
-            freq: [4, 4, 3],
-          },
-          build: { edges: [0, 5, 10, 15, 20], freq: [5, 8, 7, 4], total: 24, max: 8 },
-          read: {
-            cats: ['0–2', '3–5', '6–8', '9–11'],
-            freq: [5, 8, 11, 3],
-            questions: [
-              {
-                q: 'Which class of rings has the most students?',
-                options: ['0–2', '3–5', '6–8', '9–11'],
-                ans: '6–8',
-              },
-              { q: 'How many students landed 6 rings or more?', options: [3, 8, 11, 14], ans: 14 },
-              { q: 'How many students played altogether?', options: [11, 16, 24, 27], ans: 27 },
+          socks: [3, 7, 5, 11, 0, 8, 5, 10, 9, 6, 12, 4, 1, 8, 10],
+          widths: [1, 5, 15],
+          home: { from: [0, 5, 10], shared: [5, 10, 15], right: [4, 9, 14], wrong: 19 },
+          jokes: { cats: ['0–2', '3–5', '6–8', '9–11'], freq: [3, 8, 6, 3], days: 20 },
+          practice: {
+            sixOrMore: 9,
+            more: 5,
+            claims: [
+              { t: 'We counted jokes on 20 days.', ans: 'true' },
+              { t: 'There are 4 bars, so there were 4 days.', ans: 'false' },
+              { t: 'The most jokes on one day was 11.', ans: 'cant' },
             ],
+            month: {
+              freq: [6, 10, 9, 5],
+              options: ['January', 'February', 'March', 'April'],
+              ans: 'April',
+            },
           },
-          claims: {
-            edges: [10, 15, 20, 25, 30, 35],
-            freq: [3, 9, 8, 4, 2],
-            list: [
-              { t: '26 students ran the sack race.', ans: 'true' },
-              { t: '12 racers finished in 20 seconds or less.', ans: 'true' },
-              { t: 'The winner took 12 seconds.', ans: 'cant' },
-              { t: 'A time of exactly 25 seconds is in the 25 < t ≤ 30 bar.', ans: 'false' },
-            ],
-          },
-          gaps: [
-            {
-              t: 'Goals scored in 20 football matches',
-              counted: true,
-              cats: ['0', '1', '2', '3', '4'],
-              freq: [3, 6, 5, 4, 2],
-              x: 'Goals',
-            },
-            {
-              t: 'Masses of 20 newborn kittens (g)',
-              counted: false,
-              edges: [80, 90, 100, 110, 120],
-              freq: [3, 8, 5, 4],
-              x: 'Mass (g)',
-            },
-            {
-              t: 'Number of pets at home, 20 students',
-              counted: true,
-              cats: ['0', '1', '2', '3'],
-              freq: [5, 8, 4, 3],
-              x: 'Pets',
-            },
-            {
-              t: 'Times for 20 runners in a 100 m race (s)',
-              counted: false,
-              edges: [12, 14, 16, 18, 20],
-              freq: [2, 6, 9, 3],
-              x: 'Time (s)',
-            },
-          ],
+          free: { width: 5, classes: 7, tries: 8, seconds: 3 },
         });
 
-        /* ---- The maths: classes and totals are computed, never typed twice ---- */
+        /* ---- The maths: classes and totals are worked out, never typed twice ---- */
         function sum(list) {
-          return list.reduce(function (s, v) {
-            return s + v;
+          return list.reduce(function (a, b) {
+            return a + b;
           }, 0);
         }
-        /** The class of a value with classes a < x ≤ b: -1 when it is in none. */
-        function classOf(edges, v) {
-          for (var i = 0; i + 1 < edges.length; i += 1)
-            if (v > edges[i] && v <= edges[i + 1]) return i;
-          return -1;
+        /** How many values are from a to b, both counted in. */
+        function count(values, a, b) {
+          return values.filter(function (v) {
+            return v >= a && v <= b;
+          }).length;
         }
-        function counts(edges, values) {
-          var c = edges.slice(1).map(function () {
-            return 0;
+        function boxCounts(ends) {
+          return DATA.home.from.map(function (a, i) {
+            return count(DATA.socks, a, ends[i]);
           });
-          values.forEach(function (v) {
-            c[classOf(edges, v)] += 1;
-          });
-          return c;
         }
-        var R = DATA.read;
-        var C = DATA.claims;
-        var claimTruth = [
-          sum(C.freq) === 26,
-          C.freq[0] + C.freq[1] === 12 && C.edges[2] === 20,
-          classOf(C.edges, 12) === 0 && C.edges[1] - C.edges[0] > 1,
-          classOf(C.edges, 25) === 2,
-        ];
+        /** Which place a value has in the pile of its class of width w (0 is the lowest). */
+        function rank(values, i, w) {
+          return values.slice(0, i).filter(function (v) {
+            return Math.floor(v / w) === Math.floor(values[i] / w);
+          }).length;
+        }
+        var J = DATA.jokes;
+        var P = DATA.practice;
         var ok = [
-          String(counts(DATA.sort.edges, DATA.sort.flights)) === String(DATA.sort.freq),
-          sum(DATA.build.freq) === DATA.build.total,
-          R.questions[0].ans === R.cats[R.freq.indexOf(Math.max.apply(null, R.freq))],
-          R.questions[1].ans === R.freq[2] + R.freq[3],
-          R.questions[2].ans === sum(R.freq),
-          claimTruth.every(Boolean),
-        ].concat(
-          DATA.gaps.map(function (g) {
-            return (
-              sum(g.freq) === 20 &&
-              (g.counted ? g.cats.length : g.edges.length - 1) === g.freq.length
-            );
-          }),
-        );
-        if (!Kit.check('Frequency diagrams lab', ok)) return;
+          String(boxCounts(DATA.home.right)) === '4,7,4',
+          sum(boxCounts(DATA.home.right)) === DATA.socks.length,
+          sum(boxCounts(DATA.home.shared)) === DATA.home.wrong,
+          sum(J.freq) === J.days,
+          P.sixOrMore === J.freq[2] + J.freq[3],
+          P.more === J.freq[1] - J.freq[3],
+          sum(P.month.freq) === 30,
+        ];
+        if (!Kit.check('Counted data lab', ok)) return;
 
-        var TASKS = ['sort', 'build', 'read0', 'read1', 'read2', 'claims', 'gaps'];
-        var TOTAL = TASKS.length;
-        var S;
-        function fresh() {
-          return { tab: 'sort', done: {} };
-        }
-        S = fresh();
-        function doneCount() {
-          return Object.keys(S.done).length;
-        }
-        function mark(id) {
-          if (S.done[id]) return;
-          S.done[id] = true;
-          Kit.progress(doneCount(), TOTAL);
-          showCount();
-        }
-        function showCount() {
-          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
-        }
-
-        /* ---- One bar chart for every step: the values put in markup are numbers or escaped ---- */
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['shape', 'home', 'draw'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'shape', pi: 0, done: {}, kept: {}, cur: null };
+        var busy = false;
+        var timer = 0;
         var svg = $('scene');
-        var BOX = { x0: 58, x1: 340, top: 44, base: 232 };
-        function chart(o) {
-          var n = o.freq.length;
-          var slot = (BOX.x1 - BOX.x0) / n;
-          var k = (BOX.base - BOX.top) / o.max;
-          var gap = o.cats ? slot * 0.16 : 0;
-          var h = '<rect width="360" height="300" fill="#ffffff"/>';
-          var top = '';
-          h +=
-            '<text x="199" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
-            Kit.esc(o.title) +
-            '</text>';
-          for (var v = 0; v <= o.max; v += o.step) {
-            var y = BOX.base - v * k;
+        /* The reward: a washing line that gets one more sock for every finished task. */
+        var SOCKS = ['#c8504f', '#3e86bd', '#5dae5b', '#e8b33f', '#9b8bd8', '#e58f9c', '#1c6fb7'];
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h = '<path d="M14 32 q36 10 72 0" fill="none" stroke="#0f2542" stroke-width="2"/>';
+          for (var i = 0; i < done; i += 1) {
+            var x = 21 + i * 9.6;
             h +=
               '<path d="M' +
-              BOX.x0 +
-              ' ' +
-              y +
-              ' H' +
-              BOX.x1 +
-              '" stroke="#dce2ea"/><text x="' +
-              (BOX.x0 - 8) +
-              '" y="' +
-              (y + 5) +
-              '" text-anchor="end" font-family="Inter" font-size="12" fill="#51607a">' +
-              v +
-              '</text>';
+              x +
+              ' 36 v20 q0 7 7 7 h3 v-7 h-3 v-20 Z" fill="' +
+              SOCKS[i] +
+              '" stroke="#0f2542" stroke-width="1.2" stroke-linejoin="round"/>';
           }
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. Seven socks, no pairs!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function box(x0, x1, y, h, col, fill) {
+          return (
+            '<rect x="' +
+            x0 +
+            '" y="' +
+            (y - h) +
+            '" width="' +
+            (x1 - x0) +
+            '" height="' +
+            h +
+            '" fill="' +
+            (fill || 'none') +
+            '"/>' +
+            path('M' + x0 + ' ' + (y - h) + ' V' + y + ' H' + x1 + ' V' + (y - h), col, 4)
+          );
+        }
+        /** A frequency diagram for counted data: bars of the same width with equal gaps. */
+        function chart(o) {
+          var n = o.freq.length;
+          var slot = o.w / n;
+          var k = o.h / o.max;
+          var w = slot * 0.72;
+          var step = o.step || 1;
+          var h = '';
+          for (var v = 0; v <= o.max; v += step)
+            h +=
+              path('M' + o.x + ' ' + (o.y - v * k) + ' h' + o.w, '#dce2ea', 1) +
+              text(o.x - 7, o.y - v * k + 4.5, v, {
+                anchor: 'end',
+                fam: 'Inter',
+                size: 12,
+                fill: '#51607a',
+              });
           o.freq.forEach(function (f, i) {
-            var x = BOX.x0 + i * slot + gap;
-            var w = slot - 2 * gap;
-            var hi = o.hi === i;
-            if (f > 0)
+            var x = o.x + (i + 0.5) * slot;
+            if (f)
               h +=
                 '<rect x="' +
-                x +
+                (x - w / 2) +
                 '" y="' +
-                (BOX.base - f * k) +
+                (o.y - f * k) +
                 '" width="' +
                 w +
                 '" height="' +
                 f * k +
                 '" fill="' +
-                (hi ? '#ecdcb8' : '#d6e8f7') +
-                '" stroke="' +
-                (hi ? '#8a6a24' : '#1c6fb7') +
-                '" stroke-width="1.5"/>';
-            if (o.cats)
-              h +=
-                '<text x="' +
-                (x + w / 2) +
-                '" y="' +
-                (BOX.base + 18) +
-                '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">' +
-                Kit.esc(o.cats[i]) +
-                '</text>';
-            if (o.labels && f > 0)
-              h +=
-                '<text x="' +
-                (x + w / 2) +
-                '" y="' +
-                (BOX.base - f * k - 6) +
-                '" text-anchor="middle" font-family="Jost" font-size="13" fill="#0f2542">' +
-                f +
-                '</text>';
-            if (o.zones)
+                (o.hi && o.hi(i) ? '#f0d48f' : '#bbd9f0') +
+                '" stroke="#0f2542" stroke-width="1.5"/>';
+            h += text(x, o.y + 19, o.cats[i], { size: o.size || 14 });
+          });
+          h += path('M' + o.x + ' ' + (o.y - o.h - 6) + ' V' + o.y + ' h' + (o.w + 6), INK, 1.8);
+          if (o.title) h += text(o.x + o.w / 2, o.y - o.h - 14, o.title, { size: 15 });
+          if (o.across) h += text(o.x + o.w / 2, o.y + 40, o.across, { fam: 'Inter', size: 13 });
+          if (o.up)
+            h +=
+              '<g transform="translate(' +
+              (o.x - 28) +
+              ' ' +
+              (o.y - o.h / 2) +
+              ') rotate(-90)">' +
+              text(0, 0, o.up, { fam: 'Inter', size: 13 }) +
+              '</g>';
+          return h;
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        /* ================= Step 1: find the shape ================= */
+        var FLOOR = 232;
+        function px(v) {
+          return 27 + v * 21.8;
+        }
+        /* k goes from 0 (the width before) to 1 (the new width): the blocks slide together. */
+        function drawShape(k) {
+          var st = S.cur;
+          var t = k === undefined ? 1 : k;
+          var w1 = st.was;
+          var w2 = st.width;
+          function spot(i, w) {
+            var v = DATA.socks[i];
+            var c = Math.floor(v / w);
+            var high = w === 15 ? 12.5 : 22;
+            return {
+              x: px(c * w + (w - 1) / 2),
+              y: FLOOR - 2 - rank(DATA.socks, i, w) * high,
+              w: w === 1 ? 20 : w === 5 ? 78 : 200,
+              h: high,
+            };
+          }
+          var h = path('M12 ' + FLOOR + ' H348', INK, 2.5);
+          for (var v = 0; v < 15; v += 1)
+            h += text(px(v), FLOOR + 18, v, { size: 13, fill: '#51607a' });
+          if (w2 > 1 && t === 1)
+            for (var c = 0; c * w2 < 15; c += 1) {
+              h += box(px(c * w2) - 9, px(c * w2 + w2 - 1) + 9, FLOOR, 176, '#8a6a24');
+              h += text(px(c * w2 + (w2 - 1) / 2), FLOOR + 44, c * w2 + '–' + (c * w2 + w2 - 1), {
+                size: 18,
+              });
+            }
+          DATA.socks.forEach(function (n, i) {
+            var a = spot(i, w1);
+            var b = spot(i, w2);
+            var mix = function (key) {
+              return a[key] + (b[key] - a[key]) * t;
+            };
+            var bh = mix('h');
+            h +=
+              '<rect x="' +
+              (mix('x') - mix('w') / 2) +
+              '" y="' +
+              (mix('y') - bh) +
+              '" width="' +
+              mix('w') +
+              '" height="' +
+              (bh - 1) +
+              '" rx="3" fill="#d6e8f7" stroke="#0f2542" stroke-width="1.2"/>';
+            if (bh > 18) h += text(mix('x'), mix('y') - bh / 2 + 5, n, { size: 13 });
+          });
+          paint(h);
+          var bars = 15 / w2;
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Now we see a shape' }
+              : bars === 15
+                ? '15 numbers, 15 tiny piles'
+                : bars + (bars === 1 ? ' box' : ' boxes'),
+          );
+          $('hintline').textContent = 'Socks with no partner. One block is one friend.';
+        }
+        function setWidth(w) {
+          var st = S.cur;
+          if (busy || w === st.width) return;
+          st.was = st.width;
+          st.width = w;
+          busy = true;
+          Story.tween(0, 1, 700, drawShape, function () {
+            busy = false;
+            if (w === 5) {
+              st.finished = true;
+              markDone();
+              feedback(
+                'Three equal boxes. The middle pile is the tallest, so 5 to 9 lonely socks is the most common answer.',
+                'good',
+              );
+              say('hadeer', 'happy', 'Now I see it! Each box is called a class.');
+              nextStep('home');
+            } else if (w === 15) {
+              feedback(
+                'Everybody is in one box. One big pile has no shape. That is too few boxes.',
+                'bad',
+              );
+              say('hadeer', 'think', 'That is just a tower.');
+            } else {
+              feedback('Every number has its own place again. No pile is higher than 2.', 'bad');
+              say('hadeer', 'think', 'Too many tiny piles. I see no shape.');
+            }
+            drawShape();
+          });
+        }
+        function shapeAct() {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(Kit.make('p', {}, ['How many numbers share one box?']));
+          var chips = Kit.make('div', {
+            cls: 'chips',
+            role: 'group',
+            'aria-label': 'Numbers in a box',
+          });
+          DATA.widths.forEach(function (w) {
+            chips.appendChild(
+              button(w + (w === 1 ? ' number' : ' numbers'), '', setWidth.bind(null, w)),
+            );
+          });
+          act.appendChild(chips);
+        }
+
+        /* ================= Step 2: one home ================= */
+        var COLS = ['#1c6fb7', '#8a6a24', '#0e7a5b'];
+        function hx(v) {
+          return 24 + v * 20.8;
+        }
+        function drawHome() {
+          var st = S.cur;
+          var c = boxCounts(st.ends);
+          var h = path('M8 206 H352', INK, 2.5);
+          for (var v = 0; v <= 15; v += 1) {
+            var homes = DATA.home.from.filter(function (a, i) {
+              return v >= a && v <= st.ends[i];
+            }).length;
+            var used = count(DATA.socks, v, v);
+            if (used && homes !== 1)
               h +=
                 '<rect x="' +
-                (x + 4) +
-                '" y="' +
-                BOX.top +
-                '" width="' +
-                (w - 8) +
-                '" height="' +
-                (BOX.base - BOX.top - 2) +
-                '" rx="10" fill="none" stroke="#c9a35b" stroke-dasharray="4 4"/><text x="' +
-                (x + w / 2) +
-                '" y="' +
-                (BOX.top + 18) +
-                '" text-anchor="middle" font-family="Jost" font-size="12" fill="#8a6a24">' +
-                Kit.esc(band(o.edges, i, 'd')) +
-                '</text>';
-            if (o.piece)
-              top +=
-                '<g' +
-                Kit.piece(o.piece, i, o.pieceLabel(i)) +
-                '><rect x="' +
-                (x + 2) +
-                '" y="' +
-                (o.column ? BOX.top : BOX.base - f * k - 22) +
-                '" width="' +
-                (w - 4) +
-                '" height="' +
-                (o.column ? BOX.base - BOX.top : 44) +
-                '" fill="transparent"/>' +
-                (o.column
-                  ? ''
-                  : '<rect class="ring" x="' +
-                    (x + w / 2 - 16) +
-                    '" y="' +
-                    (BOX.base - f * k - 5) +
-                    '" width="32" height="10" rx="5" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/>') +
-                '</g>';
-          });
-          if (o.edges)
-            o.edges.forEach(function (e, i) {
+                (hx(v) - 10) +
+                '" y="96" width="20" height="110" fill="' +
+                (homes > 1 ? '#fbeaea' : '#fff3d6') +
+                '"/>';
+            for (var r = 0; r < used; r += 1)
               h +=
-                '<text x="' +
-                (BOX.x0 + i * slot) +
+                '<rect x="' +
+                (hx(v) - 9) +
                 '" y="' +
-                (BOX.base + 18) +
-                '" text-anchor="middle" font-family="Inter" font-size="12" fill="#0f2542">' +
-                e +
-                '</text>';
-            });
-          if (o.read !== undefined && o.read !== null) {
-            var ry = BOX.base - o.freq[o.read] * k;
-            h +=
-              '<path d="M' +
-              (BOX.x0 + o.read * slot + gap) +
-              ' ' +
-              ry +
-              ' H' +
-              BOX.x0 +
-              '" stroke="#8a6a24" stroke-width="2" stroke-dasharray="5 4"/>';
+                (184 - r * 21) +
+                '" width="18" height="20" rx="3" fill="' +
+                (homes > 1 ? '#f3c1c1' : homes ? '#d6e8f7' : '#f0d48f') +
+                '" stroke="#0f2542" stroke-width="1.2"/>' +
+                text(hx(v), 199 - r * 21, v, { size: 12 });
+            h += text(hx(v), 224, v, { size: 12, fill: '#51607a' });
           }
-          h +=
-            '<path d="M' +
-            BOX.x0 +
-            ' ' +
-            BOX.top +
-            ' V' +
-            BOX.base +
-            ' H' +
-            BOX.x1 +
-            '" fill="none" stroke="#0f2542" stroke-width="1.5"/>';
-          h +=
-            '<text x="199" y="' +
-            (BOX.base + 42) +
-            '" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">' +
-            Kit.esc(o.x) +
-            '</text><text transform="translate(18 ' +
-            (BOX.top + BOX.base) / 2 +
-            ') rotate(-90)" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">Frequency</text>';
-          svg.innerHTML = h + top;
-        }
-        function band(edges, i, letter) {
-          return edges[i] + ' < ' + letter + ' ≤ ' + edges[i + 1];
-        }
-
-        /* ---- Step 1: sort the flights into classes ---- */
-        function drawSort() {
-          var st = S.cur;
-          var e = DATA.sort.edges;
-          chart({
-            title: 'How far the paper planes flew',
-            edges: e,
-            freq: st.c,
-            max: 8,
-            step: 1,
-            x: 'Distance, d (m)',
-            labels: true,
-            piece: st.i < DATA.sort.flights.length ? 'cls' : null,
-            column: true,
-            zones: st.i < DATA.sort.flights.length,
-            pieceLabel: function (i) {
-              return 'The class ' + band(e, i, 'd') + ', ' + st.c[i] + ' planes so far';
-            },
+          DATA.home.from.forEach(function (a, i) {
+            var top = i === 1 ? 84 : 104;
+            h += path(
+              'M' +
+                (hx(a) - 10) +
+                ' ' +
+                (206 - top) +
+                ' V206 H' +
+                (hx(st.ends[i]) + 10) +
+                ' V' +
+                (206 - top),
+              COLS[i],
+              4,
+            );
+            h += text(hx(a + 2), 254, a + '–' + st.ends[i], { size: 19, fill: COLS[i] });
+            h += text(hx(a + 2), 280, c[i] + ' friends', {
+              fam: 'Inter',
+              size: 13,
+              fill: '#51607a',
+            });
           });
-          var sp = DATA.sort.flights[st.i];
-          Kit.show(
-            $('eq'),
-            st.i < DATA.sort.flights.length
-              ? 'Plane ' + (st.i + 1) + ' of ' + DATA.sort.flights.length + ': ' + sp + ' m'
-              : { cls: 'rel-ok', t: 'All ' + sum(st.c) + ' planes sorted' },
-          );
-          $('hintline').textContent =
-            st.i < DATA.sort.flights.length ? 'Tap the column this distance belongs in.' : '';
-          Kit.work(
-            st.c.map(function (f, i) {
-              return { row: band(e, i, 'd') + ': ' + f + (f === 1 ? ' plane' : ' planes') };
-            }),
-            st.i >= DATA.sort.flights.length
-              ? 'Total: ' + st.c.join(' + ') + ' = ' + sum(st.c) + ' planes ✓'
-              : '',
-          );
+          if (!st.finished)
+            DATA.home.from.forEach(function (a, i) {
+              var y = 206 - (i === 1 ? 84 : 104);
+              var x = hx(st.ends[i]) + 10;
+              h +=
+                '<g' +
+                Kit.piece(
+                  'end',
+                  i,
+                  'The end of the box ' +
+                    a +
+                    ' to ' +
+                    st.ends[i] +
+                    '. Tap to move it back by one, or drag it.',
+                ) +
+                '><rect x="' +
+                (x - 26) +
+                '" y="' +
+                (y - 34) +
+                '" width="52" height="58" fill="transparent"/><circle class="ring" cx="' +
+                x +
+                '" cy="' +
+                (y - 6) +
+                '" r="13" fill="#f0d48f" stroke="' +
+                COLS[i] +
+                '" stroke-width="3"/>' +
+                path('M' + (x + 5) + ' ' + (y - 6) + ' h-10 m4 -4 l-4 4 l4 4', INK, 2) +
+                '</g>';
+            });
+          paint(h);
+          var t = sum(c);
+          Kit.show($('eq'), [
+            c.join(' + ') + ' = ',
+            { cls: t === 15 ? 'rel-ok' : 'rel-bad', t: String(t) },
+            t !== 15 ? ', not 15' : st.finished ? ' friends' : ', but look at the boxes',
+          ]);
+          $('hintline').textContent = st.finished
+            ? 'Every number has exactly one home.'
+            : 'Drag the gold ends. Red: in two boxes. Yellow: in no box.';
         }
-        function sortInto(i) {
+        function setEnd(i, v, drop) {
           var st = S.cur;
-          var e = DATA.sort.edges;
-          var sp = DATA.sort.flights[st.i];
-          if (sp === undefined) return;
-          var right = classOf(e, sp);
-          if (i !== right) {
-            var edgeCase = sp === e[right + 1];
+          if (st.finished) return;
+          var a = DATA.home.from[i];
+          st.ends[i] = Math.max(a + 2, Math.min(DATA.home.shared[i], Math.round(v)));
+          if (drop) checkHome();
+          drawHome();
+        }
+        function checkHome() {
+          var st = S.cur;
+          if (String(st.ends) === String(DATA.home.right)) {
+            st.finished = true;
+            markDone();
             feedback(
-              edgeCase
-                ? sp +
-                    ' is not more than ' +
-                    sp +
-                    ', so it is not in ' +
-                    band(e, i, 's') +
-                    '. The ≤ sign puts it in ' +
-                    band(e, right, 's') +
-                    '.'
-                : sp + ' m is between ' + e[right] + ' and ' + e[right + 1] + '. Try again.',
+              '0 to 4, 5 to 9, 10 to 14. Equal boxes, one home for each number, and the total is 15.',
+              'good',
+            );
+            say('youssef', 'happy', 'Fifteen friends, fifteen blocks. Always check the total!');
+            nextStep('draw');
+            return;
+          }
+          var both = 0;
+          var none = 0;
+          DATA.socks.forEach(function (v) {
+            var n = DATA.home.from.filter(function (a, i) {
+              return v >= a && v <= st.ends[i];
+            }).length;
+            if (n > 1) both += 1;
+            if (!n) none += 1;
+          });
+          if (both) feedback(both + ' blocks are in two boxes, so they are counted twice.', 'bad');
+          else if (none)
+            feedback(
+              none +
+                (none === 1 ? ' block has' : ' blocks have') +
+                ' no box now. You went too far.',
               'bad',
             );
-            if (edgeCase) say('omar', 'think', 'On the boundary. Which class has the “≤”?');
-            return;
-          }
-          st.c[i] += 1;
-          st.i += 1;
-          feedback(
-            sp === e[i + 1]
-              ? 'Yes: ' + sp + ' is up to and including ' + e[i + 1] + '.'
-              : 'Yes: ' + band(e, i, 's') + '.',
-            'good',
-          );
-          if (st.i === DATA.sort.flights.length) {
-            mark('sort');
-            say('omar', 'happy', 'Every plane in exactly one class. The bars are the frequencies.');
-            nextButton();
-          }
-          drawSort();
+          else
+            feedback(
+              'The total is right, but the boxes are not equal. Each box needs 5 numbers.',
+              'bad',
+            );
         }
 
-        /* ---- Step 2: build the diagram by dragging the bars ---- */
-        function drawBuild() {
-          var b = DATA.build;
+        /* ================= Step 3: draw it from the tally ================= */
+        var CH = { x: 52, y: 196, w: 288, h: 150, max: 10 };
+        function drawBars() {
           var st = S.cur;
-          chart({
-            title: 'Waiting times of 24 people',
-            edges: b.edges,
-            freq: st.v,
-            max: b.max,
-            step: 1,
-            x: 'Time, t (minutes)',
-            piece: st.ok ? null : 'bar',
-            pieceLabel: function (i) {
-              return (
-                'The bar for ' +
-                band(b.edges, i, 't') +
-                ', height ' +
-                st.v[i] +
-                '. Drag it up or down, or tap to add one.'
-              );
-            },
-          });
-          Kit.show(
-            $('eq'),
-            st.ok
-              ? { cls: 'rel-ok', t: 'Total ' + st.v.join(' + ') + ' = ' + sum(st.v) + ' people' }
-              : 'Total so far: ' + sum(st.v),
-          );
-          $('hintline').textContent = st.ok
-            ? 'The bars touch: time is measured, so the data are continuous.'
-            : 'Drag the gold handle of each bar to its frequency from the table.';
-          Kit.work(
-            st.v.map(function (f, i) {
-              return { row: band(b.edges, i, 't') + ': ' + f + (f === b.freq[i] ? ' ✓' : '') };
-            }),
-            st.ok ? 'Title, both axes labelled, equal classes, no gaps ✓' : '',
-          );
-        }
-        function setBar(i, v) {
-          var st = S.cur;
-          if (st.ok) return;
-          st.v[i] = Math.max(0, Math.min(DATA.build.max, v));
-          checkBuild();
-        }
-        function checkBuild() {
-          var st = S.cur;
-          var b = DATA.build;
-          var right = st.v.every(function (v, i) {
-            return v === b.freq[i];
-          });
-          if (right) {
-            st.ok = true;
-            mark('build');
-            feedback('All four bars match the table, and they add up to 24.', 'good');
-            say('omar', 'happy', 'Twenty-four hungry people, four classes of 5 minutes, no gaps.');
-            nextButton();
-          }
-          drawBuild();
-        }
-
-        /* ---- Step 3: read the diagram ---- */
-        function drawRead() {
-          var st = S.cur;
-          chart({
-            title: 'Rings landed at the ring toss',
-            cats: R.cats,
-            freq: R.freq,
-            max: 12,
+          var slot = CH.w / 4;
+          var k = CH.h / CH.max;
+          var h = chart({
+            x: CH.x,
+            y: CH.y,
+            w: CH.w,
+            h: CH.h,
+            max: CH.max,
             step: 2,
-            x: 'Number of rings landed',
-            hi: st.hi,
-            read: st.hi,
-            piece: 'rb',
-            column: true,
-            pieceLabel: function (i) {
-              return 'The bar for ' + R.cats[i] + ' rings. Tap to read it.';
+            cats: J.cats,
+            freq: st.v,
+            title: 'Eslam’s jokes on 20 days',
+            across: st.right ? 'Number of jokes' : '',
+            up: st.right ? 'Frequency (days)' : '',
+            hi: function (i) {
+              return !st.right && st.v[i] === J.freq[i];
             },
           });
+          if (!st.right)
+            J.cats.forEach(function (c, i) {
+              var x = CH.x + (i + 0.5) * slot;
+              var left = x - (J.freq[i] > 5 ? 26 : 9);
+              for (var n = 0; n < J.freq[i]; n += 1) {
+                var g = Math.floor(n / 5);
+                var r = n % 5;
+                h +=
+                  r < 4
+                    ? path('M' + (left + g * 32 + r * 6) + ' 232 v22', INK, 2.2)
+                    : path('M' + (left - 5 + g * 32) + ' 250 l29 -14', '#8a6a24', 2.4);
+              }
+              var top = CH.y - st.v[i] * k;
+              h +=
+                '<g' +
+                Kit.piece(
+                  'bar',
+                  i,
+                  'The bar for ' +
+                    c +
+                    ' jokes, height ' +
+                    st.v[i] +
+                    '. Drag it, or tap to add one.',
+                ) +
+                '><rect x="' +
+                (x - 30) +
+                '" y="' +
+                (top - 26) +
+                '" width="60" height="52" fill="transparent"/><rect class="ring" x="' +
+                (x - 18) +
+                '" y="' +
+                (top - 6) +
+                '" width="36" height="12" rx="6" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+            });
+          if (!st.right)
+            h += text(196, 284, 'One line is one day', { fam: 'Inter', size: 13, fill: '#51607a' });
+          paint(h);
+          var t = sum(st.v);
           Kit.show(
             $('eq'),
-            st.hi === null
-              ? 'Tap a bar to read it'
-              : R.cats[st.hi] + ' rings: ' + R.freq[st.hi] + ' students',
+            st.right
+              ? { cls: 'rel-ok', t: J.freq.join(' + ') + ' = 20 days' }
+              : 'Days so far: ' + t + ' of 20',
           );
-          $('hintline').textContent = 'Counted data: equal gaps between the bars.';
-          var q = R.questions[st.q];
-          var act = $('act');
-          act.textContent = '';
-          if (q) {
-            act.appendChild(Kit.make('p', {}, [q.q]));
-            var chips = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': 'Answers' });
-            q.options.forEach(function (o) {
-              chips.appendChild(
-                button(String(o), '', function () {
-                  answerRead(o);
-                }),
-              );
-            });
-            act.appendChild(chips);
-          } else nextButton();
-          Kit.work(
-            st.lines,
-            st.q >= R.questions.length ? 'All three read from the bar heights ✓' : '',
-          );
+          $('hintline').textContent = st.right
+            ? 'Jokes are counted, so there are gaps between the bars.'
+            : 'Read the tally, then drag each gold handle to its height.';
         }
-        function answerRead(o) {
+        function setBar(i, v, drop) {
           var st = S.cur;
-          var q = R.questions[st.q];
-          if (o !== q.ans) {
-            var why = [
-              'The most students means the highest frequency: look for the tallest bar.',
-              '6 or more means two bars, 6–8 and 9–11. Read both, then add.',
-              'Every student is in one bar: add all four frequencies.',
-            ][st.q];
-            feedback(why, 'bad');
-            return;
+          if (st.right) return;
+          st.v[i] = Math.max(0, Math.min(CH.max, Math.round(v)));
+          if (drop) {
+            if (String(st.v) === String(J.freq)) {
+              st.right = true;
+              st.finished = true;
+              markDone();
+              feedback(
+                'All four bars match the tally. The fifth line crosses the other four, so it is easy to count.',
+                'good',
+              );
+              say('eslam', 'happy', 'Twenty days, and every joke was good. Nearly every joke.');
+              nextStep('practice');
+            } else if (st.v[i] === J.freq[i])
+              feedback(J.cats[i] + ' jokes: ' + J.freq[i] + ' days. Right.', 'good');
+            else
+              feedback(
+                st.v[i] < J.freq[i]
+                  ? 'Not high enough yet. Count the lines under ' + J.cats[i] + '.'
+                  : 'Too high. Count the lines under ' + J.cats[i] + '.',
+                '',
+              );
           }
-          var line = [
-            { row: 'Tallest bar: ' + q.ans + ' rings, ' + R.freq[2] + ' students' },
-            { row: R.freq[2] + ' + ' + R.freq[3] + ' = ' + q.ans + ' students with 6 or more' },
-            { row: R.freq.join(' + ') + ' = ' + q.ans + ' students' },
-          ][st.q];
-          st.lines.push(line);
-          mark('read' + st.q);
-          st.q += 1;
-          feedback('Right.', 'good');
-          if (st.q === R.questions.length)
-            say('omar', 'happy', 'Twenty-seven players. Every student is in exactly one bar.');
-          drawRead();
+          drawBars();
         }
 
-        /* ---- Step 4: true, false or can't tell ---- */
+        /* ================= Practice ================= */
         var VERDICT = { true: 'True', false: 'False', cant: 'Can’t tell' };
-        function drawClaims() {
-          var st = S.cur;
-          chart({
-            title: 'Times in the sack race',
-            edges: C.edges,
-            freq: C.freq,
+        function jokes(hi) {
+          return chart({
+            x: 52,
+            y: 220,
+            w: 288,
+            h: 160,
             max: 10,
             step: 2,
-            x: 'Time, t (seconds)',
+            cats: J.cats,
+            freq: J.freq,
+            title: 'Eslam’s jokes on 20 days',
+            across: 'Number of jokes',
+            up: 'Frequency (days)',
+            hi: hi,
           });
-          var cl = C.list[st.q];
-          Kit.show(
-            $('eq'),
-            cl
-              ? 'Claim ' + (st.q + 1) + ' of ' + C.list.length
-              : { cls: 'rel-ok', t: 'All four claims checked' },
-          );
+        }
+        var CHALLENGE = [
+          {
+            goal: 'Read more than one bar, then add.',
+            hello: ['eslam', 'happy', 'On how many days did I tell 6 jokes or more?'],
+            draw: function (st) {
+              return jokes(function (i) {
+                return st.finished && i > 1;
+              });
+            },
+            pad: { before: 'Days:', label: 'Your number of days', ans: P.sixOrMore },
+            wrong: function (n) {
+              return n === J.freq[2]
+                ? 'That is only one bar. 6 or more is also the bar 9–11.'
+                : n === 2
+                  ? 'You counted bars. Read how high each bar is, then add.'
+                  : '6 or more means the bars 6–8 and 9–11. Read both, then add.';
+            },
+            right: J.freq[2] + ' + ' + J.freq[3] + ' = ' + P.sixOrMore + ' days',
+            hint: 'Which bars have numbers that are 6 or bigger?',
+          },
+          {
+            goal: 'Compare two bars.',
+            hello: ['youssef', 'calm', 'How many MORE days had 3 to 5 jokes than 9 to 11 jokes?'],
+            draw: function (st) {
+              return jokes(function (i) {
+                return st.finished && (i === 1 || i === 3);
+              });
+            },
+            pad: { before: 'More days:', label: 'How many more days', ans: P.more },
+            wrong: function (n) {
+              return n === J.freq[1] + J.freq[3]
+                ? 'You added. How many MORE means take away.'
+                : n === J.freq[1]
+                  ? 'That is the bar 3–5. Now take away the bar 9–11.'
+                  : 'Read both bars. Then take the short one away from the tall one.';
+            },
+            right: J.freq[1] + ' − ' + J.freq[3] + ' = ' + P.more + ' more days',
+            hint: 'Read the bar 3–5. Read the bar 9–11. Then take away.',
+          },
+          {
+            goal: 'What can the diagram tell you, and what can it not?',
+            hello: ['hadeer', 'think', 'Three people talk about Eslam’s jokes. Are they right?'],
+            draw: function () {
+              return jokes();
+            },
+            hint: 'The height of a bar is a number of days. The diagram does not show the exact numbers of jokes.',
+          },
+          {
+            goal: 'The total of the bars tells you a secret.',
+            hello: [
+              'hadeer',
+              'think',
+              'I counted cats every day for one month. Which month was it?',
+            ],
+            draw: function () {
+              return chart({
+                x: 52,
+                y: 220,
+                w: 288,
+                h: 160,
+                max: 10,
+                step: 2,
+                cats: ['0–3', '4–7', '8–11', '12–15'],
+                freq: P.month.freq,
+                title: 'Cats I saw each day',
+                across: 'Number of cats',
+                up: 'Frequency (days)',
+              });
+            },
+            hint: 'Every day is in one bar. How many days are there in all the bars?',
+          },
+        ];
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
           $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          S.cur.finished = true;
+          markDone();
+          say(
+            'eslam',
+            'happy',
+            S.pi === 3 ? 'Now a race. How fast is your finger?' : 'Correct! Next one?',
+          );
           var act = $('act');
           act.textContent = '';
-          if (cl) {
-            act.appendChild(Kit.make('p', {}, ['“' + cl.t + '”']));
-            var chips = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': 'Verdict' });
-            ['true', 'false', 'cant'].forEach(function (v) {
-              chips.appendChild(
-                button(VERDICT[v], '', function () {
-                  answerClaim(v);
+          act.appendChild(
+            S.pi < 3
+              ? button('Next challenge', 'primary wide', function () {
+                  S.pi += 1;
+                  load();
+                })
+              : button('Now the tap race', 'primary wide', function () {
+                  open('free');
                 }),
-              );
-            });
-            act.appendChild(chips);
-          } else nextButton();
-          Kit.work(st.lines, '');
-        }
-        function answerClaim(v) {
-          var st = S.cur;
-          var cl = C.list[st.q];
-          var why = [
-            C.freq.join(' + ') + ' = ' + sum(C.freq) + ' students.',
-            '20 seconds or less: ' +
-              C.freq[0] +
-              ' + ' +
-              C.freq[1] +
-              ' = ' +
-              (C.freq[0] + C.freq[1]) +
-              ' racers.',
-            'The first bar is 10 < t ≤ 15: the winner is in it, but the diagram cannot say the exact time.',
-            '25 is not more than 25. A time of exactly 25 seconds is in the 20 < t ≤ 25 bar.',
-          ][st.q];
-          if (v !== cl.ans) {
-            feedback('Not quite. ' + why, 'bad');
-            return;
-          }
-          st.lines.push({ row: VERDICT[v] + ': ' + why });
-          st.q += 1;
-          feedback(VERDICT[v] + '.', 'good');
-          if (st.q === C.list.length) {
-            mark('claims');
-            say('omar', 'happy', 'A grouped diagram tells you the class, never the exact value.');
-          }
-          drawClaims();
-        }
-
-        /* ---- Step 5: gaps or no gaps ---- */
-        function drawGaps() {
-          var st = S.cur;
-          var g = DATA.gaps[Math.min(st.q, DATA.gaps.length - 1)];
-          var shown = st.q < DATA.gaps.length ? st.shown : true;
-          if (shown)
-            chart({
-              title: g.t,
-              cats: g.counted ? g.cats : null,
-              edges: g.counted ? null : g.edges,
-              freq: g.freq,
-              max: 10,
-              step: 2,
-              x: g.x,
-            });
-          else {
-            var h = '<rect width="360" height="300" fill="#ffffff"/>';
-            h +=
-              '<rect x="40" y="90" width="280" height="110" rx="20" fill="#f5f7fa" stroke="#dce2ea"/><text x="180" y="138" text-anchor="middle" font-family="Jost" font-size="16" fill="#0f2542">' +
-              Kit.esc(g.t.split(' (')[0]) +
-              '</text><text x="180" y="166" text-anchor="middle" font-family="Inter" font-size="13" fill="#51607a">Counted or measured?</text>';
-            svg.innerHTML = h;
-          }
-          Kit.show(
-            $('eq'),
-            st.q < DATA.gaps.length
-              ? 'Card ' + (st.q + 1) + ' of ' + DATA.gaps.length
-              : { cls: 'rel-ok', t: 'All four sorted' },
           );
-          $('hintline').textContent = '';
+          drawPractice();
+        }
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+        function practiceAct() {
+          var st = S.cur;
+          var c = CHALLENGE[S.pi];
           var act = $('act');
           act.textContent = '';
-          if (st.q < DATA.gaps.length && !st.shown) {
-            var chips = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': 'Choose' });
-            chips.appendChild(button('Counted: gaps', '', answerGap.bind(null, true)));
-            chips.appendChild(button('Measured: bars touch', '', answerGap.bind(null, false)));
-            act.appendChild(chips);
-          } else if (st.q < DATA.gaps.length)
+          if (st.finished) return finishPractice();
+          if (c.pad)
             act.appendChild(
-              button('Next card', 'primary wide', function () {
-                st.q += 1;
-                st.shown = false;
-                if (st.q === DATA.gaps.length) {
-                  mark('gaps');
-                  say('omar', 'happy', 'Goals and pets are counted; mass and time are measured.');
-                }
-                feedback('', '');
-                drawGaps();
+              Story.pad({
+                before: c.pad.before,
+                after: '',
+                label: c.pad.label,
+                go: 'Check',
+                enter: function (n) {
+                  if (n !== c.pad.ans) return feedback(c.wrong(n), 'bad');
+                  st.lines = [{ row: c.right }];
+                  feedback('Yes: ' + c.right + '.', 'good');
+                  return finishPractice();
+                },
               }),
             );
-          else nextButton();
-          Kit.work(st.lines, '');
+          else if (S.pi === 2) {
+            act.appendChild(Kit.make('p', {}, ['“' + P.claims[st.q].t + '”']));
+            act.appendChild(
+              chips(
+                'Your answer',
+                Object.keys(VERDICT).map(function (v) {
+                  return [v, VERDICT[v]];
+                }),
+                claim,
+              ),
+            );
+          } else
+            act.appendChild(
+              chips(
+                'Which month?',
+                P.month.options.map(function (m) {
+                  return [m, m];
+                }),
+                month,
+              ),
+            );
+          return undefined;
         }
-        function answerGap(counted) {
+        function claim(v) {
           var st = S.cur;
-          var g = DATA.gaps[st.q];
-          if (counted !== g.counted) {
-            feedback(
-              g.counted
-                ? 'You count these, whole numbers only: there is nothing between 1 and 2, so leave gaps.'
-                : 'This is measured: any value in between is possible, so the bars touch.',
+          var cl = P.claims[st.q];
+          var why = [
+            J.freq.join(' + ') + ' = 20 days.',
+            'A bar is a class. Its height is a number of days, so add the heights: 20 days.',
+            'The last bar is 9–11. The most is 9, 10 or 11, but the diagram does not show which.',
+          ][st.q];
+          if (v !== cl.ans) return feedback('Not quite. ' + why, 'bad');
+          st.lines.push({ row: VERDICT[v] + ': ' + cl.t });
+          st.q += 1;
+          feedback(VERDICT[v] + '. ' + why, 'good');
+          if (st.q === P.claims.length) return finishPractice();
+          drawPractice();
+          return practiceAct();
+        }
+        function month(m) {
+          var days = P.month.freq.join(' + ') + ' = ' + sum(P.month.freq);
+          if (m !== P.month.ans)
+            return feedback(
+              days +
+                ' days. ' +
+                (m === 'February' ? 'February has 28 or 29 days.' : m + ' has 31 days.'),
               'bad',
             );
-            return;
-          }
-          st.shown = true;
-          st.lines.push({
-            row: g.t.split(' (')[0] + ': ' + (g.counted ? 'counted, gaps' : 'measured, no gaps'),
-          });
-          feedback(g.counted ? 'Counted, so equal gaps.' : 'Measured, so the bars touch.', 'good');
-          drawGaps();
+          S.cur.lines = [{ row: days + ' days' }];
+          feedback('Yes. ' + days + ' days, and April has 30 days.', 'good');
+          return finishPractice();
         }
 
-        /* ---- Steps ---- */
-        var ORDER = ['sort', 'build', 'read', 'claims', 'gaps'];
-        var GOALS = {
-          sort: 'Each plane goes in exactly one class. Watch the distances on a boundary.',
-          build: 'Drag each bar to its frequency. Time is measured, so the bars touch.',
-          read: 'Answer the three questions from the bar heights.',
-          claims: 'Decide if each claim is true, false, or something the diagram cannot tell you.',
-          gaps: 'For each set of data, choose the right kind of bars.',
-        };
-        function nextButton() {
+        /* ================= Your turn: the tap race ================= */
+        var F = DATA.free;
+        function drawFree() {
+          var st = S.cur;
+          var cats = [];
+          var freq = [];
+          for (var i = 0; i < F.classes; i += 1) {
+            cats.push(i * F.width + '–' + (i * F.width + F.width - 1));
+            freq.push(count(st.runs, i * F.width, i * F.width + F.width - 1));
+          }
+          var last = st.runs[st.runs.length - 1];
+          paint(
+            chart({
+              x: 46,
+              y: 220,
+              w: 300,
+              h: 160,
+              max: F.tries,
+              cats: cats,
+              size: 12.5,
+              freq: freq,
+              title: 'My taps in 3 seconds',
+              across: 'Number of taps',
+              up: 'Frequency (races)',
+              hi: function (c) {
+                return last !== undefined && Math.floor(last / F.width) === c;
+              },
+            }),
+          );
+          Kit.show(
+            $('eq'),
+            st.running
+              ? st.taps + (st.taps === 1 ? ' tap' : ' taps')
+              : st.runs.length >= F.tries
+                ? { cls: 'rel-ok', t: 'Eight races done' }
+                : 'Race ' + (st.runs.length + 1) + ' of ' + F.tries,
+          );
+          $('hintline').textContent = 'Taps are counted, so there are gaps between the bars.';
+          Kit.work(st.runs.length ? [{ row: 'Your taps: ' + st.runs.join(', ') }] : [], '');
+        }
+        function endRace() {
+          var st = S.cur;
+          st.running = false;
+          var most = F.classes * F.width - 1;
+          st.runs.push(Math.min(most, st.taps));
+          var n = st.runs[st.runs.length - 1];
+          var low = Math.floor(n / F.width) * F.width;
+          feedback(n + ' taps goes in the class ' + low + '–' + (low + F.width - 1) + '.', 'good');
+          if (st.runs.length >= F.tries)
+            say('eslam', 'happy', 'Eight races, eight blocks. Where is your tallest bar?');
+          freeAct();
+          drawFree();
+        }
+        function freeAct() {
+          var st = S.cur;
           var act = $('act');
           act.textContent = '';
-          var i = ORDER.indexOf(S.tab);
-          if (i < ORDER.length - 1)
-            act.appendChild(
-              button('Next step', 'primary wide', function () {
-                showTab(ORDER[i + 1]);
-              }),
-            );
+          if (st.runs.length >= F.tries) {
+            act.appendChild(button('Eight new races', 'primary wide', again));
+            return;
+          }
+          act.appendChild(
+            button('Tap! The first tap starts the race', 'primary wide tapper', function () {
+              if (Date.now() < st.rest) return;
+              if (!st.running) {
+                st.running = true;
+                st.taps = 0;
+                feedback('Go, go, go!', '');
+                timer = setTimeout(function () {
+                  st.rest = Date.now() + 700;
+                  endRace();
+                }, F.seconds * 1000);
+              }
+              st.taps += 1;
+              Kit.show($('eq'), st.taps + (st.taps === 1 ? ' tap' : ' taps'));
+            }),
+          );
         }
-        function open() {
-          var t = S.tab;
+
+        /* ================= Steps ================= */
+        var GOALS = {
+          shape:
+            'Fifteen friends counted their socks with no partner. Find a picture with a shape.',
+          home: 'There are only 15 friends, but his boxes count 19. Give each number exactly one home.',
+          draw: 'Turn the tally into a frequency diagram.',
+          free: 'Tap as fast as you can for 3 seconds. Eight races make a diagram.',
+        };
+        var HELLO = {
+          shape: [
+            'hadeer',
+            'think',
+            'Where do the other socks go? Let’s look at the numbers. Can you see a shape?',
+          ],
+          home: ['youssef', 'think', 'My boxes are 0 to 5, 5 to 10 and 10 to 15. Why do I get 19?'],
+          draw: ['eslam', 'happy', 'My friends counted my jokes for 20 days. Draw the diagram!'],
+          free: ['eslam', 'wow', 'Ready? Your first tap starts the clock!'],
+        };
+        var FRESH = {
+          shape: function () {
+            return { was: 1, width: 1, finished: false };
+          },
+          home: function () {
+            return { ends: DATA.home.shared.slice(), finished: false };
+          },
+          draw: function () {
+            return { v: [0, 0, 0, 0], right: false, finished: false };
+          },
+          practice: function () {
+            return { q: 0, lines: [], finished: false };
+          },
+          free: function () {
+            return { runs: [], running: false, taps: 0, rest: 0 };
+          },
+        };
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          clearTimeout(timer);
+          busy = false;
+          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
+          S.cur = S.kept[key()];
           $('act').textContent = '';
           feedback('', '');
-          if (t === 'sort') {
-            S.cur = { i: 0, c: [0, 0, 0] };
-            say(
-              'omar',
-              'calm',
-              'Eleven paper planes, eleven distances. Help me put them in classes.',
-            );
-          } else if (t === 'build') {
-            S.cur = { v: [0, 0, 0, 0], ok: false };
-            say(
-              'omar',
-              'calm',
-              'Everybody wants koshari. The table shows how long they waited. You draw the diagram.',
-            );
-          } else if (t === 'read') {
-            S.cur = { q: 0, hi: null, lines: [] };
-            say('omar', 'calm', 'At the ring toss we counted the rings each student landed.');
-          } else if (t === 'claims') {
-            S.cur = { q: 0, lines: [] };
-            say('omar', 'think', 'Everybody is talking about the sack race. Are they right?');
+          Kit.work([], '');
+          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
+          say(hello[0], hello[1], hello[2]);
+          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
+          showReward();
+          drawPick();
+          if (S.tab === 'shape') {
+            shapeAct();
+            drawShape();
+            if (S.cur.finished) nextStep('home');
+          } else if (S.tab === 'home') {
+            drawHome();
+            if (S.cur.finished) nextStep('draw');
+          } else if (S.tab === 'draw') {
+            drawBars();
+            if (S.cur.finished) nextStep('practice');
+          } else if (S.tab === 'practice') {
+            drawPractice();
+            practiceAct();
           } else {
-            S.cur = { q: 0, shown: false, lines: [] };
-            say('omar', 'calm', 'Is the data counted or measured? That decides the gaps.');
+            S.cur.running = false;
+            freeAct();
+            drawFree();
           }
-          Kit.show($('goal'), GOALS[t]);
-          draw();
         }
-        function draw() {
-          var t = S.tab;
-          if (t === 'sort') drawSort();
-          else if (t === 'build') drawBuild();
-          else if (t === 'read') drawRead();
-          else if (t === 'claims') drawClaims();
-          else drawGaps();
-          showCount();
+        function again() {
+          S.kept[key()] = null;
+          load();
         }
-
-        var showTab = Kit.tabs(function (tab) {
-          S.tab = tab;
-          open();
-        });
         $('hint').addEventListener('click', function () {
-          var t = S.tab;
-          feedback(
-            {
-              sort: '5 < d ≤ 10 means more than 5 and up to 10, so 10 itself is in it, and 5 is not.',
-              build: 'Each line on the axis is one person. Drag up, or tap a bar to add one.',
-              read: 'Tap a bar: the dashed line shows where to read the frequency.',
-              claims: 'A class like 10 < t ≤ 15 says only that the value is in that range.',
-              gaps: 'Could you have a value halfway between two? Then it is measured.',
-            }[t],
-            '',
+          say(
+            'youssef',
+            'think',
+            S.tab === 'practice'
+              ? CHALLENGE[S.pi].hint
+              : {
+                  shape: 'Not too many boxes, and not too few. Try the one in the middle.',
+                  home: 'Look at the red numbers. 5 is in two boxes. Where should the first box end?',
+                  draw: 'A bundle is 5 lines. Count the bundle first, then the single lines.',
+                  free: 'Use two fingers, one after the other!',
+                }[S.tab],
           );
         });
-        $('again').addEventListener('click', open);
-        $('reset').addEventListener('click', function () {
-          var done = S.done;
-          var tab = S.tab;
-          S = fresh();
-          S.done = done;
-          showTab(tab);
-        });
+        $('again').addEventListener('click', again);
 
         /* ---- Hands ---- */
-        Kit.pieces(svg, 'cls', {
+        Kit.pieces(svg, 'end', {
           tap: function (id) {
-            sortInto(Number(id));
+            setEnd(Number(id), S.cur.ends[Number(id)] - 1, true);
           },
-          drop: function () {},
-        });
-        Kit.pieces(svg, 'rb', {
-          tap: function (id) {
-            S.cur.hi = Number(id);
-            drawRead();
+          move: function (p, id) {
+            setEnd(Number(id), (p.x - 34) / 20.8, false);
           },
-          drop: function () {},
+          drop: function (p, id) {
+            setEnd(Number(id), (p.x - 34) / 20.8, true);
+          },
+          cancel: function () {
+            drawHome();
+          },
         });
         Kit.pieces(svg, 'bar', {
           tap: function (id) {
             var i = Number(id);
-            setBar(i, S.cur.v[i] >= DATA.build.max ? 0 : S.cur.v[i] + 1);
+            setBar(i, S.cur.v[i] >= CH.max ? 0 : S.cur.v[i] + 1, true);
           },
           move: function (p, id) {
-            var k = (BOX.base - BOX.top) / DATA.build.max;
-            S.cur.v[Number(id)] = Math.max(
-              0,
-              Math.min(DATA.build.max, Math.round((BOX.base - p.y) / k)),
-            );
-            drawBuild();
+            setBar(Number(id), ((CH.y - p.y) * CH.max) / CH.h, false);
           },
           drop: function (p, id) {
-            var k = (BOX.base - BOX.top) / DATA.build.max;
-            setBar(Number(id), Math.round((BOX.base - p.y) / k));
+            setBar(Number(id), ((CH.y - p.y) * CH.max) / CH.h, true);
           },
-          cancel: draw,
+          cancel: function () {
+            drawBars();
+          },
         });
 
-        showTab('sort');
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open('shape');
+        });
+        open('shape');
       })();
     </script>
   </body>

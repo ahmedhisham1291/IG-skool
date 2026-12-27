@@ -86,6 +86,11 @@
         justify-content: space-between;
         gap: 12px;
       }
+      /* A long lab title wraps; the button beside it keeps its one line. */
+      .bar .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
       .brand {
         font-family: var(--font);
         font-size: 20px;
@@ -417,7 +422,7 @@
   <body>
     <header>
       <div class="bar">
-        <div class="brand">Comparing two sets of data<small>Year 9, Unit 15</small></div>
+        <div class="brand">Comparing two sets of data<small>Learner 9, Chapter 15</small></div>
         <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
       </div>
     </header>

@@ -1,5 +1,5 @@
-// The lab "Frequency diagrams" (one topic: draw and read frequency diagrams for counted and
-// measured data).
+// The lab "Frequency diagrams: counted data" (one topic: equal classes, one home for every value, bars
+// with gaps).
 //   node --test content/year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams/lab.test.mjs
 // Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
 import assert from 'node:assert/strict';
@@ -11,71 +11,54 @@ import { labProblems } from '../../../../tooling/labs/labs.mjs';
 const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
 const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
 const sum = (l) => l.reduce((s, v) => s + v, 0);
-// Classes a < x ≤ b.
-const classOf = (edges, v) =>
-  edges.findIndex((e, i) => i + 1 < edges.length && v > e && v <= edges[i + 1]);
+const count = (a, b) => data.socks.filter((v) => v >= a && v <= b).length;
 
 test('the lab follows the lab rules', () => {
   assert.deepEqual(labProblems(html), []);
   assert.ok(html.length < 300 * 1024);
 });
 
-test('each flight goes in exactly one class, boundaries by the ≤ sign', () => {
-  const { edges, flights, freq } = data.sort;
-  const counts = [0, 0, 0];
-  for (const v of flights) counts[classOf(edges, v)] += 1;
-  assert.deepEqual(counts, freq);
-  assert.deepEqual(freq, [4, 4, 3]);
-  assert.equal(classOf(edges, 10), 0);
-  assert.equal(classOf(edges, 15), 1);
+test('step 1: fifteen friends, no pile higher than 2, and a tallest class 5 to 9', () => {
+  assert.equal(data.socks.length, 15);
+  assert.equal(Math.max(...data.socks.map((v) => count(v, v))), 2);
+  assert.ok(data.socks.every((v) => v >= 0 && v <= 14));
+  assert.deepEqual([count(0, 4), count(5, 9), count(10, 14)], [4, 7, 4]);
+  for (const w of data.widths) assert.equal(15 % w, 0);
 });
 
-test('the built diagram and the read answers', () => {
-  assert.equal(sum(data.build.freq), 24);
-  assert.equal(data.build.total, 24);
-  // The table beside the diagram says the same as the data.
-  const rows = [...html.matchAll(/<td>(\d+) &lt; <i>t<\/i> ≤ (\d+)<\/td>\s*<td>(\d+)<\/td>/g)];
-  assert.deepEqual(
-    rows.map((m) => [Number(m[1]), Number(m[2]), Number(m[3])]),
-    data.build.freq.map((f, i) => [data.build.edges[i], data.build.edges[i + 1], f]),
-  );
-  assert.ok(Math.max(...data.build.freq) <= data.build.max);
-  const r = data.read;
-  assert.deepEqual(
-    r.questions.map((q) => q.ans),
-    [r.cats[r.freq.indexOf(Math.max(...r.freq))], r.freq[2] + r.freq[3], sum(r.freq)],
-  );
-  assert.deepEqual(
-    r.questions.map((q) => q.ans),
-    ['6–8', 14, 27],
-  );
-  for (const q of r.questions) assert.equal(q.options.filter((o) => o === q.ans).length, 1);
+test('step 2: shared ends count 19, the right ends count every friend once', () => {
+  const { from, shared, right, wrong } = data.home;
+  const total = (ends) => sum(from.map((a, i) => count(a, ends[i])));
+  assert.equal(total(shared), wrong);
+  assert.equal(wrong, 19);
+  assert.equal(total(right), 15);
+  assert.deepEqual(right, [4, 9, 14]);
+  assert.equal(count(5, 5) + count(10, 10), 19 - 15);
 });
 
-test('the claims about the sack race', () => {
-  const c = data.claims;
-  assert.equal(sum(c.freq), 26);
-  assert.equal(c.freq[0] + c.freq[1], 12); // 20 seconds or less: 10 < t ≤ 15 and 15 < t ≤ 20
-  assert.equal(classOf(c.edges, 12), 0); // the winner can be at 12 seconds, or anywhere in 10 < t ≤ 15
-  assert.equal(classOf(c.edges, 25), 2); // 20 < t ≤ 25, not the 25 < t ≤ 30 bar
-  assert.deepEqual(
-    c.list.map((x) => x.ans),
-    ['true', 'true', 'cant', 'false'],
-  );
+test('step 3 and the first two challenges: the jokes on 20 days', () => {
+  const { freq, days } = data.jokes;
+  assert.equal(sum(freq), days);
+  assert.equal(data.practice.sixOrMore, freq[2] + freq[3]);
+  assert.equal(data.practice.sixOrMore, 9);
+  assert.equal(data.practice.more, freq[1] - freq[3]);
+  assert.equal(data.practice.more, 5);
 });
 
-test('counted data have gaps, measured data touch', () => {
+test('the claims and the month', () => {
   assert.deepEqual(
-    data.gaps.map((g) => g.counted),
-    [true, false, true, false],
+    data.practice.claims.map((c) => c.ans),
+    ['true', 'false', 'cant'],
   );
-  for (const g of data.gaps) assert.equal(sum(g.freq), 20);
+  const days = { January: [31], February: [28, 29], March: [31], April: [30] };
+  const { freq, options, ans } = data.practice.month;
+  assert.deepEqual(
+    options.filter((m) => days[m].includes(sum(freq))),
+    [ans],
+  );
 });
 
 test('the lab reports progress over its seven tasks', () => {
-  assert.match(
-    html,
-    /var TASKS = \['sort', 'build', 'read0', 'read1', 'read2', 'claims', 'gaps'\];/,
-  );
-  assert.match(html, /Kit\.progress\(doneCount\(\), TOTAL\)/);
+  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
+  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
 });

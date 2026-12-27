@@ -12,8 +12,8 @@ One-topic lesson L8-16.1a (docs/adr/0112): Group counted data in equal classes, 
   checked in `video-rich/lib/data.js`. Script, drawings and animation are our own work; fonts Jost
   and Inter (SIL Open Font License 1.1) from npm; the voice is one take in the owner's designed
   voice, recorded on his account.
-- Lab: `lab.src.html` (built into `lab.html`), five steps at a school fair: sort paper-plane
-  distances into classes, build the koshari-queue diagram, read the ring toss, judge claims about
-  the sack race, gaps or touching bars. All its data are ours; `lab.test.mjs` works out every answer.
+- Lab: `lab.src.html` (built into `lab.html`), "The lonely socks": push the blocks together until a shape
+  shows, give every number one home, draw the bars from a tally, four challenges, and a tap race. All
+  its data are ours; `lab.test.mjs` works out every answer.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.
