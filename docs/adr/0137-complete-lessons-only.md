@@ -70,3 +70,25 @@ the lesson has video, quiz, notes, lab, then make it appear to kids."
   `lessons.completable` instead of its own copy of the rule, so a quiz handed in after the lesson lost
   its video is graded and does not complete the lesson. When the lesson is whole again, the next saved
   watch or the next quiz completes it, if both parts are done.
+
+## Addendum (review of 27 December, night): the rule has a set form for the read policies (F-3)
+
+- **Why.** The policies of `lessons`, `lesson_videos`, `sections` and `assessments` asked the rule once
+  per row, and one read of the Learn page scans those tables several times: about 1,300 calls of
+  `lesson_missing_parts()`. `live_lesson_ids()`, `live_section_ids()` and `live_exam_section_ids()`
+  answer for the whole catalogue in 1 to 4 ms, once per place in the statement that needs them.
+- **What a lesson has is written once,** in the view `v_lesson_state`. `lesson_is_published()` and
+  `lesson_missing_parts()` read it for one lesson, the set functions for all.
+- **How it is put together has two forms, on purpose.** A per-id helper is still asked about one lesson
+  or chapter (`can_access_lesson()`, `chapter_exam_bests()`, the notifications), and computing the set
+  there would cost more. pgTAP 359 is what keeps the two forms one rule: over a catalogue with every
+  case, switch on and off, each set must hold exactly the ids its per-id function says yes to. Change
+  one form and it fails until the other follows.
+- **They tell nobody more.** A per-id helper answers about an id the caller already has; a set names ids.
+  So the three `live_` functions give nothing to a session that is not strong, and to a kid or a parent
+  only what the tables show them. `complete_lesson_ids()` also names lessons of unpublished chapters:
+  only the owner may call it. `v_completable_lessons` therefore asks the live set first and
+  `lesson_is_complete()` for the rest, which is the same answer: while the switch is on, a live lesson
+  is a complete one.
+- **The cost.** A read of one lesson by its id pays for the set: about 2 ms became about 8 ms on a
+  catalogue of 282 live lessons, and 1 ms became 1 to 2 ms with today's 40.

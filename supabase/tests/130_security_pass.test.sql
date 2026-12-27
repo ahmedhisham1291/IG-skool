@@ -32,6 +32,7 @@ select set_eq(
     'chapter_exam_bests(p_kids uuid[])', 'chapter_grades(p_kids uuid[], p_subject uuid)',
     'completable(l lessons)', 'missing_parts(l lessons)', 'complete_lessons_only()',
     'lesson_is_complete(p_lesson uuid)', 'section_exam_is_live(p_section uuid)',
+    'live_lesson_ids()', 'live_section_ids()', 'live_exam_section_ids()',
     'fresh_question_assessments()',
     'section_is_live(section uuid)', 'kid_unit_test_progress(p_kid uuid, p_subject uuid)',
     'kid_subject_progress(p_kid uuid)', 'kid_time_spent(p_kid uuid)',
