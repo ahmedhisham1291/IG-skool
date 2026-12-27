@@ -20,6 +20,7 @@ import type {
   Consent,
   GuardOutcome,
   GuardRequest,
+  KidAppMetadata,
   KidCodeMatch,
   KidSession,
   NewKidRecord,
@@ -213,8 +214,27 @@ export class FakeWorld implements Store, AuthAdmin {
     const value = this.settings.get('consent.guardian') as { version?: string } | undefined;
     return Promise.resolve(value?.version ?? null);
   }
-  recordNewKid(kid: NewKidRecord) {
-    const profile = this.profiles.get(kid.kid_id)!;
+  findNewKid({ new_kid, ...kid }: KidAppMetadata, since: Date) {
+    const recordedBy = new_kid.by === kid.parent_id ? null : new_kid.by;
+    const consent = this.consents.find((c) => {
+      const p = this.profiles.get(c.kid_id ?? '');
+      return (
+        p?.role === 'kid' &&
+        p.username === kid.username &&
+        p.display_name === kid.display_name &&
+        p.parent_id === kid.parent_id &&
+        p.school_year === new_kid.school_year &&
+        c.parent_id === kid.parent_id &&
+        c.text_version === new_kid.consent_text_version &&
+        c.recorded_by === recordedBy &&
+        c.accepted_at >= since.toISOString()
+      );
+    });
+    return Promise.resolve(consent?.kid_id ? { id: consent.kid_id } : null);
+  }
+  /** record_new_kid(), which the database calls while Auth makes the user (createUser). */
+  recordNewKid(kidId: string, kid: NewKidRecord) {
+    const profile = this.profiles.get(kidId)!;
     const parent_id = profile.parent_id!;
     const own = parent_id === kid.by;
     profile.school_year = kid.school_year;
@@ -222,7 +242,7 @@ export class FakeWorld implements Store, AuthAdmin {
       id: newId(),
       accepted_at: this.clock.toISOString(),
       parent_id,
-      kid_id: kid.kid_id,
+      kid_id: kidId,
       text_version: kid.consent_text_version,
       method: own ? 'parent' : 'admin',
       recorded_by: own ? null : kid.by,
@@ -231,14 +251,14 @@ export class FakeWorld implements Store, AuthAdmin {
       actor_id: kid.by,
       action: own ? 'kid.create' : 'kid.create_for_parent',
       entity: 'profiles',
-      entity_id: kid.kid_id,
+      entity_id: kidId,
       data: {
         consent_text_version: kid.consent_text_version,
         school_year: kid.school_year,
         ...(own ? {} : { parent_id }),
       },
     });
-    if (!own) this.events.push({ kind: 'kid_added', entity_id: kid.kid_id });
+    if (!own) this.events.push({ kind: 'kid_added', entity_id: kidId });
     return Promise.resolve();
   }
   getKidSession(kidId: string) {
@@ -384,17 +404,20 @@ export class FakeWorld implements Store, AuthAdmin {
   }
 
   // AuthAdmin
-  createUser(user: NewAuthUser) {
-    if ([...this.emails.values()].includes(user.email)) return Promise.resolve(null);
-    const m = user.appMetadata;
+  /** recompute_family_access(), the last step of a new kid in a parent's family. */
+  settleFamily: (parentId: string) => Promise<unknown> = () => Promise.resolve();
+  /** One transaction, as in the database: the kid with its consent and all, or nothing. */
+  async createUser(user: NewAuthUser): Promise<{ id: string } | null> {
+    if ([...this.emails.values()].includes(user.email)) return null;
+    const { new_kid, ...m } = user.appMetadata;
     // The family kid limit of check_family_kid_limit(): Auth answers a database error.
     const siblings = [...this.profiles.values()].filter(
-      (p) => p.role === 'kid' && m.role === 'kid' && p.parent_id === m.parent_id,
+      (p) => p.role === 'kid' && p.parent_id === m.parent_id,
     );
-    const limited = this.profiles.get(m.parent_id ?? '')?.role !== 'admin';
+    const limited = this.profiles.get(m.parent_id)?.role !== 'admin';
     const max = this.settings.get('family.max_kids');
     if (limited && siblings.length >= (typeof max === 'number' ? max : MAX_KIDS_PER_FAMILY)) {
-      return Promise.reject(new Error('Database error creating new user'));
+      throw new Error('Database error creating new user');
     }
     this.created.push({ ...user });
     const id = newId();
@@ -402,13 +425,23 @@ export class FakeWorld implements Store, AuthAdmin {
     this.appMetadata.set(id, { ...m });
     this.profiles.set(id, {
       id,
-      role: (m.role ?? 'parent') as Role,
-      display_name: m.display_name ?? null,
-      username: m.username ?? null,
-      parent_id: m.parent_id ?? null,
+      role: m.role,
+      display_name: m.display_name,
+      username: m.username,
+      parent_id: m.parent_id,
       deactivated_at: null,
     });
-    return Promise.resolve({ id });
+    try {
+      await this.recordNewKid(id, new_kid);
+      if (limited) await this.settleFamily(m.parent_id);
+    } catch (error) {
+      for (const rows of [this.emails, this.appMetadata, this.profiles]) rows.delete(id);
+      this.consents = this.consents.filter((c) => c.kid_id !== id);
+      this.auditLog = this.auditLog.filter((e) => e.entity_id !== id);
+      this.events = this.events.filter((e) => e.entity_id !== id);
+      throw error;
+    }
+    return { id };
   }
   /** As Auth does: a confirmed address is refused; an unconfirmed one is invited again. */
   inviteUser(email: string, displayName: string) {
@@ -538,6 +571,7 @@ export function setup(
   });
   const learning = new FakeLearning(() => new Date(world.clock));
   const billing = new FakeBilling(world);
+  world.settleFamily = (parentId) => billing.recomputeFamily(parentId);
   const webBilling = new FakeWebBilling(world);
   const provider = new MockWebPaymentProvider(MOCK_PROVIDER_SECRET, () => new Date(world.clock));
   const whatsapp = new MockCodeSender('246810');

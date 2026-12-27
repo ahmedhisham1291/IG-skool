@@ -32,12 +32,20 @@ export interface Consent {
   recorded_by: string | null;
 }
 
-/** A new kid account as record_new_kid() completes it; `by` is the parent or an admin. */
+/** What record_new_kid() stores with a new kid; `by` is the parent or an admin. */
 export interface NewKidRecord {
-  kid_id: string;
   by: string;
   school_year: number;
   consent_text_version: string;
+}
+
+/** The app_metadata a kid account is made with; the database takes `new_kid` out again. */
+export interface KidAppMetadata {
+  role: 'kid';
+  username: string;
+  parent_id: string;
+  display_name: string;
+  new_kid: NewKidRecord;
 }
 
 export interface KidSession {
@@ -107,9 +115,8 @@ export interface Store {
 
   /** The version of the current guardian consent text (`consent.guardian`), or null if unset. */
   currentConsentVersion(): Promise<string | null>;
-  /** One recorded by an admin also raises the parent's `kid_added` notification (a trigger). */
-  /** record_new_kid(): the year, the consent, the audit row and, from an admin, the notice. */
-  recordNewKid(kid: NewKidRecord): Promise<void>;
+  /** The kid this very request made at or after `since`, with its consent; null when none. */
+  findNewKid(kid: KidAppMetadata, since: Date): Promise<{ id: string } | null>;
 
   getKidSession(kidId: string): Promise<KidSession | null>;
   upsertKidSession(session: KidSession): Promise<void>;
@@ -164,13 +171,17 @@ export type SessionStrength = 'strong' | 'weak' | null;
 /** A confirmed user without a password: kids never have one (adr 0025). */
 export interface NewAuthUser {
   email: string;
-  appMetadata: Record<string, string>;
+  appMetadata: KidAppMetadata;
 }
 
 export type SetPasswordResult = 'ok' | 'weak' | 'leaked' | 'same';
 
 export interface AuthAdmin {
-  /** Creates a confirmed user. Null when the email is taken. */
+  /**
+   * Creates a confirmed kid. One transaction in the database makes the user, the profile, the
+   * consent, the audit row, an admin's notice to the parent and the family's paid places, or
+   * nothing (finish_new_kid(), adr 0130). Null when the email is taken.
+   */
   createUser(user: NewAuthUser): Promise<{ id: string } | null>;
   /** Invites a user by email. Null when the email is taken. */
   inviteUser(

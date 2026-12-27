@@ -49,14 +49,15 @@ Deno.test('an admin adds a parent and a kid, and both accounts work', async () =
 
   // Before the parent has signed in: the kid is active at once.
   const username = unique('adminadds');
-  const added = await callFn(boss.client, 'admin-create-kid', {
+  const request = {
     parent_id: parentId,
     first_name: 'Omar',
     username,
     school_year: 8,
     consent_text_version: await consentVersion(boss),
     parent_agreed: true,
-  });
+  };
+  const added = await callFn(boss.client, 'admin-create-kid', request);
   assert.equal(added.status, 200, JSON.stringify(added.body));
   const kidId = String((added.body.data?.kid as { id: string }).id);
   assert.equal(
@@ -66,6 +67,19 @@ Deno.test('an admin adds a parent and a kid, and both accounts work', async () =
     ),
     'admin true true',
   );
+
+  // The kid and the consent are one transaction of Auth; the kid's tokens never name the admin.
+  assert.equal(
+    await sql(
+      `select (p.created_at = c.accepted_at)::text || ' ' || (u.raw_app_meta_data ? 'new_kid')::text
+       from auth.users u join public.profiles p on p.id = u.id
+       join public.consents c on c.kid_id = p.id where u.id = '${kidId}'`,
+    ),
+    'true false',
+  );
+  // The same request again, as after a lost answer: the same kid.
+  const repeated = await callFn(boss.client, 'admin-create-kid', request);
+  assert.deepEqual([repeated.status, repeated.body], [200, added.body]);
 
   const code = await callFn(boss.client, 'device-code', { kid_id: kidId });
   assert.equal(code.status, 200, JSON.stringify(code.body));

@@ -8,9 +8,9 @@ import type {
   GuardOutcome,
   GuardRequest,
   InviteTarget,
+  KidAppMetadata,
   KidCodeMatch,
   KidSession,
-  NewKidRecord,
   KidSignInRecord,
   NewAuthUser,
   Profile,
@@ -118,14 +118,24 @@ export class SupabaseStore implements Store {
     return parsed.success ? parsed.data.version : null;
   }
 
-  async recordNewKid(kid: NewKidRecord): Promise<void> {
-    const res = await this.db.rpc('record_new_kid', {
-      p_kid: kid.kid_id,
-      p_by: kid.by,
-      p_school_year: kid.school_year,
-      p_version: kid.consent_text_version,
-    });
-    check(res, 'record_new_kid');
+  async findNewKid(kid: KidAppMetadata, since: Date): Promise<{ id: string } | null> {
+    const { by, school_year, consent_text_version } = kid.new_kid;
+    const query = this.db
+      .from('consents')
+      .select('kid:profiles!consents_kid_id_fkey!inner(id)')
+      .eq('parent_id', kid.parent_id)
+      .eq('text_version', consent_text_version)
+      .gte('accepted_at', since.toISOString())
+      .eq('kid.role', kid.role)
+      .eq('kid.parent_id', kid.parent_id)
+      .eq('kid.username', kid.username)
+      .eq('kid.display_name', kid.display_name)
+      .eq('kid.school_year', school_year);
+    const res = await (
+      by === kid.parent_id ? query.is('recorded_by', null) : query.eq('recorded_by', by)
+    ).limit(1);
+    const rows = (check(res, 'consents.new_kid') ?? []) as unknown as { kid: { id: string } }[];
+    return rows[0]?.kid ?? null;
   }
 
   async getKidSession(kidId: string): Promise<KidSession | null> {

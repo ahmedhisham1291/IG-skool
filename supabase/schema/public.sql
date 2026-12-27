@@ -2271,6 +2271,41 @@ $$;
 ALTER FUNCTION "public"."find_parent_by_phone"("p_phone" "text") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."finish_new_kid"("p_kid" "uuid", "p_details" "jsonb") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_by uuid := (p_details ->> 'by')::uuid;
+  v_year integer := (p_details ->> 'school_year')::integer;
+  v_version text := p_details ->> 'consent_text_version';
+  v_parent uuid;
+begin
+  if v_by is null or v_year is null or v_version is null then
+    raise exception 'a new kid needs who adds it, a school year and a consent' using errcode = '22023';
+  end if;
+  perform public.record_new_kid(p_kid, v_by, v_year, v_version);
+  -- An admin's own kids have no paid places (adr 0130).
+  select p.id into v_parent from public.profiles k
+  join public.profiles p on p.id = k.parent_id and p.role = 'parent'
+  where k.id = p_kid;
+  if found then
+    perform public.recompute_family_access(v_parent);
+  end if;
+  -- app_metadata is copied into the kid's access tokens, and the parent is not told which admin
+  -- recorded a consent: the details do not stay.
+  update auth.users u set raw_app_meta_data = u.raw_app_meta_data - 'new_kid' where u.id = p_kid;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."finish_new_kid"("p_kid" "uuid", "p_details" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."finish_new_kid"("p_kid" "uuid", "p_details" "jsonb") IS 'The triggers on auth.users: stores the consent and the rest of a new kid in the transaction that makes it (adr 0130).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."fresh_question_assessments"() RETURNS TABLE("assessment_id" "uuid")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -2465,6 +2500,9 @@ begin
     meta ->> 'username',
     (meta ->> 'parent_id')::uuid
   );
+  if meta ? 'new_kid' then
+    perform public.finish_new_kid(new.id, meta -> 'new_kid');
+  end if;
   return new;
 end;
 $$;
@@ -2489,6 +2527,9 @@ begin
       parent_id = coalesce((meta ->> 'parent_id')::uuid, p.parent_id),
       display_name = coalesce(left(meta ->> 'display_name', 80), p.display_name)
   where p.id = new.id;
+  if meta ? 'new_kid' then
+    perform public.finish_new_kid(new.id, meta -> 'new_kid');
+  end if;
   return new;
 end;
 $$;
@@ -9412,6 +9453,10 @@ GRANT ALL ON FUNCTION "public"."find_kid_code"("p_hash" "text") TO "service_role
 
 REVOKE ALL ON FUNCTION "public"."find_parent_by_phone"("p_phone" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."find_parent_by_phone"("p_phone" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."finish_new_kid"("p_kid" "uuid", "p_details" "jsonb") FROM PUBLIC;
 
 
 

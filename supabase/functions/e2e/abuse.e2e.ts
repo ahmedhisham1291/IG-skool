@@ -366,14 +366,22 @@ Deno.test('abuse: kid codes sent at once cannot pass the device limit or work tw
 Deno.test('abuse: two create-kid calls at once at the family limit make one kid', async () => {
   const { parent } = await makeKid('limit');
   const version = await consentVersion(parent);
-  const add = (name: string) =>
+  const addAs = (username: string) =>
     callFn(parent.client, 'create-kid', {
       first_name: 'Omar',
-      username: unique(name),
+      username,
       school_year: 7,
       consent_text_version: version,
     });
-  for (let i = 0; i < 8; i++) assert.equal((await add(`fill${i}`)).status, 200);
+  const add = (name: string) => addAs(unique(name));
+  for (let i = 0; i < 7; i++) assert.equal((await add(`fill${i}`)).status, 200);
+  // The same request twice at once and once more (a double tap, a lost answer): one kid.
+  const twice = unique('twice');
+  const same = [...(await Promise.all([addAs(twice), addAs(twice)])), await addAs(twice)];
+  assert.deepEqual(
+    same.map((r) => [r.status, r.body]),
+    same.map(() => [200, same[0]?.body]),
+  );
   const both = await Promise.all([add('race_a'), add('race_b')]);
   assert.deepEqual(both.map((r) => r.status).sort(), [200, 409]);
   assert.equal(

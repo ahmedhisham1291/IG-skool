@@ -72,17 +72,38 @@ Deno.test('create-kid: needs a school year from 7 to 12', async () => {
   assert.equal(env.world.profiles.size, 8);
 });
 
-Deno.test('create-kid: refuses a taken username, also on a repeated call', async () => {
+Deno.test('create-kid: refuses a taken username', async () => {
   const env = setup();
   assert.equal(
     (await call(spec, env, 'parent1:aal2', { ...body, username: 'kid_three' })).body.error?.code,
     'username_taken',
   );
   assert.equal((await call(spec, env, 'parent1:aal2', body)).status, 200);
-  const again = await call(spec, env, 'parent1:aal2', body);
-  assert.equal(again.status, 409);
-  assert.equal(again.body.error?.code, 'username_taken');
+  // Another kid, or another family, with the username of the new one.
+  for (const [token, other] of [
+    ['parent1:aal2', { first_name: 'Salma' }],
+    ['parent1:aal2', { school_year: 9 }],
+    ['parent2:aal2', {}],
+    ['admin:aal2', {}],
+  ] as const) {
+    const again = await call(spec, env, token, { ...body, ...other });
+    assert.equal(again.status, 409);
+    assert.equal(again.body.error?.code, 'username_taken');
+  }
   assert.equal(env.world.consents.length, 1);
+});
+
+Deno.test('create-kid: the same request again within the hour answers with the kid', async () => {
+  const env = setup();
+  const first = await call(spec, env, 'parent1:aal2', body);
+  env.world.clock = new Date(env.world.clock.getTime() + 59 * 60_000);
+  const again = await call(spec, env, 'parent1:aal2', body);
+  assert.deepEqual([again.status, again.body], [200, first.body]);
+  assert.equal(env.world.created.length, 1);
+  assert.equal(env.world.consents.length, 1);
+  env.world.clock = new Date(env.world.clock.getTime() + 2 * 60_000);
+  const later = await call(spec, env, 'parent1:aal2', body);
+  assert.equal(later.body.error?.code, 'username_taken');
 });
 
 Deno.test('create-kid: makes the auth user without a password, and refuses one', async () => {
@@ -123,7 +144,7 @@ Deno.test('create-kid: caps the kids of a family', async () => {
   assert.equal(res.body.error?.code, 'conflict');
 });
 
-Deno.test('create-kid: removes the kid when the consent cannot be stored', async () => {
+Deno.test('create-kid: makes no kid when the consent cannot be stored', async () => {
   const env = setup();
   env.world.recordNewKid = () => Promise.reject(new Error('db down'));
   const res = await call(spec, env, 'parent1:aal2', body);

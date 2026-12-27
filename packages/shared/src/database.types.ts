@@ -3685,6 +3685,7 @@ export type Database = {
         }[];
       };
       find_parent_by_phone: { Args: { p_phone: string }; Returns: string };
+      finish_new_kid: { Args: { p_details: Json; p_kid: string }; Returns: undefined };
       fresh_question_assessments: {
         Args: Record<PropertyKey, never>;
         Returns: {
