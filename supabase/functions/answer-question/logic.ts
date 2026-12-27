@@ -1,13 +1,14 @@
 // answer-question: a kid answers one question of their open quiz attempt. The answer is marked,
 // stored and returned with the worked solution. The first answer to a question stands: sending
-// it again returns the same result, a different one is refused. The answer to the last question
+// it again, or a different one, returns the stored result and stores nothing, because the reply to
+// the first may have been lost (adr 0050, addendum of 27 December). The answer to the last question
 // closes the attempt as submitted and may complete the lesson (adr 0112); a repeat of it closes a
 // quiz whose close was cut short (adr 0050, addendum of 21 December). An answer that arrives
 // after the attempt was closed is refused, and so is one for a lesson the kid can no longer reach
 // or a quiz an editor has hidden since, with start-attempt's forbidden code (adr 0050, addendum
 // of 20 December).
 import type { z } from 'zod';
-import { type AnswerInput, AppError } from '@ig-skool/shared';
+import { AppError } from '@ig-skool/shared';
 import {
   closeAnsweredQuiz,
   completeByQuiz,
@@ -21,10 +22,6 @@ import { attemptQuestions } from '../_shared/attempt_questions.ts';
 import { withSendableSolutions } from '../_shared/figures.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
-
-function sameAnswer(a: AnswerInput, b: AnswerInput): boolean {
-  return JSON.stringify(a) === JSON.stringify(b);
-}
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'answer-question',
@@ -74,13 +71,11 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       stored = await learning.listAnswers(attempt.id);
     }
     // After a new answer and on a repeat too: a close cut short after the last answer was stored
-    // is done by the phone's repeat of that answer (adr 0050, addendum of 21 December).
+    // is done by the phone's next call for that question (adr 0050, addendum of 21 December).
     current = await closeAnsweredQuiz(learning, current, assessment, questions, stored, now);
     await completeByQuiz(learning, current, assessment, now);
     const mine = stored.find((a) => a.question_id === question.question_id);
     if (!mine) throw new AppError('conflict', 'This attempt is closed.');
-    if (!sameAnswer(mine.answer, body.answer))
-      throw new AppError('conflict', 'This question is already answered.');
     return {
       result: toMarkedAnswer(question, keys, mine),
       attempt: toSummary(current, assessment),

@@ -94,3 +94,20 @@
   pins this. No migration was needed.
 - Not covered here: `submit-attempt` applies `everyAnswered()` on its own and would still close
   such a quiz as `submitted` when the phone sends it; the phone sends it for exams only.
+
+## Addendum, 27 December 2026: another answer to an answered question returns the stored result (review F-2)
+
+- **The gap.** On a weak network the server stored and marked answer A, but the reply never reached
+  the phone. The choices opened again with a network error, the kid picked B, and `answer-question`
+  refused it with `conflict` ("already answered", adr 0007). The phone had no result to show and so
+  no Next button: only choosing A again or leaving the quiz helped. On the last question the quiz
+  was already closed and graded, and the kid never saw the result.
+- **The rule.** The first answer still stands. A later call for the same question, with the same
+  answer or another, stores and marks nothing and returns the stored result: the first answer, its
+  marking and the worked solution. The phone draws the answer in the result, not the kid's draft.
+  Such a call also closes a quiz whose close was cut short, as in the addendum of 21 December.
+- **It tells the kid nothing new.** `start-attempt` already returns, for a quiz in progress, every
+  answered question with the stored answer, its marking, the right choice and the worked solution
+  (`toMarkedAnswer()`, the same function). The checks before it are unchanged: the kid's own
+  attempt, a published quiz and a lesson the kid may finish.
+- **Still `conflict`.** An answer to a question without a stored answer, once the attempt is closed.

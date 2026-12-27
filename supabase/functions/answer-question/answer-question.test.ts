@@ -54,18 +54,26 @@ Deno.test('answer-question: marks, stores and returns the worked solution', asyn
 });
 
 Deno.test(
-  'answer-question: a repeated answer returns the same result; another is refused',
+  'answer-question: a repeated answer, the same or another, returns the first result',
   async () => {
     const env = setup();
     const { attempt } = await start(env, LEARN.quiz1);
-    const first = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
-    const again = await answer(env, attempt.id, LEARN.qMcq, { choice: ' b ' });
+    const first = await answer(env, attempt.id, LEARN.qMcq, { choice: 'a' });
+    const again = await answer(env, attempt.id, LEARN.qMcq, { choice: ' a ' });
     assert.deepEqual(again.body, first.body);
-    const changed = await answer(env, attempt.id, LEARN.qMcq, { choice: 'a' });
-    assert.equal(changed.status, 409);
-    assert.equal(changed.body.error?.code, 'conflict');
-    assert.equal(env.learning.answers.length, 1);
-    assert.equal(env.learning.attempts[0]?.score, 1);
+    const before = structuredClone(env.learning.answers);
+    // The reply to the first answer was lost and the kid chose again, the right one this time
+    // (adr 0050, addendum of 27 December): the first answer stands, with its own marking.
+    const changed = await answer(env, attempt.id, LEARN.qMcq, { choice: 'b' });
+    assert.equal(changed.status, 200, JSON.stringify(changed.body));
+    assert.deepEqual(changed.body, first.body);
+    const data = answerQuestionResponse.parse(changed.body.data);
+    assert.deepEqual(data.result.answer, { choice: 'a' });
+    assert.equal(data.result.is_correct, false);
+    assert.equal(data.result.marks_awarded, 0);
+    assert.equal(data.answered_count, 1);
+    assert.deepEqual(env.learning.answers, before, 'nothing new is stored or marked');
+    assert.equal(env.learning.attempts[0]?.score, 0);
   },
 );
 

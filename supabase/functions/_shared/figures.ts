@@ -1,5 +1,5 @@
 // Question figures on their way out (docs/adr/0135): only drawn forms, only while the switch
-// `feature.question_figures` is on, and the solution's figure only beside the worked solution.
+// `feature.question_figures` is on (a notice stands in for each while it is off), and the solution's figure only beside the worked solution.
 import { type ClientFigure, readDrawnFigure, UNKNOWN_FIGURE } from '@ig-skool/shared';
 import type { Ctx } from './handler.ts';
 import type { AssessmentQuestion, QuestionKey } from './learning_ports.ts';
@@ -27,8 +27,10 @@ type FigureCtx = Pick<Ctx, 'log' | 'steps'>;
 const isSet = (stored: unknown) => stored !== null && stored !== undefined;
 
 /**
- * Takes the figures off while the switch is off, and logs each stored one that no app can draw, by
- * its question's id alone. Rows without a figure cost no read of the switch.
+ * Puts the notice of a missing picture in place of each stored figure while the switch is off, so
+ * that no question speaks of a picture the kid is not told about. While it is on, logs each stored
+ * one that no app can draw, by its question's id alone. Rows without a figure cost no read of the
+ * switch.
  */
 async function sendable<R extends { question_id: string }>(
   ctx: FigureCtx,
@@ -38,7 +40,7 @@ async function sendable<R extends { question_id: string }>(
 ): Promise<R[]> {
   if (!rows.some((r) => isSet(r[column]))) return [...rows];
   if (!(await ctx.steps.featureOn('question_figures')))
-    return rows.map((r) => ({ ...r, [column]: undefined }));
+    return rows.map((r) => (isSet(r[column]) ? { ...r, [column]: UNKNOWN_FIGURE } : r));
   for (const r of rows)
     if (isSet(r[column]) && !readDrawnFigure(r[column]))
       ctx.log.error(event, { question: r.question_id });

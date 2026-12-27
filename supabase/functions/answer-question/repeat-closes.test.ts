@@ -41,6 +41,29 @@ Deno.test(
   },
 );
 
+Deno.test(
+  'answer-question: another answer to the last question closes the quiz too, and the first stands',
+  async () => {
+    const env = setup();
+    env.learning.videos.delete(LEARN.lesson1);
+    const { id, counter } = await stuckQuiz(env);
+    const before = structuredClone(env.learning.answers);
+
+    const changed = await answer(env, id, LEARN.qNum, { text: '7' });
+    assert.equal(changed.status, 200, JSON.stringify(changed.body));
+    const data = answerQuestionResponse.parse(changed.body.data);
+    assert.deepEqual(data.result.answer, RIGHT[LEARN.qNum]);
+    assert.equal(data.result.is_correct, true);
+    assert.equal(data.result.marks_awarded, 2);
+    assert.equal(data.attempt.status, 'submitted');
+    assert.equal(data.attempt.score, 3);
+    assert.equal(data.answered_count, 2);
+    assert.equal(counter.closes, 1);
+    assert.deepEqual(env.learning.answers, before, 'nothing new is stored or marked');
+    assert.equal(progressOf(env)?.completed_at, env.world.clock.toISOString());
+  },
+);
+
 Deno.test('answer-question: a repeat while questions are unanswered closes nothing', async () => {
   const env = setup();
   env.learning.videos.delete(LEARN.lesson1);

@@ -231,34 +231,76 @@ Deno.test("figures: an author's form in the row never leaves, in either column",
 });
 
 Deno.test(
-  'figures: while the switch is off no function sends one, in a quiz or an exam',
+  'figures: while the switch is off a notice stands in for each one, in a quiz or an exam',
   async () => {
     const env = world();
     env.world.settings.set('feature.question_figures', false);
-    const none = (value: unknown, where: string) =>
-      assert.doesNotMatch(JSON.stringify(value), /"figure"|solution_figure|"v":1|unknown/, where);
+    // The third question has no picture, so nothing may say that one is missing.
+    for (const id of [LEARN.quiz1, LEARN.exam1])
+      env.learning.links.get(id)!.push({ question_id: LEARN.qMcq, position: 2, marks: 1 });
+    type Sent = { question_id: string; figure?: unknown; solution_figure?: unknown };
+    const pick = (rows: readonly Sent[], id: string) => rows.find((r) => r.question_id === id)!;
+    const notices = (rows: readonly Sent[], where: string) => {
+      assert.equal(rows.length, 3, `${where}: every question is still sent`);
+      for (const id of [TRIANGLE, CUBES])
+        assert.deepEqual(pick(rows, id).figure, UNKNOWN_FIGURE, where);
+      assert.equal('figure' in pick(rows, LEARN.qMcq), false, where);
+    };
+    const undrawn = (value: unknown, where: string) =>
+      assert.doesNotMatch(JSON.stringify(value), /"v":1|110°|figure_source/, where);
+
     const quiz = await start(env, LEARN.quiz1);
-    none(quiz, 'a new quiz');
-    assert.equal(
-      startAttemptResponse.parse(quiz).questions.length,
-      2,
-      'the questions are still sent',
-    );
-    none((await answer(env, quiz.attempt.id, TRIANGLE, { text: '1' })).body, 'an answer');
-    none(await start(env, LEARN.quiz1), 'a resumed quiz with its solution');
+    undrawn(quiz, 'a new quiz');
+    notices(startAttemptResponse.parse(quiz).questions, 'a new quiz');
+    const triangle = await answer(env, quiz.attempt.id, TRIANGLE, { text: '1' });
+    undrawn(triangle.body, 'an answer');
+    assert.deepEqual(resultOf(triangle).solution_figure, UNKNOWN_FIGURE);
+    const cubes = await answer(env, quiz.attempt.id, CUBES, { text: '5' });
+    assert.equal('solution_figure' in resultOf(cubes), false, 'its solution has no picture');
+    const resumed = await start(env, LEARN.quiz1);
+    undrawn(resumed, 'a resumed quiz');
+    const { questions, answered } = startAttemptResponse.parse(resumed);
+    notices(questions, 'a resumed quiz');
+    assert.deepEqual(pick(answered, TRIANGLE).solution_figure, UNKNOWN_FIGURE);
+    assert.equal('solution_figure' in pick(answered, CUBES), false);
+
     for (let i = 0; i < 2; i++) {
       const exam = await start(env, LEARN.exam1);
-      none(exam, 'an exam');
+      undrawn(exam, 'an exam');
+      notices(startAttemptResponse.parse(exam).questions, 'an exam');
       await submit(env, exam.attempt.id, []);
       const { raw, data } = await reviewed(env, KID1, exam.attempt.id);
-      none(JSON.parse(raw), 'a review');
-      assert.equal(data.solutions_open, i === 1);
+      undrawn(JSON.parse(raw), 'a review');
+      notices(data.questions, 'a review');
+      const open = i === 1;
+      assert.equal(data.solutions_open, open);
+      // The notice for a solution's picture waits for the solution like the picture itself.
+      assert.deepEqual(
+        pick(data.questions, TRIANGLE).solution_figure,
+        open ? UNKNOWN_FIGURE : undefined,
+      );
+      assert.equal('solution_figure' in pick(data.questions, CUBES), false);
     }
+    assert.deepEqual(env.errors, [], 'a switch that is off is no fault of the figure');
     // A missing row reads as off.
     env.world.settings.delete('feature.question_figures');
-    none(await start(env, LEARN.quiz1), 'without the row');
+    const unset = await start(env, LEARN.quiz1);
+    undrawn(unset, 'without the row');
+    notices(startAttemptResponse.parse(unset).questions, 'without the row');
   },
 );
+
+Deno.test('figures: questions without one cost no read of the switch', async () => {
+  const env = setup();
+  const reads: string[] = [];
+  const real = env.steps.featureOn.bind(env.steps);
+  env.steps.featureOn = (name) => {
+    reads.push(name);
+    return real(name);
+  };
+  await start(env, LEARN.quiz1);
+  assert.equal(reads.includes('question_figures'), false);
+});
 
 Deno.test('figures: the wrong role, another family and bad input get no figure', async () => {
   const env = world();
