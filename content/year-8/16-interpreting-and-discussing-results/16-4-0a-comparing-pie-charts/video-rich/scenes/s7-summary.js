@@ -48,7 +48,7 @@
       s += Board.kid(t, 'mohamed', P('present', 'happy', -10), { x: 1600, a: tMo, h: 470, y: 930 });
       s += g(
         W.fadeIn(t, tBr),
-        Draw.box(1470, 700, 1.1) + Draw.box(1470, 645, 1.1) + Draw.box(1470, 590, 1.1),
+        Draw.box(1315, 700, 1.1) + Draw.box(1315, 645, 1.1) + Draw.box(1315, 590, 1.1),
       );
       return s;
     },
