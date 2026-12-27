@@ -1,10 +1,11 @@
 import { CircleAlert, CircleCheck, Info } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Animated, Pressable, StyleSheet } from 'react-native';
+import { AccessibilityInfo, Animated, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
 import { strings } from '../../strings';
 import { colors, elevation, layout, motion, radius, space, type ColorToken } from '../theme';
+import { ErrorDetails, wordsOf, type ErrorWords } from './ErrorDetails';
 import { Icon } from './Icon';
 import { Text } from './Text';
 
@@ -12,13 +13,13 @@ export type ToastTone = 'info' | 'success' | 'danger';
 
 interface ToastItem {
   id: number;
-  message: string;
+  message: ErrorWords;
   tone: ToastTone;
 }
 
 interface ToastState {
   current: ToastItem | null;
-  show: (message: string, tone?: ToastTone) => void;
+  show: (message: ErrorWords, tone?: ToastTone) => void;
   hide: () => void;
 }
 
@@ -32,7 +33,7 @@ export const useToastStore = create<ToastState>((set) => ({
 
 /** Show a short confirmation: "Code sent", "Saved". */
 export const toast = {
-  show: (message: string, tone?: ToastTone) => useToastStore.getState().show(message, tone),
+  show: (message: ErrorWords, tone?: ToastTone) => useToastStore.getState().show(message, tone),
   hide: () => useToastStore.getState().hide(),
 };
 
@@ -41,6 +42,12 @@ const TONE: Record<ToastTone, { icon: typeof Info; color: ColorToken }> = {
   success: { icon: CircleCheck, color: 'successOnInk' },
   danger: { icon: CircleAlert, color: 'dangerOnInk' },
 };
+
+/** The whole toast in one label: a pressable hides the texts inside it from a screen reader. */
+const spoken = (message: ErrorWords): string =>
+  typeof message === 'string'
+    ? message
+    : `${message.message} ${strings.errorNotes.code(message.code)}`;
 
 const VISIBLE_MS = 4000;
 
@@ -53,7 +60,7 @@ export function ToastHost() {
 
   useEffect(() => {
     if (!current) return;
-    AccessibilityInfo.announceForAccessibility(current.message);
+    AccessibilityInfo.announceForAccessibility(spoken(current.message));
     opacity.setValue(0);
     Animated.timing(opacity, {
       toValue: 1,
@@ -74,14 +81,17 @@ export function ToastHost() {
       <Pressable
         onPress={hide}
         accessibilityRole="alert"
-        accessibilityLabel={current.message}
+        accessibilityLabel={spoken(current.message)}
         accessibilityHint={strings.kit.dismiss}
         style={styles.toast}
       >
         <Icon icon={tone.icon} tone={tone.color} size={20} />
-        <Text variant="body" tone="onInk" style={styles.text}>
-          {current.message}
-        </Text>
+        <View style={styles.text}>
+          <Text variant="body" tone="onInk">
+            {wordsOf(current.message)}
+          </Text>
+          <ErrorDetails error={current.message} tone="onInk" />
+        </View>
       </Pressable>
     </Animated.View>
   );

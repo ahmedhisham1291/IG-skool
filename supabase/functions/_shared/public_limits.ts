@@ -2,6 +2,7 @@
 // switch, the bot check, the limits per client address, and answers that take the same time
 // whether or not the number belongs to an account.
 import { AppError } from '@ig-skool/shared';
+import { passHolds } from './captcha.ts';
 import { addressNetwork } from './client_address.ts';
 import type { PublicCtx } from './public_handler.ts';
 import { enforceRateLimit } from './rate_limit.ts';
@@ -34,7 +35,7 @@ export async function countPublicCall(ctx: PublicCtx, name: string): Promise<voi
 
 export async function requireCaptcha(ctx: PublicCtx, token: string | undefined): Promise<void> {
   if (!ctx.captcha) return;
-  if (!token || !(await ctx.captcha.verify(token))) throw new AppError('captcha_failed');
+  if (!token || !(await passHolds(ctx.captcha, token))) throw new AppError('captcha_failed');
 }
 
 /**

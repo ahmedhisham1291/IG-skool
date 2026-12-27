@@ -1,5 +1,4 @@
 import { allowNavigation, captchaConfig, readCaptchaMessage } from '../model/captcha';
-import { reasonFromSupabaseCode, sharedCodeFromSupabase } from '../model/errors';
 import { canOpenSecurity, SECURITY_ROUTES } from '../model/route';
 import { canRemove, changePasswordSchema, hasMethod, type Method } from '../model/security';
 import type { Gate } from '../model/types';
@@ -97,13 +96,5 @@ describe('security', () => {
     expect(canOpenSecurity(weak as Gate)).toBe(false);
     expect(canOpenSecurity({ status: 'signedOut' })).toBe(false);
     expect(SECURITY_ROUTES.security).toBe('/security');
-  });
-
-  it('maps the new Auth answers', () => {
-    expect(sharedCodeFromSupabase('captcha_failed')).toBe('captcha_failed');
-    expect(sharedCodeFromSupabase('weak_password', ['length'])).toBe('password_weak');
-    expect(sharedCodeFromSupabase('weak_password', ['pwned'])).toBe('password_leaked');
-    expect(reasonFromSupabaseCode('current_password_mismatch')).toBe('current_password_wrong');
-    expect(reasonFromSupabaseCode('reauthentication_needed')).toBe('reauthentication_needed');
   });
 });

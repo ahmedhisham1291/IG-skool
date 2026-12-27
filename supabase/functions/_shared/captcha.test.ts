@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { captchaFromEnv, TurnstileVerifier } from './captcha.ts';
+import { AppError } from '@ig-skool/shared';
+import { captchaFromEnv, passHolds, TurnstileVerifier } from './captcha.ts';
+import { isUnexpected, safeFailure } from './log_safe.ts';
 
 function fakeFetch(status: number, body: unknown, seen: URLSearchParams[]): typeof fetch {
   return (_url, init) => {
@@ -34,4 +36,28 @@ Deno.test('captcha: a Cloudflare failure is an error, not a pass', async () => {
 Deno.test('captcha: off while the secret is missing', () => {
   assert.equal(captchaFromEnv(null), null);
   assert.ok(captchaFromEnv({ secretKey: 'a test secret phrase' }) instanceof TurnstileVerifier);
+});
+
+Deno.test('captcha: a wrong secret of ours is our fault, and the log says why', async () => {
+  const answer = { success: false, 'error-codes': ['invalid-input-secret'] };
+  const verifier = new TurnstileVerifier(
+    { secretKey: 'a wrong secret phrase' },
+    fakeFetch(200, answer, []),
+  );
+  const error = await passHolds(verifier, 'pass').catch((e: unknown) => e);
+  assert.ok(error instanceof AppError);
+  assert.equal(error.code, 'captcha_unavailable');
+  assert.ok(isUnexpected(error));
+  assert.deepEqual(safeFailure(error), {
+    name: 'ServiceRefusal',
+    where: 'turnstile.siteverify',
+    status: 200,
+    type: 'invalid_input_secret',
+  });
+});
+
+Deno.test("captcha: a visitor's old pass is refused as that", async () => {
+  const answer = { success: false, 'error-codes': ['timeout-or-duplicate'] };
+  const verifier = new TurnstileVerifier({ secretKey: 'a phrase' }, fakeFetch(200, answer, []));
+  assert.equal(await passHolds(verifier, 'pass'), false);
 });

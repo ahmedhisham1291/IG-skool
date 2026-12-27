@@ -1,15 +1,15 @@
 'use client';
 
-// Run a content action from a client component: pending state, a toast for the outcome, and
-// unknown failures to the logger. A dropped connection becomes a `network` failure.
+// Run a content action from a client component: pending state, and a toast for the outcome with
+// the code of a failure. A dropped connection becomes a `network` failure.
 
 import { useCallback } from 'react';
 
-import { logger } from '@/lib/logger';
+import { codeOfThrow } from '@/lib/errors';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { useToast } from '@/ui/toast';
-import { failed, failureMessage, type ContentResult } from '../model/result';
+import { failed, showFailed, type ContentResult } from '../model/result';
 
 interface Options<T> {
   /** The toast on success; none when left out. */
@@ -19,7 +19,7 @@ interface Options<T> {
   exclusive?: boolean;
 }
 
-const onThrow = () => failed('network');
+const onThrow = (error: unknown) => failed(codeOfThrow(error));
 
 export function useContentAction<I, T>(
   action: (input: I) => Promise<ContentResult<T>>,
@@ -39,12 +39,11 @@ export function useContentAction<I, T>(
         }
         onDone?.(result.data);
       } else {
-        if (result.failure === 'internal') {
-          logger.error('Content action failed', { reason: result.failure });
-        }
+        const { message, code } = showFailed(result);
         toast({
           title: strings.content.toasts.failed,
-          description: failureMessage(result.failure),
+          description: message,
+          code,
           tone: 'error',
         });
       }

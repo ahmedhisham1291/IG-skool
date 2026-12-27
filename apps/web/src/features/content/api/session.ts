@@ -2,11 +2,9 @@
 // Not a server action itself: only the actions in this folder call it.
 import 'server-only';
 
-import { isAppError } from '@ig-skool/shared';
-
 import { getCurrentStaff } from '@/lib/access';
 import { createSupabaseServerClient, type ServerSupabase } from '@/lib/supabase/server';
-import { failed, type ContentFailure } from '../model/result';
+import { failedBy, failed, type ContentFailure } from '../model/result';
 
 type Session = { ok: true; supabase: ServerSupabase } | { ok: false; failure: ContentFailure };
 
@@ -16,7 +14,7 @@ async function sessionOf(allowed: readonly string[]): Promise<Session> {
     if (!staff || !allowed.includes(staff.role)) return failed('forbidden');
     return { ok: true, supabase: await createSupabaseServerClient() };
   } catch (error) {
-    return failed(isAppError(error) ? error.code : 'internal');
+    return failedBy(error);
   }
 }
 

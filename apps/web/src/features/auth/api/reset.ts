@@ -16,6 +16,7 @@ import {
   type ResetCodeInput,
   type ResetRequestInput,
 } from '../model/schemas';
+import { fault } from './failure-from';
 import { authClient } from './server-client';
 import { emailCodeCheck, emailCodeStart } from './steps';
 import { webRole } from './web-role';
@@ -27,7 +28,7 @@ export async function requestPasswordReset(input: ResetRequestInput): Promise<Au
   const { email, captchaToken } = parsed.data;
   if (env.turnstile && !captchaToken) return fail('captcha_failed');
   const supabase = await authClient();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
 
   return emailCodeStart(supabase, 'reset', email, captchaToken);
 }
@@ -38,7 +39,7 @@ export async function verifyResetCode(input: ResetCodeInput): Promise<AuthResult
   if (!parsed.success) return fail('code_wrong');
   if (env.turnstile && !parsed.data.captchaToken) return fail('captcha_failed');
   const supabase = await authClient();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
 
   const proven = await emailCodeCheck(supabase, 'reset', parsed.data);
   if (!proven.ok) return proven;

@@ -11,11 +11,11 @@ import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useFeature } from '@/lib/featureSwitches';
 import { StyleSheet, View } from 'react-native';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { Screen, Segmented, Slot, hasSlot, space, toast } from '@/ui';
+import { Screen, Segmented, Slot, hasSlot, space, toast, type ErrorWords } from '@/ui';
 import { KidConsent } from '../components/KidConsent';
 import { KidGate } from '../components/KidGate';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
@@ -58,7 +58,7 @@ export interface KidViewProps {
   /** The signed-in device section (KidDevice). */
   device: ReactNode;
   removing: boolean;
-  removeError: string | null;
+  removeError: ErrorWords | null;
   onBack: () => void;
   /** Open the remove confirmation at once (gallery). */
   confirmOpen?: boolean;
@@ -147,7 +147,7 @@ function KidDeviceSection({ kidId, name }: { kidId: string; name: string }) {
         })
       }
       signingOut={signOut.isPending}
-      error={signOut.error ? userMessage(signOut.error) : null}
+      error={signOut.error ? showError(signOut.error) : null}
     />
   );
 }
@@ -183,7 +183,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
           onEdit={() => router.push(familyRoutes.edit(kidId))}
           device={<KidDeviceSection kidId={kidId} name={kidName(kid)} />}
           removing={remove.isPending}
-          removeError={remove.error ? userMessage(remove.error) : null}
+          removeError={remove.error ? showError(remove.error) : null}
           onRemove={() =>
             remove.mutate(undefined, {
               onSuccess: () => {

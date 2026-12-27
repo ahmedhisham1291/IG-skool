@@ -11,6 +11,7 @@
 // case it was. The code and the tokens are never logged.
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
+import { passHolds } from '../_shared/captcha.ts';
 import { addressNetwork } from '../_shared/client_address.ts';
 import { deviceKey, kidCodeHash } from '../_shared/codes.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
@@ -57,7 +58,7 @@ function wrongClaims(ctx: PublicCtx, device: string): Claim[] {
 
 async function requireTurnstile(ctx: PublicCtx, token: string | undefined): Promise<void> {
   if (!ctx.captcha) return;
-  if (!token || !(await ctx.captcha.verify(token))) throw new AppError('captcha_failed');
+  if (!token || !(await passHolds(ctx.captcha, token))) throw new AppError('captcha_failed');
 }
 
 /** Takes one wrong-code slot of each limit before the lookup; refuses when one is used up. */

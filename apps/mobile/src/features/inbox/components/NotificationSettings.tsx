@@ -3,7 +3,16 @@ import type { NotificationPrefs } from '@ig-skool/shared';
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { StyleSheet, View } from 'react-native';
-import { Button, ErrorState, Notice, SkeletonRow, Switch, Text, space } from '@/ui';
+import {
+  Button,
+  ErrorState,
+  Notice,
+  SkeletonRow,
+  Switch,
+  Text,
+  space,
+  type ErrorWords,
+} from '@/ui';
 import { pushSetting, type PushPermission } from '../model/permission';
 import { SettingRow } from './SettingRow';
 
@@ -20,7 +29,7 @@ export interface NotificationSettingsViewProps {
   onOpenSettings: () => void;
   onRetry: () => void;
   /** A save failed: the switch is back where it was. */
-  error: string | null;
+  error: ErrorWords | null;
 }
 
 function pushSubtitle(permission: PushPermission, wanted: boolean): string | undefined {

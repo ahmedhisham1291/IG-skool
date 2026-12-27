@@ -1,7 +1,7 @@
 // The notification preferences wired to the server and the phone; used in the parent's
 // Settings and in the Me tab of kids and teachers. A row whose feature switch is off is hidden,
 // and the whole section when no row is left.
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { useFeature } from '@/lib/featureSwitches';
 import { toViewState } from '@/lib/viewState';
 import { pushDevice } from '../api/device';
@@ -30,7 +30,7 @@ function Section(props: { role: InboxRole; showPush: boolean; showWeeklyEmail: b
       prefs={toViewState(prefs)}
       showPush={props.showPush}
       showWeeklyEmail={props.showWeeklyEmail}
-      error={save.error ? userMessage(save.error) : null}
+      error={save.error ? showError(save.error) : null}
       onRetry={() => void prefs.refetch()}
       onOpenSettings={() => void pushDevice.openSettings()}
       onWeeklyEmail={(value) => save.mutate({ p_weekly_email: value })}

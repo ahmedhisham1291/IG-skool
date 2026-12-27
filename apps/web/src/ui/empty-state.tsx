@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Arc } from './arc';
 import { Button } from './button';
+import { ErrorCode } from './error-notice';
 
 // Empty and error states (docs/DESIGN.md, "States"): one sentence and one action; for an error,
 // what happened, what to do, and Retry. No dead ends.
@@ -12,6 +13,8 @@ import { Button } from './button';
 interface StateProps {
   title: string;
   body: string;
+  /** The code of an error, for support (docs/ERROR_CODES.md). */
+  code?: string | undefined;
   /** The one next step, usually a Button. */
   action?: React.ReactNode;
   className?: string;
@@ -21,6 +24,7 @@ function StateFrame({
   mark,
   title,
   body,
+  code,
   action,
   className,
 }: StateProps & { mark: React.ReactNode }) {
@@ -35,6 +39,7 @@ function StateFrame({
       <div className="flex max-w-[480px] flex-col gap-2">
         <h2 className="text-ink type-heading">{title}</h2>
         <p className="text-text-muted type-body-lg">{body}</p>
+        {code ? <ErrorCode code={code} /> : null}
       </div>
       {action}
     </section>
@@ -42,7 +47,7 @@ function StateFrame({
 }
 
 /** Nothing here yet. The open arc says "not started" without an illustration. */
-function EmptyState(props: StateProps) {
+function EmptyState(props: Omit<StateProps, 'code'>) {
   return <StateFrame mark={<Arc value={0} size={48} decorative />} {...props} />;
 }
 

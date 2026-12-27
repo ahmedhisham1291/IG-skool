@@ -1,7 +1,7 @@
 import { Redirect, Stack, usePathname } from 'expo-router';
 import type { ReactNode } from 'react';
 import { strings } from '@/strings';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { Button, ErrorState, Screen } from '@/ui';
 import { isAppError } from '@ig-skool/shared';
 import { useSignOut } from '../hooks/useAuthActions';
@@ -24,7 +24,7 @@ function GateError({ error, retry }: { error: unknown; retry: () => void }) {
         />
       }
     >
-      <ErrorState offline={offline} message={userMessage(error)} onRetry={retry} />
+      <ErrorState offline={offline} message={showError(error)} onRetry={retry} />
     </Screen>
   );
 }

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { KID_CODE_LENGTH } from '@ig-skool/shared';
+import { displayCode, KID_CODE_LENGTH } from '@ig-skool/shared';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
@@ -16,6 +16,7 @@ import {
   Segmented,
   Text,
   space,
+  type ErrorWords,
 } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
 import { useZodForm } from '../components/useZodForm';
@@ -34,9 +35,9 @@ export interface SignInViewProps {
   onKidSubmit: (code: string) => void;
   onAdultSubmit: (values: AdultSignInValues) => void;
   submitting: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   /** Why the app signed this device out by itself, if it did. */
-  notice?: string | null;
+  notice?: ErrorWords | null;
   onForgot: () => void;
   onCreateAccount: () => void;
   onBack?: () => void;
@@ -289,9 +290,12 @@ export function SignInScreen() {
 }
 
 /** Why this device was signed out by itself. */
-const NOTICES: Record<SignOutNotice, string> = {
-  kid_replaced: strings.auth.signIn.replaced,
-  parent_replaced: strings.auth.signIn.parentReplaced,
+const NOTICES: Record<SignOutNotice, ErrorWords> = {
+  kid_replaced: { message: strings.auth.signIn.replaced, code: displayCode('session_replaced') },
+  parent_replaced: {
+    message: strings.auth.signIn.parentReplaced,
+    code: displayCode('session_replaced'),
+  },
   ended: strings.auth.signIn.ended,
 };
 

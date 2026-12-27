@@ -2,14 +2,14 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { PasswordContext } from '@ig-skool/shared';
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { PasswordInput, strengthFor } from '@/ui/password-input';
-import { fail, type AuthFailure, type AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import { passwordSchema, type PasswordInput as Input } from '../model/schemas';
 import { FailureNotice } from './failure-notice';
 
@@ -20,7 +20,7 @@ interface PasswordFormProps {
   /** What the password must not contain (the shared policy). */
   context: PasswordContext;
   initialPassword?: string;
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
 }
 
 function PasswordForm({
@@ -30,8 +30,7 @@ function PasswordForm({
   initialFailure,
 }: PasswordFormProps) {
   const t = strings.auth.password;
-  const onThrow = useCallback(() => fail('network'), []);
-  const { run, pending, result } = useServerAction(action, onThrow);
+  const { run, pending, result } = useServerAction(action, failureOfThrow);
   const schema = useMemo(() => passwordSchema(context), [context]);
   const form = useForm<Input>({
     resolver: zodResolver(schema),
@@ -39,7 +38,7 @@ function PasswordForm({
     defaultValues: { password: initialPassword, confirm: initialPassword },
   });
   const value = useWatch({ control: form.control, name: 'password' }) ?? '';
-  const failure = result && !result.ok ? result.failure : initialFailure;
+  const failure = result && !result.ok ? result : initialFailure;
 
   return (
     <form

@@ -1,6 +1,5 @@
 import { strings } from '@/strings';
 import { secondsLeft } from '../model/cooldown';
-import { isAuthReason, reasonFromSupabaseCode, sharedCodeFromSupabase } from '../model/errors';
 import { meterLevel } from '../model/password';
 import { toE164 } from '../model/phone';
 import {
@@ -135,25 +134,6 @@ describe('form schemas', () => {
     expect(codeSchema.safeParse('12345').success).toBe(false);
     expect(phoneSchema.parse({ phone: '+20 100 123 4567' }).phone).toBe('+201001234567');
     expect(phoneSchema.safeParse({ phone: '0100' }).success).toBe(false);
-  });
-});
-
-describe('error mapping', () => {
-  it('keeps two sign-in reasons of our own', () => {
-    expect(reasonFromSupabaseCode('invalid_credentials')).toBe('invalid_credentials');
-    expect(reasonFromSupabaseCode('email_not_confirmed')).toBe('email_not_confirmed');
-    expect(reasonFromSupabaseCode('otp_expired')).toBeNull();
-    expect(isAuthReason('code_invalid')).toBe(false);
-  });
-
-  it('maps Supabase Auth codes to shared codes', () => {
-    expect(sharedCodeFromSupabase('otp_expired')).toBe('code_expired');
-    expect(sharedCodeFromSupabase('mfa_verification_failed')).toBe('code_invalid');
-    expect(sharedCodeFromSupabase('weak_password')).toBe('password_weak');
-    expect(sharedCodeFromSupabase('over_sms_send_rate_limit')).toBe('rate_limited');
-    expect(sharedCodeFromSupabase('mfa_phone_enroll_not_enabled')).toBe('not_configured');
-    expect(sharedCodeFromSupabase('something_else')).toBeNull();
-    expect(sharedCodeFromSupabase(undefined)).toBeNull();
   });
 });
 

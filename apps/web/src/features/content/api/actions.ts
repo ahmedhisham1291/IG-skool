@@ -4,11 +4,19 @@
 // admin, parses its input again, and writes through RLS with the caller's session; database
 // triggers record every change in audit_log (docs/adr/0012).
 
+import { AppError } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { nextPosition } from '../model/order';
-import { done, failed, failureFrom, removeFailureFrom, type ContentResult } from '../model/result';
+import {
+  refused,
+  failedBy,
+  done,
+  failed,
+  removeFailureFrom,
+  type ContentResult,
+} from '../model/result';
 import {
   createSchema,
   publishSchema,
@@ -63,7 +71,7 @@ export async function createContent(input: CreateInput): Promise<ContentResult<{
       .single();
   } else {
     const positions = await positionsOf(supabase, value);
-    if (!positions) return failed('internal');
+    if (!positions) return failedBy(new AppError('internal'));
     const position = nextPosition(positions);
     result =
       value.kind === 'section'
@@ -78,7 +86,7 @@ export async function createContent(input: CreateInput): Promise<ContentResult<{
             .select('id')
             .single();
   }
-  if (result.error) return failed(failureFrom(result.error));
+  if (result.error) return refused(result.error);
   refreshContent();
   return done({ id: result.data.id });
 }
@@ -103,7 +111,7 @@ export async function renameContent(input: RenameInput): Promise<ContentResult> 
           .update({ title: value.title })
           .eq('id', value.id)
           .select('id');
-  if (error) return failed(failureFrom(error));
+  if (error) return refused(error);
   if (data.length === 0) return failed('not_found');
   refreshContent();
   return done(undefined);
@@ -123,7 +131,7 @@ export async function setPublished(input: PublishInput): Promise<ContentResult> 
     .update({ published })
     .eq('id', id)
     .select('id');
-  if (error) return failed(failureFrom(error));
+  if (error) return refused(error);
   if (data.length === 0) return failed('not_found');
   refreshContent();
   return done(undefined);
@@ -145,7 +153,7 @@ export async function reorderContent(input: ReorderInput): Promise<ContentResult
     p_ids: value.ids,
     ...(value.kind === 'subject' ? {} : { p_parent: value.parentId }),
   });
-  if (error) return failed(failureFrom(error));
+  if (error) return refused(error);
   refreshContent();
   return done(undefined);
 }
@@ -170,11 +178,11 @@ export async function saveLesson(
     .eq('id', id)
     .eq('updated_at', expectedUpdatedAt)
     .select('updated_at');
-  if (error) return failed(failureFrom(error));
+  if (error) return refused(error);
   const row = data[0];
   if (!row) {
     const found = await session.supabase.from('lessons').select('id').eq('id', id).maybeSingle();
-    if (found.error) return failed(failureFrom(found.error));
+    if (found.error) return refused(found.error);
     return failed(found.data ? 'conflict' : 'not_found');
   }
   refreshContent();
@@ -191,7 +199,7 @@ export async function removeContent(input: RemoveInput): Promise<ContentResult> 
 
   const table = kind === 'subject' ? 'subjects' : kind === 'section' ? 'sections' : 'lessons';
   const { data, error } = await session.supabase.from(table).delete().eq('id', id).select('id');
-  if (error) return failed(removeFailureFrom(error));
+  if (error) return refused(error, removeFailureFrom(error));
   if (data.length === 0) return failed('not_found');
   refreshContent();
   return done(undefined);

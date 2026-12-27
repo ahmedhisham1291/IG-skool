@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { CircleCheck } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
 import {
   Button,
@@ -133,7 +133,7 @@ export function ReviewScreen({
     return (
       <Screen title={words.title} onBack={onBack}>
         <ErrorState
-          message={userMessage(review.error)}
+          message={showError(review.error)}
           offline={isAppError(review.error) && review.error.code === 'network'}
           onRetry={() => void review.refetch()}
           retrying={review.isFetching}

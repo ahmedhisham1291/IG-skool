@@ -41,7 +41,8 @@ export interface Usage {
 export const CSV_REPORTS = ['usage', 'questions'] as const;
 export type CsvReport = (typeof CSV_REPORTS)[number];
 
-export type UsageState = { kind: 'ready'; usage: Usage } | { kind: 'loading' } | { kind: 'error' };
+export type UsageState =
+  { kind: 'ready'; usage: Usage } | { kind: 'loading' } | { kind: 'error'; code?: string };
 
 export interface AuditEntry {
   id: string;
@@ -61,4 +62,4 @@ export interface AuditPage {
 }
 
 export type AuditState =
-  { kind: 'ready'; page: AuditPage } | { kind: 'loading' } | { kind: 'error' };
+  { kind: 'ready'; page: AuditPage } | { kind: 'loading' } | { kind: 'error'; code?: string };

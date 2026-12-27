@@ -51,11 +51,11 @@ async function checkWith(error: AppError) {
 
 it('says the quiz is no longer open when the lesson was closed to the kid', async () => {
   const q = await checkWith(new AppError('forbidden', 'No access to this lesson.'));
-  expect(q.error).toBe(strings.assessments.quiz.noAccess);
+  expect(q.error).toEqual({ message: strings.assessments.quiz.noAccess, code: 'GE-104' });
   expect(q.result).toBeUndefined();
 });
 
 it('keeps the usual message for other refusals', async () => {
   const q = await checkWith(new AppError('conflict', 'This attempt is closed.'));
-  expect(q.error).toBe(strings.errors.conflict);
+  expect(q.error).toEqual({ message: strings.errors.conflict, code: 'GE-103' });
 });

@@ -160,7 +160,7 @@ describe('importLessonPack', () => {
     upload.mockResolvedValueOnce({ data: {}, error: null });
     upload.mockResolvedValueOnce({ data: {}, error: { message: 'refused' } });
     const result = await importLessonPack(form(both()));
-    expect(result).toEqual({ ok: false, code: 'internal', field: 'pictureStore' });
+    expect(result).toMatchObject({ ok: false, code: 'internal', field: 'pictureStore' });
     expect(update).not.toHaveBeenCalled();
     expect(remove).toHaveBeenCalledTimes(1);
     expect(remove.mock.calls[0]?.[0]).toEqual([upload.mock.calls[0]?.[0]]);

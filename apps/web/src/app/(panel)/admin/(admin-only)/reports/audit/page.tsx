@@ -7,6 +7,7 @@ import {
   parseAuditFilters,
   type AuditState,
 } from '@/features/reports';
+import { shownCode } from '@/lib/errors';
 import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.reports.tabs.audit };
@@ -16,7 +17,7 @@ export default async function AuditPage({ searchParams }: PageProps<'/admin/repo
   const [state, name] = await Promise.all([
     listAudit(filters).then(
       (page): AuditState => ({ kind: 'ready', page }),
-      (): AuditState => ({ kind: 'error' }),
+      (error): AuditState => ({ kind: 'error', code: shownCode(error) }),
     ),
     filters.actor ? actorName(filters.actor).catch(() => null) : null,
   ]);

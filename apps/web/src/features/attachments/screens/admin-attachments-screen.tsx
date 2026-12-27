@@ -36,7 +36,7 @@ function AdminAttachmentsScreen({
         options={state.kind === 'ready' ? state.page : null}
       />
       {state.kind === 'error' ? (
-        <RetryError title={t.errorTitle} body={t.errorBody} />
+        <RetryError title={t.errorTitle} body={t.errorBody} code={state.code} />
       ) : (
         <div className="flex flex-col gap-4">
           <AdminAttachmentTable

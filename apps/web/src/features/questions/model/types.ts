@@ -68,7 +68,7 @@ export interface SavedItem {
 
 /** A lesson's quiz or exam for its section of the lesson page; null when it has none yet. */
 export type LessonAssessmentState =
-  { kind: 'ready'; assessment: AssessmentDetail | null } | { kind: 'error' };
+  { kind: 'ready'; assessment: AssessmentDetail | null } | { kind: 'error'; code?: string };
 
 export interface LessonOption {
   id: string;
@@ -83,4 +83,4 @@ export interface SectionOption {
 }
 
 export type ActionResult<T = undefined> =
-  { ok: true; data: T } | { ok: false; code: ErrorCode; field?: string };
+  { ok: true; data: T } | { ok: false; code: ErrorCode; ref?: string; field?: string };

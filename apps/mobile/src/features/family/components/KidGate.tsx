@@ -1,7 +1,7 @@
 // The states every page about one child shares: loading, failed, not in this family.
 import { AppError, type KidSummaryRow } from '@ig-skool/shared';
 import type { ReactNode } from 'react';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { toViewState } from '@/lib/viewState';
 import { ErrorState, Screen, Skeleton, SkeletonGroup, SkeletonText } from '@/ui';
 import type { useKid } from '../hooks/useFamily';
@@ -17,7 +17,7 @@ export function KidGate({ query, onBack, children }: KidGateProps) {
   if (query.missing) {
     return (
       <Screen onBack={onBack}>
-        <ErrorState message={userMessage(new AppError('not_found'))} onRetry={onBack} />
+        <ErrorState message={showError(new AppError('not_found'))} onRetry={onBack} />
       </Screen>
     );
   }

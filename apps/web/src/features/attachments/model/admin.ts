@@ -64,4 +64,5 @@ export interface AdminAttachmentsPage {
 }
 
 export type AdminAttachmentsState =
-  { kind: 'ready'; page: AdminAttachmentsPage } | { kind: 'error'; filters: AdminFilters };
+  | { kind: 'ready'; page: AdminAttachmentsPage }
+  | { kind: 'error'; code?: string; filters: AdminFilters };

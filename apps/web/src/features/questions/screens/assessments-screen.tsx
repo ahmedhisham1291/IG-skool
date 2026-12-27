@@ -11,7 +11,9 @@ import { QUESTION_ROUTES } from '../model/routes';
 import type { AssessmentListRow } from '../model/types';
 
 export type AssessmentsState =
-  { kind: 'ready'; rows: AssessmentListRow[] } | { kind: 'loading' } | { kind: 'error' };
+  | { kind: 'ready'; rows: AssessmentListRow[] }
+  | { kind: 'loading' }
+  | { kind: 'error'; code?: string };
 
 /** Every quiz and exam, with where it is attached and whether it is published. */
 function AssessmentsScreen({ state }: { state: AssessmentsState }) {
@@ -30,7 +32,7 @@ function AssessmentsScreen({ state }: { state: AssessmentsState }) {
       />
       <QuestionsTabs current="assessments" />
       {state.kind === 'error' ? (
-        <RetryError title={t.errorTitle} body={t.errorBody} />
+        <RetryError title={t.errorTitle} body={t.errorBody} code={state.code} />
       ) : (
         <AssessmentTable
           rows={state.kind === 'ready' ? state.rows : []}

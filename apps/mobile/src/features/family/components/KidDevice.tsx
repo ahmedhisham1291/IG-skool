@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { formatDayTime } from '@/lib/format';
 import { strings } from '@/strings';
-import { Button, Notice, Row, Sheet, SkeletonRow, space } from '@/ui';
+import { Button, Notice, Row, Sheet, SkeletonRow, space, type ErrorWords } from '@/ui';
 import { SectionHead } from './SectionHead';
 
 const words = strings.family.kid.device;
@@ -20,7 +20,7 @@ export interface KidDeviceProps {
   state: KidDeviceState;
   onSignOut: () => void;
   signingOut: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   /** Open the confirmation at once (gallery). */
   confirmOpen?: boolean;
 }

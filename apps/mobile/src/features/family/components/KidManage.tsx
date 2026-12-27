@@ -3,7 +3,7 @@ import { PencilLine, UserMinus } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, Notice, Row, Sheet, space } from '@/ui';
+import { Button, Notice, Row, Sheet, space, type ErrorWords } from '@/ui';
 import { SectionHead } from './SectionHead';
 
 const words = strings.family.kid;
@@ -13,7 +13,7 @@ export interface KidManageProps {
   onEdit: () => void;
   onRemove: () => void;
   removing: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   confirmOpen?: boolean;
 }
 

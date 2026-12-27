@@ -1,8 +1,8 @@
 // Server state of attachments: the lists, opening one, and adding one.
-import { isAppError, type Attachment } from '@ig-skool/shared';
+import { isAppError, type Attachment, type ShownError } from '@ig-skool/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { DetailedError, userMessage } from '@/lib/errors';
+import { DetailedError, showError } from '@/lib/errors';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { toast } from '@/ui';
@@ -77,7 +77,10 @@ export function useOpenedFile(a: Pick<Attachment, 'id' | 'content_type'> | null)
 export function openedFileState(query: ReturnType<typeof useOpenedFile>): ViewState<OpenedFile> {
   const state = toViewState(query);
   if (state.status === 'error' && query.error instanceof DetailedError)
-    return { ...state, message: strings.attachments.openFailed };
+    return {
+      ...state,
+      message: showError(query.error, { message: strings.attachments.openFailed }),
+    };
   return state;
 }
 
@@ -90,9 +93,9 @@ export function useOpenAttachment() {
   const mutation = useMutation({
     mutationFn: openLink,
     onError: (error) => {
-      const message =
-        error instanceof DetailedError ? strings.attachments.openFailed : userMessage(error);
-      toast.show(message, 'danger');
+      const own = error instanceof DetailedError;
+      const message = own ? strings.attachments.openFailed : undefined;
+      toast.show(showError(error, { message }), 'danger');
     },
   });
   return {
@@ -148,11 +151,15 @@ function isFileProblem(detail: string): detail is FileProblem {
 }
 
 /** What went wrong while adding, in the teacher's words. */
-export function addErrorMessage(error: unknown): string {
+export function addErrorMessage(error: unknown): ShownError {
+  return showError(error, { message: ownWords(error) });
+}
+
+function ownWords(error: unknown): string | undefined {
   const words = strings.attachments.form.errors;
   if (error instanceof DetailedError && isFileProblem(error.detail)) return words[error.detail];
   if (isAppError(error) && error.code === 'rate_limited') return words.limit;
   if (isAppError(error) && error.code === 'forbidden') return words.forbidden;
   if (isAppError(error) && error.code === 'bad_request') return words.rejected;
-  return userMessage(error);
+  return undefined;
 }

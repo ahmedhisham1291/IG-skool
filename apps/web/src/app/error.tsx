@@ -1,5 +1,6 @@
 'use client';
 
+import { displayCode } from '@ig-skool/shared';
 import { useEffect } from 'react';
 
 import { logger } from '@/lib/logger';
@@ -17,6 +18,8 @@ export default function RouteError({
     logger.error('Page failed to render', { reason: error.digest, name: error.name });
   }, [error]);
   const t = strings.pages.error;
+  // Next.js prints the digest in the server's log next to the error.
+  const digest = error.digest?.replace(/\D/g, '').slice(0, 10);
   const offline = typeof navigator !== 'undefined' && !navigator.onLine;
   return (
     <main
@@ -27,6 +30,7 @@ export default function RouteError({
         className="w-full"
         title={t.title}
         body={offline ? strings.errors.network : t.body}
+        code={offline ? displayCode('network') : displayCode('internal', digest || undefined)}
         offline={offline}
         onRetry={reset}
       />

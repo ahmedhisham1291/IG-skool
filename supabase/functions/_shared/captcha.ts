@@ -1,6 +1,7 @@
 // Bot protection for code requests that go through our functions (a kid asking for a WhatsApp
 // code). Cloudflare Turnstile in production, a mock in tests; null while the secret is missing,
 // which turns the check off, as Supabase Auth's CAPTCHA is off without it.
+import { AppError, isTurnstileFault } from '@ig-skool/shared';
 import type { TurnstileEnv } from './env.ts';
 import { ServiceRefusal } from './log_safe.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
@@ -35,10 +36,27 @@ export class TurnstileVerifier implements CaptchaVerifier {
       await res.body?.cancel();
       throw new ServiceRefusal('turnstile.siteverify', res.status);
     }
-    const body: unknown = await res.json();
-    return (
-      typeof body === 'object' && body !== null && (body as { success?: unknown }).success === true
-    );
+    const body = (await res.json()) as { success?: unknown; 'error-codes'?: unknown } | null;
+    if (body?.success === true) return true;
+    const codes = Array.isArray(body?.['error-codes']) ? body['error-codes'].map(String) : [];
+    // A wrong secret of ours answers like a bad pass: the visitor would try again for nothing.
+    const fault = codes.find(isTurnstileFault);
+    if (fault) {
+      throw new ServiceRefusal('turnstile.siteverify', res.status, fault.replaceAll('-', '_'));
+    }
+    return false;
+  }
+}
+
+/**
+ * Whether the pass is good. A check that could not run (our secret is wrong, Cloudflare is down) is
+ * `captcha_unavailable`, with the cause for the log: never the visitor's fault, never a pass.
+ */
+export async function passHolds(captcha: CaptchaVerifier, token: string): Promise<boolean> {
+  try {
+    return await captcha.verify(token);
+  } catch (cause) {
+    throw new AppError('captcha_unavailable', 'the robot check could not run', { cause });
   }
 }
 

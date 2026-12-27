@@ -6,7 +6,8 @@ import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
 
-import { fail, type ActionResult } from '@/lib/results';
+import { shownFailure } from '@/lib/errors';
+import { failureOfThrow, type ActionResult } from '@/lib/results';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -21,6 +22,7 @@ import {
   DialogTitle,
 } from '@/ui/dialog';
 import { Field, FieldMessage, TextField } from '@/ui/field';
+import { ErrorNotice } from '@/ui/error-notice';
 import { Notice } from '@/ui/notice';
 import { useToast } from '@/ui/toast';
 import type { AddChildAction } from '../model/actions';
@@ -89,8 +91,7 @@ function AddChildFormBody({
 }: Omit<AddChildProps, 'variant'> & { onDone: () => void }) {
   const router = useRouter();
   const toast = useToast();
-  const onThrow = React.useCallback(() => fail('network'), []);
-  const { run, pending, result } = useServerAction(action, onThrow, { exclusive: true });
+  const { run, pending, result } = useServerAction(action, failureOfThrow, { exclusive: true });
   const form = useForm<AddChildForm>({
     resolver: zodResolver(addChildFormSchema),
     mode: 'onTouched',
@@ -98,8 +99,7 @@ function AddChildFormBody({
   });
   const { errors } = form.formState;
   const failure = result ?? initial?.failure ?? null;
-  const message =
-    failure && !failure.ok ? (t.failures[failure.code] ?? strings.errors[failure.code]) : null;
+  const shown = failure && !failure.ok ? shownFailure(failure, t.failures[failure.code]) : null;
 
   const submit = async (values: AddChildForm) => {
     if (!consent) return;
@@ -123,9 +123,10 @@ function AddChildFormBody({
         <DialogTitle>{parent ? t.titleForParent(parent.name) : t.titleOwn}</DialogTitle>
         <DialogDescription>{parent ? t.bodyForParent : t.bodyOwn}</DialogDescription>
       </DialogHeader>
-      {message || !consent ? (
+      {shown ? <ErrorNotice error={shown} className="mt-6" /> : null}
+      {!shown && !consent ? (
         <Notice tone="error" className="mt-6">
-          {message ?? t.noConsent}
+          {t.noConsent}
         </Notice>
       ) : null}
       {parent?.unconfirmedEmail ? (

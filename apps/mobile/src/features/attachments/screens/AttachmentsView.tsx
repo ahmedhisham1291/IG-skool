@@ -4,7 +4,7 @@ import { Paperclip } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useCurrentUserId } from '@/features/auth';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import {
@@ -16,6 +16,7 @@ import {
   SkeletonGroup,
   SkeletonRow,
   space,
+  type ErrorWords,
 } from '@/ui';
 import { attachmentTitle } from '../model/files';
 import type { ListedAttachment } from '../model/listed';
@@ -51,7 +52,7 @@ export interface RemoveProps {
   onCancel: () => void;
   onConfirm: () => void;
   pending: boolean;
-  error: string | null;
+  error: ErrorWords | null;
 }
 
 function RemoveSheet({ remove }: { remove: RemoveProps }) {
@@ -149,7 +150,7 @@ function useRemoval(): RemoveProps {
       if (asking) mutation.mutate(asking);
     },
     pending: mutation.isPending,
-    error: mutation.error ? userMessage(mutation.error) : null,
+    error: mutation.error ? showError(mutation.error) : null,
   };
 }
 

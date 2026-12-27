@@ -126,7 +126,10 @@ function FieldsPage() {
         onChangeText={noop}
         error="Enter all 6 digits."
       />
-      <Notice tone="danger" message="That code has expired. Send a new one." />
+      <Notice
+        tone="danger"
+        message={{ message: 'That code has expired. Send a new one.', code: 'CD-102' }}
+      />
     </Screen>
   );
 }

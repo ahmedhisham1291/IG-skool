@@ -4,10 +4,10 @@
 // schemas; the browser's checks are only for comfort. Writes go through the database functions
 // of the question_bank migration, under the editor's own RLS policies.
 
-import { authoredQuestionSchema, isAppError, type ErrorCode, type Json } from '@ig-skool/shared';
+import { AppError, authoredQuestionSchema, type ErrorCode, type Json } from '@ig-skool/shared';
 import { z } from 'zod';
 
-import { fromDbError } from '@/lib/results';
+import { failureOf, fromDbError } from '@/lib/results';
 import { assessmentInputSchema } from '../model/assessment-form';
 import { SEARCH_MAX } from '../model/filters';
 import { checkImage, imageObjectName } from '../model/image';
@@ -22,13 +22,8 @@ const savedSchema = z.object({ id: uuid, updated_at: version });
 
 function savedItem(data: unknown): ActionResult<SavedItem> {
   const saved = savedSchema.safeParse(data);
-  if (!saved.success) return fail('internal');
+  if (!saved.success) return failureOf(new AppError('internal'));
   return { ok: true, data: { id: saved.data.id, updatedAt: saved.data.updated_at } };
-}
-
-function failure(error: unknown): { ok: false; code: ErrorCode } {
-  if (isAppError(error)) return { ok: false, code: error.code };
-  return { ok: false, code: 'internal' };
 }
 
 const fail = (code: ErrorCode, field?: string) =>
@@ -106,7 +101,7 @@ export async function saveQuestion(form: FormData): Promise<ActionResult<SavedIt
     }
     return savedItem(saved);
   } catch (error) {
-    return failure(error);
+    return failureOf(error);
   }
 }
 
@@ -127,7 +122,7 @@ export async function deleteQuestion(input: { id: string }): Promise<ActionResul
     if (data.image_path) await supabase.storage.from(IMAGE_BUCKET).remove([data.image_path]);
     return { ok: true, data: undefined };
   } catch (error) {
-    return failure(error);
+    return failureOf(error);
   }
 }
 
@@ -157,7 +152,7 @@ export async function saveAssessment(input: unknown): Promise<ActionResult<Saved
     if (error) throw fromDbError('saveAssessment', error);
     return savedItem(data);
   } catch (error) {
-    return failure(error);
+    return failureOf(error);
   }
 }
 
@@ -177,7 +172,7 @@ export async function deleteAssessment(input: { id: string }): Promise<ActionRes
     if (!data) return fail('not_found');
     return { ok: true, data: undefined };
   } catch (error) {
-    return failure(error);
+    return failureOf(error);
   }
 }
 
@@ -190,6 +185,6 @@ export async function findQuestions(input: {
     if (!text.success) return fail('bad_request');
     return { ok: true, data: await searchQuestions(text.data) };
   } catch (error) {
-    return failure(error);
+    return failureOf(error);
   }
 }

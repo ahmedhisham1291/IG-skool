@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react-native';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { colors, layout, radius, space, type ColorToken } from '../theme';
 import { Button } from './Button';
@@ -9,6 +10,8 @@ export interface StateMessageProps {
   icon: LucideIcon;
   title: string;
   body: string;
+  /** Small print under the body, such as an error's code. */
+  details?: ReactNode;
   actionLabel?: string;
   onAction?: () => void;
   /** Tone of the icon's ring. */
@@ -24,6 +27,7 @@ export function StateMessage({
   icon,
   title,
   body,
+  details,
   actionLabel,
   onAction,
   tone = 'textMuted',
@@ -40,6 +44,7 @@ export function StateMessage({
         <Text variant="body" tone="textMuted">
           {body}
         </Text>
+        {details}
       </View>
       {actionLabel && onAction ? (
         <Button

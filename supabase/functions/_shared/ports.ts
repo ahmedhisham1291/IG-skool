@@ -217,6 +217,9 @@ export interface SignInCall {
   captcha: { checked: true } | { checked: false; token: string | undefined };
 }
 
+/** Why a password sign-in made no session. `captcha_unavailable`: the robot check itself failed. */
+export type SignInRefusal = 'refused' | 'captcha_failed' | 'captcha_unavailable';
+
 /** Creates and ends sessions from the server (kid-sign-in, phone-sign-in). */
 export interface SessionMinter {
   /**
@@ -238,11 +241,7 @@ export interface SessionMinter {
    * The password sign-in of phone-sign-in, with the email its number stands for. `refused` is
    * every answer Auth gives about the account or the password: wrong, unknown, locked, unconfirmed.
    */
-  signIn(
-    email: string,
-    password: string,
-    call: SignInCall,
-  ): Promise<NewSession | 'refused' | 'captcha_failed'>;
+  signIn(email: string, password: string, call: SignInCall): Promise<NewSession | SignInRefusal>;
   /** Signs this one session out. */
   end(accessToken: string): Promise<void>;
 }

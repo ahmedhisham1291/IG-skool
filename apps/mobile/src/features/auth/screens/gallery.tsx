@@ -1,4 +1,5 @@
 // Screen states of the auth feature for the development gallery, with mock data only.
+import { displayCode } from '@ig-skool/shared';
 import { strings } from '@/strings';
 import type { GalleryEntry } from '@/ui';
 import { AddAuthenticatorView } from './AddAuthenticatorScreen';
@@ -92,6 +93,22 @@ const reset = {
 
 const g = 'Sign-in';
 
+const REPLACED = {
+  message: strings.auth.signIn.replaced,
+  code: displayCode('session_replaced'),
+};
+/** Faults on our side, with a sample reference. */
+const ROBOT_CHECK_DOWN = {
+  message: strings.errors.captcha_unavailable,
+  help: strings.errorNotes.help,
+  code: displayCode('captcha_unavailable', 'KTRWMX'),
+};
+const SIGN_UP_DOWN = {
+  message: strings.errorNotes.signUpDown,
+  help: strings.errorNotes.help,
+  code: displayCode('sign_up_unavailable', 'KTRWMX'),
+};
+
 export const authGallery: GalleryEntry[] = [
   { id: 'splash', title: 'Splash', group: g, render: () => <Splash /> },
   {
@@ -121,7 +138,7 @@ export const authGallery: GalleryEntry[] = [
         {...signIn}
         who="kid"
         initial={{ code: '48207153' }}
-        error={strings.auth.signIn.codeInvalid}
+        error={{ message: strings.auth.signIn.codeInvalid, code: displayCode('code_invalid') }}
       />
     ),
   },
@@ -135,13 +152,19 @@ export const authGallery: GalleryEntry[] = [
     id: 'sign-in-student-replaced',
     title: 'Sign in, student, signed out by another device',
     group: g,
-    render: () => <SignInView {...signIn} who="kid" notice={strings.auth.signIn.replaced} />,
+    render: () => <SignInView {...signIn} who="kid" notice={REPLACED} />,
   },
   {
     id: 'sign-in-student-sending',
     title: 'Sign in, student, signing in',
     group: g,
     render: () => <SignInView {...signIn} who="kid" initial={{ code: '48207153' }} submitting />,
+  },
+  {
+    id: 'sign-in-adult-robot-check-down',
+    title: 'Sign in, adult, robot check broken on our side',
+    group: g,
+    render: () => <SignInView {...signIn} who="adult" error={ROBOT_CHECK_DOWN} />,
   },
   {
     id: 'sign-in-adult-error',
@@ -152,7 +175,10 @@ export const authGallery: GalleryEntry[] = [
         {...signIn}
         who="adult"
         initial={{ email: SAMPLE_EMAIL }}
-        error="That email or password is not right. Check both and try again."
+        error={{
+          message: strings.auth.signIn.failedAdult,
+          code: displayCode('invalid_credentials'),
+        }}
       />
     ),
   },
@@ -199,6 +225,25 @@ export const authGallery: GalleryEntry[] = [
         submitting={false}
         providerBusy={null}
         error={null}
+        onSignIn={noop}
+        onBack={noop}
+        initial={{ email: SAMPLE_EMAIL, password: SAMPLE_PASSPHRASE, confirm: SAMPLE_PASSPHRASE }}
+        legalPages={['privacy', 'terms']}
+        onLegal={noop}
+      />
+    ),
+  },
+  {
+    id: 'sign-up-service-down',
+    title: 'Create a parent account, sign-up service down',
+    group: g,
+    render: () => (
+      <SignUpView
+        onSubmit={noop}
+        onProvider={noop}
+        submitting={false}
+        providerBusy={null}
+        error={SIGN_UP_DOWN}
         onSignIn={noop}
         onBack={noop}
         initial={{ email: SAMPLE_EMAIL, password: SAMPLE_PASSPHRASE, confirm: SAMPLE_PASSPHRASE }}
@@ -292,7 +337,10 @@ export const authGallery: GalleryEntry[] = [
         email={SAMPLE_EMAIL}
         onSubmit={noop}
         submitting={false}
-        error={strings.auth.emailCode.locked(15)}
+        error={{
+          message: strings.auth.emailCode.locked(15),
+          code: displayCode('email_code_locked'),
+        }}
         onResend={noop}
         resending={false}
         resendIn={0}

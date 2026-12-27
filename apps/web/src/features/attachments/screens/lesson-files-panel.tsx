@@ -38,7 +38,11 @@ function LessonFilesPanel({ lesson, state, remove, add, initialDialog }: LessonF
 
   if (state.kind === 'error') {
     return (
-      <RetryError title={strings.attachments.errorTitle} body={strings.attachments.errorBody} />
+      <RetryError
+        title={strings.attachments.errorTitle}
+        body={strings.attachments.errorBody}
+        code={state.code}
+      />
     );
   }
   const { rows, more } = state.page;

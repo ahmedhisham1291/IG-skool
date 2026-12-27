@@ -6,6 +6,7 @@ import { CircleCheck, CircleExclamationPoint, Info, X } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
+import { ErrorCode } from './error-notice';
 
 export type ToastTone = 'success' | 'error' | 'info';
 
@@ -13,6 +14,8 @@ export interface ToastInput {
   title: string;
   description?: string;
   tone?: ToastTone;
+  /** The code of an error, for support (docs/ERROR_CODES.md). */
+  code?: string;
 }
 
 interface ToastItem extends ToastInput {
@@ -101,6 +104,7 @@ function ToastCard({ item, onClose }: { item: ToastItem; onClose: () => void }) 
             {item.description}
           </ToastPrimitive.Description>
         ) : null}
+        {item.code ? <ErrorCode code={item.code} /> : null}
       </div>
       <ToastPrimitive.Close
         aria-label={strings.ui.toast.close}

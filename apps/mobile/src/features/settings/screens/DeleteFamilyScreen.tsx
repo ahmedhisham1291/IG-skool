@@ -3,9 +3,21 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useHasSecondStep, useWhatsappNamed } from '@/features/auth';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
-import { Button, Card, Input, Notice, Screen, Text, colors, radius, space, toast } from '@/ui';
+import {
+  Button,
+  Card,
+  Input,
+  Notice,
+  Screen,
+  Text,
+  colors,
+  radius,
+  space,
+  toast,
+  type ErrorWords,
+} from '@/ui';
 import { useDeleteFamily } from '../hooks/useSettings';
 import { isDeleteConfirmed } from '../model/legal';
 
@@ -18,7 +30,7 @@ export interface DeleteFamilyViewProps {
   secondStep?: boolean;
   onDelete: () => void;
   deleting: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   onBack: () => void;
   initialTyped?: string;
 }
@@ -81,7 +93,7 @@ export function DeleteFamilyScreen() {
       whatsapp={whatsapp}
       secondStep={secondStep}
       deleting={remove.isPending}
-      error={remove.error ? userMessage(remove.error) : null}
+      error={remove.error ? showError(remove.error) : null}
       onBack={() => router.back()}
       onDelete={() =>
         remove.mutate(undefined, { onSuccess: () => toast.show(words.deleted, 'success') })

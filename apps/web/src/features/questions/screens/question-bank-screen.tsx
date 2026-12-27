@@ -14,7 +14,7 @@ import { QUESTION_ROUTES } from '../model/routes';
 import type { QuestionPage } from '../model/types';
 
 export type BankState =
-  { kind: 'ready'; page: QuestionPage } | { kind: 'loading' } | { kind: 'error' };
+  { kind: 'ready'; page: QuestionPage } | { kind: 'loading' } | { kind: 'error'; code?: string };
 
 function QuestionsHeader() {
   return (
@@ -61,7 +61,7 @@ function QuestionBankScreen({ state, filters }: { state: BankState; filters: Que
       <QuestionsHeader />
       <QuestionsTabs current="bank" />
       {state.kind === 'error' ? (
-        <RetryError title={t.errorTitle} body={t.errorBody} />
+        <RetryError title={t.errorTitle} body={t.errorBody} code={state.code} />
       ) : (
         <>
           <FiltersBar filters={filters} />

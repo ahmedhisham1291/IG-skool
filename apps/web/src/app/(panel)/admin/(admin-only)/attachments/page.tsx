@@ -8,6 +8,7 @@ import {
   type AdminAttachmentsState,
 } from '@/features/attachments';
 import { featureOn } from '@/lib/feature-switches';
+import { shownCode } from '@/lib/errors';
 import { strings } from '@/strings';
 
 export const metadata: Metadata = { title: strings.attachments.admin.title };
@@ -19,7 +20,7 @@ export default async function AdminAttachmentsPage({
   const [state, teachersOn] = await Promise.all([
     getAdminAttachments(filters).then(
       (page): AdminAttachmentsState => ({ kind: 'ready', page }),
-      (): AdminAttachmentsState => ({ kind: 'error', filters }),
+      (error): AdminAttachmentsState => ({ kind: 'error', code: shownCode(error), filters }),
     ),
     featureOn('teachers'),
   ]);

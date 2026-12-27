@@ -80,8 +80,8 @@ They run in `pnpm lint`, so the CI `checks` job fails on a violation. Test files
 
 - `AppError` in `packages/shared` has a `code` from `ERROR_CODES` and the matching HTTP status.
 - Functions answer failures with `toErrorBody(error)`: `{ error: { code, message } }`. Anything that is not an `AppError` becomes `internal` with no details.
-- Apps read a failure with `fromErrorBody(body)` and turn any thrown value into an `AppError` with `toAppError`.
-- Screens show `userMessage(error)` from `src/lib/errors.ts`: the text comes from `strings.errors[code]`, and unknown or internal errors also go to `logger.error`. Never show `error.message` to a user.
+- Apps read a failed answer with `fromFailedAnswer` (a function that is missing or down is `unavailable`) and turn any thrown value into an `AppError` with `toAppError`.
+- Screens show the words of `strings.errors[code]` with a short code for support ([`ERROR_CODES.md`](ERROR_CODES.md), [`adr/0138`](adr/0138-error-codes-people-can-read-out.md)): `showError(error)` on the phone, `failureOf(error)` in a server action and `shownFailure(result)` on the page. A fault on our side goes to `logger.error` once, with the reference the person sees. Never show `error.message` to a user.
 
 ## Supply chain
 

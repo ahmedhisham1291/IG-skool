@@ -12,6 +12,7 @@ export { CodeInput, cleanCode, type CodeInputProps } from './components/CodeInpu
 export { ConstructionLines } from './components/ConstructionLines';
 export { Disclosure, type DisclosureProps } from './components/Disclosure';
 export { EmptyState, type EmptyStateProps } from './components/EmptyState';
+export { ErrorDetails, wordsOf, type ErrorWords } from './components/ErrorDetails';
 export { ErrorState, type ErrorStateProps } from './components/ErrorState';
 export { HeaderButton, type HeaderButtonProps } from './components/HeaderButton';
 export { Hero } from './components/Hero';

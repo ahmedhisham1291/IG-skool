@@ -8,14 +8,14 @@
 // AUTH_FORWARDING_KEY or the platform's SUPABASE_SECRET_KEYS) and IP forwarding on in the
 // project, the exchange carries the kid's address in `sb-forwarded-for`, so the limit counts each kid's address (docs/SETUP.md, "Kid sign-in at
 // scale"). Without the key the shared limit applies and must be raised in the dashboard.
-import type { EmailCodePurpose } from '@ig-skool/shared';
+import { type EmailCodePurpose, isTurnstileFault } from '@ig-skool/shared';
 import {
   createClient,
   type EmailOtpType,
   type GenerateLinkResponse,
   type SupabaseClient,
 } from '@supabase/supabase-js';
-import type { NewSession, SessionMinter, SignInCall } from './ports.ts';
+import type { NewSession, SessionMinter, SignInCall, SignInRefusal } from './ports.ts';
 import { serviceClient } from './supabase_ports.ts';
 import { type FetchFn, TIME_LIMIT_MS, withTimeLimit } from './time_limit.ts';
 
@@ -113,7 +113,7 @@ export class SupabaseSessionMinter implements SessionMinter {
     email: string,
     password: string,
     { clientIp, captcha }: SignInCall,
-  ): Promise<NewSession | 'refused' | 'captcha_failed'> {
+  ): Promise<NewSession | SignInRefusal> {
     const auth = { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false };
     const forwarded = captcha.checked && this.forwardingKey && clientIp;
     const key = captcha.checked ? (this.forwardingKey ?? this.serviceRoleKey) : this.anonKey;
@@ -127,7 +127,9 @@ export class SupabaseSessionMinter implements SessionMinter {
     const options = captcha.checked ? {} : { captchaToken: captcha.token };
     const { data, error } = await client.auth.signInWithPassword({ email, password, options });
     if (error) {
-      if (error.code === 'captcha_failed') return 'captcha_failed';
+      if (error.code === 'captcha_failed') {
+        return isTurnstileFault(error.message) ? 'captcha_unavailable' : 'captcha_failed';
+      }
       // Below 500 Auth has judged the account or the password; anything else is an outage.
       if (error.status !== undefined && error.status >= 400 && error.status < 500) return 'refused';
       throw new Error(`auth.signInWithPassword: ${error.code ?? 'failed'}`);

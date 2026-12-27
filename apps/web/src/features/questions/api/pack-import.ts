@@ -8,7 +8,7 @@
 // removed and discard_lesson_import takes the whole import back (docs/adr/0048).
 
 import {
-  isAppError,
+  AppError,
   LESSON_IMAGES_BUCKET,
   lessonImagePath,
   parseLessonPack,
@@ -20,7 +20,7 @@ import { z } from 'zod';
 
 import { storeLessonImage } from '@/lib/data/lesson-images';
 import { logger } from '@/lib/logger';
-import { fromDbError } from '@/lib/results';
+import { failureOf, fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { matchPackPictures, PACK_FILES_MAX, type PackPicture } from '../model/pack-pictures';
 import type { ActionResult } from '../model/types';
@@ -113,10 +113,10 @@ export async function importLessonPack(form: FormData): Promise<ActionResult<Imp
       : null;
     if (!saved || saved.error || !saved.data) {
       await discard(supabase, lessonId, stored);
-      return fail('internal', 'pictureStore');
+      return { ...failureOf(new AppError('internal')), field: 'pictureStore' };
     }
     return done;
   } catch (error) {
-    return isAppError(error) ? fail(error.code) : fail('internal');
+    return failureOf(error);
   }
 }

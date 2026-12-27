@@ -9,7 +9,7 @@ import { Constants } from '../database.types.ts';
 export const MONITORING_REDACTED = '[redacted]';
 
 /** The only context keys an event may carry. */
-export const MONITORING_KEYS = ['reason', 'where', 'name', 'status'] as const;
+export const MONITORING_KEYS = ['reason', 'where', 'name', 'status', 'shown', 'ref'] as const;
 export type MonitoringKey = (typeof MONITORING_KEYS)[number];
 
 export type MonitoringTags = Partial<Record<MonitoringKey | 'role', string>>;

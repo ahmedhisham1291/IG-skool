@@ -6,7 +6,19 @@ import { Play } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, Icon, Text, colors, layout, radius, space, useMediaMaxWidth } from '@/ui';
+import {
+  Button,
+  ErrorDetails,
+  Icon,
+  Text,
+  colors,
+  layout,
+  radius,
+  space,
+  useMediaMaxWidth,
+  wordsOf,
+  type ErrorWords,
+} from '@/ui';
 import { Watermark } from './Watermark';
 
 export function VideoFrame({ children, testID }: { children: ReactNode; testID?: string }) {
@@ -24,7 +36,7 @@ export function VideoFrame({ children, testID }: { children: ReactNode; testID?:
 
 export interface VideoMessageProps {
   icon: LucideIcon;
-  message: string;
+  message: ErrorWords;
   onRetry?: () => void;
   retrying?: boolean;
 }
@@ -35,8 +47,9 @@ export function VideoMessage({ icon, message, onRetry, retrying }: VideoMessageP
     <View style={styles.center} accessibilityLiveRegion="polite">
       <Icon icon={icon} tone="onInkMuted" />
       <Text variant="body" tone="onInkMuted" align="center" style={styles.message}>
-        {message}
+        {wordsOf(message)}
       </Text>
+      <ErrorDetails error={message} tone="onInkMuted" />
       {onRetry ? (
         <Button
           label={strings.learn.video.retry}

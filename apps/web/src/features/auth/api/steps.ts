@@ -21,25 +21,21 @@ import type { z } from 'zod';
 
 import { callFunction } from '@/lib/supabase/functions';
 import type { ServerSupabase } from '@/lib/supabase/server';
+import { failedAuthCall, failedCall } from './failure-from';
 import { browserId } from './browser-id';
-import {
-  authFailureFrom,
-  fail,
-  failedCall,
-  type AuthResult,
-  type FailedAuth,
-} from '../model/failures';
+import { type AuthResult } from '../model/failures';
 
 async function step<S extends z.ZodType>(
   supabase: ServerSupabase,
   name: string,
   body: Record<string, unknown>,
   schema: S,
+  own?: Parameters<typeof failedCall>[1],
 ): Promise<AuthResult<z.infer<S>>> {
   try {
     return { ok: true, data: await callFunction(supabase, name, body, schema) };
   } catch (error) {
-    return failedCall(error);
+    return failedCall(error, own);
   }
 }
 
@@ -67,9 +63,12 @@ export function phoneSignIn(
   return step(supabase, 'phone-sign-in', body, phoneSignInResponse);
 }
 
-/** `not_configured` is about a second step everywhere else (BY_APP_CODE). */
-const withoutMail = (failed: FailedAuth): FailedAuth =>
-  failed.failure === 'step_unavailable' ? fail('not_configured') : failed;
+/** What a failure of email-code means: no second step is involved, but an email is. */
+const EMAIL_CODE = { not_configured: 'email_failed', not_found: 'unavailable' } as const;
+const ownWords = (purpose: EmailCodePurpose) =>
+  purpose === 'sign_up'
+    ? { ...EMAIL_CODE, unavailable: 'sign_up_unavailable' as const }
+    : EMAIL_CODE;
 
 /**
  * Sends the 6-digit code of a sign-up or a reset (docs/adr/0136). The answer says nothing about
@@ -82,8 +81,8 @@ export async function emailCodeStart(
   captchaToken?: string,
 ): Promise<AuthResult> {
   const body = { action: 'start', purpose, email, ...pass(captchaToken) };
-  const sent = await step(supabase, 'email-code', body, emailCodeStarted);
-  return sent.ok ? { ok: true, data: undefined } : withoutMail(sent);
+  const sent = await step(supabase, 'email-code', body, emailCodeStarted, ownWords(purpose));
+  return sent.ok ? { ok: true, data: undefined } : sent;
 }
 
 /** The right code signs in here; answers whose account it is. 3 wrong ones lock the address. */
@@ -94,10 +93,10 @@ export async function emailCodeCheck(
 ): Promise<AuthResult<{ userId: string }>> {
   const { email, code, captchaToken } = typed;
   const body = { action: 'check', purpose, email, code, ...pass(captchaToken) };
-  const opened = await step(supabase, 'email-code', body, emailCodeSession);
-  if (!opened.ok) return withoutMail(opened);
+  const opened = await step(supabase, 'email-code', body, emailCodeSession, ownWords(purpose));
+  if (!opened.ok) return opened;
   const { data, error } = await supabase.auth.setSession(opened.data);
-  if (error || !data.user) return fail(error ? authFailureFrom(error) : 'internal');
+  if (error || !data.user) return failedAuthCall(error);
   return { ok: true, data: { userId: data.user.id } };
 }
 

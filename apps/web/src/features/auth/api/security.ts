@@ -8,9 +8,10 @@ import { ROUTES } from '@/lib/access';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-import { authFailureFrom, fail, type AuthResult } from '../model/failures';
+import { fail, type AuthResult } from '../model/failures';
 import { verifySchema, type VerifyInput } from '../model/schemas';
 import { changePasswordSchema, methodSchema, type ChangePasswordInput } from '../model/security';
+import { failedAuthCall, fault } from './failure-from';
 import { authClient } from './server-client';
 import { confirmMethod, removeStep } from './steps';
 
@@ -19,7 +20,7 @@ const PAGE = '/account/security';
 /** A new password: checked by the shared policy, then by Auth (current password, leaks). */
 export async function changePassword(input: ChangePasswordInput): Promise<AuthResult> {
   const supabase = await authClient();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
 
   const { data: userData } = await supabase.auth.getUser();
   const user = userData.user;
@@ -40,7 +41,7 @@ export async function changePassword(input: ChangePasswordInput): Promise<AuthRe
     password: parsed.data.password,
     current_password: parsed.data.current,
   });
-  if (error) return fail(authFailureFrom(error));
+  if (error) return failedAuthCall(error);
   await supabase.auth.signOut({ scope: 'others' });
   return { ok: true, data: undefined };
 }
@@ -49,7 +50,7 @@ async function confirmOn(input: VerifyInput, method: 'whatsapp' | 'totp'): Promi
   const parsed = verifySchema.safeParse({ ...input, method });
   if (!parsed.success) return fail('code_wrong');
   const supabase = await authClient();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
   const result = await confirmMethod(supabase, method, parsed.data.code);
   if (result.ok) revalidatePath(PAGE);
   return result;
@@ -70,7 +71,7 @@ export async function removeMethod(input: { kind: 'totp' | 'whatsapp' }): Promis
   const parsed = methodSchema.safeParse(input);
   if (!parsed.success) return fail('session_expired');
   const supabase = await authClient();
-  if (!supabase) return fail('not_configured');
+  if (!supabase) return fault('not_configured');
   const result = await removeStep(supabase, parsed.data.kind);
   if (result.ok) revalidatePath(PAGE);
   return result;

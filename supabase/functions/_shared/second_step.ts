@@ -3,6 +3,7 @@
 import { addressNetwork } from './client_address.ts';
 import { AppError, type Role } from '@ig-skool/shared';
 import { audit } from './audit.ts';
+import { passHolds } from './captcha.ts';
 import { timingSafeEqual } from './codes.ts';
 import type { Ctx, Deps } from './handler.ts';
 import { enforceRateLimit, type Limit } from './rate_limit.ts';
@@ -255,7 +256,7 @@ export async function sendWhatsappCode(
   turnstileToken: string | undefined,
 ): Promise<void> {
   if (ctx.captcha) {
-    if (!turnstileToken || !(await ctx.captcha.verify(turnstileToken))) {
+    if (!turnstileToken || !(await passHolds(ctx.captcha, turnstileToken))) {
       throw new AppError('captcha_failed');
     }
   }

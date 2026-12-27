@@ -5,7 +5,8 @@ import * as React from 'react';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { CODE_LENGTH, CodeInput } from '@/ui/code-input';
-import { FailureNotice, type ShownFailure } from './failure-notice';
+import type { ShownFailure } from '../model/failures';
+import { FailureNotice } from './failure-notice';
 
 // The code field with its submit button. Submits by itself once all six digits are in; keeps
 // what was typed after a wrong code so the user can correct one digit.

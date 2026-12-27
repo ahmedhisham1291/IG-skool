@@ -46,10 +46,10 @@ export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
         clientIp: ctx.clientIp,
         captcha: ctx.captcha ? { checked: true } : { checked: false, token: body.turnstile_token },
       });
-      if (result === 'captcha_failed') {
+      if (result === 'captcha_failed' || result === 'captcha_unavailable') {
         // No password was judged, so the number loses no try.
         await ctx.store.releaseRateLimit(wrong, WRONG_PER_NUMBER.windowS);
-        throw new AppError('captcha_failed');
+        throw new AppError(result);
       }
       if (result === 'refused') throw new AppError('credentials_wrong');
       return result;

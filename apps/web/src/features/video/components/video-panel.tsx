@@ -1,13 +1,15 @@
 'use client';
 
-import type { LessonVideoRow } from '@ig-skool/shared';
+import { displayCode, type LessonVideoRow } from '@ig-skool/shared';
 import { Video } from 'lucide-react';
 import * as React from 'react';
 
 import { formatDuration } from '@/lib/dates';
+import { shownFailure } from '@/lib/errors';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Chip, type ChipTone } from '@/ui/chip';
+import { ErrorNotice } from '@/ui/error-notice';
 import { Notice } from '@/ui/notice';
 import { uploadFile as sendToMux } from '../api/upload';
 import { useUpload, type UploadState } from '../hooks/use-upload';
@@ -64,15 +66,14 @@ function Progress({
 /** What happened, in one line under the video. */
 function StatusLine({ view, upload }: { view: VideoView; upload: UploadState }) {
   if (upload.kind === 'failed') {
-    const text =
-      upload.code === 'not_configured'
-        ? t.notConfigured
-        : upload.code === 'not_video'
-          ? t.notVideo
-          : upload.code === 'upload' || upload.code === 'network'
-            ? t.uploadFailed
-            : strings.errors[upload.code];
-    return <Notice tone={upload.code === 'not_configured' ? 'info' : 'error'}>{text}</Notice>;
+    const { code, ref } = upload;
+    if (code === 'not_configured') return <Notice>{t.notConfigured}</Notice>;
+    if (code === 'not_video') return <Notice tone="error">{t.notVideo}</Notice>;
+    const shown =
+      code === 'upload' || code === 'network'
+        ? { message: t.uploadFailed, code: displayCode('upload_failed') }
+        : shownFailure({ code, ref });
+    return <ErrorNotice error={shown} />;
   }
   if (upload.kind === 'cancelled')
     return <p className="text-text-muted type-body">{t.cancelled}</p>;

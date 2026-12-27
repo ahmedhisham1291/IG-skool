@@ -57,7 +57,7 @@ describe('setPassword', () => {
 
   it('stays on the page while another session may live, and a second try goes on', async () => {
     auth.signOut.mockResolvedValueOnce({ error: { status: 500 } });
-    await expect(save()).resolves.toEqual({ ok: false, failure: 'internal' });
+    await expect(save()).resolves.toMatchObject({ ok: false, failure: 'internal' });
     expect(callFunction).not.toHaveBeenCalled();
     auth.updateUser.mockResolvedValue({ error: { code: 'same_password', status: 422 } });
     await expect(save()).rejects.toThrow('redirect:/family?notice=password_saved');

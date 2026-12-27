@@ -9,7 +9,7 @@ import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { TextField } from '@/ui/field';
 import { useStepCaptcha } from '../hooks/use-step-captcha';
-import { fail, type AuthFailure, type AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import {
   phoneSchema,
   type PasswordInput,
@@ -51,8 +51,7 @@ function NumberForm({
   onSent: (phone: string) => void;
 }) {
   const t = strings.auth.setup;
-  const onThrow = useCallback(() => fail('network'), []);
-  const { run, pending, result } = useServerAction(action, onThrow, { exclusive: true });
+  const { run, pending, result } = useServerAction(action, failureOfThrow, { exclusive: true });
   const captcha = useStepCaptcha(siteKey);
   const form = useForm<PhoneInput>({
     resolver: zodResolver(phoneSchema),
@@ -66,7 +65,7 @@ function NumberForm({
   };
   return (
     <form noValidate onSubmit={form.handleSubmit(submit)} className="flex flex-col">
-      <FailureNotice failure={result && !result.ok ? result.failure : null} />
+      <FailureNotice failure={result && !result.ok ? result : null} />
       <TextField
         label={t.phone}
         hint={t.phoneHint}
@@ -95,9 +94,8 @@ function NumberForm({
 function PhoneReset({ actions, siteKey, choice, initial }: PhoneResetProps) {
   const t = strings.auth.reset;
   const [state, setState] = useState<PhoneResetStep>(initial ?? { step: 'number' });
-  const [failure, setFailure] = useState<AuthFailure | null>(null);
-  const onThrow = useCallback(() => fail('network'), []);
-  const verify = useServerAction(actions.verify, onThrow, { exclusive: true });
+  const [failure, setFailure] = useState<ShownFailure>(null);
+  const verify = useServerAction(actions.verify, failureOfThrow, { exclusive: true });
   const { finish } = actions;
   const ticket = state.step === 'password' ? state.ticket : '';
   const save = useCallback(
@@ -125,7 +123,7 @@ function PhoneReset({ actions, siteKey, choice, initial }: PhoneResetProps) {
           onSubmit={(code) =>
             void verify.run({ phone, code }).then((answer) => {
               if (answer?.ok) setState({ step: 'password', ticket: answer.data.ticket });
-              else setFailure(answer?.failure ?? null);
+              else setFailure(answer);
             })
           }
         />

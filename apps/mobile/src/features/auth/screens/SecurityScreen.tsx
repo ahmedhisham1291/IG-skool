@@ -17,6 +17,7 @@ import {
   SkeletonRow,
   Text,
   space,
+  type ErrorWords,
 } from '@/ui';
 import { NewPasswordFields } from '../components/NewPasswordFields';
 import { useZodForm } from '../components/useZodForm';
@@ -40,7 +41,7 @@ import { whatsappOffered } from '../model/whatsapp';
 
 export type MethodsState =
   | { status: 'loading' }
-  | { status: 'error'; message: string }
+  | { status: 'error'; message: ErrorWords }
   | { status: 'ready'; methods: Method[] };
 
 type Confirm = null | 'everywhere' | Method;
@@ -55,7 +56,7 @@ export interface SecurityViewProps {
   context: PasswordContext;
   onChangePassword: (values: ChangePasswordValues, done: () => void) => void;
   changing: boolean;
-  passwordError: string | null;
+  passwordError: ErrorWords | null;
   passwordSaved: boolean;
   onAddTotp: () => void;
   /** Offered to parents while WhatsApp is (docs/adr/0131). */
@@ -63,7 +64,7 @@ export interface SecurityViewProps {
   onWhatsapp: () => void;
   onRemove: (method: Method, done: () => void) => void;
   removing: boolean;
-  removeError: string | null;
+  removeError: ErrorWords | null;
   onRetry: () => void;
   onSignOutEverywhere: () => void;
   signingOut: boolean;

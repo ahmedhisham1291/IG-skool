@@ -43,7 +43,7 @@ const columns = column.columns([
 export type AdminClassesState =
   | { kind: 'ready'; classes: ClassListItem[]; subjects: Option[]; teachers: Option[] }
   | { kind: 'loading' }
-  | { kind: 'error' };
+  | { kind: 'error'; code?: string };
 
 interface AdminClassesScreenProps {
   state: AdminClassesState;
@@ -71,7 +71,7 @@ function AdminClassesScreen({ state, actions }: AdminClassesScreenProps) {
     <>
       <PageHeader title={t.title} description={t.adminDescription} actions={addButton} />
       {state.kind === 'error' ? (
-        <RetryError title={t.errorTitle} body={t.errorBody} />
+        <RetryError title={t.errorTitle} body={t.errorBody} code={state.code} />
       ) : (
         <DataTable
           columns={columns}

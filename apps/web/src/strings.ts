@@ -40,12 +40,26 @@ export const strings = {
     email_taken: 'This email already belongs to another account. Use a different one.',
     credentials_wrong: 'That number or password is not right. Check both and try again.',
     rate_limited: 'Too many tries. Wait a few minutes and try again.',
-    captcha_failed: 'We could not check that you are not a robot. Try again.',
+    captcha_failed:
+      'The robot check was not passed or has expired. Tick it again and try once more.',
+    captcha_unavailable:
+      'The robot check is not working. The problem is on our side, so trying again will not help right now.',
+    email_failed:
+      'We could not send the email. The problem is on our side. Please try again in a few minutes.',
     feature_off: 'This is not available yet.',
-    not_configured: 'This is not set up yet.',
+    not_configured: 'This is not set up on our side yet, so trying again will not help right now.',
+    unavailable: 'Our service is being updated. Please try again in a few minutes.',
     network: 'No connection. Check your internet and try again.',
-    internal: 'Something went wrong on our side. Try again in a moment.',
+    internal:
+      'Something went wrong on our side, and we do not know yet what. Try again in a moment.',
   } satisfies Record<ErrorCode, string>,
+  /** What stands with an error message (docs/ERROR_CODES.md). */
+  errorNotes: {
+    code: (code: string) => `Code: ${code}`,
+    help: `If it goes on, write to ${CONTACT_EMAIL} and give the code below.`,
+    waitMinutes: (minutes: number) =>
+      `Too many tries. Wait ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} and try again.`,
+  },
 
   // The UI kit (src/ui).
   ui: {
@@ -263,7 +277,12 @@ export const strings = {
         'Too many wrong codes. This second step is locked for 10 minutes and you have been signed out.',
       email_code_locked:
         'Too many wrong codes. To keep the account safe, no code works for the next 15 minutes. Then ask for a new code.',
-      captcha_failed: 'We could not check that you are not a robot. Try again.',
+      captcha_failed:
+        'The robot check was not passed or has expired. Tick it again and try once more.',
+      captcha_unavailable:
+        'The robot check is not working. The problem is on our side, so trying again will not help right now.',
+      email_failed:
+        'We could not send the email. The problem is on our side. Please try again in a few minutes.',
       current_wrong: 'Your current password is not right. Check it and try again.',
       reauthenticate: 'For safety, sign out and sign in again, then change your password.',
       last_method: 'Add another second step before you remove this one.',
@@ -278,9 +297,14 @@ export const strings = {
       step_unavailable:
         'This second step is not available right now. Use the other one, or try again later.',
       session_expired: 'Your sign-in has expired. Sign in again.',
-      not_configured: 'Sign-in is not set up on this server yet.',
+      not_configured:
+        'Sign-in is not set up on this server yet, so trying again will not help right now.',
+      unavailable: 'Our sign-in service is being updated. Please try again in a few minutes.',
+      sign_up_unavailable:
+        'Our sign-up service is being updated. Please try again in a few minutes.',
       network: 'No connection. Check your internet and try again.',
-      internal: 'Something went wrong on our side. Try again in a moment.',
+      internal:
+        'Something went wrong on our side, and we do not know yet what. Try again in a moment.',
     },
   },
 
@@ -1912,6 +1936,8 @@ export const strings = {
     screens: {
       'sign-in': 'Sign in',
       'sign-in-failed': 'Sign in, wrong password',
+      'sign-in-robot-check-down': 'Sign in, robot check broken on our side',
+      'sign-up-service-down': 'New parent account, sign-up service down',
       'sign-in-idle': 'Sign in, after idle sign-out',
       'verify-totp': 'Second step, authenticator app',
       'verify-whatsapp': 'Second step, WhatsApp',

@@ -22,7 +22,7 @@ import { ChangePasswordForm, type ChangePasswordAction } from '../components/cha
 import { FailureNotice } from '../components/failure-notice';
 import { SetupFlow, type SetupActions } from '../components/setup-flow';
 import type { Method } from '../model/factors';
-import type { AuthFailure, AuthResult } from '../model/failures';
+import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import { canRemove, hasMethod, type SecurityState } from '../model/security';
 
 export interface SecurityActions {
@@ -45,7 +45,7 @@ interface SecurityScreenProps {
   siteKey?: string | null;
   /** For the gallery: open a dialog at once. */
   initialOpen?: Open;
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
 }
 
 function Section({
@@ -110,7 +110,7 @@ function SecurityScreen({
 }: SecurityScreenProps) {
   const t = strings.security;
   const [open, setOpen] = React.useState<Open>(initialOpen);
-  const [failure, setFailure] = React.useState<AuthFailure | null>(initialFailure ?? null);
+  const [failure, setFailure] = React.useState<ShownFailure>(initialFailure ?? null);
   const [pending, startTransition] = React.useTransition();
   const close = () => {
     setOpen(null);
@@ -124,9 +124,9 @@ function SecurityScreen({
       try {
         const result = await actions.removeMethod({ kind: method.kind });
         if (result.ok) close();
-        else setFailure(result.failure);
-      } catch {
-        setFailure('network');
+        else setFailure(result);
+      } catch (error) {
+        setFailure(failureOfThrow(error));
       }
     });
   }

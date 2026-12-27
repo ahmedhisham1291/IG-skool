@@ -32,7 +32,8 @@ interface LessonAssessmentPanelProps {
  * none is offered.
  */
 function LessonAssessmentPanel({ lessonId, kind, state }: LessonAssessmentPanelProps) {
-  if (state.kind === 'error') return <RetryError title={t.errorTitle[kind]} body={t.errorBody} />;
+  if (state.kind === 'error')
+    return <RetryError title={t.errorTitle[kind]} body={t.errorBody} code={state.code} />;
   if (!state.assessment) {
     return (
       <EmptyState

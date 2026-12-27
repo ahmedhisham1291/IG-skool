@@ -3,9 +3,9 @@ import { router } from 'expo-router';
 import { Send, TimerOff } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { userMessage } from '@/lib/errors';
+import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
-import { Button, Icon, Notice, Screen, Text, colors, radius, space } from '@/ui';
+import { Button, Icon, Notice, Screen, Text, colors, radius, space, type ErrorWords } from '@/ui';
 import { PlayerError, PlayerLoading } from '../components/PlayerStates';
 import {
   useExamIntro,
@@ -26,7 +26,7 @@ const words = strings.assessments.exam;
 
 export interface ExamSubmitViewProps {
   phase: Exclude<SubmitPhase, 'running'>;
-  error: string | null;
+  error: ErrorWords | null;
   onRetry: () => void;
 }
 
@@ -64,8 +64,9 @@ export function ExamSubmitView({ phase, error, onRetry }: ExamSubmitViewProps) {
 function ExamSession({ data, saved }: { data: StartedAttempt; saved: SavedExam | null }) {
   const e = useExamPlayer(data, saved);
   if (e.phase !== 'running') {
-    const message = e.submitError
-      ? `${userMessage(e.submitError)} ${words.submitFailed}`
+    const failure = e.submitError ? showError(e.submitError) : null;
+    const message = failure
+      ? { ...failure, message: `${failure.message} ${words.submitFailed}` }
       : words.submitFailed;
     return (
       <ExamSubmitView
@@ -134,7 +135,7 @@ export function ExamScreen({ assessmentId }: { assessmentId: string }) {
       <PlayerError
         title={title}
         onClose={leave}
-        message={userMessage(failure)}
+        message={showError(failure)}
         offline={isAppError(failure) && failure.code === 'network'}
         onRetry={() => {
           setPressed(null);

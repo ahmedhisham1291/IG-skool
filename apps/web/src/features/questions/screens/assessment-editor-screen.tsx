@@ -6,12 +6,14 @@ import { useRouter } from 'next/navigation';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import type { Withdrawn } from '@ig-skool/shared';
 
+import { shownFailure } from '@/lib/errors';
+import { failureOfThrow } from '@/lib/results';
 import { useEditorVersion } from '@/lib/use-editor-version';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
+import { ErrorNotice } from '@/ui/error-notice';
 import { FieldMessage, TextField } from '@/ui/field';
-import { Notice } from '@/ui/notice';
 import { PageHeader } from '@/ui/page-header';
 import { StaleNotice } from '@/ui/stale-notice';
 import { useToast } from '@/ui/toast';
@@ -34,7 +36,6 @@ import { isStaleSave } from '../model/stale';
 import type { ActionResult, QuestionListRow, SavedItem, SectionOption } from '../model/types';
 
 const t = strings.questions.builder;
-const networkFailure = (): ActionResult<never> => ({ ok: false, code: 'network' });
 
 function resolverFor(id: string | null): Resolver<AssessmentFormValues> {
   return (values) => {
@@ -86,8 +87,8 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
   });
   const values = useWatch({ control: form.control }) as typeof props.initial;
   const errors = form.formState.errors;
-  const saving = useServerAction(props.save, networkFailure, { exclusive: true });
-  const deleting = useServerAction(props.remove, networkFailure);
+  const saving = useServerAction(props.save, failureOfThrow, { exclusive: true });
+  const deleting = useServerAction(props.remove, failureOfThrow);
   // Only the last action's failure shows: saving and deleting each clear the other's result.
   const failed =
     saving.result?.ok === false
@@ -153,7 +154,7 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
       { shouldDirty: true },
     );
 
-  const failure =
+  const ownWords =
     failed?.field === 'lessonTaken'
       ? t.errors.lessonTaken
       : failed?.field === 'unitTaken'
@@ -162,9 +163,9 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
           ? t.errors.keyRevealed
           : failed?.code === 'conflict' && deleting.result?.ok === false
             ? t.deleteHasAttempts
-            : failed && failed.field !== 'itemRules'
-              ? strings.errors[failed.code]
-              : null;
+            : undefined;
+  const failure =
+    failed && (ownWords || failed.field !== 'itemRules') ? shownFailure(failed, ownWords) : null;
 
   return (
     <>
@@ -262,7 +263,7 @@ function AssessmentEditor(props: AssessmentEditorProps & { onCreated: () => void
         {isStaleSave(saving.result) ? (
           <StaleNotice onReload={reload} />
         ) : failure ? (
-          <Notice tone="error">{failure}</Notice>
+          <ErrorNotice error={failure} />
         ) : null}
 
         <div

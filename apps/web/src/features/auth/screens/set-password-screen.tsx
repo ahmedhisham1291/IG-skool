@@ -3,14 +3,14 @@ import type { PasswordContext } from '@ig-skool/shared';
 import { strings } from '@/strings';
 import { AuthFrame, AuthHeading } from '../components/auth-frame';
 import { PasswordForm, type SetPasswordAction } from '../components/password-form';
-import type { AuthFailure } from '../model/failures';
+import { type ShownFailure } from '../model/failures';
 
 interface SetPasswordScreenProps {
   action: SetPasswordAction;
   email: string;
   context: PasswordContext;
   initialPassword?: string;
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
 }
 
 function SetPasswordScreen({ email, ...form }: SetPasswordScreenProps) {

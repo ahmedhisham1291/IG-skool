@@ -5,7 +5,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { env } from '@/lib/env';
 import { legalPages, openLegalPage, type LegalPage } from '@/lib/legal';
 import { strings } from '@/strings';
-import { Button, Input, Notice, Screen, Text, space } from '@/ui';
+import { Button, Input, Notice, Screen, Text, space, type ErrorWords } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
 import { NewPasswordFields } from '../components/NewPasswordFields';
 import { OrDivider } from '../components/OrDivider';
@@ -25,7 +25,7 @@ export interface SignUpViewProps {
   submitting: boolean;
   /** Which provider button is busy. */
   providerBusy: OAuthProvider | null;
-  error: string | null;
+  error: ErrorWords | null;
   onSignIn: () => void;
   onBack?: () => void;
   /** Apple and Google sign-in, shown only where they are offered (model/providers.ts). */

@@ -1,6 +1,7 @@
 import { CircleAlert, CircleCheck, Info } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { colors, layout, radius, space, type ColorToken } from '../theme';
+import { ErrorDetails, wordsOf, type ErrorWords } from './ErrorDetails';
 import { Icon } from './Icon';
 import { Text } from './Text';
 
@@ -15,7 +16,7 @@ const LOOK: Record<NoticeTone, { bg: ColorToken; border: ColorToken; icon: Color
 const ICON = { info: Info, success: CircleCheck, danger: CircleAlert } as const;
 
 /** A message about the whole form or screen, such as a failed sign-in. Fields carry their own. */
-export function Notice({ message, tone = 'info' }: { message: string; tone?: NoticeTone }) {
+export function Notice({ message, tone = 'info' }: { message: ErrorWords; tone?: NoticeTone }) {
   const look = LOOK[tone];
   return (
     <View
@@ -24,9 +25,10 @@ export function Notice({ message, tone = 'info' }: { message: string; tone?: Not
       accessibilityLiveRegion="polite"
     >
       <Icon icon={ICON[tone]} tone={look.icon} size={20} />
-      <Text variant="body" style={styles.text}>
-        {message}
-      </Text>
+      <View style={styles.text}>
+        <Text variant="body">{wordsOf(message)}</Text>
+        <ErrorDetails error={message} />
+      </View>
     </View>
   );
 }

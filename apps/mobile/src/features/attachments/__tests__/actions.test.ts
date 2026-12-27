@@ -87,7 +87,7 @@ describe('adding', () => {
       note: '',
     }).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(DetailedError);
-    expect(addErrorMessage(error)).toBe(strings.attachments.form.errors.type);
+    expect(addErrorMessage(error).message).toBe(strings.attachments.form.errors.type);
     expect(mocked.api.addFile).not.toHaveBeenCalled();
   });
 
@@ -138,10 +138,10 @@ describe('adding', () => {
 
   it('says what went wrong in the teacher’s words', () => {
     const words = strings.attachments.form.errors;
-    expect(addErrorMessage(new DetailedError('size'))).toBe(words.size);
-    expect(addErrorMessage(new AppError('rate_limited', 'x'))).toBe(words.limit);
-    expect(addErrorMessage(new AppError('forbidden', 'x'))).toBe(words.forbidden);
-    expect(addErrorMessage(new AppError('network', 'x'))).toBe(strings.errors.network);
+    expect(addErrorMessage(new DetailedError('size')).message).toBe(words.size);
+    expect(addErrorMessage(new AppError('rate_limited', 'x')).message).toBe(words.limit);
+    expect(addErrorMessage(new AppError('forbidden', 'x')).message).toBe(words.forbidden);
+    expect(addErrorMessage(new AppError('network', 'x')).message).toBe(strings.errors.network);
   });
 });
 

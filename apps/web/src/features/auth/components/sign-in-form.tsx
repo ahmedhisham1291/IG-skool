@@ -13,7 +13,7 @@ import { TextField } from '@/ui/field';
 import { Notice } from '@/ui/notice';
 import { PasswordInput } from '@/ui/password-input';
 import { Turnstile } from '@/ui/turnstile';
-import { fail, type AuthFailure, type AuthResult } from '../model/failures';
+import { fail, failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import {
   signInFormSchema,
   type NumberSignInInput,
@@ -35,7 +35,7 @@ interface SignInFormProps {
   /** Turnstile site key; null while Turnstile is off. */
   siteKey?: string | null;
   /** For the gallery: show the form as it looks after a failed try. */
-  initialFailure?: AuthFailure;
+  initialFailure?: ShownFailure;
   /** Sign-in by a parent's WhatsApp number; absent while WhatsApp is not offered (docs/adr/0131). */
   numberAction?: NumberSignInAction;
   /** "Forgot password?" (review E-2). */
@@ -54,7 +54,6 @@ function SignInForm({
   parentLinks,
 }: SignInFormProps) {
   const t = strings.auth.signIn;
-  const onThrow = useCallback(() => fail('network'), []);
   // An email and a number go to two actions, each with every check of its own on the server.
   const send = useCallback(
     async ({ identifier, ...rest }: SignInFormResult & { captchaToken?: string }) => {
@@ -64,7 +63,7 @@ function SignInForm({
     },
     [action, numberAction, next],
   );
-  const { run, pending, result } = useServerAction(send, onThrow);
+  const { run, pending, result } = useServerAction(send, failureOfThrow);
   const whatsappOn = numberAction !== undefined;
   const schema = useMemo(() => signInFormSchema(whatsappOn), [whatsappOn]);
   const form = useForm<SignInFormValues, unknown, SignInFormResult>({
@@ -73,7 +72,9 @@ function SignInForm({
     defaultValues: { identifier: '', password: '' },
   });
   const errors = form.formState.errors;
-  const failure = result && !result.ok ? result.failure : initialFailure;
+  const failure = result && !result.ok ? result : initialFailure;
+  const unconfirmed =
+    failure && typeof failure !== 'string' && failure.failure === 'email_unconfirmed';
   // Each Turnstile pass works once: after a try, the widget makes a new one.
   const [captcha, setCaptcha] = useState<string | null>(null);
   const [captchaRound, setCaptchaRound] = useState(0);
@@ -91,7 +92,7 @@ function SignInForm({
   return (
     <form noValidate onSubmit={form.handleSubmit(submit)} className="flex flex-col">
       <FailureNotice failure={failure} />
-      {parentLinks && failure === 'email_unconfirmed' ? (
+      {parentLinks && unconfirmed ? (
         <Link href={parentLinks.confirm} className={cn(linkClass, '-mt-4 mb-4')}>
           {t.confirmEmail}
         </Link>

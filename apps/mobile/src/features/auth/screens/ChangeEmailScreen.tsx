@@ -6,7 +6,7 @@ import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import { isAppError } from '@ig-skool/shared';
 import { strings } from '@/strings';
-import { Button, Input, Notice, Screen, space, toast } from '@/ui';
+import { Button, Input, Notice, Screen, space, toast, type ErrorWords } from '@/ui';
 import { CodeStep } from '../components/CodeStep';
 import { ResendButton } from '../components/ResendButton';
 import { useZodForm } from '../components/useZodForm';
@@ -23,7 +23,7 @@ export interface ChangeEmailViewProps {
   resendIn: number;
   onConfirm: (code: string) => void;
   confirming: boolean;
-  error: string | null;
+  error: ErrorWords | null;
   onBack: () => void;
   initialEmail?: string;
 }
