@@ -444,3 +444,8 @@ Asked by the owner on 27 December 2026: one chapter at a time, finished complete
 ## W425 security.txt and robots.txt on the website
 
 Asked by the owner on 27 December 2026 after an outside look at ig-skool.com: `/.well-known/security.txt` (RFC 9116) names where to report a flaw and points to `SECURITY.md`; `/robots.txt` lets a search engine read the four public pages while the web is open to parents and nothing else. Both are served by name without the proxy. Done when: both answer 200 as plain text, every other path under `/.well-known/` still goes through the guard, and CI is green.
+
+
+## W426 Lock in the admin-RPC guards with an abuse test
+
+Asked by the owner on 27 December 2026 after the production security review of the 42 SECURITY DEFINER functions the Supabase linter (0029) flags. Finding: it is by design and cannot be tightened safely. `anon` can call none of them (130_security_pass); the sensitive `admin_*` ones guard themselves with `require_admin()`/`is_admin()` and refuse a non-admin; and the helpers run with the caller's rights (SECURITY INVOKER) or inside invoker functions, so revoking the `authenticated` execute grant breaks the admin panel and many flows (CI confirmed across six test files). So no grant change is made. A new abuse test (`131_admin_rpc_guards`) proves the admin RPCs refuse a signed-in editor and parent and serve an admin, so a future change that drops a guard fails CI. Done when CI is green.
