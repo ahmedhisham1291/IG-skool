@@ -116,6 +116,43 @@ export async function emailCode(to: string, subject: RegExp): Promise<string> {
   return code;
 }
 
+/** Calls email-code as the signed-out apps do, with the Turnstile pass while it is on. */
+export function emailCodeCall(
+  action: 'start' | 'check',
+  purpose: 'sign_up' | 'reset',
+  email: string,
+  code?: string,
+): Promise<FnAnswer> {
+  const pass = captchaToken ? { turnstile_token: captchaToken } : {};
+  const typed = code === undefined ? {} : { code };
+  return callFn(anonClient(), 'email-code', { action, purpose, email, ...typed, ...pass });
+}
+
+/** Asks for a code by email, as if a minute had passed since the last one, and reads it. */
+export async function askEmailCode(purpose: 'sign_up' | 'reset', email: string): Promise<string> {
+  await psql(`delete from public.rate_limits where key like 'email-code-send:%'`);
+  const asked = await emailCodeCall('start', purpose, email);
+  if (asked.status !== 200) throw new Error(`email-code start: ${JSON.stringify(asked.body)}`);
+  return emailCode(email, purpose === 'reset' ? /password reset code/i : /confirmation code/i);
+}
+
+/** The code typed in an app: a client with the session it opens. */
+export async function enterEmailCode(
+  purpose: 'sign_up' | 'reset',
+  email: string,
+  code: string,
+): Promise<SupabaseClient> {
+  const { status, body } = await emailCodeCall('check', purpose, email, code);
+  if (status !== 200) throw new Error(`email-code check: ${JSON.stringify(body)}`);
+  const client = anonClient();
+  const set = await client.auth.setSession({
+    access_token: String(body.data?.access_token),
+    refresh_token: String(body.data?.refresh_token),
+  });
+  if (set.error) throw new Error(`setSession: ${set.error.code}`);
+  return client;
+}
+
 // TOTP (RFC 6238, SHA-1, 6 digits, 30 s), as authenticator apps make it.
 function base32(secret: string): Uint8Array<ArrayBuffer> {
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -287,7 +324,10 @@ export async function strong(client: SupabaseClient): Promise<boolean> {
 
 export interface FnAnswer {
   status: number;
-  body: { data?: Record<string, unknown>; error?: { code: string; message: string } };
+  body: {
+    data?: Record<string, unknown>;
+    error?: { code: string; message: string; retry_after_s?: number };
+  };
 }
 
 /** Calls an Edge Function with the client's session, as the apps do. */

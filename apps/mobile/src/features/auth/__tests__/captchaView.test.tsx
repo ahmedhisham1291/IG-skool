@@ -26,6 +26,21 @@ describe('CaptchaView', () => {
     expect(state!.token).toBeUndefined();
   });
 
+  it('holds a call until there is a pass, then runs it once', async () => {
+    let state: ReturnType<typeof useCaptcha> | null = null;
+    await render(<Harness on onState={(s) => (state = s)} />);
+    const run = jest.fn();
+    await act(() => state!.withPass(run));
+    expect(run).not.toHaveBeenCalled();
+    expect(state!.waiting).toBe(true);
+    await act(() => state!.setToken('a pass'));
+    expect(run.mock.calls).toEqual([['a pass']]);
+    expect(state!.waiting).toBe(false);
+    await act(() => state!.renew());
+    await act(() => state!.setToken('another pass'));
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
   it('takes a pass only from the captcha page, and renews after use', async () => {
     let state: ReturnType<typeof useCaptcha> | null = null;
     await render(<Harness on onState={(s) => (state = s)} />);

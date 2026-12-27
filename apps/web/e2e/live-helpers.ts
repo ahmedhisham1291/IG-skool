@@ -111,7 +111,7 @@ export async function signInWithApp(page: Page, address: string, secret: string)
     .fill(totp(secret, Date.now() + 30_000));
 }
 
-/** The HTML of the newest email to `to` whose subject matches, read from Mailpit. */
+/** The HTML, or else the text, of the newest email to `to` whose subject matches, read from Mailpit. */
 async function newestMail(to: string, subject: RegExp, after = 0): Promise<string> {
   for (let i = 0; i < 40; i++) {
     const list = (await (
@@ -123,8 +123,10 @@ async function newestMail(to: string, subject: RegExp, after = 0): Promise<strin
     if (found) {
       const msg = (await (await fetch(`${mailpit}/api/v1/message/${found.ID}`)).json()) as {
         HTML?: string;
+        Text?: string;
       };
-      if (msg.HTML) return msg.HTML;
+      const body = msg.HTML || msg.Text;
+      if (body) return body;
     }
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -141,8 +143,8 @@ export async function inviteLink(to: string): Promise<string> {
 
 /** The 6-digit code of the newest email to `to` whose subject matches, sent at `after` or later. */
 async function emailedCode(to: string, subject: RegExp, after: number): Promise<string> {
-  const html = await newestMail(to, subject, after - 1000);
-  const code = />\s*(\d{6})\s*</.exec(html)?.[1];
+  const text = await newestMail(to, subject, after - 1000);
+  const code = /\b(\d{6})\b/.exec(text)?.[1];
   if (!code) throw new Error('no code in the email');
   return code;
 }

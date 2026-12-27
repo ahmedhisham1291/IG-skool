@@ -1,6 +1,6 @@
 // The data the account functions need, as small interfaces. `supabase_ports.ts` implements them
 // with the service role; `testing/fakes.ts` implements them in memory for the Deno tests.
-import type { Role } from '@ig-skool/shared';
+import type { EmailCodePurpose, Role } from '@ig-skool/shared';
 
 export interface Profile {
   id: string;
@@ -224,6 +224,16 @@ export interface SessionMinter {
    * to Auth so that its per-address limit counts the kid's address, not the function's.
    */
   create(email: string, clientIp: string | null): Promise<NewSession>;
+  /**
+   * The first session after a right code by email (email-code), which confirms the address.
+   * `sign_up` makes the account when there is none, without a usable password; null when the
+   * address was confirmed in the meantime. `reset` may set a password without the current one.
+   */
+  fromEmail(
+    email: string,
+    purpose: EmailCodePurpose,
+    clientIp: string | null,
+  ): Promise<NewSession | null>;
   /**
    * The password sign-in of phone-sign-in, with the email its number stands for. `refused` is
    * every answer Auth gives about the account or the password: wrong, unknown, locked, unconfirmed.

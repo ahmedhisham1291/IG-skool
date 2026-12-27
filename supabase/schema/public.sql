@@ -2053,6 +2053,21 @@ $$;
 ALTER FUNCTION "public"."dispatch_notifications_if_due"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."email_code_locked_for"("p_address" "text") RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce((
+    select ceil(extract(epoch from c.locked_until - now()))::integer
+    from public.email_codes c
+    where c.address_hash = p_address and c.locked_until > now()
+  ), 0)
+$$;
+
+
+ALTER FUNCTION "public"."email_code_locked_for"("p_address" "text") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -4540,6 +4555,30 @@ $$;
 ALTER FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_questions" "jsonb", "p_id" "uuid", "p_expected_updated_at" timestamp with time zone) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."save_email_code"("p_address" "text", "p_code_hash" "text", "p_expires_at" timestamp with time zone) RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_saved boolean;
+begin
+  -- A row matters while its code lives, its lock lasts or its count is not forgotten (24 hours).
+  delete from public.email_codes c where c.updated_at < now() - interval '2 days';
+
+  insert into public.email_codes as c (address_hash, code_hash, expires_at)
+  values (p_address, p_code_hash, p_expires_at)
+  on conflict (address_hash) do update
+    set code_hash = excluded.code_hash, expires_at = excluded.expires_at, updated_at = now()
+    where c.locked_until is null or c.locked_until <= now()
+  returning true into v_saved;
+  return coalesce(v_saved, false);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_email_code"("p_address" "text", "p_code_hash" "text", "p_expires_at" timestamp with time zone) OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") RETURNS "void"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -5347,6 +5386,57 @@ $$;
 
 
 ALTER FUNCTION "public"."tell_parent_of_kid"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text") RETURNS TABLE("result" "text", "just_locked" boolean, "locked_for_s" integer)
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_row public.email_codes%rowtype;
+  v_wrong integer;
+begin
+  select * into v_row from public.email_codes c where c.address_hash = p_address for update;
+  if not found then
+    return query select 'expired', false, 0;
+    return;
+  end if;
+  if v_row.locked_until > now() then
+    return query select 'locked', false,
+      ceil(extract(epoch from v_row.locked_until - now()))::integer;
+    return;
+  end if;
+  if v_row.code_hash is null or v_row.expires_at <= now() then
+    return query select 'expired', false, 0;
+    return;
+  end if;
+  if v_row.code_hash = p_code_hash then
+    update public.email_codes c
+      set code_hash = null, expires_at = null, wrong_tries = 0, last_wrong_at = null,
+          locked_until = null, updated_at = now()
+      where c.address_hash = p_address;
+    return query select 'ok', false, 0;
+    return;
+  end if;
+  v_wrong := 1 + case
+    when v_row.last_wrong_at > now() - interval '24 hours' then v_row.wrong_tries else 0 end;
+  if v_wrong >= 3 then
+    update public.email_codes c
+      set code_hash = null, expires_at = null, wrong_tries = 0, last_wrong_at = null,
+          locked_until = now() + interval '15 minutes', updated_at = now()
+      where c.address_hash = p_address;
+    return query select 'locked', true, 900;
+    return;
+  end if;
+  update public.email_codes c
+    set wrong_tries = v_wrong, last_wrong_at = now(), updated_at = now()
+    where c.address_hash = p_address;
+  return query select 'wrong', false, 0;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."unread_notification_count"("p_kinds" "text"[] DEFAULT NULL::"text"[]) RETURNS integer
@@ -6357,6 +6447,27 @@ COMMENT ON TABLE "public"."email_changes" IS 'A new email waiting for its code; 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."email_codes" (
+    "address_hash" "text" NOT NULL,
+    "code_hash" "text",
+    "expires_at" timestamp with time zone,
+    "wrong_tries" smallint DEFAULT 0 NOT NULL,
+    "last_wrong_at" timestamp with time zone,
+    "locked_until" timestamp with time zone,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "email_codes_address_hash_check" CHECK (("address_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "email_codes_code_hash_check" CHECK (("code_hash" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "email_codes_wrong_tries_check" CHECK ((("wrong_tries" >= 0) AND ("wrong_tries" <= 2)))
+);
+
+
+ALTER TABLE "public"."email_codes" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."email_codes" IS 'The live email code of an address and the lock after 3 wrong ones (docs/adr/0136). Functions only.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."entitlements" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -6876,6 +6987,11 @@ ALTER TABLE ONLY "public"."device_codes"
 
 ALTER TABLE ONLY "public"."email_changes"
     ADD CONSTRAINT "email_changes_pkey" PRIMARY KEY ("user_id");
+
+
+
+ALTER TABLE ONLY "public"."email_codes"
+    ADD CONSTRAINT "email_codes_pkey" PRIMARY KEY ("address_hash");
 
 
 
@@ -8125,6 +8241,9 @@ ALTER TABLE "public"."device_codes" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."email_changes" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."email_codes" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."entitlements" ENABLE ROW LEVEL SECURITY;
 
 
@@ -8443,6 +8562,10 @@ CREATE POLICY "strong_session" ON "public"."device_codes" AS RESTRICTIVE TO "aut
 
 
 CREATE POLICY "strong_session" ON "public"."email_changes" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."email_codes" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -8984,6 +9107,11 @@ GRANT ALL ON FUNCTION "public"."dispatch_notifications_if_due"() TO "service_rol
 
 
 
+REVOKE ALL ON FUNCTION "public"."email_code_locked_for"("p_address" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."email_code_locked_for"("p_address" "text") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") TO "service_role";
 
@@ -9471,6 +9599,11 @@ GRANT ALL ON FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_ques
 
 
 
+REVOKE ALL ON FUNCTION "public"."save_email_code"("p_address" "text", "p_code_hash" "text", "p_expires_at" timestamp with time zone) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_email_code"("p_address" "text", "p_code_hash" "text", "p_expires_at" timestamp with time zone) TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") TO "service_role";
@@ -9629,6 +9762,11 @@ GRANT ALL ON FUNCTION "public"."teaches_kid"("kid" "uuid") TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."tell_parent_of_kid"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."tell_parent_of_kid"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text") TO "service_role";
 
 
 
@@ -9897,6 +10035,10 @@ GRANT ALL ON TABLE "public"."device_codes" TO "service_role";
 
 
 GRANT ALL ON TABLE "public"."email_changes" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."email_codes" TO "service_role";
 
 
 

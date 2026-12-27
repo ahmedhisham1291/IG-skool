@@ -184,7 +184,7 @@ export function SignUpScreen() {
       whatsappOn={whatsappOn}
       onSubmit={(values) =>
         signUp.mutate(
-          { ...values, captchaToken: captcha.token },
+          { email: values.email, captchaToken: captcha.token },
           {
             onSettled: captcha.renew,
             onSuccess: () => {

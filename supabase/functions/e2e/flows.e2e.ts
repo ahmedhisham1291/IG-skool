@@ -13,7 +13,8 @@ import {
   captchaToken,
   claimSession,
   clearSendLimits,
-  emailCode,
+  askEmailCode,
+  enterEmailCode,
   kidCode,
   kidCodeSignIn,
   latestMail,
@@ -37,17 +38,13 @@ import {
 /** A new parent up to the code from the email: the first session, before anything is asked of it. */
 async function signUpParent(prefix: string) {
   const email = testEmail(prefix);
-  const client = anonClient();
-  const signUp = await client.auth.signUp({ email, password: PASSWORD, options: { captchaToken } });
-  assert.equal(signUp.error, null);
-  assert.equal(signUp.data.session, null, 'no session before the email is confirmed');
-
-  const verified = await client.auth.verifyOtp({
-    email,
-    token: await emailCode(email, /confirmation code/i),
-    type: 'email',
-  });
-  assert.equal(verified.error, null);
+  const code = await askEmailCode('sign_up', email);
+  assert.equal(
+    await sql(`select count(*) from auth.users where email = '${email}'`),
+    '0',
+    'no account before the email is confirmed',
+  );
+  const client = await enterEmailCode('sign_up', email, code);
   await setOwnPassword(client);
   assert.equal(await strong(client), false, 'a first-step session is weak');
   return { email, client };

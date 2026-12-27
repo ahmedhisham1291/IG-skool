@@ -284,6 +284,40 @@ export const authGallery: GalleryEntry[] = [
     ),
   },
   {
+    id: 'email-code-locked',
+    title: 'Email code, locked',
+    group: g,
+    render: () => (
+      <EmailCodeView
+        email={SAMPLE_EMAIL}
+        onSubmit={noop}
+        submitting={false}
+        error={strings.auth.emailCode.locked(15)}
+        onResend={noop}
+        resending={false}
+        resendIn={0}
+        onBack={noop}
+      />
+    ),
+  },
+  {
+    id: 'email-code-password',
+    title: 'Email code, another password',
+    group: g,
+    render: () => (
+      <EmailCodeView
+        email={SAMPLE_EMAIL}
+        onSubmit={noop}
+        submitting={false}
+        error={strings.errors.password_leaked}
+        onResend={noop}
+        resending={false}
+        resendIn={0}
+        onChoosePassword={noop}
+      />
+    ),
+  },
+  {
     id: 'whatsapp-number',
     title: 'WhatsApp number',
     group: g,

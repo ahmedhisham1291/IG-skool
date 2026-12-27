@@ -73,8 +73,10 @@ dry_body() {
 
 # The auth settings both hosted projects share, matching supabase/config.jsonc. Each value is named
 # even where it is Supabase's default today: a default is not a decision (docs/adr/0123).
-# - Email sign-up on and confirmed by a code of 6 digits (the only length the apps accept; a hosted
-#   project may start with 8), both addresses asked on an email change, one email a minute.
+# - Email sign-up on and confirmed by a code. People type our own 6-digit codes (email-code,
+#   docs/adr/0136), which lock after 3 wrong ones; Auth's codes are checked for anyone with the
+#   public key and never lock, so they have 10 digits, the most Auth allows, and no email carries
+#   them (set_templates). Both addresses asked on an email change, one email a minute.
 # - Phone provider off and phones never confirmed by themselves: with sms_autoconfirm on, a sign-up
 #   with a registered email answers "User already registered", which tells that it exists.
 # - Passwords of 8 characters at least. The capital letter and the special character of the policy
@@ -85,7 +87,7 @@ dry_body() {
 #   for a large school behind one address (docs/SETUP.md, "Auth limits"; docs/adr/0077).
 AUTH_SETTINGS='{
   "disable_signup": false, "external_email_enabled": true, "mailer_autoconfirm": false,
-  "mailer_otp_exp": 600, "mailer_otp_length": 6, "mailer_secure_email_change_enabled": true,
+  "mailer_otp_exp": 600, "mailer_otp_length": 10, "mailer_secure_email_change_enabled": true,
   "smtp_max_frequency": 60,
   "external_phone_enabled": false, "sms_autoconfirm": false,
   "external_anonymous_users_enabled": false, "security_manual_linking_enabled": false,
@@ -299,10 +301,13 @@ generated_secrets() {
 set_templates() {
   template() { jq -Rs . <"supabase/templates/$1.html"; }
   local templates
-  templates=$(jq -n --argjson confirmation "$(template confirmation)" \
-    --argjson recovery "$(template recovery)" --argjson invite "$(template invite)" \
-    '{mailer_templates_confirmation_content: $confirmation,
-      mailer_templates_recovery_content: $recovery, mailer_templates_invite_content: $invite}')
+  # Only the invitation carries something to use. Auth sends the others only to a call that goes
+  # around the apps (docs/adr/0136).
+  templates=$(jq -n --argjson none "$(template no_code)" --argjson invite "$(template invite)" \
+    '["confirmation", "recovery", "magic_link", "email_change", "reauthentication"]
+     | map({"mailer_templates_\(.)_content": $none,
+            "mailer_subjects_\(.)": "There is no code in this email"})
+     | add + {mailer_templates_invite_content: $invite}')
   TEMPLATES='set'
   if ! api PATCH "/projects/$REF/config/auth" "$templates" >/dev/null; then
     TEMPLATES=refused

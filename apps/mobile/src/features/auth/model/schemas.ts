@@ -76,6 +76,12 @@ export function newPasswordSchema(context: { email?: string }) {
     .object({ code: codeSchema, password: z.string(), confirm: z.string() })
     .superRefine(newPasswordRule(context));
 }
+/** A new password alone, where the code is already proven. */
+export function chosenPasswordSchema(context: { email?: string }) {
+  return z
+    .object({ password: z.string(), confirm: z.string() })
+    .superRefine(newPasswordRule(context));
+}
 export type NewPasswordValues = { code: string; password: string; confirm: string };
 
 export const phoneSchema = z.object({ phone: phoneField });

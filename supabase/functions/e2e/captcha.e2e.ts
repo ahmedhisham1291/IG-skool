@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import {
   ANON,
+  anonClient,
   CAPTCHA_ON,
   callFn,
   clearSendLimits,
@@ -49,6 +50,17 @@ Deno.test(`captcha ${CAPTCHA_ON ? 'on' : 'off'}: requests without a Turnstile pa
     if (CAPTCHA_ON) assert.deepEqual(answer, { status: 400, code: 'captcha_failed' });
     else assert.equal(answer.status, 200);
   }
+  const code = { purpose: 'reset', email: testEmail('captchacode') };
+  const start = await callFn(anonClient(), 'email-code', { action: 'start', ...code });
+  const check = await callFn(anonClient(), 'email-code', {
+    action: 'check',
+    code: '000000',
+    ...code,
+  });
+  assert.deepEqual(
+    [start.body.error?.code, check.body.error?.code],
+    CAPTCHA_ON ? ['captcha_failed', 'captcha_failed'] : [undefined, 'code_invalid'],
+  );
   const kid = await kidSignInWithoutPass();
   if (CAPTCHA_ON) assert.deepEqual(kid, { status: 400, code: 'captcha_failed' });
   else assert.deepEqual(kid, { status: 422, code: 'code_invalid' });

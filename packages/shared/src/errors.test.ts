@@ -16,6 +16,14 @@ describe('AppError', () => {
 });
 
 describe('toErrorBody', () => {
+  it('carries how long a lock lasts, and the apps read it back', () => {
+    const body = toErrorBody(new AppError('email_code_locked', undefined, { retryAfterS: 840 }));
+    expect(body.error.retry_after_s).toBe(840);
+    expect(fromErrorBody(body).retryAfterS).toBe(840);
+    const odd = { error: { code: 'email_code_locked', message: '', retry_after_s: -1 } };
+    expect(fromErrorBody(odd).retryAfterS).toBeUndefined();
+  });
+
   it('keeps the code and message of an AppError', () => {
     expect(toErrorBody(new AppError('forbidden', 'not your kid'))).toEqual({
       error: { code: 'forbidden', message: 'not your kid' },

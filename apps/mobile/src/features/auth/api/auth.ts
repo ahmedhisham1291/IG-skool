@@ -1,7 +1,14 @@
 // First step: passwords, email codes, Apple and Google, sign-out.
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
-import { AppError } from '@ig-skool/shared';
+import {
+  AppError,
+  emailCodeRequest,
+  emailCodeSession,
+  emailCodeStarted,
+  type EmailCodePurpose,
+} from '@ig-skool/shared';
 import type { SessionInfo } from '../model/types';
+import { callFunction } from '@/lib/functions';
 import { runBeforeSignOut } from '@/lib/signOutTasks';
 import { keptSessionUserId, oneTimeClient, type AppSupabaseClient } from '@/lib/supabase';
 import { check, client, toAuthError, unwrap } from './client';
@@ -48,36 +55,48 @@ export async function signInAdult(
   unwrap(await client().auth.signInWithPassword({ email, password, options: { captchaToken } }));
 }
 
-/** Creates the parent account; Supabase then emails a 6-digit code. */
-export async function signUpParent(
+const pass = (captchaToken?: string) => (captchaToken ? { turnstile_token: captchaToken } : {});
+
+/**
+ * Sends the 6-digit code of a sign-up or a reset (docs/adr/0136). The answer is the same whether or
+ * not the email has an account; the account of a sign-up is made only when its code is right.
+ */
+export async function sendEmailCode(
+  purpose: EmailCodePurpose,
   email: string,
-  password: string,
   captchaToken?: string,
 ): Promise<void> {
-  unwrap(await client().auth.signUp({ email, password, options: { captchaToken } }));
+  await callFunction(
+    'email-code',
+    emailCodeRequest.parse({ action: 'start', purpose, email, ...pass(captchaToken) }),
+    { parse: (data) => emailCodeStarted.parse(data) },
+  );
 }
-
-export async function resendEmailCode(email: string, captchaToken?: string): Promise<void> {
-  check(await client().auth.resend({ type: 'signup', email, options: { captchaToken } }));
-}
-
-/** Sends the reset code. The answer is the same whether or not the email has an account. */
-export async function sendResetCode(email: string, captchaToken?: string): Promise<void> {
-  check(await client().auth.resetPasswordForEmail(email, { captchaToken }));
-}
-
-type CodeType = 'email' | 'recovery';
 
 /** A right code whose password was then refused or not set: the code is spent by then. */
-let proven: { type: CodeType; email: string; code: string; client: AppSupabaseClient } | null =
-  null;
+let proven: {
+  purpose: EmailCodePurpose;
+  email: string;
+  code: string;
+  client: AppSupabaseClient;
+} | null = null;
 
-async function prove(type: CodeType, email: string, code: string): Promise<AppSupabaseClient> {
-  if (proven?.type === type && proven.email === email && proven.code === code) return proven.client;
+async function prove(
+  purpose: EmailCodePurpose,
+  email: string,
+  code: string,
+  captchaToken?: string,
+): Promise<AppSupabaseClient> {
+  if (proven?.purpose === purpose && proven.email === email && proven.code === code)
+    return proven.client;
   const fresh = oneTimeClient();
   if (!fresh) throw new AppError('not_configured', 'supabase is not configured');
-  unwrap(await fresh.auth.verifyOtp({ email, token: code, type }));
-  proven = { type, email, code, client: fresh };
+  const body = { action: 'check', purpose, email, code, ...pass(captchaToken) };
+  const tokens = await callFunction('email-code', emailCodeRequest.parse(body), {
+    parse: (data) => emailCodeSession.parse(data),
+  });
+  unwrap(await fresh.auth.setSession(tokens));
+  proven = { purpose, email, code, client: fresh };
   return fresh;
 }
 
@@ -100,8 +119,13 @@ async function enterWith(own: AppSupabaseClient): Promise<void> {
  * every password typed before the address was confirmed, because anybody can sign up with somebody
  * else's (docs/adr/0132): so the account gets its password here, before this phone is signed in.
  */
-export async function confirmSignUp(email: string, code: string, password: string): Promise<void> {
-  const own = await prove('email', email, code);
+export async function confirmSignUp(
+  email: string,
+  code: string,
+  password: string,
+  captchaToken?: string,
+): Promise<void> {
+  const own = await prove('sign_up', email, code, captchaToken);
   const { error } = await own.auth.updateUser({ password });
   // A second try after only the sign-out of the others failed.
   if (error && error.code !== 'same_password') throw toAuthError(error);
@@ -113,8 +137,13 @@ export async function confirmSignUp(email: string, code: string, password: strin
  * Auth may refuse the password (leaked, or the one in use): the person then types another one
  * with the same code.
  */
-export async function resetPassword(email: string, code: string, password: string): Promise<void> {
-  const own = await prove('recovery', email, code);
+export async function resetPassword(
+  email: string,
+  code: string,
+  password: string,
+  captchaToken?: string,
+): Promise<void> {
+  const own = await prove('reset', email, code, captchaToken);
   unwrap(await own.auth.updateUser({ password }));
   await enterWith(own);
 }

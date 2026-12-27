@@ -2,8 +2,9 @@
 
 // A parent's account on the web, by the phone app's rules (docs/adr/0122): email and password
 // under the shared policy, then the 6-digit code from the email, then a second step. No answer
-// tells whether an address is registered. Auth makes every self-made account a parent's: the role
-// is never read from the request (handle_new_user() trusts app_metadata only).
+// tells whether an address is registered. The account is made at the right code (email-code,
+// docs/adr/0136) and is always a parent's: the role is never read from the request
+// (handle_new_user() trusts app_metadata only).
 
 import { ROUTES } from '@/lib/access';
 import { env } from '@/lib/env';
@@ -12,7 +13,7 @@ import type { ServerSupabase } from '@/lib/supabase/server';
 import { checkPassword } from '@ig-skool/shared';
 import { redirect } from 'next/navigation';
 
-import { authFailureFrom, fail, type AuthResult } from '../model/failures';
+import { fail, type AuthResult } from '../model/failures';
 import {
   emailCodeSchema,
   resetRequestSchema,
@@ -21,14 +22,17 @@ import {
   type ResetRequestInput,
   type SignUpInput,
 } from '../model/schemas';
-import { codeRequestAnswer } from './code-request';
 import { onward } from './first-step';
 import { isWhatsappOffered } from './queries';
 import { authClient } from './server-client';
 import { keepSignUpPhone } from './sign-up-phone';
+import { emailCodeCheck, emailCodeStart } from './steps';
 import { webRole } from './web-role';
 
-/** Creates the account; Auth emails the code. A registered address gets the same answer. */
+/**
+ * Emails the code. A registered address gets the same answer. The password is only checked here:
+ * the page keeps it and sends it with the code.
+ */
 export async function signUp(input: SignUpInput): Promise<AuthResult> {
   if (!env.parentWeb) return fail('not_configured');
   // The server, not the form, says whether a number belongs to a sign-up now.
@@ -38,15 +42,15 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
     const onPhone = parsed.error.issues.some((issue) => issue.path[0] === 'phone');
     return fail(onEmail ? 'email_invalid' : onPhone ? 'phone_invalid' : 'weak_password');
   }
-  const { email, phone, password, captchaToken } = parsed.data;
+  const { email, phone, captchaToken } = parsed.data;
   if (env.turnstile && !captchaToken) return fail('captcha_failed');
   const supabase = await authClient();
   if (!supabase) return fail('not_configured');
 
-  const { error } = await supabase.auth.signUp({ email, password, options: { captchaToken } });
+  const sent = await emailCodeStart(supabase, 'sign_up', email, captchaToken);
   // Also after an error: a cookie set for some addresses only would tell them apart.
   if (phone) await keepSignUpPhone(phone);
-  return codeRequestAnswer('Sign-up failed', error);
+  return sent;
 }
 
 /** Emails a new code to an address that has not been confirmed yet. */
@@ -59,9 +63,7 @@ export async function resendEmailCode(input: ResetRequestInput): Promise<AuthRes
   const supabase = await authClient();
   if (!supabase) return fail('not_configured');
 
-  const options = { captchaToken };
-  const { error } = await supabase.auth.resend({ type: 'signup', email, options });
-  return codeRequestAnswer('A new email code failed', error);
+  return emailCodeStart(supabase, 'sign_up', email, captchaToken);
 }
 
 /**
@@ -98,20 +100,18 @@ export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResul
   if (!env.parentWeb) return fail('not_configured');
   const parsed = emailCodeSchema.safeParse(input);
   if (!parsed.success) return fail('code_wrong');
+  if (env.turnstile && !parsed.data.captchaToken) return fail('captcha_failed');
   const supabase = await authClient();
   if (!supabase) return fail('not_configured');
 
-  const { email, code } = parsed.data;
-  const { data, error } = await supabase.auth.verifyOtp({ email, token: code, type: 'email' });
-  const userId = data?.user?.id;
-  if (error || !userId) {
-    const failure = error ? authFailureFrom(error) : 'internal';
-    return fail(failure === 'rate_limited' || failure === 'network' ? failure : 'code_wrong');
-  }
+  const { email, password, ...typed } = parsed.data;
+  const proven = await emailCodeCheck(supabase, 'sign_up', { email, ...typed });
+  if (!proven.ok) return proven;
+  const { userId } = proven.data;
   if (!(await webRole(supabase, userId))) {
     await supabase.auth.signOut({ scope: 'local' });
     return fail('no_web_access');
   }
-  if (!(await ownPassword(supabase, email, parsed.data.password))) redirect(ROUTES.setPassword);
+  if (!(await ownPassword(supabase, email, password))) redirect(ROUTES.setPassword);
   return onward(supabase, null);
 }

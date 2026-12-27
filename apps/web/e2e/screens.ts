@@ -89,6 +89,7 @@ export const states: Shot[] = [
     fullPage: true,
   },
   { name: 'parent-sign-up-code-wrong', path: '/gallery/sign-up-code-wrong' },
+  { name: 'parent-sign-up-code-locked', path: '/gallery/sign-up-code-locked' },
   {
     name: 'parent-second-step-phone',
     path: '/gallery/setup-totp',
@@ -114,6 +115,7 @@ export const states: Shot[] = [
   { name: 'forgot-password-whatsapp', path: '/gallery/reset-whatsapp' },
   { name: 'sign-in-number', path: '/gallery/sign-in-number' },
   { name: 'forgot-password-wrong', path: '/gallery/reset-code-wrong' },
+  { name: 'forgot-password-locked', path: '/gallery/reset-code-locked' },
   { name: 'verify-whatsapp', path: '/gallery/verify-whatsapp' },
   { name: 'verify-wrong', path: '/gallery/verify-wrong' },
   { name: 'verify-locked', path: '/gallery/verify-locked' },

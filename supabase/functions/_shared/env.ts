@@ -77,6 +77,8 @@ export interface FunctionsEnv {
   twilioResetServiceSid: string | null;
   /** Null while the Resend key or sender is missing: emails are then not sent. */
   resend: ResendEnv | null;
+  /** EMAIL_MOCK_URL: the mail catcher of the local stack; null on a hosted project. */
+  mailCatcher: string | null;
   /** Null while TURNSTILE_SECRET_KEY is missing: code requests are then not bot-checked. */
   turnstile: TurnstileEnv | null;
   /** Null while EXPO_ACCESS_TOKEN is missing: pushes are then not sent (inbox rows still are). */
@@ -124,6 +126,17 @@ function isLocalStack(url: string): boolean {
     protocol === 'http:' &&
     ['kong', 'localhost', '127.0.0.1', 'host.docker.internal'].includes(hostname)
   );
+}
+
+function mailCatcher(
+  raw: Record<string, string | undefined>,
+  supabaseUrl: string,
+  warnings: string[],
+): string | null {
+  const url = presentValue(raw.EMAIL_MOCK_URL) ?? null;
+  if (url === null || isLocalStack(supabaseUrl)) return url;
+  warnings.push('env.email_mock_refused_on_hosted');
+  return null;
 }
 
 function isKey32(base64: string): boolean {
@@ -269,6 +282,7 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     twilio,
     twilioResetServiceSid,
     resend,
+    mailCatcher: mailCatcher(raw, result.data.SUPABASE_URL, warnings),
     turnstile,
     expoPush: serviceConfig({ accessToken: raw.EXPO_ACCESS_TOKEN }),
     cronSecret: presentValue(raw.CRON_SECRET) ?? null,

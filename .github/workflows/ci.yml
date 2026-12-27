@@ -386,7 +386,11 @@ jobs:
       - name: Serve the Edge Functions
         run: |
           node tooling/functions-deploy/sync.mjs
-          touch supabase/functions/.env
+          # Our functions send the email codes themselves (docs/adr/0136): here into the stack's
+          # mail catcher, where the tests read them.
+          catcher=$(docker ps --format '{{.Names}}' | grep -E '^supabase_(inbucket|mailpit)_' | head -1)
+          [ -n "$catcher" ] || { echo "no mail catcher runs"; docker ps --format '{{.Names}}'; exit 1; }
+          echo "EMAIL_MOCK_URL=http://$catcher:8025" >> supabase/functions/.env
           nohup supabase functions serve --env-file supabase/functions/.env > "$RUNNER_TEMP/functions.log" 2>&1 &
           for i in $(seq 1 60); do
             code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:24321/functions/v1/kid-sign-in || true)
@@ -403,7 +407,7 @@ jobs:
           psql "$E2E_DB_URL" -c "insert into public.app_settings (key, value) values ('feature.whatsapp_codes', 'true'), ('feature.parent_second_step', 'true') on conflict (key) do update set value = excluded.value"
       - name: Flow tests (Deno)
         working-directory: supabase/functions
-        run: deno test --allow-all e2e/flows.e2e.ts e2e/locks.e2e.ts e2e/no_enumeration.e2e.ts e2e/captcha.e2e.ts e2e/abuse.e2e.ts e2e/admin_family.e2e.ts e2e/notify_store.e2e.ts e2e/recovery.e2e.ts
+        run: deno test --allow-all e2e/flows.e2e.ts e2e/locks.e2e.ts e2e/no_enumeration.e2e.ts e2e/captcha.e2e.ts e2e/abuse.e2e.ts e2e/admin_family.e2e.ts e2e/notify_store.e2e.ts e2e/recovery.e2e.ts e2e/email_code.e2e.ts
       - name: Build the web panel against the stack
         run: |
           export NEXT_PUBLIC_SUPABASE_URL="$E2E_API_URL"

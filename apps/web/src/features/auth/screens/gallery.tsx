@@ -171,6 +171,15 @@ export const authGallery: GalleryEntry[] = [
       initialFailure="code_wrong"
     />
   )),
+  galleryEntry('sign-up-code-locked', () => (
+    <SignUpScreen
+      actions={signUpActions}
+      configured
+      siteKey={null}
+      initial={signUpSent}
+      initialFailure="email_code_locked"
+    />
+  )),
   galleryEntry('reset-email', () => <ResetPasswordScreen actions={resetActions} configured />),
   galleryEntry('reset-whatsapp', () => (
     <ResetPasswordScreen
@@ -191,6 +200,14 @@ export const authGallery: GalleryEntry[] = [
       configured
       initial={sentTo}
       initialFailure="code_wrong"
+    />
+  )),
+  galleryEntry('reset-code-locked', () => (
+    <ResetPasswordScreen
+      actions={resetActions}
+      configured
+      initial={sentTo}
+      initialFailure="email_code_locked"
     />
   )),
   galleryEntry('idle-warning', () => (

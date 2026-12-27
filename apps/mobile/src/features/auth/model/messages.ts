@@ -1,5 +1,5 @@
 // The words for an auth failure: our own for the reasons we know, the shared ones otherwise.
-import { isAppError } from '@ig-skool/shared';
+import { isAppError, minutesLeft } from '@ig-skool/shared';
 import { DetailedError, userMessage } from '@/lib/errors';
 import { strings } from '@/strings';
 import { isAuthReason, type AuthReason } from './errors';
@@ -14,6 +14,9 @@ export function authMessage(error: unknown, who: 'kid' | 'adult' = 'adult'): str
   if (who === 'kid' && isAppError(error) && error.code === 'code_invalid') {
     return words.signIn.codeInvalid;
   }
+  if (isAppError(error) && error.code === 'email_code_locked') {
+    return words.emailCode.locked(minutesLeft(error.retryAfterS));
+  }
   const reason = authReason(error);
   switch (reason) {
     case 'invalid_credentials':
@@ -27,6 +30,11 @@ export function authMessage(error: unknown, who: 'kid' | 'adult' = 'adult'): str
     default:
       return userMessage(error);
   }
+}
+
+/** The code was right, but the password typed with it was refused: another one is needed. */
+export function passwordRefused(error: unknown): boolean {
+  return isAppError(error) && (error.code === 'password_leaked' || error.code === 'password_weak');
 }
 
 /** Whether a second-step failure locked the method and signed the session out. */

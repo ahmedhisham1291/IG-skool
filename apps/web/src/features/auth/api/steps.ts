@@ -13,13 +13,22 @@ import {
   type SecondStepMethod,
   type TwoStepStateResponse,
   type WhatsappResetRequest,
+  emailCodeSession,
+  emailCodeStarted,
+  type EmailCodePurpose,
 } from '@ig-skool/shared';
 import type { z } from 'zod';
 
 import { callFunction } from '@/lib/supabase/functions';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { browserId } from './browser-id';
-import { failureFromAppError, fail, type AuthResult } from '../model/failures';
+import {
+  authFailureFrom,
+  fail,
+  failedCall,
+  type AuthResult,
+  type FailedAuth,
+} from '../model/failures';
 
 async function step<S extends z.ZodType>(
   supabase: ServerSupabase,
@@ -30,7 +39,7 @@ async function step<S extends z.ZodType>(
   try {
     return { ok: true, data: await callFunction(supabase, name, body, schema) };
   } catch (error) {
-    return fail(failureFromAppError(error));
+    return failedCall(error);
   }
 }
 
@@ -56,6 +65,40 @@ export function phoneSignIn(
 ) {
   const body = { phone, password, ...pass(captchaToken) };
   return step(supabase, 'phone-sign-in', body, phoneSignInResponse);
+}
+
+/** `not_configured` is about a second step everywhere else (BY_APP_CODE). */
+const withoutMail = (failed: FailedAuth): FailedAuth =>
+  failed.failure === 'step_unavailable' ? fail('not_configured') : failed;
+
+/**
+ * Sends the 6-digit code of a sign-up or a reset (docs/adr/0136). The answer says nothing about
+ * whether the address has an account, a limit or a lock included, so every failure may be shown.
+ */
+export async function emailCodeStart(
+  supabase: ServerSupabase,
+  purpose: EmailCodePurpose,
+  email: string,
+  captchaToken?: string,
+): Promise<AuthResult> {
+  const body = { action: 'start', purpose, email, ...pass(captchaToken) };
+  const sent = await step(supabase, 'email-code', body, emailCodeStarted);
+  return sent.ok ? { ok: true, data: undefined } : withoutMail(sent);
+}
+
+/** The right code signs in here; answers whose account it is. 3 wrong ones lock the address. */
+export async function emailCodeCheck(
+  supabase: ServerSupabase,
+  purpose: EmailCodePurpose,
+  typed: { email: string; code: string; captchaToken?: string },
+): Promise<AuthResult<{ userId: string }>> {
+  const { email, code, captchaToken } = typed;
+  const body = { action: 'check', purpose, email, code, ...pass(captchaToken) };
+  const opened = await step(supabase, 'email-code', body, emailCodeSession);
+  if (!opened.ok) return withoutMail(opened);
+  const { data, error } = await supabase.auth.setSession(opened.data);
+  if (error || !data.user) return fail(error ? authFailureFrom(error) : 'internal');
+  return { ok: true, data: { userId: data.user.id } };
 }
 
 export function whatsappReset(

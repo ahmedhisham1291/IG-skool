@@ -7,6 +7,7 @@ import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { Notice } from '@/ui/notice';
+import { useStepCaptcha } from '../hooks/use-step-captcha';
 import { fail, type AuthFailure, type AuthResult } from '../model/failures';
 import type { ResetCodeInput } from '../model/schemas';
 import { AuthHeading } from './auth-frame';
@@ -14,6 +15,7 @@ import { ChannelChoice, type ResetChannel } from './channel-choice';
 import { CodeForm } from './code-form';
 import { PhoneReset, type PhoneResetActions } from './phone-reset';
 import { ResetRequestForm, type ResetRequestAction } from './reset-request-form';
+import { StepCaptcha } from './step-captcha';
 
 export type ResetCodeAction = (input: ResetCodeInput) => Promise<AuthResult>;
 
@@ -55,7 +57,8 @@ function ResetFlow({
   const [email, setEmail] = useState(state.step === 'code' ? state.email : '');
   const onThrow = useCallback(() => fail('network'), []);
   const verify = useServerAction(actions.verify, onThrow, { exclusive: true });
-  const verifyFailure = verify.result && !verify.result.ok ? verify.result.failure : initialFailure;
+  const captcha = useStepCaptcha(siteKey);
+  const verifyFailure = verify.result && !verify.result.ok ? verify.result : initialFailure;
 
   const back = (
     <Link
@@ -108,8 +111,18 @@ function ResetFlow({
         submitLabel={t.codeSubmit}
         pending={verify.pending}
         failure={verifyFailure}
-        onSubmit={(code) => void verify.run({ email: state.email, code })}
+        onSubmit={(code) =>
+          captcha.withPass((captchaToken) => {
+            void verify.run({ email: state.email, code, captchaToken }).then(captcha.renew);
+          })
+        }
       />
+      {captcha.waiting ? (
+        <Notice tone="info" className="mt-4">
+          {strings.auth.emailCode.captchaWait}
+        </Notice>
+      ) : null}
+      <StepCaptcha captcha={captcha} action="password-reset" />
       <Button
         variant="tertiary"
         className="mt-6 self-start"

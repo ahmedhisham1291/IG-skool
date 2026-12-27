@@ -12,6 +12,7 @@ import {
 } from '@ig-skool/shared';
 import type {
   EmailChange,
+  EmailCodeTry,
   ParentClaim,
   StepMethod,
   StepStore,
@@ -181,6 +182,47 @@ export class FakeSteps implements StepStore {
   notes: { userId: string; kind: AccountNoticeKind; data: Record<string, unknown> }[] = [];
   tickets = new Map<string, { hash: string; expiresAt: string }>();
   emailChanges = new Map<string, EmailChange>();
+
+  /** email_codes, with the rules of try_email_code(). */
+  emailCodes = new Map<
+    string,
+    { hash: string | null; expires: number; wrong: number; wrongAt: number; lockedUntil: number }
+  >();
+
+  emailCodeLockedFor(account: string) {
+    const until = this.emailCodes.get(account)?.lockedUntil ?? 0;
+    return Promise.resolve(Math.max(0, Math.ceil((until - this.now()) / 1000)));
+  }
+
+  async saveEmailCode(account: string, codeHash: string, expiresAt: string) {
+    if ((await this.emailCodeLockedFor(account)) > 0) return false;
+    const old = this.emailCodes.get(account) ?? { wrong: 0, wrongAt: 0, lockedUntil: 0 };
+    this.emailCodes.set(account, { ...old, hash: codeHash, expires: Date.parse(expiresAt) });
+    return true;
+  }
+
+  async tryEmailCode(account: string, codeHash: string): Promise<EmailCodeTry> {
+    const answer = (result: EmailCodeTry['result'], lockedForS = 0, justLocked = false) => ({
+      result,
+      justLocked,
+      lockedForS,
+    });
+    const lockedForS = await this.emailCodeLockedFor(account);
+    if (lockedForS > 0) return answer('locked', lockedForS);
+    const row = this.emailCodes.get(account);
+    if (!row?.hash || row.expires <= this.now()) return answer('expired');
+    if (row.hash === codeHash) {
+      Object.assign(row, { hash: null, wrong: 0 });
+      return answer('ok');
+    }
+    const wrong = 1 + (this.now() - row.wrongAt < 24 * 60 * 60_000 ? row.wrong : 0);
+    if (wrong < 3) {
+      Object.assign(row, { wrong, wrongAt: this.now() });
+      return answer('wrong');
+    }
+    Object.assign(row, { hash: null, wrong: 0, lockedUntil: this.now() + 15 * 60_000 });
+    return answer('locked', 900, true);
+  }
 
   findParentByPhone(phone: string) {
     const found = [...this.whatsapp].find(([, w]) => w.verified_at && w.phone_e164 === phone)?.[0];

@@ -52,7 +52,7 @@ function SignUpForm({
     name: ['email', 'password'],
   });
   const errors = form.formState.errors;
-  const failure = result && !result.ok ? result.failure : initialFailure;
+  const failure = result && !result.ok ? result : initialFailure;
 
   const submit = async (values: SignUpInput) => {
     if (!captcha.ready) {

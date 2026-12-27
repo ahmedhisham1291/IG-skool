@@ -1,7 +1,8 @@
+import { AppError } from '@ig-skool/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// "Forgot password?" on the panel's sign-in page: the reset code by email (the template parents
-// use too), then the code on the page. The answer never says whether an address is registered.
+// "Forgot password?" on the panel's sign-in page: the reset code by email (email-code, as
+// for parents), then the code on the page. The answer never says whether an address is registered.
 
 vi.mock('server-only', () => ({}));
 const env = vi.hoisted(() => ({
@@ -30,11 +31,13 @@ vi.mock('next/navigation', () => ({
 const userId = '10000000-0000-4000-8000-000000000003';
 let role = 'teacher';
 type AuthAnswer = { data: unknown; error: { code?: string; status?: number } | null };
-const resetPasswordForEmail = vi.fn<(...args: unknown[]) => Promise<AuthAnswer>>(async () => ({
-  data: {},
-  error: null,
+const tokens = { access_token: 'an access phrase', refresh_token: 'a refresh phrase' };
+const emailCode = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/supabase/functions', () => ({
+  callFunction: (_client: unknown, _name: string, body: unknown) => emailCode(body),
 }));
-const verifyOtp = vi.fn<(...args: unknown[]) => Promise<AuthAnswer>>(async () => ({
+vi.mock('./browser-id', () => ({ browserId: async () => 'the id of this browser' }));
+const setSession = vi.fn<(...args: unknown[]) => Promise<AuthAnswer>>(async () => ({
   data: { user: { id: userId } },
   error: null,
 }));
@@ -48,7 +51,7 @@ const from = vi.fn(() => ({
 }));
 vi.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: async () => ({
-    auth: { resetPasswordForEmail, verifyOtp, signOut },
+    auth: { setSession, signOut },
     from,
     rpc: vi.fn(async () => ({ data: [], error: null })),
   }),
@@ -73,6 +76,9 @@ beforeEach(() => {
   role = 'teacher';
   env.turnstile = null;
   vi.clearAllMocks();
+  emailCode.mockImplementation(async (body: { action: string }) =>
+    body.action === 'start' ? { ok: true } : tokens,
+  );
 });
 
 async function outcome(run: () => Promise<unknown>): Promise<unknown> {
@@ -85,43 +91,47 @@ async function outcome(run: () => Promise<unknown>): Promise<unknown> {
 }
 
 describe('requestPasswordReset', () => {
-  it('answers a known and an unknown address with the same words', async () => {
-    const forKnown = await requestPasswordReset({ email: ` ${known.toUpperCase()} ` });
-    const forUnknown = await requestPasswordReset({ email: unknown });
-    // Auth refuses a second email to a real account within a minute: that must not show.
-    resetPasswordForEmail.mockResolvedValueOnce({
-      data: null,
-      error: { code: 'over_email_send_rate_limit', status: 429 },
-    });
-    const forKnownAgain = await requestPasswordReset({ email: known });
-    expect(forKnown).toEqual({ ok: true, data: undefined });
-    expect(forUnknown).toEqual(forKnown);
-    expect(forKnownAgain).toEqual(forKnown);
-    expect(resetPasswordForEmail).toHaveBeenNthCalledWith(1, known, { captchaToken: undefined });
+  it('asks for the code of the typed address', async () => {
+    const sent = await requestPasswordReset({ email: ` ${known.toUpperCase()} ` });
+    expect(sent).toEqual({ ok: true, data: undefined });
+    expect(emailCode.mock.calls).toEqual([[{ action: 'start', purpose: 'reset', email: known }]]);
   });
 
-  it('needs the Turnstile pass while Turnstile is on, and hands it to Auth', async () => {
+  it('says how long the codes of the address are locked', async () => {
+    emailCode.mockRejectedValueOnce(
+      new AppError('email_code_locked', undefined, { retryAfterS: 1 }),
+    );
+    expect(await requestPasswordReset({ email: known })).toEqual({
+      ok: false,
+      failure: 'email_code_locked',
+      minutes: 1,
+    });
+  });
+
+  it('needs the Turnstile pass while Turnstile is on, and hands it on', async () => {
     env.turnstile = { siteKey: 'a site key phrase' };
     expect(await requestPasswordReset({ email: known })).toEqual({
       ok: false,
       failure: 'captcha_failed',
     });
-    expect(resetPasswordForEmail).not.toHaveBeenCalled();
+    expect(emailCode).not.toHaveBeenCalled();
 
     expect(await requestPasswordReset({ email: known, captchaToken: 'a pass phrase' })).toEqual({
       ok: true,
       data: undefined,
     });
-    expect(resetPasswordForEmail).toHaveBeenCalledWith(known, { captchaToken: 'a pass phrase' });
+    expect(emailCode).toHaveBeenCalledWith(
+      expect.objectContaining({ turnstile_token: 'a pass phrase' }),
+    );
 
-    resetPasswordForEmail.mockResolvedValueOnce({ data: null, error: { code: 'captcha_failed' } });
+    emailCode.mockRejectedValueOnce(new AppError('captcha_failed'));
     expect(await requestPasswordReset({ email: known, captchaToken: 'a pass phrase' })).toEqual({
       ok: false,
       failure: 'captcha_failed',
     });
   });
 
-  it('refuses bad input before calling Auth', async () => {
+  it('refuses bad input before any call', async () => {
     const bad = [
       { email: 'not an email' },
       { email: '' },
@@ -133,7 +143,7 @@ describe('requestPasswordReset', () => {
     for (const input of bad) {
       expect(await requestPasswordReset(input)).toMatchObject({ ok: false });
     }
-    expect(resetPasswordForEmail).not.toHaveBeenCalled();
+    expect(emailCode).not.toHaveBeenCalled();
   });
 });
 
@@ -142,14 +152,23 @@ describe('verifyResetCode', () => {
     expect(await outcome(() => verifyResetCode({ email: known, code: '123456' }))).toEqual({
       redirect: '/set-password',
     });
-    expect(verifyOtp).toHaveBeenCalledTimes(1);
-    expect(verifyOtp).toHaveBeenCalledWith({ email: known, token: '123456', type: 'recovery' });
+    expect(emailCode.mock.calls).toEqual([
+      [{ action: 'check', purpose: 'reset', email: known, code: '123456' }],
+    ]);
+    expect(setSession).toHaveBeenCalledWith(tokens);
+  });
+
+  it('needs a Turnstile pass of its own while Turnstile is on', async () => {
+    env.turnstile = { siteKey: 'a site key phrase' };
+    const answer = await outcome(() => verifyResetCode({ email: known, code: '123456' }));
+    expect(answer).toEqual({ ok: false, failure: 'captcha_failed' });
+    expect(emailCode).not.toHaveBeenCalled();
   });
 
   it('answers a wrong code without saying whether the address exists', async () => {
-    verifyOtp.mockResolvedValueOnce({ data: null, error: { code: 'otp_expired', status: 403 } });
+    emailCode.mockRejectedValueOnce(new AppError('code_invalid'));
     const wrong = await outcome(() => verifyResetCode({ email: known, code: '000000' }));
-    verifyOtp.mockResolvedValueOnce({ data: null, error: { code: 'otp_expired', status: 403 } });
+    emailCode.mockRejectedValueOnce(new AppError('code_invalid'));
     const nobody = await outcome(() => verifyResetCode({ email: unknown, code: '000000' }));
     expect(wrong).toMatchObject({ ok: false });
     expect(nobody).toEqual(wrong);
@@ -165,7 +184,7 @@ describe('verifyResetCode', () => {
     expect(signOut).toHaveBeenCalledWith({ scope: 'local' });
   });
 
-  it('refuses bad input before calling Auth', async () => {
+  it('refuses bad input before any call', async () => {
     const bad = [
       { email: known, code: '12345' },
       { email: known, code: '12ab56' },
@@ -175,6 +194,6 @@ describe('verifyResetCode', () => {
     for (const input of bad) {
       expect(await outcome(() => verifyResetCode(input))).toMatchObject({ ok: false });
     }
-    expect(verifyOtp).not.toHaveBeenCalled();
+    expect(emailCode).not.toHaveBeenCalled();
   });
 });

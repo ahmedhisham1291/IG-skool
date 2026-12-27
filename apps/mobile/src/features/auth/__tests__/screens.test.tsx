@@ -187,6 +187,27 @@ describe('EmailCodeView', () => {
     await fireEvent.changeText(screen.getByLabelText(words.emailCode.code), '123456');
     expect(onSubmit).toHaveBeenCalledWith('123456');
   });
+
+  it('asks for another password when the one typed at sign-up was refused', async () => {
+    const onChoosePassword = jest.fn();
+    await render(
+      <EmailCodeView
+        email={SAMPLE_EMAIL}
+        onSubmit={jest.fn()}
+        submitting={false}
+        error={strings.errors.password_leaked}
+        onResend={jest.fn()}
+        resending={false}
+        resendIn={0}
+        onChoosePassword={onChoosePassword}
+      />,
+    );
+    expect(screen.queryByLabelText(words.emailCode.code)).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText(words.reset.password), SAMPLE_PASSPHRASE);
+    await fireEvent.changeText(screen.getByLabelText(strings.password.repeat), SAMPLE_PASSPHRASE);
+    await fireEvent.press(screen.getByRole('button', { name: words.emailCode.savePassword }));
+    await waitFor(() => expect(onChoosePassword).toHaveBeenCalledWith(SAMPLE_PASSPHRASE));
+  });
 });
 
 describe('TwoStepView', () => {

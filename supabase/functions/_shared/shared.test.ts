@@ -39,6 +39,18 @@ Deno.test('env: required variables, and optional services off while incomplete',
   assert.equal(full.resend?.from, 'IG-Skool <hello@example.com>');
 });
 
+Deno.test('env: the mail catcher is for the local stack only', () => {
+  const EMAIL_MOCK_URL = 'http://catcher:8025';
+  assert.equal(parseEnv({ ...BASE_ENV, EMAIL_MOCK_URL }).mailCatcher, EMAIL_MOCK_URL);
+  const hosted = parseEnv({
+    ...BASE_ENV,
+    SUPABASE_URL: 'https://project.supabase.co',
+    EMAIL_MOCK_URL,
+  });
+  assert.equal(hosted.mailCatcher, null);
+  assert.ok(hosted.warnings.includes('env.email_mock_refused_on_hosted'));
+});
+
 Deno.test('env: resets need Turnstile, and say when they share the Verify service', async () => {
   const raw = {
     ...BASE_ENV,

@@ -7,7 +7,8 @@ import {
   callFn,
   captchaToken,
   clearSendLimits,
-  emailCode,
+  askEmailCode,
+  enterEmailCode,
   kidCode,
   kidCodeSignIn,
   makeKid,
@@ -47,15 +48,8 @@ Deno.test('password: a completed reset by email lifts the lock at once', async (
   for (let i = 0; i < 10; i++) await passwordSignIn(parent.email, `a wrong password phrase ${i}`);
   assert.equal((await passwordSignIn(parent.email, PASSWORD)).status, 400, 'locked');
 
-  const recover = await rawAuth('/recover', { email: parent.email });
-  assert.equal(recover.status, 200);
-  const owner = anonClient();
-  const opened = await owner.auth.verifyOtp({
-    email: parent.email,
-    token: await emailCode(parent.email, /password reset code/i),
-    type: 'recovery',
-  });
-  assert.equal(opened.error, null);
+  const code = await askEmailCode('reset', parent.email);
+  const owner = await enterEmailCode('reset', parent.email, code);
   const fresh = 'a fresh harbour lantern phrase';
   assert.equal((await owner.auth.updateUser({ password: fresh })).error, null);
   const back = await passwordSignIn(parent.email, fresh);

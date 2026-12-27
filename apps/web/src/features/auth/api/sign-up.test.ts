@@ -23,17 +23,20 @@ vi.mock('next/navigation', () => ({
 
 type Answer = { data: unknown; error: { code?: string; status?: number } | null };
 const auth = {
-  signUp: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
-  resend: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
-  verifyOtp: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
+  setSession: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
   updateUser: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
   signOut: vi.fn<(...args: unknown[]) => Promise<{ error: { code: string } | null }>>(),
 };
 let role = 'parent';
 let hasSecondStep = false;
 let required = true;
+/** Our functions: parent-session, and email-code apart. */
 const callFunction = vi.hoisted(() => vi.fn());
-vi.mock('@/lib/supabase/functions', () => ({ callFunction }));
+const emailCode = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/supabase/functions', () => ({
+  callFunction: (...args: unknown[]) =>
+    args[1] === 'email-code' ? emailCode(args[2]) : callFunction(...args),
+}));
 vi.mock('./browser-id', () => ({ browserId: async () => 'the id of this browser' }));
 vi.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: async () => ({
@@ -59,6 +62,7 @@ const { confirmEmailCode, resendEmailCode, signUp } = await import('./sign-up');
 const email = 'nadia@example.com';
 const phrase = 'Quiet harbour lantern! 4817';
 const account = { email, password: phrase, confirm: phrase };
+const tokens = { access_token: 'an access phrase', refresh_token: 'a refresh phrase' };
 const SENT = { ok: true, data: undefined };
 
 beforeEach(() => {
@@ -67,39 +71,41 @@ beforeEach(() => {
   role = 'parent';
   hasSecondStep = false;
   required = true;
-  for (const call of [auth.signUp, auth.resend]) call.mockResolvedValue({ data: {}, error: null });
-  auth.verifyOtp.mockResolvedValue({ data: { user: { id: 'someone' } }, error: null });
+  emailCode.mockImplementation(async (body: { action: string }) =>
+    body.action === 'start' ? { ok: true } : tokens,
+  );
+  auth.setSession.mockResolvedValue({ data: { user: { id: 'someone' } }, error: null });
   auth.updateUser.mockResolvedValue({ data: {}, error: null });
   auth.signOut.mockResolvedValue({ error: null });
 });
 
 describe('signUp', () => {
-  it('sends the email and the password only: a role in the request is refused', async () => {
+  it('asks for a code with the email only: a role in the request is refused', async () => {
     await expect(signUp(account)).resolves.toEqual(SENT);
-    expect(auth.signUp).toHaveBeenCalledWith({
-      email,
-      password: phrase,
-      options: { captchaToken: undefined },
-    });
-    auth.signUp.mockClear();
+    // The password waits in the page: the account is made at the right code (docs/adr/0136).
+    expect(emailCode.mock.calls).toEqual([[{ action: 'start', purpose: 'sign_up', email }]]);
+    emailCode.mockClear();
     const forged = { ...account, role: 'admin', data: { role: 'admin' } } as typeof account;
     await expect(signUp(forged)).resolves.toMatchObject({ ok: false });
-    expect(auth.signUp).not.toHaveBeenCalled();
+    expect(emailCode).not.toHaveBeenCalled();
   });
 
-  it('says the same for a new address, a registered one and one asked too often', async () => {
-    for (const code of [
-      undefined,
-      'user_already_exists',
-      'email_exists',
-      'over_email_send_rate_limit',
-    ]) {
-      auth.signUp.mockResolvedValue({ data: {}, error: code ? { code, status: 422 } : null });
-      await expect(signUp(account)).resolves.toEqual(SENT);
-    }
+  it('says how long a lock lasts and that codes were asked for too often', async () => {
+    emailCode.mockRejectedValueOnce(
+      new AppError('email_code_locked', undefined, { retryAfterS: 601 }),
+    );
+    await expect(signUp(account)).resolves.toEqual({
+      ok: false,
+      failure: 'email_code_locked',
+      minutes: 11,
+    });
+    emailCode.mockRejectedValueOnce(new AppError('rate_limited'));
+    await expect(signUp(account)).resolves.toEqual({ ok: false, failure: 'rate_limited' });
+    emailCode.mockRejectedValueOnce(new AppError('not_configured'));
+    await expect(signUp(account)).resolves.toEqual({ ok: false, failure: 'not_configured' });
   });
 
-  it('refuses a weak, oversized or mistyped password before Auth is asked', async () => {
+  it('refuses a weak, oversized or mistyped password before a code is asked for', async () => {
     const long = 'q'.repeat(100_000);
     for (const [password, confirm] of [
       ['short', 'short'],
@@ -111,7 +117,7 @@ describe('signUp', () => {
       const answer = await signUp({ email, password, confirm });
       expect(answer).toEqual({ ok: false, failure: 'weak_password' });
     }
-    expect(auth.signUp).not.toHaveBeenCalled();
+    expect(emailCode).not.toHaveBeenCalled();
   });
 
   it('lets the server, not the request, say whether a number is needed (docs/adr/0131)', async () => {
@@ -123,31 +129,38 @@ describe('signUp', () => {
       for (const missing of [account, { ...account, phone: '' }]) {
         await expect(signUp(missing)).resolves.toEqual({ ok: false, failure: 'phone_invalid' });
       }
-      expect(auth.signUp).not.toHaveBeenCalled();
+      expect(emailCode).not.toHaveBeenCalled();
       // The number is kept for its own step alike for every address, so a cookie tells nothing.
-      for (const error of [null, { code: 'over_email_send_rate_limit', status: 429 }]) {
-        auth.signUp.mockResolvedValue({ data: {}, error });
-        await expect(signUp({ ...account, phone })).resolves.toEqual(SENT);
-      }
+      await expect(signUp({ ...account, phone })).resolves.toEqual(SENT);
+      emailCode.mockRejectedValueOnce(new AppError('rate_limited'));
+      await expect(signUp({ ...account, phone })).resolves.toMatchObject({ ok: false });
       expect(keepSignUpPhone.mock.calls).toEqual([['+201001234821'], ['+201001234821']]);
     } finally {
       offer.whatsapp = false;
     }
   });
 
-  it('says so when the password is on a list of leaked ones', async () => {
-    const error = { code: 'weak_password', status: 422, reasons: ['pwned'] };
-    auth.signUp.mockResolvedValue({ data: {}, error });
-    await expect(signUp(account)).resolves.toEqual({ ok: false, failure: 'leaked_password' });
-  });
-
   it('needs the robot check while Turnstile is on, and passes it on', async () => {
     env.turnstile = { siteKey: 'site key' };
     await expect(signUp(account)).resolves.toEqual({ ok: false, failure: 'captcha_failed' });
     await signUp({ ...account, captchaToken: 'a pass' });
-    expect(auth.signUp).toHaveBeenCalledWith(
-      expect.objectContaining({ options: { captchaToken: 'a pass' } }),
+    expect(emailCode).toHaveBeenLastCalledWith(
+      expect.objectContaining({ turnstile_token: 'a pass' }),
     );
+    // The code is checked behind the robot check too.
+    const typed = { email, code: '123456' };
+    await expect(confirmEmailCode(typed)).resolves.toEqual({
+      ok: false,
+      failure: 'captcha_failed',
+    });
+    await expect(confirmEmailCode({ ...typed, captchaToken: 'another' })).rejects.toThrow();
+    expect(emailCode).toHaveBeenLastCalledWith({
+      action: 'check',
+      purpose: 'sign_up',
+      ...typed,
+      turnstile_token: 'another',
+    });
+    expect(auth.setSession).toHaveBeenCalledWith(tokens);
   });
 
   it('does nothing while the web is closed to parents', async () => {
@@ -159,15 +172,14 @@ describe('signUp', () => {
     ]) {
       expect(answer).toEqual({ ok: false, failure: 'not_configured' });
     }
-    expect(auth.signUp).not.toHaveBeenCalled();
+    expect(emailCode).not.toHaveBeenCalled();
   });
 });
 
 describe('the code from the email', () => {
-  it('is sent again with the same answer for every address', async () => {
+  it('is sent again the same way', async () => {
     await expect(resendEmailCode({ email })).resolves.toEqual(SENT);
-    auth.resend.mockResolvedValue({ data: {}, error: { code: 'user_not_found', status: 404 } });
-    await expect(resendEmailCode({ email })).resolves.toEqual(SENT);
+    expect(emailCode).toHaveBeenCalledWith({ action: 'start', purpose: 'sign_up', email });
   });
 
   it('leads to the second step: set-up for a new account, the code for one that has it', async () => {
@@ -235,14 +247,18 @@ describe('the code from the email', () => {
     expect(callFunction).not.toHaveBeenCalled();
   });
 
-  it('answers one thing for a wrong, used or expired code and for an unknown address', async () => {
-    auth.verifyOtp.mockResolvedValue({ data: {}, error: { code: 'otp_expired', status: 403 } });
-    for (let i = 0; i < 2; i++) {
-      await expect(confirmEmailCode({ email, code: '123456' })).resolves.toEqual({
-        ok: false,
-        failure: 'code_wrong',
-      });
+  it('opens nothing with a wrong or an old code, or while codes are locked', async () => {
+    const lock = new AppError('email_code_locked', undefined, { retryAfterS: 900 });
+    for (const [error, expected] of [
+      [new AppError('code_invalid'), { failure: 'code_wrong' }],
+      [new AppError('code_expired'), { failure: 'code_expired' }],
+      [lock, { failure: 'email_code_locked', minutes: 15 }],
+    ] as const) {
+      emailCode.mockRejectedValueOnce(error);
+      const answer = await confirmEmailCode({ email, code: '123456', password: phrase });
+      expect(answer).toEqual({ ok: false, ...expected });
     }
+    expect(auth.setSession).not.toHaveBeenCalled();
   });
 
   it('signs a kid out again', async () => {
