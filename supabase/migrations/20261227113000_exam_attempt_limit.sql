@@ -29,13 +29,13 @@ begin
   end if;
   if v_max <= (select count(*) from public.attempts t
     where t.kid_id = new.kid_id and t.assessment_id = new.assessment_id) then
-    raise exception 'no attempts left at this exam' using errcode = 'IG005';
+    raise exception 'no attempts left at this exam' using errcode = 'IG006';
   end if;
   return new;
 end;
 $$;
 comment on function public.check_exam_attempt_limit() is
-  'Refuses an attempt past assessments.max_attempts of an exam, under the kid''s row lock (adr 0070, addendum). start-attempt answers IG005 as conflict.';
+  'Refuses an attempt past assessments.max_attempts of an exam, under the kid''s row lock (adr 0070, addendum). start-attempt answers IG006 as conflict.';
 revoke all on function public.check_exam_attempt_limit() from public, anon, authenticated;
 
 create trigger attempts_exam_limit

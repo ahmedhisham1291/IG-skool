@@ -23,7 +23,7 @@ select lives_ok(pg_temp.start('kid1'), 'the second starts once the first is clos
 select throws_ok(pg_temp.start('kid1'), '23505', null,
   'beside an open last attempt the open one is still what start-attempt gives back');
 select pg_temp.hand_in();
-select throws_ok(pg_temp.start('kid1'), 'IG005', 'no attempts left at this exam', 'the third is refused, an expired one counted');
+select throws_ok(pg_temp.start('kid1'), 'IG006', 'no attempts left at this exam', 'the third is refused, an expired one counted');
 select lives_ok(pg_temp.start('kid2'), 'another kid has attempts of their own');
 update public.assessments set max_attempts = 3 where id = '35700000-0000-4000-8000-000000000001';
 select lives_ok(pg_temp.start('kid1'), 'a higher limit opens one more');

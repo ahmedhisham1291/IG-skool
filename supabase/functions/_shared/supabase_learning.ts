@@ -251,7 +251,7 @@ export class SupabaseLearningStore implements LearningStore {
     const res = await this.db.from('attempts').insert(row).select(ATTEMPT_COLUMNS).single();
     if (res.error?.code === '23505') return null;
     // check_exam_attempt_limit(): a start timed against this one took the last attempt (adr 0070).
-    if (res.error?.code === 'IG005')
+    if (res.error?.code === 'IG006')
       throw new AppError('conflict', 'No attempts left at this exam.');
     return toAttempt(check(res, 'attempts.insert') as Record<string, unknown>);
   }

@@ -42,7 +42,7 @@ another start timed against each other could open one attempt more than `max_att
 solutions were shown. The trigger `attempts_exam_limit` (`check_exam_attempt_limit()`) now counts at
 the insert, under the kid's row lock, after waiting for a hand-in of the open attempt that is under
 way. Beside an attempt that is still open it leaves the refusal to `attempts_one_open_idx`, so two
-starts at once still get the same attempt. Its error `IG005` reaches the caller as `conflict`. The
+starts at once still get the same attempt. Its error `IG006` reaches the caller as `conflict`. The
 limit holds for every writer, the service role included; lowering `max_attempts` closes no attempt.
 `start-attempt` keeps its check for the early answer, from the list it reads for the draw, and counts
 apart only when it resumes (P-18).

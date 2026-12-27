@@ -69,7 +69,7 @@ Deno.test(
       question_ids: [],
     };
     assert.equal(await learning.insertAttempt(row), null);
-    code = 'IG005';
+    code = 'IG006';
     await assert.rejects(learning.insertAttempt(row), { code: 'conflict' });
   },
 );

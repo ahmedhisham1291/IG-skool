@@ -1191,7 +1191,7 @@ begin
   end if;
   if v_max <= (select count(*) from public.attempts t
     where t.kid_id = new.kid_id and t.assessment_id = new.assessment_id) then
-    raise exception 'no attempts left at this exam' using errcode = 'IG005';
+    raise exception 'no attempts left at this exam' using errcode = 'IG006';
   end if;
   return new;
 end;
@@ -1201,7 +1201,7 @@ $$;
 ALTER FUNCTION "public"."check_exam_attempt_limit"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."check_exam_attempt_limit"() IS 'Refuses an attempt past assessments.max_attempts of an exam, under the kid''s row lock (adr 0070, addendum). start-attempt answers IG005 as conflict.';
+COMMENT ON FUNCTION "public"."check_exam_attempt_limit"() IS 'Refuses an attempt past assessments.max_attempts of an exam, under the kid''s row lock (adr 0070, addendum). start-attempt answers IG006 as conflict.';
 
 
 
