@@ -38,7 +38,7 @@
       s += swap(F.X(b / 2), F.Y(h), a, 'a', 'sky', tAb + 0.9);
       s += swap(F.X(b / 2), F.Y(0), b, 'b', 'brass', tAb + 1.4);
       s += swap(F.X(lean) + 125, F.Y(h / 2), h, 'h', 'plain', tH + 0.5);
-      s += Hall.label(t, tSame, F.X(8.4), F.Y(h / 2), `${area} m²`, 'green', 80);
+      s += Hall.label(t, tSame, F.X(9), F.Y(h / 2), `${area} m²`, 'green', 80);
       s += Hall.card(1, 400);
       const L = (at, x, y, text, size, col = W.INK, out) =>
         ink(t, at, x, y, text, { ...J(size, col), out });

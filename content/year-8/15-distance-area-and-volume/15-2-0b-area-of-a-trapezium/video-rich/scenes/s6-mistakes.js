@@ -93,7 +93,7 @@
         g += L(tAdd, 110, 324, 'Why add?', 70, W.INK2);
         g += L(t20, 480, 324, `✓  ${b} + ${a} = ${sum} m`, 76, W.GREEN_D);
         g += L(tNever, 110, 404, 'Never a × b.', 56, W.RED_D);
-        g += L(t40, 1080, 324, `½ × ${sum} × ${h} = ${area} m²`, 78, W.GREEN_D);
+        g += L(t40, 1130, 324, `½ × ${sum} × ${h} = ${area} m²`, 66, W.GREEN_D);
         g += Board.kid(t, 'eslam', P('oops', 'oops', -20), {
           x: 1760,
           y: 945,

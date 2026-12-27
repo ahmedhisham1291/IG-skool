@@ -112,8 +112,8 @@
         ...J(40, W.BRASS_D),
       });
       s += q(cW, 2, 238, 'Difference in area?');
-      const FC = Hall.frame(X[2] + 40, 336, 21),
-        FD = Hall.frame(X[2] + 40, 524, 21),
+      const FC = Hall.frame(X[2] + 40, 352, 17),
+        FD = Hall.frame(X[2] + 40, 530, 17),
         kc = W.fadeIn(t, c0 + 0.8, 0.4),
         kd = W.fadeIn(t, cT, 0.4);
       const pr = C.par,

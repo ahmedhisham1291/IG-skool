@@ -105,7 +105,7 @@ window.Hall = (() => {
   function curtains(y, open = 0) {
     let s = `<rect width="1920" height="${y}" fill="#22304A"/>`;
     if (open > 0)
-      s += `<g opacity="${open.toFixed(3)}"><circle cx="1500" cy="110" r="46" fill="#FFF3CF"/><path d="M 0 ${y} Q 480 ${y - 120} 960 ${y - 34} T 1920 ${y - 60} V ${y} Z" fill="#2F6B52"/></g>`;
+      s += `<g opacity="${open.toFixed(3)}"><circle cx="1584" cy="110" r="46" fill="#FFF3CF"/><path d="M 0 ${y} Q 480 ${y - 120} 960 ${y - 34} T 1920 ${y - 60} V ${y} Z" fill="#2F6B52"/></g>`;
     const w = 960 - 700 * open;
     for (const side of [0, 1])
       for (let i = 0; i < 10; i++) {
