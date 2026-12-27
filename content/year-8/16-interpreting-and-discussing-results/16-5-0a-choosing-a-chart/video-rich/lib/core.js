@@ -1,4 +1,4 @@
-// Core of the Choosing a chart lesson (rich look, Year 8 tone): easing, the scene list and the
+// Core of the lesson "Choosing a chart: comparing and sharing" (rich look, Year 8 tone): easing, the scene list and the
 // clock. Every time in a scene comes from the recorded voice (lib/voice.js, the take's own word
 // times): S.said('phrase') is when the voice starts the phrase, S.end('phrase') when it ends it,
 // so the picture follows the voice. The captions are the voice's words, chunk by chunk.

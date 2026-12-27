@@ -1,32 +1,7 @@
-// The stage of every scene: the Year 8 classroom after school on the left, the three kids in it,
-// and the white working sheet on the right. Also the slide tabs (which of the five assembly
-// slides is on the sheet) and small helpers for timed ink text.
+// Small helpers for every scene: poses for the kids (P: a named pose, H: holding a prop, by: the
+// pose for the time), timed ink text, a table that fills cell by cell and a stacked fraction.
 window.St = (() => {
-  const { ease, prog, mix } = K;
   const W = Work;
-  // The classroom with the three kids. poses: { hussein, rehab, omar }; drift: camera move.
-  function room(t, S, poses, o = {}) {
-    const k1 = ease.io(prog(t, 0, S.dur));
-    const C = W3.cam({
-      pos: mix(o.from || [-0.4, 1.45, -5.0], o.to || [-0.6, 1.4, -4.5], k1),
-      tgt: o.tgt || [-0.6, 1.0, 3],
-      fov: o.fov || 42,
-      cx: o.cx || 520,
-      cy: o.cy || 470,
-    });
-    const R = Pl.classroom(C, t, o);
-    const X = o.x || { hussein: -1.55, rehab: -0.5, omar: 0.55 };
-    const Z = o.z || { hussein: 0.6, rehab: 0.2, omar: 0.6 };
-    return (
-      R.bg +
-      W3.paint([
-        ...R.items,
-        Kids.at(C, 'hussein', X.hussein, Z.hussein, t, poses.hussein),
-        Kids.at(C, 'rehab', X.rehab, Z.rehab, t, poses.rehab),
-        Kids.at(C, 'omar', X.omar, Z.omar, t, poses.omar),
-      ])
-    );
-  }
   const P = (name, face, turn, extra = {}) => ({ ...Cast.pose(name), face, turn, ...extra });
   const H = (item, face, turn, extra = {}) => ({ ...Kids.holding(item), face, turn, ...extra });
   // Pick the pose for time t from [[from, pose], ...] in order.
@@ -35,36 +10,87 @@ window.St = (() => {
     for (const [a, q] of list) if (t >= a) p = q;
     return p;
   };
-  // Ink text that fades in at a (and out at b, when given).
+  const op = (t, a, out, d) => W.fadeIn(t, a, d) * (out == null ? 1 : 1 - W.fadeIn(t, out, 0.35));
+  const g = (k, body) => (k <= 0.001 ? '' : `<g opacity="${k.toFixed(3)}">${body}</g>`);
+  // Ink text that fades in at a (and out at o.out, when given). o.j: Jost, for numbers and titles.
   function ink(t, a, x, y, s, o = {}) {
-    let k = W.fadeIn(t, a, o.d || 0.4);
-    if (o.out != null) k *= 1 - W.fadeIn(t, o.out, 0.35);
-    if (k <= 0) return '';
-    return `<g opacity="${k.toFixed(3)}">${HUD.T(x, y, s, { anchor: o.anchor || 'start', fam: o.fam || 'Inter', weight: o.weight || 500, size: o.size || 28, fill: o.fill || W.INK })}</g>`;
+    return g(
+      op(t, a, o.out, o.d || 0.4),
+      HUD.T(x, y, s, {
+        anchor: o.anchor || 'start',
+        fam: o.j ? 'Jost' : 'Inter',
+        weight: o.j ? 600 : 500,
+        size: o.size || 40,
+        fill: o.fill || W.INK,
+      }),
+    );
   }
-  // The five slide tabs across the top of the sheet; cur is 1..5 (0: none).
-  function tabs(x, y, cur, k = 1, done = []) {
-    if (k <= 0) return '';
-    let s = `<g opacity="${k.toFixed(3)}">`;
-    for (let i = 1; i <= 5; i++) {
-      const xx = x + (i - 1) * 132,
-        on = i === cur;
-      s += `<rect x="${xx}" y="${y}" width="118" height="44" rx="14" fill="${on ? W.INK : '#FFFFFF'}" stroke="${on ? W.INK : W.LINE}" stroke-width="2"/>`;
-      s += HUD.T(xx + 59, y + 30, `Slide ${i}`, {
+  // A table: cols [{ w, head, at }], rows of texts; at(r, c) is when a cell appears, hl(r, c) an
+  // optional fill behind it. (x, y) is the top left; rh the row height.
+  function table(t, o) {
+    const { x, y, cols, rows } = o;
+    const rh = o.rh || 92,
+      size = o.size || 54,
+      hh = o.hh || 80;
+    let s = '',
+      cx = x;
+    const wAll = cols.reduce((a, c) => a + (t >= c.at ? c.w : 0), 0);
+    const H0 = hh + rows.length * rh;
+    cols.forEach((c, ci) => {
+      const k = W.fadeIn(t, c.at);
+      if (k <= 0) return;
+      let q = `<rect x="${cx}" y="${y}" width="${c.w}" height="${hh}" fill="#EEF2F7"/>`;
+      q += HUD.T(cx + c.w / 2, y + hh * 0.64, c.head, {
         fam: 'Inter',
         weight: 600,
-        size: 22,
-        fill: on ? '#FFFFFF' : done.includes(i) ? W.GREEN_D : W.INK2,
+        size: o.hs || 34,
+        fill: W.INK2,
       });
-    }
-    return s + '</g>';
+      rows.forEach((r, ri) => {
+        const yy = y + hh + ri * rh;
+        const fill = o.hl && o.hl(ri, ci);
+        if (fill) q += `<rect x="${cx}" y="${yy}" width="${c.w}" height="${rh}" fill="${fill}"/>`;
+        q += g(
+          W.fadeIn(t, o.at(ri, ci)),
+          HUD.T(cx + c.w / 2, yy + rh / 2 + size * 0.35, String(r[ci]), {
+            size,
+            fill: (o.col && o.col(ri, ci)) || W.INK,
+          }),
+        );
+      });
+      if (ci > 0) q += `<path d="M ${cx} ${y} V ${y + H0}" stroke="${W.LINE}" stroke-width="2.5"/>`;
+      s += g(k, q);
+      cx += c.w;
+    });
+    let lines = `<rect x="${x}" y="${y}" width="${wAll}" height="${H0}" fill="none" stroke="#AEBBCB" stroke-width="3"/>`;
+    rows.forEach((r, ri) => {
+      lines += `<path d="M ${x} ${y + hh + ri * rh} h ${wAll}" stroke="${W.LINE}" stroke-width="2.5"/>`;
+    });
+    return s + g(W.fadeIn(t, cols[0].at), lines);
   }
-  // A verdict line: a green tick or red cross and its words.
-  function verdict(t, a, x, y, good, words, o = {}) {
-    const k = W.fadeIn(t, a, 0.45);
-    if (k <= 0) return '';
-    const col = good ? W.GREEN_D : W.RED_D;
-    return `<g opacity="${k.toFixed(3)}">${HUD.T(x, y, good ? '✓' : '✗', { anchor: 'start', fam: 'Inter', size: o.size || 34, fill: col })}${HUD.T(x + 44, y, words, { anchor: 'start', fam: 'Jost', weight: 600, size: o.size || 34, fill: col })}</g>`;
+  // A stacked fraction centred at x, its bar on the middle line of the text at baseline y.
+  function frac(t, a, x, y, n, d, o = {}) {
+    const size = o.size || 60,
+      w = Math.max(HUD.tw(String(n), size), HUD.tw(String(d), size)) + 16,
+      my = y - size * 0.33;
+    const c = { size, fill: o.fill || W.INK };
+    return g(
+      op(t, a, o.out),
+      HUD.T(x, my - size * 0.22, String(n), c) +
+        HUD.T(x, my + size * 0.95, String(d), c) +
+        `<path d="M ${(x - w / 2).toFixed(1)} ${my.toFixed(1)} h ${w.toFixed(1)}" stroke="${c.fill}" stroke-width="5"/>`,
+    );
   }
-  return { room, P, H, by, ink, tabs, verdict };
+  // A line of working in parts, each shown when the voice says it: parts [[time, text], ...].
+  function sum(t, x, y, parts, o = {}) {
+    let at = x;
+    return parts
+      .map(([a, txt, fill]) => {
+        const q = ink(t, a, at, y, txt, { j: 1, ...o, fill: fill || o.fill });
+        at += HUD.tw(txt + ' ', o.size || 40);
+        return q;
+      })
+      .join('');
+  }
+  return { P, H, by, ink, op, g, table, frac, sum };
 })();
