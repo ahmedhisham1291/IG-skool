@@ -1,85 +1,64 @@
-// Every number in the Comparing pie charts lesson, worked out here and checked against the
-// answers the narration says. The page stops if any result differs. Runs in the browser and in
-// Node. Fractions are kept exact (numerator, denominator) so nothing is rounded.
+// Every number in the lesson "Pie charts: proportion and number", worked out here and checked against
+// what the voice says. The page stops if any result differs. Runs in the browser and in Node
+// (check-numbers.mjs).
 (function (root) {
+  const eq = (got, want, what) => {
+    if (JSON.stringify(got) !== JSON.stringify(want))
+      throw new Error(`data: ${what}: ${JSON.stringify(got)}, the voice says ${want}`);
+  };
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-  // angle / 360 in its simplest form
-  const frac = (deg) => {
-    const g = gcd(deg, 360);
-    return [deg / g, 360 / g];
-  };
-  // the number a sector stands for: angle / 360 of the total (must be a whole number)
+  // The fraction of the circle, in its simplest form, and the number a sector stands for.
+  const part = (deg) => [deg / gcd(deg, 360), 360 / gcd(deg, 360)];
   const count = (deg, total) => (deg * total) / 360;
-  // the angle of a count: count / total of 360
-  const angle = (n, total) => (n * 360) / total;
-
-  const PLACES = ['Ain Sokhna', 'Alexandria', 'Fayoum'];
-  const D = {
-    places: PLACES,
-    // the trip vote: Year 8 from counts, Year 9 from its pie chart
-    y8: { total: 240, counts: [80, 100, 60] },
-    y9: { total: 160, angles: [135, 135, 90] },
-    // the gaming clubs: share who play mostly on a phone
-    clubX: { total: 40, phone: 144 },
-    clubY: { total: 90, phone: 120 },
-    // your turn: football sectors of two schools
-    schoolP: { total: 180, football: 140 },
-    schoolQ: { total: 270, football: 100 },
-    bus: 50,
-  };
-  D.y8.perStudent = 360 / D.y8.total;
-  D.y8.angles = D.y8.counts.map((n) => angle(n, D.y8.total));
-  D.y9.counts = D.y9.angles.map((a) => count(a, D.y9.total));
-  D.y9.frac = D.y9.angles.map(frac);
-  D.sokhna = D.y8.counts[0] + D.y9.counts[0];
-  D.buses = Math.ceil(D.sokhna / D.bus);
-  D.spare = D.buses * D.bus - D.sokhna;
-  D.clubX.n = count(D.clubX.phone, D.clubX.total);
-  D.clubY.n = count(D.clubY.phone, D.clubY.total);
-  D.clubX.frac = frac(D.clubX.phone);
-  D.clubY.frac = frac(D.clubY.phone);
-  D.schoolP.n = count(D.schoolP.football, D.schoolP.total);
-  D.schoolQ.n = count(D.schoolQ.football, D.schoolQ.total);
-
-  const bad = [];
-  const eq = (a, b, what) => {
-    if (JSON.stringify(a) !== JSON.stringify(b)) bad.push(what + ' ' + JSON.stringify(a));
-  };
-  const sum = (v) => v.reduce((a, b) => a + b, 0);
-  eq(sum(D.y8.counts), D.y8.total, 'year 8 counts add up');
-  eq(sum(D.y8.angles), 360, 'year 8 angles add up');
-  eq(sum(D.y9.angles), 360, 'year 9 angles add up');
-  eq(D.y8.perStudent, 1.5, 'year 8: 1.5 degrees a student');
-  eq(D.y8.angles, [120, 150, 90], 'year 8 angles');
-  eq(D.y9.counts, [60, 60, 40], 'year 9 counts');
-  eq(D.y9.frac[0], [3, 8], 'year 9 Sokhna is 3/8');
+  const numbers = (c) => c.angles.map((a) => count(a, c.total));
+  const sum = (a) => a.reduce((p, q) => p + q, 0);
+  // The votes: beach, museum, lake.
+  const y8 = { total: 240, angles: [120, 150, 90] };
+  const y9 = { total: 160, angles: [135, 135, 90] };
   eq(
-    D.y9.angles[0] > D.y8.angles[0] && D.y9.counts[0] < D.y8.counts[0],
-    true,
-    'bigger sector, fewer students',
-  );
-  eq(
-    D.y8.angles[2] === D.y9.angles[2] && D.y8.counts[2] !== D.y9.counts[2],
-    true,
-    'same Fayoum sector',
-  );
-  eq([D.y8.counts[2], D.y9.counts[2]], [60, 40], 'Fayoum numbers');
-  eq([D.sokhna, D.buses, D.spare], [140, 3, 10], 'Sokhna buses');
-  eq(
-    [D.clubX.frac, D.clubY.frac],
+    [numbers(y8), numbers(y9)],
     [
-      [2, 5],
-      [1, 3],
+      [80, 100, 60],
+      [60, 60, 40],
     ],
-    'club fractions',
+    'the votes',
   );
-  eq([D.clubX.n, D.clubY.n], [16, 30], 'club numbers');
   eq(
-    D.clubX.phone > D.clubY.phone && D.clubX.n < D.clubY.n,
-    true,
-    'clubs: proportion against number',
+    [part(120), part(135)],
+    [
+      [1, 3],
+      [3, 8],
+    ],
+    'the beach sectors',
   );
-  eq([D.schoolP.n, D.schoolQ.n, D.schoolQ.n - D.schoolP.n], [70, 75, 5], 'schools');
-  if (bad.length) throw new Error('data.js: wrong answers: ' + bad.join('; '));
-  root.D = D;
+  eq([y9.total / 8, y8.angles[0] < y9.angles[0], 80 > 60], [20, true, true], 'one eighth');
+  // Mohamed's money, in pounds a month: saves, food, games.
+  const last = { total: 240, angles: [60, 180, 120] };
+  const now = { total: 360, angles: [120, 120, 120] };
+  eq(
+    [numbers(last), numbers(now)],
+    [
+      [40, 120, 80],
+      [120, 120, 120],
+    ],
+    'the money',
+  );
+  eq(
+    [part(60), part(120), part(180)],
+    [
+      [1, 6],
+      [1, 3],
+      [1, 2],
+    ],
+    'the money sectors',
+  );
+  eq([now.angles[0] / last.angles[0], numbers(now)[0] / numbers(last)[0]], [2, 3], 'x 2 and x 3');
+  // The lake sectors have the same angle.
+  eq([y8.angles[2], y9.angles[2], part(90)], [90, 90, [1, 4]], 'the lake sectors');
+  // Two sports clubs: padel, everything else.
+  const p = { total: 180, angles: [140, 220] };
+  const q = { total: 270, angles: [100, 260] };
+  eq([numbers(p)[0], numbers(q)[0]], [70, 75], 'padel players');
+  for (const c of [y8, y9, last, now, p, q]) eq(sum(c.angles), 360, 'a full circle');
+  root.D = { y8, y9, last, now, p, q, part, count, numbers };
 })(typeof window !== 'undefined' ? window : globalThis);

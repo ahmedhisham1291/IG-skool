@@ -2,40 +2,282 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Comparing pie charts",
-    "summary": "Compare two pie charts, knowing they show proportions.",
-    "notes_md": "## Remember\n\nA pie chart shows **parts of one whole**. Each angle shows a **share** of ${360^\\circ}$.\n\n$$\\text{angle} = \\frac{\\text{frequency}}{\\text{total}} \\times 360^\\circ$$\n\n## Key points\n\n- Use a pie chart for parts of a whole, not for change over time.\n- The same angle in two pie charts is the same fraction, not the same number.\n- Find each number before you compare.\n\n## Example\n\n$15$ of $60$ students chose basketball.\n\n${\\frac{15}{60} \\times 360^\\circ = 90^\\circ}$\n\n## Watch out\n\n${90^\\circ}$ is ${\\frac{1}{4}}$ of $240$ students ($60$) but ${\\frac{1}{4}}$ of $480$ students ($120$): same sector, different numbers.\n",
+    "title": "Pie charts: proportion and number",
+    "summary": "Compare two pie charts: the proportions, and the numbers behind them.",
+    "notes_md": "## Remember\n\nA pie chart shows **proportions**, not how many. Each piece is a **sector**.\n\n$$\\text{number} = \\frac{\\text{angle}}{360} \\times \\text{total}$$\n\n## Key points\n\n- To compare proportions, compare the sectors.\n- To compare numbers, use the total of each chart.\n- The same angle is the same proportion, not always the same number.\n- A smaller sector of a bigger total can be more.\n\n## Example\n\nYear 8 has $240$ students, and the beach sector is ${120^\\circ}$.\n\n${\\frac{120}{360} = \\frac{1}{3}}$, and ${\\frac{1}{3} \\times 240 = 80}$ students.\n\nYear 9 has $160$ students and ${135^\\circ}$: ${\\frac{3}{8} \\times 160 = 60}$ students. A greater proportion, but fewer students.\n\n## Watch out\n\nBefore you talk about numbers, find the total.\n",
     "mistakes": [
       {
-        "wrong_md": "The basketball sector is ${15^\\circ}$, because $15$ chose it.",
-        "why_md": "The angle is a share of ${360^\\circ}$, not the number itself.",
-        "right_md": "${\\frac{15}{60} \\times 360^\\circ = 90^\\circ}$"
+        "wrong_md": "Both lake sectors are ${90^\\circ}$, so the same number chose the lake.",
+        "why_md": "The two groups have different sizes.",
+        "right_md": "${\\frac{1}{4} \\times 240 = 60}$ and ${\\frac{1}{4} \\times 160 = 40}$."
       },
       {
-        "wrong_md": "Both schools have a ${90^\\circ}$ walking sector, so the same number walk.",
-        "why_md": "The schools are different sizes.",
-        "right_md": "${\\frac{1}{4} \\times 240 = 60}$ and ${\\frac{1}{4} \\times 480 = 120}$."
+        "wrong_md": "The bigger sector always has more people.",
+        "why_md": "A sector shows a part of its own circle.",
+        "right_md": "Work out both numbers, then compare."
       },
       {
-        "wrong_md": "A pie chart of temperature each month.",
-        "why_md": "Months are not parts of a whole.",
-        "right_md": "Use a time series graph."
+        "wrong_md": "The angle doubled, so the money doubled.",
+        "why_md": "The total can change too.",
+        "right_md": "The **proportion** doubled. Find the money with the total."
       }
     ]
   },
   "questions": [
     {
-      "ref": "rd05-pie-angle",
-      "type": "numeric",
-      "stem_md": "In a survey, $60$ students chose their favourite sport. $15$ of them chose basketball. In a pie chart of the results, what is the angle of the basketball sector?",
+      "ref": "pn01-sector",
+      "type": "mcq",
+      "stem_md": "What is a **sector** of a pie chart?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number in the middle"
+        },
+        {
+          "id": "b",
+          "text_md": "The line around the circle"
+        },
+        {
+          "id": "c",
+          "text_md": "One piece of the circle"
+        },
+        {
+          "id": "d",
+          "text_md": "The total of all the values"
+        }
+      ],
       "answer_key": {
-        "value": 90,
-        "units": ["°", "degrees", "deg", "degree"]
+        "correct": "c"
       },
-      "solution_md": "Angle $= \\frac{15}{60} \\times 360^\\circ = \\frac{1}{4} \\times 360^\\circ = 90^\\circ$. A common mistake is to use $15$ as the angle; the angle shows the share of $360^\\circ$, not the number itself.",
+      "solution_md": "A pie chart is a circle cut into pieces. Each piece is a **sector**, and it shows one category.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "pie charts"]
+      "tags": ["level-1", "fluency", "sector", "pie charts"]
+    },
+    {
+      "ref": "pn02-what-shows",
+      "type": "mcq",
+      "stem_md": "A pie chart has no numbers and no total on it. What can you read from it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many people were asked"
+        },
+        {
+          "id": "b",
+          "text_md": "Which category has the greatest proportion"
+        },
+        {
+          "id": "c",
+          "text_md": "How many people chose the first category"
+        },
+        {
+          "id": "d",
+          "text_md": "The mean of the data"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The sectors show **proportions**: what part of the whole each category is. Without a total you cannot find how many people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pn03-need-total",
+      "type": "mcq",
+      "stem_md": "You know the angle of a sector. What else do you need to find **how many** people it stands for?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The total number of people"
+        },
+        {
+          "id": "b",
+          "text_md": "The radius of the circle"
+        },
+        {
+          "id": "c",
+          "text_md": "The colour of the sector"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of sectors"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The angle tells you the fraction of the whole. Then you need the whole: number $= \\frac{\\text{angle}}{360} \\times$ total.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sector to number", "pie charts"]
+    },
+    {
+      "ref": "pc14-fraction-quarter",
+      "type": "exact",
+      "stem_md": "In a pie chart of the favourite drinks of a class, the mango juice sector is $90^\\circ$. What fraction of the class chose mango juice? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/4"]
+      },
+      "solution_md": "The sector is $90^\\circ$ out of $360^\\circ$: $\\frac{90}{360} = \\frac{1}{4}$.\n\nSo the fraction is **$\\frac{1}{4}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pc15-fraction-third",
+      "type": "exact",
+      "stem_md": "In a pie chart of how a team's goals were scored, the headers sector is $120^\\circ$. What fraction of the goals were headers? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/3"]
+      },
+      "solution_md": "The sector is $120^\\circ$ out of $360^\\circ$: $\\frac{120}{360} = \\frac{1}{3}$.\n\nSo the fraction is **$\\frac{1}{3}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pc16-fraction-fifth",
+      "type": "exact",
+      "stem_md": "In a pie chart of the phone storage used by each type of file, the music sector is $72^\\circ$. What fraction of the storage used is music? Give your answer as a fraction in its simplest form.",
+      "answer_key": {
+        "accepted": ["1/5"]
+      },
+      "solution_md": "The sector is $72^\\circ$ out of $360^\\circ$: $\\frac{72}{360} = \\frac{1}{5}$.\n\nSo the fraction is **$\\frac{1}{5}$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pc02-count-captain",
+      "type": "numeric",
+      "stem_md": "A pie chart shows the votes of $240$ students for school captain. Hana's sector is $45^\\circ$. How many students voted for Hana?",
+      "answer_key": {
+        "value": 30,
+        "units": ["students"]
+      },
+      "solution_md": "The sector is $\\frac{45}{360} = \\frac{1}{8}$ of the circle, so it stands for $\\frac{1}{8}$ of the $240$.\n\n$\\frac{1}{8} \\times 240 = 30$, so **$30$** students.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "pie charts"]
+    },
+    {
+      "ref": "pc03-count-boots",
+      "type": "numeric",
+      "stem_md": "A pie chart shows the boot brands worn by $90$ players in a league. One brand's sector is $160^\\circ$. How many players wear that brand?",
+      "answer_key": {
+        "value": 40,
+        "units": ["players"]
+      },
+      "solution_md": "The sector is $\\frac{160}{360} = \\frac{4}{9}$ of the circle, so it stands for $\\frac{4}{9}$ of the $90$.\n\n$\\frac{4}{9} \\times 90 = 40$, so **$40$** players.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "pie charts"]
+    },
+    {
+      "ref": "pc04-count-fans",
+      "type": "numeric",
+      "stem_md": "A pie chart shows how $600$ fans travelled to a match. The metro sector is $132^\\circ$. How many fans came by metro?",
+      "answer_key": {
+        "value": 220,
+        "units": ["fans"]
+      },
+      "solution_md": "The sector is $\\frac{132}{360} = \\frac{11}{30}$ of the circle, so it stands for $\\frac{11}{30}$ of the $600$.\n\n$\\frac{11}{30} \\times 600 = 220$, so **$220$** fans.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "pie charts"]
+    },
+    {
+      "ref": "pc11-prop-padel",
+      "type": "mcq",
+      "stem_md": "In the pie chart of the members of Club X, the padel sector is $140^\\circ$. In Club Y's, it is $110^\\circ$. Club Y has more members. Which club has the greater proportion of members who play padel?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Club X"
+        },
+        {
+          "id": "b",
+          "text_md": "Club Y"
+        },
+        {
+          "id": "c",
+          "text_md": "They are the same"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without the totals"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A pie chart shows **proportions**. The bigger sector is the bigger fraction of its own whole: $140^\\circ$ against $110^\\circ$.\n\nSo **Club X** has the greater proportion. Club Y may still have more padel players, because it is bigger. The totals matter for *numbers*, not for proportions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pc12-prop-walk",
+      "type": "mcq",
+      "stem_md": "In School P's pie chart, the sector for students who walk to school is $80^\\circ$. In School Q's, it is $115^\\circ$. School P has more students. Which school has the greater proportion of walkers?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "School P"
+        },
+        {
+          "id": "b",
+          "text_md": "School Q"
+        },
+        {
+          "id": "c",
+          "text_md": "They are the same"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without the totals"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A pie chart shows **proportions**. The bigger sector is the bigger fraction of its own whole: $115^\\circ$ against $80^\\circ$.\n\nSo **School Q** has the greater proportion. School P may still have more walkers, because it is bigger. The totals matter for *numbers*, not for proportions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pc13-prop-games",
+      "type": "mcq",
+      "stem_md": "Two pie charts show the games sold by a shop in May and in June. The football game sector is $96^\\circ$ in May and $72^\\circ$ in June. More games were sold in June. In which month was the football game a greater proportion of the games sold?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "May"
+        },
+        {
+          "id": "b",
+          "text_md": "June"
+        },
+        {
+          "id": "c",
+          "text_md": "They are the same"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell without the totals"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A pie chart shows **proportions**. The bigger sector is the bigger fraction of its own whole: $96^\\circ$ against $72^\\circ$.\n\nSo **May** has the greater proportion. June may still have more football games sold, because more games were sold in June. The totals matter for *numbers*, not for proportions.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "reasoning", "proportion", "pie charts"]
     },
     {
       "ref": "rd10-two-pies",
@@ -49,6 +291,444 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "representing data", "pie charts", "two sets of data"]
+    },
+    {
+      "ref": "pc07-same-angle-clubs",
+      "type": "numeric",
+      "stem_md": "A running club has $150$ members and a cycling club has $400$. In each club's pie chart, the sector for members under $16$ is $72^\\circ$. How many more members under $16$ does the cycling club have than the running club?",
+      "answer_key": {
+        "value": 50,
+        "units": ["members", "more", "more members"]
+      },
+      "solution_md": "Work out each number before you compare.\n\nRunning club: $\\frac{72}{360} \\times 150 = \\frac{1}{5} \\times 150 = 30$\n\nCycling club: $\\frac{72}{360} \\times 400 = \\frac{1}{5} \\times 400 = 80$\n\n$80 - 30 = 50$, so **$50$** more. The sectors are the same size, but the totals are not, so the numbers differ.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two sets of data", "pie charts"]
+    },
+    {
+      "ref": "pc08-same-angle-schools",
+      "type": "numeric",
+      "stem_md": "School A has $210$ Year 8 students and School B has $330$. In each school's pie chart, the sector for students who take the bus is $120^\\circ$. How many more students take the bus at School B than at School A?",
+      "answer_key": {
+        "value": 40,
+        "units": ["students", "more", "more students"]
+      },
+      "solution_md": "Work out each number before you compare.\n\nSchool A: $\\frac{120}{360} \\times 210 = \\frac{1}{3} \\times 210 = 70$\n\nSchool B: $\\frac{120}{360} \\times 330 = \\frac{1}{3} \\times 330 = 110$\n\n$110 - 70 = 40$, so **$40$** more. The sectors are the same size, but the totals are not, so the numbers differ.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two sets of data", "pie charts"]
+    },
+    {
+      "ref": "rd53-two-pies-walk",
+      "type": "numeric",
+      "stem_md": "Club A has $90$ members and Club B has $150$. In Club A's pie chart the sector for members who cycle is $100^\\circ$; in Club B's it is $72^\\circ$. How many more members cycle in Club B than in Club A?",
+      "answer_key": {
+        "value": 5,
+        "units": ["members", "people", "more", "more members"]
+      },
+      "solution_md": "Club A: $\\frac{100}{360} \\times 90 = 25$. Club B: $\\frac{72}{360} \\times 150 = \\frac{1}{5} \\times 150 = 30$. $30 - 25 = 5$ more in Club B, even though its sector is smaller.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "representing data", "pie charts", "two sets of data"]
+    },
+    {
+      "ref": "pc09-diff-angle-gym",
+      "type": "numeric",
+      "stem_md": "Gym A has $360$ members and Gym B has $200$. In Gym A's pie chart the sector for members who swim is $50^\\circ$; in Gym B's it is $108^\\circ$. How many more members swim at Gym B than at Gym A?",
+      "answer_key": {
+        "value": 10,
+        "units": ["members", "more", "more members"]
+      },
+      "solution_md": "Work out each number before you compare.\n\nGym A: $\\frac{50}{360} \\times 360 = \\frac{5}{36} \\times 360 = 50$\n\nGym B: $\\frac{108}{360} \\times 200 = \\frac{3}{10} \\times 200 = 60$\n\n$60 - 50 = 10$, so **$10$** more. Comparing the angles alone does not answer the question.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two sets of data", "pie charts"]
+    },
+    {
+      "ref": "pc10-diff-angle-tickets",
+      "type": "numeric",
+      "stem_md": "On Friday a cinema sold $80$ tickets and on Saturday $270$. In Friday's pie chart the sector for the action film is $135^\\circ$; in Saturday's it is $48^\\circ$. How many more tickets for the action film were sold on Saturday than on Friday?",
+      "answer_key": {
+        "value": 6,
+        "units": ["tickets", "more", "more tickets"]
+      },
+      "solution_md": "Work out each number before you compare.\n\nFriday: $\\frac{135}{360} \\times 80 = \\frac{3}{8} \\times 80 = 30$\n\nSaturday: $\\frac{48}{360} \\times 270 = \\frac{2}{15} \\times 270 = 36$\n\n$36 - 30 = 6$, so **$6$** more. Comparing the angles alone does not answer the question.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "two sets of data", "pie charts"]
+    },
+    {
+      "ref": "pn04-proportion-times",
+      "type": "mcq",
+      "stem_md": "Hana makes a pie chart of her free time each week. Last year the sector for swimming was $40^\\circ$. This year it is $120^\\circ$. What happened to the **proportion** of her time for swimming?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It doubled."
+        },
+        {
+          "id": "b",
+          "text_md": "It went up by $80$ hours."
+        },
+        {
+          "id": "c",
+          "text_md": "It stayed the same."
+        },
+        {
+          "id": "d",
+          "text_md": "It tripled."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$120 \\div 40 = 3$. The angle is $3$ times as big, so the proportion **tripled**. The angles do not tell you the hours.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pn05-number-times",
+      "type": "mcq",
+      "stem_md": "A club had $180$ members last year and has $360$ this year. The chess sector was $60^\\circ$ last year and is $120^\\circ$ this year. What happened to the **number** of chess players?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It doubled."
+        },
+        {
+          "id": "b",
+          "text_md": "It stayed the same."
+        },
+        {
+          "id": "c",
+          "text_md": "It became $4$ times as big."
+        },
+        {
+          "id": "d",
+          "text_md": "It tripled."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Last year: $60^\\circ$ is $\\frac{1}{6}$ of the circle, and $\\frac{1}{6} \\times 180 = 30$ players. This year: $120^\\circ$ is $\\frac{1}{3}$ of the circle, and $\\frac{1}{3} \\times 360 = 120$ players.\n\n$120 \\div 30 = 4$. The proportion only doubled, but the total doubled too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "sector to number", "pie charts"]
+    },
+    {
+      "ref": "pn06-halved",
+      "type": "mcq",
+      "stem_md": "In May, the sector for walking to school was $180^\\circ$. In June it was $90^\\circ$. Which sentence must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of walkers halved."
+        },
+        {
+          "id": "b",
+          "text_md": "The proportion of walkers halved."
+        },
+        {
+          "id": "c",
+          "text_md": "There were $90$ fewer walkers."
+        },
+        {
+          "id": "d",
+          "text_md": "More students were asked in June."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$90$ is half of $180$, so the **proportion** halved. The number of walkers depends on the totals, and we do not know them.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pn07-same-money",
+      "type": "mcq",
+      "stem_md": "Mahmoud got $200$ pounds last month and $300$ pounds this month. The sector for books was $180^\\circ$ last month and is $120^\\circ$ this month. What is true about the money for books?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is the same: $100$ pounds each month."
+        },
+        {
+          "id": "b",
+          "text_md": "It is less this month, because the sector is smaller."
+        },
+        {
+          "id": "c",
+          "text_md": "It is $60$ pounds less this month."
+        },
+        {
+          "id": "d",
+          "text_md": "It is more this month: $150$ pounds."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Last month: $180^\\circ$ is $\\frac{1}{2}$ of the circle, and $\\frac{1}{2} \\times 200 = 100$ pounds. This month: $120^\\circ$ is $\\frac{1}{3}$ of the circle, and $\\frac{1}{3} \\times 300 = 100$ pounds.\n\nA smaller sector of a bigger total can be the same amount.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "comparing", "pie charts"]
+    },
+    {
+      "ref": "pn08-smaller-more",
+      "type": "mcq",
+      "stem_md": "A café sold $120$ drinks on Sunday and $200$ on Monday. The sector for lemonade was $90^\\circ$ on Sunday and $72^\\circ$ on Monday. On which day did it sell more lemonades?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sunday"
+        },
+        {
+          "id": "b",
+          "text_md": "The same on both days"
+        },
+        {
+          "id": "c",
+          "text_md": "You cannot tell"
+        },
+        {
+          "id": "d",
+          "text_md": "Monday"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Sunday: $90^\\circ$ is $\\frac{1}{4}$ of the circle, and $\\frac{1}{4} \\times 120 = 30$ lemonades. Monday: $72^\\circ$ is $\\frac{1}{5}$ of the circle, and $\\frac{1}{5} \\times 200 = 40$ lemonades.\n\nMonday has the smaller sector, but the greater number.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "comparing", "pie charts"]
+    },
+    {
+      "ref": "pn09-different-same",
+      "type": "mcq",
+      "stem_md": "School P has $360$ students and school Q has $240$. The sector for students who bring lunch is $100^\\circ$ for P and $150^\\circ$ for Q. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Q has the greater proportion and the greater number."
+        },
+        {
+          "id": "b",
+          "text_md": "P has the greater proportion."
+        },
+        {
+          "id": "c",
+          "text_md": "The same number bring lunch, but Q has the greater proportion."
+        },
+        {
+          "id": "d",
+          "text_md": "The proportions are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "P: $100^\\circ$ is $\\frac{5}{18}$ of the circle, and $\\frac{5}{18} \\times 360 = 100$ students. Q: $150^\\circ$ is $\\frac{5}{12}$ of the circle, and $\\frac{5}{12} \\times 240 = 100$ students.\n\nThe numbers are the same. The proportion is greater in Q, because $150^\\circ$ is more than $100^\\circ$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "comparing", "pie charts"]
+    },
+    {
+      "ref": "pn10-clubs-padel",
+      "type": "mcq",
+      "stem_md": "In club A, $10$ of the $40$ members play padel. In club B, $30$ of the $200$ members play padel. You draw a pie chart for each club. Which padel sector is bigger?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Club B’s"
+        },
+        {
+          "id": "b",
+          "text_md": "Club A’s"
+        },
+        {
+          "id": "c",
+          "text_md": "They are the same size"
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot tell"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "club A: $10$ out of $40$ is $25\\%$. club B: $30$ out of $200$ is $15\\%$.\n\nMore members play padel in club B, but the **proportion** is greater in club A, so its sector is bigger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pn11-schools-walk",
+      "type": "mcq",
+      "stem_md": "In school P, $60$ of the $150$ students walk to school. In school Q, $90$ of the $450$ students walk. Omar says: \"The walking sector is bigger in school Q’s pie chart.\" Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No: it is bigger in P, because $40\\%$ is more than $20\\%$."
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because $90$ is more than $60$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because school Q has more students."
+        },
+        {
+          "id": "d",
+          "text_md": "No: the two sectors are the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "school P: $60$ out of $150$ is $40\\%$. school Q: $90$ out of $450$ is $20\\%$.\n\nMore students walk in school Q, but the **proportion** is greater in school P, so its sector is bigger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pn12-shops-return",
+      "type": "mcq",
+      "stem_md": "Shop X sold $80$ phones, and $20$ came back. Shop Y sold $400$ phones, and $40$ came back. Each shop draws a pie chart: \"came back\" and \"kept\". Which chart has the bigger \"came back\" sector?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Shop Y, because $40$ is more than $20$"
+        },
+        {
+          "id": "b",
+          "text_md": "Shop Y, because it sold more phones"
+        },
+        {
+          "id": "c",
+          "text_md": "They are the same, because both shops sell phones"
+        },
+        {
+          "id": "d",
+          "text_md": "Shop X, because a quarter of its phones came back"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "shop X: $20$ out of $80$ is $25\\%$. shop Y: $40$ out of $400$ is $10\\%$.\n\nMore phones came back in shop Y, but the **proportion** is greater in shop X, so its sector is bigger.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "proportion", "pie charts"]
+    },
+    {
+      "ref": "pc17-claim-football",
+      "type": "mcq",
+      "stem_md": "Club P has $200$ members and Club Q has $600$. In P's pie chart the football sector is $90^\\circ$; in Q's it is $45^\\circ$. Rana says: \"Club P has more football players, because its sector is bigger.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rana is right: the bigger sector means more players."
+        },
+        {
+          "id": "b",
+          "text_md": "Rana is wrong: P has $50$ and Q has $75$, so Q has more players, though a smaller proportion."
+        },
+        {
+          "id": "c",
+          "text_md": "Rana is wrong: both clubs have $50$ football players."
+        },
+        {
+          "id": "d",
+          "text_md": "Nobody can tell without the other sectors."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Work out the numbers: P has $\\frac{90}{360} \\times 200 = 50$; Q has $\\frac{45}{360} \\times 600 = 75$.\n\n$75$ is more than $50$, so Rana is wrong. P's sector is bigger because football is a bigger **proportion** of a smaller club.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "two sets of data", "pie charts"]
+    },
+    {
+      "ref": "pc18-claim-same-angle",
+      "type": "mcq",
+      "stem_md": "A pizza shop took $120$ orders on Monday and $300$ on Tuesday. In both days' pie charts, the vegetable pizza sector is $60^\\circ$. Adam says: \"The shop sold the same number of vegetable pizzas on both days.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Adam is right: the sectors are the same size."
+        },
+        {
+          "id": "b",
+          "text_md": "Adam is wrong: Monday had $50$ and Tuesday $20$."
+        },
+        {
+          "id": "c",
+          "text_md": "Adam is wrong: Monday had $20$ and Tuesday $50$; the same angle is the same fraction of different totals."
+        },
+        {
+          "id": "d",
+          "text_md": "Adam is wrong: you cannot compare two pie charts."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$60^\\circ$ is $\\frac{1}{6}$ of each day's orders. Monday: $\\frac{1}{6} \\times 120 = 20$. Tuesday: $\\frac{1}{6} \\times 300 = 50$.\n\nThe same angle is the same **fraction**, but of different totals, so the numbers differ.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "two sets of data", "pie charts"]
+    },
+    {
+      "ref": "pn13-claim-both",
+      "type": "mcq",
+      "stem_md": "Two pie charts show how the students of two schools like music. In both, the sector for rap is $120^\\circ$. Nadeen says: \"The same proportion of students like rap in both schools.\" Is she right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because the schools can have different totals."
+        },
+        {
+          "id": "b",
+          "text_md": "No, because a proportion is a number of students."
+        },
+        {
+          "id": "c",
+          "text_md": "Yes: the same angle is the same proportion."
+        },
+        {
+          "id": "d",
+          "text_md": "Only if both schools have the same number of students."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$120^\\circ$ is $\\frac{1}{3}$ of the circle in both charts, so a third of the students in each school like rap. The **number** of students can be different, but the proportion is the same.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "proportion", "pie charts"]
+    },
+    {
+      "ref": "rd05-pie-angle",
+      "type": "numeric",
+      "stem_md": "In a survey, $60$ students chose their favourite sport. $15$ of them chose basketball. In a pie chart of the results, what is the angle of the basketball sector?",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Angle $= \\frac{15}{60} \\times 360^\\circ = \\frac{1}{4} \\times 360^\\circ = 90^\\circ$. A common mistake is to use $15$ as the angle; the angle shows the share of $360^\\circ$, not the number itself.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "pie charts"]
     },
     {
       "ref": "rd37-pie-total",
@@ -75,19 +755,6 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "representing data", "pie charts"]
-    },
-    {
-      "ref": "rd53-two-pies-walk",
-      "type": "numeric",
-      "stem_md": "Club A has $90$ members and Club B has $150$. In Club A's pie chart the sector for members who cycle is $100^\\circ$; in Club B's it is $72^\\circ$. How many more members cycle in Club B than in Club A?",
-      "answer_key": {
-        "value": 5,
-        "units": ["members", "people", "more", "more members"]
-      },
-      "solution_md": "Club A: $\\frac{100}{360} \\times 90 = 25$. Club B: $\\frac{72}{360} \\times 150 = \\frac{1}{5} \\times 150 = 30$. $30 - 25 = 5$ more in Club B, even though its sector is smaller.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "representing data", "pie charts", "two sets of data"]
     },
     {
       "ref": "rd23-pie-angle-drama",
@@ -205,45 +872,6 @@
       "tags": ["level-1", "fluency", "pie charts"]
     },
     {
-      "ref": "pc02-count-captain",
-      "type": "numeric",
-      "stem_md": "A pie chart shows the votes of $240$ students for school captain. Hana's sector is $45^\\circ$. How many students voted for Hana?",
-      "answer_key": {
-        "value": 30,
-        "units": ["students"]
-      },
-      "solution_md": "The sector is $\\frac{45}{360} = \\frac{1}{8}$ of the circle, so it stands for $\\frac{1}{8}$ of the $240$.\n\n$\\frac{1}{8} \\times 240 = 30$, so **$30$** students.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "pie charts"]
-    },
-    {
-      "ref": "pc03-count-boots",
-      "type": "numeric",
-      "stem_md": "A pie chart shows the boot brands worn by $90$ players in a league. One brand's sector is $160^\\circ$. How many players wear that brand?",
-      "answer_key": {
-        "value": 40,
-        "units": ["players"]
-      },
-      "solution_md": "The sector is $\\frac{160}{360} = \\frac{4}{9}$ of the circle, so it stands for $\\frac{4}{9}$ of the $90$.\n\n$\\frac{4}{9} \\times 90 = 40$, so **$40$** players.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "pie charts"]
-    },
-    {
-      "ref": "pc04-count-fans",
-      "type": "numeric",
-      "stem_md": "A pie chart shows how $600$ fans travelled to a match. The metro sector is $132^\\circ$. How many fans came by metro?",
-      "answer_key": {
-        "value": 220,
-        "units": ["fans"]
-      },
-      "solution_md": "The sector is $\\frac{132}{360} = \\frac{11}{30}$ of the circle, so it stands for $\\frac{11}{30}$ of the $600$.\n\n$\\frac{11}{30} \\times 600 = 220$, so **$220$** fans.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "pie charts"]
-    },
-    {
       "ref": "pc05-total-games",
       "type": "numeric",
       "stem_md": "A pie chart shows the favourite game type of a group of students. The puzzle sector is $40^\\circ$ and stands for $18$ students. How many students are in the group?",
@@ -268,244 +896,6 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "pie charts"]
-    },
-    {
-      "ref": "pc07-same-angle-clubs",
-      "type": "numeric",
-      "stem_md": "A running club has $150$ members and a cycling club has $400$. In each club's pie chart, the sector for members under $16$ is $72^\\circ$. How many more members under $16$ does the cycling club have than the running club?",
-      "answer_key": {
-        "value": 50,
-        "units": ["members", "more", "more members"]
-      },
-      "solution_md": "Work out each number before you compare.\n\nRunning club: $\\frac{72}{360} \\times 150 = \\frac{1}{5} \\times 150 = 30$\n\nCycling club: $\\frac{72}{360} \\times 400 = \\frac{1}{5} \\times 400 = 80$\n\n$80 - 30 = 50$, so **$50$** more. The sectors are the same size, but the totals are not, so the numbers differ.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "two sets of data", "pie charts"]
-    },
-    {
-      "ref": "pc08-same-angle-schools",
-      "type": "numeric",
-      "stem_md": "School A has $210$ Year 8 students and School B has $330$. In each school's pie chart, the sector for students who take the bus is $120^\\circ$. How many more students take the bus at School B than at School A?",
-      "answer_key": {
-        "value": 40,
-        "units": ["students", "more", "more students"]
-      },
-      "solution_md": "Work out each number before you compare.\n\nSchool A: $\\frac{120}{360} \\times 210 = \\frac{1}{3} \\times 210 = 70$\n\nSchool B: $\\frac{120}{360} \\times 330 = \\frac{1}{3} \\times 330 = 110$\n\n$110 - 70 = 40$, so **$40$** more. The sectors are the same size, but the totals are not, so the numbers differ.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "two sets of data", "pie charts"]
-    },
-    {
-      "ref": "pc09-diff-angle-gym",
-      "type": "numeric",
-      "stem_md": "Gym A has $360$ members and Gym B has $200$. In Gym A's pie chart the sector for members who swim is $50^\\circ$; in Gym B's it is $108^\\circ$. How many more members swim at Gym B than at Gym A?",
-      "answer_key": {
-        "value": 10,
-        "units": ["members", "more", "more members"]
-      },
-      "solution_md": "Work out each number before you compare.\n\nGym A: $\\frac{50}{360} \\times 360 = \\frac{5}{36} \\times 360 = 50$\n\nGym B: $\\frac{108}{360} \\times 200 = \\frac{3}{10} \\times 200 = 60$\n\n$60 - 50 = 10$, so **$10$** more. Comparing the angles alone does not answer the question.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "two sets of data", "pie charts"]
-    },
-    {
-      "ref": "pc10-diff-angle-tickets",
-      "type": "numeric",
-      "stem_md": "On Friday a cinema sold $80$ tickets and on Saturday $270$. In Friday's pie chart the sector for the action film is $135^\\circ$; in Saturday's it is $48^\\circ$. How many more tickets for the action film were sold on Saturday than on Friday?",
-      "answer_key": {
-        "value": 6,
-        "units": ["tickets", "more", "more tickets"]
-      },
-      "solution_md": "Work out each number before you compare.\n\nFriday: $\\frac{135}{360} \\times 80 = \\frac{3}{8} \\times 80 = 30$\n\nSaturday: $\\frac{48}{360} \\times 270 = \\frac{2}{15} \\times 270 = 36$\n\n$36 - 30 = 6$, so **$6$** more. Comparing the angles alone does not answer the question.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "two sets of data", "pie charts"]
-    },
-    {
-      "ref": "pc11-prop-padel",
-      "type": "mcq",
-      "stem_md": "In the pie chart of the members of Club X, the padel sector is $140^\\circ$. In Club Y's, it is $110^\\circ$. Club Y has more members. Which club has the greater proportion of members who play padel?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Club X"
-        },
-        {
-          "id": "b",
-          "text_md": "Club Y"
-        },
-        {
-          "id": "c",
-          "text_md": "They are the same"
-        },
-        {
-          "id": "d",
-          "text_md": "You cannot tell without the totals"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "A pie chart shows **proportions**. The bigger sector is the bigger fraction of its own whole: $140^\\circ$ against $110^\\circ$.\n\nSo **Club X** has the greater proportion. Club Y may still have more padel players, because it is bigger. The totals matter for *numbers*, not for proportions.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "reasoning", "proportion", "pie charts"]
-    },
-    {
-      "ref": "pc12-prop-walk",
-      "type": "mcq",
-      "stem_md": "In School P's pie chart, the sector for students who walk to school is $80^\\circ$. In School Q's, it is $115^\\circ$. School P has more students. Which school has the greater proportion of walkers?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "School P"
-        },
-        {
-          "id": "b",
-          "text_md": "School Q"
-        },
-        {
-          "id": "c",
-          "text_md": "They are the same"
-        },
-        {
-          "id": "d",
-          "text_md": "You cannot tell without the totals"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A pie chart shows **proportions**. The bigger sector is the bigger fraction of its own whole: $115^\\circ$ against $80^\\circ$.\n\nSo **School Q** has the greater proportion. School P may still have more walkers, because it is bigger. The totals matter for *numbers*, not for proportions.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "reasoning", "proportion", "pie charts"]
-    },
-    {
-      "ref": "pc13-prop-games",
-      "type": "mcq",
-      "stem_md": "Two pie charts show the games sold by a shop in May and in June. The football game sector is $96^\\circ$ in May and $72^\\circ$ in June. More games were sold in June. In which month was the football game a greater proportion of the games sold?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "May"
-        },
-        {
-          "id": "b",
-          "text_md": "June"
-        },
-        {
-          "id": "c",
-          "text_md": "They are the same"
-        },
-        {
-          "id": "d",
-          "text_md": "You cannot tell without the totals"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "A pie chart shows **proportions**. The bigger sector is the bigger fraction of its own whole: $96^\\circ$ against $72^\\circ$.\n\nSo **May** has the greater proportion. June may still have more football games sold, because more games were sold in June. The totals matter for *numbers*, not for proportions.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "reasoning", "proportion", "pie charts"]
-    },
-    {
-      "ref": "pc14-fraction-quarter",
-      "type": "exact",
-      "stem_md": "In a pie chart of the favourite drinks of a class, the mango juice sector is $90^\\circ$. What fraction of the class chose mango juice? Give your answer as a fraction in its simplest form.",
-      "answer_key": {
-        "accepted": ["1/4"]
-      },
-      "solution_md": "The sector is $90^\\circ$ out of $360^\\circ$: $\\frac{90}{360} = \\frac{1}{4}$.\n\nSo the fraction is **$\\frac{1}{4}$**.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "proportion", "pie charts"]
-    },
-    {
-      "ref": "pc15-fraction-third",
-      "type": "exact",
-      "stem_md": "In a pie chart of how a team's goals were scored, the headers sector is $120^\\circ$. What fraction of the goals were headers? Give your answer as a fraction in its simplest form.",
-      "answer_key": {
-        "accepted": ["1/3"]
-      },
-      "solution_md": "The sector is $120^\\circ$ out of $360^\\circ$: $\\frac{120}{360} = \\frac{1}{3}$.\n\nSo the fraction is **$\\frac{1}{3}$**.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "proportion", "pie charts"]
-    },
-    {
-      "ref": "pc16-fraction-fifth",
-      "type": "exact",
-      "stem_md": "In a pie chart of the phone storage used by each type of file, the music sector is $72^\\circ$. What fraction of the storage used is music? Give your answer as a fraction in its simplest form.",
-      "answer_key": {
-        "accepted": ["1/5"]
-      },
-      "solution_md": "The sector is $72^\\circ$ out of $360^\\circ$: $\\frac{72}{360} = \\frac{1}{5}$.\n\nSo the fraction is **$\\frac{1}{5}$**.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "proportion", "pie charts"]
-    },
-    {
-      "ref": "pc17-claim-football",
-      "type": "mcq",
-      "stem_md": "Club P has $200$ members and Club Q has $600$. In P's pie chart the football sector is $90^\\circ$; in Q's it is $45^\\circ$. Rana says: \"Club P has more football players, because its sector is bigger.\" Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Rana is right: the bigger sector means more players."
-        },
-        {
-          "id": "b",
-          "text_md": "Rana is wrong: P has $50$ and Q has $75$, so Q has more players, though a smaller proportion."
-        },
-        {
-          "id": "c",
-          "text_md": "Rana is wrong: both clubs have $50$ football players."
-        },
-        {
-          "id": "d",
-          "text_md": "Nobody can tell without the other sectors."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Work out the numbers: P has $\\frac{90}{360} \\times 200 = 50$; Q has $\\frac{45}{360} \\times 600 = 75$.\n\n$75$ is more than $50$, so Rana is wrong. P's sector is bigger because football is a bigger **proportion** of a smaller club.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "find the mistake", "two sets of data", "pie charts"]
-    },
-    {
-      "ref": "pc18-claim-same-angle",
-      "type": "mcq",
-      "stem_md": "A pizza shop took $120$ orders on Monday and $300$ on Tuesday. In both days' pie charts, the vegetable pizza sector is $60^\\circ$. Adam says: \"The shop sold the same number of vegetable pizzas on both days.\" Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Adam is right: the sectors are the same size."
-        },
-        {
-          "id": "b",
-          "text_md": "Adam is wrong: Monday had $50$ and Tuesday $20$."
-        },
-        {
-          "id": "c",
-          "text_md": "Adam is wrong: Monday had $20$ and Tuesday $50$; the same angle is the same fraction of different totals."
-        },
-        {
-          "id": "d",
-          "text_md": "Adam is wrong: you cannot compare two pie charts."
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "$60^\\circ$ is $\\frac{1}{6}$ of each day's orders. Monday: $\\frac{1}{6} \\times 120 = 20$. Tuesday: $\\frac{1}{6} \\times 300 = 50$.\n\nThe same angle is the same **fraction**, but of different totals, so the numbers differ.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "find the mistake", "two sets of data", "pie charts"]
     },
     {
       "ref": "pc19-claim-percent",
@@ -621,103 +1011,127 @@
     }
   ],
   "quiz": {
-    "title": "Comparing pie charts: quiz",
+    "title": "Pie charts: proportion and number: quiz",
     "questions": [
       {
-        "ref": "rd05-pie-angle",
+        "ref": "pn01-sector",
         "slot": 1
       },
       {
-        "ref": "rd51-pie-angle-reading",
+        "ref": "pn02-what-shows",
         "slot": 1
       },
       {
-        "ref": "pc01-angle-padel",
+        "ref": "pn03-need-total",
         "slot": 1
-      },
-      {
-        "ref": "pc02-count-captain",
-        "slot": 2
-      },
-      {
-        "ref": "pc03-count-boots",
-        "slot": 2
-      },
-      {
-        "ref": "pc04-count-fans",
-        "slot": 2
-      },
-      {
-        "ref": "rd37-pie-total",
-        "slot": 3
-      },
-      {
-        "ref": "pc05-total-games",
-        "slot": 3
-      },
-      {
-        "ref": "pc06-total-orders",
-        "slot": 3
-      },
-      {
-        "ref": "rd10-two-pies",
-        "slot": 4
-      },
-      {
-        "ref": "pc07-same-angle-clubs",
-        "slot": 4
-      },
-      {
-        "ref": "pc08-same-angle-schools",
-        "slot": 4
-      },
-      {
-        "ref": "rd53-two-pies-walk",
-        "slot": 5
-      },
-      {
-        "ref": "pc09-diff-angle-gym",
-        "slot": 5
-      },
-      {
-        "ref": "pc10-diff-angle-tickets",
-        "slot": 5
-      },
-      {
-        "ref": "pc11-prop-padel",
-        "slot": 6
-      },
-      {
-        "ref": "pc12-prop-walk",
-        "slot": 6
-      },
-      {
-        "ref": "pc13-prop-games",
-        "slot": 6
       },
       {
         "ref": "pc14-fraction-quarter",
-        "slot": 7
+        "slot": 2
       },
       {
         "ref": "pc15-fraction-third",
-        "slot": 7
+        "slot": 2
       },
       {
         "ref": "pc16-fraction-fifth",
+        "slot": 2
+      },
+      {
+        "ref": "pc02-count-captain",
+        "slot": 3
+      },
+      {
+        "ref": "pc03-count-boots",
+        "slot": 3
+      },
+      {
+        "ref": "pc04-count-fans",
+        "slot": 3
+      },
+      {
+        "ref": "pc11-prop-padel",
+        "slot": 4
+      },
+      {
+        "ref": "pc12-prop-walk",
+        "slot": 4
+      },
+      {
+        "ref": "pc13-prop-games",
+        "slot": 4
+      },
+      {
+        "ref": "rd10-two-pies",
+        "slot": 5
+      },
+      {
+        "ref": "pc07-same-angle-clubs",
+        "slot": 5
+      },
+      {
+        "ref": "pc08-same-angle-schools",
+        "slot": 5
+      },
+      {
+        "ref": "rd53-two-pies-walk",
+        "slot": 6
+      },
+      {
+        "ref": "pc09-diff-angle-gym",
+        "slot": 6
+      },
+      {
+        "ref": "pc10-diff-angle-tickets",
+        "slot": 6
+      },
+      {
+        "ref": "pn04-proportion-times",
         "slot": 7
       },
       {
-        "ref": "pc17-claim-football",
+        "ref": "pn05-number-times",
+        "slot": 7
+      },
+      {
+        "ref": "pn06-halved",
+        "slot": 7
+      },
+      {
+        "ref": "pn07-same-money",
         "slot": 8
+      },
+      {
+        "ref": "pn08-smaller-more",
+        "slot": 8
+      },
+      {
+        "ref": "pn09-different-same",
+        "slot": 8
+      },
+      {
+        "ref": "pn10-clubs-padel",
+        "slot": 9
+      },
+      {
+        "ref": "pn11-schools-walk",
+        "slot": 9
+      },
+      {
+        "ref": "pn12-shops-return",
+        "slot": 9
+      },
+      {
+        "ref": "pc17-claim-football",
+        "slot": 10
       },
       {
         "ref": "pc18-claim-same-angle",
-        "slot": 8
+        "slot": 10
       },
       {
-        "ref": "pc19-claim-percent",
-        "slot": 8
+        "ref": "pn13-claim-both",
+        "slot": 10
       }
     ]
   }

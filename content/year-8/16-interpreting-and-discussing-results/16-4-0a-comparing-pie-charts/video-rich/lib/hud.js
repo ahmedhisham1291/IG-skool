@@ -20,11 +20,15 @@ window.HUD = (() => {
   const ctx = document.createElement('canvas').getContext('2d');
   const tw = (s, size, weight = 600, fam = 'Jost') => {
     ctx.font = `${weight} ${size}px ${fam}`;
-    return ctx.measureText(s).width;
+    return ctx.measureText(String(s).replace(/≤/g, '<')).width;
   };
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  // The fonts have no ≤, so it is the bold < with a line drawn under it: the line must be easy to see.
+  const UNDER =
+    'text-decoration:underline;text-decoration-thickness:0.09em;text-underline-offset:0.02em';
+  const signs = (s) => s.replace(/≤/g, `<tspan style="${UNDER}">&lt;</tspan>`);
   const T = (x, y, s, o = {}) =>
-    `<text x="${x.toFixed ? x.toFixed(1) : x}" y="${y.toFixed ? y.toFixed(1) : y}" text-anchor="${o.anchor || 'middle'}" font-family="${o.fam || 'Jost'}" font-weight="${o.weight || 600}" font-size="${o.size || 40}" fill="${o.fill || C.ink}"${o.extra || ''}>${esc(s)}</text>`;
+    `<text x="${x.toFixed ? x.toFixed(1) : x}" y="${y.toFixed ? y.toFixed(1) : y}" text-anchor="${o.anchor || 'middle'}" font-family="${o.fam || 'Jost'}" font-weight="${o.weight || 600}" font-size="${o.size || 40}" fill="${o.fill || C.ink}"${o.extra || ''}>${signs(esc(s))}</text>`;
 
   // A label pill centred at (x, y). k is its pop scale (0 hides it).
   function pill(x, y, text, k = 1, o = {}) {

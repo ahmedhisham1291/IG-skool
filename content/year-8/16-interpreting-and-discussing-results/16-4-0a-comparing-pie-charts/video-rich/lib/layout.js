@@ -32,11 +32,11 @@ window.Board = (() => {
   // One kid as a small figure: feet at (x, y), `h` px tall (default 230: about 7% of the frame
   // width, well under the 12-15% limit), shown from `a` to `out` with a short fade, so a kid is
   // only on the board while speaking, pointing, writing or reacting.
-  const SEEDS = {};
   function kid(t, id, pose, o) {
     const k = fi(t, o.a, 0.4) * (o.out == null ? 1 : 1 - fi(t, o.out, 0.4));
     if (k <= 0.001) return '';
-    const seed = (SEEDS[id] ??= Object.keys(SEEDS).length + 1);
+    // The same kid moves the same way in a single still and in the whole video.
+    const seed = Kids.ids.indexOf(id) + 1;
     const p = {
       ...(pose.gait ? {} : Cast.idle(t, seed)),
       blink: Cast.blink(t, 3.3 + seed * 0.4, seed * 0.7),

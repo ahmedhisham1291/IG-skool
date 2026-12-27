@@ -1748,8 +1748,8 @@ export const BOOKS = [
             title: 'Pie charts',
             lessons: one(
               'a',
-              'Comparing pie charts',
-              'Compare two pie charts, knowing they show proportions.',
+              'Pie charts: proportion and number',
+              'Compare two pie charts: the proportions, and the numbers behind them.',
               D9,
             ),
           },
