@@ -38,3 +38,7 @@ The second step comes back with WhatsApp: set up Twilio (docs/SETUP.md, "Sign-in
 - A code by email at every sign-in: first asked for, then replaced by the owner. It would add little against someone who holds the mailbox, which already resets the password.
 - Ending the older session at the password itself, by a trigger on Auth's tables: it would also end a session for a sign-in that never passed the rest, and could not say why.
 - One session on the app and one on the website: built that way first, changed by the owner.
+
+## Addendum, 27 December 2026: a name given at sign-up ends with the confirmation too (review B-30)
+
+A direct sign-up at Auth also takes a `display_name` of up to 80 characters, which became the parent's name on the People page and part of the password check. `end_sign_up_name()` clears it, and the names in the user metadata, at the confirmation that ends the password. Neither app asks a parent for a name at any point, so the parent loses nothing. A name from an administrator stays: an invited account is left alone, and so is a name in `app_metadata`, which only the server writes. The trigger runs at the end of the transaction, because Auth writes the user metadata once more after confirming. The access token of that first session may still carry the old words for an hour; nothing reads them.

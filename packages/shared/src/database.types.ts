@@ -1337,6 +1337,7 @@ export type Database = {
           expires_at: string | null;
           last_wrong_at: string | null;
           locked_until: string | null;
+          spent_hash: string | null;
           updated_at: string;
           wrong_tries: number;
         };
@@ -1347,6 +1348,7 @@ export type Database = {
           expires_at?: string | null;
           last_wrong_at?: string | null;
           locked_until?: string | null;
+          spent_hash?: string | null;
           updated_at?: string;
           wrong_tries?: number;
         };
@@ -1356,6 +1358,7 @@ export type Database = {
           expires_at?: string | null;
           last_wrong_at?: string | null;
           locked_until?: string | null;
+          spent_hash?: string | null;
           updated_at?: string;
           wrong_tries?: number;
         };
@@ -4092,7 +4095,9 @@ export type Database = {
         Returns: number;
       };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
+      reset_second_step: { Args: { p_admin: string; p_user: string }; Returns: string[] };
       restore_content_lesson: { Args: { p_lesson_id: string }; Returns: boolean };
+      restore_email_code: { Args: { p_address: string; p_code_hash: string }; Returns: boolean };
       restore_kid_code: { Args: { p_code: string }; Returns: undefined };
       restore_unit_test: { Args: { p_assessment_id: string }; Returns: boolean };
       revoke_sessions: { Args: { p_keep?: string; p_user: string }; Returns: number };

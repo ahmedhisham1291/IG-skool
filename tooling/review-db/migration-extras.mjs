@@ -9,7 +9,7 @@ import { join } from 'node:path';
 const SETTINGS = String.raw`(public\.(app_settings|consent_texts|plans)|storage\.buckets)\b`;
 const KEEP = [
   new RegExp(String.raw`^(insert\s+into|update|delete\s+from)\s+` + SETTINGS, 'i'),
-  /^(create|drop|alter)\s+(or\s+replace\s+)?(trigger|policy)\b[^;]*?\bon\s+(auth|storage)\./i,
+  /^(create|drop|alter)\s+(or\s+replace\s+|constraint\s+)?(trigger|policy)\b[^;]*?\bon\s+(auth|storage)\./i,
   /^select\s+cron\.(un)?schedule\b/i,
 ];
 // The same writes inside a DO block or a CTE would be missed: stop instead.

@@ -6,8 +6,10 @@
 // Auth limits /verify per client address (30 in 5 minutes by default), and every kid sign-in
 // reaches Auth from the function's address. With a secret API key (sb_secret_, from
 // AUTH_FORWARDING_KEY or the platform's SUPABASE_SECRET_KEYS) and IP forwarding on in the
-// project, the exchange carries the kid's address in `sb-forwarded-for`, so the limit counts each kid's address (docs/SETUP.md, "Kid sign-in at
-// scale"). Without the key the shared limit applies and must be raised in the dashboard.
+// project, the exchange carries the kid's address in `sb-forwarded-for`, so the limit counts each
+// kid's address (docs/SETUP.md, "Kid sign-in at scale"). Without the key all of them share the
+// limit; the answer is to repair the forwarding, never to raise the limit, which is the brake on
+// guessing Auth's own codes (docs/adr/0136). env.ts logs a missing key at start-up.
 import { type EmailCodePurpose, isTurnstileFault } from '@ig-skool/shared';
 import {
   createClient,

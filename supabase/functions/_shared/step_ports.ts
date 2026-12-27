@@ -94,12 +94,20 @@ export interface StepStore {
   saveEmailCode(account: string, codeHash: string, expiresAt: string): Promise<boolean>;
   /** try_email_code(): checks and counts in one step; the 3rd wrong try locks for 15 minutes. */
   tryEmailCode(account: string, codeHash: string): Promise<EmailCodeTry>;
+  /**
+   * restore_email_code(): a right code that led to no session is live again, with the wrong tries
+   * it had. False when a newer code, a lock or its own expiry came first.
+   */
+  restoreEmailCode(account: string, codeHash: string): Promise<boolean>;
   /** Records that this session passed the second step. */
   markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void>;
   /** end_session(): signs one session out. */
   endSession(userId: string, sessionId: string): Promise<void>;
-  /** Deletes both methods and every verified session of the user (reset-two-step). */
-  resetAll(userId: string): Promise<StepMethod[]>;
+  /**
+   * reset_second_step(): removes both methods, ends every session of the user and writes the audit
+   * row with the methods removed, all of it or nothing (reset-two-step).
+   */
+  resetSecondStep(userId: string, adminId: string): Promise<void>;
   /** The `feature.<name>` switch of app_settings, with its default (FEATURE_DEFAULTS). */
   featureOn(name: FeatureName): Promise<boolean>;
   /** parent_session_proven(): this parent's session proved who it is. */

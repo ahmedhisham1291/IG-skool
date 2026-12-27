@@ -212,6 +212,14 @@ export class SupabaseStepStore implements StepStore {
     return { result: row.result, justLocked: row.just_locked, lockedForS: row.locked_for_s };
   }
 
+  async restoreEmailCode(account: string, codeHash: string): Promise<boolean> {
+    const res = await this.db.rpc('restore_email_code', {
+      p_address: account,
+      p_code_hash: codeHash,
+    });
+    return check(res, 'restore_email_code') === true;
+  }
+
   async markVerified(sessionId: string, userId: string, method: StepMethod): Promise<void> {
     const res = await this.db
       .from('verified_sessions')
@@ -229,32 +237,11 @@ export class SupabaseStepStore implements StepStore {
     );
   }
 
-  async resetAll(userId: string): Promise<StepMethod[]> {
-    const removed: StepMethod[] = [];
-    const wa = await this.db
-      .from('whatsapp_steps')
-      .delete()
-      .eq('user_id', userId)
-      .not('verified_at', 'is', null)
-      .select('user_id');
-    if ((check(wa, 'whatsapp_steps.delete') ?? []).length > 0) removed.push('whatsapp');
-    const totp = await this.db
-      .from('totp_steps')
-      .delete()
-      .eq('user_id', userId)
-      .not('confirmed_at', 'is', null)
-      .select('user_id');
-    if ((check(totp, 'totp_steps.delete') ?? []).length > 0) removed.push('totp');
+  async resetSecondStep(userId: string, adminId: string): Promise<void> {
     check(
-      await this.db.from('whatsapp_steps').delete().eq('user_id', userId),
-      'whatsapp_steps.clear',
+      await this.db.rpc('reset_second_step', { p_user: userId, p_admin: adminId }),
+      'reset_second_step',
     );
-    check(await this.db.from('totp_steps').delete().eq('user_id', userId), 'totp_steps.clear');
-    check(
-      await this.db.from('verified_sessions').delete().eq('user_id', userId),
-      'verified_sessions.delete',
-    );
-    return removed;
   }
 
   async parentSessionProven(parentId: string, sessionId: string): Promise<boolean> {

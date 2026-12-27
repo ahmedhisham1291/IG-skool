@@ -10,6 +10,7 @@ import {
   readFeatureSwitches,
   type Role,
 } from '@ig-skool/shared';
+import type { AuditEntry } from '../ports.ts';
 import type {
   EmailChange,
   EmailCodeTry,
@@ -36,6 +37,8 @@ export interface StepWorld {
   /** The one session of a parent (parent_sessions). */
   parentSessions: Map<string, string>;
   profiles: Map<string, { id: string; role: Role; deactivated_at: string | null }>;
+  revokeSessions(userId: string, keep: string | null): Promise<void>;
+  audit(entry: AuditEntry): Promise<void>;
 }
 
 export class FakeSteps implements StepStore {
@@ -186,7 +189,14 @@ export class FakeSteps implements StepStore {
   /** email_codes, with the rules of try_email_code(). */
   emailCodes = new Map<
     string,
-    { hash: string | null; expires: number; wrong: number; wrongAt: number; lockedUntil: number }
+    {
+      hash: string | null;
+      spent: string | null;
+      expires: number;
+      wrong: number;
+      wrongAt: number;
+      lockedUntil: number;
+    }
   >();
 
   emailCodeLockedFor(account: string) {
@@ -196,8 +206,16 @@ export class FakeSteps implements StepStore {
 
   async saveEmailCode(account: string, codeHash: string, expiresAt: string) {
     if ((await this.emailCodeLockedFor(account)) > 0) return false;
-    const old = this.emailCodes.get(account) ?? { wrong: 0, wrongAt: 0, lockedUntil: 0 };
-    this.emailCodes.set(account, { ...old, hash: codeHash, expires: Date.parse(expiresAt) });
+    const old = this.emailCodes.get(account);
+    const { wrong, wrongAt } = old && !old.spent ? old : { wrong: 0, wrongAt: 0 };
+    this.emailCodes.set(account, {
+      hash: codeHash,
+      spent: null,
+      expires: Date.parse(expiresAt),
+      wrong,
+      wrongAt,
+      lockedUntil: old?.lockedUntil ?? 0,
+    });
     return true;
   }
 
@@ -212,7 +230,7 @@ export class FakeSteps implements StepStore {
     const row = this.emailCodes.get(account);
     if (!row?.hash || row.expires <= this.now()) return answer('expired');
     if (row.hash === codeHash) {
-      Object.assign(row, { hash: null, wrong: 0 });
+      Object.assign(row, { hash: null, spent: codeHash });
       return answer('ok');
     }
     const wrong = 1 + (this.now() - row.wrongAt < 24 * 60 * 60_000 ? row.wrong : 0);
@@ -222,6 +240,14 @@ export class FakeSteps implements StepStore {
     }
     Object.assign(row, { hash: null, wrong: 0, lockedUntil: this.now() + 15 * 60_000 });
     return answer('locked', 900, true);
+  }
+
+  async restoreEmailCode(account: string, codeHash: string) {
+    const row = this.emailCodes.get(account);
+    if (row?.spent !== codeHash || row.expires <= this.now()) return false;
+    if ((await this.emailCodeLockedFor(account)) > 0) return false;
+    Object.assign(row, { hash: codeHash, spent: null });
+    return true;
   }
 
   findParentByPhone(phone: string) {
@@ -282,7 +308,9 @@ export class FakeSteps implements StepStore {
     return Promise.resolve();
   }
 
-  resetAll(userId: string) {
+  /** One transaction, as in the database: the sessions, the methods and the audit row, or nothing. */
+  async resetSecondStep(userId: string, adminId: string) {
+    await this.world.revokeSessions(userId, null);
     const has = this.has(userId);
     const removed: StepMethod[] = [];
     if (has.whatsapp) removed.push('whatsapp');
@@ -293,7 +321,13 @@ export class FakeSteps implements StepStore {
     for (const entry of [...this.world.verified]) {
       if (entry.startsWith(`${userId}|`)) this.world.verified.delete(entry);
     }
-    return Promise.resolve(removed);
+    await this.world.audit({
+      actor_id: adminId,
+      action: 'user.reset_two_step',
+      entity: 'profiles',
+      entity_id: userId,
+      data: { removed_methods: removed },
+    });
   }
 
   featureOn(name: FeatureName) {

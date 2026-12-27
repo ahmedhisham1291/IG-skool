@@ -63,6 +63,26 @@ Deno.test(
   },
 );
 
+Deno.test('env: a hosted project without a forwarding key says so once, by name only', () => {
+  const base = {
+    SUPABASE_URL: 'https://project.supabase.co',
+    SUPABASE_ANON_KEY: 'anon words',
+    SUPABASE_SERVICE_ROLE_KEY: 'service words',
+  };
+  const said = (raw: Record<string, string>) =>
+    parseEnv({ ...base, ...raw }).warnings.filter((w) => /forwarding|secret_key/.test(w));
+  assert.deepEqual(said({}), ['env.no_auth_forwarding_key']);
+  assert.deepEqual(said({ SUPABASE_SECRET_KEYS: 'not json' }), ['env.no_auth_forwarding_key']);
+  assert.deepEqual(said({ SUPABASE_SECRET_KEYS: JSON.stringify({ other: 'some words' }) }), [
+    'env.no_auth_forwarding_key',
+  ]);
+  assert.deepEqual(said({ AUTH_FORWARDING_KEY: 'a legacy key phrase' }), [
+    'env.secret_key_not_a_secret_key',
+  ]);
+  assert.deepEqual(said({ AUTH_FORWARDING_KEY: 'sb_secret_ some test words' }), []);
+  assert.deepEqual(said({ SUPABASE_URL: 'http://kong:8000' }), [], 'the local stack needs none');
+});
+
 Deno.test('env: without AUTH_FORWARDING_KEY the platform default secret key is used', () => {
   const base = {
     SUPABASE_URL: 'http://kong:8000',

@@ -125,6 +125,7 @@ Deno.test('env: second step settings, the review switch and the local mock', () 
   assert.equal(hosted.secondStep.review, null, 'the code must be 6 digits');
   assert.equal(hosted.secondStep.key, null);
   assert.deepEqual(hosted.warnings.sort(), [
+    'env.no_auth_forwarding_key',
     'env.no_second_step_available',
     'env.review_account_code_invalid',
     'env.second_step_key_invalid',

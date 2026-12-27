@@ -3,7 +3,6 @@
 // everywhere. The user enrols again at the next sign-in, and is told by email.
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
-import { audit } from '../_shared/audit.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
 import { whatsappChannelOn } from '../_shared/second_step.ts';
 import type { Deps, FunctionSpec } from '../_shared/handler.ts';
@@ -15,12 +14,13 @@ export function nextSignInLine(whatsapp: boolean): string {
   return `You have been signed out everywhere. At your next sign-in you will set up ${step} again.`;
 }
 
-async function tellUser(ctx: Deps, userId: string): Promise<boolean> {
-  if (!ctx.email) return false;
-  const to = await ctx.auth.getEmail(userId);
-  if (!to) return false;
-  const whatsapp = await whatsappChannelOn(ctx);
+/** The reset stands whatever happens here: a failure is logged, and a repeat sends the email again. */
+async function tellUser(ctx: Deps, userId: string): Promise<void> {
+  if (!ctx.email) return;
   try {
+    const to = await ctx.auth.getEmail(userId);
+    if (!to) return;
+    const whatsapp = await whatsappChannelOn(ctx);
     await ctx.email.send({
       to,
       subject: `Your ${ctx.appName} two-step sign-in was reset`,
@@ -30,10 +30,8 @@ async function tellUser(ctx: Deps, userId: string): Promise<boolean> {
         'If you did not ask for this, contact us at once.',
       ].join('\n\n'),
     });
-    return true;
   } catch (error) {
     ctx.log.error('reset-two-step.email_failed', { ...safeFailure(error) });
-    return false;
   }
 }
 
@@ -50,13 +48,9 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     if (!target) throw new AppError('not_found');
     if (target.role === 'kid') throw new AppError('forbidden', 'Kids have no second step.');
 
-    const removed = await ctx.steps.resetAll(target.id);
-    await store.revokeSessions(target.id, null);
-    const emailed = await tellUser(ctx, target.id);
-    await audit(store, caller, 'user.reset_two_step', 'profiles', target.id, {
-      removed_methods: removed,
-      emailed,
-    });
+    // One transaction with the audit row: a call that fails has changed nothing.
+    await ctx.steps.resetSecondStep(target.id, caller.id);
+    await tellUser(ctx, target.id);
     return { ok: true };
   },
 };
