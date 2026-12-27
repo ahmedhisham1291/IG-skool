@@ -3,6 +3,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { router } from 'expo-router';
 import { AppError } from '@ig-skool/shared';
+import { onResultsChanged } from '@/lib/resultsChanged';
 import { submitAttempt } from '../api/attempts';
 import { clearSubmit, queuedSubmit, queuedSubmits, queueSubmit } from '../api/submitOutbox';
 import { useExamPlayer } from '../hooks/useExamPlayer';
@@ -108,6 +109,17 @@ it('shows the saving state at once and sends once however often submit is presse
   await wait(10);
   expect(submit).toHaveBeenCalledTimes(1);
   await act(async () => resolve(started(0).attempt));
+  expect(router.replace).toHaveBeenCalledWith(`/kid/results/${SAMPLE_IDS.attempt}`);
+});
+
+it('opens the results of a hand-in the server took without waiting for other lists (D-39)', async () => {
+  // A list of another screen that hangs on a bad connection.
+  const remove = onResultsChanged(() => new Promise(() => undefined));
+  submit.mockResolvedValueOnce(started(0).attempt);
+  const { result } = await renderHook(() => useExamPlayer(started(600_000), null), { wrapper });
+  await act(async () => result.current.send());
+  await wait(10);
+  remove();
   expect(router.replace).toHaveBeenCalledWith(`/kid/results/${SAMPLE_IDS.attempt}`);
 });
 

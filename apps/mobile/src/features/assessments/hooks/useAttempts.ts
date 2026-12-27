@@ -59,7 +59,8 @@ export function useStartAttempt(
 
 /**
  * Refreshes this feature's queries and every feature that shows the kid's results. The start
- * query is left alone: refetching it would open a new exam attempt.
+ * query is left alone: refetching it would open a new exam attempt. Never waited for: it asks for
+ * every list on screen, and an attempt the server has taken must not look unsent (review D-39).
  */
 export function refreshAfterSubmit(queryClient: QueryClient): Promise<unknown> {
   return Promise.all([
@@ -96,7 +97,7 @@ export function useDeliverSubmit() {
   const queryClient = useQueryClient();
   return async (queued: QueuedSubmit, options: DeliverOptions): Promise<Delivery> => {
     const result = await deliverSubmit(queued, options);
-    if (result.status === 'done') await refreshAfterSubmit(queryClient);
+    if (result.status === 'done') void refreshAfterSubmit(queryClient);
     return result;
   };
 }
