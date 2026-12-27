@@ -5,7 +5,8 @@ One-topic lesson L8-16.3a (docs/adr/0112): Build an ordered stem-and-leaf diagra
 - Notes: a revision card, and 3 common mistakes.
 - Quiz: 10 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 30 questions, all
   written for it. The question with a decimal key left: decimal keys are in the next book.
-- Chapter exam: 4 bank questions of this lesson in 2 slots of the chapter's `unit-test.json` (3 written for it; kept: `rd46-stem-leaf-median` (moved from `16-9-representing-data`)).
+- Chapter exam: 2 bank questions of this lesson in the chapter's `unit-test.json`, both on the median; the two on
+  the mean belong to the second lesson of the section.
 - Video: `video-rich/`, the rich 2D Stem-and-leaf diagrams video in the cast's natural motion and the Year 8
   tone (Ahmed, Talia and Yassir: `Cast.choose(190, 3)`), rendered by `tooling/rich-video` from its kept
   voice take (docs/adr/0116). Every number is worked out and checked in `video-rich/lib/data.js`;

@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Stem-and-leaf diagrams: the best average lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The best average<small>Learner 8, Chapter 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The fair average</h1>
+      <p class="intro">
+        Eight boxes of cherries, and one is much too full. Find a fair average, pull the mean up and
+        down, then test your eyes in the flash game.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="mean" aria-selected="true">
+          <span class="n">Step 1</span>Mean
+        </button>
+        <button class="tab" role="tab" data-tab="fair" aria-selected="false">
+          <span class="n">Step 2</span>Fair?
+        </button>
+        <button class="tab" role="tab" data-tab="pull" aria-selected="false">
+          <span class="n">Step 3</span>Pull
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Flash
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The stem-and-leaf diagram"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="mean"><h2>Add up every value</h2></div>
+          <div data-panel="fair" hidden><h2>A mean for every row?</h2></div>
+          <div data-panel="pull" hidden><h2>Pull the mean</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>The flash game</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Mean</b><span class="f">Add up every value, then divide by how many there are</span>
+          </li>
+          <li><b>Median</b><span class="f">The middle value, in order</span></li>
+          <li><b>Mode</b><span class="f">The value that comes most often</span></li>
+          <li>
+            <b>One very different value</b
+            ><span class="f">Pulls the mean, so look at the median</span>
+          </li>
+          <li><b>Percentage</b><span class="f">How many out of all the values, × 100</span></li>
+          <li><b>No key</b><span class="f">You can count the values, but not read them</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story ahmed talia yassir -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          boxes: [14, 16, 21, 23, 24, 25, 27, 42],
+          mean: 24,
+          wrong: { rows: [15, 24, 42], ans: 27, one: 4, many: 2 },
+          pull: { still: [12, 15, 18, 20], start: 25, goal: 60, mean: 25, median: 18, max: 70 },
+          practice: {
+            low: { v: [2, 31, 32, 34, 36], mean: 27, median: 32 },
+            part: { v: [8, 11, 14, 16, 19, 20, 22, 25, 27, 31], over: 20, ans: 40 },
+            lost: { rows: [[1, 7], [0, 3, 3, 8], [5]], count: 7 },
+            tall: { v: [121, 123, 126, 130], total: 500, ans: 125 },
+          },
+          flash: { rounds: 6, least: 14, most: 38, limit: 60, ms: 1400 },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        function sorted(v) {
+          return v.slice().sort(function (x, y) {
+            return x - y;
+          });
+        }
+        function median(v) {
+          var s = sorted(v);
+          var m = Math.floor(s.length / 2);
+          return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+        }
+        function total(v) {
+          return v.reduce(function (s, x) {
+            return s + x;
+          }, 0);
+        }
+        function mean(v) {
+          return total(v) / v.length;
+        }
+        /** The mean of the values with the same tens. */
+        function rowMeans(v) {
+          var out = {};
+          v.forEach(function (x) {
+            var s = Math.floor(x / 10);
+            (out[s] = out[s] || []).push(x);
+          });
+          return Object.keys(out).map(function (s) {
+            return mean(out[s]);
+          });
+        }
+        var P = DATA.practice;
+        var V = DATA.boxes;
+        var PU = DATA.pull;
+        var ok = [
+          mean(V) === DATA.mean,
+          String(rowMeans(V)) === String(DATA.wrong.rows),
+          mean(DATA.wrong.rows) === DATA.wrong.ans,
+          mean(PU.still.concat(PU.goal)) === PU.mean,
+          median(PU.still.concat(PU.goal)) === PU.median &&
+            median(PU.still.concat(PU.start)) === PU.median,
+          mean(P.low.v) === P.low.mean && median(P.low.v) === P.low.median,
+          (100 *
+            P.part.v.filter(function (x) {
+              return x > P.part.over;
+            }).length) /
+            P.part.v.length ===
+            P.part.ans,
+          total(P.tall.v) === P.tall.total && mean(P.tall.v) === P.tall.ans,
+        ];
+        if (!Kit.check('The best average lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['mean', 'fair', 'pull'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'mean', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        var timer = null;
+        /* The reward: one more pair of cherries lands in the box for every finished task. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h = '';
+          for (var i = 0; i < done; i += 1) {
+            var x = i < 4 ? 20 + i * 20 : 30 + (i - 4) * 20;
+            var y = i < 4 ? 62 : 44;
+            h +=
+              '<path d="M' +
+              (x - 5) +
+              ' ' +
+              y +
+              ' q4 -14 10 -18 q0 10 1 18" fill="none" stroke="#0e7a5b" stroke-width="2"/><circle cx="' +
+              (x - 5) +
+              '" cy="' +
+              (y + 2) +
+              '" r="6.5" fill="#c8504f" stroke="#0f2542" stroke-width="1.2"/><circle cx="' +
+              (x + 6) +
+              '" cy="' +
+              (y + 3) +
+              '" r="6.5" fill="#c8504f" stroke="#0f2542" stroke-width="1.2"/>';
+          }
+          return (
+            h +
+            '<path d="M6 60 L14 92 H86 L94 60 Z" fill="#fbf4e6" stroke="#0f2542" stroke-width="1.5" stroke-linejoin="round"/>'
+          );
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL ? 'All ' + TOTAL + ' done. The box is full!' : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        function range(a, b, step) {
+          var out = [];
+          for (var v = a; v <= b; v += step) out.push(v);
+          return out;
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /* ---- The diagram: hooks for the stems, cards for the leaves ---- */
+        /** A leaf card; its middle is at x, y. */
+        function leafCard(x, y, n, look) {
+          var on = look === 'on';
+          return (
+            '<path d="M' +
+            x +
+            ' ' +
+            (y - 19) +
+            ' v6" stroke="#8a6a24" stroke-width="2.5"/><rect class="ring" x="' +
+            (x - 14) +
+            '" y="' +
+            (y - 15) +
+            '" width="28" height="32" rx="5" fill="' +
+            (on ? '#f0d48f' : look === 'got' ? '#cdeedd' : '#ffffff') +
+            '" stroke="' +
+            (look === 'got' ? '#0e7a5b' : '#0f2542') +
+            '" stroke-width="' +
+            (look ? 2.5 : 1.5) +
+            '"/>' +
+            text(x, y + 8, n, { size: 22 })
+          );
+        }
+        /**
+         * o.rows: [stem, [{ n, look, id }]]; o.y0 the top, o.h the height of a row, o.gap between
+         * leaves; o.hooks: the rows can be tapped; o.keyText under the diagram.
+         */
+        function diagram(o) {
+          var h = '';
+          var y0 = o.y0;
+          o.rows.forEach(function (r, i) {
+            var y = y0 + i * o.h;
+            var mid = y + o.h / 2;
+            if (o.hooks)
+              h +=
+                '<g' +
+                Kit.piece('hook', r[0], 'Row ' + r[0]) +
+                '><rect x="28" y="' +
+                y +
+                '" width="320" height="' +
+                o.h +
+                '" fill="transparent"/><rect class="ring" x="28" y="' +
+                (y + 1) +
+                '" width="320" height="' +
+                (o.h - 2) +
+                '" rx="9" fill="' +
+                (o.over === r[0] ? '#fbf4e6' : '#f5f7fa') +
+                '" stroke="#c9a35b" stroke-dasharray="4 5"/>' +
+                text(54, mid + 8, r[0], { size: 24, fill: '#8a6a24' }) +
+                '</g>';
+            else h += text(54, mid + 8, r[0], { size: 24, fill: '#8a6a24' });
+            h += path('M78 ' + (mid - 17) + ' H' + (o.hooks ? 338 : 346), '#e6d3a8', 2.5);
+            r[1].forEach(function (l, k) {
+              var x = 104 + k * o.gap;
+              var card = leafCard(x, mid + 1, l.n, l.look);
+              h +=
+                l.id === undefined
+                  ? card
+                  : '<g' +
+                    Kit.piece('leaf', l.id, 'Stem ' + r[0] + ', leaf ' + l.n) +
+                    '><rect x="' +
+                    (x - o.gap / 2) +
+                    '" y="' +
+                    y +
+                    '" width="' +
+                    o.gap +
+                    '" height="' +
+                    o.h +
+                    '" fill="transparent"/>' +
+                    card +
+                    '</g>';
+            });
+          });
+          h += path('M78 ' + y0 + ' V' + (y0 + o.rows.length * o.h), INK, 2.5);
+          return h;
+        }
+        /** Rows of all stems from the first to the last; look(value, index) colours a leaf. */
+        function rowsOf(v, look, ids) {
+          var out = [];
+          range(
+            Math.floor(Math.min.apply(null, v) / 10),
+            Math.floor(Math.max.apply(null, v) / 10),
+            1,
+          ).forEach(function (s) {
+            out.push([
+              s,
+              v
+                .map(function (x, i) {
+                  return { x: x, n: x % 10, look: look ? look(x, i) : '', id: ids ? i : undefined };
+                })
+                .filter(function (l) {
+                  return Math.floor(l.x / 10) === s;
+                }),
+            ]);
+          });
+          return out;
+        }
+        function keyLine(s, l, unit) {
+          return text(190, 292, 'Key: ' + s + ' | ' + l + ' means ' + (s * 10 + l) + ' ' + unit, {
+            size: 17,
+            fill: '#8a6a24',
+          });
+        }
+
+        var RED = '#b23434';
+        var SKY = '#1c6fb7';
+        function title(s, col) {
+          return text(188, 36, s, { size: 19, fill: col || '#51607a' });
+        }
+
+        /* ================= Step 1: collect every value, then divide ================= */
+        function drawMean() {
+          var st = S.cur;
+          var h = diagram({
+            rows: rowsOf(
+              V,
+              function (x, i) {
+                return st.got.indexOf(i) > -1 ? 'got' : '';
+              },
+              !st.finished,
+            ),
+            y0: 56,
+            h: 53,
+            gap: 53,
+          });
+          paint(
+            h +
+              title(
+                st.finished ? 'Cherries in eight boxes' : 'Tap every leaf: add its whole value',
+              ) +
+              keyLine(1, 4, 'cherries'),
+          );
+          var sum = total(
+            st.got.map(function (i) {
+              return V[i];
+            }),
+          );
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Mean: 192 ÷ 8 = ' + DATA.mean }
+              : st.got.length === V.length
+                ? '192 ÷ how many values?'
+                : 'Total so far: ' + sum,
+          );
+          $('hintline').textContent = '';
+        }
+        function collect(i) {
+          var st = S.cur;
+          if (st.got.indexOf(i) > -1) return undefined;
+          st.got.push(i);
+          var x = V[i];
+          feedback(
+            'Add ' +
+              x +
+              ', not ' +
+              (x % 10) +
+              '. Stem ' +
+              Math.floor(x / 10) +
+              ', leaf ' +
+              (x % 10) +
+              '.',
+            'good',
+          );
+          drawMean();
+          if (st.got.length === V.length) {
+            say('talia', 'happy', 'All 192 cherries are counted. What do we divide by?');
+            meanAct();
+          }
+          return undefined;
+        }
+        function meanAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('fair');
+          $('act').textContent = '';
+          if (st.got.length === V.length)
+            $('act').appendChild(
+              Story.pad({
+                before: '192 ÷',
+                after: '',
+                label: 'Divide by',
+                go: 'Check',
+                enter: function (n) {
+                  if (n !== V.length)
+                    return feedback(
+                      n === 4
+                        ? 'There are 4 stems, but how many values? Count the leaves.'
+                        : 'Every leaf is one value. Count the leaves.',
+                      'bad',
+                    );
+                  st.finished = true;
+                  markDone();
+                  feedback('Yes. 8 leaves, 8 values: 192 ÷ 8 = 24 cherries.', 'good');
+                  say('ahmed', 'think', 'So many numbers! I know a faster way. I think.');
+                  drawMean();
+                  return nextStep('fair');
+                },
+              }),
+            );
+          return undefined;
+        }
+
+        /* ================= Step 2: a mean for every row is not fair ================= */
+        var ROWM = { 1: 15, 2: 24, 4: 42 };
+        function drawFair() {
+          var st = S.cur;
+          var rows = rowsOf(V, function (x) {
+            return st.row && Math.floor(x / 10) === 4 ? 'on' : '';
+          });
+          var h = diagram({ rows: rows, y0: 74, h: 53, gap: 34, hooks: !st.row });
+          Object.keys(ROWM).forEach(function (s) {
+            h += text(322, 74 + (Number(s) - 1) * 53 + 35, ROWM[s], { size: 22, fill: RED });
+          });
+          paint(
+            h +
+              title('Ahmed: (15 + 24 + 42) ÷ 3 = 27', RED) +
+              text(322, 66, 'row mean', { size: 13, fam: 'Inter', fill: RED }),
+          );
+          Kit.show(
+            $('eq'),
+            st.finished ? { cls: 'rel-ok', t: 'Every value counts once: 24' } : '24 or 27?',
+          );
+          $('hintline').textContent = st.row
+            ? ''
+            : 'Tap the row where one box counts as much as five.';
+        }
+        function pickRow(s) {
+          var st = S.cur;
+          if (st.row) return undefined;
+          if (s !== DATA.wrong.one)
+            return feedback(
+              s === 3
+                ? 'Row 3 is empty. Ahmed did not use it.'
+                : 'Row ' +
+                    s +
+                    ' has ' +
+                    (s === 2 ? 'five boxes' : 'two boxes') +
+                    '. Which row has only one?',
+              'bad',
+            );
+          st.row = true;
+          feedback('Yes. One box with 42 counts as much as the five boxes of row 2.', 'good');
+          say('ahmed', 'wow', 'Oh! So the full box is too strong. How do I make it fair?');
+          drawFair();
+          return fairAct();
+        }
+        function fairAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('pull');
+          $('act').textContent = '';
+          if (st.row)
+            $('act').appendChild(
+              chips(
+                'What should Ahmed do?',
+                [
+                  ['four', 'Divide 81 by 4'],
+                  ['all', 'Add all 8 values, then ÷ 8'],
+                  ['leaf', 'Add the leaves, then ÷ 8'],
+                ],
+                function (v) {
+                  if (v !== 'all')
+                    return feedback(
+                      v === 'four'
+                        ? 'Then the rows still count the same, and one of them is empty.'
+                        : 'A leaf alone is not a value. 2 is not 42.',
+                      'bad',
+                    );
+                  st.finished = true;
+                  markDone();
+                  feedback('Yes. Then every box counts once, and the mean is 24.', 'good');
+                  say('ahmed', 'happy', 'Slow, but fair. I like fair.');
+                  drawFair();
+                  return nextStep('pull');
+                },
+              ),
+            );
+          return undefined;
+        }
+
+        /* ================= Step 3: one value pulls the mean, the median stays ================= */
+        function X(v) {
+          return 24 + (v * 312) / PU.max;
+        }
+        function flag(v, y, name, col) {
+          return (
+            path('M' + X(v) + ' 200 V' + (y + 10), col, 3) +
+            '<rect x="' +
+            (X(v) - 62) +
+            '" y="' +
+            (y - 18) +
+            '" width="124" height="30" rx="15" fill="#ffffff" stroke="' +
+            col +
+            '" stroke-width="2"/>' +
+            text(X(v), y + 4, name + ' ' + v, { size: 17, fill: col })
+          );
+        }
+        function drawPull() {
+          var st = S.cur;
+          var all = PU.still.concat(st.v);
+          var h = path('M14 200 H346', INK, 2.5);
+          range(0, PU.max, 10).forEach(function (v) {
+            h += path('M' + X(v) + ' 200 v7', INK, 2) + text(X(v), 226, v, { size: 15 });
+          });
+          h += text(346, 250, 'cherries in the box', {
+            anchor: 'end',
+            size: 13,
+            fam: 'Inter',
+            fill: '#51607a',
+          });
+          h += flag(median(all), 60, 'median', SKY) + flag(mean(all), 112, 'mean', RED);
+          PU.still.forEach(function (v) {
+            h += dot(X(v), 190, 8, '#e98b86');
+          });
+          h +=
+            '<g' +
+            Kit.piece(
+              'box',
+              'b',
+              'The last box has ' + st.v + ' cherries. Drag it, or tap to add 5.',
+            ) +
+            '><rect x="' +
+            (X(st.v) - 27) +
+            '" y="150" width="54" height="56" fill="transparent"/>' +
+            dot(X(st.v), 184, 14, '#c8504f') +
+            text(X(st.v), 189, st.v, { size: 15, fill: '#ffffff' }) +
+            '</g>';
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.v === PU.goal
+              ? { cls: 'rel-ok', t: 'Mean 25, median still 18' }
+              : 'Make the mean ' + PU.mean,
+          );
+          $('hintline').textContent = st.reached
+            ? ''
+            : 'Drag the big red box along the line. Watch the two flags.';
+        }
+        function moveBox(v, drop) {
+          var st = S.cur;
+          if (st.reached) return;
+          st.v = Math.max(20, Math.min(PU.max, Math.round(v / 5) * 5));
+          if (drop) {
+            if (st.v === PU.goal) {
+              st.reached = true;
+              feedback(
+                'One box moved, and the mean went from 18 to 25. The median did not move.',
+                'good',
+              );
+              say('yassir', 'wow', 'Four boxes have 20 or less. And the mean says 25?');
+              pullAct();
+            } else feedback('Mean ' + mean(PU.still.concat(st.v)) + '. We want 25.', '');
+          }
+          drawPull();
+        }
+        function pullAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          $('act').textContent = '';
+          if (st.reached)
+            $('act').appendChild(
+              chips(
+                'Which average shows a normal box best?',
+                [
+                  ['mean', 'The mean, 25'],
+                  ['median', 'The median, 18'],
+                ],
+                function (v) {
+                  if (v !== 'median')
+                    return feedback(
+                      'Four of the five boxes have 20 or less. 25 is more than all four.',
+                      'bad',
+                    );
+                  st.finished = true;
+                  markDone();
+                  feedback(
+                    'Yes. When one value is very different, the median is often the best.',
+                    'good',
+                  );
+                  say('talia', 'happy', 'The mean gets pulled. The median stays cool.');
+                  return nextStep('practice');
+                },
+              ),
+            );
+          return undefined;
+        }
+
+        /* ================= Practice ================= */
+        function lostRows() {
+          return P.lost.rows.map(function (r, i) {
+            return [
+              i + 1,
+              r.map(function (n) {
+                return { n: n };
+              }),
+            ];
+          });
+        }
+        var CHALLENGE = [
+          {
+            goal: 'Choose the average that shows a normal bus trip.',
+            hello: [
+              'yassir',
+              'think',
+              'Five bus trips, in minutes. One day the bus was super fast!',
+            ],
+            draw: function (st) {
+              return (
+                diagram({
+                  rows: rowsOf(P.low.v, function (x) {
+                    return st.finished && x === P.low.median ? 'on' : '';
+                  }),
+                  y0: 60,
+                  h: 50,
+                  gap: 44,
+                }) +
+                title('Mean 27, median 32') +
+                keyLine(3, 1, 'minutes')
+              );
+            },
+            chips: [
+              ['mean', 'Mean, 27'],
+              ['median', 'Median, 32'],
+              ['none', 'Both the same'],
+            ],
+            ans: 'median',
+            wrong: function (v) {
+              return v === 'mean'
+                ? 'Four trips are more than 30 minutes. The 2 pulls the mean down.'
+                : 'No trip is near 27, but four are near 32.';
+            },
+            right: 'Yes. The 2 pulls the mean down. The median is close to four of the five trips.',
+            hint: 'Look at the row with four leaves.',
+          },
+          {
+            goal: 'What percentage of the players have more than 20 points?',
+            hello: ['talia', 'happy', 'Ten players. Who has more than 20 points?'],
+            draw: function (st) {
+              return (
+                diagram({
+                  rows: rowsOf(P.part.v, function (x) {
+                    return st.finished && x > P.part.over ? 'got' : '';
+                  }),
+                  y0: 60,
+                  h: 50,
+                  gap: 44,
+                }) +
+                title('The points of ten players') +
+                keyLine(1, 4, 'points')
+              );
+            },
+            pad: { before: 'More than 20:', after: '%', label: 'The percentage', ans: P.part.ans },
+            wrong: function (n) {
+              return n === 4
+                ? 'That is how many players. Now write 4 out of 10 as a percentage.'
+                : n === 50
+                  ? '20 is not more than 20.'
+                  : 'Count the values that are more than 20, out of 10.';
+            },
+            right: '22, 25, 27 and 31 are 4 out of 10, so 40%',
+            hint: 'Do not count the 20.',
+          },
+          {
+            goal: 'This diagram has no key. What can you still find?',
+            hello: [
+              'ahmed',
+              'think',
+              'Somebody ate the key. Is 2 | 3 twenty-three? Or two hundred and thirty?',
+            ],
+            draw: function () {
+              return (
+                diagram({ rows: lostRows(), y0: 60, h: 50, gap: 44 }) +
+                title('No key!', RED) +
+                '<rect x="96" y="232" width="190" height="42" rx="10" fill="#fdf3f2" stroke="#b23434" stroke-width="2" stroke-dasharray="7 6"/>' +
+                text(191, 260, 'Key: ?', { size: 20, fill: RED })
+              );
+            },
+            chips: [
+              ['mean', 'The mean'],
+              ['count', 'How many values'],
+              ['max', 'The largest value'],
+            ],
+            ans: 'count',
+            wrong: function () {
+              return 'For that you must read the values. Without a key, nobody can.';
+            },
+            right: 'Yes. Count the leaves: 7 values.',
+            hint: 'What can you do without reading one single value?',
+          },
+          {
+            goal: 'Find the mean height. The total is 500 cm.',
+            hello: [
+              'yassir',
+              'happy',
+              'Four sunflowers. Look at the key: the stem has two digits!',
+            ],
+            draw: function (st) {
+              return (
+                diagram({
+                  rows: rowsOf(P.tall.v, function () {
+                    return st.finished ? 'got' : '';
+                  }),
+                  y0: 74,
+                  h: 60,
+                  gap: 48,
+                }) +
+                text(188, 44, 'Heights of sunflowers, total 500 cm', {
+                  size: 18,
+                  fill: '#51607a',
+                }) +
+                keyLine(12, 1, 'cm')
+              );
+            },
+            pad: { before: 'Mean:', after: 'cm', label: 'The mean height', ans: P.tall.ans },
+            wrong: function (n) {
+              return n === 250
+                ? 'You divided by the two stems. Count the leaves.'
+                : 'Every leaf is one sunflower. Divide 500 by how many there are.';
+            },
+            right: '500 ÷ 4 = 125',
+            hint: 'How many leaves are there?',
+          },
+        ];
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          S.cur.finished = true;
+          markDone();
+          say(
+            ['yassir', 'talia', 'ahmed', 'yassir'][S.pi],
+            'happy',
+            [
+              'Super fast days are rare. Next one?',
+              'Forty per cent. Next one?',
+              'So a key is not a snack. Next one?',
+              'You are ready for the flash game!',
+            ][S.pi],
+          );
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            S.pi < 3
+              ? button('Next challenge', 'primary wide', function () {
+                  S.pi += 1;
+                  load();
+                })
+              : button('Play the flash game', 'primary wide', function () {
+                  open('free');
+                }),
+          );
+          drawPractice();
+        }
+        function practiceAct() {
+          var st = S.cur;
+          var c = CHALLENGE[S.pi];
+          $('act').textContent = '';
+          if (st.finished) return finishPractice();
+          function answer(v, ans, text) {
+            if (v !== ans) return feedback(c.wrong(v), 'bad');
+            feedback(text, 'good');
+            return finishPractice();
+          }
+          $('act').appendChild(
+            c.pad
+              ? Story.pad({
+                  before: c.pad.before,
+                  after: c.pad.after,
+                  label: c.pad.label,
+                  go: 'Check',
+                  enter: function (n) {
+                    if (n === c.pad.ans) st.lines = [{ row: c.right }];
+                    return answer(n, c.pad.ans, 'Yes: ' + c.right + '.');
+                  },
+                })
+              : chips(c.goal, c.chips, function (v) {
+                  return answer(v, c.ans, c.right);
+                }),
+          );
+          return undefined;
+        }
+
+        /* ================= Your turn: how many cherries flashed? The errors fill a diagram ================= */
+        var F = DATA.flash;
+        function stopClock() {
+          clearTimeout(timer);
+          timer = null;
+        }
+        /** The cherries of a flash: places on a grid, mixed up, so that none covers another. */
+        function scatter(n) {
+          var spots = range(0, 47, 1);
+          for (var i = spots.length - 1; i > 0; i -= 1) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var keep = spots[i];
+            spots[i] = spots[j];
+            spots[j] = keep;
+          }
+          return spots.slice(0, n).map(function (s) {
+            return [
+              44 + (s % 8) * 39 + Math.random() * 10,
+              40 + Math.floor(s / 8) * 42 + Math.random() * 12,
+            ];
+          });
+        }
+        function errors(st) {
+          return st.tries.map(function (r) {
+            return Math.abs(r[0] - r[1]);
+          });
+        }
+        function show(x) {
+          return Math.round(x * 10) / 10;
+        }
+        function drawFree() {
+          var st = S.cur;
+          var e = errors(st);
+          if (st.dots) {
+            paint(
+              st.dots
+                .map(function (d) {
+                  return (
+                    dot(d[0], d[1], 12, '#c8504f') +
+                    path('M' + d[0] + ' ' + (d[1] - 12) + ' q2 -8 8 -10', '#0e7a5b', 2.5)
+                  );
+                })
+                .join(''),
+            );
+          } else if (st.ask)
+            paint(
+              text(180, 150, 'How many cherries?', { size: 28 }) +
+                text(180, 190, 'Your best guess', { size: 18, fill: '#51607a' }),
+            );
+          else {
+            var top = Math.max(2, Math.floor(Math.max.apply(null, e.concat(0)) / 10));
+            var rows = range(0, top, 1).map(function (s) {
+              return [
+                s,
+                sorted(e)
+                  .filter(function (x) {
+                    return Math.floor(x / 10) === s;
+                  })
+                  .map(function (x) {
+                    return { n: x % 10 };
+                  }),
+              ];
+            });
+            paint(
+              diagram({ rows: rows, y0: 56, h: 46, gap: 40 }) +
+                title('How far away was each guess?') +
+                text(190, 292, 'Key: 1 | 2 means 12 away', { size: 17, fill: '#8a6a24' }),
+            );
+          }
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: 'Mean ' + show(mean(e)) + ', median ' + show(median(e)) }
+              : st.dots
+                ? 'Look!'
+                : 'Round ' + Math.min(F.rounds, e.length + 1) + ' of ' + F.rounds,
+          );
+          $('hintline').textContent = st.over ? 'A small number means a close guess.' : '';
+        }
+        function freeAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (st.over) return act.appendChild(button('Play again', 'primary wide', again));
+          if (st.ask)
+            return act.appendChild(
+              Story.pad({
+                before: 'I saw about',
+                after: '',
+                label: 'Your guess',
+                go: 'Check',
+                enter: function (n) {
+                  if (n > F.limit)
+                    return feedback(
+                      'That is a mountain of cherries! Guess a number up to ' + F.limit + '.',
+                      'bad',
+                    );
+                  st.ask = false;
+                  st.tries.push([n, st.n]);
+                  var off = Math.abs(n - st.n);
+                  feedback(
+                    'There were ' +
+                      st.n +
+                      '. ' +
+                      (off === 0 ? 'Exactly right! Are you an owl?' : 'You were ' + off + ' away.'),
+                    off < 4 ? 'good' : '',
+                  );
+                  if (st.tries.length === F.rounds) finishFlash();
+                  drawFree();
+                  return freeAct();
+                },
+              }),
+            );
+          if (!st.dots)
+            act.appendChild(
+              button(st.tries.length ? 'Next flash' : 'Start the flash', 'primary wide', flash),
+            );
+          return undefined;
+        }
+        function finishFlash() {
+          var st = S.cur;
+          st.over = true;
+          var e = errors(st);
+          var m = mean(e);
+          var d = median(e);
+          say(
+            'talia',
+            'happy',
+            m - d >= 1.5
+              ? 'A bad guess pulled your mean up. The median is kinder, and fairer here!'
+              : d - m >= 1.5
+                ? 'A very good guess pulled your mean down!'
+                : 'Your mean and median are close, so both are fair.',
+          );
+        }
+        function flash() {
+          var st = S.cur;
+          st.n = F.least + Math.floor(Math.random() * (F.most - F.least + 1));
+          st.dots = scatter(st.n);
+          feedback('', '');
+          drawFree();
+          freeAct();
+          timer = setTimeout(function () {
+            st.dots = null;
+            st.ask = true;
+            drawFree();
+            freeAct();
+          }, F.ms);
+        }
+
+        /* ================= Steps ================= */
+        var GOALS = {
+          mean: 'Add up all eight values, then divide.',
+          fair: 'Find out why Ahmed got 27.',
+          pull: 'Move one box until the mean is 25.',
+          free: 'Six flashes. How close are your guesses?',
+        };
+        var HELLO = {
+          mean: [
+            'talia',
+            'happy',
+            'Eight boxes of cherries. What is the mean? Tap the leaves one by one.',
+          ],
+          fair: ['ahmed', 'happy', 'I found a mean for every row, then the mean of those. Easy!'],
+          pull: [
+            'yassir',
+            'happy',
+            'Five boxes. What happens when one box gets more and more cherries?',
+          ],
+          free: ['ahmed', 'happy', 'Cherries appear for a moment. Too fast to count. Guess!'],
+        };
+        var FRESH = {
+          mean: function () {
+            return { got: [], finished: false };
+          },
+          fair: function () {
+            return { row: false, finished: false };
+          },
+          pull: function () {
+            return { v: PU.start, reached: false, finished: false };
+          },
+          practice: function () {
+            return { lines: [], finished: false };
+          },
+          free: function () {
+            return { tries: [], n: 0, dots: null, ask: false, over: false };
+          },
+        };
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          stopClock();
+          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
+          S.cur = S.kept[key()];
+          S.cur.dots = null;
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
+          say(hello[0], hello[1], hello[2]);
+          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
+          showReward();
+          drawPick();
+          if (S.tab === 'mean') {
+            drawMean();
+            meanAct();
+          } else if (S.tab === 'fair') {
+            drawFair();
+            fairAct();
+          } else if (S.tab === 'pull') {
+            drawPull();
+            pullAct();
+          } else if (S.tab === 'practice') {
+            drawPractice();
+            practiceAct();
+          } else {
+            drawFree();
+            freeAct();
+          }
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          say(
+            'talia',
+            'think',
+            S.tab === 'practice'
+              ? CHALLENGE[S.pi].hint
+              : {
+                  mean:
+                    S.cur.got && S.cur.got.length === V.length
+                      ? 'Count the leaves, not the stems.'
+                      : 'Tap every leaf once. Its whole value goes into the total.',
+                  fair: S.cur.row ? 'Every box must count once.' : 'Which row has one single leaf?',
+                  pull: 'The more cherries in the last box, the higher the mean.',
+                  free: 'Look for groups of five or ten.',
+                }[S.tab],
+          );
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'leaf', {
+          tap: function (id) {
+            collect(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'hook', {
+          tap: function (id) {
+            pickRow(Number(id));
+          },
+          drop: function () {},
+        });
+        function boxAt(p) {
+          return ((p.x - 24) * PU.max) / 312;
+        }
+        Kit.pieces(svg, 'box', {
+          tap: function () {
+            moveBox(S.cur.v >= PU.max ? 20 : S.cur.v + 5, true);
+          },
+          move: function (p) {
+            moveBox(boxAt(p), false);
+          },
+          drop: function (p) {
+            moveBox(boxAt(p), true);
+          },
+          cancel: function () {
+            drawPull();
+          },
+        });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open('mean');
+        });
+        open('mean');
+      })();
+    </script>
+  </body>
+</html>

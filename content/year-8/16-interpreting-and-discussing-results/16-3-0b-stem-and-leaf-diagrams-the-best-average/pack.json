@@ -1,0 +1,860 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Stem-and-leaf diagrams: the best average",
+    "summary": "Find the mean from a stem-and-leaf diagram, and choose the best average.",
+    "notes_md": "## Remember\n\nFor the **mean**, add up **every value**, then divide by how many values there are.\n\n## Key points\n\n- Read each leaf with its stem. Do not add the leaves alone.\n- Never find a mean for every row: the rows do not have the same number of values.\n- One very different value pulls the mean. Then the **median** represents the data better.\n- With no key, you can count the values, but you cannot find the mean.\n\n## Example\n\n${1 \\mid 6}$, ${2 \\mid 0\\ 4}$ and ${6 \\mid 0}$, with key ${1 \\mid 6}$ means $16$.\n\nMean: ${(16 + 20 + 24 + 60) \\div 4 = 30}$. Median: ${(20 + 24) \\div 2 = 22}$.\n\nThree of the four values are less than $25$, so the median is the better one here.\n\n## Watch out\n\nA stem-and-leaf diagram keeps every value. With hundreds of values, it gets much too long.",
+    "mistakes": [
+      {
+        "wrong_md": "The mean of the row means.",
+        "why_md": "A row with one value then counts as much as a row with four.",
+        "right_md": "Add up every value, then divide by how many there are."
+      },
+      {
+        "wrong_md": "${2 \\mid 4\\ 5}$ adds ${4 + 5 = 9}$ to the total.",
+        "why_md": "A leaf alone is not a value.",
+        "right_md": "It adds ${24 + 25 = 49}$."
+      },
+      {
+        "wrong_md": "The mean is always the best average.",
+        "why_md": "One very different value pulls it up or down.",
+        "right_md": "Then use the median."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "sm01-total-stickers",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the stickers of five friends:\n\n- $1 \\mid 2\\ 5$\n- $2 \\mid 1\\ 4\\ 8$\n- Key: $1 \\mid 2$ means $12$ stickers\n\nWhat is the total of all the values?",
+      "answer_key": {
+        "value": 100,
+        "units": ["stickers"]
+      },
+      "solution_md": "Read each leaf with its stem: $12 + 15 + 21 + 24 + 28 = 100$.\n\nThe total is **$100$** stickers. Adding only the leaves gives $20$, but a leaf alone is not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm02-total-laps",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the laps some students swam:\n\n- $0 \\mid 9$\n- $1 \\mid 4\\ 6$\n- $2 \\mid 2\\ 9$\n- Key: $0 \\mid 9$ means $9$ laps\n\nWhat is the total of all the values?",
+      "answer_key": {
+        "value": 90,
+        "units": ["laps"]
+      },
+      "solution_md": "Read each leaf with its stem: $9 + 14 + 16 + 22 + 29 = 90$.\n\nThe total is **$90$** laps. Adding only the leaves gives $30$, but a leaf alone is not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm03-total-books",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the books on six shelves:\n\n- $2 \\mid 3\\ 5$\n- $3 \\mid 1\\ 1\\ 4$\n- $4 \\mid 2$\n- Key: $2 \\mid 3$ means $23$ books\n\nWhat is the total of all the values?",
+      "answer_key": {
+        "value": 186,
+        "units": ["books"]
+      },
+      "solution_md": "Read each leaf with its stem: $23 + 25 + 31 + 31 + 34 + 42 = 186$.\n\nThe total is **$186$** books. Adding only the leaves gives $16$, but a leaf alone is not a value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm04-mean-goals",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the points a team scored in six games:\n\n- $1 \\mid 8$\n- $2 \\mid 2\\ 5\\ 7$\n- $3 \\mid 1\\ 3$\n- Key: $1 \\mid 8$ means $18$ points\n\nWork out the mean.",
+      "answer_key": {
+        "value": 26,
+        "units": ["points"]
+      },
+      "solution_md": "Add up every value: $18 + 22 + 25 + 27 + 31 + 33 = 156$.\n\nThere are $6$ values, so the mean is $156 \\div 6 = 26$.\n\nThe mean is **$26$** points.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm05-mean-minutes",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the minutes eight students read in one evening:\n\n- $1 \\mid 2\\ 5\\ 6$\n- $2 \\mid 0\\ 4\\ 8$\n- $3 \\mid 5$\n- $4 \\mid 2$\n- Key: $1 \\mid 2$ means $12$ minutes\n\nWork out the mean.",
+      "answer_key": {
+        "value": 24,
+        "units": ["minutes"]
+      },
+      "solution_md": "Add up every value: $12 + 15 + 16 + 20 + 24 + 28 + 35 + 42 = 192$.\n\nThere are $8$ values, so the mean is $192 \\div 8 = 24$.\n\nThe mean is **$24$** minutes.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm06-mean-eggs",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the eggs that five hens laid in a month:\n\n- $1 \\mid 9$\n- $2 \\mid 1\\ 4\\ 5\\ 6$\n- Key: $1 \\mid 9$ means $19$ eggs\n\nWork out the mean.",
+      "answer_key": {
+        "value": 23,
+        "units": ["eggs"]
+      },
+      "solution_md": "Add up every value: $19 + 21 + 24 + 25 + 26 = 115$.\n\nThere are $5$ values, so the mean is $115 \\div 5 = 23$.\n\nThe mean is **$23$** eggs.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm07-row-means",
+      "type": "mcq",
+      "stem_md": "Hana wants the mean of these six values:\n\n- $1 \\mid 4$\n- $2 \\mid 1\\ 3\\ 5\\ 7$\n- $3 \\mid$\n- $4 \\mid 0$\n- Key: $1 \\mid 4$ means $14$ points\n\nShe finds the mean of each row: $14$, $24$ and $40$. Then she works out $(14 + 24 + 40) \\div 3 = 26$. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She must divide by $2$."
+        },
+        {
+          "id": "b",
+          "text_md": "She must add only the leaves."
+        },
+        {
+          "id": "c",
+          "text_md": "The rows do not have the same number of values, so some values count more."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing is wrong: the mean is $26$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The row with stem $2$ has four values, but the other two rows have one each. In her way, $14$ and $40$ each count as much as four values together.\n\nThe right mean is $150 \\div 6 = 25$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm08-right-way",
+      "type": "mcq",
+      "stem_md": "You want the mean of these values:\n\n- $1 \\mid 2\\ 8$\n- $2 \\mid$\n- $3 \\mid 0\\ 1\\ 2\\ 3$\n- Key: $1 \\mid 2$ means $12$ cm\n\nWhich calculation is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$156 \\div 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$156 \\div 6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(15 + 31.5) \\div 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$16 \\div 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Add up **every** value: $12 + 18 + 30 + 31 + 32 + 33 = 156$. There are $6$ values, so divide by $6$: the mean is $26$ cm.\n\n$16$ is the sum of the leaves only. $(15 + 31.5) \\div 2$ is the mean of the row means.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm09-divide-by",
+      "type": "mcq",
+      "stem_md": "A stem-and-leaf diagram has $4$ stems, $11$ leaves and a key. You have the total of all the values. What do you divide by to find the mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$15$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Each leaf is one value. There are $11$ leaves, so there are **$11$** values. The mean is the total divided by how many values there are.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm10-best-phone",
+      "type": "mcq",
+      "stem_md": "Six students say how many messages they sent:\n\n- $2 \\mid 1\\ 2\\ 2\\ 4\\ 5$\n- $3 \\mid$\n- $4 \\mid$\n- $5 \\mid$\n- $6 \\mid$\n- $7 \\mid 8$\n- Key: $2 \\mid 1$ means $21$ messages\n\nThe mean is $32$ and the median is $23$. Which average represents the data best, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean, because it uses only the largest value."
+        },
+        {
+          "id": "b",
+          "text_md": "The mean, because it is the bigger one."
+        },
+        {
+          "id": "c",
+          "text_md": "The range, because it shows every value."
+        },
+        {
+          "id": "d",
+          "text_md": "The median, because $78$ pulls the mean up."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Five of the six values are from $21$ to $25$. The mean, $32$, is bigger than all five of them, because $78$ is very different from the others. The **median**, $23$, is close to most values.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm11-pulled-down",
+      "type": "mcq",
+      "stem_md": "The diagram shows the minutes six friends waited for a bus:\n\n- $0 \\mid 3$\n- $1 \\mid$\n- $2 \\mid$\n- $3 \\mid 1\\ 2\\ 4\\ 5\\ 9$\n- Key: $0 \\mid 3$ means $3$ minutes\n\nThe median is $33$ minutes. The mean is only $29$ minutes. Why is the mean lower?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The diagram has no key."
+        },
+        {
+          "id": "b",
+          "text_md": "The mean is always lower than the median."
+        },
+        {
+          "id": "c",
+          "text_md": "The value $3$ is very different, and it pulls the mean down."
+        },
+        {
+          "id": "d",
+          "text_md": "The leaves are not in order."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Five friends waited more than $30$ minutes. One waited only $3$ minutes, and this one value pulls the mean **down**. Here the median represents the data better.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm12-mean-ok",
+      "type": "mcq",
+      "stem_md": "A diagram shows five test marks:\n\n- $4 \\mid 1\\ 2\\ 3\\ 5\\ 9$\n- Key: $4 \\mid 1$ means $41$ marks\n\nThe mean is $44$ and the median is $43$. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean is wrong, because it is not in the diagram."
+        },
+        {
+          "id": "b",
+          "text_md": "Both represent the marks well: no mark is very different from the others."
+        },
+        {
+          "id": "c",
+          "text_md": "Only the range can represent the marks."
+        },
+        {
+          "id": "d",
+          "text_md": "The median is wrong, because it is lower than the mean."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "All five marks are close together, from $41$ to $49$. So the mean and the median are close too, and both are fair. Be careful with the mean only when a value is very different.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm13-mode-poor",
+      "type": "mcq",
+      "stem_md": "The diagram shows the ages of eight people in a chess club:\n\n- $1 \\mid 5\\ 5$\n- $2 \\mid$\n- $3 \\mid 2\\ 4\\ 6\\ 7\\ 8$\n- $4 \\mid 1$\n- Key: $1 \\mid 5$ means $15$ years\n\nThe mode is $15$. Why does the mode **not** represent the ages well?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only two people are $15$, and most are more than $30$."
+        },
+        {
+          "id": "b",
+          "text_md": "The mode is always the smallest value."
+        },
+        {
+          "id": "c",
+          "text_md": "There are eight people, so there is no mode."
+        },
+        {
+          "id": "d",
+          "text_md": "The mode must be the middle value."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$15$ comes twice, so it is the mode. But the other six people are all more than $30$ years old. The median, $35$, represents the ages better.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm14-mode-good",
+      "type": "mcq",
+      "stem_md": "The diagram shows the shoes sold in one shop on seven days:\n\n- $2 \\mid 0\\ 4\\ 4\\ 4\\ 4\\ 5\\ 9$\n- Key: $2 \\mid 0$ means $20$ pairs\n\nOn how many days did the shop sell the mode?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$24$ days"
+        },
+        {
+          "id": "b",
+          "text_md": "$7$ days"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$ day"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ days"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "In the row with stem $2$, the leaf $4$ comes four times. So the mode is $24$ pairs, and the shop sold it on **$4$** days.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm15-median-monster",
+      "type": "numeric",
+      "stem_md": "The diagram shows the grapes in eight bags:\n\n- $1 \\mid 6\\ 9$\n- $2 \\mid 0\\ 2\\ 3\\ 6\\ 8$\n- $3 \\mid$\n- $4 \\mid$\n- $5 \\mid$\n- $6 \\mid$\n- $7 \\mid 0$\n- Key: $1 \\mid 6$ means $16$ grapes\n\nOne bag is very different, so we choose the median. What is the median?",
+      "answer_key": {
+        "value": 22.5,
+        "units": ["grapes"],
+        "allow_fraction": true
+      },
+      "solution_md": "There are $8$ values, so the median is half way between the $4$th and the $5$th value: $22$ and $23$.\n\n$(22 + 23) \\div 2 = 22.5$, so the median is **$22.5$** grapes. The mean is $28$, because the bag with $70$ grapes pulls it up.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm16-pct-cards",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the cards ten friends collected:\n\n- $1 \\mid 4\\ 8$\n- $2 \\mid 0\\ 3\\ 7$\n- $3 \\mid 1\\ 1\\ 6$\n- $4 \\mid 0\\ 5$\n- Key: $1 \\mid 4$ means $14$ cards\n\nWhat percentage of the friends have **more than** $30$ cards?",
+      "answer_key": {
+        "value": 50,
+        "units": ["%"]
+      },
+      "solution_md": "More than $30$: $31$, $31$, $36$, $40$, $45$. That is $5$ out of $10$ values.\n\n$5 \\div 10 \\times 100 = 50$, so **$50\\%$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "percentages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm17-pct-pass",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the marks of twenty students in a test:\n\n- $1 \\mid 8$\n- $2 \\mid 1\\ 4\\ 5\\ 7\\ 9$\n- $3 \\mid 0\\ 2\\ 3\\ 3\\ 5\\ 6\\ 8$\n- $4 \\mid 1\\ 2\\ 4\\ 5\\ 7\\ 8\\ 9$\n- Key: $1 \\mid 8$ means $18$ marks\n\nYou need $25$ marks or more to pass. What percentage of the students pass?",
+      "answer_key": {
+        "value": 85,
+        "units": ["%"]
+      },
+      "solution_md": "$25$ or more: $25$, $27$, $29$, $30$, $32$, $33$, $33$, $35$, $36$, $38$, $41$, $42$, $44$, $45$, $47$, $48$, $49$. That is $17$ out of $20$ values.\n\n$17 \\div 20 \\times 100 = 85$, so **$85\\%$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "percentages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm18-pct-late",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows how many minutes eight trains were late:\n\n- $0 \\mid 2\\ 4\\ 5\\ 7$\n- $1 \\mid 1\\ 3\\ 6$\n- $2 \\mid 0$\n- Key: $0 \\mid 2$ means $2$ minutes\n\nWhat percentage of the trains were **less than** $10$ minutes late?",
+      "answer_key": {
+        "value": 50,
+        "units": ["%"]
+      },
+      "solution_md": "Less than $10$: $2$, $4$, $5$, $7$. That is $4$ out of $8$ values.\n\n$4 \\div 8 \\times 100 = 50$, so **$50\\%$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "percentages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm19-frac-third",
+      "type": "mcq",
+      "stem_md": "The diagram shows the cakes nine bakers made:\n\n- $1 \\mid 2\\ 5\\ 9$\n- $2 \\mid 3\\ 6\\ 8$\n- $3 \\mid 0\\ 4\\ 7$\n- Key: $1 \\mid 2$ means $12$ cakes\n\nWhat fraction of the bakers made **fewer than** $20$ cakes?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{9}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{20}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$12$, $15$ and $19$ are less than $20$. That is $3$ of the $9$ values: $\\frac{3}{9} = \\frac{1}{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fractions", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm20-frac-half",
+      "type": "mcq",
+      "stem_md": "The diagram shows the emails eight people got in a day:\n\n- $0 \\mid 8$\n- $1 \\mid 3\\ 7$\n- $2 \\mid 1\\ 4\\ 4\\ 9$\n- $3 \\mid 5$\n- Key: $0 \\mid 8$ means $8$ emails\n\nWhat fraction of the people are in the row with stem $2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{4}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The row with stem $2$ has $4$ leaves, and the whole diagram has $8$ leaves. $\\frac{4}{8} = \\frac{1}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fractions", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm21-frac-quarter",
+      "type": "mcq",
+      "stem_md": "The diagram shows the points of twelve players. A player with $40$ points or more gets a medal:\n\n- $1 \\mid 1\\ 6$\n- $2 \\mid 2\\ 3\\ 5\\ 9$\n- $3 \\mid 1\\ 4\\ 8$\n- $4 \\mid 0\\ 2\\ 7$\n- Key: $1 \\mid 1$ means $11$ points\n\nWhat fraction of the players get a medal?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{4}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$40$, $42$ and $47$ are $40$ or more. That is $3$ of the $12$ players: $\\frac{3}{12} = \\frac{1}{4}$. The player with exactly $40$ gets a medal too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "fractions", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm22-nokey-mean",
+      "type": "mcq",
+      "stem_md": "This stem-and-leaf diagram has no key:\n\n- $3 \\mid 2\\ 6$\n- $4 \\mid 0\\ 1\\ 1\\ 8$\n- $5 \\mid 5$\n\nWhat can you still find?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean"
+        },
+        {
+          "id": "b",
+          "text_md": "The range in centimetres"
+        },
+        {
+          "id": "c",
+          "text_md": "The largest value"
+        },
+        {
+          "id": "d",
+          "text_md": "How many values there are"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Each leaf is one value, so you can count them: there are $7$. Without a key you do not know if $5 \\mid 5$ is $55$, $550$ or something else, so you cannot find the mean, the range or the largest value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "key", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm23-nokey-row",
+      "type": "mcq",
+      "stem_md": "This stem-and-leaf diagram has no key:\n\n- $3 \\mid 2\\ 6$\n- $4 \\mid 0\\ 1\\ 1\\ 8$\n- $5 \\mid 5$\n\nWhich sentence must be true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mode is $41$."
+        },
+        {
+          "id": "b",
+          "text_md": "The mode is $1$."
+        },
+        {
+          "id": "c",
+          "text_md": "The value written as $4 \\mid 1$ comes most often."
+        },
+        {
+          "id": "d",
+          "text_md": "The mode is $410$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The same leaf comes twice in the row with stem $4$, so the value written as $4 \\mid 1$ is the mode. But without a key we cannot say **what number** it is.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "key", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm24-nokey-why",
+      "type": "mcq",
+      "stem_md": "A diagram shows $6 \\mid 2$ and has no key. Which of these could $6 \\mid 2$ mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only $62$"
+        },
+        {
+          "id": "b",
+          "text_md": "$62$ or $620$: we cannot know without a key."
+        },
+        {
+          "id": "c",
+          "text_md": "Only $8$"
+        },
+        {
+          "id": "d",
+          "text_md": "Only $12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The key tells us how to read the stem and the leaf. Without it, $6 \\mid 2$ could be $62$, or $620$ if the data is in hundreds. It is never $6 + 2$ or $6 \\times 2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "key", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm25-three-shortest",
+      "type": "numeric",
+      "stem_md": "The diagram shows the heights of seven plants:\n\n- $12 \\mid 4\\ 7$\n- $13 \\mid 1\\ 5\\ 8$\n- $14 \\mid 2\\ 6$\n- Key: $12 \\mid 4$ means $124$ cm\n\nHow tall is the tallest plant, in cm?",
+      "answer_key": {
+        "value": 146,
+        "units": ["cm"]
+      },
+      "solution_md": "The last leaf of the last row is the largest value: stem $14$, leaf $6$. The key shows that $14 \\mid 6$ is **$146$** cm, not $6$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm26-three-range",
+      "type": "numeric",
+      "stem_md": "The diagram shows the heights of eight students:\n\n- $15 \\mid 2\\ 5\\ 8$\n- $16 \\mid 0\\ 3\\ 3\\ 9$\n- $17 \\mid 1$\n- Key: $15 \\mid 2$ means $152$ cm\n\nWork out the range.",
+      "answer_key": {
+        "value": 19,
+        "units": ["cm"]
+      },
+      "solution_md": "The largest value is $171$ and the smallest is $152$.\n\n$171 - 152 = 19$, so the range is **$19$** cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "range", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm27-three-mean",
+      "type": "numeric",
+      "stem_md": "The diagram shows the masses of five parcels:\n\n- $10 \\mid 8$\n- $11 \\mid 2\\ 5\\ 9$\n- $12 \\mid 1$\n- Key: $10 \\mid 8$ means $108$ g\n\nThe total is $575$ g. Work out the mean.",
+      "answer_key": {
+        "value": 115,
+        "units": ["g"]
+      },
+      "solution_md": "There are $5$ leaves, so there are $5$ values.\n\n$575 \\div 5 = 115$, so the mean is **$115$** g.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm28-advantage",
+      "type": "mcq",
+      "stem_md": "What is an advantage of a stem-and-leaf diagram over a frequency diagram?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "You can still see every single value."
+        },
+        {
+          "id": "b",
+          "text_md": "It works best with hundreds of values."
+        },
+        {
+          "id": "c",
+          "text_md": "It does not need any order."
+        },
+        {
+          "id": "d",
+          "text_md": "It shows how something changes over time."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Each leaf is one value, so nothing is lost. A frequency diagram shows only how many values are in each group. With hundreds of values, the rows of a stem-and-leaf diagram get much too long.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm29-disadvantage",
+      "type": "mcq",
+      "stem_md": "For which data is a stem-and-leaf diagram **not** a good choice?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The points of $15$ players"
+        },
+        {
+          "id": "b",
+          "text_md": "The heights of $12$ plants"
+        },
+        {
+          "id": "c",
+          "text_md": "The marks of $25$ students"
+        },
+        {
+          "id": "d",
+          "text_md": "The ages of all $900$ students in a school"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "With $900$ values the rows get much too long to draw or to read. A stem-and-leaf diagram is good for a small set of numbers.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing charts", "stem-and-leaf"]
+    },
+    {
+      "ref": "sm30-claim",
+      "type": "mcq",
+      "stem_md": "A shop says: \"There are about $30$ sweets in a bag.\" Talia counts the sweets in six bags:\n\n- $2 \\mid 7\\ 8$\n- $3 \\mid 0\\ 1\\ 3\\ 7$\n- Key: $2 \\mid 7$ means $27$ sweets\n\nIs the shop telling the truth?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because only one bag has exactly $30$ sweets."
+        },
+        {
+          "id": "b",
+          "text_md": "No, because the range is $30$."
+        },
+        {
+          "id": "c",
+          "text_md": "Yes: the mean is $31$, and all the bags are close to $30$."
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because every bag has more than $30$ sweets."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The total is $186$, and $186 \\div 6 = 31$. That is close to $30$, and every bag has from $27$ to $37$ sweets. \"About $30$\" does not mean exactly $30$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "x16-sl-mean-pushups",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the number of push-ups $10$ students did in one minute.\n\n- $1 \\mid 4\\ 8\\ 9$\n- $2 \\mid 2\\ 4\\ 4\\ 7$\n- $3 \\mid 1\\ 5\\ 6$\n- Key: $2 \\mid 4$ means $24$ push-ups\n\nWork out the mean.",
+      "answer_key": {
+        "value": 25,
+        "units": ["push-ups"]
+      },
+      "solution_md": "Read every value from the diagram using the key, then add them: the total is $250$.\n\nThere are $10$ values, so the mean is $250 \\div 10 = 25$, **$25$** push-ups. Working out a mean for each row and averaging those means gives a wrong answer when the rows hold different numbers of values.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "x16-sl-mean-game",
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the goals scored by each of the $8$ teams in a school football league.\n\n- $2 \\mid 3\\ 7$\n- $3 \\mid 1\\ 4\\ 4\\ 8$\n- $4 \\mid 2\\ 7$\n- Key: $3 \\mid 4$ means $34$ goals\n\nWork out the mean.",
+      "answer_key": {
+        "value": 34.5,
+        "units": ["goals"],
+        "allow_fraction": true
+      },
+      "solution_md": "Read every value from the diagram using the key, then add them: the total is $276$.\n\nThere are $8$ values, so the mean is $276 \\div 8 = 34.5$, **$34.5$** goals. Working out a mean for each row and averaging those means gives a wrong answer when the rows hold different numbers of values.",
+      "marks": 3,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    }
+  ],
+  "quiz": {
+    "title": "Stem-and-leaf diagrams: the best average: quiz",
+    "questions": [
+      {
+        "ref": "sm01-total-stickers",
+        "slot": 1
+      },
+      {
+        "ref": "sm02-total-laps",
+        "slot": 1
+      },
+      {
+        "ref": "sm03-total-books",
+        "slot": 1
+      },
+      {
+        "ref": "sm04-mean-goals",
+        "slot": 2
+      },
+      {
+        "ref": "sm05-mean-minutes",
+        "slot": 2
+      },
+      {
+        "ref": "sm06-mean-eggs",
+        "slot": 2
+      },
+      {
+        "ref": "sm07-row-means",
+        "slot": 3
+      },
+      {
+        "ref": "sm08-right-way",
+        "slot": 3
+      },
+      {
+        "ref": "sm09-divide-by",
+        "slot": 3
+      },
+      {
+        "ref": "sm10-best-phone",
+        "slot": 4
+      },
+      {
+        "ref": "sm11-pulled-down",
+        "slot": 4
+      },
+      {
+        "ref": "sm12-mean-ok",
+        "slot": 4
+      },
+      {
+        "ref": "sm13-mode-poor",
+        "slot": 5
+      },
+      {
+        "ref": "sm14-mode-good",
+        "slot": 5
+      },
+      {
+        "ref": "sm15-median-monster",
+        "slot": 5
+      },
+      {
+        "ref": "sm16-pct-cards",
+        "slot": 6
+      },
+      {
+        "ref": "sm17-pct-pass",
+        "slot": 6
+      },
+      {
+        "ref": "sm18-pct-late",
+        "slot": 6
+      },
+      {
+        "ref": "sm19-frac-third",
+        "slot": 7
+      },
+      {
+        "ref": "sm20-frac-half",
+        "slot": 7
+      },
+      {
+        "ref": "sm21-frac-quarter",
+        "slot": 7
+      },
+      {
+        "ref": "sm22-nokey-mean",
+        "slot": 8
+      },
+      {
+        "ref": "sm23-nokey-row",
+        "slot": 8
+      },
+      {
+        "ref": "sm24-nokey-why",
+        "slot": 8
+      },
+      {
+        "ref": "sm25-three-shortest",
+        "slot": 9
+      },
+      {
+        "ref": "sm26-three-range",
+        "slot": 9
+      },
+      {
+        "ref": "sm27-three-mean",
+        "slot": 9
+      },
+      {
+        "ref": "sm28-advantage",
+        "slot": 10
+      },
+      {
+        "ref": "sm29-disadvantage",
+        "slot": 10
+      },
+      {
+        "ref": "sm30-claim",
+        "slot": 10
+      }
+    ]
+  }
+}
