@@ -26,7 +26,7 @@ bought by the repository or by the workflows.
 | Expo (EAS) | App builds and updates | The free plan has a monthly build allowance; check the current limits. |
 | Apple Developer Program | The App Store | Yearly membership (you have it). |
 | Sentry | Error reports (optional) | Free tier; check the current limits. |
-| Twilio | WhatsApp codes | **Not at launch.** Parents and staff use an authenticator app. |
+| Twilio | WhatsApp codes | **Not at launch.** Parents sign in with email and password, staff use an authenticator app. |
 | ElevenLabs | Narration | Not needed for production: the recordings are copied from the test project (step 12). |
 
 ## What works when a service is missing
@@ -37,8 +37,8 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 | Missing | What a real parent or staff member can and cannot do |
 | --- | --- |
 | **Resend** (email) | **A parent cannot finish signing up with an email and password.** Sign-up asks for the 6-digit code sent to the email address, and without your own email sender Supabase's built-in email delivers only to the members of your Supabase organisation (a few an hour). No password reset either, no teacher invitation (it is an email), no weekly report, no "your second step was reset" email. A parent **can** sign up with Apple or Google (once those are set up in Supabase, see step 15) because those addresses are already confirmed. So Resend is the first thing to set up. |
-| **Twilio** (WhatsApp) | Nothing is lost at launch. WhatsApp is not offered; right after sign-up the app asks the parent to add an **authenticator app** (Google Authenticator, Microsoft Authenticator, 1Password...): scan a QR code, type the 6-digit code, done. Every later sign-in asks for a code from that app. This needs `SECOND_STEP_KEY`, which the workflow makes by itself. A parent who loses the phone with the authenticator asks you; an admin resets it in the panel after checking who they are. Children never need WhatsApp: they sign in with the 8-digit code from the parent's app. |
-| **Turnstile** | Everything works, without a robot check on sign-up, sign-in and code requests. Abuse is limited only by the per-address limits. Set it up before launch. |
+| **Twilio** (WhatsApp) | Nothing is lost at launch. WhatsApp is not offered; parents sign up with a code by email and sign in with email and password only (docs/adr/0132). Staff add an **authenticator app** and give its code at every sign-in. This needs `SECOND_STEP_KEY`, which the workflow makes by itself. A parent who loses the phone with the authenticator asks you; an admin resets it in the panel after checking who they are. Children never need WhatsApp: they sign in with the 8-digit code from the parent's app. |
+| **Turnstile** | The workflow refuses to run (`prod-env.turnstile_secret_missing`): parents sign in with a password alone, so production is never set up without the robot check (docs/adr/0132). |
 | **Mux** | Notes, quizzes and chapter exams work, but no video plays, and "Publish lessons to production" keeps the lessons as drafts: production never publishes a lesson without its video. |
 | **Sentry** | Everything works; errors are only in the Supabase logs and Expo's crash reports. |
 | **Expo push** (`EXPO_ACCESS_TOKEN`) | Everything works; notifications stay in the in-app inbox, nothing pops up on the phone. |
@@ -293,7 +293,7 @@ Everything the test project relaxes is strict in production:
 | Demo content | Year 7 demo lessons from `seed.sql` | None; the workflow refuses a project with the seed's demo users |
 | Redirect addresses | The panel with a wildcard (`<panel>/**`) | Exactly `<panel>/auth/confirm` and `igskool://auth/callback` |
 | Leaked password protection | Off (needs a paid plan) | On; the run fails if it is refused |
-| CAPTCHA | Off | On with Turnstile once `TURNSTILE_SECRET_KEY` is in the environment |
+| CAPTCHA | Off | Always on: the workflow needs `TURNSTILE_SECRET_KEY` |
 | Email | Supabase's built-in email (organisation members only) | Resend over SMTP, own templates, 100 auth emails an hour, one a minute per address |
 | Email codes (sign-up, password reset) | 6 digits, valid 10 minutes, set by the workflow | The same: the apps accept only 6 digits, and a hosted project may start with 8 |
 | Email confirmation, anonymous users, account linking | Supabase defaults | Set explicitly: confirmation required, anonymous sign-in off, manual linking off, email change confirmed on both addresses, current password needed to change it |
@@ -318,7 +318,7 @@ Everything the test project relaxes is strict in production:
       read the numbers it asks you to watch.
 - [ ] Resend domain verified; sign up once yourself as a parent with a fresh email and receive the
       code; reset that password once.
-- [ ] Turnstile on (the workflow summary no longer lists CAPTCHA).
+- [ ] Turnstile on (the workflow refuses to run without its secret).
 - [ ] Session limits (the workflow does not set them; Pro plan): Supabase dashboard,
       Authentication, Sessions: set "Time-box user sessions" (for example 30 days) and
       "Inactivity timeout" (for example 14 days), then Save.

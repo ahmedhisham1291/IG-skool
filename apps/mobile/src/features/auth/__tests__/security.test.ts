@@ -72,9 +72,11 @@ describe('security', () => {
       status: 'signedIn',
       secondStep: {
         strong: true,
+        required: true,
         hasPhone: false,
         hasTotp: true,
         maskedPhone: null,
+        canReplaceNumber: false,
         whatsappAvailable: false,
         totpAvailable: true,
       },

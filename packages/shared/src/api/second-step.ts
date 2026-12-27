@@ -25,16 +25,36 @@ const turnstileToken = z.string().min(1).max(2048).optional();
 
 export const twoStepStateRequest = z.strictObject({});
 export const twoStepStateResponse = z.object({
-  /** This session passed the second step (a verified_sessions row). */
+  /** strong_session(): this session may read what its person may. */
   strong: z.boolean(),
   methods: z.object({
     /** The verified number, masked like +20 ••• ••• 4821, or null when there is none. */
     whatsapp: z.object({ masked: z.string() }).nullable(),
     totp: z.boolean(),
   }),
+  /**
+   * This session began with a code sent to the account's email, and the WhatsApp number is the
+   * only second step: a parent who lost the phone may prove a new number (docs/adr/0131).
+   */
+  can_replace_number: z.boolean().default(false),
+  /** False for a parent while `feature.parent_second_step` is off (docs/adr/0132). */
+  second_step_required: z.boolean().default(true),
+  /** A parent's session that is proven and not yet the parent's one session: call parent-session. */
+  can_claim: z.boolean().default(false),
   whatsapp_available: z.boolean(),
   totp_available: z.boolean(),
 });
+
+// parent-session --------------------------------------------------------------------------------
+
+/** Makes the caller's session the parent's one session; every older one ends (docs/adr/0132). */
+export const parentSessionRequest = z.strictObject({
+  /** A random id the app or the website's cookie keeps; the server stores its hash. */
+  device_id: z.string().min(8).max(200),
+  platform: z.enum(['app', 'web']),
+});
+export const parentSessionResponse = z.object({ ok });
+export type ParentSessionRequest = z.infer<typeof parentSessionRequest>;
 
 // two-step-whatsapp ----------------------------------------------------------------------------
 

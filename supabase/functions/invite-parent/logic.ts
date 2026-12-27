@@ -1,6 +1,7 @@
 // invite-parent: an admin adds a parent by email (adr 0130). The account exists at once, so kids
-// can be added under it; Supabase Auth sends the link. The parent chooses the password and passes
-// the same email and second step as every parent: an admin never sets or sees either.
+// can be added under it; Supabase Auth sends the link, and opening it confirms the address. The
+// parent chooses the password and then signs in as every parent does (docs/adr/0132): an admin
+// never sets or sees it.
 // The link goes again to a parent who was invited and has not opened it. Any other account with
 // the address is left alone, also a person who signed up and has not confirmed the email yet: a
 // password somebody typed must not become the way into an invited account.

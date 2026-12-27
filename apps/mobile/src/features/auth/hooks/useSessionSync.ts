@@ -2,9 +2,9 @@ import { toAppError } from '@ig-skool/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { logger } from '@/lib/logger';
-import { getSession, onSessionChange } from '../api/auth';
+import { getSession, isSigningOut, onSessionChange } from '../api/auth';
 import { authKeys } from '../api/keys';
-import { useSessionStore } from './sessionStore';
+import { useAuthFlowStore, useSessionStore } from './sessionStore';
 
 const STEP_EVENTS = new Set(['SIGNED_IN', 'MFA_CHALLENGE_VERIFIED', 'USER_UPDATED']);
 
@@ -33,6 +33,8 @@ export function useSessionSync(configured: boolean): void {
       if (event === 'INITIAL_SESSION') return;
       set(session);
       if (event === 'SIGNED_OUT') {
+        // Auth refused to renew the session: it ended on the server while the app was closed.
+        if (!isSigningOut()) useAuthFlowStore.getState().setNotice('ended');
         queryClient.clear();
       } else if (event === 'TOKEN_REFRESHED') {
         // Reads that failed while the token could not be renewed come back by themselves.

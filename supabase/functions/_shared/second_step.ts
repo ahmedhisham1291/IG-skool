@@ -33,6 +33,16 @@ export const SEND_LIMITS: Record<'number' | 'user' | 'address' | 'network', read
   ],
 };
 
+/**
+ * Reset codes per number (whatsapp-reset), counted apart from SEND_LIMITS and fewer: they need no
+ * account, only the number.
+ */
+export const RESET_SEND_LIMITS: readonly Limit[] = [
+  { max: 1, windowS: 60 },
+  { max: 3, windowS: 15 * 60 },
+  { max: 5, windowS: 24 * 60 * 60 },
+];
+
 /** Roles that only an admin can give (an invite or set-role); nobody signs up into them. */
 const INVITED_ROLES: readonly Role[] = ['teacher', 'editor', 'admin'];
 
@@ -77,7 +87,26 @@ export async function whatsappChannelOn(ctx: Pick<Deps, 'codeSender' | 'steps'>)
   return ctx.codeSender !== null && (await ctx.steps.featureOn('whatsapp_codes'));
 }
 
+/**
+ * Whether parents have a second step (docs/adr/0132): off for the launch, when email and password
+ * are enough for them. Staff always have one.
+ */
+export function parentSecondStepOn(ctx: Pick<Deps, 'steps'>): Promise<boolean> {
+  return ctx.steps.featureOn('parent_second_step');
+}
+
+export async function secondStepRequired(ctx: Ctx): Promise<boolean> {
+  return ctx.caller.role !== 'parent' || (await parentSecondStepOn(ctx));
+}
+
+/** The parents' ways by WhatsApp: sign-in, reset, a new email. They rest on the second step. */
+export async function parentWhatsappOn(ctx: Pick<Deps, 'codeSender' | 'steps'>): Promise<boolean> {
+  return (await whatsappChannelOn(ctx)) && (await parentSecondStepOn(ctx));
+}
+
 export async function availability(ctx: Ctx): Promise<Availability> {
+  // A parent without a second step is offered none, so nothing asks for one.
+  if (!(await secondStepRequired(ctx))) return { whatsapp: false, totp: false };
   const whatsapp = (await whatsappChannelOn(ctx)) || (await isReviewAccount(ctx));
   return { whatsapp, totp: ctx.secondStep.key !== null };
 }
@@ -98,6 +127,32 @@ export async function confirmedMethods(
     ctx.steps.getTotp(ctx.caller.id),
   ]);
   return { whatsapp: verifiedNumber(wa), totp: totp?.confirmed_at != null };
+}
+
+/**
+ * A parent who lost the phone (docs/adr/0131): this first-step session began with a code sent to
+ * the account's email, and the WhatsApp number is the only second step. Such a session may prove a
+ * new number, which replaces the lost one. An account with an authenticator app uses that.
+ */
+export async function mayReplaceNumber(
+  ctx: Ctx,
+  methods: { whatsapp: string | null; totp: boolean },
+): Promise<boolean> {
+  if (ctx.caller.strong || ctx.caller.role !== 'parent') return false;
+  if (!methods.whatsapp || methods.totp || !(await parentWhatsappOn(ctx))) return false;
+  return ctx.steps.provedEmail(ctx.caller.id, ctx.caller.sessionId);
+}
+
+/** first: the first method; replace: a lost number (mayReplaceNumber); change: a strong session. */
+export type SetupMode = 'first' | 'replace' | 'change';
+
+/** How this session may set up a WhatsApp number: as setupMode(), or as a parent who lost it. */
+export async function whatsappSetupMode(ctx: Ctx): Promise<SetupMode> {
+  if (ctx.caller.strong) return 'change';
+  const methods = await confirmedMethods(ctx);
+  if (!methods.whatsapp && !methods.totp) return 'first';
+  if (await mayReplaceNumber(ctx, methods)) return 'replace';
+  throw new AppError('weak_session');
 }
 
 /**
@@ -175,7 +230,7 @@ export async function checkWhatsappCode(ctx: Ctx, phone: string, code: string): 
   );
 }
 
-async function numberKey(phone: string, secret: string): Promise<string> {
+export async function numberKey(phone: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(secret),

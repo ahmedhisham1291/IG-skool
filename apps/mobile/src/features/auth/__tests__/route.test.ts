@@ -4,9 +4,11 @@ import type { Gate, SecondStep } from '../model/types';
 
 const noFactor: SecondStep = {
   strong: false,
+  required: true,
   hasPhone: false,
   hasTotp: false,
   maskedPhone: null,
+  canReplaceNumber: false,
   whatsappAvailable: true,
   totpAvailable: true,
 };
@@ -61,6 +63,26 @@ describe('routeFor', () => {
         signedIn({ role: 'teacher', secondStep: { ...weak, hasPhone: false, hasTotp: true } }),
       ),
     ).toBe(ROUTES.twoStep);
+  });
+
+  it('lets a parent without a second step in by the password alone (docs/adr/0132)', () => {
+    const none = { ...noFactor, required: false, totpAvailable: false, whatsappAvailable: false };
+    const gate = (partial: Partial<SecondStep>) =>
+      signedIn({ secondStep: { ...none, ...partial }, whatsappAvailable: false });
+    expect(routeFor(gate({ strong: true }))).toBe(ROUTES.parentHome);
+    // Also with an authenticator app from before: it is not asked for.
+    expect(routeFor(gate({ strong: true, hasTotp: true }))).toBe(ROUTES.parentHome);
+    expect(routeFor(gate({ hasTotp: true }))).toBeNull();
+    expect(canEnter('parent', gate({}))).toBe(false);
+  });
+
+  it('keeps a parent on the authenticator app when WhatsApp is switched on later', () => {
+    const app = { ...noFactor, hasTotp: true };
+    for (const whatsappAvailable of [false, true]) {
+      expect(routeFor(signedIn({ secondStep: app, whatsappAvailable }))).toBe(ROUTES.twoStep);
+      const passed = { ...app, strong: true };
+      expect(routeFor(signedIn({ secondStep: passed, whatsappAvailable }))).toBe(ROUTES.parentHome);
+    }
   });
 
   it('sends a strong session to the home of its role', () => {
@@ -140,5 +162,15 @@ describe('a parent with WhatsApp codes off', () => {
     expect(whatsappOffered(held)).toBe(false);
     expect(whatsappNamed(held)).toBe(true);
     expect(whatsappNamed({ status: 'signedOut' })).toBe(false);
+  });
+});
+
+describe('a lost WhatsApp number (docs/adr/0131)', () => {
+  it('opens the number screen in place of the code only when the server allows it', () => {
+    const lost = signedIn({ role: 'parent', secondStep: { ...weak, canReplaceNumber: true } });
+    expect(routeFor(lost)).toBe(ROUTES.twoStep);
+    expect(isAllowedAuthRoute(ROUTES.verifyWhatsapp, lost)).toBe(true);
+    const usual = signedIn({ role: 'parent', secondStep: weak });
+    expect(isAllowedAuthRoute(ROUTES.verifyWhatsapp, usual)).toBe(false);
   });
 });

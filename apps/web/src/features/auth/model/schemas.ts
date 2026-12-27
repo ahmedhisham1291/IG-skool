@@ -4,12 +4,14 @@
 import { z } from 'zod';
 
 import {
-  e164Schema,
   SECOND_STEP_METHODS,
-  toAsciiDigits,
+  readPhone,
   refineNewPassword,
   type NewPasswordFields,
   type NewPasswordProblem,
+  readIdentifier,
+  resetTicketSchema as ticketSchema,
+  type Identifier,
   type PasswordContext,
 } from '@ig-skool/shared';
 import { strings } from '@/strings';
@@ -24,13 +26,42 @@ const emailField = z
   .pipe(z.email(v.emailInvalid))
   .transform((e) => e.toLowerCase());
 
-export const signInSchema = z.strictObject({
-  email: emailField,
-  password: z.string().min(1, v.passwordRequired).max(200, v.passwordLong),
+const signInPassword = z.string().min(1, v.passwordRequired).max(200, v.passwordLong);
+
+/** The email, or a parent's WhatsApp number while WhatsApp is offered (docs/adr/0131). */
+function identifierField(whatsapp: boolean) {
+  return z
+    .string()
+    .trim()
+    .min(1, whatsapp ? v.identifierInvalid : v.emailRequired)
+    .max(254, v.emailInvalid)
+    .transform((value, ctx): Identifier => {
+      const read = readIdentifier(value);
+      if (read && (whatsapp || read.kind === 'email')) return read;
+      ctx.addIssue({
+        code: 'custom',
+        message: whatsapp ? v.identifierInvalid : v.emailInvalid,
+      });
+      return z.NEVER;
+    });
+}
+
+/** The sign-in form: one field for both. It only picks which of the two actions is called. */
+export function signInFormSchema(whatsapp: boolean) {
+  return z.strictObject({ identifier: identifierField(whatsapp), password: signInPassword });
+}
+export type SignInFormValues = z.input<ReturnType<typeof signInFormSchema>>;
+export type SignInFormResult = z.output<ReturnType<typeof signInFormSchema>>;
+
+const firstStep = {
+  password: signInPassword,
   next: z.string().max(512).optional(),
-  /** The Turnstile pass, while Turnstile is configured. Supabase Auth checks it. */
+  /** The Turnstile pass, while Turnstile is configured. */
   captchaToken: z.string().min(1).max(2048).optional(),
-});
+};
+
+/** Sign-in by email. */
+export const signInSchema = z.strictObject({ email: emailField, ...firstStep });
 export type SignInInput = z.input<typeof signInSchema>;
 
 export const codeField = z.string().regex(/^\d{6}$/, v.codeLength);
@@ -45,9 +76,14 @@ export type ResetRequestInput = z.input<typeof resetRequestSchema>;
 export const resetCodeSchema = z.strictObject({ email: emailField, code: codeField });
 export type ResetCodeInput = z.input<typeof resetCodeSchema>;
 
-/** The code from the sign-up email: the same two fields. */
-export const emailCodeSchema = resetCodeSchema;
-export type EmailCodeInput = ResetCodeInput;
+/**
+ * The code from the sign-up email, with the password the parent has just typed while the page still
+ * holds it. Without one the password is chosen after the code (confirmEmailCode).
+ */
+export const emailCodeSchema = resetCodeSchema.extend({
+  password: z.string().min(1).max(1024).optional(),
+});
+export type EmailCodeInput = z.input<typeof emailCodeSchema>;
 
 /** A code of the second step: at sign-in, or the last step of a set-up. */
 export const verifySchema = z.strictObject({
@@ -65,16 +101,26 @@ export type SendInput = z.input<typeof sendSchema>;
  * International numbers only, by the shared E.164 rule; a leading "00" reads as "+", and
  * Arabic-Indic digits as 0-9.
  */
-export const phoneSchema = z.strictObject({
-  phone: z
-    .string()
-    .max(32, v.phoneInvalid)
-    .transform((raw) => toAsciiDigits(raw).trim().replace(/^00/, '+'))
-    .refine((value) => e164Schema.safeParse(value).success, v.phoneInvalid)
-    .transform((value) => e164Schema.parse(value)),
-  captchaToken,
-});
+const phoneField = z
+  .string()
+  .max(32, v.phoneInvalid)
+  .transform((raw, ctx) => {
+    const phone = readPhone(raw);
+    if (phone) return phone;
+    ctx.addIssue({ code: 'custom', message: v.phoneInvalid });
+    return z.NEVER;
+  });
+export const phoneSchema = z.strictObject({ phone: phoneField, captchaToken });
 export type PhoneInput = z.input<typeof phoneSchema>;
+
+/** Sign-in by a parent's WhatsApp number (docs/adr/0131). */
+export const numberSignInSchema = z.strictObject({ phone: phoneField, ...firstStep });
+export type NumberSignInInput = z.input<typeof numberSignInSchema>;
+
+/** The reset code from WhatsApp, with the number it was sent to. */
+export const resetPhoneCodeSchema = z.strictObject({ phone: phoneField, code: codeField });
+export type ResetPhoneCodeInput = z.input<typeof resetPhoneCodeSchema>;
+export { ticketSchema };
 
 /** The words for a problem the shared password policy found. */
 export function passwordProblemMessage(problem: NewPasswordProblem): string {
@@ -106,9 +152,23 @@ export function passwordSchema(context: PasswordContext) {
   return newPasswordFields.superRefine(newPasswordRule(context));
 }
 export type PasswordInput = z.input<typeof newPasswordFields>;
+/** The last step of a reset by WhatsApp: the ticket of the right code goes with the password. */
+export type TicketPasswordInput = PasswordInput & { ticket: string };
 
-/** A parent's new account: the shared rule with the email typed in the same form. */
-export const signUpSchema = newPasswordFields
-  .extend({ email: emailField, captchaToken })
-  .superRefine(newPasswordRule((values) => ({ email: values.email })));
-export type SignUpInput = z.input<typeof signUpSchema>;
+export type SignUpInput = PasswordInput & {
+  email: string;
+  phone?: string;
+  captchaToken?: string;
+};
+
+/**
+ * A parent's new account: the shared rule with the email typed in the same form. The number is
+ * needed while WhatsApp is offered (docs/adr/0131) and refused as an unknown field while it is not.
+ */
+export function signUpSchema(whatsapp: boolean): z.ZodType<SignUpInput, SignUpInput> {
+  const account = newPasswordFields.extend({ email: emailField, captchaToken });
+  const rule = newPasswordRule<PasswordInput & { email: string }>(({ email }) => ({ email }));
+  return whatsapp
+    ? account.extend({ phone: phoneField }).superRefine(rule)
+    : account.superRefine(rule);
+}

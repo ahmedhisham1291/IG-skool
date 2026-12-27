@@ -6,6 +6,7 @@ import { fetchSecondStep, removeMethod, sendSignInCode, startTotp, verifyStep } 
 import { codeFromRedirect } from '../api/oauth';
 import { signInWithKidCode } from '../api/kidSignIn';
 import { signInAdult } from '../api/auth';
+import { resetByWhatsapp } from '../api/recovery';
 import { authMessage } from '../model/messages';
 import { strings } from '@/strings';
 
@@ -103,16 +104,47 @@ describe('second step (adr 0026)', () => {
       methods: { whatsapp: { masked: '+20 ••• ••• 4821' }, totp: false },
       whatsapp_available: true,
       totp_available: false,
+      can_replace_number: true,
     });
     await expect(fetchSecondStep()).resolves.toEqual({
       strong: false,
+      required: true,
       hasPhone: true,
       hasTotp: false,
       maskedPhone: '+20 ••• ••• 4821',
+      canReplaceNumber: true,
       whatsappAvailable: true,
       totpAvailable: false,
     });
     expect(mockCallFunction).toHaveBeenCalledWith('two-step-state', {}, expect.anything());
+  });
+
+  it('makes a parent session the one session, then reads it as strong (docs/adr/0132)', async () => {
+    const state = {
+      strong: false,
+      methods: { whatsapp: null, totp: false },
+      second_step_required: false,
+      can_claim: true,
+      whatsapp_available: false,
+      totp_available: false,
+    };
+    const calls: string[] = [];
+    mockCallFunction.mockImplementation(
+      async (name: string, body: Record<string, unknown>, o: { parse: Parse }) => {
+        calls.push(name);
+        if (name === 'parent-session') {
+          expect(body).toEqual({ device_id: expect.any(String), platform: 'app' });
+          return o.parse({ ok: true });
+        }
+        const claimed = calls.includes('parent-session');
+        return o.parse({ ...state, strong: claimed, can_claim: !claimed });
+      },
+    );
+    await expect(fetchSecondStep()).resolves.toMatchObject({ strong: true, required: false });
+    expect(calls).toEqual(['two-step-state', 'parent-session', 'two-step-state']);
+    // Neither strong nor able to become so: an error with a way out, never a waiting screen.
+    answer({ ...state, can_claim: false });
+    await expect(fetchSecondStep()).rejects.toMatchObject({ code: 'weak_session' });
   });
 
   it('sends a sign-in code without a number, with the pass while Turnstile is on', async () => {
@@ -147,5 +179,31 @@ describe('second step (adr 0026)', () => {
       expect.anything(),
     );
     await expect(startTotp()).rejects.toMatchObject({ code: 'internal' });
+  });
+});
+
+describe('reset by WhatsApp (docs/adr/0131)', () => {
+  it('spends the code once and keeps its ticket while the password is refused', async () => {
+    mockCallFunction.mockReset();
+    const ticket = 'a1'.repeat(32);
+    mockCallFunction
+      .mockResolvedValueOnce({ ok: true, ticket })
+      .mockRejectedValueOnce(new AppError('password_leaked'))
+      .mockResolvedValueOnce({ ok: true });
+    const phone = '+201001234821';
+    await expect(resetByWhatsapp(phone, '123456', 'Summer sunshine!')).rejects.toMatchObject({
+      code: 'password_leaked',
+    });
+    await resetByWhatsapp(phone, '123456', 'Tall green river boats!');
+    expect(mockCallFunction.mock.calls.map((c) => c[1].action)).toEqual([
+      'verify',
+      'finish',
+      'finish',
+    ]);
+    expect(mockCallFunction.mock.calls[2][1]).toEqual({
+      action: 'finish',
+      ticket,
+      password: 'Tall green river boats!',
+    });
   });
 });

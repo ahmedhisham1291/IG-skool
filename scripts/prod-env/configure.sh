@@ -8,7 +8,7 @@
 # supabase CLI, node, jq, curl, openssl. Optional: PROJECT_REF (default: the project named
 # ig-skool-production), TEST_PROJECT_REF (refused as a target), ADMIN_EMAIL, and the keys of
 # the outside services (RESEND_API_KEY with EMAIL_FROM, TURNSTILE_SECRET_KEY, SENTRY_DSN, the
-# five MUX_*, the three TWILIO_* with WHATSAPP_COUNTRY_CODES, EXPO_ACCESS_TOKEN): each one given
+# five MUX_*, the four TWILIO_* with WHATSAPP_COUNTRY_CODES, EXPO_ACCESS_TOKEN): each one given
 # is set on the project; a missing one leaves its feature off (or as set in the dashboard).
 # DEPLOY_COMMIT (default HEAD) and GH_TOKEN serve the check that the server runs nothing newer.
 # Unlike the test script it loads no demo lessons and no demo users, and every setting the test
@@ -57,6 +57,12 @@ mark=$(environment_mark)
 if [ "$mark" != production ] && [ "$(sql "select count(*)::int as n from auth.users where email like '%@example.com'" | jq -r '.[0].n')" != 0 ]; then
   fail 'This project holds the demo users of the test data. Use a new, empty project for production.'
 fi
+# Parents sign in with a password alone, and no account is locked after wrong ones: the robot check is
+# the brake, so production is never set up without it (docs/adr/0132).
+if [ -z "$(opt TURNSTILE_SECRET_KEY)" ]; then
+  echo 'prod-env.turnstile_secret_missing' >&2
+  fail 'TURNSTILE_SECRET_KEY is missing. Production does not run without the robot check: add it to the production environment on GitHub (docs/PRODUCTION_ENVIRONMENT.md, step 5), then run the workflow again.'
+fi
 # Never older server code over newer (docs/adr/0075).
 SERVER_TARGET=production WORKFLOW='Production environment'
 refuse_older_server_code
@@ -76,7 +82,8 @@ step services 'The keys of the outside services could not be set. Run the workfl
 pairs=(SENTRY_ENVIRONMENT production MUX_UPLOAD_CORS_ORIGIN "$PANEL_URL")
 for name in RESEND_API_KEY EMAIL_FROM TURNSTILE_SECRET_KEY SENTRY_DSN EXPO_ACCESS_TOKEN \
   MUX_TOKEN_ID MUX_TOKEN_SECRET MUX_SIGNING_KEY_ID MUX_SIGNING_PRIVATE_KEY MUX_WEBHOOK_SECRET \
-  TWILIO_ACCOUNT_SID TWILIO_AUTH_TOKEN TWILIO_VERIFY_SERVICE_SID WHATSAPP_COUNTRY_CODES; do
+  TWILIO_ACCOUNT_SID TWILIO_AUTH_TOKEN TWILIO_VERIFY_SERVICE_SID \
+  TWILIO_VERIFY_RESET_SERVICE_SID WHATSAPP_COUNTRY_CODES; do
   value=$(opt "$name")
   [ -n "$value" ] || continue
   mask "$value"
@@ -118,13 +125,9 @@ fi
 set_templates
 [ "$TEMPLATES" = set ] || MISSING+=('Email templates: refused while Supabase sends the emails itself; set up Resend and run again.')
 
-if [ -n "$(opt TURNSTILE_SECRET_KEY)" ]; then
-  captcha=$(jq -n --arg s "$TURNSTILE_SECRET_KEY" \
-    '{security_captcha_enabled: true, security_captcha_provider: "turnstile", security_captcha_secret: $s}')
-  api PATCH "/projects/$REF/config/auth" "$captcha" >/dev/null
-else
-  MISSING+=('CAPTCHA (TURNSTILE_SECRET_KEY): sign-up, sign-in and code requests have no bot check.')
-fi
+captcha=$(jq -n --arg s "$TURNSTILE_SECRET_KEY" \
+  '{security_captcha_enabled: true, security_captcha_provider: "turnstile", security_captcha_secret: $s}')
+api PATCH "/projects/$REF/config/auth" "$captcha" >/dev/null
 
 # Paid-plan settings: leaked password protection is required in production (a paid plan);
 # the password lock hook needs the Team plan and is only reported when refused.
@@ -146,6 +149,11 @@ on MUX_TOKEN_ID MUX_TOKEN_SECRET MUX_SIGNING_KEY_ID MUX_SIGNING_PRIVATE_KEY MUX_
   MISSING+=('Video (the five MUX_*): lessons wait as drafts; nothing plays.')
 if ! on TWILIO_ACCOUNT_SID TWILIO_AUTH_TOKEN TWILIO_VERIFY_SERVICE_SID || [ "$whatsapp" != true ]; then
   MISSING+=('WhatsApp codes (TWILIO_* and the feature.whatsapp_codes switch): adults use the authenticator app.')
+fi
+if on TWILIO_VERIFY_SERVICE_SID; then
+  on TWILIO_VERIFY_RESET_SERVICE_SID ||
+    MISSING+=('A Verify service of its own for reset codes (TWILIO_VERIFY_RESET_SERVICE_SID): set it before WhatsApp codes are switched on, or anyone can spend a parent'"'"'s sign-in code.')
+  on TURNSTILE_SECRET_KEY || MISSING+=('Password reset by WhatsApp: refused until TURNSTILE_SECRET_KEY is set.')
 fi
 on SENTRY_DSN || MISSING+=('Sentry (SENTRY_DSN): server errors go to the Supabase logs only.')
 on EXPO_ACCESS_TOKEN || MISSING+=('Push (EXPO_ACCESS_TOKEN): notifications stay in the in-app inbox.')

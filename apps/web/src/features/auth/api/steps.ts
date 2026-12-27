@@ -3,17 +3,22 @@
 
 import 'server-only';
 import {
+  parentSessionResponse,
   twoStepAppResponse,
   twoStepStateResponse,
   twoStepVerifyResponse,
+  phoneSignInResponse,
   twoStepWhatsappResponse,
+  whatsappResetResponse,
   type SecondStepMethod,
   type TwoStepStateResponse,
+  type WhatsappResetRequest,
 } from '@ig-skool/shared';
 import type { z } from 'zod';
 
 import { callFunction } from '@/lib/supabase/functions';
 import type { ServerSupabase } from '@/lib/supabase/server';
+import { browserId } from './browser-id';
 import { failureFromAppError, fail, type AuthResult } from '../model/failures';
 
 async function step<S extends z.ZodType>(
@@ -31,8 +36,39 @@ async function step<S extends z.ZodType>(
 
 const pass = (captchaToken?: string) => (captchaToken ? { turnstile_token: captchaToken } : {});
 
+/** Makes this the parent's one session: the older one, on a phone or a browser, ends. */
+export async function claimParentSession(supabase: ServerSupabase): Promise<AuthResult> {
+  const body = { device_id: await browserId(), platform: 'web' };
+  const claimed = await step(supabase, 'parent-session', body, parentSessionResponse);
+  return claimed.ok ? { ok: true, data: undefined } : claimed;
+}
+
 export function stepState(supabase: ServerSupabase): Promise<AuthResult<TwoStepStateResponse>> {
   return step(supabase, 'two-step-state', {}, twoStepStateResponse);
+}
+
+/** The first step by WhatsApp number (docs/adr/0131): the tokens of a first-step session. */
+export function phoneSignIn(
+  supabase: ServerSupabase,
+  phone: string,
+  password: string,
+  captchaToken?: string,
+) {
+  const body = { phone, password, ...pass(captchaToken) };
+  return step(supabase, 'phone-sign-in', body, phoneSignInResponse);
+}
+
+export function whatsappReset(
+  supabase: ServerSupabase,
+  body: WhatsappResetRequest,
+  captchaToken?: string,
+) {
+  return step(
+    supabase,
+    'whatsapp-reset',
+    { ...body, ...pass(captchaToken) },
+    whatsappResetResponse,
+  );
 }
 
 export function whatsappStart(supabase: ServerSupabase, phone: string, captchaToken?: string) {

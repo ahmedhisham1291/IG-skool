@@ -6,17 +6,37 @@ import {
   addTotp,
   anonClient,
   callFn,
+  captchaToken,
+  claimSession,
   consentVersion,
   kidCodeSignIn,
   latestMail,
   makeUser,
+  parentSecondStep,
+  PASSWORD,
   sql,
   strong,
   testEmail,
   unique,
 } from './helpers.ts';
 
+/** The link of the invitation, as the website opens it: a session of the invited account. */
+async function openInvitation(email: string) {
+  const link = /href="([^"]+)"/.exec(await latestMail(email, /invited/i))?.[1];
+  const url = new globalThis.URL(String(link).replaceAll('&amp;', '&'));
+  assert.equal(url.searchParams.get('for'), 'parent', 'the page speaks to a parent');
+  const client = anonClient();
+  const opened = await client.auth.verifyOtp({
+    type: 'invite',
+    token_hash: String(url.searchParams.get('token_hash')),
+  });
+  assert.equal(opened.error, null);
+  return client;
+}
+
 Deno.test('an admin adds a parent and a kid, and both accounts work', async () => {
+  // The second step of parents is on here; the next test is the launch, with it off.
+  await parentSecondStep(true);
   const boss = await makeUser('admin', 'familyadmin');
   await addTotp(boss.client);
 
@@ -70,18 +90,12 @@ Deno.test('an admin adds a parent and a kid, and both accounts work', async () =
   );
 
   // The invitation link starts the parent's first-step session; the second step is their own.
-  const link = /href="([^"]+)"/.exec(await latestMail(email, /invited/i))?.[1];
-  const url = new globalThis.URL(String(link).replaceAll('&amp;', '&'));
-  const client = anonClient();
-  const opened = await client.auth.verifyOtp({
-    type: 'invite',
-    token_hash: String(url.searchParams.get('token_hash')),
-  });
-  assert.equal(opened.error, null);
+  const client = await openInvitation(email);
   const after = await anonClient().auth.signInWithPassword({ email, password: theirs });
   assert.notEqual(after.error, null, 'nor does it once the owner has opened the invitation');
   const early = await client.rpc('kid_consent', { p_kid: kidId });
   assert.equal(early.error?.code, '42501', 'nothing before the second step');
+  assert.equal((await claimSession(client, 'web')).body.error?.code, 'weak_session');
   await addTotp(client);
   const consent = await client.rpc('kid_consent', { p_kid: kidId });
   assert.equal(consent.error, null);
@@ -95,4 +109,54 @@ Deno.test('an admin adds a parent and a kid, and both accounts work', async () =
   assert.equal(again.body.error?.code, 'conflict', 'an opened invitation is not sent again');
   assert.equal((await callFn(client, 'delete-kid', { kid_id: kidId })).status, 200);
   assert.equal(await sql(`select count(*) from public.profiles where id = '${kidId}'`), '0');
+});
+
+Deno.test('at launch an invited parent opens the link, chooses a password and is in', async () => {
+  await parentSecondStep(false);
+  try {
+    const boss = await makeUser('admin', 'launchinviter');
+    await addTotp(boss.client);
+    await sql("update public.app_settings set value = 'true' where key = 'feature.parent_invites'");
+    const email = testEmail('invitedatlaunch');
+    const invited = await callFn(boss.client, 'invite-parent', { email, display_name: 'Mona' });
+    assert.equal(invited.status, 200, JSON.stringify(invited.body));
+    const parentId = String(invited.body.data?.user_id);
+
+    // A stranger's sign-up on the invited address gets no working password, before or after.
+    const options = { captchaToken };
+    const theirs = 'Typed by a stranger 9!';
+    const stranger = () =>
+      anonClient().auth.signInWithPassword({ email, password: theirs, options });
+    await anonClient().auth.signUp({ email, password: theirs, options });
+    assert.notEqual((await stranger()).error, null);
+
+    // Opening the link is the confirmation of the email; the password is the parent's own.
+    const client = await openInvitation(email);
+    assert.equal(
+      await sql(
+        `select (email_confirmed_at is not null)::text from auth.users where id = '${parentId}'`,
+      ),
+      'true',
+    );
+    assert.equal((await client.auth.updateUser({ password: PASSWORD })).error, null);
+    const state = (await callFn(client, 'two-step-state', {})).body.data;
+    assert.deepEqual(
+      [state?.second_step_required, state?.can_claim, state?.totp_available],
+      [false, true, false],
+      'nothing more is asked or offered',
+    );
+    assert.equal((await claimSession(client, 'web')).status, 200);
+    assert.equal(await strong(client), true);
+    assert.notEqual((await stranger()).error, null, 'nor once the invitation is opened');
+
+    // The next sign-in, on the phone: the password alone, and the website is signed out.
+    const phone = anonClient();
+    const signedIn = await phone.auth.signInWithPassword({ email, password: PASSWORD, options });
+    assert.equal(signedIn.error, null);
+    assert.equal((await claimSession(phone, 'app')).status, 200);
+    assert.equal(await strong(phone), true);
+    assert.equal(await strong(client), false);
+  } finally {
+    await parentSecondStep(true);
+  }
 });

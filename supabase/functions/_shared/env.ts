@@ -73,6 +73,8 @@ export interface FunctionsEnv {
   authForwardingKey: string | null;
   /** Null while any Twilio variable is missing: WhatsApp codes are then not offered. */
   twilio: TwilioEnv | null;
+  /** The Verify service of reset codes; null: resets share the one of the sign-in codes. */
+  twilioResetServiceSid: string | null;
   /** Null while the Resend key or sender is missing: emails are then not sent. */
   resend: ResendEnv | null;
   /** Null while TURNSTILE_SECRET_KEY is missing: code requests are then not bot-checked. */
@@ -249,6 +251,12 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
   });
   const resend = serviceConfig({ apiKey: raw.RESEND_API_KEY, from: raw.EMAIL_FROM });
   const warnings: string[] = [];
+  const turnstile = serviceConfig({ secretKey: raw.TURNSTILE_SECRET_KEY });
+  const twilioResetServiceSid = presentValue(raw.TWILIO_VERIFY_RESET_SERVICE_SID) ?? null;
+  if (twilio && !turnstile) warnings.push('env.whatsapp_reset_off_without_turnstile');
+  const shared =
+    twilioResetServiceSid === null || twilioResetServiceSid === twilio?.verifyServiceSid;
+  if (twilio && shared) warnings.push('env.whatsapp_reset_shares_verify_service');
   const secondStep = parseSecondStep(raw, result.data.SUPABASE_URL, twilio !== null, warnings);
   return {
     secondStep,
@@ -259,8 +267,9 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     serviceRoleKey: result.data.SUPABASE_SERVICE_ROLE_KEY,
     authForwardingKey: forwardingKey(raw, warnings),
     twilio,
+    twilioResetServiceSid,
     resend,
-    turnstile: serviceConfig({ secretKey: raw.TURNSTILE_SECRET_KEY }),
+    turnstile,
     expoPush: serviceConfig({ accessToken: raw.EXPO_ACCESS_TOKEN }),
     cronSecret: presentValue(raw.CRON_SECRET) ?? null,
     appName: presentValue(raw.APP_NAME) ?? 'IG-Skool',

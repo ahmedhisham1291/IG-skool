@@ -28,6 +28,7 @@ export const SECURITY_ROUTES = {
   security: '/security',
   addAuthenticator: '/security/add-authenticator',
   whatsapp: '/security/whatsapp',
+  email: '/security/email',
 } as const;
 
 /** Whether a session may open the Security screens: a strong parent or teacher. */
@@ -66,6 +67,9 @@ export function routeFor(gate: Gate): AppRoute | null {
   // registered one is signed out by the gate (useSessionGate).
   if (role === 'kid') return ROUTES.kidHome;
 
+  // A parent without a second step is let in by the session itself (docs/adr/0132).
+  if (!secondStep.required) return secondStep.strong ? ROUTES.parentHome : null;
+
   const enrolled = secondStep.hasPhone || secondStep.hasTotp;
   if (!enrolled) {
     // Parents enrol right after sign-up, staff at their first sign-in. WhatsApp first for
@@ -100,6 +104,10 @@ export function isAllowedAuthRoute(route: string, gate: Gate): boolean {
     return open.includes(route);
   }
   if (route === target) return true;
+  // A parent who lost the phone proves a new number in place of the code to the old one.
+  if (target === ROUTES.twoStep && route === ROUTES.verifyWhatsapp) {
+    return gate.status === 'signedIn' && gate.secondStep.canReplaceNumber;
+  }
   // While enrolling, a person may switch between the ways of adding a second step that are
   // offered: WhatsApp only while the server offers it (W170).
   const enrolling: readonly string[] = whatsappOffered(gate)

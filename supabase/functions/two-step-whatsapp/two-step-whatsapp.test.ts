@@ -8,10 +8,12 @@ import {
   KID1_SESSION,
   PARENT1_PHONE,
   setup,
+  type TestEnv,
   WEAK_SESSION,
 } from '../_shared/testing/fakes.ts';
 import { spec as verifySpec } from '../two-step-verify/logic.ts';
 import { spec as appSpec } from '../two-step-app/logic.ts';
+import { spec as stateSpec } from '../two-step-state/logic.ts';
 import { spec } from './logic.ts';
 
 const NEW_PHONE = '+201005550123';
@@ -348,5 +350,54 @@ Deno.test(
     assert.equal(confirm.body.error?.code, 'code_expired');
     assert.equal(env.steps.whatsapp.get(IDS.parent1)?.phone_e164, PARENT1_PHONE);
     assert.notEqual(env.world.auditLog.at(-1)?.action, 'two_step.whatsapp_changed');
+  },
+);
+
+const EMAIL_SESSION = '40000000-0000-4000-8000-000000000077';
+
+Deno.test(
+  'two-step-whatsapp: a parent who lost the phone proves a new number after an email code',
+  async () => {
+    const env = setup();
+    env.steps.totp.delete(IDS.parent1);
+    env.steps.emailSessions.add(EMAIL_SESSION);
+    const token = `parent1:session:${EMAIL_SESSION}`;
+    const state = await call(stateSpec, env, token, {});
+    assert.equal(state.body.data?.can_replace_number, true);
+    await call(spec, env, token, { action: 'start', phone: NEW_PHONE });
+    assert.equal(env.steps.whatsapp.get(IDS.parent1)?.phone_e164, PARENT1_PHONE, 'until proven');
+    const ok = await call(spec, env, token, { action: 'confirm', code: '246810' });
+    assert.equal(ok.status, 200);
+    assert.equal(env.steps.whatsapp.get(IDS.parent1)?.phone_e164, NEW_PHONE);
+    assert.equal(await env.world.sessionStrength(IDS.parent1, EMAIL_SESSION), 'strong');
+    assert.deepEqual(env.world.revoked, [{ userId: IDS.parent1, keep: EMAIL_SESSION }]);
+    assert.equal(env.steps.notes[0]?.kind, 'number_changed');
+  },
+);
+
+Deno.test(
+  'two-step-whatsapp: only the email code opens that way, and only for a parent',
+  async () => {
+    const body = { action: 'start', phone: NEW_PHONE };
+    const refused = async (env: TestEnv, token: string) => {
+      assert.equal((await call(spec, env, token, body)).body.error?.code, 'weak_session');
+      assert.equal((await call(stateSpec, env, token, {})).body.data?.can_replace_number, false);
+    };
+    // A password alone.
+    const password = setup();
+    password.steps.totp.delete(IDS.parent1);
+    await refused(password, 'parent1:aal1');
+    // An account with an authenticator app uses that.
+    const app = setup();
+    app.steps.emailSessions.add(EMAIL_SESSION);
+    await refused(app, `parent1:session:${EMAIL_SESSION}`);
+    // Staff ask an admin.
+    const staff = setup();
+    staff.steps.emailSessions.add(EMAIL_SESSION);
+    staff.steps.whatsapp.set(IDS.teacher, {
+      ...staff.steps.whatsapp.get(IDS.parent1)!,
+      phone_e164: '+201005550777',
+    });
+    await refused(staff, `teacher:session:${EMAIL_SESSION}`);
   },
 );

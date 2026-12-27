@@ -11,7 +11,8 @@ select tests.make_world();
 select tests.create_user('70000000-0000-4000-8000-000000000001', 'parent', 'pendingparent');
 select tests.create_user('70000000-0000-4000-8000-000000000002', 'teacher', 'pendingteacher');
 select tests.create_user('70000000-0000-4000-8000-000000000003', 'editor', 'sureeditor');
-update auth.users set email_confirmed_at = now() where id = '70000000-0000-4000-8000-000000000003';
+update auth.users set email_confirmed_at = null
+where id in ('70000000-0000-4000-8000-000000000001', '70000000-0000-4000-8000-000000000002');
 
 select has_function('public', 'invite_target', array['text'], 'invite_target(text) exists');
 select ok(

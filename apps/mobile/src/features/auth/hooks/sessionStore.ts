@@ -4,12 +4,18 @@ import { create } from 'zustand';
 export { useSessionStore } from '@/lib/session';
 
 /** Why the app signed a person out by itself, to say on the sign-in screen. */
-export type SignOutNotice = 'kid_replaced';
+export type SignOutNotice = 'kid_replaced' | 'parent_replaced' | 'ended';
 
 interface FlowState {
-  /** The email waiting for its sign-up code. Kept in memory only. */
-  pendingEmail: string | null;
-  setPendingEmail: (email: string | null) => void;
+  /**
+   * The email waiting for its sign-up code, with the password typed for it, which is set again once
+   * the code is right (confirmSignUp). Kept in memory only, and forgotten then.
+   */
+  pendingSignUp: { email: string; password: string } | null;
+  setPendingSignUp: (pending: { email: string; password: string } | null) => void;
+  /** The WhatsApp number typed at sign-up, verified after the email. Kept in memory only. */
+  pendingPhone: string | null;
+  setPendingPhone: (phone: string | null) => void;
   /** A kid code handed over from the parent's "Use on this phone". Kept in memory only. */
   handoverCode: string | null;
   setHandoverCode: (code: string | null) => void;
@@ -19,8 +25,10 @@ interface FlowState {
 
 /** Small state that one auth screen hands to the next. */
 export const useAuthFlowStore = create<FlowState>((set) => ({
-  pendingEmail: null,
-  setPendingEmail: (pendingEmail) => set({ pendingEmail }),
+  pendingSignUp: null,
+  setPendingSignUp: (pendingSignUp) => set({ pendingSignUp }),
+  pendingPhone: null,
+  setPendingPhone: (pendingPhone) => set({ pendingPhone }),
   handoverCode: null,
   setHandoverCode: (handoverCode) => set({ handoverCode }),
   notice: null,

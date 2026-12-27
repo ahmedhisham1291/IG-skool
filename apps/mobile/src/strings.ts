@@ -30,6 +30,8 @@ export const strings = {
     refund_closed: 'This is not possible in the app.',
     phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',
     phone_taken: 'This number already belongs to another account. Use a different number.',
+    email_taken: 'This email already belongs to another account. Use a different one.',
+    credentials_wrong: 'That number or password is not right. Check both and try again.',
     rate_limited: 'Too many tries. Wait a few minutes and try again.',
     captcha_failed: 'We could not check that you are not a robot. Try again.',
     feature_off: 'This is not available yet.',
@@ -101,11 +103,15 @@ export const strings = {
       kidCodeHelp:
         'Ask your parent for a code. They find it in their IG-Skool app: your name, then “Code for a new device”.',
       email: 'Email',
+      emailOrNumber: 'Email or WhatsApp number',
       password: 'Password',
       submit: 'Sign in',
       forgot: 'Forgot password',
       replaced:
         'This account was opened on another device, so this one was signed out. Ask your parent for a new code.',
+      parentReplaced: 'You were signed out because this account was opened on another device.',
+      ended:
+        'You were signed out. This happens when the account is opened on another device or its password changes.',
       noAccount: 'New here? Create a parent account',
       codeInvalid:
         "That code didn't work. Codes last 10 minutes and work once. Ask your parent for a new one.",
@@ -183,6 +189,9 @@ export const strings = {
       code: '6-digit code',
       submit: 'Verify',
       lost: 'Lost your phone? The school can reset your second step after checking who you are.',
+      lostNumber:
+        'No longer have this number? Sign out, choose “Forgot password” and take the code by email. You can then add your new number.',
+      replaceNumber: 'I no longer have this number',
       signOut: 'Sign out',
       wrong: 'That code is not right. Check it and try again.',
       expired: 'That code has expired. Send a new one.',
@@ -195,15 +204,21 @@ export const strings = {
     reset: {
       title: 'Reset your password',
       subtitle: 'We send a 6-digit code to your email.',
+      subtitleChoice: 'Choose where we send your 6-digit code.',
+      channel: 'Where to send the code',
+      whatsapp: 'WhatsApp',
       email: 'Email',
       send: 'Send code',
       codeTitle: 'Choose a new password',
-      codeSubtitle: (email: string) => `Enter the code we sent to ${email}, then a new password.`,
+      codeSubtitle: (to: string) => `Enter the code we sent to ${to}, then a new password.`,
       code: 'Code from the email',
+      codeWhatsapp: 'Code from WhatsApp',
       password: 'New password',
       submit: 'Save new password',
       done: 'Password changed. Other devices are signed out.',
       sentNeutral: 'If that email has an account, a code is on its way.',
+      sentNeutralWhatsapp: 'If that number has an account, a code is on its way.',
+      doneSignIn: 'Password changed. Sign in with your new password.',
     },
     emailNotConfirmed: 'Confirm your email first. We sent you a 6-digit code.',
     captcha: {
@@ -217,6 +232,8 @@ export const strings = {
     },
     validation: {
       email: 'Enter an email address, like name@example.com.',
+      emailOrNumber:
+        'Enter your email, or your WhatsApp number with its country code, like +20 100 123 4567.',
       kidCode: 'Enter all 8 digits of the code.',
       passwordRequired: 'Enter your password.',
       code: 'Enter all 6 digits.',
@@ -818,10 +835,12 @@ export const strings = {
     profile: 'Profile',
     security: 'Security',
     /** WhatsApp is named only while it is offered or the parent still has a number (W170). */
-    securityHint: (whatsapp: boolean) =>
-      whatsapp
-        ? 'Password, WhatsApp number and authenticator app'
-        : 'Password and authenticator app',
+    securityHint: (whatsapp: boolean, secondStep: boolean) =>
+      !secondStep
+        ? 'Your password and where you are signed in'
+        : whatsapp
+          ? 'Password, WhatsApp number and authenticator app'
+          : 'Password and authenticator app',
     children: 'Children',
     notifications: 'Notifications',
     legal: 'Legal',
@@ -832,11 +851,13 @@ export const strings = {
     delete: {
       title: 'Delete family account',
       subtitle: 'This deletes your account and every child in it.',
-      points: (whatsapp: boolean) => [
+      points: (whatsapp: boolean, secondStep: boolean) => [
         'Every child’s sign-in, progress, answers and grades',
         whatsapp
           ? 'Your sign-in, WhatsApp number and notification settings'
-          : 'Your sign-in, second step and notification settings',
+          : secondStep
+            ? 'Your sign-in, second step and notification settings'
+            : 'Your sign-in and notification settings',
       ],
       lose: 'What is deleted',
       cannotUndo: 'This cannot be undone. Nothing can be recovered afterwards.',
@@ -866,6 +887,10 @@ export const strings = {
       kid_signed_in: 'New device',
       kid_added: 'Child added',
       kid_code_made: 'Sign-in code',
+      password_changed: 'Your account',
+      number_changed: 'Your account',
+      email_changed: 'Your account',
+      new_device: 'Your account',
     },
     push: {
       askTitle: 'Turn on notifications',
@@ -894,6 +919,7 @@ export const strings = {
   security: {
     title: 'Security',
     subtitle: 'Your password, your second step and where you are signed in.',
+    subtitlePassword: 'Your password and where you are signed in.',
     cancel: 'Cancel',
     currentWrong: 'Your current password is not right. Check it and try again.',
     reauthenticate: 'For safety, sign out and sign in again, then change your password.',
@@ -904,6 +930,21 @@ export const strings = {
       next: 'New password',
       submit: 'Change password',
       saved: 'Password changed. You are signed out on every other device.',
+    },
+    email: {
+      title: 'Email',
+      body: 'Where we send reset codes and news about your account.',
+      change: 'Change email address',
+      changeTitle: 'Change your email',
+      changeBody:
+        'We send a 6-digit code to the new address. Your old one stays until you enter it.',
+      next: 'New email',
+      send: 'Send code',
+      codeBody: (email: string) => `We sent a 6-digit code to ${email}.`,
+      code: 'Code from the email',
+      submit: 'Change email',
+      same: 'This is already your email.',
+      saved: 'Email changed. You are signed out on every other device.',
     },
     methods: {
       title: 'Second step',

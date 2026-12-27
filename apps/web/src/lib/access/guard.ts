@@ -47,6 +47,9 @@ async function readSession(
     hasSecondStep: access?.has_second_step === true,
     role,
     idleExpired: access?.idle_expired === true,
+    // Only a clear "no" lets a parent go without one.
+    secondStepRequired: access?.second_step_required !== false,
+    replaced: access?.replaced === true,
   };
 }
 

@@ -8,6 +8,11 @@
  */
 export const FEATURE_DEFAULTS = {
   whatsapp_codes: false,
+  /**
+   * The second step of parents (docs/adr/0132). Off for the launch: a parent signs in with email
+   * and password only. A missing row reads as on, so losing it never opens an account.
+   */
+  parent_second_step: true,
   /** Teachers and classes (docs/adr/0124): off hides every entry point, and the server refuses. */
   teachers: false,
   /** Parents an admin invites (docs/adr/0130): on once the website's parent area is open. */

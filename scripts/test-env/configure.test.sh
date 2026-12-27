@@ -26,7 +26,7 @@ wanted='disable_signup=false external_email_enabled=true mailer_autoconfirm=fals
   mfa_totp_enroll_enabled=false mfa_totp_verify_enabled=false
   mfa_phone_enroll_enabled=false mfa_phone_verify_enabled=false'
 test_out=$out
-prod_out=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 CONFIRM=production \
+prod_out=$(env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY DRY_RUN=1 CONFIRM=production TURNSTILE_SECRET_KEY='a spaced phrase' \
   PANEL_URL=https://ig-skool.vercel.app bash scripts/prod-env/configure.sh 2>&1) || true
 for environment in test prod; do
   if [ "$environment" = test ]; then out=$test_out; else out=$prod_out; fi
@@ -35,5 +35,14 @@ for environment in test prod; do
     if grep -qxF -- "$setting" <<<"$sent"; then echo "ok - $environment sends $setting"
     else echo "not ok - $environment sends $setting"; failures=$((failures + 1)); fi
   done
+done
+# Account recovery (docs/adr/0131) rests on these two: with either one wrong, a password alone would
+# be enough to take an account. Checked by themselves, whatever becomes of the list above.
+for environment in test prod; do
+  if [ "$environment" = test ]; then out=$test_out; else out=$prod_out; fi
+  if sed -n 's/^dry-run body: //p' <<<"$out" | grep -F '"site_url"' | jq -se 'length > 0 and
+    all(.[]; .mailer_secure_email_change_enabled == true and .external_phone_enabled == false)' >/dev/null
+  then echo "ok - $environment keeps secure email change on and the phone provider off"
+  else echo "not ok - $environment keeps secure email change on and the phone provider off"; failures=$((failures + 1)); fi
 done
 [ "$failures" = 0 ] || { echo "$failures check(s) failed"; exit 1; }

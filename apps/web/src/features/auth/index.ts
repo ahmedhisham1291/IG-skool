@@ -16,6 +16,12 @@ export {
 export { confirmEmailLink } from './api/confirm';
 export { requestPasswordReset, verifyResetCode } from './api/reset';
 export { confirmEmailCode, resendEmailCode, signUp } from './api/sign-up';
+export {
+  finishPhoneReset,
+  requestPhoneReset,
+  signInByNumber,
+  verifyPhoneReset,
+} from './api/recovery';
 export { readEmailLink } from './model/email-link';
 export {
   areParentsWelcome,
@@ -25,6 +31,7 @@ export {
   getTurnstileSiteKey,
   getVerifyContext,
   isSignInConfigured,
+  isWhatsappOffered,
 } from './api/queries';
 export { IdleGuard, IdleWarning } from './components/idle-guard';
 export { SignOutButton } from './components/sign-out-button';

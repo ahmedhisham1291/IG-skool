@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { logger } from '@/lib/logger';
 import type { SessionEvent } from '../api/auth';
 import { authKeys } from '../api/keys';
-import { useSessionStore } from '../hooks/sessionStore';
+import { useAuthFlowStore, useSessionStore } from '../hooks/sessionStore';
 import { useSessionSync } from '../hooks/useSessionSync';
 import type { SessionInfo } from '../model/types';
 
@@ -15,9 +15,11 @@ type Listener = (event: SessionEvent, session: SessionInfo | null) => void;
 const mockGetSession = jest.fn<Promise<SessionInfo | null>, []>();
 const mockUnsubscribe = jest.fn();
 const mockListeners: Listener[] = [];
+const mockIsSigningOut = jest.fn<boolean, []>();
 
 jest.mock('../api/auth', () => ({
   getSession: () => mockGetSession(),
+  isSigningOut: () => mockIsSigningOut(),
   onSessionChange: (listener: Listener) => {
     mockListeners.push(listener);
     return mockUnsubscribe;
@@ -47,6 +49,8 @@ beforeEach(() => {
   queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   useSessionStore.setState({ session: null });
   mockGetSession.mockResolvedValue(KID);
+  mockIsSigningOut.mockReturnValue(false);
+  useAuthFlowStore.setState({ notice: null });
 });
 
 describe('useSessionSync', () => {
@@ -86,6 +90,16 @@ describe('useSessionSync', () => {
     emit('SIGNED_OUT', null);
     expect(useSessionStore.getState().session).toBeNull();
     expect(queryClient.getQueryData(['learn', 'outline'])).toBeUndefined();
+  });
+
+  it('says so when the session ended without a sign-out here, and only then', async () => {
+    await start();
+    mockIsSigningOut.mockReturnValue(true);
+    emit('SIGNED_OUT', null);
+    expect(useAuthFlowStore.getState().notice).toBeNull();
+    mockIsSigningOut.mockReturnValue(false);
+    emit('SIGNED_OUT', null);
+    expect(useAuthFlowStore.getState().notice).toBe('ended');
   });
 
   it('reads the failed screens again once the token is renewed, and only those', async () => {

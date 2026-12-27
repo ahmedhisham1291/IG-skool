@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { KeyRound, LogOut, MessageCircle, Smartphone } from 'lucide-react-native';
+import { KeyRound, LogOut, Mail, MessageCircle, Smartphone } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
@@ -47,6 +47,8 @@ type Confirm = null | 'everywhere' | Method;
 
 export interface SecurityViewProps {
   methods: MethodsState;
+  /** False for a parent while parents have no second step (docs/adr/0132): nothing names one. */
+  secondStep?: boolean;
   whatsappOn: boolean;
   /** The authenticator app is offered by the server (SECOND_STEP_KEY is set); default on. */
   totpOn?: boolean;
@@ -56,6 +58,8 @@ export interface SecurityViewProps {
   passwordError: string | null;
   passwordSaved: boolean;
   onAddTotp: () => void;
+  /** Offered to parents while WhatsApp is (docs/adr/0131). */
+  onChangeEmail?: () => void;
   onWhatsapp: () => void;
   onRemove: (method: Method, done: () => void) => void;
   removing: boolean;
@@ -168,12 +172,27 @@ function MethodsSection(props: SecurityViewProps & { onAskRemove: (m: Method) =>
 
 export function SecurityView(props: SecurityViewProps) {
   const words = strings.security;
+  const secondStep = props.secondStep !== false;
   const [confirm, setConfirm] = useState<Confirm>(props.initialConfirm ?? null);
   const removing = confirm && confirm !== 'everywhere' ? confirm : null;
   return (
-    <Screen testID="security" title={words.title} subtitle={words.subtitle} onBack={props.onBack}>
+    <Screen
+      testID="security"
+      title={words.title}
+      subtitle={secondStep ? words.subtitle : words.subtitlePassword}
+      onBack={props.onBack}
+    >
       <PasswordSection {...props} />
-      <MethodsSection {...props} onAskRemove={setConfirm} />
+      {props.onChangeEmail ? (
+        <View style={styles.section}>
+          <Text variant="heading">{words.email.title}</Text>
+          <Text variant="body" tone="textMuted">
+            {words.email.body}
+          </Text>
+          <Row icon={Mail} title={words.email.change} onPress={props.onChangeEmail} last />
+        </View>
+      ) : null}
+      {secondStep ? <MethodsSection {...props} onAskRemove={setConfirm} /> : null}
       <View style={styles.section}>
         <Text variant="heading">{words.sessions.title}</Text>
         <Text variant="body" tone="textMuted">
@@ -245,6 +264,7 @@ export function SecurityScreen() {
   return (
     <SecurityView
       methods={state}
+      secondStep={gate.status !== 'signedIn' || gate.secondStep.required}
       whatsappOn={whatsappOn}
       totpOn={totpOn}
       context={{ firstName: displayName ?? undefined }}
@@ -252,6 +272,11 @@ export function SecurityScreen() {
       changing={change.isPending}
       passwordError={change.error ? authMessage(change.error) : null}
       passwordSaved={change.isSuccess}
+      onChangeEmail={
+        whatsappOn && gate.status === 'signedIn' && gate.role === 'parent'
+          ? () => router.push(SECURITY_ROUTES.email)
+          : undefined
+      }
       onAddTotp={() => router.push(SECURITY_ROUTES.addAuthenticator)}
       onWhatsapp={() => router.push(SECURITY_ROUTES.whatsapp)}
       onRemove={(method, done) => remove.mutate(method.kind, { onSuccess: done })}

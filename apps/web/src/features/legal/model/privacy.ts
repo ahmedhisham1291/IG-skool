@@ -69,6 +69,9 @@ export const privacyPolicy: LegalDocument = {
           'From everyone, technical data that any online service handles: when the app or the panel talks to our servers, they receive the IP address and the type of app or browser (the user agent). We keep them with each signed-in session, so that you can stay signed in and sign other devices out, and in a security log of sign-ins. We also count requests per account, per phone and per IP address, to stop people guessing codes and passwords.',
         ),
         p(
+          'When a parent signs in on our website, we keep a cookie in that browser with a random identifier, for a year. It names nobody and is not used to follow anyone: it lets us tell the parent when somebody signs in to their account from a new browser. We store it only in a scrambled form.',
+        ),
+        p(
           'If something fails on our servers, in the web panel, or in the phone app while an adult is signed in, an error report goes to our error-report service (Sentry). A report holds the name of the error, a short error code, the app version and the role of the signed-in person (for example "parent"). It holds no names, usernames, email addresses, account identifiers or messages. Like any online service, Sentry sees the IP address the report comes from. The phone app sends no error reports while a child is signed in.',
         ),
         p(

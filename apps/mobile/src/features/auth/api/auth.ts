@@ -57,10 +57,6 @@ export async function signUpParent(
   unwrap(await client().auth.signUp({ email, password, options: { captchaToken } }));
 }
 
-export async function verifyEmailCode(email: string, code: string): Promise<void> {
-  unwrap(await client().auth.verifyOtp({ email, token: code, type: 'email' }));
-}
-
 export async function resendEmailCode(email: string, captchaToken?: string): Promise<void> {
   check(await client().auth.resend({ type: 'signup', email, options: { captchaToken } }));
 }
@@ -70,16 +66,46 @@ export async function sendResetCode(email: string, captchaToken?: string): Promi
   check(await client().auth.resetPasswordForEmail(email, { captchaToken }));
 }
 
-/** A reset whose code was right and whose new password was refused: the code is spent by then. */
-let provenReset: { email: string; code: string; client: AppSupabaseClient } | null = null;
+type CodeType = 'email' | 'recovery';
 
-async function proveReset(email: string, code: string): Promise<AppSupabaseClient> {
-  if (provenReset?.email === email && provenReset.code === code) return provenReset.client;
+/** A right code whose password was then refused or not set: the code is spent by then. */
+let proven: { type: CodeType; email: string; code: string; client: AppSupabaseClient } | null =
+  null;
+
+async function prove(type: CodeType, email: string, code: string): Promise<AppSupabaseClient> {
+  if (proven?.type === type && proven.email === email && proven.code === code) return proven.client;
   const fresh = oneTimeClient();
   if (!fresh) throw new AppError('not_configured', 'supabase is not configured');
-  unwrap(await fresh.auth.verifyOtp({ email, token: code, type: 'recovery' }));
-  provenReset = { email, code, client: fresh };
+  unwrap(await fresh.auth.verifyOtp({ email, token: code, type }));
+  proven = { type, email, code, client: fresh };
   return fresh;
+}
+
+/** Signs every other session out and signs in here with the session that has just proved itself. */
+async function enterWith(own: AppSupabaseClient): Promise<void> {
+  proven = null;
+  check(await own.auth.signOut({ scope: 'others' }));
+  const { session } = unwrap(await own.auth.getSession());
+  if (!session) throw new AppError('unauthenticated', 'no session after the code');
+  unwrap(
+    await client().auth.setSession({
+      access_token: session.access_token,
+      refresh_token: session.refresh_token,
+    }),
+  );
+}
+
+/**
+ * The code from the sign-up email, with the password the parent has just typed. The server ends
+ * every password typed before the address was confirmed, because anybody can sign up with somebody
+ * else's (docs/adr/0132): so the account gets its password here, before this phone is signed in.
+ */
+export async function confirmSignUp(email: string, code: string, password: string): Promise<void> {
+  const own = await prove('email', email, code);
+  const { error } = await own.auth.updateUser({ password });
+  // A second try after only the sign-out of the others failed.
+  if (error && error.code !== 'same_password') throw toAuthError(error);
+  await enterWith(own);
 }
 
 /**
@@ -88,18 +114,9 @@ async function proveReset(email: string, code: string): Promise<AppSupabaseClien
  * with the same code.
  */
 export async function resetPassword(email: string, code: string, password: string): Promise<void> {
-  const proven = await proveReset(email, code);
-  unwrap(await proven.auth.updateUser({ password }));
-  provenReset = null;
-  check(await proven.auth.signOut({ scope: 'others' }));
-  const { session } = unwrap(await proven.auth.getSession());
-  if (!session) throw new AppError('unauthenticated', 'no session after the reset');
-  unwrap(
-    await client().auth.setSession({
-      access_token: session.access_token,
-      refresh_token: session.refresh_token,
-    }),
-  );
+  const own = await prove('recovery', email, code);
+  unwrap(await own.auth.updateUser({ password }));
+  await enterWith(own);
 }
 
 /** A new password: Auth checks the current one; every other session then ends. */
@@ -109,13 +126,32 @@ export async function changePassword(current: string, password: string): Promise
   check(await auth.signOut({ scope: 'others' }));
 }
 
+/** Sign-outs this app is doing itself; one that comes at any other time was done by the server. */
+let signingOut = 0;
+export function isSigningOut(): boolean {
+  return signingOut > 0;
+}
+
+async function leaving(work: () => Promise<void>): Promise<void> {
+  signingOut += 1;
+  try {
+    await work();
+  } finally {
+    signingOut -= 1;
+  }
+}
+
 /** Ends every session of this person, this device's included. */
 export async function signOutEverywhere(): Promise<void> {
-  await runBeforeSignOut();
-  check(await client().auth.signOut({ scope: 'global' }));
+  await leaving(async () => {
+    await runBeforeSignOut();
+    check(await client().auth.signOut({ scope: 'global' }));
+  });
 }
 
 export async function signOut(): Promise<void> {
-  await runBeforeSignOut();
-  check(await client().auth.signOut({ scope: 'local' }));
+  await leaving(async () => {
+    await runBeforeSignOut();
+    check(await client().auth.signOut({ scope: 'local' }));
+  });
 }

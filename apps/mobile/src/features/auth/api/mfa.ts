@@ -3,6 +3,8 @@
 // two-step-verify checks a code at sign-in and records the session as strong.
 import {
   AppError,
+  parentSessionRequest,
+  parentSessionResponse,
   twoStepAppRequest,
   twoStepAppResponse,
   twoStepStateResponse,
@@ -15,6 +17,7 @@ import {
   type TwoStepWhatsappRequest,
 } from '@ig-skool/shared';
 import type { z } from 'zod';
+import { getDeviceId } from '@/lib/deviceId';
 import { callFunction } from '@/lib/functions';
 import type { Method } from '../model/security';
 import type { SecondStep } from '../model/types';
@@ -27,17 +30,41 @@ function parser<S extends z.ZodType>(schema: S, name: string) {
   };
 }
 
-export async function fetchSecondStep(): Promise<SecondStep> {
-  const state = await callFunction(
+function fetchState() {
+  return callFunction(
     'two-step-state',
     {},
     { parse: parser(twoStepStateResponse, 'two-step-state') },
   );
+}
+
+/** Makes this the parent's one session: the older one, on a phone or on the website, ends. */
+async function claimSession(): Promise<void> {
+  const body = parentSessionRequest.parse({ device_id: await getDeviceId(), platform: 'app' });
+  await callFunction('parent-session', body, {
+    parse: parser(parentSessionResponse, 'parent-session'),
+  });
+}
+
+/**
+ * Where this session stands. Every way in ends here (password, email code, second step, reset),
+ * so this is where a parent's proven session becomes the parent's one session (docs/adr/0132).
+ */
+export async function fetchSecondStep(): Promise<SecondStep> {
+  let state = await fetchState();
+  if (state.can_claim) {
+    await claimSession();
+    state = await fetchState();
+  }
+  // Nothing could be asked of this person, so there is no screen to send them to.
+  if (!state.strong && !state.second_step_required) throw new AppError('weak_session');
   return {
     strong: state.strong,
+    required: state.second_step_required,
     hasPhone: state.methods.whatsapp !== null,
     hasTotp: state.methods.totp,
     maskedPhone: state.methods.whatsapp?.masked ?? null,
+    canReplaceNumber: state.can_replace_number,
     whatsappAvailable: state.whatsapp_available,
     totpAvailable: state.totp_available,
   };

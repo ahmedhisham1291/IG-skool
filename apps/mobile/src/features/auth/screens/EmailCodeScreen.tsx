@@ -1,5 +1,5 @@
 import { Redirect, useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Notice, Screen, space, toast } from '@/ui';
@@ -58,17 +58,21 @@ export function EmailCodeView(props: EmailCodeViewProps) {
 
 export function EmailCodeScreen() {
   const router = useRouter();
-  const email = useAuthFlowStore((s) => s.pendingEmail);
+  const pending = useAuthFlowStore((s) => s.pendingSignUp);
+  const setPending = useAuthFlowStore((s) => s.setPendingSignUp);
   const verify = useVerifyEmail();
   const resend = useResendEmail();
   const cooldown = useCooldown(true);
   const captcha = useCaptcha();
-  if (!email) return <Redirect href={ROUTES.signUp} />;
+  // The password is needed on this screen only.
+  useEffect(() => () => setPending(null), [setPending]);
+  if (!pending) return <Redirect href={ROUTES.signUp} />;
+  const { email } = pending;
   const error = verify.error ?? resend.error;
   return (
     <EmailCodeView
       email={email}
-      onSubmit={(code) => verify.mutate({ email, code })}
+      onSubmit={(code) => verify.mutate({ ...pending, code })}
       submitting={verify.isPending}
       error={error ? authMessage(error) : null}
       onResend={() =>

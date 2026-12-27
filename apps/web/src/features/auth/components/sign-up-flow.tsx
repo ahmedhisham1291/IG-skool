@@ -19,9 +19,10 @@ export interface SignUpActions {
 
 /**
  * `form`: a new account. `email`: an account whose email was never confirmed asks for a new code.
- * `code`: the code from the email.
+ * `code`: the code from the email. The password of the form goes with it and is never stored.
  */
-export type SignUpStep = { step: 'form' } | { step: 'email' } | { step: 'code'; email: string };
+export type SignUpStep =
+  { step: 'form' } | { step: 'email' } | { step: 'code'; email: string; password?: string };
 
 interface SignUpFlowProps {
   actions: SignUpActions;
@@ -29,6 +30,7 @@ interface SignUpFlowProps {
   configured: boolean;
   siteKey: string | null;
   signInHref: string;
+  whatsappOn?: boolean;
   initial?: SignUpStep;
   /** For the gallery: the page after a failed try. */
   initialFailure?: AuthFailure;
@@ -39,13 +41,14 @@ function SignUpFlow({
   configured,
   siteKey,
   signInHref,
+  whatsappOn,
   initial,
   initialFailure,
 }: SignUpFlowProps) {
   const t = strings.auth.signUp;
   const code = strings.auth.emailCode;
   const [state, setState] = useState<SignUpStep>(initial ?? { step: 'form' });
-  const onSent = (email: string) => setState({ step: 'code', email });
+  const onSent = (email: string, password?: string) => setState({ step: 'code', email, password });
   const shared = { siteKey, onSent, initialFailure };
 
   return (
@@ -53,6 +56,7 @@ function SignUpFlow({
       {state.step === 'code' ? (
         <EmailCodeStep
           email={state.email}
+          password={state.password}
           confirm={actions.confirm}
           resend={actions.resend}
           siteKey={siteKey}
@@ -77,7 +81,7 @@ function SignUpFlow({
               {...shared}
             />
           ) : (
-            <SignUpForm action={actions.signUp} {...shared} />
+            <SignUpForm action={actions.signUp} whatsappOn={whatsappOn} {...shared} />
           )}
         </>
       )}

@@ -35,6 +35,8 @@ export const strings = {
     refund_closed: 'A refund is possible within 14 days of a first payment or a yearly renewal.',
     phone_unsupported: 'We cannot send WhatsApp codes to this country yet. Try another number.',
     phone_taken: 'This number already belongs to another account. Use a different number.',
+    email_taken: 'This email already belongs to another account. Use a different one.',
+    credentials_wrong: 'That number or password is not right. Check both and try again.',
     rate_limited: 'Too many tries. Wait a few minutes and try again.',
     captcha_failed: 'We could not check that you are not a robot. Try again.',
     feature_off: 'This is not available yet.',
@@ -93,6 +95,7 @@ export const strings = {
       title: 'Sign in',
       body: 'Use the email and password of your account.',
       email: 'Email',
+      emailOrNumber: 'Email or WhatsApp number',
       password: 'Password',
       submit: 'Sign in',
       help: 'Invited to the team? Open the invitation email an admin sent you.',
@@ -135,6 +138,7 @@ export const strings = {
       idle: 'You were signed out after 30 minutes without activity. Sign in to continue.',
       signed_out: 'You are signed out.',
       refused: 'This account cannot sign in here. Students use the IG-Skool app on their phone.',
+      replaced: 'You were signed out because this account was opened on another device.',
       link_invalid:
         'That link has expired or was already used. Choose "Forgot password?" to get a code by email.',
       parents_closed:
@@ -155,6 +159,9 @@ export const strings = {
       useWhatsapp: 'Get a code on WhatsApp instead',
       signOut: 'Sign out',
       lost: `Lost your phone or authenticator app? Write to ${CONTACT_EMAIL} to reset your second step. Staff can also ask an admin.`,
+      replaceNumber: 'I no longer have this number',
+      lostNumber:
+        'No longer have this number? Sign out, choose "Forgot password?" and take the code by email. You can then add your new number.',
     },
     setup: {
       title: 'Add a second step',
@@ -196,6 +203,9 @@ export const strings = {
     confirm: {
       title: 'Your staff account',
       body: 'Continue to choose a password. You then add a second step for signing in.',
+      // The invitation of a parent (docs/adr/0130): true whether or not parents have a second step.
+      parentTitle: 'Your parent account',
+      parentBody: 'Continue to confirm your email address and choose a password.',
       submit: 'Choose a password',
       note: 'This link works once and for a limited time.',
     },
@@ -207,6 +217,12 @@ export const strings = {
       submit: 'Send code',
       captchaWait: 'Wait for the robot check to finish, then send the code.',
       codeTitle: 'Enter the code',
+      bodyChoice: 'Choose where we send your 6-digit code.',
+      channel: 'Where to send the code',
+      channels: { email: 'Email', whatsapp: 'WhatsApp' },
+      sentWhatsapp:
+        'If this number has an account, we have sent it a 6-digit code on WhatsApp. It works for 10 minutes.',
+      newPasswordBody: 'Choose a new password. You are then signed out everywhere.',
       sent: 'If this address has an account, we have emailed it a 6-digit code. It works for 10 minutes.',
       codeSubmit: 'Continue',
       again: 'Send a new code',
@@ -215,6 +231,8 @@ export const strings = {
     validation: {
       emailRequired: 'Enter your email.',
       emailInvalid: 'Enter an email like name@school.com.',
+      identifierInvalid:
+        'Enter your email, or your WhatsApp number with its country code, like +20 100 123 4567.',
       passwordRequired: 'Enter your password.',
       codeLength: 'Enter all 6 digits.',
       phoneInvalid: 'Enter the number with its country code, like +20 100 123 4567.',
@@ -229,6 +247,7 @@ export const strings = {
     },
     failures: {
       invalid_credentials: 'That email and password do not match. Check them and try again.',
+      number_or_password: 'That number or password is not right. Check both and try again.',
       email_invalid: 'Enter an email like name@school.com.',
       no_web_access:
         'This account cannot sign in here. Students use the IG-Skool app on their phone.',
@@ -1303,7 +1322,7 @@ export const strings = {
     inviteParent: {
       open: 'Invite a parent',
       title: 'Invite a parent',
-      body: 'The account is ready at once, so you can add children to it. We email them a link to choose their own password, and they set up their second step at the first sign-in.',
+      body: 'The account is ready at once, so you can add children to it. We email them a link. Opening it confirms their address, and they choose their own password there. Nobody else sees it.',
       nameHint: 'Shown to them in the app and to you here.',
       failures: {
         conflict:
@@ -1551,6 +1570,10 @@ export const strings = {
         whatsapp_codes: {
           label: 'WhatsApp codes',
           hint: 'When off, WhatsApp codes are not offered as the second sign-in step.',
+        },
+        parent_second_step: {
+          label: 'Second step for parents',
+          hint: 'When off, parents sign in with email and password only. Turn it on together with WhatsApp codes.',
         },
         attachments: {
           label: 'Files',
@@ -1900,6 +1923,8 @@ export const strings = {
       'plan-free': 'Plan, free for now',
       'plan-closed': 'Plan, payments not open',
       'reset-email': 'Forgot password, the address',
+      'reset-whatsapp': 'Forgot password, code by WhatsApp',
+      'sign-in-number': 'Sign in by email or WhatsApp number',
       'reset-code': 'Forgot password, the code',
       'reset-code-wrong': 'Forgot password, wrong code',
       'panel-admin': 'Panel, admin placeholder',

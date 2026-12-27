@@ -4,7 +4,7 @@
 // httpOnly and no token ever reaches the browser. Every input is parsed again here; the
 // browser's checks are only for comfort.
 
-import { ROUTES, destinationAfterSignIn, safeNextPath, withNext } from '@/lib/access';
+import { ROUTES, destinationAfterSignIn } from '@/lib/access';
 import { redirect } from 'next/navigation';
 
 import {
@@ -27,7 +27,9 @@ import {
   type VerifyInput,
 } from '../model/schemas';
 import { withNotice } from '../model/notices';
+import { afterFirstStep, enterAsParent, missesRobotCheck, onward } from './first-step';
 import { authClient } from './server-client';
+import { forgetSignUpPhone } from './sign-up-phone';
 import { webRole } from './web-role';
 import {
   appStart,
@@ -40,14 +42,18 @@ import {
 
 const client = authClient;
 
-/** Step one: email and password. Sends the user on to the code, or to enrol a second step. */
+/**
+ * Step one by email: Auth checks the robot pass and the password. The way by WhatsApp number is an
+ * action of its own (signInByNumber), so no value sent here chooses which checks run.
+ */
 export async function signIn(input: SignInInput): Promise<AuthResult> {
   const parsed = signInSchema.safeParse(input);
   if (!parsed.success) return fail('invalid_credentials');
+  const { email, password, next, captchaToken } = parsed.data;
+  if (missesRobotCheck(captchaToken)) return fail('captcha_failed');
   const supabase = await client();
   if (!supabase) return fail('not_configured');
 
-  const { email, password, next, captchaToken } = parsed.data;
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -56,13 +62,7 @@ export async function signIn(input: SignInInput): Promise<AuthResult> {
   // Auth says this only after the right password, so it tells a stranger nothing.
   if (error?.code === 'email_not_confirmed') return fail('email_unconfirmed');
   if (error || !data.user) return fail(error ? authFailureFrom(error) : 'internal');
-
-  if (!(await webRole(supabase, data.user.id))) {
-    await supabase.auth.signOut({ scope: 'local' });
-    return fail('no_web_access');
-  }
-  const access = await panelAccess(supabase);
-  redirect(withNext(access?.has_second_step ? ROUTES.verify : ROUTES.setup, safeNextPath(next)));
+  return afterFirstStep(supabase, data.user.id, next);
 }
 
 /** Send a sign-in code on WhatsApp to the stored number (adr 0026). */
@@ -93,6 +93,10 @@ async function verifyAndGo(input: VerifyInput, enrolment: boolean): Promise<Auth
   if (!role) {
     await supabase.auth.signOut({ scope: 'local' });
     return fail('no_web_access');
+  }
+  if (enrolment) await forgetSignUpPhone();
+  if (role === 'parent') {
+    return enterAsParent(supabase, next, enrolment ? 'two_step_on' : undefined);
   }
   const destination = destinationAfterSignIn(role, next);
   redirect(enrolment ? withNotice(destination, 'two_step_on') : destination);
@@ -151,8 +155,11 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
   if (!parsed.success) return fail('weak_password');
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
-  if (error) return fail(authFailureFrom(error));
-  await supabase.auth.signOut({ scope: 'others' });
+  // The same one again is a second try after only the sign-out below failed.
+  if (error && error.code !== 'same_password') return fail(authFailureFrom(error));
+  // A password is only this person's own once every other session has ended.
+  const others = await supabase.auth.signOut({ scope: 'others' });
+  if (others.error) return fail(authFailureFrom(others.error));
 
   const access = await panelAccess(supabase);
   if (access?.strong) {
@@ -163,7 +170,7 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
         : `${ROUTES.signIn}?reason=password_saved`,
     );
   }
-  redirect(access?.has_second_step ? ROUTES.verify : ROUTES.setup);
+  return onward(supabase, null, 'password_saved');
 }
 
 /**
@@ -173,6 +180,7 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
 export async function signOut(reason?: unknown): Promise<void> {
   const supabase = await client();
   if (supabase) await supabase.auth.signOut({ scope: 'local' });
+  await forgetSignUpPhone();
   redirect(`${ROUTES.signIn}?reason=${reason === 'idle' ? 'idle' : 'signed_out'}`);
 }
 

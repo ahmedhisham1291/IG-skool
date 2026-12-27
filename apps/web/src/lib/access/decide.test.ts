@@ -6,6 +6,8 @@ const staff = (over: Partial<SessionState> = {}): SessionState => ({
   hasSecondStep: true,
   role: 'admin',
   idleExpired: false,
+  secondStepRequired: true,
+  replaced: false,
   ...over,
 });
 
@@ -187,6 +189,29 @@ describe('decideAccess for a parent (docs/adr/0122)', () => {
     expect(decideAccess(`/family/${kid}`, '', staff({ role: 'editor' }))).toMatchObject({
       to: '/admin/content',
     });
+  });
+
+  it('has no second step to ask for at launch (docs/adr/0132)', () => {
+    const launch = parent({ secondStepRequired: false, hasSecondStep: false });
+    expect(decideAccess('/family', '', launch)).toEqual({ kind: 'allow' });
+    expect(decideAccess('/sign-in/setup', '', launch)).toMatchObject({ to: '/family' });
+    // A session that never became the one session signs in again; a reset sets its password first.
+    const unclaimed = { ...launch, strong: false };
+    for (const path of ['/family', '/sign-in/setup', '/sign-in/verify', '/sign-in']) {
+      expect(decideAccess(path, '', unclaimed)).toMatchObject({ to: '/sign-in', signOut: true });
+    }
+    expect(decideAccess('/set-password', '', unclaimed)).toEqual({ kind: 'allow' });
+  });
+
+  it('signs a replaced session out and says why, on every page', () => {
+    const replaced = parent({ strong: false, replaced: true, secondStepRequired: false });
+    for (const path of ['/family', '/sign-in/setup', '/set-password', '/']) {
+      expect(decideAccess(path, '', replaced)).toEqual({
+        kind: 'redirect',
+        to: '/sign-in?reason=replaced',
+        signOut: true,
+      });
+    }
   });
 
   it('asks for the second step first, and to add one when there is none', () => {

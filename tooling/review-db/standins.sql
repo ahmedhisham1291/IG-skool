@@ -30,7 +30,7 @@ create schema if not exists auth;
 create table if not exists auth.users (
   id uuid primary key default gen_random_uuid(),
   instance_id uuid, aud text, role text, email text, encrypted_password text, phone text,
-  email_confirmed_at timestamptz, last_sign_in_at timestamptz, banned_until timestamptz,
+  email_confirmed_at timestamptz, confirmation_sent_at timestamptz, last_sign_in_at timestamptz, banned_until timestamptz,
   invited_at timestamptz, email_change text, phone_change text, confirmation_token text, recovery_token text,
   email_change_token_new text,
   raw_app_meta_data jsonb default '{}'::jsonb, raw_user_meta_data jsonb default '{}'::jsonb,
@@ -41,6 +41,13 @@ create table if not exists auth.sessions (
   user_id uuid not null references auth.users (id) on delete cascade,
   created_at timestamptz default now(), updated_at timestamptz, not_after timestamptz,
   aal text, ip inet, user_agent text
+);
+-- How a session began (session_proved_email()).
+create table if not exists auth.mfa_amr_claims (
+  id uuid primary key default gen_random_uuid(),
+  session_id uuid not null references auth.sessions (id) on delete cascade,
+  created_at timestamptz default now(), updated_at timestamptz default now(),
+  authentication_method text not null
 );
 create table if not exists auth.audit_log_entries (
   id uuid primary key default gen_random_uuid(), payload json, created_at timestamptz default now()

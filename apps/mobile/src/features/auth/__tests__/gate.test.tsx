@@ -3,7 +3,7 @@ import { renderHook, waitFor } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import type { OwnProfile } from '../api/profile';
 import { useAuthFlowStore, useSessionStore } from '../hooks/sessionStore';
-import { useKidSessionWatch } from '../hooks/useKidSessionWatch';
+import { useReplacedWatch } from '../hooks/useReplacedWatch';
 import { useSessionGate } from '../hooks/useSessionGate';
 import { routeFor, ROUTES } from '../model/route';
 import type { SecondStep } from '../model/types';
@@ -12,6 +12,8 @@ const mockProfile = jest.fn<Promise<OwnProfile>, [string]>();
 const mockSecondStep = jest.fn<Promise<SecondStep>, []>();
 const mockKidSession = jest.fn<Promise<boolean>, []>();
 const mockSwitches = jest.fn();
+const mockReplaced = jest.fn<Promise<boolean>, []>();
+jest.mock('../api/replaced', () => ({ isSessionReplaced: () => mockReplaced() }));
 
 jest.mock('../api/profile', () => ({
   fetchOwnProfile: (id: string) => mockProfile(id),
@@ -38,6 +40,7 @@ function profile(role: OwnProfile['role']): OwnProfile {
 beforeEach(() => {
   jest.clearAllMocks();
   mockSwitches.mockResolvedValue({ whatsapp_codes: true });
+  mockReplaced.mockResolvedValue(false);
 });
 
 describe('useSessionGate', () => {
@@ -89,9 +92,11 @@ describe('useSessionGate', () => {
     mockProfile.mockResolvedValue(profile('parent'));
     mockSecondStep.mockResolvedValue({
       strong: false,
+      required: true,
       hasPhone: true,
       hasTotp: false,
       maskedPhone: '+20 ••• ••• 4821',
+      canReplaceNumber: false,
       whatsappAvailable: true,
       totpAvailable: true,
     });
@@ -106,9 +111,11 @@ describe('useSessionGate', () => {
     mockProfile.mockResolvedValue(profile('parent'));
     mockSecondStep.mockResolvedValue({
       strong: false,
+      required: true,
       hasPhone: false,
       hasTotp: false,
       maskedPhone: null,
+      canReplaceNumber: false,
       whatsappAvailable: false,
       totpAvailable: true,
     });
@@ -125,16 +132,28 @@ describe('useSessionGate', () => {
   });
 });
 
-describe('useKidSessionWatch', () => {
+describe('useReplacedWatch', () => {
   it('signs a replaced kid out of this device and says why', async () => {
     useSessionStore.setState({ ready: true, session: { userId: 'u1' } });
     useAuthFlowStore.setState({ notice: null });
     mockProfile.mockResolvedValue(profile('kid'));
     mockKidSession.mockResolvedValue(false);
     mockSignOut.mockResolvedValue();
-    await renderHook(() => useKidSessionWatch(), { wrapper });
+    await renderHook(() => useReplacedWatch(), { wrapper });
     await waitFor(() => expect(mockSignOut).toHaveBeenCalled());
     expect(useAuthFlowStore.getState().notice).toBe('kid_replaced');
+  });
+
+  it('signs a parent out when the account was opened somewhere else, and says so', async () => {
+    useSessionStore.setState({ ready: true, session: { userId: 'u1' } });
+    useAuthFlowStore.setState({ notice: null });
+    mockProfile.mockResolvedValue(profile('parent'));
+    mockSecondStep.mockRejectedValue(new Error('unauthenticated'));
+    mockReplaced.mockResolvedValue(true);
+    mockSignOut.mockResolvedValue();
+    await renderHook(() => useReplacedWatch(), { wrapper });
+    await waitFor(() => expect(mockSignOut).toHaveBeenCalled());
+    expect(useAuthFlowStore.getState().notice).toBe('parent_replaced');
   });
 
   it('leaves a registered kid and every adult signed in', async () => {
@@ -143,7 +162,7 @@ describe('useKidSessionWatch', () => {
     mockKidSession.mockResolvedValue(true);
     const { result } = await renderHook(
       () => {
-        useKidSessionWatch();
+        useReplacedWatch();
         return useSessionGate();
       },
       { wrapper },

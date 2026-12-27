@@ -11,6 +11,7 @@ interface ResetPasswordScreenProps {
   turnstileSiteKey?: string | null;
   initial?: ResetStep;
   initialFailure?: AuthFailure;
+  initialChannel?: 'email' | 'whatsapp';
 }
 
 /** "Forgot password?" from the sign-in page (review E-2): a code by email, then set-password. */
@@ -20,6 +21,7 @@ function ResetPasswordScreen({
   turnstileSiteKey,
   initial,
   initialFailure,
+  initialChannel,
 }: ResetPasswordScreenProps) {
   return (
     <AuthFrame>
@@ -30,6 +32,7 @@ function ResetPasswordScreen({
         signInHref={ROUTES.signIn}
         initial={initial}
         initialFailure={initialFailure}
+        initialChannel={initialChannel}
       />
     </AuthFrame>
   );

@@ -6,6 +6,11 @@ create extension if not exists pgtap with schema extensions;
 select plan(39);
 
 select tests.make_world();
+-- The rules of the second step, so with the one of parents on (docs/adr/0132); the session below is
+-- parent1's one session throughout, and only the verified row decides.
+update public.app_settings set value = 'true' where key = 'feature.parent_second_step';
+insert into public.parent_sessions (parent_id, device_id, session_id, platform)
+values (tests.uid('parent1'), 'test-device', '60000000-0000-4000-8000-000000000001', 'app');
 
 -- The tables: nobody but the service role -----------------------------------------------------
 

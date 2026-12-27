@@ -7,6 +7,9 @@
 
 import { ROUTES } from '@/lib/access';
 import { env } from '@/lib/env';
+import { logger } from '@/lib/logger';
+import type { ServerSupabase } from '@/lib/supabase/server';
+import { checkPassword } from '@ig-skool/shared';
 import { redirect } from 'next/navigation';
 
 import { authFailureFrom, fail, type AuthResult } from '../model/failures';
@@ -19,24 +22,30 @@ import {
   type SignUpInput,
 } from '../model/schemas';
 import { codeRequestAnswer } from './code-request';
+import { onward } from './first-step';
+import { isWhatsappOffered } from './queries';
 import { authClient } from './server-client';
-import { panelAccess } from './steps';
+import { keepSignUpPhone } from './sign-up-phone';
 import { webRole } from './web-role';
 
 /** Creates the account; Auth emails the code. A registered address gets the same answer. */
 export async function signUp(input: SignUpInput): Promise<AuthResult> {
   if (!env.parentWeb) return fail('not_configured');
-  const parsed = signUpSchema.safeParse(input);
+  // The server, not the form, says whether a number belongs to a sign-up now.
+  const parsed = signUpSchema(await isWhatsappOffered()).safeParse(input);
   if (!parsed.success) {
     const onEmail = parsed.error.issues.some((issue) => issue.path[0] === 'email');
-    return fail(onEmail ? 'email_invalid' : 'weak_password');
+    const onPhone = parsed.error.issues.some((issue) => issue.path[0] === 'phone');
+    return fail(onEmail ? 'email_invalid' : onPhone ? 'phone_invalid' : 'weak_password');
   }
-  const { email, password, captchaToken } = parsed.data;
+  const { email, phone, password, captchaToken } = parsed.data;
   if (env.turnstile && !captchaToken) return fail('captcha_failed');
   const supabase = await authClient();
   if (!supabase) return fail('not_configured');
 
   const { error } = await supabase.auth.signUp({ email, password, options: { captchaToken } });
+  // Also after an error: a cookie set for some addresses only would tell them apart.
+  if (phone) await keepSignUpPhone(phone);
   return codeRequestAnswer('Sign-up failed', error);
 }
 
@@ -55,7 +64,36 @@ export async function resendEmailCode(input: ResetRequestInput): Promise<AuthRes
   return codeRequestAnswer('A new email code failed', error);
 }
 
-/** Checks the code from the email: it starts a first-step session, and the second step follows. */
+/**
+ * Gives the account the password of the person who has just proved the email. The server has ended
+ * every password typed before (end_sign_up_password()), because anybody can sign up with somebody
+ * else's address (docs/adr/0132). True when it is set and every other session has ended.
+ */
+async function ownPassword(
+  supabase: ServerSupabase,
+  email: string,
+  password: string | undefined,
+): Promise<boolean> {
+  if (!password || !checkPassword(password, { email }).ok) return false;
+  const { error } = await supabase.auth.updateUser({ password });
+  // A second try after only the sign-out below failed.
+  if (error && error.code !== 'same_password') {
+    logger.error('The password of a new account was not set', { reason: error.code ?? 'unknown' });
+    return false;
+  }
+  const others = await supabase.auth.signOut({ scope: 'others' });
+  if (others.error) {
+    const reason = others.error.code ?? 'unknown';
+    logger.error('The other sessions of a new account did not end', { reason });
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Checks the code from the email: it starts a session. The password typed at sign-up is set again;
+ * without it (the page was left, or it could not be set) the parent chooses one before going on.
+ */
 export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResult> {
   if (!env.parentWeb) return fail('not_configured');
   const parsed = emailCodeSchema.safeParse(input);
@@ -74,6 +112,6 @@ export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResul
     await supabase.auth.signOut({ scope: 'local' });
     return fail('no_web_access');
   }
-  const access = await panelAccess(supabase);
-  redirect(access?.has_second_step ? ROUTES.verify : ROUTES.setup);
+  if (!(await ownPassword(supabase, email, parsed.data.password))) redirect(ROUTES.setPassword);
+  return onward(supabase, null);
 }
