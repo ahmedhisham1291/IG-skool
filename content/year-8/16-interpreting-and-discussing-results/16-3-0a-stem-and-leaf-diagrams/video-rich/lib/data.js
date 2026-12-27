@@ -1,74 +1,65 @@
-// Every number in the Stem-and-leaf diagrams lesson, worked out here from the raw values and
-// checked against the answers the narration says. The page stops if any result differs.
-// Runs in the browser and in Node.
+// Every number in the lesson "Stem-and-leaf diagrams: build and read", worked out here and checked
+// against what the voice says. The page stops if any result differs. Runs in the browser and in Node
+// (check-numbers.mjs).
 (function (root) {
-  // Rows of a stem-and-leaf diagram (stem = tens, leaf = units), in the order the values come
-  // (unordered) or with each row's leaves sorted (ordered).
-  function rows(values, ordered) {
-    const stems = [...new Set(values.map((v) => Math.floor(v / 10)))].sort((a, b) => a - b);
-    const all = [];
-    for (let s = stems[0]; s <= stems.at(-1); s++) all.push({ stem: s, leaves: [] });
-    for (const v of values) all[Math.floor(v / 10) - stems[0]].leaves.push(v % 10);
-    if (ordered) for (const r of all) r.leaves.sort((a, b) => a - b);
-    return all;
-  }
-  const sorted = (v) => [...v].sort((a, b) => a - b);
-  // Read every value back from the rows (stem and leaf with the key: tens and units).
-  const read = (R) => R.flatMap((r) => r.leaves.map((l) => r.stem * 10 + l));
-  function stats(values) {
-    const v = sorted(values),
-      n = v.length;
-    const count = {};
-    for (const x of v) count[x] = (count[x] || 0) + 1;
-    const top = Math.max(...Object.values(count));
-    const modes = Object.keys(count)
-      .filter((k) => count[k] === top)
-      .map(Number);
-    const median = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2;
-    return { v, n, modes, top, median, range: v.at(-1) - v[0], min: v[0], max: v.at(-1) };
-  }
-
-  // keepy-ups at the Year 8 football trial, in the order they were done; Yassir's 30 comes late
-  const trial = [23, 41, 17, 35, 28, 52, 19, 34, 26, 38, 44, 21];
-  const D = {
-    trial: { raw: trial, un: rows(trial, false), or: rows(trial, true), ...stats(trial) },
-    late: stats([...trial, 30]),
-    // battery left, %, on 20 phones at the end of the school day
-    battery: stats([8, 9, 12, 15, 15, 20, 23, 26, 27, 27, 31, 34, 34, 34, 38, 42, 45, 49, 50, 56]),
-    // class quiz scores out of 50
-    quiz: stats([18, 19, 24, 25, 25, 30, 32, 35, 35, 35, 37, 41, 43, 45]),
-    // seconds to finish a game level, 14 students
-    level: stats([45, 48, 50, 52, 52, 56, 59, 61, 63, 63, 63, 67, 70, 74]),
+  const eq = (got, want, what) => {
+    if (JSON.stringify(got) !== JSON.stringify(want))
+      throw new Error(`data: ${what}: ${JSON.stringify(got)}, the voice says ${want}`);
   };
-  D.battery.rows = rows(D.battery.v, true);
-  D.battery.under20 = D.battery.v.filter((x) => x < 20).length;
-  D.quiz.rows = rows(D.quiz.v, true);
-  D.quiz.leafFives = D.quiz.v.filter((x) => x % 10 === 5).length;
-  D.level.rows = rows(D.level.v, true);
-  D.late.rows = rows(D.late.v, true);
-
-  const bad = [];
-  const eq = (a, b, what) => {
-    if (JSON.stringify(a) !== JSON.stringify(b)) bad.push(what + ' ' + JSON.stringify(a));
+  const sort = (a) => [...a].sort((p, q) => p - q);
+  const mode = (a) => {
+    const n = (v) => a.filter((x) => x === v).length;
+    const best = Math.max(...a.map(n));
+    return [...new Set(a.filter((v) => n(v) === best))];
   };
-  const show = (R) => R.map((r) => `${r.stem}|${r.leaves.join('')}`).join(' ');
-  eq(show(D.trial.un), '1|79 2|3861 3|548 4|14 5|2', 'trial unordered');
-  eq(show(D.trial.or), '1|79 2|1368 3|458 4|14 5|2', 'trial ordered');
-  eq(read(D.trial.or), D.trial.v, 'trial read back');
-  eq([D.trial.n, D.trial.median, D.trial.range], [12, 31, 35], 'trial n, median, range');
-  eq([D.late.n, D.late.v[6], D.late.median, D.late.range], [13, 30, 30, 35], 'with Yassir');
-  eq(show(D.battery.rows), '0|89 1|255 2|03677 3|14448 4|259 5|06', 'battery rows');
+  const median = (a) => {
+    const s = sort(a),
+      h = s.length / 2;
+    return s.length % 2 ? s[Math.floor(h)] : (s[h - 1] + s[h]) / 2;
+  };
+  const range = (a) => Math.max(...a) - Math.min(...a);
+  // The leaves of every stem, in the order given.
+  const rows = (a, stems) =>
+    stems.map((s) => a.filter((v) => Math.floor(v / 10) === s).map((v) => v % 10));
+  // Keepy-ups, in the order they were played.
+  const kicks = [23, 41, 7, 32, 28, 52, 19, 38, 26, 32, 44, 21];
+  const kickStems = [0, 1, 2, 3, 4, 5];
+  const inOrder = sort(kicks);
+  eq(kicks.length, 12, 'players');
+  eq(rows(kicks, kickStems)[2], [3, 8, 6, 1], 'stem 2, not in order');
+  eq(rows(inOrder, kickStems)[2], [1, 3, 6, 8], 'stem 2, in order');
+  eq(mode(kicks), [32], 'the mode');
   eq(
-    [D.battery.n, D.battery.modes, D.battery.v[9], D.battery.v[10]],
-    [20, [34], 27, 31],
-    'battery',
+    [inOrder[5], inOrder[6], median(kicks)],
+    [28, 32, 30],
+    'the sixth, the seventh and the median',
   );
-  eq([D.battery.median, D.battery.range, D.battery.under20], [29, 48, 5], 'battery answers');
-  eq(show(D.quiz.rows), '1|89 2|455 3|025557 4|135', 'quiz rows');
-  eq([D.quiz.modes, D.quiz.top, D.quiz.leafFives], [[35], 3, 6], 'quiz mode and the leaf 5');
-  eq(show(D.level.rows), '4|58 5|02269 6|13337 7|04', 'level rows');
-  eq([D.level.n, D.level.modes, D.level.v[6], D.level.v[7]], [14, [63], 59, 61], 'level');
-  eq([D.level.median, D.level.range], [60, 29], 'level answers');
-  if (bad.length) throw new Error('data.js: wrong answers: ' + bad.join('; '));
-  root.D = D;
+  eq([Math.max(...kicks), Math.min(...kicks), range(kicks)], [52, 7, 45], 'the range');
+  eq(
+    inOrder.filter((v) => v > 30),
+    [32, 32, 38, 41, 44, 52],
+    'more than thirty',
+  );
+  // Spelling points of ten students.
+  const spell = [12, 15, 25, 25, 28, 35, 35, 35, 39, 41];
+  const spellStems = [1, 2, 3, 4];
+  eq([spell.length, spell.filter((v) => v % 10 === 5).length], [10, 6], 'ten students, six fives');
+  eq(
+    [15, 25, 35].map((v) => spell.filter((x) => x === v).length),
+    [1, 2, 3],
+    'one, two and three',
+  );
+  eq([mode(spell), spell.includes(5)], [[35], false], 'the mode is 35, nobody has 5');
+  // Typing times of fourteen students, in seconds.
+  const typing = [41, 45, 48, 50, 52, 56, 59, 61, 63, 63, 63, 70, 72, 74];
+  const typingStems = [4, 5, 6, 7];
+  eq([typing.length, mode(typing)], [14, [63]], 'fourteen students, the mode');
+  eq(
+    [typing[6], typing[7], median(typing)],
+    [59, 61, 60],
+    'the seventh, the eighth and the median',
+  );
+  eq([range(typing), typing.filter((v) => v > 60).length], [33, 7], 'range, and more than 60');
+  root.D = { kicks, kickStems, inOrder, spell, spellStems, typing, typingStems };
+  Object.assign(root.D, { rows, mode, median, range });
 })(typeof window !== 'undefined' ? window : globalThis);
