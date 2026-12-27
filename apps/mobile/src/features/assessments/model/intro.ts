@@ -1,5 +1,5 @@
 // The exam start screen: whether to resume, start, or show that no attempts are left.
-import { AppError, EXAM_GRACE_S, attemptsLeft as left, canStartAttempt } from '@ig-skool/shared';
+import { AppError, attemptsLeft as left, canStartAttempt } from '@ig-skool/shared';
 import type { ExamIntro } from './types';
 
 export interface AssessmentRow {
@@ -42,16 +42,12 @@ export function toExamIntro(assessment: AssessmentRow, attempts: AttemptRow[]): 
 export type IntroAction = 'resume' | 'start' | 'none_left';
 
 /**
- * Resume only an attempt the server will still take: one whose deadline and grace have not
- * passed by the device clock. This only chooses a button; the countdown itself runs on the
- * server's clock once start-attempt answers.
+ * An open attempt is always resumed, whatever the phone's clock says about its deadline: only the
+ * server's clock ends an attempt. The resume is sent with `resume_only`, so for one that is over
+ * the server closes it and answers `conflict`, and the intro is read again (docs/adr/0142).
  */
-export function introAction(intro: ExamIntro, deviceNowMs: number): IntroAction {
-  const open = intro.openAttempt;
-  if (open) {
-    const end = open.deadlineAt ? Date.parse(open.deadlineAt) + EXAM_GRACE_S * 1000 : Infinity;
-    if (deviceNowMs < end) return 'resume';
-  }
+export function introAction(intro: ExamIntro): IntroAction {
+  if (intro.openAttempt) return 'resume';
   return canStartAttempt(intro.attemptsUsed, intro.maxAttempts) ? 'start' : 'none_left';
 }
 

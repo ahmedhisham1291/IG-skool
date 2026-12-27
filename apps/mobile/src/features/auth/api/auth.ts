@@ -14,6 +14,7 @@ import { runBeforeSignOut } from '@/lib/signOutTasks';
 import { keptSessionUserId, oneTimeClient, type AppSupabaseClient } from '@/lib/supabase';
 import { toAuthError, toEmailCodeError } from './authErrors';
 import { check, client, unwrap } from './client';
+import { forgetSpentCode, startSession, startSessionOnce } from './spentCode';
 
 function toInfo(session: Session | null): SessionInfo | null {
   return session ? { userId: session.user.id } : null;
@@ -97,27 +98,39 @@ async function prove(
 ): Promise<AppSupabaseClient> {
   if (proven?.purpose === purpose && proven.email === email && proven.code === code)
     return proven.client;
+  proven = null;
   const fresh = oneTimeClient();
   if (!fresh) throw new AppError('not_configured', 'supabase is not configured');
   const body = { action: 'check', purpose, email, code, ...pass(captchaToken) } as const;
-  const tokens = await callEmailCode(body, (data) => emailCodeSession.parse(data));
-  unwrap(await fresh.auth.setSession(tokens));
+  await startSessionOnce(
+    () => fresh,
+    `${purpose}:${email}:${code}`,
+    () => callEmailCode(body, (data) => emailCodeSession.parse(data)),
+  );
   proven = { purpose, email, code, client: fresh };
   return fresh;
 }
 
-/** Signs every other session out and signs in here with the session that has just proved itself. */
+/**
+ * Sets the password after a right code. The one in use already is as good: the mailbox is proven,
+ * and it is what a second try finds after only a later step of the first one failed.
+ */
+async function setPassword(own: AppSupabaseClient, password: string): Promise<void> {
+  const { error } = await own.auth.updateUser({ password });
+  if (error && error.code !== 'same_password') throw toAuthError(error);
+}
+
+/**
+ * Signs every other session out and signs in here with the session that has just proved itself.
+ * The proof is kept until that is done, so a press after a lost connection goes on from it.
+ */
 async function enterWith(own: AppSupabaseClient): Promise<void> {
-  proven = null;
   check(await own.auth.signOut({ scope: 'others' }));
   const { session } = unwrap(await own.auth.getSession());
   if (!session) throw new AppError('unauthenticated', 'no session after the code');
-  unwrap(
-    await client().auth.setSession({
-      access_token: session.access_token,
-      refresh_token: session.refresh_token,
-    }),
-  );
+  const { access_token, refresh_token } = session;
+  await startSession(client(), { access_token, refresh_token });
+  proven = null;
 }
 
 /**
@@ -132,15 +145,13 @@ export async function confirmSignUp(
   captchaToken?: string,
 ): Promise<void> {
   const own = await prove('sign_up', email, code, captchaToken);
-  const { error } = await own.auth.updateUser({ password });
-  // A second try after only the sign-out of the others failed.
-  if (error && error.code !== 'same_password') throw toAuthError(error);
+  await setPassword(own, password);
   await enterWith(own);
 }
 
 /**
  * Checks the reset code, sets the new password, signs out every other session and signs in here.
- * Auth may refuse the password (leaked, or the one in use): the person then types another one
+ * Auth may refuse the password (leaked): the person then types another one
  * with the same code.
  */
 export async function resetPassword(
@@ -150,7 +161,7 @@ export async function resetPassword(
   captchaToken?: string,
 ): Promise<void> {
   const own = await prove('reset', email, code, captchaToken);
-  unwrap(await own.auth.updateUser({ password }));
+  await setPassword(own, password);
   await enterWith(own);
 }
 
@@ -169,6 +180,8 @@ export function isSigningOut(): boolean {
 
 async function leaving(work: () => Promise<void>): Promise<void> {
   signingOut += 1;
+  proven = null;
+  forgetSpentCode();
   try {
     await work();
   } finally {

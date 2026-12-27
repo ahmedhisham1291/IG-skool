@@ -218,12 +218,11 @@ describe('the exam start screen', () => {
     time_limit_s: 1500,
     max_attempts: 2,
   };
-  const now = Date.parse('2026-12-07T10:00:00Z');
 
   it('takes the limits from the exam row and offers a start while attempts are left', () => {
     const intro = toExamIntro(exam, []);
     expect([intro.timeLimitS, intro.maxAttempts]).toEqual([1500, 2]);
-    expect(introAction(intro, now)).toBe('start');
+    expect(introAction(intro)).toBe('start');
   });
 
   it('has no defaults of its own: a row without limits is an error', () => {
@@ -231,7 +230,7 @@ describe('the exam start screen', () => {
     expect(() => toExamIntro({ ...exam, time_limit_s: null }, [])).toThrow(AppError);
   });
 
-  it('resumes an open attempt until its deadline and grace pass', () => {
+  it('resumes an open attempt whatever its deadline: the server decides (docs/adr/0142)', () => {
     const open = {
       id: 'a',
       status: 'in_progress' as const,
@@ -239,9 +238,9 @@ describe('the exam start screen', () => {
       deadline_at: '2026-12-07T10:10:00Z',
     };
     const intro = toExamIntro(exam, [open]);
-    expect(introAction(intro, now)).toBe('resume');
-    expect(introAction(intro, Date.parse('2026-12-07T10:11:14Z'))).toBe('resume');
-    expect(introAction(intro, Date.parse('2026-12-07T10:11:16Z'))).toBe('start');
+    expect(introAction(intro)).toBe('resume');
+    const last = toExamIntro({ ...exam, max_attempts: 1 }, [open]);
+    expect(introAction(last)).toBe('resume');
   });
 
   it('shows the last result once every attempt is used', () => {
@@ -252,7 +251,7 @@ describe('the exam start screen', () => {
       deadline_at: null,
     });
     const intro = toExamIntro(exam, [closed('b'), closed('a')]);
-    expect(introAction(intro, now)).toBe('none_left');
+    expect(introAction(intro)).toBe('none_left');
     expect(intro.lastClosedAttemptId).toBe('b');
   });
 });

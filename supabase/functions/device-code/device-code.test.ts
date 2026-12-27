@@ -37,6 +37,16 @@ Deno.test('device-code: answers an 8-digit code and stores only its keyed hash',
   assert.equal(env.errors.length, 0);
 });
 
+Deno.test(
+  'device-code: says how long the code lives, for a phone whose clock is wrong',
+  async () => {
+    const env = setup();
+    const res = await call(spec, env, 'parent1:aal2', { kid_id: IDS.kid2 });
+    assert.equal(res.body.data?.expires_in_s, 600);
+    assert.equal(res.body.data?.expires_at, new Date(T0.getTime() + 10 * 60_000).toISOString());
+  },
+);
+
 Deno.test('device-code: a new code replaces the older one, which then fails', async () => {
   const env = setup();
   const first = await newCode(env);

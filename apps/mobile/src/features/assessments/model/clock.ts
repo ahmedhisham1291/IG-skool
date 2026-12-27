@@ -10,22 +10,13 @@
 // before handing in an exam whose time looks up), and hands in by itself only when the server
 // says the time is up or cannot be reached.
 
-export interface DeviceTime {
-  /** Monotonic milliseconds (performance.now()). */
-  mono: number;
-  /** Wall-clock milliseconds (Date.now()). */
-  wall: number;
-}
+import { elapsedMs, type DeviceTime } from '@/lib/deviceTime';
+
+export { deviceTime, type DeviceTime } from '@/lib/deviceTime';
 
 export interface ServerClock {
   serverAtMs: number;
   at: DeviceTime;
-}
-
-/** Ticks of the countdown come from here; tests pass their own. */
-export function deviceTime(): DeviceTime {
-  const mono = typeof performance !== 'undefined' ? performance.now() : Date.now();
-  return { mono, wall: Date.now() };
 }
 
 export function syncClock(serverNowIso: string, at: DeviceTime): ServerClock {
@@ -36,9 +27,7 @@ export function syncClock(serverNowIso: string, at: DeviceTime): ServerClock {
 
 /** The server's time now, as well as the app can know it. */
 export function serverNow(clock: ServerClock, now: DeviceTime): number {
-  const mono = now.mono - clock.at.mono;
-  const wall = now.wall - clock.at.wall;
-  return clock.serverAtMs + Math.max(mono, wall, 0);
+  return clock.serverAtMs + elapsedMs(clock.at, now);
 }
 
 /**

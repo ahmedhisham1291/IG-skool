@@ -4,23 +4,28 @@ import { AppError, kidSignInRequest, kidSignInResponse } from '@ig-skool/shared'
 import { getDeviceId } from '@/lib/deviceId';
 import { db, dbError } from '@/lib/db';
 import { callFunction } from '@/lib/functions';
-import { check, client } from './client';
+import { client } from './client';
+import { startSessionOnce } from './spentCode';
 
-/** `captchaToken` is the Turnstile pass while Turnstile is on. */
+/**
+ * `captchaToken` is the Turnstile pass while Turnstile is on. A code the server has taken signs in
+ * at the next press too, when only the request after it failed (spentCode.ts).
+ */
 export async function signInWithKidCode(code: string, captchaToken?: string): Promise<void> {
   const body = kidSignInRequest.parse({
     code,
     device_id: await getDeviceId(),
     ...(captchaToken ? { turnstile_token: captchaToken } : {}),
   });
-  const tokens = await callFunction('kid-sign-in', body, {
-    parse: (data) => {
-      const parsed = kidSignInResponse.safeParse(data);
-      if (!parsed.success) throw new AppError('internal', 'unexpected kid-sign-in answer');
-      return parsed.data;
-    },
-  });
-  check(await client().auth.setSession(tokens));
+  await startSessionOnce(client, `kid:${body.code}`, () =>
+    callFunction('kid-sign-in', body, {
+      parse: (data) => {
+        const parsed = kidSignInResponse.safeParse(data);
+        if (!parsed.success) throw new AppError('internal', 'unexpected kid-sign-in answer');
+        return parsed.data;
+      },
+    }),
+  );
 }
 
 /**

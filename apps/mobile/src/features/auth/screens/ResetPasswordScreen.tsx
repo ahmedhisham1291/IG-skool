@@ -24,6 +24,7 @@ import { useCaptcha } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
 import { useResetPassword, useSendResetCode, useWhatsappSignIn } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
+import { newestError } from '../model/newestError';
 import { ROUTES } from '../model/route';
 import {
   emailOnlySchema,
@@ -220,7 +221,7 @@ export function ResetPasswordScreen() {
   const send = useSendResetCode();
   const reset = useResetPassword();
   const cooldown = useCooldown();
-  const error = send.error ?? reset.error;
+  const error = newestError(send, reset);
   const captcha = useCaptcha();
   const words = strings.auth.reset;
   return (

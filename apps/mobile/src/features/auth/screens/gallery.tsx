@@ -11,6 +11,7 @@ import { TwoStepView } from './TwoStepScreen';
 import { VerifyWhatsappView } from './VerifyWhatsappScreen';
 import { WebOnlyView } from './WebOnlyScreen';
 import { WelcomeView } from './WelcomeScreen';
+import { CaptchaRetry } from '../components/CaptchaRetry';
 import { Splash } from '../components/Splash';
 import {
   SAMPLE_EASY_PASSWORD,
@@ -122,6 +123,19 @@ export const authGallery: GalleryEntry[] = [
     title: 'Sign in, student',
     group: g,
     render: () => <SignInView {...signIn} who="kid" />,
+  },
+  {
+    id: 'sign-in-robot-check-failed',
+    title: 'Sign in, the robot check did not load',
+    group: g,
+    render: () => (
+      <SignInView
+        {...signIn}
+        who="kid"
+        captcha={<CaptchaRetry onRetry={noop} />}
+        captchaReady={false}
+      />
+    ),
   },
   {
     id: 'sign-in-student-filled',

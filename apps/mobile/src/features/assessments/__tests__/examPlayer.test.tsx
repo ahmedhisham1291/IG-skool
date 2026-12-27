@@ -3,6 +3,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { router } from 'expo-router';
 import { AppError } from '@ig-skool/shared';
+import { onResultsChanged } from '@/lib/resultsChanged';
 import { submitAttempt } from '../api/attempts';
 import { clearSubmit, queuedSubmit, queuedSubmits, queueSubmit } from '../api/submitOutbox';
 import { useExamPlayer } from '../hooks/useExamPlayer';
@@ -111,6 +112,17 @@ it('shows the saving state at once and sends once however often submit is presse
   expect(router.replace).toHaveBeenCalledWith(`/kid/results/${SAMPLE_IDS.attempt}`);
 });
 
+it('opens the results of a hand-in the server took without waiting for other lists (D-39)', async () => {
+  // A list of another screen that hangs on a bad connection.
+  const remove = onResultsChanged(() => new Promise(() => undefined));
+  submit.mockResolvedValueOnce(started(0).attempt);
+  const { result } = await renderHook(() => useExamPlayer(started(600_000), null), { wrapper });
+  await act(async () => result.current.send());
+  await wait(10);
+  remove();
+  expect(router.replace).toHaveBeenCalledWith(`/kid/results/${SAMPLE_IDS.attempt}`);
+});
+
 it('tries again after a timed-out first request and lands on the results', async () => {
   submit
     .mockRejectedValueOnce(new AppError('network', 'timed out'))
@@ -161,6 +173,25 @@ it('sends a submission left queued when the app closed, as soon as the exam open
   expect(result.current.phase).toBe('submitting');
   expect(router.replace).toHaveBeenCalledWith(`/kid/results/${SAMPLE_IDS.attempt}`);
   expect(await queuedSubmits()).toEqual([]);
+});
+
+it('tells a refusal for good, which drops the entry, from a send that failed (D-41)', async () => {
+  submit
+    .mockRejectedValueOnce(new AppError('network'))
+    .mockRejectedValue(new AppError('forbidden'));
+  const { result } = await renderHook(() => useExamPlayer(started(600_000), null), { wrapper });
+  await act(async () => result.current.send());
+  expect(result.current.refused).toBe(false);
+  await wait(10_000);
+  expect(result.current.phase).toBe('failed');
+  expect(result.current.refused).toBe(true);
+  expect(await queuedSubmits()).toEqual([]);
+  submit.mockReset();
+  submit.mockRejectedValue(new AppError('unauthenticated'));
+  await act(async () => result.current.send());
+  await wait(10);
+  expect(result.current.phase).toBe('failed');
+  expect(result.current.refused).toBe(false);
 });
 
 it('keeps the answers and offers to send again when the send fails', async () => {

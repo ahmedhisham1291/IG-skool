@@ -13,6 +13,7 @@ import { useCaptcha } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
 import { useResendEmail, useVerifyEmail } from '../hooks/useAuthActions';
 import { authMessage, passwordRefused } from '../model/messages';
+import { newestError } from '../model/newestError';
 import { ROUTES } from '../model/route';
 import { chosenPasswordSchema } from '../model/schemas';
 
@@ -109,7 +110,7 @@ export function EmailCodeScreen() {
   const [refusedCode, setRefusedCode] = useState<string | null>(null);
   if (!pending) return <Redirect href={ROUTES.signUp} />;
   const { email } = pending;
-  const error = verify.error ?? resend.error;
+  const error = newestError(verify, resend);
   const confirm = (code: string, password: string, captchaToken?: string) =>
     verify.mutate(
       { email, code, password, captchaToken },

@@ -35,7 +35,7 @@ export function useSubmitOutbox() {
         const last = done[done.length - 1];
         // Only the kid the sends started with sees the results, never one who signed in since.
         if (last && currentUserId() === kid) {
-          await refreshAfterSubmit(queryClient);
+          void refreshAfterSubmit(queryClient);
           router.push(assessmentRoutes.results(last));
         }
       } finally {

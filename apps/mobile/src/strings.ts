@@ -257,6 +257,8 @@ export const strings = {
     captcha: {
       label: 'Robot check by Cloudflare',
       wait: 'Checking that you are not a robot. This takes a second.',
+      failed: 'The robot check did not load. Check your internet, then load it again.',
+      retry: 'Load the robot check again',
     },
     webOnly: {
       title: 'Use the web panel',
@@ -426,6 +428,9 @@ export const strings = {
       submitFailed:
         'Your answers are saved on this phone. They are sent by themselves when the app opens again, or send them now.',
       retrySubmit: 'Send answers',
+      refusedTitle: 'Your exam was not handed in',
+      refusedBody:
+        'These answers were not accepted, and they are no longer saved on this phone. You can send them once more from here.',
     },
     results: {
       quizTitle: 'Quiz complete',
@@ -441,6 +446,12 @@ export const strings = {
       review: 'Review answers',
       tryAgain: 'Try the quiz again',
       done: 'Back to lesson',
+    },
+    /** The server has the answers, but the chapter is not shown right now (docs/adr/0137). */
+    handedIn: {
+      title: 'Your answers are handed in',
+      body: 'This chapter is closed for now. Your result will show when it is open again.',
+      done: 'Go back',
     },
     review: {
       title: 'Review',
@@ -798,6 +809,8 @@ export const strings = {
       },
       more: 'Show more',
       section: (done: number, total: number) => `${done} of ${total}`,
+      /** A chapter or book with recap videos only, or with lessons that are coming soon. */
+      nothingYet: 'No lessons to finish yet',
       /** A chapter row's grade: the best of its chapter exam (docs/adr/0112). */
       chapterExam: (pct: string) => `Chapter exam ${pct}`,
       consent: {
@@ -957,6 +970,7 @@ export const strings = {
     subtitlePassword: 'Your password and where you are signed in.',
     cancel: 'Cancel',
     currentWrong: 'Your current password is not right. Check it and try again.',
+    samePassword: 'This is your password already. Choose a different one.',
     reauthenticate: 'For safety, sign out and sign in again, then change your password.',
     password: {
       title: 'Password',

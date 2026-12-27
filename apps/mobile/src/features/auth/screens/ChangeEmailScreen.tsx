@@ -13,6 +13,7 @@ import { useZodForm } from '../components/useZodForm';
 import { useConfirmEmailChange, useStartEmailChange } from '../hooks/useAuthActions';
 import { useCooldown } from '../hooks/useCooldown';
 import { authMessage } from '../model/messages';
+import { newestError } from '../model/newestError';
 import { emailOnlySchema } from '../model/schemas';
 
 export interface ChangeEmailViewProps {
@@ -97,8 +98,8 @@ export function ChangeEmailScreen() {
   const start = useStartEmailChange();
   const confirm = useConfirmEmailChange();
   const cooldown = useCooldown();
-  const error = start.error ?? confirm.error;
-  const same = isAppError(start.error) && start.error.code === 'conflict';
+  const error = newestError(start, confirm);
+  const same = error === start.error && isAppError(error) && error.code === 'conflict';
   return (
     <ChangeEmailView
       sentTo={sentTo}

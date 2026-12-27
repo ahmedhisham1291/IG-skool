@@ -8,7 +8,7 @@ import { ExamIntroView } from './ExamIntroView';
 import { ExamSubmitView } from './ExamScreen';
 import { ExamView, type ExamViewProps } from './ExamView';
 import { QuizEmptyView, QuizView, type QuizViewProps } from './QuizScreen';
-import { ResultsLoading, ResultsView } from './ResultsScreen';
+import { HandedInView, ResultsLoading, ResultsView } from './ResultsScreen';
 import { ReviewLoading, ReviewView } from './ReviewScreen';
 import {
   SAMPLE_IDS,
@@ -88,6 +88,8 @@ const exam: ExamViewProps = {
 
 const intro = { onStart: noop, starting: false, onSeeResults: noop, onBack: noop };
 const results = { onReview: noop, onDone: noop, animate: false };
+
+const submit = { refused: false, onRetry: noop, onBack: noop };
 
 export const assessmentsGallery: GalleryEntry[] = [
   {
@@ -263,7 +265,7 @@ export const assessmentsGallery: GalleryEntry[] = [
     id: 'exam-time-up',
     title: 'Exam, time is up',
     group: g,
-    render: () => <ExamSubmitView phase="timeUp" error={null} onRetry={noop} />,
+    render: () => <ExamSubmitView phase="timeUp" error={null} {...submit} />,
   },
   {
     id: 'exam-submit-failed',
@@ -273,8 +275,16 @@ export const assessmentsGallery: GalleryEntry[] = [
       <ExamSubmitView
         phase="failed"
         error={`${strings.errors.network} ${strings.assessments.exam.submitFailed}`}
-        onRetry={noop}
+        {...submit}
       />
+    ),
+  },
+  {
+    id: 'exam-submit-refused',
+    title: 'Exam, the answers were refused',
+    group: g,
+    render: () => (
+      <ExamSubmitView phase="failed" error={strings.errors.forbidden} {...submit} refused />
     ),
   },
   {
@@ -307,6 +317,12 @@ export const assessmentsGallery: GalleryEntry[] = [
         onTryAgain={noop}
       />
     ),
+  },
+  {
+    id: 'handed-in',
+    title: 'Handed in, the chapter is closed for now',
+    group: g,
+    render: () => <HandedInView onDone={noop} />,
   },
   { id: 'results-loading', title: 'Results, loading', group: g, render: () => <ResultsLoading /> },
   {

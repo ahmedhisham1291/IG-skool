@@ -36,6 +36,11 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     await limitKidCodes(ctx, kid.id, own ? 'family' : 'support');
     if (!own) await tellParent(ctx, kid);
     const { code, expiresAt } = await issueKidCode(ctx, kid.id, ctx.caller.id);
-    return { code, expires_at: expiresAt };
+    const lifeMs = Date.parse(expiresAt) - ctx.now().getTime();
+    return {
+      code,
+      expires_at: expiresAt,
+      expires_in_s: Math.max(0, Math.floor(lifeMs / 1000)),
+    };
   },
 };

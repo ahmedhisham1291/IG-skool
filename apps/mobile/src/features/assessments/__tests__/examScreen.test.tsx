@@ -109,6 +109,40 @@ it('starts a new attempt only when the kid presses Start', async () => {
   expect(start).toHaveBeenCalledWith(ID, { resumeOnly: false });
 });
 
+describe('a phone clock that is an hour ahead (docs/adr/0142)', () => {
+  afterEach(() => jest.mocked(Date.now).mockRestore());
+
+  /** The last of two attempts is open with 40 minutes left; the phone believes it is over. */
+  function lastAttemptOpen(): ExamIntro {
+    const now = Date.now();
+    jest.spyOn(Date, 'now').mockImplementation(() => now + 60 * 60_000);
+    const deadlineAt = new Date(now + 40 * 60_000).toISOString();
+    return { ...intro(true, 2), openAttempt: { id: OPEN, deadlineAt } };
+  }
+
+  it('still asks the server for the open last attempt', async () => {
+    fetchIntro.mockResolvedValue(lastAttemptOpen());
+    start.mockReturnValue(new Promise(() => undefined));
+    await render(<ExamScreen assessmentId={ID} />, { wrapper: setup() });
+    await flush();
+    expect(start.mock.calls).toEqual([[ID, { resumeOnly: true }]]);
+    expect(screen.queryByText(words.noneLeft)).toBeNull();
+  });
+
+  it('says no attempts are left once the server has closed it, with the way to its result', async () => {
+    fetchIntro
+      .mockResolvedValueOnce(lastAttemptOpen())
+      .mockResolvedValue({ ...intro(false, 2), lastClosedAttemptId: OPEN });
+    start.mockRejectedValue(new AppError('conflict'));
+    await render(<ExamScreen assessmentId={ID} />, { wrapper: setup() });
+    await flush();
+    await flush();
+    expect(start.mock.calls).toEqual([[ID, { resumeOnly: true }]]);
+    expect(screen.getByText(words.noneLeft)).toBeTruthy();
+    expect(screen.getByText(words.seeResults)).toBeTruthy();
+  });
+});
+
 describe('a running exam when the app comes back', () => {
   const ATTEMPT = '80000000-0000-4000-8000-0000000000b2';
 

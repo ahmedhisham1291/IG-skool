@@ -8,6 +8,9 @@ export type {
   OutlineSubject,
 } from './model/outline';
 export { learnRoutes } from './model/routes';
+/** How a chapter's counts read, a chapter of recap videos only included (docs/adr/0137). */
+export { countsText } from './components/OutlineRows';
+export { sectionCounts } from './model/chapter';
 /** The end-of-unit test of a section (W66c): its line for the progress and teaching screens. */
 export { unitTestLine } from './components/UnitTestRow';
 export type { OutlineUnitTest } from './model/unitTest';

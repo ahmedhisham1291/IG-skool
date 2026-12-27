@@ -124,15 +124,14 @@ function kidPage(overrides: Partial<KidViewProps>) {
   );
 }
 
-const issuedAt = SAMPLE_NOW.getTime();
 const code = (msLeft: number) => ({
   code: SAMPLE_CODE,
-  expiresAt: new Date(issuedAt + msLeft).toISOString(),
-  issuedAt: issuedAt + msLeft - 600_000,
+  lifetimeMs: 600_000,
+  issuedAt: { mono: msLeft - 600_000, wall: msLeft - 600_000 },
 });
 const device = {
   name: 'Laila',
-  now: issuedAt,
+  now: { mono: 0, wall: 0 },
   loading: false,
   error: null,
   onRequest: noop,

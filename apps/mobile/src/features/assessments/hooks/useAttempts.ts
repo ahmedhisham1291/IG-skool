@@ -4,7 +4,12 @@ import { isAppError, type AnswerInput } from '@ig-skool/shared';
 import { resultsChanged } from '@/lib/resultsChanged';
 import { backoffMs } from '@/lib/retry';
 import { answerQuestion, getAttemptReview, startAttempt } from '../api/attempts';
-import { deliverSubmit, type DeliverOptions, type Delivery } from '../api/deliverSubmit';
+import {
+  deliverSubmit,
+  wasHandedIn,
+  type DeliverOptions,
+  type Delivery,
+} from '../api/deliverSubmit';
 import { fetchExamIntro } from '../api/examIntro';
 import { assessmentKeys } from '../api/keys';
 import { loadSavedExam } from '../api/savedExam';
@@ -59,7 +64,8 @@ export function useStartAttempt(
 
 /**
  * Refreshes this feature's queries and every feature that shows the kid's results. The start
- * query is left alone: refetching it would open a new exam attempt.
+ * query is left alone: refetching it would open a new exam attempt. Never waited for: it asks for
+ * every list on screen, and an attempt the server has taken must not look unsent (review D-39).
  */
 export function refreshAfterSubmit(queryClient: QueryClient): Promise<unknown> {
   return Promise.all([
@@ -96,7 +102,7 @@ export function useDeliverSubmit() {
   const queryClient = useQueryClient();
   return async (queued: QueuedSubmit, options: DeliverOptions): Promise<Delivery> => {
     const result = await deliverSubmit(queued, options);
-    if (result.status === 'done') await refreshAfterSubmit(queryClient);
+    if (result.status === 'done') void refreshAfterSubmit(queryClient);
     return result;
   };
 }
@@ -110,15 +116,23 @@ export function useAttemptReview(attemptId: string) {
 }
 
 /**
- * The exam start screen, and what its button does as of the moment it was read. A cached value
- * shows first; only one with `isFetchedAfterMount` may resume an attempt by itself (adr 0054).
+ * Whether this phone has just handed the attempt in and only its result cannot be seen: a kid may
+ * finish an exam whose chapter was taken back, but the review follows the chapter (docs/adr/0137).
+ */
+export function handedInUnseen(attemptId: string, error: unknown): boolean {
+  return isAppError(error) && error.code === 'not_found' && wasHandedIn(attemptId);
+}
+
+/**
+ * The exam start screen, and what its button does. A cached value shows first; only one with
+ * `isFetchedAfterMount` may resume an attempt by itself (adr 0054).
  */
 export function useExamIntro(assessmentId: string) {
   return useQuery({
     queryKey: assessmentKeys.examIntro(assessmentId),
     queryFn: async (): Promise<{ intro: ExamIntro; action: IntroAction }> => {
       const intro = await fetchExamIntro(assessmentId);
-      return { intro, action: introAction(intro, Date.now()) };
+      return { intro, action: introAction(intro) };
     },
     refetchOnMount: 'always',
     // Read when the screen opens; while an exam runs on it, coming back to the app must not

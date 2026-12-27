@@ -8,6 +8,7 @@ export const AUTH_REASON_KEYS = {
   invalid_credentials: 'invalid_credentials',
   email_not_confirmed: 'email_unconfirmed',
   current_password_wrong: 'current_password_wrong',
+  same_password: 'same_password',
   reauthentication_needed: 'reauthenticate',
   sign_up_unavailable: 'sign_up_unavailable',
 } as const satisfies Record<string, ErrorKey>;

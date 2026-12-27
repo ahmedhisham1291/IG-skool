@@ -1,19 +1,21 @@
 // Rules of the player that need no device: when to ask for new tokens, where to resume, the
 // speeds, the captions cycle and where the username floats. Pure, so every case is tested.
-import { PLAYBACK_SPEEDS } from '@ig-skool/shared';
+import { PLAYBACK_SPEEDS, PLAYBACK_TOKEN_TTL_S } from '@ig-skool/shared';
 
 /** Ask for new tokens this long before they stop working. */
 export const TOKEN_REFRESH_MARGIN_MS = 10 * 60_000;
 
-/** Milliseconds until the tokens should be renewed; 0 when that is now. */
-export function refreshDelayMs(expiresAt: string, nowMs: number): number {
-  const expires = Date.parse(expiresAt);
-  if (Number.isNaN(expires)) return 0;
-  return Math.max(0, expires - nowMs - TOKEN_REFRESH_MARGIN_MS);
+/**
+ * Milliseconds until the tokens should be renewed; 0 when that is now. Counted from their arrival,
+ * both times by the phone's own clock, which may be hours off the server's (docs/adr/0142).
+ */
+export function refreshDelayMs(arrivedAtMs: number, nowMs: number): number {
+  const lifetimeMs = PLAYBACK_TOKEN_TTL_S * 1000;
+  return Math.max(0, arrivedAtMs + lifetimeMs - nowMs - TOKEN_REFRESH_MARGIN_MS);
 }
 
-export function needsRefresh(expiresAt: string, nowMs: number): boolean {
-  return refreshDelayMs(expiresAt, nowMs) === 0;
+export function needsRefresh(arrivedAtMs: number, nowMs: number): boolean {
+  return refreshDelayMs(arrivedAtMs, nowMs) === 0;
 }
 
 /** Below this the lesson starts from the beginning. */
