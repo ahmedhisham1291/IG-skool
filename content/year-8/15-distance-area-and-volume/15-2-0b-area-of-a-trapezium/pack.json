@@ -125,7 +125,41 @@
       "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (5 + 9) \\times 4 = \\frac{1}{2} \\times 14 \\times 4 = 28$\n\nThe area is **$28$** cm$^2$. Forgetting the half gives $56$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "trapezium"]
+      "tags": ["level-1", "fluency", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9,
+            "top": 5,
+            "height": 4,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tz05-area-m",
@@ -138,7 +172,41 @@
       "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (7 + 11) \\times 6 = \\frac{1}{2} \\times 18 \\times 6 = 54$\n\nThe area is **$54$** m$^2$. Forgetting the half gives $108$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "trapezium"]
+      "tags": ["level-1", "fluency", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 7,
+            "height": 6,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tz06-area-mm",
@@ -151,7 +219,41 @@
       "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (3 + 13) \\times 8 = \\frac{1}{2} \\times 16 \\times 8 = 64$\n\nThe area is **$64$** mm$^2$. Forgetting the half gives $128$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "trapezium"]
+      "tags": ["level-1", "fluency", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 13,
+            "top": 3,
+            "height": 8,
+            "shift": 5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tz07-half",
@@ -165,7 +267,41 @@
       "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (5 + 8) \\times 3 = \\frac{1}{2} \\times 13 \\times 3 = 19.5$\n\nThe area is **$19.5$** cm$^2$. Forgetting the half gives $39$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "area", "trapezium"]
+      "tags": ["level-2", "multi-step", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 8,
+            "top": 5,
+            "height": 3,
+            "shift": 1.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tz08-half-m",
@@ -179,7 +315,41 @@
       "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (4 + 7) \\times 5 = \\frac{1}{2} \\times 11 \\times 5 = 27.5$\n\nThe area is **$27.5$** m$^2$. Forgetting the half gives $55$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "area", "trapezium"]
+      "tags": ["level-2", "multi-step", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 7,
+            "top": 4,
+            "height": 5,
+            "shift": 1.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tz09-half-cm",
@@ -193,7 +363,41 @@
       "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (9 + 6) \\times 7 = \\frac{1}{2} \\times 15 \\times 7 = 52.5$\n\nThe area is **$52.5$** cm$^2$. Forgetting the half gives $105$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "area", "trapezium"]
+      "tags": ["level-2", "multi-step", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9,
+            "top": 6,
+            "height": 7,
+            "shift": 1.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tz10-slant",
@@ -206,7 +410,44 @@
       "solution_md": "Use the parallel sides and the **perpendicular height**; the sloping sides are not needed.\n\n$\\frac{1}{2} \\times (6 + 12) \\times 4 = \\frac{1}{2} \\times 18 \\times 4 = 36$\n\nThe area is **$36$** cm$^2$. Using the sloping side as the height gives $45$, which is too big.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "area", "trapezium"]
+      "tags": ["level-2", "multi-step", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 6,
+            "height": 4,
+            "shift": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tz11-slant-big",
@@ -219,7 +460,44 @@
       "solution_md": "Use the parallel sides and the **perpendicular height**; the sloping sides are not needed.\n\n$\\frac{1}{2} \\times (10 + 26) \\times 15 = \\frac{1}{2} \\times 36 \\times 15 = 270$\n\nThe area is **$270$** cm$^2$. Using the sloping side as the height gives $306$, which is too big.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "area", "trapezium"]
+      "tags": ["level-2", "multi-step", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 26,
+            "top": 10,
+            "height": 15,
+            "shift": 8,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tz12-slant-m",
@@ -232,7 +510,44 @@
       "solution_md": "Use the parallel sides and the **perpendicular height**; the sloping sides are not needed.\n\n$\\frac{1}{2} \\times (5 + 11) \\times 4 = \\frac{1}{2} \\times 16 \\times 4 = 32$\n\nThe area is **$32$** m$^2$. Using the sloping side as the height gives $40$, which is too big.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "area", "trapezium"]
+      "tags": ["level-2", "multi-step", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 5,
+            "height": 4,
+            "shift": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tz16-mistake",
@@ -262,7 +577,41 @@
       "solution_md": "Omar forgot to halve. The area of a trapezium is $\\frac{1}{2} \\times (a + b) \\times h$.\n\n$\\frac{1}{2} \\times (6 + 10) \\times 4 = \\frac{1}{2} \\times 16 \\times 4 = 32$, so the area is **$32$** cm$^2$. Using one parallel side only gives the area of a parallelogram, not of this trapezium.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "area", "trapezium"]
+      "tags": ["level-3", "find the mistake", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 10,
+            "top": 6,
+            "height": 4,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(6+10)*4"
+      }
     },
     {
       "ref": "tz17-mistake-product",
@@ -292,7 +641,41 @@
       "solution_md": "Rana multiplied the parallel sides; they must be **added**. The area of a trapezium is $\\frac{1}{2} \\times (a + b) \\times h$.\n\n$\\frac{1}{2} \\times (4 + 8) \\times 5 = \\frac{1}{2} \\times 12 \\times 5 = 30$, so the area is **$30$** cm$^2$. Using one parallel side only gives the area of a parallelogram, not of this trapezium.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "area", "trapezium"]
+      "tags": ["level-3", "find the mistake", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 8,
+            "top": 4,
+            "height": 5,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(4+8)*5"
+      }
     },
     {
       "ref": "tz18-mistake-m",
@@ -322,7 +705,41 @@
       "solution_md": "Ziad forgot to halve. The area of a trapezium is $\\frac{1}{2} \\times (a + b) \\times h$.\n\n$\\frac{1}{2} \\times (3 + 9) \\times 6 = \\frac{1}{2} \\times 12 \\times 6 = 36$, so the area is **$36$** m$^2$. Using one parallel side only gives the area of a parallelogram, not of this trapezium.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "area", "trapezium"]
+      "tags": ["level-3", "find the mistake", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9,
+            "top": 3,
+            "height": 6,
+            "shift": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(3+9)*6"
+      }
     },
     {
       "ref": "tz22-two-make",
@@ -520,7 +937,41 @@
       "solution_md": "Work out the bracket first: $8 + 12 = 20$. The next line is **$A = \\frac{1}{2} \\times 20 \\times 7$**. The half stays until you use it.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "formula", "area of a trapezium"]
+      "tags": ["level-1", "formula", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 8,
+            "height": 7,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(8+12)*7"
+      }
     },
     {
       "ref": "tz32-next-line-m",
@@ -550,7 +1001,41 @@
       "solution_md": "Work out the bracket first: $5 + 11 = 16$. The next line is **$A = \\frac{1}{2} \\times 16 \\times 3$**. The half stays until you use it.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "formula", "area of a trapezium"]
+      "tags": ["level-1", "formula", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 5,
+            "height": 3,
+            "shift": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(5+11)*3"
+      }
     },
     {
       "ref": "tz33-next-line-mm",
@@ -580,7 +1065,41 @@
       "solution_md": "Work out the bracket first: $9 + 15 = 24$. The next line is **$A = \\frac{1}{2} \\times 24 \\times 10$**. The half stays until you use it.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "formula", "area of a trapezium"]
+      "tags": ["level-1", "formula", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 15,
+            "top": 9,
+            "height": 10,
+            "shift": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(9+15)*10"
+      }
     },
     {
       "ref": "tz34-four-numbers",
@@ -610,7 +1129,41 @@
       "solution_md": "The height makes a right angle with the parallel sides, so $h = 3$. Add the parallel sides: **$\\frac{1}{2} \\times (5 + 9) \\times 3$** $= 21$.\n\nThe sloping side, $5$ cm, is not used.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area of a trapezium"]
+      "tags": ["level-2", "reasoning", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9,
+            "top": 5,
+            "height": 3,
+            "shift": 0,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          },
+          {
+            "of": "DA"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(5+9)*3"
+      }
     },
     {
       "ref": "tz35-four-numbers-m",
@@ -640,7 +1193,41 @@
       "solution_md": "The height makes a right angle with the parallel sides, so $h = 12$. Add the parallel sides: **$\\frac{1}{2} \\times (6 + 11) \\times 12$** $= 102$.\n\nThe sloping side, $13$ m, is not used.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area of a trapezium"]
+      "tags": ["level-2", "reasoning", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 6,
+            "height": 12,
+            "shift": 0,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          },
+          {
+            "of": "DA"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(6+11)*12"
+      }
     },
     {
       "ref": "tz36-four-numbers-cm",
@@ -670,7 +1257,41 @@
       "solution_md": "The height makes a right angle with the parallel sides, so $h = 15$. Add the parallel sides: **$\\frac{1}{2} \\times (4 + 12) \\times 15$** $= 120$.\n\nThe sloping side, $17$ cm, is not used.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area of a trapezium"]
+      "tags": ["level-2", "reasoning", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 4,
+            "height": 15,
+            "shift": 0,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          },
+          {
+            "of": "DA"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(4+12)*15"
+      }
     },
     {
       "ref": "x15-tz-area-a",
@@ -683,7 +1304,41 @@
       "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (6 + 12) \\times 5 = \\frac{1}{2} \\times 18 \\times 5 = 45$\n\nThe area is **$45$** cm$^2$. Forgetting the half gives $90$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "trapezium"]
+      "tags": ["level-1", "fluency", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 6,
+            "height": 5,
+            "shift": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "x15-tz-area-b",
@@ -696,7 +1351,41 @@
       "solution_md": "$A = \\frac{1}{2} \\times (a + b) \\times h$: add the parallel sides first, then halve and multiply by the height.\n\n$\\frac{1}{2} \\times (8 + 14) \\times 3 = \\frac{1}{2} \\times 22 \\times 3 = 33$\n\nThe area is **$33$** m$^2$. Forgetting the half gives $66$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "trapezium"]
+      "tags": ["level-1", "fluency", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 14,
+            "top": 8,
+            "height": 3,
+            "shift": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "x15-tz-diff-a",
