@@ -1668,6 +1668,11 @@ export const BOOKS = [
                 'Work backwards from a volume to a missing length.',
                 { from: V4 },
               ),
+              L(
+                'c',
+                'Compound prisms and equal volumes',
+                'Work out the volume of a compound prism, and compare prisms with the same volume.',
+              ),
             ],
           },
           {

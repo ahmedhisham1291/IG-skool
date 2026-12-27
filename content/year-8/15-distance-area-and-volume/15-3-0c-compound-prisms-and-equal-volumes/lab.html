@@ -1,0 +1,2317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Compound prisms and equal volumes lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      /* A long lab title wraps; the button beside it keeps its one line. */
+      .bar .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* The story part of the lab kit (docs/adr/0133): the goal with its reward, bigger faces, the number
+         pad. Added after kit.css for a lab with a story marker. */
+      .quest {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 12px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .quest svg {
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px;
+      }
+      .quest p {
+        margin: 0;
+      }
+      .quest .goal {
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 24px;
+      }
+      .quest .count {
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .arc {
+        transition: stroke-dashoffset 600ms ease-out;
+      }
+      .dot {
+        transition: transform 600ms ease-out;
+        transform-box: view-box;
+      }
+      .say svg {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #e9eef4;
+      }
+      .say .bubble {
+        min-height: 62px;
+      }
+      .quest ~ .chips {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(44px, 1fr);
+        gap: 6px;
+      }
+      .quest ~ .chips .btn {
+        padding: 8px 0;
+        font-size: 14px;
+        text-align: center;
+      }
+      /* A finished choice keeps its size: the tick sits in the corner. */
+      .quest ~ .chips .btn.done {
+        position: relative;
+        background: var(--success-soft);
+      }
+      .quest ~ .chips .btn.done::after {
+        content: '✓' / '';
+        position: absolute;
+        top: 0;
+        right: 6px;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--success);
+      }
+      .work {
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .pad {
+        display: grid;
+        gap: 8px;
+      }
+      .pad .screen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 6px;
+        margin: 0;
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .pad .screen output {
+        min-width: 64px;
+        padding: 2px 6px;
+        border-bottom: 2px solid var(--brass);
+        font-size: 26px;
+        line-height: 32px;
+        text-align: center;
+      }
+      .pad .unit {
+        padding: 8px 10px;
+      }
+      .pad .keys {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 6px;
+      }
+      .pad .keys .btn {
+        padding: 8px 0;
+        font-size: 20px;
+        text-align: center;
+      }
+      .moves {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .moves .btn {
+        text-align: center;
+      }
+      /* Only the pieces take a finger: a grid line or a label drawn over one never stops it. */
+      .scene * {
+        pointer-events: none;
+      }
+      .scene .drag,
+      .scene .drag * {
+        pointer-events: all;
+      }
+    </style>
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Compound prisms<small>Learner 8, Chapter 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The juice stand</h1>
+      <p class="intro">
+        Lift the roof off a giant carton, find the volume of each part, and sell the juice before
+        the bees find it.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="cut" aria-selected="true">
+          <span class="n">Step 1</span>Cut</button
+        ><button class="tab" role="tab" data-tab="front" aria-selected="false">
+          <span class="n">Step 2</span>Front</button
+        ><button class="tab" role="tab" data-tab="same" aria-selected="false">
+          <span class="n">Step 3</span>Same</button
+        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice</button
+        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Bees
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The carton"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="cut"><h2>Two simple parts</h2></div>
+          <div data-panel="front" hidden><h2>Areas first, then the length</h2></div>
+          <div data-panel="same" hidden><h2>Another shape, the same volume</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Beat the bees</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Compound prism</b><span class="f">A solid made of simple parts</span></li>
+          <li><b>Two ways</b><span class="f">Add the volumes, or add the areas first</span></li>
+          <li><b>Triangle</b><span class="f">1/2 × base × height</span></li>
+          <li><b>Same volume</b><span class="f">Half the height, twice the length</span></li>
+          <li><b>Melted</b><span class="f">The shape changes, the volume does not</span></li>
+          <li><b>Whole cubes</b><span class="f">Always round down</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+
+      var LabCast = {
+        hana: {
+          name: 'Hana',
+          box: '-60 -244 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -11.1 -88 L -13.9 -48.6 L -13.9 -7.3" fill="none" stroke="#0A1A30" stroke-width="20.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.1 -88 L -13.9 -48.6 L -13.9 -7.3" fill="none" stroke="#ffffff" stroke-width="15.7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-16.8" cy="-4.8" rx="11.6" ry="6.8" fill="#0f2542" stroke="#0A1A30" stroke-width="3"/><path d="M -27.7 -1.9 h 21.7" stroke="#6CC5A0" stroke-width="3.5" stroke-linecap="round"/><path d="M 11.1 -88 L 13.9 -48.6 L 13.9 -7.3" fill="none" stroke="#0A1A30" stroke-width="20.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.1 -88 L 13.9 -48.6 L 13.9 -7.3" fill="none" stroke="#ffffff" stroke-width="15.7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="16.8" cy="-4.8" rx="11.6" ry="6.8" fill="#0f2542" stroke="#0A1A30" stroke-width="3"/><path d="M 6 -1.9 h 21.7" stroke="#6CC5A0" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -88)"><path d="M -26.3 -96 L 26.3 -96 L 43.3 -58.8 Q 0 -51.8 -43.3 -58.8 Z" fill="#6CC5A0" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><rect x="-7.9" y="-162.8" width="15.7" height="20" fill="#d1a989" stroke="#0A1A30" stroke-width="3"/><path d="M -32.3 -138.8 Q -32.3 -150.8 -18.3 -150.8 L 18.3 -150.8 Q 32.3 -150.8 32.3 -138.8 L 25.3 -80 L -25.3 -80 Z" fill="#6CC5A0" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M 0 -146.8 V -124.8" stroke="#4c8a70" stroke-width="2.5"/><circle cx="3.5" cy="-136.8" r="1.8" fill="#FFFFFF"/><circle cx="3.5" cy="-128.8" r="1.8" fill="#FFFFFF"/><path d="M -2 -148.8 L -14.9 -153.8 L -11 -137.8 Z" fill="#FFFFFF" stroke="#0A1A30" stroke-width="2.5" stroke-linejoin="round"/><path d="M 2 -148.8 L 14.9 -153.8 L 11 -137.8 Z" fill="#FFFFFF" stroke="#0A1A30" stroke-width="2.5" stroke-linejoin="round"/><path d="M -9.7 -149.8 q 9.7 16 19.5 0" fill="#d1a989" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -153.8)"><path d="M -49 -200 C -52 -164 -56.8 -152 -56.8 -138 Q -34.1 -122 0 -118.8 Q 34.1 -122 56.8 -138 C 56.8 -152 52 -164 49 -200 Z" fill="#BFE8D4" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -31.2 -144 Q -11.4 -130 14.2 -127.2" fill="none" stroke="#9dbeae" stroke-width="3" stroke-linecap="round"/><clipPath id="hd',
+          moods: {
+            calm: '0"><ellipse cx="0" cy="-192" rx="40" ry="40"/><\/clipPath><ellipse cx="0" cy="-192" rx="40" ry="40" fill="#E8BC98"/><ellipse cx="0" cy="-192" rx="40" ry="40" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl1"><ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="13"/><\/clipPath>\n      <ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="13" fill="#fff"/>\n      <g clip-path="url(#cl1)"><circle cx="-19.4" cy="-189.6" r="8.2" fill="#5A3A22"/><circle cx="-19.4" cy="-189.6" r="4.1" fill="#120C0A"/>\n      <circle cx="-16.5" cy="-192.9" r="2.3" fill="#fff"/><\/g><ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="13" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.3 -198.7 l -5 -5 M -29.8 -194.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.2 -211.4 Q -19.4 -216.4 -9.5 -211.4" fill="none" stroke="#2A1C14" stroke-width="4" stroke-linecap="round"/><clipPath id="cl2"><ellipse cx="19.4" cy="-189.6" rx="9.3" ry="13"/><\/clipPath>\n      <ellipse cx="19.4" cy="-189.6" rx="9.3" ry="13" fill="#fff"/>\n      <g clip-path="url(#cl2)"><circle cx="19.4" cy="-189.6" r="8.2" fill="#5A3A22"/><circle cx="19.4" cy="-189.6" r="4.1" fill="#120C0A"/>\n      <circle cx="22.3" cy="-192.9" r="2.3" fill="#fff"/><\/g><ellipse cx="19.4" cy="-189.6" rx="9.3" ry="13" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.3 -198.7 l 5 -5 M 29.8 -194.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.5 -211.4 Q 19.4 -216.4 29.2 -211.4" fill="none" stroke="#2A1C14" stroke-width="4" stroke-linecap="round"/><path d="M -4 -180.6 Q 0 -174 4 -180.6" fill="none" stroke="#b08f74" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-177.6" rx="4.9" ry="3.6" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-177.6" rx="4.9" ry="3.6" fill="#E07A7A" opacity="0.38"/><path d="M -5.3 -169 Q 0 -165 5.3 -169" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-32.2" cy="-182.8" r="1.7" fill="#9e8067"/><circle cx="-27.4" cy="-178.8" r="1.7" fill="#9e8067"/><circle cx="-23.9" cy="-183.8" r="1.7" fill="#9e8067"/><circle cx="-29.5" cy="-187.8" r="1.7" fill="#9e8067"/><circle cx="25.3" cy="-182.8" r="1.7" fill="#9e8067"/><circle cx="30.2" cy="-178.8" r="1.7" fill="#9e8067"/><circle cx="33.6" cy="-183.8" r="1.7" fill="#9e8067"/><circle cx="28.1" cy="-187.8" r="1.7" fill="#9e8067"/><path d="M -3.8 -164.2 Q 0 -161.9 3.8 -164.2" fill="none" stroke="#D0707E" stroke-width="3" stroke-linecap="round" opacity="0.',
+            happy:
+              '3"><ellipse cx="0" cy="-192" rx="40" ry="40"/><\/clipPath><ellipse cx="0" cy="-192" rx="40" ry="40" fill="#E8BC98"/><ellipse cx="0" cy="-192" rx="40" ry="40" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl4"><ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="13"/><\/clipPath>\n      <ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="13" fill="#fff"/>\n      <g clip-path="url(#cl4)"><circle cx="-19.4" cy="-189.6" r="8.2" fill="#5A3A22"/><circle cx="-19.4" cy="-189.6" r="4.1" fill="#120C0A"/>\n      <circle cx="-16.5" cy="-192.9" r="2.3" fill="#fff"/><\/g><ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="13" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.3 -198.7 l -5 -5 M -29.8 -194.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.2 -210.4 Q -19.4 -215.4 -9.5 -210.4" fill="none" stroke="#2A1C14" stroke-width="4" stroke-linecap="round"/><clipPath id="cl5"><ellipse cx="19.4" cy="-189.6" rx="9.3" ry="13"/><\/clipPath>\n      <ellipse cx="19.4" cy="-189.6" rx="9.3" ry="13" fill="#fff"/>\n      <g clip-path="url(#cl5)"><circle cx="19.4" cy="-189.6" r="8.2" fill="#5A3A22"/><circle cx="19.4" cy="-189.6" r="4.1" fill="#120C0A"/>\n      <circle cx="22.3" cy="-192.9" r="2.3" fill="#fff"/><\/g><ellipse cx="19.4" cy="-189.6" rx="9.3" ry="13" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.3 -198.7 l 5 -5 M 29.8 -194.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.5 -210.4 Q 19.4 -215.4 29.2 -210.4" fill="none" stroke="#2A1C14" stroke-width="4" stroke-linecap="round"/><path d="M -4 -180.6 Q 0 -174 4 -180.6" fill="none" stroke="#b08f74" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-177.6" rx="4.9" ry="3.6" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-177.6" rx="4.9" ry="3.6" fill="#E07A7A" opacity="0.38"/><path d="M -9.6 -172 Q 0 -161.9 9.6 -172" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-32.2" cy="-182.8" r="1.7" fill="#9e8067"/><circle cx="-27.4" cy="-178.8" r="1.7" fill="#9e8067"/><circle cx="-23.9" cy="-183.8" r="1.7" fill="#9e8067"/><circle cx="-29.5" cy="-187.8" r="1.7" fill="#9e8067"/><circle cx="25.3" cy="-182.8" r="1.7" fill="#9e8067"/><circle cx="30.2" cy="-178.8" r="1.7" fill="#9e8067"/><circle cx="33.6" cy="-183.8" r="1.7" fill="#9e8067"/><circle cx="28.1" cy="-187.8" r="1.7" fill="#9e8067"/><path d="M -3.8 -164.2 Q 0 -161.9 3.8 -164.2" fill="none" stroke="#D0707E" stroke-width="3" stroke-linecap="round" opacity="0.',
+            think:
+              '6"><ellipse cx="0" cy="-192" rx="40" ry="40"/><\/clipPath><ellipse cx="0" cy="-192" rx="40" ry="40" fill="#E8BC98"/><ellipse cx="0" cy="-192" rx="40" ry="40" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl7"><ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="13"/><\/clipPath>\n      <ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="13" fill="#fff"/>\n      <g clip-path="url(#cl7)"><circle cx="-16.9" cy="-193.2" r="8.2" fill="#5A3A22"/><circle cx="-16.9" cy="-193.2" r="4.1" fill="#120C0A"/>\n      <circle cx="-14" cy="-196.5" r="2.3" fill="#fff"/><\/g><ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="13" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.3 -198.7 l -5 -5 M -29.8 -194.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.2 -206.4 Q -19.4 -211.4 -9.5 -206.4" fill="none" stroke="#2A1C14" stroke-width="4" stroke-linecap="round"/><clipPath id="cl8"><ellipse cx="19.4" cy="-189.6" rx="9.3" ry="13"/><\/clipPath>\n      <ellipse cx="19.4" cy="-189.6" rx="9.3" ry="13" fill="#fff"/>\n      <g clip-path="url(#cl8)"><circle cx="21.9" cy="-193.2" r="8.2" fill="#5A3A22"/><circle cx="21.9" cy="-193.2" r="4.1" fill="#120C0A"/>\n      <circle cx="24.8" cy="-196.5" r="2.3" fill="#fff"/><\/g><ellipse cx="19.4" cy="-189.6" rx="9.3" ry="13" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.3 -198.7 l 5 -5 M 29.8 -194.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.6 -215.4 Q 19.4 -221.4 29.2 -217.5" fill="none" stroke="#2A1C14" stroke-width="4" stroke-linecap="round"/><path d="M -4 -180.6 Q 0 -174 4 -180.6" fill="none" stroke="#b08f74" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-177.6" rx="4.9" ry="3.6" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-177.6" rx="4.9" ry="3.6" fill="#E07A7A" opacity="0.38"/><path d="M -6.7 -167 Q 1.9 -164 7.7 -175" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-32.2" cy="-182.8" r="1.7" fill="#9e8067"/><circle cx="-27.4" cy="-178.8" r="1.7" fill="#9e8067"/><circle cx="-23.9" cy="-183.8" r="1.7" fill="#9e8067"/><circle cx="-29.5" cy="-187.8" r="1.7" fill="#9e8067"/><circle cx="25.3" cy="-182.8" r="1.7" fill="#9e8067"/><circle cx="30.2" cy="-178.8" r="1.7" fill="#9e8067"/><circle cx="33.6" cy="-183.8" r="1.7" fill="#9e8067"/><circle cx="28.1" cy="-187.8" r="1.7" fill="#9e806',
+            wow: '9"><ellipse cx="0" cy="-192" rx="40" ry="40"/><\/clipPath><ellipse cx="0" cy="-192" rx="40" ry="40" fill="#E8BC98"/><ellipse cx="0" cy="-192" rx="40" ry="40" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl10"><ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="15.9"/><\/clipPath>\n      <ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="15.9" fill="#fff"/>\n      <g clip-path="url(#cl10)"><circle cx="-19.4" cy="-189.6" r="7" fill="#5A3A22"/><circle cx="-19.4" cy="-189.6" r="3.5" fill="#120C0A"/>\n      <circle cx="-17" cy="-192.4" r="2" fill="#fff"/><\/g><ellipse cx="-19.4" cy="-189.6" rx="9.3" ry="15.9" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.3 -200.7 l -5 -5 M -29.8 -196.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.2 -219.4 Q -19.4 -224.4 -9.5 -219.4" fill="none" stroke="#2A1C14" stroke-width="4" stroke-linecap="round"/><clipPath id="cl11"><ellipse cx="19.4" cy="-189.6" rx="9.3" ry="15.9"/><\/clipPath>\n      <ellipse cx="19.4" cy="-189.6" rx="9.3" ry="15.9" fill="#fff"/>\n      <g clip-path="url(#cl11)"><circle cx="19.4" cy="-189.6" r="7" fill="#5A3A22"/><circle cx="19.4" cy="-189.6" r="3.5" fill="#120C0A"/>\n      <circle cx="21.8" cy="-192.4" r="2" fill="#fff"/><\/g><ellipse cx="19.4" cy="-189.6" rx="9.3" ry="15.9" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.3 -200.7 l 5 -5 M 29.8 -196.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.5 -219.4 Q 19.4 -224.4 29.2 -219.4" fill="none" stroke="#2A1C14" stroke-width="4" stroke-linecap="round"/><path d="M -4 -180.6 Q 0 -174 4 -180.6" fill="none" stroke="#b08f74" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-177.6" rx="4.9" ry="3.6" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-177.6" rx="4.9" ry="3.6" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-167" rx="3.6" ry="3.8" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-32.2" cy="-182.8" r="1.7" fill="#9e8067"/><circle cx="-27.4" cy="-178.8" r="1.7" fill="#9e8067"/><circle cx="-23.9" cy="-183.8" r="1.7" fill="#9e8067"/><circle cx="-29.5" cy="-187.8" r="1.7" fill="#9e8067"/><circle cx="25.3" cy="-182.8" r="1.7" fill="#9e8067"/><circle cx="30.2" cy="-178.8" r="1.7" fill="#9e8067"/><circle cx="33.6" cy="-183.8" r="1.7" fill="#9e8067"/><circle cx="28.1" cy="-187.8" r="1.7" fill="#9e806',
+          },
+          end: '7"/><path d="M -50 -195 a 50 51 0 1 0 100 0 a 50 51 0 1 0 -100 0 Z M -34.4 -186.8 a 34.4 37.2 0 1 0 68.8 0 a 34.4 37.2 0 1 0 -68.8 0 Z" fill="#BFE8D4" fill-rule="evenodd" stroke="#0A1A30" stroke-width="3.5"/><ellipse cx="0" cy="-186.8" rx="37.9" ry="40.7" fill="none" stroke="#6CC5A0" stroke-width="4"/><path d="M -20 -231.2 Q 0 -236.8 22 -228" fill="none" stroke="#cdeddd" stroke-width="3" stroke-linecap="round"/><\/g><path d="M -26 -140.8 L -33.9 -103.9 L -37.4 -70" fill="none" stroke="#0A1A30" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M -26 -140.8 L -33.9 -103.9 L -37.4 -70" fill="none" stroke="#e8bc98" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M -26 -140.8 L -33.9 -103.9 L -36.9 -74.8" fill="none" stroke="#0A1A30" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M -26 -140.8 L -33.9 -103.9 L -36.9 -74.8" fill="none" stroke="#6cc5a0" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36.5 -78.8 L -36.9 -74.8" fill="none" stroke="#5fad8d" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="-38.1" cy="-63.9" r="8.7" fill="#e8bc98" stroke="#0A1A30" stroke-width="2.5"/><path d="M 26 -140.8 L 33.9 -103.9 L 37.4 -70" fill="none" stroke="#0A1A30" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26 -140.8 L 33.9 -103.9 L 37.4 -70" fill="none" stroke="#e8bc98" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26 -140.8 L 33.9 -103.9 L 36.9 -74.8" fill="none" stroke="#0A1A30" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26 -140.8 L 33.9 -103.9 L 36.9 -74.8" fill="none" stroke="#6cc5a0" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36.5 -78.8 L 36.9 -74.8" fill="none" stroke="#5fad8d" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="38.1" cy="-63.9" r="8.7" fill="#e8bc98" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+        mohamed: {
+          name: 'Mohamed',
+          box: '-60 -268 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -12.9 -99.8 L -16 -55.1 L -16 -8.3" fill="none" stroke="#0A1A30" stroke-width="23.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.9 -99.8 L -16 -55.1 L -16 -8.3" fill="none" stroke="#8a5532" stroke-width="18.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.6 -103.8 L -15.1 -67.6" fill="none" stroke="#0A1A30" stroke-width="32.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.6 -103.8 L -15.1 -67.6" fill="none" stroke="#4b5563" stroke-width="27.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16 -14.8 L -16 -8.3" fill="none" stroke="#0A1A30" stroke-width="22.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16 -14.8 L -16 -8.3" fill="none" stroke="#ffffff" stroke-width="17.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-19.3" cy="-5.4" rx="13.1" ry="7.7" fill="#17a2a0" stroke="#0A1A30" stroke-width="3"/><path d="M -31.6 -2.1 h 24.6" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><path d="M 12.9 -99.8 L 16 -55.1 L 16 -8.3" fill="none" stroke="#0A1A30" stroke-width="23.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.9 -99.8 L 16 -55.1 L 16 -8.3" fill="none" stroke="#8a5532" stroke-width="18.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.6 -103.8 L 15.1 -67.6" fill="none" stroke="#0A1A30" stroke-width="32.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.6 -103.8 L 15.1 -67.6" fill="none" stroke="#4b5563" stroke-width="27.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 16 -14.8 L 16 -8.3" fill="none" stroke="#0A1A30" stroke-width="22.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 16 -14.8 L 16 -8.3" fill="none" stroke="#ffffff" stroke-width="17.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="19.3" cy="-5.4" rx="13.1" ry="7.7" fill="#17a2a0" stroke="#0A1A30" stroke-width="3"/><path d="M 7.1 -2.1 h 24.6" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -99.8)"><rect x="-9.1" y="-183" width="18.2" height="20" fill="#7c4d2d" stroke="#0A1A30" stroke-width="3"/><path d="M -26.9 -169 q 26.9 -26 53.8 0" fill="#148a88" stroke="#0A1A30" stroke-width="3"/><path d="M -37.3 -159 Q -37.3 -171 -23.3 -171 L 23.3 -171 Q 37.3 -171 37.3 -159 L 29.3 -91.8 L -29.3 -91.8 Z" fill="#17A2A0" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -31.3 -93.8 L 31.3 -93.8 L 31.3 -77.8 L -31.3 -77.8 Z" fill="#4B5563" stroke="#0A1A30" stroke-width="3"/><path d="M 0 -163 L 0 -95.8" fill="none" stroke="#0e6160" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M -17.6 -121.8 h 35.1 l 6 26 h -47.1 Z" fill="none" stroke="#107170" stroke-width="3"/><path d="M -8 -167 L -10 -145" fill="none" stroke="#F5F7FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 8 -167 L 10 -145" fill="none" stroke="#F5F7FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 0 -174)"><ellipse cx="-44" cy="-210.6" rx="7" ry="8.4" fill="#7f4e2e" stroke="#0A1A30" stroke-width="3"/><ellipse cx="44" cy="-210.6" rx="7" ry="8.4" fill="#7f4e2e" stroke="#0A1A30" stroke-width="3"/><clipPath id="hd',
+          moods: {
+            calm: '12"><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z"/><\/clipPath><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z" fill="#8A5532"/><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl13"><ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="10"/><\/clipPath>\n      <ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="10" fill="#fff"/>\n      <g clip-path="url(#cl13)"><circle cx="-21.1" cy="-213.2" r="6.8" fill="#2A1A10"/><circle cx="-21.1" cy="-213.2" r="3.4" fill="#120C0A"/>\n      <circle cx="-18.7" cy="-215.9" r="1.9" fill="#fff"/><\/g><ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="10" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -30.3 -229.7 Q -21.1 -230.7 -11.9 -229.7" fill="none" stroke="#15121A" stroke-width="7" stroke-linecap="round"/><clipPath id="cl14"><ellipse cx="21.1" cy="-213.2" rx="7.4" ry="10"/><\/clipPath>\n      <ellipse cx="21.1" cy="-213.2" rx="7.4" ry="10" fill="#fff"/>\n      <g clip-path="url(#cl14)"><circle cx="21.1" cy="-213.2" r="6.8" fill="#2A1A10"/><circle cx="21.1" cy="-213.2" r="3.4" fill="#120C0A"/>\n      <circle cx="23.5" cy="-215.9" r="1.9" fill="#fff"/><\/g><ellipse cx="21.1" cy="-213.2" rx="7.4" ry="10" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 11.9 -229.7 Q 21.1 -230.7 30.3 -229.7" fill="none" stroke="#15121A" stroke-width="7" stroke-linecap="round"/><path d="M -4 -208.1 Q -10 -196.1 0 -196.1 Q 10 -196.1 4 -208.1" fill="none" stroke="#613b23" stroke-width="3" stroke-linecap="round"/><ellipse cx="-30.5" cy="-198.9" rx="3.8" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="30.5" cy="-198.9" rx="3.8" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -6.8 -190.7 Q 0 -186.7 6.8 -190.7" fill="none',
+            happy:
+              '15"><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z"/><\/clipPath><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z" fill="#8A5532"/><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl16"><ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="10"/><\/clipPath>\n      <ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="10" fill="#fff"/>\n      <g clip-path="url(#cl16)"><circle cx="-21.1" cy="-213.2" r="6.8" fill="#2A1A10"/><circle cx="-21.1" cy="-213.2" r="3.4" fill="#120C0A"/>\n      <circle cx="-18.7" cy="-215.9" r="1.9" fill="#fff"/><\/g><ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="10" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -30.3 -228.7 Q -21.1 -229.7 -11.9 -228.7" fill="none" stroke="#15121A" stroke-width="7" stroke-linecap="round"/><clipPath id="cl17"><ellipse cx="21.1" cy="-213.2" rx="7.4" ry="10"/><\/clipPath>\n      <ellipse cx="21.1" cy="-213.2" rx="7.4" ry="10" fill="#fff"/>\n      <g clip-path="url(#cl17)"><circle cx="21.1" cy="-213.2" r="6.8" fill="#2A1A10"/><circle cx="21.1" cy="-213.2" r="3.4" fill="#120C0A"/>\n      <circle cx="23.5" cy="-215.9" r="1.9" fill="#fff"/><\/g><ellipse cx="21.1" cy="-213.2" rx="7.4" ry="10" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 11.9 -228.7 Q 21.1 -229.7 30.3 -228.7" fill="none" stroke="#15121A" stroke-width="7" stroke-linecap="round"/><path d="M -4 -208.1 Q -10 -196.1 0 -196.1 Q 10 -196.1 4 -208.1" fill="none" stroke="#613b23" stroke-width="3" stroke-linecap="round"/><ellipse cx="-30.5" cy="-198.9" rx="3.8" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="30.5" cy="-198.9" rx="3.8" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -12.3 -193.7 Q 0 -181.4 12.3 -193.7" fill="none',
+            think:
+              '18"><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z"/><\/clipPath><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z" fill="#8A5532"/><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl19"><ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="10"/><\/clipPath>\n      <ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="10" fill="#fff"/>\n      <g clip-path="url(#cl19)"><circle cx="-19.1" cy="-216" r="6.8" fill="#2A1A10"/><circle cx="-19.1" cy="-216" r="3.4" fill="#120C0A"/>\n      <circle cx="-16.7" cy="-218.7" r="1.9" fill="#fff"/><\/g><ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="10" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -30.3 -224.7 Q -21.1 -225.7 -11.9 -224.7" fill="none" stroke="#15121A" stroke-width="7" stroke-linecap="round"/><clipPath id="cl20"><ellipse cx="21.1" cy="-213.2" rx="7.4" ry="10"/><\/clipPath>\n      <ellipse cx="21.1" cy="-213.2" rx="7.4" ry="10" fill="#fff"/>\n      <g clip-path="url(#cl20)"><circle cx="23.1" cy="-216" r="6.8" fill="#2A1A10"/><circle cx="23.1" cy="-216" r="3.4" fill="#120C0A"/>\n      <circle cx="25.5" cy="-218.7" r="1.9" fill="#fff"/><\/g><ellipse cx="21.1" cy="-213.2" rx="7.4" ry="10" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 12 -233.7 Q 21.1 -235.7 30.3 -235.6" fill="none" stroke="#15121A" stroke-width="7" stroke-linecap="round"/><path d="M -4 -208.1 Q -10 -196.1 0 -196.1 Q 10 -196.1 4 -208.1" fill="none" stroke="#613b23" stroke-width="3" stroke-linecap="round"/><ellipse cx="-30.5" cy="-198.9" rx="3.8" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="30.5" cy="-198.9" rx="3.8" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -8.6 -188.7 Q 2.5 -185.7 9.8 -196.7" fill="none',
+            wow: '21"><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z"/><\/clipPath><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z" fill="#8A5532"/><path d="M 41 -214 L 40.9 -205.5 L 40.5 -200.3 L 39.8 -196.1 L 38.8 -192.3 L 37.6 -189 L 36.1 -186 L 34.4 -183.3 L 32.3 -180.9 L 30 -178.8 L 27.4 -177 L 24.5 -175.5 L 21.2 -174.2 L 17.5 -173.3 L 13.3 -172.6 L 8.3 -172.1 L 0 -172 L -8.3 -172.1 L -13.3 -172.6 L -17.5 -173.3 L -21.2 -174.2 L -24.5 -175.5 L -27.4 -177 L -30 -178.8 L -32.3 -180.9 L -34.4 -183.3 L -36.1 -186 L -37.6 -189 L -38.8 -192.3 L -39.8 -196.1 L -40.5 -200.3 L -40.9 -205.5 L -41 -214 L -40.8 -218.1 L -40.2 -222.2 L -39.2 -226.2 L -37.9 -230.1 L -36.2 -233.8 L -34.1 -237.3 L -31.7 -240.6 L -29 -243.7 L -26 -246.5 L -22.8 -248.9 L -19.3 -251 L -15.7 -252.8 L -11.9 -254.2 L -8 -255.2 L -4 -255.8 L 0 -256 L 4 -255.8 L 8 -255.2 L 11.9 -254.2 L 15.7 -252.8 L 19.3 -251 L 22.8 -248.9 L 26 -246.5 L 29 -243.7 L 31.7 -240.6 L 34.1 -237.3 L 36.2 -233.8 L 37.9 -230.1 L 39.2 -226.2 L 40.2 -222.2 L 40.8 -218.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl22"><ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="12.2"/><\/clipPath>\n      <ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="12.2" fill="#fff"/>\n      <g clip-path="url(#cl22)"><circle cx="-21.1" cy="-213.2" r="5.8" fill="#2A1A10"/><circle cx="-21.1" cy="-213.2" r="2.9" fill="#120C0A"/>\n      <circle cx="-19.1" cy="-215.5" r="1.6" fill="#fff"/><\/g><ellipse cx="-21.1" cy="-213.2" rx="7.4" ry="12.2" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -30.3 -237.7 Q -21.1 -238.7 -11.9 -237.7" fill="none" stroke="#15121A" stroke-width="7" stroke-linecap="round"/><clipPath id="cl23"><ellipse cx="21.1" cy="-213.2" rx="7.4" ry="12.2"/><\/clipPath>\n      <ellipse cx="21.1" cy="-213.2" rx="7.4" ry="12.2" fill="#fff"/>\n      <g clip-path="url(#cl23)"><circle cx="21.1" cy="-213.2" r="5.8" fill="#2A1A10"/><circle cx="21.1" cy="-213.2" r="2.9" fill="#120C0A"/>\n      <circle cx="23.1" cy="-215.5" r="1.6" fill="#fff"/><\/g><ellipse cx="21.1" cy="-213.2" rx="7.4" ry="12.2" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 11.9 -237.7 Q 21.1 -238.7 30.3 -237.7" fill="none" stroke="#15121A" stroke-width="7" stroke-linecap="round"/><path d="M -4 -208.1 Q -10 -196.1 0 -196.1 Q 10 -196.1 4 -208.1" fill="none" stroke="#613b23" stroke-width="3" stroke-linecap="round"/><ellipse cx="-30.5" cy="-198.9" rx="3.8" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="30.5" cy="-198.9" rx="3.8" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-188.7" rx="4.7" ry="4.9" fill="#5A1E2A',
+          },
+          end: '" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -46 -214 L -42.7 -235 L -39.4 -241.7 L -36.1 -246.6 L -32.9 -250.6 L -29.6 -254.1 L -26.3 -257.2 L -23 -259.9 L -19.7 -262.3 L -16.4 -264.4 L -13.1 -266.2 L -9.9 -267.6 L -6.6 -268.6 L -3.3 -269.2 L 0 -269.4 L 3.3 -269.2 L 6.6 -268.6 L 9.9 -267.6 L 13.1 -266.2 L 16.4 -264.4 L 19.7 -262.3 L 23 -259.9 L 26.3 -257.2 L 29.6 -254.1 L 32.9 -250.6 L 36.1 -246.6 L 39.4 -241.7 L 42.7 -235 L 46 -214 L 42 -214 L 39 -229.1 L 36 -231.5 L 33 -232.4 L 30 -232.9 L 27 -233.3 L 24 -233.6 L 21 -233.9 L 18 -234.2 L 15 -234.5 L 12 -234.7 L 9 -234.8 L 6 -234.9 L 3 -235 L 0 -235 L -3 -235 L -6 -234.9 L -9 -234.8 L -12 -234.7 L -15 -234.5 L -18 -234.2 L -21 -233.9 L -24 -233.6 L -27 -233.3 L -30 -232.9 L -33 -232.4 L -36 -231.5 L -39 -229.1 L -42 -214 Z" fill="#15121A" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><circle cx="-42.7" cy="-232" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-39.4" cy="-238.7" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-36.1" cy="-243.6" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-32.9" cy="-247.6" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-29.6" cy="-251.1" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-26.3" cy="-254.2" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-23" cy="-256.9" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-19.7" cy="-259.3" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-16.4" cy="-261.4" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-13.1" cy="-263.2" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-9.9" cy="-264.6" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-6.6" cy="-265.6" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-3.3" cy="-266.2" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="0" cy="-266.4" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="3.3" cy="-266.2" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="6.6" cy="-265.6" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="9.9" cy="-264.6" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="13.1" cy="-263.2" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="16.4" cy="-261.4" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="19.7" cy="-259.3" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="23" cy="-256.9" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="26.3" cy="-254.2" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="29.6" cy="-251.1" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="32.9" cy="-247.6" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="36.1" cy="-243.6" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="39.4" cy="-238.7" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="42.7" cy="-232" r="5.3" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-42.7" cy="-231" r="2.3" fill="#15121A"/><circle cx="-39.4" cy="-237.7" r="2.3" fill="#15121A"/><circle cx="-36.1" cy="-242.6" r="2.3" fill="#15121A"/><circle cx="-32.9" cy="-246.6" r="2.3" fill="#15121A"/><circle cx="-29.6" cy="-250.1" r="2.3" fill="#15121A"/><circle cx="-26.3" cy="-253.2" r="2.3" fill="#15121A"/><circle cx="-23" cy="-255.9" r="2.3" fill="#15121A"/><circle cx="-19.7" cy="-258.3" r="2.3" fill="#15121A"/><circle cx="-16.4" cy="-260.4" r="2.3" fill="#15121A"/><circle cx="-13.1" cy="-262.2" r="2.3" fill="#15121A"/><circle cx="-9.9" cy="-263.6" r="2.3" fill="#15121A"/><circle cx="-6.6" cy="-264.6" r="2.3" fill="#15121A"/><circle cx="-3.3" cy="-265.2" r="2.3" fill="#15121A"/><circle cx="0" cy="-265.4" r="2.3" fill="#15121A"/><circle cx="3.3" cy="-265.2" r="2.3" fill="#15121A"/><circle cx="6.6" cy="-264.6" r="2.3" fill="#15121A"/><circle cx="9.9" cy="-263.6" r="2.3" fill="#15121A"/><circle cx="13.1" cy="-262.2" r="2.3" fill="#15121A"/><circle cx="16.4" cy="-260.4" r="2.3" fill="#15121A"/><circle cx="19.7" cy="-258.3" r="2.3" fill="#15121A"/><circle cx="23" cy="-255.9" r="2.3" fill="#15121A"/><circle cx="26.3" cy="-253.2" r="2.3" fill="#15121A"/><circle cx="29.6" cy="-250.1" r="2.3" fill="#15121A"/><circle cx="32.9" cy="-246.6" r="2.3" fill="#15121A"/><circle cx="36.1" cy="-242.6" r="2.3" fill="#15121A"/><circle cx="39.4" cy="-237.7" r="2.3" fill="#15121A"/><circle cx="42.7" cy="-231" r="2.3" fill="#15121A"/><\/g><path d="M -30.1 -161 L -39 -119.2 L -43 -80.7" fill="none" stroke="#0A1A30" stroke-width="21.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -30.1 -161 L -39 -119.2 L -43 -80.7" fill="none" stroke="#8a5532" stroke-width="16.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -30.1 -161 L -39 -119.2 L -42.6 -84.6" fill="none" stroke="#0A1A30" stroke-width="27.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -30.1 -161 L -39 -119.2 L -42.6 -84.6" fill="none" stroke="#17a2a0" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-43.7" cy="-73.7" r="10.1" fill="#8a5532" stroke="#0A1A30" stroke-width="2.5"/><path d="M 30.1 -161 L 39 -119.2 L 43 -80.7" fill="none" stroke="#0A1A30" stroke-width="21.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 30.1 -161 L 39 -119.2 L 43 -80.7" fill="none" stroke="#8a5532" stroke-width="16.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 30.1 -161 L 39 -119.2 L 42.6 -84.6" fill="none" stroke="#0A1A30" stroke-width="27.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 30.1 -161 L 39 -119.2 L 42.6 -84.6" fill="none" stroke="#17a2a0" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.7" cy="-73.7" r="10.1" fill="#8a5532" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+        nadeen: {
+          name: 'Nadeen',
+          box: '-60 -276 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -12.2 -103.3 L -15.4 -57.1 L -15.4 -8.5" fill="none" stroke="#0A1A30" stroke-width="22.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.2 -103.3 L -15.4 -57.1 L -15.4 -8.5" fill="none" stroke="#2b2b33" stroke-width="17.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-18.9" cy="-5.6" rx="13.6" ry="8" fill="#2b2b33" stroke="#0A1A30" stroke-width="3"/><path d="M -31.6 -2.2 h 25.4" stroke="#3F5BC4" stroke-width="3.5" stroke-linecap="round"/><path d="M 12.2 -103.3 L 15.4 -57.1 L 15.4 -8.5" fill="none" stroke="#0A1A30" stroke-width="22.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.2 -103.3 L 15.4 -57.1 L 15.4 -8.5" fill="none" stroke="#2b2b33" stroke-width="17.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18.9" cy="-5.6" rx="13.6" ry="8" fill="#2b2b33" stroke="#0A1A30" stroke-width="3"/><path d="M 6.2 -2.2 h 25.4" stroke="#3F5BC4" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -103.3)"><path d="M -28.7 -98.3 L 28.7 -98.3 L 45.7 -68.6 Q 0 -61.6 -45.7 -68.6 Z" fill="#8C99AB" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -13.9 -90.3 L -19.2 -70.6" fill="none" stroke="#6d7785" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 0 -90.3 L 0 -70.6" fill="none" stroke="#6d7785" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 13.9 -90.3 L 19.2 -70.6" fill="none" stroke="#6d7785" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 0 -180.2)"><circle cx="0" cy="-280.2" r="16" fill="#2A1C14" stroke="#0A1A30" stroke-width="3.5"/><path d="M -9.6 -281.8 Q 0 -293.7 8.8 -284.2 M -5.6 -274.6 Q 3.2 -281.8 8.8 -275.4" fill="none" stroke="#665c56" stroke-width="2.5" stroke-linecap="round"/><rect x="-12" y="-268.7" width="23.9" height="9" rx="4.5" fill="#3F5BC4" stroke="#0A1A30" stroke-width="2.5"/><\/g><rect x="-8.6" y="-189.2" width="17.2" height="20" fill="#c29471" stroke="#0A1A30" stroke-width="3"/><path d="M -25.5 -175.2 q 25.5 -26 50.9 0" fill="#364da7" stroke="#0A1A30" stroke-width="3"/><path d="M -35.3 -165.2 Q -35.3 -177.2 -21.3 -177.2 L 21.3 -177.2 Q 35.3 -177.2 35.3 -165.2 L 27.7 -95.3 L -27.7 -95.3 Z" fill="#3F5BC4" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -29.7 -97.3 L 29.7 -97.3 L 29.7 -81.3 L -29.7 -81.3 Z" fill="#8C99AB" stroke="#0A1A30" stroke-width="3"/><path d="M 0 -169.2 L 0 -99.3" fill="none" stroke="#263776" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.6 -125.3 h 33.2 l 6 26 h -45.2 Z" fill="none" stroke="#2c4089" stroke-width="3"/><path d="M -8 -173.2 L -10 -151.2" fill="none" stroke="#F5F7FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 8 -173.2 L 10 -151.2" fill="none" stroke="#F5F7FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 0 -180.2)"><clipPath id="hd',
+          moods: {
+            calm: '24"><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z"/><\/clipPath><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="#D8A47E"/><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl25"><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z"/><\/clipPath>\n      <path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl25)"><circle cx="-19.6" cy="-220.1" r="7" fill="#4A3020"/><circle cx="-19.6" cy="-220.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.1" cy="-222.9" r="2" fill="#fff"/><\/g><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.3 -227.7 l -5 -5 M -28.8 -223.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.2 -238.8 Q -19.6 -243.8 -9 -238.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl26"><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z"/><\/clipPath>\n      <path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl26)"><circle cx="19.6" cy="-220.1" r="7" fill="#4A3020"/><circle cx="19.6" cy="-220.1" r="3.5" fill="#120C0A"/>\n      <circle cx="22" cy="-222.9" r="2" fill="#fff"/><\/g><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.3 -227.7 l 5 -5 M 28.8 -223.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9 -238.8 Q 19.6 -243.8 30.2 -238.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -213.3 Q 2 -207.8 0 -204.8 M -4.5 -205.8 Q 0 -202.8 4.5 -205.8" fill="none" stroke="#a0795d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><path d="M -5.6 -196.4 Q 0 -192.4 5.6 -196.4" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -4.1 -191.2 Q 0 -188.7 4.1 -191.2" fill="none" stroke="#C0566A" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            happy:
+              '27"><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z"/><\/clipPath><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="#D8A47E"/><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl28"><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z"/><\/clipPath>\n      <path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl28)"><circle cx="-19.6" cy="-220.1" r="7" fill="#4A3020"/><circle cx="-19.6" cy="-220.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.1" cy="-222.9" r="2" fill="#fff"/><\/g><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.3 -227.7 l -5 -5 M -28.8 -223.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.2 -237.8 Q -19.6 -242.8 -9 -237.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl29"><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z"/><\/clipPath>\n      <path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl29)"><circle cx="19.6" cy="-220.1" r="7" fill="#4A3020"/><circle cx="19.6" cy="-220.1" r="3.5" fill="#120C0A"/>\n      <circle cx="22" cy="-222.9" r="2" fill="#fff"/><\/g><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.3 -227.7 l 5 -5 M 28.8 -223.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9 -237.8 Q 19.6 -242.8 30.2 -237.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -213.3 Q 2 -207.8 0 -204.8 M -4.5 -205.8 Q 0 -202.8 4.5 -205.8" fill="none" stroke="#a0795d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><path d="M -10.3 -199.4 Q 0 -188.7 10.3 -199.4" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -4.1 -191.2 Q 0 -188.7 4.1 -191.2" fill="none" stroke="#C0566A" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            think:
+              '30"><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z"/><\/clipPath><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="#D8A47E"/><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl31"><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z"/><\/clipPath>\n      <path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl31)"><circle cx="-17.5" cy="-223.2" r="7" fill="#4A3020"/><circle cx="-17.5" cy="-223.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-15" cy="-226" r="2" fill="#fff"/><\/g><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.3 -227.7 l -5 -5 M -28.8 -223.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.2 -233.8 Q -19.6 -238.8 -9 -233.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl32"><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z"/><\/clipPath>\n      <path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl32)"><circle cx="21.7" cy="-223.2" r="7" fill="#4A3020"/><circle cx="21.7" cy="-223.2" r="3.5" fill="#120C0A"/>\n      <circle cx="24.1" cy="-226" r="2" fill="#fff"/><\/g><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.3 -227.7 l 5 -5 M 28.8 -223.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9 -242.7 Q 19.6 -248.8 30.1 -244.9" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -213.3 Q 2 -207.8 0 -204.8 M -4.5 -205.8 Q 0 -202.8 4.5 -205.8" fill="none" stroke="#a0795d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><path d="M -7.2 -194.4 Q 2.1 -191.4 8.2 -202.4" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+            wow: '33"><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z"/><\/clipPath><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="#D8A47E"/><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl34"><path d="M -11.9 -218.8 C -15.3 -239.2 -23.8 -240.8 -27.3 -224.1 C -24.2 -203.8 -15.3 -203.8 -11.9 -218.8 Z"/><\/clipPath>\n      <path d="M -11.9 -218.8 C -15.3 -239.2 -23.8 -240.8 -27.3 -224.1 C -24.2 -203.8 -15.3 -203.8 -11.9 -218.8 Z" fill="#fff"/>\n      <g clip-path="url(#cl34)"><circle cx="-19.6" cy="-220.1" r="6" fill="#4A3020"/><circle cx="-19.6" cy="-220.1" r="3" fill="#120C0A"/>\n      <circle cx="-17.5" cy="-222.5" r="1.7" fill="#fff"/><\/g><path d="M -11.9 -218.8 C -15.3 -239.2 -23.8 -240.8 -27.3 -224.1 C -24.2 -203.8 -15.3 -203.8 -11.9 -218.8 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.3 -229.4 l -5 -5 M -28.8 -224.9 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.2 -246.8 Q -19.6 -251.8 -9 -246.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl35"><path d="M 11.9 -218.8 C 15.3 -239.2 23.8 -240.8 27.3 -224.1 C 24.2 -203.8 15.3 -203.8 11.9 -218.8 Z"/><\/clipPath>\n      <path d="M 11.9 -218.8 C 15.3 -239.2 23.8 -240.8 27.3 -224.1 C 24.2 -203.8 15.3 -203.8 11.9 -218.8 Z" fill="#fff"/>\n      <g clip-path="url(#cl35)"><circle cx="19.6" cy="-220.1" r="6" fill="#4A3020"/><circle cx="19.6" cy="-220.1" r="3" fill="#120C0A"/>\n      <circle cx="21.7" cy="-222.5" r="1.7" fill="#fff"/><\/g><path d="M 11.9 -218.8 C 15.3 -239.2 23.8 -240.8 27.3 -224.1 C 24.2 -203.8 15.3 -203.8 11.9 -218.8 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.3 -229.4 l 5 -5 M 28.8 -224.9 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9 -246.8 Q 19.6 -251.8 30.2 -246.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -213.3 Q 2 -207.8 0 -204.8 M -4.5 -205.8 Q 0 -202.8 4.5 -205.8" fill="none" stroke="#a0795d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-194.4" rx="3.9" ry="4.1" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+          },
+          end: '"/><path d="M -42 -221 L -39 -239.9 L -36 -245.6 L -33 -249.5 L -30 -252.6 L -27 -255.1 L -24 -257.1 L -21 -258.8 L -18 -260.2 L -15 -261.4 L -12 -262.3 L -9 -263.1 L -6 -263.6 L -3 -263.9 L 0 -264 L 3 -263.9 L 6 -263.6 L 9 -263.1 L 12 -262.3 L 15 -261.4 L 18 -260.2 L 21 -258.8 L 24 -257.1 L 27 -255.1 L 30 -252.6 L 33 -249.5 L 36 -245.6 L 39 -239.9 L 42 -221 L 39 -221 L 36.2 -235.2 L 33.4 -238.9 L 30.6 -239.8 L 27.9 -240.3 L 25.1 -240.7 L 22.3 -241.1 L 19.5 -241.4 L 16.7 -241.7 L 13.9 -242 L 11.1 -242.1 L 8.4 -242.3 L 5.6 -242.4 L 2.8 -242.5 L 0 -242.5 L -2.8 -242.5 L -5.6 -242.4 L -8.4 -242.3 L -11.1 -242.1 L -13.9 -242 L -16.7 -241.7 L -19.5 -241.4 L -22.3 -241.1 L -25.1 -240.7 L -27.9 -240.3 L -30.6 -239.8 L -33.4 -238.9 L -36.2 -235.2 L -39 -221 Z" fill="#2A1C14" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -19 -244.8 Q 0 -257 12 -251.3" fill="none" stroke="#6a605b" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><\/g><path d="M -28.5 -167.2 L -37.7 -123.8 L -41.9 -84" fill="none" stroke="#0A1A30" stroke-width="20.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.5 -167.2 L -37.7 -123.8 L -41.9 -84" fill="none" stroke="#d8a47e" stroke-width="15.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.5 -167.2 L -37.7 -123.8 L -41.4 -88" fill="none" stroke="#0A1A30" stroke-width="26.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.5 -167.2 L -37.7 -123.8 L -41.4 -88" fill="none" stroke="#3f5bc4" stroke-width="21.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-42.6" cy="-77.3" r="9.6" fill="#d8a47e" stroke="#0A1A30" stroke-width="2.5"/><path d="M 28.5 -167.2 L 37.7 -123.8 L 41.9 -84" fill="none" stroke="#0A1A30" stroke-width="20.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.5 -167.2 L 37.7 -123.8 L 41.9 -84" fill="none" stroke="#d8a47e" stroke-width="15.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.5 -167.2 L 37.7 -123.8 L 41.4 -88" fill="none" stroke="#0A1A30" stroke-width="26.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.5 -167.2 L 37.7 -123.8 L 41.4 -88" fill="none" stroke="#3f5bc4" stroke-width="21.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42.6" cy="-77.3" r="9.6" fill="#d8a47e" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+      };
+      /* The story part of the lab kit (docs/adr/0133): the kids of the lesson's video in the speech
+         bubble, the reward arc, a number pad, a short tween and a Reset that asks once. Added after
+         kit.js for a lab with a story marker; LabCast holds the portraits. */
+      var Story = (function () {
+        'use strict';
+
+        /** One line from a kid of the video. mood: calm, happy, think or wow. */
+        function say(who, mood, text) {
+          var kid = LabCast[who];
+          var box = Kit.$('say');
+          var bubble = Kit.make('p', { cls: 'bubble' }, [Kit.make('b', {}, [kid.name + ':']), ' ']);
+          var words = Kit.make('span');
+          Kit.show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The portrait is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML(
+            'afterbegin',
+            '<svg viewBox="' +
+              kid.box +
+              '" aria-hidden="true">' +
+              kid.start +
+              kid.moods[mood] +
+              kid.end +
+              '</svg>',
+          );
+          box.appendChild(bubble);
+        }
+
+        /** The reward: a thin brass arc from 12 o'clock with a dot at its end, round the lab's picture. */
+        function reward(svg, picture) {
+          var R = 46;
+          var round = 2 * Math.PI * R;
+          svg.setAttribute('viewBox', '0 0 100 100');
+          svg.appendChild(
+            Kit.el('circle', { cx: 50, cy: 50, r: R, fill: 'none', stroke: '#dce2ea' }, ''),
+          );
+          var arc = Kit.el('circle', {
+            class: 'arc',
+            cx: 50,
+            cy: 50,
+            r: R,
+            fill: 'none',
+            stroke: '#c9a35b',
+            'stroke-width': 4,
+            'stroke-dasharray': round,
+            transform: 'rotate(-90 50 50)',
+          });
+          var dot = Kit.el('circle', { class: 'dot', cx: 50, cy: 4, r: 4, fill: '#c9a35b' });
+          dot.style.transformOrigin = '50px 50px';
+          var art = Kit.el('g', {});
+          [art, arc, dot].forEach(function (e) {
+            svg.appendChild(e);
+          });
+          return function (done, total) {
+            arc.style.strokeDashoffset = round * (1 - done / total);
+            dot.style.transform = 'rotate(' + (360 * done) / total + 'deg)';
+            dot.style.display = done ? '' : 'none';
+            art.innerHTML = picture(done, total);
+            svg.setAttribute('aria-label', done + ' of ' + total + ' done');
+          };
+        }
+
+        /**
+         * A number pad inside the page, so the phone's keyboard never covers the picture. o.before and
+         * o.after are the words round the number, o.go the button, o.label what the number is, o.enter(n)
+         * gets it. With o.units (a list) the kid also chooses the unit, and o.enter(n, unit) gets both. The
+         * next digit after an answer starts a new number.
+         */
+        function pad(o) {
+          var text = '';
+          var fresh = false;
+          var out = Kit.make('output', { 'aria-label': o.label, 'aria-live': 'polite' }, ['?']);
+          var go = Kit.button(o.go, 'primary wide', function () {
+            fresh = true;
+            o.enter(Number(text), unit);
+          });
+          var unit = null;
+          function ready() {
+            go.disabled = !/\d/.test(text) || !!(o.units && !unit);
+          }
+          function put(value) {
+            text = value;
+            out.textContent = text || '?';
+            ready();
+          }
+          var units = (o.units || []).map(function (u) {
+            var b = Kit.button(u, 'unit', function () {
+              unit = u;
+              units.forEach(function (other) {
+                other.classList.toggle('chosen', other === b);
+                other.setAttribute('aria-pressed', String(other === b));
+              });
+              ready();
+            });
+            b.setAttribute('aria-pressed', 'false');
+            return b;
+          });
+          function key(k) {
+            if (k === 'del') return put(fresh ? '' : text.slice(0, -1));
+            var base = fresh ? '' : text;
+            fresh = false;
+            if (k === '.' && base.indexOf('.') >= 0) return undefined;
+            if (base.replace('.', '').length >= 4) return undefined;
+            return put((base === '0' && k !== '.' ? '' : base) + (k === '.' && !base ? '0.' : k));
+          }
+          var keys = Kit.make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
+          '1234567890'.split('').forEach(function (d) {
+            keys.appendChild(Kit.button(d, '', key.bind(null, d)));
+          });
+          keys.appendChild(Kit.button('.', '', key.bind(null, '.'), 'Decimal point'));
+          keys.appendChild(Kit.button('⌫', '', key.bind(null, 'del'), 'Delete the last digit'));
+          var box = Kit.make('div', { cls: 'pad' }, [
+            Kit.make('div', { cls: 'screen' }, [o.before + ' ', out, ' ' + o.after].concat(units)),
+            keys,
+            go,
+          ]);
+          box.addEventListener('keydown', function (e) {
+            if (/^[0-9.]$/.test(e.key)) key(e.key);
+            else if (e.key === 'Backspace') key('del');
+          });
+          put('');
+          return box;
+        }
+
+        var running = 0;
+        /** Moves a number from one value to another in ms and draws each step; a new tween ends the old. */
+        function tween(from, to, ms, draw, done) {
+          running += 1;
+          var me = running;
+          if (Kit.reduced || from === to) {
+            draw(to);
+            if (done) done();
+            return;
+          }
+          var t0 = null;
+          requestAnimationFrame(function step(now) {
+            if (me !== running) return;
+            if (t0 === null) t0 = now;
+            var k = Math.min(1, (now - t0) / ms);
+            draw(k === 1 ? to : from + (to - from) * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+            else if (done) done();
+          });
+        }
+        function stop() {
+          running += 1;
+        }
+
+        /** Reset clears the whole lab, so it asks once; any other tap takes the question back. */
+        function askReset(button, clear) {
+          var asked = false;
+          function set(on) {
+            asked = on;
+            button.textContent = on ? 'Clear all?' : 'Reset';
+            button.setAttribute(
+              'aria-label',
+              on ? 'Clear the whole lab? Tap again to clear it' : 'Reset the lab',
+            );
+          }
+          document.addEventListener('click', function (e) {
+            if (e.target !== button) set(false);
+            else if (asked) {
+              set(false);
+              clear();
+            } else set(true);
+          });
+          set(false);
+        }
+
+        /** A whole number from lo to hi, both included. */
+        function between(lo, hi) {
+          return lo + Math.floor(Math.random() * (hi - lo + 1));
+        }
+
+        return {
+          say: say,
+          reward: reward,
+          pad: pad,
+          tween: tween,
+          stop: stop,
+          askReset: askReset,
+          between: between,
+        };
+      })();
+    </script>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          cut: { w: 4, h: 6, t: 3, l: 10, body: 240, roof: 60, total: 300 },
+          front: { a: 3, b: 4, h: 2, l: 6, rect: 6, tri: 4, both: 10, total: 60 },
+          same: { b: 6, h: 4, l: 5, v: 60, h2: 2, l2: 10, start: 4, most: 14 },
+          practice: {
+            roof: { w: 5, h: 4, t: 2, l: 8, total: 200, box: 240 },
+            pick: { first: [10, 4, 3, 60], yes: [5, 4, 6, 60], no: [10, 8, 3, 120] },
+            cubes: { v: 100, e: 3, c: 27, n: 3 },
+            slip: { w: 8, h: 3, t: 5, l: 2, wrong: 128, total: 88 },
+          },
+          stand: { w: [2, 4, 6, 8], least: 2, most: 6, rounds: 6, bees: 3 },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        /** A cuboid with a roof: the areas first, then the length. */
+        function volume(w, h, t, l) {
+          return (w * h + (w * t) / 2) * l;
+        }
+        function wedge(b, h, l) {
+          return (b * h * l) / 2;
+        }
+        var C = DATA.cut;
+        var F = DATA.front;
+        var V = DATA.same;
+        var P = DATA.practice;
+        var G = DATA.stand;
+        var ok = [
+          C.w * C.h * C.l === C.body &&
+            wedge(C.w, C.t, C.l) === C.roof &&
+            volume(C.w, C.h, C.t, C.l) === C.total,
+          F.a * F.h === F.rect &&
+            (F.b * F.h) / 2 === F.tri &&
+            F.rect + F.tri === F.both &&
+            F.both * F.l === F.total,
+          wedge(V.b, V.h, V.l) === V.v &&
+            wedge(V.b, V.h2, V.l2) === V.v &&
+            V.l2 <= V.most &&
+            V.start !== V.l2,
+          volume(P.roof.w, P.roof.h, P.roof.t, P.roof.l) === P.roof.total &&
+            P.roof.w * (P.roof.h + P.roof.t) * P.roof.l === P.roof.box,
+          [P.pick.first, P.pick.yes, P.pick.no].every(function (r) {
+            return wedge(r[0], r[1], r[2]) === r[3];
+          }),
+          P.pick.yes[3] === P.pick.first[3] && P.pick.no[3] !== P.pick.first[3],
+          Math.pow(P.cubes.e, 3) === P.cubes.c && Math.floor(P.cubes.v / P.cubes.c) === P.cubes.n,
+          volume(P.slip.w, P.slip.h, P.slip.t, P.slip.l) === P.slip.total &&
+            P.slip.w * (P.slip.h + P.slip.t) * P.slip.l === P.slip.wrong,
+          G.w.every(function (w) {
+            return w % 2 === 0;
+          }),
+        ];
+        if (!Kit.check('Compound prisms lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['cut', 'front', 'same'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'cut', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        var BODY = '#f7b267';
+        var ROOF = '#9fd3f5';
+        var RED = '#b23434';
+        var GREEN = '#0e7a5b';
+        var SKY = '#1c6fb7';
+        /** A solid with the front face pts (clockwise) pushed back by e; hidden faces are left out. */
+        function solid(pts, e, fill, side) {
+          var face = function (list, col) {
+            return (
+              '<path d="M' +
+              list
+                .map(function (q) {
+                  return q.join(' ');
+                })
+                .join(' L') +
+              ' Z" fill="' +
+              col +
+              '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/>'
+            );
+          };
+          var h = '';
+          pts.forEach(function (p, i) {
+            var q = pts[(i + 1) % pts.length];
+            if ((q[1] - p[1]) * e[0] - (q[0] - p[0]) * e[1] > 0)
+              h += face([p, q, [q[0] + e[0], q[1] + e[1]], [p[0] + e[0], p[1] + e[1]]], side);
+          });
+          return h + face(pts, fill);
+        }
+        /** The triangle with its base from x to x + w on y, its top at part a of the base, h high. */
+        function tri(x, y, w, h, a) {
+          return [
+            [x, y],
+            [x + a * w, y - h],
+            [x + w, y],
+          ];
+        }
+        /** The dashed perpendicular height with its right angle. */
+        function up(x, y, h, label, o) {
+          o = o || {};
+          return (
+            path('M' + x + ' ' + y + ' V' + (y - h), o.col || SKY, 2, ' stroke-dasharray="6 5"') +
+            path('M' + x + ' ' + (y - 10) + ' h10 v10', o.col || SKY, 1.5) +
+            text(x + (o.dx || -8), y - h * 0.3, label, {
+              anchor: o.anchor || 'end',
+              size: o.size || 18,
+              fill: o.col || SKY,
+            })
+          );
+        }
+        /** The front corners of a rectangle w by h with its bottom left corner at (x, y), in pixels. */
+        function box4(x, y, w, h) {
+          return [
+            [x, y],
+            [x, y - h],
+            [x + w, y - h],
+            [x + w, y],
+          ];
+        }
+        /** A cuboid with a roof: w wide, h high, a roof t high, pushed back by e; lift raises the roof. */
+        function carton(x, y, w, h, t, e, lift, on) {
+          var top = y - h - (lift || 0);
+          return (
+            solid(box4(x, y, w, h), e, on === 'body' ? '#ffe08a' : BODY, '#e08e45') +
+            solid(tri(x, top, w, t, 0.5), e, on === 'roof' ? '#ffe08a' : ROOF, '#5fa9dc')
+          );
+        }
+        /* The reward: the lab's own picture, filled one task at a time. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h = '<path d="M34 76 H66 L62 34 H38 Z" fill="#ffffff" stroke="#0f2542"/>';
+          var k = done / TOTAL;
+          h +=
+            '<path d="M34 76 H66 L' +
+            (66 - 4 * k) +
+            ' ' +
+            (76 - 40 * k) +
+            ' H' +
+            (34 + 4 * k) +
+            ' Z" fill="#f6a94b"/>';
+          return (
+            h +
+            (done === TOTAL
+              ? '<path d="M52 40 V16 l12 -6" fill="none" stroke="#b8404d" stroke-width="4"/>'
+              : '')
+          );
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The stand is open!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /** A number pad with one right answer: p = [before, after, label, answer]. */
+        function ask(p, wrong, right, done) {
+          return Story.pad({
+            before: p[0],
+            after: p[1],
+            label: p[2],
+            go: 'Check',
+            enter: function (n) {
+              if (n !== p[3]) return feedback(wrong(n), 'bad');
+              feedback('Yes: ' + right, 'good');
+              S.cur.lines = [{ row: right }];
+              return done();
+            },
+          });
+        }
+        function put(node) {
+          $('act').textContent = '';
+          if (node) $('act').appendChild(node);
+        }
+        /* ================= Step 1: lift the roof, two volumes, add ================= */
+        var CX = { x: 70, y: 260, w: 76, h: 104, t: 54, e: [124, -48] };
+        function drawCut() {
+          var st = S.cur;
+          var h = carton(
+            CX.x,
+            CX.y,
+            CX.w,
+            CX.h,
+            CX.t,
+            CX.e,
+            st.lift,
+            st.apart && !st.finished ? ['body', 'roof', ''][st.q] : '',
+          );
+          h +=
+            text(CX.x + 38, CX.y + 24, '4 cm', { size: 18 }) +
+            text(CX.x - 8, CX.y - 54, '6 cm', { anchor: 'end', size: 17 }) +
+            text(CX.x + 152, CX.y - 14, '10 cm', { anchor: 'start', size: 18 });
+          h +=
+            path(
+              'M' + (CX.x + 38) + ' ' + (CX.y - CX.h - st.lift) + ' v-54',
+              SKY,
+              2,
+              ' stroke-dasharray="6 5"',
+            ) +
+            text(CX.x + 2, CX.y - CX.h - st.lift - 30, '3 cm', {
+              anchor: 'end',
+              size: 16,
+              fill: SKY,
+            });
+          if (!st.apart) {
+            var ty = CX.y - CX.h - st.lift - CX.t;
+            h +=
+              '<g' +
+              Kit.piece('roof', 'r', 'The roof. Drag it up, or tap to lift it off.') +
+              '><path d="M' +
+              (CX.x - 6) +
+              ' ' +
+              (ty + 66) +
+              ' H' +
+              (CX.x + CX.w + 6) +
+              ' L' +
+              (CX.x + 200) +
+              ' ' +
+              (ty - 50) +
+              ' H' +
+              (CX.x + 38) +
+              ' Z" fill="transparent"/>' +
+              dot(CX.x + 104, ty - 8, 12, '#c9a35b') +
+              '</g>';
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '240 + 60 = 300 cm³' }
+              : !st.apart
+                ? 'Which solids are in it?'
+                : ['The cuboid', 'The triangular prism', 'Add the two parts'][st.q],
+          );
+          $('hintline').textContent = st.apart ? '' : 'Drag the roof up.';
+        }
+        function liftTo(v, drop) {
+          var st = S.cur;
+          if (S.tab !== 'cut' || st.apart) return;
+          st.lift = Math.max(0, Math.min(30, v));
+          if (drop) {
+            if (st.lift > 14) {
+              st.lift = 30;
+              st.apart = true;
+              feedback('Two simple parts: a cuboid and a triangular prism.', 'good');
+              say('hana', 'happy', 'Off comes the roof! Now find the volume of the orange part.');
+              cutAct();
+            } else {
+              st.lift = 0;
+              feedback('Lift it a little higher.', '');
+            }
+          }
+          drawCut();
+        }
+        var CUTS = [
+          {
+            pad: ['Cuboid:', 'cm³', 'The volume of the cuboid', C.body],
+            right: '4 × 6 × 10 = 240',
+            wrong: function () {
+              return 'Multiply its three lengths: 4, 6 and 10.';
+            },
+          },
+          {
+            pad: ['Roof:', 'cm³', 'The volume of the roof', C.roof],
+            right: '1/2 × 4 × 3 = 6, 6 × 10 = 60',
+            wrong: function (n) {
+              return n === 120
+                ? 'Keep the half: the front of the roof is a triangle.'
+                : 'Triangle first: 1/2 × 4 × 3. Then times 10.';
+            },
+          },
+          {
+            pad: ['Total:', 'cm³', 'The volume of the carton', C.total],
+            right: '240 + 60 = 300',
+            wrong: function () {
+              return 'Put the two parts back together: 240 and 60.';
+            },
+          },
+        ];
+        function cutAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('front');
+          if (!st.apart) return put(null);
+          var c = CUTS[st.q];
+          return put(
+            ask(c.pad, c.wrong, c.right, function () {
+              st.q += 1;
+              if (st.q === CUTS.length) {
+                st.finished = true;
+                st.lift = 0;
+                markDone();
+                say('nadeen', 'happy', 'Cut, find, add. The carton holds 300 cubic centimetres!');
+              }
+              drawCut();
+              return cutAct();
+            }),
+          );
+        }
+
+        /* ================= Step 2: the areas of the front first ================= */
+        function drawFront() {
+          var st = S.cur;
+          var e = [84, -46];
+          var h =
+            solid(
+              [
+                [40, 210],
+                [40, 142],
+                [124, 142],
+                [124, 210],
+              ],
+              e,
+              st.q === 0 ? '#ffe08a' : BODY,
+              '#e08e45',
+            ) +
+            solid(
+              [
+                [124, 210],
+                [124, 142],
+                [236, 210],
+              ],
+              e,
+              st.q === 1 ? '#ffe08a' : ROOF,
+              '#5fa9dc',
+            );
+          h +=
+            path('M124 142 V210', RED, 3, ' stroke-dasharray="7 5"') +
+            path('M124 197 h13 v13', INK, 1.5);
+          h +=
+            text(82, 236, '3 m', { size: 19 }) +
+            text(180, 236, '4 m', { size: 19 }) +
+            text(32, 182, '2 m', { anchor: 'end', size: 17 }) +
+            text(284, 210, '6 m', { anchor: 'start', size: 18 });
+          if (st.q > 0) h += text(82, 184, '6 m²', { size: 20 });
+          if (st.q > 1) h += text(158, 201, '4 m²', { size: 17 });
+          paint(h + text(180, 40, 'a step with a ramp', { size: 20, fill: '#51607a' }));
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '10 m² × 6 m = 60 m³' }
+              : ['The rectangle', 'The triangle', '6 + 4 = 10 m². Now the volume!'][st.q],
+          );
+          $('hintline').textContent = '';
+        }
+        var FRONTS = [
+          {
+            pad: ['Rectangle:', 'm²', 'The area of the rectangle', F.rect],
+            right: '3 × 2 = 6',
+            wrong: function () {
+              return 'The step is 3 m wide and 2 m high.';
+            },
+          },
+          {
+            pad: ['Triangle:', 'm²', 'The area of the triangle', F.tri],
+            right: '1/2 × 4 × 2 = 4',
+            wrong: function (n) {
+              return n === 8 ? 'Take half: it is a triangle.' : '1/2 × 4 × 2.';
+            },
+          },
+          {
+            pad: ['Volume:', 'm³', 'The volume of the solid', F.total],
+            right: '10 × 6 = 60',
+            wrong: function (n) {
+              return n === 16
+                ? 'Times the length, not plus.'
+                : 'The whole front is 10 m². It is 6 m long.';
+            },
+          },
+        ];
+        function frontAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('same');
+          var c = FRONTS[st.q];
+          return put(
+            ask(c.pad, c.wrong, c.right, function () {
+              st.q += 1;
+              if (st.q === FRONTS.length) {
+                st.finished = true;
+                markDone();
+                say('mohamed', 'happy', 'Areas first, then the length only once. That was quick!');
+              }
+              drawFront();
+              return frontAct();
+            }),
+          );
+        }
+
+        /* ================= Step 3: pull a flat prism until it holds the same ================= */
+        var SX = { x: 30, y: 250, u: 13, dx: 14, dy: -7 };
+        function drawSame() {
+          var st = S.cur;
+          var e = function (l) {
+            return [l * SX.dx, l * SX.dy];
+          };
+          var w = V.b * SX.u;
+          var h =
+            solid(tri(30, 112, w, V.h * SX.u, 0.5), e(V.l), ROOF, '#5fa9dc') +
+            text(200, 62, '6, 4 and 5 cm', { anchor: 'start', size: 17, fill: '#51607a' }) +
+            text(200, 92, '60 cm³', { anchor: 'start', size: 22, fill: SKY });
+          h +=
+            solid(tri(SX.x, SX.y, w, V.h2 * SX.u, 0.5), e(st.l), BODY, '#e08e45') +
+            text(SX.x + w / 2, SX.y + 22, '6 cm', { size: 17 }) +
+            text(SX.x + w / 2, SX.y + 43, '2 cm high', { size: 16, fill: SKY });
+          h += text(
+            SX.x + w + (st.l * SX.dx) / 2 + 14,
+            SX.y + (st.l * SX.dy) / 2 + 26,
+            st.l + ' cm',
+            { anchor: 'start', size: 19, fill: '#8a6a24' },
+          );
+          if (!st.reached) {
+            var px = SX.x + w + st.l * SX.dx;
+            var py = SX.y + st.l * SX.dy;
+            h +=
+              '<g' +
+              Kit.piece(
+                'pull',
+                'p',
+                'The end of the prism. Drag it, or tap to make it 1 cm longer.',
+              ) +
+              '><circle cx="' +
+              px +
+              '" cy="' +
+              py +
+              '" r="29" fill="transparent"/>' +
+              dot(px, py, 13, '#c9a35b') +
+              '</g>';
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Half the height, twice the length' }
+              : '6 cm² × ' + st.l + ' cm = ' + 6 * st.l + ' cm³',
+          );
+          $('hintline').textContent = st.reached
+            ? ''
+            : 'Drag the brass dot until it holds 60 cm³ too.';
+        }
+        function pullTo(l, drop) {
+          var st = S.cur;
+          if (S.tab !== 'same' || st.reached) return;
+          st.l = Math.max(1, Math.min(V.most, Math.round(l)));
+          if (drop) {
+            if (st.l === V.l2) {
+              st.reached = true;
+              feedback('Yes: 1/2 × 6 × 2 × 10 = 60. The same volume!', 'good');
+              say(
+                'nadeen',
+                'think',
+                'A different shape, and exactly the same juice inside. Why did that work?',
+              );
+              sameAct();
+            } else
+              feedback(
+                'It holds ' + 6 * st.l + ' cm³. ' + (st.l < V.l2 ? 'Not enough yet.' : 'Too much!'),
+                'bad',
+              );
+          }
+          drawSame();
+        }
+        function sameAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          if (!st.reached) return put(null);
+          return put(
+            chips(
+              'The height is half as big. What about the length?',
+              [
+                ['half', 'Half as long, too'],
+                ['twice', 'Twice as long'],
+                ['none', 'The length does not matter'],
+              ],
+              function (v) {
+                if (v !== 'twice')
+                  return feedback(
+                    v === 'half'
+                      ? 'Then the volume would be only a quarter.'
+                      : 'Compare 5 cm and 10 cm.',
+                    'bad',
+                  );
+                st.finished = true;
+                markDone();
+                feedback('Right. One is halved, so the other is doubled.', 'good');
+                drawSame();
+                return nextStep('practice');
+              },
+            ),
+          );
+        }
+
+        /* ================= The four challenges ================= */
+        function small(x, y, r, k, name, fill) {
+          return (
+            solid(
+              tri(x, y, r[0] * k, r[1] * k, 0.5),
+              [r[2] * k * 0.8, -r[2] * k * 0.4],
+              fill,
+              '#5fa9dc',
+            ) +
+            text(x + 56, y + 24, r[0] + ', ' + r[1] + ' and ' + r[2] + ' cm', { size: 17 }) +
+            text(x + 56, y + 50, name, { size: 21 })
+          );
+        }
+        var CHALLENGE = [
+          {
+            goal: 'Work out the volume of the carton.',
+            hello: ['hana', 'happy', 'A new carton for mango juice. How much fits inside?'],
+            draw: function () {
+              return (
+                carton(80, 236, 100, 80, 40, [110, -52], 0) +
+                text(130, 260, '5 cm', { size: 18 }) +
+                text(72, 202, '4 cm', { anchor: 'end', size: 17 }) +
+                path('M130 156 V116', SKY, 2, ' stroke-dasharray="6 5"') +
+                text(96, 134, '2 cm', { anchor: 'end', size: 16, fill: SKY }) +
+                text(244, 226, '8 cm', { anchor: 'start', size: 18 })
+              );
+            },
+            pad: ['Volume:', 'cm³', 'The volume of the carton', P.roof.total],
+            wrong: function (n) {
+              return n === P.roof.box
+                ? 'That is a box round it. The corners beside the roof are empty.'
+                : n === 160
+                  ? 'There is juice in the roof, too.'
+                  : 'Front: 5 × 4 and 1/2 × 5 × 2. Then times 8.';
+            },
+            right: '20 + 5 = 25, 25 × 8 = 200',
+            hint: 'The front is 25 cm².',
+            bye: ['hana', '200 cubic centimetres of mango. Yum! Next one?'],
+          },
+          {
+            goal: 'Tap the prism with the SAME volume.',
+            hello: [
+              'mohamed',
+              'think',
+              'Base, height, length: 10, 4 and 3. Its volume is 60 cm³. Which other one holds the same?',
+            ],
+            draw: function (st) {
+              return (
+                text(180, 40, '10, 4 and 3 cm: 60 cm³', { size: 21, fill: SKY }) +
+                '<g' +
+                Kit.piece('pick', 'yes', 'Prism A: 5, 4 and 6 centimetres') +
+                '><rect x="6" y="66" width="168" height="214" fill="transparent"/>' +
+                small(
+                  28,
+                  206,
+                  P.pick.yes,
+                  11,
+                  st.finished ? '60 cm³' : 'A',
+                  st.finished ? '#bfe5cf' : ROOF,
+                ) +
+                '</g>' +
+                '<g' +
+                Kit.piece('pick', 'no', 'Prism B: 10, 8 and 3 centimetres') +
+                '><rect x="186" y="66" width="168" height="214" fill="transparent"/>' +
+                small(206, 206, P.pick.no, 11, st.finished ? '120 cm³' : 'B', ROOF) +
+                '</g>'
+              );
+            },
+            tapAns: 'yes',
+            wrong: function () {
+              return 'B has the same base and length, but it is twice as high. So it holds twice as much.';
+            },
+            right: 'Yes: half the base, twice the length. 1/2 × 5 × 4 × 6 = 60.',
+            hint: 'What changed from 10, 4, 3 to 5, 4, 6?',
+            bye: ['mohamed', 'Different shapes, the same juice. Next one?'],
+          },
+          {
+            goal: 'How many WHOLE cubes can you make?',
+            hello: [
+              'nadeen',
+              'think',
+              'I melt 100 cm³ of wax and make cubes with 3 cm edges. How many whole ones?',
+            ],
+            draw: function (st) {
+              var h = text(180, 46, '100 cm³ of wax', { size: 22, fill: '#51607a' });
+              for (var i = 0; i < 4; i += 1)
+                h +=
+                  i < 3 || !st.finished
+                    ? solid(
+                        box4(24 + i * 82, 190, 50, 50),
+                        [20, -14],
+                        i < 3 && st.finished ? '#bfe5cf' : '#f3c1c8',
+                        '#d98e9a',
+                      )
+                    : solid(box4(24 + i * 82, 190, 50, 35), [20, -14], '#f3c1c8', '#d98e9a');
+              return (
+                h +
+                text(180, 236, '1 cube: 3 × 3 × 3 = 27 cm³', { size: 21 }) +
+                (st.finished
+                  ? text(180, 270, 'the last one is not full', { size: 18, fill: RED })
+                  : '')
+              );
+            },
+            pad: ['Whole cubes:', '', 'The number of whole cubes', P.cubes.n],
+            wrong: function (n) {
+              return n === 4
+                ? '4 cubes need 108 cm³. You have only 100.'
+                : n === 11
+                  ? '100 ÷ 9 uses a square. A cube has three equal edges: 27.'
+                  : 'How many times does 27 fit into 100?';
+            },
+            right: '100 ÷ 27 ≈ 3.7, so 3 whole cubes',
+            hint: '27, 54, 81, 108.',
+            bye: ['nadeen', 'Three candles, and a little wax for the cat. Not to eat! Next one?'],
+          },
+          {
+            goal: 'What went wrong in this work?',
+            hello: [
+              'mohamed',
+              'think',
+              'I was in a hurry: 8 × 3 + 8 × 5 = 64, times 2 is 128. It feels too big. Can you see why?',
+            ],
+            draw: function (st) {
+              return (
+                carton(100, 190, 112, 42, 70, [40, -22], 0) +
+                text(156, 214, '8 cm', { size: 17 }) +
+                text(92, 174, '3 cm', { anchor: 'end', size: 16 }) +
+                path('M156 148 V78', SKY, 2, ' stroke-dasharray="6 5"') +
+                text(116, 108, '5 cm', { anchor: 'end', size: 16, fill: SKY }) +
+                text(238, 192, '2 cm', { anchor: 'start', size: 17 }) +
+                text(
+                  180,
+                  252,
+                  st.finished ? '24 + 20 = 44, 44 × 2 = 88 cm³' : '24 + 40 = 64, 64 × 2 = 128 cm³',
+                  { size: 19, fill: st.finished ? GREEN : INK },
+                )
+              );
+            },
+            chips: [
+              ['len', 'The length is missing'],
+              ['half', 'The half of the triangle is missing'],
+              ['rect', 'The rectangle is wrong'],
+            ],
+            ans: 'half',
+            wrong: function (v) {
+              return v === 'len'
+                ? 'He multiplied by 2: that is the length.'
+                : '8 × 3 = 24 is right.';
+            },
+            right: 'Yes. 1/2 × 8 × 5 = 20, so the volume is 44 × 2 = 88 cm³.',
+            hint: 'Which shape is the front of the roof?',
+            bye: ['mohamed', '88! Thank you. No hurry at the stand, please.'],
+          },
+        ];
+
+        /* ================= Your turn: a wrong volume, and a bee finds the juice ================= */
+        function any(a, b) {
+          return a + Math.floor(Math.random() * (b - a + 1));
+        }
+        function order() {
+          return {
+            w: G.w[any(0, G.w.length - 1)],
+            h: any(G.least, G.most),
+            t: any(G.least, G.most),
+            l: any(G.least, 10),
+          };
+        }
+        function bee(x, y) {
+          return (
+            '<g transform="translate(' +
+            x +
+            ' ' +
+            y +
+            ')" stroke="#0f2542" stroke-width="2"><ellipse cx="-4" cy="-13" rx="8" ry="11" fill="#ffffff"/><ellipse cx="8" cy="-13" rx="8" ry="11" fill="#ffffff"/><ellipse rx="19" ry="12" fill="#f6ce6b"/><path d="M-4 -11 V11 M5 -11 V11" stroke-width="4"/><circle cx="-13" cy="-2" r="2" fill="#0f2542" stroke="none"/><path d="M-15 5 q4 3 7 0" fill="none" stroke-width="1.5"/></g>'
+          );
+        }
+        function drawBees() {
+          var st = S.cur;
+          var q = st.q;
+          var h = '';
+          if (st.over)
+            h += text(
+              150,
+              90,
+              !st.bees ? 'Not one bee!' : st.bees < G.bees ? 'The stand is open!' : 'Bee party!',
+              { size: 26, fill: st.bees < G.bees ? GREEN : RED },
+            );
+          else {
+            h +=
+              carton(30, 176, 84, 66, 50, [70, -36], 0) +
+              path('M72 110 V60', SKY, 2, ' stroke-dasharray="6 5"');
+            [
+              ['width', q.w, INK],
+              ['wall', q.h, INK],
+              ['roof', q.t, SKY],
+              ['length', q.l, '#8a6a24'],
+            ].forEach(function (r, i) {
+              h +=
+                text(272, 56 + i * 32, r[0], { anchor: 'end', size: 18, fill: '#51607a' }) +
+                text(284, 56 + i * 32, r[1] + ' cm', { anchor: 'start', size: 20, fill: r[2] });
+            });
+          }
+          h +=
+            path('M10 288 H350', '#b9814b', 7) +
+            '<path d="M150 284 H206 L200 214 H156 Z" fill="#ffffff" stroke="#0f2542" stroke-width="2"/><path d="M151 282 H205 L201 232 H155 Z" fill="#f6a94b"/>' +
+            path('M184 230 V198 l14 -8', '#b8404d', 5);
+          for (var i = 0; i < st.bees; i += 1) h += bee([112, 246, 178][i], [236, 232, 190][i]);
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' cartons right' }
+              : 'Carton ' + (st.round + 1) + ' of ' + G.rounds,
+          );
+          $('hintline').textContent = st.over
+            ? ''
+            : 'Not drawn to scale. A wrong volume brings a bee.';
+        }
+        function beesAct() {
+          var st = S.cur;
+          if (st.over) return put(button('Play again', 'primary wide', again));
+          var q = st.q;
+          var ans = volume(q.w, q.h, q.t, q.l);
+          var line =
+            q.w * q.h +
+            ' + ' +
+            (q.w * q.t) / 2 +
+            ' = ' +
+            ans / q.l +
+            ', ' +
+            ans / q.l +
+            ' × ' +
+            q.l +
+            ' = ' +
+            ans;
+          return put(
+            Story.pad({
+              before: 'Volume:',
+              after: 'cm³',
+              label: 'The volume of the carton',
+              go: 'Check',
+              enter: function (n) {
+                st.round += 1;
+                if (n === ans) st.right += 1;
+                else st.bees += 1;
+                feedback(
+                  (n === ans ? 'Yes: ' : 'No: ') +
+                    line +
+                    (n === ans ? '.' : '. A bee smells the juice!'),
+                  n === ans ? 'good' : 'bad',
+                );
+                st.over = st.round === G.rounds || st.bees === G.bees;
+                if (st.over)
+                  say(
+                    'hana',
+                    st.bees < G.bees ? 'happy' : 'wow',
+                    !st.bees
+                      ? 'Six cartons, and not one bee. Best team ever!'
+                      : st.bees < G.bees
+                        ? 'We sold it all. The bees got one drop each.'
+                        : 'The bees say thank you, and they brought honey. Again?',
+                  );
+                else st.q = order();
+                drawBees();
+                return beesAct();
+              },
+            }),
+          );
+        }
+
+        var STEP = {
+          cut: {
+            goal: 'Take the carton apart, then find its volume.',
+            hello: [
+              'hana',
+              'happy',
+              'My giant carton has a roof. Lift it off, and look at the two parts!',
+            ],
+            draw: drawCut,
+            act: cutAct,
+            hint: function (st) {
+              return st.apart
+                ? ['4 × 6 = 24', '1/2 × 4 × 3 = 6', '240 + 60', 'All done!'][st.q]
+                : 'The roof starts where the wall ends.';
+            },
+            fresh: function () {
+              return { lift: 0, apart: false, q: 0, finished: false };
+            },
+          },
+          front: {
+            goal: 'Find the two areas, then the volume.',
+            hello: [
+              'mohamed',
+              'think',
+              'A step with a ramp for my skateboard. Both parts are 6 m long, so I start with the front.',
+            ],
+            draw: drawFront,
+            act: frontAct,
+            hint: function (st) {
+              return ['3 × 2', '1/2 × 4 × 2', '10 × 6', 'All done!'][st.q];
+            },
+            fresh: function () {
+              return { q: 0, finished: false };
+            },
+          },
+          same: {
+            goal: 'Make the orange prism hold 60 cm³ too.',
+            hello: [
+              'nadeen',
+              'happy',
+              'The blue prism holds 60 cm³. The orange one is only half as high. How long must it be?',
+            ],
+            draw: drawSame,
+            act: sameAct,
+            hint: function (st) {
+              return st.reached ? '5 cm became 10 cm.' : '6 × ? = 60';
+            },
+            fresh: function () {
+              return { l: V.start, reached: false, finished: false };
+            },
+          },
+          free: {
+            goal: 'Six cartons. Find each volume, or a bee comes.',
+            hello: ['hana', 'wow', 'The bees love my juice! Be right, and they stay away.'],
+            draw: drawBees,
+            act: beesAct,
+            hint: 'Width × wall, plus half of width × roof. Then times the length.',
+            fresh: function () {
+              return { q: order(), round: 0, right: 0, bees: 0, over: false };
+            },
+          },
+        };
+
+        /* ================= Practice ================= */
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          var c = CHALLENGE[S.pi];
+          var last = S.pi === CHALLENGE.length - 1;
+          S.cur.finished = true;
+          markDone();
+          say(c.bye[0], 'happy', c.bye[1]);
+          $('act').textContent = '';
+          $('act').appendChild(
+            button(last ? 'Beat the bees' : 'Next challenge', 'primary wide', function () {
+              if (last) return open('free');
+              S.pi += 1;
+              return load();
+            }),
+          );
+          drawPractice();
+        }
+        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
+        function tapPractice(id) {
+          var c = CHALLENGE[S.pi];
+          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
+          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
+          feedback(c.right, 'good');
+          return finishPractice();
+        }
+        function practiceAct() {
+          var c = CHALLENGE[S.pi];
+          $('act').textContent = '';
+          if (S.cur.finished) return finishPractice();
+          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
+          else if (c.chips)
+            $('act').appendChild(
+              chips(c.goal, c.chips, function (v) {
+                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
+                feedback(c.right, 'good');
+                return finishPractice();
+              }),
+            );
+          return undefined;
+        }
+        /* ================= Steps ================= */
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          var step = STEP[S.tab];
+          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var c = step || CHALLENGE[S.pi];
+          say(c.hello[0], c.hello[1], c.hello[2]);
+          $('goal').textContent = c.goal;
+          showReward();
+          drawPick();
+          (step ? step.draw : drawPractice)();
+          (step ? step.act : practiceAct)();
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          var c = STEP[S.tab] || CHALLENGE[S.pi];
+          say('mohamed', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'roof', {
+          tap: function () {
+            liftTo(30, true);
+          },
+          move: function (p, id, from) {
+            liftTo(from.y - p.y, false);
+          },
+          drop: function (p, id, from) {
+            liftTo(from.y - p.y, true);
+          },
+          cancel: function () {
+            S.cur.lift = 0;
+            drawCut();
+          },
+        });
+        Kit.pieces(svg, 'pull', {
+          tap: function () {
+            pullTo(S.cur.l === V.most ? 1 : S.cur.l + 1, true);
+          },
+          move: function (p) {
+            pullTo((p.x - SX.x - V.b * SX.u) / SX.dx, false);
+          },
+          drop: function (p) {
+            pullTo((p.x - SX.x - V.b * SX.u) / SX.dx, true);
+          },
+          cancel: function () {
+            drawSame();
+          },
+        });
+
+        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open(STEPS[0]);
+        });
+        open(STEPS[0]);
+      })();
+    </script>
+  </body>
+</html>

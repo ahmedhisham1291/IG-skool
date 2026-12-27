@@ -1,0 +1,951 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Compound prisms and equal volumes",
+    "summary": "Work out the volume of a compound prism, and compare prisms with the same volume.",
+    "notes_md": "## Remember\n\nA **compound prism** is made of simple parts. Work out the volume of each part, then add.\n\n## Key points\n\n- Same length? Add the areas first: ${V = (\\text{rectangle} + \\text{triangle}) \\times l}$.\n- Do not forget the ${\\frac{1}{2}}$ in the triangle.\n- Prisms with different lengths can have the **same volume**.\n- When a solid is melted, its volume stays the same.\n- For whole cubes, always round **down**.\n\n## Example\n\nA front of ${7 \\times 4}$ with a triangle ${2\\text{ cm}}$ high on top, ${6\\text{ cm}}$ long:\n\n${28 + 7 = 35\\text{ cm}^2}$, ${35 \\times 6 = 210\\text{ cm}^3}$.\n\n## Watch out\n\nDo not use a box around the whole solid: ${7 \\times 6 \\times 6 = 252}$ also counts the empty corners.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Rectangle ${7 \\times 4}$, triangle ${7 \\times 2}$: ${28 + 14 = 42\\text{ cm}^2}$.",
+        "why_md": "The ${\\frac{1}{2}}$ of the triangle was forgotten.",
+        "right_md": "${28 + \\frac{1}{2} \\times 7 \\times 2 = 35\\text{ cm}^2}$"
+      },
+      {
+        "wrong_md": "${7 \\times (4 + 2) \\times 6 = 252\\text{ cm}^3}$",
+        "why_md": "This is a box. The corners beside the roof are empty.",
+        "right_md": "${35 \\times 6 = 210\\text{ cm}^3}$"
+      },
+      {
+        "wrong_md": "${210 \\div 64 \\approx 3.3}$, so $4$ cubes with edges of ${4\\text{ cm}}$.",
+        "why_md": "There is not enough for the last cube.",
+        "right_md": "Round down: $3$ whole cubes."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "cp01-parts",
+      "type": "mcq",
+      "stem_md": "A compound prism is made of a cuboid with a triangular prism on top. How do you work out its volume?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply the volumes of the two parts"
+        },
+        {
+          "id": "b",
+          "text_md": "Work out the volume of each part, then add them"
+        },
+        {
+          "id": "c",
+          "text_md": "Work out the volume of the cuboid only"
+        },
+        {
+          "id": "d",
+          "text_md": "Add all the lengths of the solid"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The solid is two simple parts put together, so its volume is the two volumes **added** together.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+    },
+    {
+      "ref": "cp02-same-length",
+      "type": "mcq",
+      "stem_md": "A compound prism is $l$ cm long. Its cross-section is a rectangle of area $R$ cm$^2$ and a triangle of area $T$ cm$^2$. Which expression gives its volume?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$R \\times T \\times l$"
+        },
+        {
+          "id": "b",
+          "text_md": "$R + T + l$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(R + T) \\times l$"
+        },
+        {
+          "id": "d",
+          "text_md": "$R + T \\times l$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The cross-section is $R + T$. Multiply it by the length: **$(R + T) \\times l$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+    },
+    {
+      "ref": "cp03-cross",
+      "type": "mcq",
+      "stem_md": "The front of a compound prism is a rectangle with a triangle on top. It is the same shape all through the length. What is this shape called?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The cross-section"
+        },
+        {
+          "id": "b",
+          "text_md": "The net"
+        },
+        {
+          "id": "c",
+          "text_md": "The surface area"
+        },
+        {
+          "id": "d",
+          "text_md": "The perpendicular height"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The shape that stays the same all through a prism is its **cross-section**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+    },
+    {
+      "ref": "cp04-area",
+      "type": "numeric",
+      "stem_md": "The cross-section of a compound prism is a rectangle with a triangle on top. The rectangle is $8$ cm wide and $5$ cm high. The triangle has the same base, $8$ cm, and a perpendicular height of $4$ cm. Work out the area of the cross-section, in cm$^2$.",
+      "answer_key": {
+        "value": 56,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Rectangle: $8 \\times 5 = 40$ cm$^2$. Triangle: $\\frac{1}{2} \\times 8 \\times 4 = 16$ cm$^2$.\n\n$40 + 16 = 56$, so the area is **$56$ cm$^2$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+    },
+    {
+      "ref": "cp05-area-two",
+      "type": "numeric",
+      "stem_md": "The cross-section of a compound prism is a rectangle with a triangle on top. The rectangle is $12$ cm wide and $3$ cm high. The triangle has the same base, $12$ cm, and a perpendicular height of $5$ cm. Work out the area of the cross-section, in cm$^2$.",
+      "answer_key": {
+        "value": 66,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Rectangle: $12 \\times 3 = 36$ cm$^2$. Triangle: $\\frac{1}{2} \\times 12 \\times 5 = 30$ cm$^2$.\n\n$36 + 30 = 66$, so the area is **$66$ cm$^2$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+    },
+    {
+      "ref": "cp06-area-three",
+      "type": "numeric",
+      "stem_md": "The cross-section of a compound prism is a rectangle with a triangle on top. The rectangle is $7$ cm wide and $4$ cm high. The triangle has the same base, $7$ cm, and a perpendicular height of $6$ cm. Work out the area of the cross-section, in cm$^2$.",
+      "answer_key": {
+        "value": 49,
+        "units": ["cm^2"]
+      },
+      "solution_md": "Rectangle: $7 \\times 4 = 28$ cm$^2$. Triangle: $\\frac{1}{2} \\times 7 \\times 6 = 21$ cm$^2$.\n\n$28 + 21 = 49$, so the area is **$49$ cm$^2$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+    },
+    {
+      "ref": "cp07-from-areas",
+      "type": "numeric",
+      "stem_md": "The cross-section of a compound prism is a rectangle of area $20$ cm$^2$ and a triangle of area $8$ cm$^2$. The prism is $9$ cm long. Work out its volume, in cm$^3$.",
+      "answer_key": {
+        "value": 252,
+        "units": ["cm^3"]
+      },
+      "solution_md": "The whole cross-section is $20 + 8 = 28$ cm$^2$.\n\n$28 \\times 9 = 252$, so the volume is **$252$ cm$^3$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+    },
+    {
+      "ref": "cp08-from-areas-two",
+      "type": "numeric",
+      "stem_md": "The cross-section of a compound prism is a rectangle of area $14$ cm$^2$ and a triangle of area $6$ cm$^2$. The prism is $5$ cm long. Work out its volume, in cm$^3$.",
+      "answer_key": {
+        "value": 100,
+        "units": ["cm^3"]
+      },
+      "solution_md": "The whole cross-section is $14 + 6 = 20$ cm$^2$.\n\n$20 \\times 5 = 100$, so the volume is **$100$ cm$^3$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+    },
+    {
+      "ref": "cp09-from-areas-three",
+      "type": "numeric",
+      "stem_md": "The cross-section of a compound prism is a rectangle of area $25$ cm$^2$ and a triangle of area $10$ cm$^2$. The prism is $12$ cm long. Work out its volume, in cm$^3$.",
+      "answer_key": {
+        "value": 420,
+        "units": ["cm^3"]
+      },
+      "solution_md": "The whole cross-section is $25 + 10 = 35$ cm$^2$.\n\n$35 \\times 12 = 420$, so the volume is **$420$ cm$^3$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+    },
+    {
+      "ref": "cp10-roof",
+      "type": "numeric",
+      "stem_md": "A compound prism is a cuboid with a triangular prism on top. The cuboid is $6$ cm wide, $5$ cm high and $10$ cm long. The triangle has a base of $6$ cm and a perpendicular height of $4$ cm. Work out the volume of the compound prism, in cm$^3$.",
+      "answer_key": {
+        "value": 420,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Cross-section: $6 \\times 5 = 30$ and $\\frac{1}{2} \\times 6 \\times 4 = 12$, so $30 + 12 = 42$ cm$^2$.\n\n$42 \\times 10 = 420$, so the volume is **$420$ cm$^3$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [6, 0],
+            [6, 5],
+            [3, 9],
+            [0, 5]
+          ],
+          "length": 10,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "cp11-roof-two",
+      "type": "numeric",
+      "stem_md": "A compound prism is a cuboid with a triangular prism on top. The cuboid is $10$ cm wide, $6$ cm high and $8$ cm long. The triangle has a base of $10$ cm and a perpendicular height of $3$ cm. Work out the volume of the compound prism, in cm$^3$.",
+      "answer_key": {
+        "value": 600,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Cross-section: $10 \\times 6 = 60$ and $\\frac{1}{2} \\times 10 \\times 3 = 15$, so $60 + 15 = 75$ cm$^2$.\n\n$75 \\times 8 = 600$, so the volume is **$600$ cm$^3$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [10, 0],
+            [10, 6],
+            [5, 9],
+            [0, 6]
+          ],
+          "length": 8,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "cp12-roof-three",
+      "type": "numeric",
+      "stem_md": "A compound prism is a cuboid with a triangular prism on top. The cuboid is $4$ cm wide, $9$ cm high and $5$ cm long. The triangle has a base of $4$ cm and a perpendicular height of $5$ cm. Work out the volume of the compound prism, in cm$^3$.",
+      "answer_key": {
+        "value": 230,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Cross-section: $4 \\times 9 = 36$ and $\\frac{1}{2} \\times 4 \\times 5 = 10$, so $36 + 10 = 46$ cm$^2$.\n\n$46 \\times 5 = 230$, so the volume is **$230$ cm$^3$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [4, 0],
+            [4, 9],
+            [2, 14],
+            [0, 9]
+          ],
+          "length": 5,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "cp13-ramp",
+      "type": "numeric",
+      "stem_md": "A step with a ramp is a compound prism, $5$ m long. The step is a rectangle, $3$ m wide and $2$ m high. The ramp beside it is a right-angled triangle, $4$ m wide and $2$ m high. Work out the volume, in m$^3$.",
+      "answer_key": {
+        "value": 50,
+        "units": ["m^3"]
+      },
+      "solution_md": "Step: $3 \\times 2 = 6$ m$^2$. Ramp: $\\frac{1}{2} \\times 4 \\times 2 = 4$ m$^2$. Together $10$ m$^2$.\n\n$10 \\times 5 = 50$, so the volume is **$50$ m$^3$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [7, 0],
+            [3, 2],
+            [0, 2]
+          ],
+          "length": 5,
+          "sides": [
+            {
+              "side": 2
+            },
+            {
+              "side": 3
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "cp14-ramp-two",
+      "type": "numeric",
+      "stem_md": "A step with a ramp is a compound prism, $3$ m long. The step is a rectangle, $5$ m wide and $4$ m high. The ramp beside it is a right-angled triangle, $2$ m wide and $4$ m high. Work out the volume, in m$^3$.",
+      "answer_key": {
+        "value": 72,
+        "units": ["m^3"]
+      },
+      "solution_md": "Step: $5 \\times 4 = 20$ m$^2$. Ramp: $\\frac{1}{2} \\times 2 \\times 4 = 4$ m$^2$. Together $24$ m$^2$.\n\n$24 \\times 3 = 72$, so the volume is **$72$ m$^3$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [7, 0],
+            [5, 4],
+            [0, 4]
+          ],
+          "length": 3,
+          "sides": [
+            {
+              "side": 2
+            },
+            {
+              "side": 3
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "cp15-ramp-three",
+      "type": "numeric",
+      "stem_md": "A step with a ramp is a compound prism, $4$ m long. The step is a rectangle, $2$ m wide and $3$ m high. The ramp beside it is a right-angled triangle, $6$ m wide and $3$ m high. Work out the volume, in m$^3$.",
+      "answer_key": {
+        "value": 60,
+        "units": ["m^3"]
+      },
+      "solution_md": "Step: $2 \\times 3 = 6$ m$^2$. Ramp: $\\frac{1}{2} \\times 6 \\times 3 = 9$ m$^2$. Together $15$ m$^2$.\n\n$15 \\times 4 = 60$, so the volume is **$60$ m$^3$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [8, 0],
+            [2, 3],
+            [0, 3]
+          ],
+          "length": 4,
+          "sides": [
+            {
+              "side": 2
+            },
+            {
+              "side": 3
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "cp16-mistake-half",
+      "type": "mcq",
+      "stem_md": "A compound prism is a cuboid, $10$ cm wide, $3$ cm high and $5$ cm long, with a triangular prism on top. The triangle has a base of $10$ cm and a height of $4$ cm. Karim writes: $10 \\times 3 + 10 \\times 4 = 70$, then $70 \\times 5 = 350$ cm$^3$. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: the answer is right."
+        },
+        {
+          "id": "b",
+          "text_md": "He worked out a box around the whole solid."
+        },
+        {
+          "id": "c",
+          "text_md": "He forgot the half in the area of the triangle."
+        },
+        {
+          "id": "d",
+          "text_md": "He added the length instead of multiplying by it."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The triangle is $\\frac{1}{2} \\times 10 \\times 4 = 20$ cm$^2$, not $40$.\n\nThe volume is $(30 + 20) \\times 5 = 250$ cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "volume", "prisms"]
+    },
+    {
+      "ref": "cp17-mistake-box",
+      "type": "mcq",
+      "stem_md": "A compound prism is a cuboid, $8$ cm wide, $5$ cm high and $6$ cm long, with a triangular prism on top. The triangle has a base of $8$ cm and a height of $2$ cm. Dina writes: $5 + 2 = 7$, then $8 \\times 7 \\times 6 = 336$ cm$^3$. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She worked out a box around the whole solid."
+        },
+        {
+          "id": "b",
+          "text_md": "She added the length instead of multiplying by it."
+        },
+        {
+          "id": "c",
+          "text_md": "She forgot the half in the area of the triangle."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the answer is right."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The corners beside the roof are empty. The triangle is only half of a rectangle: $8$ cm$^2$.\n\nThe volume is $(40 + 8) \\times 6 = 288$ cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "volume", "prisms"]
+    },
+    {
+      "ref": "cp18-mistake-add",
+      "type": "mcq",
+      "stem_md": "A compound prism is a cuboid, $6$ cm wide, $4$ cm high and $7$ cm long, with a triangular prism on top. The triangle has a base of $6$ cm and a height of $4$ cm. Sherif writes: $24 + 12 + 7 = 43$ cm$^3$. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He forgot the half in the area of the triangle."
+        },
+        {
+          "id": "b",
+          "text_md": "He worked out a box around the whole solid."
+        },
+        {
+          "id": "c",
+          "text_md": "Nothing: the answer is right."
+        },
+        {
+          "id": "d",
+          "text_md": "He added the length instead of multiplying by it."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The volume is the area of the cross-section **times** the length.\n\nThe volume is $(24 + 12) \\times 7 = 252$ cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "volume", "prisms"]
+    },
+    {
+      "ref": "cp19-same",
+      "type": "mcq",
+      "stem_md": "A triangular prism has a base of $6$ cm, a height of $4$ cm and a length of $5$ cm. Which triangular prism has the same volume?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Base $6$ cm, height $8$ cm, length $5$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "Base $3$ cm, height $4$ cm, length $5$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "Base $6$ cm, height $2$ cm, length $10$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "Base $12$ cm, height $8$ cm, length $5$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The first volume is $\\frac{1}{2} \\times 6 \\times 4 \\times 5 = 60$ cm$^3$.\n\nThe right one: $\\frac{1}{2} \\times 6 \\times 2 \\times 10 = 60$ cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "same volume", "volume", "prisms"]
+    },
+    {
+      "ref": "cp20-same-two",
+      "type": "mcq",
+      "stem_md": "A triangular prism has a base of $10$ cm, a height of $8$ cm and a length of $3$ cm. Which triangular prism has the same volume?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Base $5$ cm, height $8$ cm, length $6$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "Base $10$ cm, height $4$ cm, length $3$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "Base $10$ cm, height $16$ cm, length $3$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "Base $5$ cm, height $4$ cm, length $3$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The first volume is $\\frac{1}{2} \\times 10 \\times 8 \\times 3 = 120$ cm$^3$.\n\nThe right one: $\\frac{1}{2} \\times 5 \\times 8 \\times 6 = 120$ cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "same volume", "volume", "prisms"]
+    },
+    {
+      "ref": "cp21-same-three",
+      "type": "mcq",
+      "stem_md": "A triangular prism has a base of $4$ cm, a height of $9$ cm and a length of $8$ cm. Which triangular prism has the same volume?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Base $4$ cm, height $18$ cm, length $8$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "Base $8$ cm, height $18$ cm, length $4$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "Base $2$ cm, height $9$ cm, length $8$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "Base $8$ cm, height $9$ cm, length $4$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The first volume is $\\frac{1}{2} \\times 4 \\times 9 \\times 8 = 144$ cm$^3$.\n\nThe right one: $\\frac{1}{2} \\times 8 \\times 9 \\times 4 = 144$ cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "same volume", "volume", "prisms"]
+    },
+    {
+      "ref": "cp22-length",
+      "type": "numeric",
+      "stem_md": "A triangular prism has a base of $8$ cm, a height of $3$ cm and a length of $10$ cm. Another triangular prism has the same volume. Its triangle has a base of $6$ cm and a height of $4$ cm. Work out its length, in cm.",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"]
+      },
+      "solution_md": "First volume: $\\frac{1}{2} \\times 8 \\times 3 \\times 10 = 120$ cm$^3$.\n\nSecond triangle: $\\frac{1}{2} \\times 6 \\times 4 = 12$ cm$^2$. Length: $120 \\div 12 = 10$, so **$10$ cm**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "same volume", "volume", "prisms"]
+    },
+    {
+      "ref": "cp23-length-two",
+      "type": "numeric",
+      "stem_md": "A triangular prism has a base of $12$ cm, a height of $5$ cm and a length of $7$ cm. Another triangular prism has the same volume. Its triangle has a base of $10$ cm and a height of $3$ cm. Work out its length, in cm.",
+      "answer_key": {
+        "value": 14,
+        "units": ["cm"]
+      },
+      "solution_md": "First volume: $\\frac{1}{2} \\times 12 \\times 5 \\times 7 = 210$ cm$^3$.\n\nSecond triangle: $\\frac{1}{2} \\times 10 \\times 3 = 15$ cm$^2$. Length: $210 \\div 15 = 14$, so **$14$ cm**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "same volume", "volume", "prisms"]
+    },
+    {
+      "ref": "cp24-length-three",
+      "type": "numeric",
+      "stem_md": "A triangular prism has a base of $9$ cm, a height of $8$ cm and a length of $5$ cm. Another triangular prism has the same volume. Its triangle has a base of $6$ cm and a height of $6$ cm. Work out its length, in cm.",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"]
+      },
+      "solution_md": "First volume: $\\frac{1}{2} \\times 9 \\times 8 \\times 5 = 180$ cm$^3$.\n\nSecond triangle: $\\frac{1}{2} \\times 6 \\times 6 = 18$ cm$^2$. Length: $180 \\div 18 = 10$, so **$10$ cm**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "same volume", "volume", "prisms"]
+    },
+    {
+      "ref": "cp25-cubes",
+      "type": "numeric",
+      "stem_md": "A metal prism has a volume of $300$ cm$^3$. It is melted to make cubes with edges of $4$ cm. How many whole cubes can be made?",
+      "answer_key": {
+        "value": 4,
+        "units": ["cubes", "whole cubes"]
+      },
+      "solution_md": "One cube: $4 \\times 4 \\times 4 = 64$ cm$^3$.\n\n$300 \\div 64$ is about $4.7$, so **$4$** whole cubes: $4 \\times 64 = 256$, and $5$ cubes need $320$ cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "whole cubes", "volume", "prisms"]
+    },
+    {
+      "ref": "cp26-cubes-two",
+      "type": "numeric",
+      "stem_md": "A metal prism has a volume of $150$ cm$^3$. It is melted to make cubes with edges of $3$ cm. How many whole cubes can be made?",
+      "answer_key": {
+        "value": 5,
+        "units": ["cubes", "whole cubes"]
+      },
+      "solution_md": "One cube: $3 \\times 3 \\times 3 = 27$ cm$^3$.\n\n$150 \\div 27$ is about $5.6$, so **$5$** whole cubes: $5 \\times 27 = 135$, and $6$ cubes need $162$ cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "whole cubes", "volume", "prisms"]
+    },
+    {
+      "ref": "cp27-cubes-three",
+      "type": "numeric",
+      "stem_md": "A metal prism has a volume of $1000$ cm$^3$. It is melted to make cubes with edges of $6$ cm. How many whole cubes can be made?",
+      "answer_key": {
+        "value": 4,
+        "units": ["cubes", "whole cubes"]
+      },
+      "solution_md": "One cube: $6 \\times 6 \\times 6 = 216$ cm$^3$.\n\n$1000 \\div 216$ is about $4.6$, so **$4$** whole cubes: $4 \\times 216 = 864$, and $5$ cubes need $1080$ cm$^3$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "whole cubes", "volume", "prisms"]
+    },
+    {
+      "ref": "cp28-melt",
+      "type": "numeric",
+      "stem_md": "A wax candle is a triangular prism. Its triangle has a base of $10$ cm and a height of $9$ cm, and the candle is $4$ cm long. The wax is melted to make cubes with edges of $3$ cm. How many whole cubes can be made?",
+      "answer_key": {
+        "value": 6,
+        "units": ["cubes", "whole cubes"]
+      },
+      "solution_md": "Candle: $\\frac{1}{2} \\times 10 \\times 9 = 45$ cm$^2$, and $45 \\times 4 = 180$ cm$^3$. One cube: $3^3 = 27$ cm$^3$.\n\n$180 \\div 27$ is about $6.7$, so **$6$** whole cubes.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "whole cubes", "volume", "prisms"]
+    },
+    {
+      "ref": "cp29-melt-two",
+      "type": "numeric",
+      "stem_md": "A wax candle is a triangular prism. Its triangle has a base of $14$ cm and a height of $5$ cm, and the candle is $10$ cm long. The wax is melted to make cubes with edges of $5$ cm. How many whole cubes can be made?",
+      "answer_key": {
+        "value": 2,
+        "units": ["cubes", "whole cubes"]
+      },
+      "solution_md": "Candle: $\\frac{1}{2} \\times 14 \\times 5 = 35$ cm$^2$, and $35 \\times 10 = 350$ cm$^3$. One cube: $5^3 = 125$ cm$^3$.\n\n$350 \\div 125$ is about $2.8$, so **$2$** whole cubes.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "whole cubes", "volume", "prisms"]
+    },
+    {
+      "ref": "cp30-melt-three",
+      "type": "numeric",
+      "stem_md": "A wax candle is a triangular prism. Its triangle has a base of $8$ cm and a height of $7$ cm, and the candle is $9$ cm long. The wax is melted to make cubes with edges of $4$ cm. How many whole cubes can be made?",
+      "answer_key": {
+        "value": 3,
+        "units": ["cubes", "whole cubes"]
+      },
+      "solution_md": "Candle: $\\frac{1}{2} \\times 8 \\times 7 = 28$ cm$^2$, and $28 \\times 9 = 252$ cm$^3$. One cube: $4^3 = 64$ cm$^3$.\n\n$252 \\div 64$ is about $3.9$, so **$3$** whole cubes.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "whole cubes", "volume", "prisms"]
+    },
+    {
+      "ref": "x15-cp-a",
+      "type": "numeric",
+      "stem_md": "A compound prism is a cuboid with a triangular prism on top. The cuboid is $8$ cm wide, $3$ cm high and $5$ cm long. The triangle has a base of $8$ cm and a perpendicular height of $6$ cm. Work out the volume of the compound prism, in cm$^3$.",
+      "answer_key": {
+        "value": 240,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Cross-section: $8 \\times 3 = 24$ and $\\frac{1}{2} \\times 8 \\times 6 = 24$, so $48$ cm$^2$.\n\n$48 \\times 5 = 240$, so the volume is **$240$ cm$^3$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [8, 0],
+            [8, 3],
+            [4, 9],
+            [0, 3]
+          ],
+          "length": 5,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "x15-cp-b",
+      "type": "numeric",
+      "stem_md": "A compound prism is a cuboid with a triangular prism on top. The cuboid is $12$ cm wide, $5$ cm high and $4$ cm long. The triangle has a base of $12$ cm and a perpendicular height of $2$ cm. Work out the volume of the compound prism, in cm$^3$.",
+      "answer_key": {
+        "value": 288,
+        "units": ["cm^3"]
+      },
+      "solution_md": "Cross-section: $12 \\times 5 = 60$ and $\\frac{1}{2} \\times 12 \\times 2 = 12$, so $72$ cm$^2$.\n\n$72 \\times 4 = 288$, so the volume is **$288$ cm$^3$**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [12, 0],
+            [12, 5],
+            [6, 7],
+            [0, 5]
+          ],
+          "length": 4,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Compound prisms and equal volumes: quiz",
+    "questions": [
+      {
+        "ref": "cp01-parts",
+        "slot": 1
+      },
+      {
+        "ref": "cp02-same-length",
+        "slot": 1
+      },
+      {
+        "ref": "cp03-cross",
+        "slot": 1
+      },
+      {
+        "ref": "cp04-area",
+        "slot": 2
+      },
+      {
+        "ref": "cp05-area-two",
+        "slot": 2
+      },
+      {
+        "ref": "cp06-area-three",
+        "slot": 2
+      },
+      {
+        "ref": "cp07-from-areas",
+        "slot": 3
+      },
+      {
+        "ref": "cp08-from-areas-two",
+        "slot": 3
+      },
+      {
+        "ref": "cp09-from-areas-three",
+        "slot": 3
+      },
+      {
+        "ref": "cp10-roof",
+        "slot": 4
+      },
+      {
+        "ref": "cp11-roof-two",
+        "slot": 4
+      },
+      {
+        "ref": "cp12-roof-three",
+        "slot": 4
+      },
+      {
+        "ref": "cp13-ramp",
+        "slot": 5
+      },
+      {
+        "ref": "cp14-ramp-two",
+        "slot": 5
+      },
+      {
+        "ref": "cp15-ramp-three",
+        "slot": 5
+      },
+      {
+        "ref": "cp16-mistake-half",
+        "slot": 6
+      },
+      {
+        "ref": "cp17-mistake-box",
+        "slot": 6
+      },
+      {
+        "ref": "cp18-mistake-add",
+        "slot": 6
+      },
+      {
+        "ref": "cp19-same",
+        "slot": 7
+      },
+      {
+        "ref": "cp20-same-two",
+        "slot": 7
+      },
+      {
+        "ref": "cp21-same-three",
+        "slot": 7
+      },
+      {
+        "ref": "cp22-length",
+        "slot": 8
+      },
+      {
+        "ref": "cp23-length-two",
+        "slot": 8
+      },
+      {
+        "ref": "cp24-length-three",
+        "slot": 8
+      },
+      {
+        "ref": "cp25-cubes",
+        "slot": 9
+      },
+      {
+        "ref": "cp26-cubes-two",
+        "slot": 9
+      },
+      {
+        "ref": "cp27-cubes-three",
+        "slot": 9
+      },
+      {
+        "ref": "cp28-melt",
+        "slot": 10
+      },
+      {
+        "ref": "cp29-melt-two",
+        "slot": 10
+      },
+      {
+        "ref": "cp30-melt-three",
+        "slot": 10
+      }
+    ]
+  }
+}

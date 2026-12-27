@@ -4,7 +4,7 @@ One-topic lesson L8-15.4a (docs/adr/0112): Add the areas of the faces of a trian
 
 - Notes: a revision card, and 3 common mistakes.
 - Quiz: 11 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 33 questions, 27 written for it; kept from this lesson: `q02-prism-one-rectangle`, `q03-prism-two-ends`, `q11-prism-total`, `s03-isosceles-prism`, `s05-tent-no-floor`, `q14-cube-or-prism`.
-- Chapter exam: 8 bank questions of this lesson in 4 slots of the chapter's `unit-test.json` (5 written for it; kept: `e02-prism-rectangle`, `e03-prism-ends`, `e10-prism-total`).
+- Chapter exam: 6 bank questions of this lesson in 3 slots of the chapter's `unit-test.json` (5 written for it; kept: `e02-prism-rectangle`, `e03-prism-ends`, `e10-prism-total`).
 - Video: `video-rich/` (rich 2D look; docs/adr/0116), voiced from one kept take.
 - Pictures: 14 questions carry a figure (docs/adr/0135).
 - Lab: `lab.src.html` (docs/adr/0113, docs/adr/0133), "Wrap the present". One idea: open the solid, give every face a letter, add all five areas.
