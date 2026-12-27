@@ -1,135 +1,7 @@
 {
-  "q01-east-bearing": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
-  "q02-south-west": {
-    "right": ["225", "225°", "225 degrees", "225.0", "bearing = 225", "225º"],
-    "wrong": ["135", "315", "45", "0225", "225.5", "SW"]
-  },
   "q03-three-figures": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
-  },
-  "q04-clockwise-reading": {
-    "right": ["117", "117°", "117 degrees"],
-    "wrong": ["243", "63", "297"]
-  },
-  "q05-anticlockwise-reading": {
-    "right": ["335", "335°", "335 degrees"],
-    "wrong": ["25", "155", "205"]
-  },
-  "q06-which-direction-315": {
-    "right": ["d"],
-    "wrong": ["a", "b", "c"]
-  },
-  "q09-co-interior": {
-    "right": ["128", "128°", "128 degrees"],
-    "wrong": ["52", "232", "38"]
-  },
-  "q10-wrong-way-round": {
-    "right": ["160", "160°", "160 degrees"],
-    "wrong": ["200", "20", "340"]
-  },
-  "q11-angle-between": {
-    "right": ["65", "65°", "65 degrees", "065", "065°"],
-    "wrong": ["125", "295", "35"]
-  },
-  "e15-west-plus": {
-    "right": ["322", "322°", "322 degrees"],
-    "wrong": ["218", "52", "322.5"]
-  },
-  "e16-turn-from-west": {
-    "right": ["45", "45°", "45 degrees", "045", "045°"],
-    "wrong": ["405", "135", "225"]
-  },
-  "e18-due-south-angle": {
-    "right": ["40", "40°", "40 degrees", "040", "040°"],
-    "wrong": ["220", "140", "320"]
-  },
-  "s01-north-east": {
-    "right": ["045", "045°", "045 degrees", "045º", "bearing = 045", "045.0"],
-    "wrong": ["315", "135", "90", "45", "45°", "45 degrees", "0045", "45.0", "NE", "046"]
-  },
-  "s03-anticlockwise-63": {
-    "right": ["297", "297°", "297 degrees"],
-    "wrong": ["63", "243", "117"]
-  },
-  "s04-reflex-difference": {
-    "right": ["115", "115°", "115 degrees"],
-    "wrong": ["245", "355", "65"]
-  },
-  "s06-triangle-south": {
-    "right": ["75", "75°", "75 degrees", "075", "075°"],
-    "wrong": ["105", "55", "50"]
-  },
-  "s07-isosceles-east": {
-    "right": ["90", "90°", "90 degrees", "090", "090°"],
-    "wrong": ["45", "180", "135"]
-  },
-  "e01-north-west": {
-    "right": ["135", "135°", "135 degrees", "135.0", "135º"],
-    "wrong": ["225", "45", "315", "0135", "13.5", "SE"]
-  },
-  "e02-due-west": {
-    "right": ["270", "270°", "270 degrees"],
-    "wrong": ["90", "180", "360"]
-  },
-  "e03-clockwise-84": {
-    "right": ["84", "84°", "84 degrees", "084", "084°"],
-    "wrong": ["276", "264", "6"]
-  },
-  "e04-anticlockwise-72": {
-    "right": ["288", "288°", "288 degrees"],
-    "wrong": ["72", "252", "108"]
-  },
-  "e05-between-south-west": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "e08-angle-between-bearings": {
-    "right": ["125", "125°", "125 degrees"],
-    "wrong": ["161", "235", "55"]
-  },
-  "e10-past-south": {
-    "right": ["220", "220°", "220 degrees"],
-    "wrong": ["140", "40", "320"]
-  },
-  "e11-co-interior-064": {
-    "right": ["116", "116°", "116 degrees"],
-    "wrong": ["64", "244", "26"]
-  },
-  "e13-describe-240": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
-  },
-  "e14-reflex-difference": {
-    "right": ["105", "105°", "105 degrees"],
-    "wrong": ["255", "325", "75"]
-  },
-  "e19-omar-alternate": {
-    "right": ["b"],
-    "wrong": ["a", "c", "d"]
-  },
-  "e20-triangle-east": {
-    "right": ["80", "80°", "80 degrees", "080", "080°"],
-    "wrong": ["100", "50", "90"]
-  },
-  "e21-isosceles-return": {
-    "right": ["285", "285°", "285 degrees"],
-    "wrong": ["330", "240", "105"]
-  },
-  "tb05-south": {
-    "right": ["180", "180°", "180 degrees"],
-    "wrong": ["90", "0", "360"]
-  },
-  "tb06-west": {
-    "right": ["270", "270°", "270 degrees"],
-    "wrong": ["90", "90"]
-  },
-  "tb07-between-north-east": {
-    "right": ["a"],
-    "wrong": ["b", "c", "d"]
   },
   "tb01-written-5": {
     "right": ["c"],
@@ -139,36 +11,156 @@
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
+  "q04-clockwise-reading": {
+    "right": ["117", "117°", "117 degrees"],
+    "wrong": ["243", "63", "297"]
+  },
+  "k-clockwise-a": {
+    "right": ["246", "246°"],
+    "wrong": ["114", "66"]
+  },
+  "k-clockwise-b": {
+    "right": ["303", "303°"],
+    "wrong": ["57", "123"]
+  },
+  "k-two-figures-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "k-two-figures-b": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "k-two-figures-c": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-measure-where-a": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-measure-where-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "k-measure-where-c": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "k-same-meaning-a": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-same-meaning-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "k-same-meaning-c": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
+  },
+  "q05-anticlockwise-reading": {
+    "right": ["335", "335°", "335 degrees"],
+    "wrong": ["25", "155", "205"]
+  },
+  "s03-anticlockwise-63": {
+    "right": ["297", "297°", "297 degrees"],
+    "wrong": ["63", "243", "117"]
+  },
   "tb08-anticlockwise-48": {
     "right": ["312", "312°", "312 degrees"],
     "wrong": ["48", "132", "228"]
   },
-  "tb09-past-east": {
-    "right": ["115", "115°", "115 degrees"],
-    "wrong": ["25", "65"]
+  "k-draw-a": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
-  "tb10-angle-between": {
-    "right": ["107", "107°", "107 degrees"],
-    "wrong": ["155", "253"]
+  "k-draw-b": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
   },
-  "tb03-angle-between": {
-    "right": ["108", "108°", "108 degrees"],
-    "wrong": ["212", "252"]
+  "k-draw-c": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   },
-  "tb11-across-north-b": {
-    "right": ["85", "85°", "85 degrees", "085°"],
-    "wrong": ["275", "55"]
+  "k-first-walk-a": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
   },
-  "tb04-across-north": {
-    "right": ["95", "95°", "95 degrees", "095°"],
-    "wrong": ["265", "35"]
+  "k-first-walk-b": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   },
-  "x14-tb-between": {
-    "right": ["126", "126°", "126 degrees"],
-    "wrong": ["208", "234"]
+  "k-first-walk-c": {
+    "right": ["b"],
+    "wrong": ["a", "c", "d"]
   },
-  "x14-tb-equilateral": {
-    "right": ["80", "80°", "80 degrees", "080°", "080"],
-    "wrong": ["140", "320", "160"]
+  "k-route-a": {
+    "right": ["131", "131°"],
+    "wrong": ["58", "242"]
+  },
+  "k-route-b": {
+    "right": ["281", "281°"],
+    "wrong": ["37", "164"]
+  },
+  "k-route-c": {
+    "right": ["112", "112°"],
+    "wrong": ["206", "319"]
+  },
+  "k-steps-a": {
+    "right": ["c"],
+    "wrong": ["a", "b", "d"]
+  },
+  "k-steps-b": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-steps-c": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "q10-wrong-way-round": {
+    "right": ["160", "160°", "160 degrees"],
+    "wrong": ["200", "20", "340"]
+  },
+  "e04-anticlockwise-72": {
+    "right": ["288", "288°", "288 degrees"],
+    "wrong": ["72", "252", "108"]
+  },
+  "k-x-anticlockwise-b": {
+    "right": ["302", "302°"],
+    "wrong": ["58", "122"]
+  },
+  "e03-clockwise-84": {
+    "right": ["84", "84°", "84 degrees", "084", "084°"],
+    "wrong": ["276", "264", "6"]
+  },
+  "k-clockwise-x": {
+    "right": ["96", "96°", "096"],
+    "wrong": ["264", "276"]
+  },
+  "k-x-route-a": {
+    "right": ["158", "158°"],
+    "wrong": ["73", "264"]
+  },
+  "k-x-route-b": {
+    "right": ["199", "199°"],
+    "wrong": ["46", "327"]
+  },
+  "k-first-walk-xa": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-first-walk-xb": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
+  },
+  "k-measure-where-xa": {
+    "right": ["d"],
+    "wrong": ["a", "b", "c"]
+  },
+  "k-measure-where-xb": {
+    "right": ["a"],
+    "wrong": ["b", "c", "d"]
   }
 }

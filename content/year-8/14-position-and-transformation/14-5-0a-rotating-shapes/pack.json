@@ -3,116 +3,296 @@
   "version": 1,
   "lesson": {
     "title": "Rotating shapes",
-    "summary": "Rotate a shape about a centre.",
-    "notes_md": "## Remember\n\nTo describe a rotation, give the **angle**, the **direction** (clockwise or anticlockwise) and the **centre of rotation**.\n\n## Key points\n\n- For $180^\\circ$ no direction is needed: both ways give the same image.\n- Join the centre to a vertex and turn that line with the shape.\n- $90^\\circ$ clockwise: up becomes right and right becomes down.\n- The centre of a $180^\\circ$ rotation is the midpoint of a vertex and its image.\n- The object and the image are congruent.\n\n## Example\n\n$(2, 3)$ turned $90^\\circ$ clockwise about $(0, 0)$: $2$ right and $3$ up becomes $3$ right and $2$ down, so $(3, -2)$.\n\n## Watch out\n\nWhen the centre is not $(0, 0)$, count the moves from the centre, not from the origin.",
+    "summary": "Rotate a shape about a centre of rotation.",
+    "notes_md": "## Remember\n\nTo **rotate** a shape you need three things: the **angle**, the **direction** (clockwise or anticlockwise) and the **centre of rotation**.\n\n## Key points\n\n- With tracing paper: trace the shape, hold the paper at the centre, then turn it.\n- Without it: draw a line from the centre to the shape and turn the line.\n- The centre of rotation does not move.\n- The object and its image are congruent.\n\n## Example\n\nTurn $(2, 3)$ by ${90^\\circ}$ clockwise about $(0, 0)$: $3$ up and $2$ right becomes $3$ right and $2$ down, so $(3, -2)$.\n\n## Watch out\n\nCount the squares from the centre of rotation, not always from $(0, 0)$.",
     "mistakes": [
       {
-        "wrong_md": "Rotation $90^\\circ$ clockwise.",
-        "why_md": "The centre of rotation is missing.",
-        "right_md": "Rotation $90^\\circ$ clockwise about $(1, 1)$."
-      },
-      {
-        "wrong_md": "$(4, 2)$ turned $90^\\circ$ clockwise about $(0, 0)$ is $(-2, 4)$.",
+        "wrong_md": "$(4, 2)$ turned ${90^\\circ}$ clockwise about $(0, 0)$ is $(-2, 4)$.",
         "why_md": "That is the anticlockwise turn.",
         "right_md": "$4$ right and $2$ up becomes $2$ right and $4$ down: $(2, -4)$."
       },
       {
-        "wrong_md": "$(4, 5)$ turned $180^\\circ$ about $(1, 2)$ is $(-4, -5)$.",
-        "why_md": "That is a half turn about the origin.",
+        "wrong_md": "$(4, 5)$ turned ${180^\\circ}$ about $(1, 2)$ is $(-4, -5)$.",
+        "why_md": "That is a turn about $(0, 0)$, the wrong centre.",
         "right_md": "From $(1, 2)$ the point is $3$ right and $3$ up; the image is $3$ left and $3$ down: $(-2, -1)$."
+      },
+      {
+        "wrong_md": "Turn the shape about its own middle.",
+        "why_md": "The turn is about the centre of rotation that the question gives.",
+        "right_md": "Put the point of the pencil on the centre of rotation, then turn."
       }
     ]
   },
   "questions": [
     {
-      "ref": "ro01-what-is-missing",
+      "ref": "k-tracing-a",
       "type": "mcq",
-      "stem_md": "Omar describes a rotation as \"$90^\\circ$ anticlockwise\". What else must he give?",
+      "stem_md": "You trace a shape to rotate it. What do you do just before you turn the tracing paper?",
       "options": [
         {
           "id": "a",
-          "text_md": "The centre of rotation"
+          "text_md": "Put the point of the pencil in the middle of the shape"
         },
         {
           "id": "b",
-          "text_md": "The direction of the turn"
+          "text_md": "Put the point of the pencil on the centre of rotation"
         },
         {
           "id": "c",
-          "text_md": "The size of the angle"
+          "text_md": "Turn the shape over"
         },
         {
           "id": "d",
-          "text_md": "Nothing: the description is complete"
+          "text_md": "Slide the paper to the origin"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Trace the shape, put the point of the pencil on the centre of rotation, then turn the paper. The pencil keeps the centre fixed.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "method", "rotation"]
+    },
+    {
+      "ref": "k-tracing-b",
+      "type": "mcq",
+      "stem_md": "A shape is rotated on a coordinate grid. Which of these can change?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Its angles"
+        },
+        {
+          "id": "b",
+          "text_md": "The lengths of its sides"
+        },
+        {
+          "id": "c",
+          "text_md": "Its position"
+        },
+        {
+          "id": "d",
+          "text_md": "Its area"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "A rotation only turns the shape about the centre. The object and its image are congruent, so lengths, angles and area stay the same.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "method", "rotation"]
+    },
+    {
+      "ref": "k-tracing-c",
+      "type": "mcq",
+      "stem_md": "A shape is rotated with tracing paper. Which point stays fixed while the paper turns?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The vertex nearest to the origin"
+        },
+        {
+          "id": "b",
+          "text_md": "The middle of the shape"
+        },
+        {
+          "id": "c",
+          "text_md": "The highest vertex"
+        },
+        {
+          "id": "d",
+          "text_md": "The centre of rotation"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "You hold the paper at the centre of rotation, so that point stays fixed and the rest turns about it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "method", "rotation"]
+    },
+    {
+      "ref": "k-turn-the-line-a",
+      "type": "mcq",
+      "stem_md": "Draw a line from the centre of rotation to a vertex. The vertex is $3$ up from the centre. Turn the line $90^\\circ$ clockwise. Where is the image of the vertex?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ left from the centre"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ down from the centre"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$ up from the centre"
+        },
+        {
+          "id": "d",
+          "text_md": "$3$ right from the centre"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Turn the line about the centre and keep its length. $3$ up turned $90^\\circ$ clockwise becomes $3$ right.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rotation"]
+    },
+    {
+      "ref": "k-turn-the-line-b",
+      "type": "mcq",
+      "stem_md": "Draw a line from the centre of rotation to a vertex. The vertex is $2$ right and $1$ up from the centre. Turn the line $90^\\circ$ anticlockwise. Where is the image of the vertex?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ left and $2$ up from the centre"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$ right and $2$ down from the centre"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$ left and $1$ down from the centre"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$ right and $1$ up from the centre"
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "A rotation needs three things: the **angle**, the **direction** (clockwise or anticlockwise) and the **centre of rotation**. Omar gave the angle and the direction, so the centre is missing. The same turn about different centres puts the image in different places.",
+      "solution_md": "Turn the line about the centre and keep its length. $2$ right and $1$ up turned $90^\\circ$ anticlockwise becomes $1$ left and $2$ up.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "describe a rotation", "rotation", "centre of rotation"]
+      "tags": ["level-1", "fluency", "rotation"]
     },
     {
-      "ref": "ro02-complete-description",
+      "ref": "k-turn-the-line-c",
       "type": "mcq",
-      "stem_md": "Which of these is a complete description of a rotation?",
+      "stem_md": "Draw a line from the centre of rotation to a vertex. The vertex is $1$ left and $4$ up from the centre. Turn the line $180^\\circ$. Where is the image of the vertex?",
       "options": [
         {
           "id": "a",
-          "text_md": "Rotation $90^\\circ$ about $(2, 1)$"
+          "text_md": "$4$ right and $1$ up from the centre"
         },
         {
           "id": "b",
-          "text_md": "Rotation clockwise about $(2, 1)$"
+          "text_md": "$1$ right and $4$ down from the centre"
         },
         {
           "id": "c",
-          "text_md": "Rotation $90^\\circ$ anticlockwise about $(2, 1)$"
+          "text_md": "$4$ left and $1$ down from the centre"
         },
         {
           "id": "d",
-          "text_md": "Rotation $90^\\circ$ anticlockwise"
+          "text_md": "$1$ left and $4$ up from the centre"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Turn the line about the centre and keep its length. $1$ left and $4$ up turned $180^\\circ$ becomes $1$ right and $4$ down.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "rotation"]
+    },
+    {
+      "ref": "k-centre-vertex-a",
+      "type": "mcq",
+      "stem_md": "A triangle has vertices $(1, 1)$, $(4, 1)$, $(1, 3)$. It is rotated $90^\\circ$ clockwise about the centre $(1, 1)$. Which vertex does not move?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(4, 1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(1, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(1, 3)$"
+        },
+        {
+          "id": "d",
+          "text_md": "Every vertex moves"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The centre of rotation is a fixed point: everything turns about it. $(1, 1)$ is the centre, so this vertex does not move.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "centre of rotation", "rotation"]
+    },
+    {
+      "ref": "k-centre-vertex-b",
+      "type": "mcq",
+      "stem_md": "A triangle has vertices $(2, 5)$, $(6, 5)$, $(6, 2)$. It is rotated $90^\\circ$ anticlockwise about the centre $(6, 5)$. Which vertex does not move?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(6, 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(6, 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "Every vertex moves"
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "A rotation needs the **angle**, the **direction** and the **centre**. Only \"$90^\\circ$ anticlockwise about $(2, 1)$\" gives all three. The others each leave one out.",
+      "solution_md": "The centre of rotation is a fixed point: everything turns about it. $(6, 5)$ is the centre, so this vertex does not move.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "describe a rotation", "rotation", "centre of rotation"]
+      "tags": ["level-1", "fluency", "centre of rotation", "rotation"]
     },
     {
-      "ref": "ro25-missing-direction",
+      "ref": "k-centre-vertex-c",
       "type": "mcq",
-      "stem_md": "Layla describes a rotation as \"$90^\\circ$, centre $(1, 4)$\". What else must she give?",
+      "stem_md": "A triangle has vertices $(-1, 0)$, $(3, 2)$, $(0, 4)$. It is rotated $180^\\circ$ about the centre $(0, 4)$. Which vertex does not move?",
       "options": [
         {
           "id": "a",
-          "text_md": "The centre of rotation"
+          "text_md": "$(-1, 0)$"
         },
         {
           "id": "b",
-          "text_md": "The size of the angle"
+          "text_md": "$(3, 2)$"
         },
         {
           "id": "c",
-          "text_md": "The direction: clockwise or anticlockwise"
+          "text_md": "Every vertex moves"
         },
         {
           "id": "d",
-          "text_md": "Nothing: the description is complete"
+          "text_md": "$(0, 4)$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "d"
       },
-      "solution_md": "A rotation needs the **angle**, the **direction** and the **centre**. Layla gave the angle and the centre. A quarter turn clockwise and a quarter turn anticlockwise end in different places, so she must say which: **the direction**.",
+      "solution_md": "The centre of rotation is a fixed point: everything turns about it. $(0, 4)$ is the centre, so this vertex does not move.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "describe a rotation", "rotation", "centre of rotation"]
+      "tags": ["level-1", "fluency", "centre of rotation", "rotation"]
     },
     {
       "ref": "ro04-half-origin-a",
@@ -223,40 +403,184 @@
       "tags": ["level-2", "fluency", "90 degrees", "rotation", "centre of rotation"]
     },
     {
-      "ref": "ro13-quarter-centre-a",
-      "type": "exact",
-      "stem_md": "The point $K(5, 2)$ is rotated $90^\\circ$ clockwise about the centre $(2, 1)$. Write the coordinates of its image, $K^{\\prime}$.",
+      "ref": "k-wrong-direction-a",
+      "type": "mcq",
+      "stem_md": "Talia rotates the point $(4, 1)$ $90^\\circ$ anticlockwise about the centre $(2, 0)$ and writes $(3, -2)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Talia is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Talia turned too little. The image is $(0, -1)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Talia turned the wrong way. The image is $(1, 2)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The image is $(2, 0)$, the centre of rotation."
+        }
+      ],
       "answer_key": {
-        "accepted": ["(3,-2)", "3,-2", "K'(3,-2)", "K'=(3,-2)"]
+        "correct": "c"
       },
-      "solution_md": "Draw the line from the centre to the point: from $(2, 1)$ to $K(5, 2)$ is $3$ right and $1$ up. The line turns with the point. Turning $90^\\circ$ clockwise, up becomes right, right becomes down, down becomes left and left becomes up: so $3$ right and $1$ up becomes $1$ right and $3$ down.\n\nFrom $(2, 1)$, $1$ right and $3$ down reaches **$(3, -2)$**. Turning the other way gives $(1, 4)$.",
-      "marks": 2,
+      "solution_md": "$(4, 1)$ is $2$ right and $1$ up from the centre. Turned $90^\\circ$ anticlockwise, it is $1$ left and $2$ up from the centre: $(1, 2)$. $(3, -2)$ is the turn in the other direction.",
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "find the mistake", "rotation"]
     },
     {
-      "ref": "ro14-quarter-centre-b",
-      "type": "exact",
-      "stem_md": "The point $L(1, 5)$ is rotated $90^\\circ$ anticlockwise about the centre $(2, 2)$. Write the coordinates of its image, $L^{\\prime}$.",
+      "ref": "k-wrong-direction-b",
+      "type": "mcq",
+      "stem_md": "Yassin rotates the point $(1, 5)$ $90^\\circ$ clockwise about the centre $(3, 2)$ and writes $(0, 0)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassin is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassin turned too little. The image is $(5, -1)$."
+        },
+        {
+          "id": "c",
+          "text_md": "The image is $(3, 2)$, the centre of rotation."
+        },
+        {
+          "id": "d",
+          "text_md": "Yassin turned the wrong way. The image is $(6, 4)$."
+        }
+      ],
       "answer_key": {
-        "accepted": ["(-1,1)", "-1,1", "L'(-1,1)", "L'=(-1,1)"]
+        "correct": "d"
       },
-      "solution_md": "Draw the line from the centre to the point: from $(2, 2)$ to $L(1, 5)$ is $1$ left and $3$ up. The line turns with the point. Turning $90^\\circ$ anticlockwise, up becomes left, left becomes down, down becomes right and right becomes up: so $1$ left and $3$ up becomes $3$ left and $1$ down.\n\nFrom $(2, 2)$, $3$ left and $1$ down reaches **$(-1, 1)$**. Turning the other way gives $(5, 3)$.",
-      "marks": 2,
+      "solution_md": "$(1, 5)$ is $2$ left and $3$ up from the centre. Turned $90^\\circ$ clockwise, it is $3$ right and $2$ up from the centre: $(6, 4)$. $(0, 0)$ is the turn in the other direction.",
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "find the mistake", "rotation"]
     },
     {
-      "ref": "ro15-quarter-centre-c",
-      "type": "exact",
-      "stem_md": "The point $M(3, 4)$ is rotated $90^\\circ$ clockwise about the centre $(-1, 2)$. Write the coordinates of its image, $M^{\\prime}$.",
+      "ref": "k-wrong-direction-c",
+      "type": "mcq",
+      "stem_md": "Layla rotates the point $(6, 3)$ $90^\\circ$ clockwise about the centre $(4, 4)$ and writes $(5, 6)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Layla turned the wrong way. The image is $(3, 2)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Layla is right."
+        },
+        {
+          "id": "c",
+          "text_md": "Layla turned too little. The image is $(2, 5)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The image is $(4, 4)$, the centre of rotation."
+        }
+      ],
       "answer_key": {
-        "accepted": ["(1,-2)", "1,-2", "M'(1,-2)", "M'=(1,-2)"]
+        "correct": "a"
       },
-      "solution_md": "Draw the line from the centre to the point: from $(-1, 2)$ to $M(3, 4)$ is $4$ right and $2$ up. The line turns with the point. Turning $90^\\circ$ clockwise, up becomes right, right becomes down, down becomes left and left becomes up: so $4$ right and $2$ up becomes $2$ right and $4$ down.\n\nFrom $(-1, 2)$, $2$ right and $4$ down reaches **$(1, -2)$**. Turning the other way gives $(-3, 6)$.",
-      "marks": 2,
+      "solution_md": "$(6, 3)$ is $2$ right and $1$ down from the centre. Turned $90^\\circ$ clockwise, it is $1$ left and $2$ down from the centre: $(3, 2)$. $(5, 6)$ is the turn in the other direction.",
+      "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "find the mistake", "rotation"]
+    },
+    {
+      "ref": "k-wrong-centre-a",
+      "type": "mcq",
+      "stem_md": "Mahmoud rotates the point $(4, 3)$ $90^\\circ$ clockwise about the centre $(1, 2)$ and writes $(3, -4)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mahmoud turned about $(0, 0)$. The image is $(2, -1)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Mahmoud is right."
+        },
+        {
+          "id": "c",
+          "text_md": "Mahmoud turned the wrong way. The image is $(0, 5)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The image is $(4, 3)$, because a rotation does not move points."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Count from the centre: $(4, 3)$ is $3$ right and $1$ up from $(1, 2)$. After the turn it is $1$ right and $3$ down from $(1, 2)$: $(2, -1)$. $(3, -4)$ is a turn about the origin.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "rotation"]
+    },
+    {
+      "ref": "k-wrong-centre-b",
+      "type": "mcq",
+      "stem_md": "Hana rotates the point $(5, 1)$ $180^\\circ$ about the centre $(2, 3)$ and writes $(-5, -1)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana turned about $(0, 0)$. The image is $(-1, 5)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana turned the wrong way. The image is $(0, 0)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The image is $(5, 1)$, because a rotation does not move points."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Count from the centre: $(5, 1)$ is $3$ right and $2$ down from $(2, 3)$. After the turn it is $3$ left and $2$ up from $(2, 3)$: $(-1, 5)$. $(-5, -1)$ is a turn about the origin.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "rotation"]
+    },
+    {
+      "ref": "k-wrong-centre-c",
+      "type": "mcq",
+      "stem_md": "Youssef rotates the point $(3, 6)$ $90^\\circ$ anticlockwise about the centre $(2, 2)$ and writes $(-6, 3)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Youssef is right."
+        },
+        {
+          "id": "b",
+          "text_md": "Youssef turned the wrong way. The image is $(6, 1)$."
+        },
+        {
+          "id": "c",
+          "text_md": "Youssef turned about $(0, 0)$. The image is $(-2, 3)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The image is $(3, 6)$, because a rotation does not move points."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Count from the centre: $(3, 6)$ is $1$ right and $4$ up from $(2, 2)$. After the turn it is $4$ left and $1$ up from $(2, 2)$: $(-2, 3)$. $(-6, 3)$ is a turn about the origin.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "rotation"]
     },
     {
       "ref": "ro16-half-centre-a",
@@ -268,7 +592,7 @@
       "solution_md": "Draw the line from the centre to the point: from $(2, 1)$ to $N(5, 3)$ is $3$ right and $2$ up. The line turns with the point. A half turn points the line the opposite way: $3$ left and $2$ down.\n\nFrom $(2, 1)$, $3$ left and $2$ down reaches **$(-1, -1)$**. For $180^\\circ$, clockwise and anticlockwise give the same image.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "multi-step", "centre of rotation", "rotation"]
     },
     {
       "ref": "ro17-half-centre-b",
@@ -280,7 +604,7 @@
       "solution_md": "Draw the line from the centre to the point: from $(1, 2)$ to $P(-1, 4)$ is $2$ left and $2$ up. The line turns with the point. A half turn points the line the opposite way: $2$ right and $2$ down.\n\nFrom $(1, 2)$, $2$ right and $2$ down reaches **$(3, 0)$**. For $180^\\circ$, clockwise and anticlockwise give the same image.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "multi-step", "centre of rotation", "rotation"]
     },
     {
       "ref": "ro18-half-centre-c",
@@ -292,133 +616,43 @@
       "solution_md": "Draw the line from the centre to the point: from $(3, 0)$ to $Q(6, -2)$ is $3$ right and $2$ down. The line turns with the point. A half turn points the line the opposite way: $3$ left and $2$ up.\n\nFrom $(3, 0)$, $3$ left and $2$ up reaches **$(0, 2)$**. For $180^\\circ$, clockwise and anticlockwise give the same image.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "multi-step", "centre of rotation", "rotation"]
     },
     {
-      "ref": "ro19-find-centre-a",
+      "ref": "ro13-quarter-centre-a",
       "type": "exact",
-      "stem_md": "A shape is rotated $180^\\circ$. Its vertex $R(1, 4)$ moves to $R^{\\prime}(5, 0)$. Write the coordinates of the centre of rotation.",
+      "stem_md": "The point $K(5, 2)$ is rotated $90^\\circ$ clockwise about the centre $(2, 1)$. Write the coordinates of its image, $K^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(3,2)", "3,2"]
+        "accepted": ["(3,-2)", "3,-2", "K'(3,-2)", "K'=(3,-2)"]
       },
-      "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{1 + 5}{2} = 3$ and $\\frac{4 + 0}{2} = 2$.\n\nThe centre is **$(3, 2)$**. Check: from $(3, 2)$ to $(1, 4)$ is $2$ left and $2$ up, and to $(5, 0)$ is $2$ right and $2$ down, exactly opposite.",
-      "marks": 1,
+      "solution_md": "Draw the line from the centre to the point: from $(2, 1)$ to $K(5, 2)$ is $3$ right and $1$ up. The line turns with the point. Turning $90^\\circ$ clockwise, up becomes right, right becomes down, down becomes left and left becomes up: so $3$ right and $1$ up becomes $1$ right and $3$ down.\n\nFrom $(2, 1)$, $1$ right and $3$ down reaches **$(3, -2)$**. Turning the other way gives $(1, 4)$.",
+      "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "multi-step", "centre of rotation", "rotation"]
     },
     {
-      "ref": "ro20-find-centre-b",
+      "ref": "ro14-quarter-centre-b",
       "type": "exact",
-      "stem_md": "A shape is rotated $180^\\circ$. Its vertex $S(-3, 1)$ moves to $S^{\\prime}(5, -3)$. Write the coordinates of the centre of rotation.",
+      "stem_md": "The point $L(1, 5)$ is rotated $90^\\circ$ anticlockwise about the centre $(2, 2)$. Write the coordinates of its image, $L^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(1,-1)", "1,-1"]
+        "accepted": ["(-1,1)", "-1,1", "L'(-1,1)", "L'=(-1,1)"]
       },
-      "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{-3 + 5}{2} = 1$ and $\\frac{1 + (-3)}{2} = -1$.\n\nThe centre is **$(1, -1)$**. Check: from $(1, -1)$ to $(-3, 1)$ is $4$ left and $2$ up, and to $(5, -3)$ is $4$ right and $2$ down, exactly opposite.",
-      "marks": 1,
+      "solution_md": "Draw the line from the centre to the point: from $(2, 2)$ to $L(1, 5)$ is $1$ left and $3$ up. The line turns with the point. Turning $90^\\circ$ anticlockwise, up becomes left, left becomes down, down becomes right and right becomes up: so $1$ left and $3$ up becomes $3$ left and $1$ down.\n\nFrom $(2, 2)$, $3$ left and $1$ down reaches **$(-1, 1)$**. Turning the other way gives $(5, 3)$.",
+      "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "multi-step", "centre of rotation", "rotation"]
     },
     {
-      "ref": "ro21-find-centre-c",
+      "ref": "ro15-quarter-centre-c",
       "type": "exact",
-      "stem_md": "A shape is rotated $180^\\circ$. Its vertex $T(2, 6)$ moves to $T^{\\prime}(-4, 2)$. Write the coordinates of the centre of rotation.",
+      "stem_md": "The point $M(3, 4)$ is rotated $90^\\circ$ clockwise about the centre $(-1, 2)$. Write the coordinates of its image, $M^{\\prime}$.",
       "answer_key": {
-        "accepted": ["(-1,4)", "-1,4"]
+        "accepted": ["(1,-2)", "1,-2", "M'(1,-2)", "M'=(1,-2)"]
       },
-      "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{2 + (-4)}{2} = -1$ and $\\frac{6 + 2}{2} = 4$.\n\nThe centre is **$(-1, 4)$**. Check: from $(-1, 4)$ to $(2, 6)$ is $3$ right and $2$ up, and to $(-4, 2)$ is $3$ left and $2$ down, exactly opposite.",
-      "marks": 1,
+      "solution_md": "Draw the line from the centre to the point: from $(-1, 2)$ to $M(3, 4)$ is $4$ right and $2$ up. The line turns with the point. Turning $90^\\circ$ clockwise, up becomes right, right becomes down, down becomes left and left becomes up: so $4$ right and $2$ up becomes $2$ right and $4$ down.\n\nFrom $(-1, 2)$, $2$ right and $4$ down reaches **$(1, -2)$**. Turning the other way gives $(-3, 6)$.",
+      "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation", "centre of rotation"]
-    },
-    {
-      "ref": "ro26-describe-a",
-      "type": "mcq",
-      "stem_md": "Triangle $A$ has vertices $(2, 1)$, $(4, 1)$, $(2, 3)$. Triangle $B$ has vertices $(2, 1)$, $(2, -1)$, $(4, 1)$, in the same order. Which describes the rotation that takes $A$ to $B$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Rotation $90^\\circ$ anticlockwise about $(2, 1)$"
-        },
-        {
-          "id": "b",
-          "text_md": "Rotation $90^\\circ$ clockwise about $(2, 1)$"
-        },
-        {
-          "id": "c",
-          "text_md": "Rotation $180^\\circ$ about $(2, 1)$"
-        },
-        {
-          "id": "d",
-          "text_md": "Rotation $90^\\circ$ clockwise about $(0, 0)$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "The vertex $(2, 1)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(2, 1)$ to $(4, 1)$ is $2$ right; to its image $(2, -1)$ is $2$ down. That is a quarter turn clockwise.\n\nSo the rotation is $90^\\circ$ clockwise about $(2, 1)$. A full description needs the angle, the direction and the centre.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
-    },
-    {
-      "ref": "ro27-describe-b",
-      "type": "mcq",
-      "stem_md": "Triangle $A$ has vertices $(3, 2)$, $(3, 5)$, $(5, 2)$. Triangle $B$ has vertices $(3, 2)$, $(0, 2)$, $(3, 4)$, in the same order. Which describes the rotation that takes $A$ to $B$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Rotation $90^\\circ$ clockwise about $(3, 2)$"
-        },
-        {
-          "id": "b",
-          "text_md": "Rotation $180^\\circ$ about $(3, 2)$"
-        },
-        {
-          "id": "c",
-          "text_md": "Rotation $90^\\circ$ anticlockwise about $(0, 0)$"
-        },
-        {
-          "id": "d",
-          "text_md": "Rotation $90^\\circ$ anticlockwise about $(3, 2)$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      },
-      "solution_md": "The vertex $(3, 2)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(3, 2)$ to $(3, 5)$ is $3$ up; to its image $(0, 2)$ is $3$ left. That is a quarter turn anticlockwise.\n\nSo the rotation is $90^\\circ$ anticlockwise about $(3, 2)$. A full description needs the angle, the direction and the centre.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
-    },
-    {
-      "ref": "ro28-describe-c",
-      "type": "mcq",
-      "stem_md": "Triangle $A$ has vertices $(-2, 1)$, $(1, 1)$, $(-2, 3)$. Triangle $B$ has vertices $(-2, 1)$, $(-2, -2)$, $(0, 1)$, in the same order. Which describes the rotation that takes $A$ to $B$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Rotation $90^\\circ$ clockwise about $(-2, 1)$"
-        },
-        {
-          "id": "b",
-          "text_md": "Rotation $90^\\circ$ anticlockwise about $(-2, 1)$"
-        },
-        {
-          "id": "c",
-          "text_md": "Rotation $180^\\circ$ about $(-2, 1)$"
-        },
-        {
-          "id": "d",
-          "text_md": "Rotation $90^\\circ$ clockwise about $(0, 0)$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "The vertex $(-2, 1)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(-2, 1)$ to $(1, 1)$ is $3$ right; to its image $(-2, -2)$ is $3$ down. That is a quarter turn clockwise.\n\nSo the rotation is $90^\\circ$ clockwise about $(-2, 1)$. A full description needs the angle, the direction and the centre.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "multi-step", "centre of rotation", "rotation"]
     },
     {
       "ref": "x14-ro-half-origin-a",
@@ -478,7 +712,7 @@
       "solution_md": "Draw the line from the centre to the point: from $(3, 1)$ to $Y(5, 4)$ is $2$ right and $3$ up. The line turns with the point. Turning $90^\\circ$ anticlockwise, up becomes left, left becomes down, down becomes right and right becomes up: so $2$ right and $3$ up becomes $3$ left and $2$ up.\n\nFrom $(3, 1)$, $3$ left and $2$ up reaches **$(0, 3)$**. Turning the other way gives $(6, -1)$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "multi-step", "centre of rotation", "rotation"]
     },
     {
       "ref": "x14-ro-quarter-centre-b",
@@ -490,191 +724,131 @@
       "solution_md": "Draw the line from the centre to the point: from $(-2, 1)$ to $Z(1, 2)$ is $3$ right and $1$ up. The line turns with the point. Turning $90^\\circ$ clockwise, up becomes right, right becomes down, down becomes left and left becomes up: so $3$ right and $1$ up becomes $1$ right and $3$ down.\n\nFrom $(-2, 1)$, $1$ right and $3$ down reaches **$(-1, -2)$**. Turning the other way gives $(-3, 4)$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "centre of rotation", "rotation", "centre of rotation"]
-    },
-    {
-      "ref": "x14-ro-describe-a",
-      "type": "mcq",
-      "stem_md": "Triangle $A$ has vertices $(1, 1)$, $(3, 1)$, $(1, 2)$. Triangle $B$ has vertices $(1, 1)$, $(1, -1)$, $(2, 1)$, in the same order. Which describes the rotation that takes $A$ to $B$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Rotation $90^\\circ$ anticlockwise about $(1, 1)$"
-        },
-        {
-          "id": "b",
-          "text_md": "Rotation $180^\\circ$ about $(1, 1)$"
-        },
-        {
-          "id": "c",
-          "text_md": "Rotation $90^\\circ$ clockwise about $(1, 1)$"
-        },
-        {
-          "id": "d",
-          "text_md": "Rotation $90^\\circ$ clockwise about $(0, 0)$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "The vertex $(1, 1)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(1, 1)$ to $(3, 1)$ is $2$ right; to its image $(1, -1)$ is $2$ down. That is a quarter turn clockwise.\n\nSo the rotation is $90^\\circ$ clockwise about $(1, 1)$. A full description needs the angle, the direction and the centre.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
-    },
-    {
-      "ref": "x14-ro-describe-b",
-      "type": "mcq",
-      "stem_md": "Triangle $A$ has vertices $(2, 2)$, $(2, 5)$, $(4, 2)$. Triangle $B$ has vertices $(2, 2)$, $(-1, 2)$, $(2, 4)$, in the same order. Which describes the rotation that takes $A$ to $B$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Rotation $90^\\circ$ anticlockwise about $(2, 2)$"
-        },
-        {
-          "id": "b",
-          "text_md": "Rotation $90^\\circ$ clockwise about $(2, 2)$"
-        },
-        {
-          "id": "c",
-          "text_md": "Rotation $180^\\circ$ about $(2, 2)$"
-        },
-        {
-          "id": "d",
-          "text_md": "Rotation $90^\\circ$ anticlockwise about $(0, 0)$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "The vertex $(2, 2)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(2, 2)$ to $(2, 5)$ is $3$ up; to its image $(-1, 2)$ is $3$ left. That is a quarter turn anticlockwise.\n\nSo the rotation is $90^\\circ$ anticlockwise about $(2, 2)$. A full description needs the angle, the direction and the centre.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
-    },
-    {
-      "ref": "x14-ro-find-centre-a",
-      "type": "exact",
-      "stem_md": "A shape is rotated $180^\\circ$. Its vertex $A(-2, 5)$ moves to $A^{\\prime}(4, -1)$. Write the coordinates of the centre of rotation.",
-      "answer_key": {
-        "accepted": ["(1,2)", "1,2"]
-      },
-      "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{-2 + 4}{2} = 1$ and $\\frac{5 + (-1)}{2} = 2$.\n\nThe centre is **$(1, 2)$**. Check: from $(1, 2)$ to $(-2, 5)$ is $3$ left and $3$ up, and to $(4, -1)$ is $3$ right and $3$ down, exactly opposite.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation", "centre of rotation"]
-    },
-    {
-      "ref": "x14-ro-find-centre-b",
-      "type": "exact",
-      "stem_md": "A shape is rotated $180^\\circ$. Its vertex $B(3, -8)$ moves to $B^{\\prime}(-1, 2)$. Write the coordinates of the centre of rotation.",
-      "answer_key": {
-        "accepted": ["(1,-3)", "1,-3"]
-      },
-      "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{3 + (-1)}{2} = 1$ and $\\frac{-8 + 2}{2} = -3$.\n\nThe centre is **$(1, -3)$**. Check: from $(1, -3)$ to $(3, -8)$ is $2$ right and $5$ down, and to $(-1, 2)$ is $2$ left and $5$ up, exactly opposite.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "multi-step", "centre of rotation", "rotation"]
     }
   ],
   "quiz": {
     "title": "Rotating shapes: quiz",
     "questions": [
       {
-        "ref": "ro01-what-is-missing",
+        "ref": "k-tracing-a",
         "slot": 1
       },
       {
-        "ref": "ro02-complete-description",
+        "ref": "k-tracing-b",
         "slot": 1
       },
       {
-        "ref": "ro25-missing-direction",
+        "ref": "k-tracing-c",
         "slot": 1
+      },
+      {
+        "ref": "k-turn-the-line-a",
+        "slot": 2
+      },
+      {
+        "ref": "k-turn-the-line-b",
+        "slot": 2
+      },
+      {
+        "ref": "k-turn-the-line-c",
+        "slot": 2
+      },
+      {
+        "ref": "k-centre-vertex-a",
+        "slot": 3
+      },
+      {
+        "ref": "k-centre-vertex-b",
+        "slot": 3
+      },
+      {
+        "ref": "k-centre-vertex-c",
+        "slot": 3
       },
       {
         "ref": "ro04-half-origin-a",
-        "slot": 2
+        "slot": 4
       },
       {
         "ref": "ro05-half-origin-b",
-        "slot": 2
+        "slot": 4
       },
       {
         "ref": "ro06-half-origin-c",
-        "slot": 2
+        "slot": 4
       },
       {
         "ref": "ro07-cw-origin-a",
-        "slot": 3
+        "slot": 5
       },
       {
         "ref": "ro08-cw-origin-b",
-        "slot": 3
+        "slot": 5
       },
       {
         "ref": "ro09-cw-origin-c",
-        "slot": 3
+        "slot": 5
       },
       {
         "ref": "ro10-acw-origin-a",
-        "slot": 4
+        "slot": 6
       },
       {
         "ref": "ro11-acw-origin-b",
-        "slot": 4
+        "slot": 6
       },
       {
         "ref": "ro12-acw-origin-c",
-        "slot": 4
+        "slot": 6
       },
       {
-        "ref": "ro13-quarter-centre-a",
-        "slot": 5
+        "ref": "k-wrong-direction-a",
+        "slot": 7
       },
       {
-        "ref": "ro14-quarter-centre-b",
-        "slot": 5
+        "ref": "k-wrong-direction-b",
+        "slot": 7
       },
       {
-        "ref": "ro15-quarter-centre-c",
-        "slot": 5
+        "ref": "k-wrong-direction-c",
+        "slot": 7
+      },
+      {
+        "ref": "k-wrong-centre-a",
+        "slot": 8
+      },
+      {
+        "ref": "k-wrong-centre-b",
+        "slot": 8
+      },
+      {
+        "ref": "k-wrong-centre-c",
+        "slot": 8
       },
       {
         "ref": "ro16-half-centre-a",
-        "slot": 6
+        "slot": 9
       },
       {
         "ref": "ro17-half-centre-b",
-        "slot": 6
+        "slot": 9
       },
       {
         "ref": "ro18-half-centre-c",
-        "slot": 6
+        "slot": 9
       },
       {
-        "ref": "ro19-find-centre-a",
-        "slot": 7
+        "ref": "ro13-quarter-centre-a",
+        "slot": 10
       },
       {
-        "ref": "ro20-find-centre-b",
-        "slot": 7
+        "ref": "ro14-quarter-centre-b",
+        "slot": 10
       },
       {
-        "ref": "ro21-find-centre-c",
-        "slot": 7
-      },
-      {
-        "ref": "ro26-describe-a",
-        "slot": 8
-      },
-      {
-        "ref": "ro27-describe-b",
-        "slot": 8
-      },
-      {
-        "ref": "ro28-describe-c",
-        "slot": 8
+        "ref": "ro15-quarter-centre-c",
+        "slot": 10
       }
     ]
   }

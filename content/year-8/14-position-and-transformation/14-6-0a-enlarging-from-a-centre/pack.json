@@ -2,14 +2,14 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Enlarging from a centre",
-    "summary": "Enlarge a shape by a whole-number scale factor from a centre.",
-    "notes_md": "## Remember\n\nAn enlargement needs a **scale factor** and a **centre**. Multiply each move from the centre by the scale factor.\n\n## Key points\n\n- Multiply each move from the centre to a vertex, then count it from the centre.\n- Centre, vertex and image lie on one line; the image is $k$ times as far out.\n- Every length is multiplied by the scale factor.\n- Angles stay the same.\n- Scale factor ${= \\text{image length} \\div \\text{object length}}$.\n\n## Example\n\n${A(4, 1)}$, scale factor $2$, centre ${(0, 0)}$.\n\n$4$ right, $1$ up becomes $8$ right, $2$ up: ${A^{\\prime} = (8, 2)}$.\n\n## Watch out\n\nMultiply, do not add: a side of ${11\\text{ cm}}$ with scale factor $3$ becomes ${33\\text{ cm}}$, not ${14\\text{ cm}}$.\n",
+    "title": "Enlarging shapes",
+    "summary": "Enlarge a shape by a positive whole-number scale factor from a centre of enlargement.",
+    "notes_md": "## Remember\n\nAn **enlargement** needs a **scale factor** and a **centre of enlargement**. Multiply every length, and every distance from the centre, by the scale factor.\n\n## Key points\n\n- Count the squares from the centre to a vertex, multiply, then count again from the centre.\n- All angles stay the same.\n- Lines through matching vertices meet at the centre.\n- A vertex on the centre does not move: it is an **invariant point**.\n\n## Example\n\n$P(3, 2)$, scale factor $2$, centre $(1, 1)$: $2$ right and $1$ up becomes $4$ right and $2$ up, so $(5, 3)$.\n\n## Watch out\n\nMultiplying the coordinates works only when the centre is $(0, 0)$.",
     "mistakes": [
       {
-        "wrong_md": "${A(4, 1)}$ with scale factor $2$ becomes ${(6, 3)}$.",
+        "wrong_md": "$A(4, 1)$ with scale factor $2$, centre $(0, 0)$, becomes $(6, 3)$.",
         "why_md": "$2$ was added to each coordinate. An enlargement multiplies.",
-        "right_md": "${(8, 2)}$"
+        "right_md": "$(8, 2)$"
       },
       {
         "wrong_md": "A side of ${7\\text{ cm}}$ becomes ${14\\text{ cm}}$: the scale factor is $7$.",
@@ -17,25 +17,13 @@
         "right_md": "${14 \\div 7 = 2}$"
       },
       {
-        "wrong_md": "Multiply the coordinates when the centre is not ${(0, 0)}$.",
-        "why_md": "The moves are counted from the centre, not from the origin.",
-        "right_md": "Multiply the moves from the centre, then count from the centre."
+        "wrong_md": "$(3, 2)$ with scale factor $2$, centre $(1, 1)$, becomes $(6, 4)$.",
+        "why_md": "The coordinates were multiplied, but the centre is not $(0, 0)$.",
+        "right_md": "From $(1, 1)$: $2$ right and $1$ up becomes $4$ right and $2$ up, so $(5, 3)$."
       }
     ]
   },
   "questions": [
-    {
-      "ref": "q01-origin-k2",
-      "type": "exact",
-      "stem_md": "The point $A(3, 1)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $A^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(6,2)", "6,2", "A'(6,2)", "A′(6,2)", "A'=(6,2)", "A′=(6,2)"]
-      },
-      "solution_md": "From $(0, 0)$ to $A$ is $3$ right and $1$ up. Times $2$: $6$ right and $2$ up, so $A^{\\prime}$ is $(6, 2)$. Adding $2$ to each coordinate would give $(5, 3)$, which is wrong: an enlargement multiplies.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
-    },
     {
       "ref": "q02-k-from-lengths",
       "type": "numeric",
@@ -48,282 +36,6 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "scale factor", "enlargement"]
-    },
-    {
-      "ref": "q03-length-k4",
-      "type": "numeric",
-      "stem_md": "A triangle has a side of $5$ cm. It is enlarged with scale factor $4$. How long is the image of that side?",
-      "answer_key": {
-        "value": 20,
-        "units": ["cm", "centimetres", "centimeters"]
-      },
-      "solution_md": "Every length is multiplied by the scale factor: $5 \\times 4 = 20$ cm. Adding $4$ would give $9$ cm, which is wrong.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "lengths", "enlargement"]
-    },
-    {
-      "ref": "q04-angle-same",
-      "type": "numeric",
-      "stem_md": "One angle of a triangle is $35^\\circ$. The triangle is enlarged with scale factor $3$. What is the size of the corresponding angle in the image?",
-      "answer_key": {
-        "value": 35,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Angles do not change in an enlargement, so the angle is still $35^\\circ$. Only lengths are multiplied: $105^\\circ$ would be wrong.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "angles", "enlargement"]
-    },
-    {
-      "ref": "q05-where-image",
-      "type": "mcq",
-      "stem_md": "A shape is enlarged with scale factor $k$ from a centre $O$. Where is the image of a vertex $P$?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "On the ray from $O$ through $P$, $k$ times as far from $O$ as $P$ is"
-        },
-        {
-          "id": "b",
-          "text_md": "On the ray from $O$ through $P$, $k$ squares further from $O$ than $P$ is"
-        },
-        {
-          "id": "c",
-          "text_md": "On the ray from $O$ through $P$, $k$ times as far beyond $P$ as $P$ is from $O$"
-        },
-        {
-          "id": "d",
-          "text_md": "At $k$ times the coordinates of $P$, wherever the centre $O$ is"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "Each image vertex is on the ray from the centre through the object vertex, and its distance **from the centre** is multiplied by $k$. Adding $k$ squares is the mistake of adding instead of multiplying, and the distance is measured from $O$, not from $P$. Multiplying the coordinates of $P$ works only when the centre is $(0, 0)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "rays", "enlargement"]
-    },
-    {
-      "ref": "q06-centre-1-2",
-      "type": "exact",
-      "stem_md": "The point $P(2, 3)$ is enlarged with scale factor $3$, centre $(1, 2)$. Write the coordinates of $P^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(4,5)", "4,5", "P'(4,5)", "P′(4,5)", "P'=(4,5)", "P′=(4,5)"]
-      },
-      "solution_md": "From $(1, 2)$ to $P$ is $1$ right and $1$ up. Times $3$: $3$ right and $3$ up. From the centre that reaches $(1 + 3, 2 + 3) = (4, 5)$. Multiplying the coordinates of $P$ gives $(6, 9)$, which is wrong because the centre is not $(0, 0)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
-    },
-    {
-      "ref": "q13-centre-inside",
-      "type": "exact",
-      "stem_md": "A square has its centre of enlargement $(4, 4)$ inside it. Its vertex $(3, 5)$ is enlarged with scale factor $2$. Write the coordinates of the image of this vertex.",
-      "answer_key": {
-        "accepted": ["(2,6)", "2,6"]
-      },
-      "solution_md": "From $(4, 4)$ to $(3, 5)$ is $1$ left and $1$ up. Times $2$: $2$ left and $2$ up. From the centre that reaches $(4 - 2, 4 + 2) = (2, 6)$. Doubling the coordinates gives $(6, 10)$, which is wrong because the centre is not $(0, 0)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "coordinates", "enlargement"]
-    },
-    {
-      "ref": "e15-what-changes",
-      "type": "mcq",
-      "stem_md": "A shape is enlarged with scale factor $3$. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Every length and every angle is multiplied by $3$"
-        },
-        {
-          "id": "b",
-          "text_md": "Every length is multiplied by $3$ and every angle stays the same"
-        },
-        {
-          "id": "c",
-          "text_md": "Every length is multiplied by $3$ and the perimeter by $9$"
-        },
-        {
-          "id": "d",
-          "text_md": "Every length is multiplied by $3$ and the area by $3$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Lengths are multiplied by $3$ and angles stay the same. The perimeter is a length, so it is multiplied by $3$, not $9$; the area is multiplied by $3^2 = 9$, not $3$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "lengths", "angles", "enlargement"]
-    },
-    {
-      "ref": "s01-origin-k2",
-      "type": "exact",
-      "stem_md": "The point $(5, 2)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of its image.",
-      "answer_key": {
-        "accepted": ["(10,4)", "10,4"]
-      },
-      "solution_md": "From $(0, 0)$ the moves are $5$ right and $2$ up. Times $2$: $10$ right and $4$ up, so the image is $(10, 4)$. Adding $2$ gives $(7, 4)$, which is wrong.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
-    },
-    {
-      "ref": "s03-centre-2-3",
-      "type": "exact",
-      "stem_md": "The point $(3, 5)$ is enlarged with scale factor $3$, centre $(2, 3)$. Write the coordinates of its image.",
-      "answer_key": {
-        "accepted": ["(5,9)", "5,9"]
-      },
-      "solution_md": "From $(2, 3)$ to $(3, 5)$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(2 + 3, 3 + 6) = (5, 9)$. Multiplying the coordinates gives $(9, 15)$, which ignores the centre.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
-    },
-    {
-      "ref": "q15-invariant-point",
-      "type": "mcq",
-      "stem_md": "A shape is enlarged with scale factor $2$. It has exactly one invariant point: a point of the shape that does not move. Where must the centre of enlargement be?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Outside the shape"
-        },
-        {
-          "id": "b",
-          "text_md": "On the shape: on its outline or inside it"
-        },
-        {
-          "id": "c",
-          "text_md": "Always at $(0, 0)$"
-        },
-        {
-          "id": "d",
-          "text_md": "Anywhere: every enlargement leaves one point of the shape in place"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "The only point an enlargement does not move is its centre: every other point moves $k$ times as far from the centre. So a point of the shape stays put only when the centre is a point of the shape, on its outline or inside it. With the centre outside, every point of the shape moves, and there is no invariant point on it.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "invariant points"]
-    },
-    {
-      "ref": "e01-origin-k2",
-      "type": "exact",
-      "stem_md": "The point $A(4, 3)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $A^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(8,6)", "8,6", "A'(8,6)", "A′(8,6)", "A'=(8,6)", "A′=(8,6)"]
-      },
-      "solution_md": "From $(0, 0)$ to $A$ is $4$ right and $3$ up. Times $2$: $8$ right and $6$ up, so $A^{\\prime}$ is $(8, 6)$. Adding $2$ gives $(6, 5)$, which is wrong.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
-    },
-    {
-      "ref": "e02-k-from-lengths",
-      "type": "numeric",
-      "stem_md": "A side of $3$ cm becomes $15$ cm in an enlargement. What is the scale factor?",
-      "answer_key": {
-        "value": 5,
-        "kind": "multiplier"
-      },
-      "solution_md": "Scale factor $=$ image length $\\div$ object length $= 15 \\div 3 = 5$. The difference $15 - 3 = 12$ is not the scale factor.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "scale factor", "enlargement"]
-    },
-    {
-      "ref": "e03-angle-same",
-      "type": "numeric",
-      "stem_md": "A triangle has an angle of $72^\\circ$. It is enlarged with scale factor $2$. What is the corresponding angle in the image?",
-      "answer_key": {
-        "value": 72,
-        "units": ["°", "degrees", "deg", "degree"]
-      },
-      "solution_md": "Angles stay the same in an enlargement: $72^\\circ$. Doubling to $144^\\circ$ is wrong; only lengths change.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "angles", "enlargement"]
-    },
-    {
-      "ref": "e05-centre-2-1",
-      "type": "exact",
-      "stem_md": "The point $(4, 2)$ is enlarged with scale factor $2$, centre $(2, 1)$. Write the coordinates of its image.",
-      "answer_key": {
-        "accepted": ["(6,3)", "6,3"]
-      },
-      "solution_md": "From $(2, 1)$ to $(4, 2)$ is $2$ right and $1$ up. Times $2$: $4$ right and $2$ up. From the centre: $(2 + 4, 1 + 2) = (6, 3)$. Doubling the coordinates gives $(8, 4)$, which ignores the centre.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
-    },
-    {
-      "ref": "e08-centre-3-2",
-      "type": "exact",
-      "stem_md": "The point $B(4, 4)$ is enlarged with scale factor $3$, centre $(3, 2)$. Write the coordinates of $B^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(6,8)", "6,8", "B'(6,8)", "B′(6,8)", "B'=(6,8)", "B′=(6,8)"]
-      },
-      "solution_md": "From $(3, 2)$ to $B$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(3 + 3, 2 + 6) = (6, 8)$. Multiplying the coordinates gives $(12, 12)$, and counting from $B$ instead of the centre gives $(7, 10)$; both are wrong.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
-    },
-    {
-      "ref": "e09-vertex-c",
-      "type": "exact",
-      "stem_md": "Triangle $ABC$ has vertices $A(3, 1)$, $B(4, 1)$ and $C(3, 4)$. It is enlarged with scale factor $3$, centre $(1, 2)$. Write the coordinates of $C^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(7,8)", "7,8", "C'(7,8)", "C′(7,8)", "C'=(7,8)", "C′=(7,8)"]
-      },
-      "solution_md": "From $(1, 2)$ to $C$ is $2$ right and $2$ up. Times $3$: $6$ right and $6$ up. From the centre: $(1 + 6, 2 + 6) = (7, 8)$. Multiplying the coordinates of $C$ gives $(9, 12)$, which is wrong because the centre is not $(0, 0)$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
-    },
-    {
-      "ref": "e11-k-from-coords",
-      "type": "numeric",
-      "stem_md": "A side of an object goes from $(1, 1)$ to $(3, 1)$. The corresponding side of its image goes from $(2, 2)$ to $(8, 2)$. What is the scale factor?",
-      "answer_key": {
-        "value": 3,
-        "kind": "multiplier"
-      },
-      "solution_md": "The object side is $3 - 1 = 2$ long. The image side is $8 - 2 = 6$ long. Scale factor $= 6 \\div 2 = 3$. The $4$ you get from $6 - 2$ is a difference, not a scale factor.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "scale factor", "multi-step", "enlargement"]
-    },
-    {
-      "ref": "e19-two-enlargements",
-      "type": "numeric",
-      "stem_md": "Shape $A$ is enlarged with scale factor $2$ to give shape $B$. Then $B$ is enlarged with scale factor $3$, from the same centre, to give shape $C$. A side of $A$ is $1$ cm long. How long is the corresponding side of $C$?",
-      "answer_key": {
-        "value": 6,
-        "units": ["cm", "centimetres", "centimeters"]
-      },
-      "solution_md": "The side of $B$ is $1 \\times 2 = 2$ cm, and the side of $C$ is $2 \\times 3 = 6$ cm. The scale factors multiply, so $A$ to $C$ is one enlargement with scale factor $6$. Adding $2 + 3$ gives $5$ cm, which is wrong.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "lengths", "enlargement"]
-    },
-    {
-      "ref": "en13-origin-k2",
-      "type": "exact",
-      "stem_md": "The point $P(6, 1)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $P^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(12,2)", "12,2", "P'(12,2)", "P'=(12,2)"]
-      },
-      "solution_md": "From the centre $(0, 0)$ to $P$ is $6$ right and $1$ up. Times $2$: $12$ right and $2$ up.\n\nCount that from the centre: **$(12, 2)$**. Adding $2$ to each coordinate gives $(8, 3)$, which is wrong: an enlargement multiplies.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
     },
     {
       "ref": "en14-k-from-lengths",
@@ -352,6 +64,19 @@
       "tags": ["level-1", "fluency", "scale factor", "enlargement"]
     },
     {
+      "ref": "q03-length-k4",
+      "type": "numeric",
+      "stem_md": "A triangle has a side of $5$ cm. It is enlarged with scale factor $4$. How long is the image of that side?",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Every length is multiplied by the scale factor: $5 \\times 4 = 20$ cm. Adding $4$ would give $9$ cm, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "lengths", "enlargement"]
+    },
+    {
       "ref": "en02-length-k3",
       "type": "numeric",
       "stem_md": "A triangle has a side of $7$ cm. It is enlarged with scale factor $3$. How long is the image of that side, in cm?",
@@ -378,6 +103,19 @@
       "tags": ["level-1", "fluency", "lengths", "enlargement"]
     },
     {
+      "ref": "q04-angle-same",
+      "type": "numeric",
+      "stem_md": "One angle of a triangle is $35^\\circ$. The triangle is enlarged with scale factor $3$. What is the size of the corresponding angle in the image?",
+      "answer_key": {
+        "value": 35,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Angles do not change in an enlargement, so the angle is still $35^\\circ$. Only lengths are multiplied: $105^\\circ$ would be wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angles", "enlargement"]
+    },
+    {
       "ref": "en15-angle-same",
       "type": "numeric",
       "stem_md": "A triangle has an angle of $64^\\circ$. It is enlarged with scale factor $5$. What is the size of the corresponding angle in the image, in degrees?",
@@ -402,6 +140,198 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "angles", "enlargement"]
+    },
+    {
+      "ref": "q01-origin-k2",
+      "type": "exact",
+      "stem_md": "The point $A(3, 1)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $A^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(6,2)", "6,2", "A'(6,2)", "A′(6,2)", "A'=(6,2)", "A′=(6,2)"]
+      },
+      "solution_md": "From $(0, 0)$ to $A$ is $3$ right and $1$ up. Times $2$: $6$ right and $2$ up, so $A^{\\prime}$ is $(6, 2)$. Adding $2$ to each coordinate would give $(5, 3)$, which is wrong: an enlargement multiplies.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "s01-origin-k2",
+      "type": "exact",
+      "stem_md": "The point $(5, 2)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of its image.",
+      "answer_key": {
+        "accepted": ["(10,4)", "10,4"]
+      },
+      "solution_md": "From $(0, 0)$ the moves are $5$ right and $2$ up. Times $2$: $10$ right and $4$ up, so the image is $(10, 4)$. Adding $2$ gives $(7, 4)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "en13-origin-k2",
+      "type": "exact",
+      "stem_md": "The point $P(6, 1)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $P^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(12,2)", "12,2", "P'(12,2)", "P'=(12,2)"]
+      },
+      "solution_md": "From the centre $(0, 0)$ to $P$ is $6$ right and $1$ up. Times $2$: $12$ right and $2$ up.\n\nCount that from the centre: **$(12, 2)$**. Adding $2$ to each coordinate gives $(8, 3)$, which is wrong: an enlargement multiplies.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "q06-centre-1-2",
+      "type": "exact",
+      "stem_md": "The point $P(2, 3)$ is enlarged with scale factor $3$, centre $(1, 2)$. Write the coordinates of $P^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(4,5)", "4,5", "P'(4,5)", "P′(4,5)", "P'=(4,5)", "P′=(4,5)"]
+      },
+      "solution_md": "From $(1, 2)$ to $P$ is $1$ right and $1$ up. Times $3$: $3$ right and $3$ up. From the centre that reaches $(1 + 3, 2 + 3) = (4, 5)$. Multiplying the coordinates of $P$ gives $(6, 9)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "en16-centre-2-1",
+      "type": "exact",
+      "stem_md": "The point $R(5, 3)$ is enlarged with scale factor $2$, centre $(2, 1)$. Write the coordinates of $R^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(8,5)", "8,5", "R'(8,5)", "R'=(8,5)"]
+      },
+      "solution_md": "From the centre $(2, 1)$ to $R$ is $3$ right and $2$ up. Times $2$: $6$ right and $4$ up.\n\nCount that from the centre: **$(8, 5)$**. Multiplying the coordinates of $R$ gives $(10, 6)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "en06-centre-1-2",
+      "type": "exact",
+      "stem_md": "The point $Q(3, 4)$ is enlarged with scale factor $2$, centre $(1, 2)$. Write the coordinates of $Q^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(5,6)", "5,6", "Q'(5,6)", "Q'=(5,6)"]
+      },
+      "solution_md": "From the centre $(1, 2)$ to $Q$ is $2$ right and $2$ up. Times $2$: $4$ right and $4$ up.\n\nCount that from the centre: **$(5, 6)$**. Multiplying the coordinates of $Q$ gives $(6, 8)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "k-distance-a",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $2$ and centre $(1, 1)$. Yassin makes every side $2$ times as long, but leaves the vertex $(3, 2)$ where it is. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yassin is right: only the lengths change."
+        },
+        {
+          "id": "b",
+          "text_md": "Yassin is right: the vertex nearest to the centre never moves."
+        },
+        {
+          "id": "c",
+          "text_md": "The vertex must move too: its image is $(5, 3)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The vertex must move to the centre, $(1, 1)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The distances from the centre are multiplied by $2$ too. $(3, 2)$ is $2$ right and $1$ up from the centre, so its image is $4$ right and $2$ up from the centre: $(5, 3)$. A vertex stays only when it is on the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "enlargement"]
+    },
+    {
+      "ref": "k-distance-b",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $3$ and centre $(2, 0)$. Hana makes every side $3$ times as long, but leaves the vertex $(4, 3)$ where it is. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana is right: only the lengths change."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana is right: the vertex nearest to the centre never moves."
+        },
+        {
+          "id": "c",
+          "text_md": "The vertex must move to the centre, $(2, 0)$."
+        },
+        {
+          "id": "d",
+          "text_md": "The vertex must move too: its image is $(8, 9)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The distances from the centre are multiplied by $3$ too. $(4, 3)$ is $2$ right and $3$ up from the centre, so its image is $6$ right and $9$ up from the centre: $(8, 9)$. A vertex stays only when it is on the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "enlargement"]
+    },
+    {
+      "ref": "k-distance-c",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $4$ and centre $(0, 4)$. Ahmed makes every side $4$ times as long, but leaves the vertex $(2, 5)$ where it is. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The vertex must move too: its image is $(8, 8)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Ahmed is right: only the lengths change."
+        },
+        {
+          "id": "c",
+          "text_md": "Ahmed is right: the vertex nearest to the centre never moves."
+        },
+        {
+          "id": "d",
+          "text_md": "The vertex must move to the centre, $(0, 4)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The distances from the centre are multiplied by $4$ too. $(2, 5)$ is $2$ right and $1$ up from the centre, so its image is $8$ right and $4$ up from the centre: $(8, 8)$. A vertex stays only when it is on the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "find the mistake", "enlargement"]
+    },
+    {
+      "ref": "q15-invariant-point",
+      "type": "mcq",
+      "stem_md": "A shape is enlarged with scale factor $2$. It has exactly one invariant point: a point of the shape that does not move. Where must the centre of enlargement be?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Outside the shape"
+        },
+        {
+          "id": "b",
+          "text_md": "On the shape"
+        },
+        {
+          "id": "c",
+          "text_md": "Always at $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "Anywhere: every enlargement leaves one point of the shape in place"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The only point an enlargement does not move is its centre: every other point moves $k$ times as far from the centre. So a point of the shape stays put only when the centre is a point of the shape. With the centre outside, every point of the shape moves, and there is no invariant point on it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "invariant points"]
     },
     {
       "ref": "en09-no-invariant",
@@ -464,28 +394,16 @@
       "tags": ["level-2", "reasoning", "invariant points", "enlargement"]
     },
     {
-      "ref": "en16-centre-2-1",
+      "ref": "s03-centre-2-3",
       "type": "exact",
-      "stem_md": "The point $R(5, 3)$ is enlarged with scale factor $2$, centre $(2, 1)$. Write the coordinates of $R^{\\prime}$.",
+      "stem_md": "The point $(3, 5)$ is enlarged with scale factor $3$, centre $(2, 3)$. Write the coordinates of its image.",
       "answer_key": {
-        "accepted": ["(8,5)", "8,5", "R'(8,5)", "R'=(8,5)"]
+        "accepted": ["(5,9)", "5,9"]
       },
-      "solution_md": "From the centre $(2, 1)$ to $R$ is $3$ right and $2$ up. Times $2$: $6$ right and $4$ up.\n\nCount that from the centre: **$(8, 5)$**. Multiplying the coordinates of $R$ gives $(10, 6)$, which is wrong because the centre is not $(0, 0)$.",
-      "marks": 1,
+      "solution_md": "From $(2, 3)$ to $(3, 5)$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(2 + 3, 3 + 6) = (5, 9)$. Multiplying the coordinates gives $(9, 15)$, which ignores the centre.",
+      "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
-    },
-    {
-      "ref": "en06-centre-1-2",
-      "type": "exact",
-      "stem_md": "The point $Q(3, 4)$ is enlarged with scale factor $2$, centre $(1, 2)$. Write the coordinates of $Q^{\\prime}$.",
-      "answer_key": {
-        "accepted": ["(5,6)", "5,6", "Q'(5,6)", "Q'=(5,6)"]
-      },
-      "solution_md": "From the centre $(1, 2)$ to $Q$ is $2$ right and $2$ up. Times $2$: $4$ right and $4$ up.\n\nCount that from the centre: **$(5, 6)$**. Multiplying the coordinates of $Q$ gives $(6, 8)$, which is wrong because the centre is not $(0, 0)$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+      "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
     },
     {
       "ref": "en17-centre-k3",
@@ -512,13 +430,13 @@
       "tags": ["level-2", "multi-step", "coordinates", "enlargement"]
     },
     {
-      "ref": "en10-find-centre-a",
+      "ref": "k-centre-lines-a",
       "type": "mcq",
-      "stem_md": "A shape is enlarged with scale factor $2$. Its vertex $G(5, 3)$ moves to $G^{\\prime}(8, 4)$. Which point is the centre of enlargement?",
+      "stem_md": "Triangle $ABC$ has vertices $A(2, 3)$, $B(4, 3)$ and $C(2, 4)$. Its enlargement has vertices $A^{\\prime}(4, 5)$, $B^{\\prime}(8, 5)$, $C^{\\prime}(4, 7)$. You draw lines through $A$ and $A^{\\prime}$, $B$ and $B^{\\prime}$, $C$ and $C^{\\prime}$. Where do they meet?",
       "options": [
         {
           "id": "a",
-          "text_md": "$(0, 0)$"
+          "text_md": "$(1, 0)$"
         },
         {
           "id": "b",
@@ -526,37 +444,67 @@
         },
         {
           "id": "c",
-          "text_md": "$(6.5, 3.5)$"
+          "text_md": "$(0, 1)$"
         },
         {
           "id": "d",
-          "text_md": "$(3, 1)$"
+          "text_md": "$(0, 0)$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "c"
       },
-      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $2$ times as far from the centre as the vertex is.\n\nTry $(2, 2)$: to $G$ is $3$ right and $1$ up; times $2$ is $6$ right and $2$ up, which reaches $(8, 4)$. So the centre is **$(2, 2)$**.\n\nFrom $(0, 0)$, $2$ times the move to $G$ reaches $(10, 6)$, not $G^{\\prime}$.",
+      "solution_md": "The lines through matching vertices meet at the centre of enlargement. $AB$ is $2$ units and $A^{\\prime}B^{\\prime}$ is $4$ units, so the scale factor is $2$. From $(0, 1)$, $A$ is $2$ right and $2$ up and $A^{\\prime}$ is $4$ right and $4$ up: $2$ times as far.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
     },
     {
-      "ref": "en11-find-centre-b",
+      "ref": "k-centre-lines-b",
       "type": "mcq",
-      "stem_md": "A shape is enlarged with scale factor $3$. Its vertex $H(2, 5)$ moves to $H^{\\prime}(4, 9)$. Which point is the centre of enlargement?",
+      "stem_md": "Triangle $ABC$ has vertices $A(3, 2)$, $B(5, 2)$ and $C(5, 5)$. Its enlargement has vertices $A^{\\prime}(5, 4)$, $B^{\\prime}(11, 4)$, $C^{\\prime}(11, 13)$. You draw lines through $A$ and $A^{\\prime}$, $B$ and $B^{\\prime}$, $C$ and $C^{\\prime}$. Where do they meet?",
       "options": [
         {
           "id": "a",
-          "text_md": "$(0, 0)$"
+          "text_md": "$(1, 2)$"
         },
         {
           "id": "b",
-          "text_md": "$(3, 7)$"
+          "text_md": "$(0, 0)$"
         },
         {
           "id": "c",
-          "text_md": "$(2, 4)$"
+          "text_md": "$(3, 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(2, 1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The lines through matching vertices meet at the centre of enlargement. $AB$ is $2$ units and $A^{\\prime}B^{\\prime}$ is $6$ units, so the scale factor is $3$. From $(2, 1)$, $A$ is $1$ right and $1$ up and $A^{\\prime}$ is $3$ right and $3$ up: $3$ times as far.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
+    },
+    {
+      "ref": "k-centre-lines-c",
+      "type": "mcq",
+      "stem_md": "Triangle $ABC$ has vertices $A(1, 4)$, $B(3, 4)$ and $C(2, 6)$. Its enlargement has vertices $A^{\\prime}(1, 6)$, $B^{\\prime}(5, 6)$, $C^{\\prime}(3, 10)$. You draw lines through $A$ and $A^{\\prime}$, $B$ and $B^{\\prime}$, $C$ and $C^{\\prime}$. Where do they meet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(1, 2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(2, 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(0, 2)$"
         },
         {
           "id": "d",
@@ -564,42 +512,165 @@
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "a"
       },
-      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $3$ times as far from the centre as the vertex is.\n\nTry $(1, 3)$: to $H$ is $1$ right and $2$ up; times $3$ is $3$ right and $6$ up, which reaches $(4, 9)$. So the centre is **$(1, 3)$**.\n\nFrom $(0, 0)$, $3$ times the move to $H$ reaches $(6, 15)$, not $H^{\\prime}$.",
+      "solution_md": "The lines through matching vertices meet at the centre of enlargement. $AB$ is $2$ units and $A^{\\prime}B^{\\prime}$ is $4$ units, so the scale factor is $2$. From $(1, 2)$, $A$ is $2$ up and $A^{\\prime}$ is $4$ up: $2$ times as far.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
     },
     {
-      "ref": "en12-find-centre-c",
+      "ref": "k-counter-a",
       "type": "mcq",
-      "stem_md": "A shape is enlarged with scale factor $2$. Its vertex $J(5, 1)$ moves to $J^{\\prime}(7, 3)$. Which point is the centre of enlargement?",
+      "stem_md": "Noha enlarges $(4, 5)$ with scale factor $2$ and centre $(1, 2)$. Noha multiplies both coordinates by $2$ and gets $(8, 10)$. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "$(3, -1)$"
+          "text_md": "Noha is right: this works for every centre."
         },
         {
           "id": "b",
-          "text_md": "$(0, 0)$"
+          "text_md": "This only works for scale factor $3$. The image is $(6, 7)$."
         },
         {
           "id": "c",
-          "text_md": "$(6, 2)$"
+          "text_md": "This only works for centre $(1, 1)$. The image is $(8, 9)$."
         },
         {
           "id": "d",
-          "text_md": "$(2, 2)$"
+          "text_md": "This only works for centre $(0, 0)$. The image is $(7, 8)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Count from the centre. $(4, 5)$ is $3$ right and $3$ up from $(1, 2)$. Multiply by $2$: $6$ right and $6$ up. The image is $(7, 8)$. Multiplying the coordinates only works when the centre is $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the mistake", "enlargement"]
+    },
+    {
+      "ref": "k-counter-b",
+      "type": "mcq",
+      "stem_md": "Mahmoud enlarges $(4, 2)$ with scale factor $3$ and centre $(3, 0)$. Mahmoud multiplies both coordinates by $3$ and gets $(12, 6)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "This only works for centre $(0, 0)$. The image is $(6, 6)$."
+        },
+        {
+          "id": "b",
+          "text_md": "Mahmoud is right: this works for every centre."
+        },
+        {
+          "id": "c",
+          "text_md": "This only works for scale factor $4$. The image is $(7, 5)$."
+        },
+        {
+          "id": "d",
+          "text_md": "This only works for centre $(1, 1)$. The image is $(7, 7)$."
         }
       ],
       "answer_key": {
         "correct": "a"
       },
-      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $2$ times as far from the centre as the vertex is.\n\nTry $(3, -1)$: to $J$ is $2$ right and $2$ up; times $2$ is $4$ right and $4$ up, which reaches $(7, 3)$. So the centre is **$(3, -1)$**.\n\nFrom $(0, 0)$, $2$ times the move to $J$ reaches $(10, 2)$, not $J^{\\prime}$.",
+      "solution_md": "Count from the centre. $(4, 2)$ is $1$ right and $2$ up from $(3, 0)$. Multiply by $3$: $3$ right and $6$ up. The image is $(6, 6)$. Multiplying the coordinates only works when the centre is $(0, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
+      "tags": ["level-3", "reasoning", "find the mistake", "enlargement"]
+    },
+    {
+      "ref": "k-counter-c",
+      "type": "mcq",
+      "stem_md": "Layla enlarges $(5, 3)$ with scale factor $2$ and centre $(2, 2)$. Layla multiplies both coordinates by $2$ and gets $(10, 6)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Layla is right: this works for every centre."
+        },
+        {
+          "id": "b",
+          "text_md": "This only works for centre $(0, 0)$. The image is $(8, 4)$."
+        },
+        {
+          "id": "c",
+          "text_md": "This only works for scale factor $3$. The image is $(7, 5)$."
+        },
+        {
+          "id": "d",
+          "text_md": "This only works for centre $(1, 1)$. The image is $(9, 5)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Count from the centre. $(5, 3)$ is $3$ right and $1$ up from $(2, 2)$. Multiply by $2$: $6$ right and $2$ up. The image is $(8, 4)$. Multiplying the coordinates only works when the centre is $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the mistake", "enlargement"]
+    },
+    {
+      "ref": "e02-k-from-lengths",
+      "type": "numeric",
+      "stem_md": "A side of $3$ cm becomes $15$ cm in an enlargement. What is the scale factor?",
+      "answer_key": {
+        "value": 5,
+        "kind": "multiplier"
+      },
+      "solution_md": "Scale factor $=$ image length $\\div$ object length $= 15 \\div 3 = 5$. The difference $15 - 3 = 12$ is not the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "scale factor", "enlargement"]
+    },
+    {
+      "ref": "e03-angle-same",
+      "type": "numeric",
+      "stem_md": "A triangle has an angle of $72^\\circ$. It is enlarged with scale factor $2$. What is the corresponding angle in the image?",
+      "answer_key": {
+        "value": 72,
+        "units": ["°", "degrees", "deg", "degree"]
+      },
+      "solution_md": "Angles stay the same in an enlargement: $72^\\circ$. Doubling to $144^\\circ$ is wrong; only lengths change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angles", "enlargement"]
+    },
+    {
+      "ref": "e05-centre-2-1",
+      "type": "exact",
+      "stem_md": "The point $(4, 2)$ is enlarged with scale factor $2$, centre $(2, 1)$. Write the coordinates of its image.",
+      "answer_key": {
+        "accepted": ["(6,3)", "6,3"]
+      },
+      "solution_md": "From $(2, 1)$ to $(4, 2)$ is $2$ right and $1$ up. Times $2$: $4$ right and $2$ up. From the centre: $(2 + 4, 1 + 2) = (6, 3)$. Doubling the coordinates gives $(8, 4)$, which ignores the centre.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
+    },
+    {
+      "ref": "e11-k-from-coords",
+      "type": "numeric",
+      "stem_md": "A side of an object goes from $(1, 1)$ to $(3, 1)$. The corresponding side of its image goes from $(2, 2)$ to $(8, 2)$. What is the scale factor?",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      },
+      "solution_md": "The object side is $3 - 1 = 2$ long. The image side is $8 - 2 = 6$ long. Scale factor $= 6 \\div 2 = 3$. The $4$ you get from $6 - 2$ is a difference, not a scale factor.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "scale factor", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e01-origin-k2",
+      "type": "exact",
+      "stem_md": "The point $A(4, 3)$ is enlarged with scale factor $2$, centre $(0, 0)$. Write the coordinates of $A^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(8,6)", "8,6", "A'(8,6)", "A′(8,6)", "A'=(8,6)", "A′=(8,6)"]
+      },
+      "solution_md": "From $(0, 0)$ to $A$ is $4$ right and $3$ up. Times $2$: $8$ right and $6$ up, so $A^{\\prime}$ is $(8, 6)$. Adding $2$ gives $(6, 5)$, which is wrong.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "coordinates", "enlargement"]
     },
     {
       "ref": "x14-en-origin-a",
@@ -614,177 +685,272 @@
       "tags": ["level-1", "fluency", "coordinates", "enlargement"]
     },
     {
-      "ref": "x14-en-two-forward",
-      "type": "numeric",
-      "stem_md": "Shape $A$ is enlarged with scale factor $3$ to give shape $B$. Then $B$ is enlarged with scale factor $2$, from the same centre, to give shape $C$. A side of $A$ is $2$ cm long. How long is the corresponding side of $C$, in cm?",
-      "answer_key": {
-        "value": 12,
-        "units": ["cm"]
-      },
-      "solution_md": "The side of $B$ is $2 \\times 3 = 6$ cm, and the side of $C$ is $6 \\times 2 = 12$ cm.\n\nThe side of $C$ is **$12$ cm**: the scale factors multiply, so $A$ to $C$ is one enlargement with scale factor $6$. Adding them, $2 + 3 + 2 = 7$, is wrong: an enlargement multiplies.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "problem solving", "lengths", "enlargement"]
-    },
-    {
-      "ref": "x14-en-find-centre-a",
+      "ref": "k-x-centre-a",
       "type": "mcq",
-      "stem_md": "A shape is enlarged with scale factor $2$. Its vertex $E(3, 2)$ moves to $E^{\\prime}(5, 3)$. Which point is the centre of enlargement?",
+      "stem_md": "Triangle $ABC$ has vertices $A(3, 1)$, $B(5, 1)$ and $C(3, 3)$. Its enlargement has vertices $A^{\\prime}(5, 2)$, $B^{\\prime}(9, 2)$, $C^{\\prime}(5, 6)$. You draw lines through $A$ and $A^{\\prime}$, $B$ and $B^{\\prime}$, $C$ and $C^{\\prime}$. Where do they meet?",
       "options": [
         {
           "id": "a",
-          "text_md": "$(0, 0)$"
+          "text_md": "$(0, 1)$"
         },
         {
           "id": "b",
-          "text_md": "$(4, 2.5)$"
+          "text_md": "$(1, 0)$"
         },
         {
           "id": "c",
-          "text_md": "$(1, 1)$"
+          "text_md": "$(2, 1)$"
         },
         {
           "id": "d",
-          "text_md": "$(2, 1)$"
+          "text_md": "$(1, 1)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The lines through matching vertices meet at the centre of enlargement. $AB$ is $2$ units and $A^{\\prime}B^{\\prime}$ is $4$ units, so the scale factor is $2$. From $(1, 0)$, $A$ is $2$ right and $1$ up and $A^{\\prime}$ is $4$ right and $2$ up: $2$ times as far.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
+    },
+    {
+      "ref": "k-x-centre-b",
+      "type": "mcq",
+      "stem_md": "Triangle $ABC$ has vertices $A(4, 4)$, $B(6, 4)$ and $C(6, 5)$. Its enlargement has vertices $A^{\\prime}(6, 8)$, $B^{\\prime}(12, 8)$, $C^{\\prime}(12, 11)$. You draw lines through $A$ and $A^{\\prime}$, $B$ and $B^{\\prime}$, $C$ and $C^{\\prime}$. Where do they meet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(3, 3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(3, 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0, 0)$"
         }
       ],
       "answer_key": {
         "correct": "c"
       },
-      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $2$ times as far from the centre as the vertex is.\n\nTry $(1, 1)$: to $E$ is $2$ right and $1$ up; times $2$ is $4$ right and $2$ up, which reaches $(5, 3)$. So the centre is **$(1, 1)$**.\n\nFrom $(0, 0)$, $2$ times the move to $E$ reaches $(6, 4)$, not $E^{\\prime}$.",
+      "solution_md": "The lines through matching vertices meet at the centre of enlargement. $AB$ is $2$ units and $A^{\\prime}B^{\\prime}$ is $6$ units, so the scale factor is $3$. From $(3, 2)$, $A$ is $1$ right and $2$ up and $A^{\\prime}$ is $3$ right and $6$ up: $3$ times as far.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
     },
     {
-      "ref": "x14-en-find-centre-b",
+      "ref": "k-x-counter-a",
       "type": "mcq",
-      "stem_md": "A shape is enlarged with scale factor $3$. Its vertex $F(3, 3)$ moves to $F^{\\prime}(7, 5)$. Which point is the centre of enlargement?",
+      "stem_md": "Youssef enlarges $(2, 4)$ with scale factor $3$ and centre $(1, 1)$. Youssef multiplies both coordinates by $3$ and gets $(6, 12)$. Which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text_md": "$(1, 2)$"
+          "text_md": "Youssef is right: this works for every centre."
         },
         {
           "id": "b",
-          "text_md": "$(0, 0)$"
+          "text_md": "This only works for scale factor $4$. The image is $(5, 7)$."
         },
         {
           "id": "c",
-          "text_md": "$(5, 4)$"
+          "text_md": "This only works for centre $(0, 0)$. The image is $(4, 10)$."
         },
         {
           "id": "d",
-          "text_md": "$(4, 2)$"
+          "text_md": "This only works for centre $(1, 1)$. The image is $(5, 11)$."
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "c"
       },
-      "solution_md": "The centre, the vertex and its image are on one straight line, and the image is $3$ times as far from the centre as the vertex is.\n\nTry $(1, 2)$: to $F$ is $2$ right and $1$ up; times $3$ is $6$ right and $3$ up, which reaches $(7, 5)$. So the centre is **$(1, 2)$**.\n\nFrom $(0, 0)$, $3$ times the move to $F$ reaches $(9, 9)$, not $F^{\\prime}$.",
+      "solution_md": "Count from the centre. $(2, 4)$ is $1$ right and $3$ up from $(1, 1)$. Multiply by $3$: $3$ right and $9$ up. The image is $(4, 10)$. Multiplying the coordinates only works when the centre is $(0, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of enlargement", "enlargement"]
+      "tags": ["level-3", "reasoning", "find the mistake", "enlargement"]
+    },
+    {
+      "ref": "k-x-counter-b",
+      "type": "mcq",
+      "stem_md": "Talia enlarges $(6, 2)$ with scale factor $2$ and centre $(4, 1)$. Talia multiplies both coordinates by $2$ and gets $(12, 4)$. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Talia is right: this works for every centre."
+        },
+        {
+          "id": "b",
+          "text_md": "This only works for scale factor $3$. The image is $(8, 4)$."
+        },
+        {
+          "id": "c",
+          "text_md": "This only works for centre $(1, 1)$. The image is $(9, 4)$."
+        },
+        {
+          "id": "d",
+          "text_md": "This only works for centre $(0, 0)$. The image is $(8, 3)$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Count from the centre. $(6, 2)$ is $2$ right and $1$ up from $(4, 1)$. Multiply by $2$: $4$ right and $2$ up. The image is $(8, 3)$. Multiplying the coordinates only works when the centre is $(0, 0)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the mistake", "enlargement"]
+    },
+    {
+      "ref": "e08-centre-3-2",
+      "type": "exact",
+      "stem_md": "The point $B(4, 4)$ is enlarged with scale factor $3$, centre $(3, 2)$. Write the coordinates of $B^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(6,8)", "6,8", "B'(6,8)", "B′(6,8)", "B'=(6,8)", "B′=(6,8)"]
+      },
+      "solution_md": "From $(3, 2)$ to $B$ is $1$ right and $2$ up. Times $3$: $3$ right and $6$ up. From the centre: $(3 + 3, 2 + 6) = (6, 8)$. Multiplying the coordinates gives $(12, 12)$, and counting from $B$ instead of the centre gives $(7, 10)$; both are wrong.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "e09-vertex-c",
+      "type": "exact",
+      "stem_md": "Triangle $ABC$ has vertices $A(3, 1)$, $B(4, 1)$ and $C(3, 4)$. It is enlarged with scale factor $3$, centre $(1, 2)$. Write the coordinates of $C^{\\prime}$.",
+      "answer_key": {
+        "accepted": ["(7,8)", "7,8", "C'(7,8)", "C′(7,8)", "C'=(7,8)", "C′=(7,8)"]
+      },
+      "solution_md": "From $(1, 2)$ to $C$ is $2$ right and $2$ up. Times $3$: $6$ right and $6$ up. From the centre: $(1 + 6, 2 + 6) = (7, 8)$. Multiplying the coordinates of $C$ gives $(9, 12)$, which is wrong because the centre is not $(0, 0)$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
     }
   ],
   "quiz": {
-    "title": "Enlarging from a centre: quiz",
+    "title": "Enlarging shapes: quiz",
     "questions": [
       {
-        "ref": "q01-origin-k2",
-        "slot": 1
-      },
-      {
-        "ref": "s01-origin-k2",
-        "slot": 1
-      },
-      {
-        "ref": "en13-origin-k2",
-        "slot": 1
-      },
-      {
         "ref": "q02-k-from-lengths",
-        "slot": 2
+        "slot": 1
       },
       {
         "ref": "en14-k-from-lengths",
-        "slot": 2
+        "slot": 1
       },
       {
         "ref": "en01-k-from-lengths",
-        "slot": 2
+        "slot": 1
       },
       {
         "ref": "q03-length-k4",
-        "slot": 3
+        "slot": 2
       },
       {
         "ref": "en02-length-k3",
-        "slot": 3
+        "slot": 2
       },
       {
         "ref": "en03-length-k2",
-        "slot": 3
+        "slot": 2
       },
       {
         "ref": "q04-angle-same",
-        "slot": 4
+        "slot": 3
       },
       {
         "ref": "en15-angle-same",
-        "slot": 4
+        "slot": 3
       },
       {
         "ref": "en04-angle-same",
+        "slot": 3
+      },
+      {
+        "ref": "q01-origin-k2",
         "slot": 4
       },
       {
-        "ref": "q15-invariant-point",
-        "slot": 5
+        "ref": "s01-origin-k2",
+        "slot": 4
       },
       {
-        "ref": "en09-no-invariant",
-        "slot": 5
-      },
-      {
-        "ref": "en05-invariant-vertex",
-        "slot": 5
+        "ref": "en13-origin-k2",
+        "slot": 4
       },
       {
         "ref": "q06-centre-1-2",
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "en16-centre-2-1",
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "en06-centre-1-2",
+        "slot": 5
+      },
+      {
+        "ref": "k-distance-a",
         "slot": 6
       },
       {
-        "ref": "s03-centre-2-3",
+        "ref": "k-distance-b",
+        "slot": 6
+      },
+      {
+        "ref": "k-distance-c",
+        "slot": 6
+      },
+      {
+        "ref": "q15-invariant-point",
         "slot": 7
+      },
+      {
+        "ref": "en09-no-invariant",
+        "slot": 7
+      },
+      {
+        "ref": "en05-invariant-vertex",
+        "slot": 7
+      },
+      {
+        "ref": "s03-centre-2-3",
+        "slot": 8
       },
       {
         "ref": "en17-centre-k3",
-        "slot": 7
+        "slot": 8
       },
       {
         "ref": "en18-centre-k2",
-        "slot": 7
-      },
-      {
-        "ref": "en10-find-centre-a",
         "slot": 8
       },
       {
-        "ref": "en11-find-centre-b",
-        "slot": 8
+        "ref": "k-centre-lines-a",
+        "slot": 9
       },
       {
-        "ref": "en12-find-centre-c",
-        "slot": 8
+        "ref": "k-centre-lines-b",
+        "slot": 9
+      },
+      {
+        "ref": "k-centre-lines-c",
+        "slot": 9
+      },
+      {
+        "ref": "k-counter-a",
+        "slot": 10
+      },
+      {
+        "ref": "k-counter-b",
+        "slot": 10
+      },
+      {
+        "ref": "k-counter-c",
+        "slot": 10
       }
     ]
   }
