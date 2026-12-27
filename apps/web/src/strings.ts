@@ -1575,6 +1575,7 @@ export const strings = {
         attachment: 'Files',
         settings: 'Settings',
         accounts: 'Accounts and sign-in',
+        payments: 'Payments and plans',
       },
       from: 'From',
       to: 'To',

@@ -4,13 +4,29 @@
 export const AUDIT_PATH = '/admin/reports/audit';
 export const AUDIT_PAGE_SIZE = 50;
 
-/** Action names start with their area: `content.update`, `user.deactivate`. */
+/**
+ * Action names start with their area: `content.update`, `user.deactivate`. Every name the server
+ * writes is in one area here (audit-areas.test.ts reads them from the migrations and functions).
+ */
 export const AUDIT_AREAS = {
   content: ['content.'],
   video: ['video.'],
   attachment: ['attachment.'],
   settings: ['settings.'],
-  accounts: ['user.', 'teacher.', 'kid.', 'family.', 'device_code.', 'kid_session.'],
+  accounts: [
+    'user.',
+    'teacher.',
+    'parent.',
+    'kid.',
+    'family.',
+    'class.',
+    'account.',
+    'two_step.',
+    'email_code.',
+    'device_code.',
+    'kid_session.',
+  ],
+  payments: ['billing.', 'plans.'],
 } as const;
 export type AuditArea = keyof typeof AUDIT_AREAS;
 export const AUDIT_AREA_IDS = Object.keys(AUDIT_AREAS) as AuditArea[];
