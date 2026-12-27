@@ -16,6 +16,7 @@ export { ErrorDetails, wordsOf, type ErrorWords } from './components/ErrorDetail
 export { ErrorState, type ErrorStateProps } from './components/ErrorState';
 export { Figure, type FigureProps } from './components/Figure';
 export { FigurePage } from './components/FigureFullScreen';
+export { FigureAside } from './components/FigureParts';
 export { HeaderButton, type HeaderButtonProps } from './components/HeaderButton';
 export { Hero } from './components/Hero';
 export { Icon } from './components/Icon';

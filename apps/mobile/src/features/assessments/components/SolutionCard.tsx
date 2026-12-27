@@ -33,17 +33,20 @@ export function VerdictLine({ isCorrect, feedback, marksAwarded, maxMarks }: Ver
 }
 
 export interface SolutionCardProps {
-  solution: string;
+  /** Its words; a solution may be its figure alone. */
+  solution?: string | undefined;
   /** The figure of the solution, when it has one. */
   figure?: ClientFigure | undefined;
 }
 
+/** The worked solution: nothing while the server sends neither words nor a figure. */
 export function SolutionCard({ solution, figure }: SolutionCardProps) {
+  if (!solution && !figure) return null;
   return (
     <View style={styles.card}>
       <Text variant="heading">{strings.assessments.solution}</Text>
       {figure ? <Figure figure={figure} framed={false} testID="solution-figure" /> : null}
-      <MathView content={solution} variant="body" />
+      {solution ? <MathView content={solution} variant="body" /> : null}
     </View>
   );
 }

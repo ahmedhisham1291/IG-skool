@@ -5,11 +5,13 @@ import samples from '../screens/figureSamples.generated.json';
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import { logger } from '@/lib/logger';
 import { strings } from '@/strings';
-import { Figure } from '@/ui';
+import { Figure, FigurePage } from '@/ui';
 import { QuestionBody } from '../components/QuestionBody';
+import { ReviewItem } from '../components/ReviewItem';
 import { SolutionCard } from '../components/SolutionCard';
 import { EMPTY_EXAM, examReducer, toSaved } from '../model/exam';
-import { SAMPLE_QUESTIONS } from '../screens/samples';
+import { ExamView, type ExamViewProps } from '../screens/ExamView';
+import { SAMPLE_QUESTIONS, SAMPLE_REVIEW } from '../screens/samples';
 
 const words = strings.kit.figure;
 const figures = samples.map((s) => [s.kind, s.question.figure as unknown as DrawnFigure] as const);
@@ -39,6 +41,72 @@ it('opens full screen on a tap, enlarges in steps and closes', async () => {
   expect(page.getByLabelText(words.zoomIn).props.accessibilityState.disabled).toBe(true);
   await fireEvent.press(page.getByLabelText(strings.kit.close));
   expect(screen.queryByTestId('figure-full-screen')).toBeNull();
+});
+
+it('shows a line of words full screen when that drawing fails, with a way back', async () => {
+  const seen = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+  const onClose = jest.fn();
+  const broken = { v: 1, figure: { kind: 'bricks', rows: null } } as unknown as DrawnFigure;
+  await render(<FigurePage figure={broken} onClose={onClose} />);
+  expect(screen.getByText(words.failed)).toBeTruthy();
+  expect(seen).toHaveBeenCalledWith('figure.draw_failed', { name: 'TypeError' });
+  await fireEvent.press(screen.getByLabelText(strings.kit.close));
+  expect(onClose).toHaveBeenCalledTimes(1);
+  seen.mockRestore();
+});
+
+it('keeps the exam timer in view, and running, while a figure is full screen', async () => {
+  const noop = () => undefined;
+  const exam = (leftMs: number) => {
+    const props: ExamViewProps = {
+      title: 'Exam',
+      questions: [{ ...question, figure: grid }],
+      state: EMPTY_EXAM,
+      draft: undefined,
+      leftMs,
+      totalMs: 1_200_000,
+      keyboard: false,
+      sheet: 'none',
+      onSheet: noop,
+      onKeyboard: noop,
+      onSelect: noop,
+      onChangeText: noop,
+      onKey: noop,
+      onToggleFlag: noop,
+      onGo: noop,
+      onNext: noop,
+      onPrevious: noop,
+      onSubmit: noop,
+      onClose: noop,
+    };
+    return <ExamView {...props} />;
+  };
+  const { rerender } = await render(exam(840_000));
+  await fireEvent.press(screen.getByTestId('question-figure'));
+  const timer = () =>
+    within(screen.getByTestId('figure-full-screen')).getByLabelText(strings.assessments.exam.timer)
+      .props.accessibilityValue.text;
+  expect(timer()).toBe(strings.assessments.exam.timerValue('14:00'));
+  await rerender(exam(839_000));
+  expect(timer()).toBe(strings.assessments.exam.timerValue('13:59'));
+});
+
+it('shows markup in a label as the characters it is', async () => {
+  const label = '<img src=x onerror=alert(1)>';
+  const hostile: DrawnFigure = { v: 1, figure: { kind: 'bricks', rows: [[null], [label, '5']] } };
+  await render(<Figure figure={hostile} />);
+  const seen: string[] = [];
+  const types = new Set<string>();
+  type Node = { type: string; props: { content?: string }; children: (Node | string)[] | null };
+  const walk = (node: Node | string) => {
+    if (typeof node === 'string') return;
+    types.add(node.type);
+    if (node.props.content) seen.push(node.props.content);
+    node.children?.forEach(walk);
+  };
+  walk(screen.toJSON() as unknown as Node);
+  expect(seen).toContain(label);
+  expect([...types].filter((type) => !/^(View|RNSVG\w+)$/.test(type))).toEqual([]);
 });
 
 it('asks for an update when the figure is newer than the app, and keeps the question', async () => {
@@ -72,6 +140,16 @@ it('shows no figure where there is none, as every question while the switch is o
 
 it('shows the figure of a solution inside its card', async () => {
   await render(<SolutionCard solution="Because." figure={grid} />);
+  expect(screen.getByTestId('solution-figure')).toBeTruthy();
+});
+
+it('shows the figure of a solution that has no words, in the review too', async () => {
+  const [reviewed] = SAMPLE_REVIEW;
+  if (!reviewed) throw new Error('no sample');
+  const { solution_md: _words, ...silent } = reviewed;
+  await render(
+    <ReviewItem question={{ ...silent, solution_figure: grid }} number={1} total={1} last />,
+  );
   expect(screen.getByTestId('solution-figure')).toBeTruthy();
 });
 

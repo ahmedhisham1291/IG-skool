@@ -1,7 +1,9 @@
 -- W356 (docs/adr/0135): a question's figure and its solution's figure show the numbers of its answer. A
 -- caller that sends no figure (the panel's question form) keeps the stored ones, so it cannot change
--- the answer key under them: IG005, which the panel explains. The pipeline and the pack import always
--- send `figure`, null for none, and are not stopped. Only that check is new in save_question.
+-- the answer key, or the text of the right option, under them: IG005, which the panel explains. The
+-- pipeline and the pack import always send `figure`, null for none, and are not stopped. Only that check
+-- is new in save_question. Keys are compared as stored: a key with a flag written out as false, which
+-- the panel's form leaves out, would be refused although it means the same. No pack has one.
 create or replace function public.save_question(
   p_question jsonb,
   p_answer_key jsonb,
@@ -18,6 +20,7 @@ declare
   v_id uuid;
   v_version timestamptz;
   v_figures boolean := p_question ? 'figure';
+  v_options jsonb;
 begin
   if p_id is null then
     insert into public.questions (type, stem_md, options, marks, calculator, tags, image_path, figure)
@@ -33,6 +36,7 @@ begin
     )
     returning id, updated_at into v_id, v_version;
   else
+    select q.options into v_options from public.questions q where q.id = p_id for update;
     update public.questions q set
       type = (p_question ->> 'type')::public.question_type,
       stem_md = p_question ->> 'stem_md',
@@ -55,8 +59,13 @@ begin
     if not v_figures and exists (
       select 1 from public.question_keys k join public.questions q on q.id = k.question_id
       where k.question_id = p_id
-        and k.answer_key is distinct from p_answer_key
         and (q.figure is not null or k.solution_figure is not null)
+        and (
+          k.answer_key is distinct from p_answer_key
+          or (select o ->> 'text_md' from jsonb_array_elements(v_options) o where o ->> 'id' = p_answer_key ->> 'correct')
+            is distinct from
+            (select o ->> 'text_md' from jsonb_array_elements(q.options) o where o ->> 'id' = p_answer_key ->> 'correct')
+        )
     ) then
       raise exception 'the question has a figure that belongs to its answer' using errcode = 'IG005';
     end if;

@@ -1,6 +1,7 @@
 // One scene of a question's figure (docs/adr/0135) as SVG elements. Every label is an SVG text: a
 // figure is never turned into HTML and never goes to a WebView.
 import type { Scene, SceneItem, Tone } from '@ig-skool/shared';
+import { memo } from 'react';
 import Svg, { Circle, G, Path, Text as SvgText } from 'react-native-svg';
 import { colors, fonts, type ColorToken } from '../theme';
 
@@ -75,7 +76,13 @@ function Item({ item }: { item: SceneItem }) {
 }
 
 /** Drawn at the scene's own size times `scale`: vectors, so sharp at any size. */
-export function FigureDrawing({ scene, scale }: { scene: Scene; scale: number }) {
+export const FigureDrawing = memo(function FigureDrawing({
+  scene,
+  scale,
+}: {
+  scene: Scene;
+  scale: number;
+}) {
   return (
     <Svg
       width={scene.width * scale}
@@ -87,4 +94,4 @@ export function FigureDrawing({ scene, scale }: { scene: Scene; scale: number })
       ))}
     </Svg>
   );
-}
+});

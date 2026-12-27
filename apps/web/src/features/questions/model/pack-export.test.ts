@@ -179,6 +179,29 @@ describe('a question with a figure', () => {
     expect(bare(packOf(pack.questions))).toEqual(bare(imported));
   });
 
+  it('leaves out a field of the stored form that a pack does not have', () => {
+    const [first] = stored;
+    if (!first) throw new Error('no example');
+    const figure_source = { ...(first.figure_source as object), note: 'not of a pack', ref: 'q9' };
+    const [out] = buildLessonPack({
+      title: 'Figures',
+      summary: '',
+      notes_md: '',
+      lab_slug: null,
+      assessments: [
+        {
+          kind: 'quiz',
+          title: 'Quiz',
+          time_limit_s: null,
+          max_attempts: null,
+          items: [{ question: { ...first, figure_source }, marks: first.marks }],
+        },
+      ],
+    }).questions;
+    expect(out).not.toHaveProperty('note');
+    expect(out).toMatchObject({ ref: 'q1', ...(first.figure_source as object) });
+  });
+
   it('keeps its answer key when an editor saves only other words, so the guard stays quiet', () => {
     for (const question of stored) {
       const check = checkQuestion(toFormValues(question));

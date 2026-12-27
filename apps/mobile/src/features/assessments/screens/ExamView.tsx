@@ -3,7 +3,19 @@ import { ChevronLeft, Flag, LayoutGrid } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Button, Icon, Screen, Sheet, Text, colors, haptics, layout, radius, space } from '@/ui';
+import {
+  Button,
+  FigureAside,
+  Icon,
+  Screen,
+  Sheet,
+  Text,
+  colors,
+  haptics,
+  layout,
+  radius,
+  space,
+} from '@/ui';
 import { AnswerBox } from '../components/AnswerBox';
 import { ChoiceList } from '../components/ChoiceList';
 import { ExamTimer } from '../components/ExamTimer';
@@ -78,6 +90,7 @@ export function ExamView(p: ExamViewProps) {
   const flagged = p.state.flagged.includes(question.question_id);
   const keypad = usesKeypad(question);
   const summary = examSummary(p.questions, p.state);
+  const timer = <ExamTimer leftMs={p.leftMs} totalMs={p.totalMs} />;
   return (
     <Screen
       testID="exam"
@@ -108,39 +121,38 @@ export function ExamView(p: ExamViewProps) {
         </>
       }
     >
-      <PlayerHeader
-        title={p.title}
-        onClose={p.onClose}
-        trailing={<ExamTimer leftMs={p.leftMs} totalMs={p.totalMs} />}
-      />
-      <QuestionBody
-        question={question}
-        number={p.state.index + 1}
-        total={total}
-        aside={
-          <SquareButton
-            icon={Flag}
-            label={flagged ? words.unflag : words.flag}
-            onPress={p.onToggleFlag}
-            active={flagged}
-          />
-        }
-      >
-        {keypad ? (
-          <AnswerBox
-            text={draftText(p.draft)}
-            keyboard={p.keyboard}
-            onChangeText={p.onChangeText}
-            onUseKeypad={() => p.onKeyboard(false)}
-          />
-        ) : (
-          <ChoiceList
-            options={question.options ?? []}
-            selected={draftChoice(p.draft)}
-            onSelect={p.onSelect}
-          />
-        )}
-      </QuestionBody>
+      <PlayerHeader title={p.title} onClose={p.onClose} trailing={timer} />
+      {/* The time stays in view while the question's figure is full screen. */}
+      <FigureAside.Provider value={timer}>
+        <QuestionBody
+          question={question}
+          number={p.state.index + 1}
+          total={total}
+          aside={
+            <SquareButton
+              icon={Flag}
+              label={flagged ? words.unflag : words.flag}
+              onPress={p.onToggleFlag}
+              active={flagged}
+            />
+          }
+        >
+          {keypad ? (
+            <AnswerBox
+              text={draftText(p.draft)}
+              keyboard={p.keyboard}
+              onChangeText={p.onChangeText}
+              onUseKeypad={() => p.onKeyboard(false)}
+            />
+          ) : (
+            <ChoiceList
+              options={question.options ?? []}
+              selected={draftChoice(p.draft)}
+              onSelect={p.onSelect}
+            />
+          )}
+        </QuestionBody>
+      </FigureAside.Provider>
       <Sheet
         visible={p.sheet === 'navigator'}
         onClose={() => p.onSheet('none')}

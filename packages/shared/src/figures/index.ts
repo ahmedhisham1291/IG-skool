@@ -19,6 +19,7 @@ export { CHECK_WIDTH, fitFigure, layoutProblems } from './layout.ts';
 export {
   carriesFigure,
   checkQuestionFigures,
+  FIGURE_FIELDS,
   type PackFigureFields,
   packFigureFieldsSchema,
   legibleFigure,

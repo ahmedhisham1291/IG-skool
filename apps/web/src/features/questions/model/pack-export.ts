@@ -2,6 +2,7 @@
 // q1, q2, ... in the order they first appear: quiz first, then exam.
 
 import {
+  FIGURE_FIELDS,
   LESSON_PACK_FORMAT,
   LESSON_PACK_VERSION,
   type LessonPackInput,
@@ -44,6 +45,15 @@ export interface ExportLesson {
 
 type PackQuestionInput = LessonPackInput['questions'][number];
 
+/** The known fields of the author's form; anything else a row holds stays in the database. */
+function figureFields(source: unknown): PackFigureFields {
+  if (typeof source !== 'object' || source === null) return {};
+  const known = Object.entries(source).filter(([key]) =>
+    (FIGURE_FIELDS as readonly string[]).includes(key),
+  );
+  return Object.fromEntries(known);
+}
+
 function packQuestion(ref: string, q: ExportQuestion): PackQuestionInput {
   return {
     ref,
@@ -55,7 +65,7 @@ function packQuestion(ref: string, q: ExportQuestion): PackQuestionInput {
     marks: q.marks,
     calculator: q.calculator,
     tags: q.tags,
-    ...(q.figure_source as PackFigureFields | null),
+    ...figureFields(q.figure_source),
   } as PackQuestionInput;
 }
 

@@ -1,5 +1,5 @@
-// The overlap check (docs/adr/0135, "Legible"): a figure is drawn as wide as on a 360-point phone, at
-// the normal and at a large text size, and no text may lie on another, leave the frame, or, for a
+// The overlap check (docs/adr/0135, "Legible"): a figure is drawn as wide as on a 360-point phone
+// and as on a tablet, at the normal, a middle and a large text size, and no text may lie on another, leave the frame, or, for a
 // number on an axis, stand in a drawn line.
 import { drawFigure } from './draw/index.ts';
 import { crosses, EDGE_MARGIN, overlap, type Segment, textBox } from './boxes.ts';
@@ -8,18 +8,19 @@ import type { DrawnFigure } from './schema/drawn.ts';
 
 /** The column of a question on a 360-point phone. */
 export const CHECK_WIDTH = 312;
-export const CHECK_SCALES = [1, 1.6] as const;
-/** Drawn wider than this, a figure is only longer lines and more white (a tablet's column is 512). */
+/** A tablet's column: drawn wider, a figure is only longer lines and more white. */
 const WIDEST = 512;
+const CHECK_WIDTHS = [CHECK_WIDTH, WIDEST] as const;
+export const CHECK_SCALES = [1, 1.3, 1.6] as const;
 
 /**
- * A figure for a column on a screen: always drawn at a width and a text size that the check above has
- * seen, then scaled to the column. So a narrow column never pushes texts together, and the largest
+ * A figure for a column on a screen: always drawn between the widths and the text sizes of the
+ * check below, then scaled to the column. So a narrow column never pushes texts together, and the largest
  * device text sizes (above 160%) stay legible; the apps' full-screen picture enlarges it further.
  */
 export function fitFigure(f: DrawnFigure, column: number, fontScale: number) {
   const width = Math.min(Math.max(column, CHECK_WIDTH), WIDEST);
-  const text = Math.min(Math.max(fontScale, 1), CHECK_SCALES[1]);
+  const text = Math.min(Math.max(fontScale, 1), Math.max(...CHECK_SCALES));
   return { ...drawFigure(f, { width, fontScale: text }), scale: Math.min(1, column / width) };
 }
 
@@ -56,12 +57,15 @@ function sceneProblems(scene: Scene): string[] {
   return out;
 }
 
-/** Every text that cannot be read, at each size; empty when the figure is legible. */
+/** Every text that cannot be read, at each width and size; empty when the figure is legible. */
 export function layoutProblems(f: DrawnFigure): string[] {
-  return CHECK_SCALES.flatMap((fontScale) =>
-    drawFigure(f, { width: CHECK_WIDTH, fontScale }).panels.flatMap((p) =>
-      sceneProblems(p.scene).map(
-        (problem) => `at ${fontScale * 100}% text size${p.label ? `, ${p.label}` : ''}: ${problem}`,
+  return CHECK_WIDTHS.flatMap((width) =>
+    CHECK_SCALES.flatMap((fontScale) =>
+      drawFigure(f, { width, fontScale }).panels.flatMap((p) =>
+        sceneProblems(p.scene).map(
+          (problem) =>
+            `${width} wide at ${fontScale * 100}% text size${p.label ? `, ${p.label}` : ''}: ${problem}`,
+        ),
       ),
     ),
   );

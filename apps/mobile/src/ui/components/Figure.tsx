@@ -1,15 +1,15 @@
 // A question's figure, drawn from data by the shared drawing function (docs/adr/0135). It is as wide
 // as its column, follows the device text size, and opens full screen on a tap. A screen reader gets
 // the description that the drawn form gives, so it never says more than the picture shows.
-import { describeFigure, fitFigure, type ClientFigure, type DrawnFigure } from '@ig-skool/shared';
-import { Expand, ImageOff } from 'lucide-react-native';
+import type { ClientFigure, DrawnFigure } from '@ig-skool/shared';
+import { Expand } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { logger } from '@/lib/logger';
 import { strings } from '../../strings';
 import { colors, layout, radius, space } from '../theme';
 import { FigureDrawing } from './FigureDrawing';
 import { FigureFullScreen } from './FigureFullScreen';
+import { drawSafely, FigureNotice } from './FigureParts';
 import { Icon } from './Icon';
 import { Text } from './Text';
 
@@ -22,27 +22,6 @@ export interface FigureProps {
   /** Inside a card the figure has no frame of its own. */
   framed?: boolean;
   testID?: string;
-}
-
-/** The drawing and its words, or null when this figure cannot be drawn: an exam never stops for it. */
-function draw(figure: DrawnFigure, column: number, fontScale: number) {
-  try {
-    return { ...fitFigure(figure, column, fontScale), label: describeFigure(figure) };
-  } catch (error) {
-    logger.error('figure.draw_failed', { name: error instanceof Error ? error.name : 'unknown' });
-    return null;
-  }
-}
-
-function FigureNotice({ message, testID }: { message: string; testID?: string }) {
-  return (
-    <View testID={testID} style={styles.notice} accessible accessibilityLabel={message}>
-      <Icon icon={ImageOff} tone="textMuted" size={20} />
-      <Text variant="body" tone="textMuted" style={styles.flex}>
-        {message}
-      </Text>
-    </View>
-  );
 }
 
 export function Figure({ figure, framed = true, testID }: FigureProps) {
@@ -66,7 +45,7 @@ function DrawnPicture({
   );
   const [open, setOpen] = useState(false);
   const drawn = useMemo(
-    () => draw(figure, column, window.fontScale || 1),
+    () => drawSafely(figure, column, window.fontScale || 1),
     [figure, column, window.fontScale],
   );
   if (!drawn) return <FigureNotice message={words.failed} testID={testID} />;
@@ -95,26 +74,12 @@ function DrawnPicture({
           <Icon icon={Expand} tone="textMuted" size={16} />
         </View>
       </Pressable>
-      {open ? (
-        <FigureFullScreen figure={figure} label={drawn.label} onClose={() => setOpen(false)} />
-      ) : null}
+      {open ? <FigureFullScreen figure={figure} onClose={() => setOpen(false)} /> : null}
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1 },
-  notice: {
-    minHeight: layout.tapTarget,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space(3),
-    paddingHorizontal: space(4),
-    paddingVertical: space(3),
-    borderWidth: layout.hairline,
-    borderColor: colors.line,
-    borderRadius: radius.control,
-  },
   bleed: { marginHorizontal: -BLEED },
   frame: {
     paddingHorizontal: BLEED - layout.hairline,

@@ -2,9 +2,10 @@
 // gets it, then the other places and states of a figure. The samples are written by a test of the
 // shared package from docs/question-figures/examples.json.
 import samples from './figureSamples.generated.json';
-import { attemptQuestion, clientFigureSchema, describeFigure } from '@ig-skool/shared';
-import { FigurePage, type GalleryEntry } from '@/ui';
+import { attemptQuestion, clientFigureSchema } from '@ig-skool/shared';
+import { FigureAside, FigurePage, type GalleryEntry } from '@/ui';
 import type { MarkedAnswer, ReviewQuestion } from '../model/types';
+import { ExamTimer } from '../components/ExamTimer';
 import { ExamView } from './ExamView';
 import { QuizView } from './QuizScreen';
 import { ReviewView } from './ReviewScreen';
@@ -77,7 +78,7 @@ const panels = of('panels');
 
 function fullScreen({ question: { figure } }: Sample) {
   if (!figure || 'unknown' in figure) return null;
-  return <FigurePage figure={figure} label={describeFigure(figure)} onClose={noop} />;
+  return <FigurePage figure={figure} onClose={noop} />;
 }
 
 export const figureGallery: GalleryEntry[] = [
@@ -136,6 +137,16 @@ export const figureGallery: GalleryEntry[] = [
     ),
   },
   { id: 'figure-full-screen', title: 'Figure, full screen', group, render: () => fullScreen(grid) },
+  {
+    id: 'figure-full-screen-exam',
+    title: 'Figure, full screen in the exam',
+    group,
+    render: () => (
+      <FigureAside.Provider value={<ExamTimer leftMs={42_000} totalMs={20 * 60_000} />}>
+        {fullScreen(grid)}
+      </FigureAside.Provider>
+    ),
+  },
   {
     id: 'figure-full-screen-panels',
     title: 'Figure, panels full screen',

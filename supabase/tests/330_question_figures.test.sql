@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(42);
+select plan(45);
 
 select tests.make_world();
 create temporary table saved (name text primary key, id uuid) on commit drop;
@@ -134,7 +134,25 @@ insert into saved select 'solved', (public.save_question(
   '{"value": 7}', 'Add.') ->> 'id')::uuid;
 insert into saved select 'plain', (public.save_question(
   '{"type": "numeric", "stem_md": "No figure", "marks": 1, "calculator": false}', '{"value": 7}', '') ->> 'id')::uuid;
+insert into saved select 'choice', (public.save_question(
+  jsonb_build_object('type', 'mcq', 'stem_md', 'The top brick?', 'marks', 1, 'calculator', false,
+    'options', '[{"id": "a", "text_md": "7"}, {"id": "b", "text_md": "9"}]'::jsonb,
+    'figure', (select body from figures where name = 'drawn'),
+    'figure_source', (select body from figures where name = 'source')),
+  '{"correct": "a"}', '') ->> 'id')::uuid;
 select tests.authenticate_as(tests.uid('editor'));
+select throws_ok(
+  $$ select public.save_question('{"type": "mcq", "stem_md": "The top brick?", "marks": 1, "calculator": false,
+       "options": [{"id": "a", "text_md": "8"}, {"id": "b", "text_md": "9"}]}',
+     '{"correct": "a"}', '', (select id from saved where name = 'choice')) $$,
+  'IG005', null, 'another text for the right option is another answer, under the same letter');
+select is((select options -> 0 ->> 'text_md' from public.questions where id = (select id from saved where name = 'choice')),
+  '7', 'and the option keeps its text');
+select lives_ok(
+  $$ select public.save_question('{"type": "mcq", "stem_md": "The top brick?", "marks": 1, "calculator": false,
+       "options": [{"id": "a", "text_md": "7"}, {"id": "b", "text_md": "10"}]}',
+     '{"correct": "a"}', '', (select id from saved where name = 'choice')) $$,
+  'a wrong option may get another text');
 select throws_ok(
   $$ select public.save_question('{"type": "numeric", "stem_md": "New words", "marks": 1, "calculator": false}',
      '{"value": 8}', 'Add.', (select id from saved where name = 'guarded')) $$,

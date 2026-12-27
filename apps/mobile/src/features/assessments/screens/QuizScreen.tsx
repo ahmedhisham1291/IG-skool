@@ -123,9 +123,7 @@ export function QuizView(p: QuizViewProps) {
             marksAwarded={result.marks_awarded}
             maxMarks={result.max_marks}
           />
-          {result.solution_md ? (
-            <SolutionCard solution={result.solution_md} figure={result.solution_figure} />
-          ) : null}
+          <SolutionCard solution={result.solution_md} figure={result.solution_figure} />
         </>
       ) : null}
     </Screen>

@@ -62,9 +62,7 @@ export function ReviewItem({
         marksAwarded={question.marks_awarded}
         maxMarks={question.marks}
       />
-      {question.solution_md ? (
-        <SolutionCard solution={question.solution_md} figure={question.solution_figure} />
-      ) : null}
+      <SolutionCard solution={question.solution_md} figure={question.solution_figure} />
     </View>
   );
 }
