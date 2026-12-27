@@ -1,5 +1,14 @@
 # Choosing a chart: change, links and groups
 
-One-topic lesson L8-16.5c (docs/adr/0112), shown as coming soon (docs/adr/0117): Choose a time series graph, scatter graph, frequency diagram or stem-and-leaf diagram.
+One-topic lesson L8-16.5c (docs/adr/0112): Choose a time series graph, scatter graph, frequency diagram or stem-and-leaf diagram, and know when a Venn or Carroll diagram or an infographic fits.
 
-Its quiz, notes, common mistakes, video and lab come later. With a quiz of at least 3 questions, remove `coming_soon` from pack.json.
+- Notes: a revision card, and 3 common mistakes.
+- Quiz: 10 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 30 questions.
+- Chapter exam: 7 bank questions of this lesson in slots 14, 15, 16 and 18 of the chapter's `unit-test.json`.
+- Video: `video-rich/`, a rich 2D video in the Year 8 tone (Rehab, Omar and Hussein), rendered by
+  `tooling/rich-video` from its kept voice take (docs/adr/0116). Every number is worked out in
+  `video-rich/lib/data.js`. Script, drawings and animation are our own work.
+- Lab: `lab.src.html` (built into `lab.html`), "Fix the slides": three slides, four challenges and a
+  reaction game; `lab.test.mjs` works out every answer.
+
+All questions, solutions and texts are our own work, written from the topic and standard facts.

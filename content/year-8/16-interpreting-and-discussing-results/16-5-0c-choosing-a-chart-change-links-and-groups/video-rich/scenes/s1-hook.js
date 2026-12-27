@@ -48,7 +48,7 @@
             (_, i) =>
               `<path d="M 1240 ${300 + i * 45} h ${i % 2 ? 18 : 30}" stroke="${W.INK}" stroke-width="4"/>`,
           ).join('') +
-          HUD.timedPill(t, 500, 430, 'measured every Sunday', tSun, { tone: 'sky', size: 52 }),
+          HUD.timedPill(t, 410, 430, 'measured every Sunday', tSun, { tone: 'sky', size: 52 }),
       );
       // the pie of the weeks
       const COL = ['#DDEFD9', '#C4E2BD', '#A9D6A5', '#86C281', '#5DAE5B'];
