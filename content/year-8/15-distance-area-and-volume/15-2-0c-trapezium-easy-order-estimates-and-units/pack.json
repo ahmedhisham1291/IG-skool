@@ -52,7 +52,7 @@
       "solution_md": "You can take the half at any step, but only once. Each friend takes it once, so **all three get the same answer**: $24$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "trapezium: order, estimates, units"]
+      "tags": ["level-1", "reasoning", "trapezium order estimates units"]
     },
     {
       "ref": "tc02-orders-m",
@@ -82,7 +82,7 @@
       "solution_md": "You can take the half at any step, but only once. Each friend takes it once, so **all three get the same answer**: $42$ m$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "trapezium: order, estimates, units"]
+      "tags": ["level-1", "reasoning", "trapezium order estimates units"]
     },
     {
       "ref": "tc03-orders-cm",
@@ -112,7 +112,7 @@
       "solution_md": "You can take the half at any step, but only once. Each friend takes it once, so **all three get the same answer**: $108$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "trapezium: order, estimates, units"]
+      "tags": ["level-1", "reasoning", "trapezium order estimates units"]
     },
     {
       "ref": "tc04-easy-half",
@@ -142,7 +142,7 @@
       "solution_md": "Look for the even number: **halve $8$, because it is even**. Then $19 \\times 4 = 76$, so the area is $76$ cm$^2$. Halve once only.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "reasoning", "trapezium order estimates units"]
     },
     {
       "ref": "tc05-easy-half-m",
@@ -172,7 +172,7 @@
       "solution_md": "Look for the even number: **halve $22$, because it is even**. Then $11 \\times 7 = 77$, so the area is $77$ m$^2$. Halve once only.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "reasoning", "trapezium order estimates units"]
     },
     {
       "ref": "tc06-easy-half-cm",
@@ -202,7 +202,7 @@
       "solution_md": "Look for the even number: **halve $14$, because it is even**. Then $15 \\times 7 = 105$, so the area is $105$ cm$^2$. Halve once only.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "reasoning", "trapezium order estimates units"]
     },
     {
       "ref": "tc07-even-height",
@@ -215,7 +215,41 @@
       "solution_md": "$6 + 15 = 21$. $21$ is odd and $4$ is even, so halve $4$: $21 \\times 2 = 42$.\n\nThe area is **$42$** cm$^2$. Without the half you get $84$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "calculate", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 15,
+            "top": 6,
+            "height": 4,
+            "shift": 4.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc08-even-height-m",
@@ -228,7 +262,41 @@
       "solution_md": "$8 + 17 = 25$. $25$ is odd and $6$ is even, so halve $6$: $25 \\times 3 = 75$.\n\nThe area is **$75$** m$^2$. Without the half you get $150$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "calculate", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 17,
+            "top": 8,
+            "height": 6,
+            "shift": 4.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc09-even-height-mm",
@@ -241,7 +309,41 @@
       "solution_md": "$10 + 23 = 33$. $33$ is odd and $8$ is even, so halve $8$: $33 \\times 4 = 132$.\n\nThe area is **$132$** mm$^2$. Without the half you get $264$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "calculate", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 23,
+            "top": 10,
+            "height": 8,
+            "shift": 6.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc10-both-odd",
@@ -254,7 +356,41 @@
       "solution_md": "$4 + 9 = 13$. $13$ and $3$ are both odd, so multiply first: $13 \\times 3 = 39$. Then halve: $19.5$.\n\nThe area is **$19.5$** cm$^2$. Without the half you get $39$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "calculate", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9,
+            "top": 4,
+            "height": 3,
+            "shift": 2.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc11-both-odd-m",
@@ -267,7 +403,41 @@
       "solution_md": "$2 + 9 = 11$. $11$ and $7$ are both odd, so multiply first: $11 \\times 7 = 77$. Then halve: $38.5$.\n\nThe area is **$38.5$** m$^2$. Without the half you get $77$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "calculate", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9,
+            "top": 2,
+            "height": 7,
+            "shift": 3.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc12-both-odd-cm",
@@ -280,7 +450,41 @@
       "solution_md": "$6 + 13 = 19$. $19$ and $5$ are both odd, so multiply first: $19 \\times 5 = 95$. Then halve: $47.5$.\n\nThe area is **$47.5$** cm$^2$. Without the half you get $95$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "calculate", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 13,
+            "top": 6,
+            "height": 5,
+            "shift": 3.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc13-round",
@@ -310,7 +514,41 @@
       "solution_md": "Look at the digit to the right of the first digit: $5$ or more, round up; less than $5$, leave it. $3.8 \\approx 4$, $7.1 \\approx 7$ and $5.9 \\approx 6$.\n\nSo the estimate is **$\\frac{1}{2} \\times (4 + 7) \\times 6$** $= 33$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 7.1,
+            "top": 3.8,
+            "height": 5.9,
+            "shift": 1.65,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(3.8+7.1)*5.9; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc14-round-m",
@@ -340,7 +578,41 @@
       "solution_md": "Look at the digit to the right of the first digit: $5$ or more, round up; less than $5$, leave it. $2.2 \\approx 2$, $5.7 \\approx 6$ and $3.6 \\approx 4$.\n\nSo the estimate is **$\\frac{1}{2} \\times (2 + 6) \\times 4$** $= 16$ m$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 5.7,
+            "top": 2.2,
+            "height": 3.6,
+            "shift": 1.75,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(2.2+5.7)*3.6; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc15-round-mm",
@@ -370,7 +642,41 @@
       "solution_md": "Look at the digit to the right of the first digit: $5$ or more, round up; less than $5$, leave it. $6.4 \\approx 6$, $8.8 \\approx 9$ and $4.7 \\approx 5$.\n\nSo the estimate is **$\\frac{1}{2} \\times (6 + 9) \\times 5$** $= 37.5$ mm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 8.8,
+            "top": 6.4,
+            "height": 4.7,
+            "shift": 1.2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(6.4+8.8)*4.7; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc16-estimate",
@@ -383,7 +689,41 @@
       "solution_md": "Round each number: $3.2 \\approx 3$, $6.9 \\approx 7$ and $4.1 \\approx 4$.\n\n$3 + 7 = 10$, then $\\frac{1}{2} \\times 10 \\times 4 = 20$, so the area is about **$20$** cm$^2$. The exact area is $20.705$, which is close.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 6.9,
+            "top": 3.2,
+            "height": 4.1,
+            "shift": 1.85,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(3.2+6.9)*4.1; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc17-estimate-m",
@@ -396,7 +736,41 @@
       "solution_md": "Round each number: $5.8 \\approx 6$, $9.3 \\approx 9$ and $3.7 \\approx 4$.\n\n$6 + 9 = 15$, then $\\frac{1}{2} \\times 15 \\times 4 = 30$, so the area is about **$30$** m$^2$. The exact area is $27.935$, which is close.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9.3,
+            "top": 5.8,
+            "height": 3.7,
+            "shift": 1.75,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(5.8+9.3)*3.7; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc18-estimate-tens",
@@ -409,7 +783,41 @@
       "solution_md": "Round each number: $19 \\approx 20$, $42 \\approx 40$ and $9.6 \\approx 10$.\n\n$20 + 40 = 60$, then $\\frac{1}{2} \\times 60 \\times 10 = 300$, so the area is about **$300$** cm$^2$. The exact area is $292.8$, which is close.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 42,
+            "top": 19,
+            "height": 9.6,
+            "shift": 11.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(19+42)*9.6; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc19-exact",
@@ -422,7 +830,41 @@
       "solution_md": "$3.4 + 7.8 = 11.2$, then $\\frac{1}{2} \\times 11.2 \\times 4.5 = 25.2$, so the area is **$25.2$** cm$^2$.\n\nCheck with an estimate: $\\frac{1}{2} \\times (3 + 8) \\times 5 = 27.5$, which is close.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "calculate", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 7.8,
+            "top": 3.4,
+            "height": 4.5,
+            "shift": 2.2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc20-exact-m",
@@ -435,7 +877,41 @@
       "solution_md": "$2.6 + 6.2 = 8.8$, then $\\frac{1}{2} \\times 8.8 \\times 3.5 = 15.4$, so the area is **$15.4$** m$^2$.\n\nCheck with an estimate: $\\frac{1}{2} \\times (3 + 6) \\times 4 = 18$, which is close.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "calculate", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 6.2,
+            "top": 2.6,
+            "height": 3.5,
+            "shift": 1.8,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc21-exact-cm",
@@ -448,7 +924,41 @@
       "solution_md": "$5.7 + 9.1 = 14.8$, then $\\frac{1}{2} \\times 14.8 \\times 6.5 = 48.1$, so the area is **$48.1$** cm$^2$.\n\nCheck with an estimate: $\\frac{1}{2} \\times (6 + 9) \\times 7 = 52.5$, which is close.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "calculate", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "calculate", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9.1,
+            "top": 5.7,
+            "height": 6.5,
+            "shift": 1.7,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc22-units-height",
@@ -461,7 +971,7 @@
       "solution_md": "Put every length in cm first: $50$ mm $= 5$ cm.\n\n$\\frac{1}{2} \\times (6 + 8) \\times 5 = 35$, so the area is **$35$** cm$^2$. Mixing the units gives $350$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"]
     },
     {
       "ref": "tc23-units-side",
@@ -474,7 +984,7 @@
       "solution_md": "Put every length in cm first: $70$ mm $= 7$ cm.\n\n$\\frac{1}{2} \\times (7 + 9) \\times 4 = 32$, so the area is **$32$** cm$^2$. Mixing the units gives $158$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"]
     },
     {
       "ref": "tc24-units-mm",
@@ -487,7 +997,7 @@
       "solution_md": "Put every length in mm first: $2$ cm $= 20$ mm.\n\n$\\frac{1}{2} \\times (20 + 30) \\times 12 = 300$, so the area is **$300$** mm$^2$. Mixing the units gives $192$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"]
     },
     {
       "ref": "tc25-mistake-units",
@@ -517,7 +1027,7 @@
       "solution_md": "The sides are in cm, but the height is in mm. $60$ mm $= 6$ cm.\n\n$\\frac{1}{2} \\times (3 + 7) \\times 6 = 30$, so the area is **$30$ cm$^2$**, not $300$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "units", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "find the mistake", "units", "trapezium order estimates units"]
     },
     {
       "ref": "tc26-mistake-units-two",
@@ -547,7 +1057,7 @@
       "solution_md": "The sides are in cm, but the height is in mm. $30$ mm $= 3$ cm.\n\n$\\frac{1}{2} \\times (4 + 8) \\times 3 = 18$, so the area is **$18$ cm$^2$**, not $180$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "units", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "find the mistake", "units", "trapezium order estimates units"]
     },
     {
       "ref": "tc27-mistake-units-three",
@@ -577,7 +1087,7 @@
       "solution_md": "The sides are in cm, but the height is in mm. $20$ mm $= 2$ cm.\n\n$\\frac{1}{2} \\times (5 + 11) \\times 2 = 16$, so the area is **$16$ cm$^2$**, not $160$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "units", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "find the mistake", "units", "trapezium order estimates units"]
     },
     {
       "ref": "tc28-match",
@@ -607,7 +1117,41 @@
       "solution_md": "Round to one significant figure and estimate: $\\frac{1}{2} \\times (4 + 8) \\times 3 = 18$ cm$^2$.\n\nThe only answer close to $18$ is **$18.29$ cm$^2$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 7.6,
+            "top": 4.2,
+            "height": 3.1,
+            "shift": 1.7,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(4.2+7.6)*3.1; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc29-match-m",
@@ -637,7 +1181,41 @@
       "solution_md": "Round to one significant figure and estimate: $\\frac{1}{2} \\times (3 + 5) \\times 7 = 28$ m$^2$.\n\nThe only answer close to $28$ is **$27.2$ m$^2$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 5.1,
+            "top": 2.9,
+            "height": 6.8,
+            "shift": 1.1,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(2.9+5.1)*6.8; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc30-match-cm",
@@ -667,7 +1245,41 @@
       "solution_md": "Round to one significant figure and estimate: $\\frac{1}{2} \\times (8 + 10) \\times 2 = 18$ cm$^2$.\n\nThe only answer close to $18$ is **$18.9$ cm$^2$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-2", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9.7,
+            "top": 8.3,
+            "height": 2.1,
+            "shift": 0.7,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(8.3+9.7)*2.1; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc31-caught",
@@ -697,7 +1309,41 @@
       "solution_md": "$50.47$ is about double the estimate, $25$. So **Youssef forgot to take the half**. The exact area is $25.235$ cm$^2$, which is close to $25$.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-3", "reasoning", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "reasoning", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 6.2,
+            "top": 4.1,
+            "height": 4.9,
+            "shift": 1.05,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(4.1+6.2)*4.9; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc32-caught-twice",
@@ -727,7 +1373,41 @@
       "solution_md": "$21.5025$ is about half of the estimate, $42$. So **Dina took the half twice**. The exact area is $43.005$ m$^2$, which is close to $42$.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-3", "reasoning", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "reasoning", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 8.9,
+            "top": 5.2,
+            "height": 6.1,
+            "shift": 1.85,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(5.2+8.9)*6.1; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "tc33-caught-ten",
@@ -757,7 +1437,41 @@
       "solution_md": "$212.1$ is about ten times the estimate, $20$. So **Hossam put the decimal point in the wrong place**. The exact area is $21.21$ cm$^2$, which is close to $20$.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-3", "reasoning", "estimating", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "reasoning", "estimating", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 7.3,
+            "top": 2.8,
+            "height": 4.2,
+            "shift": 2.25,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "1/2*(2.8+7.3)*4.2; rounded to one significant figure for the estimate"
+      }
     },
     {
       "ref": "x15-tc-units-a",
@@ -770,7 +1484,7 @@
       "solution_md": "Put every length in cm first: $40$ mm $= 4$ cm.\n\n$\\frac{1}{2} \\times (9 + 12) \\times 4 = 42$, so the area is **$42$** cm$^2$. Mixing the units gives $420$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"]
     },
     {
       "ref": "x15-tc-units-b",
@@ -783,7 +1497,7 @@
       "solution_md": "Put every length in cm first: $60$ mm $= 6$ cm.\n\n$\\frac{1}{2} \\times (6 + 10) \\times 5 = 40$, so the area is **$40$** cm$^2$. Mixing the units gives $175$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium: order, estimates, units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"]
     }
   ],
   "quiz": {
