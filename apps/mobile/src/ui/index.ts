@@ -14,6 +14,8 @@ export { Disclosure, type DisclosureProps } from './components/Disclosure';
 export { EmptyState, type EmptyStateProps } from './components/EmptyState';
 export { ErrorDetails, wordsOf, type ErrorWords } from './components/ErrorDetails';
 export { ErrorState, type ErrorStateProps } from './components/ErrorState';
+export { Figure, type FigureProps } from './components/Figure';
+export { FigurePage } from './components/FigureFullScreen';
 export { HeaderButton, type HeaderButtonProps } from './components/HeaderButton';
 export { Hero } from './components/Hero';
 export { Icon } from './components/Icon';

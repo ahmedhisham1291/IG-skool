@@ -22,6 +22,13 @@ export const palette = {
   danger: '#C23B3B',
   dangerSoft: '#FBEAEA',
   dangerOnInk: '#FF8585',
+  /** The six chart fills of question figures (docs/DESIGN.md, "Question figures"). */
+  chartInkSoft: '#E4EBF3',
+  chartBrass: '#EAD9B4',
+  chartBlue: '#A9C3DD',
+  chartGrey: '#C3CBD6',
+  chartHead: '#F0F3F7',
+  chartRule: '#A9B5C6',
   white: '#FFFFFF',
 } as const;
 
@@ -66,6 +73,15 @@ export const colors = {
   controlOnVideo: 'rgba(15,37,66,0.64)',
   /** Behind a sheet. */
   scrim: 'rgba(10,26,48,0.40)',
+  /** Question figures. Their lines and letters use `text`, `textMuted`, `line`, `link` and, for the
+   * second colour, `figureAccent`: brass deep, because brass on white is below 3:1. */
+  figureAccent: palette.brassDeep,
+  figureRule: palette.chartRule,
+  figureFill1: palette.chartInkSoft,
+  figureFill2: palette.chartBrass,
+  figureFill3: palette.chartBlue,
+  figureFill4: palette.chartGrey,
+  figureFill5: palette.chartHead,
   /** Skeleton blocks: the line colour, lighter. */
   skeleton: '#E8ECF1',
 } as const;
@@ -117,6 +133,8 @@ export const fonts = {
   inter: 'Inter_400Regular',
   interMedium: 'Inter_500Medium',
   interSemiBold: 'Inter_600SemiBold',
+  /** Letters that stand for numbers on a question's figure. */
+  interItalic: 'Inter_400Regular_Italic',
 } as const;
 
 export type TypeVariant =

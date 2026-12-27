@@ -3,6 +3,7 @@ import type { GalleryEntry } from '@/ui';
 import { strings } from '@/strings';
 import { PlayerError, PlayerLoading } from '../components/PlayerStates';
 import type { ExamState } from '../model/exam';
+import { figureGallery } from './figureGallery';
 import { ExamIntroView } from './ExamIntroView';
 import { ExamSubmitView } from './ExamScreen';
 import { ExamView, type ExamViewProps } from './ExamView';
@@ -358,4 +359,5 @@ export const assessmentsGallery: GalleryEntry[] = [
     group: g,
     render: () => <ReviewLoading onBack={noop} />,
   },
+  ...figureGallery,
 ];
