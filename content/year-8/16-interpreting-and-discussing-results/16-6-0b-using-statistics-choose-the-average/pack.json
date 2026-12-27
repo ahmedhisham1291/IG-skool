@@ -3,8 +3,901 @@
   "version": 1,
   "lesson": {
     "title": "Using statistics: choose the average",
-    "summary": "Find the mode, median and mean, also from a frequency table, and choose the best average.",
-    "coming_soon": true
+    "summary": "Find the mode, median and mean, also from a frequency table, and choose the best one.",
+    "notes_md": "## Remember\n\nThere are three kinds of **average**: mode, median and mean. Always say which one you use.\n\n## Key points\n\n- **Mode**: comes most often. Good for sizes and names. A list can have no mode.\n- **Median**: the middle value, in order. Good when one value is far away.\n- **Mean**: total divided by how many. Good when the values are close together.\n- In a frequency table, divide by the total of the **frequencies**.\n\n## Example\n\n$50$, $50$, $60$, $70$, $80$, $90$, $300$ pounds: mode $50$, median $70$, mean ${700 \\div 7 = 100}$.\n\nSix of the seven get less than $100$, so the median is the best one here.\n\n## Watch out\n\nIn a frequency table, the mode is the **value**, not the largest frequency.",
+    "mistakes": [
+      {
+        "wrong_md": "Goals $0$, $1$, $2$, $3$ with frequencies $3$, $7$, $6$, $4$: the mode is $7$.",
+        "why_md": "$7$ is the number of matches, not the number of goals.",
+        "right_md": "The mode is $1$ goal."
+      },
+      {
+        "wrong_md": "${31}$ goals in a table with $4$ rows: ${31 \\div 4}$.",
+        "why_md": "The rows are not the matches.",
+        "right_md": "${31 \\div 20 = 1.55}$, for $20$ matches."
+      },
+      {
+        "wrong_md": "The median of $6$, $9$, $6$, $7$, $12$ is $6$.",
+        "why_md": "The values are not in order.",
+        "right_md": "$6$, $6$, $7$, $9$, $12$: the median is $7$."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "ua01-which-is-which",
+      "type": "mcq",
+      "stem_md": "The numbers of pets of five families are $4$, $4$, $5$, $8$, $14$. Omar says: \"The average is $5$.\" Which average did he use?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean"
+        },
+        {
+          "id": "b",
+          "text_md": "The mode"
+        },
+        {
+          "id": "c",
+          "text_md": "The median"
+        },
+        {
+          "id": "d",
+          "text_md": "The range"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "In order, the middle value is $5$: the **median**. The mode is $4$, and the mean is $35 \\div 5 = 7$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "statistics"]
+    },
+    {
+      "ref": "ua02-three-right",
+      "type": "mcq",
+      "stem_md": "Hana, Talia and Aya look at the same prices: $20$, $20$, $25$, $30$, $55$ pounds. Hana says the average is $20$, Talia says $25$ and Aya says $30$. Who is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only Aya: the mean is the only real average."
+        },
+        {
+          "id": "b",
+          "text_md": "All three: they used the mode, the median and the mean."
+        },
+        {
+          "id": "c",
+          "text_md": "Only Talia: she used the middle value."
+        },
+        {
+          "id": "d",
+          "text_md": "Nobody: a list has only one average."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Mode: $20$ comes twice. Median: $25$ is in the middle. Mean: $150 \\div 5 = 30$.\n\nSo always say **which** average you use.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "statistics"]
+    },
+    {
+      "ref": "ua03-names",
+      "type": "mcq",
+      "stem_md": "Which average is \"add up all the values, then divide by how many there are\"?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean"
+        },
+        {
+          "id": "b",
+          "text_md": "The mode"
+        },
+        {
+          "id": "c",
+          "text_md": "The median"
+        },
+        {
+          "id": "d",
+          "text_md": "The range"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "That is the **mean**. The mode comes most often, the median is the middle value in order, and the range is not an average.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "statistics"]
+    },
+    {
+      "ref": "av04-median-laps",
+      "type": "numeric",
+      "stem_md": "Six swimmers swam these numbers of lengths: $14$, $9$, $11$, $20$, $16$, $12$. Find the median.",
+      "answer_key": {
+        "value": 13,
+        "units": ["lengths"]
+      },
+      "solution_md": "Write the values in order: $9$, $11$, $12$, $14$, $16$, $20$.\n\nThere are $6$ values, so the median is half way between the $3$rd and $4$th: $(12 + 14) \\div 2 = 13$.\n\nThe median is **$13$** lengths. Taking the middle of the list before ordering it gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av05-median-times",
+      "type": "numeric",
+      "stem_md": "Six runners took these times, in seconds: $21$, $18$, $25$, $19$, $23$, $24$. Find the median.",
+      "answer_key": {
+        "value": 22,
+        "units": ["seconds"]
+      },
+      "solution_md": "Write the values in order: $18$, $19$, $21$, $23$, $24$, $25$.\n\nThere are $6$ values, so the median is half way between the $3$rd and $4$th: $(21 + 23) \\div 2 = 22$.\n\nThe median is **$22$** seconds. Taking the middle of the list before ordering it gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av06-median-minutes",
+      "type": "numeric",
+      "stem_md": "Eight students spent these minutes on a revision app: $30$, $45$, $25$, $50$, $40$, $35$, $20$, $55$. Find the median.",
+      "answer_key": {
+        "value": 37.5,
+        "units": ["minutes"],
+        "allow_fraction": true
+      },
+      "solution_md": "Write the values in order: $20$, $25$, $30$, $35$, $40$, $45$, $50$, $55$.\n\nThere are $8$ values, so the median is half way between the $4$th and $5$th: $(35 + 40) \\div 2 = 37.5$.\n\nThe median is **$37.5$** minutes. Taking the middle of the list before ordering it gives a wrong answer.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av07-mode-goals",
+      "type": "numeric",
+      "stem_md": "A team scored these goals in seven matches: $4$, $7$, $5$, $7$, $3$, $7$, $5$. What is the mode?",
+      "answer_key": {
+        "value": 7,
+        "units": ["goals"]
+      },
+      "solution_md": "The mode is the most common value. $7$ appears $3$ times, more than any other value.\n\nThe mode is **$7$** goals. The number of times it appears ($3$) is not the mode.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av08-mode-shoes",
+      "type": "numeric",
+      "stem_md": "A sports shop sold trainers in these sizes one morning: $39$, $41$, $40$, $41$, $42$, $39$, $41$. What is the mode?",
+      "answer_key": {
+        "value": 41
+      },
+      "solution_md": "The mode is the most common value. $41$ appears $3$ times, more than any other value.\n\nThe mode is **$41$**. The number of times it appears ($3$) is not the mode.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "av09-mode-siblings",
+      "type": "numeric",
+      "stem_md": "Eight friends have these numbers of brothers and sisters: $2$, $0$, $1$, $2$, $3$, $1$, $1$, $4$. What is the mode?",
+      "answer_key": {
+        "value": 1,
+        "units": ["siblings"]
+      },
+      "solution_md": "The mode is the most common value. $1$ appears $3$ times, more than any other value.\n\nThe mode is **$1$** siblings. The number of times it appears ($3$) is not the mode.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "averages", "comparing data"]
+    },
+    {
+      "ref": "ua04-no-mode",
+      "type": "mcq",
+      "stem_md": "What is the mode of $12$, $15$, $18$, $21$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$16.5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$21$"
+        },
+        {
+          "id": "d",
+          "text_md": "There is no mode."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Each value comes once, so no value comes most often. The list has **no mode**. That is not the same as a mode of $0$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "mode", "statistics"]
+    },
+    {
+      "ref": "ua05-compare-modes",
+      "type": "mcq",
+      "stem_md": "Two shops sell T-shirts. The sizes sold today:\n\n- Shop A: $30$, $32$, $32$, $32$, $34$\n- Shop B: $34$, $36$, $36$, $38$, $36$\n\nUse the modes to compare the shops.",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "People buy bigger sizes in shop A: its mode is $32$."
+        },
+        {
+          "id": "b",
+          "text_md": "Both shops have the same mode, $34$."
+        },
+        {
+          "id": "c",
+          "text_md": "People buy bigger sizes in shop B: its mode is $36$ and the mode of A is $32$."
+        },
+        {
+          "id": "d",
+          "text_md": "Shop B sold more T-shirts, because $36$ is more than $32$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "In A, $32$ comes three times. In B, $36$ comes three times. The size that people buy most often is bigger in **shop B**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mode", "statistics"]
+    },
+    {
+      "ref": "ua06-true-mode",
+      "type": "mcq",
+      "stem_md": "Which sentence is **always** true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every list has a mode."
+        },
+        {
+          "id": "b",
+          "text_md": "The mode is one of the values in the list."
+        },
+        {
+          "id": "c",
+          "text_md": "The mode is the largest value."
+        },
+        {
+          "id": "d",
+          "text_md": "The mode is the middle value."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "If a list has a mode, it is a value that comes most often, so it is in the list. But some lists have **no** mode, because every value comes once.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "mode", "statistics"]
+    },
+    {
+      "ref": "ua07-one-changes",
+      "type": "mcq",
+      "stem_md": "The values are $3$, $4$, $5$, $6$, $7$. Then the $7$ changes to $32$. What happens to the median and to the mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The median stays $5$ and the mean goes up to $10$."
+        },
+        {
+          "id": "b",
+          "text_md": "Both go up."
+        },
+        {
+          "id": "c",
+          "text_md": "The mean stays $5$ and the median goes up."
+        },
+        {
+          "id": "d",
+          "text_md": "Both stay the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The middle value is still $5$. The total goes from $25$ to $50$, so the mean goes from $5$ to $10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "statistics"]
+    },
+    {
+      "ref": "ua08-how-many-above",
+      "type": "numeric",
+      "stem_md": "Five friends wait $8$, $9$, $10$, $11$, $62$ minutes for a taxi. The mean is $20$ minutes. How many of the five friends wait **longer** than the mean?",
+      "answer_key": {
+        "value": 1,
+        "units": ["friend", "friends"]
+      },
+      "solution_md": "Only the friend with $62$ minutes waits longer than $20$ minutes. One value pulls the mean up, so here the median, $10$, is better.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "statistics"]
+    },
+    {
+      "ref": "ua09-pulled-low",
+      "type": "mcq",
+      "stem_md": "The marks of five students are $2$, $40$, $41$, $43$, $44$. The mean is $34$. Which average represents the marks best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean, $34$: it uses every value."
+        },
+        {
+          "id": "b",
+          "text_md": "The mode, $44$: it is the best mark."
+        },
+        {
+          "id": "c",
+          "text_md": "The mean, $34$: it is the lowest average."
+        },
+        {
+          "id": "d",
+          "text_md": "The median, $41$: the $2$ pulls the mean down."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Four of the five marks are $40$ or more, so $34$ is too low for a normal mark. The $2$ pulls the mean **down**, and the median does not move.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "averages", "statistics"]
+    },
+    {
+      "ref": "ua10-table-mode",
+      "type": "numeric",
+      "stem_md": "The list shows the number of windows in the rooms of a school, with the number of rooms.\n\n- $1$ window: $2$\n- $2$ windows: $8$\n- $3$ windows: $5$\n- $4$ windows: $3$\n\nWhat is the mode?",
+      "answer_key": {
+        "value": 2,
+        "units": ["windows", "window"]
+      },
+      "solution_md": "The largest frequency is $8$ rooms, and it belongs to **$2$** windows. The mode is $2$, not $8$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "frequency tables", "statistics"]
+    },
+    {
+      "ref": "ua14-table-total",
+      "type": "numeric",
+      "stem_md": "The list shows how many tickets each customer bought, with the number of customers.\n\n- $2$ tickets: $3$\n- $3$ tickets: $5$\n- $4$ tickets: $2$\n\nHow many tickets were bought in total?",
+      "answer_key": {
+        "value": 29,
+        "units": ["tickets"]
+      },
+      "solution_md": "$3$ customers bought $2$ tickets, $5$ bought $3$ and $2$ bought $4$: $6 + 15 + 8 = 29$.\n\nThe total is **$29$** tickets. Adding $2 + 3 + 4$ forgets the frequencies.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "frequency tables", "statistics"]
+    },
+    {
+      "ref": "ua13-divide-by",
+      "type": "mcq",
+      "stem_md": "The list shows the brothers of some students, with the number of students.\n\n- $0$ brothers: $5$\n- $1$ brother: $10$\n- $2$ brothers: $5$\n\nThe total number of brothers is $20$. What do you divide by to find the mean?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$, the number of rows"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$, the largest number of brothers"
+        },
+        {
+          "id": "c",
+          "text_md": "$20$, the number of students"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$, the largest frequency"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The mean is for one **student**. There are $5 + 10 + 5 = 20$ students, so divide by $20$: the mean is $20 \\div 20 = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "frequency tables", "statistics"]
+    },
+    {
+      "ref": "ua11-table-median",
+      "type": "numeric",
+      "stem_md": "The list shows the goals of a team in $16$ matches, with the number of matches.\n\n- $0$ goals: $4$\n- $1$ goal: $5$\n- $2$ goals: $6$\n- $3$ goals: $1$\n\nFind the median.",
+      "answer_key": {
+        "value": 1,
+        "units": ["goals", "goal"]
+      },
+      "solution_md": "There are $16$ matches, so the median is half way between the $8$th and the $9$th value. The first $4$ values are $0$, and the next $5$ are $1$. So the $8$th and the $9$th are both $1$.\n\nThe median is **$1$** goal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "frequency tables", "statistics"]
+    },
+    {
+      "ref": "ua12-table-mean",
+      "type": "numeric",
+      "stem_md": "The list shows the cakes that $10$ friends ate at a party, with the number of friends.\n\n- $1$ cake: $3$\n- $2$ cakes: $4$\n- $3$ cakes: $2$\n- $5$ cakes: $1$\n\nWork out the mean.",
+      "answer_key": {
+        "value": 2.2,
+        "units": ["cakes"],
+        "allow_fraction": true
+      },
+      "solution_md": "Multiply, then add: $1 \\times 3 + 2 \\times 4 + 3 \\times 2 + 5 \\times 1 = 22$ cakes.\n\nThere are $3 + 4 + 2 + 1 = 10$ friends: $22 \\div 10 = 2.2$. The mean is **$2.2$** cakes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "frequency tables", "statistics"]
+    },
+    {
+      "ref": "ua15-table-three",
+      "type": "mcq",
+      "stem_md": "The list shows how many times ten students were late this month, with the number of students.\n\n- $0$ times: $6$\n- $1$ time: $3$\n- $2$ times: $1$\n\nWhich sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mode is $6$ and the mean is $0.5$."
+        },
+        {
+          "id": "b",
+          "text_md": "The mode is $0$ and the mean is $0.5$."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no mode, because $0$ is nothing."
+        },
+        {
+          "id": "d",
+          "text_md": "The mode is $0$ and the mean is $1$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The largest frequency is $6$, for $0$ times: the mode is $0$. The total is $0 + 3 + 2 = 5$, and $5 \\div 10 = 0.5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "frequency tables", "statistics"]
+    },
+    {
+      "ref": "av22-best-pocket",
+      "type": "mcq",
+      "stem_md": "Seven friends get this pocket money each week, in EGP: $100$, $120$, $110$, $100$, $130$, $115$, $900$. Which average best represents a typical amount?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean"
+        },
+        {
+          "id": "b",
+          "text_md": "The median"
+        },
+        {
+          "id": "c",
+          "text_md": "The mode"
+        },
+        {
+          "id": "d",
+          "text_md": "The range"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The value $900$ is far from the rest and pulls the mean up to $225$, more than six of the seven friends get. The mode, $100$, is shared by only $2$ of the $7$ friends and is the smallest amount, so it is not typical either. The median, $115$, is the middle value and is not pulled by one extreme value.\n\nSo **the median** fits best. The range is not an average.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "choosing an average", "averages", "comparing data"]
+    },
+    {
+      "ref": "av23-best-level",
+      "type": "mcq",
+      "stem_md": "Six players took these minutes to finish a game level: $5$, $6$, $5$, $7$, $6$, $48$. One player left the game paused. Which average best represents a typical time?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean"
+        },
+        {
+          "id": "b",
+          "text_md": "The median"
+        },
+        {
+          "id": "c",
+          "text_md": "The mode"
+        },
+        {
+          "id": "d",
+          "text_md": "The range"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The $48$ pulls the mean up to about $12.8$ minutes, longer than five of the six players took. The median, $6$ minutes, is not pulled by one extreme value. There are two modes, $5$ and $6$, so the mode does not give one typical value.\n\nSo **the median** fits best. The range measures spread, not a typical value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "choosing an average", "averages", "comparing data"]
+    },
+    {
+      "ref": "av24-best-sizes",
+      "type": "mcq",
+      "stem_md": "A sports shop wants to know which shoe size to order most of. Which average should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean"
+        },
+        {
+          "id": "b",
+          "text_md": "The median"
+        },
+        {
+          "id": "c",
+          "text_md": "The mode"
+        },
+        {
+          "id": "d",
+          "text_md": "The range"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The shop needs the **most common** size, which is **the mode**. A mean size such as $40.6$ is not a size anyone wears, and the median is just the middle size. The range is not an average.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "choosing an average", "averages", "comparing data"]
+    },
+    {
+      "ref": "ua16-choose-cakes",
+      "type": "mcq",
+      "stem_md": "A bakery wants to know which cake to make most of. It writes down every cake it sells: chocolate, lemon, chocolate … Which average can it use?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mode, because it shows the cake that sells most often"
+        },
+        {
+          "id": "b",
+          "text_md": "The mean, because it uses every cake"
+        },
+        {
+          "id": "c",
+          "text_md": "The median, because it is in the middle"
+        },
+        {
+          "id": "d",
+          "text_md": "None: an average is always a number"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "You cannot add cakes or put their names in order of size. The **mode** works for names too: it is the one that comes most often.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "choose", "statistics"]
+    },
+    {
+      "ref": "ua17-choose-close",
+      "type": "mcq",
+      "stem_md": "Six runners take $24$, $25$, $25$, $26$, $27$, $29$ seconds. No time is far away from the others. Which average uses **every** value and is fair here?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mode"
+        },
+        {
+          "id": "b",
+          "text_md": "The range"
+        },
+        {
+          "id": "c",
+          "text_md": "The largest value"
+        },
+        {
+          "id": "d",
+          "text_md": "The mean"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The mean uses every value: $156 \\div 6 = 26$ seconds. It is a good choice when the values are close together.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "choose", "statistics"]
+    },
+    {
+      "ref": "ua18-choose-advert",
+      "type": "mcq",
+      "stem_md": "Six people work in a shop. In one month they earn $3\\,000$, $3\\,200$, $3\\,300$, $3\\,500$, $3\\,500$, $24\\,000$ pounds. An advert says: \"Our people earn $6750$ pounds on average!\" What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number is wrong: the mean is $3400$."
+        },
+        {
+          "id": "b",
+          "text_md": "It is the mode, and the mode is too low."
+        },
+        {
+          "id": "c",
+          "text_md": "It is the mean, and one very high value pulls it up."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no problem: most people earn about $6750$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Five of the six people earn $3500$ pounds or less. The $24\\,000$ pulls the mean up to $6750$. The median, $3400$, tells the story better.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "choose", "statistics"]
+    },
+    {
+      "ref": "ua19-both-diff",
+      "type": "numeric",
+      "stem_md": "The values are $7$, $3$, $9$, $5$, $16$. How much bigger is the mean than the median?",
+      "answer_key": {
+        "value": 1,
+        "units": ["more"]
+      },
+      "solution_md": "In order: $3$, $5$, $7$, $9$, $16$. The median is $7$. The mean is $40 \\div 5 = 8$.\n\n$8 - 7 = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "statistics"]
+    },
+    {
+      "ref": "ua20-both-half",
+      "type": "numeric",
+      "stem_md": "The values are $15$, $11$, $20$, $14$. How much bigger is the mean than the median?",
+      "answer_key": {
+        "value": 0.5,
+        "units": ["more"],
+        "allow_fraction": true
+      },
+      "solution_md": "In order: $11$, $14$, $15$, $20$. The median is half way between $14$ and $15$: $14.5$. The mean is $60 \\div 4 = 15$.\n\n$15 - 14.5 = 0.5$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "averages", "statistics"]
+    },
+    {
+      "ref": "ua21-both-equal",
+      "type": "mcq",
+      "stem_md": "The values are $6$, $2$, $8$, $4$, $6$, $10$. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean is bigger than the median."
+        },
+        {
+          "id": "b",
+          "text_md": "The mean, the median and the mode are all $6$."
+        },
+        {
+          "id": "c",
+          "text_md": "There is no mode."
+        },
+        {
+          "id": "d",
+          "text_md": "The median is $8$ and the mean is $6$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "In order: $2$, $4$, $6$, $6$, $8$, $10$. The two middle values are both $6$, and $6$ comes twice. The mean is $36 \\div 6 = 6$. The three averages can be the same.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "statistics"]
+    },
+    {
+      "ref": "x16-av-median-heights",
+      "type": "numeric",
+      "stem_md": "The heights, in cm, of the players in two basketball squads:\n\n- Squad A: $152$, $160$, $148$, $155$, $163$\n- Squad B: $158$, $149$, $162$, $166$, $151$, $170$\n\nWork out the difference between the two medians.",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"]
+      },
+      "solution_md": "Squad A in order: $148$, $152$, $155$, $160$, $163$; median $155$.\n\nSquad B in order: $149$, $151$, $158$, $162$, $166$, $170$; median $160$.\n\nDifference: $160 - 155 = 5$, so **$5$** cm.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "comparing data"]
+    },
+    {
+      "ref": "x16-av-median-times",
+      "type": "numeric",
+      "stem_md": "The times, in minutes, that two groups took to walk to a stadium:\n\n- Group A: $34$, $29$, $31$, $40$, $36$\n- Group B: $30$, $27$, $33$, $28$, $35$, $31$\n\nWork out the difference between the two medians.",
+      "answer_key": {
+        "value": 3.5,
+        "units": ["minutes"],
+        "allow_fraction": true
+      },
+      "solution_md": "Group A in order: $29$, $31$, $34$, $36$, $40$; median $34$.\n\nGroup B in order: $27$, $28$, $30$, $31$, $33$, $35$; median $30.5$.\n\nDifference: $34 - 30.5 = 3.5$, so **$3.5$** minutes.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "averages", "comparing data"]
+    },
+    {
+      "ref": "x16-av-freq-goals",
+      "type": "numeric",
+      "stem_md": "The table shows the goals a team scored in each of its matches this season, with the number of matches.\n\n- $0$ goals: $3$\n- $1$ goal: $5$\n- $2$ goals: $6$\n- $3$ goals: $4$\n- $4$ goals: $2$\n\nWork out the mean.",
+      "answer_key": {
+        "value": 1.85,
+        "units": ["goals"],
+        "allow_fraction": true
+      },
+      "solution_md": "Multiply each value by its frequency and add: $0 \\times 3 + 1 \\times 5 + 2 \\times 6 + 3 \\times 4 + 4 \\times 2 = 37$.\n\nThe number of values is the total frequency: $3 + 5 + 6 + 4 + 2 = 20$.\n\nMean $= 37 \\div 20 = 1.85$, so **$1.85$** goals. Dividing by the number of rows ($5$) is the usual mistake.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "multi-step",
+        "frequency tables",
+        "averages",
+        "comparing data"
+      ]
+    },
+    {
+      "ref": "x16-av-freq-phones",
+      "type": "numeric",
+      "stem_md": "The table shows the number of phones in the homes of some students, with the number of homes.\n\n- $1$ phone: $4$\n- $2$ phones: $7$\n- $3$ phones: $6$\n- $4$ phones: $3$\n\nWork out the mean.",
+      "answer_key": {
+        "value": 2.4,
+        "units": ["phones"],
+        "allow_fraction": true
+      },
+      "solution_md": "Multiply each value by its frequency and add: $1 \\times 4 + 2 \\times 7 + 3 \\times 6 + 4 \\times 3 = 48$.\n\nThe number of values is the total frequency: $4 + 7 + 6 + 3 = 20$.\n\nMean $= 48 \\div 20 = 2.4$, so **$2.4$** phones. Dividing by the number of rows ($4$) is the usual mistake.",
+      "marks": 3,
+      "calculator": false,
+      "tags": [
+        "level-3",
+        "problem solving",
+        "multi-step",
+        "frequency tables",
+        "averages",
+        "comparing data"
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Using statistics: choose the average: quiz",
+    "questions": [
+      {
+        "ref": "ua01-which-is-which",
+        "slot": 1
+      },
+      {
+        "ref": "ua02-three-right",
+        "slot": 1
+      },
+      {
+        "ref": "ua03-names",
+        "slot": 1
+      },
+      {
+        "ref": "av04-median-laps",
+        "slot": 2
+      },
+      {
+        "ref": "av05-median-times",
+        "slot": 2
+      },
+      {
+        "ref": "av06-median-minutes",
+        "slot": 2
+      },
+      {
+        "ref": "av07-mode-goals",
+        "slot": 3
+      },
+      {
+        "ref": "av08-mode-shoes",
+        "slot": 3
+      },
+      {
+        "ref": "av09-mode-siblings",
+        "slot": 3
+      },
+      {
+        "ref": "ua04-no-mode",
+        "slot": 4
+      },
+      {
+        "ref": "ua05-compare-modes",
+        "slot": 4
+      },
+      {
+        "ref": "ua06-true-mode",
+        "slot": 4
+      },
+      {
+        "ref": "ua07-one-changes",
+        "slot": 5
+      },
+      {
+        "ref": "ua08-how-many-above",
+        "slot": 5
+      },
+      {
+        "ref": "ua09-pulled-low",
+        "slot": 5
+      },
+      {
+        "ref": "ua10-table-mode",
+        "slot": 6
+      },
+      {
+        "ref": "ua14-table-total",
+        "slot": 6
+      },
+      {
+        "ref": "ua13-divide-by",
+        "slot": 6
+      },
+      {
+        "ref": "ua11-table-median",
+        "slot": 7
+      },
+      {
+        "ref": "ua12-table-mean",
+        "slot": 7
+      },
+      {
+        "ref": "ua15-table-three",
+        "slot": 7
+      },
+      {
+        "ref": "av22-best-pocket",
+        "slot": 8
+      },
+      {
+        "ref": "av23-best-level",
+        "slot": 8
+      },
+      {
+        "ref": "av24-best-sizes",
+        "slot": 8
+      },
+      {
+        "ref": "ua16-choose-cakes",
+        "slot": 9
+      },
+      {
+        "ref": "ua17-choose-close",
+        "slot": 9
+      },
+      {
+        "ref": "ua18-choose-advert",
+        "slot": 9
+      },
+      {
+        "ref": "ua19-both-diff",
+        "slot": 10
+      },
+      {
+        "ref": "ua20-both-half",
+        "slot": 10
+      },
+      {
+        "ref": "ua21-both-equal",
+        "slot": 10
+      }
+    ]
+  }
 }
