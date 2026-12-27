@@ -136,10 +136,14 @@ Deno.test(
   async () => {
     const env = setup();
     env.world.settings.set('family.max_kids', 2);
-    assert.equal((await call(spec, env, 'admin:aal2', body)).status, 200);
-    assert.equal((await call(spec, env, 'admin:aal2', body)).body.error?.code, 'conflict');
+    const first = await call(spec, env, 'admin:aal2', body);
+    assert.equal(first.status, 200);
+    const again = await call(spec, env, 'admin:aal2', body);
+    assert.deepEqual([again.status, again.body], [200, first.body]);
+    const other = { ...body, first_name: 'Salma' };
+    assert.equal((await call(spec, env, 'admin:aal2', other)).body.error?.code, 'conflict');
     env.world.settings.set('family.max_kids', 3);
-    assert.equal((await call(spec, env, 'admin:aal2', body)).body.error?.code, 'username_taken');
+    assert.equal((await call(spec, env, 'admin:aal2', other)).body.error?.code, 'username_taken');
     assert.equal(env.world.consents.length, 1);
   },
 );
