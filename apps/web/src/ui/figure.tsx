@@ -164,12 +164,11 @@ function DrawnPicture({ figure }: { figure: DrawnFigure }) {
   const { panels, columns, scale, label } = drawn;
   return (
     <Dialog>
-      <DialogTrigger
-        aria-label={`${label} ${t.open}`}
-        className="flex w-full max-w-[560px] cursor-zoom-in flex-col rounded-card border border-line bg-surface p-4 text-left"
-      >
+      <div className="relative w-full max-w-[560px] rounded-card border border-line bg-surface p-4 pb-8">
         <div
           ref={ref}
+          role="img"
+          aria-label={label}
           className={cn('flex w-full gap-4', columns === 2 ? 'flex-row' : 'flex-col items-center')}
         >
           {panels.map((panel, i) => (
@@ -179,8 +178,14 @@ function DrawnPicture({ figure }: { figure: DrawnFigure }) {
             </div>
           ))}
         </div>
-        <Expand className="size-4 self-end text-text-muted" strokeWidth={1.5} aria-hidden />
-      </DialogTrigger>
+        {/* Over the whole card, so that a press anywhere on the picture opens it. */}
+        <DialogTrigger
+          aria-label={t.open}
+          className="absolute inset-0 flex cursor-zoom-in items-end justify-end rounded-card p-4"
+        >
+          <Expand className="size-4 text-text-muted" strokeWidth={1.5} aria-hidden />
+        </DialogTrigger>
+      </div>
       <DialogContent
         aria-describedby={undefined}
         className="max-h-[calc(100%-48px)] max-w-[960px] overflow-y-auto"

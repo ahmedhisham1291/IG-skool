@@ -150,11 +150,17 @@ function drawPrism(
     const foot = to([s.apex, 0]);
     pen.line(foot, at(A, 2), INNER);
     rightAngle(pen, foot, at(A, 1), at(A, 2));
-    // Low on the left, where the triangle is wide and the right-angle mark is not; else as before.
+    // Low beside the dashed line where the triangle is wide enough: left, clear of the right-angle
+    // mark, or right. Else outside on the left with arrows, so that no edge runs through it.
     const tall = foot[1] - at(A, 2)[1];
-    const fits = (foot[0] - at(A, 0)[0]) * 0.72 > textWidth(t, pen.font) + 12;
-    if (fits) beside(pen, [foot[0], foot[1] - tall * 0.2], t, -1);
-    else beside(pen, [foot[0], foot[1] - tall * 0.36], t);
+    const needs = textWidth(t, pen.font) + 12;
+    if ((foot[0] - at(A, 0)[0]) * 0.72 > needs) beside(pen, [foot[0], foot[1] - tall * 0.2], t, -1);
+    else if ((at(A, 1)[0] - foot[0]) * 0.55 > needs || f.show['slope'])
+      beside(pen, [foot[0], foot[1] - tall * 0.36], t);
+    else {
+      const x = Math.min(at(A, 0)[0], at(A, 2)[0]);
+      sideLabel(pen, [x, foot[1]], [x, at(A, 2)[1]], c, t, true);
+    }
   }
   return done(f, pen, height);
 }

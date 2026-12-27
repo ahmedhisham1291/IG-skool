@@ -76,7 +76,7 @@ export const strings = {
     figure: {
       update: 'This page is too old to show this picture. Load the page again.',
       failed: 'This picture cannot be shown.',
-      open: 'Opens larger.',
+      open: 'Show the picture larger',
       title: 'Picture',
     },
     dialog: {

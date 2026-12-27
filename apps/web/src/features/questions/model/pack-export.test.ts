@@ -175,17 +175,7 @@ describe('a question with a figure', () => {
 
   it('keeps its answer key when an editor saves only other words, so the guard stays quiet', () => {
     for (const question of stored) {
-      const check = checkQuestion(
-        toFormValues({
-          ...question,
-          imageUrl: null,
-          hasImage: false,
-          figure: null,
-          solutionFigure: null,
-          usedIn: 0,
-          updatedAt: '',
-        }),
-      );
+      const check = checkQuestion(toFormValues(question));
       expect(check.ok && check.question.answer_key, question.stem_md).toEqual(question.answer_key);
     }
   });

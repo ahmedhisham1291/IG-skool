@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describeFigure, fitFigure, UNKNOWN_FIGURE, type DrawnFigure } from '@ig-skool/shared';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { strings } from '@/strings';
@@ -21,9 +21,7 @@ describe('Figure', () => {
       expect([...container.querySelectorAll('svg text')].map((n) => n.textContent)).toEqual(
         expect.arrayContaining(texts),
       );
-      expect(
-        screen.getByRole('button', { name: `${describeFigure(figure)} ${t.open}` }),
-      ).toBeTruthy();
+      expect(screen.getByRole('img', { name: describeFigure(figure) })).toBeTruthy();
     },
   );
 
@@ -39,9 +37,11 @@ describe('Figure', () => {
 
   it('opens large on a press', () => {
     render(<Figure figure={sampleFigures[0]?.question.figure ?? UNKNOWN_FIGURE} />);
-    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByRole('button', { name: t.open }));
     expect(screen.getByRole('dialog', { name: t.title })).toBeTruthy();
-    expect(screen.getByRole('img').getAttribute('aria-label')).toBeTruthy();
+    expect(
+      within(screen.getByRole('dialog')).getByRole('img').getAttribute('aria-label'),
+    ).toBeTruthy();
   });
 
   it('says what to do about a figure this page cannot draw', () => {

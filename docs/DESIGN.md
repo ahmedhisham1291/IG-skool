@@ -40,7 +40,7 @@ Question figures ([ADR 0135](adr/0135-question-figures-as-data.md)) use these to
 | `figure-rule` | `#A9B5C6` | The rules of a table |
 | `figure-accent` | `#8A6A24` | The second line colour. It is `brass-deep`: `brass` on white is 2.4:1, below the 3:1 a line needs |
 
-Their other lines and letters are `ink`, `text-muted`, `line` (the squares of a grid) and `sky-deep`. Every fill has an `ink` outline, so no part is told by its colour alone.
+Their other lines and letters are `ink`, `text-muted`, `line` (the squares of a grid) and `sky-deep`. Every part of a chart or a shape has an `ink` outline, so no part is told by its colour alone.
 
 Rules:
 
