@@ -1,95 +1,37 @@
-// Every number in the Choosing a chart lesson, worked out here and checked against what the voice
-// says. The page stops if any result differs. Runs in the browser and in Node (check-numbers.mjs).
+// Every number in the lesson "Choosing a chart: comparing and sharing", worked out here and checked
+// against what the voice says. The page stops if any result differs. Runs in the browser and in Node
+// (check-numbers.mjs).
 (function (root) {
+  const eq = (got, want, what) => {
+    if (JSON.stringify(got) !== JSON.stringify(want))
+      throw new Error(`data: ${what}: ${JSON.stringify(got)}, the voice says ${want}`);
+  };
   const sum = (a) => a.reduce((x, y) => x + y, 0);
-  const fail = (m) => {
-    throw new Error('data: ' + m);
+  // One set of club votes, from classes 8A and 8B: four questions, four charts.
+  const clubs = ['Chess', 'Drama', 'Football', 'Robotics'];
+  const a = [7, 5, 8, 4];
+  const b = [5, 4, 10, 11];
+  const total = a.map((v, i) => v + b[i]);
+  const all = sum(total);
+  const angles = total.map((v) => (v * 360) / all);
+  eq(total, [12, 9, 18, 15], 'votes for each club');
+  eq(all, 54, 'all the votes');
+  eq(Math.max(...total), total[2], 'football got the most');
+  eq(b[3] > a[3], true, '8B likes robotics more');
+  eq([a[2], b[2], a[2] + b[2]], [8, 10, 18], 'football, the parts and the total');
+  eq(all / total[2], 3, 'football is one third');
+  eq(angles, [80, 60, 120, 100], 'the angles');
+  eq(sum(angles), 360, 'the full circle');
+  // The three little charts of "your turn" have no numbers in the voice: our own small shapes.
+  const turn = {
+    years: ['Year 7', 'Year 8', 'Year 9'],
+    boys: [14, 12, 15],
+    girls: [13, 16, 12],
+    money: [50, 30, 20], // snacks, games, savings, in per cent
+    days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'],
+    hot: [6, 7, 9, 8, 10],
+    cold: [9, 8, 5, 6, 4],
   };
-
-  // Slide 1: favourite canteen snack of 120 students (categorical), as a pie chart.
-  const snacks = {
-    names: ['Falafel sandwich', 'Pizza slice', 'Cheese feteer', 'Crêpe', 'Salad'],
-    freq: [42, 30, 18, 18, 12],
-  };
-  snacks.total = sum(snacks.freq);
-  snacks.angles = snacks.freq.map((v) => (v / snacks.total) * 360);
-
-  // Slide 2: the class's average daily screen time (hours) in each of the 12 weeks of term.
-  const screen = { weeks: 12, hours: [4.2, 4.0, 3.8, 4.4, 5.1, 5.6, 4.9, 4.3, 3.6, 3.2, 3.5, 5.8] };
-
-  // Slide 3: 20 students, daily screen time (hours) and sleep (hours): one point each.
-  const pairs = [
-    [1.5, 9.0],
-    [2.0, 8.8],
-    [2.5, 8.9],
-    [2.5, 8.3],
-    [3.0, 8.5],
-    [3.0, 8.0],
-    [3.5, 8.1],
-    [3.5, 7.6],
-    [4.0, 7.9],
-    [4.0, 7.4],
-    [4.5, 7.6],
-    [5.0, 7.1],
-    [5.0, 7.5],
-    [5.5, 6.9],
-    [6.0, 7.0],
-    [6.0, 6.5],
-    [6.5, 6.6],
-    [7.0, 6.2],
-    [7.5, 6.4],
-    [8.0, 5.8],
-  ];
-  const corr = (P) => {
-    const n = P.length,
-      mx = sum(P.map((p) => p[0])) / n,
-      my = sum(P.map((p) => p[1])) / n;
-    const sxy = sum(P.map(([x, y]) => (x - mx) * (y - my)));
-    const sxx = sum(P.map(([x]) => (x - mx) ** 2)),
-      syy = sum(P.map(([, y]) => (y - my) ** 2));
-    return sxy / Math.sqrt(sxx * syy);
-  };
-  const scatter = { pairs, r: corr(pairs) };
-
-  // Slide 4: club choices of 8A and 8B (two sets of the same categories): a dual bar chart.
-  const clubs = {
-    names: ['Chess', 'Drama', 'Football', 'Robotics'],
-    a: [6, 8, 7, 9],
-    b: [4, 6, 8, 14],
-  };
-  // Slide 5: Hussein's mobile data (GB) by month, split into video, games and messages.
-  const data = {
-    months: ['Jan', 'Feb', 'Mar', 'Apr'],
-    parts: ['Video', 'Games', 'Messages'],
-    gb: [
-      [5, 2, 1],
-      [4, 3, 1],
-      [6, 3, 1],
-      [7, 4, 1],
-    ],
-  };
-  data.totals = data.gb.map(sum);
-
-  // The mistake: club votes of the whole year group (categories, so a bar chart, never a line).
-  const yearClubs = {
-    names: ['Chess', 'Drama', 'Football', 'Robotics', 'Art'],
-    freq: [18, 24, 36, 30, 12],
-  };
-
-  const D = { snacks, screen, scatter, clubs, data, yearClubs };
-
-  // What the voice says, checked.
-  if (snacks.total !== 120) fail('120 students');
-  if (snacks.freq[0] !== 42) fail('42 chose falafel');
-  if (Math.abs(snacks.angles[0] - 126) > 1e-9) fail('42/120 x 360 = 126');
-  if (Math.abs(sum(snacks.angles) - 360) > 1e-9) fail('angles add to 360');
-  if (snacks.angles.some((a) => Math.abs(a - Math.round(a)) > 1e-9)) fail('whole-degree angles');
-  if (screen.hours.length !== screen.weeks) fail('12 weeks');
-  if (pairs.length !== 20) fail('20 students');
-  if (!(scatter.r < -0.9)) fail('more screen time goes with less sleep: r = ' + scatter.r);
-  if (clubs.b[3] !== 14 || clubs.a[3] !== 9 || !(clubs.b[3] > clubs.a[3]))
-    fail('robotics 14 against 9');
-  if (data.gb[2].join() !== '6,3,1' || data.totals[2] !== 10) fail('March 6 + 3 + 1 = 10');
-  if (data.months.length !== 4) fail('four months');
-  root.D = D;
+  eq(sum(turn.money), 100, 'the parts of the pocket money');
+  root.D = { clubs, a, b, total, all, angles, turn, sum };
 })(typeof window !== 'undefined' ? window : globalThis);

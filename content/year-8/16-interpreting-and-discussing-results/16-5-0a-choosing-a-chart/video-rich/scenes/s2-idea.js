@@ -1,189 +1,132 @@
-// Scene 2, the idea: question one, the kind of data (categorical: names; discrete: counted;
-// continuous: measured), then question two, the job of the chart, and the chart for each job:
-// eight tiles built one by one, each with a small drawing of its chart.
+// Scene 2, the idea: a chart is a tool, like a fork or a spoon. The question comes first, then the
+// tool that answers it. The one set of data for the whole lesson: the club votes of 8A and 8B.
 (() => {
   const W = Work;
-  const { P, H, by, ink } = St;
-  const COL = Ch.COL;
-  // Small drawings of the eight charts, in a box (x, y) 150 x 110.
-  const mini = {
-    bar: (x, y) => Ch.bars({ x, y: y + 100, w: 150, h: 90, max: 10 }, [6, 9, 4, 7]),
-    dual: (x, y) =>
-      Ch.dual(
-        { x, y: y + 100, w: 150, h: 90, max: 10, labels: ['', '', ''] },
-        [5, 8, 6],
-        [7, 4, 9],
-        () => 1,
-        () => 1,
-      ),
-    compound: (x, y) =>
-      Ch.compound(
-        { x, y: y + 100, w: 150, h: 90, max: 12, labels: ['', '', ''] },
-        [
-          [4, 3, 2],
-          [5, 2, 3],
-          [6, 4, 1],
-        ],
-        () => 1,
-      ),
-    pie: (x, y) => Ch.pie(x + 75, y + 52, 48, [5, 3, 2, 2]),
-    time: (x, y) =>
-      Ch.line({ x, y: y + 100, w: 150, h: 90, max: 10 }, [3, 5, 4, 7, 6, 8], 1, { sw: 3, r: 4 })
-        .svg,
-    scatter: (x, y) =>
-      Ch.scatter({ x, y: y + 100, w: 150, h: 90, xmin: 0, xmax: 10, ymin: 0, ymax: 10 }, [
-        [1, 2],
-        [2, 3],
-        [3, 3.5],
-        [4, 5],
-        [5, 4.5],
-        [6, 6.5],
-        [7, 6],
-        [8, 8],
-        [9, 8.5],
-      ]).svg,
-    freq: (x, y) => Ch.touching({ x: x + 10, y: y + 100, w: 130, h: 90, max: 10 }, [3, 6, 9, 5, 2]),
-    stem: (x, y) =>
-      Ch.stemLeaf(
-        x + 40,
-        y + 34,
-        [
-          [2, [3, 5, 8]],
-          [3, [0, 4]],
-          [4, [1, 6, 7]],
-        ],
-        '',
-        1,
-        22,
-      ),
-  };
-  const axis = (x, y) =>
-    `<path d="M ${x} ${y + 4} V ${y + 100} H ${x + 154}" fill="none" stroke="${W.INK}" stroke-width="2"/>`;
-  const TILES = [
-    ['To compare categories', 'Bar chart', 'bar', 'To compare categories'],
-    ['Two sets, side by side', 'Dual bar chart', 'dual', 'two sets of data side by side'],
-    ['Each part and the total', 'Compound bar chart', 'compound', 'each part and the total'],
-    ['Parts of one whole', 'Pie chart', 'pie', 'For the parts of one'],
-    ['Change over time', 'Time series graph', 'time', 'For change over time'],
-    ['Two measurements of the same things', 'Scatter graph', 'scatter', 'For two measurements'],
-    ['Grouped data, equal classes', 'Frequency diagram', 'freq', 'For grouped data'],
-    ['Every value, with a key', 'Stem-and-leaf diagram', 'stem', 'And to keep every'],
-  ];
+  const { P, H, by, ink, g, table } = St;
   Lesson.add({
     id: 's2',
     draw(t, S) {
-      const tQ1 = S.said('Question one'),
-        tCat = S.said('Categorical data'),
-        tDis = S.said('Discrete data'),
-        tNever = S.said('never two and a half'),
-        tCon = S.said('Continuous data'),
-        tAny = S.said('Any value'),
-        tQ2 = S.said('Question two'),
-        tMenu = S.said('That is the whole menu'),
-        tBack = S.said('Now back');
-      const tileAt = TILES.map((x) => S.said(x[3]));
-      const poses = {
-        hussein: by(t, [
-          [0, P('armsFolded', 'listening', 25)],
-          [tDis, P('count', 'explaining', 25)],
-          [tCon, P('armsFolded', 'listening', 25)],
+      const tSoup = S.said('He has a bowl'),
+        tFork = S.said('and a fork'),
+        tGood = S.said('The fork is'),
+        tBut = S.said('But it is no good'),
+        tSpoon = S.said('He needs a spoon'),
+        tTool = S.said('A chart is a tool'),
+        tPic = S.said('It is a picture'),
+        tEach = S.said('Each chart is'),
+        tNot = S.said('So do not start'),
+        tStart = S.said('Start with the question'),
+        tPick = S.said('Then pick'),
+        tTry = S.said("Let's try"),
+        tVotes = S.said('We have the club'),
+        tFour = S.said('We will ask'),
+        tDiff = S.said('And each time');
+      let s = Board.board(t, { label: t < tTool ? 'Lunch' : '' });
+      const lunch = 1 - W.fadeIn(t, tTool - 0.2, 0.4);
+      s += g(
+        lunch,
+        `<rect x="640" y="720" width="1100" height="44" rx="12" fill="#A8713A" stroke="#0A1A30" stroke-width="5"/><path d="M 720 764 V 930 M 1660 764 V 930" stroke="#0A1A30" stroke-width="16"/>` +
+          g(W.fadeIn(t, tSoup), Draw.soup(1190, 722, 1.45, t)) +
+          g(W.fadeIn(t, tFork) * (1 - W.fadeIn(t, tSpoon)), Draw.fork(800, 520, 1.1, 14)) +
+          g(W.fadeIn(t, tSpoon), Draw.spoon(800, 520, 1.1, 14)) +
+          HUD.timedPill(t, 800, 250, 'a good fork', tGood, {
+            tone: 'green',
+            size: 54,
+            out: tBut - 0.1,
+          }) +
+          HUD.timedPill(t, 800, 250, 'not for soup!', tBut, {
+            tone: 'red',
+            size: 58,
+            out: tSpoon - 0.1,
+          }) +
+          HUD.timedPill(t, 800, 250, 'the right tool', tSpoon, { tone: 'green', size: 58 }),
+      );
+      s += Board.kid(
+        t,
+        'omar',
+        by(t, [
+          [0, P('stand', 'happy', 15)],
+          [tFork, H('fork', 'happy', 15)],
+          [tBut, H('fork', 'puzzled', 15)],
+          [tSpoon, H('spoon', 'happy', 15)],
         ]),
-        rehab: by(t, [
-          [0, H('phone', 'listening', 10, { headTilt: 6 })],
-          [tCat, P('point', 'explaining', 50)],
-          [tDis, P('stand', 'listening', 10)],
-          [tQ2, H('phone', 'thinking', 10, { headTilt: 6 })],
-        ]),
-        omar: by(t, [
-          [0, P('think', 'thinking', -20)],
-          [tCon, P('stand', 'listening', -20)],
-          [tMenu, P('handsOnHips', 'determined', -25)],
-          [tBack, P('shrug', 'deadpan', -25)],
-        ]),
-      };
-      let s = St.room(t, S, poses, { from: [-0.5, 1.42, -4.8], to: [-0.4, 1.4, -4.6] });
-      // question one: three kinds of data
-      const k1 = W.fadeIn(t, 0.3, 0.5) * (1 - W.fadeIn(t, tQ2, 0.5));
-      if (k1 > 0) {
-        let a = W.sheet(1060, 60, 800, 760, 1);
-        a += W.head(1100, 114, 'Question 1', 'What kind of data is it?', 1, { size: 42 });
-        const rows = [
-          [tCat, 'Categorical', 'names', 'favourite snack: falafel, pizza, salad', COL[0]],
-          [tDis, 'Discrete', 'counted', 'goals: 2 or 3, never 2.5', COL[1]],
-          [tCon, 'Continuous', 'measured', 'queue time: any value, like 3.27 min', COL[2]],
-        ];
-        rows.forEach(([at, name, how, ex, col], i) => {
-          const y = 270 + i * 180;
-          const k = W.fadeIn(t, at, 0.5);
-          if (k <= 0) return;
-          a += `<g opacity="${k.toFixed(3)}"><rect x="1100" y="${y - 50}" width="10" height="130" rx="5" fill="${col}"/>`;
-          a += HUD.T(1136, y, name, { anchor: 'start', size: 44, fill: W.INK });
-          a += HUD.T(1136 + HUD.tw(name, 44) + 24, y, `= ${how}`, {
-            anchor: 'start',
-            size: 36,
+        { x: 360, a: 0.8, out: tTool - 0.3, h: 470, y: 920 },
+      );
+      // a chart is a tool
+      s += g(
+        W.fadeIn(t, tTool) * (1 - W.fadeIn(t, tNot - 0.2, 0.4)),
+        HUD.T(960, 200, 'A chart is a tool', { size: 110 }) +
+          Draw.fork(460, 530, 1.15) +
+          Draw.spoon(720, 530, 1.15) +
+          HUD.T(910, 550, '=', { size: 110, fill: W.INK2 }) +
+          `<g transform="translate(1030 330)">${[190, 290, 130]
+            .map((h, i) => Charts.rect(i * 150, 380 - h, 110, h, Charts.SLICE[i], 5))
+            .join(
+              '',
+            )}<path d="M -20 40 V 380 H 450" fill="none" stroke="${W.INK}" stroke-width="7"/></g>` +
+          ink(t, tPic, 960, 800, 'a picture that answers a question about data', {
+            size: 56,
+            anchor: 'middle',
             fill: W.INK2,
-            weight: 500,
-          });
-          a += HUD.T(1136, y + 56, ex, {
-            anchor: 'start',
-            fam: 'Inter',
-            weight: 500,
-            size: 28,
-            fill: W.INK2,
-          });
-          a += '</g>';
-        });
-        if (t > tNever) a += ink(t, tNever, 1640, 500, '2.5 goals ✗', { size: 26, fill: W.RED_D });
-        if (t > tAny)
-          a += ink(t, tAny, 1100, 790, 'Any value in a range is possible.', {
-            size: 26,
-            fill: W.BRASS_D,
-          });
-        s += `<g opacity="${k1.toFixed(3)}">${a}</g>`;
-      }
-      // question two: the menu of eight charts
-      const k2 = W.fadeIn(t, tQ2, 0.5);
-      if (k2 > 0) {
-        let m = W.sheet(980, 40, 900, 880, 1);
-        m += W.head(1010, 92, 'Question 2', 'What should the chart show?', 1, { size: 38 });
-        TILES.forEach(([job, name, kind], i) => {
-          const k = W.fadeIn(t, tileAt[i], 0.5);
-          if (k <= 0) return;
-          const x = 1010 + (i % 2) * 435,
-            y = 150 + Math.floor(i / 2) * 188;
-          let g = `<rect x="${x}" y="${y}" width="415" height="172" rx="16" fill="#F5F7FA" stroke="${W.LINE}" stroke-width="2"/>`;
-          const needAxis = !['pie', 'stem'].includes(kind);
-          g += `<g transform="translate(${x + 18},${y + 30}) scale(0.82)">${needAxis ? axis(0, 0) : ''}${mini[kind](0, 0)}</g>`;
-          g += HUD.T(x + 160, y + 66, name, {
-            anchor: 'start',
-            size: name.length > 18 ? 23 : 28,
-            fill: W.INK,
-          });
-          const words = job.split(' ');
-          const l1 = [],
-            l2 = [];
-          words.forEach((w) =>
-            ((l1.join(' ') + ' ' + w).length < 20 && !l2.length ? l1 : l2).push(w),
-          );
-          g += HUD.T(x + 160, y + 106, l1.join(' '), {
-            anchor: 'start',
-            fam: 'Inter',
-            weight: 500,
-            size: 22,
-            fill: W.INK2,
-          });
-          if (l2.length)
-            g += HUD.T(x + 160, y + 134, l2.join(' '), {
-              anchor: 'start',
-              fam: 'Inter',
-              weight: 500,
-              size: 22,
-              fill: W.INK2,
-            });
-          m += `<g opacity="${k.toFixed(3)}" transform="translate(0,${((1 - k) * 12).toFixed(1)})">${g}</g>`;
-        });
-        s += `<g opacity="${k2.toFixed(3)}">${m}</g>`;
-      }
+          }) +
+          HUD.timedPill(t, 960, 890, 'Each chart is good at one job', tEach, {
+            tone: 'brass',
+            size: 56,
+          }),
+      );
+      // question first, then the tool
+      const card = (at, y, n, txt, col) =>
+        g(
+          W.fadeIn(t, at),
+          `<rect x="330" y="${y}" width="1260" height="190" rx="28" fill="${col}" stroke="${W.INK}" stroke-width="5"/>` +
+            `<circle cx="450" cy="${y + 95}" r="56" fill="${W.INK}"/>` +
+            HUD.T(450, y + 122, String(n), { size: 76, fill: '#FFFFFF' }) +
+            HUD.T(560, y + 118, txt, { size: 72, anchor: 'start' }),
+        );
+      s += g(
+        W.fadeIn(t, tNot) * (1 - W.fadeIn(t, tTry - 0.2, 0.4)),
+        HUD.timedPill(t, 960, 170, 'Do not start with the chart', tNot, {
+          tone: 'red',
+          size: 66,
+          out: tStart - 0.1,
+        }) +
+          HUD.timedPill(t, 960, 170, 'Start with the question', tStart, {
+            tone: 'dark',
+            size: 72,
+          }) +
+          card(tStart, 330, 1, 'What is the question?', '#FBF4E6') +
+          card(tPick, 590, 2, 'Which chart answers it?', '#E8F2FA'),
+      );
+      // the data
+      s += g(
+        W.fadeIn(t, tTry),
+        HUD.T(960, 130, 'The club votes', { size: 80 }) +
+          table(t, {
+            x: 330,
+            y: 200,
+            rh: 100,
+            hh: 92,
+            size: 66,
+            hs: 46,
+            cols: [
+              { w: 520, head: 'Club', at: tTry },
+              { w: 370, head: '8A', at: S.said('eight A and') },
+              { w: 370, head: '8B', at: S.said('eight B We') },
+            ],
+            rows: D.clubs.map((c, i) => [c, D.a[i], D.b[i]]),
+            at: (r, c) => [tVotes, S.said('eight A and'), S.said('eight B We')][c] + r * 0.12,
+          }) +
+          HUD.timedPill(t, 960, 790, '4 questions', tFour, {
+            tone: 'dark',
+            size: 66,
+            out: tDiff - 0.1,
+          }) +
+          HUD.timedPill(t, 960, 790, 'A different tool each time', tDiff, {
+            tone: 'brass',
+            size: 66,
+          }),
+      );
+      s += Board.kid(t, 'rehab', P('point', 'happy', -10), { x: 1760, a: tFour, h: 280 });
       return s;
     },
   });
