@@ -59,6 +59,32 @@ window.Hall = (() => {
   const label = (t, a, x, y, text, tone = 'plain', size = 48, out) =>
     HUD.timedPill(t, x, y, text, a, { size, tone, out });
 
+  // A second trapezium of shape `q` against the first: turn 0..1 (upright to upside down), push 0..1
+  // (apart to joined). Joined, the two make a parallelogram with base a + b.
+  function copy(F, q, turn, push, o = {}) {
+    const { a, b, h, lean } = q;
+    const joined = (3 * (a + b) + 2 * lean) / 4; // middle of the joined copy, metres
+    const cx = F.X(joined + 3.5 * (1 - push)),
+      cy = F.Y(h / 2);
+    const G = frame(0, 0, F.u);
+    const list = trap(a, b, h, lean).map(([x, y]) => [x - (2 * lean + a + b) / 4, y - h / 2]);
+    return `<g transform="translate(${f(cx)},${f(cy)}) rotate(${(180 * turn).toFixed(2)})" opacity="${(o.op ?? 1).toFixed(3)}">${poly(G, list, { fill: CUT, ...o, op: 1 })}</g>`;
+  }
+  // The outline of the parallelogram that the two make.
+  const pair = (F, q, k, o = {}) =>
+    k <= 0
+      ? ''
+      : poly(
+          F,
+          [
+            [0, 0],
+            [q.a + q.b, 0],
+            [q.a + q.b + q.lean, q.h],
+            [q.lean, q.h],
+          ],
+          { fo: 0, stroke: LIGHT, sw: 14, op: k, ...o },
+        );
+
   // The white card on top for the working.
   const card = (k, h = 400, x = 60, w = 1800) =>
     k <= 0
@@ -79,7 +105,7 @@ window.Hall = (() => {
   function curtains(y, open = 0) {
     let s = `<rect width="1920" height="${y}" fill="#22304A"/>`;
     if (open > 0)
-      s += `<g opacity="${open.toFixed(3)}"><circle cx="1500" cy="110" r="46" fill="#FFF3CF"/><path d="M 0 ${y} Q 480 ${y - 120} 960 ${y - 34} T 1920 ${y - 60} V ${y} Z" fill="#2F6B52"/></g>`;
+      s += `<g opacity="${open.toFixed(3)}"><circle cx="1584" cy="110" r="46" fill="#FFF3CF"/><path d="M 0 ${y} Q 480 ${y - 120} 960 ${y - 34} T 1920 ${y - 60} V ${y} Z" fill="#2F6B52"/></g>`;
     const w = 960 - 700 * open;
     for (const side of [0, 1])
       for (let i = 0; i < 10; i++) {
@@ -104,6 +130,8 @@ window.Hall = (() => {
     right,
     under,
     label,
+    copy,
+    pair,
     card,
     rolls,
     curtains,

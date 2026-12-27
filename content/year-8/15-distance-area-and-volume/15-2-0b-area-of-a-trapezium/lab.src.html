@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Area of a trapezium lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Area of a trapezium<small>Learner 8, Chapter 15</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Two make one</h1>
+      <p class="intro">
+        Turn a second stage upside down, join the two, and find the area. Then keep the curtain up
+        for the whole show.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="join" aria-selected="true">
+          <span class="n">Step 1</span>Join</button
+        ><button class="tab" role="tab" data-tab="sides" aria-selected="false">
+          <span class="n">Step 2</span>Sides</button
+        ><button class="tab" role="tab" data-tab="lines" aria-selected="false">
+          <span class="n">Step 3</span>Lines</button
+        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice</button
+        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Show
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The stage"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="join"><h2>Two stages, one parallelogram</h2></div>
+          <div data-panel="sides" hidden><h2>Which numbers do you need?</h2></div>
+          <div data-panel="lines" hidden><h2>One line at a time</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Keep the curtain up</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Trapezium</b><span class="f">Four sides, one pair of parallel sides</span></li>
+          <li><b>Trapezia</b><span class="f">More than one trapezium</span></li>
+          <li>
+            <b>Two make one</b><span class="f">Two identical trapezia make a parallelogram</span>
+          </li>
+          <li><b>Area</b><span class="f">A = 1/2 × (a + b) × h</span></li>
+          <li><b>a and b</b><span class="f">The two parallel sides: add them first</span></li>
+          <li><b>h</b><span class="f">The perpendicular height, not a sloping side</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story eslam aya mahmoud -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          join: { a: 4, b: 8, h: 3, base: 12, both: 36, one: 18 },
+          sides: { a: 6, b: 9, h: 4, slope: 5, area: 30 },
+          lines: { a: 5, b: 11, h: 7, area: 56 },
+          practice: {
+            plain: { a: 3, b: 9, h: 5, area: 30 },
+            half: { a: 4, b: 7, h: 3, area: 16.5 },
+            slip: { a: 3, b: 8, h: 5, wrong: 60, area: 27.5 },
+            pair: { base: 26, h: 3, both: 78, one: 39 },
+          },
+          show: {
+            shapes: [
+              [3, 4, 5],
+              [4, 3, 5],
+              [8, 6, 10],
+              [6, 8, 10],
+              [5, 12, 13],
+            ],
+            least: 2,
+            most: 7,
+            rounds: 6,
+            falls: 3,
+          },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        function area(a, b, h) {
+          return ((a + b) * h) / 2;
+        }
+        var J = DATA.join;
+        var D = DATA.sides;
+        var N = DATA.lines;
+        var P = DATA.practice;
+        var G = DATA.show;
+        var ok = [
+          J.a + J.b === J.base && J.base * J.h === J.both && area(J.a, J.b, J.h) === J.one,
+          area(D.a, D.b, D.h) === D.area &&
+            (D.b - D.a) * (D.b - D.a) + D.h * D.h === D.slope * D.slope,
+          area(N.a, N.b, N.h) === N.area,
+          area(P.plain.a, P.plain.b, P.plain.h) === P.plain.area,
+          area(P.half.a, P.half.b, P.half.h) === P.half.area,
+          (P.slip.a * P.slip.b * P.slip.h) / 2 === P.slip.wrong &&
+            area(P.slip.a, P.slip.b, P.slip.h) === P.slip.area,
+          P.pair.base * P.pair.h === P.pair.both && P.pair.both / 2 === P.pair.one,
+          G.shapes.every(function (r) {
+            return r[0] * r[0] + r[1] * r[1] === r[2] * r[2];
+          }),
+        ];
+        if (!Kit.check('Area of a trapezium lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['join', 'sides', 'lines'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'join', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        var CHEESE = '#f7dc8a';
+        var RED = '#b23434';
+        var GREEN = '#0e7a5b';
+        var SKY = '#1c6fb7';
+        /** A solid with the front face pts (clockwise) pushed back by e; hidden faces are left out. */
+        function solid(pts, e, fill, side) {
+          var face = function (list, col) {
+            return (
+              '<path d="M' +
+              list
+                .map(function (q) {
+                  return q.join(' ');
+                })
+                .join(' L') +
+              ' Z" fill="' +
+              col +
+              '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/>'
+            );
+          };
+          var h = '';
+          pts.forEach(function (p, i) {
+            var q = pts[(i + 1) % pts.length];
+            if ((q[1] - p[1]) * e[0] - (q[0] - p[0]) * e[1] > 0)
+              h += face([p, q, [q[0] + e[0], q[1] + e[1]], [p[0] + e[0], p[1] + e[1]]], side);
+          });
+          return h + face(pts, fill);
+        }
+        /** The triangle with its base from x to x + w on y, its top at part a of the base, h high. */
+        function tri(x, y, w, h, a) {
+          return [
+            [x, y],
+            [x + a * w, y - h],
+            [x + w, y],
+          ];
+        }
+        /** The dashed perpendicular height with its right angle. */
+        function up(x, y, h, label, o) {
+          o = o || {};
+          return (
+            path('M' + x + ' ' + y + ' V' + (y - h), o.col || SKY, 2, ' stroke-dasharray="6 5"') +
+            path('M' + x + ' ' + (y - 10) + ' h10 v10', o.col || SKY, 1.5) +
+            text(x + (o.dx || -8), y - h * 0.3, label, {
+              anchor: o.anchor || 'end',
+              size: o.size || 18,
+              fill: o.col || SKY,
+            })
+          );
+        }
+        var WOOD = '#ecca96';
+        var GOLD = '#f0d48f';
+        /** A trapezium: a on top, b below, its top pushed in by lean; u pixels for each metre. */
+        function trap(x, y, a, b, h, lean, u) {
+          return [
+            [x, y],
+            [x + lean * u, y - h * u],
+            [x + (lean + a) * u, y - h * u],
+            [x + b * u, y],
+          ];
+        }
+        function flat(pts, fill) {
+          return (
+            '<path d="M' +
+            pts
+              .map(function (q) {
+                return q.join(' ');
+              })
+              .join(' L') +
+            ' Z" fill="' +
+            fill +
+            '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/>'
+          );
+        }
+        /* The reward: the lab's own picture, filled one task at a time. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var k = done / TOTAL;
+          var h =
+            '<path d="M30 70 L38 34 H62 L70 70 Z" fill="' +
+            (done ? '#e3b371' : '#ffffff') +
+            '" stroke="#0f2542"/>';
+          return (
+            h +
+            '<path d="M16 24 H' +
+            (50 - 30 * k) +
+            ' V72 H16 Z M' +
+            (50 + 30 * k) +
+            ' 24 H84 V72 H' +
+            (50 + 30 * k) +
+            ' Z" fill="#b8404d" stroke="#0f2542"/>'
+          );
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The stage is ready!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /** A number pad with one right answer: p = [before, after, label, answer]. */
+        function ask(p, wrong, right, done) {
+          return Story.pad({
+            before: p[0],
+            after: p[1],
+            label: p[2],
+            go: 'Check',
+            enter: function (n) {
+              if (n !== p[3]) return feedback(wrong(n), 'bad');
+              feedback('Yes: ' + right, 'good');
+              S.cur.lines = [{ row: right }];
+              return done();
+            },
+          });
+        }
+        function put(node) {
+          $('act').textContent = '';
+          if (node) $('act').appendChild(node);
+        }
+        /* ================= Step 1: turn the second stage and slide it home ================= */
+        var JX = { u: 23, x: 20, y: 130, sx: 110, sy: 262 };
+        function drawJoin() {
+          var st = S.cur;
+          var u = JX.u;
+          var h = flat(trap(JX.x, JX.y, J.a, J.b, J.h, 2, u), WOOD);
+          h +=
+            up(JX.x + 2 * u, JX.y, J.h * u, '3 m', { dx: 7, anchor: 'start', size: 16 }) +
+            text(JX.x + 4 * u, JX.y - J.h * u - 8, '4 m', { size: 17 }) +
+            text(JX.x + 4 * u, JX.y + 21, '8 m', { size: 17 });
+          var x = st.home ? JX.x + 6 * u : st.x;
+          var y = st.home ? JX.y : st.y;
+          var turned = [
+            [x, y - J.h * u],
+            [x + J.b * u, y - J.h * u],
+            [x + 6 * u, y],
+            [x + 2 * u, y],
+          ];
+          var second = flat(st.turned ? turned : trap(x, y, J.a, J.b, J.h, 2, u), GOLD);
+          if (st.home) {
+            h += second + text(JX.x + 10 * u, JX.y + 21, '4 m', { size: 17, fill: '#8a6a24' });
+            if (st.q > 0)
+              h +=
+                path('M' + JX.x + ' 172 v8 H' + (JX.x + 12 * u) + ' v-8', SKY, 2) +
+                text(JX.x + 6 * u, 206, '12 m', { size: 20, fill: SKY });
+          } else
+            h +=
+              '<g' +
+              Kit.piece(
+                'stage',
+                's',
+                st.turned
+                  ? 'The second stage. Drag it next to the first one, or tap to slide it home.'
+                  : 'The second stage. Tap to turn it upside down.',
+              ) +
+              '>' +
+              second +
+              text(x + 4 * u, y - 28, st.turned ? 'slide me' : 'tap to turn', { size: 16 }) +
+              '</g>';
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '1/2 × (4 + 8) × 3 = 18 m²' }
+              : st.home
+                ? st.q
+                  ? 'Both stages: 12 × 3 = 36 m²'
+                  : 'One big parallelogram'
+                : 'How big is this stage?',
+          );
+          $('hintline').textContent = st.home
+            ? ''
+            : st.turned
+              ? 'Drag it up until the sloping sides touch.'
+              : 'Tap the second stage to turn it upside down.';
+        }
+        function goHome() {
+          S.cur.home = true;
+          feedback('They fit! Two identical trapezia make one parallelogram.', 'good');
+          say('eslam', 'happy', 'Like a puzzle! How long is the bottom of the parallelogram now?');
+          drawJoin();
+          joinAct();
+        }
+        function stageTap() {
+          var st = S.cur;
+          if (st.turned) return goHome();
+          st.turned = true;
+          feedback('Upside down. Now slide it next to the first stage.', '');
+          return drawJoin();
+        }
+        function stageMove(p, from, drop) {
+          var st = S.cur;
+          st.x = JX.sx + p.x - from.x;
+          st.y = JX.sy + p.y - from.y;
+          if (!drop) return drawJoin();
+          if (st.turned && Math.abs(st.x - JX.x - 6 * JX.u) < 34 && Math.abs(st.y - JX.y) < 34)
+            return goHome();
+          st.x = JX.sx;
+          st.y = JX.sy;
+          feedback(
+            st.turned
+              ? 'Put its sloping side on the sloping side of the first stage.'
+              : 'It does not fit like this. Tap it to turn it upside down.',
+            'bad',
+          );
+          return drawJoin();
+        }
+        function joinAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('sides');
+          if (!st.home) return put(null);
+          if (!st.q)
+            return put(
+              ask(
+                ['Base:', 'm', 'The base of the parallelogram', J.base],
+                function (n) {
+                  return n === 32
+                    ? 'Do not multiply. The two sides lie end to end.'
+                    : 'One stage has its 8 m side at the bottom, the other one its 4 m side.';
+                },
+                '8 + 4 = 12',
+                function () {
+                  st.q = 1;
+                  say('mahmoud', 'think', '12 × 3 = 36 square metres. Is that my stage?');
+                  drawJoin();
+                  return joinAct();
+                },
+              ),
+            );
+          return put(
+            ask(
+              ['One stage:', 'm²', 'The area of one stage', J.one],
+              function (n) {
+                return n === J.both ? '36 is for two stages. You want one.' : 'Take half of 36.';
+              },
+              '1/2 × 36 = 18',
+              function () {
+                st.finished = true;
+                markDone();
+                say(
+                  'aya',
+                  'happy',
+                  'Add the parallel sides, times the height, then half. Two make one!',
+                );
+                drawJoin();
+                return nextStep('sides');
+              },
+            ),
+          );
+        }
+
+        /* ================= Step 2: four numbers, only three of them are needed ================= */
+        function drawSides() {
+          var st = S.cur;
+          var on = function (id) {
+            return st.got.indexOf(id) >= 0;
+          };
+          var line = function (id, d) {
+            return on(id) ? path(d, id === 'h' ? GREEN : SKY, 7) : '';
+          };
+          var tag = function (id, cx, cy, s, name) {
+            var free = st.got.length < 3 && !on(id);
+            return (
+              '<g' +
+              (free ? Kit.piece('tag', id, name) : '') +
+              '><rect x="' +
+              (cx - 34) +
+              '" y="' +
+              (cy - 23) +
+              '" width="68" height="46" fill="transparent"/><rect class="ring" x="' +
+              (cx - 27) +
+              '" y="' +
+              (cy - 16) +
+              '" width="54" height="32" rx="9" fill="#ffffff" stroke="' +
+              (on(id) ? (id === 'h' ? GREEN : SKY) : '#8a6a24') +
+              '" stroke-width="' +
+              (on(id) ? 3 : 1.5) +
+              '"/>' +
+              text(cx, cy + 6, s, { size: 17 }) +
+              '</g>'
+            );
+          };
+          var h =
+            flat(
+              [
+                [48, 236],
+                [48, 74],
+                [210, 74],
+                [291, 236],
+              ],
+              WOOD,
+            ) + path('M48 222 h14 v14', INK, 1.5);
+          h += line('a', 'M48 74 H210') + line('b', 'M48 236 H291') + line('h', 'M48 74 V236');
+          h +=
+            tag('a', 129, 74, '6 m', 'The top side, 6 m') +
+            tag('b', 170, 236, '9 m', 'The bottom side, 9 m') +
+            tag('h', 48, 155, '4 m', 'The side at the right angle, 4 m') +
+            tag('s', 254, 155, '5 m', 'The sloping side, 5 m');
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '1/2 × (6 + 9) × 4 = 30 m²' }
+              : st.got.length < 2
+                ? 'Tap the two parallel sides'
+                : st.got.length < 3
+                  ? 'Now tap the height'
+                  : 'A = 1/2 × (6 + 9) × 4',
+          );
+          $('hintline').textContent = 'Not drawn to scale';
+        }
+        function tagTap(id) {
+          var st = S.cur;
+          if (S.tab !== 'sides' || st.got.length > 2 || st.got.indexOf(id) >= 0) return;
+          if (id === 's')
+            return void feedback(
+              st.got.length < 2
+                ? 'The sloping side is not parallel to any other side.'
+                : 'The sloping side is not the height. Look for the right angle.',
+              'bad',
+            );
+          if (st.got.length < 2 && id === 'h')
+            return void feedback(
+              'That side makes a right angle. Keep it for later, and find the two parallel sides first.',
+              'bad',
+            );
+          st.got.push(id);
+          if (st.got.length === 3) {
+            feedback('Yes. 4 m makes a right angle with the parallel sides.', 'good');
+            say('mahmoud', 'happy', '6, 9 and 4. We never needed the 5!');
+          } else
+            feedback(
+              st.got.length === 2
+                ? 'Yes, 6 m and 9 m are parallel.'
+                : 'Good. Which side is parallel to it?',
+              'good',
+            );
+          drawSides();
+          sidesAct();
+        }
+        function sidesAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('lines');
+          if (st.got.length < 3) return put(null);
+          return put(
+            ask(
+              ['Area:', 'm²', 'The area of the trapezium', D.area],
+              function (n) {
+                return n === 60
+                  ? 'That is two of them. Take half.'
+                  : n === 108
+                    ? 'Add 6 and 9, do not multiply them.'
+                    : n === 37.5
+                      ? 'The height is 4, not 5.'
+                      : 'First 6 + 9 = 15. Then times 4, then half.';
+              },
+              '15 × 4 = 60, and half of 60 is 30',
+              function () {
+                st.finished = true;
+                markDone();
+                drawSides();
+                return nextStep('lines');
+              },
+            ),
+          );
+        }
+
+        /* ================= Step 3: write the working, one line at a time ================= */
+        var LINES = [
+          ['A = 1/2 × (a + b) × h'],
+          [
+            'A = 1/2 × (5 + 11) × 7',
+            ['A = 1/2 × (5 × 11) × 7', 'Look at the formula: a plus b.'],
+            ['A = (5 + 11) × 7', 'Where is the half?'],
+          ],
+          [
+            'A = 1/2 × 16 × 7',
+            ['A = 1/2 × 5 + 77', 'The bracket comes first: 5 + 11.'],
+            ['A = 1/2 × 55 × 7', '5 + 11 is not 55.'],
+          ],
+          [
+            'A = 8 × 7',
+            ['A = 8 × 3.5', 'Take half only once.'],
+            ['A = 32 × 7', 'Half of 16, not double.'],
+          ],
+          [
+            'A = 56 cm²',
+            ['A = 56 cm', 'An area is in square units.'],
+            ['A = 15 cm²', '8 times 7, not 8 plus 7.'],
+          ],
+        ];
+        function drawLines() {
+          var st = S.cur;
+          var h =
+            flat(trap(244, 262, 5, 11, 7, 3, 9), WOOD) +
+            text(294, 190, '5 cm', { size: 16 }) +
+            text(294, 284, '11 cm', { size: 16 }) +
+            path('M271 262 V199', SKY, 2, ' stroke-dasharray="5 4"') +
+            text(276, 238, '7 cm', { anchor: 'start', size: 15, fill: SKY });
+          for (var i = 0; i <= st.n; i += 1)
+            h += text(20, 40 + i * 50, LINES[i][0], {
+              anchor: 'start',
+              size: 23,
+              fill: i === 4 ? GREEN : i ? INK : RED,
+            });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished ? { cls: 'rel-ok', t: 'Area = 56 cm²' } : 'Which line comes next?',
+          );
+          $('hintline').textContent = '';
+        }
+        function linesAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          var row = LINES[st.n + 1];
+          var list = [
+            [0, row[0]],
+            [1, row[1][0]],
+            [2, row[2][0]],
+          ];
+          for (var i = 0; i <= st.n % 3; i += 1) list.push(list.shift());
+          return put(
+            chips('The next line', list, function (v) {
+              if (v) return feedback(row[v][1], 'bad');
+              st.n += 1;
+              if (st.n === LINES.length - 1) {
+                st.finished = true;
+                markDone();
+                feedback('Done. Four short lines and no mistake.', 'good');
+                say(
+                  'aya',
+                  'happy',
+                  'Formula, numbers, bracket, half, multiply. Easy to check, too!',
+                );
+              } else
+                feedback(
+                  ['', 'Yes, the numbers are in.', 'Yes, the bracket first.', 'Yes, half of 16.'][
+                    st.n
+                  ],
+                  'good',
+                );
+              drawLines();
+              return linesAct();
+            }),
+          );
+        }
+
+        /* ================= The four challenges ================= */
+        function shape(r, u, x, y, unit) {
+          var lean = (r.b - r.a) / 2;
+          return (
+            flat(trap(x, y, r.a, r.b, r.h, lean, u), WOOD) +
+            up(x + lean * u, y, r.h * u, r.h + ' ' + unit, { dx: 8, anchor: 'start', size: 17 }) +
+            text(x + (r.b * u) / 2, y - r.h * u - 10, r.a + ' ' + unit, { size: 20 }) +
+            text(x + (r.b * u) / 2, y + 26, r.b + ' ' + unit, { size: 20 })
+          );
+        }
+        var CHALLENGE = [
+          {
+            goal: 'Work out the area of the trapezium.',
+            hello: ['mahmoud', 'happy', 'A small stage for my puppets. How big is it?'],
+            draw: function () {
+              return shape(P.plain, 30, 45, 228, 'm');
+            },
+            pad: ['Area:', 'm²', 'The area of the stage', P.plain.area],
+            wrong: function (n) {
+              return n === 60
+                ? '60 is for two stages. Take half.'
+                : n === 67.5
+                  ? 'Add 3 and 9, do not multiply them.'
+                  : 'First add the parallel sides: 3 + 9.';
+            },
+            right: '1/2 × 12 × 5 = 30',
+            hint: '3 + 9 = 12, and half of 12 is 6.',
+            bye: ['mahmoud', '30 square metres, only for puppets! Next one?'],
+          },
+          {
+            goal: 'This area is not a whole number. Type a decimal.',
+            hello: ['eslam', 'think', '4 + 7 is odd, so I will take half at the end.'],
+            draw: function () {
+              return shape(P.half, 40, 40, 210, 'cm');
+            },
+            pad: ['Area:', 'cm²', 'The area of the trapezium', P.half.area],
+            wrong: function (n) {
+              return n === 33 ? 'Now take half of 33.' : 'First 4 + 7 = 11. Then 11 × 3.';
+            },
+            right: '11 × 3 = 33, and half of 33 is 16.5',
+            hint: 'Half of 33 is 16 and a half.',
+            bye: ['eslam', 'Half first or half last: the answer is the same. Next one?'],
+          },
+          {
+            goal: 'What went wrong in this work?',
+            hello: [
+              'aya',
+              'think',
+              'I got 60, but the rectangle around it is only 8 × 5 = 40. Can you find my slip?',
+            ],
+            draw: function (st) {
+              return (
+                shape(P.slip, 24, 84, 158, 'cm') +
+                text(180, 230, st.finished ? 'A = 1/2 × (3 + 8) × 5' : 'A = 1/2 × 3 × 8 × 5', {
+                  size: 22,
+                  fill: st.finished ? GREEN : INK,
+                }) +
+                text(180, 266, st.finished ? '= 27.5 cm²' : '= 60 cm²', {
+                  size: 22,
+                  fill: st.finished ? GREEN : INK,
+                })
+              );
+            },
+            chips: [
+              ['half', 'The half is missing'],
+              ['add', 'The sides should be added'],
+              ['h', 'The height is wrong'],
+            ],
+            ans: 'add',
+            wrong: function (v) {
+              return v === 'half'
+                ? 'The half is there, at the start.'
+                : '5 cm is the perpendicular height. That is right.';
+            },
+            right: 'Yes: 3 + 8, not 3 × 8. The area is 27.5 cm².',
+            hint: 'Compare my line with the formula.',
+            bye: ['aya', '27.5 fits inside 40. Thank you! Next one?'],
+          },
+          {
+            goal: 'Two identical trapezia make this parallelogram. Find the area of ONE.',
+            hello: [
+              'mahmoud',
+              'think',
+              'I only know the base and the height of the parallelogram. Is that enough?',
+            ],
+            draw: function (st) {
+              return (
+                flat(
+                  [
+                    [20, 190],
+                    [64, 100],
+                    [178, 100],
+                    [218, 190],
+                  ],
+                  st.finished ? '#bfe5cf' : WOOD,
+                ) +
+                flat(
+                  [
+                    [178, 100],
+                    [350, 100],
+                    [306, 190],
+                    [218, 190],
+                  ],
+                  GOLD,
+                ) +
+                up(64, 190, 90, '3 cm', { dx: 8, anchor: 'start', size: 18 }) +
+                path('M20 204 v8 H306 v-8', INK, 2) +
+                text(163, 240, '26 cm', { size: 20 })
+              );
+            },
+            pad: ['One of them:', 'cm²', 'The area of one trapezium', P.pair.one],
+            wrong: function (n) {
+              return n === 78 ? '78 is both of them together.' : 'The parallelogram first: 26 × 3.';
+            },
+            right: '26 × 3 = 78, and half of 78 is 39',
+            hint: 'Area of a parallelogram: base × height.',
+            bye: ['mahmoud', 'Yes, that was enough! Quick, the show is starting.'],
+          },
+        ];
+
+        /* ================= Your turn: every wrong area lets the curtain down a little ================= */
+        function newStage() {
+          var r = G.shapes[Math.floor(Math.random() * G.shapes.length)];
+          var a = G.least + Math.floor(Math.random() * (G.most - G.least + 1));
+          return { a: a, b: a + r[0], h: r[1], s: r[2] };
+        }
+        function drawShow() {
+          var st = S.cur;
+          var q = st.q;
+          var h =
+            '<rect x="0" y="0" width="360" height="300" fill="#e9eef5"/><path d="M20 300 L70 226 H290 L340 300 Z" fill="' +
+            WOOD +
+            '" stroke="#0f2542" stroke-width="2"/>';
+          h +=
+            '<g stroke="#0f2542" stroke-width="2"><rect x="306" y="232" width="12" height="42" fill="#8a5a36"/><circle cx="312" cy="214" r="24" fill="#5fae7d"/></g><circle cx="305" cy="210" r="2.5" fill="#0f2542"/><circle cx="319" cy="210" r="2.5" fill="#0f2542"/>' +
+            path(st.falls ? 'M307 224 H317' : 'M305 219 q7 8 14 0', INK, 2);
+          if (!st.over)
+            h +=
+              flat(
+                [
+                  [96, 194],
+                  [96, 90],
+                  [196, 90],
+                  [266, 194],
+                ],
+                '#ffffff',
+              ) +
+              path('M96 180 h14 v14', INK, 1.5) +
+              text(146, 82, q.a + ' m', { size: 20 }) +
+              text(180, 217, q.b + ' m', { size: 20 }) +
+              text(88, 150, q.h + ' m', { anchor: 'end', size: 20 }) +
+              text(242, 140, q.s + ' m', { anchor: 'start', size: 20 });
+          else
+            h +=
+              text(180, 140, st.falls < G.falls ? 'What a show!' : 'Break time!', {
+                size: 28,
+                fill: st.falls < G.falls ? GREEN : RED,
+              }) +
+              text(
+                180,
+                176,
+                st.falls < G.falls ? 'Everyone is clapping.' : 'The curtain is down.',
+                { size: 20 },
+              );
+          var d = st.falls === G.falls ? 92 : 16 + st.falls * 16;
+          for (var i = 0; i < 9; i += 1)
+            h +=
+              '<path d="M' +
+              i * 40 +
+              ' 0 H' +
+              (i * 40 + 40) +
+              ' V' +
+              d +
+              ' q-20 14 -40 0 Z" fill="' +
+              (i % 2 ? '#a83a47' : '#c14e5b') +
+              '" stroke="#0f2542" stroke-width="1"/>';
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' stages right' }
+              : 'Stage ' + (st.round + 1) + ' of ' + G.rounds,
+          );
+          $('hintline').textContent = st.over
+            ? ''
+            : 'Not drawn to scale. A wrong area lets the curtain down.';
+        }
+        function showAct() {
+          var st = S.cur;
+          if (st.over) return put(button('Play again', 'primary wide', again));
+          var q = st.q;
+          var ans = area(q.a, q.b, q.h);
+          var line = '1/2 × (' + q.a + ' + ' + q.b + ') × ' + q.h + ' = ' + ans;
+          return put(
+            Story.pad({
+              before: 'Area:',
+              after: 'm²',
+              label: 'The area of the stage',
+              go: 'Check',
+              enter: function (n) {
+                st.round += 1;
+                if (n === ans) st.right += 1;
+                else st.falls += 1;
+                feedback(
+                  (n === ans ? 'Yes: ' : 'No: ') +
+                    line +
+                    (n === ans ? '.' : '. The curtain comes down a little!'),
+                  n === ans ? 'good' : 'bad',
+                );
+                st.over = st.round === G.rounds || st.falls === G.falls;
+                if (st.over)
+                  say(
+                    'mahmoud',
+                    st.falls < G.falls ? 'happy' : 'wow',
+                    !st.falls
+                      ? 'A perfect show! Even the tree is smiling.'
+                      : st.falls < G.falls
+                        ? 'We finished the show! I was a very good tree.'
+                        : 'Curtain down! Time for a snack. Again?',
+                  );
+                else st.q = newStage();
+                drawShow();
+                return showAct();
+              },
+            }),
+          );
+        }
+
+        var STEP = {
+          join: {
+            goal: 'Join two stages, then find the area of one.',
+            hello: [
+              'mahmoud',
+              'think',
+              'We know the area of a parallelogram: base × height. Can two stages make one?',
+            ],
+            draw: drawJoin,
+            act: joinAct,
+            hint: function (st) {
+              return st.home
+                ? st.q
+                  ? 'Two stages are 36 m².'
+                  : 'Look at the bottom line: 8 m and then 4 m.'
+                : 'Turn it upside down first. Then the sloping sides fit.';
+            },
+            fresh: function () {
+              return { turned: false, home: false, x: JX.sx, y: JX.sy, q: 0, finished: false };
+            },
+          },
+          sides: {
+            goal: 'Choose the three numbers you need, then find the area.',
+            hello: [
+              'aya',
+              'think',
+              'This stage has four numbers, but the formula needs only three.',
+            ],
+            draw: drawSides,
+            act: sidesAct,
+            hint: function (st) {
+              return st.got.length < 2
+                ? 'Parallel sides never meet, even if you make them longer.'
+                : st.got.length < 3
+                  ? 'The height makes a right angle.'
+                  : '6 + 9 = 15.';
+            },
+            fresh: function () {
+              return { got: [], finished: false };
+            },
+          },
+          lines: {
+            goal: 'Build the working, line by line.',
+            hello: [
+              'eslam',
+              'happy',
+              'Let us write it the neat way. I start with the formula. What comes next?',
+            ],
+            draw: drawLines,
+            act: linesAct,
+            hint: function (st) {
+              return [
+                'Put in 5, 11 and 7.',
+                'Do the bracket.',
+                'Half of 16 is 8.',
+                '8 × 7, in square centimetres.',
+                'All done!',
+              ][st.n];
+            },
+            fresh: function () {
+              return { n: 0, finished: false };
+            },
+          },
+          free: {
+            goal: 'Six stages. Find each area, or the curtain comes down.',
+            hello: [
+              'mahmoud',
+              'wow',
+              'The show is on, and I am the tree! Keep the curtain up, please.',
+            ],
+            draw: drawShow,
+            act: showAct,
+            hint: 'Add the two parallel sides, times the height, then half. The sloping side is not needed.',
+            fresh: function () {
+              return { q: newStage(), round: 0, right: 0, falls: 0, over: false };
+            },
+          },
+        };
+
+        /* ================= Practice ================= */
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          var c = CHALLENGE[S.pi];
+          var last = S.pi === CHALLENGE.length - 1;
+          S.cur.finished = true;
+          markDone();
+          say(c.bye[0], 'happy', c.bye[1]);
+          $('act').textContent = '';
+          $('act').appendChild(
+            button(last ? 'Keep the curtain up' : 'Next challenge', 'primary wide', function () {
+              if (last) return open('free');
+              S.pi += 1;
+              return load();
+            }),
+          );
+          drawPractice();
+        }
+        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
+        function tapPractice(id) {
+          var c = CHALLENGE[S.pi];
+          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
+          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
+          feedback(c.right, 'good');
+          return finishPractice();
+        }
+        function practiceAct() {
+          var c = CHALLENGE[S.pi];
+          $('act').textContent = '';
+          if (S.cur.finished) return finishPractice();
+          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
+          else if (c.chips)
+            $('act').appendChild(
+              chips(c.goal, c.chips, function (v) {
+                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
+                feedback(c.right, 'good');
+                return finishPractice();
+              }),
+            );
+          return undefined;
+        }
+        /* ================= Steps ================= */
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          var step = STEP[S.tab];
+          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var c = step || CHALLENGE[S.pi];
+          say(c.hello[0], c.hello[1], c.hello[2]);
+          $('goal').textContent = c.goal;
+          showReward();
+          drawPick();
+          (step ? step.draw : drawPractice)();
+          (step ? step.act : practiceAct)();
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          var c = STEP[S.tab] || CHALLENGE[S.pi];
+          say('aya', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'stage', {
+          tap: stageTap,
+          move: function (p, id, from) {
+            stageMove(p, from, false);
+          },
+          drop: function (p, id, from) {
+            stageMove(p, from, true);
+          },
+          cancel: function () {
+            S.cur.x = JX.sx;
+            S.cur.y = JX.sy;
+            drawJoin();
+          },
+        });
+        Kit.pieces(svg, 'tag', { tap: tagTap, drop: function () {} });
+
+        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open(STEPS[0]);
+        });
+        open(STEPS[0]);
+      })();
+    </script>
+  </body>
+</html>
