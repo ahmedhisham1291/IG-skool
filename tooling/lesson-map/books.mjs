@@ -1785,8 +1785,8 @@ export const BOOKS = [
             title: 'Using statistics',
             lessons: one(
               'a',
-              'Comparing with averages and range',
-              'Compare two sets of data using an average and the range.',
+              'Using statistics: the mean and the range',
+              'Compare two sets of data with the mean and the range.',
             ),
           },
         ],
