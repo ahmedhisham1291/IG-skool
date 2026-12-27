@@ -4,20 +4,20 @@ Every field App Store Connect asks for before "Submit for review", in the order 
 
 Apple's rules were checked on Apple's own pages on **14 December 2026** (list at the end). Apple changes these pages; if a field below no longer matches what you see, follow the page and tell the team.
 
-Launch configuration this checklist is written for: parents sign up with an email address and a password (a 6-digit code by email, at sign-up only) and sign in with those two; no second step, no WhatsApp, no authenticator app (docs/adr/0132); only parents, students and admins; students and parents see complete lessons only (docs/adr/0137), in the books Learner 8 and Learner 9. The Learner 7 book and the Apple and Google sign-in buttons are hidden (docs/adr/0125).
+Launch configuration this checklist is written for: parents sign up with an email address and a password (a 6-digit code by email, at sign-up only) and sign in with those two; no second step, no WhatsApp, no authenticator app (docs/adr/0132); only parents, students and admins; students and parents see complete lessons only (docs/adr/0137), in the books Learner 7 (one lesson so far), Learner 8 and Learner 9. The Apple and Google sign-in buttons are hidden (docs/adr/0125).
 
 ## State on 27 December 2026
 
 **Done**
 - `version` is 1.0.0 in `apps/mobile/app.config.ts`; export compliance is answered in the build.
-- The content switches of production are as this checklist says (read there today): second step for parents off, teachers off, complete lessons only on, free period on. Published and visible: 21 lessons (15 in Learner 8, 6 in Learner 9), 26 recap videos, 2 chapter exams.
+- The content switches of production are as this checklist says (read there today): second step for parents off, teachers off, complete lessons only on, free period on. Published and visible that morning: 21 lessons (15 in Learner 8, 6 in Learner 9), 26 recap videos, 2 chapter exams. Added the same day: a second stem-and-leaf lesson in Learner 8, and Learner 7 with one lesson (Perimeter).
 - The texts in `listing.md` and `review-notes.md` match that. The website is https://ig-skool.com, with `/privacy`, `/terms` and `/support`.
 - Decided: seller Ahmed Hisham, copyright `2026 Ahmed Hisham`, review account `review@ig-skool.com` (its mail is forwarded to the owner).
 
 **To do by the team**
 1. Check the expo.dev `production` variables (section 7).
 2. Start a new production build: the only one so far (build 3, version 0.1.0, 14 December) is too old to show pictures in questions or to receive app updates. Then check it (section 7).
-3. Correct the sample data of the store pictures and take them again (section 9).
+3. The store pictures: done, taken again with the published lessons (section 9).
 
 **To do by the owner**, after the new build is on TestFlight
 1. Create the review family and walk the reviewer's path (docs/RELEASE.md, step 7).
@@ -202,27 +202,16 @@ Upload the files in this order (drag the whole folder into the matching size in 
 
 | # | File | Shows |
 | --- | --- | --- |
-| 1 | `01-learn-home.jpg` | A student's Learn tab: "Continue lesson" and the sections with their progress arcs |
-| 2 | `02-lesson-notes.jpg` | A lesson: the video with the student's username over it, what completes the lesson, and the notes with maths |
-| 3 | `03-quiz-correct.jpg` | A quiz answer marked correct, with its worked solution |
-| 4 | `04-exam-question.jpg` | A timed exam question with a diagram and the maths keypad |
-| 5 | `05-lab-ready.jpg` | An interactive lab |
-| 6 | `06-kid-page.jpg` | The parent's view of a child: lessons done, average grade, time spent, progress by section |
+| 1 | `01-learn-home.jpg` | A student's Learn tab: "Continue lesson", the books and the chapters with their progress arcs |
+| 2 | `02-lesson-notes.jpg` | A lesson: a frame of its video with the student's username over it, what completes the lesson, and the notes |
+| 3 | `03-quiz-correct.jpg` | A quiz question with its picture, answered correctly, with the worked solution |
+| 4 | `04-exam-question.jpg` | A timed chapter exam question with its picture and the maths keypad |
+| 5 | `05-lab-ready.jpg` | The interactive lab of the same lesson |
+| 6 | `06-kid-page.jpg` | The parent's view of a child: lessons done, average grade, time spent, progress by book |
 
-How they were made: `pnpm --filter @ig-skool/mobile screenshots --store` renders the app's real screens from the development gallery (the same tooling as `docs/screenshots/mobile/`) in Chromium at Apple's sizes, with invented sample data (names such as Omar and Laila, no real person). Limits: the screens are the web rendering of the phone screens, without the iPhone status bar; the video is the gallery's still frame (the gallery cannot play Mux video).
+How they were made: `pnpm --filter @ig-skool/mobile screenshots --store` renders the app's real screens from the development gallery (the same tooling as `docs/screenshots/mobile/`) in Chromium at Apple's sizes, with invented sample data (names such as Omar and Laila, no real person). Limits: the screens are the web rendering of the phone screens, without the iPhone status bar; the video is a still frame drawn from the lesson's own video page (the gallery cannot play Mux video).
 
-**Looked at on 27 December 2026: not ready to upload.** No picture shows teachers, an old app name or a removed screen, but the sample lessons are not the ones in the app, and Apple asks for pictures that show the app as it is (Guideline 2.3):
-
-| # | Verdict |
-| --- | --- |
-| 1 | Wrong: "Chapter 1: Number" with Percentages, Standard form, Surds and others, none of them published |
-| 2 | Small fix: "The area of a circle" is a real lesson, but its chapter is "Shapes and measurements", not "Number"; the video is a dark empty frame |
-| 3 | Good |
-| 4 | Wrong: a question on surds (not taught in the app) beside a triangle that has nothing to do with it |
-| 5 | Wrong: the lab of a lesson students cannot see now (only its recap video is shown); take a lab of Chapter 16 |
-| 6 | Small fix: "9 of 27 lessons" of Learner 8, which has 15 |
-
-The same holds for the iPad set. Running the script again takes about two minutes and changes nothing by itself: the gallery's sample data has to be corrected first. Or replace them with pictures from the iOS Simulator with a build signed in to the review family (`xcrun simctl io booted screenshot`; the app blocks screenshots only on real phones).
+**Taken again on 27 December 2026 and looked at: ready to upload.** The lessons, chapters, notes, video frame and lab are the published ones of that day (Learner 8, Chapter 16, "Frequency diagrams: counted data"); the students and their progress are invented; the quiz and exam questions are samples of the same kinds as the app's own questions. The data is in the gallery entries `store-…` of the phone app (`storeSamples.ts` of the learn feature and the `Store pictures` group). Correct it there and run the script again when the books change much.
 
 **iPad: on (owner's decision, 16 December 2026).** `apps/mobile/app.config.ts` keeps `supportsTablet: true`, so the app runs as an iPad app, App Review may test it on an iPad, and the `ipad-13/` set must be uploaded. Expo then declares all four iPad orientations (Apple requires them for iPad multitasking), so the app also runs turned and in split view: the reading column stays centred at 560 points and the lesson video is capped (docs/adr/0106). Not checked on a real iPad yet: see docs/SETUP.md, "Tablets".
 
@@ -236,7 +225,7 @@ The same holds for the iPad set. Running the script again takes about two minute
 | Sign-in needed before anything can be seen | 5.1.1(v) | Fine: progress and the parent's view need accounts; the notes say so |
 | The student's one-time code | 2.1 | Notes changed: the reviewer makes the code on the same device. This is the likeliest cause of a question from Apple |
 | Little content | 2.1, 4.2 | Moderate risk. Texts changed: they say how much there is, and unfinished lessons are hidden, so nothing looks like a placeholder. Every lesson finished before the submission helps |
-| Pictures that do not match the app | 2.3, 2.3.3 | Change needed: section 9 |
+| Pictures that do not match the app | 2.3, 2.3.3 | Fine since the new pictures (section 9) |
 | No in-app purchase | 3.1.1 | Fine while everything is free. The app must not mention payment on the website |
 | Login with Apple | 4.8 | Fine: no third-party login is offered |
 | Export compliance | - | Fine: answered in the build |

@@ -28,10 +28,14 @@ const of = (kind: string): Sample => {
   return found;
 };
 
-function quiz({ question }: Pick<Sample, 'question'>, result?: MarkedAnswer) {
+function quiz(
+  { question }: Pick<Sample, 'question'>,
+  result?: MarkedAnswer,
+  title = 'Figures: quiz',
+) {
   return (
     <QuizView
-      title="Figures: quiz"
+      title={title}
       question={question}
       number={3}
       total={8}
@@ -81,7 +85,59 @@ function fullScreen({ question: { figure } }: Sample) {
   return <FigurePage figure={figure} onClose={noop} />;
 }
 
+/** The questions on statistics, as the exam of a statistics chapter would ask them. */
+const statistics = ['bars', 'frequency', 'line', 'stem', 'pie', 'scatter', 'table', 'panels'];
+
+const storeGallery: GalleryEntry[] = [
+  {
+    id: 'store-quiz',
+    title: 'Store: quiz, a question with its picture',
+    group: 'Store pictures',
+    render: () =>
+      quiz(
+        of('bars'),
+        {
+          ...marked(of('bars')),
+          answer: { text: '28' },
+          is_correct: true,
+          marks_awarded: 1,
+          feedback: 'correct',
+        },
+        'Frequency diagrams: counted data: quiz',
+      ),
+  },
+  {
+    id: 'store-exam',
+    title: 'Store: chapter exam, a question with its picture',
+    group: 'Store pictures',
+    render: () => (
+      <ExamView
+        title="Chapter 16: Interpreting and discussing results exam"
+        questions={statistics.map((kind, position) => ({ ...of(kind).question, position }))}
+        state={{ index: 3, answers: {}, flagged: [] }}
+        draft={{ text: '27' }}
+        leftMs={31 * 60_000}
+        totalMs={45 * 60_000}
+        keyboard={false}
+        sheet="none"
+        onSheet={noop}
+        onKeyboard={noop}
+        onSelect={noop}
+        onChangeText={noop}
+        onKey={noop}
+        onToggleFlag={noop}
+        onGo={noop}
+        onNext={noop}
+        onPrevious={noop}
+        onSubmit={noop}
+        onClose={noop}
+      />
+    ),
+  },
+];
+
 export const figureGallery: GalleryEntry[] = [
+  ...storeGallery,
   ...all.map((sample) => ({
     id: `figure-${sample.kind.replace('_', '-')}`,
     title: `Figure, ${sample.kind.replace('_', ' ')}`,

@@ -22,6 +22,18 @@ const base: LabViewProps = {
 
 export const labsGallery: GalleryEntry[] = [
   {
+    id: 'store-lab',
+    title: 'Store: the lab of "Frequency diagrams: counted data"',
+    group: 'Store pictures',
+    render: () => (
+      <LabView
+        {...base}
+        html={labPage('y8-16-1-0a-frequency-diagrams')}
+        progress={{ done: 0, total: 7 }}
+      />
+    ),
+  },
+  {
     id: 'lab-ready',
     title: 'Lab: in progress',
     group: g,

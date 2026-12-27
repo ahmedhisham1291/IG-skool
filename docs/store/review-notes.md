@@ -3,7 +3,7 @@
 Paste into App Store Connect (App Review Information, Notes, 4000 bytes at most) and Google Play (App access, instructions), after filling in the values in angle brackets. The account is the review parent on production (docs/RELEASE.md, step 7); no review switch is needed. Never put the password or a phone number in the repository. Compare the lesson named under "What to try" with the app before pasting.
 
 ```
-IG-Skool is a maths learning app for school students, used through a parent's account. Today it holds a first set of lessons for Years 8 and 9, about 20, plus recap videos and two chapter exams; new lessons are added as they are finished. Every lesson has a video, notes, a quiz and an interactive lab. A parent creates the family account and the accounts of their children (ages about 11 to 18). Children have no email and no password: they sign in with a one-time code from their parent's app.
+IG-Skool is a maths learning app for school students, used through a parent's account. Today it holds a first set of lessons for Years 8 and 9, about 20, one Year 7 lesson (Perimeter), plus recap videos and two chapter exams; new lessons are added as they are finished. Every lesson has a video, notes, a quiz and an interactive lab. A parent creates the family account and the accounts of their children (ages about 11 to 18). Children have no email and no password: they sign in with a one-time code from their parent's app.
 
 You need only ONE device. Please start as the parent.
 

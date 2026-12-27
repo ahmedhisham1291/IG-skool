@@ -4,7 +4,7 @@ Texts for the App Store and Google Play. Plain and honest: every line describes 
 
 Publisher: Ahmed Hisham, an individual, Giza, Egypt, support@ig-skool.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
 
-What is published (read on production on 27 December 2026): in Learner 8, 15 lessons, 8 recap videos and the exam of Chapter 16; in Learner 9, 6 lessons, 18 recap videos and the exam of Chapter 15. Every lesson shown has a video, notes, a quiz and a lab; unfinished lessons and the Learner 7 book are hidden (docs/adr/0137, 0125). Most lessons are on statistics (charts, graphs, averages). The texts below give no exact number, because lessons are added every day; they must not claim whole books. Parents sign in with email and password only (docs/adr/0132).
+What is published (read on production on 27 December 2026): in Learner 8, 15 lessons, 8 recap videos and the exam of Chapter 16; in Learner 9, 6 lessons, 18 recap videos and the exam of Chapter 15. Every lesson shown has a video, notes, a quiz and a lab; unfinished lessons are hidden (docs/adr/0137). Added the same day: a second stem-and-leaf lesson in Learner 8, and the Learner 7 book with one lesson, Perimeter. Most lessons are on statistics (charts, graphs, averages). The texts below give no exact number, because lessons are added every day; they must not claim whole books. Parents sign in with email and password only (docs/adr/0132).
 
 No exam board, curriculum body or syllabus is named anywhere in the listing, the keywords, the screenshots or the review notes (owner's decision, W40): the text describes what the app does, and the "independent study aid" line says it is not affiliated with anyone. Do not add words such as "official" or "approved".
 
@@ -34,7 +34,7 @@ Countries: **Egypt only** on both stores at launch.
 ```
 IG-Skool helps students learn maths, one lesson at a time. Every child can open every published lesson, whatever their school year.
 
-Lessons today: a first set for Years 8 and 9. The chapters on charts, graphs and comparing data are complete, with single lessons on decimals, ratio, equations, area and probability, and recap videos for many other chapters. New lessons are added as they are finished.
+Lessons today: a first set for Years 8 and 9, and the first Year 7 lesson, on perimeter. The chapters on charts, graphs and comparing data are complete, with single lessons on decimals, ratio, equations, area and probability, and recap videos for many other chapters. New lessons are added as they are finished.
 
 Every lesson has:
 - a short video with captions
@@ -82,8 +82,6 @@ First release of IG-Skool: a first set of maths lessons for Years 8 and 9 with v
 Later releases: one or two plain sentences on what changed for the user, for example "Lessons now remember where you stopped in the video." No marketing words, no emoji.
 
 ## Screenshots
-
-The present pictures show sample lessons that are not in the app: correct them before uploading (app-store-checklist.md, section 9).
 
 All sets are made from the app's real screens with `pnpm --filter @ig-skool/mobile screenshots --store` (web render of the development gallery with invented sample data) into `screenshots/`. The app blocks screenshots on real phones, so pictures of a real build come from the iOS Simulator or an Android emulator.
 

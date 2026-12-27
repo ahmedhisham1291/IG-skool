@@ -35,6 +35,7 @@ import { LearnView } from './LearnScreen';
 import { LessonView } from './LessonScreen';
 import { miniPlayerGallery } from './miniPlayerGallery';
 import { SectionView } from './SectionScreen';
+import { storeLearnGallery } from './storeGallery';
 import { watermarkGallery } from './watermarkGallery';
 
 const noop = () => undefined;
@@ -150,6 +151,7 @@ const doneOutline = (() => {
 })();
 
 export const learnGallery: GalleryEntry[] = [
+  ...storeLearnGallery,
   {
     id: 'learn-home',
     title: 'Learn, continue',

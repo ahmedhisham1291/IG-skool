@@ -19,6 +19,8 @@ import {
   sampleSoonLessons,
   sampleSections,
   sampleThreeBookSections,
+  storeKid,
+  storeSections,
   sampleUnitTest,
 } from '../model/samples';
 import { DeviceCodeView } from './DeviceCodeScreen';
@@ -260,6 +262,17 @@ export const familyGallery: GalleryEntry[] = [
         validateOnMount
       />
     ),
+  },
+  {
+    id: 'store-kid',
+    title: "Store: a parent's view of a child",
+    group: 'Store pictures',
+    render: () =>
+      kidPage({
+        kid: storeKid,
+        body: { ...progressBody, state: { status: 'ready', data: storeSections } },
+        timeSpent: { status: 'ready', data: { video_s: 2_520, exam_s: 0, exams: 0 } },
+      }),
   },
   { id: 'kid-page', title: 'Child, progress', group: g, render: () => kidPage({}) },
   {
