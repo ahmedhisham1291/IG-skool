@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { portraits, share } from './cast.mjs';
 import { buildLab } from './kit.mjs';
 import { labProblems } from './labs.mjs';
 
@@ -111,4 +112,37 @@ test('the kit escapes text: a tag inside a label stays text', async () => {
   const attrs = Kit.piece('block', '1" onclick="x', nasty);
   assert.doesNotMatch(attrs, /<|onclick="x/);
   assert.match(attrs, /aria-label="&lt;scr&lt;script&gt;ipt&gt;/);
+});
+
+test('a story marker adds the story part and the portraits of the kids it names, once', () => {
+  const marker = '<!-- lab-kit: story yassin hadeer -->';
+  const told = src.replace('<script>Kit', `${marker}<script>Kit`);
+  const story = { css: 'b{margin:0}', js: 'var Story = {};' };
+  const out = buildLab(told, 'p{color:red}', 'var Kit = {};', story);
+  assert.match(out, /p\{color:red\}\n {6}b\{margin:0\}/);
+  assert.match(out, /var Kit = \{\};\n {6}var LabCast = .*;\n {6}var Story = \{\};/);
+  assert.doesNotMatch(out, /lab-kit: story/);
+  assert.deepEqual(labProblems(out), []);
+  const plain = buildLab(src, 'p{color:red}', 'var Kit = {};', story);
+  assert.doesNotMatch(plain, /LabCast|Story|margin:0/);
+  assert.throws(() => buildLab(told + marker, '', '', story), /at most one/);
+  assert.throws(() => buildLab(told.replace('hadeer', 'nobody'), '', '', story), /nobody/);
+});
+
+test('portraits: every mood is a full drawing of the kid, and the moods differ', () => {
+  const { yassin } = portraits(['yassin']);
+  assert.equal(yassin.name, 'Yassin');
+  const faces = Object.values(yassin.moods).map((m) => yassin.start + m + yassin.end);
+  assert.deepEqual(Object.keys(yassin.moods), ['calm', 'happy', 'think', 'wow']);
+  assert.equal(new Set(faces).size, 4);
+  for (const svg of faces) {
+    assert.equal(svg.match(/<g[\s>]/g).length, svg.match(/<\/g>/g).length);
+    assert.doesNotMatch(svg, /<script|\son[a-z]+=|https?:/);
+  }
+  assert.throws(() => portraits(['../omar']), /not a kid/);
+});
+
+test('texts that share a start and an end are kept once', () => {
+  assert.deepEqual(share(['abXcd', 'abYYcd']), ['ab', ['X', 'YY'], 'cd']);
+  assert.deepEqual(share(['aa', 'aaa']), ['aa', ['', 'a'], '']);
 });
