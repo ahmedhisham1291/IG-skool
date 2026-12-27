@@ -1,6 +1,7 @@
 // W181 (docs/adr/0108): content/year-8/books.json places the Year 8 lessons in the units of the
 // two books the schools teach from. Folders and keys stay; a re-run changes nothing.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { cp, mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -17,6 +18,21 @@ const config = JSON.parse(
 );
 const year8 = discover(path.join(repo, 'content')).filter((l) => l.year === 8);
 const byFolder = new Map(year8.map((l) => [l.folder, l]));
+// A pack with the `withdrawn` marker (docs/adr/0129) keeps its folder and its place in the list, but
+// a run never imports it: the others are live.
+const isWithdrawn = (l) =>
+  JSON.parse(readFileSync(path.join(l.dir, 'pack.json'), 'utf8')).lesson.withdrawn !== undefined;
+const withdrawn = new Set(year8.filter(isWithdrawn).map((l) => l.key));
+const live = year8.filter((l) => !withdrawn.has(l.key));
+/** The withdrawn lessons of a run on a project that never had them: reported, none failed or sent. */
+const assertOnlyWithdrawn = (report) => {
+  const rows = report.filter((r) => withdrawn.has(r.key));
+  assert.equal(rows.length, withdrawn.size);
+  for (const r of rows) {
+    assert.equal(r.failed, null, r.key);
+    assert.deepEqual(r.steps, ['lesson=withdrawn(not_on_this_project)'], r.key);
+  }
+};
 
 const booksJson = JSON.parse(await readFile(path.join(repo, 'content/year-8/books.json'), 'utf8'));
 const listed = new Map(
@@ -74,10 +90,13 @@ test('a publishing run places the lessons from the list, and a second run change
   const project = new MockProject({ videoEnabled: false });
   const deps = { project, config, log: () => {} };
   const lessonsOf = (report) => report.filter((r) => r.steps[0]?.startsWith('pack='));
-  const first = lessonsOf(await run(year8, deps, { render: false }));
-  assert.equal(first.length, year8.length);
+  const report = await run(year8, deps, { render: false });
+  assertOnlyWithdrawn(report);
+  const first = lessonsOf(report);
+  assert.deepEqual(first.map((r) => r.key).sort(), live.map((l) => l.key).sort());
   assert.ok(first.every((r) => r.failed === null && r.steps[0] === 'pack=imported'));
   const places = new Map(project.places);
+  assert.equal(places.size, live.length, 'every live lesson is placed, no withdrawn one');
   assert.equal([...places.values()].filter((p) => p.also.length > 0).length, 0);
   const again = lessonsOf(await run(year8, deps, { render: false }));
   assert.ok(again.every((r) => r.steps[0] === 'pack=unchanged'));
@@ -142,13 +161,15 @@ test('against an older function the book lessons fail and nothing is recorded; t
   };
   const lessonsOf = (report) => report.filter((r) => r.steps[0]?.startsWith('pack='));
   const failed = await run(year8, { project: older, config, log: () => {} }, { render: false });
+  assertOnlyWithdrawn(failed);
+  const sent = failed.filter((r) => !withdrawn.has(r.key));
   assert.ok(
-    failed.length > year8.length && failed.every((r) => r.failed !== null),
+    sent.length > live.length && sent.every((r) => r.failed !== null),
     'lessons and unit tests',
   );
   assert.equal(project.places.size, 0, 'no lesson was placed without its sign');
   assert.equal(project.unitTests.size, 0);
   const again = lessonsOf(await run(year8, { project, config, log: () => {} }, { render: false }));
   assert.ok(again.every((r) => r.failed === null && r.steps[0] === 'pack=imported'));
-  assert.equal(project.places.size, year8.length);
+  assert.equal(project.places.size, live.length);
 });

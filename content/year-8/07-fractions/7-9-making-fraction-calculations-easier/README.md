@@ -52,3 +52,6 @@ merged (docs/CONTENT_PIPELINE.md). Do not import it by hand in the web panel or 
   fonts (MIT).
 - Narration: the ElevenLabs voice "Sattar - Warm Egyptian explainer" (model eleven_v4), under the
   owner's ElevenLabs plan.
+
+Withdrawn in W341 with the marker in `pack.json` (docs/adr/0129): scene 6 and the lab's four teaching
+tabs are outside section 7.6 (pp. 165 to 170). The lab file stays. A new recap is to be made.
