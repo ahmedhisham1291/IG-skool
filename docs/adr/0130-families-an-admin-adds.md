@@ -39,3 +39,7 @@ For support, the owner wants an admin to add parents, add kids to the admin's ow
 - **What the old code may have left is removed once**, by the migration: kids older than an hour with an internal address and no consent row, and with no sign-in, code, session, class, progress, attempt or audit row. An account with any trace of use stays, because it may be a real child's. There is no recurring clean-up: nothing makes such an account any more, and a job that deletes children's accounts is a risk of its own.
 - `record_new_kid()` can still be called by the functions, for the minutes between the migration and the new functions in a deployment.
 - A trigger that refuses every kid without `new_kid` was not added: the seed and the tests make kids directly, and the functions of the last deployment would fail until the new ones are live.
+
+## Addendum, 27 December 2026: an admin's own kid is made by an update too (W416)
+
+"A parent's kid is never moved under an admin" was written as "no update puts a kid under an admin". Auth inserts a user first and writes its `app_metadata` in a second statement, so every new kid reaches its parent by an update, and an admin could not add a kid to their own account. `check_family_kid_limit()` now refuses only a profile that is a kid's already. The tests missed it because the only database test of an admin's own kid inserted the user in one statement, and the flow test covered only a kid under a parent; both now go the way Auth goes.

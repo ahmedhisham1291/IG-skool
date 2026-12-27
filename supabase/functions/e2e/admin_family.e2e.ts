@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import {
   addTotp,
+  admin,
   anonClient,
   callFn,
   captchaToken,
@@ -11,6 +12,7 @@ import {
   consentVersion,
   kidCodeSignIn,
   latestMail,
+  makeKid,
   makeUser,
   parentSecondStep,
   PASSWORD,
@@ -122,6 +124,43 @@ Deno.test('an admin adds a parent and a kid, and both accounts work', async () =
   const again = await callFn(boss.client, 'invite-parent', { email, display_name: 'Mona' });
   assert.equal(again.body.error?.code, 'conflict', 'an opened invitation is not sent again');
   assert.equal((await callFn(client, 'delete-kid', { kid_id: kidId })).status, 200);
+  assert.equal(await sql(`select count(*) from public.profiles where id = '${kidId}'`), '0');
+});
+
+Deno.test('an admin adds a kid to their own account, and the kid signs in', async () => {
+  const boss = await makeUser('admin', 'ownkidadmin');
+  await addTotp(boss.client);
+  const username = unique('adminown');
+  const request = {
+    first_name: 'Sara',
+    username,
+    school_year: 8,
+    consent_text_version: await consentVersion(boss),
+  };
+  const added = await callFn(boss.client, 'create-kid', request);
+  assert.equal(added.status, 200, JSON.stringify(added.body));
+  const kidId = String((added.body.data?.kid as { id: string }).id);
+  assert.equal(
+    await sql(
+      `select p.role || ' ' || (p.parent_id = '${boss.id}')::text || ' ' || p.school_year || ' ' ||
+         c.method || ' ' || (c.parent_id = '${boss.id}')::text || ' ' || (c.recorded_by is null)::text
+       from public.profiles p join public.consents c on c.kid_id = p.id where p.id = '${kidId}'`,
+    ),
+    'kid true 8 parent true true',
+  );
+
+  const code = await callFn(boss.client, 'device-code', { kid_id: kidId });
+  assert.equal(code.status, 200, JSON.stringify(code.body));
+  const kid = await kidCodeSignIn(String(code.body.data?.code), 'device-admin-e2e-00000002');
+  assert.equal(kid.answer.status, 200, JSON.stringify(kid.answer.body));
+  assert.equal(await strong(kid.client), true);
+
+  // A kid that is a parent's stays the parent's, for the service role too.
+  const { kidId: theirs } = await makeKid('staysput');
+  const moved = await admin.from('profiles').update({ parent_id: boss.id }).eq('id', theirs);
+  assert.equal(moved.error?.code, '23514');
+
+  assert.equal((await callFn(boss.client, 'delete-kid', { kid_id: kidId })).status, 200);
   assert.equal(await sql(`select count(*) from public.profiles where id = '${kidId}'`), '0');
 });
 
