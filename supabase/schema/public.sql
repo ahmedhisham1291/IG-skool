@@ -8976,7 +8976,7 @@ CREATE POLICY "profiles: own display name, adults" ON "public"."profiles" FOR UP
 
 
 
-CREATE POLICY "profiles: self, family, teacher, admin read" ON "public"."profiles" FOR SELECT TO "authenticated" USING ((("id" = ( SELECT "auth"."uid"() AS "uid")) OR ( SELECT "public"."is_parent_of"("profiles"."id") AS "is_parent_of") OR ( SELECT "public"."teaches_kid"("profiles"."id") AS "teaches_kid") OR ( SELECT "public"."is_admin"() AS "is_admin")));
+CREATE POLICY "profiles: self, family, teacher, admin read" ON "public"."profiles" FOR SELECT TO "authenticated" USING ((("id" = ( SELECT "auth"."uid"() AS "uid")) OR ("id" = ANY (( SELECT "public"."visible_kid_ids"() AS "visible_kid_ids")::"uuid"[])) OR ( SELECT "public"."is_admin"() AS "is_admin")));
 
 
 
