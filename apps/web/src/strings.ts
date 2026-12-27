@@ -361,6 +361,10 @@ export const strings = {
       `For safety you will be signed out in ${time}. Any unsaved changes on this page will be lost.`,
     stay: 'Stay signed in',
     signOut: 'Sign out now',
+    expiredTitle: 'This page is closed',
+    expiredBody:
+      'There was no activity for 30 minutes, so you are being signed out. Without a connection this finishes when you are back online.',
+    toSignIn: 'Go to sign in',
   },
 
   // The panel shell (features/panel).
@@ -1999,6 +2003,7 @@ export const strings = {
       'panel-loading': 'Panel, loading',
       'panel-error': 'Panel, error',
       'idle-warning': 'Idle warning',
+      'idle-expired': 'Idle limit reached, page hidden',
       security: 'Security, both second steps',
       'security-one': 'Security, one second step',
       'security-remove': 'Security, remove a second step',

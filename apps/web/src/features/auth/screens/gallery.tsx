@@ -21,7 +21,7 @@ import {
   mockStartTotp,
   mockVerify,
 } from '../api/mock-actions';
-import { IdleWarning } from '../components/idle-guard';
+import { IdleCover, IdleWarning } from '../components/idle-guard';
 import { type Method } from '../model/factors';
 import { type SecurityActions, SecurityScreen } from './security-screen';
 import { ConfirmLinkScreen } from './confirm-link-screen';
@@ -230,6 +230,12 @@ export const authGallery: GalleryEntry[] = [
     <>
       <GalleryPanelTable state="table" />
       <IdleWarning open remainingMs={84_000} warningMs={120_000} />
+    </>
+  )),
+  galleryEntry('idle-expired', () => (
+    <>
+      <GalleryPanelTable state="table" />
+      <IdleCover />
     </>
   )),
   galleryEntry('security', () => <GallerySecurity state="both" />),

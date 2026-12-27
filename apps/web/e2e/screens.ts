@@ -146,6 +146,7 @@ export const states: Shot[] = [
   { name: 'packs-problems', path: '/gallery/packs-problems' },
   { name: 'packs-pictures', path: '/gallery/packs-pictures' },
   { name: 'gallery-full', path: '/gallery', fullPage: true },
+  { name: 'idle-expired', path: '/gallery/idle-expired' },
   { name: 'content-empty', path: '/gallery/content-empty' },
   { name: 'security-one', path: '/gallery/security-one' },
   { name: 'security-remove', path: '/gallery/security-remove' },

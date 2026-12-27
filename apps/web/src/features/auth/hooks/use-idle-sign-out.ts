@@ -1,7 +1,8 @@
 'use client';
 
 // Watches for activity in every open tab of the panel. Two minutes before the 30-minute limit it
-// reports the "warning" phase; at the limit, "expired". While the user is active it pings the
+// reports the "warning" phase; at the limit, "expired", which nothing undoes: the page is then on its
+// way out (use-leave-when-idle.ts). While the user is active it pings the
 // server now and then, so the server's own idle check (the proxy) agrees with the page.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -19,13 +20,17 @@ export interface IdleOptions {
   warningMs: number;
   pingMs: number;
   onPing: () => void;
-  onExpire: () => void;
 }
 
-export function useIdleSignOut({ timeoutMs, warningMs, pingMs, onPing, onExpire }: IdleOptions) {
+export function useIdleSignOut({ timeoutMs, warningMs, pingMs, onPing }: IdleOptions) {
   const lastActivity = useRef(0);
   const lastPing = useRef(0);
   const expired = useRef(false);
+  // The page's own refresh brings a new function: it must not start the timer afresh.
+  const ping = useRef(onPing);
+  useEffect(() => {
+    ping.current = onPing;
+  });
   const [state, setState] = useState<{ phase: IdlePhase; remainingMs: number }>({
     phase: 'active',
     remainingMs: timeoutMs,
@@ -43,16 +48,17 @@ export function useIdleSignOut({ timeoutMs, warningMs, pingMs, onPing, onExpire 
       }
       if (at - lastPing.current >= pingMs) {
         lastPing.current = at;
-        onPing();
+        ping.current();
       }
     },
-    [onPing, pingMs],
+    [pingMs],
   );
 
   useEffect(() => {
     const now = Date.now();
     lastActivity.current = now;
     lastPing.current = now;
+    expired.current = false;
     let lastCounted = 0;
 
     function onActivity() {
@@ -64,6 +70,7 @@ export function useIdleSignOut({ timeoutMs, warningMs, pingMs, onPing, onExpire 
       if (phase === 'active') markActive(at, true);
     }
     function onStorage(event: StorageEvent) {
+      if (expired.current) return;
       if (event.key === STORAGE_KEY && event.newValue) markActive(Number(event.newValue), false);
     }
     function tick() {
@@ -74,10 +81,7 @@ export function useIdleSignOut({ timeoutMs, warningMs, pingMs, onPing, onExpire 
           ? prev
           : next,
       );
-      if (next.phase === 'expired' && !expired.current) {
-        expired.current = true;
-        onExpire();
-      }
+      if (next.phase === 'expired') expired.current = true;
     }
 
     for (const name of ACTIVITY_EVENTS)
@@ -90,8 +94,11 @@ export function useIdleSignOut({ timeoutMs, warningMs, pingMs, onPing, onExpire 
       window.removeEventListener('mousemove', onActivity);
       window.removeEventListener('storage', onStorage);
       window.clearInterval(timer);
+      // Next.js can keep a page it leaves and show it again later (cacheComponents): it then starts
+      // afresh, or it would sign out whoever is signed in by that time.
+      setState({ phase: 'active', remainingMs: timeoutMs });
     };
-  }, [markActive, onExpire, timeoutMs, warningMs]);
+  }, [markActive, timeoutMs, warningMs]);
 
   /** "Stay signed in": counts as activity even during the warning, and tells the server. */
   const stay = useCallback(() => {
