@@ -96,15 +96,14 @@ async function enterWith(own: AppSupabaseClient): Promise<void> {
 }
 
 /**
- * The code from the sign-up email, with the password the parent has just typed. Anybody can sign up
- * with somebody else's address, and Auth keeps the first password through every later sign-up until
- * the address is confirmed: so the password is set again here, before this phone is signed in
- * (docs/adr/0132).
+ * The code from the sign-up email, with the password the parent has just typed. The server ends
+ * every password typed before the address was confirmed, because anybody can sign up with somebody
+ * else's (docs/adr/0132): so the account gets its password here, before this phone is signed in.
  */
 export async function confirmSignUp(email: string, code: string, password: string): Promise<void> {
   const own = await prove('email', email, code);
   const { error } = await own.auth.updateUser({ password });
-  // Already this one: nobody else had signed up with the address.
+  // A second try after only the sign-out of the others failed.
   if (error && error.code !== 'same_password') throw toAuthError(error);
   await enterWith(own);
 }

@@ -30,7 +30,7 @@ create schema if not exists auth;
 create table if not exists auth.users (
   id uuid primary key default gen_random_uuid(),
   instance_id uuid, aud text, role text, email text, encrypted_password text, phone text,
-  email_confirmed_at timestamptz, last_sign_in_at timestamptz, banned_until timestamptz,
+  email_confirmed_at timestamptz, confirmation_sent_at timestamptz, last_sign_in_at timestamptz, banned_until timestamptz,
   invited_at timestamptz, email_change text, phone_change text, confirmation_token text, recovery_token text,
   email_change_token_new text,
   raw_app_meta_data jsonb default '{}'::jsonb, raw_user_meta_data jsonb default '{}'::jsonb,

@@ -23,6 +23,7 @@ import {
   parentSecondStep,
   PASSWORD,
   sendWhatsapp,
+  setOwnPassword,
   sql,
   strong,
   testEmail,
@@ -47,6 +48,7 @@ async function signUpParent(prefix: string) {
     type: 'email',
   });
   assert.equal(verified.error, null);
+  await setOwnPassword(client);
   assert.equal(await strong(client), false, 'a first-step session is weak');
   return { email, client };
 }

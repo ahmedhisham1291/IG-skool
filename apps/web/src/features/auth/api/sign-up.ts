@@ -65,10 +65,9 @@ export async function resendEmailCode(input: ResetRequestInput): Promise<AuthRes
 }
 
 /**
- * Makes the password the one of the person who has just proved the email. Anybody can sign up with
- * somebody else's address, and Auth keeps the first password through every later sign-up until the
- * address is confirmed: without this, the first person's would open the account (docs/adr/0132).
- * True when it is; every other session of the account has then ended.
+ * Gives the account the password of the person who has just proved the email. The server has ended
+ * every password typed before (end_sign_up_password()), because anybody can sign up with somebody
+ * else's address (docs/adr/0132). True when it is set and every other session has ended.
  */
 async function ownPassword(
   supabase: ServerSupabase,
@@ -77,12 +76,17 @@ async function ownPassword(
 ): Promise<boolean> {
   if (!password || !checkPassword(password, { email }).ok) return false;
   const { error } = await supabase.auth.updateUser({ password });
-  // Already this one: nobody else had signed up with the address.
+  // A second try after only the sign-out below failed.
   if (error && error.code !== 'same_password') {
     logger.error('The password of a new account was not set', { reason: error.code ?? 'unknown' });
     return false;
   }
-  await supabase.auth.signOut({ scope: 'others' });
+  const others = await supabase.auth.signOut({ scope: 'others' });
+  if (others.error) {
+    const reason = others.error.code ?? 'unknown';
+    logger.error('The other sessions of a new account did not end', { reason });
+    return false;
+  }
   return true;
 }
 

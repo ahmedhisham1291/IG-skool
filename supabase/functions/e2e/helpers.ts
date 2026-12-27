@@ -202,6 +202,17 @@ export async function addTotp(client: SupabaseClient): Promise<{ secret: string;
 }
 
 /**
+ * The apps' step right after the code of a sign-up (confirmSignUp on the phone, confirmEmailCode on
+ * the website): the confirmation has ended every password typed before it (docs/adr/0132).
+ */
+export async function setOwnPassword(client: SupabaseClient, password = PASSWORD): Promise<void> {
+  const set = await client.auth.updateUser({ password });
+  if (set.error) throw new Error(`updateUser: ${set.error.code}`);
+  const others = await client.auth.signOut({ scope: 'others' });
+  if (others.error) throw new Error(`signOut: ${others.error.code}`);
+}
+
+/**
  * The apps' last step of a parent's sign-in (docs/adr/0132): this session becomes the one session.
  * Staff have no such step, and a session that proved nothing yet is refused.
  */

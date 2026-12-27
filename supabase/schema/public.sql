@@ -1836,14 +1836,16 @@ CREATE OR REPLACE FUNCTION "public"."clear_password_lock"() RETURNS "trigger"
 begin
   delete from public.rate_limits r
   where r.key in ('auth-lock:password:' || new.id::text, 'auth-fail:password:' || new.id::text);
-  if coalesce(old.encrypted_password, '') <> ''
+  if coalesce(new.encrypted_password, '') <> '' and (
+    coalesce(old.encrypted_password, '') <> ''
     or exists (
       select 1 from public.whatsapp_steps w where w.user_id = new.id and w.verified_at is not null
     )
     or exists (
       select 1 from public.totp_steps t where t.user_id = new.id and t.confirmed_at is not null
     )
-  then
+    or exists (select 1 from public.parent_sessions ps where ps.parent_id = new.id)
+  ) then
     begin
       perform public.note_account_change(new.id, 'password_changed');
     exception when others then
@@ -2061,6 +2063,24 @@ $$;
 
 
 ALTER FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."end_sign_up_password"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  new.encrypted_password := '';
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."end_sign_up_password"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."end_sign_up_password"() IS 'A password set before the address was confirmed is nobody''s: it ends with the confirmation (docs/adr/0132).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_question" "uuid" DEFAULT NULL::"uuid") RETURNS boolean
@@ -8966,6 +8986,11 @@ GRANT ALL ON FUNCTION "public"."dispatch_notifications_if_due"() TO "service_rol
 
 REVOKE ALL ON FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."end_session"("p_user" "uuid", "p_session" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."end_sign_up_password"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."end_sign_up_password"() TO "service_role";
 
 
 

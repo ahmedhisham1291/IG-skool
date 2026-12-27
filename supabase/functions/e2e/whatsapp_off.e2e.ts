@@ -15,6 +15,7 @@ import {
   parentSecondStep,
   PASSWORD,
   sendWhatsapp,
+  setOwnPassword,
   sql,
   strong,
   testEmail,
@@ -52,6 +53,7 @@ Deno.test(
     assert.notEqual(early.error, null, 'an unconfirmed email does not sign in');
     const token = await emailCode(email, /confirmation code/i);
     assert.equal((await client.auth.verifyOtp({ email, token, type: 'email' })).error, null);
+    await setOwnPassword(client);
 
     assert.equal(await strong(client), false, 'not before the session is the one session');
     const state = await callFn(client, 'two-step-state', {});
@@ -117,25 +119,76 @@ Deno.test('at launch: a password planted before the owner signs up opens nothing
   const token = await newerCode(email, oldCode);
   assert.equal((await owner.auth.verifyOtp({ email, token, type: 'email' })).error, null);
 
-  // What Auth does by itself: it kept the first password. This is why the apps set it again.
+  // The server alone, before the apps have done anything: no password of a sign-up is left.
   const before = [await signsIn(planted), await signsIn(PASSWORD)];
   console.log(
     `before the apps' step: planted password ${before[0]}, owner's password ${before[1]}`,
   );
-  assert.deepEqual(before, [true, false], 'if Auth changes this, the step below can go');
-  const stranger = anonClient();
-  await stranger.auth.signInWithPassword({ email, password: planted, options });
+  assert.deepEqual(before, [false, false]);
+  assert.equal(
+    await sql(`select encrypted_password from auth.users where email = '${email}'`),
+    '',
+    'stored as for a kid: no password',
+  );
 
-  // The apps' step right after the code (confirmSignUp on the phone, confirmEmailCode on the web).
-  assert.equal((await owner.auth.updateUser({ password: PASSWORD })).error, null);
-  assert.equal((await owner.auth.signOut({ scope: 'others' })).error, null);
+  await setOwnPassword(owner);
   assert.equal((await claimSession(owner, 'app')).status, 200);
   assert.equal(await strong(owner), true);
-  assert.notEqual((await stranger.auth.refreshSession()).error, null, 'the stranger is out');
-  assert.equal((await claimSession(stranger, 'app')).body.error?.code, 'unauthenticated');
+  assert.equal(
+    await sql(
+      `select count(*) from public.notification_events e
+       join public.audit_log a on a.id = e.entity_id join auth.users u on u.id::text = a.entity_id
+       where e.kind = 'password_changed' and u.email = '${email}'`,
+    ),
+    '0',
+    'a new parent is not told that their password changed',
+  );
   const after = [await signsIn(planted), await signsIn(PASSWORD)];
   console.log(`after it: planted password ${after[0]}, owner's password ${after[1]}`);
   assert.deepEqual(after, [false, true]);
+});
+
+Deno.test(
+  'a sign-up confirmed by a direct call has no password; a reset gives it one',
+  async () => {
+    await parentSecondStep(false);
+    const email = testEmail('direct');
+    const options = { captchaToken };
+    const signsIn = async (password: string) =>
+      (await anonClient().auth.signInWithPassword({ email, password, options })).error === null;
+    const caller = anonClient();
+    assert.equal((await caller.auth.signUp({ email, password: PASSWORD, options })).error, null);
+    const token = await emailCode(email, /confirmation code/i);
+    // The public key and the code, and no step of an app after it.
+    assert.equal((await caller.auth.verifyOtp({ email, token, type: 'email' })).error, null);
+    assert.equal(await signsIn(PASSWORD), false, 'not even the password of the sign-up');
+    assert.equal(await signsIn(''), false, 'nor an empty one');
+
+    // "Forgot password" is the way in for a parent whose app did not finish.
+    const reset = anonClient();
+    assert.equal((await reset.auth.resetPasswordForEmail(email, options)).error, null);
+    const code = await emailCode(email, /password reset code/i);
+    const opened = await reset.auth.verifyOtp({ email, token: code, type: 'recovery' });
+    assert.equal(opened.error, null);
+    const chosen = 'Amber kite over the delta 2093!';
+    assert.equal((await reset.auth.updateUser({ password: chosen })).error, null);
+    assert.equal(await signsIn(chosen), true);
+    assert.equal(await signsIn(PASSWORD), false);
+  },
+);
+
+Deno.test('a reset on an address never confirmed ends a planted password too', async () => {
+  await parentSecondStep(false);
+  const email = testEmail('plantedreset');
+  const options = { captchaToken };
+  const planted = 'Typed by a stranger 9!';
+  await anonClient().auth.signUp({ email, password: planted, options });
+  const owner = anonClient();
+  assert.equal((await owner.auth.resetPasswordForEmail(email, options)).error, null);
+  const code = await emailCode(email, /password reset code/i);
+  assert.equal((await owner.auth.verifyOtp({ email, token: code, type: 'recovery' })).error, null);
+  const tried = await anonClient().auth.signInWithPassword({ email, password: planted, options });
+  assert.notEqual(tried.error, null, 'also before a new one is chosen');
 });
 
 Deno.test('one live session in total: the app, then the website, then the app', async () => {

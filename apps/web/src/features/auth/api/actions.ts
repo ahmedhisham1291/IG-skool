@@ -155,9 +155,11 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
   if (!parsed.success) return fail('weak_password');
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
-  // The password it has already is this person's from now on too: the others are signed out below.
+  // The same one again is a second try after only the sign-out below failed.
   if (error && error.code !== 'same_password') return fail(authFailureFrom(error));
-  await supabase.auth.signOut({ scope: 'others' });
+  // A password is only this person's own once every other session has ended.
+  const others = await supabase.auth.signOut({ scope: 'others' });
+  if (others.error) return fail(authFailureFrom(others.error));
 
   const access = await panelAccess(supabase);
   if (access?.strong) {

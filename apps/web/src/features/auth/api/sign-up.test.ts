@@ -27,7 +27,7 @@ const auth = {
   resend: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
   verifyOtp: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
   updateUser: vi.fn<(...args: unknown[]) => Promise<Answer>>(),
-  signOut: vi.fn(async () => ({ error: null })),
+  signOut: vi.fn<(...args: unknown[]) => Promise<{ error: { code: string } | null }>>(),
 };
 let role = 'parent';
 let hasSecondStep = false;
@@ -70,6 +70,7 @@ beforeEach(() => {
   for (const call of [auth.signUp, auth.resend]) call.mockResolvedValue({ data: {}, error: null });
   auth.verifyOtp.mockResolvedValue({ data: { user: { id: 'someone' } }, error: null });
   auth.updateUser.mockResolvedValue({ data: {}, error: null });
+  auth.signOut.mockResolvedValue({ error: null });
 });
 
 describe('signUp', () => {
@@ -203,10 +204,19 @@ describe('the code from the email', () => {
     await expect(confirmEmailCode(typed)).rejects.toThrow('redirect:/sign-in/setup');
     expect(auth.updateUser).toHaveBeenCalledWith({ password: phrase });
     expect(auth.signOut).toHaveBeenCalledWith({ scope: 'others' });
-    // Nobody else had signed up with the address: Auth says it is the same one.
+    // A second try after only the sign-out failed: Auth says it is the same one.
     const same = { code: 'same_password', status: 422 };
     auth.updateUser.mockResolvedValue({ data: {}, error: same });
     await expect(confirmEmailCode(typed)).rejects.toThrow('redirect:/sign-in/setup');
+  });
+
+  it('does not go on while another session of the account may live', async () => {
+    required = false;
+    auth.signOut.mockResolvedValue({ error: { code: 'unexpected_failure' } });
+    await expect(confirmEmailCode({ email, code: '123456', password: phrase })).rejects.toThrow(
+      'redirect:/set-password',
+    );
+    expect(callFunction).not.toHaveBeenCalled();
   });
 
   it('never goes on with a password that was not set: one is chosen first', async () => {
