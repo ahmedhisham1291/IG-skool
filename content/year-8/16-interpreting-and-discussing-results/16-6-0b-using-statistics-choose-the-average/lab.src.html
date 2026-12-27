@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Using statistics: choose the average lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Choose the average<small>Learner 8, Chapter 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>One list, three averages</h1>
+      <p class="intro">
+        Mode, median, mean: three answers from one list. Find all three, choose the best one, then
+        build your own secret lists.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="three" aria-selected="true">
+          <span class="n">Step 1</span>Three
+        </button>
+        <button class="tab" role="tab" data-tab="table" aria-selected="false">
+          <span class="n">Step 2</span>Table
+        </button>
+        <button class="tab" role="tab" data-tab="pick" aria-selected="false">
+          <span class="n">Step 3</span>Choose
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Build
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The numbers"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="three"><h2>Mode, median and mean</h2></div>
+          <div data-panel="table" hidden><h2>From a frequency table</h2></div>
+          <div data-panel="pick" hidden><h2>Which one is the best?</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Build the secret list</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Mode</b><span class="f">Comes most often. A list can have no mode</span></li>
+          <li><b>Median</b><span class="f">The middle value, in order</span></li>
+          <li>
+            <b>Mean</b
+            ><span class="f">Add up all the values, then divide by how many there are</span>
+          </li>
+          <li><b>One value far away</b><span class="f">Choose the median</span></li>
+          <li><b>Values close together</b><span class="f">The mean is a good choice</span></li>
+          <li>
+            <b>Frequency table</b><span class="f">Divide by the total of the frequencies</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story hadeer eslam aya -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          three: { v: [8, 3, 11, 5, 3], mode: 3, median: 5, total: 30, mean: 6 },
+          table: {
+            rows: [
+              [0, 2],
+              [1, 3],
+              [2, 4],
+              [3, 1],
+            ],
+            mode: 2,
+            total: 14,
+            n: 10,
+            mean: 1.4,
+          },
+          pick: {
+            shoes: [37, 38, 38, 38, 41],
+            money: [40, 45, 50, 55, 310],
+            times: [18, 19, 20, 21, 22],
+          },
+          practice: {
+            none: [14, 17, 19, 22],
+            cat: { was: [5, 6, 8, 9], now: 49, last: 12 },
+            table: {
+              rows: [
+                [1, 4],
+                [2, 3],
+                [3, 2],
+              ],
+              ans: 2,
+            },
+            advert: [10, 11, 12, 13, 54],
+          },
+          build: {
+            start: [2, 4, 6, 8, 10],
+            most: 12,
+            levels: [
+              { want: { median: 5 }, one: [2, 4, 5, 8, 10] },
+              { want: { median: 4, mean: 6 }, one: [2, 3, 4, 9, 12] },
+              { want: { mode: 3, median: 5, mean: 6 }, one: [3, 3, 5, 7, 12] },
+              { want: { mode: 0, median: 7, mean: 6 }, one: [2, 4, 7, 8, 9] },
+              { want: { mode: 9, median: 9, mean: 7 }, one: [3, 5, 9, 9, 9] },
+            ],
+          },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        function sorted(v) {
+          return v.slice().sort(function (x, y) {
+            return x - y;
+          });
+        }
+        function total(v) {
+          return v.reduce(function (s, x) {
+            return s + x;
+          }, 0);
+        }
+        function mean(v) {
+          return total(v) / v.length;
+        }
+        function median(v) {
+          var s = sorted(v);
+          var m = Math.floor(s.length / 2);
+          return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+        }
+        /** Every value that comes most often; empty when each one comes once. */
+        function modes(v) {
+          function n(x) {
+            return v.filter(function (y) {
+              return y === x;
+            }).length;
+          }
+          var top = Math.max.apply(null, v.map(n));
+          return top < 2
+            ? []
+            : sorted(v).filter(function (x, i, s) {
+                return n(x) === top && s.indexOf(x) === i;
+              });
+        }
+        /** The values of a frequency table, one by one. */
+        function flat(rows) {
+          var out = [];
+          rows.forEach(function (r) {
+            for (var i = 0; i < r[1]; i += 1) out.push(r[0]);
+          });
+          return out;
+        }
+        /** True when the list v has the averages of a level; mode 0 means: no mode. */
+        function hits(v, want, name) {
+          if (name === 'mode')
+            return want.mode ? String(modes(v)) === String(want.mode) : !modes(v).length;
+          return (name === 'median' ? median(v) : mean(v)) === want[name];
+        }
+        function solved(v, want) {
+          return Object.keys(want).every(function (k) {
+            return hits(v, want, k);
+          });
+        }
+        var P = DATA.practice;
+        var TH = DATA.three;
+        var TB = DATA.table;
+        var PK = DATA.pick;
+        var BD = DATA.build;
+        var ok = [
+          String(modes(TH.v)) === String(TH.mode) && median(TH.v) === TH.median,
+          total(TH.v) === TH.total && mean(TH.v) === TH.mean,
+          String(modes(flat(TB.rows))) === String(TB.mode),
+          total(flat(TB.rows)) === TB.total &&
+            flat(TB.rows).length === TB.n &&
+            mean(flat(TB.rows)) === TB.mean,
+          !modes(P.none).length,
+          median(flat(P.table.rows)) === P.table.ans,
+          BD.levels.every(function (l) {
+            return solved(l.one, l.want) && !solved(BD.start, l.want);
+          }),
+        ];
+        if (!Kit.check('Choose the average lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['three', 'table', 'pick'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'three', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        var GOLD = '#e8b33f';
+        var MINT = '#5fc79b';
+        var RED = '#b23434';
+        var GREEN = '#0e7a5b';
+        /* The reward: a cake; one more candle for every finished task. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h =
+            '<path d="M12 90 H88" stroke="#0f2542" stroke-width="3" stroke-linecap="round"/><rect x="18" y="56" width="64" height="32" rx="5" fill="#f0d48f" stroke="#0f2542" stroke-width="1.6"/><path d="M18 70 H82" stroke="#d2584a" stroke-width="5"/>';
+          for (var i = 0; i < done; i += 1) {
+            var x = 24 + i * 8.7;
+            h +=
+              '<path d="M' +
+              x +
+              ' 56 V38" stroke="#3e8fc7" stroke-width="3.5"/><ellipse cx="' +
+              x +
+              '" cy="32" rx="2.8" ry="4.6" fill="#f2a33c" stroke="#0f2542" stroke-width="0.8"/>';
+          }
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. Light the candles!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /* ---- Towers: every coin is one point ---- */
+        /** A tower of n coins, its bottom middle at x, y; the coin from `mint` up is green. */
+        function tower(x, y, n, w, h, fill) {
+          var out = '';
+          for (var i = 0; i < n; i += 1)
+            out +=
+              '<rect x="' +
+              (x - w / 2) +
+              '" y="' +
+              (y - (i + 1) * h) +
+              '" width="' +
+              w +
+              '" height="' +
+              h +
+              '" rx="' +
+              h * 0.4 +
+              '" fill="' +
+              (fill || GOLD) +
+              '" stroke="#0f2542" stroke-width="1.5"/>';
+          return out;
+        }
+        function title(s, col) {
+          return text(180, 28, s, { size: 18, fill: col || '#51607a' });
+        }
+        function ground(y) {
+          return path('M14 ' + y + ' H346', INK, 2.5);
+        }
+
+        /* ---- Number cards ---- */
+        function numCard(x, y, n, fill) {
+          return (
+            '<rect class="ring" x="' +
+            (x - 31) +
+            '" y="' +
+            (y - 31) +
+            '" width="62" height="62" rx="12" fill="' +
+            (fill || '#fffdf5') +
+            '" stroke="#0f2542" stroke-width="2"/>' +
+            text(x, y + 10, n, { size: 28 })
+          );
+        }
+        /** A row of five cards at y. */
+        function row(v, y, fill) {
+          return v
+            .map(function (n, i) {
+              return numCard(40 + i * 70, y, n, fill && fill(n, i));
+            })
+            .join('');
+        }
+        function listTable(x, rows, names, mark) {
+          var h =
+            '<rect x="' +
+            x +
+            '" y="40" width="210" height="38" rx="8" fill="#eef2f7"/>' +
+            text(x + 52, 65, names[0], { size: 17, fill: '#51607a' }) +
+            text(x + 152, 65, names[1], { size: 17, fill: '#51607a' });
+          rows.forEach(function (r, i) {
+            var y = 104 + i * 42;
+            if (mark === i)
+              h +=
+                '<rect x="' +
+                x +
+                '" y="' +
+                (y - 27) +
+                '" width="210" height="38" rx="8" fill="#cdeedd"/>';
+            h +=
+              text(x + 52, y, r[0], { size: 23 }) +
+              text(x + 152, y, r[1], { size: 23 }) +
+              path('M' + x + ' ' + (y + 13) + ' h210', '#dce2ea', 1.5);
+          });
+          return h;
+        }
+
+        /* ================= Step 1: put in order, then three averages ================= */
+        var ORD = sorted(TH.v);
+        var ASK = [
+          {
+            before: 'Mode:',
+            label: 'The mode',
+            ans: TH.mode,
+            good: 'Yes. The 3 comes twice, so the mode is 3.',
+            bad: function (n) {
+              return n === 2
+                ? '2 is how many times it comes. Which number is it?'
+                : 'The mode comes most often.';
+            },
+          },
+          {
+            before: 'Median:',
+            label: 'The median',
+            ans: TH.median,
+            good: 'Yes. Two values before the 5, and two after it.',
+            bad: function (n) {
+              return n === 11
+                ? 'That was the middle of the mixed list. Use the row in order.'
+                : 'Five values in order: take the third one.';
+            },
+          },
+          {
+            before: 'Mean:',
+            label: 'The mean',
+            ans: TH.mean,
+            good: 'Yes. 30 ÷ 5 = 6.',
+            bad: function (n) {
+              return n === 30
+                ? '30 is the total. Now divide by how many there are.'
+                : 'Add up all five, then divide by 5.';
+            },
+          },
+        ];
+        function drawThree() {
+          var st = S.cur;
+          var full = st.got.length === TH.v.length;
+          var h = title(full ? 'In order' : 'Tap the cards, the smallest first');
+          if (!full) {
+            TH.v.forEach(function (n, i) {
+              if (st.got.indexOf(i) === -1)
+                h +=
+                  '<g' +
+                  Kit.piece('num', i, 'Card ' + n) +
+                  '>' +
+                  numCard(40 + i * 70, 92, n) +
+                  '</g>';
+            });
+            h += path('M14 230 H346', '#dce2ea', 2);
+          }
+          st.got.forEach(function (k, i) {
+            var n = TH.v[k];
+            var hot = full && ((st.q === 1 && n === TH.mode) || (st.q === 2 && i === 2));
+            h += numCard(40 + i * 70, full ? 92 : 188, n, hot ? '#cdeedd' : '');
+          });
+          if (full)
+            ['mode', 'median', 'mean'].forEach(function (name, i) {
+              h +=
+                text(100, 172 + i * 42, name, { size: 23, anchor: 'start' }) +
+                text(240, 172 + i * 42, st.q > i ? ASK[i].ans : '?', {
+                  size: 26,
+                  fill: st.q > i ? GREEN : RED,
+                });
+            });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'One list: 3, 5 and 6' }
+              : full
+                ? ['Which comes most often?', 'Which is in the middle?', 'Add up, then divide'][
+                    st.q
+                  ]
+                : 'Put them in order',
+          );
+          $('hintline').textContent = '';
+        }
+        function takeNum(i) {
+          var st = S.cur;
+          if (st.got.indexOf(i) > -1) return undefined;
+          var left = TH.v.filter(function (n, k) {
+            return st.got.indexOf(k) === -1;
+          });
+          if (TH.v[i] !== Math.min.apply(null, left))
+            return feedback('There is a smaller one than ' + TH.v[i] + '.', 'bad');
+          st.got.push(i);
+          feedback(TH.v[i] + '.', 'good');
+          if (st.got.length === TH.v.length) {
+            feedback('In order: ' + ORD.join(', ') + '.', 'good');
+            say('hadeer', 'happy', 'Now the list can talk. Ask for all three averages!');
+          }
+          drawThree();
+          return threeAct();
+        }
+        function threeAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('table');
+          $('act').textContent = '';
+          if (st.got.length < TH.v.length) return undefined;
+          var c = ASK[st.q];
+          $('act').appendChild(
+            Story.pad({
+              before: c.before,
+              after: '',
+              label: c.label,
+              go: 'Check',
+              enter: function (n) {
+                if (n !== c.ans) return feedback(c.bad(n), 'bad');
+                st.q += 1;
+                feedback(c.good, 'good');
+                if (st.q === 3) {
+                  st.finished = true;
+                  markDone();
+                  say('eslam', 'wow', 'Three averages, and all of them are right!');
+                }
+                drawThree();
+                return threeAct();
+              },
+            }),
+          );
+          return undefined;
+        }
+
+        /* ================= Step 2: a frequency table ================= */
+        var ASKT = [
+          {
+            q: 'How many goals is the mode?',
+            before: 'Mode:',
+            after: 'goals',
+            ans: TB.mode,
+            good: 'Yes. 4 matches is the largest frequency, and they had 2 goals.',
+            bad: function (n) {
+              return n === 4
+                ? '4 is how many matches. How many goals did they have?'
+                : 'Find the largest frequency, then look to its left.';
+            },
+          },
+          {
+            q: 'How many goals in all?',
+            before: 'Total:',
+            after: 'goals',
+            ans: TB.total,
+            good: 'Yes: 0 + 3 + 8 + 3 = 14.',
+            bad: function (n) {
+              return n === 6
+                ? 'Do not only add 0, 1, 2 and 3. Two goals came in 4 matches!'
+                : 'Goals × frequency in every row, then add.';
+            },
+          },
+          {
+            q: 'Divide 14 by what?',
+            before: '14 ÷',
+            after: '',
+            ans: TB.n,
+            good: 'Yes. 10 matches: 14 ÷ 10 = 1.4 goals.',
+            bad: function (n) {
+              return n === 4
+                ? '4 is the number of rows. How many matches are there?'
+                : 'Add the frequencies: 2 + 3 + 4 + 1.';
+            },
+          },
+        ];
+        function drawTable() {
+          var st = S.cur;
+          var h =
+            title('Hadeer’s team this year') +
+            listTable(st.q ? 14 : 75, TB.rows, ['goals', 'matches'], st.q === 1 ? 2 : -1);
+          if (st.q > 0) {
+            h += text(290, 65, 'goals × m.', { size: 16, fill: '#51607a' });
+            TB.rows.forEach(function (r, i) {
+              h += text(290, 104 + i * 42, st.q > 1 ? r[0] * r[1] : '?', {
+                size: 23,
+                fill: st.q > 1 ? GREEN : RED,
+              });
+            });
+          }
+          h += text(
+            180,
+            284,
+            st.q > 2 ? '14 goals ÷ 10 matches' : st.q > 1 ? '14 goals in all' : '',
+            { size: 20, fill: '#8a6a24' },
+          );
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished ? { cls: 'rel-ok', t: 'Mode 2, mean 1.4 goals' } : ASKT[st.q].q,
+          );
+          $('hintline').textContent = '';
+        }
+        function tableAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('pick');
+          var c = ASKT[st.q];
+          $('act').textContent = '';
+          $('act').appendChild(
+            Story.pad({
+              before: c.before,
+              after: c.after,
+              label: c.q,
+              go: 'Check',
+              enter: function (n) {
+                if (n !== c.ans) return feedback(c.bad(n), 'bad');
+                st.q += 1;
+                feedback(c.good, 'good');
+                if (st.q === 3) {
+                  st.finished = true;
+                  markDone();
+                  say('aya', 'happy', 'Nobody can score 1.4 goals in a match. But the mean can!');
+                }
+                drawTable();
+                return tableAct();
+              },
+            }),
+          );
+          return undefined;
+        }
+
+        /* ================= Step 3: three jobs, three averages ================= */
+        var JOBS = [
+          {
+            t: 'Shoes sold today',
+            u: 'sizes',
+            v: PK.shoes,
+            ans: 'mode',
+            q: 'Which size to buy more of?',
+            bad: 'The shop needs a size that people really buy, most often.',
+            good: 'Yes, the mode: size 38. You cannot buy a mean shoe!',
+          },
+          {
+            t: 'Pocket money',
+            u: 'pounds a week',
+            v: PK.money,
+            ans: 'median',
+            q: 'What is normal here?',
+            bad: 'Look at the 310. It pulls the mean up to 100, and no number comes twice.',
+            good: 'Yes, the median: 50. The 310 cannot pull it.',
+          },
+          {
+            t: 'Swimming times',
+            u: 'seconds',
+            v: PK.times,
+            ans: 'mean',
+            q: 'Close together. Use every value!',
+            bad: 'All the times are close, and we want to use every one of them.',
+            good: 'Yes, the mean: 100 ÷ 5 = 20. It uses every value.',
+          },
+        ];
+        function drawJobs() {
+          var st = S.cur;
+          var j = JOBS[Math.min(st.q, 2)];
+          paint(
+            title(st.finished ? 'Three jobs, three averages' : j.t) +
+              (st.finished
+                ? JOBS.map(function (k, i) {
+                    return (
+                      text(40, 100 + i * 60, k.t, { size: 21, anchor: 'start' }) +
+                      text(320, 100 + i * 60, k.ans, { size: 23, anchor: 'end', fill: GREEN })
+                    );
+                  }).join('')
+                : row(j.v, 130, function (n) {
+                    return n === 310 ? '#f6b8b0' : '';
+                  }) +
+                  text(180, 200, j.u, { size: 18, fill: '#51607a' }) +
+                  text(180, 262, st.q + 1 + ' of 3', { size: 17, fill: '#8a6a24' })),
+          );
+          Kit.show($('eq'), st.finished ? { cls: 'rel-ok', t: 'Every average has its job' } : j.q);
+          $('hintline').textContent = '';
+        }
+        function jobsAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          var j = JOBS[st.q];
+          $('act').textContent = '';
+          $('act').appendChild(
+            chips(
+              j.q,
+              [
+                ['mode', 'Mode'],
+                ['median', 'Median'],
+                ['mean', 'Mean'],
+              ],
+              function (v) {
+                if (v !== j.ans) return feedback(j.bad, 'bad');
+                st.q += 1;
+                feedback(j.good, 'good');
+                if (st.q === 3) {
+                  st.finished = true;
+                  markDone();
+                  say('hadeer', 'happy', 'So first look at the numbers, then choose.');
+                }
+                drawJobs();
+                return jobsAct();
+              },
+            ),
+          );
+          return undefined;
+        }
+
+        /* ================= Practice ================= */
+        var CHALLENGE = [
+          {
+            goal: 'What is the mode of this list?',
+            hello: ['eslam', 'think', 'I look and look, but I cannot find the mode.'],
+            draw: function () {
+              return (
+                title('Four bus numbers') +
+                P.none
+                  .map(function (n, i) {
+                    return numCard(66 + i * 76, 140, n);
+                  })
+                  .join('')
+              );
+            },
+            chips: [
+              ['zero', 'The mode is 0'],
+              ['none', 'There is no mode'],
+              ['last', 'The mode is 22'],
+            ],
+            ans: 'none',
+            wrong: function (v) {
+              return v === 'zero'
+                ? '0 is a number, and it is not in the list.'
+                : '22 is the largest. Does it come most often?';
+            },
+            right: 'Yes. Each value comes once, so this list has no mode.',
+            hint: 'Does any number come twice?',
+          },
+          {
+            goal: 'A friend stopped to play with a cat. Which average changes?',
+            hello: [
+              'aya',
+              'happy',
+              'Minutes to school. Today the last friend met a cat, so his 12 became 49!',
+            ],
+            draw: function (st) {
+              return (
+                title('Minutes to school') +
+                row(P.cat.was.concat(P.cat.now), 110, function (n, i) {
+                  return n === P.cat.now ? '#f6b8b0' : st.finished && i === 2 ? '#cdeedd' : '';
+                }) +
+                (st.finished
+                  ? text(180, 200, 'median: 8, and still 8', { size: 21, fill: GREEN }) +
+                    text(180, 240, 'mean: 8, and now 15.4', { size: 21, fill: RED })
+                  : text(320, 172, 'was 12', { size: 17, fill: RED }))
+              );
+            },
+            chips: [
+              ['median', 'Only the median'],
+              ['mean', 'Only the mean'],
+              ['both', 'Both'],
+            ],
+            ans: 'mean',
+            wrong: function () {
+              return 'Look at the middle card. Is it still 8?';
+            },
+            right: 'Yes. The middle stays 8, but the total jumps, and so does the mean.',
+            hint: 'Cover the last card with your finger. Did the middle move?',
+          },
+          {
+            goal: 'Find the median number of pets.',
+            hello: [
+              'hadeer',
+              'happy',
+              'Nine families and their pets. The families stand in order in the table.',
+            ],
+            draw: function (st) {
+              return (
+                title('Pets in nine families') +
+                listTable(75, P.table.rows, ['pets', 'families'], st.finished ? 1 : -1) +
+                (st.finished ? text(180, 262, '1 1 1 1 2 2 2 3 3', { size: 23, fill: GREEN }) : '')
+              );
+            },
+            pad: { before: 'Median:', after: 'pets', label: 'The median', ans: P.table.ans },
+            wrong: function (n) {
+              return n === 3
+                ? '3 is how many families have 2 pets, or the most pets. Count to the 5th family.'
+                : 'Nine families, so the 5th is in the middle. The first four have 1 pet.';
+            },
+            right: 'the 5th of nine families has 2 pets',
+            hint: 'Write them all: 1, 1, 1, 1, 2 …',
+          },
+          {
+            goal: 'What is wrong with this advert?',
+            hello: [
+              'eslam',
+              'happy',
+              'Look, an advert! 20 toys in every box, on average. Let us buy one!',
+            ],
+            draw: function () {
+              return (
+                title('Toys in five boxes') +
+                row(P.advert, 100, function (n) {
+                  return n === 54 ? '#f6b8b0' : '';
+                }) +
+                '<rect x="50" y="170" width="260" height="76" rx="14" fill="#fbf4e6" stroke="#8a6a24" stroke-width="2"/>' +
+                text(180, 202, 'On average 20 toys', { size: 23 }) +
+                text(180, 232, 'in every box!', { size: 20 })
+              );
+            },
+            chips: [
+              ['pull', 'The 54 pulls the mean up'],
+              ['sum', 'They added it up wrong'],
+              ['fine', 'Nothing: most have 20'],
+            ],
+            ans: 'pull',
+            wrong: function (v) {
+              return v === 'sum'
+                ? 'The total is 100, and 100 ÷ 5 = 20. The sum is right.'
+                : 'Four of the five boxes have 13 toys or less.';
+            },
+            right: 'Yes. The mean is 20, but a normal box has about 12: the median.',
+            hint: 'How many boxes have 20 or more?',
+          },
+        ];
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          S.cur.finished = true;
+          markDone();
+          say(
+            ['eslam', 'aya', 'hadeer', 'eslam'][S.pi],
+            'happy',
+            [
+              'So I was not blind. No mode! Next one?',
+              'It was a very nice cat. Next one?',
+              'Two pets in the middle. Next one?',
+              'I will count the toys first. Now build your own lists!',
+            ][S.pi],
+          );
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            S.pi < 3
+              ? button('Next challenge', 'primary wide', function () {
+                  S.pi += 1;
+                  load();
+                })
+              : button('Build a list', 'primary wide', function () {
+                  open('free');
+                }),
+          );
+          drawPractice();
+        }
+        function practiceAct() {
+          var st = S.cur;
+          var c = CHALLENGE[S.pi];
+          $('act').textContent = '';
+          if (st.finished) return finishPractice();
+          function answer(v, ans, text) {
+            if (v !== ans) return feedback(c.wrong(v), 'bad');
+            feedback(text, 'good');
+            return finishPractice();
+          }
+          $('act').appendChild(
+            c.pad
+              ? Story.pad({
+                  before: c.pad.before,
+                  after: c.pad.after,
+                  label: c.pad.label,
+                  go: 'Check',
+                  enter: function (n) {
+                    if (n === c.pad.ans) st.lines = [{ row: c.right }];
+                    return answer(n, c.pad.ans, 'Yes: ' + c.right + '.');
+                  },
+                })
+              : chips(c.goal, c.chips, function (v) {
+                  return answer(v, c.ans, c.right);
+                }),
+          );
+          return undefined;
+        }
+
+        /* ================= Your turn: build a list with the averages of the level ================= */
+        var UNIT = 13.5;
+        var FLOOR = 206;
+        function show(x) {
+          return Math.round(x * 10) / 10;
+        }
+        function wantText(k, want) {
+          return k + ' ' + (k === 'mode' && !want.mode ? 'none' : want[k]);
+        }
+        function drawFree() {
+          var st = S.cur;
+          var want = BD.levels[st.l].want;
+          var h = path('M14 ' + FLOOR + ' H346', INK, 2.5);
+          st.v.forEach(function (n, i) {
+            var x = 40 + i * 70;
+            var body =
+              tower(x, FLOOR, n, 48, UNIT, st.won ? MINT : GOLD) +
+              text(x, FLOOR + 24, n, { size: 21 });
+            h += st.won
+              ? body
+              : '<g' +
+                Kit.piece(
+                  'bar',
+                  i,
+                  'Tower ' + (i + 1) + ': ' + n + '. Drag up or down, or tap to add 1.',
+                ) +
+                '><rect class="ring" x="' +
+                (x - 33) +
+                '" y="36" width="66" height="' +
+                (FLOOR - 4) +
+                '" rx="10" fill="#f5f7fa" stroke="#c9a35b" stroke-dasharray="4 5"/>' +
+                body +
+                '</g>';
+          });
+          h += title(
+            Object.keys(want)
+              .map(function (k) {
+                return wantText(k, want);
+              })
+              .join(', '),
+            '#8a6a24',
+          );
+          ['mode', 'median', 'mean'].forEach(function (k, i) {
+            var now =
+              k === 'mode'
+                ? modes(st.v).join(' and ') || 'none'
+                : show(k === 'mean' ? mean(st.v) : median(st.v));
+            var good = want[k] !== undefined && hits(st.v, want, k);
+            h +=
+              text(66 + i * 114, 262, k, { size: 17, fill: '#51607a' }) +
+              text(66 + i * 114, 288, now, {
+                size: 23,
+                fill: good ? GREEN : want[k] === undefined ? '#9fb0c6' : RED,
+              });
+          });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: 'All five secret lists!' }
+              : st.won
+                ? { cls: 'rel-ok', t: 'List ' + (st.l + 1) + ' is open!' }
+                : 'Secret list ' + (st.l + 1) + ' of ' + BD.levels.length,
+          );
+          $('hintline').textContent = st.won
+            ? ''
+            : 'Change the towers until every number you want is green.';
+        }
+        function setBar(i, n, drop) {
+          var st = S.cur;
+          if (st.won) return;
+          st.v[i] = Math.max(1, Math.min(BD.most, n));
+          if (drop && solved(st.v, BD.levels[st.l].want)) {
+            st.won = true;
+            st.over = st.l === BD.levels.length - 1;
+            feedback('Yes! ' + sorted(st.v).join(', ') + '.', 'good');
+            if (st.over)
+              say(
+                'aya',
+                'happy',
+                'Five lists! Your friend can find five other ones. Compare them!',
+              );
+            else
+              say(
+                ['hadeer', 'eslam', 'aya', 'hadeer'][st.l],
+                'wow',
+                [
+                  'Open! There are many ways to do it.',
+                  'Two at the same time. You are good.',
+                  'All three! That was a hard one.',
+                  'No mode at all. Sneaky!',
+                ][st.l],
+              );
+          }
+          drawFree();
+          freeAct();
+        }
+        function freeAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (!st.won) return;
+          act.appendChild(
+            st.over
+              ? button('Play again', 'primary wide', again)
+              : button('Next list', 'primary wide', function () {
+                  st.l += 1;
+                  st.won = false;
+                  st.v = BD.start.slice();
+                  feedback('', '');
+                  drawFree();
+                  freeAct();
+                }),
+          );
+        }
+
+        /* ================= Steps ================= */
+        var GOALS = {
+          three: 'Put the list in order, then find all three averages.',
+          table: 'Find the mode and the mean of ten matches.',
+          pick: 'Choose the best average for three jobs.',
+          free: 'Open five secret lists.',
+        };
+        var HELLO = {
+          three: [
+            'aya',
+            'happy',
+            'Five friends, five numbers of books. What a mess! Put them in order first.',
+          ],
+          table: [
+            'hadeer',
+            'happy',
+            'Ten matches, all in one small table. In 4 matches we scored 2 goals.',
+          ],
+          pick: ['eslam', 'think', 'Three averages. How do I know which one to take?'],
+          free: ['eslam', 'happy', 'Each list is locked. Make the right averages and it opens!'],
+        };
+        var FRESH = {
+          three: function () {
+            return { got: [], q: 0, finished: false };
+          },
+          table: function () {
+            return { q: 0, finished: false };
+          },
+          pick: function () {
+            return { q: 0, finished: false };
+          },
+          practice: function () {
+            return { lines: [], finished: false };
+          },
+          free: function () {
+            return { l: 0, v: BD.start.slice(), won: false, over: false };
+          },
+        };
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
+          say(hello[0], hello[1], hello[2]);
+          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
+          showReward();
+          drawPick();
+          if (S.tab === 'three') {
+            drawThree();
+            threeAct();
+          } else if (S.tab === 'table') {
+            drawTable();
+            tableAct();
+          } else if (S.tab === 'pick') {
+            drawJobs();
+            jobsAct();
+          } else if (S.tab === 'practice') {
+            drawPractice();
+            practiceAct();
+          } else {
+            drawFree();
+            freeAct();
+          }
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          say(
+            'hadeer',
+            'think',
+            S.tab === 'practice'
+              ? CHALLENGE[S.pi].hint
+              : {
+                  three:
+                    S.cur.got && S.cur.got.length < 5
+                      ? 'Which card is the smallest one left?'
+                      : [
+                          'Which number comes twice?',
+                          'Count two from each end.',
+                          '3 + 3 + 5 + 8 + 11, then share by 5.',
+                          'All done!',
+                        ][S.cur.q],
+                  table: [
+                    'The largest frequency is 4.',
+                    '1 × 3, then 2 × 4, then 3 × 1.',
+                    'How many matches in all?',
+                    'All done!',
+                  ][S.cur.q],
+                  pick: 'Is one value far away? Does one value come often? Or are they all close?',
+                  free: 'Set the middle tower first. For the mean, the total must be 5 times the mean.',
+                }[S.tab],
+          );
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'num', {
+          tap: function (id) {
+            takeNum(Number(id));
+          },
+          drop: function () {},
+        });
+        function heightAt(p) {
+          return Math.round((FLOOR - p.y) / UNIT);
+        }
+        Kit.pieces(svg, 'bar', {
+          tap: function (id) {
+            var i = Number(id);
+            setBar(i, S.cur.v[i] >= BD.most ? 1 : S.cur.v[i] + 1, true);
+          },
+          move: function (p, id) {
+            setBar(Number(id), heightAt(p), false);
+          },
+          drop: function (p, id) {
+            setBar(Number(id), heightAt(p), true);
+          },
+          cancel: function () {
+            drawFree();
+          },
+        });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open('three');
+        });
+        open('three');
+      })();
+    </script>
+  </body>
+</html>
