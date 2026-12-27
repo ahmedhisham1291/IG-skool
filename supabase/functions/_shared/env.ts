@@ -236,11 +236,19 @@ function platformSecretKey(value: string | undefined): string | undefined {
 /**
  * AUTH_FORWARDING_KEY (a name the owner can set: Supabase refuses secrets named SUPABASE_*), or
  * else the platform's default secret key, when it is a secret API key; Auth refuses forwarding
- * with any other key.
+ * with any other key. Without one every sign-in our functions make counts under one address at
+ * Auth (30 in 5 minutes for all kids together), so a hosted project says so at start-up.
  */
-function forwardingKey(raw: Record<string, string | undefined>, warnings: string[]): string | null {
+function forwardingKey(
+  raw: Record<string, string | undefined>,
+  supabaseUrl: string,
+  warnings: string[],
+): string | null {
   const key = presentValue(raw.AUTH_FORWARDING_KEY) ?? platformSecretKey(raw.SUPABASE_SECRET_KEYS);
-  if (!key) return null;
+  if (!key) {
+    if (!isLocalStack(supabaseUrl)) warnings.push('env.no_auth_forwarding_key');
+    return null;
+  }
   if (key.startsWith('sb_secret_')) return key;
   warnings.push('env.secret_key_not_a_secret_key');
   return null;
@@ -278,7 +286,7 @@ export function parseEnv(raw: Record<string, string | undefined>): FunctionsEnv 
     supabaseUrl: result.data.SUPABASE_URL,
     anonKey: result.data.SUPABASE_ANON_KEY,
     serviceRoleKey: result.data.SUPABASE_SERVICE_ROLE_KEY,
-    authForwardingKey: forwardingKey(raw, warnings),
+    authForwardingKey: forwardingKey(raw, result.data.SUPABASE_URL, warnings),
     twilio,
     twilioResetServiceSid,
     resend,
