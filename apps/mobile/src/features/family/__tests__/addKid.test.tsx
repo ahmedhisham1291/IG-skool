@@ -72,6 +72,18 @@ describe('AddKidScreen', () => {
     expect(box.props.accessibilityState).toEqual({ checked: false });
   });
 
+  it('says the family is full, not that something changed, when there is no place left', async () => {
+    fetchConsent.mockResolvedValue(sampleConsent);
+    create.mockRejectedValue(new AppError('conflict'));
+    await render(<AddKidScreen />, { wrapper });
+    await acceptAndSubmit();
+    expect(await screen.findByText(/Code: GE-103/)).toBeTruthy();
+    expect(
+      screen.getByText('Your account already has the most children it can have.'),
+    ).toBeTruthy();
+    expect(screen.queryByText(strings.errors.conflict)).toBeNull();
+  });
+
   it('adds no child while the consent cannot be read', async () => {
     fetchConsent.mockRejectedValue(new AppError('network'));
     await render(<AddKidScreen />, { wrapper });

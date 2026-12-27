@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { logger } from '@/lib/logger';
 import { strings } from '@/strings';
 import { CaptchaView } from '../components/CaptchaView';
-import { PASS_TIMEOUT_MS, useCaptcha } from '../hooks/useCaptcha';
+import { PASS_TIMEOUT_MS, TAP_TIMEOUT_MS, useCaptcha } from '../hooks/useCaptcha';
 import { captchaConfig } from '../model/captcha';
 
 const config = captchaConfig('https://panel.example.com', '1x00000000000000000000AA');
@@ -80,6 +80,11 @@ describe('CaptchaView', () => {
         await jest.advanceTimersByTimeAsync(ms);
       });
     const fail = () => act(async () => web()!.props.onError({ nativeEvent: {} }));
+    const say = (type: string) =>
+      act(() => {
+        const data = JSON.stringify({ source: 'igs-captcha', type });
+        web()!.props.onMessage({ nativeEvent: { url: config!.pageUrl, data } });
+      });
     const pass = () =>
       act(() => {
         const data = '{"source":"igs-captcha","type":"token","token":"a pass"}';
@@ -161,6 +166,36 @@ describe('CaptchaView', () => {
       expect(screen.getByText(/RC-201-/)).toBeTruthy();
       await fireEvent.press(screen.getByRole('button', { name: strings.auth.captcha.retry }));
       expect(web()).toBeTruthy();
+      await wait(PASS_TIMEOUT_MS);
+      expect(web()).toBeNull();
+    });
+
+    it('gives the person time once Cloudflare asks for a tap (M-1)', async () => {
+      const run = jest.fn();
+      await act(() => state!.withPass(run));
+      await say('interactive');
+      await wait(PASS_TIMEOUT_MS * 2);
+      expect(web()).toBeTruthy();
+      expect(state!.round).toBe(0);
+      expect(state!.waiting).toBe(true);
+      await pass();
+      expect(run.mock.calls).toEqual([['a pass']]);
+    });
+
+    it('still ends in Retry when the tap never comes, told by Cloudflare or not', async () => {
+      for (let i = 0; i < 4 && web(); i++) {
+        await say('interactive');
+        await wait(PASS_TIMEOUT_MS * 2);
+        await say('expired');
+        await wait(15_000);
+      }
+      expect(web()).toBeNull();
+      await fireEvent.press(screen.getByRole('button', { name: strings.auth.captcha.retry }));
+      await say('interactive');
+      await wait(TAP_TIMEOUT_MS);
+      expect(web()).toBeNull();
+      // The next widget starts with the short time again.
+      await fireEvent.press(screen.getByRole('button', { name: strings.auth.captcha.retry }));
       await wait(PASS_TIMEOUT_MS);
       expect(web()).toBeNull();
     });

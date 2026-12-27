@@ -1,5 +1,5 @@
 // Pure numbers and words for the family home and the kid page, from the W13 rows.
-import type { KidSummaryRow } from '@ig-skool/shared';
+import { MAX_KIDS_PER_FAMILY, type KidSummaryRow } from '@ig-skool/shared';
 import { formatDay } from '@/lib/format';
 import { strings } from '@/strings';
 
@@ -23,6 +23,11 @@ export function familyTotals(rows: KidSummaryRow[]): FamilyTotals {
       rows.flatMap((row) => (row.avg_best_exam_pct === null ? [] : [row.avg_best_exam_pct])),
     ),
   };
+}
+
+/** No child can be added; the server checks its own limit again. */
+export function isFamilyFull(rows: KidSummaryRow[]): boolean {
+  return rows.length >= MAX_KIDS_PER_FAMILY;
 }
 
 /** The name a parent sees: the first name, or the username when it is missing. */

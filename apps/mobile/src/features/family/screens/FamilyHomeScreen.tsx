@@ -1,5 +1,5 @@
 // The parent's home: a short summary of the family, then one card per child.
-import type { KidSummaryRow } from '@ig-skool/shared';
+import { MAX_KIDS_PER_FAMILY, type KidSummaryRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { Plus, Users } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
@@ -7,13 +7,22 @@ import { useCurrentName } from '@/features/auth';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { Button, EmptyState, ErrorState, Screen, Skeleton, SkeletonGroup, space } from '@/ui';
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  Notice,
+  Screen,
+  Skeleton,
+  SkeletonGroup,
+  space,
+} from '@/ui';
 import { FamilyStats } from '../components/FamilyStats';
 import { KidRow } from '../components/KidRow';
 import { SectionHead } from '../components/SectionHead';
 import { useKids } from '../hooks/useFamily';
 import { familyRoutes } from '../model/routes';
-import { familyTotals } from '../model/summary';
+import { familyTotals, isFamilyFull } from '../model/summary';
 
 const words = strings.family.home;
 
@@ -58,6 +67,7 @@ function Kids({
     );
   }
   const totals = familyTotals(kids);
+  const full = isFamilyFull(kids);
   return (
     <>
       <FamilyStats totals={totals} />
@@ -75,7 +85,8 @@ function Kids({
           ))}
         </View>
       </View>
-      <Button label={words.add} variant="secondary" icon={Plus} onPress={onAdd} />
+      {full ? <Notice message={strings.family.list.full(MAX_KIDS_PER_FAMILY)} /> : null}
+      <Button label={words.add} variant="secondary" icon={Plus} onPress={onAdd} disabled={full} />
     </>
   );
 }

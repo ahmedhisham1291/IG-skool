@@ -9,7 +9,7 @@ import {
   startRecord,
   type PromptRecord,
 } from '../model/prompt';
-import { markRowsRead, readPushData, rowTime, unreadIds } from '../model/rows';
+import { markRowsRead, readPushData, rowTime } from '../model/rows';
 import { inboxRoutes, notificationTarget } from '../model/targets';
 import { sampleParentInbox } from '../model/samples';
 
@@ -170,11 +170,12 @@ describe('inbox rows', () => {
 
   it('marks rows read in place', () => {
     const at = '2026-12-06T18:00:00Z';
-    expect(unreadIds(sampleParentInbox)).toHaveLength(2);
+    const unread = (rows: typeof sampleParentInbox) => rows.filter((row) => row.read_at === null);
+    expect(unread(sampleParentInbox)).toHaveLength(2);
     const first = sampleParentInbox[0]?.id ?? '';
-    expect(unreadIds(markRowsRead(sampleParentInbox, [first], at))).toHaveLength(1);
+    expect(unread(markRowsRead(sampleParentInbox, [first], at))).toHaveLength(1);
     const all = markRowsRead(sampleParentInbox, null, at);
-    expect(unreadIds(all)).toHaveLength(0);
+    expect(unread(all)).toHaveLength(0);
     expect(all[2]?.read_at).toBe(sampleParentInbox[2]?.read_at);
   });
 

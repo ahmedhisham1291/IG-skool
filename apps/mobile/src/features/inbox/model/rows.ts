@@ -14,10 +14,6 @@ export function rowTime(iso: string, now: Date): string {
   return formatDayTime(iso);
 }
 
-export function unreadIds(rows: NotificationRow[]): string[] {
-  return rows.filter((row) => row.read_at === null).map((row) => row.id);
-}
-
 /** A push's data when it has the shape the server sends; anything else is ignored. */
 export function readPushData(value: unknown): PushData | null {
   const parsed = pushDataSchema.safeParse(value);

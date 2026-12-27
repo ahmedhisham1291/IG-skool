@@ -473,7 +473,6 @@ export const strings = {
   },
   dates: {
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-    minutes: (n: number) => `${n} min`,
   },
   learn: {
     continue: {
@@ -776,6 +775,7 @@ export const strings = {
       save: 'Save changes',
       saved: 'Saved',
       added: (name: string) => `${name} is added`,
+      familyFull: 'Your account already has the most children it can have.',
       validation: {
         firstName: 'Enter a first name: letters only, up to 40.',
         schoolYear: 'Choose your child’s school year.',

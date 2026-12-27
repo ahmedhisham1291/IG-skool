@@ -1,0 +1,40 @@
+// @vitest-environment jsdom
+import { cleanup, render, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+import { CaptchaBridge } from './captcha-bridge';
+
+type Options = Record<string, (token?: string) => void>;
+
+const renderWidget = vi.fn<(el: HTMLElement, options: Options) => string>(() => 'widget');
+const postMessage = vi.fn();
+
+beforeEach(() => {
+  vi.stubGlobal('turnstile', { render: renderWidget, reset: vi.fn(), remove: vi.fn() });
+  vi.stubGlobal('ReactNativeWebView', { postMessage });
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.clearAllMocks();
+});
+
+async function widgetOptions(): Promise<Options> {
+  render(<CaptchaBridge siteKey="1x00000000000000000000AA" />);
+  await waitFor(() => expect(renderWidget).toHaveBeenCalledTimes(1));
+  return renderWidget.mock.calls[0]![1];
+}
+
+const posted = () => postMessage.mock.calls.map(([raw]) => JSON.parse(raw as string));
+
+it('tells the phone app when Cloudflare asks for a tap', async () => {
+  const options = await widgetOptions();
+  options['before-interactive-callback']?.();
+  expect(posted()).toEqual([{ source: 'igs-captcha', type: 'interactive' }]);
+});
+
+it('reports a tap that never came like an expiry or an error, so the app can offer Retry', async () => {
+  const options = await widgetOptions();
+  for (const name of ['timeout-callback', 'expired-callback', 'error-callback']) options[name]?.();
+  expect(posted()).toEqual(Array(3).fill({ source: 'igs-captcha', type: 'expired' }));
+});

@@ -22,6 +22,8 @@ interface TurnstileApi {
       callback: (token: string) => void;
       'expired-callback': () => void;
       'error-callback': () => void;
+      'timeout-callback': () => void;
+      'before-interactive-callback': () => void;
     },
   ): string;
   reset(id: string): void;
@@ -59,19 +61,33 @@ export interface TurnstileProps {
   action?: string;
   /** A new pass, or null when it expired or failed: ask for a new one. */
   onToken: (token: string | null) => void;
+  /** Cloudflare is about to ask the person for a tap. */
+  onInteractive?: () => void;
   /** Change it to get a fresh pass (each pass works once). */
   resetKey?: number;
   className?: string;
   label: string;
 }
 
-function Turnstile({ siteKey, action, onToken, resetKey = 0, className, label }: TurnstileProps) {
+function Turnstile({
+  siteKey,
+  action,
+  onToken,
+  onInteractive,
+  resetKey = 0,
+  className,
+  label,
+}: TurnstileProps) {
   const box = React.useRef<HTMLDivElement>(null);
   const widget = React.useRef<string | null>(null);
   const onTokenRef = React.useRef(onToken);
   React.useEffect(() => {
     onTokenRef.current = onToken;
   }, [onToken]);
+  const onInteractiveRef = React.useRef(onInteractive);
+  React.useEffect(() => {
+    onInteractiveRef.current = onInteractive;
+  }, [onInteractive]);
 
   React.useEffect(() => {
     let cancelled = false;
@@ -86,6 +102,9 @@ function Turnstile({ siteKey, action, onToken, resetKey = 0, className, label }:
           callback: (token) => onTokenRef.current(token),
           'expired-callback': () => onTokenRef.current(null),
           'error-callback': () => onTokenRef.current(null),
+          // The tap was asked for and did not come in Cloudflare's time.
+          'timeout-callback': () => onTokenRef.current(null),
+          'before-interactive-callback': () => onInteractiveRef.current?.(),
         });
       })
       .catch(() => onTokenRef.current(null));

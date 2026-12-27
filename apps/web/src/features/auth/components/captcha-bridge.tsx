@@ -1,7 +1,7 @@
 'use client';
 
-// The Turnstile page the phone app shows in a WebView (W24). It passes each new pass, expiry or
-// failure to the app as one of the shared captcha messages, and nothing else.
+// The Turnstile page the phone app shows in a WebView (W24). It passes each new pass, expiry,
+// failure or request for a tap to the app as one of the shared captcha messages, and nothing else.
 
 import { CAPTCHA_MESSAGE_SOURCE, type CaptchaMessage } from '@ig-skool/shared';
 
@@ -24,6 +24,7 @@ function CaptchaBridge({ siteKey }: { siteKey: string }) {
       siteKey={siteKey}
       action="app"
       label={strings.auth.signIn.captcha}
+      onInteractive={() => post({ source: CAPTCHA_MESSAGE_SOURCE, type: 'interactive' })}
       onToken={(token) =>
         post(
           token

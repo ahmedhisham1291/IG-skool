@@ -1,5 +1,5 @@
 // Screen states of the parent's area for the development gallery, with mock data only.
-import { MAX_KIDS_PER_FAMILY } from '@ig-skool/shared';
+import { AppError, MAX_KIDS_PER_FAMILY } from '@ig-skool/shared';
 import { strings } from '@/strings';
 import { Screen, Slot, type GalleryEntry } from '@/ui';
 import { ConsentStep } from '../components/ConsentStep';
@@ -7,6 +7,7 @@ import { KidDetailsStep } from '../components/KidDetailsStep';
 import { KidConsent } from '../components/KidConsent';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
 import type { KidTabState } from '../components/KidTabBody';
+import { addKidMessage } from '../model/errors';
 import {
   SAMPLE_CODE,
   SAMPLE_NOW,
@@ -164,6 +165,12 @@ export const familyGallery: GalleryEntry[] = [
     render: () => <FamilyHomeView {...home} state={{ status: 'ready', data: [] }} />,
   },
   {
+    id: 'parent-home-full',
+    title: 'Family home, family full',
+    group: g,
+    render: () => <FamilyHomeView {...home} state={{ status: 'ready', data: manyKids }} />,
+  },
+  {
     id: 'parent-home-loading',
     title: 'Family home, loading',
     group: g,
@@ -260,6 +267,21 @@ export const familyGallery: GalleryEntry[] = [
         onBack={noop}
         initial={{ firstName: 'Nour', username: 'N' }}
         validateOnMount
+      />
+    ),
+  },
+  {
+    id: 'add-kid-full',
+    title: 'Add a child, family full',
+    group: g,
+    render: () => (
+      <KidDetailsStep
+        onSubmit={noop}
+        submitting={false}
+        error={addKidMessage(new AppError('conflict'))}
+        fieldError={null}
+        onBack={noop}
+        initial={{ firstName: 'Nour', username: 'nour', schoolYear: 8 }}
       />
     ),
   },

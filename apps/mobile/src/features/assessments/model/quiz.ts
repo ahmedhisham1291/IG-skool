@@ -61,7 +61,3 @@ export function quizReducer(questions: AttemptQuestion[]) {
 export function answeredCount(questions: AttemptQuestion[], state: QuizState): number {
   return questions.filter((q) => state.results[q.question_id]).length;
 }
-
-export function isQuizDone(questions: AttemptQuestion[], state: QuizState): boolean {
-  return questions.length > 0 && answeredCount(questions, state) === questions.length;
-}

@@ -21,7 +21,7 @@ Under every error message the website and the phone app show a short code, for e
 | --- | --- | --- |
 | GE-101 | Something typed in the form was refused | Ask what was typed; the form's own hints say more |
 | GE-102 | What was asked for does not exist or was removed | Whether the item was deleted or unpublished |
-| GE-103 | Someone else changed it meanwhile, or it is still in use | Refresh the page and try again |
+| GE-103 | Someone else changed it meanwhile, it is still in use, or the family is full (adding a child) | Refresh the page and try again. Family full: the number of children, and the setting `family.max_kids` |
 | GE-104 | This account may not do this | The role of the account; the class or family it belongs to |
 | GE-105 | The feature is switched off | Admin, Settings, the feature switches |
 | GE-106 | Too many tries in a short time | Wait. Many people at once: the limits in the function named in the logs |

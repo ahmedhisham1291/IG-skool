@@ -2,12 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { parseCaptchaMessage, turnstileSiteKeySchema } from './captcha.ts';
 
 describe('captcha messages', () => {
-  it('reads the three messages of the Turnstile page', () => {
+  it('reads the four messages of the Turnstile page', () => {
     expect(
       parseCaptchaMessage(JSON.stringify({ source: 'igs-captcha', type: 'token', token: 'pass' })),
     ).toEqual({ source: 'igs-captcha', type: 'token', token: 'pass' });
     expect(parseCaptchaMessage('{"source":"igs-captcha","type":"expired"}')?.type).toBe('expired');
     expect(parseCaptchaMessage('{"source":"igs-captcha","type":"error"}')?.type).toBe('error');
+    expect(parseCaptchaMessage('{"source":"igs-captcha","type":"interactive"}')).toEqual({
+      source: 'igs-captcha',
+      type: 'interactive',
+    });
   });
 
   it('ignores anything else', () => {

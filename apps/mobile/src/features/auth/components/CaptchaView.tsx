@@ -14,6 +14,7 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
     const message = readCaptchaMessage(config, event.nativeEvent);
     if (!message) return;
     if (message.type === 'token') captcha.setToken(message.token);
+    else if (message.type === 'interactive') captcha.asksForTap();
     else captcha.fail('captcha_failed');
   };
   const mayOpen = (url: string, isTopFrame: boolean) => {
