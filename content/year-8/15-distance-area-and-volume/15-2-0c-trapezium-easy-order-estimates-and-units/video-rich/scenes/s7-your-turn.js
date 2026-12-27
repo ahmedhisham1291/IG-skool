@@ -81,14 +81,16 @@
         r += Hall.right(t, o.tH, F, p.lean, 0, { col: W.INK, sw: 4, size: 24 });
         r += lab(o.tP, F.X(p.lean + p.a / 2), F.Y(p.h) - 16, o.top, W.SKY_D);
         r += lab(o.tP + 0.9, F.X(p.b / 2), F.Y(0) + 44, o.bottom, W.BRASS_D);
-        return r + lab(o.tH, F.X(p.lean) + 16, F.Y(p.h / 2) + 16, o.height, o.hCol, 'start');
+        return (
+          r + ink(t, o.tH, F.X(p.lean) + 13, F.Y(p.h / 2) + 16, o.height, J(34, o.hCol || W.INK))
+        );
       };
       const mark = (p, u, x, at, tP, tH, top, bottom, height, fill) => {
         const F = Hall.frame(x - (p.b * u) / 2, 520, u);
         return fig(F, p, { at, tP, tH, top, bottom, height, fill });
       };
       const cx = (i) => X[i] + CW / 2;
-      s += q(aW, 0, 238, 'Work out the area.') + q(aC, 0, 288, 'Halve the easiest number.');
+      s += q(aW, 0, 238, 'Work out the area.') + q(aC, 0, 288, 'Halve the easy number.');
       s += mark(A, 42, cx(0), a0 + 0.6, aP, aH, `${A.a} cm`, `${A.b} cm`, `${A.h} cm`);
       s += q(bE, 1, 238, 'Estimate (1 s.f.).') + q(bX, 1, 288, 'Then the exact area.');
       s += mark(B, 32, cx(1), b0 + 0.6, bP, bH, `${B.a} cm`, `${B.b} cm`, `${B.h} cm`, '#FBE9BF');
@@ -105,7 +107,7 @@
       s += w(b3, 1, 756, `estimate:  about ${Bo.area} cm²`, W.SKY_D, 46);
       s +=
         w(b4, 1, 818, `${B.a} + ${B.b} = ${B.sum} cm`, W.INK, 42) +
-        ink(t, b5, X[1] + 360, 818, `½: ${B.half} cm`, J(42));
+        ink(t, b5, X[1] + 405, 818, `½: ${B.half} cm`, J(38));
       s += w(b6, 1, 896, `${B.half} × ${B.h} = ${B.area} cm²`, W.GREEN_D, 60);
       s +=
         w(c1, 2, 654, `30 mm = ${C.a} cm`, W.SKY_D) +

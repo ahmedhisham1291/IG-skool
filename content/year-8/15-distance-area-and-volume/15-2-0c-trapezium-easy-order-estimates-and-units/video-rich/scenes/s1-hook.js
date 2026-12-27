@@ -32,7 +32,7 @@
       s += Hall.right(t, tH, F, 0, 0, { col: Hall.OUT });
       s += Hall.label(t, tH + 0.4, F.X(0) + 90, F.Y(1), `${h} m`, 'plain', 54);
       const kid = (id, x, list) => Board.kid(t, id, by(t, list), { x, y: 942, h: 200, a: tKids });
-      const say = (x, at, text, tone) => Hall.label(t, at, x, 722, text, tone, 48);
+      const say = (x, at, text, tone) => Hall.label(t, at, x, 850, text, tone, 48);
       s += kid('mahmoud', 330, [
         [0, P('stand', 'happy', 25)],
         [tMah, P('present', 'explaining', 25)],
@@ -50,9 +50,9 @@
         [tEs, P('present', 'explaining', -20)],
         [tSure, P('handsOnHips', 'smug', -20)],
       ]);
-      s += say(330, tMah + 0.8, 'halve a + b', 'sky');
-      s += say(960, tAya + 0.8, 'halve h', 'brass');
-      s += say(1590, tEs + 0.8, 'halve at the end', 'green');
+      s += say(545, tMah + 0.8, 'halve a + b', 'sky');
+      s += say(795, tAya + 0.8, 'halve h', 'brass');
+      s += say(1320, tEs + 0.8, 'halve at the end', 'green');
       const top = (at, text, tone, out, size = 62) =>
         HUD.timedPill(t, 960, 125, text, at, { size, tone, out });
       s += HUD.banner(t, 0.2, 'A boat for the next play', { size: 72, y: 125, out: tTrap - 0.2 });

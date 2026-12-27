@@ -31,7 +31,7 @@
         tC = S.said('Now use a'),
         c2 = S.said('Half of that is five'),
         c3 = S.said('Five point four times'),
-        c4 = S.said('That is close'),
+        c4 = S.said('That is close to', c3),
         tE = S.said('Eslam gets'),
         tQ = S.said('Is that close'),
         tNo = S.said('No.', tQ),
@@ -52,7 +52,7 @@
         Hall.label(t, tC, x, y, `${v} m`, tone, 56);
       const mx = F.X(Sa.b / 2);
       s += rough(tP + 0.7, mx, F.Y(Sa.h), Sa.a, Ab.a, 'sky', n1b + 0.6);
-      s += rough(tP + 2.2, mx, F.Y(0), Sa.b, Ab.b, 'brass', n2b + 0.4);
+      s += rough(tP + 2.2, mx + 45, F.Y(0), Sa.b, Ab.b, 'brass', n2b + 0.4);
       s += rough(tH + 0.5, F.X(Sa.lean) + 122, F.Y(Sa.h * 0.55), Sa.h, Ab.h, 'plain', n3b + 0.4);
       const X = 945;
       const L = (at, y, text, size, col = W.INK, out, x = X) =>
@@ -124,12 +124,12 @@
         s += L(tE, 310, 'Eslam:', 58, W.INK2) + L(tE + 0.6, 420, `${Sa.all} m²`, 84, W.RED_D);
         s +=
           L(tQ, 560, `Close to ${Ab.area} m²?`, 58, W.INK2) +
-          L(tNo, 560, 'No.', 64, W.RED_D, null, X + 470);
+          L(tNo, 560, 'No.', 56, W.RED_D, null, X + 445);
         s +=
           L(tDbl, 670, 'About double!', 68, W.RED_D) +
           L(tForgot, 780, 'He forgot the ½.', 68, W.RED_D);
         s += L(tCaught, 890, 'The estimate caught it.  ✓', 64, W.GREEN_D);
-        s += Board.kid(t, 'eslam', P('oops', 'oops', -20), { x: 1700, y: 940, h: 230, a: tE });
+        s += Board.kid(t, 'eslam', P('oops', 'oops', -20), { x: 1775, y: 940, h: 230, a: tE });
       }
       return s;
     },

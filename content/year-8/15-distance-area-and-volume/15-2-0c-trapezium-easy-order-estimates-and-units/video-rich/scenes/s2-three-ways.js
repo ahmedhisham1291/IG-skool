@@ -105,7 +105,7 @@
         L(e2, 760, 350, `${sum} × ${h} = ${all} m²`, 70, W.INK, o2);
       s +=
         L(e3, 1290, 350, `½ × ${all}`, 70, W.INK, o2) +
-        L(e4, 1510, 350, `= ${area} m²`, 70, W.INK, o2);
+        L(e4, 1545, 350, `= ${area} m²`, 70, W.INK, o2);
       s += L(tAll, 1400, 190, 'All right!  ✓', 74, W.GREEN_D, o2);
       s += ink(t, tAny, 960, 180, 'Take the half at any step.', {
         anchor: 'middle',

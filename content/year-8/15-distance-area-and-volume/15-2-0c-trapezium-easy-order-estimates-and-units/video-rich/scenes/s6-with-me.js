@@ -33,7 +33,7 @@
       s += `<path d="M ${F.X(b / 2)} ${F.Y(h)} v -90" stroke="#3F8F5F" stroke-width="12" stroke-linecap="round"/><ellipse cx="${F.X(b / 2) - 46}" cy="${F.Y(h) - 88}" rx="52" ry="24" fill="#5FB37F" stroke="${W.INK}" stroke-width="4" transform="rotate(24 ${F.X(b / 2) - 46} ${F.Y(h) - 88})"/><ellipse cx="${F.X(b / 2) + 46}" cy="${F.Y(h) - 96}" rx="52" ry="24" fill="#5FB37F" stroke="${W.INK}" stroke-width="4" transform="rotate(-24 ${F.X(b / 2) + 46} ${F.Y(h) - 96})"/>`;
       s += Hall.poly(F, Hall.trap(a, b, h), { stroke: W.INK, sw: 6, fill: '#E2A27A' });
       s +=
-        Hall.label(t, tP + 0.7, F.X(b / 2), F.Y(0), `${b} cm`, 'brass', 58) +
+        Hall.label(t, tP + 0.7, F.X(b / 2), F.Y(0) + 56, `${b} cm`, 'brass', 58) +
         Hall.label(t, t6, F.X(b / 2), F.Y(h), `${a} cm`, 'sky', 58);
       s +=
         Hall.seg(t, tH, F, [0, 0], [0, h], { col: W.INK, sw: 7, dash: '20 14' }) +
