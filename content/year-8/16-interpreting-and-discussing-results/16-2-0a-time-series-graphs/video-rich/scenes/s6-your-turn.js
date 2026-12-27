@@ -1,176 +1,122 @@
-// Scene 6, your turn, exam style [2 marks]: total views of Aya's video at the end of each day,
-// 120, 410, 650, 760, 800. (a) the biggest increase: changes +290, +240, +110, +40, so day 1 to
-// day 2 (not day 5, the highest point) [1]; (b) the trend: up every day, by less each day [1].
+// Scene 6, your turn [3 marks]: cups of hot chocolate 12, 15, 30, 34, 14. (A) Tuesday 30 cups; (B) the
+// biggest rise is Monday to Tuesday, 15; (C) the biggest change is Wednesday to Thursday, down 20.
 (() => {
-  const { ease, prog, mix } = K;
-  const V = D.views;
+  const W = Work;
+  const { P, by, g } = St;
+  const G = Graphs.cups;
+  const pts = D.cups.map((v, i) => [i + 1, v]);
+  const CH = D.steps(D.cups).map((v) => (v > 0 ? `+${v}` : `−${-v}`));
   Lesson.add({
     id: 's6',
-    lines: [
-      'Your turn. This one is exam style.',
-      'Aya posts a video of the padel final. The table shows its total views at the end of each day.',
-      {
-        text: 'One hundred and twenty, four hundred and ten, six hundred and fifty, seven hundred and sixty, eight hundred.',
-        hold: 0.3,
-      },
-      'Part A: between which two days did the views increase the most? One mark.',
-      { text: 'Part B: describe the trend. One mark.', hold: 0.4 },
-      { text: 'Pause the video now, and work it out.', hold: 5.0 },
-      'Ready? Work out each change.',
-      'Up two hundred and ninety, then two hundred and forty, then one hundred and ten, then forty.',
-      { text: 'Part A: the biggest increase is from day one to day two.', hold: 0.3 },
-      { text: 'Not day five. That is just the highest point.', hold: 0.4 },
-      'Part B: the views go up every day, but by less each day.',
-      { text: 'For the mark, say both: up every day, and by less each day.', hold: 0.8 },
-    ],
     draw(t, S) {
-      const tPost = S.said('Aya posts'),
-        tTab = S.said('The table shows'),
-        tA = S.said('Part A: between'),
-        tB = S.said('Part B: describe'),
+      const tCup = S.said('The school shop'),
+        tG = S.said('This graph'),
+        q = [S.said('Part A'), S.said('Part B'), S.said('Part C')],
         tPause = S.said('Pause the video'),
-        tReady = S.said('Ready?'),
-        tAa = S.said('Part A: the biggest'),
-        tNot = S.said('Not day five'),
-        tBb = S.said('Part B: the views'),
-        tMark = S.said('For the mark');
-      const cols = [
-        'One hundred and twenty,',
-        'four hundred and ten,',
-        'six hundred and fifty,',
-        'seven hundred and sixty,',
-        'eight hundred.',
-      ].map((w) => S.said(w, 2) + 0.2);
-      const chg = ['Up two hundred', 'then two hundred', 'then one hundred', 'then forty.'].map(
-        (w) => S.said(w, 7) + 0.3,
-      );
-      const k1 = ease.io(prog(t, 0, S.dur));
-      const C = W3.cam({
-        pos: mix([-0.3, 1.7, -7.0], [-0.5, 1.65, -6.4], k1),
-        tgt: [-0.5, 1.2, 3],
-        fov: 42,
-        cx: 500,
-        cy: 430,
-      });
-      const R = Pl.classroom(C, t);
-      const inPause = t > tPause && t < tReady;
-      const aPose = inPause
-        ? { ...Kids.holding('phone'), face: 'deadpan', turn: 20, headTilt: 6 }
-        : { ...Cast.pose('stand'), face: 'listening', turn: 25 };
-      const mPose = inPause
-        ? { ...Kids.holding('marker'), face: 'determined', turn: 30 }
-        : t > tMark
-          ? { ...Cast.pose('thumbsUp'), face: 'happy', turn: 25 }
-          : { ...Cast.pose('armsFolded'), face: 'listening', turn: 25 };
-      const nPose = inPause
-        ? { ...Cast.pose('think'), face: 'thinking', turn: -20 }
-        : { ...Cast.pose('handsOnHips'), face: 'listening', turn: -20 };
-      let s =
-        R.bg +
-        W3.paint([
-          ...R.items,
-          Kids.at(C, 'aya', -2.2, 0.6, t, aPose),
-          Kids.at(C, 'mahmoud', -0.8, 0.2, t, mPose),
-          Kids.at(C, 'noha', 0.7, 0.6, t, nPose),
-        ]);
-      s += Work.sheet(1000, 30, 880, 880, 1);
-      s += HUD.T(1040, 82, 'Exam style', {
-        anchor: 'start',
-        fam: 'Inter',
-        weight: 500,
-        size: 26,
-        fill: Work.INK2,
-      });
-      if (t > tPost) {
-        const k = Work.fadeIn(t, tPost);
-        s += `<g opacity="${k.toFixed(3)}">${HUD.T(1040, 134, '4', { anchor: 'start', size: 40 })}${HUD.T(1096, 134, 'Total views of a video at the end of each day.', { anchor: 'start', fam: 'Inter', weight: 500, size: 30 })}</g>`;
-      }
-      s += TS.table(t, {
-        a: tTab,
-        at: cols,
-        x: 1096,
-        y: 160,
-        hw: 160,
-        cw: 116,
-        rh: 52,
-        size: 30,
-        h1: 'Day',
-        h2: 'Views',
-        xs: V.t,
-        vals: V.v,
-        mark: { i: V.top, a: tNot, col: Work.RED_D },
-      });
-      const part = (a, y, label, q, marks) =>
-        t < a
-          ? ''
-          : `<g opacity="${Work.fadeIn(t, a).toFixed(3)}">${HUD.T(1096, y, label, { anchor: 'start', size: 32 })}${HUD.T(1146, y, q, { anchor: 'start', fam: 'Inter', weight: 500, size: 30 })}${HUD.T(1840, y, marks, { anchor: 'end', fam: 'Inter', weight: 500, size: 28, fill: Work.INK2 })}</g>`;
-      s += part(tA, 330, '(a)', 'Between which two days did the', '');
-      s += part(tA, 370, '', 'views increase the most?', '[1]');
-      s += part(tB, 430, '(b)', 'Describe the trend.', '[1]');
-      // the answer: a graph of the views with each change, then the two answers
-      s += TS.graph(t, {
-        x: 1200,
-        y: 520,
-        w: 520,
-        h: 220,
-        n: 5,
-        xs: V.t,
-        vals: V.v,
-        yMax: 800,
-        yStep: 200,
-        yLabGap: 80,
-        fs: 24,
-        xLabel: 'Day',
-        yLabel: 'Views',
-        at: {
-          axes: tReady,
-          xLab: tReady + 0.4,
-          pts: V.v.map((_, i) => tReady + 0.2 + i * 0.2),
-          join: tReady + 1.2,
-        },
-        chg: { a: chg, text: (d) => `+${d}`, dy: [10, -10, -16, -14] },
-        hl: { seg: V.rise, a: tAa, col: Work.GREEN_D },
-      });
-      s += HUD.pauseCard(t, tPause, S.lines[5].end - tPause, 500, 160);
-      s += HUD.timedPill(t, 540, 110, 'Your turn', 0.4, {
-        tone: 'dark',
-        size: 48,
-        out: tPause - 0.3,
-      });
-      s += HUD.card(t, {
-        a: tAa,
-        x: 50,
-        y: 40,
-        w: 880,
-        title: 'Answer',
-        rows: [
-          {
-            a: tAa + 0.4,
-            segs: [
-              ['(a)  ', HUD.C.muted],
-              ['Day 1 to day 2  (+290)', HUD.C.white],
-            ],
-            size: 40,
-          },
-          {
-            a: tBb,
-            segs: [
-              ['(b)  ', HUD.C.muted],
-              ['Up every day,', HUD.C.white],
-            ],
-            size: 40,
-          },
-          {
-            a: tBb + 1.6,
-            segs: [
-              ['       ', HUD.C.muted],
-              ['by less each day', HUD.C.white],
-            ],
-            size: 40,
-            gap: 6,
-          },
-          { a: tMark + 1.0, segs: [['Both marks', HUD.C.successInk]], size: 36 },
+        tReady = S.said('Ready'),
+        r = [S.said('Part A', tReady), S.said('Part B', tReady), S.said('Part C', tReady)],
+        tFind = S.said('Find Tuesday', tReady),
+        tGo = S.said('Go up to', tReady),
+        t30 = S.said('Thirty cups', tReady),
+        ch = [
+          S.said('up three', tReady),
+          S.said('up fifteen', tReady),
+          S.said('up four', tReady),
+          S.said('That is down', tReady),
         ],
+        tB = S.said('So the answer', tReady),
+        tForget = S.said('Do not forget', tReady),
+        tMore = S.said('Twenty is more', tReady),
+        tC = S.said('So it changed', tReady),
+        tFall = S.said('A big fall', tReady);
+      let s = Board.board(t);
+      s += g(
+        W.fadeIn(t, 0.6) * (1 - W.fadeIn(t, tG - 0.1)),
+        Draw.cup(960, 860, 2, t) +
+          HUD.timedPill(t, 960, 150, 'Your turn', 0.8, { tone: 'dark', size: 84 }) +
+          HUD.timedPill(t, 1500, 420, 'the school shop', tCup, { tone: 'brass', size: 58 }),
+      );
+      let a = G.ys(1) + G.xs(1) + G.across(1) + G.up(1);
+      a += HUD.T(G.x + G.w / 2, 90, 'Cups of hot chocolate sold', { size: 52 });
+      const ua = W.fadeIn(t, tFind) * (1 - W.fadeIn(t, r[1] - 0.1));
+      const up = K.ease.io(K.prog(t, tGo, 0.8)),
+        ac = K.ease.io(K.prog(t, tGo + 0.9, 0.8));
+      a += g(
+        ua,
+        `<circle cx="${G.X(3)}" cy="${G.y + 36}" r="46" fill="none" stroke="${W.BRASS}" stroke-width="8"/>` +
+          (up > 0
+            ? `<path d="M ${G.X(3)} ${G.y} V ${K.lerp(G.y, G.Y(30), up)}" stroke="${W.BRASS}" stroke-width="12" stroke-linecap="round"/>`
+            : '') +
+          (ac > 0
+            ? `<path d="M ${G.X(3)} ${G.Y(30)} H ${K.lerp(G.X(3), G.x, ac)}" stroke="${W.BRASS}" stroke-width="12" stroke-linecap="round"/>`
+            : ''),
+      );
+      for (let i = 0; i < 4; i++) {
+        const hot = (t > tB && t < r[2] && i === 1) || (t > tForget && i === 3);
+        a += G.seg(pts[i], pts[i + 1], 1, hot ? W.BRASS : W.SKY_D, hot ? 18 : 9);
+        a += g(
+          W.fadeIn(t, ch[i], 0.3),
+          HUD.T(
+            G.X(i + 1.5) + [0, -72, -10, 80][i],
+            (G.Y(D.cups[i]) + G.Y(D.cups[i + 1])) / 2 - [40, 10, 44, 10][i],
+            CH[i],
+            { size: 64, fill: i === 3 ? W.RED_D : W.GREEN_D },
+          ),
+        );
+      }
+      pts.forEach((p) => {
+        a += G.dot(p, 1);
+      });
+      s += g(W.fadeIn(t, tG), a);
+      const TXT = [
+        ['How many cups on', 'Tuesday?'],
+        ['Between which two days', 'did it go up the most?'],
+        ['Between which two days did', 'it change most, up or down?'],
+      ];
+      const ANS = ['30 cups', 'Monday to Tuesday', 'Wednesday to Thursday'];
+      const AT = [t30, tB, tC];
+      TXT.forEach((l, i) => {
+        const y = 60 + i * 285,
+          on = t > r[i] && t < (r[i + 1] ?? 99);
+        s += g(
+          W.fadeIn(t, q[i]),
+          `<rect x="1180" y="${y}" width="670" height="262" rx="24" fill="${on ? '#FBF4E6' : '#F5F7FA'}" stroke="${on ? W.BRASS_D : W.LINE}" stroke-width="5"/>` +
+            HUD.T(1228, y + 72, 'ABC'[i], { size: 62, fill: W.BRASS_D }) +
+            HUD.T(1826, y + 62, '[1]', {
+              size: 36,
+              fam: 'Inter',
+              weight: 500,
+              fill: W.INK2,
+              anchor: 'end',
+            }) +
+            l
+              .map((x, j) =>
+                HUD.T(1268, y + 68 + j * 50, x, {
+                  size: 35,
+                  fam: 'Inter',
+                  weight: 500,
+                  anchor: 'start',
+                }),
+              )
+              .join('') +
+            HUD.timedPill(t, 1515, y + 200, ANS[i], AT[i], { tone: 'green', size: 50 }),
+        );
+      });
+      s += HUD.timedPill(t, 1515, 60 + 570 + 200, '20 is more than 15', tMore, {
+        tone: 'brass',
+        size: 48,
+        out: tC - 0.1,
+      });
+      s += HUD.timedPill(t, 640, 800 - 90, 'a big fall is a big change too', tFall, {
+        tone: 'brass',
+        size: 50,
+      });
+      s += `<g transform="translate(800 655) scale(0.62)">${HUD.pauseCard(t, tPause + 0.5, tReady - tPause - 1.1, 0, 0)}</g>`;
+      s += Board.kid(t, 'aya', by(t, [[0, P('wave', 'happy', 15)]]), {
+        x: 420,
+        a: 0.6,
+        out: tG - 0.2,
+        h: 420,
       });
       return s;
     },

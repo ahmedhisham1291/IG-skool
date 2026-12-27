@@ -10,20 +10,12 @@
     <title>Time series graphs lab</title>
     <!-- lab-kit: css -->
     <style>
-      .table {
-        border-collapse: collapse;
-        margin: 8px 0 12px;
-        font-family: var(--font);
+      .scene .lifted {
+        opacity: 1;
       }
-      .table th,
-      .table td {
-        border-bottom: 1px solid var(--line);
-        padding: 6px 14px 6px 0;
-        text-align: left;
-        font-weight: 400;
-      }
-      .table th {
-        color: var(--muted);
+      .act .fast {
+        min-height: 120px;
+        font-size: 28px;
       }
     </style>
   </head>
@@ -35,44 +27,43 @@
       </div>
     </header>
     <main>
-      <h1>Change over time</h1>
+      <h1>The late list</h1>
       <p class="intro">
-        A time series graph shows how something changes over time. Time goes across, each point is
-        plotted at a regular time, and the points are joined with straight lines.
+        Mahmoud is late for school. Is he getting better? Build the graph, read it, and find out.
       </p>
 
       <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="plot" aria-selected="true">
-          <span class="n">Step 1</span>Plot
+        <button class="tab" role="tab" data-tab="build" aria-selected="true">
+          <span class="n">Step 1</span>Build
         </button>
-        <button class="tab" role="tab" data-tab="half" aria-selected="false">
-          <span class="n">Step 2</span>Between
-        </button>
-        <button class="tab" role="tab" data-tab="rise" aria-selected="false">
-          <span class="n">Step 3</span>Steepest
+        <button class="tab" role="tab" data-tab="steep" aria-selected="false">
+          <span class="n">Step 2</span>Steepest
         </button>
         <button class="tab" role="tab" data-tab="trend" aria-selected="false">
-          <span class="n">Step 4</span>Trend
+          <span class="n">Step 3</span>Trend
         </button>
-        <button class="tab" role="tab" data-tab="temp" aria-selected="false">
-          <span class="n">Step 5</span>Read
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Tap fast
         </button>
       </div>
 
       <div class="layout">
         <section class="card stage" aria-label="Drawing">
-          <p class="eqline" id="eq" aria-live="polite"></p>
           <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
           <svg
             class="scene"
             id="scene"
             viewBox="0 0 360 300"
             role="group"
-            aria-label="A time series graph"
+            aria-label="The time series graph"
           ></svg>
           <p class="hintline" id="hintline"></p>
-          <div class="act" id="act"></div>
           <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
           <div class="actions">
             <button type="button" class="btn" id="hint">Hint</button>
             <button type="button" class="btn" id="again">Start this one again</button>
@@ -80,55 +71,21 @@
         </section>
 
         <section class="card" aria-label="Controls">
-          <div data-panel="plot">
-            <h2>The value of a phone</h2>
-            <table class="table" aria-label="The value of a phone">
-              <tr>
-                <th scope="col">Age (years)</th>
-                <th scope="col">Value (EGP)</th>
-              </tr>
-              <tr>
-                <td>0</td>
-                <td>18 000</td>
-              </tr>
-              <tr>
-                <td>1</td>
-                <td>13 500</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>10 500</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>8 500</td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>7 500</td>
-              </tr>
-            </table>
+          <div data-panel="build"><h2>How many minutes late?</h2></div>
+          <div data-panel="steep" hidden><h2>Where did it change the most?</h2></div>
+          <div data-panel="trend" hidden><h2>What is the trend?</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
           </div>
-          <div data-panel="half" hidden>
-            <h2>Between two points</h2>
-            <p>Drag the gold marker along the time axis. The dashed lines read the graph.</p>
+          <div data-panel="free" hidden><h2>Your own data, live</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
           </div>
-          <div data-panel="rise" hidden>
-            <h2>The padel club</h2>
-            <p>Members at the end of each month. Tap a line between two months.</p>
-          </div>
-          <div data-panel="trend" hidden>
-            <h2>What is the trend?</h2>
-            <p>
-              The trend is how the data change over the whole time, not from one point to the next.
-            </p>
-          </div>
-          <div data-panel="temp" hidden>
-            <h2>Temperature on a school trip</h2>
-            <p>Measured every 2 hours, from 06:00 to 18:00.</p>
-          </div>
-          <p class="goal" id="goal"></p>
-          <p class="count" id="count"></p>
           <div class="work" id="work" aria-label="Working"></div>
         </section>
       </div>
@@ -136,816 +93,1017 @@
       <section class="card ref" aria-label="Words and rules">
         <h2>Words and rules</h2>
         <ul>
-          <li>
-            <b>Time series graph</b
-            ><span class="f">Points at regular times, joined by straight lines</span>
-          </li>
-          <li><b>Time</b><span class="f">Always on the horizontal axis</span></li>
-          <li><b>Trend</b><span class="f">How the data change over the whole period</span></li>
-          <li>
-            <b>Biggest rise or fall</b
-            ><span class="f">Work out each change: the steepest line wins</span>
-          </li>
-          <li>
-            <b>Between two points</b><span class="f">A value read off the line is an estimate</span>
-          </li>
-          <li>
-            <b>Every graph</b><span class="f">A title, both axes labelled, a sensible scale</span>
-          </li>
+          <li><b>Time series graph</b><span class="f">How something changes over time</span></li>
+          <li><b>Time</b><span class="f">Goes across, with equal spaces</span></li>
+          <li><b>Join</b><span class="f">In order of time, with straight lines</span></li>
+          <li><b>Steepest piece</b><span class="f">The biggest change, up or down</span></li>
+          <li><b>Trend</b><span class="f">The whole journey, not one step</span></li>
+          <li><b>Every graph</b><span class="f">A title, and a label on each axis</span></li>
         </ul>
       </section>
     </main>
 
     <!-- lab-kit: js -->
+    <!-- lab-kit: story aya mahmoud noha -->
     <script>
       (function () {
         'use strict';
         var $ = Kit.$;
-        var say = Kit.say;
+        var say = Story.say;
         var feedback = Kit.feedback;
         var button = Kit.button;
+        var INK = '#0f2542';
         var DATA = Kit.data({
-          phone: {
-            xs: ['0', '1', '2', '3', '4'],
-            vals: [18000, 13500, 10500, 8500, 7500],
-            max: 20000,
-            step: 2000,
-            snap: 500,
-            start: 10000,
-            at: 0.5,
-            half: 15750,
-            options: [13500, 15000, 15750, 16500],
-          },
-          club: {
-            xs: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-            vals: [14, 22, 25, 27, 38, 40],
-            max: 45,
-            step: 5,
-            rise: 3,
-          },
+          days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'],
+          late: { v: [12, 14, 9, 3, 2], max: 16, rise: 0, most: 2 },
+          song: { v: [10, 25, 35, 45, 15], max: 50, rise: 0, most: 3 },
           trends: [
-            {
-              t: 'Price of a bus ticket (EGP)',
-              x: 'Year',
-              xs: ['2020', '2021', '2022', '2023', '2024', '2025'],
-              vals: [5, 6, 6, 7, 8, 9],
-              max: 10,
-              step: 2,
-              ans: 'up',
-            },
-            {
-              t: 'Phone battery (%)',
-              x: 'Time',
-              xs: ['1 pm', '2 pm', '3 pm', '4 pm', '5 pm', '6 pm'],
-              vals: [100, 86, 71, 60, 44, 30],
-              max: 100,
-              step: 20,
-              ans: 'down',
-            },
-            {
-              t: 'Visitors to a park',
-              x: 'Day',
-              xs: ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
-              vals: [40, 35, 42, 38, 41, 37, 40],
-              max: 50,
-              step: 10,
-              ans: 'none',
-            },
+            { name: 'Minutes late', v: [12, 14, 9, 3, 2], max: 16, way: -1 },
+            { name: 'Books Aya read', v: [5, 9, 7, 12, 16], max: 16, way: 1 },
+            { name: 'Pages Noha drew', v: [4, 10, 15, 9, 16], max: 16, way: 1 },
           ],
-          temp: {
-            xs: ['06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00'],
-            vals: [14, 17, 21, 25, 26, 23, 19],
-            max: 30,
-            step: 5,
-            at: 2.5,
-            estimate: 23,
-            options: [21, 22, 23, 25],
-            fall: 5,
+          practice: {
+            join: [6, 14, 4, 11, 8],
+            scale: { v: [35, 48, 52, 41, 60], opts: [50, 70, 700], ans: 70 },
+            read: { v: [5, 15, 35, 20, 10], day: 2, max: 40 },
+            space: [4, 6, 9, 11, 14],
           },
+          free: { secs: 8, max: 12 },
         });
 
-        /* ---- The maths: every change, the biggest one and each estimate are computed ---- */
-        function changes(v) {
-          return v.slice(1).map(function (x, i) {
-            return x - v[i];
+        /* ---- The maths: worked out, never typed twice ---- */
+        function steps(list) {
+          return list.slice(1).map(function (v, i) {
+            return v - list[i];
           });
         }
-        function biggest(v, sign) {
-          var c = changes(v);
+        /* The piece with the biggest change, up or down; up: rises only. */
+        function biggest(list, up) {
+          var d = steps(list);
           var best = 0;
-          c.forEach(function (d, i) {
-            if (sign * d > sign * c[best]) best = i;
+          d.forEach(function (v, i) {
+            if ((up ? v : Math.abs(v)) > (up ? d[best] : Math.abs(d[best]))) best = i;
           });
           return best;
         }
-        function between(v, at) {
-          var i = Math.floor(at);
-          return v[i] + (v[i + 1] - v[i]) * (at - i);
+        function sign(v) {
+          return v > 0 ? '+' + v : '−' + -v;
         }
-        function trendOf(v) {
-          var c = changes(v);
-          if (
-            c.every(function (d) {
-              return d >= 0;
-            }) &&
-            v[v.length - 1] > v[0]
-          )
-            return 'up';
-          if (
-            c.every(function (d) {
-              return d <= 0;
-            }) &&
-            v[v.length - 1] < v[0]
-          )
-            return 'down';
-          return 'none';
-        }
-        var P = DATA.phone;
-        var T = DATA.temp;
+        var P = DATA.practice;
+        var L = DATA.late;
+        var SONG = DATA.song;
         var ok = [
-          between(P.vals, P.at) === P.half && P.options.indexOf(P.half) >= 0,
-          biggest(P.vals, -1) === 0,
-          biggest(DATA.club.vals, 1) === DATA.club.rise,
-          between(T.vals, T.at) === T.estimate && T.options.indexOf(T.estimate) >= 0,
-          biggest(T.vals, -1) === T.fall,
-        ].concat(
-          DATA.trends.map(function (g) {
-            return trendOf(g.vals) === g.ans;
+          biggest(L.v) === L.most,
+          biggest(SONG.v) === SONG.most,
+          biggest(SONG.v, true) === SONG.rise,
+          DATA.trends.every(function (t) {
+            return (t.v[4] - t.v[0]) * t.way > 0;
           }),
-        );
+          P.scale.ans > Math.max.apply(null, P.scale.v),
+        ];
         if (!Kit.check('Time series graphs lab', ok)) return;
 
-        var TASKS = ['plot', 'half', 'rise', 'trend', 'temp1', 'temp2'];
-        var TOTAL = TASKS.length;
-        var S;
-        function fresh() {
-          return { tab: 'plot', done: {} };
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['build', 'steep', 'trend'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'build', pi: 0, done: {}, kept: {}, cur: null };
+        var timer = 0;
+        var svg = $('scene');
+        /* The reward: the phone charges, one bar for every finished task. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h =
+            '<rect x="27" y="8" width="46" height="84" rx="8" fill="#0f2542"/><rect x="32" y="16" width="36" height="66" rx="3" fill="#e8f2fa"/>';
+          for (var i = 0; i < done; i += 1)
+            h +=
+              '<rect x="37" y="' +
+              (72 - i * 8.6) +
+              '" width="26" height="6.4" rx="2" fill="' +
+              (done < 3 ? '#e8b33f' : '#5dae5b') +
+              '"/>';
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The phone is full!'
+              : n + ' of ' + TOTAL + ' done';
         }
-        S = fresh();
-        function doneCount() {
-          return Object.keys(S.done).length;
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
         }
-        function mark(id) {
-          if (S.done[id]) return;
-          S.done[id] = true;
-          Kit.progress(doneCount(), TOTAL);
-          showCount();
-        }
-        function showCount() {
-          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
-        }
-        /** 13500 as 13 500, the way the table writes it. */
-        function num(v) {
-          var s = String(Math.round(v * 100) / 100);
-          return Math.abs(v) >= 10000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : s;
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
         }
 
-        /* ---- One line graph for every step: the values put in markup are numbers or escaped ---- */
-        var svg = $('scene');
-        var BOX = { x0: 64, x1: 340, top: 40, base: 236 };
-        function geom(o) {
-          var n = o.xs.length;
-          return {
-            dx: (BOX.x1 - BOX.x0 - 16) / (n - 1),
-            k: (BOX.base - BOX.top) / o.max,
-            x: function (i) {
-              return BOX.x0 + 8 + i * this.dx;
-            },
-            y: function (v) {
-              return BOX.base - v * this.k;
-            },
-          };
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
         }
-        function graph(o) {
-          var g = geom(o);
-          var h = '<rect width="360" height="300" fill="#ffffff"/>';
-          var top = '';
-          h +=
-            '<text x="202" y="22" text-anchor="middle" font-family="Jost" font-size="15" fill="#0f2542">' +
-            Kit.esc(o.title) +
-            '</text>';
-          for (var v = 0; v <= o.max; v += o.step)
-            h +=
-              '<path d="M' +
-              BOX.x0 +
-              ' ' +
-              g.y(v) +
-              ' H' +
-              BOX.x1 +
-              '" stroke="#dce2ea"/><text x="' +
-              (BOX.x0 - 8) +
-              '" y="' +
-              (g.y(v) + 4) +
-              '" text-anchor="end" font-family="Inter" font-size="11" fill="#51607a">' +
-              num(v) +
-              '</text>';
-          o.xs.forEach(function (lab, i) {
-            h +=
-              '<text x="' +
-              g.x(i) +
-              '" y="' +
-              (BOX.base + 17) +
-              '" text-anchor="middle" font-family="Inter" font-size="11" fill="#0f2542">' +
-              Kit.esc(lab) +
-              '</text>';
-          });
-          h +=
-            '<path d="M' +
-            BOX.x0 +
-            ' ' +
-            BOX.top +
-            ' V' +
-            BOX.base +
-            ' H' +
-            BOX.x1 +
-            '" fill="none" stroke="#0f2542" stroke-width="1.5"/>';
-          h +=
-            '<text x="202" y="' +
-            (BOX.base + 40) +
-            '" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">' +
-            Kit.esc(o.x) +
-            '</text><text transform="translate(14 ' +
-            (BOX.top + BOX.base) / 2 +
-            ') rotate(-90)" text-anchor="middle" font-family="Inter" font-size="13" fill="#0f2542">' +
-            Kit.esc(o.y) +
-            '</text>';
-          var v0 = o.vals;
-          if (o.joined !== false)
-            for (var i = 0; i + 1 < v0.length; i += 1) {
-              var hi = o.hi === i;
-              var good = o.good === i;
-              h +=
-                '<path d="M' +
-                g.x(i) +
-                ' ' +
-                g.y(v0[i]) +
-                ' L' +
-                g.x(i + 1) +
-                ' ' +
-                g.y(v0[i + 1]) +
-                '" stroke="' +
-                (good ? '#0e7a5b' : hi ? '#c23b3b' : '#1c6fb7') +
-                '" stroke-width="' +
-                (good || hi ? 4 : 2.5) +
-                '" stroke-linecap="round"/>';
-              if (o.segs)
-                top +=
-                  '<g' +
-                  Kit.piece(
-                    'seg',
-                    i,
-                    'The line from ' + o.xs[i] + ' to ' + o.xs[i + 1] + '. Tap to choose it.',
-                  ) +
-                  '><path class="ring" d="M' +
-                  g.x(i) +
-                  ' ' +
-                  g.y(v0[i]) +
-                  ' L' +
-                  g.x(i + 1) +
-                  ' ' +
-                  g.y(v0[i + 1]) +
-                  '" stroke="transparent" stroke-width="48" stroke-linecap="butt"/></g>';
-            }
-          if (o.read !== undefined) {
-            var rx = g.x(o.read);
-            var ry = g.y(between(v0, o.read));
-            h +=
-              '<path d="M' +
-              rx +
-              ' ' +
-              BOX.base +
-              ' V' +
-              ry +
-              ' H' +
-              BOX.x0 +
-              '" fill="none" stroke="#8a6a24" stroke-width="2" stroke-dasharray="5 4"/>';
-            top +=
-              '<g' +
-              Kit.piece(
-                'reader',
-                'r',
-                'The reading marker. Drag it along the time axis, or tap to move it half a step.',
-              ) +
-              '><circle cx="' +
-              rx +
-              '" cy="' +
-              BOX.base +
-              '" r="28" fill="transparent"/><circle class="ring" cx="' +
-              rx +
-              '" cy="' +
-              BOX.base +
-              '" r="9" fill="#c9a35b" stroke="#0f2542" stroke-width="1.5"/></g>';
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        /** Axes with even steps: o.x, y, w, h, the ends x0, x1, y0, y1, the numbers xt, yt, the names. */
+        function axes(o) {
+          function X(v) {
+            return o.x + ((v - o.x0) / (o.x1 - o.x0)) * o.w;
           }
-          v0.forEach(function (v, i) {
-            var px = g.x(i);
-            var py = g.y(v);
-            if (o.drag)
-              top +=
-                '<g' +
-                Kit.piece(
-                  'pt',
-                  i,
-                  'The point for ' + o.xs[i] + ', at ' + num(v) + '. Drag it up or down.',
-                ) +
-                '><circle cx="' +
-                px +
-                '" cy="' +
-                py +
-                '" r="27" fill="transparent"/><circle class="ring" cx="' +
-                px +
-                '" cy="' +
-                py +
-                '" r="' +
-                (o.sel === i ? 9 : 7) +
-                '" fill="' +
-                (o.right && o.right[i] ? '#0e7a5b' : '#c9a35b') +
-                '" stroke="#0f2542" stroke-width="1.5"/></g>';
-            else h += '<circle cx="' + px + '" cy="' + py + '" r="4.5" fill="#0f2542"/>';
+          function Y(v) {
+            return o.y - ((v - o.y0) / (o.y1 - o.y0)) * o.h;
+          }
+          var h = '';
+          o.yt.forEach(function (v) {
+            h +=
+              path('M' + o.x + ' ' + Y(v) + ' h' + o.w, '#dce2ea', 1) +
+              text(o.x - 6, Y(v) + 4.5, v, {
+                anchor: 'end',
+                fam: 'Inter',
+                size: 12,
+                fill: '#51607a',
+              });
           });
-          svg.innerHTML = h + top;
+          o.xt.forEach(function (v) {
+            h +=
+              path('M' + X(v) + ' ' + o.y + ' v5', INK, 1.5) +
+              text(X(v), o.y + 19, o.xn ? o.xn[v - 1] : v, { size: 14 });
+          });
+          h += path('M' + o.x + ' ' + (o.y - o.h - 6) + ' V' + o.y + ' h' + (o.w + 6), INK, 1.8);
+          h += text(o.x + o.w / 2, o.y + 37, o.across, { fam: 'Inter', size: 13 });
+          h +=
+            '<g transform="translate(' +
+            (o.x - 34) +
+            ' ' +
+            (o.y - o.h / 2) +
+            ') rotate(-90)">' +
+            text(0, 0, o.up, { fam: 'Inter', size: 13 }) +
+            '</g>';
+          if (o.title) h += text(o.x + o.w / 2, o.y - o.h - 14, o.title, { size: 15 });
+          return { X: X, Y: Y, html: h };
         }
-        function chips(label, options, fn, text) {
+        function range(a, b, step) {
+          var out = [];
+          for (var v = a; v <= b; v += step) out.push(v);
+          return out;
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
           var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          options.forEach(function (o) {
-            box.appendChild(button(text ? text(o) : String(o), '', fn.bind(null, o)));
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
           });
           return box;
         }
 
-        /* ---- Step 1: plot the points ---- */
-        function drawPlot() {
+        /* A graph over five days; ticks go up in even steps. */
+        function week(o) {
+          return axes({
+            x: 48,
+            y: 238,
+            w: 300,
+            h: 188,
+            x0: 0.4,
+            x1: 5.6,
+            y0: 0,
+            y1: o.max,
+            xt: [1, 2, 3, 4, 5],
+            xn: o.names || DATA.days,
+            yt: range(0, o.max, o.step),
+            across: o.across || 'Day',
+            up: o.up,
+            title: o.title,
+          });
+        }
+        /* The lines and the points; gold is the piece to light up. */
+        function line(a, v, gold, col) {
+          var h = '';
+          v.forEach(function (y, i) {
+            if (i)
+              h += path(
+                'M' + a.X(i) + ' ' + a.Y(v[i - 1]) + ' L' + a.X(i + 1) + ' ' + a.Y(y),
+                gold === i - 1 ? '#c9a35b' : col || '#1c6fb7',
+                gold === i - 1 ? 7 : 3.5,
+              );
+          });
+          v.forEach(function (y, i) {
+            h += dot(a.X(i + 1), a.Y(y), 6, col || '#1c6fb7');
+          });
+          return h;
+        }
+
+        /* ================= Step 1: towers, balls and a string ================= */
+        function drawBuild() {
           var st = S.cur;
-          var right = st.v.map(function (v, i) {
-            return v === P.vals[i];
-          });
-          graph({
-            title: 'The value of a phone',
-            xs: P.xs,
-            vals: st.v,
-            max: P.max,
-            step: P.step,
-            x: 'Age (years)',
-            y: 'Value (EGP)',
-            drag: !st.ok,
-            sel: st.sel,
-            right: right,
-            joined: st.ok,
-          });
+          var a = week({ max: L.max, step: 2, up: 'Minutes late', title: 'Is Mahmoud late?' });
+          var h = a.html;
+          var unit = a.Y(0) - a.Y(1);
+          if (st.finished) h += line(a, L.v);
+          else
+            st.v.forEach(function (v, i) {
+              var b = '';
+              for (var k = 0; k < v; k += 1)
+                b +=
+                  '<rect x="' +
+                  (a.X(i + 1) - 17) +
+                  '" y="' +
+                  a.Y(k + 1) +
+                  '" width="34" height="' +
+                  unit +
+                  '" fill="' +
+                  (v === L.v[i] ? '#9bd0a0' : '#bbd9f0') +
+                  '" stroke="#0f2542" stroke-width="1"/>';
+              h +=
+                '<g' +
+                Kit.piece(
+                  'tower',
+                  i,
+                  DATA.days[i] + ': ' + v + ' minutes. Drag up, or tap to add a block.',
+                ) +
+                '><rect x="' +
+                (a.X(i + 1) - 27) +
+                '" y="44" width="54" height="220" fill="transparent"/>' +
+                b +
+                dot(a.X(i + 1), a.Y(v) - 8, 9, '#c8504f') +
+                '</g>';
+            });
+          paint(h);
           Kit.show(
             $('eq'),
-            st.ok
-              ? { cls: 'rel-ok', t: 'Plotted and joined' }
-              : 'Year ' + P.xs[st.sel] + ': ' + num(st.v[st.sel]) + ' EGP',
+            st.finished
+              ? { cls: 'rel-ok', t: 'A time series graph!' }
+              : st.right
+                ? 'Now take the towers away'
+                : 'Late: ' + L.v.join(', ') + ' min',
           );
-          $('hintline').textContent = st.ok
-            ? 'Straight lines from point to point.'
-            : 'Drag each gold point to its value. Green means it is in the right place.';
+          $('hintline').textContent = st.finished
+            ? 'The points show how many minutes. The line shows how they change.'
+            : 'One block is one minute. Sunday ' +
+              L.v[0] +
+              ', Monday ' +
+              L.v[1] +
+              ', Tuesday ' +
+              L.v[2] +
+              ', Wednesday ' +
+              L.v[3] +
+              ', Thursday ' +
+              L.v[4] +
+              '.';
+        }
+        function setTower(i, v, drop) {
+          var st = S.cur;
+          if (st.finished || st.right) return;
+          st.v[i] = Math.max(0, Math.min(L.max, Math.round(v)));
+          if (drop) {
+            if (String(st.v) === String(L.v)) {
+              st.right = true;
+              feedback('All five towers are right, and the days are in order.', 'good');
+              say('noha', 'happy', 'Now take the towers away and tie a string from ball to ball!');
+              buildAct();
+            } else if (st.v[i] === L.v[i])
+              feedback(DATA.days[i] + ': ' + L.v[i] + ' minutes. Right.', 'good');
+            else
+              feedback(
+                DATA.days[i] + ' should be ' + L.v[i] + ' blocks. Now it has ' + st.v[i] + '.',
+                '',
+              );
+          }
+          drawBuild();
+        }
+        function buildAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('steep');
+          $('act').textContent = '';
+          if (st.right)
+            $('act').appendChild(
+              button('Take the towers away', 'primary wide', function () {
+                st.finished = true;
+                markDone();
+                feedback('The towers are gone, and the graph is left.', 'good');
+                say('mahmoud', 'wow', 'So that is what a graph is. Towers without the blocks!');
+                drawBuild();
+                nextStep('steep');
+              }),
+            );
+          return undefined;
+        }
+
+        /* ================= Step 2: the steepest piece ================= */
+        function drawSteep() {
+          var st = S.cur;
+          var a = week({ max: SONG.max, step: 10, up: 'Views', title: 'Views of Noha’s song' });
+          var d = steps(SONG.v);
+          var h = a.html + line(a, SONG.v, st.finished ? SONG.most : st.q ? SONG.rise : -1);
+          d.forEach(function (v, i) {
+            var y1 = a.Y(SONG.v[i]);
+            var y2 = a.Y(SONG.v[i + 1]);
+            if (st.seen[i])
+              h += text(a.X(i + 1.5) + (v > 0 ? -16 : 20), (y1 + y2) / 2 - 8, sign(v), {
+                size: 18,
+                fill: v > 0 ? '#0e7a5b' : '#b23434',
+              });
+            if (!st.finished)
+              h +=
+                '<g' +
+                Kit.piece('piece', i, 'The line from ' + DATA.days[i] + ' to ' + DATA.days[i + 1]) +
+                '><rect x="' +
+                (a.X(i + 1) + 3) +
+                '" y="' +
+                (Math.min(y1, y2) - 18) +
+                '" width="' +
+                (a.X(2) - a.X(1) - 6) +
+                '" height="' +
+                (Math.abs(y1 - y2) + 36) +
+                '" rx="8" class="ring" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
+          });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Biggest change: ' + sign(d[SONG.most]) }
+              : st.q
+                ? 'Now the biggest change'
+                : 'Tap the biggest rise',
+          );
+          $('hintline').textContent = 'Tap a piece of the line to see how much it changed.';
+        }
+        function piece(i) {
+          var st = S.cur;
+          var d = steps(SONG.v);
+          if (st.finished) return;
+          st.seen[i] = true;
+          var want = st.q ? SONG.most : SONG.rise;
+          var name = DATA.days[i] + ' to ' + DATA.days[i + 1] + ': ' + sign(d[i]) + '. ';
+          if (i !== want) {
+            feedback(
+              name +
+                (!st.q && d[i] < 0
+                  ? 'That is a fall. We want a rise.'
+                  : st.q && i === SONG.rise
+                    ? 'That is the biggest rise. Is there a bigger change?'
+                    : 'Is there a steeper piece?'),
+              'bad',
+            );
+            drawSteep();
+            return;
+          }
+          if (!st.q) {
+            st.q = 1;
+            feedback(name + 'Yes, the biggest rise.', 'good');
+            say('noha', 'think', 'And now the biggest change, up OR down?');
+          } else {
+            st.finished = true;
+            markDone();
+            feedback(name + 'Yes! 30 is more than 15. A big fall is a big change too.', 'good');
+            say('noha', 'calm', 'On Thursday my little brother sang with me. That explains it.');
+            nextStep('trend');
+          }
+          drawSteep();
+        }
+
+        /* ================= Step 3: the trend, with a wide arrow ================= */
+        var TR = DATA.trends;
+        var AR = { x0: 78, x1: 318, mid: 150 };
+        function drawTrend() {
+          var st = S.cur;
+          var t = TR[Math.min(st.i, TR.length - 1)];
+          var a = week({ max: t.max, step: 4, up: '', title: t.name });
+          var end = AR.mid - st.end * 62;
+          var from = AR.mid + st.end * 62;
+          var ang = (Math.atan2(end - from, AR.x1 - AR.x0) * 180) / Math.PI;
+          var col = st.finished ? '#0e7a5b' : '#c9a35b';
+          var h =
+            a.html +
+            '<g opacity="0.55">' +
+            line(a, t.v) +
+            '</g>' +
+            path(
+              'M' + AR.x0 + ' ' + from + ' L' + AR.x1 + ' ' + end,
+              col,
+              11,
+              ' stroke-opacity="0.85"',
+            ) +
+            '<g transform="translate(' +
+            AR.x1 +
+            ' ' +
+            end +
+            ') rotate(' +
+            ang +
+            ')"><path d="M-4 -18 L24 0 L-4 18 Z" fill="' +
+            col +
+            '"/></g>';
+          if (!st.finished)
+            h +=
+              '<g' +
+              Kit.piece(
+                'arrow',
+                'a',
+                'The trend arrow. Drag its end up or down, or tap to turn it.',
+              ) +
+              '><circle cx="' +
+              (AR.x1 + 6) +
+              '" cy="' +
+              end +
+              '" r="29" fill="transparent"/><circle class="ring" cx="' +
+              (AR.x1 + 4) +
+              '" cy="' +
+              end +
+              '" r="20" fill="none" stroke="#8a6a24" stroke-width="2" stroke-dasharray="4 4"/></g>';
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Three trends found' }
+              : 'Graph ' +
+                  (st.i + 1) +
+                  ' of ' +
+                  TR.length +
+                  ': ' +
+                  (st.end > 0.3 ? 'up' : st.end < -0.3 ? 'down' : 'flat'),
+          );
+          $('hintline').textContent =
+            'The arrow shows the whole journey, from the first day to the last.';
+        }
+        function trendAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          $('act').textContent = '';
+          $('act').appendChild(
+            button('This is the trend', 'primary wide', function () {
+              var t = TR[st.i];
+              var way = st.end > 0.3 ? 1 : st.end < -0.3 ? -1 : 0;
+              if (way !== t.way)
+                return feedback(
+                  'It starts at ' +
+                    t.v[0] +
+                    ' and ends at ' +
+                    t.v[4] +
+                    '. Turn the arrow the way it goes.',
+                  'bad',
+                );
+              feedback(
+                t.name +
+                  ': from ' +
+                  t.v[0] +
+                  ' to ' +
+                  t.v[4] +
+                  ', so the trend is ' +
+                  (t.way > 0 ? 'up' : 'down') +
+                  '. One step the other way does not change that.',
+                'good',
+              );
+              if (!st.i)
+                say('mahmoud', 'happy', 'Down! You see? I am getting better. Tell my teacher!');
+              else say('aya', 'happy', 'Up! Look at the whole journey, not at one step.');
+              st.i += 1;
+              if (st.i < TR.length) {
+                st.end = 0;
+                return drawTrend();
+              }
+              st.finished = true;
+              markDone();
+              drawTrend();
+              return nextStep('practice');
+            }),
+          );
+          return undefined;
+        }
+
+        /* ================= Practice ================= */
+        function mini(x0, xs, v) {
+          var h = path('M' + x0 + ' 84 V220 h150', INK, 1.8);
+          var d = '';
+          v.forEach(function (y, i) {
+            d += (i ? ' L' : 'M') + (x0 + xs[i]) + ' ' + (220 - y * 8);
+            h += text(x0 + xs[i], 240, i + 1, { size: 15 });
+          });
+          h += path(d, '#1c6fb7', 3.5);
+          v.forEach(function (y, i) {
+            h += dot(x0 + xs[i], 220 - y * 8, 5, '#1c6fb7');
+          });
+          return h + text(x0 + 76, 260, 'Day', { fam: 'Inter', size: 13 });
+        }
+        var EVEN = [18, 48, 78, 108, 138];
+        var ODD = [18, 74, 118, 130, 142];
+        var CHALLENGE = [
+          {
+            goal: 'Join the points in the right order. Tap them one by one.',
+            hello: ['aya', 'think', 'The points are ready. Which one comes first?'],
+            draw: function (st) {
+              var a = week({ max: 16, step: 4, up: 'Cats in the yard' });
+              var h = a.html;
+              for (var i = 1; i < st.q; i += 1)
+                h += path(
+                  'M' +
+                    a.X(i) +
+                    ' ' +
+                    a.Y(P.join[i - 1]) +
+                    ' L' +
+                    a.X(i + 1) +
+                    ' ' +
+                    a.Y(P.join[i]),
+                  '#1c6fb7',
+                  3.5,
+                );
+              P.join.forEach(function (v, k) {
+                h +=
+                  '<g' +
+                  Kit.piece('pt', k, 'The point for ' + DATA.days[k]) +
+                  '><circle cx="' +
+                  a.X(k + 1) +
+                  '" cy="' +
+                  a.Y(v) +
+                  '" r="27" fill="transparent"/>' +
+                  dot(a.X(k + 1), a.Y(v), 9, k < st.q ? '#1c6fb7' : '#f0d48f') +
+                  '</g>';
+              });
+              return h;
+            },
+            hint: 'Time decides the order, not the height.',
+          },
+          {
+            goal: 'Choose the numbers on the axis.',
+            hello: [
+              'noha',
+              'calm',
+              'I want to draw 35, 48, 52, 41 and 60. How far up should the axis go?',
+            ],
+            draw: function (st) {
+              var m = st.max || P.scale.ans;
+              var a = week({ max: m, step: m > 100 ? 100 : 10, up: 'Kites' });
+              return (
+                a.html +
+                (st.max ? line(a, P.scale.v, -1, st.max === P.scale.ans ? '' : '#c23b3b') : '')
+              );
+            },
+            hint: 'A little higher than the biggest number, and not much more.',
+          },
+          {
+            goal: 'Read one point.',
+            hello: ['aya', 'calm', 'It rained on Tuesday. How many umbrellas did the shop sell?'],
+            draw: function (st) {
+              var a = week({ max: P.read.max, step: 5, up: 'Umbrellas sold' });
+              var x = a.X(P.read.day + 1);
+              var y = a.Y(P.read.v[P.read.day]);
+              return (
+                a.html +
+                (st.finished
+                  ? path('M' + x + ' 238 V' + y + ' H48', '#c9a35b', 3, ' stroke-dasharray="6 6"')
+                  : '') +
+                line(a, P.read.v)
+              );
+            },
+            pad: { before: 'Tuesday:', label: 'Umbrellas on Tuesday', ans: P.read.v[P.read.day] },
+            wrong: function (n) {
+              return n === 20
+                ? 'That is Wednesday. Find Tuesday first, then go up.'
+                : 'Find Tuesday, go up to the point, then go across to the numbers.';
+            },
+            right: 'Tuesday: ' + P.read.v[P.read.day] + ' umbrellas',
+            hint: 'Up from Tuesday, then across.',
+          },
+          {
+            goal: 'One time axis is wrong. Tap that graph.',
+            hello: [
+              'mahmoud',
+              'think',
+              'Same numbers, but the two graphs look different. Which one is wrong?',
+            ],
+            draw: function (st) {
+              return [ODD, EVEN]
+                .map(function (xs, k) {
+                  var x0 = 20 + k * 170;
+                  return (
+                    '<g' +
+                    Kit.piece('odd', k, 'Graph ' + (k ? 'B' : 'A')) +
+                    '><rect class="ring" x="' +
+                    (x0 - 8) +
+                    '" y="40" width="166" height="230" rx="12" fill="' +
+                    (st.finished && k ? '#e3f6ef' : '#ffffff') +
+                    '" stroke="#dce2ea" stroke-width="2"/>' +
+                    mini(x0, xs, P.space) +
+                    text(x0 + 6, 62, k ? 'B' : 'A', { size: 20, fill: '#8a6a24' }) +
+                    '</g>'
+                  );
+                })
+                .join('');
+            },
+            hint: 'Every day is the same length. Look at the spaces.',
+          },
+        ];
+        function joinPoint(k) {
+          var st = S.cur;
+          if (S.pi !== 0 || st.finished || k < st.q) return undefined;
+          if (k !== st.q)
+            return feedback(
+              DATA.days[k] +
+                ' comes later. ' +
+                (st.q
+                  ? 'Which day comes after ' + DATA.days[st.q - 1] + '?'
+                  : 'Which day is the first?'),
+              'bad',
+            );
+          st.q += 1;
+          feedback(st.q === 1 ? 'Sunday first. Next?' : 'Yes, in order of time.', 'good');
+          if (st.q === 5) return finishPractice();
+          return drawPractice();
+        }
+        function odd(k) {
+          var st = S.cur;
+          if (S.pi !== 3 || st.finished) return undefined;
+          if (k === 1) return feedback('B has equal spaces for equal days. That is right.', 'bad');
+          st.finished = true;
+          feedback(
+            'Yes, A. Its days are not the same distance apart, so the end looks too steep.',
+            'good',
+          );
+          return finishPractice();
+        }
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          S.cur.finished = true;
+          markDone();
+          say(
+            ['aya', 'noha', 'aya', 'mahmoud'][S.pi],
+            'happy',
+            S.pi === 3 ? 'Now you make the data. How fast can you tap?' : 'Correct! Next one?',
+          );
           var act = $('act');
           act.textContent = '';
-          if (!st.ok) {
-            act.appendChild(Kit.make('p', {}, ['Fine-tune year ' + P.xs[st.sel] + ':']));
+          act.appendChild(
+            S.pi < 3
+              ? button('Next challenge', 'primary wide', function () {
+                  S.pi += 1;
+                  load();
+                })
+              : button('Now tap fast', 'primary wide', function () {
+                  open('free');
+                }),
+          );
+          drawPractice();
+        }
+        function practiceAct() {
+          var st = S.cur;
+          var c = CHALLENGE[S.pi];
+          var act = $('act');
+          act.textContent = '';
+          if (st.finished) return finishPractice();
+          if (c.pad)
+            act.appendChild(
+              Story.pad({
+                before: c.pad.before,
+                after: '',
+                label: c.pad.label,
+                go: 'Check',
+                enter: function (n) {
+                  if (n !== c.pad.ans) return feedback(c.wrong(n), 'bad');
+                  st.lines = [{ row: c.right }];
+                  feedback('Yes: ' + c.right + '.', 'good');
+                  return finishPractice();
+                },
+              }),
+            );
+          else if (S.pi === 1)
             act.appendChild(
               chips(
-                'Move the point',
-                [-500, 500],
-                function (d) {
-                  setPoint(st.sel, st.v[st.sel] + d);
-                },
-                function (d) {
-                  return (d > 0 ? '+ ' : '− ') + Math.abs(d);
+                'The axis',
+                P.scale.opts.map(function (m) {
+                  return [m, '0 to ' + m];
+                }),
+                function (m) {
+                  st.max = m;
+                  if (m !== P.scale.ans) {
+                    drawPractice();
+                    return feedback(
+                      m < 60
+                        ? 'Look: 52 and 60 are above the top of the graph!'
+                        : 'Look: all the points are squashed at the bottom.',
+                      'bad',
+                    );
+                  }
+                  feedback('Yes. 60 fits, and the points use the whole graph.', 'good');
+                  return finishPractice();
                 },
               ),
             );
-          } else nextButton();
-          Kit.work(
-            st.v.map(function (v, i) {
-              return { row: 'Year ' + P.xs[i] + ': ' + num(v) + ' EGP' + (right[i] ? ' ✓' : '') };
+          return undefined;
+        }
+
+        /* ================= Your turn: taps in every second ================= */
+        var F = DATA.free;
+        function drawFree() {
+          var st = S.cur;
+          var top = Math.max(F.max, Math.ceil(Math.max.apply(null, st.v.concat(0)) / 2) * 2);
+          var a = axes({
+            x: 48,
+            y: 238,
+            w: 300,
+            h: 188,
+            x0: 0.4,
+            x1: F.secs + 0.6,
+            y0: 0,
+            y1: top,
+            xt: range(1, F.secs, 1),
+            yt: range(0, top, 2),
+            across: 'Second',
+            up: 'Taps in this second',
+            title: 'How fast do I tap?',
+          });
+          var full = st.v.length === F.secs;
+          paint(a.html + (st.v.length ? line(a, st.v, full ? biggest(st.v) : -1) : ''));
+          var n = st.v.reduce(function (p, q) {
+            return p + q;
+          }, 0);
+          Kit.show(
+            $('eq'),
+            full
+              ? { cls: 'rel-ok', t: n + ' taps in ' + F.secs + ' seconds' }
+              : st.on
+                ? 'Second ' + (st.v.length + 1) + ' of ' + F.secs
+                : 'Ready?',
+          );
+          if (full) {
+            var i = biggest(st.v);
+            var d = steps(st.v)[i];
+            $('hintline').textContent = d
+              ? 'Biggest change: second ' + (i + 1) + ' to second ' + (i + 2) + ', ' + sign(d) + '.'
+              : 'You are a machine: the same number every second!';
+          } else $('hintline').textContent = 'The graph grows while you tap.';
+        }
+        function tick() {
+          var st = S.cur;
+          st.v.push(st.now);
+          st.now = 0;
+          drawFree();
+          if (st.v.length < F.secs) {
+            timer = setTimeout(tick, 1000);
+            return;
+          }
+          st.on = false;
+          var d = st.v[F.secs - 1] - st.v[0];
+          say(
+            'noha',
+            d < 0 ? 'calm' : 'wow',
+            d < 0
+              ? 'The trend is down. Tired fingers?'
+              : d > 0
+                ? 'You got faster! The trend is up.'
+                : 'You ended as fast as you started!',
+          );
+          freeAct();
+        }
+        function freeAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (st.v.length === F.secs) {
+            act.appendChild(button('Try again', 'primary wide', again));
+            return;
+          }
+          act.appendChild(
+            button('TAP!', 'primary wide fast', function () {
+              if (!st.on) {
+                st.on = true;
+                timer = setTimeout(tick, 1000);
+              }
+              st.now += 1;
             }),
-            st.ok ? 'Time across, a title, both axes labelled ✓' : '',
           );
-        }
-        function setPoint(i, v) {
-          var st = S.cur;
-          if (st.ok) return;
-          st.sel = i;
-          st.v[i] = Math.max(0, Math.min(P.max, Math.round(v / P.snap) * P.snap));
-          if (
-            st.v.every(function (x, j) {
-              return x === P.vals[j];
-            })
-          ) {
-            st.ok = true;
-            mark('plot');
-            feedback('Every point is right, so now join them with straight lines.', 'good');
-            say('omar', 'happy', 'It loses value every year, but a little less each year.');
-          }
-          drawPlot();
         }
 
-        /* ---- Steps 2 and 5: read between the points ---- */
-        function drawHalf() {
-          var st = S.cur;
-          graph({
-            title: 'The value of a phone',
-            xs: P.xs,
-            vals: P.vals,
-            max: P.max,
-            step: P.step,
-            x: 'Age (years)',
-            y: 'Value (EGP)',
-            read: st.at,
-            hi: st.done ? biggest(P.vals, -1) : undefined,
-          });
-          Kit.show($('eq'), 'Marker at ' + num(st.at) + (st.at === 1 ? ' year' : ' years'));
-          $('hintline').textContent = 'Read up to the line, then across to the value axis.';
-          var act = $('act');
-          act.textContent = '';
-          if (!st.done) {
-            act.appendChild(Kit.make('p', {}, ['Estimate the value after half a year.']));
-            act.appendChild(
-              chips('Answers', P.options, answerHalf, function (o) {
-                return num(o) + ' EGP';
-              }),
-            );
-          } else nextButton();
-          Kit.work(st.lines, st.done ? 'Read off the line, so it is an estimate ✓' : '');
-        }
-        function answerHalf(o) {
-          var st = S.cur;
-          if (o !== P.half) {
-            feedback(
-              o === P.vals[1]
-                ? 'That is the value after one whole year. Move the marker to 0.5.'
-                : 'Put the marker on 0.5: halfway between 18 000 and 13 500.',
-              'bad',
-            );
-            return;
-          }
-          st.done = true;
-          st.lines.push({ row: '(18 000 + 13 500) ÷ 2 = ' + num(P.half) + ' EGP' });
-          st.lines.push({ row: 'Biggest fall: 18 000 − 13 500 = 4 500, in the first year' });
-          mark('half');
-          feedback(
-            'Yes, about 15 750 EGP. Phones are not sold at half-year points: it is an estimate.',
-            'good',
-          );
-          say('omar', 'happy', 'And the red line is the steepest fall: the first year.');
-          drawHalf();
-        }
-
-        /* ---- Step 3: the steepest rise ---- */
-        function drawRise() {
-          var st = S.cur;
-          var C = DATA.club;
-          graph({
-            title: 'Padel club members',
-            xs: C.xs,
-            vals: C.vals,
-            max: C.max,
-            step: C.step,
-            x: 'Month',
-            y: 'Members',
-            segs: !st.done,
-            hi: st.wrong,
-            good: st.done ? C.rise : undefined,
-          });
-          Kit.show(
-            $('eq'),
-            st.done
-              ? { cls: 'rel-ok', t: 'Apr to May: +11 members' }
-              : 'Where did members go up the most?',
-          );
-          $('hintline').textContent = st.done ? '' : 'Tap the line you think rises the most.';
-          var act = $('act');
-          act.textContent = '';
-          if (st.done) nextButton();
-          var c = changes(C.vals);
-          Kit.work(
-            st.seen.map(function (i) {
-              return {
-                row:
-                  C.xs[i] +
-                  ' to ' +
-                  C.xs[i + 1] +
-                  ': ' +
-                  C.vals[i + 1] +
-                  ' − ' +
-                  C.vals[i] +
-                  ' = +' +
-                  c[i],
-              };
-            }),
-            st.done ? 'The steepest line is the biggest rise ✓' : '',
-          );
-        }
-        function pickRise(i) {
-          var st = S.cur;
-          var C = DATA.club;
-          var c = changes(C.vals);
-          if (st.seen.indexOf(i) < 0) st.seen.push(i);
-          if (i === C.rise) {
-            st.done = true;
-            st.wrong = undefined;
-            mark('rise');
-            feedback('Yes: +11, the steepest line on the graph.', 'good');
-            say('omar', 'happy', 'The highest point is June, but the biggest jump was into May.');
-          } else {
-            st.wrong = i;
-            feedback(
-              i === C.vals.length - 2
-                ? 'June is the highest point, but May to June is only +' +
-                    c[i] +
-                    '. Look for the steepest line.'
-                : 'That line rises by ' + c[i] + '. Is there a steeper one?',
-              'bad',
-            );
-          }
-          drawRise();
-        }
-
-        /* ---- Step 4: the trend ---- */
-        var WORDS = { up: 'Going up', down: 'Going down', none: 'No clear trend' };
-        function drawTrend() {
-          var st = S.cur;
-          var g = DATA.trends[Math.min(st.q, DATA.trends.length - 1)];
-          graph({
-            title: g.t,
-            xs: g.xs,
-            vals: g.vals,
-            max: g.max,
-            step: g.step,
-            x: g.x,
-            y: g.t.split(' (')[0],
-          });
-          Kit.show(
-            $('eq'),
-            st.q < DATA.trends.length
-              ? 'Graph ' + (st.q + 1) + ' of ' + DATA.trends.length
-              : { cls: 'rel-ok', t: 'All three trends' },
-          );
-          $('hintline').textContent = '';
-          var act = $('act');
-          act.textContent = '';
-          if (st.q < DATA.trends.length)
-            act.appendChild(
-              chips('Trend', ['up', 'down', 'none'], answerTrend, function (o) {
-                return WORDS[o];
-              }),
-            );
-          else nextButton();
-          Kit.work(st.lines, '');
-        }
-        function answerTrend(o) {
-          var st = S.cur;
-          var g = DATA.trends[st.q];
-          if (o !== g.ans) {
-            feedback(
-              g.ans === 'none'
-                ? 'It goes up and down and ends where it started: no clear trend.'
-                : 'Look from the first point to the last, over the whole graph.',
-              'bad',
-            );
-            return;
-          }
-          st.lines.push({ row: g.t.split(' (')[0] + ': ' + WORDS[o].toLowerCase() });
-          st.q += 1;
-          feedback(WORDS[o] + '.', 'good');
-          if (st.q === DATA.trends.length) {
-            mark('trend');
-            say('omar', 'happy', 'A flat week with ups and downs still has no clear trend.');
-          }
-          drawTrend();
-        }
-
-        /* ---- Step 5: read the temperature ---- */
-        function drawTemp() {
-          var st = S.cur;
-          graph({
-            title: 'Temperature on a school trip',
-            xs: T.xs,
-            vals: T.vals,
-            max: T.max,
-            step: T.step,
-            x: 'Time',
-            y: 'Temperature (°C)',
-            read: st.q === 0 ? st.at : undefined,
-            segs: st.q === 1,
-            hi: st.wrong,
-            good: st.q > 1 ? T.fall : undefined,
-          });
-          var times = [
-            '06:00',
-            '07:00',
-            '08:00',
-            '09:00',
-            '10:00',
-            '11:00',
-            '12:00',
-            '13:00',
-            '14:00',
-            '15:00',
-            '16:00',
-            '17:00',
-            '18:00',
-          ];
-          Kit.show(
-            $('eq'),
-            st.q === 0
-              ? 'Marker at ' + times[st.at * 2]
-              : st.q === 1
-                ? 'Where did it fall the most?'
-                : { cls: 'rel-ok', t: '16:00 to 18:00: −4 °C' },
-          );
-          $('hintline').textContent = st.q === 1 ? 'Tap the line that falls the most.' : '';
-          var act = $('act');
-          act.textContent = '';
-          if (st.q === 0) {
-            act.appendChild(Kit.make('p', {}, ['Estimate the temperature at 11:00.']));
-            act.appendChild(
-              chips('Answers', T.options, answerTemp, function (o) {
-                return o + ' °C';
-              }),
-            );
-          } else if (st.q > 1) nextButton();
-          Kit.work(
-            st.lines,
-            st.q > 1 ? 'Estimate between points; biggest fall from the changes ✓' : '',
-          );
-        }
-        function answerTemp(o) {
-          var st = S.cur;
-          if (o !== T.estimate) {
-            feedback(
-              'Move the marker to 11:00, halfway between 10:00 and 12:00, and read across.',
-              'bad',
-            );
-            return;
-          }
-          st.lines.push({ row: '11:00: (21 + 25) ÷ 2 = 23 °C, an estimate' });
-          st.q = 1;
-          mark('temp1');
-          feedback('About 23 °C. Nobody measured at 11:00, so it is an estimate.', 'good');
-          drawTemp();
-        }
-        function pickFall(i) {
-          var st = S.cur;
-          var c = changes(T.vals);
-          if (i === T.fall) {
-            st.q = 2;
-            st.wrong = undefined;
-            st.lines.push({ row: '16:00 to 18:00: 19 − 23 = −4 °C' });
-            mark('temp2');
-            feedback('Yes: down 4 degrees, the steepest line going down.', 'good');
-            say('omar', 'happy', 'The sun goes down, and so does the line.');
-          } else {
-            st.wrong = i;
-            feedback(
-              c[i] >= 0
-                ? 'That line goes up by ' + c[i] + '. Look for a line going down.'
-                : 'That line falls by ' + -c[i] + '. Is there a steeper one?',
-              'bad',
-            );
-          }
-          drawTemp();
-        }
-
-        /* ---- Steps ---- */
-        var ORDER = ['plot', 'half', 'rise', 'trend', 'temp'];
+        /* ================= Steps ================= */
         var GOALS = {
-          plot: 'Plot the phone’s value for each year. Time goes across.',
-          half: 'Use the line to estimate a value between two points.',
-          rise: 'Find the biggest rise. Not the highest point: the steepest line.',
-          trend: 'Describe each graph over the whole time.',
-          temp: 'Estimate at 11:00, then find the biggest fall.',
+          build: 'Build a tower for every day, then take the towers away.',
+          steep: 'Find the biggest rise, then the biggest change.',
+          trend: 'Turn the wide arrow to show the trend of three graphs.',
+          free: 'Tap as fast as you can for 8 seconds. Your graph draws itself.',
         };
-        function nextButton() {
-          var act = $('act');
-          act.textContent = '';
-          var i = ORDER.indexOf(S.tab);
-          if (i < ORDER.length - 1)
-            act.appendChild(
-              button('Next step', 'primary wide', function () {
-                showTab(ORDER[i + 1]);
-              }),
+        var HELLO = {
+          build: [
+            'mahmoud',
+            'calm',
+            'I am not late! It is the bus. And the alarm clock. And the cat.',
+          ],
+          steep: [
+            'noha',
+            'happy',
+            'I sang a song online. On which day did the views go up the most?',
+          ],
+          trend: ['mahmoud', 'think', 'So, am I getting better? Look at the whole line.'],
+          free: ['noha', 'wow', 'How fast is your finger? The first tap starts the clock!'],
+        };
+        var FRESH = {
+          build: function () {
+            return { v: [0, 0, 0, 0, 0], right: false, finished: false };
+          },
+          steep: function () {
+            return { q: 0, seen: {}, finished: false };
+          },
+          trend: function () {
+            return { i: 0, end: 0, finished: false };
+          },
+          practice: function () {
+            return { q: 0, max: 0, lines: [], finished: false };
+          },
+          free: function () {
+            return { v: [], now: 0, on: false };
+          },
+        };
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
             );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
         }
-        function open() {
-          var t = S.tab;
+        function load() {
+          Story.stop();
+          clearTimeout(timer);
+          if (!S.kept[key()] || S.tab === 'free') S.kept[key()] = FRESH[S.tab]();
+          S.cur = S.kept[key()];
           $('act').textContent = '';
           feedback('', '');
-          if (t === 'plot') {
-            S.cur = {
-              v: P.vals.map(function () {
-                return P.start;
-              }),
-              sel: 0,
-              ok: false,
-            };
-            say('omar', 'calm', 'My brother’s phone loses value every year. Plot it for me.');
-          } else if (t === 'half') {
-            S.cur = { at: 0, done: false, lines: [] };
-            say('omar', 'think', 'What was it worth after six months? The table does not say.');
-          } else if (t === 'rise') {
-            S.cur = { seen: [], done: false };
-            say('omar', 'think', 'The coach asks when membership jumped the most.');
-          } else if (t === 'trend') {
-            S.cur = { q: 0, lines: [] };
-            say('omar', 'calm', 'Step back and look at the whole graph.');
+          Kit.work([], '');
+          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
+          say(hello[0], hello[1], hello[2]);
+          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
+          showReward();
+          drawPick();
+          if (S.tab === 'build') {
+            drawBuild();
+            buildAct();
+          } else if (S.tab === 'steep') {
+            drawSteep();
+            if (S.cur.finished) nextStep('trend');
+          } else if (S.tab === 'trend') {
+            drawTrend();
+            trendAct();
+          } else if (S.tab === 'practice') {
+            drawPractice();
+            practiceAct();
           } else {
-            S.cur = { q: 0, at: 0, lines: [] };
-            say('omar', 'calm', 'We measured the temperature every two hours on the trip.');
+            drawFree();
+            freeAct();
           }
-          Kit.show($('goal'), GOALS[t]);
-          draw();
         }
-        function draw() {
-          var t = S.tab;
-          if (t === 'plot') drawPlot();
-          else if (t === 'half') drawHalf();
-          else if (t === 'rise') drawRise();
-          else if (t === 'trend') drawTrend();
-          else drawTemp();
-          showCount();
+        function again() {
+          S.kept[key()] = null;
+          load();
         }
-
-        var showTab = Kit.tabs(function (tab) {
-          S.tab = tab;
-          open();
-        });
         $('hint').addEventListener('click', function () {
-          feedback(
-            {
-              plot: 'Each grid line is 2 000 EGP. 13 500 is three quarters of the way from 12 000 to 14 000. Tap a point, then use + 500 and − 500 to fine-tune.',
-              half: 'Half a year is halfway between year 0 and year 1, so the value is about halfway between 18 000 and 13 500.',
-              rise: 'Work out each change: 22 − 14 = 8, 25 − 22 = 3, and so on.',
-              trend: 'Compare the start with the end, and ask if it moves mostly one way.',
-              temp: 'Between two times, read off the straight line joining them.',
-            }[S.tab],
-            '',
+          say(
+            'aya',
+            'think',
+            S.tab === 'practice'
+              ? CHALLENGE[S.pi].hint
+              : {
+                  build: 'Sunday is 12 minutes. So build 12 blocks on Sunday.',
+                  steep: S.cur.q
+                    ? 'Going down counts too. Look at the end.'
+                    : 'Steep and going up. Which piece?',
+                  trend: 'Look at the first point and the last point.',
+                  free: 'Use two fingers. I will not tell anybody.',
+                }[S.tab],
           );
         });
-        $('again').addEventListener('click', open);
-        $('reset').addEventListener('click', function () {
-          var done = S.done;
-          var tab = S.tab;
-          S = fresh();
-          S.done = done;
-          showTab(tab);
-        });
+        $('again').addEventListener('click', again);
 
         /* ---- Hands ---- */
-        function valueAt(p) {
-          var g = geom({ xs: P.xs, max: P.max });
-          return (BOX.base - p.y) / g.k;
+        function minutes(p) {
+          return ((238 - p.y) / 188) * L.max;
         }
-        Kit.pieces(svg, 'pt', {
+        Kit.pieces(svg, 'tower', {
           tap: function (id) {
-            S.cur.sel = Number(id);
-            drawPlot();
+            var i = Number(id);
+            setTower(i, S.cur.v[i] >= L.max ? 0 : S.cur.v[i] + 1, true);
           },
           move: function (p, id) {
-            var st = S.cur;
-            st.sel = Number(id);
-            st.v[st.sel] = Math.max(0, Math.min(P.max, Math.round(valueAt(p) / P.snap) * P.snap));
-            drawPlot();
+            setTower(Number(id), minutes(p), false);
           },
           drop: function (p, id) {
-            setPoint(Number(id), valueAt(p));
+            setTower(Number(id), minutes(p), true);
           },
-          cancel: draw,
+          cancel: function () {
+            drawBuild();
+          },
         });
-        function series() {
-          return S.tab === 'half' ? P : T;
-        }
-        function readerTo(at) {
-          var n = series().xs.length - 1;
-          S.cur.at = Math.max(0, Math.min(n, Math.round(at * 2) / 2));
-          draw();
-        }
-        Kit.pieces(svg, 'reader', {
-          tap: function () {
-            var n = series().xs.length - 1;
-            readerTo(S.cur.at >= n ? 0 : S.cur.at + 0.5);
-          },
-          move: function (p) {
-            var g = geom(series());
-            readerTo((p.x - BOX.x0 - 8) / g.dx);
-          },
-          drop: function (p) {
-            var g = geom(series());
-            readerTo((p.x - BOX.x0 - 8) / g.dx);
-          },
-          cancel: draw,
-        });
-        Kit.pieces(svg, 'seg', {
+        Kit.pieces(svg, 'piece', {
           tap: function (id) {
-            if (S.tab === 'rise') pickRise(Number(id));
-            else pickFall(Number(id));
+            piece(Number(id));
+          },
+          drop: function () {},
+        });
+        function turn(p) {
+          S.cur.end = Math.max(-1, Math.min(1, (AR.mid - p.y) / 62));
+          drawTrend();
+        }
+        Kit.pieces(svg, 'arrow', {
+          tap: function () {
+            S.cur.end = S.cur.end > 0.3 ? -1 : S.cur.end < -0.3 ? 0 : 1;
+            drawTrend();
+          },
+          move: turn,
+          drop: turn,
+          cancel: function () {
+            drawTrend();
+          },
+        });
+        Kit.pieces(svg, 'pt', {
+          tap: function (id) {
+            joinPoint(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'odd', {
+          tap: function (id) {
+            odd(Number(id));
           },
           drop: function () {},
         });
 
-        showTab('plot');
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open('build');
+        });
+        open('build');
       })();
     </script>
   </body>

@@ -2,24 +2,24 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Time series graphs",
+    "title": "Time series graphs: draw and read",
     "summary": "Draw and read a time series graph and its trend.",
-    "notes_md": "## Remember\n\nA **time series graph** shows how data changes over time: points plotted at regular times and joined by straight lines.\n\n## Key points\n\n- Time goes on the horizontal axis.\n- Plot each point accurately, then join the points with straight lines.\n- The **trend** is how the data changes over the whole period.\n- A value read between two points is only an estimate.\n\n## Example\n\nA phone is worth $18\\,000$ EGP new and $13\\,500$ EGP after one year.\n\nAfter half a year: ${(18\\,000 + 13\\,500) \\div 2 = 15\\,750}$ EGP, an estimate.\n\n## Watch out\n\nThe biggest rise is the steepest line going up, not the highest point.",
+    "notes_md": "## Remember\n\nA **time series graph** shows how something changes over time.\n\n## Key points\n\n- Time goes across, with equal spaces.\n- Plot each point, join them in order with straight lines, then add labels and a title.\n- The steepest piece is the biggest change, up or down.\n- The **trend** is how the data changes over the whole time.\n- A value read between two points is only an estimate.\n\n## Example\n\nHot chocolate, Sunday to Thursday: $12$, $15$, $30$, $34$, $14$ cups.\n\nThe changes are $+3$, $+15$, $+4$ and $-20$. So the biggest change is from Wednesday to Thursday.\n\n## Watch out\n\nThe highest point is the biggest value, not the biggest change.\n",
     "mistakes": [
       {
-        "wrong_md": "Time on the vertical axis.",
-        "why_md": "A time series graph always has time going across.",
-        "right_md": "Put time on the horizontal axis and the values up the side."
+        "wrong_md": "The page grew the most in the last month, because that point is the highest.",
+        "why_md": "The highest point shows the biggest value, not the biggest change.",
+        "right_md": "Work out every step. The steepest piece is the biggest change."
       },
       {
-        "wrong_md": "The biggest rise is where the graph is highest.",
-        "why_md": "The highest point is the biggest value, not the biggest change.",
-        "right_md": "Work out each change between neighbouring points; the steepest line up is the biggest rise."
+        "wrong_md": "The biggest change is $+15$. The fall of $20$ does not count.",
+        "why_md": "A fall is a change too.",
+        "right_md": "Compare the sizes: $20$ is more than $15$, so the fall is the biggest change."
       },
       {
-        "wrong_md": "The graph tells us exactly what happens next year.",
-        "why_md": "A trend can change at any time.",
-        "right_md": "A value beyond the last point is only a guess."
+        "wrong_md": "One step goes up, so the trend is up.",
+        "why_md": "The trend is the whole journey, not one step.",
+        "right_md": "Look from the first point to the last point."
       }
     ]
   },
@@ -115,6 +115,188 @@
       "tags": ["level-1", "fluency", "drawing charts", "time series graphs"]
     },
     {
+      "ref": "ta10-draw-scale",
+      "type": "mcq",
+      "stem_md": "Noha draws a time series graph of $28$, $25$, $26$, $21$, $18$ and $16$ hours. The numbers on the vertical axis go up in equal steps. Which axis fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "From $0$ to $30$, in steps of $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "From $0$ to $20$, in steps of $5$"
+        },
+        {
+          "id": "c",
+          "text_md": "From $0$ to $300$, in steps of $50$"
+        },
+        {
+          "id": "d",
+          "text_md": "From $0$ to $28$, in the order of her list"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The biggest number is $28$, so the axis must go a little higher: up to $30$. With $300$, all the points would be squashed at the bottom.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing graphs", "time series graphs"]
+    },
+    {
+      "ref": "ta11-draw-point",
+      "type": "mcq",
+      "stem_md": "You plot \"week 4: $21$ hours\". The vertical axis has lines at $15$, $20$ and $25$. Where does the point go?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Above week 4, just below the line at $20$"
+        },
+        {
+          "id": "b",
+          "text_md": "Above week 4, half way between $20$ and $25$"
+        },
+        {
+          "id": "c",
+          "text_md": "Above week 21, at the height $4$"
+        },
+        {
+          "id": "d",
+          "text_md": "Above week 4, just above the line at $20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Go across to week 4, then up to $21$. It is only $1$ more than $20$, so the point is **just above** the line at $20$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing graphs", "time series graphs"]
+    },
+    {
+      "ref": "ta12-draw-space",
+      "type": "mcq",
+      "stem_md": "A gardener measures a plant on day 1, day 2, day 3 and day 4. He draws the horizontal axis with day 1 and day 2 far apart, and day 3 and day 4 very close together. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The days must go up the side."
+        },
+        {
+          "id": "b",
+          "text_md": "Day 4 must come first, because the plant is the tallest then."
+        },
+        {
+          "id": "c",
+          "text_md": "The days must have equal spaces, because every day has the same length."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing is wrong."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Time goes across with **equal spaces** for equal times. If not, a small change can look steep.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "drawing graphs", "time series graphs"]
+    },
+    {
+      "ref": "ta01-read-rain",
+      "type": "mcq",
+      "stem_md": "A time series graph shows the bottles of water a school shop sold:\n\n- Sunday: $14$ bottles\n- Monday: $22$ bottles\n- Tuesday: $17$ bottles\n- Wednesday: $30$ bottles\n- Thursday: $26$ bottles\n\nOn the graph, the point for one day is at the height $17$. Which day is it?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sunday"
+        },
+        {
+          "id": "b",
+          "text_md": "Monday"
+        },
+        {
+          "id": "c",
+          "text_md": "Tuesday"
+        },
+        {
+          "id": "d",
+          "text_md": "Thursday"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Go across from $17$ to the point, then go down to the day. The shop sold $17$ bottles on **Tuesday**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "time series graphs"]
+    },
+    {
+      "ref": "ta02-read-club",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the members of a chess club at the end of each week:\n\n- Week 1: $6$ members\n- Week 2: $9$ members\n- Week 3: $13$ members\n- Week 4: $12$ members\n- Week 5: $18$ members\n- Week 6: $21$ members\n\nIn how many of these weeks did the club have **more than** $12$ members?",
+      "answer_key": {
+        "value": 3,
+        "units": ["weeks"]
+      },
+      "solution_md": "Look for the points above $12$: week 3 ($13$), week 5 ($18$) and week 6 ($21$). Week 4 is exactly $12$, so it does not count.\n\nThe answer is **$3$** weeks.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "reading charts", "time series graphs"]
+    },
+    {
+      "ref": "ta03-read-first",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the number of kites on a beach each hour:\n\n- 1 p.m.: $25$ kites\n- 2 p.m.: $32$ kites\n- 3 p.m.: $41$ kites\n- 4 p.m.: $38$ kites\n- 5 p.m.: $29$ kites\n\nHow many **more** kites were there at 4 p.m. than at 1 p.m.?",
+      "answer_key": {
+        "value": 13,
+        "units": ["kites", "more", "more kites"]
+      },
+      "solution_md": "Read both points: $38$ at 4 p.m. and $25$ at 1 p.m.\n\n$38 - 25 = 13$, so **$13$** more kites.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "time series graphs"]
+    },
+    {
+      "ref": "ts16-high-canteen",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the school canteen's profit each year, in thousands of EGP:\n\n- 2019: $42$ thousand EGP\n- 2020: $18$ thousand EGP\n- 2021: $35$ thousand EGP\n- 2022: $51$ thousand EGP\n- 2023: $47$ thousand EGP\n\nIn which year was the profit highest?",
+      "answer_key": {
+        "value": 2022
+      },
+      "solution_md": "The highest point of the graph is $51$, above $2022$. So the answer is **$2022$**. The value $51$ is how high it was, not when.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "time series graphs"]
+    },
+    {
+      "ref": "ts17-high-goals",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the goals a club scored each season:\n\n- 2018: $41$ goals\n- 2019: $38$ goals\n- 2020: $52$ goals\n- 2021: $47$ goals\n- 2022: $60$ goals\n- 2023: $55$ goals\n- 2024: $58$ goals\n\nIn which year did the club score the most goals?",
+      "answer_key": {
+        "value": 2022
+      },
+      "solution_md": "The highest point of the graph is $60$, above $2022$. So the answer is **$2022$**. The value $60$ is how high it was, not when.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "time series graphs"]
+    },
+    {
+      "ref": "ts18-high-academy",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the players at a football academy each year:\n\n- 2017: $85$ players\n- 2018: $92$ players\n- 2019: $130$ players\n- 2020: $104$ players\n- 2021: $98$ players\n- 2022: $120$ players\n\nIn which year did the academy have the most players?",
+      "answer_key": {
+        "value": 2019
+      },
+      "solution_md": "The highest point of the graph is $130$, above $2019$. So the answer is **$2019$**. The value $130$ is how high it was, not when.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "reading charts", "time series graphs"]
+    },
+    {
       "ref": "ts04-rise-gym",
       "type": "mcq",
       "stem_md": "A time series graph shows the members of a gym at the end of each month:\n\n- Jan: $120$ members\n- Feb: $135$ members\n- Mar: $160$ members\n- Apr: $158$ members\n- May: $190$ members\n- Jun: $205$ members\n\nBetween which two months did the number of members go up the most?",
@@ -205,14 +387,14 @@
       "tags": ["level-1", "fluency", "reading charts", "time series graphs"]
     },
     {
-      "ref": "ts07-fall-phone",
+      "ref": "ta00-fall-tickets",
       "type": "numeric",
-      "stem_md": "A time series graph shows the value of a phone, in EGP, at the end of each year after it was bought:\n\n- Year 0: $18\\,000$ EGP\n- Year 1: $13\\,500$ EGP\n- Year 2: $10\\,500$ EGP\n- Year 3: $8700$ EGP\n- Year 4: $7500$ EGP\n\nWhat was the biggest fall in value from one year to the next? Give the size of the fall.",
+      "stem_md": "A time series graph shows the tickets a small cinema sold each week:\n\n- Week 1: $95$ tickets\n- Week 2: $88$ tickets\n- Week 3: $70$ tickets\n- Week 4: $64$ tickets\n- Week 5: $59$ tickets\n\nWhat was the biggest fall from one week to the next? Give the size of the fall.",
       "answer_key": {
-        "value": 4500,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+        "value": 18,
+        "units": ["tickets"]
       },
-      "solution_md": "Work out the change between each pair of neighbouring points: Year 0 to Year 1: $-4500$; Year 1 to Year 2: $-3000$; Year 2 to Year 3: $-1800$; Year 3 to Year 4: $-1200$.\n\nThe biggest fall is from Year 0 to Year 1: $18000 - 13500 = 4500$, so **$4500$**. The fall over the whole graph ($10\\,500$) is a different question.",
+      "solution_md": "Work out each change: $-7, -18, -6, -5$.\n\nThe biggest fall is from week 2 to week 3: $88 - 70 = 18$, so **$18$** tickets. There the line is the steepest.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "time series graphs"]
@@ -244,43 +426,167 @@
       "tags": ["level-2", "multi-step", "reading charts", "time series graphs"]
     },
     {
-      "ref": "ts10-mid-temperature",
-      "type": "numeric",
-      "stem_md": "A time series graph shows the temperature, in °C, in a playground. The point for 10:00 is at $24$ and the point for 12:00 is at $30$, joined by a straight line. Estimate the temperature at 11:00.",
+      "ref": "ta04-most-juice",
+      "type": "mcq",
+      "stem_md": "A time series graph shows the glasses of juice a stall sold each day:\n\n- Sunday: $20$ glasses\n- Monday: $26$ glasses\n- Tuesday: $35$ glasses\n- Wednesday: $33$ glasses\n- Thursday: $21$ glasses\n\nBetween which two days did the number change the **most**, up or down?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sunday to Monday"
+        },
+        {
+          "id": "b",
+          "text_md": "Wednesday to Thursday"
+        },
+        {
+          "id": "c",
+          "text_md": "Monday to Tuesday"
+        },
+        {
+          "id": "d",
+          "text_md": "Tuesday to Wednesday"
+        }
+      ],
       "answer_key": {
-        "value": 27,
-        "units": ["°C"]
+        "correct": "b"
       },
-      "solution_md": "The points are joined by a straight line, so half way along the time the line is half way between the values.\n\n$(24 + 30) \\div 2 = 27$, so the estimate is **$27$**. It is an estimate: the real value between the two points was not recorded.",
+      "solution_md": "The changes are $+6, +9, -2, -12$.\n\n$12$ is more than $9$, so the biggest change is the fall from **Wednesday to Thursday**. A big fall is a big change too.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "estimating", "time series graphs"]
+      "tags": ["level-2", "reasoning", "biggest change", "time series graphs"]
     },
     {
-      "ref": "ts11-mid-scooter",
-      "type": "numeric",
-      "stem_md": "A time series graph shows the value of a scooter, in EGP. The point for 2 years is at $42\\,000$ and the point for 3 years is at $36\\,000$, joined by a straight line. Estimate its value after $2\\frac{1}{2}$ years.",
+      "ref": "ta05-most-steps",
+      "type": "mcq",
+      "stem_md": "A time series graph shows how many minutes Mahmoud walked each week:\n\n- Week 1: $50$ minutes\n- Week 2: $38$ minutes\n- Week 3: $45$ minutes\n- Week 4: $60$ minutes\n- Week 5: $55$ minutes\n\nBetween which two weeks did the number change the **most**, up or down?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Week 3 to week 4"
+        },
+        {
+          "id": "b",
+          "text_md": "Week 1 to week 2"
+        },
+        {
+          "id": "c",
+          "text_md": "Week 2 to week 3"
+        },
+        {
+          "id": "d",
+          "text_md": "Week 4 to week 5"
+        }
+      ],
       "answer_key": {
-        "value": 39000,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+        "correct": "a"
       },
-      "solution_md": "The points are joined by a straight line, so half way along the time the line is half way between the values.\n\n$(42\\,000 + 36\\,000) \\div 2 = 39\\,000$, so the estimate is **$39\\,000$**. It is an estimate: the real value between the two points was not recorded.",
+      "solution_md": "The changes are $-12, +7, +15, -5$.\n\nThe biggest fall is $12$, but the rise of $15$ is bigger. So the answer is **week 3 to week 4**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "estimating", "time series graphs"]
+      "tags": ["level-2", "reasoning", "biggest change", "time series graphs"]
     },
     {
-      "ref": "ts12-mid-followers",
+      "ref": "ta06-most-visitors",
       "type": "numeric",
-      "stem_md": "A time series graph shows the followers of a gaming channel. The point for week 4 is at $1200$ and the point for week 6 is at $1500$, joined by a straight line. Estimate the followers in week 5.",
+      "stem_md": "A time series graph shows the visitors to a small museum each week:\n\n- Week 1: $72$ visitors\n- Week 2: $65$ visitors\n- Week 3: $80$ visitors\n- Week 4: $58$ visitors\n- Week 5: $63$ visitors\n\nFind the biggest change from one week to the next, up **or** down. Give its size.",
       "answer_key": {
-        "value": 1350,
-        "units": ["followers"]
+        "value": 22,
+        "units": ["visitors"]
       },
-      "solution_md": "The points are joined by a straight line, so half way along the time the line is half way between the values.\n\n$(1200 + 1500) \\div 2 = 1350$, so the estimate is **$1350$**. It is an estimate: the real value between the two points was not recorded.",
+      "solution_md": "The changes are $-7, +15, -22, +5$.\n\nThe biggest is the fall from $80$ to $58$: **$22$** visitors.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "estimating", "time series graphs"]
+      "tags": ["level-2", "multi-step", "biggest change", "time series graphs"]
+    },
+    {
+      "ref": "ta07-steep-fans",
+      "type": "mcq",
+      "stem_md": "A time series graph shows the fans of a school band at the end of each month:\n\n- Month 1: $10$ fans\n- Month 2: $40$ fans\n- Month 3: $55$ fans\n- Month 4: $65$ fans\n- Month 5: $70$ fans\n\nZiad says: \"The band grew the most in the last month, because that point is the highest.\" What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ziad is right. The highest point is the biggest rise."
+        },
+        {
+          "id": "b",
+          "text_md": "It grew the same number every month."
+        },
+        {
+          "id": "c",
+          "text_md": "It grew the most from month 2 to month 3."
+        },
+        {
+          "id": "d",
+          "text_md": "It grew the most from month 1 to month 2, where the line is the steepest."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The rises are $+30$, $+15$, $+10$ and $+5$. The last month has the most fans, but the **smallest** rise. The steepest line shows the biggest change.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "biggest change", "time series graphs"]
+    },
+    {
+      "ref": "ta08-steep-means",
+      "type": "mcq",
+      "stem_md": "On a time series graph, one piece of the line is almost flat, and the next piece is very steep. What does the steep piece tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The value is the highest there."
+        },
+        {
+          "id": "b",
+          "text_md": "More time passed there."
+        },
+        {
+          "id": "c",
+          "text_md": "The value changed a lot in that time."
+        },
+        {
+          "id": "d",
+          "text_md": "The value stayed the same."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Steep means a **big change**. An almost flat piece means a small change. The highest point is something else: it shows the biggest value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "biggest change", "time series graphs"]
+    },
+    {
+      "ref": "ta09-steep-sweets",
+      "type": "mcq",
+      "stem_md": "A jar of sweets stands in the classroom. A time series graph shows how many are left each day:\n\n- Sunday: $80$ sweets\n- Monday: $74$ sweets\n- Tuesday: $50$ sweets\n- Wednesday: $44$ sweets\n- Thursday: $41$ sweets\n\nWhich piece of the line is the steepest?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Sunday to Monday"
+        },
+        {
+          "id": "b",
+          "text_md": "Monday to Tuesday"
+        },
+        {
+          "id": "c",
+          "text_md": "Tuesday to Wednesday"
+        },
+        {
+          "id": "d",
+          "text_md": "Wednesday to Thursday"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The changes are $-6$, $-24$, $-6$ and $-3$. The biggest change is $24$ sweets, from **Monday to Tuesday**. So that piece is the steepest.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "biggest change", "time series graphs"]
     },
     {
       "ref": "ts13-trend-up",
@@ -373,40 +679,116 @@
       "tags": ["level-1", "fluency", "trend", "time series graphs"]
     },
     {
-      "ref": "ts16-high-canteen",
-      "type": "numeric",
-      "stem_md": "A time series graph shows the school canteen's profit each year, in thousands of EGP:\n\n- 2019: $42$ thousand EGP\n- 2020: $18$ thousand EGP\n- 2021: $35$ thousand EGP\n- 2022: $51$ thousand EGP\n- 2023: $47$ thousand EGP\n\nIn which year was the profit highest?",
+      "ref": "ta13-trend-step",
+      "type": "mcq",
+      "stem_md": "A time series graph shows the minutes Aya needs to tidy her room:\n\n- Week 1: $40$ minutes\n- Week 2: $36$ minutes\n- Week 3: $37$ minutes\n- Week 4: $30$ minutes\n- Week 5: $25$ minutes\n- Week 6: $22$ minutes\n\nWhich sentence describes the trend?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The time goes up, because week 3 is higher than week 2."
+        },
+        {
+          "id": "b",
+          "text_md": "The time goes down over the six weeks, with one small step up."
+        },
+        {
+          "id": "c",
+          "text_md": "The time stays the same."
+        },
+        {
+          "id": "d",
+          "text_md": "There is no trend, because the line is not straight."
+        }
+      ],
       "answer_key": {
-        "value": 2022
+        "correct": "b"
       },
-      "solution_md": "The highest point of the graph is $51$, above $2022$. So the answer is **$2022$**. The value $51$ is how high it was, not when.",
+      "solution_md": "The trend is the **whole journey**, not one step. From $40$ to $22$ minutes, the time goes down.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "time series graphs"]
+      "tags": ["level-2", "reasoning", "trend", "time series graphs"]
     },
     {
-      "ref": "ts17-high-goals",
+      "ref": "ta14-trend-whole",
       "type": "numeric",
-      "stem_md": "A time series graph shows the goals a club scored each season:\n\n- 2018: $41$ goals\n- 2019: $38$ goals\n- 2020: $52$ goals\n- 2021: $47$ goals\n- 2022: $60$ goals\n- 2023: $55$ goals\n- 2024: $58$ goals\n\nIn which year did the club score the most goals?",
+      "stem_md": "A time series graph shows the birds at a feeder each morning:\n\n- Sunday: $12$ birds\n- Monday: $15$ birds\n- Tuesday: $14$ birds\n- Wednesday: $19$ birds\n- Thursday: $23$ birds\n\nHow much did the number go up over the **whole** time, from Sunday to Thursday?",
       "answer_key": {
-        "value": 2022
+        "value": 11,
+        "units": ["birds"]
       },
-      "solution_md": "The highest point of the graph is $60$, above $2022$. So the answer is **$2022$**. The value $60$ is how high it was, not when.",
+      "solution_md": "Look at the first point and the last point: $23 - 12 = 11$.\n\nIt went up by **$11$** birds. The step down on Tuesday does not change that.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "time series graphs"]
+      "tags": ["level-1", "fluency", "trend", "time series graphs"]
     },
     {
-      "ref": "ts18-high-academy",
-      "type": "numeric",
-      "stem_md": "A time series graph shows the players at a football academy each year:\n\n- 2017: $85$ players\n- 2018: $92$ players\n- 2019: $130$ players\n- 2020: $104$ players\n- 2021: $98$ players\n- 2022: $120$ players\n\nIn which year did the academy have the most players?",
+      "ref": "ta15-trend-deal",
+      "type": "mcq",
+      "stem_md": "Hussein wants to use less water. A time series graph shows the buckets he used each week:\n\n- Week 1: $31$ buckets\n- Week 2: $29$ buckets\n- Week 3: $24$ buckets\n- Week 4: $26$ buckets\n- Week 5: $20$ buckets\n- Week 6: $17$ buckets\n\nIs his plan working?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes. Over the six weeks the trend is down."
+        },
+        {
+          "id": "b",
+          "text_md": "No, because week 4 is higher than week 3."
+        },
+        {
+          "id": "c",
+          "text_md": "No, because the line is not straight."
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because the number went down every week."
+        }
+      ],
       "answer_key": {
-        "value": 2019
+        "correct": "a"
       },
-      "solution_md": "The highest point of the graph is $130$, above $2019$. So the answer is **$2019$**. The value $130$ is how high it was, not when.",
+      "solution_md": "There is one step up, from $24$ to $26$. But over all six weeks, the number goes from $31$ down to $17$. So the trend is **down**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "time series graphs"]
+      "tags": ["level-2", "reasoning", "trend", "time series graphs"]
+    },
+    {
+      "ref": "ts10-mid-temperature",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the temperature, in °C, in a playground. The point for 10:00 is at $24$ and the point for 12:00 is at $30$, joined by a straight line. Estimate the temperature at 11:00.",
+      "answer_key": {
+        "value": 27,
+        "units": ["°C"]
+      },
+      "solution_md": "The points are joined by a straight line, so half way along the time the line is half way between the values.\n\n$(24 + 30) \\div 2 = 27$, so the estimate is **$27$**. It is an estimate: the real value between the two points was not recorded.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "estimating", "time series graphs"]
+    },
+    {
+      "ref": "ts11-mid-scooter",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the value of a scooter, in EGP. The point for 2 years is at $42\\,000$ and the point for 3 years is at $36\\,000$, joined by a straight line. Estimate its value after $2\\frac{1}{2}$ years.",
+      "answer_key": {
+        "value": 39000,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The points are joined by a straight line, so half way along the time the line is half way between the values.\n\n$(42\\,000 + 36\\,000) \\div 2 = 39\\,000$, so the estimate is **$39\\,000$**. It is an estimate: the real value between the two points was not recorded.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "estimating", "time series graphs"]
+    },
+    {
+      "ref": "ts12-mid-followers",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the followers of a gaming channel. The point for week 4 is at $1200$ and the point for week 6 is at $1500$, joined by a straight line. Estimate the followers in week 5.",
+      "answer_key": {
+        "value": 1350,
+        "units": ["followers"]
+      },
+      "solution_md": "The points are joined by a straight line, so half way along the time the line is half way between the values.\n\n$(1200 + 1500) \\div 2 = 1350$, so the estimate is **$1350$**. It is an estimate: the real value between the two points was not recorded.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "estimating", "time series graphs"]
     },
     {
       "ref": "ts19-tell-decades",
@@ -497,36 +879,6 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "interpreting", "time series graphs"]
-    },
-    {
-      "ref": "ts22-trend-phone-less",
-      "type": "mcq",
-      "stem_md": "A time series graph shows the value of a phone, in EGP, each year after it was bought:\n\n- Year 0: $18\\,000$ EGP\n- Year 1: $13\\,500$ EGP\n- Year 2: $10\\,500$ EGP\n- Year 3: $8700$ EGP\n- Year 4: $7500$ EGP\n\nWhich describes the trend?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "It goes up every time, but by less each time."
-        },
-        {
-          "id": "b",
-          "text_md": "It goes up every time, and by more each time."
-        },
-        {
-          "id": "c",
-          "text_md": "It goes down every time, but by less each time."
-        },
-        {
-          "id": "d",
-          "text_md": "It goes down every time, and by more each time."
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "The changes from one point to the next are $-4500$, $-3000$, $-1800$, $-1200$.\n\nSo **it goes down every time, but by less each time**. Look at the size of each change, not only its sign.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "reasoning", "trend", "time series graphs"]
     },
     {
       "ref": "ts23-trend-followers-less",
@@ -702,7 +1054,7 @@
     }
   ],
   "quiz": {
-    "title": "Time series graphs: quiz",
+    "title": "Time series graphs: draw and read: quiz",
     "questions": [
       {
         "ref": "ts01-axis-battery",
@@ -717,88 +1069,112 @@
         "slot": 1
       },
       {
-        "ref": "ts04-rise-gym",
+        "ref": "ta10-draw-scale",
         "slot": 2
       },
       {
-        "ref": "ts05-rise-page",
+        "ref": "ta11-draw-point",
         "slot": 2
       },
       {
-        "ref": "ts06-rise-metro",
+        "ref": "ta12-draw-space",
         "slot": 2
       },
       {
-        "ref": "ts07-fall-phone",
+        "ref": "ta01-read-rain",
         "slot": 3
       },
       {
-        "ref": "ts08-fall-data",
+        "ref": "ta02-read-club",
         "slot": 3
       },
       {
-        "ref": "ts09-fall-cafe",
+        "ref": "ta03-read-first",
         "slot": 3
-      },
-      {
-        "ref": "ts10-mid-temperature",
-        "slot": 4
-      },
-      {
-        "ref": "ts11-mid-scooter",
-        "slot": 4
-      },
-      {
-        "ref": "ts12-mid-followers",
-        "slot": 4
-      },
-      {
-        "ref": "ts13-trend-up",
-        "slot": 5
-      },
-      {
-        "ref": "ts14-trend-down",
-        "slot": 5
-      },
-      {
-        "ref": "ts15-trend-up-down",
-        "slot": 5
       },
       {
         "ref": "ts16-high-canteen",
-        "slot": 6
+        "slot": 4
       },
       {
         "ref": "ts17-high-goals",
-        "slot": 6
+        "slot": 4
       },
       {
         "ref": "ts18-high-academy",
+        "slot": 4
+      },
+      {
+        "ref": "ts04-rise-gym",
+        "slot": 5
+      },
+      {
+        "ref": "ts05-rise-page",
+        "slot": 5
+      },
+      {
+        "ref": "ts06-rise-metro",
+        "slot": 5
+      },
+      {
+        "ref": "ta00-fall-tickets",
         "slot": 6
       },
       {
-        "ref": "ts19-tell-decades",
+        "ref": "ts08-fall-data",
+        "slot": 6
+      },
+      {
+        "ref": "ts09-fall-cafe",
+        "slot": 6
+      },
+      {
+        "ref": "ta04-most-juice",
         "slot": 7
       },
       {
-        "ref": "ts20-tell-future",
+        "ref": "ta05-most-steps",
         "slot": 7
       },
       {
-        "ref": "ts21-tell-between",
+        "ref": "ta06-most-visitors",
         "slot": 7
       },
       {
-        "ref": "ts22-trend-phone-less",
+        "ref": "ta07-steep-fans",
         "slot": 8
       },
       {
-        "ref": "ts23-trend-followers-less",
+        "ref": "ta08-steep-means",
         "slot": 8
       },
       {
-        "ref": "ts24-trend-data-more",
+        "ref": "ta09-steep-sweets",
         "slot": 8
+      },
+      {
+        "ref": "ts13-trend-up",
+        "slot": 9
+      },
+      {
+        "ref": "ts14-trend-down",
+        "slot": 9
+      },
+      {
+        "ref": "ts15-trend-up-down",
+        "slot": 9
+      },
+      {
+        "ref": "ta13-trend-step",
+        "slot": 10
+      },
+      {
+        "ref": "ta14-trend-whole",
+        "slot": 10
+      },
+      {
+        "ref": "ta15-trend-deal",
+        "slot": 10
       }
     ]
   }

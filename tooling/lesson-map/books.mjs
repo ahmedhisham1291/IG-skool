@@ -1712,7 +1712,7 @@ export const BOOKS = [
             title: 'Time series graphs',
             lessons: one(
               'a',
-              'Time series graphs',
+              'Time series graphs: draw and read',
               'Draw and read a time series graph and its trend.',
               D9,
             ),
