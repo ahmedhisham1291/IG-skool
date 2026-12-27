@@ -1083,6 +1083,58 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "x16-rp-freq-runners",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows the times, in minutes, of $40$ runners. It has four bars. Three of them are:\n\n- $20 \\le t < 25$: $6$ runners\n- $25 \\le t < 30$: $13$ runners\n- $35 \\le t < 40$: $8$ runners\n\nHow many runners took **$30$ minutes or more**?",
+      "answer_key": {
+        "value": 21,
+        "units": ["runners"]
+      },
+      "solution_md": "The bars must add up to $40$ runners.\n\nLess than $30$ minutes: $6 + 13 = 19$.\n\n$30$ minutes or more: $40 - 19 = 21$, so **$21$ runners**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "frequency diagrams", "choosing charts"]
+    },
+    {
+      "ref": "x16-rp-freq-parcels",
+      "type": "numeric",
+      "stem_md": "A frequency diagram shows the masses, in kg, of $50$ parcels. It has four bars. Three of them are:\n\n- $0 \\le m < 2$: $11$ parcels\n- $2 \\le m < 4$: $17$ parcels\n- $6 \\le m < 8$: $9$ parcels\n\nHow many parcels have a mass of **$4$ kg or more**?",
+      "answer_key": {
+        "value": 22,
+        "units": ["parcels"]
+      },
+      "solution_md": "The bars must add up to $50$ parcels.\n\nLess than $4$ kg: $11 + 17 = 28$.\n\n$4$ kg or more: $50 - 28 = 22$, so **$22$ parcels**.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "frequency diagrams", "choosing charts"]
+    },
+    {
+      "ref": "x16-rp-time-puppy",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the mass of a puppy at the end of each month:\n\n- Month 1: $2.4$ kg\n- Month 2: $3.7$ kg\n- Month 3: $5.6$ kg\n- Month 4: $7.1$ kg\n- Month 5: $8.2$ kg\n\nWhat is the **greatest increase** from one month to the next, in kg?",
+      "answer_key": {
+        "value": 1.9,
+        "units": ["kg"]
+      },
+      "solution_md": "Find each increase: $3.7 - 2.4 = 1.3$, $5.6 - 3.7 = 1.9$, $7.1 - 5.6 = 1.5$ and $8.2 - 7.1 = 1.1$.\n\nThe greatest is **$1.9$ kg**, from month 2 to month 3. The line is steepest there.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "time series graphs", "choosing charts"]
+    },
+    {
+      "ref": "x16-rp-time-plant",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the height of a tomato plant at the end of each week:\n\n- Week 1: $6.5$ cm\n- Week 2: $8.1$ cm\n- Week 3: $10.4$ cm\n- Week 4: $13.2$ cm\n- Week 5: $14.9$ cm\n\nWhat is the **greatest increase** from one week to the next, in cm?",
+      "answer_key": {
+        "value": 2.8,
+        "units": ["cm"]
+      },
+      "solution_md": "Find each increase: $8.1 - 6.5 = 1.6$, $10.4 - 8.1 = 2.3$, $13.2 - 10.4 = 2.8$ and $14.9 - 13.2 = 1.7$.\n\nThe greatest is **$2.8$ cm**, from week 3 to week 4. The line is steepest there.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "time series graphs", "choosing charts"]
     }
   ],
   "quiz": {

@@ -1,5 +1,7 @@
 # Year 8, lesson 16.9: Representing data
 
+Withdrawn on 27 December 2026 (docs/adr/0129): Learner 8, section 16.5, pages 376-380: the video and lab also teach misleading graphs, which this book does not have (Learner 9, section 6.2, pages 133-136). To be remade from the ten new lessons. Nothing is deleted: the video, the lab and the questions stay here.
+
 ## Now
 
 This folder is now a recap item (docs/adr/0112): its video, lab, recap card and the old long notes (`notes-full.md`, for reference only). Its quiz and exam are gone and its questions went to the one-topic lessons of chapter 16 (W197, W207). Its last three, on scatter graphs (`rd13-scatter-point`, `rd14-negative-correlation`, `rd45-choose-scatter`), went to Learner 9 chapter 15 in W207, so it holds no questions. The text below describes the lesson as it was first written.
