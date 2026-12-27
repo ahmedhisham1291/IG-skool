@@ -1710,12 +1710,20 @@ export const BOOKS = [
           {
             number: '16.2',
             title: 'Time series graphs',
-            lessons: one(
-              'a',
-              'Time series graphs: draw and read',
-              'Draw and read a time series graph and its trend.',
-              D9,
-            ),
+            lessons: [
+              L(
+                'a',
+                'Time series graphs: draw and read',
+                'Draw and read a time series graph and its trend.',
+                { from: D9 },
+              ),
+              L(
+                'b',
+                'Time series graphs: compare and estimate',
+                'Compare two sets of data on one graph, estimate between points and use a trend to decide.',
+                { from: D9 },
+              ),
+            ],
           },
           {
             number: '16.3',

@@ -1,0 +1,977 @@
+{
+  "format": "ig-skool/lesson-pack",
+  "version": 1,
+  "lesson": {
+    "title": "Time series graphs: compare and estimate",
+    "summary": "Compare two sets of data on one graph, estimate between points and use a trend to decide.",
+    "notes_md": "## Remember\n\nYou can put two sets of data on one **time series graph** and compare them.\n\n## Key points\n\n- Two lines need a key.\n- To compare, look at the same time on both lines. Where the lines meet, the values are the same.\n- Between two points, you can only estimate, so say \"about\".\n- A trend can go down (or up) by less each time.\n- A trend helps you to decide. It is not a promise.\n\n## Example\n\nTea is $70$ °C after $5$ minutes and $58$ °C after $10$ minutes.\n\nAfter $7.5$ minutes: ${(70 + 58) \\div 2 = 64}$, so about $64$ °C.\n\n## Watch out\n\nThe highest point is only the highest one you measured.\n",
+    "mistakes": [
+      {
+        "wrong_md": "The highest point is at 12:00, so 12:00 was the hottest time.",
+        "why_md": "Between the points, nobody measured.",
+        "right_md": "12:00 is the hottest time that we measured."
+      },
+      {
+        "wrong_md": "The trend is up, so next week it will be exactly $50$.",
+        "why_md": "A trend can change at any time.",
+        "right_md": "Next week it will probably be higher."
+      },
+      {
+        "wrong_md": "Two lines and no key.",
+        "why_md": "Nobody can tell which line is which.",
+        "right_md": "Add a key with the name of each line."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "ref": "tb01-key-missing",
+      "type": "mcq",
+      "stem_md": "Hussein draws two lines on one graph: the books read by class 8A and by class 8B. Nobody knows which line is which. What is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A third line"
+        },
+        {
+          "id": "b",
+          "text_md": "A bar for each month"
+        },
+        {
+          "id": "c",
+          "text_md": "A key"
+        },
+        {
+          "id": "d",
+          "text_md": "The highest point"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Two lines need a **key**. It says which line belongs to which class.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two data sets", "time series graphs"]
+    },
+    {
+      "ref": "tb02-key-why",
+      "type": "mcq",
+      "stem_md": "Why do we put two sets of data on the **same** time series graph?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "To make both lines go up"
+        },
+        {
+          "id": "b",
+          "text_md": "To compare how they change over the same time"
+        },
+        {
+          "id": "c",
+          "text_md": "To add the two numbers together"
+        },
+        {
+          "id": "d",
+          "text_md": "To hide the smaller numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "On one graph, with one time axis, you see both changes at once. So the two sets are easy to **compare**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two data sets", "time series graphs"]
+    },
+    {
+      "ref": "tb03-key-axis",
+      "type": "mcq",
+      "stem_md": "You want to show the temperature in two cities on one graph, for the same seven days. What must be the same for both lines?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The time axis and the scale"
+        },
+        {
+          "id": "b",
+          "text_md": "The highest value"
+        },
+        {
+          "id": "c",
+          "text_md": "The colour of the lines"
+        },
+        {
+          "id": "d",
+          "text_md": "The trend"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Both lines use the same axes: the same days across, and the same scale going up. If not, you cannot compare them. The colours must be **different**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "two data sets", "time series graphs"]
+    },
+    {
+      "ref": "tb04-first-taller",
+      "type": "mcq",
+      "stem_md": "A time series graph has two lines. It shows the points of two teams after each round:\n\n**Lions**\n\n- Round 1: $18$ points\n- Round 2: $22$ points\n- Round 3: $25$ points\n- Round 4: $21$ points\n\n**Falcons**\n\n- Round 1: $15$ points\n- Round 2: $20$ points\n- Round 3: $27$ points\n- Round 4: $24$ points\n\nIn which round did the Falcons have more points than the Lions for the **first** time?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Round 1"
+        },
+        {
+          "id": "b",
+          "text_md": "Round 2"
+        },
+        {
+          "id": "c",
+          "text_md": "Round 4"
+        },
+        {
+          "id": "d",
+          "text_md": "Round 3"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Compare the two lines at the same time. Round 1: $15$ and $18$. Round 2: $20$ and $22$. **Round 3**: $27$ and $25$, so the Falcons are higher.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "comparing", "time series graphs"]
+    },
+    {
+      "ref": "tb05-days-higher",
+      "type": "numeric",
+      "stem_md": "A time series graph has two lines. It shows the visitors to two museums:\n\n**City museum**\n\n- Sunday: $34$ visitors\n- Monday: $30$ visitors\n- Tuesday: $26$ visitors\n- Wednesday: $29$ visitors\n- Thursday: $35$ visitors\n\n**Sea museum**\n\n- Sunday: $20$ visitors\n- Monday: $24$ visitors\n- Tuesday: $28$ visitors\n- Wednesday: $27$ visitors\n- Thursday: $22$ visitors\n\nOn how many days did the sea museum have **more** visitors than the city museum?",
+      "answer_key": {
+        "value": 1,
+        "units": ["day", "days"]
+      },
+      "solution_md": "Compare the two values for each day. Only on Tuesday is the sea museum higher: $28$ and $26$.\n\nThe answer is **$1$** day.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comparing", "time series graphs"]
+    },
+    {
+      "ref": "tb06-who-faster",
+      "type": "mcq",
+      "stem_md": "A time series graph has two lines. It shows the heights of two sunflowers, in cm:\n\n**Aya’s flower**\n\n- Week 1: $5$ cm\n- Week 2: $9$ cm\n- Week 3: $14$ cm\n- Week 4: $20$ cm\n\n**Ziad’s flower**\n\n- Week 1: $12$ cm\n- Week 2: $13$ cm\n- Week 3: $15$ cm\n- Week 4: $16$ cm\n\nWhich sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ziad’s flower was taller every week."
+        },
+        {
+          "id": "b",
+          "text_md": "Both flowers grew by the same amount."
+        },
+        {
+          "id": "c",
+          "text_md": "Aya’s flower was shorter at first, but it grew faster."
+        },
+        {
+          "id": "d",
+          "text_md": "Aya’s flower was taller in week 1."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "From week 1 to week 4, Aya’s flower grew $15$ cm and Ziad’s flower grew $4$ cm. In week 4 it is $20$ cm against $16$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comparing", "time series graphs"]
+    },
+    {
+      "ref": "tb07-meet-means",
+      "type": "mcq",
+      "stem_md": "Two lines on a time series graph show the water in tank A and in tank B. The lines meet at 3 p.m. What does that tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At 3 p.m. both tanks were empty."
+        },
+        {
+          "id": "b",
+          "text_md": "At 3 p.m. both tanks had the same amount of water."
+        },
+        {
+          "id": "c",
+          "text_md": "After 3 p.m. both tanks have the same trend."
+        },
+        {
+          "id": "d",
+          "text_md": "Tank A had the most water at 3 p.m."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Where two lines meet, the two values are **the same** at that time. They can go different ways after that.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two data sets", "time series graphs"]
+    },
+    {
+      "ref": "tb08-meet-when",
+      "type": "mcq",
+      "stem_md": "A time series graph has two lines. It shows the ice creams and the cups of soup a café sold:\n\n**Ice cream**\n\n- Sunday: $44$ \n- Monday: $39$ \n- Tuesday: $33$ \n- Wednesday: $26$ \n- Thursday: $20$ \n\n**Soup**\n\n- Sunday: $21$ \n- Monday: $25$ \n- Tuesday: $33$ \n- Wednesday: $36$ \n- Thursday: $40$ \n\nOn which day do the two lines meet?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Tuesday"
+        },
+        {
+          "id": "b",
+          "text_md": "Monday"
+        },
+        {
+          "id": "c",
+          "text_md": "Wednesday"
+        },
+        {
+          "id": "d",
+          "text_md": "Thursday"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The lines meet where the two values are the same. On **Tuesday**, both are $33$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "two data sets", "time series graphs"]
+    },
+    {
+      "ref": "tb09-meet-between",
+      "type": "mcq",
+      "stem_md": "A time series graph has two lines. It shows the candles left in two shops at the end of each hour:\n\n**Shop A**\n\n- Hour 1: $10$ candles\n- Hour 2: $16$ candles\n- Hour 3: $22$ candles\n- Hour 4: $28$ candles\n\n**Shop B**\n\n- Hour 1: $40$ candles\n- Hour 2: $34$ candles\n- Hour 3: $28$ candles\n- Hour 4: $22$ candles\n\nWhere do the two lines cross?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At hour 2"
+        },
+        {
+          "id": "b",
+          "text_md": "Between hour 1 and hour 2"
+        },
+        {
+          "id": "c",
+          "text_md": "They never cross"
+        },
+        {
+          "id": "d",
+          "text_md": "Between hour 3 and hour 4"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "At hour 3, shop A has $22$ and shop B has $28$: B is higher. At hour 4, A has $28$ and B has $22$: A is higher. So the lines cross **between hour 3 and hour 4**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "two data sets", "time series graphs"]
+    },
+    {
+      "ref": "tb10-diff-week",
+      "type": "numeric",
+      "stem_md": "A time series graph has two lines. It shows the students in two clubs:\n\n**Drama**\n\n- Week 1: $31$ students\n- Week 2: $35$ students\n- Week 3: $42$ students\n- Week 4: $38$ students\n\n**Chess**\n\n- Week 1: $27$ students\n- Week 2: $29$ students\n- Week 3: $28$ students\n- Week 4: $33$ students\n\nHow many **more** students were in drama than in chess in week 3?",
+      "answer_key": {
+        "value": 14,
+        "units": ["students", "more", "more students"]
+      },
+      "solution_md": "Look at week 3 on both lines: $42 - 28 = 14$.\n\nThere were **$14$** more students.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "comparing", "time series graphs"]
+    },
+    {
+      "ref": "tb11-diff-biggest",
+      "type": "mcq",
+      "stem_md": "A time series graph has two lines. It shows the goals of two teams each month:\n\n**Reds**\n\n- Month 1: $12$ goals\n- Month 2: $15$ goals\n- Month 3: $19$ goals\n- Month 4: $24$ goals\n\n**Greens**\n\n- Month 1: $9$ goals\n- Month 2: $14$ goals\n- Month 3: $11$ goals\n- Month 4: $18$ goals\n\nIn which month was the gap between the two teams the **biggest**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Month 1"
+        },
+        {
+          "id": "b",
+          "text_md": "Month 2"
+        },
+        {
+          "id": "c",
+          "text_md": "Month 3"
+        },
+        {
+          "id": "d",
+          "text_md": "Month 4"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The gaps are $3$, $1$, $8$ and $6$. The biggest gap is in **month 3**. There the two points are the furthest apart.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "comparing", "time series graphs"]
+    },
+    {
+      "ref": "tb12-diff-total",
+      "type": "numeric",
+      "stem_md": "A time series graph has two lines. It shows the bikes and the scooters a shop rents out:\n\n**Bikes**\n\n- June: $60$ \n- July: $52$ \n- August: $47$ \n\n**Scooters**\n\n- June: $35$ \n- July: $41$ \n- August: $49$ \n\nIn August, how many **more** scooters than bikes did it rent out?",
+      "answer_key": {
+        "value": 2,
+        "units": ["scooters", "more"]
+      },
+      "solution_md": "Look at August on both lines: $49 - 47 = 2$.\n\nThe shop rented out **$2$** more scooters.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "comparing", "time series graphs"]
+    },
+    {
+      "ref": "tb13-true-trend",
+      "type": "mcq",
+      "stem_md": "A time series graph has two lines. It shows the students who come to school by bike and by car:\n\n**Bike**\n\n- Week 1: $14$ students\n- Week 2: $18$ students\n- Week 3: $23$ students\n- Week 4: $27$ students\n- Week 5: $30$ students\n\n**Car**\n\n- Week 1: $33$ students\n- Week 2: $30$ students\n- Week 3: $27$ students\n- Week 4: $22$ students\n- Week 5: $19$ students\n\nWhich sentence is **true**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both lines go up."
+        },
+        {
+          "id": "b",
+          "text_md": "The bike line goes up and the car line goes down."
+        },
+        {
+          "id": "c",
+          "text_md": "In week 5, more students come by car."
+        },
+        {
+          "id": "d",
+          "text_md": "The two lines meet in week 3."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Bike goes from $14$ up to $30$. Car goes from $33$ down to $19$. In week 3 the values are $23$ and $27$, so the lines do not meet there.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comparing", "time series graphs"]
+    },
+    {
+      "ref": "tb14-false-one",
+      "type": "mcq",
+      "stem_md": "A time series graph has two lines. It shows the pages two friends draw in a comic:\n\n**Noha**\n\n- Sunday: $8$ pages\n- Monday: $11$ pages\n- Tuesday: $15$ pages\n- Wednesday: $14$ pages\n\n**Omar**\n\n- Sunday: $10$ pages\n- Monday: $12$ pages\n- Tuesday: $13$ pages\n- Wednesday: $17$ pages\n\nWhich sentence is **false**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Noha drew more pages than Omar every day."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar drew the most pages on Wednesday."
+        },
+        {
+          "id": "c",
+          "text_md": "On Tuesday, Noha drew $2$ more pages than Omar."
+        },
+        {
+          "id": "d",
+          "text_md": "Omar’s number went up every day."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Noha is higher only on Tuesday: $15$ and $13$. On the other days Omar is higher. So \"every day\" is **false**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comparing", "time series graphs"]
+    },
+    {
+      "ref": "tb15-true-total",
+      "type": "mcq",
+      "stem_md": "A time series graph has two lines. It shows the sandwiches two shops sold:\n\n**Shop A**\n\n- Week 1: $20$ sandwiches\n- Week 2: $23$ sandwiches\n- Week 3: $26$ sandwiches\n- Week 4: $29$ sandwiches\n\n**Shop B**\n\n- Week 1: $29$ sandwiches\n- Week 2: $26$ sandwiches\n- Week 3: $23$ sandwiches\n- Week 4: $20$ sandwiches\n\nWhich sentence is **true**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Shop A sold more in week 1."
+        },
+        {
+          "id": "b",
+          "text_md": "Shop B has an upward trend."
+        },
+        {
+          "id": "c",
+          "text_md": "Shop A sold more every week."
+        },
+        {
+          "id": "d",
+          "text_md": "Over the four weeks, both shops sold the same number."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Shop A: $20 + 23 + 26 + 29 = 98$. Shop B: $29 + 26 + 23 + 20 = 98$. The totals are the same, but the trends are opposite.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "multi-step", "comparing", "time series graphs"]
+    },
+    {
+      "ref": "tb16-enough-umbrellas",
+      "type": "mcq",
+      "stem_md": "A shop sells umbrellas. A time series graph shows how many it sold each week:\n\n- Week 1: $52$ umbrellas\n- Week 2: $45$ umbrellas\n- Week 3: $37$ umbrellas\n- Week 4: $30$ umbrellas\n- Week 5: $22$ umbrellas\n\nThere are $25$ umbrellas left. Is that probably enough for next week?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Certainly not, because it sold $52$ in week 1."
+        },
+        {
+          "id": "b",
+          "text_md": "No, because the trend is up."
+        },
+        {
+          "id": "c",
+          "text_md": "Probably yes: the trend is down, and last week it sold $22$."
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because it will sell exactly $25$."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The number goes down every week. After $22$, next week will probably be less than $22$. So $25$ is **probably** enough. A trend is not a promise.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "use a trend", "time series graphs"]
+    },
+    {
+      "ref": "tb17-enough-water",
+      "type": "mcq",
+      "stem_md": "A sports club gives out water. A time series graph shows the bottles it needed each day:\n\n- Sunday: $18$ bottles\n- Monday: $24$ bottles\n- Tuesday: $31$ bottles\n- Wednesday: $37$ bottles\n- Thursday: $44$ bottles\n\nThere are $40$ bottles left for the next day. What should the club do?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing: $40$ is more than the first number."
+        },
+        {
+          "id": "b",
+          "text_md": "Get more bottles: the trend is up, and it needed $44$ last time."
+        },
+        {
+          "id": "c",
+          "text_md": "Nothing: the number will go down now."
+        },
+        {
+          "id": "d",
+          "text_md": "Give away $10$ bottles."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The number goes up every day. After $44$, the next day will probably need more than $44$. So $40$ is **probably not** enough.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "use a trend", "time series graphs"]
+    },
+    {
+      "ref": "tb18-probably-word",
+      "type": "mcq",
+      "stem_md": "The trend of a graph is going up. Why do we say \"next week will **probably** be higher\", and not \"next week will be higher\"?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A trend can change, so nobody can be sure."
+        },
+        {
+          "id": "b",
+          "text_md": "The graph is drawn wrongly."
+        },
+        {
+          "id": "c",
+          "text_md": "A trend is always wrong."
+        },
+        {
+          "id": "d",
+          "text_md": "The last point is only an estimate."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A trend helps you to decide, but it is **not a promise**. Something new can happen next week.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "use a trend", "time series graphs"]
+    },
+    {
+      "ref": "ts23-trend-followers-less",
+      "type": "mcq",
+      "stem_md": "A time series graph shows the followers of a school page at the end of each month:\n\n- Sep: $1000$ followers\n- Oct: $1500$ followers\n- Nov: $1900$ followers\n- Dec: $2150$ followers\n- Jan: $2250$ followers\n\nWhich describes the trend?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It goes up every time, but by less each time."
+        },
+        {
+          "id": "b",
+          "text_md": "It goes up every time, and by more each time."
+        },
+        {
+          "id": "c",
+          "text_md": "It goes down every time, but by less each time."
+        },
+        {
+          "id": "d",
+          "text_md": "It goes down every time, and by more each time."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The changes from one point to the next are $+500$, $+400$, $+250$, $+100$.\n\nSo **it goes up every time, but by less each time**. Look at the size of each change, not only its sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "trend", "time series graphs"]
+    },
+    {
+      "ref": "ts24-trend-data-more",
+      "type": "mcq",
+      "stem_md": "A time series graph shows the total data, in GB, that Omar has used by the end of each week of a month:\n\n- Week 1: $3$ GB\n- Week 2: $6$ GB\n- Week 3: $10$ GB\n- Week 4: $16$ GB\n\nWhich describes the trend?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It goes up every time, but by less each time."
+        },
+        {
+          "id": "b",
+          "text_md": "It goes up every time, and by more each time."
+        },
+        {
+          "id": "c",
+          "text_md": "It goes down every time, but by less each time."
+        },
+        {
+          "id": "d",
+          "text_md": "It goes down every time, and by more each time."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The changes from one point to the next are $+3$, $+4$, $+6$.\n\nSo **it goes up every time, and by more each time**. Look at the size of each change, not only its sign.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "trend", "time series graphs"]
+    },
+    {
+      "ref": "tb19-soup-less",
+      "type": "mcq",
+      "stem_md": "Mahmoud measures the temperature of his soup every few minutes:\n\n- Minute 0: $80$ °C\n- Minute 4: $56$ °C\n- Minute 8: $40$ °C\n- Minute 12: $32$ °C\n- Minute 16: $29$ °C\n\nWhich describes the trend?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It goes down every time, and by more each time."
+        },
+        {
+          "id": "b",
+          "text_md": "It goes down by the same amount each time."
+        },
+        {
+          "id": "c",
+          "text_md": "It goes up every time, but by less each time."
+        },
+        {
+          "id": "d",
+          "text_md": "It goes down every time, but by less each time."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The changes are $-24$, $-16$, $-8$ and $-3$. So the soup gets cooler, **by less each time**, and the line gets flatter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "trend", "time series graphs"]
+    },
+    {
+      "ref": "ts10-mid-temperature",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the temperature, in °C, in a playground. The point for 10:00 is at $24$ and the point for 12:00 is at $30$, joined by a straight line. Estimate the temperature at 11:00.",
+      "answer_key": {
+        "value": 27,
+        "units": ["°C"]
+      },
+      "solution_md": "The points are joined by a straight line, so half way along the time the line is half way between the values.\n\n$(24 + 30) \\div 2 = 27$, so the estimate is **$27$**. It is an estimate: the real value between the two points was not recorded.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "estimating", "time series graphs"]
+    },
+    {
+      "ref": "ts11-mid-scooter",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the value of a scooter, in EGP. The point for 2 years is at $42\\,000$ and the point for 3 years is at $36\\,000$, joined by a straight line. Estimate its value after $2\\frac{1}{2}$ years.",
+      "answer_key": {
+        "value": 39000,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "solution_md": "The points are joined by a straight line, so half way along the time the line is half way between the values.\n\n$(42\\,000 + 36\\,000) \\div 2 = 39\\,000$, so the estimate is **$39\\,000$**. It is an estimate: the real value between the two points was not recorded.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "estimating", "time series graphs"]
+    },
+    {
+      "ref": "ts12-mid-followers",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the followers of a gaming channel. The point for week 4 is at $1200$ and the point for week 6 is at $1500$, joined by a straight line. Estimate the followers in week 5.",
+      "answer_key": {
+        "value": 1350,
+        "units": ["followers"]
+      },
+      "solution_md": "The points are joined by a straight line, so half way along the time the line is half way between the values.\n\n$(1200 + 1500) \\div 2 = 1350$, so the estimate is **$1350$**. It is an estimate: the real value between the two points was not recorded.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "estimating", "time series graphs"]
+    },
+    {
+      "ref": "tb20-highest-measured",
+      "type": "mcq",
+      "stem_md": "Aya counts the birds in her garden at 7 a.m., 10 a.m., 1 p.m. and 4 p.m. and draws a time series graph. The highest point is at 10 a.m. She says: \"The most birds were here at 10 a.m.\" What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Aya is right. The highest point is always the true highest value."
+        },
+        {
+          "id": "b",
+          "text_md": "Aya is wrong. The most birds were there at 4 p.m."
+        },
+        {
+          "id": "c",
+          "text_md": "We cannot be sure. There may have been more birds at a time when she did not count."
+        },
+        {
+          "id": "d",
+          "text_md": "Aya is wrong. A graph cannot show birds."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The highest point is only the highest one she **measured**. Between the points, we do not really know.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "what a graph can tell", "time series graphs"]
+    },
+    {
+      "ref": "ts20-tell-future",
+      "type": "mcq",
+      "stem_md": "A time series graph shows the followers of a new channel at the end of each month from January to June. The line goes up every month. Ziad says: \"The graph tells us exactly how many followers there will be in December.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ziad is right: carry the line on to December and read it off."
+        },
+        {
+          "id": "b",
+          "text_md": "Ziad is right: the trend always stays the same."
+        },
+        {
+          "id": "c",
+          "text_md": "Ziad is wrong: the graph shows up to June only; the trend may change, so any value for December is a guess."
+        },
+        {
+          "id": "d",
+          "text_md": "Ziad is wrong: the number in December will be the same as in June."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The graph shows what happened up to June. A trend can change at any time, so carrying the line on gives at best a rough guess, **not an exact or reliable** number for December.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "interpreting", "time series graphs"]
+    },
+    {
+      "ref": "ts21-tell-between",
+      "type": "mcq",
+      "stem_md": "A time series graph shows the temperature at $9$:00 and at $12$:00, joined by a straight line. Hana reads $27$ °C off the line at $10$:30 and says: \"It was exactly $27$ °C at $10$:30.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hana is right: the line goes through that point."
+        },
+        {
+          "id": "b",
+          "text_md": "Hana is wrong: it was $0$ °C because nothing was recorded."
+        },
+        {
+          "id": "c",
+          "text_md": "Hana is wrong: a value read between two points is only an estimate; the temperature may not have changed steadily."
+        },
+        {
+          "id": "d",
+          "text_md": "Hana is wrong: you cannot read anything between two points."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Only the plotted points were measured. The straight line between them assumes a steady change, so a value read from it is an **estimate**, not an exact value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "interpreting", "time series graphs"]
+    },
+    {
+      "ref": "tb21-points-day",
+      "type": "mcq",
+      "stem_md": "You want to show how the temperature changes during **one day**. Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Measure once in the morning"
+        },
+        {
+          "id": "b",
+          "text_md": "Measure every two hours"
+        },
+        {
+          "id": "c",
+          "text_md": "Measure every second"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure on seven different days"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "One point shows no change, and one point every second is $86\\,400$ points. **Every two hours** gives $12$ or $13$ points: enough to show the shape, and not too many to draw.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing graphs", "time series graphs"]
+    },
+    {
+      "ref": "tb22-points-few",
+      "type": "mcq",
+      "stem_md": "Ziad measures a plant on day 1 and on day 30 only. He joins the two points. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "With two points, nobody can see how it grew in between."
+        },
+        {
+          "id": "b",
+          "text_md": "Two points cannot be joined."
+        },
+        {
+          "id": "c",
+          "text_md": "Day 30 must come first."
+        },
+        {
+          "id": "d",
+          "text_md": "The plant must be measured every minute."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The line is straight between day 1 and day 30, but the real plant did not grow like that. He needs **more points** to show the shape.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "drawing graphs", "time series graphs"]
+    },
+    {
+      "ref": "tb23-points-table",
+      "type": "mcq",
+      "stem_md": "A weather station writes down the temperature every minute for a week. Hana wants to draw a graph on paper. What is a good idea?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Plot only the highest value."
+        },
+        {
+          "id": "b",
+          "text_md": "Plot all the values, one by one."
+        },
+        {
+          "id": "c",
+          "text_md": "Choose the values she likes best."
+        },
+        {
+          "id": "d",
+          "text_md": "Choose some of the values at regular times, for example every six hours."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A week has more than $10\\,000$ minutes. She should choose values at **regular times**, enough to show the shape.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "drawing graphs", "time series graphs"]
+    },
+    {
+      "ref": "x16-ts-quarter-battery",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the battery level, in %, of Malak's laptop. The point for 1:00 p.m. is at $40$ and the point for 3:00 p.m. is at $28$, joined by a straight line. Use the graph to estimate the battery level at 2:30 p.m.",
+      "answer_key": {
+        "value": 31,
+        "units": ["%"]
+      },
+      "solution_md": "The change from 1:00 p.m. to 3:00 p.m. is $28 - 40 = -12$. The time asked for is $\\frac{3}{4}$ of the way along, and the straight line changes evenly, so $40 + \\frac{3}{4} \\times (-12) = 31$.\n\nThe estimate is **$31$**. Half way ($34$) is the wrong point on the line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "estimating", "time series graphs"]
+    },
+    {
+      "ref": "x16-ts-quarter-tank",
+      "type": "numeric",
+      "stem_md": "A time series graph shows the water, in litres, in a tank on a roof. The point for 6:00 a.m. is at $500$ and the point for 10:00 a.m. is at $340$, joined by a straight line. Use the graph to estimate the water in the tank at 7:00 a.m.",
+      "answer_key": {
+        "value": 460,
+        "units": ["litres"]
+      },
+      "solution_md": "The change from 6:00 a.m. to 10:00 a.m. is $340 - 500 = -160$. The time asked for is $\\frac{1}{4}$ of the way along, and the straight line changes evenly, so $500 + \\frac{1}{4} \\times (-160) = 460$.\n\nThe estimate is **$460$**. Half way ($420$) is the wrong point on the line.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "problem solving", "estimating", "time series graphs"]
+    }
+  ],
+  "quiz": {
+    "title": "Time series graphs: compare and estimate: quiz",
+    "questions": [
+      {
+        "ref": "tb01-key-missing",
+        "slot": 1
+      },
+      {
+        "ref": "tb02-key-why",
+        "slot": 1
+      },
+      {
+        "ref": "tb03-key-axis",
+        "slot": 1
+      },
+      {
+        "ref": "tb04-first-taller",
+        "slot": 2
+      },
+      {
+        "ref": "tb05-days-higher",
+        "slot": 2
+      },
+      {
+        "ref": "tb06-who-faster",
+        "slot": 2
+      },
+      {
+        "ref": "tb07-meet-means",
+        "slot": 3
+      },
+      {
+        "ref": "tb08-meet-when",
+        "slot": 3
+      },
+      {
+        "ref": "tb09-meet-between",
+        "slot": 3
+      },
+      {
+        "ref": "tb10-diff-week",
+        "slot": 4
+      },
+      {
+        "ref": "tb11-diff-biggest",
+        "slot": 4
+      },
+      {
+        "ref": "tb12-diff-total",
+        "slot": 4
+      },
+      {
+        "ref": "tb13-true-trend",
+        "slot": 5
+      },
+      {
+        "ref": "tb14-false-one",
+        "slot": 5
+      },
+      {
+        "ref": "tb15-true-total",
+        "slot": 5
+      },
+      {
+        "ref": "tb16-enough-umbrellas",
+        "slot": 6
+      },
+      {
+        "ref": "tb17-enough-water",
+        "slot": 6
+      },
+      {
+        "ref": "tb18-probably-word",
+        "slot": 6
+      },
+      {
+        "ref": "ts23-trend-followers-less",
+        "slot": 7
+      },
+      {
+        "ref": "ts24-trend-data-more",
+        "slot": 7
+      },
+      {
+        "ref": "tb19-soup-less",
+        "slot": 7
+      },
+      {
+        "ref": "ts10-mid-temperature",
+        "slot": 8
+      },
+      {
+        "ref": "ts11-mid-scooter",
+        "slot": 8
+      },
+      {
+        "ref": "ts12-mid-followers",
+        "slot": 8
+      },
+      {
+        "ref": "tb20-highest-measured",
+        "slot": 9
+      },
+      {
+        "ref": "ts20-tell-future",
+        "slot": 9
+      },
+      {
+        "ref": "ts21-tell-between",
+        "slot": 9
+      },
+      {
+        "ref": "tb21-points-day",
+        "slot": 10
+      },
+      {
+        "ref": "tb22-points-few",
+        "slot": 10
+      },
+      {
+        "ref": "tb23-points-table",
+        "slot": 10
+      }
+    ]
+  }
+}
