@@ -52,6 +52,7 @@ test('practice: 161, 5 cm, 28, the cube needs more', () => {
 });
 
 test('the mummy: every area is a whole number', () => {
+  assert.ok(data.mummy.least > Math.max(...data.mummy.b) / 2, 'every face reaches the point');
   for (const b of data.mummy.b)
     for (let f = data.mummy.least; f <= data.mummy.most; f += 1)
       assert.ok(Number.isInteger(tri(b, f)));
