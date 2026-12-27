@@ -88,8 +88,8 @@ lab registries `packages/shared/src/labs/slugs.generated.ts`,
 
 ### School years, sections, years and subjects
 
-- A subject belongs to exactly one school year. A kid has one school year and sees only the
-  subjects of that year (enforced by the database: RLS and `can_access_lesson()`).
+- A subject belongs to exactly one school year. A kid has one school year, but sees every
+  published subject of every year (docs/adr/0112).
 - Each year folder becomes that year's subject "Mathematics" (`tooling/content-publish/config.json`,
   `subjects`: slug `mathematics` for Year 7, `mathematics-year-<n>` for Years 8 to 12).
 - **New section**: add a unit folder, such as `content/year-8/02-fractions/`.

@@ -15,9 +15,10 @@ attack pass.
 W33 was an independent pass over the whole repository after W32 (F-17, F-18). W38 fixed F-18 and
 two low findings of that pass (F-19, F-20).
 
-Since 13 December 2026 the standing morning and night reviews add their security findings here
-once they are fixed (F-21 to F-26 and F-29 to F-46 so far). Their full record, with the findings that wait for the
-owner or for a later run, is `docs/REVIEW_LOG.md`.
+Since the standing morning and night reviews began (13 December 2026), the fixed findings are
+recorded per run in `docs/REVIEW_LOG.md`, with the ones that wait for the owner or for a later run;
+the table below holds only some of them (F-21 to F-26 and F-29 to F-46). This file keeps the launch
+review, the accepted items and what must be done before launch.
 
 ## Findings and fixes
 
@@ -140,10 +141,10 @@ analytics, advertising or tracking package is present. `pnpm audit --audit-level
    in Twilio Verify keep only the WhatsApp channel with Geo permissions limited to the same
    countries: it caps what a flood of accounts can cost. Unset the review variables after review.
 8. Before each release: CI green including the `e2e` abuse suite, CodeQL clean, `pnpm audit`.
-9. Done (#259): the launch guardian consent is published as version `2026-12-16` by migration
-   `20261216090000_guardian_consent_safe_side.sql`. It replaces only the default text; where an
-   admin had published their own words, publish the words of that migration under a new version
-   (docs/SETUP.md, "Legal pages").
+9. Done: the default guardian consent is version `2026-12-26-5` (built up by the migrations; the
+   last is `20261227010000_admin_family_accounts.sql`). Read it in the panel, Settings, Guardian
+   consent. If a project shows an admin's own older text, ask the team for the current words. Never
+   copy the words of an older migration (docs/SETUP.md, "Legal pages").
 10. Decide how production app updates are protected (open, not decided; docs/THREAT_MODEL.md,
     "Phone app"). "App update" with target `production` uses the repository secret `EXPO_TOKEN`,
     which any workflow in this repository can read; it waits for approval only while the

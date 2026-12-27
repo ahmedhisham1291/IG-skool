@@ -1,6 +1,6 @@
 # 0119 A comparative word after a numeric answer, for keys that opt in
 
-- Status: proposed (waits for the coordinator's word before merge)
+- Status: accepted (27 December 2026: the rule is on main, `packages/shared/src/marking/comparative.ts`; no pack under `content/` lists `comparatives` yet)
 - Date: 2026-12-21
 - Work item: W207
 
