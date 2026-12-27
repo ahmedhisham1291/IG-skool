@@ -11,11 +11,10 @@ function numbersOf(value: unknown, skip: ReadonlySet<string>): number[] {
   if (typeof value === 'string') {
     // `12 cm`, `3 3/4`, `0 ≤ t < 5` and `20%`, as 20 and as 0.2.
     const found = value.match(/[−-]?\d+(?:\.\d+)?(?: \d+\/\d+|\/\d+)?%?/g) ?? [];
-    return found.flatMap((t) => [
-      readNumber(t),
-      readNumber(t.replace(/%$/, '')),
-      Math.abs(readNumber(t)),
-    ]);
+    return found.flatMap((t) => {
+      const v = readNumber(t);
+      return t.endsWith('%') ? [v, Math.abs(v), readNumber(t.slice(0, -1))] : [v, Math.abs(v)];
+    });
   }
   if (Array.isArray(value)) return value.flatMap((v) => numbersOf(v, skip));
   if (value === null || typeof value !== 'object') return [];
