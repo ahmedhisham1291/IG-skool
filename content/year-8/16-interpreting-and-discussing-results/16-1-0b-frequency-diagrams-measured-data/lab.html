@@ -86,6 +86,11 @@
         justify-content: space-between;
         gap: 12px;
       }
+      /* A long lab title wraps; the button beside it keeps its one line. */
+      .bar .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
       .brand {
         font-family: var(--font);
         font-size: 20px;
@@ -572,13 +577,13 @@
 
       <div class="tabs" role="tablist" aria-label="Lab steps">
         <button class="tab" role="tab" data-tab="crack" aria-selected="true">
-          <span class="n">Step 1</span>The crack
+          <span class="n">Step 1</span>Crack
         </button>
         <button class="tab" role="tab" data-tab="signs" aria-selected="false">
-          <span class="n">Step 2</span>The signs
+          <span class="n">Step 2</span>Signs
         </button>
         <button class="tab" role="tab" data-tab="stack" aria-selected="false">
-          <span class="n">Step 3</span>Stack it
+          <span class="n">Step 3</span>Stack
         </button>
         <button class="tab" role="tab" data-tab="practice" aria-selected="false">
           <span class="n">Try it</span>Practice
