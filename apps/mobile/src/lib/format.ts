@@ -30,11 +30,6 @@ export function formatWatched(pct: number): string {
   return `${wholeWatched(pct)}%`;
 }
 
-/** A length in minutes for time limits: "20 min". */
-export function formatMinutes(seconds: number): string {
-  return strings.dates.minutes(Math.max(1, Math.round(seconds / 60)));
-}
-
 /** "6 Dec" in the device time zone. */
 export function formatDay(iso: string): string {
   const d = new Date(iso);

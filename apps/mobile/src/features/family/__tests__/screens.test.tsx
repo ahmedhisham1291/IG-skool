@@ -34,6 +34,12 @@ function homeProps() {
   };
 }
 
+const fullFamily = Array.from({ length: MAX_KIDS_PER_FAMILY }, (_, i) => ({
+  ...sampleNewKid,
+  kid_id: `00000000-0000-4000-8000-0000000005${String(i).padStart(2, '0')}`,
+  username: `child.${i}`,
+}));
+
 describe('FamilyHomeView', () => {
   it('leads with the summary, then one card per child that opens the child', async () => {
     const props = homeProps();
@@ -54,6 +60,14 @@ describe('FamilyHomeView', () => {
     expect(props.onAdd).toHaveBeenCalled();
   });
 
+  it('stops adding when the family is full, and says why', async () => {
+    const props = homeProps();
+    await render(<FamilyHomeView {...props} state={{ status: 'ready', data: fullFamily }} />);
+    expect(screen.getByText(words.list.full(MAX_KIDS_PER_FAMILY))).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: words.home.add }));
+    expect(props.onAdd).not.toHaveBeenCalled();
+  });
+
   it('shows a failure with Retry', async () => {
     const props = homeProps();
     await render(
@@ -69,15 +83,10 @@ describe('FamilyHomeView', () => {
 
 describe('KidsListView', () => {
   it('stops adding when the family is full', async () => {
-    const kids = Array.from({ length: MAX_KIDS_PER_FAMILY }, (_, i) => ({
-      ...sampleNewKid,
-      kid_id: `00000000-0000-4000-8000-0000000005${String(i).padStart(2, '0')}`,
-      username: `child.${i}`,
-    }));
     const onAdd = jest.fn();
     await render(
       <KidsListView
-        state={{ status: 'ready', data: kids }}
+        state={{ status: 'ready', data: fullFamily }}
         onRetry={jest.fn()}
         onOpenKid={jest.fn()}
         onAdd={onAdd}

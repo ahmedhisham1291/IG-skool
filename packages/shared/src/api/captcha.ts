@@ -17,6 +17,8 @@ export const captchaMessage = z.discriminatedUnion('type', [
   }),
   z.strictObject({ source: z.literal(CAPTCHA_MESSAGE_SOURCE), type: z.literal('expired') }),
   z.strictObject({ source: z.literal(CAPTCHA_MESSAGE_SOURCE), type: z.literal('error') }),
+  // The challenge now waits for a tap of the person. An app without this type ignores it.
+  z.strictObject({ source: z.literal(CAPTCHA_MESSAGE_SOURCE), type: z.literal('interactive') }),
 ]);
 export type CaptchaMessage = z.infer<typeof captchaMessage>;
 

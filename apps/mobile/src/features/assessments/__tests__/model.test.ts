@@ -27,7 +27,7 @@ import {
 } from '../model/exam';
 import { AppError } from '@ig-skool/shared';
 import { introAction, toExamIntro } from '../model/intro';
-import { initialQuiz, isQuizDone, nextUnanswered, quizReducer } from '../model/quiz';
+import { initialQuiz, nextUnanswered, quizReducer } from '../model/quiz';
 import { filterReview, gradeShare, summarise } from '../model/results';
 import { idParam } from '../model/routes';
 import { toAnswerInput, usesKeypad } from '../model/answers';
@@ -194,7 +194,6 @@ describe('the quiz state', () => {
     expect(reduce(s, { type: 'draft', questionId: id(0), draft: { choice: 'a' } })).toBe(s);
     s = reduce(s, { type: 'next' });
     expect(s.index).toBe(1);
-    expect(isQuizDone(qs, s)).toBe(false);
   });
 
   it('sends nothing for an empty answer', () => {

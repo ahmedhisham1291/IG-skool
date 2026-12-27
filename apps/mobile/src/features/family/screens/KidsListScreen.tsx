@@ -17,7 +17,7 @@ import {
 } from '@/ui';
 import { useKids } from '../hooks/useFamily';
 import { familyRoutes } from '../model/routes';
-import { kidName } from '../model/summary';
+import { isFamilyFull, kidName } from '../model/summary';
 
 const words = strings.family;
 
@@ -31,7 +31,7 @@ export interface KidsListViewProps {
 
 export function KidsListView({ state, onRetry, onOpenKid, onAdd, onBack }: KidsListViewProps) {
   const kids = state.status === 'ready' ? state.data : null;
-  const full = kids !== null && kids.length >= MAX_KIDS_PER_FAMILY;
+  const full = kids !== null && isFamilyFull(kids);
   return (
     <Screen
       testID="kids-list"

@@ -1,7 +1,8 @@
 // The Turnstile pass of one form. While Turnstile is off (no site key or web address), `ready`
 // is always true and `token` stays undefined, so every request goes without one.
 // A widget that does not load is loaded again by itself a few times, then `failure` offers Retry.
-// One that loads and never answers offers it after PASS_TIMEOUT_MS: no endless spinner.
+// One that loads and never answers offers it after PASS_TIMEOUT_MS, or after TAP_TIMEOUT_MS once
+// Cloudflare has asked the person for a tap: no endless spinner.
 import { AppError, type ErrorCode, type ShownError } from '@ig-skool/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { env } from '@/lib/env';
@@ -23,6 +24,8 @@ export interface Captcha {
   renew: () => void;
   /** The widget did not load or did not work: another round follows after a pause. */
   fail: (code: ErrorCode) => void;
+  /** Cloudflare asks the person for a tap: this round gets the time a person needs. */
+  asksForTap: () => void;
   /** It kept failing or never answered: nothing is loading, and Retry is offered with this. */
   failure: ShownError | null;
   /** A frame inside the page was refused; `address` is a scheme and host only. */
@@ -39,6 +42,12 @@ const ROUND_PAUSES_MS = [3_000, 6_000, 12_000];
 /** How long one widget may take before Retry is offered. */
 export const PASS_TIMEOUT_MS = 25_000;
 
+/**
+ * The same once a tap is asked for. Cloudflare reports a tap that never comes well before this;
+ * this limit is for a widget that stops talking.
+ */
+export const TAP_TIMEOUT_MS = 300_000;
+
 function shownFailure(code: ErrorCode, blockedAddress: string | null): ShownError {
   const words = strings.auth.captcha;
   const message = code === 'network' || code === 'unavailable' ? words.failed : words.stuck;
@@ -54,6 +63,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   const stable = config;
   const [token, setTokenState] = useState<string | null>(null);
   const [round, setRound] = useState(0);
+  const [tapRound, setTapRound] = useState<number | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [failure, setFailure] = useState<ShownError | null>(null);
   const blockedAddress = useRef<string | null>(null);
@@ -107,17 +117,19 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     },
     [giveUp],
   );
+  const asksForTap = useCallback(() => setTapRound(round), [round]);
   const blocked = useCallback((address: string) => {
     blockedAddress.current = address;
     logger.error('captcha.frame_blocked', { where: address });
   }, []);
   const isOn = stable !== null;
   const isWaitingForPass = isOn && token === null && failure === null;
+  const limit = tapRound === round ? TAP_TIMEOUT_MS : PASS_TIMEOUT_MS;
   useEffect(() => {
     if (!isWaitingForPass) return;
-    const timer = setTimeout(() => giveUp('captcha_unavailable'), PASS_TIMEOUT_MS);
+    const timer = setTimeout(() => giveUp('captcha_unavailable'), limit);
     return () => clearTimeout(timer);
-  }, [isWaitingForPass, round, giveUp]);
+  }, [isWaitingForPass, round, limit, giveUp]);
   const ready = !stable || token !== null;
   const withPass = (run: (token: string | undefined) => void) => {
     if (ready) return run(stable && token ? token : undefined);
@@ -133,6 +145,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     setToken,
     renew,
     fail,
+    asksForTap,
     failure,
     blocked,
     withPass,

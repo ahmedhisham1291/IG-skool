@@ -1,11 +1,4 @@
-import {
-  formatClock,
-  formatDay,
-  formatDayTime,
-  formatMinutes,
-  formatPercent,
-  formatWatched,
-} from '../format';
+import { formatClock, formatDay, formatDayTime, formatPercent, formatWatched } from '../format';
 
 describe('format', () => {
   it('writes video times', () => {
@@ -15,10 +8,8 @@ describe('format', () => {
     expect(formatClock(-5)).toBe('0:00');
   });
 
-  it('writes percentages and minutes', () => {
+  it('writes percentages', () => {
     expect(formatPercent(86.5)).toBe('87%');
-    expect(formatMinutes(1200)).toBe('20 min');
-    expect(formatMinutes(10)).toBe('1 min');
   });
 
   it('writes one number for a grade on every screen, rounded to nearest like the panel', () => {
