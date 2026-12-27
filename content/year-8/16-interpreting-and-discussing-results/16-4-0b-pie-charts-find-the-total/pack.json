@@ -3,8 +3,677 @@
   "version": 1,
   "lesson": {
     "title": "Pie charts: find the total",
-    "summary": "Work back from one sector to the total, compare two charts with the same number, and read percentages.",
-    "coming_soon": true
+    "summary": "Find the total from one sector, and read a pie chart with percentages.",
+    "notes_md": "## Remember\n\nIf you know **one sector** and its number, you can find the **total**.\n\n## Key points\n\n- How many copies of the sector fill the circle? Multiply its number by that.\n- Or find the degrees for one person: angle $\\div$ number.\n- The same number in two charts: double the angle means half the total.\n- With percentages, the whole circle is $100\\%$.\n\n## Example\n\nThe cheese sector is ${72^\\circ}$ and stands for $12$ people.\n\n${360 \\div 72 = 5}$, so the total is ${5 \\times 12 = 60}$ people.\n\nOne person is ${360 \\div 60 = 6}$ degrees, so ${120^\\circ}$ is ${120 \\div 6 = 20}$ people.\n\n## Watch out\n\n\"Double the angle, half the total\" works only when the **number is the same** in both charts.",
+    "mistakes": [
+      {
+        "wrong_md": "Half the angle always means double the total.",
+        "why_md": "It works only when both sectors stand for the same number.",
+        "right_md": "${60^\\circ}$ is $20$ people: ${6 \\times 20 = 120}$."
+      },
+      {
+        "wrong_md": "The sector is ${72^\\circ}$, so it stands for $72$ people.",
+        "why_md": "An angle is a part of the circle, not a number of people.",
+        "right_md": "Use the number that the question gives for the sector."
+      },
+      {
+        "wrong_md": "$25\\%$ of the chart is $25$ people.",
+        "why_md": "A percentage is a part of the total.",
+        "right_md": "$25\\%$ of $80$ people is ${80 \\div 4 = 20}$."
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "pt01-total-quarter",
+      "type": "numeric",
+      "stem_md": "In a pie chart, the $90^\\circ$ sector stands for $7$ cats. How many animals are there in total?",
+      "answer_key": {
+        "value": 28,
+        "units": ["animals"]
+      },
+      "solution_md": "$90^\\circ$ fits into $360^\\circ$ exactly $4$ times, so the sector is a quarter of the circle.\n\n$4 \\times 7 = 28$, so the total is **$28$** animals.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "find the total", "pie charts"]
+    },
+    {
+      "ref": "pt02-total-third",
+      "type": "numeric",
+      "stem_md": "In a pie chart, the $120^\\circ$ sector stands for $11$ songs. How many songs are there in total?",
+      "answer_key": {
+        "value": 33,
+        "units": ["songs"]
+      },
+      "solution_md": "$120^\\circ$ fits into $360^\\circ$ exactly $3$ times, so the sector is a third of the circle.\n\n$3 \\times 11 = 33$, so the total is **$33$** songs.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "find the total", "pie charts"]
+    },
+    {
+      "ref": "pt03-total-sixth",
+      "type": "numeric",
+      "stem_md": "In a pie chart, the $60^\\circ$ sector stands for $9$ shirts. How many shirts are there in total?",
+      "answer_key": {
+        "value": 54,
+        "units": ["shirts"]
+      },
+      "solution_md": "$60^\\circ$ fits into $360^\\circ$ exactly $6$ times, so the sector is a sixth of the circle.\n\n$6 \\times 9 = 54$, so the total is **$54$** shirts.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "find the total", "pie charts"]
+    },
+    {
+      "ref": "pt04-copies-40",
+      "type": "mcq",
+      "stem_md": "A sector is $40^\\circ$. How many copies of it fill the whole circle?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$40$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$320$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$360 \\div 40 = 9$, so nine copies fill the circle. The sector is $\\frac{1}{9}$ of it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "sector", "pie charts"]
+    },
+    {
+      "ref": "pt05-copies-one-known",
+      "type": "mcq",
+      "stem_md": "You know that a sector is $\\frac{1}{8}$ of the circle and that it stands for $5$ people. How do you find the total?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 \\times 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8 + 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$360 \\div 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 \\div 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Eight copies of the sector fill the circle, and every copy is $5$ people: $8 \\times 5 = 40$ people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "find the total", "pie charts"]
+    },
+    {
+      "ref": "pt06-three-tenths",
+      "type": "mcq",
+      "stem_md": "A sector is $108^\\circ$ and stands for $27$ books. Which first step helps you find the total?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Work out $108 + 27$."
+        },
+        {
+          "id": "b",
+          "text_md": "Work out $108 - 27$."
+        },
+        {
+          "id": "c",
+          "text_md": "Double $27$, because $108^\\circ$ is less than $180^\\circ$."
+        },
+        {
+          "id": "d",
+          "text_md": "Find how many books $36^\\circ$ stands for: $27 \\div 3 = 9$."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$108^\\circ$ is $3$ times $36^\\circ$, and $36^\\circ$ is a tenth of the circle. So a tenth is $9$ books and the total is $10 \\times 9 = 90$ books.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the total", "pie charts"]
+    },
+    {
+      "ref": "rd37-pie-total",
+      "type": "numeric",
+      "stem_md": "A pie chart has three sectors of $150^\\circ$, $90^\\circ$ and $120^\\circ$. The $90^\\circ$ sector stands for $24$ people. How many people are there in total?",
+      "answer_key": {
+        "value": 96,
+        "units": ["students", "pupils", "people"]
+      },
+      "solution_md": "$90^\\circ$ is $\\frac{90}{360} = \\frac{1}{4}$ of the circle, so $24$ people are a quarter of the total. Total $= 24 \\times 4 = 96$. Check: $150^\\circ$ is $\\frac{150}{360} \\times 96 = 40$ and $120^\\circ$ is $32$, and $40 + 24 + 32 = 96$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "representing data", "pie charts"]
+    },
+    {
+      "ref": "pc05-total-games",
+      "type": "numeric",
+      "stem_md": "A pie chart shows the favourite game type of a group of students. The puzzle sector is $40^\\circ$ and stands for $18$ students. How many students are in the group?",
+      "answer_key": {
+        "value": 162,
+        "units": ["students"]
+      },
+      "solution_md": "$40^\\circ$ stands for $18$, so $1^\\circ$ stands for $18 \\div 40$.\n\nThe whole circle is $360^\\circ$: $\\frac{360}{40} \\times 18 = 162$.\n\nThere are **$162$** students in total.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "pie charts"]
+    },
+    {
+      "ref": "pc06-total-orders",
+      "type": "numeric",
+      "stem_md": "A pie chart shows the meals ordered from a delivery app in one evening. The koshari sector is $150^\\circ$ and stands for $75$ orders. How many orders were there in total?",
+      "answer_key": {
+        "value": 180,
+        "units": ["orders"]
+      },
+      "solution_md": "$150^\\circ$ stands for $75$, so $1^\\circ$ stands for $75 \\div 150$.\n\nThe whole circle is $360^\\circ$: $\\frac{360}{150} \\times 75 = 180$.\n\nThere are **$180$** orders in total.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "pie charts"]
+    },
+    {
+      "ref": "pt07-each-120",
+      "type": "numeric",
+      "stem_md": "A pie chart shows $120$ votes, so the whole circle is $120$ votes. How many degrees is one vote?",
+      "answer_key": {
+        "value": 3,
+        "units": ["°", "degrees"]
+      },
+      "solution_md": "$360 \\div 120 = 3$, so each one is **$3^\\circ$**.\n\nCheck: the total is $360 \\div 3 = 120$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angle for one", "pie charts"]
+    },
+    {
+      "ref": "pt08-each-sector",
+      "type": "numeric",
+      "stem_md": "In a pie chart, the sector for $16$ goals is $80^\\circ$. How many degrees is one goal?",
+      "answer_key": {
+        "value": 5,
+        "units": ["°", "degrees"]
+      },
+      "solution_md": "$80 \\div 16 = 5$, so each one is **$5^\\circ$**.\n\nCheck: the total is $360 \\div 5 = 72$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angle for one", "pie charts"]
+    },
+    {
+      "ref": "pt09-each-class",
+      "type": "numeric",
+      "stem_md": "In a pie chart of a class, the sector for $9$ students is $108^\\circ$. How many degrees is one student?",
+      "answer_key": {
+        "value": 12,
+        "units": ["°", "degrees"]
+      },
+      "solution_md": "$108 \\div 9 = 12$, so each one is **$12^\\circ$**.\n\nCheck: the total is $360 \\div 12 = 30$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "angle for one", "pie charts"]
+    },
+    {
+      "ref": "pt10-table-drinks",
+      "type": "numeric",
+      "stem_md": "A pie chart shows the drinks sold at a match:\n\n- water: $80^\\circ$, $16$ drinks\n- juice: $160^\\circ$, ?\n- tea: $120^\\circ$, ?\n\nHow many drinks is **juice**?",
+      "answer_key": {
+        "value": 32,
+        "units": ["drinks"]
+      },
+      "solution_md": "$80^\\circ$ is $16$ drinks, so one is $80 \\div 16 = 5$ degrees.\n\n$160 \\div 5 = 32$, so **$32$** drinks.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "angle and number", "pie charts"]
+    },
+    {
+      "ref": "pt11-table-pets",
+      "type": "numeric",
+      "stem_md": "A pie chart shows the animals at a pet shop:\n\n- birds: $200^\\circ$, ?\n- fish: $100^\\circ$, ?\n- rabbits: $60^\\circ$, $15$ animals\n\nHow many animals is **birds**?",
+      "answer_key": {
+        "value": 50,
+        "units": ["animals"]
+      },
+      "solution_md": "$60^\\circ$ is $15$ animals, so one is $60 \\div 15 = 4$ degrees.\n\n$200 \\div 4 = 50$, so **$50$** animals.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "angle and number", "pie charts"]
+    },
+    {
+      "ref": "pt12-table-shoes",
+      "type": "numeric",
+      "stem_md": "A pie chart shows the shoes in a shop window:\n\n- black: $135^\\circ$, ?\n- white: $135^\\circ$, ?\n- red: $90^\\circ$, $10$ pairs\n\nHow many pairs is **white**?",
+      "answer_key": {
+        "value": 15,
+        "units": ["pairs"]
+      },
+      "solution_md": "$90^\\circ$ is $10$ pairs, so one is $90 \\div 10 = 9$ degrees.\n\n$135 \\div 9 = 15$, so **$15$** pairs.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "angle and number", "pie charts"]
+    },
+    {
+      "ref": "pt13-same-chess",
+      "type": "numeric",
+      "stem_md": "Two clubs each have $12$ chess players. In the first chart the sector is $90^\\circ$, and in the second it is $45^\\circ$. How many members does the second club have?",
+      "answer_key": {
+        "value": 96,
+        "units": ["members"]
+      },
+      "solution_md": "In the second chart, $45^\\circ$ is $12$ members. $8 \\times 12 = 96$, so the total is **$96$** members.\n\nThe first total is $48$. The number is the same, so the smaller sector belongs to the bigger group.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "same number", "pie charts"]
+    },
+    {
+      "ref": "pt14-same-bus",
+      "type": "numeric",
+      "stem_md": "In two schools, $50$ students come by bus. In the first chart the sector is $60^\\circ$, and in the second it is $120^\\circ$. How many students are in the second school?",
+      "answer_key": {
+        "value": 150,
+        "units": ["students"]
+      },
+      "solution_md": "In the second chart, $120^\\circ$ is $50$ students. $3 \\times 50 = 150$, so the total is **$150$** students.\n\nThe first total is $300$. The number is the same, so the smaller sector belongs to the bigger group.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "same number", "pie charts"]
+    },
+    {
+      "ref": "pt15-same-goals",
+      "type": "numeric",
+      "stem_md": "Two teams each scored $6$ headers this year. In the first chart the sector is $40^\\circ$, and in the second it is $120^\\circ$. How many goals did the second team score in total?",
+      "answer_key": {
+        "value": 18,
+        "units": ["goals"]
+      },
+      "solution_md": "In the second chart, $120^\\circ$ is $6$ goals. $3 \\times 6 = 18$, so the total is **$18$** goals.\n\nThe first total is $54$. The number is the same, so the smaller sector belongs to the bigger group.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "same number", "pie charts"]
+    },
+    {
+      "ref": "pt16-rule-double",
+      "type": "mcq",
+      "stem_md": "Two pie charts each have a sector for $20$ people. The second sector has **double** the angle. What is true about the total in the second chart?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is double the first total."
+        },
+        {
+          "id": "b",
+          "text_md": "It is the same as the first total."
+        },
+        {
+          "id": "c",
+          "text_md": "It is half of the first total."
+        },
+        {
+          "id": "d",
+          "text_md": "You cannot know."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The same $20$ people are a bigger part of the circle, so the group is smaller. Double the angle for the **same number** means half the total.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "same number", "pie charts"]
+    },
+    {
+      "ref": "pt17-rule-third",
+      "type": "mcq",
+      "stem_md": "The same number of people like tennis in town A and in town B. The tennis sector is $30^\\circ$ for A and $90^\\circ$ for B. How many times as big is the total of town A?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{3}$ of the size"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ times as big"
+        },
+        {
+          "id": "c",
+          "text_md": "$60$ times as big"
+        },
+        {
+          "id": "d",
+          "text_md": "The same size"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The angle in B is $3$ times the angle in A. The number is the same, so the total of A is $3$ times the total of B.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "same number", "pie charts"]
+    },
+    {
+      "ref": "pt18-rule-when",
+      "type": "mcq",
+      "stem_md": "When does this rule work? \"Double the angle means half the total.\"",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only when the two sectors stand for the same number"
+        },
+        {
+          "id": "b",
+          "text_md": "Always"
+        },
+        {
+          "id": "c",
+          "text_md": "Only when both charts have three sectors"
+        },
+        {
+          "id": "d",
+          "text_md": "Only when the totals are the same"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "If the two numbers are different, the rule gives a wrong total. Then find the fraction of each circle and work out each total.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "same number", "pie charts"]
+    },
+    {
+      "ref": "pt19-not-double",
+      "type": "numeric",
+      "stem_md": "In basket A, the sector for apples is $120^\\circ$ and stands for $8$ fruits. In basket B, it is $60^\\circ$ and stands for $5$ fruits. Yassir says: \"The angle is half, so the total is double: $48$.\" That is wrong. What is the total in basket B?",
+      "answer_key": {
+        "value": 30,
+        "units": ["fruits"]
+      },
+      "solution_md": "The two sectors do not stand for the same number, so the rule does not work.\n\n$60^\\circ$ fits $6$ times into the circle: $6 \\times 5 = 30$. The total is **$30$** fruits.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the total", "pie charts"]
+    },
+    {
+      "ref": "pt20-not-double-2",
+      "type": "numeric",
+      "stem_md": "In box A, the sector for apples is $180^\\circ$ and stands for $20$ fruits. In box B, it is $90^\\circ$ and stands for $6$ fruits. Aya says: \"The angle is half, so the total is double: $80$.\" That is wrong. What is the total in box B?",
+      "answer_key": {
+        "value": 24,
+        "units": ["fruits"]
+      },
+      "solution_md": "The two sectors do not stand for the same number, so the rule does not work.\n\n$90^\\circ$ fits $4$ times into the circle: $4 \\times 6 = 24$. The total is **$24$** fruits.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the total", "pie charts"]
+    },
+    {
+      "ref": "pt21-not-triple",
+      "type": "numeric",
+      "stem_md": "In shop A, the sector for apples is $120^\\circ$ and stands for $10$ fruits. In shop B, it is $40^\\circ$ and stands for $4$ fruits. Omar says: \"The angle is a third, so the total is three times as big: $90$.\" That is wrong. What is the total in shop B?",
+      "answer_key": {
+        "value": 36,
+        "units": ["fruits"]
+      },
+      "solution_md": "The two sectors do not stand for the same number, so the rule does not work.\n\n$40^\\circ$ fits $9$ times into the circle: $9 \\times 4 = 36$. The total is **$36$** fruits.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "find the total", "pie charts"]
+    },
+    {
+      "ref": "pt22-pct-quarter",
+      "type": "numeric",
+      "stem_md": "A pie chart of $60$ books has a sector of $25\\%$ for comics. How many comics are there?",
+      "answer_key": {
+        "value": 15,
+        "units": ["comics"]
+      },
+      "solution_md": "$25\\%$ is a quarter, and $60 \\div 4 = 15$.\n\n**$15$** comics.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "pie charts"]
+    },
+    {
+      "ref": "pt23-pct-forty",
+      "type": "numeric",
+      "stem_md": "A pie chart shows how $150$ people travel. The metro sector is $40\\%$. How many people take the metro?",
+      "answer_key": {
+        "value": 60,
+        "units": ["people"]
+      },
+      "solution_md": "$10\\%$ of $150$ is $15$, and $4 \\times 15 = 60$.\n\n**$60$** people.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "pie charts"]
+    },
+    {
+      "ref": "pt24-pct-rest",
+      "type": "numeric",
+      "stem_md": "A pie chart of $80$ songs has three sectors: $50\\%$ rap, $35\\%$ pop, and the rest is jazz. How many jazz songs are there?",
+      "answer_key": {
+        "value": 12,
+        "units": ["songs"]
+      },
+      "solution_md": "The whole circle is $100\\%$, so jazz is $100 - 50 - 35 = 15\\%$. $10\\%$ of $80$ is $8$ and $5\\%$ is $4$, so $15\\%$ is $12$.\n\n**$12$** songs.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "pie charts"]
+    },
+    {
+      "ref": "pc19-claim-percent",
+      "type": "mcq",
+      "stem_md": "Two pie charts are labelled in percentages. In School A, $30$% of the $500$ students chose basketball; in School B, $20$% of the $900$ students did. Tarek says: \"More students chose basketball in School A.\" Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Tarek is right: $30$% is more than $20$%."
+        },
+        {
+          "id": "b",
+          "text_md": "Tarek is wrong: A has $150$ and B has $180$, so B has more."
+        },
+        {
+          "id": "c",
+          "text_md": "Tarek is wrong: both schools have $150$."
+        },
+        {
+          "id": "d",
+          "text_md": "Tarek is right: A has $180$ and B has $150$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Work out each number: A has $30\\% \\times 500 = 150$; B has $20\\% \\times 900 = 180$.\n\n$180$ is more than $150$, so Tarek is wrong. A bigger percentage of a smaller school can be fewer students.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "find the mistake", "two sets of data", "pie charts"]
+    },
+    {
+      "ref": "pt25-pct-total",
+      "type": "numeric",
+      "stem_md": "In a pie chart, the sector for $20\\%$ stands for $14$ kites. How many kites are there in total?",
+      "answer_key": {
+        "value": 70,
+        "units": ["kites"]
+      },
+      "solution_md": "$20\\%$ is a fifth of the circle, so five copies fill it: $5 \\times 14 = 70$.\n\nThe total is **$70$** kites.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "find the total", "pie charts"]
+    },
+    {
+      "ref": "pt26-pct-angle",
+      "type": "mcq",
+      "stem_md": "One pie chart shows angles, and another shows percentages. A sector of $90^\\circ$ in the first chart is the same proportion as …",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$90\\%$ in the second chart"
+        },
+        {
+          "id": "b",
+          "text_md": "$9\\%$ in the second chart"
+        },
+        {
+          "id": "c",
+          "text_md": "$40\\%$ in the second chart"
+        },
+        {
+          "id": "d",
+          "text_md": "$25\\%$ in the second chart"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$90^\\circ$ is a quarter of $360^\\circ$. A quarter of $100\\%$ is $25\\%$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "percentages", "pie charts"]
+    }
+  ],
+  "quiz": {
+    "title": "Pie charts: find the total: quiz",
+    "questions": [
+      {
+        "ref": "pt01-total-quarter",
+        "slot": 1
+      },
+      {
+        "ref": "pt02-total-third",
+        "slot": 1
+      },
+      {
+        "ref": "pt03-total-sixth",
+        "slot": 1
+      },
+      {
+        "ref": "pt04-copies-40",
+        "slot": 2
+      },
+      {
+        "ref": "pt05-copies-one-known",
+        "slot": 2
+      },
+      {
+        "ref": "pt06-three-tenths",
+        "slot": 2
+      },
+      {
+        "ref": "rd37-pie-total",
+        "slot": 3
+      },
+      {
+        "ref": "pc05-total-games",
+        "slot": 3
+      },
+      {
+        "ref": "pc06-total-orders",
+        "slot": 3
+      },
+      {
+        "ref": "pt07-each-120",
+        "slot": 4
+      },
+      {
+        "ref": "pt08-each-sector",
+        "slot": 4
+      },
+      {
+        "ref": "pt09-each-class",
+        "slot": 4
+      },
+      {
+        "ref": "pt10-table-drinks",
+        "slot": 5
+      },
+      {
+        "ref": "pt11-table-pets",
+        "slot": 5
+      },
+      {
+        "ref": "pt12-table-shoes",
+        "slot": 5
+      },
+      {
+        "ref": "pt13-same-chess",
+        "slot": 6
+      },
+      {
+        "ref": "pt14-same-bus",
+        "slot": 6
+      },
+      {
+        "ref": "pt15-same-goals",
+        "slot": 6
+      },
+      {
+        "ref": "pt16-rule-double",
+        "slot": 7
+      },
+      {
+        "ref": "pt17-rule-third",
+        "slot": 7
+      },
+      {
+        "ref": "pt18-rule-when",
+        "slot": 7
+      },
+      {
+        "ref": "pt19-not-double",
+        "slot": 8
+      },
+      {
+        "ref": "pt20-not-double-2",
+        "slot": 8
+      },
+      {
+        "ref": "pt21-not-triple",
+        "slot": 8
+      },
+      {
+        "ref": "pt22-pct-quarter",
+        "slot": 9
+      },
+      {
+        "ref": "pt23-pct-forty",
+        "slot": 9
+      },
+      {
+        "ref": "pt24-pct-rest",
+        "slot": 9
+      },
+      {
+        "ref": "pc19-claim-percent",
+        "slot": 10
+      },
+      {
+        "ref": "pt25-pct-total",
+        "slot": 10
+      },
+      {
+        "ref": "pt26-pct-angle",
+        "slot": 10
+      }
+    ]
+  }
 }
