@@ -1,9 +1,12 @@
 import Link from 'next/link';
 
+import type { ComponentProps } from 'react';
+
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { EmptyState } from '@/ui/empty-state';
 import { PageHeader } from '@/ui/page-header';
+import { AddMyChild } from '../components/add-my-child';
 import { SubjectRows } from '../components/subject-rows';
 import { PARENT_ROUTES } from '../model/routes';
 import type { ChildSummary } from '../model/types';
@@ -40,39 +43,51 @@ function ChildCard({ child }: { child: ChildSummary }) {
 interface FamilyScreenProps {
   // The name is `kids`, not `children`, which React keeps for the content of an element.
   kids: ChildSummary[];
-  /** The app's store pages; the empty state offers those that are set. */
+  addChild: ComponentProps<typeof AddMyChild>;
+  /** The app's store pages; the sign-in help offers those that are set. */
   stores?: { apple: string | null; google: string | null };
 }
 
-/** The parent's home: every child with their progress in each subject. Read only. */
-function FamilyScreen({ kids, stores }: FamilyScreenProps) {
+/** How a child gets into the app: the code is made there, not on the website. */
+function ChildSignIn({ stores }: Pick<FamilyScreenProps, 'stores'>) {
   const links = [
     { href: stores?.apple, label: strings.front.appStore },
     { href: stores?.google, label: strings.front.playStore },
   ].flatMap(({ href, label }) => (href ? [{ href, label }] : []));
   return (
+    <section aria-labelledby="child-sign-in" className="flex flex-col gap-4 pt-8">
+      <div className="flex max-w-[640px] flex-col gap-2">
+        <h2 id="child-sign-in" className="text-ink type-heading">
+          {t.childSignIn.title}
+        </h2>
+        <p className="text-text-muted type-body">{t.childSignIn.body}</p>
+      </div>
+      {links.length > 0 ? (
+        <div className="flex flex-wrap gap-3">
+          {links.map((link) => (
+            <Button key={link.href} asChild variant="secondary">
+              <a href={link.href}>{link.label}</a>
+            </Button>
+          ))}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+/** The parent's home: every child with their progress in each subject, and "Add a child". */
+function FamilyScreen({ kids, addChild, stores }: FamilyScreenProps) {
+  const add = <AddMyChild {...addChild} />;
+  const none = kids.length === 0;
+  return (
     <>
-      <PageHeader title={t.title} description={kids.length > 0 ? t.body : undefined} />
-      {kids.length === 0 ? (
-        <EmptyState
-          title={t.empty.title}
-          body={t.empty.body}
-          action={
-            links.length > 0 ? (
-              <div className="flex flex-wrap gap-3">
-                {links.map((link) => (
-                  <Button key={link.href} asChild variant="secondary">
-                    <a href={link.href}>{link.label}</a>
-                  </Button>
-                ))}
-              </div>
-            ) : (
-              <Button asChild variant="secondary">
-                <Link href={PARENT_ROUTES.home}>{t.empty.refresh}</Link>
-              </Button>
-            )
-          }
-        />
+      <PageHeader
+        title={t.title}
+        description={none ? undefined : t.body}
+        actions={none ? undefined : add}
+      />
+      {none ? (
+        <EmptyState title={t.empty.title} body={t.empty.body} action={add} />
       ) : (
         <div className="flex flex-col gap-6">
           {kids.map((child) => (
@@ -80,6 +95,7 @@ function FamilyScreen({ kids, stores }: FamilyScreenProps) {
           ))}
         </div>
       )}
+      <ChildSignIn stores={stores} />
     </>
   );
 }

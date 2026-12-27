@@ -79,6 +79,9 @@ Deno.test('weekly-report: each parent gets one email with a summary per kid', as
     toParent1.text,
     /Omar\n- Lessons completed this week: 0\n- Exams submitted this week: none\n- All lessons: 0 of 0 completed, no chapter exam yet/,
   );
+  // Both places where the parent can turn it off (docs/adr/0143).
+  assert.match(toParent1.text, /"Weekly email" in Settings in the phone app/);
+  assert.match(toParent1.text, /"Weekly progress email" in Settings on the website/);
   assert.ok(!toParent1.text.includes('Nour'), 'no other family in the email');
   const toParent2 = env.email.sent.find((m) => m.to === 'parent2@example.com')!;
   assert.match(toParent2.text, /Nour/);

@@ -11,6 +11,7 @@ import {
   signUpCode,
   staffWithApp,
   submitUntil,
+  toast,
 } from './live-helpers';
 
 // Parents on the web against the real local stack (docs/adr/0122, CI `e2e` job): the public front
@@ -64,6 +65,17 @@ async function newParent(page: Page): Promise<string> {
   return id;
 }
 
+/** The parent of another family. */
+async function otherParent(): Promise<{ id: string }> {
+  const made = await admin.auth.admin.createUser({
+    email: email('other'),
+    password: PASSWORD,
+    email_confirm: true,
+  });
+  if (made.error) throw new Error(made.error.code);
+  return made.data.user;
+}
+
 /** A child made as create-kid makes one, without its consent step. */
 async function childOf(parentId: string, name: string): Promise<string> {
   const username = email('kid').split('@')[0]?.slice(0, 20) ?? '';
@@ -80,18 +92,13 @@ test(`a parent signs up and sees only their own children (Turnstile ${captchaOn 
   page,
 }) => {
   const parentId = await newParent(page);
-  await expect(page.getByRole('heading', { name: 'Add your child in the app' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Add your first child' })).toBeVisible();
 
   const { data: profile } = await admin.from('profiles').select('role').eq('id', parentId).single();
   expect(profile?.role).toBe('parent');
 
   const mine = await childOf(parentId, 'Omar');
-  const otherParent = await admin.auth.admin.createUser({
-    email: email('other'),
-    password: PASSWORD,
-    email_confirm: true,
-  });
-  const theirs = await childOf(otherParent.data.user!.id, 'Laila');
+  const theirs = await childOf((await otherParent()).id, 'Laila');
 
   await page.goto('/family');
   await expect(page.getByRole('heading', { level: 2, name: 'Omar' })).toBeVisible();
@@ -132,6 +139,84 @@ test(`a parent signs up and sees only their own children (Turnstile ${captchaOn 
   await expect(page).toHaveURL(/\/sign-in/);
   await page.goto('/family');
   await expect(page).toHaveURL(/\/sign-in\?next=%2Ffamily$/);
+});
+
+test('a parent adds a child, is refused a taken username, and turns the weekly email off and on', async ({
+  page,
+}) => {
+  const parentId = await newParent(page);
+  const taken = await childOf((await otherParent()).id, 'Laila');
+  const { data: laila } = await admin.from('profiles').select('username').eq('id', taken).single();
+  const { data: setting } = await admin
+    .from('app_settings')
+    .select('value')
+    .eq('key', 'consent.guardian')
+    .single();
+  const consent = setting?.value as { version: string; text: string };
+  const kids = async () =>
+    (
+      await admin
+        .from('profiles')
+        .select('id, display_name, username, school_year')
+        .eq('parent_id', parentId)
+    ).data ?? [];
+
+  await page.getByRole('button', { name: 'Add a child' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Add a child' });
+  await expect(dialog.getByRole('region', { name: 'Guardian consent' })).toHaveText(consent.text);
+  await expect(dialog.getByText(`Version ${consent.version}`)).toBeVisible();
+  await dialog.getByLabel('First name').fill('Salma');
+  await dialog.getByLabel('Username').fill(laila?.username ?? '');
+  await dialog.getByLabel('School year').selectOption('8');
+
+  // Without the tick nothing is sent; with another family's username the server refuses.
+  await dialog.getByRole('button', { name: 'Add child' }).click();
+  await expect(dialog.getByText('Tick this to go on.', { exact: false })).toBeVisible();
+  await dialog.getByRole('checkbox').check();
+  await dialog.getByRole('button', { name: 'Add child' }).click();
+  await expect(dialog.getByText('This username is taken. Try another one.')).toBeVisible();
+  expect(await kids()).toEqual([]);
+
+  const username = email('salma').split('@')[0]?.slice(0, 25) ?? '';
+  await dialog.getByLabel('Username').fill(username);
+  await dialog.getByRole('button', { name: 'Add child' }).click();
+  await expect(toast(page, 'Salma is added')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Salma' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How your child signs in' })).toBeVisible();
+  const [made] = await kids();
+  expect(made).toMatchObject({ display_name: 'Salma', username, school_year: 8 });
+  const { data: accepted } = await admin
+    .from('consents')
+    .select('parent_id, text_version')
+    .eq('kid_id', made?.id ?? '');
+  expect(accepted).toEqual([{ parent_id: parentId, text_version: consent.version }]);
+
+  const saved = async () =>
+    (
+      await admin
+        .from('notification_prefs')
+        .select('push, weekly_email')
+        .eq('user_id', parentId)
+        .maybeSingle()
+    ).data;
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  await expect(page).toHaveURL(/\/family\/settings$/);
+  const weekly = page.getByRole('switch', { name: /Weekly progress email/ });
+  await expect(weekly).toBeChecked();
+  await weekly.click();
+  await expect(toast(page, 'Weekly email is off')).toBeVisible();
+  expect(await saved()).toEqual({ push: true, weekly_email: false });
+  await page.reload();
+  await expect(weekly).not.toBeChecked();
+  await weekly.click();
+  await expect(toast(page, 'Weekly email is on')).toBeVisible();
+  expect(await saved()).toEqual({ push: true, weekly_email: true });
+
+  // The email names this page: signed out, its address leads back here after sign-in.
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page).toHaveURL(/\/sign-in/);
+  await page.goto('/family/settings');
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Ffamily%2Fsettings$/);
 });
 
 test('sign-up says the same for an address that already has an account', async ({ page }) => {

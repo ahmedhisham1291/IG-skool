@@ -71,7 +71,7 @@ test(`a parent signs up with email and password, then signs in with them alone (
   await noSecondStep(page);
   await field(page, '6-digit code').fill(await signUpCode(address, asked));
   await expect(page).toHaveURL(/\/family$/);
-  await expect(page.getByRole('heading', { name: 'Add your child in the app' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Add your first child' })).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page).toHaveURL(/\/sign-in/);
   await signIn(page, address);
@@ -108,7 +108,7 @@ test('an invited parent opens the link, chooses a password and is in', async ({ 
   await field(page, 'Repeat password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Save password' }).click();
   await expect(page).toHaveURL(/\/family/);
-  await expect(page.getByRole('heading', { name: 'Add your child in the app' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Add your first child' })).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page).toHaveURL(/\/sign-in/);
   await signIn(page, address);

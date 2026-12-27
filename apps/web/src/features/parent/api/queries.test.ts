@@ -20,9 +20,12 @@ let parent: { id: string; role: 'parent' } | null;
 vi.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: async () => fakePostgrest(server),
 }));
+let weeklyEmailOn = true;
+vi.mock('@/lib/feature-switches', () => ({ featureOn: async () => weeklyEmailOn }));
 vi.mock('@/lib/access', () => ({ getCurrentParent: async () => parent }));
 
-const { ATTEMPTS_PER_PAGE, getChildDetail, listChildren } = await import('./queries');
+const { ATTEMPTS_PER_PAGE, getChildDetail, getMyConsentText, getMySettings, listChildren } =
+  await import('./queries');
 
 const kid = (id: string, parentId: string, over: Record<string, unknown> = {}) => ({
   id,
@@ -38,6 +41,7 @@ const kid = (id: string, parentId: string, over: Record<string, unknown> = {}) =
 
 beforeEach(() => {
   parent = { id: PARENT, role: 'parent' };
+  weeklyEmailOn = true;
   server.requests = [];
   // As if row-level security failed: another family's rows are here for the taking.
   server.tables = {
@@ -96,6 +100,28 @@ describe('listChildren', () => {
     await expect(getChildDetail(OMAR, { tab: 'lessons', page: 1 })).rejects.toMatchObject({
       code: 'unauthenticated',
     });
+    expect(server.requests).toEqual([]);
+  });
+});
+
+describe('getMySettings', () => {
+  it('reads the weekly email from my_notification_prefs, on while nothing is saved', async () => {
+    server.rpcs = { my_notification_prefs: () => [{ push: true, weekly_email: false }] };
+    await expect(getMySettings()).resolves.toEqual({ kind: 'ready', weeklyEmail: false });
+    server.rpcs = { my_notification_prefs: () => [] };
+    await expect(getMySettings()).resolves.toEqual({ kind: 'ready', weeklyEmail: true });
+  });
+
+  it('offers no switch while the weekly email is off for everyone', async () => {
+    weeklyEmailOn = false;
+    await expect(getMySettings()).resolves.toEqual({ kind: 'off' });
+    expect(server.requests).toEqual([]);
+  });
+
+  it('refuses everyone who is not a parent with a strong session, before any read', async () => {
+    parent = null;
+    await expect(getMySettings()).rejects.toMatchObject({ code: 'unauthenticated' });
+    await expect(getMyConsentText()).rejects.toMatchObject({ code: 'unauthenticated' });
     expect(server.requests).toEqual([]);
   });
 });

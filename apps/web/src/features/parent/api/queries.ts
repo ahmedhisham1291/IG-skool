@@ -5,18 +5,23 @@
 import 'server-only';
 import {
   KID_CONSENT_RPC,
+  NOTIFICATIONS_RPC,
   PROGRESS_RPC,
   attemptHistoryRow,
   kidConsentRow,
   lessonPlacementRow,
   lessonProgressRow,
+  notificationPrefsRow,
   sectionProgressRow,
   subjectProgressRow,
+  type GuardianConsent,
 } from '@ig-skool/shared';
 import { z } from 'zod';
 
 import { readAllRows, type AllRows } from '@/lib/data/all-rows';
+import { readGuardianConsent } from '@/lib/data/guardian-consent';
 import { parentClient, type ParentClient } from '@/lib/data/parent-client';
+import { featureOn } from '@/lib/feature-switches';
 import { fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
 import { childBooks } from '../model/progress';
@@ -27,6 +32,7 @@ import type {
   ChildDetail,
   ChildSummary,
   ChildTab,
+  ParentSettingsState,
   SubjectSummary,
 } from '../model/types';
 
@@ -101,6 +107,22 @@ async function withSubjects(client: ParentClient, children: Child[]): Promise<Ch
 export async function listChildren(): Promise<ChildSummary[]> {
   const client = await parentClient();
   return withSubjects(client, await childrenOf(client));
+}
+
+/** The guardian consent text a new child needs; null when none is published. */
+export async function getMyConsentText(): Promise<GuardianConsent | null> {
+  const { supabase } = await parentClient();
+  return readGuardianConsent(supabase);
+}
+
+/** The parent's own preferences, from the same SQL function as the phone app. */
+export async function getMySettings(): Promise<ParentSettingsState> {
+  const { supabase } = await parentClient();
+  if (!(await featureOn('weekly_email'))) return { kind: 'off' };
+  const { data, error } = await supabase.rpc(NOTIFICATIONS_RPC.getPrefs);
+  const [prefs] = rowsOf('parent.settings', notificationPrefsRow, { data, error });
+  // The email is on until the parent turns it off.
+  return { kind: 'ready', weeklyEmail: prefs?.weekly_email ?? true };
 }
 
 async function booksFor(supabase: ServerSupabase, kidId: string): Promise<Book[]> {

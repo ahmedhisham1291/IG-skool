@@ -1,8 +1,8 @@
 // Inputs of the people actions. The actions parse them again on the server.
 
-import { firstNameSchema, schoolYearSchema, usernameSchema } from '@ig-skool/shared';
 import { z } from 'zod';
 
+import { childSchema, type ChildInput } from '@/features/add-child';
 import { strings } from '@/strings';
 
 export const personIdSchema = z.strictObject({ userId: z.uuid() });
@@ -43,29 +43,12 @@ export const inviteFormSchema = (twice: boolean) =>
     });
 export type InviteForm = z.input<ReturnType<typeof inviteFormSchema>>;
 
-const c = strings.people.addChild.validation;
-
-/** The fields of "Add a child". The rules are those of create-kid's own schema. */
-export const addChildFormSchema = z.object({
-  firstName: z.string().refine((s) => firstNameSchema.safeParse(s).success, c.firstName),
-  username: z.string().refine((s) => usernameSchema.safeParse(s).success, c.username),
-  schoolYear: z.string().refine((s) => schoolYearSchema.safeParse(Number(s)).success, c.schoolYear),
-  agreed: z.boolean().refine((b) => b, c.agreed),
-});
-export type AddChildForm = z.infer<typeof addChildFormSchema>;
-
-export const addChildSchema = z.strictObject({
+/** A child and whose it is; the fields are those of the shared form. */
+export const addChildSchema = childSchema.extend({
   /** Null: the admin's own account. */
   parentId: z.uuid().nullable(),
-  firstName: firstNameSchema,
-  username: usernameSchema,
-  schoolYear: schoolYearSchema,
-  consentVersion: z.string().min(1).max(40),
-  agreed: z.literal(true),
 });
-export type AddChildInput = Omit<z.input<typeof addChildSchema>, 'schoolYear'> & {
-  schoolYear: number;
-};
+export type AddChildInput = ChildInput & { parentId: string | null };
 
 export const childIdSchema = z.strictObject({ childId: z.uuid() });
 export type ChildIdInput = z.infer<typeof childIdSchema>;

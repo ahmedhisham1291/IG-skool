@@ -1,6 +1,6 @@
 # 0122 Parents on the web: a front page, accounts and a read-only parent area
 
-- Status: accepted
+- Status: accepted; "the parent area reads only" is changed by [0143](0143-parents-add-children-on-the-web.md)
 - Date: 2026-12-26
 - Work item: W235
 

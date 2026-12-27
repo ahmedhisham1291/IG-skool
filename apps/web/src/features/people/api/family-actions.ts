@@ -12,6 +12,7 @@ import {
 } from '@ig-skool/shared';
 import { revalidatePath } from 'next/cache';
 
+import { toKidFields } from '@/features/add-child';
 import { staffClient } from '@/lib/data/staff-client';
 import { env } from '@/lib/env';
 import { failureOf, ok, type ActionResult } from '@/lib/results';
@@ -56,13 +57,8 @@ export async function inviteParent(
 export async function addChild(input: AddChildInput): Promise<ActionResult> {
   const parsed = addChildSchema.safeParse(input);
   if (!parsed.success) return badRequest;
-  const { parentId, firstName, username, schoolYear, consentVersion } = parsed.data;
-  const child = {
-    first_name: firstName,
-    username,
-    school_year: schoolYear,
-    consent_text_version: consentVersion,
-  };
+  const { parentId, ...fields } = parsed.data;
+  const child = toKidFields(fields);
   try {
     const { supabase } = await staffClient(['admin']);
     if (parentId) {
