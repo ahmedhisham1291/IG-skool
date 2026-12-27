@@ -37,7 +37,7 @@
       s += g(
         big,
         `<circle cx="960" cy="480" r="300" fill="#E8F2FA" stroke="#0A1A30" stroke-width="7"/><path d="M 960 480 V 180" stroke="#0A1A30" stroke-width="7"/><path d="M 960 100 A 380 380 0 1 1 900 105" fill="none" stroke="${W.BRASS}" stroke-width="12" stroke-linecap="round"/>` +
-          HUD.T(960, 520, '360°', { size: 130 }),
+          HUD.T(960, 640, '360°', { size: 130 }),
       );
       const row = (cy, c, title, a, deg, aDeg, quiet) =>
         g(
@@ -69,7 +69,7 @@
       s += ink(t, tTot, 1000, 115, 'total: 240', { j: 1, size: 52, fill: W.BRASS_D });
       s += frac(t, o1, 560, 410, 1, 3, { size: 58 });
       s += ink(t, o1 + 0.3, 605, 412, 'of 240', { j: 1, size: 62 });
-      s += ink(t, r1, 810, 412, '= 80 students', { j: 1, size: 62, fill: W.GREEN_D });
+      s += ink(t, r1, 836, 412, '= 80 students', { j: 1, size: 62, fill: W.GREEN_D });
       // Year 9
       s += frac(t, f2, 610, 710, 135, 360, { size: 62 });
       s +=
@@ -81,7 +81,7 @@
         ink(t, r20, 1055, 712, '→ 20', { j: 1, size: 54 });
       s += frac(t, o3, 560, 865, 3, 8, { size: 58 });
       s += ink(t, o3 + 0.3, 605, 867, 'of 160', { j: 1, size: 62 });
-      s += ink(t, r2, 810, 867, '= 60 students', { j: 1, size: 62, fill: W.GREEN_D });
+      s += ink(t, r2, 836, 867, '= 60 students', { j: 1, size: 62, fill: W.GREEN_D });
       const pill = (a, out, y, txt, tone, size = 46) =>
         HUD.timedPill(t, 1560, y, txt, a, { tone, size, out });
       s += pill(tCmp, null, 90, 'Compare', 'dark', 58);
@@ -91,8 +91,8 @@
       const go = W.fadeIn(t, tBus);
       s += g(
         go * (1 - W.fadeIn(t, tTh - 0.1)),
-        Draw.bus(1560, 650, 0.72, 6, '#F2B84B', 0) +
-          HUD.pill(1560, 710, 'big bus: Year 8', 1, { ...HUD.tones.green, size: 48 }),
+        Draw.bus(1560, 600, 0.72, 6, '#F2B84B', 0) +
+          HUD.pill(1560, 652, 'big bus: Year 8', 1, { ...HUD.tones.green, size: 48 }),
       );
       s += g(W.fadeIn(t, tTh), Draw.pizza(1500, 560, 120, { cut: 1 }));
       s += Board.kid(

@@ -63,9 +63,9 @@
       s += row(700, D.now, 'This year', '360 pounds', tT, food ? h3 : a120);
       s += g(W.fadeIn(t, tT), `<path d="M 90 475 H 1240" stroke="${W.LINE}" stroke-width="5"/>`);
       const work = (y, n, d, of, res, a1, a2, a3, out) =>
-        frac(t, a1, 570, y, n, d, { size: 72, out }) +
-        ink(t, a2, 630, y + 2, `of ${of}`, { j: 1, size: 66, out }) +
-        ink(t, a3, 840, y + 2, `= ${res} pounds`, { j: 1, size: 66, fill: W.GREEN_D, out });
+        frac(t, a1, 560, y, n, d, { size: 72, out }) +
+        ink(t, a2, 616, y + 2, `of ${of}`, { j: 1, size: 66, out }) +
+        ink(t, a3, 864, y + 2, `= ${res} pounds`, { j: 1, size: 66, fill: W.GREEN_D, out });
       const off = tFo - 0.2;
       s += work(280, 1, 6, 240, 40, x6 + 0.8, o6, r40, off);
       s += work(730, 1, 3, 360, 120, x3 + 1.2, o3, r120, off);
@@ -80,7 +80,7 @@
       s += pill(tFo, null, 110, 'food', 'dark', 60);
       s += pill(sm, null, 250, 'the sector is smaller', 'brass', 52);
       s += pill(less, same - 0.1, 390, 'less money?', 'plain', 52);
-      s += pill(same, null, 390, 'the same: 120 pounds', 'green', 54);
+      s += pill(same, null, 390, 'the same: 120 pounds', 'green', 48);
       s += pill(aSm, eat - 0.1, 520, 'smaller sector, same money', 'sky', 44);
       s += g(W.fadeIn(t, eat), Draw.pizza(1400, 640, 90, { cut: 1 }));
       s += Board.kid(

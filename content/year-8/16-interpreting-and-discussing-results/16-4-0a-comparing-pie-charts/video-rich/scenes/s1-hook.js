@@ -99,16 +99,16 @@
           Draw.pizza(1590, 190, 105 + 6 * Math.sin(t * 3) * W.fadeIn(t, tSave), { cut: 1 }),
       );
       const kid = (id, x, a, list) => Board.kid(t, id, by(t, list), { x, a, h: 420, y: 930 });
-      s += kid('mohamed', 1360, tMo, [
+      s += kid('mohamed', 1570, tMo, [
         [0, P('think', 'thinking', -10)],
         [tGive, P('stand', 'happy', 15)],
         [tBut, P('think', 'puzzled', 10)],
       ]);
-      s += kid('nadeen', 1560, tNa, [
+      s += kid('nadeen', 1360, tNa, [
         [0, P('point', 'happy', -20)],
         [tBut, P('stand', 'puzzled', -10)],
       ]);
-      s += kid('hana', 1760, tHa, [
+      s += kid('hana', 1770, tHa, [
         [0, P('stand', 'thinking', -10)],
         [tSave, P('stand', 'happy', -10)],
       ]);

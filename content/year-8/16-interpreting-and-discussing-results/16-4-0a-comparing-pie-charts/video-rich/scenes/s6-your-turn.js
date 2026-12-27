@@ -95,7 +95,7 @@
       });
       s += HUD.timedPill(t, 1430, 240, 'club P', a1, { tone: 'green', size: 60 });
       const line = (y, name, deg, tot, n, t1, t2, t3) =>
-        ink(t, t1 - 0.8, 1110, y + 4, name, { j: 1, size: 54 }) +
+        ink(t, t1 - 0.8, 1096, y + 4, name, { j: 1, size: 54 }) +
         frac(t, t1, 1230, y, deg, 360, { size: 54 }) +
         ink(t, t2, 1310, y + 4, `× ${tot}`, { j: 1, size: 58 }) +
         ink(t, t3, 1500, y + 4, `= ${n} players`, { j: 1, size: 58, fill: W.GREEN_D });
