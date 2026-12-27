@@ -53,11 +53,11 @@
       const L = (at, y, text, size = 62, col = W.INK, out, x = X0) =>
         ink(t, at, x, y, text, { ...J(size, col), out });
       if (kA > 0) {
-        const F = Wrap.frame(330, 345, 17),
+        const F = Wrap.frame(500, 345, 17),
           N = { x: 300, y: 700, u: 17.5 };
         let g =
           `<path d="M 970 110 V 910" stroke="${W.LINE}" stroke-width="4"/>` +
-          L(0.4, 150, 'A piece of cheese', 56, W.INK2, null, 100);
+          L(0.4, 150, 'A piece of cheese', 46, W.INK2, null, 100);
         g += Wrap.box(F, Ch, N, 0, { col: COL });
         const lab = (at, q, dx, dy, text) => Wrap.label(t, at, F, q, dx, dy, text, 'plain', 42);
         g +=
@@ -92,10 +92,10 @@
             Y = (y) => N.y - y * N.u;
           const pl = (at, x, y, text) => Wrap.pill(t, at, x, y, text, 'plain', 38);
           g +=
-            pl(a1, X(b) - 60, Y(0) + 4, `${b} cm`) +
-            pl(b1, X(-eL / 2), Y(0) + 6, `${eL} cm`) +
-            pl(c1, X(b + eR / 2), Y(0) + 6, `${eR} cm`) +
-            pl(a1, X(b + eR), Y(l / 2), `${l} cm`);
+            pl(a1, X(b) - 60, Y(0) + 24, `${b} cm`) +
+            pl(b1, X(-eL / 2), Y(0) + 26, `${eL} cm`) +
+            pl(c1, X(b + eR / 2), Y(0) + 26, `${eR} cm`) +
+            pl(a1, X(b + eR) - 45, Y(l / 2), `${l} cm`);
           if (t > dR)
             g += `<path d="M ${X(0)} ${Y(-h)} V ${Y(0)} H ${X(b)}" fill="none" stroke="#C23B3B" stroke-width="10" stroke-linejoin="round" opacity="${p(dR, e0).toFixed(3)}"/><path d="M ${X(0) + 26} ${Y(0)} v 26 h -26" fill="none" stroke="${Wrap.OUT}" stroke-width="5" opacity="${W.fadeIn(t, dR).toFixed(3)}"/>`;
           g += pl(dR + 0.5, X(0) - 62, Y(-h / 2), `${h} cm`);

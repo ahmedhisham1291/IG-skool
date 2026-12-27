@@ -86,10 +86,10 @@
         `<path d="M ${hx - 6} ${hy} H ${hx - 150}" stroke="${W.INK2}" stroke-width="3" opacity="${kl.toFixed(3)}"/>` +
         ink(t, aH + 0.3, hx - 160, hy + 14, `${A.h} cm`, { anchor: 'end', ...J(40) });
       s +=
-        lab(aE + 0.4, FA, [A.b * 0.16, A.h * 0.32], -62, 12, `${A.eL} cm`) +
+        lab(aE + 0.4, FA, [A.b * 0.16, A.h * 0.32], -76, 12, `${A.eL} cm`) +
         lab(aE + 0.8, FA, [A.b * 0.62, A.h * 0.76, A.l], 72, -10, `${A.eR} cm`);
       const FB = Wrap.frame(X[1] + 130, 520, 19),
-        FC = Wrap.frame(X[1] + 590, 520, 15);
+        FC = Wrap.frame(X[1] + 622, 520, 15);
       s +=
         solid(b0 + 0.6, FB, B) + ink(t, bW, X[1] + 130, 176, 'Greater surface area?', { size: 42 });
       s +=
@@ -106,25 +106,25 @@
       s += `<path d="M ${X[0] + 28} 616 H ${X[0] + CW - 28} M ${X[1] + 28} 616 H ${X[1] + CW - 28}" stroke="${W.LINE}" stroke-width="3" opacity="${W.fadeIn(t, a1).toFixed(3)}"/>`;
       const w = (at, i, y, text, col = W.INK, size = 50, dx = 28) =>
         ink(t, at, X[i] + dx, y, text, J(size, col));
-      s += w(a1, 0, 676, `A = ${A.l} × ${A.b} = ${A.A} cm²`);
+      s += w(a1, 0, 676, `A = ${A.l} × ${A.b} = ${A.A} cm²`, W.INK, 46);
       s +=
-        w(a2, 0, 738, `B = ${A.l} × ${A.eL} = ${A.B} cm²`) +
-        w(a3, 0, 738, 'C: the same', W.INK2, 46, 540);
+        w(a2, 0, 738, `B = ${A.l} × ${A.eL} = ${A.B} cm²`, W.INK, 46) +
+        w(a3, 0, 738, 'C: the same', W.INK2, 44, 625);
       s +=
-        w(a4, 0, 800, `D = ½ × ${A.b} × ${A.h} = ${A.D} cm²`) +
-        w(a5, 0, 800, 'E: the same', W.INK2, 46, 590);
+        w(a4, 0, 800, `D = ½ × ${A.b} × ${A.h} = ${A.D} cm²`, W.INK, 46) +
+        w(a5, 0, 800, 'E: the same', W.INK2, 44, 625);
       s +=
         w(a6, 0, 886, `${A.A} + ${A.B} × 2 + ${A.D} × 2`, W.INK, 46) +
-        w(a6 + 1, 0, 890, `= ${A.total} cm²`, W.GREEN_D, 68, 500);
-      s += w(b1, 1, 676, `rectangles:  ${B.A} + ${B.B} + ${B.C}  cm²`, W.INK, 48);
+        w(a6 + 1, 0, 890, `= ${A.total} cm²`, W.GREEN_D, 56, 580);
+      s += w(b1, 1, 676, `rectangles:  ${B.A} + ${B.B} + ${B.C}  cm²`, W.INK, 44);
       s +=
-        w(b2, 1, 738, `triangle:  ½ × ${B.b} × ${B.h} = ${B.D} cm²`, W.INK, 48) +
-        w(b3, 1, 738, `× 2 = ${B.D * 2}`, W.INK, 48, 610);
+        w(b2, 1, 738, `triangle:  ½ × ${B.b} × ${B.h} = ${B.D} cm²`, W.INK, 40) +
+        w(b3, 1, 738, `× 2 = ${B.D * 2}`, W.INK, 40, 625);
       s +=
         w(b4, 1, 806, `prism:  ${B.total} cm²`, W.SKY_D, 58) +
         w(b5, 1, 800, `${Cu.edge} × ${Cu.edge} = ${Cu.face}`, W.INK, 44, 500) +
-        w(b6, 1, 864, `6 × ${Cu.face} = ${Cu.total} cm²`, W.BRASS_D, 46, 500);
-      s += w(b7, 1, 890, `${B.total} > ${Cu.total}: the prism  ✓`, W.GREEN_D, 46);
+        w(b6, 1, 848, `6 × ${Cu.face} = ${Cu.total} cm²`, W.BRASS_D, 44, 500);
+      s += w(b7, 1, 906, `${B.total} > ${Cu.total}: the prism  ✓`, W.GREEN_D, 46);
       s += HUD.pauseCard(t, tPause, 5, 960, 765);
       return s;
     },

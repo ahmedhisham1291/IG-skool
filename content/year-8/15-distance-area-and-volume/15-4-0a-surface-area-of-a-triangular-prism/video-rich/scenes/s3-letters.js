@@ -118,7 +118,7 @@
         L(c1 + 1, 274, `= ${Bx.C} cm²`, 62, W.BRASS_D, null, 1510);
       s +=
         L(d0, 358, 'D') +
-        L(d1, 358, `= ½ × ${b} × ${h}`, 58, W.INK, null, 1200) +
+        L(d1, 358, `= ½ × ${b} × ${h}`, 50, W.INK, null, 1200) +
         L(d2, 358, `= ${Bx.D} cm²`, 62, W.SKY_D, null, 1548);
       s +=
         L(e0, 442, 'E') +
@@ -131,8 +131,8 @@
         L(s2, 694, `= ${Bx.A} + ${Bx.B * 2} + ${Bx.D * 2}`, 56) +
         L(s3, 792, `= ${Bx.total} cm²`, 88, W.GREEN_D);
       s +=
-        L(n1, 880, `1 sheet: ${sheet} cm²`, 50, W.INK2) +
-        L(n2, 880, `✗ ${short} cm² short`, 50, W.RED_D, null, 1520);
+        L(n1, 880, `1 sheet: ${sheet} cm²`, 44, W.INK2) +
+        L(n2, 880, `✗ ${short} cm² short`, 46, W.RED_D, null, 1530);
       return s;
     },
   });
