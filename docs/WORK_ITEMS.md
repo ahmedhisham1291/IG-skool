@@ -440,3 +440,7 @@ Text content matched to the book's chapter: question kinds and methods the book 
 ## W410 Learner 8 chapter 16 completed from the book
 
 Asked by the owner on 27 December 2026: one chapter at a time, finished completely. Every lesson of the chapter gets its notes, quiz, video and lab from the book's section; a section with two ideas becomes two lessons (counted and measured data first). What the book does not teach leaves the chapter. Done when: every lesson has its four parts, the chapter exam covers them and CI is green.
+
+## W425 security.txt and robots.txt on the website
+
+Asked by the owner on 27 December 2026 after an outside look at ig-skool.com: `/.well-known/security.txt` (RFC 9116) names where to report a flaw and points to `SECURITY.md`; `/robots.txt` lets a search engine read the four public pages while the web is open to parents and nothing else. Both are served by name without the proxy. Done when: both answer 200 as plain text, every other path under `/.well-known/` still goes through the guard, and CI is green.
