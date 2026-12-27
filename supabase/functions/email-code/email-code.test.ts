@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { advance, IDS, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { callPublic } from '../_shared/testing/fake_sessions.ts';
 import { PUBLIC_CALLS } from '../_shared/public_limits.ts';
-import { spec } from './logic.ts';
+import { TOTAL_EMAIL_SENDS } from '../_shared/email_codes.ts';
+import { FLOOR_MS, spec } from './logic.ts';
 
 const KNOWN = 'parent1@example.com';
 const UNKNOWN = 'nobody.here@example.com';
@@ -199,6 +200,58 @@ Deno.test('email-code: codes expire, sends are limited', async () => {
   assert.equal(errorOf(await check(env, code)), 'code_expired');
   assert.equal(errorOf(await check(fresh(), '123456')), 'code_expired', 'never asked for');
 });
+
+Deno.test('email-code: a send that hangs makes no address answer later than another', async () => {
+  for (const purpose of ['reset', 'sign_up'] as const) {
+    const took: number[] = [];
+    for (const email of [KNOWN, UNKNOWN]) {
+      const env = fresh();
+      let arrive = () => {};
+      env.email.send = () => new Promise((done) => (arrive = done));
+      const began = performance.now();
+      assert.deepEqual((await start(env, email, purpose)).body, { data: { ok: true } });
+      took.push(performance.now() - began);
+      arrive();
+    }
+    assert.ok(Math.min(...took) >= FLOOR_MS - 5, `${purpose}: ${took}`);
+    assert.ok(Math.max(...took) < FLOOR_MS + 500, `${purpose}: ${took}`);
+  }
+});
+
+Deno.test('email-code: the runtime is asked to wait for the email', async () => {
+  const waited: Promise<unknown>[] = [];
+  const runtime = globalThis as { EdgeRuntime?: unknown };
+  runtime.EdgeRuntime = { waitUntil: (task: Promise<unknown>) => waited.push(task) };
+  try {
+    await start(fresh());
+    await start(fresh(), UNKNOWN);
+  } finally {
+    delete runtime.EdgeRuntime;
+  }
+  assert.equal(waited.length, 1, 'one email, for the known address');
+  await Promise.all(waited);
+});
+
+Deno.test(
+  'email-code: a ceiling for all addresses together, told alike and noted once',
+  async () => {
+    const { max, windowS } = TOTAL_EMAIL_SENDS;
+    assert.deepEqual([max, windowS], [500, 3600]);
+    const env = fresh();
+    for (let i = 0; i < max - 1; i++)
+      await env.world.rateLimit('email-code-send:all', max, windowS);
+    assert.equal((await start(env)).status, 200, 'the last one of the hour');
+    const known = await start(env, 'parent2@example.com');
+    assert.equal(errorOf(known), 'rate_limited');
+    assert.deepEqual(await start(env, UNKNOWN), known);
+    assert.equal(env.email.sent.length, 1, 'nothing more is sent');
+    assert.equal(env.steps.emailCodes.size, 1, 'and no code is made');
+    assert.equal(env.world.auditLog.filter((a) => a.action === 'email_code.total_limit').length, 1);
+    assert.deepEqual(env.errors, [{ event: 'email-code.total_limit_reached', data: { max } }]);
+    advance(env, windowS * 1000);
+    assert.equal((await start(env, UNKNOWN)).status, 200, 'the next hour starts again');
+  },
+);
 
 Deno.test('email-code: a failed send is logged, not told', async () => {
   const env = fresh();

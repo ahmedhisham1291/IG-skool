@@ -44,6 +44,7 @@ check 'the emails of Auth itself say that they hold no code' ok '"mailer_subject
 check 'Supabase MFA off' ok '"mfa_totp_enroll_enabled":false,"mfa_totp_verify_enabled":false' -- "${all[@]}"
 check 'IP forwarding on' ok '"security_sb_forwarded_for_enabled":true' -- "${all[@]}"
 check 'token refreshes sized for a school behind one address' ok '"rate_limit_token_refresh":1800' -- "${all[@]}"
+check 'guesses at the codes of Auth itself limited to 30 in 5 minutes' ok '"rate_limit_verify":30[,}]' -- "${all[@]}"
 check 'passwords of 8 characters at least, no forced character kinds' ok '"password_min_length":8,"password_required_characters":""' -- "${all[@]}"
 check 'leaked password protection on' ok '"password_hibp_enabled":true' -- "${all[@]}"
 check 'Resend as the auth email' ok '"smtp_host":"smtp.resend.com".*"smtp_pass":"\(hidden\)","smtp_admin_email":"no-reply@ig-skool.com","smtp_sender_name":"IG-Skool"' -- "${all[@]}"

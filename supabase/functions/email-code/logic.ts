@@ -9,6 +9,7 @@
 // and both answers of start take the same time. Only the mailbox shows a difference.
 import { AppError, type EmailCodePurpose } from '@ig-skool/shared';
 import type { z } from 'zod';
+import { inBackground } from '../_shared/background.ts';
 import type { EmailMessage, EmailSender } from '../_shared/email.ts';
 import {
   checkEmailCode,
@@ -17,6 +18,7 @@ import {
   keyed,
   newEmailCode,
   refuseWhileLocked,
+  TOTAL_EMAIL_SENDS,
 } from '../_shared/email_codes.ts';
 import { safeFailure } from '../_shared/log_safe.ts';
 import type { PublicCtx, PublicSpec } from '../_shared/public_handler.ts';
@@ -28,7 +30,7 @@ import { input, type output } from './schema.ts';
 type Input = z.infer<typeof input>;
 type Output = z.infer<typeof output>;
 
-/** Longer than a send usually takes. */
+/** Longer than the work before the answer takes. The email itself leaves after it. */
 export const FLOOR_MS = 1500;
 
 const accountKey = (ctx: PublicCtx, email: string) =>
@@ -64,6 +66,35 @@ function accountExistsEmail(app: string, to: string): EmailMessage {
   };
 }
 
+/**
+ * Counted before the account is looked up, so that reaching it says nothing about an address. The
+ * first refusal of an hour goes to the log and to audit_log: a flood, or a very busy hour.
+ */
+async function countAllSends(ctx: PublicCtx): Promise<void> {
+  const { max, windowS } = TOTAL_EMAIL_SENDS;
+  if (await ctx.store.rateLimit('email-code-send:all', max, windowS)) return;
+  if (await ctx.store.rateLimit('email-code-send:all-noted', 1, windowS)) {
+    ctx.log.error('email-code.total_limit_reached', { max });
+    await ctx.store.audit({
+      actor_id: null,
+      action: 'email_code.total_limit',
+      entity: 'email_codes',
+      entity_id: null,
+      data: { max, minutes: windowS / 60 },
+    });
+  }
+  throw new AppError('rate_limited');
+}
+
+/** A failure is logged only: the answer has left, and it would tell that something was to be sent. */
+async function deliver(ctx: PublicCtx, mail: EmailSender, message: EmailMessage): Promise<void> {
+  try {
+    await mail.send(message);
+  } catch (error) {
+    ctx.log.error('email-code.send_failed', { ...safeFailure(error) });
+  }
+}
+
 async function start(
   ctx: PublicCtx,
   mail: EmailSender,
@@ -73,6 +104,7 @@ async function start(
   return atLeast(FLOOR_MS, async () => {
     await refuseWhileLocked(ctx, account);
     await enforceRateLimit(ctx.store, `email-code-send:${account}`, EMAIL_SENDS);
+    await countAllSends(ctx);
     const known = await ctx.auth.inviteTarget(email);
     const sends = purpose === 'sign_up' ? !known?.confirmed : known !== null;
     const code = newEmailCode();
@@ -82,14 +114,11 @@ async function start(
       : await keyed(ctx.codeSecret, crypto.randomUUID());
     const expires = new Date(ctx.now().getTime() + PENDING_MS).toISOString();
     await keepEmailCode(ctx, account, hash, expires);
-    try {
-      if (sends) await mail.send(codeEmail(ctx.appName, purpose, email, code));
-      else if (known && purpose === 'sign_up') {
-        await mail.send(accountExistsEmail(ctx.appName, email));
-      }
-    } catch (error) {
-      // Answering it would tell that something was to be sent.
-      ctx.log.error('email-code.send_failed', { ...safeFailure(error) });
+    // Not awaited: a slow send would make a registered address answer later than an unknown one.
+    if (sends) {
+      inBackground(deliver(ctx, mail, codeEmail(ctx.appName, purpose, email, code)));
+    } else if (known && purpose === 'sign_up') {
+      inBackground(deliver(ctx, mail, accountExistsEmail(ctx.appName, email)));
     }
     return { ok: true as const };
   });

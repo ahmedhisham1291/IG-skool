@@ -20,8 +20,8 @@ Until now Supabase Auth made and checked the code. Its verify endpoint takes cal
   - **What clears the count**: a right code, also after two wrong ones; the end of a lock; and 24 hours without a wrong try, so that a parent who gave up and comes back weeks later has three tries again. A new code, another device or an expired code does not. A try while no code is live is refused and not counted: there is nothing to guess.
 - **Auth's own codes cannot be used instead.** No email of Auth carries a code or a link, the invitation aside: `supabase/templates/no_code.html` says so to whoever is sent one by a direct call. They have 10 digits, the most Auth allows, and are not shown to anyone.
 - **The session after a right code** is made on the server, as for the kids: a link that is never sent is exchanged at once. For a sign-up the account is made only then, with a random password that `on_auth_user_confirmed` ends in the confirming statement, together with any password a stranger planted (0132). The apps then set the parent's password as before.
-- **Nothing tells whether an address is registered.** An unknown address is counted, limited and locked like any other, its code can never be right, and `start` takes the same least time. At sign-up, a registered address is sent "You already have an account" while the page says what it says to everyone. Codes asked for too often may now be told, because the limit counts every address alike.
-- **Sends**: one a minute, 3 in 15 minutes and 10 a day per address, as for the other codes.
+- **Nothing tells whether an address is registered.** An unknown address is counted, limited and locked like any other, its code can never be right, and `start` answers after the same time: the email leaves after the answer, so a slow provider does not hold up a registered address. At sign-up, a registered address is sent "You already have an account" while the page says what it says to everyone. Codes asked for too often may now be told, because the limit counts every address alike.
+- **Sends**: one a minute, 3 in 15 minutes and 10 a day per address, as for the other codes, and 500 an hour to all addresses together, the ceiling Auth's emails had. It is counted before the account is looked up and told as "Too many tries" to everyone alike.
 - `change-email` (off at launch) uses the same lock, per account. Kid codes, WhatsApp codes and the second step keep their rules.
 - Each lock is written to `audit_log` (`email_code.locked`), without the code or the address.
 
@@ -29,12 +29,19 @@ Until now Supabase Auth made and checked the code. Its verify endpoint takes cal
 
 "Too many wrong codes. To keep the account safe, no code works for the next 12 minutes. Then ask for a new code. If you have a password, you can still sign in with it."
 
-A stranger can cause this on purpose: ask for a code for the parent's address and type three wrong ones. That costs four Turnstile passes, sends the parent an email, and has to be repeated every 15 minutes, for at most 10 codes a day. It touches codes only: password sign-in, the session the parent has and the children's sign-in go on. The same limits mean a stranger can use up the 10 codes of a day; a parent who forgot the password then waits, or an admin helps. Counting per device instead would remove this and give a guesser with many devices as many tries as he likes.
+A stranger can cause this on purpose: ask for a code for the parent's address and type three wrong ones. That costs four Turnstile passes, sends the parent an email, and has to be repeated every 15 minutes, for at most 10 codes a day. It touches codes only: password sign-in, the session the parent has and the children's sign-in go on. **Accepted** as well: asking for the 10 codes of a day, which takes about 45 minutes and 10 Turnstile passes, leaves the parent without a sign-up or reset code until the day is over, and can be repeated every day. A parent who forgot the password then waits, or an admin helps. Counting per device instead would remove this and give a guesser with many devices as many tries as he likes.
+
+## The total ceiling
+
+It can be used up on purpose: 500 Turnstile passes stop every sign-up and reset code for an hour, as they could with Auth before. Without it the same passes would send thousands of emails to strangers and could cost us the sending domain. Password sign-in and the children go on.
+
+What an admin sees: one row an hour in `audit_log`, `email_code.total_limit`, and the event `email-code.total_limit_reached` in the function log and, where it is set up, in Sentry. Many `email_code.locked` rows in a day are the sign of guessing. When an honest rush reaches the ceiling, raise `TOTAL_EMAIL_SENDS`, within the Resend plan.
 
 ## The numbers
 
-- Through our function: 3 tries for each code and 10 codes a day, so at most 30 tries a day in a million, 1 in 33,000 a day for one account, from any number of addresses.
-- Around it, at Auth: 10 digits and 30 tries in 5 minutes per address. One address has a chance of about 1 in 1.2 million a day. A thousand rented addresses trying round the clock have about 1 in 1,200 a day, and must keep a code of Auth alive meanwhile: at least 144 Turnstile passes and 144 emails to the parent a day. **This is what remains**, and it cannot be hidden from the parent.
+- Through our function: 3 tries for each code and 10 codes a day, so at most 30 guesses a day for one account, from any number of devices and addresses: 1 in 33,333 a day. That is about 1 in 1,100 over a month and 1 in 90 over a year of attacking the same account every day, with 10 emails a day to that parent. **Accepted**: it is the price of 6 digits with 3 tries.
+- Around it, at Auth: 10 digits and 30 tries in 5 minutes per address. One address has a chance of about 1 in 1.2 million a day. A thousand rented addresses trying round the clock have about 1 in 1,200 a day, and must keep a code of Auth alive meanwhile: at least 144 Turnstile passes and 144 emails to the parent a day. **This is what remains**, and it cannot be hidden from the parent. The chance grows in step with the addresses: ten thousand have about 1 in 116 a day. Our scripts set the limit of 30 (`rate_limit_verify`), so a value typed in the dashboard does not last.
+- **Open question**: how Auth counts IPv6 addresses. Supabase's page on rate limits does not say. Our own functions count a whole /64 as one, because one subscriber holds all of it; if Auth counts single addresses, one IPv6 line is worth far more than a thousand. To be asked of Supabase support.
 
 ## Considered
 

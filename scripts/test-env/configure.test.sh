@@ -23,6 +23,7 @@ wanted='disable_signup=false external_email_enabled=true mailer_autoconfirm=fals
   security_update_password_require_current_password=true
   security_update_password_require_reauthentication=true
   refresh_token_rotation_enabled=true rate_limit_token_refresh=1800
+  rate_limit_verify=30
   mfa_totp_enroll_enabled=false mfa_totp_verify_enabled=false
   mfa_phone_enroll_enabled=false mfa_phone_verify_enabled=false'
 test_out=$out
