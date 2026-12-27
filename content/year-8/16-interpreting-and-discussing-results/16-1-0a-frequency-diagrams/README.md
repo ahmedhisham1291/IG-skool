@@ -1,10 +1,10 @@
-# Frequency diagrams
+# Frequency diagrams: counted data
 
-One-topic lesson L8-16.1a (docs/adr/0112): Draw and read a frequency diagram.
+One-topic lesson L8-16.1a (docs/adr/0112): Group counted data in equal classes, then draw and read its frequency diagram.
 
 - Notes: a revision card, and 3 common mistakes.
-- Quiz: 8 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 24 questions, 23 written for it; moved in: `rd28-bars-touch` (moved from `16-9-representing-data`).
-- Chapter exam: 6 bank questions of this lesson in 3 slots of the chapter's `unit-test.json` (6 written for it).
+- Quiz: 10 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 30 questions, all written for it. The measured-data questions moved to `16-1-0b-frequency-diagrams-measured-data`.
+- Chapter exam: 2 bank questions of this lesson in 1 slot of the chapter's `unit-test.json`.
 - Video: `video-rich/`, a rich 2D video in the cast's natural motion and the Year 8 tone (Youssef,
   Hadeer and Eslam, `Cast.choose(188, 3)`), rendered by `tooling/rich-video` from its kept voice
   take (docs/adr/0116). It teaches counted (discrete) data: group the values into equal classes, tally,

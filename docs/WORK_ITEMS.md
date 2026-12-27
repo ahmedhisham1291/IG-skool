@@ -436,3 +436,7 @@ Video DRM, written answers marked by teachers, and more subjects.
 ## W300 Learner 8 chapter 13, Probability, from the book
 
 Text content matched to the book's chapter: question kinds and methods the book does not use are out, the missing kinds are in, quizzes show 10 or 11 questions a try, and "Equally likely outcomes" is split so that lists and tree diagrams are a lesson of their own (L8-13.1c). Videos and labs follow, one work item a lesson.
+
+## W410 Learner 8 chapter 16 completed from the book
+
+Asked by the owner on 27 December 2026: one chapter at a time, finished completely. Every lesson of the chapter gets its notes, quiz, video and lab from the book's section; a section with two ideas becomes two lessons (counted and measured data first). What the book does not teach leaves the chapter. Done when: every lesson has its four parts, the chapter exam covers them and CI is green.

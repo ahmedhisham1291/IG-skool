@@ -1692,7 +1692,20 @@ export const BOOKS = [
           {
             number: '16.1',
             title: 'Interpreting and drawing frequency diagrams',
-            lessons: one('a', 'Frequency diagrams', 'Draw and read a frequency diagram.', D9),
+            lessons: [
+              L(
+                'a',
+                'Frequency diagrams: counted data',
+                'Group counted data in equal classes, then draw and read its frequency diagram.',
+                { from: D9 },
+              ),
+              L(
+                'b',
+                'Frequency diagrams: measured data',
+                'Group measured data in classes that meet, then draw and read its frequency diagram.',
+                { from: D9 },
+              ),
+            ],
           },
           {
             number: '16.2',
