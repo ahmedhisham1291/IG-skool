@@ -4,9 +4,9 @@ One-topic lesson L8-16.6a (docs/adr/0112): Compare two sets of data with the mea
 
 - Notes: a revision card, and 3 common mistakes.
 - Quiz: 10 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 30 questions, all written for
-  it. The questions on the median, the mode and the best average wait in the bank for the second lesson of
-  the section.
-- Chapter exam: 6 bank questions in 3 slots of the chapter's `unit-test.json`.
+  it.
+- Chapter exam: 2 bank questions of this lesson in the chapter's `unit-test.json`; the other four of the
+  section belong to the second lesson.
 - Video: `video-rich/`, the rich 2D video in the cast's natural motion and the Year 8 tone (Hadeer, Eslam
   and Aya: `Cast.choose(194, 3)`), rendered by `tooling/rich-video` from its kept voice take
   (docs/adr/0116). Every number is worked out and checked in `video-rich/lib/data.js`; the page stops if

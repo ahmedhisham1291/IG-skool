@@ -1783,11 +1783,18 @@ export const BOOKS = [
           {
             number: '16.6',
             title: 'Using statistics',
-            lessons: one(
-              'a',
-              'Using statistics: the mean and the range',
-              'Compare two sets of data with the mean and the range.',
-            ),
+            lessons: [
+              L(
+                'a',
+                'Using statistics: the mean and the range',
+                'Compare two sets of data with the mean and the range.',
+              ),
+              L(
+                'b',
+                'Using statistics: choose the average',
+                'Find the mode, median and mean, also from a frequency table, and choose the best average.',
+              ),
+            ],
           },
         ],
       },
