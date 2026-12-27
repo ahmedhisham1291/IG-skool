@@ -4,6 +4,7 @@ import { strings } from '@/strings';
 import { Text, space } from '@/ui';
 import { allowNavigation, readCaptchaMessage, TURNSTILE_ORIGIN } from '../model/captcha';
 import type { Captcha } from '../hooks/useCaptcha';
+import { CaptchaRetry } from './CaptchaRetry';
 
 /** The Turnstile widget of a form, from the web panel's /captcha page. Nothing while off. */
 export function CaptchaView({ captcha }: { captcha: Captcha }) {
@@ -12,8 +13,10 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
   const onMessage = (event: WebViewMessageEvent) => {
     const message = readCaptchaMessage(config, event.nativeEvent);
     if (!message) return;
-    captcha.setToken(message.type === 'token' ? message.token : null);
+    if (message.type === 'token') captcha.setToken(message.token);
+    else captcha.fail();
   };
+  if (captcha.failed) return <CaptchaRetry onRetry={captcha.renew} />;
   return (
     <View style={styles.box}>
       <WebView
@@ -24,7 +27,12 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
           allowNavigation(config, req.url, req.isTopFrame ?? true)
         }
         onMessage={onMessage}
-        onError={() => captcha.setToken(null)}
+        onError={captcha.fail}
+        onHttpError={({ nativeEvent }) => {
+          // The page itself, not a frame of the challenge inside it.
+          if (allowNavigation(config, nativeEvent.url, true)) captcha.fail();
+        }}
+        renderError={() => <View style={StyleSheet.absoluteFill} />}
         incognito
         cacheEnabled={false}
         setSupportMultipleWindows={false}

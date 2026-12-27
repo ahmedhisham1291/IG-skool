@@ -257,6 +257,8 @@ export const strings = {
     captcha: {
       label: 'Robot check by Cloudflare',
       wait: 'Checking that you are not a robot. This takes a second.',
+      failed: 'The robot check did not load. Check your internet, then load it again.',
+      retry: 'Load the robot check again',
     },
     webOnly: {
       title: 'Use the web panel',
