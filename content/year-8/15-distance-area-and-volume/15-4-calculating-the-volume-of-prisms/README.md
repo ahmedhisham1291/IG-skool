@@ -1,5 +1,7 @@
 # Year 8, lesson 15.4: Calculating the volume of prisms: part 1
 
+Withdrawn on 27 December 2026 (docs/adr/0129): Learner 8, section 15.3, pages 341-346: the video, notes and lab also teach litres and prisms with other ends, such as a trapezium. They are in Learner 9, section 14.1, pages 302-306. Nothing is deleted: the video, the notes and any lab stay in this folder.
+
 This folder holds lesson 15.4 "Calculating the volume of prisms: part 1" of Year 8, Unit 15
 Distance, area and volume. The topic was split in two on 15 Dec 2026 because prisms and cylinders
 do not fit one video of 4 to 5 minutes: this part teaches the volume of prisms, and "Calculating
