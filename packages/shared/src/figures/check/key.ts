@@ -1,6 +1,7 @@
 // Whether what a check works out is what the answer key says.
 import type { ExactKey, NumericKey } from '../../marking/index.ts';
 import type { AuthoredQuestion } from '../../lesson-pack/question.ts';
+import { dropEnd, leadingNumber, signedAt } from '../plain-text.ts';
 import { readNumber, type Worked } from './worked.ts';
 
 type Keyed = Pick<AuthoredQuestion, 'type' | 'answer_key' | 'options'>;
@@ -19,13 +20,16 @@ const close = (a: number, b: number, by = 0) =>
 
 /** Plain characters for LaTeX and typed signs, no spaces: options and results are compared so. */
 const plain = (text: string) =>
-  text
-    .replace(/\\leq?(?![a-z])/g, '≤')
-    .replace(/\\geq?(?![a-z])/g, '≥')
-    .replace(/\\lt(?![a-z])/g, '<')
-    .replace(/\\gt(?![a-z])/g, '>')
-    .replace(/[−–]/g, '-')
-    .replace(/\\[ ,;!]|[$\s{}.]+$|[$\s{}]/g, '');
+  dropEnd(
+    text
+      .replace(/\\leq?(?![a-z])/g, '≤')
+      .replace(/\\geq?(?![a-z])/g, '≥')
+      .replace(/\\lt(?![a-z])/g, '<')
+      .replace(/\\gt(?![a-z])/g, '>')
+      .replace(/[−–]/g, '-')
+      .replace(/\\[ ,;!]|[$\s{}]/g, ''),
+    '.',
+  );
 /** The numbers of an option, with their signs; a minus between two numbers is a dash. */
 function numbersIn(text: string): number[] {
   const t = text
@@ -34,7 +38,7 @@ function numbersIn(text: string): number[] {
     .replace(/[$\s{}]/g, '');
   return [...t.matchAll(/(\d+)\/(\d+)|\d+(?:\.\d+)?/g)].map((m) => {
     const value = m[1] && m[2] ? Number(m[1]) / Number(m[2]) : Number(m[0]);
-    return /(^|[^\d)])-$/.test(t.slice(0, m.index)) ? -value : value;
+    return signedAt(t, m.index) ? -value : value;
   });
 }
 const turnOf = (text: string) =>
@@ -63,7 +67,8 @@ export const acceptedNumber = (form: string) => {
       .trim(),
   );
   if (!Number.isNaN(whole)) return whole;
-  return readNumber(/^([-−]?[\d./ ]*\d%?)\s*[\p{L}°].*$/u.exec(form.trim())?.[1] ?? '');
+  const { number, rest } = leadingNumber(form.trim());
+  return /^[\p{L}°]/u.test(rest) ? readNumber(number) : Number.NaN;
 };
 
 function exactSays(key: ExactKey, w: Worked): boolean {

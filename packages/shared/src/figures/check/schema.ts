@@ -1,9 +1,9 @@
 // `figure_check`: what to work out from a figure, so that CI can compare it with the answer key
 // (docs/adr/0135, "Correct against the key"). `by_eye` says why a machine cannot judge.
 import { z } from 'zod';
-import { n, pt } from '../schema/fields.ts';
+import { bounded, n, pt } from '../schema/fields.ts';
 
-const word = z.string().trim().min(1).max(40);
+const word = bounded(40).trim().min(1);
 const index = z.number().int().min(0).max(11);
 /** The panel looked at, by its label; left out for a single figure. */
 const panel = word.optional();
@@ -117,7 +117,7 @@ const facts = z.union([
   z.strictObject({ function: z.strictObject({ a: n.default(0), m: n, c: n }), panel }),
   z.strictObject({ pattern_rule: z.strictObject({ times: n, plus: n }), panel }),
   z.strictObject({ path: z.strictObject({ from: word, to: word }), panel }),
-  z.strictObject({ by_eye: z.string().trim().min(3).max(200) }),
+  z.strictObject({ by_eye: bounded(200).trim().min(3) }),
 ]);
 
 export const figureCheckSchema = z.union([measures, facts]);

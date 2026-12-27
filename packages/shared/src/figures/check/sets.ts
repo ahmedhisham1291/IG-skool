@@ -65,12 +65,14 @@ export function pathProbability(f: Single, c: MeasureOf<'path_probability'>): Wo
 }
 
 function step(text: string | null, v: number): number {
-  const m = /^([+×÷x*/−–-])\s*(.+)$/.exec(text ?? '');
-  const by = readNumber(m?.[2] ?? '');
-  if (Number.isNaN(by)) return refuse('a step of the machine cannot be read');
-  if (m?.[1] === '+') return v + by;
-  if (m?.[1] === '×' || m?.[1] === 'x' || m?.[1] === '*') return v * by;
-  return m?.[1] === '÷' || m?.[1] === '/' ? v / by : v - by;
+  const written = (text ?? '').trim();
+  const sign = written.charAt(0);
+  const by = readNumber(written.slice(1));
+  if (!'+×x*÷/-−–'.includes(sign) || Number.isNaN(by))
+    return refuse('a step of the machine cannot be read');
+  if (sign === '+') return v + by;
+  if ('×x*'.includes(sign)) return v * by;
+  return '÷/'.includes(sign) ? v / by : v - by;
 }
 export function output(f: Single, c: MeasureOf<'output'>): Worked {
   const m = only(f, 'machine').machine;

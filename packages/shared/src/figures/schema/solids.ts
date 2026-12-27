@@ -1,6 +1,6 @@
 // Solids, their nets, and the plan and elevations of shapes made from cubes.
 import { z } from 'zod';
-import { n, pos, pt, scale, short, unit } from './fields.ts';
+import { bounded, n, pos, pt, scale, short, unit } from './fields.ts';
 
 /** `true` writes the measure from the figure's own numbers; a text is a letter for an unknown. */
 const dim = z.union([z.literal(true), short]);
@@ -79,7 +79,7 @@ export const NET_DIMS = [
 export const squares = z.strictObject({
   form: z.literal('squares'),
   rows: z
-    .array(z.string().regex(/^[#.A-F]{1,6}$/))
+    .array(bounded(6).regex(/^[#.A-F]{1,6}$/))
     .min(1)
     .max(6),
 });

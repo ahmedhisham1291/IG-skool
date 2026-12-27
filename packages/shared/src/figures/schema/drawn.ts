@@ -13,7 +13,7 @@ import {
   numberLine,
   scatter,
 } from './charts.ts';
-import { label, pt, short, title, OUTSIDE } from './fields.ts';
+import { bounded, label, pt, short, title, OUTSIDE } from './fields.ts';
 import { size, sketch, written } from './drawn-fields.ts';
 import { drawnBearings, drawnLines, drawnNet, drawnShape, drawnSolid } from './drawn-geometry.ts';
 import { panelsOf } from './index.ts';
@@ -72,7 +72,7 @@ export const drawnViews = z.strictObject({
       z.strictObject({
         name: z.enum(['Plan', 'Front', 'Side']).optional(),
         rows: z
-          .array(z.string().regex(/^[#.]{1,5}$/))
+          .array(bounded(5).regex(/^[#.]{1,5}$/))
           .min(1)
           .max(5),
       }),

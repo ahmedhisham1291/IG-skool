@@ -1,4 +1,5 @@
 import type { Axis } from '../axes.ts';
+import { dropEnd } from '../plain-text.ts';
 import { num } from '../scene.ts';
 import type { DrawnOf } from '../schema/drawn.ts';
 import { at, list, named, partOfCircle, plural, say, SKETCH } from './words.ts';
@@ -6,7 +7,7 @@ import { at, list, named, partOfCircle, plural, say, SKETCH } from './words.ts';
 const axis = (name: string, a: Axis) =>
   `${name} axis${a.label ? `, ${a.label},` : ''} from ${num(a.min)} to ${num(a.max)} in steps of ${num(a.step)}.`;
 const titled = (kind: string, title: string | undefined) =>
-  `${kind}${title ? `: ${title.replace(/[.!]+$/, '')}` : ''}.`;
+  `${kind}${title ? `: ${dropEnd(title, '.!')}` : ''}.`;
 
 export function describeGrid(f: DrawnOf<'grid'>): string {
   const hidden = f.axes === 'hidden';

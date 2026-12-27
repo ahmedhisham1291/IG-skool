@@ -2,6 +2,8 @@
 // colour names instead of colours. The phone app and the web panel each turn it into their own SVG
 // elements; nothing else knows how a figure looks.
 
+import { findFraction } from './plain-text.ts';
+
 export type Tone =
   | 'ink'
   | 'muted'
@@ -61,27 +63,27 @@ export function num(n: number): string {
 }
 
 // Widths of Inter's letters as a share of the size, a little generous so that text never clips.
-export const FRACTION = /(\d+)\/(\d+)/;
-
-export function textWidth(text: string, size: number): number {
-  const f = FRACTION.exec(text);
-  if (f) {
-    const top = Math.max((f[1] ?? '').length, (f[2] ?? '').length) * 0.61 * 0.82 * size + 4;
-    return (
-      textWidth(text.slice(0, f.index).trimEnd(), size) +
-      top +
-      textWidth(text.slice(f.index + f[0].length), size)
-    );
-  }
+function letterWidth(c: string): number {
+  if ("il.,:;|'!".includes(c)) return 0.3;
+  if (' \u00a0ftrjI()[]/'.includes(c)) return 0.38;
+  if ('mwMW%'.includes(c)) return 0.92;
+  return c >= 'A' && c <= 'Z' ? 0.7 : 0.61;
+}
+const plainWidth = (text: string) => {
   let w = 0;
-  for (const c of text) {
-    if ("il.,:;|'!".includes(c)) w += 0.3;
-    else if (' \u00a0ftrjI()[]/'.includes(c)) w += 0.38;
-    else if ('mwMW%'.includes(c)) w += 0.92;
-    else if (/[A-Z]/.test(c)) w += 0.7;
-    else w += 0.61;
+  for (const c of text) w += letterWidth(c);
+  return w;
+};
+
+/** The width of a text; each fraction in it is stacked, so only its longer number counts. */
+export function textWidth(text: string, size: number): number {
+  let [letters, stacked, from] = [0, 0, 0];
+  for (let f = findFraction(text); f; f = findFraction(text, from)) {
+    letters += plainWidth(text.slice(from, f.start).trimEnd());
+    stacked += Math.max(f.top.length, f.bottom.length) * 0.61 * 0.82 * size + 4;
+    from = f.end;
   }
-  return w * size;
+  return (letters + plainWidth(text.slice(from))) * size + stacked;
 }
 
 const UNIT =

@@ -6,31 +6,34 @@ export const n = z.number().min(-1e6).max(1e6);
 export const pos = z.number().min(1e-3).max(1e6);
 export const count = z.number().min(0).max(1e6);
 
+/**
+ * A text of at most `max` characters, counted before anything else is done with it: spaces around it
+ * count, and a longer text goes no further.
+ */
+export const bounded = (max: number) =>
+  z.string().refine((v) => v.length <= max, { message: `At most ${max} characters`, abort: true });
+
 /** A drawn label: short plain text, never markup. */
 const text = (max: number) =>
-  z
-    .string()
+  bounded(max)
     .trim()
     .min(1)
-    .max(max)
     .regex(/^[^<>\\$&\p{C}]*$/u);
 export const label = text(40);
 export const short = text(16);
 export const title = text(80).optional();
 /** Table cells may hold inequality signs (`140 ≤ h < 150`); they are drawn as text, never parsed. */
-export const cell = z
-  .string()
+export const cell = bounded(40)
   .trim()
   .min(1)
-  .max(40)
   .regex(/^[^\\$&\p{C}]*$/u);
 
 /** The name of a point: `A`, `B′`. */
-export const name = z.string().regex(/^[A-Z]['′]?$/);
+export const name = bounded(2).regex(/^[A-Z]['′]?$/);
 /** Two names: the side from one to the other. */
-export const pair = z.string().regex(/^[A-Z]['′]?[A-Z]['′]?$/);
+export const pair = bounded(4).regex(/^[A-Z]['′]?[A-Z]['′]?$/);
 /** Three names: the angle at the middle one. */
-export const triple = z.string().regex(/^([A-Z]['′]?){3}$/);
+export const triple = bounded(6).regex(/^([A-Z]['′]?){3}$/);
 export const pt = z.tuple([n, n]);
 export const unit = z.enum(['mm', 'cm', 'm', 'km']);
 /** `sketch` is really drawn out of scale and says so under the figure. */

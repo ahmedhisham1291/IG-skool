@@ -1,7 +1,7 @@
 // The kinds made of boxes, circles and names: tables, trees, machines, spinners, bricks, strips,
 // patterns, outcomes, families and nested sets.
 import { z } from 'zod';
-import { cell, label, n, pos, short, title } from './fields.ts';
+import { bounded, cell, label, n, pos, short, title } from './fields.ts';
 
 const leaves = z
   .array(z.array(z.number().int().min(0).max(9)).max(12))
@@ -65,7 +65,7 @@ export const tree = z.strictObject({
         splits: z
           .array(
             z.strictObject({
-              of: z.string().regex(/^[LR]{0,4}$/),
+              of: bounded(4).regex(/^[LR]{0,4}$/),
               into: z.tuple([factor, factor]),
             }),
           )
@@ -193,7 +193,7 @@ export const pattern = z.strictObject({
       patterns: z
         .array(
           z
-            .array(z.string().regex(/^[abc.]{1,12}$/))
+            .array(bounded(12).regex(/^[abc.]{1,12}$/))
             .min(1)
             .max(8),
         )

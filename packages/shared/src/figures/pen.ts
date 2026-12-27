@@ -1,8 +1,8 @@
 // The pen every drawing uses: it collects lines, outlines, discs and texts into a scene.
 import { type Box, crosses, EDGE_MARGIN, overlap, type Segment, textBox } from './boxes.ts';
+import { findFraction } from './plain-text.ts';
 import {
   type DrawOptions,
-  FRACTION,
   type Point,
   type Scene,
   type SceneItem,
@@ -105,15 +105,15 @@ export class Pen {
   }
   /** Text centred on `y`. A fraction such as `3 3/4 m` is stacked, as the books print it. */
   text(p: Point, text: string, s: TextStyle = {}) {
-    const f = s.turn ? null : FRACTION.exec(text);
+    const f = s.turn ? null : findFraction(text);
     if (!f) {
       this.plain(p, text, s);
       return;
     }
     const size = s.size ?? this.font;
     const small = size * 0.82;
-    const [head, tail] = [text.slice(0, f.index), text.slice(f.index + f[0].length)];
-    const wide = Math.max(textWidth(f[1] ?? '', small), textWidth(f[2] ?? '', small)) + 2;
+    const [head, tail] = [text.slice(0, f.start), text.slice(f.end)];
+    const wide = Math.max(textWidth(f.top, small), textWidth(f.bottom, small)) + 2;
     const total = textWidth(text, size);
     const rest = { ...s, anchor: 'start' as const };
     let x = p[0] - (s.anchor === 'start' ? 0 : s.anchor === 'end' ? total : total / 2);
@@ -121,12 +121,12 @@ export class Pen {
       this.plain([x, p[1]], head.trimEnd(), rest);
       x += textWidth(head.trimEnd(), size) + 1;
     }
-    this.plain([x + wide / 2, p[1] - small * 0.62], f[1] ?? '', {
+    this.plain([x + wide / 2, p[1] - small * 0.62], f.top, {
       ...s,
       size: small,
       anchor: 'middle',
     });
-    this.plain([x + wide / 2, p[1] + small * 0.66], f[2] ?? '', {
+    this.plain([x + wide / 2, p[1] + small * 0.66], f.bottom, {
       ...s,
       size: small,
       anchor: 'middle',
