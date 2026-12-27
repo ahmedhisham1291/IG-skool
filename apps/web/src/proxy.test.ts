@@ -24,6 +24,8 @@ describe('proxy matcher', () => {
     '/favicon.ico/x',
     '/api/health/x',
     '/_next/staticx',
+    '/.well-known/security.txt/x',
+    '/.well-known/other',
   ])('runs on %s', (path) => {
     expect(runsOn(`http://panel.test${path}`)).toBe(true);
   });
@@ -34,6 +36,7 @@ describe('proxy matcher', () => {
     '/_next/image',
     '/favicon.ico',
     '/robots.txt',
+    '/.well-known/security.txt',
     '/api/health',
   ])('skips %s', (path) => {
     expect(runsOn(`http://panel.test${path}`)).toBe(false);
