@@ -1,0 +1,2399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Time series graphs: compare and estimate lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      /* A long lab title wraps; the button beside it keeps its one line. */
+      .bar .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* The story part of the lab kit (docs/adr/0133): the goal with its reward, bigger faces, the number
+         pad. Added after kit.css for a lab with a story marker. */
+      .quest {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 12px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .quest svg {
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px;
+      }
+      .quest p {
+        margin: 0;
+      }
+      .quest .goal {
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 24px;
+      }
+      .quest .count {
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .arc {
+        transition: stroke-dashoffset 600ms ease-out;
+      }
+      .dot {
+        transition: transform 600ms ease-out;
+        transform-box: view-box;
+      }
+      .say svg {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #e9eef4;
+      }
+      .say .bubble {
+        min-height: 62px;
+      }
+      .quest ~ .chips {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(44px, 1fr);
+        gap: 6px;
+      }
+      .quest ~ .chips .btn {
+        padding: 8px 0;
+        font-size: 14px;
+        text-align: center;
+      }
+      /* A finished choice keeps its size: the tick sits in the corner. */
+      .quest ~ .chips .btn.done {
+        position: relative;
+        background: var(--success-soft);
+      }
+      .quest ~ .chips .btn.done::after {
+        content: '✓' / '';
+        position: absolute;
+        top: 0;
+        right: 6px;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--success);
+      }
+      .work {
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .pad {
+        display: grid;
+        gap: 8px;
+      }
+      .pad .screen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 6px;
+        margin: 0;
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .pad .screen output {
+        min-width: 64px;
+        padding: 2px 6px;
+        border-bottom: 2px solid var(--brass);
+        font-size: 26px;
+        line-height: 32px;
+        text-align: center;
+      }
+      .pad .unit {
+        padding: 8px 10px;
+      }
+      .pad .keys {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 6px;
+      }
+      .pad .keys .btn {
+        padding: 8px 0;
+        font-size: 20px;
+        text-align: center;
+      }
+      .moves {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .moves .btn {
+        text-align: center;
+      }
+      /* Only the pieces take a finger: a grid line or a label drawn over one never stops it. */
+      .scene * {
+        pointer-events: none;
+      }
+      .scene .drag,
+      .scene .drag * {
+        pointer-events: all;
+      }
+    </style>
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Compare and estimate<small>Learner 8, Chapter 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Run the kiosk</h1>
+      <p class="intro">
+        A beach kiosk needs a clever manager. Read two lines at once, estimate, decide, and then run
+        the kiosk yourself.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="two" aria-selected="true">
+          <span class="n">Step 1</span>Two lines
+        </button>
+        <button class="tab" role="tab" data-tab="between" aria-selected="false">
+          <span class="n">Step 2</span>Between
+        </button>
+        <button class="tab" role="tab" data-tab="decide" aria-selected="false">
+          <span class="n">Step 3</span>Decide
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Kiosk
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The time series graph"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="two"><h2>Kites and umbrellas</h2></div>
+          <div data-panel="between" hidden><h2>How heavy was the ice?</h2></div>
+          <div data-panel="decide" hidden><h2>Is it enough for next week?</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>You are the manager</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Two lines</b><span class="f">Two sets of data on one graph</span></li>
+          <li><b>Key</b><span class="f">Says which line is which</span></li>
+          <li><b>Where the lines meet</b><span class="f">The two values are the same</span></li>
+          <li><b>Between two points</b><span class="f">An estimate, so say “about”</span></li>
+          <li><b>Trend</b><span class="f">Helps you decide, but it is no promise</span></li>
+          <li><b>The highest point</b><span class="f">Only the highest we measured</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+
+      var LabCast = {
+        aya: {
+          name: 'Aya',
+          box: '-60 -264 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -12.1 -97.4 L -15.1 -53.8 L -15.1 -8.1" fill="none" stroke="#0A1A30" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.1 -97.4 L -15.1 -53.8 L -15.1 -8.1" fill="none" stroke="#c89068" stroke-width="17.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.8 -101.4 L -15.1 -53.8 L -15.1 -9.4" fill="none" stroke="#0A1A30" stroke-width="29.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.8 -101.4 L -15.1 -53.8 L -15.1 -9.4" fill="none" stroke="#4a3424" stroke-width="24.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -15.1 -16.3 L -15.1 -9.4" fill="none" stroke="#402d1f" stroke-width="22.1" stroke-linecap="butt" stroke-linejoin="round"/><ellipse cx="-18.4" cy="-5.3" rx="12.8" ry="7.6" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M -30.4 -2.1 h 24" stroke="#7A8F3C" stroke-width="3.5" stroke-linecap="round"/><path d="M 12.1 -97.4 L 15.1 -53.8 L 15.1 -8.1" fill="none" stroke="#0A1A30" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.1 -97.4 L 15.1 -53.8 L 15.1 -8.1" fill="none" stroke="#c89068" stroke-width="17.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.8 -101.4 L 15.1 -53.8 L 15.1 -9.4" fill="none" stroke="#0A1A30" stroke-width="29.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.8 -101.4 L 15.1 -53.8 L 15.1 -9.4" fill="none" stroke="#4a3424" stroke-width="24.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 15.1 -16.3 L 15.1 -9.4" fill="none" stroke="#402d1f" stroke-width="22.1" stroke-linecap="butt" stroke-linejoin="round"/><ellipse cx="18.4" cy="-5.3" rx="12.8" ry="7.6" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M 6.4 -2.1 h 24" stroke="#7A8F3C" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -97.4)"><path d="M -28.5 -105.4 L 28.5 -105.4 L 45.5 -70.4 Q 0 -63.4 -45.5 -70.4 Z" fill="#E9CE8A" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><rect x="-8.5" y="-179" width="17.1" height="20" fill="#b4825e" stroke="#0A1A30" stroke-width="3"/><path d="M -35 -155 Q -35 -167 -21 -167 L 21 -167 Q 35 -167 35 -155 L 27.5 -89.4 L -27.5 -89.4 Z" fill="#E9CE8A" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -28.5 -103.4 L 28.5 -103.4 L 28.5 -93.4 L -28.5 -93.4 Z" fill="#7A8F3C" stroke="#0A1A30" stroke-width="2.5"/><path d="M -10.6 -166 q 10.6 16 21.1 0" fill="#b4825e" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -170)"><path d="M -48 -218.4 C -51 -180.6 -55.4 -168 -55.4 -153.3 Q -33.2 -136.5 0 -133.1 Q 33.2 -136.5 55.4 -153.3 C 55.4 -168 51 -180.6 48 -218.4 Z" fill="#7A8F3C" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -30.5 -159.6 Q -11.1 -144.9 13.8 -142" fill="none" stroke="#647531" stroke-width="3" stroke-linecap="round"/><path d="M 23.4 -159.6 Q 62.6 -151.2 56.6 -102.9 L 35.1 -108.9 Q 33.2 -130.2 15.6 -144.9 Z" fill="#7A8F3C" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M 31.2 -144.9 Q 52.6 -130.2 46.8 -110.9" fill="none" stroke="#627230" stroke-width="2.5" stroke-linecap="round"/><clipPath id="hd',
+          moods: {
+            calm: '0"><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z"/><\/clipPath><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z" fill="#C89068"/><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl1"><path d="M -12.2 -207.6 C -15.7 -224.7 -24.4 -225.2 -28 -210.1 C -24.8 -194.6 -15.7 -194.6 -12.2 -207.6 Z"/><\/clipPath>\n      <path d="M -12.2 -207.6 C -15.7 -224.7 -24.4 -225.2 -28 -210.1 C -24.8 -194.6 -15.7 -194.6 -12.2 -207.6 Z" fill="#fff"/>\n      <g clip-path="url(#cl1)"><circle cx="-20.1" cy="-208.7" r="7.2" fill="#3A2416"/><circle cx="-20.1" cy="-208.7" r="3.6" fill="#120C0A"/>\n      <circle cx="-17.6" cy="-211.6" r="2" fill="#fff"/><\/g><path d="M -12.2 -207.6 C -15.7 -224.7 -24.4 -225.2 -28 -210.1 C -24.8 -194.6 -15.7 -194.6 -12.2 -207.6 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -216.7 l -5 -5 M -29.4 -212.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.4 -228.3 Q -20.1 -232.3 -9.7 -228.3" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl2"><path d="M 12.2 -207.6 C 15.7 -224.7 24.4 -225.2 28 -210.1 C 24.8 -194.6 15.7 -194.6 12.2 -207.6 Z"/><\/clipPath>\n      <path d="M 12.2 -207.6 C 15.7 -224.7 24.4 -225.2 28 -210.1 C 24.8 -194.6 15.7 -194.6 12.2 -207.6 Z" fill="#fff"/>\n      <g clip-path="url(#cl2)"><circle cx="20.1" cy="-208.7" r="7.2" fill="#3A2416"/><circle cx="20.1" cy="-208.7" r="3.6" fill="#120C0A"/>\n      <circle cx="22.6" cy="-211.6" r="2" fill="#fff"/><\/g><path d="M 12.2 -207.6 C 15.7 -224.7 24.4 -225.2 28 -210.1 C 24.8 -194.6 15.7 -194.6 12.2 -207.6 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -216.7 l 5 -5 M 29.4 -212.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.7 -228.3 Q 20.1 -232.3 30.4 -228.3" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -210.4 L 2 -198.1 Q 0 -193.1 0 -194.1 M -4.5 -195.1 Q -1.8 -192.1 0 -193.1" fill="none" stroke="#90684b" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-194.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-194.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -6.2 -186.3 Q 0 -182.3 6.2 -186.3" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -4.5 -180.5 Q 0 -177.8 4.5 -180.5" fill="none" stroke="#B05468" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            happy:
+              '3"><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z"/><\/clipPath><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z" fill="#C89068"/><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl4"><path d="M -12.2 -207.6 C -15.7 -224.7 -24.4 -225.2 -28 -210.1 C -24.8 -194.6 -15.7 -194.6 -12.2 -207.6 Z"/><\/clipPath>\n      <path d="M -12.2 -207.6 C -15.7 -224.7 -24.4 -225.2 -28 -210.1 C -24.8 -194.6 -15.7 -194.6 -12.2 -207.6 Z" fill="#fff"/>\n      <g clip-path="url(#cl4)"><circle cx="-20.1" cy="-208.7" r="7.2" fill="#3A2416"/><circle cx="-20.1" cy="-208.7" r="3.6" fill="#120C0A"/>\n      <circle cx="-17.6" cy="-211.6" r="2" fill="#fff"/><\/g><path d="M -12.2 -207.6 C -15.7 -224.7 -24.4 -225.2 -28 -210.1 C -24.8 -194.6 -15.7 -194.6 -12.2 -207.6 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -216.7 l -5 -5 M -29.4 -212.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.4 -227.3 Q -20.1 -231.3 -9.7 -227.3" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl5"><path d="M 12.2 -207.6 C 15.7 -224.7 24.4 -225.2 28 -210.1 C 24.8 -194.6 15.7 -194.6 12.2 -207.6 Z"/><\/clipPath>\n      <path d="M 12.2 -207.6 C 15.7 -224.7 24.4 -225.2 28 -210.1 C 24.8 -194.6 15.7 -194.6 12.2 -207.6 Z" fill="#fff"/>\n      <g clip-path="url(#cl5)"><circle cx="20.1" cy="-208.7" r="7.2" fill="#3A2416"/><circle cx="20.1" cy="-208.7" r="3.6" fill="#120C0A"/>\n      <circle cx="22.6" cy="-211.6" r="2" fill="#fff"/><\/g><path d="M 12.2 -207.6 C 15.7 -224.7 24.4 -225.2 28 -210.1 C 24.8 -194.6 15.7 -194.6 12.2 -207.6 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -216.7 l 5 -5 M 29.4 -212.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.7 -227.3 Q 20.1 -231.3 30.4 -227.3" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -210.4 L 2 -198.1 Q 0 -193.1 0 -194.1 M -4.5 -195.1 Q -1.8 -192.1 0 -193.1" fill="none" stroke="#90684b" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-194.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-194.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -11.3 -189.3 Q 0 -177.8 11.3 -189.3" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M 12.7 -191.3 q 3 3 0 7" fill="none" stroke="#8c6549" stroke-width="2.5" stroke-linecap="round"/><path d="M -4.5 -180.5 Q 0 -177.8 4.5 -180.5" fill="none" stroke="#B05468" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            think:
+              '6"><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z"/><\/clipPath><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z" fill="#C89068"/><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl7"><path d="M -12.2 -207.6 C -15.7 -224.7 -24.4 -225.2 -28 -210.1 C -24.8 -194.6 -15.7 -194.6 -12.2 -207.6 Z"/><\/clipPath>\n      <path d="M -12.2 -207.6 C -15.7 -224.7 -24.4 -225.2 -28 -210.1 C -24.8 -194.6 -15.7 -194.6 -12.2 -207.6 Z" fill="#fff"/>\n      <g clip-path="url(#cl7)"><circle cx="-18" cy="-211.9" r="7.2" fill="#3A2416"/><circle cx="-18" cy="-211.9" r="3.6" fill="#120C0A"/>\n      <circle cx="-15.4" cy="-214.8" r="2" fill="#fff"/><\/g><path d="M -12.2 -207.6 C -15.7 -224.7 -24.4 -225.2 -28 -210.1 C -24.8 -194.6 -15.7 -194.6 -12.2 -207.6 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -216.7 l -5 -5 M -29.4 -212.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.4 -223.3 Q -20.1 -227.3 -9.7 -223.3" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl8"><path d="M 12.2 -207.6 C 15.7 -224.7 24.4 -225.2 28 -210.1 C 24.8 -194.6 15.7 -194.6 12.2 -207.6 Z"/><\/clipPath>\n      <path d="M 12.2 -207.6 C 15.7 -224.7 24.4 -225.2 28 -210.1 C 24.8 -194.6 15.7 -194.6 12.2 -207.6 Z" fill="#fff"/>\n      <g clip-path="url(#cl8)"><circle cx="22.2" cy="-211.9" r="7.2" fill="#3A2416"/><circle cx="22.2" cy="-211.9" r="3.6" fill="#120C0A"/>\n      <circle cx="24.7" cy="-214.8" r="2" fill="#fff"/><\/g><path d="M 12.2 -207.6 C 15.7 -224.7 24.4 -225.2 28 -210.1 C 24.8 -194.6 15.7 -194.6 12.2 -207.6 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -216.7 l 5 -5 M 29.4 -212.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.8 -232.2 Q 20.1 -237.3 30.4 -234.4" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -210.4 L 2 -198.1 Q 0 -193.1 0 -194.1 M -4.5 -195.1 Q -1.8 -192.1 0 -193.1" fill="none" stroke="#90684b" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-194.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-194.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -7.9 -184.3 Q 2.3 -181.3 9 -192.3" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+            wow: '9"><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z"/><\/clipPath><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z" fill="#C89068"/><path d="M 39 -210 L 38.8 -205.9 L 38.2 -201.8 L 37.3 -197.8 L 35.9 -193.9 L 34.1 -190.2 L 32 -186.7 L 29.6 -183.4 L 26.8 -180.3 L 23.9 -177.5 L 20.7 -175.1 L 17.4 -173 L 14 -171.2 L 10.6 -169.8 L 7.1 -168.8 L 3.5 -168.2 L 0 -168 L -3.5 -168.2 L -7.1 -168.8 L -10.6 -169.8 L -14 -171.2 L -17.4 -173 L -20.7 -175.1 L -23.9 -177.5 L -26.8 -180.3 L -29.6 -183.4 L -32 -186.7 L -34.1 -190.2 L -35.9 -193.9 L -37.3 -197.8 L -38.2 -201.8 L -38.8 -205.9 L -39 -210 L -38.8 -214.1 L -38.3 -218.2 L -37.3 -222.2 L -36 -226.1 L -34.4 -229.8 L -32.4 -233.3 L -30.1 -236.6 L -27.6 -239.7 L -24.7 -242.5 L -21.7 -244.9 L -18.4 -247 L -14.9 -248.8 L -11.3 -250.2 L -7.6 -251.2 L -3.8 -251.8 L 0 -252 L 3.8 -251.8 L 7.6 -251.2 L 11.3 -250.2 L 14.9 -248.8 L 18.4 -247 L 21.7 -244.9 L 24.7 -242.5 L 27.6 -239.7 L 30.1 -236.6 L 32.4 -233.3 L 34.4 -229.8 L 36 -226.1 L 37.3 -222.2 L 38.3 -218.2 L 38.8 -214.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl10"><path d="M -12.2 -207.3 C -15.7 -228.2 -24.4 -228.8 -28 -210.4 C -24.8 -191.5 -15.7 -191.5 -12.2 -207.3 Z"/><\/clipPath>\n      <path d="M -12.2 -207.3 C -15.7 -228.2 -24.4 -228.8 -28 -210.4 C -24.8 -191.5 -15.7 -191.5 -12.2 -207.3 Z" fill="#fff"/>\n      <g clip-path="url(#cl10)"><circle cx="-20.1" cy="-208.7" r="6.1" fill="#3A2416"/><circle cx="-20.1" cy="-208.7" r="3.1" fill="#120C0A"/>\n      <circle cx="-17.9" cy="-211.2" r="1.7" fill="#fff"/><\/g><path d="M -12.2 -207.3 C -15.7 -228.2 -24.4 -228.8 -28 -210.4 C -24.8 -191.5 -15.7 -191.5 -12.2 -207.3 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -218.5 l -5 -5 M -29.4 -214 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.4 -236.3 Q -20.1 -240.3 -9.7 -236.3" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl11"><path d="M 12.2 -207.3 C 15.7 -228.2 24.4 -228.8 28 -210.4 C 24.8 -191.5 15.7 -191.5 12.2 -207.3 Z"/><\/clipPath>\n      <path d="M 12.2 -207.3 C 15.7 -228.2 24.4 -228.8 28 -210.4 C 24.8 -191.5 15.7 -191.5 12.2 -207.3 Z" fill="#fff"/>\n      <g clip-path="url(#cl11)"><circle cx="20.1" cy="-208.7" r="6.1" fill="#3A2416"/><circle cx="20.1" cy="-208.7" r="3.1" fill="#120C0A"/>\n      <circle cx="22.2" cy="-211.2" r="1.7" fill="#fff"/><\/g><path d="M 12.2 -207.3 C 15.7 -228.2 24.4 -228.8 28 -210.4 C 24.8 -191.5 15.7 -191.5 12.2 -207.3 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -218.5 l 5 -5 M 29.4 -214 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.7 -236.3 Q 20.1 -240.3 30.4 -236.3" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -210.4 L 2 -198.1 Q 0 -193.1 0 -194.1 M -4.5 -195.1 Q -1.8 -192.1 0 -193.1" fill="none" stroke="#90684b" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-194.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-194.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-184.3" rx="4.3" ry="4.5" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+          },
+          end: '"/><path d="M -49 -213 a 49 53 0 1 0 98 0 a 49 53 0 1 0 -98 0 Z M -33.5 -204.5 a 33.5 39.1 0 1 0 67.1 0 a 33.5 39.1 0 1 0 -67.1 0 Z" fill="#7A8F3C" fill-rule="evenodd" stroke="#0A1A30" stroke-width="3.5"/><ellipse cx="0" cy="-204.5" rx="37" ry="42.6" fill="none" stroke="#5E7030" stroke-width="4"/><path d="M -20.8 -228.8 Q 0 -238.9 20.8 -228.8 L 24.8 -221.7 Q 0 -231.1 -24.8 -221.7 Z" fill="#F5EBD6" stroke="#0A1A30" stroke-width="2.5" stroke-linejoin="round"/><path d="M -19.5 -251.2 Q 0 -257 21.5 -247.8" fill="none" stroke="#97a867" stroke-width="3" stroke-linecap="round"/><\/g><path d="M -28.2 -157 L -36.9 -116.2 L -40.9 -78.6" fill="none" stroke="#0A1A30" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.2 -157 L -36.9 -116.2 L -40.9 -78.6" fill="none" stroke="#c89068" stroke-width="15.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.2 -157 L -36.9 -116.2 L -40.3 -83.9" fill="none" stroke="#0A1A30" stroke-width="25.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.2 -157 L -36.9 -116.2 L -40.3 -83.9" fill="none" stroke="#e9ce8a" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -39.8 -88.4 L -40.3 -83.9" fill="none" stroke="#cdb579" stroke-width="18.2" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="-41.6" cy="-72" r="9.5" fill="#c89068" stroke="#0A1A30" stroke-width="2.5"/><path d="M 28.2 -157 L 36.9 -116.2 L 40.9 -78.6" fill="none" stroke="#0A1A30" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.2 -157 L 36.9 -116.2 L 40.9 -78.6" fill="none" stroke="#c89068" stroke-width="15.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.2 -157 L 36.9 -116.2 L 40.3 -83.9" fill="none" stroke="#0A1A30" stroke-width="25.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.2 -157 L 36.9 -116.2 L 40.3 -83.9" fill="none" stroke="#e9ce8a" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 39.8 -88.4 L 40.3 -83.9" fill="none" stroke="#cdb579" stroke-width="18.2" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="41.6" cy="-72" r="9.5" fill="#c89068" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+        mahmoud: {
+          name: 'Mahmoud',
+          box: '-60 -288 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -14.8 -109.2 L -18.3 -60.3 L -18.3 -9" fill="none" stroke="#0A1A30" stroke-width="25.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14.8 -109.2 L -18.3 -60.3 L -18.3 -9" fill="none" stroke="#b57a4e" stroke-width="20.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14.6 -113.2 L -18.3 -60.3 L -18.3 -10.6" fill="none" stroke="#0A1A30" stroke-width="32.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14.6 -113.2 L -18.3 -60.3 L -18.3 -10.6" fill="none" stroke="#0f2542" stroke-width="27.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M -18.3 -18.3 L -18.3 -10.6" fill="none" stroke="#0d2039" stroke-width="25.9" stroke-linecap="butt" stroke-linejoin="round"/><ellipse cx="-21.9" cy="-5.9" rx="14.4" ry="8.5" fill="#2b2b33" stroke="#0A1A30" stroke-width="3"/><path d="M -35.4 -2.3 h 26.9" stroke="#8C99AB" stroke-width="3.5" stroke-linecap="round"/><path d="M 14.8 -109.2 L 18.3 -60.3 L 18.3 -9" fill="none" stroke="#0A1A30" stroke-width="25.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14.8 -109.2 L 18.3 -60.3 L 18.3 -9" fill="none" stroke="#b57a4e" stroke-width="20.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14.6 -113.2 L 18.3 -60.3 L 18.3 -10.6" fill="none" stroke="#0A1A30" stroke-width="32.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14.6 -113.2 L 18.3 -60.3 L 18.3 -10.6" fill="none" stroke="#0f2542" stroke-width="27.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 18.3 -18.3 L 18.3 -10.6" fill="none" stroke="#0d2039" stroke-width="25.9" stroke-linecap="butt" stroke-linejoin="round"/><ellipse cx="21.9" cy="-5.9" rx="14.4" ry="8.5" fill="#2b2b33" stroke="#0A1A30" stroke-width="3"/><path d="M 8.5 -2.3 h 26.9" stroke="#8C99AB" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -109.2)"><rect x="-10.5" y="-199.3" width="20.9" height="20" fill="#a36e46" stroke="#0A1A30" stroke-width="3"/><path d="M -43 -175.3 Q -43 -187.3 -29 -187.3 L 29 -187.3 Q 43 -187.3 43 -175.3 L 33.7 -101.2 L -33.7 -101.2 Z" fill="#FFFFFF" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -35.7 -103.2 L 35.7 -103.2 L 35.7 -87.2 L -35.7 -87.2 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="3"/><path d="M 0 -183.3 V -161.3" stroke="#b3b3b3" stroke-width="2.5"/><circle cx="3.5" cy="-173.3" r="1.8" fill="#0F2542"/><circle cx="3.5" cy="-165.3" r="1.8" fill="#0F2542"/><path d="M -2 -185.3 L -19.9 -190.3 L -14.7 -174.3 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="2.5" stroke-linejoin="round"/><path d="M 2 -185.3 L 19.9 -190.3 L 14.7 -174.3 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="2.5" stroke-linejoin="round"/><g transform="rotate(0 0 -190.3)"><ellipse cx="-43" cy="-228.5" rx="6.8" ry="8.8" fill="#a77048" stroke="#0A1A30" stroke-width="3"/><ellipse cx="43" cy="-228.5" rx="6.8" ry="8.8" fill="#a77048" stroke="#0A1A30" stroke-width="3"/><clipPath id="hd',
+          moods: {
+            calm: '12"><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z"/><\/clipPath><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z" fill="#B57A4E"/><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl13"><path d="M -13.2 -231.9 C -16.5 -246.6 -24.7 -247 -28 -234.1 C -25 -220.7 -16.5 -220.7 -13.2 -231.9 Z"/><\/clipPath>\n      <path d="M -13.2 -231.9 C -16.5 -246.6 -24.7 -247 -28 -234.1 C -25 -220.7 -16.5 -220.7 -13.2 -231.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl13)"><circle cx="-20.6" cy="-232.9" r="6.6" fill="#3A2416"/><circle cx="-20.6" cy="-232.9" r="3.3" fill="#120C0A"/>\n      <circle cx="-18.3" cy="-235.5" r="1.8" fill="#fff"/><\/g><path d="M -13.2 -231.9 C -16.5 -246.6 -24.7 -247 -28 -234.1 C -25 -220.7 -16.5 -220.7 -13.2 -231.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -29.8 -248.1 Q -20.6 -250.1 -11.4 -248.1" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><clipPath id="cl14"><path d="M 13.2 -231.9 C 16.5 -246.6 24.7 -247 28 -234.1 C 25 -220.7 16.5 -220.7 13.2 -231.9 Z"/><\/clipPath>\n      <path d="M 13.2 -231.9 C 16.5 -246.6 24.7 -247 28 -234.1 C 25 -220.7 16.5 -220.7 13.2 -231.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl14)"><circle cx="20.6" cy="-232.9" r="6.6" fill="#3A2416"/><circle cx="20.6" cy="-232.9" r="3.3" fill="#120C0A"/>\n      <circle cx="22.9" cy="-235.5" r="1.8" fill="#fff"/><\/g><path d="M 13.2 -231.9 C 16.5 -246.6 24.7 -247 28 -234.1 C 25 -220.7 16.5 -220.7 13.2 -231.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 11.4 -248.1 Q 20.6 -250.1 29.8 -248.1" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><path d="M 0 -235.1 L 2 -219.6 Q 0 -214.6 0 -215.6 M -6 -216.6 Q -2.4 -213.6 0 -214.6" fill="none" stroke="#764f33" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-216.2" rx="2.6" ry="2.2" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-216.2" rx="2.6" ry="2.2" fill="#E07A7A" opacity="0.38"/><path d="M -6.4 -207.2 Q 0 -203.2 6.4 -207.2" fill="none',
+            happy:
+              '15"><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z"/><\/clipPath><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z" fill="#B57A4E"/><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl16"><path d="M -13.2 -231.9 C -16.5 -246.6 -24.7 -247 -28 -234.1 C -25 -220.7 -16.5 -220.7 -13.2 -231.9 Z"/><\/clipPath>\n      <path d="M -13.2 -231.9 C -16.5 -246.6 -24.7 -247 -28 -234.1 C -25 -220.7 -16.5 -220.7 -13.2 -231.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl16)"><circle cx="-20.6" cy="-232.9" r="6.6" fill="#3A2416"/><circle cx="-20.6" cy="-232.9" r="3.3" fill="#120C0A"/>\n      <circle cx="-18.3" cy="-235.5" r="1.8" fill="#fff"/><\/g><path d="M -13.2 -231.9 C -16.5 -246.6 -24.7 -247 -28 -234.1 C -25 -220.7 -16.5 -220.7 -13.2 -231.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -29.8 -247.1 Q -20.6 -249.1 -11.4 -247.1" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><clipPath id="cl17"><path d="M 13.2 -231.9 C 16.5 -246.6 24.7 -247 28 -234.1 C 25 -220.7 16.5 -220.7 13.2 -231.9 Z"/><\/clipPath>\n      <path d="M 13.2 -231.9 C 16.5 -246.6 24.7 -247 28 -234.1 C 25 -220.7 16.5 -220.7 13.2 -231.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl17)"><circle cx="20.6" cy="-232.9" r="6.6" fill="#3A2416"/><circle cx="20.6" cy="-232.9" r="3.3" fill="#120C0A"/>\n      <circle cx="22.9" cy="-235.5" r="1.8" fill="#fff"/><\/g><path d="M 13.2 -231.9 C 16.5 -246.6 24.7 -247 28 -234.1 C 25 -220.7 16.5 -220.7 13.2 -231.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 11.4 -247.1 Q 20.6 -249.1 29.8 -247.1" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><path d="M 0 -235.1 L 2 -219.6 Q 0 -214.6 0 -215.6 M -6 -216.6 Q -2.4 -213.6 0 -214.6" fill="none" stroke="#764f33" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-216.2" rx="2.6" ry="2.2" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-216.2" rx="2.6" ry="2.2" fill="#E07A7A" opacity="0.38"/><path d="M -11.6 -210.2 Q 0 -198.5 11.6 -210.2" fill="none',
+            think:
+              '18"><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z"/><\/clipPath><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z" fill="#B57A4E"/><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl19"><path d="M -13.2 -231.9 C -16.5 -246.6 -24.7 -247 -28 -234.1 C -25 -220.7 -16.5 -220.7 -13.2 -231.9 Z"/><\/clipPath>\n      <path d="M -13.2 -231.9 C -16.5 -246.6 -24.7 -247 -28 -234.1 C -25 -220.7 -16.5 -220.7 -13.2 -231.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl19)"><circle cx="-18.6" cy="-235.6" r="6.6" fill="#3A2416"/><circle cx="-18.6" cy="-235.6" r="3.3" fill="#120C0A"/>\n      <circle cx="-16.3" cy="-238.3" r="1.8" fill="#fff"/><\/g><path d="M -13.2 -231.9 C -16.5 -246.6 -24.7 -247 -28 -234.1 C -25 -220.7 -16.5 -220.7 -13.2 -231.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -29.8 -243.1 Q -20.6 -245.1 -11.4 -243.1" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><clipPath id="cl20"><path d="M 13.2 -231.9 C 16.5 -246.6 24.7 -247 28 -234.1 C 25 -220.7 16.5 -220.7 13.2 -231.9 Z"/><\/clipPath>\n      <path d="M 13.2 -231.9 C 16.5 -246.6 24.7 -247 28 -234.1 C 25 -220.7 16.5 -220.7 13.2 -231.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl20)"><circle cx="22.6" cy="-235.6" r="6.6" fill="#3A2416"/><circle cx="22.6" cy="-235.6" r="3.3" fill="#120C0A"/>\n      <circle cx="24.9" cy="-238.3" r="1.8" fill="#fff"/><\/g><path d="M 13.2 -231.9 C 16.5 -246.6 24.7 -247 28 -234.1 C 25 -220.7 16.5 -220.7 13.2 -231.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 11.4 -252.1 Q 20.6 -255.1 29.8 -254.1" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><path d="M 0 -235.1 L 2 -219.6 Q 0 -214.6 0 -215.6 M -6 -216.6 Q -2.4 -213.6 0 -214.6" fill="none" stroke="#764f33" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-216.2" rx="2.6" ry="2.2" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-216.2" rx="2.6" ry="2.2" fill="#E07A7A" opacity="0.38"/><path d="M -8.1 -205.2 Q 2.3 -202.2 9.3 -213.2" fill="none',
+            wow: '21"><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z"/><\/clipPath><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z" fill="#B57A4E"/><path d="M 40 -232 L 39.9 -220.1 L 39.6 -214.4 L 39 -210 L 38.3 -206.3 L 37.3 -203.2 L 36.1 -200.4 L 34.6 -197.9 L 32.9 -195.8 L 31 -193.9 L 28.8 -192.3 L 26.2 -191 L 23.3 -189.9 L 20 -189.1 L 16 -188.5 L 10.8 -188.1 L 0 -188 L -10.8 -188.1 L -16 -188.5 L -20 -189.1 L -23.3 -189.9 L -26.2 -191 L -28.8 -192.3 L -31 -193.9 L -32.9 -195.8 L -34.6 -197.9 L -36.1 -200.4 L -37.3 -203.2 L -38.3 -206.3 L -39 -210 L -39.6 -214.4 L -39.9 -220.1 L -40 -232 L -39.8 -236.3 L -39.2 -240.6 L -38.3 -244.8 L -37 -248.8 L -35.3 -252.7 L -33.3 -256.4 L -30.9 -259.9 L -28.3 -263.1 L -25.4 -266 L -22.2 -268.6 L -18.9 -270.8 L -15.3 -272.7 L -11.6 -274.1 L -7.8 -275.2 L -3.9 -275.8 L 0 -276 L 3.9 -275.8 L 7.8 -275.2 L 11.6 -274.1 L 15.3 -272.7 L 18.9 -270.8 L 22.2 -268.6 L 25.4 -266 L 28.3 -263.1 L 30.9 -259.9 L 33.3 -256.4 L 35.3 -252.7 L 37 -248.8 L 38.3 -244.8 L 39.2 -240.6 L 39.8 -236.3 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl22"><path d="M -13.2 -231.7 C -16.5 -249.6 -24.7 -250.1 -28 -234.3 C -25 -218.1 -16.5 -218.1 -13.2 -231.7 Z"/><\/clipPath>\n      <path d="M -13.2 -231.7 C -16.5 -249.6 -24.7 -250.1 -28 -234.3 C -25 -218.1 -16.5 -218.1 -13.2 -231.7 Z" fill="#fff"/>\n      <g clip-path="url(#cl22)"><circle cx="-20.6" cy="-232.9" r="5.6" fill="#3A2416"/><circle cx="-20.6" cy="-232.9" r="2.8" fill="#120C0A"/>\n      <circle cx="-18.6" cy="-235.1" r="1.6" fill="#fff"/><\/g><path d="M -13.2 -231.7 C -16.5 -249.6 -24.7 -250.1 -28 -234.3 C -25 -218.1 -16.5 -218.1 -13.2 -231.7 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -29.8 -256.1 Q -20.6 -258.1 -11.4 -256.1" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><clipPath id="cl23"><path d="M 13.2 -231.7 C 16.5 -249.6 24.7 -250.1 28 -234.3 C 25 -218.1 16.5 -218.1 13.2 -231.7 Z"/><\/clipPath>\n      <path d="M 13.2 -231.7 C 16.5 -249.6 24.7 -250.1 28 -234.3 C 25 -218.1 16.5 -218.1 13.2 -231.7 Z" fill="#fff"/>\n      <g clip-path="url(#cl23)"><circle cx="20.6" cy="-232.9" r="5.6" fill="#3A2416"/><circle cx="20.6" cy="-232.9" r="2.8" fill="#120C0A"/>\n      <circle cx="22.6" cy="-235.1" r="1.6" fill="#fff"/><\/g><path d="M 13.2 -231.7 C 16.5 -249.6 24.7 -250.1 28 -234.3 C 25 -218.1 16.5 -218.1 13.2 -231.7 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 11.4 -256.1 Q 20.6 -258.1 29.8 -256.1" fill="none" stroke="#15121A" stroke-width="7.5" stroke-linecap="round"/><path d="M 0 -235.1 L 2 -219.6 Q 0 -214.6 0 -215.6 M -6 -216.6 Q -2.4 -213.6 0 -214.6" fill="none" stroke="#764f33" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-216.2" rx="2.6" ry="2.2" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-216.2" rx="2.6" ry="2.2" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-205.2" rx="4.4" ry="4.6" fill="#5A1E2A',
+          },
+          end: '" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -6 -194.2 Q 0 -192.4 6 -194.2" fill="none" stroke="#885c3b" stroke-width="2.5" stroke-linecap="round"/><path d="M -43 -232 L -39.9 -251.2 L -36.9 -257 L -33.8 -261.1 L -30.7 -264.3 L -27.6 -266.9 L -24.6 -269.1 L -21.5 -271 L -18.4 -272.6 L -15.4 -273.9 L -12.3 -275 L -9.2 -275.8 L -6.1 -276.4 L -3.1 -276.7 L 0 -276.8 L 3.1 -276.7 L 6.1 -276.4 L 9.2 -275.8 L 12.3 -275 L 15.4 -273.9 L 18.4 -272.6 L 21.5 -271 L 24.6 -269.1 L 27.6 -266.9 L 30.7 -264.3 L 33.8 -261.1 L 36.9 -257 L 39.9 -251.2 L 43 -232 L 41 -232 L 38.1 -246.7 L 35.1 -251.2 L 32.2 -252.2 L 29.3 -252.6 L 26.4 -253.1 L 23.4 -253.4 L 20.5 -253.8 L 17.6 -254.1 L 14.6 -254.3 L 11.7 -254.5 L 8.8 -254.7 L 5.9 -254.8 L 2.9 -254.9 L 0 -254.9 L -2.9 -254.9 L -5.9 -254.8 L -8.8 -254.7 L -11.7 -254.5 L -14.6 -254.3 L -17.6 -254.1 L -20.5 -253.8 L -23.4 -253.4 L -26.4 -253.1 L -29.3 -252.6 L -32.2 -252.2 L -35.1 -251.2 L -38.1 -246.7 L -41 -232 Z" fill="#15121A" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -19.5 -257 Q 0 -269.8 12.3 -264" fill="none" stroke="#5b595f" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><path d="M 20.5 -255.8 Q 22.5 -262.4 23.7 -265" fill="none" stroke="#605e63" stroke-width="2.5" stroke-linecap="round"/><\/g><path d="M -34.7 -177.3 L -44.4 -131.5 L -48.8 -89.4" fill="none" stroke="#0A1A30" stroke-width="23.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -34.7 -177.3 L -44.4 -131.5 L -48.8 -89.4" fill="none" stroke="#b57a4e" stroke-width="18.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -35.5 -173.4 L -39.1 -156.2" fill="none" stroke="#0A1A30" stroke-width="28.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -35.5 -173.4 L -39.1 -156.2" fill="none" stroke="#ffffff" stroke-width="23.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-49.7" cy="-81.3" r="11.6" fill="#b57a4e" stroke="#0A1A30" stroke-width="2.5"/><path d="M 34.7 -177.3 L 44.4 -131.5 L 48.8 -89.4" fill="none" stroke="#0A1A30" stroke-width="23.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 34.7 -177.3 L 44.4 -131.5 L 48.8 -89.4" fill="none" stroke="#b57a4e" stroke-width="18.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 35.5 -173.4 L 39.1 -156.2" fill="none" stroke="#0A1A30" stroke-width="28.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 35.5 -173.4 L 39.1 -156.2" fill="none" stroke="#ffffff" stroke-width="23.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.7" cy="-81.3" r="11.6" fill="#b57a4e" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+        noha: {
+          name: 'Noha',
+          box: '-60 -256 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -11.7 -93.9 L -14.7 -51.8 L -14.7 -7.8" fill="none" stroke="#0A1A30" stroke-width="21.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.7 -93.9 L -14.7 -51.8 L -14.7 -7.8" fill="none" stroke="#2b2b33" stroke-width="16.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-17.8" cy="-5.1" rx="12.4" ry="7.3" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M -29.4 -2 h 23.1" stroke="#FF7A5C" stroke-width="3.5" stroke-linecap="round"/><path d="M 11.7 -93.9 L 14.7 -51.8 L 14.7 -7.8" fill="none" stroke="#0A1A30" stroke-width="21.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.7 -93.9 L 14.7 -51.8 L 14.7 -7.8" fill="none" stroke="#2b2b33" stroke-width="16.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.8" cy="-5.1" rx="12.4" ry="7.3" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M 6.3 -2 h 23.1" stroke="#FF7A5C" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -93.9)"><path d="M -27.7 -88.9 L 27.7 -88.9 L 44.7 -64.4 Q 0 -57.4 -44.7 -64.4 Z" fill="#3A5F8F" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -13.3 -80.9 L -18.8 -66.4" fill="none" stroke="#2d4a70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 0 -80.9 L 0 -66.4" fill="none" stroke="#2d4a70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 13.3 -80.9 L 18.8 -66.4" fill="none" stroke="#2d4a70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 0 -163.9)"><path d="M 18.4 -235 C 67.4 -253 71.4 -206.4 57.4 -171.4 C 51.4 -196.8 29.4 -219.1 32.4 -225 Z" fill="#15121A" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M 33.4 -223 q 14 19.1 16 39.4" fill="none" stroke="#504d53" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="28.4" cy="-232" rx="7" ry="9" transform="rotate(35 28.4 -232)" fill="#FF7A5C" stroke="#0A1A30" stroke-width="3"/><\/g><rect x="-8.3" y="-172.9" width="16.6" height="20" fill="#815130" stroke="#0A1A30" stroke-width="3"/><path d="M -34 -148.9 Q -34 -160.9 -20 -160.9 L 20 -160.9 Q 34 -160.9 34 -148.9 L 26.7 -85.9 L -26.7 -85.9 Z" fill="#FF7A5C" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -28.7 -87.9 L 28.7 -87.9 L 28.7 -71.9 L -28.7 -71.9 Z" fill="#3A5F8F" stroke="#0A1A30" stroke-width="3"/><path d="M -10.3 -159.9 q 10.3 16 20.5 0" fill="#815130" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -163.9)"><clipPath id="hd',
+          moods: {
+            calm: '24"><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z"/><\/clipPath><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z" fill="#8F5A35"/><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl25"><path d="M -12.5 -201.1 C -16.2 -218.1 -25 -219.4 -28.7 -205.5 C -25.4 -188.5 -16.2 -188.5 -12.5 -201.1 Z"/><\/clipPath>\n      <path d="M -12.5 -201.1 C -16.2 -218.1 -25 -219.4 -28.7 -205.5 C -25.4 -188.5 -16.2 -188.5 -12.5 -201.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl25)"><circle cx="-20.6" cy="-202.2" r="7.2" fill="#2A1A10"/><circle cx="-20.6" cy="-202.2" r="3.6" fill="#120C0A"/>\n      <circle cx="-18.1" cy="-205.1" r="2" fill="#fff"/><\/g><path d="M -12.5 -201.1 C -16.2 -218.1 -25 -219.4 -28.7 -205.5 C -25.4 -188.5 -16.2 -188.5 -12.5 -201.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.6 -209.9 l -5 -5 M -30.1 -205.4 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.7 -221.1 Q -20.6 -228.1 -10.5 -221.1" fill="none" stroke="#2A1C14" stroke-width="5.5" stroke-linecap="round"/><clipPath id="cl26"><path d="M 12.5 -201.1 C 16.2 -218.1 25 -219.4 28.7 -205.5 C 25.4 -188.5 16.2 -188.5 12.5 -201.1 Z"/><\/clipPath>\n      <path d="M 12.5 -201.1 C 16.2 -218.1 25 -219.4 28.7 -205.5 C 25.4 -188.5 16.2 -188.5 12.5 -201.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl26)"><circle cx="20.6" cy="-202.2" r="7.2" fill="#2A1A10"/><circle cx="20.6" cy="-202.2" r="3.6" fill="#120C0A"/>\n      <circle cx="23.1" cy="-205.1" r="2" fill="#fff"/><\/g><path d="M 12.5 -201.1 C 16.2 -218.1 25 -219.4 28.7 -205.5 C 25.4 -188.5 16.2 -188.5 12.5 -201.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.6 -209.9 l 5 -5 M 30.1 -205.4 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.5 -221.1 Q 20.6 -228.1 30.7 -221.1" fill="none" stroke="#2A1C14" stroke-width="5.5" stroke-linecap="round"/><path d="M -3 -197.3 Q -7.5 -185.3 0 -185.3 Q 7.5 -185.3 3 -197.3" fill="none" stroke="#643f25" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-188.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-188.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -7.3 -180.3 Q 0 -176.3 7.3 -180.3" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -5.3 -173.4 Q 0 -170.2 5.3 -173.4" fill="none" stroke="#A84458" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            happy:
+              '27"><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z"/><\/clipPath><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z" fill="#8F5A35"/><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl28"><path d="M -12.5 -201.1 C -16.2 -218.1 -25 -219.4 -28.7 -205.5 C -25.4 -188.5 -16.2 -188.5 -12.5 -201.1 Z"/><\/clipPath>\n      <path d="M -12.5 -201.1 C -16.2 -218.1 -25 -219.4 -28.7 -205.5 C -25.4 -188.5 -16.2 -188.5 -12.5 -201.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl28)"><circle cx="-20.6" cy="-202.2" r="7.2" fill="#2A1A10"/><circle cx="-20.6" cy="-202.2" r="3.6" fill="#120C0A"/>\n      <circle cx="-18.1" cy="-205.1" r="2" fill="#fff"/><\/g><path d="M -12.5 -201.1 C -16.2 -218.1 -25 -219.4 -28.7 -205.5 C -25.4 -188.5 -16.2 -188.5 -12.5 -201.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.6 -209.9 l -5 -5 M -30.1 -205.4 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.7 -220.1 Q -20.6 -227.1 -10.5 -220.1" fill="none" stroke="#2A1C14" stroke-width="5.5" stroke-linecap="round"/><clipPath id="cl29"><path d="M 12.5 -201.1 C 16.2 -218.1 25 -219.4 28.7 -205.5 C 25.4 -188.5 16.2 -188.5 12.5 -201.1 Z"/><\/clipPath>\n      <path d="M 12.5 -201.1 C 16.2 -218.1 25 -219.4 28.7 -205.5 C 25.4 -188.5 16.2 -188.5 12.5 -201.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl29)"><circle cx="20.6" cy="-202.2" r="7.2" fill="#2A1A10"/><circle cx="20.6" cy="-202.2" r="3.6" fill="#120C0A"/>\n      <circle cx="23.1" cy="-205.1" r="2" fill="#fff"/><\/g><path d="M 12.5 -201.1 C 16.2 -218.1 25 -219.4 28.7 -205.5 C 25.4 -188.5 16.2 -188.5 12.5 -201.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.6 -209.9 l 5 -5 M 30.1 -205.4 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.5 -220.1 Q 20.6 -227.1 30.7 -220.1" fill="none" stroke="#2A1C14" stroke-width="5.5" stroke-linecap="round"/><path d="M -3 -197.3 Q -7.5 -185.3 0 -185.3 Q 7.5 -185.3 3 -197.3" fill="none" stroke="#643f25" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-188.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-188.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -13.2 -183.3 Q 0 -170.2 13.2 -183.3" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -5.3 -173.4 Q 0 -170.2 5.3 -173.4" fill="none" stroke="#A84458" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            think:
+              '30"><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z"/><\/clipPath><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z" fill="#8F5A35"/><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl31"><path d="M -12.5 -201.1 C -16.2 -218.1 -25 -219.4 -28.7 -205.5 C -25.4 -188.5 -16.2 -188.5 -12.5 -201.1 Z"/><\/clipPath>\n      <path d="M -12.5 -201.1 C -16.2 -218.1 -25 -219.4 -28.7 -205.5 C -25.4 -188.5 -16.2 -188.5 -12.5 -201.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl31)"><circle cx="-18.4" cy="-205.3" r="7.2" fill="#2A1A10"/><circle cx="-18.4" cy="-205.3" r="3.6" fill="#120C0A"/>\n      <circle cx="-15.9" cy="-208.1" r="2" fill="#fff"/><\/g><path d="M -12.5 -201.1 C -16.2 -218.1 -25 -219.4 -28.7 -205.5 C -25.4 -188.5 -16.2 -188.5 -12.5 -201.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.6 -209.9 l -5 -5 M -30.1 -205.4 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.7 -216.1 Q -20.6 -223.1 -10.5 -216.1" fill="none" stroke="#2A1C14" stroke-width="5.5" stroke-linecap="round"/><clipPath id="cl32"><path d="M 12.5 -201.1 C 16.2 -218.1 25 -219.4 28.7 -205.5 C 25.4 -188.5 16.2 -188.5 12.5 -201.1 Z"/><\/clipPath>\n      <path d="M 12.5 -201.1 C 16.2 -218.1 25 -219.4 28.7 -205.5 C 25.4 -188.5 16.2 -188.5 12.5 -201.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl32)"><circle cx="22.8" cy="-205.3" r="7.2" fill="#2A1A10"/><circle cx="22.8" cy="-205.3" r="3.6" fill="#120C0A"/>\n      <circle cx="25.3" cy="-208.1" r="2" fill="#fff"/><\/g><path d="M 12.5 -201.1 C 16.2 -218.1 25 -219.4 28.7 -205.5 C 25.4 -188.5 16.2 -188.5 12.5 -201.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.6 -209.9 l 5 -5 M 30.1 -205.4 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.6 -225.1 Q 20.6 -233.1 30.6 -227.2" fill="none" stroke="#2A1C14" stroke-width="5.5" stroke-linecap="round"/><path d="M -3 -197.3 Q -7.5 -185.3 0 -185.3 Q 7.5 -185.3 3 -197.3" fill="none" stroke="#643f25" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-188.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-188.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -9.2 -178.3 Q 2.6 -175.3 10.6 -186.3" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+            wow: '33"><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z"/><\/clipPath><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z" fill="#8F5A35"/><path d="M 40 -203 L 39.8 -199 L 39.2 -195 L 38.1 -191.1 L 36.6 -187.3 L 34.7 -183.7 L 32.3 -180.2 L 29.6 -177 L 26.6 -174 L 23.4 -171.3 L 20.1 -168.9 L 16.7 -166.8 L 13.3 -165.1 L 9.9 -163.8 L 6.6 -162.8 L 3.3 -162.2 L 0 -162 L -3.3 -162.2 L -6.6 -162.8 L -9.9 -163.8 L -13.3 -165.1 L -16.7 -166.8 L -20.1 -168.9 L -23.4 -171.3 L -26.6 -174 L -29.6 -177 L -32.3 -180.2 L -34.7 -183.7 L -36.6 -187.3 L -38.1 -191.1 L -39.2 -195 L -39.8 -199 L -40 -203 L -39.8 -207 L -39.2 -211 L -38.3 -214.9 L -37 -218.7 L -35.3 -222.3 L -33.3 -225.8 L -30.9 -229 L -28.3 -232 L -25.4 -234.7 L -22.2 -237.1 L -18.9 -239.2 L -15.3 -240.9 L -11.6 -242.2 L -7.8 -243.2 L -3.9 -243.8 L 0 -244 L 3.9 -243.8 L 7.8 -243.2 L 11.6 -242.2 L 15.3 -240.9 L 18.9 -239.2 L 22.2 -237.1 L 25.4 -234.7 L 28.3 -232 L 30.9 -229 L 33.3 -225.8 L 35.3 -222.3 L 37 -218.7 L 38.3 -214.9 L 39.2 -211 L 39.8 -207 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl34"><path d="M -12.5 -200.8 C -16.2 -221.6 -25 -223.2 -28.7 -206.2 C -25.4 -185.5 -16.2 -185.5 -12.5 -200.8 Z"/><\/clipPath>\n      <path d="M -12.5 -200.8 C -16.2 -221.6 -25 -223.2 -28.7 -206.2 C -25.4 -185.5 -16.2 -185.5 -12.5 -200.8 Z" fill="#fff"/>\n      <g clip-path="url(#cl34)"><circle cx="-20.6" cy="-202.2" r="6.1" fill="#2A1A10"/><circle cx="-20.6" cy="-202.2" r="3.1" fill="#120C0A"/>\n      <circle cx="-18.5" cy="-204.6" r="1.7" fill="#fff"/><\/g><path d="M -12.5 -200.8 C -16.2 -221.6 -25 -223.2 -28.7 -206.2 C -25.4 -185.5 -16.2 -185.5 -12.5 -200.8 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.6 -211.6 l -5 -5 M -30.1 -207.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.7 -229.1 Q -20.6 -236.1 -10.5 -229.1" fill="none" stroke="#2A1C14" stroke-width="5.5" stroke-linecap="round"/><clipPath id="cl35"><path d="M 12.5 -200.8 C 16.2 -221.6 25 -223.2 28.7 -206.2 C 25.4 -185.5 16.2 -185.5 12.5 -200.8 Z"/><\/clipPath>\n      <path d="M 12.5 -200.8 C 16.2 -221.6 25 -223.2 28.7 -206.2 C 25.4 -185.5 16.2 -185.5 12.5 -200.8 Z" fill="#fff"/>\n      <g clip-path="url(#cl35)"><circle cx="20.6" cy="-202.2" r="6.1" fill="#2A1A10"/><circle cx="20.6" cy="-202.2" r="3.1" fill="#120C0A"/>\n      <circle cx="22.7" cy="-204.6" r="1.7" fill="#fff"/><\/g><path d="M 12.5 -200.8 C 16.2 -221.6 25 -223.2 28.7 -206.2 C 25.4 -185.5 16.2 -185.5 12.5 -200.8 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.6 -211.6 l 5 -5 M 30.1 -207.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.5 -229.1 Q 20.6 -236.1 30.7 -229.1" fill="none" stroke="#2A1C14" stroke-width="5.5" stroke-linecap="round"/><path d="M -3 -197.3 Q -7.5 -185.3 0 -185.3 Q 7.5 -185.3 3 -197.3" fill="none" stroke="#643f25" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-188.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-188.2" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-178.3" rx="5" ry="5.3" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+          },
+          end: '"/><path d="M -46 -203 L -42.7 -225.3 L -39.4 -228.1 L -36.1 -235.2 L -32.9 -235.4 L -29.6 -241 L -26.3 -240.2 L -23 -245 L -19.7 -243.6 L -16.4 -247.9 L -13.1 -245.9 L -9.9 -249.7 L -6.6 -247.3 L -3.3 -250.6 L 0 -247.8 L 3.3 -250.6 L 6.6 -247.3 L 9.9 -249.7 L 13.1 -245.9 L 16.4 -247.9 L 19.7 -243.6 L 23 -245 L 26.3 -240.2 L 29.6 -241 L 32.9 -235.4 L 36.1 -235.2 L 39.4 -228.1 L 42.7 -225.3 L 46 -203 L 41 -203 L 38.1 -218.9 L 35.1 -220.9 L 32.2 -221.8 L 29.3 -222.2 L 26.4 -222.6 L 23.4 -223 L 20.5 -223.3 L 17.6 -223.6 L 14.6 -223.8 L 11.7 -224 L 8.8 -224.1 L 5.9 -224.2 L 2.9 -224.3 L 0 -224.3 L -2.9 -224.3 L -5.9 -224.2 L -8.8 -224.1 L -11.7 -224 L -14.6 -223.8 L -17.6 -223.6 L -20.5 -223.3 L -23.4 -223 L -26.4 -222.6 L -29.3 -222.2 L -32.2 -221.8 L -35.1 -220.9 L -38.1 -218.9 L -41 -203 Z" fill="#15121A" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -21 -231 Q 0 -240.8 13.1 -234.9" fill="none" stroke="#5b595f" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><\/g><path d="M -27.4 -150.9 L -35.8 -111.6 L -39.6 -75.4" fill="none" stroke="#0A1A30" stroke-width="19.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M -27.4 -150.9 L -35.8 -111.6 L -39.6 -75.4" fill="none" stroke="#8f5a35" stroke-width="14.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.3 -147 L -31.3 -132.8" fill="none" stroke="#0A1A30" stroke-width="24.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.3 -147 L -31.3 -132.8" fill="none" stroke="#ff7a5c" stroke-width="19.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-40.3" cy="-69" r="9.2" fill="#8f5a35" stroke="#0A1A30" stroke-width="2.5"/><path d="M 27.4 -150.9 L 35.8 -111.6 L 39.6 -75.4" fill="none" stroke="#0A1A30" stroke-width="19.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 27.4 -150.9 L 35.8 -111.6 L 39.6 -75.4" fill="none" stroke="#8f5a35" stroke-width="14.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.3 -147 L 31.3 -132.8" fill="none" stroke="#0A1A30" stroke-width="24.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.3 -147 L 31.3 -132.8" fill="none" stroke="#ff7a5c" stroke-width="19.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40.3" cy="-69" r="9.2" fill="#8f5a35" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+      };
+      /* The story part of the lab kit (docs/adr/0133): the kids of the lesson's video in the speech
+         bubble, the reward arc, a number pad, a short tween and a Reset that asks once. Added after
+         kit.js for a lab with a story marker; LabCast holds the portraits. */
+      var Story = (function () {
+        'use strict';
+
+        /** One line from a kid of the video. mood: calm, happy, think or wow. */
+        function say(who, mood, text) {
+          var kid = LabCast[who];
+          var box = Kit.$('say');
+          var bubble = Kit.make('p', { cls: 'bubble' }, [Kit.make('b', {}, [kid.name + ':']), ' ']);
+          var words = Kit.make('span');
+          Kit.show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The portrait is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML(
+            'afterbegin',
+            '<svg viewBox="' +
+              kid.box +
+              '" aria-hidden="true">' +
+              kid.start +
+              kid.moods[mood] +
+              kid.end +
+              '</svg>',
+          );
+          box.appendChild(bubble);
+        }
+
+        /** The reward: a thin brass arc from 12 o'clock with a dot at its end, round the lab's picture. */
+        function reward(svg, picture) {
+          var R = 46;
+          var round = 2 * Math.PI * R;
+          svg.setAttribute('viewBox', '0 0 100 100');
+          svg.appendChild(
+            Kit.el('circle', { cx: 50, cy: 50, r: R, fill: 'none', stroke: '#dce2ea' }, ''),
+          );
+          var arc = Kit.el('circle', {
+            class: 'arc',
+            cx: 50,
+            cy: 50,
+            r: R,
+            fill: 'none',
+            stroke: '#c9a35b',
+            'stroke-width': 4,
+            'stroke-dasharray': round,
+            transform: 'rotate(-90 50 50)',
+          });
+          var dot = Kit.el('circle', { class: 'dot', cx: 50, cy: 4, r: 4, fill: '#c9a35b' });
+          dot.style.transformOrigin = '50px 50px';
+          var art = Kit.el('g', {});
+          [art, arc, dot].forEach(function (e) {
+            svg.appendChild(e);
+          });
+          return function (done, total) {
+            arc.style.strokeDashoffset = round * (1 - done / total);
+            dot.style.transform = 'rotate(' + (360 * done) / total + 'deg)';
+            dot.style.display = done ? '' : 'none';
+            art.innerHTML = picture(done, total);
+            svg.setAttribute('aria-label', done + ' of ' + total + ' done');
+          };
+        }
+
+        /**
+         * A number pad inside the page, so the phone's keyboard never covers the picture. o.before and
+         * o.after are the words round the number, o.go the button, o.label what the number is, o.enter(n)
+         * gets it. With o.units (a list) the kid also chooses the unit, and o.enter(n, unit) gets both. The
+         * next digit after an answer starts a new number.
+         */
+        function pad(o) {
+          var text = '';
+          var fresh = false;
+          var out = Kit.make('output', { 'aria-label': o.label, 'aria-live': 'polite' }, ['?']);
+          var go = Kit.button(o.go, 'primary wide', function () {
+            fresh = true;
+            o.enter(Number(text), unit);
+          });
+          var unit = null;
+          function ready() {
+            go.disabled = !/\d/.test(text) || !!(o.units && !unit);
+          }
+          function put(value) {
+            text = value;
+            out.textContent = text || '?';
+            ready();
+          }
+          var units = (o.units || []).map(function (u) {
+            var b = Kit.button(u, 'unit', function () {
+              unit = u;
+              units.forEach(function (other) {
+                other.classList.toggle('chosen', other === b);
+                other.setAttribute('aria-pressed', String(other === b));
+              });
+              ready();
+            });
+            b.setAttribute('aria-pressed', 'false');
+            return b;
+          });
+          function key(k) {
+            if (k === 'del') return put(fresh ? '' : text.slice(0, -1));
+            var base = fresh ? '' : text;
+            fresh = false;
+            if (k === '.' && base.indexOf('.') >= 0) return undefined;
+            if (base.replace('.', '').length >= 4) return undefined;
+            return put((base === '0' && k !== '.' ? '' : base) + (k === '.' && !base ? '0.' : k));
+          }
+          var keys = Kit.make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
+          '1234567890'.split('').forEach(function (d) {
+            keys.appendChild(Kit.button(d, '', key.bind(null, d)));
+          });
+          keys.appendChild(Kit.button('.', '', key.bind(null, '.'), 'Decimal point'));
+          keys.appendChild(Kit.button('⌫', '', key.bind(null, 'del'), 'Delete the last digit'));
+          var box = Kit.make('div', { cls: 'pad' }, [
+            Kit.make('div', { cls: 'screen' }, [o.before + ' ', out, ' ' + o.after].concat(units)),
+            keys,
+            go,
+          ]);
+          box.addEventListener('keydown', function (e) {
+            if (/^[0-9.]$/.test(e.key)) key(e.key);
+            else if (e.key === 'Backspace') key('del');
+          });
+          put('');
+          return box;
+        }
+
+        var running = 0;
+        /** Moves a number from one value to another in ms and draws each step; a new tween ends the old. */
+        function tween(from, to, ms, draw, done) {
+          running += 1;
+          var me = running;
+          if (Kit.reduced || from === to) {
+            draw(to);
+            if (done) done();
+            return;
+          }
+          var t0 = null;
+          requestAnimationFrame(function step(now) {
+            if (me !== running) return;
+            if (t0 === null) t0 = now;
+            var k = Math.min(1, (now - t0) / ms);
+            draw(k === 1 ? to : from + (to - from) * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+            else if (done) done();
+          });
+        }
+        function stop() {
+          running += 1;
+        }
+
+        /** Reset clears the whole lab, so it asks once; any other tap takes the question back. */
+        function askReset(button, clear) {
+          var asked = false;
+          function set(on) {
+            asked = on;
+            button.textContent = on ? 'Clear all?' : 'Reset';
+            button.setAttribute(
+              'aria-label',
+              on ? 'Clear the whole lab? Tap again to clear it' : 'Reset the lab',
+            );
+          }
+          document.addEventListener('click', function (e) {
+            if (e.target !== button) set(false);
+            else if (asked) {
+              set(false);
+              clear();
+            } else set(true);
+          });
+          set(false);
+        }
+
+        /** A whole number from lo to hi, both included. */
+        function between(lo, hi) {
+          return lo + Math.floor(Math.random() * (hi - lo + 1));
+        }
+
+        return {
+          say: say,
+          reward: reward,
+          pad: pad,
+          tween: tween,
+          stop: stop,
+          askReset: askReset,
+          between: between,
+        };
+      })();
+    </script>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          kites: [40, 35, 25, 15, 10],
+          umbrellas: [5, 15, 25, 30, 40],
+          max: 45,
+          ice: { mins: [0, 10, 20, 30], g: [60, 40, 28, 22], at: 15, ans: 34, near: 1 },
+          left: { kites: 14, umbrellas: 35 },
+          practice: {
+            hot: {
+              t: [8, 10, 12, 14, 16],
+              c: [14, 19, 22, 21, 18],
+              extra: { 9: 17, 11: 21, 13: 24, 15: 20 },
+            },
+            points: { opts: [2, 8, 200], ans: 8 },
+            clubs: { swim: [14, 20, 27, 33], run: [22, 18, 21, 19], week: 4, ans: 14 },
+            gap: { a: [20, 26, 24, 31, 28], b: [16, 14, 21, 24, 26], ans: 1 },
+          },
+          free: { start: [18, 24, 28], step: 6, wobble: 5, rounds: 5, max: 80 },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        function half(a, b) {
+          return (a + b) / 2;
+        }
+        function gaps(a, b) {
+          return a.map(function (v, i) {
+            return Math.abs(v - b[i]);
+          });
+        }
+        function top(list) {
+          return list.indexOf(Math.max.apply(null, list));
+        }
+        var P = DATA.practice;
+        var K1 = DATA.kites;
+        var U1 = DATA.umbrellas;
+        var ICE = DATA.ice;
+        var MEET = K1.findIndex(function (v, i) {
+          return v === U1[i];
+        });
+        var ok = [
+          MEET === 2,
+          half(ICE.g[1], ICE.g[2]) === ICE.ans,
+          half(ICE.mins[1], ICE.mins[2]) === ICE.at,
+          DATA.left.kites > K1[4] && DATA.left.umbrellas < U1[4],
+          P.clubs.swim[3] - P.clubs.run[3] === P.clubs.ans,
+          top(gaps(P.gap.a, P.gap.b)) === P.gap.ans,
+          P.hot.extra[13] > Math.max.apply(null, P.hot.c),
+        ];
+        if (!Kit.check('Compare and estimate lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['two', 'between', 'decide'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'two', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        /* The reward: the kiosk gets one more drink on its shelves for every finished task. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h =
+            '<rect x="14" y="30" width="72" height="60" rx="4" fill="#fbf4e6" stroke="#0f2542" stroke-width="1.5"/><path d="M8 30 L18 10 H82 L92 30 Z" fill="#c8504f" stroke="#0f2542" stroke-width="1.5"/><path d="M14 60 H86" stroke="#a8713a" stroke-width="4"/>';
+          for (var i = 0; i < done; i += 1) {
+            var x = i < 4 ? 22 + i * 16 : 30 + (i - 4) * 16;
+            var y = i < 4 ? 40 : 71;
+            h +=
+              '<rect x="' +
+              x +
+              '" y="' +
+              y +
+              '" width="11" height="18" rx="2" fill="' +
+              (i % 2 ? '#8b4a1f' : '#4a9bd8') +
+              '" stroke="#0f2542" stroke-width="1"/>';
+          }
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The kiosk is ready!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        /** Axes with even steps: o.x, y, w, h, the ends x0, x1, y0, y1, the numbers xt, yt, the names. */
+        function axes(o) {
+          function X(v) {
+            return o.x + ((v - o.x0) / (o.x1 - o.x0)) * o.w;
+          }
+          function Y(v) {
+            return o.y - ((v - o.y0) / (o.y1 - o.y0)) * o.h;
+          }
+          var h = '';
+          o.yt.forEach(function (v) {
+            h +=
+              path('M' + o.x + ' ' + Y(v) + ' h' + o.w, '#dce2ea', 1) +
+              text(o.x - 6, Y(v) + 4.5, v, {
+                anchor: 'end',
+                fam: 'Inter',
+                size: 12,
+                fill: '#51607a',
+              });
+          });
+          o.xt.forEach(function (v) {
+            h +=
+              path('M' + X(v) + ' ' + o.y + ' v5', INK, 1.5) +
+              text(X(v), o.y + 19, o.xn ? o.xn[v - 1] : v, { size: 14 });
+          });
+          h += path('M' + o.x + ' ' + (o.y - o.h - 6) + ' V' + o.y + ' h' + (o.w + 6), INK, 1.8);
+          h += text(o.x + o.w / 2, o.y + 37, o.across, { fam: 'Inter', size: 13 });
+          h +=
+            '<g transform="translate(' +
+            (o.x - 34) +
+            ' ' +
+            (o.y - o.h / 2) +
+            ') rotate(-90)">' +
+            text(0, 0, o.up, { fam: 'Inter', size: 13 }) +
+            '</g>';
+          if (o.title) h += text(o.x + o.w / 2, o.y - o.h - 14, o.title, { size: 15 });
+          return { X: X, Y: Y, html: h };
+        }
+        function range(a, b, step) {
+          var out = [];
+          for (var v = a; v <= b; v += step) out.push(v);
+          return out;
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        var BLUE = '#1c6fb7';
+        var BROWN = '#8b4a1f';
+        /* A graph; o.x1 is the last number of the time axis. */
+        function graph(o) {
+          return axes({
+            x: 48,
+            y: 238,
+            w: 300,
+            h: o.h || 178,
+            x0: o.x0,
+            x1: o.x1,
+            y0: 0,
+            y1: o.max,
+            xt: o.xt,
+            yt: range(0, o.max, o.step),
+            across: o.across || 'Week',
+            up: o.up,
+          });
+        }
+        function line(a, xs, v, col, faint) {
+          var h = '';
+          v.forEach(function (y, i) {
+            if (i)
+              h += path(
+                'M' + a.X(xs[i - 1]) + ' ' + a.Y(v[i - 1]) + ' L' + a.X(xs[i]) + ' ' + a.Y(y),
+                col,
+                3.5,
+              );
+          });
+          v.forEach(function (y, i) {
+            h += dot(a.X(xs[i]), a.Y(y), 5.5, col);
+          });
+          return faint ? '<g opacity="0.35">' + h + '</g>' : h;
+        }
+        function keyRow(list) {
+          return list
+            .map(function (k, i) {
+              var x = 70 + i * 140;
+              return (
+                path('M' + x + ' 26 h26', k[1], 4) +
+                dot(x + 13, 26, 5, k[1]) +
+                text(x + 34, 31, k[0], { anchor: 'start', size: 16 })
+              );
+            })
+            .join('');
+        }
+        var W5 = [1, 2, 3, 4, 5];
+
+        /* ================= Step 1: two lines, a key, and where they meet ================= */
+        function drawTwo() {
+          var st = S.cur;
+          var a = graph({
+            x0: 0.4,
+            x1: 5.6,
+            max: DATA.max,
+            step: 5,
+            xt: W5,
+            up: 'Sold in the week',
+          });
+          var h = '';
+          if (st.finished)
+            h +=
+              '<rect x="' +
+              (a.X(3) - 22) +
+              '" y="52" width="44" height="210" rx="10" fill="#fbf4e6" stroke="#c9a35b" stroke-width="2"/>';
+          h += a.html + line(a, W5, K1, BLUE);
+          if (st.right) {
+            h += line(a, W5, st.v, BROWN);
+            if (!st.finished && st.key)
+              W5.forEach(function (w) {
+                h +=
+                  '<g' +
+                  Kit.piece('week', w, 'Week ' + w) +
+                  '><rect class="ring" x="' +
+                  (a.X(w) - 25) +
+                  '" y="52" width="50" height="210" rx="10" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
+              });
+          } else
+            st.v.forEach(function (v, i) {
+              h +=
+                '<g' +
+                Kit.piece(
+                  'pt',
+                  i,
+                  'Week ' + (i + 1) + ': ' + v + ' umbrellas. Drag up, or tap to add 5.',
+                ) +
+                '><rect x="' +
+                (a.X(i + 1) - 27) +
+                '" y="' +
+                (a.Y(v) - 27) +
+                '" width="54" height="54" fill="transparent"/>' +
+                dot(a.X(i + 1), a.Y(v), 10, v === U1[i] ? '#9bd0a0' : '#f0d48f') +
+                '</g>';
+            });
+          if (st.key)
+            h += keyRow([
+              ['Kites', BLUE],
+              ['Umbrellas', BROWN],
+            ]);
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Week 3: both ' + K1[MEET] }
+              : st.key
+                ? 'Tap the week they meet'
+                : st.right
+                  ? 'Which line is which?'
+                  : 'Points: ' + U1.join(', '),
+          );
+          $('hintline').textContent = st.right
+            ? 'Two sets of data on one graph.'
+            : 'The kites are ready. Drag the umbrella points up, week by week.';
+        }
+        function setPoint(i, v, drop) {
+          var st = S.cur;
+          if (st.right) return;
+          st.v[i] = Math.max(0, Math.min(DATA.max, Math.round(v / 5) * 5));
+          if (drop) {
+            if (String(st.v) === String(U1)) {
+              st.right = true;
+              feedback('All five points are right. Now there are two lines.', 'good');
+              say('mahmoud', 'think', 'Nice! But which line is which? I cannot tell.');
+              twoAct();
+            } else if (st.v[i] === U1[i])
+              feedback('Week ' + (i + 1) + ': ' + U1[i] + '. Right.', 'good');
+            else
+              feedback(
+                'Week ' + (i + 1) + ' should be ' + U1[i] + '. Now it is ' + st.v[i] + '.',
+                '',
+              );
+          }
+          drawTwo();
+        }
+        function twoAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('between');
+          $('act').textContent = '';
+          if (st.right && !st.key)
+            $('act').appendChild(
+              button('Add a key', 'primary wide', function () {
+                st.key = true;
+                feedback('Now everybody can read it.', 'good');
+                say('aya', 'happy', 'In which week did the kiosk sell the same number of both?');
+                $('act').textContent = '';
+                drawTwo();
+              }),
+            );
+          return undefined;
+        }
+        function week(w) {
+          var st = S.cur;
+          if (S.tab === 'practice') return gapWeek(w);
+          if (st.finished) return undefined;
+          var i = w - 1;
+          if (i !== MEET)
+            return feedback(
+              'Week ' + w + ': ' + K1[i] + ' kites and ' + U1[i] + ' umbrellas. Not the same.',
+              'bad',
+            );
+          st.finished = true;
+          markDone();
+          feedback('Yes. The lines meet in week 3, so both values are ' + K1[MEET] + '.', 'good');
+          say('noha', 'happy', 'Summer is ending. Kites go down, umbrellas go up!');
+          drawTwo();
+          return nextStep('between');
+        }
+
+        /* ================= Step 2: between two points ================= */
+        function iceAt(m) {
+          var i = Math.min(2, Math.floor(m / 10));
+          return ICE.g[i] + ((ICE.g[i + 1] - ICE.g[i]) * (m - ICE.mins[i])) / 10;
+        }
+        function drawBetween() {
+          var st = S.cur;
+          var a = graph({
+            x0: 0,
+            x1: 32,
+            max: 60,
+            step: 5,
+            xt: ICE.mins,
+            across: 'Time (minutes)',
+            up: 'Mass of the ice (g)',
+          });
+          var x = a.X(st.m);
+          var y = a.Y(iceAt(st.m));
+          var h =
+            a.html +
+            path('M' + x + ' 238 V' + y + ' H48', '#0e7a5b', 2.5, ' stroke-dasharray="6 6"') +
+            line(a, ICE.mins, ICE.g, BLUE) +
+            dot(x, y, 6, '#ffffff') +
+            '<g' +
+            Kit.piece(
+              'reader',
+              'r',
+              'The marker is at ' + st.m + ' minutes. Drag it along, or tap to move it 5 minutes.',
+            ) +
+            '><rect x="' +
+            (x - 28) +
+            '" y="212" width="56" height="56" fill="transparent"/><path class="ring" d="M' +
+            x +
+            ' 230 l13 20 h-26 Z" fill="#f0d48f" stroke="#0f2542" stroke-width="1.8" stroke-linejoin="round"/></g>';
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '15 minutes: about ' + ICE.ans + ' g' }
+              : 'Marker: ' + st.m + ' minutes',
+          );
+          $('hintline').textContent =
+            'Aya weighed the ice every 10 minutes. Nobody weighed it at 15.';
+        }
+        function moveTo(p) {
+          var st = S.cur;
+          st.m = Math.max(0, Math.min(30, Math.round((((p.x - 48) / 300) * 32) / 1)));
+          drawBetween();
+        }
+        function betweenAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('decide');
+          $('act').textContent = '';
+          $('act').appendChild(
+            Story.pad({
+              before: 'At 15 minutes: about',
+              after: 'g',
+              label: 'The mass at 15 minutes',
+              go: 'Check',
+              enter: function (n) {
+                if (Math.abs(n - ICE.ans) > ICE.near)
+                  return feedback(
+                    n === 40 || n === 28
+                      ? 'That is a point she measured. We want half way between.'
+                      : 'Put the marker on 15. Go up to the line, then across. It is half way between 40 and 28.',
+                    'bad',
+                  );
+                st.m = ICE.at;
+                st.finished = true;
+                markDone();
+                feedback(
+                  'Yes. Half way between 40 and 28 is (40 + 28) ÷ 2 = 34. It is an estimate, so we say “about”.',
+                  'good',
+                );
+                say('mahmoud', 'wow', 'And now it is just water. I will drink the data!');
+                drawBetween();
+                return nextStep('decide');
+              },
+            }),
+          );
+          return undefined;
+        }
+
+        /* ================= Step 3: decide with the trend ================= */
+        var ITEMS = [
+          { n: 'kites', v: K1, left: DATA.left.kites, ans: 'yes' },
+          { n: 'umbrellas', v: U1, left: DATA.left.umbrellas, ans: 'no' },
+        ];
+        function drawDecide() {
+          var st = S.cur;
+          var it = ITEMS[Math.min(st.q, 1)];
+          var a = graph({
+            x0: 0.4,
+            x1: 6.6,
+            max: DATA.max,
+            step: 5,
+            xt: [1, 2, 3, 4, 5, 6],
+            up: 'Sold in the week',
+          });
+          var h =
+            a.html +
+            keyRow([
+              ['Kites', BLUE],
+              ['Umbrellas', BROWN],
+            ]);
+          h +=
+            line(a, W5, K1, BLUE, !st.finished && st.q === 1) +
+            line(a, W5, U1, BROWN, !st.finished && st.q === 0);
+          if (!st.finished) {
+            h +=
+              path(
+                'M48 ' + a.Y(it.left) + ' H' + a.X(6.6),
+                '#0e7a5b',
+                2.5,
+                ' stroke-dasharray="7 6"',
+              ) +
+              text(a.X(5.15), a.Y(it.left) + (it.ans === 'yes' ? -7 : 17), it.left + ' left', {
+                anchor: 'start',
+                size: 15,
+                fill: '#0e7a5b',
+              }) +
+              text(a.X(6), a.Y(it.ans === 'yes' ? 6 : 40), '?', {
+                size: 30,
+                fill: it.ans === 'yes' ? BLUE : BROWN,
+              });
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Buy umbrellas, not kites' }
+              : it.left + ' ' + it.n + ' left. Enough?',
+          );
+          $('hintline').textContent = 'Week 6 is next week. Look at the trend.';
+        }
+        function decideAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          $('act').textContent = '';
+          $('act').appendChild(
+            chips(
+              'Is it enough?',
+              [
+                ['yes', 'Probably enough'],
+                ['no', 'Probably not enough'],
+              ],
+              function (v) {
+                var it = ITEMS[st.q];
+                if (v !== it.ans)
+                  return feedback(
+                    'Last week it sold ' +
+                      it.v[4] +
+                      ', and the trend is ' +
+                      (it.ans === 'yes' ? 'down' : 'up') +
+                      '. Compare that with ' +
+                      it.left +
+                      '.',
+                    'bad',
+                  );
+                feedback(
+                  it.ans === 'yes'
+                    ? 'Yes. It sold 10 last week, and the trend is down. 14 is probably enough.'
+                    : 'Right. It sold 40 last week, and the trend is up. 35 is probably not enough.',
+                  'good',
+                );
+                st.q += 1;
+                if (st.q < 2) return drawDecide();
+                st.finished = true;
+                markDone();
+                say('aya', 'calm', 'Probably! A trend helps, but it is not a promise.');
+                drawDecide();
+                return nextStep('practice');
+              },
+            ),
+          );
+          return undefined;
+        }
+
+        /* ================= Practice ================= */
+        var HOT = P.hot;
+        var W4 = [1, 2, 3, 4];
+        /* A wavy day: the true shape that the points should show. */
+        function wave(x) {
+          return 20 + 9 * Math.sin(x * 0.9) + 5 * Math.sin(x * 2.1);
+        }
+        var CHALLENGE = [
+          {
+            goal: 'Find a time that was hotter than the highest point. Tap the question marks.',
+            hello: ['noha', 'proud', '12:00 was the hottest time. I am sure!'],
+            draw: function (st) {
+              var a = graph({
+                x0: 7.3,
+                x1: 16.7,
+                max: 30,
+                step: 5,
+                xt: HOT.t,
+                across: 'Hour of the day',
+                up: 'Temperature (°C)',
+              });
+              var h = a.html + line(a, HOT.t, HOT.c, BLUE);
+              Object.keys(HOT.extra).forEach(function (k) {
+                var v = HOT.extra[k];
+                h += st.seen[k]
+                  ? dot(a.X(Number(k)), a.Y(v), 7, v > 22 ? '#c8504f' : '#f0d48f') +
+                    text(a.X(Number(k)), a.Y(v) - 13, v + '°', {
+                      size: 15,
+                      fill: v > 22 ? '#b23434' : '#51607a',
+                    })
+                  : '<g' +
+                    Kit.piece('look', k, 'Look at ' + k + ':00') +
+                    '><rect x="' +
+                    (a.X(Number(k)) - 24) +
+                    '" y="168" width="48" height="52" fill="transparent"/><circle class="ring" cx="' +
+                    a.X(Number(k)) +
+                    '" cy="194" r="16" fill="#fbf4e6" stroke="#8a6a24" stroke-width="1.8"/>' +
+                    text(a.X(Number(k)), 200, '?', { size: 18, fill: '#8a6a24' }) +
+                    '</g>';
+              });
+              return h;
+            },
+            hint: 'Look between 12:00 and 14:00.',
+          },
+          {
+            goal: 'How many points show the shape best?',
+            hello: [
+              'aya',
+              'think',
+              'The grey line is what really happened. How many points should I plot?',
+            ],
+            draw: function (st) {
+              var a = graph({
+                x0: 0,
+                x1: 8,
+                max: 35,
+                step: 5,
+                xt: range(0, 8, 1),
+                across: 'Hour',
+                up: 'Wind (km/h)',
+              });
+              var d = '';
+              for (var i = 0; i <= 80; i += 1)
+                d += (i ? ' L' : 'M') + a.X(i / 10) + ' ' + a.Y(wave(i / 10));
+              var h = a.html + path(d, '#b9c6d8', 7);
+              if (!st.max) return h;
+              var xs = [];
+              for (var k = 0; k < st.max; k += 1) xs.push((8 * k) / (st.max - 1));
+              if (st.max > 100)
+                return (
+                  h +
+                  xs
+                    .map(function (x) {
+                      return dot(a.X(x), a.Y(wave(x)), 5, '#c23b3b');
+                    })
+                    .join('')
+                );
+              return h + line(a, xs, xs.map(wave), st.max === P.points.ans ? BLUE : '#c23b3b');
+            },
+            hint: 'Enough to show the shape, and not too many to draw.',
+          },
+          {
+            goal: 'Compare the two lines in week 4.',
+            hello: ['mahmoud', 'calm', 'In week 4, how many more kids went swimming than running?'],
+            draw: function (st) {
+              var a = graph({ x0: 0.4, x1: 4.6, max: 35, step: 5, xt: W4, up: 'Kids' });
+              var h =
+                a.html +
+                keyRow([
+                  ['Swimming', BLUE],
+                  ['Running', BROWN],
+                ]);
+              [P.clubs.swim, P.clubs.run].forEach(function (v, k) {
+                var col = k ? BROWN : BLUE;
+                h += line(a, W4, v, col);
+                v.forEach(function (y, i) {
+                  h += text(
+                    a.X(i + 1),
+                    a.Y(y) + (y >= (k ? P.clubs.swim : P.clubs.run)[i] ? -12 : 23),
+                    y,
+                    { size: 15, fill: col },
+                  );
+                });
+              });
+              if (st.finished)
+                h += path(
+                  'M' + a.X(4) + ' ' + (a.Y(33) + 10) + ' V' + (a.Y(19) - 10),
+                  '#0e7a5b',
+                  5,
+                );
+              return h;
+            },
+            pad: { before: 'More swimmers:', label: 'How many more swimmers', ans: P.clubs.ans },
+            wrong: function (n) {
+              return n === 52
+                ? 'You added them. How many MORE?'
+                : n === 6
+                  ? 'That is week 3. Find week 4.'
+                  : 'Read both lines at week 4, then take away.';
+            },
+            right: '33 − 19 = ' + P.clubs.ans,
+            hint: 'Stay on week 4. Read the top line, then the other one.',
+          },
+          {
+            goal: 'Tap the week with the biggest gap between the lines.',
+            hello: [
+              'aya',
+              'happy',
+              'Cats against dogs in the park. In which week was the gap the biggest?',
+            ],
+            draw: function (st) {
+              var a = graph({
+                x0: 0.4,
+                x1: 5.6,
+                max: 35,
+                step: 5,
+                xt: W5,
+                up: 'Animals in the park',
+              });
+              var h = '';
+              if (st.finished)
+                h +=
+                  '<rect x="' +
+                  (a.X(P.gap.ans + 1) - 22) +
+                  '" y="52" width="44" height="210" rx="10" fill="#e3f6ef" stroke="#0e7a5b" stroke-width="2"/>';
+              h +=
+                a.html +
+                keyRow([
+                  ['Cats', BLUE],
+                  ['Dogs', BROWN],
+                ]) +
+                line(a, W5, P.gap.a, BLUE) +
+                line(a, W5, P.gap.b, BROWN);
+              if (!st.finished)
+                W5.forEach(function (w) {
+                  h +=
+                    '<g' +
+                    Kit.piece('week', w, 'Week ' + w) +
+                    '><rect class="ring" x="' +
+                    (a.X(w) - 25) +
+                    '" y="52" width="50" height="210" rx="10" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
+                });
+              return h;
+            },
+            hint: 'Where are the two points of one week the furthest apart?',
+          },
+        ];
+        function look(k) {
+          var st = S.cur;
+          if (S.pi !== 0 || st.finished || st.seen[k]) return undefined;
+          st.seen[k] = true;
+          var v = HOT.extra[k];
+          if (v <= 22) {
+            feedback('At ' + k + ':00 it was ' + v + '°. Not hotter than 22°. Look again.', '');
+            return drawPractice();
+          }
+          feedback(
+            'At ' +
+              k +
+              ':00 it was ' +
+              v +
+              '°! The highest point was only the highest one we measured.',
+            'good',
+          );
+          return finishPractice();
+        }
+        function gapWeek(w) {
+          var st = S.cur;
+          if (S.pi !== 3 || st.finished) return undefined;
+          var g = gaps(P.gap.a, P.gap.b);
+          if (w - 1 !== P.gap.ans)
+            return feedback(
+              'Week ' + w + ': the gap is ' + g[w - 1] + '. There is a bigger one.',
+              'bad',
+            );
+          st.finished = true;
+          feedback('Yes, week 2: 26 − 14 = 12.', 'good');
+          return finishPractice();
+        }
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          S.cur.finished = true;
+          markDone();
+          say(
+            ['noha', 'aya', 'mahmoud', 'aya'][S.pi],
+            S.pi ? 'happy' : 'wow',
+            [
+              'Oh! Hotter than my point. Next one?',
+              'Correct! Next one?',
+              'Correct! Next one?',
+              'You are ready. Take the keys of the kiosk!',
+            ][S.pi],
+          );
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            S.pi < 3
+              ? button('Next challenge', 'primary wide', function () {
+                  S.pi += 1;
+                  load();
+                })
+              : button('Run the kiosk', 'primary wide', function () {
+                  open('free');
+                }),
+          );
+          drawPractice();
+        }
+        function practiceAct() {
+          var st = S.cur;
+          var c = CHALLENGE[S.pi];
+          var act = $('act');
+          act.textContent = '';
+          if (st.finished) return finishPractice();
+          if (c.pad)
+            act.appendChild(
+              Story.pad({
+                before: c.pad.before,
+                after: '',
+                label: c.pad.label,
+                go: 'Check',
+                enter: function (n) {
+                  if (n !== c.pad.ans) return feedback(c.wrong(n), 'bad');
+                  st.lines = [{ row: c.right }];
+                  feedback('Yes: ' + c.right + '.', 'good');
+                  return finishPractice();
+                },
+              }),
+            );
+          else if (S.pi === 1)
+            act.appendChild(
+              chips(
+                'How many points',
+                P.points.opts.map(function (m) {
+                  return [m, m + ' points'];
+                }),
+                function (m) {
+                  st.max = m;
+                  if (m !== P.points.ans) {
+                    drawPractice();
+                    return feedback(
+                      m === 2
+                        ? 'Two points hide everything that happened in between!'
+                        : 'You would draw until next year.',
+                      'bad',
+                    );
+                  }
+                  feedback('Yes. 8 points show the shape, and you can draw them.', 'good');
+                  return finishPractice();
+                },
+              ),
+            );
+          return undefined;
+        }
+
+        /* ================= Your turn: order drinks for next week, then see what happens ================= */
+        var F = DATA.free;
+        function nextSale(st) {
+          var last = st.v[st.v.length - 1];
+          var turn = st.v.length >= 6 ? -1 : 1;
+          var w = Math.floor(Math.random() * (2 * F.wobble + 1)) - F.wobble;
+          return Math.max(4, Math.min(F.max - 6, last + turn * F.step + w));
+        }
+        function drawFree() {
+          var st = S.cur;
+          var n = st.v.length;
+          var weeks = range(1, 8, 1);
+          var a = graph({
+            x0: 0.4,
+            x1: 8.6,
+            max: F.max,
+            step: 10,
+            xt: weeks,
+            up: 'Lemonades sold',
+          });
+          var h = a.html;
+          h += line(a, weeks.slice(0, n), st.v, BLUE);
+          st.orders.forEach(function (o, i) {
+            h += path('M' + (a.X(i + 4) - 13) + ' ' + a.Y(o) + ' h26', '#0e7a5b', 4);
+          });
+          if (!st.over) {
+            var x = a.X(n + 1);
+            h +=
+              '<g' +
+              Kit.piece(
+                'order',
+                'o',
+                'Order ' + st.o + ' lemonades. Drag up or down, or tap to add 2.',
+              ) +
+              '><rect x="' +
+              (x - 27) +
+              '" y="' +
+              (a.Y(st.o) - 30) +
+              '" width="54" height="' +
+              Math.max(60, 268 - a.Y(st.o)) +
+              '" fill="transparent"/><rect x="' +
+              (x - 14) +
+              '" y="' +
+              a.Y(st.o) +
+              '" width="28" height="' +
+              (238 - a.Y(st.o)) +
+              '" rx="3" fill="#9bd0a0" fill-opacity="0.6" stroke="#0e7a5b" stroke-width="2" stroke-dasharray="5 4"/>' +
+              path('M' + (x - 17) + ' ' + a.Y(st.o) + ' h34', '#0e7a5b', 7) +
+              text(x, a.Y(st.o) - 12, st.o, { size: 17, fill: '#0e7a5b' }) +
+              '</g>';
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: st.happy + ' happy customers' }
+              : 'Order for week ' + (n + 1) + ': ' + st.o,
+          );
+          $('hintline').textContent = st.over
+            ? st.waste + ' lemonades too many, ' + st.thirst + ' thirsty customers.'
+            : 'Drag the green bar to the number you want to order.';
+          Kit.work(st.over ? [] : [{ row: 'Sold so far: ' + st.v.join(', ') }], '');
+        }
+        function freeAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            st.over
+              ? button('Five new weeks', 'primary wide', again)
+              : button('Open the kiosk', 'primary wide', function () {
+                  var sale = nextSale(st);
+                  var more = st.o - sale;
+                  st.v.push(sale);
+                  st.orders.push(st.o);
+                  st.happy += Math.min(st.o, sale);
+                  if (more > 0) st.waste += more;
+                  else st.thirst -= more;
+                  feedback(
+                    sale +
+                      ' customers came. ' +
+                      (more > 8
+                        ? more + ' lemonades are left. There is one in your bag!'
+                        : more >= 0
+                          ? 'Great order: only ' + more + ' left.'
+                          : -more + ' went home thirsty.'),
+                    more >= 0 && more <= 8 ? 'good' : '',
+                  );
+                  if (st.orders.length === F.rounds) {
+                    st.over = true;
+                    say(
+                      'noha',
+                      'happy',
+                      'The last weeks were colder, so the trend turned. No promise, remember?',
+                    );
+                  } else if (st.v.length === 7)
+                    say('mahmoud', 'wow', 'It got cold! Fewer people want lemonade now.');
+                  else say('aya', 'happy', 'Look at the new point. What is the trend now?');
+                  drawFree();
+                  freeAct();
+                }),
+          );
+        }
+
+        /* ================= Steps ================= */
+        var GOALS = {
+          two: 'Draw the umbrella line, add a key, and find the week the lines meet.',
+          between: 'Estimate the mass of the ice at 15 minutes.',
+          decide: 'Use the trend to decide. Twice!',
+          free: 'Order lemonade for five weeks. Not too much, not too little.',
+        };
+        var HELLO = {
+          two: [
+            'aya',
+            'happy',
+            'One graph, two lines. The kites are ready. Can you add the umbrellas?',
+          ],
+          between: [
+            'mahmoud',
+            'think',
+            'I forgot to weigh the ice at 15 minutes. Can we still find out?',
+          ],
+          decide: ['noha', 'think', 'What should the kiosk buy for next week?'],
+          free: ['mahmoud', 'happy', 'You are the manager now. How many lemonades for week 4?'],
+        };
+        var FRESH = {
+          two: function () {
+            return { v: [0, 0, 0, 0, 0], right: false, key: false, finished: false };
+          },
+          between: function () {
+            return { m: 5, finished: false };
+          },
+          decide: function () {
+            return { q: 0, finished: false };
+          },
+          practice: function () {
+            return { seen: {}, max: 0, lines: [], finished: false };
+          },
+          free: function () {
+            return {
+              v: F.start.slice(),
+              orders: [],
+              o: 30,
+              happy: 0,
+              waste: 0,
+              thirst: 0,
+              over: false,
+            };
+          },
+        };
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
+          say(hello[0], hello[1], hello[2]);
+          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
+          showReward();
+          drawPick();
+          if (S.tab === 'two') {
+            drawTwo();
+            twoAct();
+          } else if (S.tab === 'between') {
+            drawBetween();
+            betweenAct();
+          } else if (S.tab === 'decide') {
+            drawDecide();
+            decideAct();
+          } else if (S.tab === 'practice') {
+            drawPractice();
+            practiceAct();
+          } else {
+            drawFree();
+            freeAct();
+          }
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          say(
+            'aya',
+            'think',
+            S.tab === 'practice'
+              ? CHALLENGE[S.pi].hint
+              : {
+                  two: S.cur.key
+                    ? 'Where do the two lines touch?'
+                    : 'Week 1 is ' + U1[0] + ' umbrellas, week 2 is ' + U1[1] + ', and so on.',
+                  between: '15 is half way between 10 and 20. So the mass is half way too.',
+                  decide: 'Is the line going up or down? Then look at the last point.',
+                  free: 'The number went up by about 6 each week. Order a little more than that.',
+                }[S.tab],
+          );
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'pt', {
+          tap: function (id) {
+            var i = Number(id);
+            setPoint(i, S.cur.v[i] >= DATA.max ? 0 : S.cur.v[i] + 5, true);
+          },
+          move: function (p, id) {
+            setPoint(Number(id), ((238 - p.y) / 178) * DATA.max, false);
+          },
+          drop: function (p, id) {
+            setPoint(Number(id), ((238 - p.y) / 178) * DATA.max, true);
+          },
+          cancel: function () {
+            drawTwo();
+          },
+        });
+        Kit.pieces(svg, 'week', {
+          tap: function (id) {
+            week(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'reader', {
+          tap: function () {
+            S.cur.m = S.cur.m >= 30 ? 0 : Math.floor(S.cur.m / 5) * 5 + 5;
+            drawBetween();
+          },
+          move: moveTo,
+          drop: moveTo,
+          cancel: function () {
+            drawBetween();
+          },
+        });
+        Kit.pieces(svg, 'look', {
+          tap: function (id) {
+            look(id);
+          },
+          drop: function () {},
+        });
+        function order(p) {
+          S.cur.o = Math.max(0, Math.min(F.max, Math.round((((238 - p.y) / 178) * F.max) / 2) * 2));
+          drawFree();
+        }
+        Kit.pieces(svg, 'order', {
+          tap: function () {
+            S.cur.o = S.cur.o >= F.max ? 0 : S.cur.o + 2;
+            drawFree();
+          },
+          move: order,
+          drop: order,
+          cancel: function () {
+            drawFree();
+          },
+        });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open('two');
+        });
+        open('two');
+      })();
+    </script>
+  </body>
+</html>
