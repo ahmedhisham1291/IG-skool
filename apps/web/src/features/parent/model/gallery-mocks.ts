@@ -254,3 +254,16 @@ export const mockAttemptsDetail: ChildDetail = {
     },
   },
 };
+
+/** Made-up words; the real ones are the `consent.guardian` setting. */
+export const mockConsentText = {
+  version: '2026-12-07',
+  text: 'Sample words: to give your child lessons, quizzes and exams, we keep only the first name, username and school year you choose, and their learning records.\n\nSample words: you can see this progress, correct the details and delete the account at any time.\n\nSample words: there is no advertising and no tracking, and we never sell data.',
+};
+
+export const mockNewChild = {
+  firstName: 'Salma',
+  username: 'salma_h',
+  schoolYear: '8',
+  agreed: true,
+};

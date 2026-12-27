@@ -102,7 +102,7 @@ export function weeklyEmail(
     `Here is the week on ${appName}, from ${range}.`,
     ...kids.map(kidBlock),
     `Open ${appName} for the details.`,
-    'You get this email every Sunday. To stop it, turn off "Weekly email" in the app settings.',
+    'You get this email every Sunday. To stop it, turn off "Weekly email" in Settings in the phone app, or "Weekly progress email" in Settings on the website. It is one switch: either place is enough.',
   ].join('\n\n');
   return { subject: `${appName}: your weekly report`, text };
 }

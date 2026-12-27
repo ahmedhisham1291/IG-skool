@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 
+import type { AddChildForm } from '@/features/add-child';
 import { auditHref } from '@/features/reports';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
@@ -14,7 +15,6 @@ import { PersonStatus } from '../components/person-status';
 import type { ChildCode, PeopleActions } from '../model/actions';
 import { PEOPLE_PATH, personHref } from '../model/filters';
 import { personName, type PeopleSwitches } from '../model/person';
-import type { AddChildForm } from '../model/schemas';
 import type { Family, GuardianConsentText, Person, PersonDetail } from '../model/types';
 
 const t = strings.people;

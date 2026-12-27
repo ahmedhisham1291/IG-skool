@@ -36,6 +36,7 @@ export const ROUTES = {
   support: '/support',
   family: '/family',
   plan: '/family/plan',
+  parentSettings: '/family/settings',
   admin: '/admin',
   teacher: '/teacher',
 } as const;

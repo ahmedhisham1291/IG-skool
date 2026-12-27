@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import type { AddChildForm } from '@/features/add-child';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { EmptyState } from '@/ui/empty-state';
@@ -11,7 +12,7 @@ import { InvitePerson } from '../components/invite-person';
 import { PeopleFiltersBar } from '../components/people-filters';
 import { PeopleTable } from '../components/people-table';
 import type { AddChildAction, InvitePersonAction } from '../model/actions';
-import type { AddChildForm, InvitePersonInput } from '../model/schemas';
+import type { InvitePersonInput } from '../model/schemas';
 import type { ActionResult } from '@/lib/results';
 import {
   PEOPLE_PATH,

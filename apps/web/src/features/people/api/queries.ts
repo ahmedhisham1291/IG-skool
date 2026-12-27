@@ -2,8 +2,9 @@
 // with a strong session). Throws an AppError when a read fails.
 
 import 'server-only';
-import { SETTING_KEYS, guardianConsentSchema, type Database } from '@ig-skool/shared';
+import { type Database } from '@ig-skool/shared';
 
+import { readGuardianConsent } from '@/lib/data/guardian-consent';
 import { staffClient } from '@/lib/data/staff-client';
 import { fromDbError } from '@/lib/results';
 import type { ServerSupabase } from '@/lib/supabase/server';
@@ -86,11 +87,5 @@ export async function getPerson(id: string): Promise<PersonDetail | null> {
 /** The consent text a new child needs, or null when none is published. */
 export async function getGuardianConsent(): Promise<GuardianConsentText | null> {
   const { supabase } = await staffClient(['admin']);
-  const { data, error } = await supabase
-    .from('app_settings')
-    .select('value')
-    .eq('key', SETTING_KEYS.guardianConsent)
-    .maybeSingle();
-  if (error) throw fromDbError('people: consent', error);
-  return guardianConsentSchema.safeParse(data?.value).data ?? null;
+  return readGuardianConsent(supabase);
 }

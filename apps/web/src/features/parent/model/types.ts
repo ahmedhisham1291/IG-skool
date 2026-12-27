@@ -8,6 +8,10 @@ import type {
   SubjectProgressRow,
 } from '@ig-skool/shared';
 
+/** The parent's Settings page. `off`: the weekly email is switched off for everyone. */
+export type ParentSettingsState =
+  { kind: 'ready'; weeklyEmail: boolean } | { kind: 'off' } | { kind: 'error'; code: string };
+
 /** One of the parent's own children. */
 export interface Child {
   id: string;

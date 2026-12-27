@@ -9,13 +9,16 @@ import { strings } from '@/strings';
 
 const t = strings.parent.nav;
 
-/** The two parts of a parent's account; brass marks the one that is open. */
+/** The parts of a parent's account; brass marks the one that is open. */
 function ParentNav({ activeHref }: { activeHref?: string }) {
   const path = usePathname();
-  const onPlan = (activeHref ?? path) === ROUTES.plan;
+  const here = activeHref ?? path;
+  // A child's page belongs to the children.
+  const onOther = here === ROUTES.plan || here === ROUTES.parentSettings;
   const items = [
-    { href: ROUTES.family, label: t.children, active: !onPlan },
-    { href: ROUTES.plan, label: t.plan, active: onPlan },
+    { href: ROUTES.family, label: t.children, active: !onOther },
+    { href: ROUTES.plan, label: t.plan, active: here === ROUTES.plan },
+    { href: ROUTES.parentSettings, label: t.settings, active: here === ROUTES.parentSettings },
   ];
   return (
     <nav aria-label={t.label} className="mx-auto w-full max-w-[880px] px-6">
