@@ -9,6 +9,7 @@ One-topic lesson L8-16.5a (docs/adr/0112): Choose a bar, dual bar, compound bar 
   rendered by `tooling/rich-video` from its kept voice take (docs/adr/0116). One set of club votes, four
   questions, four charts: bar, dual bar, compound bar and pie. Every number is worked out in
   `video-rich/lib/data.js`. Script, drawings and animation are our own work.
-- Lab: `lab.src.html` (built into `lab.html`); `lab.test.mjs` works out every answer.
+- Lab: `lab.src.html` (built into `lab.html`), "The snack stall": pull, split, stack and slice one set of votes,
+  four challenges and the kid's own vote; `lab.test.mjs` works out every answer.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.
