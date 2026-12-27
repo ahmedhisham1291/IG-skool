@@ -1746,12 +1746,20 @@ export const BOOKS = [
           {
             number: '16.4',
             title: 'Pie charts',
-            lessons: one(
-              'a',
-              'Pie charts: proportion and number',
-              'Compare two pie charts: the proportions, and the numbers behind them.',
-              D9,
-            ),
+            lessons: [
+              L(
+                'a',
+                'Pie charts: proportion and number',
+                'Compare two pie charts: the proportions, and the numbers behind them.',
+                { from: D9 },
+              ),
+              L(
+                'b',
+                'Pie charts: find the total',
+                'Work back from one sector to the total, compare two charts with the same number, and read percentages.',
+                { from: D9 },
+              ),
+            ],
           },
           {
             number: '16.5',

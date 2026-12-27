@@ -731,19 +731,6 @@
       "tags": ["level-1", "fluency", "representing data", "pie charts"]
     },
     {
-      "ref": "rd37-pie-total",
-      "type": "numeric",
-      "stem_md": "A pie chart has three sectors of $150^\\circ$, $90^\\circ$ and $120^\\circ$. The $90^\\circ$ sector stands for $24$ people. How many people are there in total?",
-      "answer_key": {
-        "value": 96,
-        "units": ["students", "pupils", "people"]
-      },
-      "solution_md": "$90^\\circ$ is $\\frac{90}{360} = \\frac{1}{4}$ of the circle, so $24$ people are a quarter of the total. Total $= 24 \\times 4 = 96$. Check: $150^\\circ$ is $\\frac{150}{360} \\times 96 = 40$ and $120^\\circ$ is $32$, and $40 + 24 + 32 = 96$.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "representing data", "pie charts"]
-    },
-    {
       "ref": "rd51-pie-angle-reading",
       "type": "numeric",
       "stem_md": "$72$ people were asked what they read most. $26$ said comics. What is the angle of the comics sector in a pie chart?",
@@ -870,62 +857,6 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "pie charts"]
-    },
-    {
-      "ref": "pc05-total-games",
-      "type": "numeric",
-      "stem_md": "A pie chart shows the favourite game type of a group of students. The puzzle sector is $40^\\circ$ and stands for $18$ students. How many students are in the group?",
-      "answer_key": {
-        "value": 162,
-        "units": ["students"]
-      },
-      "solution_md": "$40^\\circ$ stands for $18$, so $1^\\circ$ stands for $18 \\div 40$.\n\nThe whole circle is $360^\\circ$: $\\frac{360}{40} \\times 18 = 162$.\n\nThere are **$162$** students in total.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "pie charts"]
-    },
-    {
-      "ref": "pc06-total-orders",
-      "type": "numeric",
-      "stem_md": "A pie chart shows the meals ordered from a delivery app in one evening. The koshari sector is $150^\\circ$ and stands for $75$ orders. How many orders were there in total?",
-      "answer_key": {
-        "value": 180,
-        "units": ["orders"]
-      },
-      "solution_md": "$150^\\circ$ stands for $75$, so $1^\\circ$ stands for $75 \\div 150$.\n\nThe whole circle is $360^\\circ$: $\\frac{360}{150} \\times 75 = 180$.\n\nThere are **$180$** orders in total.",
-      "marks": 2,
-      "calculator": false,
-      "tags": ["level-2", "multi-step", "pie charts"]
-    },
-    {
-      "ref": "pc19-claim-percent",
-      "type": "mcq",
-      "stem_md": "Two pie charts are labelled in percentages. In School A, $30$% of the $500$ students chose basketball; in School B, $20$% of the $900$ students did. Tarek says: \"More students chose basketball in School A.\" Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Tarek is right: $30$% is more than $20$%."
-        },
-        {
-          "id": "b",
-          "text_md": "Tarek is wrong: A has $150$ and B has $180$, so B has more."
-        },
-        {
-          "id": "c",
-          "text_md": "Tarek is wrong: both schools have $150$."
-        },
-        {
-          "id": "d",
-          "text_md": "Tarek is right: A has $180$ and B has $150$."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Work out each number: A has $30\\% \\times 500 = 150$; B has $20\\% \\times 900 = 180$.\n\n$180$ is more than $150$, so Tarek is wrong. A bigger percentage of a smaller school can be fewer students.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-3", "find the mistake", "two sets of data", "pie charts"]
     },
     {
       "ref": "x16-pc-angle-club",
