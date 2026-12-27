@@ -1,5 +1,7 @@
 # Year 8, lesson 6.1: Data collection
 
+Withdrawn on 27 December 2026 (docs/adr/0129): The video and lab also teach answer boxes and classes, which section 6.1 (pages 128-132) does not have. To be remade; nothing is deleted.
+
 This folder holds the complete lesson 6.1 "Data collection" of Year 8, Unit 6 Collecting data.
 `pack.json` is the lesson pack (notes with 9 worked examples, 49 questions with worked solutions,
 a 16-question practice quiz and a 24-question exam of other questions, 30 marks, 30 minutes and

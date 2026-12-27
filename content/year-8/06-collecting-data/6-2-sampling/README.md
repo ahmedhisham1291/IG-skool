@@ -1,5 +1,7 @@
 # Year 8, lesson 6.2: Sampling, part 1
 
+Withdrawn on 27 December 2026 (docs/adr/0129): The video and lab also teach a sample of every kth member, which no learner's book has (section 6.2, pages 132-135). To be remade; nothing is deleted.
+
 This folder holds lesson 6.2 "Sampling: part 1" of Year 8, Unit 6 Collecting data. The book
 sections on sampling (Year 8) and on bias (Year 9) do not fit one 4 to 5 minute video, so the topic
 is split (owner's decision of 15 Dec 2026): this part teaches sampling, and "Sampling: part 2"
