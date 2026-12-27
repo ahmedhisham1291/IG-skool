@@ -100,7 +100,7 @@
         [0, P('stand', 'worried', 25)],
         [tCard, P('present', 'happy', 25)],
         [tReh, P('stand', 'listening', 30)],
-        [tSorry, P('oops', 'oops', 20)],
+        [tSorry, P('shrug', 'laughing', 20)],
       ]);
       g += kid('rehab', 1690, [
         [0, P('stand', 'happy', -25)],

@@ -56,8 +56,8 @@
       };
       s += area('base', Bx.A) + area('left', Bx.B) + area('right', Bx.C);
       s +=
-        Wrap.pill(t, 0.3, X(-3.2), Y(-6), `D: ${Bx.D} cm²`, 'sky', 46, m2 - 0.1) +
-        Wrap.pill(t, tTake + 0.6, X(-3.2), Y(-6), `D: ${Bx.D} cm²`, 'green', 46);
+        Wrap.pill(t, 0.3, X(-4.5), Y(-6), `D: ${Bx.D} cm²`, 'sky', 46, m2 - 0.1) +
+        Wrap.pill(t, tTake + 0.6, X(-4.5), Y(-6), `D: ${Bx.D} cm²`, 'green', 46);
       s += Wrap.pill(t, tMore, X(b + 3.6), Y(l + 7), `E: ${Bx.E} cm²`, 'sky', 46);
       // the rectangle round triangle D: twice the triangle
       const kr = W.fadeIn(t, tRect, 0.4);

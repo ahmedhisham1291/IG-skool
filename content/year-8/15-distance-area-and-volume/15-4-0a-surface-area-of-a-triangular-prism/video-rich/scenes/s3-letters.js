@@ -92,7 +92,7 @@
       };
       s += area(a2, 'base', Bx.A) + area(b2, 'left', Bx.B) + area(c1 + 1, 'right', Bx.C);
       s +=
-        Wrap.pill(t, d2, X(-3.2), Y(-6), `D: ${Bx.D} cm²`, 'sky', 46) +
+        Wrap.pill(t, d2, X(-4.5), Y(-6), `D: ${Bx.D} cm²`, 'sky', 46) +
         Wrap.pill(t, e0 + 1, X(b + 3.6), Y(l + 7), `E: ${Bx.E} cm²`, 'sky', 46);
       s += Wrap.card(1, 1110, 30, 770, 890);
       const L = (at, y, text, size = 62, col = W.INK, out, x = 1150) =>
