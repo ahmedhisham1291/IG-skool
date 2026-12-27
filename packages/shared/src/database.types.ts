@@ -2555,9 +2555,9 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           answer_key: NonNullable<Json>;
-          figure_source: Json | null;
+          figure_source?: Json | null;
           question_id: string;
-          solution_figure: Json | null;
+          solution_figure?: Json | null;
           solution_md?: string;
           updated_at?: string;
         };
