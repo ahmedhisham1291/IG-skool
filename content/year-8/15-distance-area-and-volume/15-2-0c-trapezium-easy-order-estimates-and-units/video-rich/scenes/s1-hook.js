@@ -50,8 +50,8 @@
         [tEs, P('present', 'explaining', -20)],
         [tSure, P('handsOnHips', 'smug', -20)],
       ]);
-      s += say(545, tMah + 0.8, 'halve a + b', 'sky');
-      s += say(795, tAya + 0.8, 'halve h', 'brass');
+      s += say(535, tMah + 0.8, 'halve a + b', 'sky');
+      s += say(812, tAya + 0.8, 'halve h', 'brass');
       s += say(1320, tEs + 0.8, 'halve at the end', 'green');
       const top = (at, text, tone, out, size = 62) =>
         HUD.timedPill(t, 960, 125, text, at, { size, tone, out });
