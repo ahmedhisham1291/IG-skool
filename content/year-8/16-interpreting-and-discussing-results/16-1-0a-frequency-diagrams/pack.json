@@ -117,7 +117,7 @@
     {
       "ref": "fd02-more-goals",
       "type": "numeric",
-      "stem_md": "A frequency diagram shows how many goals each player in a five-a-side league scored this season. The bars show:\n\n- $0$ to $4$: $3$ players\n- $5$ to $9$: $6$ players\n- $10$ to $14$: $4$ players\n- $15$ to $19$: $2$ players\n\nHow many more players scored $5$ to $9$ goals than scored $15$ to $19$ goals?",
+      "stem_md": "The frequency diagram shows how many goals each player in a five-a-side league scored this season.\n\nHow many more players scored $5$ to $9$ goals than scored $15$ to $19$ goals?",
       "answer_key": {
         "value": 4,
         "units": ["players", "more", "more players"]
@@ -125,12 +125,33 @@
       "solution_md": "Read the two bars: $5$ to $9$ has $6$ and $15$ to $19$ has $2$.\n\n$6 - 2 = 4$, so **$4$** more. Adding the two ($8$) answers a different question.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"],
+      "figure": {
+        "kind": "bars",
+        "title": "Goals scored this season",
+        "categories": ["0 to 4", "5 to 9", "10 to 14", "15 to 19"],
+        "category_label": "Number of goals",
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [3, 6, 4, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the bars at 5 to 9 and 15 to 19: 6 - 2 = 4"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "fc03-more-books",
       "type": "numeric",
-      "stem_md": "A frequency diagram shows how many books each student read this year. The bars show:\n\n- $0$ to $4$: $4$ students\n- $5$ to $9$: $11$ students\n- $10$ to $14$: $6$ students\n- $15$ to $19$: $3$ students\n\nHow many **more** students read $5$ to $9$ books than $10$ to $14$ books?",
+      "stem_md": "The frequency diagram shows how many books each student read this year.\n\nHow many **more** students read $5$ to $9$ books than $10$ to $14$ books?",
       "answer_key": {
         "value": 5,
         "units": ["students", "more", "more students"]
@@ -138,12 +159,33 @@
       "solution_md": "Read both bars: $11$ and $6$.\n\n$11 - 6 = 5$, so **$5$** more students.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"],
+      "figure": {
+        "kind": "bars",
+        "title": "Books read this year",
+        "categories": ["0 to 4", "5 to 9", "10 to 14", "15 to 19"],
+        "category_label": "Number of books",
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [4, 11, 6, 3]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the bars at 5 to 9 and 10 to 14: 11 - 6 = 5"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "fc04-more-emails",
       "type": "numeric",
-      "stem_md": "A frequency diagram shows how many messages the school office got each day. The bars show:\n\n- $1$ to $10$: $7$ days\n- $11$ to $20$: $12$ days\n- $21$ to $30$: $15$ days\n- $31$ to $40$: $2$ days\n\nHow many **more** days had $21$ to $30$ messages than $1$ to $10$ messages?",
+      "stem_md": "The frequency diagram shows how many messages the school office got each day.\n\nHow many **more** days had $21$ to $30$ messages than $1$ to $10$ messages?",
       "answer_key": {
         "value": 8,
         "units": ["days", "more", "more days"]
@@ -151,12 +193,32 @@
       "solution_md": "The bar for $21$ to $30$ is $15$ high. The bar for $1$ to $10$ is $7$ high.\n\n$15 - 7 = 8$, so **$8$** more days.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"],
+      "figure": {
+        "kind": "bars",
+        "title": "Messages the school office got",
+        "categories": ["1 to 10", "11 to 20", "21 to 30", "31 to 40"],
+        "category_label": "Number of messages",
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [7, 12, 15, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the bars at 21 to 30 and 1 to 10: 15 - 7 = 8"
+      }
     },
     {
       "ref": "fd07-total-photos",
       "type": "numeric",
-      "stem_md": "A frequency diagram shows how many photos each student in a class took on a school trip. The bars show:\n\n- $0$ to $19$: $5$ students\n- $20$ to $39$: $9$ students\n- $40$ to $59$: $12$ students\n- $60$ to $79$: $4$ students\n\nHow many students are in the class?",
+      "stem_md": "The frequency diagram shows how many photos each student in a class took on a school trip.\n\nHow many students are in the class?",
       "answer_key": {
         "value": 30,
         "units": ["students"]
@@ -164,12 +226,32 @@
       "solution_md": "Each bar's height is the frequency of its class. Add every frequency: $5 + 9 + 12 + 4 = 30$.\n\nThere are **$30$** students. The number of bars ($4$) is not the number of students.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"],
+      "figure": {
+        "kind": "bars",
+        "title": "Photos taken on the school trip",
+        "categories": ["0 to 19", "20 to 39", "40 to 59", "60 to 79"],
+        "category_label": "Number of photos",
+        "y": {
+          "min": 0,
+          "max": 13,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [5, 9, 12, 4]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
     },
     {
       "ref": "fc05-total-shells",
       "type": "numeric",
-      "stem_md": "A frequency diagram shows how many shells each child found on the beach. The bars show:\n\n- $0$ to $9$: $8$ children\n- $10$ to $19$: $10$ children\n- $20$ to $29$: $5$ children\n- $30$ to $39$: $4$ children\n\nHow many children looked for shells?",
+      "stem_md": "The frequency diagram shows how many shells each child found on the beach.\n\nHow many children looked for shells?",
       "answer_key": {
         "value": 27,
         "units": ["children"]
@@ -177,12 +259,32 @@
       "solution_md": "Every child is in one bar, so add all the bars: $8 + 10 + 5 + 4 = 27$.\n\nThere were **$27$** children.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"],
+      "figure": {
+        "kind": "bars",
+        "title": "Shells found on the beach",
+        "categories": ["0 to 9", "10 to 19", "20 to 29", "30 to 39"],
+        "category_label": "Number of shells",
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [8, 10, 5, 4]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
     },
     {
       "ref": "fc06-total-quiz",
       "type": "numeric",
-      "stem_md": "A frequency diagram shows how many points each player got in a quiz game. The bars show:\n\n- $1$ to $5$: $6$ players\n- $6$ to $10$: $13$ players\n- $11$ to $15$: $9$ players\n- $16$ to $20$: $7$ players\n\nHow many players were in the game?",
+      "stem_md": "The frequency diagram shows how many points each player got in a quiz game.\n\nHow many players were in the game?",
       "answer_key": {
         "value": 35,
         "units": ["players"]
@@ -190,12 +292,32 @@
       "solution_md": "Add all four bars: $6 + 13 + 9 + 7 = 35$.\n\nThere were **$35$** players. Four is the number of bars, not the number of players.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency diagrams"],
+      "figure": {
+        "kind": "bars",
+        "title": "Points in the quiz game",
+        "categories": ["1 to 5", "6 to 10", "11 to 15", "16 to 20"],
+        "category_label": "Number of points",
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [6, 13, 9, 7]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
     },
     {
       "ref": "fc07-atleast-baskets",
       "type": "numeric",
-      "stem_md": "A frequency diagram shows how many baskets each player scored. The bars show:\n\n- $0$ to $4$: $5$ players\n- $5$ to $9$: $9$ players\n- $10$ to $14$: $8$ players\n- $15$ to $19$: $3$ players\n\nHow many players scored **at least $10$** baskets?",
+      "stem_md": "The frequency diagram shows how many baskets each player scored.\n\nHow many players scored **at least $10$** baskets?",
       "answer_key": {
         "value": 11,
         "units": ["players"]
@@ -203,12 +325,55 @@
       "solution_md": "At least $10$ means $10$ or more: the last two bars.\n\n$8 + 3 = 11$, so **$11$** players.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "fluency", "reading charts", "frequency diagrams"]
+      "tags": ["level-2", "fluency", "reading charts", "frequency diagrams"],
+      "figure": {
+        "kind": "bars",
+        "title": "Baskets scored",
+        "categories": ["0 to 4", "5 to 9", "10 to 14", "15 to 19"],
+        "category_label": "Number of baskets",
+        "y": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [5, 9, 8, 3]
+          }
+        ]
+      },
+      "solution_figure": {
+        "kind": "bars",
+        "form": "compound",
+        "title": "Baskets scored",
+        "categories": ["0 to 4", "5 to 9", "10 to 14", "15 to 19"],
+        "category_label": "Number of baskets",
+        "y": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "name": "10 or more",
+            "values": [null, null, 8, 3]
+          },
+          {
+            "name": "Fewer than 10",
+            "values": [5, 9, null, null]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the bars from 10 to 14 on: 8 + 3 = 11"
+      }
     },
     {
       "ref": "fc08-fewer-steps",
       "type": "numeric",
-      "stem_md": "A frequency diagram shows how many photos each student took on a trip. The bars show:\n\n- $0$ to $9$: $4$ students\n- $10$ to $19$: $7$ students\n- $20$ to $29$: $12$ students\n- $30$ to $39$: $6$ students\n\nHow many students took **fewer than $20$** photos?",
+      "stem_md": "The frequency diagram shows how many photos each student took on a trip.\n\nHow many students took **fewer than $20$** photos?",
       "answer_key": {
         "value": 11,
         "units": ["students"]
@@ -216,12 +381,55 @@
       "solution_md": "Fewer than $20$ means $19$ or less: the first two bars.\n\n$4 + 7 = 11$, so **$11$** students.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "fluency", "reading charts", "frequency diagrams"]
+      "tags": ["level-2", "fluency", "reading charts", "frequency diagrams"],
+      "figure": {
+        "kind": "bars",
+        "title": "Photos taken on the trip",
+        "categories": ["0 to 9", "10 to 19", "20 to 29", "30 to 39"],
+        "category_label": "Number of photos",
+        "y": {
+          "min": 0,
+          "max": 13,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [4, 7, 12, 6]
+          }
+        ]
+      },
+      "solution_figure": {
+        "kind": "bars",
+        "form": "compound",
+        "title": "Photos taken on the trip",
+        "categories": ["0 to 9", "10 to 19", "20 to 29", "30 to 39"],
+        "category_label": "Number of photos",
+        "y": {
+          "min": 0,
+          "max": 13,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "name": "Fewer than 20",
+            "values": [4, 7, null, null]
+          },
+          {
+            "name": "20 or more",
+            "values": [null, null, 12, 6]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the bars up to 10 to 19: 4 + 7 = 11"
+      }
     },
     {
       "ref": "fc09-morethan-cats",
       "type": "numeric",
-      "stem_md": "A frequency diagram shows how many cats people saw on their way to school. The bars show:\n\n- $1$ to $3$: $3$ people\n- $4$ to $6$: $10$ people\n- $7$ to $9$: $8$ people\n- $10$ to $12$: $4$ people\n\nHow many people saw **more than $6$** cats?",
+      "stem_md": "The frequency diagram shows how many cats people saw on their way to school.\n\nHow many people saw **more than $6$** cats?",
       "answer_key": {
         "value": 12,
         "units": ["people"]
@@ -229,7 +437,51 @@
       "solution_md": "More than $6$ means $7$ or more: the bars $7$ to $9$ and $10$ to $12$.\n\n$8 + 4 = 12$, so **$12$** people.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "fluency", "reading charts", "frequency diagrams"]
+      "tags": ["level-2", "fluency", "reading charts", "frequency diagrams"],
+      "figure": {
+        "kind": "bars",
+        "title": "Cats seen on the way to school",
+        "categories": ["1 to 3", "4 to 6", "7 to 9", "10 to 12"],
+        "category_label": "Number of cats",
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [3, 10, 8, 4]
+          }
+        ]
+      },
+      "solution_figure": {
+        "kind": "bars",
+        "form": "compound",
+        "title": "Cats seen on the way to school",
+        "categories": ["1 to 3", "4 to 6", "7 to 9", "10 to 12"],
+        "category_label": "Number of cats",
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "name": "More than 6",
+            "values": [null, null, 8, 4]
+          },
+          {
+            "name": "6 or fewer",
+            "values": [3, 10, null, null]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the bars from 7 to 9 on: 8 + 4 = 12"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "fd14-tally-pushups",
