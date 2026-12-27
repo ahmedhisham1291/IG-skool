@@ -1908,6 +1908,8 @@ export const strings = {
     chapter: (number: number, title: string) => `Chapter ${number}: ${title}`,
     chapterFacts: (lessons: string, exam: string | null) =>
       exam ? `${lessons} lessons, chapter exam ${exam}` : `${lessons} lessons`,
+    /** A chapter that shows recap videos and no lesson yet (docs/adr/0137). */
+    recapsOnly: 'Recap videos',
     noLessons: {
       title: 'No lessons yet',
       body: 'The lessons of this child will show here when they open.',
