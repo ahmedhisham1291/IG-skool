@@ -107,7 +107,7 @@ function SignUpForm({
       <StepCaptcha captcha={captcha} action="sign-up" />
       {waiting && !captcha.ready ? (
         <Notice tone="info" className="mt-4">
-          {t.captchaWait}
+          {captcha.needsTap ? strings.auth.signIn.captchaTap : t.captchaWait}
         </Notice>
       ) : null}
       <Button type="submit" size="lg" block loading={pending} className="mt-8">

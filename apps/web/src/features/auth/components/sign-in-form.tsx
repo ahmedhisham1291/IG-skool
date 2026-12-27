@@ -78,6 +78,7 @@ function SignInForm({
   // Each Turnstile pass works once: after a try, the widget makes a new one.
   const [captcha, setCaptcha] = useState<string | null>(null);
   const [captchaRound, setCaptchaRound] = useState(0);
+  const [needsTap, setNeedsTap] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const submit = async (values: SignInFormResult) => {
     if (siteKey && !captcha) {
@@ -126,14 +127,16 @@ function SignInForm({
           resetKey={captchaRound}
           onToken={(token) => {
             setCaptcha(token);
+            setNeedsTap(false);
             if (token) setWaiting(false);
           }}
+          onInteractive={() => setNeedsTap(true)}
           className="mt-6"
         />
       ) : null}
       {waiting ? (
         <Notice tone="info" className="mt-4">
-          {t.captchaWait}
+          {needsTap ? strings.auth.signIn.captchaTap : t.captchaWait}
         </Notice>
       ) : null}
       <Button type="submit" size="lg" block loading={pending} className="mt-8">

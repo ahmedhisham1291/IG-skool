@@ -167,3 +167,5 @@ The phone app and the website draw figures now. The switch stays off, and no pac
 While `feature.question_figures` is off, the attempt functions send `UNKNOWN_FIGURE` (`{ "unknown": true }`) in place of each stored figure, a solution's
 figure included, where they used to leave the field out: a question that says "The diagram shows" came with no diagram and no word about it. No drawn figure
 leaves while the switch is off, a question without a figure is unchanged, and nothing is logged for it. The apps show the notice they have for a picture they cannot draw.
+Its words changed with that, because an update or a reload does not bring back a picture that is switched off: "This picture cannot be shown right now.
+Updating the app may help." on the phone, "Loading the page again may help." on the website. They replace "Update the app to see this picture" above.

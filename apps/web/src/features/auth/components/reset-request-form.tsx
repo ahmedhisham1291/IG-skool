@@ -82,12 +82,13 @@ function ResetRequestForm({
             captcha.setToken(token);
             if (token) setWaiting(false);
           }}
+          onInteractive={captcha.asksForTap}
           className="mt-6"
         />
       ) : null}
       {waiting ? (
         <Notice tone="info" className="mt-4">
-          {t.captchaWait}
+          {captcha.needsTap ? strings.auth.signIn.captchaTap : t.captchaWait}
         </Notice>
       ) : null}
       <Button type="submit" size="lg" block loading={pending} className="mt-8">

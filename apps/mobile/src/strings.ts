@@ -93,7 +93,7 @@ export const strings = {
       retry: 'Load the picture again',
     },
     figure: {
-      update: 'Update the app to see this picture.',
+      update: 'This picture cannot be shown right now. Updating the app may help.',
       failed: 'This picture cannot be shown.',
       open: 'Opens the picture full screen',
       title: 'Picture',
@@ -257,6 +257,7 @@ export const strings = {
     captcha: {
       label: 'Robot check by Cloudflare',
       wait: 'Checking that you are not a robot. This takes a second.',
+      tap: 'Tap the box to show you are not a robot.',
       failed: 'The robot check did not load. Check your internet, then load it again.',
       stuck: 'The robot check did not finish. Load it again.',
       blocked: (address: string) => `Blocked: ${address}`,

@@ -11,6 +11,10 @@ export interface StepCaptcha {
   ready: boolean;
   round: number;
   setToken: (token: string | null) => void;
+  /** Cloudflare asks the person for a tap. */
+  asksForTap: () => void;
+  /** That tap has not come yet; a pass, a failure or a new round ends it. */
+  needsTap: boolean;
   renew: () => void;
   /** Runs with a pass: now, or as soon as the widget has one. The latest call wins. */
   withPass: (run: (token: string | undefined) => void) => void;
@@ -20,6 +24,7 @@ export interface StepCaptcha {
 
 export function useStepCaptcha(siteKey: string | null): StepCaptcha {
   const [token, setTokenState] = React.useState<string | null>(null);
+  const [needsTap, setNeedsTap] = React.useState(false);
   const [waiting, setWaiting] = React.useState(false);
   const queued = React.useRef<((token: string | undefined) => void) | null>(null);
   const [round, setRound] = React.useState(0);
@@ -30,12 +35,14 @@ export function useStepCaptcha(siteKey: string | null): StepCaptcha {
   }, [siteKey]);
   const setToken = React.useCallback((next: string | null) => {
     setTokenState(next);
+    setNeedsTap(false);
     const run = queued.current;
     if (!next || !run) return;
     queued.current = null;
     setWaiting(false);
     run(next);
   }, []);
+  const asksForTap = React.useCallback(() => setNeedsTap(true), []);
   const ready = !siteKey || token !== null;
   const withPass = (run: (token: string | undefined) => void) => {
     if (ready) return run(siteKey && token ? token : undefined);
@@ -48,6 +55,8 @@ export function useStepCaptcha(siteKey: string | null): StepCaptcha {
     ready,
     round,
     setToken,
+    asksForTap,
+    needsTap,
     renew,
     withPass,
     waiting,

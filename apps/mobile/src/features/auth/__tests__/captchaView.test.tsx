@@ -182,6 +182,25 @@ describe('CaptchaView', () => {
       expect(run.mock.calls).toEqual([['a pass']]);
     });
 
+    it('asks for the tap under the box, until a pass, a failure or a new round', async () => {
+      const usual = 'Checking that you are not a robot. This takes a second.';
+      const tap = 'Tap the box to show you are not a robot.';
+      expect(screen.getByText(usual)).toBeTruthy();
+      await say('interactive');
+      expect(screen.getByText(tap)).toBeTruthy();
+      expect(screen.queryByText(usual)).toBeNull();
+      await act(() => state!.renew());
+      expect(screen.getByText(usual)).toBeTruthy();
+      expect(screen.queryByText(tap)).toBeNull();
+      await say('interactive');
+      await say('expired');
+      expect(screen.getByText(usual)).toBeTruthy();
+      await say('interactive');
+      await pass();
+      expect(screen.queryByText(tap)).toBeNull();
+      expect(screen.queryByText(usual)).toBeNull();
+    });
+
     it('still ends in Retry when the tap never comes, told by Cloudflare or not', async () => {
       for (let i = 0; i < 4 && web(); i++) {
         await say('interactive');

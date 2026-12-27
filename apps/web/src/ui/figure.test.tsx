@@ -44,8 +44,10 @@ describe('Figure', () => {
     ).toBeTruthy();
   });
 
-  it('says what to do about a figure this page cannot draw', () => {
+  it('promises nothing for a figure that is too new for the page or switched off', () => {
     render(<Figure figure={UNKNOWN_FIGURE} />);
-    expect(screen.getByText(t.update)).toBeTruthy();
+    expect(
+      screen.getByText('This picture cannot be shown right now. Loading the page again may help.'),
+    ).toBeTruthy();
   });
 });

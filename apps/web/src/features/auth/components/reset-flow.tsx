@@ -115,7 +115,7 @@ function ResetFlow({
       />
       {captcha.waiting ? (
         <Notice tone="info" className="mt-4">
-          {strings.auth.emailCode.captchaWait}
+          {captcha.needsTap ? strings.auth.signIn.captchaTap : strings.auth.emailCode.captchaWait}
         </Notice>
       ) : null}
       <StepCaptcha captcha={captcha} action="password-reset" />

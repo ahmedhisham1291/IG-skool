@@ -14,6 +14,7 @@ function StepCaptcha({ captcha, action = 'whatsapp-code' }: { captcha: Captcha; 
       label={strings.auth.signIn.captcha}
       resetKey={captcha.round}
       onToken={captcha.setToken}
+      onInteractive={captcha.asksForTap}
       className="mt-6"
     />
   );
