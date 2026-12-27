@@ -1741,9 +1741,18 @@ export const BOOKS = [
             number: '16.5',
             title: 'Representing data',
             lessons: [
-              L('a', 'Choosing a chart', 'Choose the best diagram for a set of data.', {
-                from: D9,
-              }),
+              L(
+                'a',
+                'Choosing a chart: comparing and sharing',
+                'Choose a bar, dual bar, compound bar or pie chart, and justify the choice.',
+                { from: D9 },
+              ),
+              L(
+                'c',
+                'Choosing a chart: change, links and groups',
+                'Choose a time series graph, scatter graph, frequency diagram or stem-and-leaf diagram.',
+                { from: D9 },
+              ),
               L('b', 'Misleading graphs', 'Spot what makes a graph misleading.', { from: D9 }),
             ],
           },

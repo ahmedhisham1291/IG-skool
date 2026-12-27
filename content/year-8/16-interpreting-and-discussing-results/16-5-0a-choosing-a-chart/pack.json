@@ -2,294 +2,40 @@
   "format": "ig-skool/lesson-pack",
   "version": 1,
   "lesson": {
-    "title": "Choosing a chart",
-    "summary": "Choose the best diagram for a set of data.",
-    "notes_md": "## Remember\n\nAsk two questions: **what kind of data** is it, and **what question** should the chart answer?\n\n## Key points\n\n- Bar chart: compare categories. Dual bar chart: two sets side by side.\n- Compound bar chart: each part and the total.\n- Pie chart: parts of one whole. Time series graph: change over time.\n- Scatter graph: two measurements of the same things. Venn or Carroll diagram: sort things into groups.\n- Frequency diagram: grouped data. Stem-and-leaf diagram: every value. Infographic: quick facts in pictures.\n\n## Example\n\nFarida records the noon temperature every day for two weeks.\n\nIt changes over time, so a time series graph fits best.\n\n## Watch out\n\nDo not join categories with a line: use a bar chart.",
+    "title": "Choosing a chart: comparing and sharing",
+    "summary": "Choose a bar, dual bar, compound bar or pie chart, and justify the choice.",
+    "notes_md": "## Remember\n\nA chart is a tool that answers a question about data. Start with the **question**, then pick the chart, and **justify** your choice: give a reason.\n\n## Key points\n\n- Bar chart: compare categories, with gaps.\n- Dual bar chart: compare two sets, side by side, with a key.\n- Compound bar chart: each part and the total in one bar.\n- Pie chart: the parts of one whole, so the share.\n\n## Example\n\nRobotics gets $4$ votes from 8A and $11$ from 8B.\n\nWhich class likes it more? A dual bar chart. The total? A compound bar chart: ${4 + 11 = 15}$.\n\n## Watch out\n\nDo not join categories with a line. There is nothing between chess and drama.",
     "mistakes": [
       {
-        "wrong_md": "A line graph for favourite clubs.",
-        "why_md": "Categories are not in order, so a line between them means nothing.",
-        "right_md": "Use a bar chart."
+        "wrong_md": "A line that joins the votes for four clubs.",
+        "why_md": "The clubs are names. They are not in order of time, so a line means nothing.",
+        "right_md": "Use a bar chart, with gaps."
       },
       {
-        "wrong_md": "Gaps between the bars of grouped times.",
-        "why_md": "Continuous groups meet, so the bars must touch.",
-        "right_md": "Draw a frequency diagram with touching bars."
+        "wrong_md": "The upper part of the bar ends at $15$, so 8B gave $15$ votes.",
+        "why_md": "In a compound bar chart the top of the bar is the total.",
+        "right_md": "Take away the lower part: ${15 - 4 = 11}$ votes."
       },
       {
-        "wrong_md": "A stem-and-leaf diagram with no key.",
-        "why_md": "${2 \\mid 7}$ could be $27$, ${2.7}$ or $270$.",
-        "right_md": "Always add a key."
+        "wrong_md": "\"A dual bar chart, because it is good.\"",
+        "why_md": "Justify means give a real reason.",
+        "right_md": "\"A dual bar chart, because it shows two sets of data side by side.\""
       }
     ]
   },
   "questions": [
     {
-      "ref": "rd01-type-time",
+      "ref": "cs01-bar-pets",
       "type": "mcq",
-      "stem_md": "The time each student takes to run $100$ m is recorded. What kind of data is this?",
+      "stem_md": "Rehab asks $30$ students for their favourite pet: cat, dog, bird or fish. She wants to see quickly which pet is the most popular. Which fits best?",
       "options": [
         {
           "id": "a",
-          "text_md": "Categorical"
-        },
-        {
-          "id": "b",
-          "text_md": "Discrete"
-        },
-        {
-          "id": "c",
-          "text_md": "Continuous"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "Time is **measured**, so it can take any value in a range, such as $14.37$ seconds. That makes it continuous. It is not discrete: discrete data are counted, like goals. It is not categorical: the answers are numbers, not names.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "types of data"]
-    },
-    {
-      "ref": "rd02-type-siblings",
-      "type": "mcq",
-      "stem_md": "Each student in a class says how many brothers and sisters they have. What kind of data is this?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Categorical"
-        },
-        {
-          "id": "b",
-          "text_md": "Discrete"
-        },
-        {
-          "id": "c",
-          "text_md": "Continuous"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "The number of brothers and sisters is **counted**: $0$, $1$, $2$, and so on. A value such as $1.5$ is not possible, so the data are discrete, not continuous. They are numbers, so they are not categorical.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "types of data"]
-    },
-    {
-      "ref": "rd03-chart-over-time",
-      "type": "mcq",
-      "stem_md": "Farida records the temperature in her garden at noon every day for two weeks. She wants to show how it changes from day to day. Which chart fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
           "text_md": "A time series graph"
         },
         {
-          "id": "c",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "d",
-          "text_md": "A compound bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "The question is how a value **changes over time**, so a time series graph fits best: its slope shows each rise and fall. A pie chart shows parts of a whole, and the days are not parts of anything. A stem-and-leaf diagram keeps the values but loses their order in time. A compound bar chart splits totals into parts.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "rd09-line-for-categories",
-      "type": "mcq",
-      "stem_md": "Nadia draws a line graph of her class's favourite colours, with red, blue, green and yellow along the bottom. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The line graph is right, because the highest point shows the most popular colour."
-        },
-        {
           "id": "b",
-          "text_md": "The colours have no order, so the lines between the points mean nothing; a bar chart is better."
-        },
-        {
-          "id": "c",
-          "text_md": "The line graph is right if she joins the points with straight lines."
-        },
-        {
-          "id": "d",
-          "text_md": "She should draw a frequency diagram with the bars touching."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Colours are categorical: there is nothing halfway between red and blue, so a line joining them shows nothing. A bar chart, or a pie chart, fits categorical data. A frequency diagram is for grouped data in equal classes, not for colours, so (d) is wrong too.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "find the mistake", "reasoning", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "rd50-type-car-colour",
-      "type": "mcq",
-      "stem_md": "A class records the colour of each car that passes the school gate. What kind of data is this?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Categorical"
-        },
-        {
-          "id": "b",
-          "text_md": "Discrete"
-        },
-        {
-          "id": "c",
-          "text_md": "Continuous"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "Colours are names, not numbers, so the data are categorical. Discrete and continuous data are both numbers.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "types of data"]
-    },
-    {
-      "ref": "rd20-type-goals",
-      "type": "mcq",
-      "stem_md": "The number of goals scored in each match of a school tournament is recorded. What kind of data is this?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Categorical"
-        },
-        {
-          "id": "b",
-          "text_md": "Discrete"
-        },
-        {
-          "id": "c",
-          "text_md": "Continuous"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Goals are **counted**, so only whole numbers are possible: discrete data. They are not continuous, because $2.5$ goals cannot happen, and not categorical, because they are numbers.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "types of data"]
-    },
-    {
-      "ref": "rd21-only-continuous",
-      "type": "mcq",
-      "stem_md": "Which list holds only continuous data?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Height, mass, time"
-        },
-        {
-          "id": "b",
-          "text_md": "Number of pets, height, mass"
-        },
-        {
-          "id": "c",
-          "text_md": "Favourite colour, time, mass"
-        },
-        {
-          "id": "d",
-          "text_md": "Number of pets, favourite colour, height"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "Height, mass and time are all measured, so all three are continuous. The number of pets is counted (discrete) and a favourite colour is a name (categorical), so every other list holds one of those.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "types of data"]
-    },
-    {
-      "ref": "rd22-chart-museum",
-      "type": "mcq",
-      "stem_md": "A museum counts its visitors each month for a year. The manager wants to see how the number changed through the year. Which chart fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "c",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "d",
-          "text_md": "A compound bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "Change over time calls for a time series graph: the months are in order, and the slope shows each rise and fall. A pie chart would treat the months as parts of a whole, and a stem-and-leaf diagram loses the order of the months.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "ch01-time-battery",
-      "type": "mcq",
-      "stem_md": "Youssef records his phone's battery level every hour on a school day. He wants to show how it changes through the day. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "c",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "d",
-          "text_md": "A dual bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A **time series graph** shows how data changes over time. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **stem-and-leaf diagram** shows the data grouped, but you still see the actual values. Neither does the job here.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "ch02-time-followers",
-      "type": "mcq",
-      "stem_md": "A student council records its page's followers at the end of each week for a term. It wants to see how the number changed over the term. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A compound bar chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A pie chart"
+          "text_md": "A bar chart"
         },
         {
           "id": "c",
@@ -297,106 +43,76 @@
         },
         {
           "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The pets are names, and she wants to compare them. In a **bar chart** the tallest bar is the most popular pet.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs02-bar-trees",
+      "type": "mcq",
+      "stem_md": "A park has palm, fig, olive and lemon trees. The gardener wants to compare how many there are of each kind. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
           "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A frequency diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "There is one number for each kind of tree. A **bar chart** gives each kind its own bar, so the numbers are easy to compare.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs03-bar-shoes",
+      "type": "mcq",
+      "stem_md": "A shop sells four colours of shoes. The owner wants to know which colour sold the most this week. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A bar chart"
         }
       ],
       "answer_key": {
         "correct": "d"
       },
-      "solution_md": "A **time series graph** shows how data changes over time. That is what this question needs.\n\nA **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. A **pie chart** compares the proportion of each sector with the whole amount. Neither does the job here.",
+      "solution_md": "The colours are categories. A **bar chart** compares them, and the tallest bar is the colour that sold the most.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "rd04-parts-of-whole",
-      "type": "mcq",
-      "stem_md": "A family wants to show how its monthly money is shared between food, rent, transport and savings, so that each part is seen as a fraction of all the money. Which chart fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "b",
-          "text_md": "A frequency diagram"
-        },
-        {
-          "id": "c",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "d",
-          "text_md": "A stem-and-leaf diagram"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "The question is about **parts of one whole**, so a pie chart fits best: each sector's angle shows that part's share. A time series graph shows change over time, a frequency diagram shows grouped measurements, and a stem-and-leaf diagram lists every value.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "pie charts"]
-    },
-    {
-      "ref": "ch03-pie-storage",
-      "type": "mcq",
-      "stem_md": "Mona wants to show how the used storage on her phone is shared between photos, apps, videos and music, as parts of the whole. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "c",
-          "text_md": "A scatter graph"
-        },
-        {
-          "id": "d",
-          "text_md": "A stem-and-leaf diagram"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "A **pie chart** compares the proportion of each sector with the whole amount. That is what this question needs.\n\nA **time series graph** shows how data changes over time. A **scatter graph** compares two sets of data about the same people or things, one point each. Neither does the job here.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "ch04-pie-votes",
-      "type": "mcq",
-      "stem_md": "A class wants to show what share of all the votes each of four candidates for class captain got. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A frequency diagram"
-        },
-        {
-          "id": "b",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "c",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "d",
-          "text_md": "A scatter graph"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "A **pie chart** compares the proportion of each sector with the whole amount. That is what this question needs.\n\nA **frequency diagram** shows grouped data in equal classes: the bars touch for continuous data and have equal gaps for discrete data. A **time series graph** shows how data changes over time. Neither does the job here.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+      "tags": ["level-1", "fluency", "bar charts", "choosing charts"]
     },
     {
       "ref": "ch05-dual-matches",
@@ -579,253 +295,73 @@
       "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
     },
     {
-      "ref": "ch11-scatter-sleep",
+      "ref": "rd04-parts-of-whole",
       "type": "mcq",
-      "stem_md": "A teacher records the hours of sleep and the test score of each of $25$ students. She wants to see whether the two are linked. Which fits best?",
+      "stem_md": "A family wants to show how its monthly money is shared between food, rent, transport and savings, so that each part is seen as a fraction of all the money. Which chart fits best?",
       "options": [
         {
           "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
           "text_md": "A time series graph"
         },
         {
-          "id": "c",
-          "text_md": "A scatter graph"
-        },
-        {
-          "id": "d",
-          "text_md": "A compound bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **time series graph** shows how data changes over time. Neither does the job here.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "ch12-scatter-armspan",
-      "type": "mcq",
-      "stem_md": "A basketball coach measures the height and the arm span of each of $30$ players and wants to compare the two measurements. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A scatter graph"
-        },
-        {
           "id": "b",
-          "text_md": "A dual bar chart"
-        },
-        {
-          "id": "c",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "d",
-          "text_md": "A time series graph"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      },
-      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. That is what this question needs.\n\nA **dual bar chart** compares two sets of discrete data, side by side for each category. A **pie chart** compares the proportion of each sector with the whole amount. Neither does the job here.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "ch13-scatter-phones",
-      "type": "mcq",
-      "stem_md": "A website lists the price and the storage of $20$ phones. Amira wants to see whether phones with more storage cost more. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A compound bar chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "c",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "d",
-          "text_md": "A scatter graph"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      },
-      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. That is what this question needs.\n\nA **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. A **stem-and-leaf diagram** shows the data grouped, but you still see the actual values. Neither does the job here.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "rd07-frequency-diagram",
-      "type": "mcq",
-      "stem_md": "A farmer weighs $40$ watermelons and groups the masses as $2 \\le m < 4$, $4 \\le m < 6$, $6 \\le m < 8$ and $8 \\le m < 10$ kg. Which chart fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A bar chart with gaps between the bars"
-        },
-        {
-          "id": "b",
-          "text_md": "A frequency diagram with the bars touching"
-        },
-        {
-          "id": "c",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "d",
-          "text_md": "A pie chart with one sector for each watermelon"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "Mass is continuous and the groups meet: $4$ kg ends one group and begins the next. So the bars of a frequency diagram touch, with no gaps. Gaps would suggest that some masses are impossible. A time series graph is for change over time, and $40$ sectors would make a pie chart unreadable.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "frequency diagrams"]
-    },
-    {
-      "ref": "rd11-stem-leaf-why",
-      "type": "mcq",
-      "stem_md": "A teacher has the marks of $25$ students in a test. She wants a diagram that shows the shape of the marks and still keeps every mark. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "c",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "d",
-          "text_md": "A compound bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A stem-and-leaf diagram keeps every value, and its rows of leaves show the shape like a bar chart turned on its side. A pie chart and a compound bar chart lose the single values, and a time series graph is for change over time.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
-    },
-    {
-      "ref": "ch16-group-bags",
-      "type": "mcq",
-      "stem_md": "The masses of $40$ school bags are put into equal classes: $2$ to $4$ kg, $4$ to $6$ kg and so on. A survey team wants to compare how many bags are in each class. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A scatter graph"
-        },
-        {
-          "id": "b",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "c",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "d",
           "text_md": "A frequency diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       },
-      "solution_md": "A **frequency diagram** shows grouped data in equal classes: the bars touch for continuous data and have equal gaps for discrete data. That is what this question needs.\n\nA **scatter graph** compares two sets of data about the same people or things, one point each. A **time series graph** shows how data changes over time. Neither does the job here.",
+      "solution_md": "The question is about **parts of one whole**, so a pie chart fits best: each sector's angle shows that part's share. A time series graph shows change over time, a frequency diagram shows grouped measurements, and a stem-and-leaf diagram lists every value.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "pie charts"]
+    },
+    {
+      "ref": "ch03-pie-storage",
+      "type": "mcq",
+      "stem_md": "Mona wants to show how the used storage on her phone is shared between photos, apps, videos and music, as parts of the whole. Which fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A **pie chart** compares the proportion of each sector with the whole amount. That is what this question needs.\n\nA **time series graph** shows how data changes over time. A **scatter graph** compares two sets of data about the same people or things, one point each. Neither does the job here.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
     },
     {
-      "ref": "ch17-mistake-pie-time",
+      "ref": "ch04-pie-votes",
       "type": "mcq",
-      "stem_md": "Ali draws a pie chart to show how the members of his gaming club changed each year from 2019 to 2024. Which statement is correct?",
+      "stem_md": "A class wants to show what share of all the votes each of four candidates for class captain got. Which fits best?",
       "options": [
         {
           "id": "a",
-          "text_md": "The pie chart is right, because each year gets its own sector."
-        },
-        {
-          "id": "b",
-          "text_md": "The years are not parts of one whole; a time series graph shows the change over time."
-        },
-        {
-          "id": "c",
-          "text_md": "The pie chart is right if the angles add up to $360^\\circ$."
-        },
-        {
-          "id": "d",
-          "text_md": "He should use a stem-and-leaf diagram, because the data is grouped."
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A **time series graph** shows how data changes over time. The members in different years are not parts of one whole, so a pie chart does not fit, even if its angles add up to $360^\\circ$.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "find the mistake", "reasoning", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "ch18-mistake-bar-link",
-      "type": "mcq",
-      "stem_md": "Malak has the height and the mass of each of $30$ students. She wants to see whether taller students tend to be heavier, so she draws a bar chart of the heights. Which statement is correct?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The bar chart is right, because heights are numbers."
-        },
-        {
-          "id": "b",
-          "text_md": "She should draw a pie chart of the masses."
-        },
-        {
-          "id": "c",
-          "text_md": "A bar chart of heights shows nothing about mass; a scatter graph of height against mass does."
-        },
-        {
-          "id": "d",
-          "text_md": "She should draw a time series graph, with the students in order of height."
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. Her question links two measurements of the same student, so she needs both on one graph. A bar chart of heights leaves the masses out.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-2", "find the mistake", "reasoning", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "rd27-choose-stem-leaf",
-      "type": "mcq",
-      "stem_md": "A coach has the long-jump distances of $18$ students, in centimetres. He wants to see every distance and the shape of the data in one diagram. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
+          "text_md": "A frequency diagram"
         },
         {
           "id": "b",
@@ -833,67 +369,7 @@
         },
         {
           "id": "c",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "d",
-          "text_md": "A compound bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      },
-      "solution_md": "Only the stem-and-leaf diagram keeps every value and also shows the shape. The others lose the single values, and a time series graph is for change over time.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart", "stem-and-leaf"]
-    },
-    {
-      "ref": "x16-sl-choose",
-      "type": "mcq",
-      "stem_md": "A swimming coach has the times, in seconds, of $22$ swimmers. She wants one diagram that keeps every time and still shows how the times are spread. Which fits best?",
-      "options": [
-        {
-          "id": "a",
           "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "c",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "d",
-          "text_md": "A dual bar chart"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      },
-      "solution_md": "A **stem-and-leaf diagram** groups the times by their stems, so the spread shows, and keeps every single time as a leaf. A pie chart shows parts of a whole, and a time series graph shows change over time.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "stem-and-leaf", "representing data", "choosing a chart"]
-    },
-    {
-      "ref": "x16-ch-time-tomatoes",
-      "type": "mcq",
-      "stem_md": "A market stall records the price of $1$ kg of tomatoes every Friday for three months. It wants to show how the price changed. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A time series graph"
-        },
-        {
-          "id": "b",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "c",
-          "text_md": "A stem-and-leaf diagram"
         },
         {
           "id": "d",
@@ -901,12 +377,450 @@
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "c"
       },
-      "solution_md": "A **time series graph** shows how data changes over time. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **stem-and-leaf diagram** shows the data grouped, but you still see the actual values. Neither does the job here.",
+      "solution_md": "A **pie chart** compares the proportion of each sector with the whole amount. That is what this question needs.\n\nA **frequency diagram** shows grouped data in equal classes: the bars touch for continuous data and have equal gaps for discrete data. A **time series graph** shows how data changes over time. Neither does the job here.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "cs04-why-dual",
+      "type": "mcq",
+      "stem_md": "Class 8A and class 8B vote for a film. The teacher draws a **dual bar chart**. What is the best reason for her choice?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It shows how the votes changed over time."
+        },
+        {
+          "id": "b",
+          "text_md": "It shows every vote as one dot."
+        },
+        {
+          "id": "c",
+          "text_md": "It puts the two classes side by side for every film."
+        },
+        {
+          "id": "d",
+          "text_md": "It needs no key."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "There are two sets of data, 8A and 8B. A dual bar chart shows them side by side, so they are easy to compare. It does need a key.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "choosing charts"]
+    },
+    {
+      "ref": "cs05-why-compound",
+      "type": "mcq",
+      "stem_md": "A shop sells apples and oranges on five days. The owner wants to see each part and the total for each day. She draws a **compound bar chart**. What is the best reason for her choice?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The bars touch, because fruit is measured."
+        },
+        {
+          "id": "b",
+          "text_md": "One bar shows both parts, and its height is the total."
+        },
+        {
+          "id": "c",
+          "text_md": "It shows what share of $360^\\circ$ each fruit has."
+        },
+        {
+          "id": "d",
+          "text_md": "It keeps every value in order."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "In a compound bar chart the parts stand on top of each other. So one bar shows the parts and the total together.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "choosing charts"]
+    },
+    {
+      "ref": "cs06-why-pie",
+      "type": "mcq",
+      "stem_md": "Omar wants to show what part of his day he sleeps, learns, plays and eats. He draws a **pie chart**. What is the best reason for his choice?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The parts make one whole day."
+        },
+        {
+          "id": "b",
+          "text_md": "His day changes every week."
+        },
+        {
+          "id": "c",
+          "text_md": "He wants to compare two people."
+        },
+        {
+          "id": "d",
+          "text_md": "He measured the time."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "A pie chart shows the parts of **one whole**. Here the whole is one day of $24$ hours.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "justify", "choosing charts"]
+    },
+    {
+      "ref": "cs07-dual-more",
+      "type": "numeric",
+      "stem_md": "A dual bar chart shows the favourite sports of two classes. The bars show:\n\n**Class 8A**\n\n- Football: $9$\n- Tennis: $4$\n- Swimming: $7$\n\n**Class 8B**\n\n- Football: $6$\n- Tennis: $8$\n- Swimming: $7$\n\nHow many **more** students chose tennis in 8B than in 8A?",
+      "answer_key": {
+        "value": 4,
+        "units": ["students", "more", "more students"]
+      },
+      "solution_md": "Read the two tennis bars: $4$ for 8A and $8$ for 8B.\n\n$8 - 4 = 4$, so **$4$** more students.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "dual bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs08-dual-drinks",
+      "type": "numeric",
+      "stem_md": "A dual bar chart shows the drinks a canteen sold. The bars show:\n\n**Juice**\n\n- Monday: $12$\n- Tuesday: $15$\n- Wednesday: $9$\n\n**Water**\n\n- Monday: $8$\n- Tuesday: $17$\n- Wednesday: $14$\n\nOn Wednesday, how many **more** bottles of water than bottles of juice did it sell?",
+      "answer_key": {
+        "value": 5,
+        "units": ["bottles", "more", "more bottles"]
+      },
+      "solution_md": "Look at the two bars for Wednesday: $14$ and $9$.\n\n$14 - 9 = 5$, so **$5$** more bottles.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "dual bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs09-dual-equal",
+      "type": "numeric",
+      "stem_md": "A dual bar chart shows the books two friends read this year. The bars show:\n\n**Hussein**\n\n- Comics: $14$\n- Novels: $6$\n- Science: $10$\n\n**Rehab**\n\n- Comics: $5$\n- Novels: $13$\n- Science: $10$\n\nHow many books did Rehab read altogether?",
+      "answer_key": {
+        "value": 28,
+        "units": ["books"]
+      },
+      "solution_md": "Use the key to find the bars for Rehab, then add them: $5 + 13 + 10 = 28$.\n\nShe read **$28$** books.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "fluency", "dual bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs10-compound-total",
+      "type": "numeric",
+      "stem_md": "A compound bar chart shows the tickets a cinema sold. The bar for Friday has two parts: $34$ child tickets and $28$ adult tickets on top of them. How high is the top of the bar?",
+      "answer_key": {
+        "value": 62,
+        "units": ["tickets"]
+      },
+      "solution_md": "The second part stands on top of the first part. So the top of the bar is the total: $34 + 28 = 62$.\n\nThe top is at **$62$** tickets.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "fluency", "compound bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs11-compound-part",
+      "type": "numeric",
+      "stem_md": "A compound bar chart shows the animals on a farm. The bar for birds has a lower part for hens and an upper part for ducks. The lower part ends at $25$. The top of the bar is at $41$. How many ducks are there?",
+      "answer_key": {
+        "value": 16,
+        "units": ["ducks"]
+      },
+      "solution_md": "The upper part starts at $25$ and ends at $41$. So its size is $41 - 25 = 16$.\n\nThere are **$16$** ducks, not $41$. The $41$ is the total.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "compound bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs12-compound-days",
+      "type": "numeric",
+      "stem_md": "A compound bar chart shows the messages Aya sent and received. Friday: $18$ sent and $23$ received. Saturday: $26$ sent and $19$ received. How many **more** messages are in the Saturday bar than in the Friday bar?",
+      "answer_key": {
+        "value": 4,
+        "units": ["messages", "more", "more messages"]
+      },
+      "solution_md": "Friday: $18 + 23 = 41$. Saturday: $26 + 19 = 45$.\n\n$45 - 41 = 4$, so **$4$** more messages.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "multi-step", "compound bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs13-pie-or-compound",
+      "type": "mcq",
+      "stem_md": "A school has the numbers of students in clubs A, B and C for this year and last year. Which question is **easier** to answer from two pie charts than from a compound bar chart?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many students were in all the clubs this year?"
+        },
+        {
+          "id": "b",
+          "text_md": "How many students were in club B last year?"
+        },
+        {
+          "id": "c",
+          "text_md": "How many more students were there this year than last year?"
+        },
+        {
+          "id": "d",
+          "text_md": "What share of the students was in club A each year?"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "A pie chart shows parts of a whole, so the **share** is easy to see. It does not show the numbers. The compound bar chart has a scale, so it shows the numbers and the totals.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "comparing charts", "choosing charts"]
+    },
+    {
+      "ref": "cs14-compound-better",
+      "type": "mcq",
+      "stem_md": "Two towns count their cars and buses. You want to compare the **total** number of vehicles in the two towns. Why is a compound bar chart better than two pie charts?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Pie charts cannot show cars."
+        },
+        {
+          "id": "b",
+          "text_md": "A compound bar chart has more colours."
+        },
+        {
+          "id": "c",
+          "text_md": "The heights of the bars show the totals. Pie charts do not."
+        },
+        {
+          "id": "d",
+          "text_md": "The bars show the shares in degrees."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Every pie chart is a full circle, for a small town and for a big town. So it does not show the total. In a compound bar chart, the top of each bar is the total.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "comparing charts", "choosing charts"]
+    },
+    {
+      "ref": "cs15-pie-hides",
+      "type": "mcq",
+      "stem_md": "Two pie charts show the pets in two schools. In both of them, half of the circle is for cats. What do you know?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both schools have the same number of cats."
+        },
+        {
+          "id": "b",
+          "text_md": "In both schools, half of the pets are cats."
+        },
+        {
+          "id": "c",
+          "text_md": "The first school has more cats."
+        },
+        {
+          "id": "d",
+          "text_md": "Both schools have the same number of pets."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "A pie chart shows the share, not the number. Half of a small school is fewer cats than half of a big school.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "reasoning", "pie charts", "choosing charts"]
+    },
+    {
+      "ref": "rd09-line-for-categories",
+      "type": "mcq",
+      "stem_md": "Nadia draws a line graph of her class's favourite colours, with red, blue, green and yellow along the bottom. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The line graph is right, because the highest point shows the most popular colour."
+        },
+        {
+          "id": "b",
+          "text_md": "The colours have no order, so the lines between the points mean nothing; a bar chart is better."
+        },
+        {
+          "id": "c",
+          "text_md": "The line graph is right if she joins the points with straight lines."
+        },
+        {
+          "id": "d",
+          "text_md": "She should draw a frequency diagram with the bars touching."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Colours are categorical: there is nothing halfway between red and blue, so a line joining them shows nothing. A bar chart, or a pie chart, fits categorical data. A frequency diagram is for grouped data in equal classes, not for colours, so (d) is wrong too.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "reasoning", "representing data", "choosing a chart"]
+    },
+    {
+      "ref": "cs16-mistake-touch",
+      "type": "mcq",
+      "stem_md": "Ziad draws a bar chart of favourite fruits. His bars touch each other. What should he change?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Leave a gap between the bars, because the fruits are names."
+        },
+        {
+          "id": "b",
+          "text_md": "Draw the bars in order of height."
+        },
+        {
+          "id": "c",
+          "text_md": "Join the tops of the bars with a line."
+        },
+        {
+          "id": "d",
+          "text_md": "Make the tallest bar wider."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The fruits are categories. There is nothing between \"apple\" and \"banana\", so there are gaps between the bars, and all the bars have the same width.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs17-mistake-key",
+      "type": "mcq",
+      "stem_md": "Hana draws a dual bar chart of the goals of two teams. She uses two colours. Her friend cannot read the chart. What is most likely missing?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A line that joins the bars"
+        },
+        {
+          "id": "b",
+          "text_md": "A third colour"
+        },
+        {
+          "id": "c",
+          "text_md": "The angles of the bars"
+        },
+        {
+          "id": "d",
+          "text_md": "A key that says which colour is which team"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Two colours need a **key**. Without it, nobody knows which bars belong to which team.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "dual bar charts", "choosing charts"]
+    },
+    {
+      "ref": "cs18-comment-lunch",
+      "type": "mcq",
+      "stem_md": "A dual bar chart shows the lunches in a school. The bars show:\n\n**Summer**\n\n- Rice: $20$\n- Pasta: $14$\n- Soup: $6$\n\n**Winter**\n\n- Rice: $11$\n- Pasta: $14$\n- Soup: $15$\n\nWhich comment is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Pasta is more popular in winter than in summer."
+        },
+        {
+          "id": "b",
+          "text_md": "Rice is the least popular lunch in summer."
+        },
+        {
+          "id": "c",
+          "text_md": "Soup is more popular in winter than in summer."
+        },
+        {
+          "id": "d",
+          "text_md": "More lunches were sold in winter."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Soup: $6$ in summer and $15$ in winter. Pasta is $14$ both times. Rice has the tallest summer bar. The totals are $40$ and $40$, so they are equal.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comments", "choosing charts"]
+    },
+    {
+      "ref": "cs19-comment-pie",
+      "type": "mcq",
+      "stem_md": "A pie chart shows how a class of $36$ students comes to school. The angles are: bus $180^\\circ$, walk $90^\\circ$, car $90^\\circ$. Which comment is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "More students walk than come by car."
+        },
+        {
+          "id": "b",
+          "text_md": "Half of the class comes by bus."
+        },
+        {
+          "id": "c",
+          "text_md": "$180$ students come by bus."
+        },
+        {
+          "id": "d",
+          "text_md": "A third of the class walks."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$180^\\circ$ is half of $360^\\circ$, so half of the class comes by bus. Walk and car have the same angle, a quarter each.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comments", "choosing charts"]
+    },
+    {
+      "ref": "cs20-comment-compound",
+      "type": "mcq",
+      "stem_md": "A compound bar chart shows the medals of two schools. School A: $5$ gold and $9$ silver. School B: $8$ gold and $6$ silver. Which comment is right?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both schools have the same total, but school B has more gold."
+        },
+        {
+          "id": "b",
+          "text_md": "School A has more medals than school B."
+        },
+        {
+          "id": "c",
+          "text_md": "School B has more medals than school A."
+        },
+        {
+          "id": "d",
+          "text_md": "Both schools have the same number of gold medals."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "School A: $5 + 9 = 14$. School B: $8 + 6 = 14$. The bars have the same height, but the gold part is bigger for school B.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "reasoning", "comments", "choosing charts"]
     },
     {
       "ref": "x16-ch-dual-trips",
@@ -969,36 +883,6 @@
       "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
     },
     {
-      "ref": "x16-ch-scatter-cars",
-      "type": "mcq",
-      "stem_md": "A shop has the age and the price of $15$ used bicycles. The owner wants to see whether older bicycles tend to cost less. Which fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "A pie chart"
-        },
-        {
-          "id": "b",
-          "text_md": "A compound bar chart"
-        },
-        {
-          "id": "c",
-          "text_md": "A stem-and-leaf diagram"
-        },
-        {
-          "id": "d",
-          "text_md": "A scatter graph"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      },
-      "solution_md": "A **scatter graph** compares two sets of data about the same people or things, one point each. That is what this question needs.\n\nA **pie chart** compares the proportion of each sector with the whole amount. A **compound bar chart** combines two or more quantities in one bar, so you see each amount and the total. Neither does the job here.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "representing data", "choosing a chart"]
-    },
-    {
       "ref": "x16-ch-pie-houses",
       "type": "mcq",
       "stem_md": "A school wants to show what proportion of all its students are in each of its four houses. Which fits best?",
@@ -1030,103 +914,127 @@
     }
   ],
   "quiz": {
-    "title": "Choosing a chart: quiz",
+    "title": "Choosing a chart: comparing and sharing: quiz",
     "questions": [
       {
-        "ref": "rd01-type-time",
+        "ref": "cs01-bar-pets",
         "slot": 1
       },
       {
-        "ref": "rd02-type-siblings",
+        "ref": "cs02-bar-trees",
         "slot": 1
       },
       {
-        "ref": "rd50-type-car-colour",
+        "ref": "cs03-bar-shoes",
         "slot": 1
-      },
-      {
-        "ref": "rd03-chart-over-time",
-        "slot": 2
-      },
-      {
-        "ref": "ch01-time-battery",
-        "slot": 2
-      },
-      {
-        "ref": "ch02-time-followers",
-        "slot": 2
-      },
-      {
-        "ref": "rd04-parts-of-whole",
-        "slot": 3
-      },
-      {
-        "ref": "ch03-pie-storage",
-        "slot": 3
-      },
-      {
-        "ref": "ch04-pie-votes",
-        "slot": 3
       },
       {
         "ref": "ch05-dual-matches",
-        "slot": 4
+        "slot": 2
       },
       {
         "ref": "ch06-dual-years",
-        "slot": 4
+        "slot": 2
       },
       {
         "ref": "ch07-dual-sports",
-        "slot": 4
+        "slot": 2
       },
       {
         "ref": "ch08-compound-cafe",
-        "slot": 5
+        "slot": 3
       },
       {
         "ref": "ch09-compound-data",
-        "slot": 5
+        "slot": 3
       },
       {
         "ref": "ch10-compound-points",
+        "slot": 3
+      },
+      {
+        "ref": "rd04-parts-of-whole",
+        "slot": 4
+      },
+      {
+        "ref": "ch03-pie-storage",
+        "slot": 4
+      },
+      {
+        "ref": "ch04-pie-votes",
+        "slot": 4
+      },
+      {
+        "ref": "cs04-why-dual",
         "slot": 5
       },
       {
-        "ref": "ch11-scatter-sleep",
+        "ref": "cs05-why-compound",
+        "slot": 5
+      },
+      {
+        "ref": "cs06-why-pie",
+        "slot": 5
+      },
+      {
+        "ref": "cs07-dual-more",
         "slot": 6
       },
       {
-        "ref": "ch12-scatter-armspan",
+        "ref": "cs08-dual-drinks",
         "slot": 6
       },
       {
-        "ref": "ch13-scatter-phones",
+        "ref": "cs09-dual-equal",
         "slot": 6
       },
       {
-        "ref": "rd07-frequency-diagram",
+        "ref": "cs10-compound-total",
         "slot": 7
       },
       {
-        "ref": "rd11-stem-leaf-why",
+        "ref": "cs11-compound-part",
         "slot": 7
       },
       {
-        "ref": "ch16-group-bags",
+        "ref": "cs12-compound-days",
         "slot": 7
+      },
+      {
+        "ref": "cs13-pie-or-compound",
+        "slot": 8
+      },
+      {
+        "ref": "cs14-compound-better",
+        "slot": 8
+      },
+      {
+        "ref": "cs15-pie-hides",
+        "slot": 8
       },
       {
         "ref": "rd09-line-for-categories",
-        "slot": 8
+        "slot": 9
       },
       {
-        "ref": "ch17-mistake-pie-time",
-        "slot": 8
+        "ref": "cs16-mistake-touch",
+        "slot": 9
       },
       {
-        "ref": "ch18-mistake-bar-link",
-        "slot": 8
+        "ref": "cs17-mistake-key",
+        "slot": 9
+      },
+      {
+        "ref": "cs18-comment-lunch",
+        "slot": 10
+      },
+      {
+        "ref": "cs19-comment-pie",
+        "slot": 10
+      },
+      {
+        "ref": "cs20-comment-compound",
+        "slot": 10
       }
     ]
   }

@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Choosing a chart: change, links and groups lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+      .act .light {
+        min-height: 120px;
+        font-size: 28px;
+        text-align: center;
+      }
+      .act .light.go {
+        background: var(--success);
+        border-color: var(--success);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Change, links and groups<small>Learner 8, Chapter 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Fix the slides</h1>
+      <p class="intro">
+        Assembly is tomorrow, and the slides need better charts. Start with the question, then pick
+        the tool that answers it.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="grow" aria-selected="true">
+          <span class="n">Slide 1</span>Bean
+        </button>
+        <button class="tab" role="tab" data-tab="dots" aria-selected="false">
+          <span class="n">Slide 2</span>Jump
+        </button>
+        <button class="tab" role="tab" data-tab="leaves" aria-selected="false">
+          <span class="n">Slide 3</span>Scores
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Be fast
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The chart on the slide"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="grow"><h2>When did it grow the fastest?</h2></div>
+          <div data-panel="dots" hidden><h2>Do taller students jump further?</h2></div>
+          <div data-panel="leaves" hidden><h2>Show every single score</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Your own data, three tools</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Time series graph</b><span class="f">How something changes over time</span></li>
+          <li><b>Scatter graph</b><span class="f">Do two measurements go together?</span></li>
+          <li>
+            <b>Frequency diagram</b><span class="f">Continuous data in groups; the bars touch</span>
+          </li>
+          <li>
+            <b>Stem-and-leaf diagram</b><span class="f">Every value, in order, with a key</span>
+          </li>
+          <li><b>Venn diagram</b><span class="f">Who belongs where, sorted with circles</span></li>
+          <li><b>Justify</b><span class="f">Give a reason for your choice</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story hussein rehab omar -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          bean: { cm: [1, 4, 6, 12, 15], max: 16, fastest: 2 },
+          jumps: [
+            { n: 'Omar', h: 140, j: 150 },
+            { n: 'Rehab', h: 150, j: 170 },
+            { n: 'Hussein', h: 155, j: 165 },
+            { n: 'Aya', h: 160, j: 190 },
+            { n: 'Ziad', h: 170, j: 200 },
+          ],
+          scores: [23, 8, 31, 27, 15, 35, 23, 12],
+          practice: {
+            tools: [
+              { q: 'How did the number of visitors change over ten weeks?', ans: 'time' },
+              { q: 'Do longer films cost more to make?', ans: 'scatter' },
+              { q: 'The masses of 50 fish, in equal classes: how are they spread?', ans: 'freq' },
+              { q: 'Show the 15 scores so that we can read every one.', ans: 'stem' },
+            ],
+            shop: { sold: [12, 20, 26, 15, 18], fall: 11 },
+            hidden: { freq: [2, 5, 4], pick: 1 },
+            venn: [
+              { n: 'Hussein', f: 1, p: 0 },
+              { n: 'Rehab', f: 0, p: 1 },
+              { n: 'Omar', f: 1, p: 1 },
+              { n: 'Aya', f: 0, p: 0 },
+            ],
+          },
+          free: { tries: 8 },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        function steps(list) {
+          return list.slice(1).map(function (v, i) {
+            return v - list[i];
+          });
+        }
+        function top(list) {
+          return list.indexOf(Math.max.apply(null, list));
+        }
+        var B = DATA.bean;
+        var P = DATA.practice;
+        var STEMS = [0, 1, 2, 3];
+        var ok = [
+          top(steps(B.cm)) === B.fastest,
+          -Math.min.apply(null, steps(P.shop.sold)) === P.shop.fall,
+          DATA.scores.every(function (v) {
+            return STEMS.indexOf(Math.floor(v / 10)) >= 0;
+          }),
+          DATA.jumps.every(function (d) {
+            return d.h % 5 === 0 && d.j % 5 === 0;
+          }),
+          P.venn.length === 4,
+        ];
+        if (!Kit.check('Change, links and groups lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['grow', 'dots', 'leaves'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'grow', pi: 0, done: {}, kept: {}, cur: null };
+        var timer = 0;
+        var svg = $('scene');
+        /* The reward: the bean plant gets one more pair of leaves for every finished task. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h =
+            '<path d="M36 70 l5 18 h18 l5 -18 Z" fill="#c8703a" stroke="#0f2542" stroke-width="1.5"/>';
+          if (done)
+            h += '<path d="M50 70 V' + (68 - done * 7) + '" stroke="#3e8e41" stroke-width="3"/>';
+          for (var i = 1; i <= done; i += 1) {
+            var y = 71 - i * 7;
+            h +=
+              '<path d="M50 ' +
+              y +
+              ' q8 -9 17 -3 q-7 8 -17 3 Z M50 ' +
+              y +
+              ' q-8 -9 -17 -3 q7 8 17 3 Z" fill="#5dae5b" stroke="#0f2542" stroke-width="1"/>';
+          }
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The slides are perfect!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        /** Axes with even steps: o.x, y, w, h, the ends x0, x1, y0, y1, the numbers xt, yt, the names. */
+        function axes(o) {
+          function X(v) {
+            return o.x + ((v - o.x0) / (o.x1 - o.x0)) * o.w;
+          }
+          function Y(v) {
+            return o.y - ((v - o.y0) / (o.y1 - o.y0)) * o.h;
+          }
+          var h = '';
+          o.yt.forEach(function (v) {
+            h +=
+              path('M' + o.x + ' ' + Y(v) + ' h' + o.w, '#dce2ea', 1) +
+              text(o.x - 6, Y(v) + 4.5, v, {
+                anchor: 'end',
+                fam: 'Inter',
+                size: 12,
+                fill: '#51607a',
+              });
+          });
+          o.xt.forEach(function (v) {
+            h +=
+              path('M' + X(v) + ' ' + o.y + ' v5', INK, 1.5) +
+              text(X(v), o.y + 19, v, { size: 13 });
+          });
+          h += path('M' + o.x + ' ' + (o.y - o.h - 6) + ' V' + o.y + ' h' + (o.w + 6), INK, 1.8);
+          h += text(o.x + o.w / 2, o.y + 37, o.across, { fam: 'Inter', size: 13 });
+          h +=
+            '<g transform="translate(' +
+            (o.x - 34) +
+            ' ' +
+            (o.y - o.h / 2) +
+            ') rotate(-90)">' +
+            text(0, 0, o.up, { fam: 'Inter', size: 13 }) +
+            '</g>';
+          if (o.title) h += text(o.x + o.w / 2, o.y - o.h - 14, o.title, { size: 15 });
+          return { X: X, Y: Y, html: h };
+        }
+        /** An axis that does not start at zero carries the zigzag break. */
+        function zigzag(x, y) {
+          return (
+            path('M' + (x + 4) + ' ' + y + ' l3 -6 l4 12 l3 -6', INK, 1.6) +
+            path('M' + x + ' ' + (y - 4) + ' l-6 -3 l12 -4 l-6 -3', INK, 1.6)
+          );
+        }
+        function range(a, b, step) {
+          var out = [];
+          for (var v = a; v <= b; v += step) out.push(v);
+          return out;
+        }
+        /** A stem-and-leaf diagram from its rows of leaves; rh is the height of a row. */
+        function stemLeaf(x, y, stems, rows, rh) {
+          var step = rh || 38;
+          var size = Math.min(21, step * 0.8);
+          var h = '';
+          stems.forEach(function (st, r) {
+            var yy = y + r * step;
+            h += text(x, yy, st, { size: size });
+            rows[r].forEach(function (l, c) {
+              h += text(x + 34 + c * 25, yy, l, { size: size, fill: '#1c6fb7' });
+            });
+          });
+          return (
+            h +
+            path(
+              'M' + (x + 15) + ' ' + (y - 20) + ' V' + (y + (stems.length - 1) * step + 8),
+              INK,
+              2,
+            )
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /* ================= Slide 1: the bean plant ================= */
+        var G = { x: 48, y: 236, w: 296, h: 190, x0: 0.5, x1: 5.5, y0: 0, y1: B.max };
+        G.xt = range(1, 5, 1);
+        G.yt = range(0, B.max, 2);
+        G.across = 'Week';
+        G.up = 'Height (cm)';
+        G.title = 'Our bean plant';
+        function drawGrow() {
+          var st = S.cur;
+          var a = axes(G);
+          var h = a.html;
+          var grew = steps(B.cm);
+          for (var i = 0; i < 4 && st.right; i += 1) {
+            var gold = st.finished && i === B.fastest;
+            h += path(
+              'M' + a.X(i + 1) + ' ' + a.Y(st.v[i]) + ' L' + a.X(i + 2) + ' ' + a.Y(st.v[i + 1]),
+              gold ? '#c9a35b' : '#1c6fb7',
+              gold ? 7 : 3.5,
+            );
+            if (st.finished)
+              h += text(
+                a.X(i + 1.5) - 13,
+                (a.Y(st.v[i]) + a.Y(st.v[i + 1])) / 2 - 8,
+                '+' + grew[i],
+                {
+                  size: gold ? 20 : 15,
+                  fill: gold ? '#8a6a24' : '#51607a',
+                },
+              );
+            else
+              h +=
+                '<g' +
+                Kit.piece('piece', i, 'The line from week ' + (i + 1) + ' to week ' + (i + 2)) +
+                '><rect x="' +
+                (a.X(i + 1) + 3) +
+                '" y="' +
+                (a.Y(Math.max(st.v[i], st.v[i + 1])) - 20) +
+                '" width="' +
+                (a.X(2) - a.X(1) - 6) +
+                '" height="' +
+                (Math.abs(a.Y(st.v[i]) - a.Y(st.v[i + 1])) + 40) +
+                '" rx="8" class="ring" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
+          }
+          st.v.forEach(function (v, i) {
+            if (st.right) h += dot(a.X(i + 1), a.Y(v), 6, '#1c6fb7');
+            else
+              h +=
+                '<g' +
+                Kit.piece(
+                  'bean',
+                  i,
+                  'Week ' + (i + 1) + ': ' + v + ' cm. Drag it, or tap to add 1 cm.',
+                ) +
+                '><rect x="' +
+                (a.X(i + 1) - 26) +
+                '" y="' +
+                (a.Y(v) - 26) +
+                '" width="52" height="52" fill="transparent"/>' +
+                dot(a.X(i + 1), a.Y(v), 10, v === B.cm[i] ? '#9bd0a0' : '#f0d48f') +
+                '</g>';
+          });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Week 3 to week 4: +' + grew[B.fastest] + ' cm' }
+              : st.right
+                ? 'Tap the steepest line'
+                : 'Heights: ' + B.cm.join(', ') + ' cm',
+          );
+          $('hintline').textContent = st.right
+            ? 'The points are joined, because the plant grows in between too.'
+            : 'Weeks 1 to 5. Drag each dot up to its height.';
+        }
+        function setBean(i, v, drop) {
+          var st = S.cur;
+          if (st.right) return;
+          st.v[i] = Math.max(0, Math.min(B.max, Math.round(v)));
+          if (drop) {
+            if (String(st.v) === String(B.cm)) {
+              st.right = true;
+              feedback(
+                'All five points are right. Now they are joined, in the order of the weeks.',
+                'good',
+              );
+              say('rehab', 'happy', 'Now we can see it grow! Which line is the steepest?');
+            } else if (st.v[i] === B.cm[i])
+              feedback('Week ' + (i + 1) + ': ' + B.cm[i] + ' cm. Right.', 'good');
+            else
+              feedback(
+                'Week ' +
+                  (i + 1) +
+                  ' should be at ' +
+                  B.cm[i] +
+                  ' cm. Now it is at ' +
+                  st.v[i] +
+                  ' cm.',
+                '',
+              );
+          }
+          drawGrow();
+        }
+        function steepest(i) {
+          var st = S.cur;
+          var g = steps(B.cm);
+          if (st.finished) return;
+          if (i !== B.fastest) {
+            feedback(
+              'There it grew ' + g[i] + ' cm. Another line is steeper, so it grew more there.',
+              'bad',
+            );
+            return;
+          }
+          st.finished = true;
+          markDone();
+          feedback(
+            'Yes: ' +
+              B.cm[3] +
+              ' − ' +
+              B.cm[2] +
+              ' = ' +
+              g[i] +
+              ' cm. The steepest line is the biggest change.',
+            'good',
+          );
+          say('rehab', 'happy', 'A time series graph! My pie chart could not show that.');
+          nextStep('dots');
+          drawGrow();
+        }
+
+        /* ================= Slide 2: one dot for each student ================= */
+        var J = { x: 56, y: 236, w: 286, h: 186, x0: 135, x1: 175, y0: 140, y1: 205 };
+        J.xt = range(140, 170, 10);
+        J.yt = range(150, 200, 10);
+        J.across = 'Height (cm)';
+        J.up = 'Long jump (cm)';
+        function drawDots(at) {
+          var st = S.cur;
+          var a = axes(J);
+          var h = a.html + zigzag(J.x, J.y);
+          DATA.jumps.slice(0, st.i).forEach(function (d) {
+            h +=
+              dot(a.X(d.h), a.Y(d.j), 7, '#3e86bd') +
+              text(a.X(d.h), a.Y(d.j) - 12, d.n, { size: 13 });
+          });
+          var d = DATA.jumps[st.i];
+          if (d) {
+            var p = at || st.p;
+            h +=
+              path(
+                'M' + J.x + ' ' + a.Y(p.j) + ' H' + a.X(p.h) + ' V' + J.y,
+                '#c9a35b',
+                2,
+                ' stroke-dasharray="5 4"',
+              ) +
+              '<g' +
+              Kit.piece(
+                'dot',
+                'dot',
+                'The dot for ' + d.n + ' at ' + p.h + ' and ' + p.j + '. Drag it.',
+              ) +
+              '><rect x="' +
+              (a.X(p.h) - 27) +
+              '" y="' +
+              (a.Y(p.j) - 27) +
+              '" width="54" height="54" fill="transparent"/>' +
+              dot(a.X(p.h), a.Y(p.j), 11, '#f0d48f') +
+              '</g>';
+          } else if (st.finished)
+            h += path(
+              'M' +
+                a.X(150) +
+                ' ' +
+                a.Y(150) +
+                ' L' +
+                a.X(174) +
+                ' ' +
+                a.Y(186) +
+                ' m-13 1 l13 -1 l-3 13',
+              '#0e7a5b',
+              4,
+            );
+          paint(h);
+          Kit.show(
+            $('eq'),
+            d
+              ? d.n + ': ' + d.h + ' tall, jump ' + d.j
+              : { cls: 'rel-ok', t: '5 students, 5 dots' },
+          );
+          $('hintline').textContent = d
+            ? 'Now the dot is at ' + (at || st.p).h + ' and ' + (at || st.p).j + '.'
+            : 'The dots are not joined: each one is a different student.';
+        }
+        function near(p) {
+          return {
+            h: Math.max(140, Math.min(170, Math.round((135 + ((p.x - J.x) / J.w) * 40) / 5) * 5)),
+            j: Math.max(145, Math.min(200, Math.round((140 + ((J.y - p.y) / J.h) * 65) / 5) * 5)),
+          };
+        }
+        function putDot() {
+          var st = S.cur;
+          var d = DATA.jumps[st.i];
+          if (!d) return;
+          if (st.p.h !== d.h || st.p.j !== d.j) {
+            feedback(
+              st.p.h !== d.h
+                ? 'Height first: go across to ' + d.h + '. Then go up to ' + d.j + '.'
+                : 'The height is right. Now go up to ' + d.j + ' on the long jump line.',
+              'bad',
+            );
+            return;
+          }
+          st.i += 1;
+          st.p = { h: 155, j: 145 };
+          feedback(d.n + ' has a dot: across ' + d.h + ', up ' + d.j + '.', 'good');
+          drawDots();
+          dotsAct();
+        }
+        function dotsAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (st.finished) return nextStep('leaves');
+          if (DATA.jumps[st.i]) {
+            act.appendChild(button('Put the dot here', 'primary wide', putDot));
+            return undefined;
+          }
+          say('omar', 'think', 'Look from left to right. What do the dots do?');
+          act.appendChild(Kit.make('p', {}, ['Which comment is right?']));
+          act.appendChild(
+            chips(
+              'Your comment',
+              [
+                ['always', 'Taller students always jump further'],
+                ['mostly', 'Taller students mostly jump further'],
+                ['no', 'Height and jump do not go together'],
+              ],
+              comment,
+            ),
+          );
+          return undefined;
+        }
+        function comment(c) {
+          if (c !== 'mostly')
+            return feedback(
+              c === 'always'
+                ? 'Not always! Hussein is taller than Rehab, but he jumps 165 and she jumps 170.'
+                : 'Look again from left to right. Most of the dots go up.',
+              'bad',
+            );
+          S.cur.finished = true;
+          markDone();
+          feedback(
+            'Yes. The dots mostly go up. A scatter graph shows if two measurements go together.',
+            'good',
+          );
+          say('omar', 'happy', 'One dot for each student, and no lines between them.');
+          drawDots();
+          return nextStep('leaves');
+        }
+
+        /* ================= Slide 3: every score ================= */
+        function leavesOf(list, sorted) {
+          return STEMS.map(function (s) {
+            var l = list
+              .filter(function (v) {
+                return Math.floor(v / 10) === s;
+              })
+              .map(function (v) {
+                return v % 10;
+              });
+            return sorted
+              ? l.sort(function (p, q) {
+                  return p - q;
+                })
+              : l;
+          });
+        }
+        function drawLeaves(at) {
+          var st = S.cur;
+          var v = DATA.scores[st.i];
+          var h = stemLeaf(96, 103, STEMS, leavesOf(DATA.scores.slice(0, st.i), st.sorted), 51);
+          h += text(50, 103, 'stem', { fam: 'Inter', size: 13, fill: '#51607a' });
+          h += text(320, 103, 'leaf', { fam: 'Inter', size: 13, fill: '#1c6fb7' });
+          if (v !== undefined) {
+            STEMS.forEach(function (s, r) {
+              h +=
+                '<g' +
+                Kit.piece('row', r, 'Stem ' + s + '. Tap to hang the leaf here.') +
+                '><rect class="ring" x="74" y="' +
+                (70 + r * 51) +
+                '" width="220" height="51" rx="8" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
+            });
+            var p = at || [180, 36];
+            h +=
+              '<g' +
+              Kit.piece('card', 'card', 'The score ' + v + '. Drag it to its stem.') +
+              '><rect x="' +
+              (p[0] - 34) +
+              '" y="' +
+              (p[1] - 29) +
+              '" width="68" height="54" fill="transparent"/><rect class="ring" x="' +
+              (p[0] - 27) +
+              '" y="' +
+              (p[1] - 21) +
+              '" width="54" height="38" rx="6" fill="#f0d48f" stroke="#0f2542" stroke-width="1.5"/>' +
+              text(p[0], p[1] + 5, v, { size: 20 }) +
+              '</g>';
+          } else if (st.key)
+            h +=
+              '<rect x="80" y="268" width="200" height="28" rx="8" fill="#fbf4e6" stroke="#8a6a24"/>' +
+              text(180, 287, 'Key: 2 | 7 means 27 marks', { size: 15 });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            v !== undefined
+              ? 'Score ' + (st.i + 1) + ' of ' + DATA.scores.length + ': ' + v
+              : {
+                  cls: 'rel-ok',
+                  t: st.sorted ? 'In order, smallest leaf first' : 'All 8 scores are in',
+                },
+          );
+          $('hintline').textContent =
+            v !== undefined
+              ? 'The tens are the stem, the units are the leaf. Drag the card, or tap a stem.'
+              : 'We can still read every score.';
+        }
+        function hang(r) {
+          var st = S.cur;
+          var v = DATA.scores[st.i];
+          if (v === undefined) return;
+          var s = Math.floor(v / 10);
+          if (r !== s) {
+            feedback(
+              v < 10
+                ? v + ' has no tens, so its stem is 0.'
+                : v + ' is ' + s + ' tens and ' + (v % 10) + ' units. The stem is the tens.',
+              'bad',
+            );
+            drawLeaves();
+            return;
+          }
+          st.i += 1;
+          feedback(v + ': stem ' + s + ', leaf ' + (v % 10) + '.', 'good');
+          drawLeaves();
+          if (DATA.scores[st.i] === undefined) leavesAct();
+        }
+        function leavesAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (st.finished) return nextStep('practice');
+          if (DATA.scores[st.i] !== undefined) return undefined;
+          if (!st.sorted) {
+            say('hussein', 'think', 'The leaves are not in order yet. Look at stem 2: 3, 7, 3.');
+            act.appendChild(
+              button('Put the leaves in order', 'primary wide', function () {
+                st.sorted = true;
+                feedback('Smallest first: 3, 3, 7.', 'good');
+                drawLeaves();
+                leavesAct();
+              }),
+            );
+            return undefined;
+          }
+          say('hussein', 'think', 'Something is still missing. What does 2 | 7 mean?');
+          act.appendChild(
+            chips(
+              'The key',
+              [
+                ['9', '2 | 7 means 9 marks'],
+                ['27', '2 | 7 means 27 marks'],
+                ['72', '2 | 7 means 72 marks'],
+              ],
+              function (k) {
+                if (k !== '27')
+                  return feedback('The stem 2 is two tens, and the leaf 7 is seven units.', 'bad');
+                st.key = true;
+                st.finished = true;
+                markDone();
+                feedback('Yes. Now everybody can read the diagram. It always needs a key.', 'good');
+                say('hussein', 'happy', 'Every score is there, and we can see the shape too.');
+                drawLeaves();
+                return nextStep('practice');
+              },
+            ),
+          );
+          return undefined;
+        }
+
+        /* ================= Practice ================= */
+        var TOOLS = [
+          ['time', 'Time series graph'],
+          ['scatter', 'Scatter graph'],
+          ['freq', 'Frequency diagram'],
+          ['stem', 'Stem-and-leaf diagram'],
+        ];
+        var JOB = {
+          time: 'change over time',
+          scatter: 'two measurements together',
+          freq: 'continuous data in groups',
+          stem: 'every single value',
+        };
+        var ICON = {
+          time: path('M0 0 V60 H90 M8 50 L30 40 L54 16 L82 8', '#1c6fb7', 3),
+          scatter:
+            path('M0 0 V60 H90', INK, 2) +
+            dot(16, 48, 5, '#c8504f') +
+            dot(34, 34, 5, '#c8504f') +
+            dot(50, 38, 5, '#c8504f') +
+            dot(70, 14, 5, '#c8504f'),
+          freq:
+            path('M0 0 V60 H90', INK, 2) +
+            '<path d="M4 60 V38 H24 V12 H44 V24 H64 V46 H84 V60 M24 60 V38 M44 60 V24 M64 60 V46" fill="#bbd9f0" stroke="#0f2542" stroke-width="1.5"/>',
+          stem:
+            path('M24 0 V60', INK, 2) +
+            text(12, 22, '1', {}) +
+            text(12, 48, '2', {}) +
+            text(40, 22, '4 8', {}) +
+            text(47, 48, '1 5 9', {}),
+        };
+        var W5 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'];
+        var CIRC = { f: [135, 150, 88], p: [225, 150, 88] };
+        var SPOT = { 10: [92, 150], '01': [268, 150], 11: [180, 150], '00': [58, 262] };
+        function vennAt(p) {
+          function inside(c) {
+            return Math.pow(p.x - c[0], 2) + Math.pow(p.y - c[1], 2) < c[2] * c[2] ? '1' : '0';
+          }
+          return inside(CIRC.f) + inside(CIRC.p);
+        }
+        function label(x, y, name, w, col) {
+          return (
+            '<rect class="ring" x="' +
+            (x - w / 2) +
+            '" y="' +
+            (y - 16) +
+            '" width="' +
+            w +
+            '" height="32" rx="16" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>' +
+            text(x, y + 5, name, { size: 15 })
+          );
+        }
+        function drawVenn(at) {
+          var st = S.cur;
+          var h =
+            '<rect x="10" y="34" width="340" height="256" rx="12" fill="#f5f7fa" stroke="#0f2542"/>' +
+            '<circle cx="135" cy="150" r="88" fill="#7fb3dc" fill-opacity="0.35" stroke="#0f2542" stroke-width="1.5"/><circle cx="225" cy="150" r="88" fill="#f0c96a" fill-opacity="0.35" stroke="#0f2542" stroke-width="1.5"/>' +
+            text(86, 56, 'football', { size: 15, fill: '#1c6fb7' }) +
+            text(276, 56, 'padel', { size: 15, fill: '#8a6a24' });
+          P.venn.slice(0, st.q).forEach(function (k) {
+            var s = SPOT[String(k.f) + k.p];
+            h += label(s[0], s[1], k.n, 72, '#ffffff');
+          });
+          var k = P.venn[st.q];
+          if (k) {
+            var p = at || [180, 18];
+            Object.keys(SPOT).forEach(function (z) {
+              h +=
+                '<g' +
+                Kit.piece('zone', z, ZONE[z] + '. Tap to choose it.') +
+                '><circle class="ring" cx="' +
+                SPOT[z][0] +
+                '" cy="' +
+                SPOT[z][1] +
+                '" r="27" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
+            });
+            h +=
+              '<g' +
+              Kit.piece('kid', 'kid', k.n + '. Drag the name.') +
+              '>' +
+              '<rect x="' +
+              (p[0] - 44) +
+              '" y="' +
+              (p[1] - 27) +
+              '" width="88" height="54" fill="transparent"/>' +
+              label(p[0], p[1], k.n, 78, '#f0d48f') +
+              '</g>';
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            k
+              ? k.n + ': ' + ZONE[String(k.f) + k.p].toLowerCase()
+              : { cls: 'rel-ok', t: 'Everybody has a place' },
+          );
+          $('hintline').textContent = k ? 'Drag the name to its place, or tap a place.' : '';
+        }
+        var ZONE = {
+          10: 'Only football',
+          '01': 'Only padel',
+          11: 'Football and padel',
+          '00': 'Not football, not padel',
+        };
+        function putKid(z) {
+          var st = S.cur;
+          var k = P.venn[st.q];
+          if (!k) return;
+          if (z !== String(k.f) + k.p) {
+            feedback(
+              (z === '11'
+                ? 'The middle is for students who play both.'
+                : z === '00'
+                  ? 'Outside the circles is for students who play neither.'
+                  : 'That place says: ' + ZONE[z].toLowerCase() + '.') +
+                ' Read the line above again.',
+              'bad',
+            );
+            drawVenn();
+            return;
+          }
+          st.q += 1;
+          feedback(k.n + ' is in the right place.', 'good');
+          drawVenn();
+          if (st.q === P.venn.length) finishPractice();
+        }
+        var CHALLENGE = [
+          {
+            goal: 'Four questions. Pick the tool that answers each one.',
+            hello: ['rehab', 'think', 'Start with the question. Which tool answers it?'],
+            draw: function (st) {
+              var h = '';
+              TOOLS.forEach(function (t, i) {
+                var x = 20 + (i % 2) * 165;
+                var y = 30 + Math.floor(i / 2) * 128;
+                var used = P.tools.slice(0, st.q).some(function (q) {
+                  return q.ans === t[0];
+                });
+                h +=
+                  '<rect x="' +
+                  x +
+                  '" y="' +
+                  y +
+                  '" width="155" height="112" rx="12" fill="' +
+                  (used ? '#e3f6ef' : '#f5f7fa') +
+                  '" stroke="#dce2ea"/><g transform="translate(' +
+                  (x + 34) +
+                  ' ' +
+                  (y + 14) +
+                  ')">' +
+                  ICON[t[0]] +
+                  '</g>' +
+                  text(x + 77, y + 100, used ? JOB[t[0]] : t[1], { size: 13 });
+              });
+              return h;
+            },
+            hint: 'Time? Two measurements? Groups? Or every value?',
+          },
+          {
+            goal: 'Find the biggest change, up or down.',
+            hello: [
+              'omar',
+              'calm',
+              'A shop counts its ice creams each day. What was the greatest FALL from one day to the next?',
+            ],
+            draw: function (st) {
+              var a = axes({
+                x: 48,
+                y: 236,
+                w: 296,
+                h: 186,
+                x0: -0.4,
+                x1: 4.4,
+                y0: 0,
+                y1: 28,
+                xt: [],
+                yt: range(0, 28, 4),
+                across: 'Day',
+                up: 'Ice creams sold',
+              });
+              var h = a.html;
+              P.shop.sold.forEach(function (v, i) {
+                h += text(a.X(i), 255, W5[i], { size: 13 });
+                if (i)
+                  h += path(
+                    'M' + a.X(i - 1) + ' ' + a.Y(P.shop.sold[i - 1]) + ' L' + a.X(i) + ' ' + a.Y(v),
+                    st.finished && i === 3 ? '#c9a35b' : '#1c6fb7',
+                    st.finished && i === 3 ? 7 : 3.5,
+                  );
+              });
+              P.shop.sold.forEach(function (v, i) {
+                h +=
+                  dot(a.X(i), a.Y(v), 5.5, '#1c6fb7') + text(a.X(i), a.Y(v) - 11, v, { size: 14 });
+              });
+              return h;
+            },
+            pad: { before: 'It fell by', label: 'The greatest fall', ans: P.shop.fall },
+            wrong: function (n) {
+              return n === 8
+                ? 'From 12 to 20 is a rise of 8. We need a fall: a line that goes down.'
+                : n === 26 || n === 15
+                  ? 'That is how many it sold. How much did it go down?'
+                  : 'Only one line goes down. Read both of its ends, then take away.';
+            },
+            right:
+              P.shop.sold[2] +
+              ' − ' +
+              P.shop.sold[3] +
+              ' = ' +
+              P.shop.fall +
+              ', from Tuesday to Wednesday',
+            hint: 'Which line goes down? Read both ends.',
+          },
+          {
+            goal: 'One diagram hides the exact scores. Which one shows them?',
+            hello: [
+              'hussein',
+              'think',
+              'How many people scored exactly 15? Which slide can tell me?',
+            ],
+            draw: function () {
+              var a = axes({
+                x: 36,
+                y: 214,
+                w: 126,
+                h: 140,
+                x0: 0,
+                x1: 30,
+                y0: 0,
+                y1: 6,
+                xt: [0, 10, 20, 30],
+                yt: range(0, 6, 1),
+                across: 'Score',
+                up: '',
+              });
+              var h = a.html;
+              P.hidden.freq.forEach(function (f, i) {
+                h +=
+                  '<rect x="' +
+                  a.X(i * 10) +
+                  '" y="' +
+                  a.Y(f) +
+                  '" width="42" height="' +
+                  (214 - a.Y(f)) +
+                  '" fill="#bbd9f0" stroke="#0f2542" stroke-width="1.5"/>';
+              });
+              h +=
+                text(99, 46, 'A', { size: 22, fill: '#8a6a24' }) +
+                text(270, 46, 'B', { size: 22, fill: '#8a6a24' });
+              h += stemLeaf(
+                216,
+                110,
+                [0, 1, 2],
+                [
+                  [4, 9],
+                  [2, 5, 5, 5, 8],
+                  [0, 3, 3, 7],
+                ],
+              );
+              return h + text(270, 250, 'Key: 1 | 5 means 15', { fam: 'Inter', size: 13 });
+            },
+            hint: 'Try to read one single score in A. Can you?',
+          },
+          {
+            goal: 'Who belongs where? Sort them with circles.',
+            hello: ['omar', 'happy', 'Who plays football, who plays padel, and who plays both?'],
+            draw: null,
+            hint: 'The middle is in both circles. Outside is in no circle.',
+          },
+        ];
+        function drawPractice() {
+          var c = CHALLENGE[S.pi];
+          if (!c.draw) return drawVenn();
+          paint(c.draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          return Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          S.cur.finished = true;
+          markDone();
+          say(
+            ['rehab', 'omar', 'hussein', 'omar'][S.pi],
+            'happy',
+            S.pi === 3 ? 'The slides are ready. Now, how fast are you?' : 'Correct! Next one?',
+          );
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            S.pi < 3
+              ? button('Next challenge', 'primary wide', function () {
+                  S.pi += 1;
+                  load();
+                })
+              : button('Now be fast', 'primary wide', function () {
+                  open('free');
+                }),
+          );
+          drawPractice();
+        }
+        function practiceAct() {
+          var st = S.cur;
+          var c = CHALLENGE[S.pi];
+          var act = $('act');
+          act.textContent = '';
+          if (st.finished) return finishPractice();
+          if (c.pad)
+            act.appendChild(
+              Story.pad({
+                before: c.pad.before,
+                after: '',
+                label: c.pad.label,
+                go: 'Check',
+                enter: function (n) {
+                  if (n !== c.pad.ans) return feedback(c.wrong(n), 'bad');
+                  st.lines = [{ row: c.right }];
+                  feedback('Yes: ' + c.right + '.', 'good');
+                  return finishPractice();
+                },
+              }),
+            );
+          else if (S.pi === 0) {
+            act.appendChild(Kit.make('p', {}, ['“' + P.tools[st.q].q + '”']));
+            act.appendChild(chips('The tool', TOOLS, tool));
+          } else if (S.pi === 2) {
+            act.appendChild(
+              chips(
+                'Which diagram?',
+                [
+                  ['a', 'A: the frequency diagram'],
+                  ['b', 'B: the stem-and-leaf diagram'],
+                ],
+                function (v) {
+                  if (v === 'a')
+                    return feedback(
+                      'A says that 5 people scored from 10 to 19. The bar hides the exact scores.',
+                      'bad',
+                    );
+                  st.lines = [{ row: 'Stem 1: leaf 5 comes three times ✓' }];
+                  feedback(
+                    'Yes. In B, stem 1 has the leaf 5 three times: 3 people scored 15.',
+                    'good',
+                  );
+                  return finishPractice();
+                },
+              ),
+            );
+          }
+          return undefined;
+        }
+        function tool(t) {
+          var st = S.cur;
+          var q = P.tools[st.q];
+          if (t !== q.ans)
+            return feedback('That tool is for ' + JOB[t] + '. Is that the question here?', 'bad');
+          st.lines.push({
+            row:
+              TOOLS.filter(function (x) {
+                return x[0] === t;
+              })[0][1] +
+              ': ' +
+              JOB[t],
+          });
+          st.q += 1;
+          feedback('Yes: ' + JOB[t] + '.', 'good');
+          if (st.q === P.tools.length) return finishPractice();
+          drawPractice();
+          return practiceAct();
+        }
+
+        /* ================= Your turn: reaction times, one set of data and three tools ================= */
+        var F = DATA.free;
+        var VIEW = [
+          ['time', 'Did I get faster?'],
+          ['freq', 'Where are most of them?'],
+          ['stem', 'What are my exact times?'],
+        ];
+        function drawFree() {
+          var st = S.cur;
+          var n = st.runs.length;
+          var h = '';
+          if (st.view === 'time') {
+            var a = axes({
+              x: 48,
+              y: 232,
+              w: 296,
+              h: 176,
+              x0: 0.5,
+              x1: F.tries + 0.5,
+              y0: 0,
+              y1: 100,
+              xt: range(1, F.tries, 1),
+              yt: range(0, 100, 20),
+              across: 'Try',
+              up: 'Hundredths of a second',
+              title: 'Did I get faster?',
+            });
+            h = a.html;
+            st.runs.forEach(function (v, i) {
+              if (i)
+                h += path(
+                  'M' + a.X(i) + ' ' + a.Y(st.runs[i - 1]) + ' L' + a.X(i + 1) + ' ' + a.Y(v),
+                  '#1c6fb7',
+                  3.5,
+                );
+            });
+            st.runs.forEach(function (v, i) {
+              h += dot(a.X(i + 1), a.Y(v), 5.5, '#1c6fb7');
+            });
+          } else if (st.view === 'freq') {
+            var b = axes({
+              x: 48,
+              y: 232,
+              w: 296,
+              h: 176,
+              x0: 0,
+              x1: 100,
+              y0: 0,
+              y1: F.tries,
+              xt: range(0, 100, 20),
+              yt: range(0, F.tries, 1),
+              across: 'Hundredths of a second',
+              up: 'Frequency (tries)',
+              title: 'Where are most of them?',
+            });
+            h = b.html;
+            range(0, 80, 20).forEach(function (lo) {
+              var f = st.runs.filter(function (v) {
+                return v >= lo && v < lo + 20;
+              }).length;
+              if (f)
+                h +=
+                  '<rect x="' +
+                  b.X(lo) +
+                  '" y="' +
+                  b.Y(f) +
+                  '" width="' +
+                  (b.X(20) - b.X(0)) +
+                  '" height="' +
+                  (232 - b.Y(f)) +
+                  '" fill="#bbd9f0" stroke="#0f2542" stroke-width="1.5"/>';
+            });
+          } else {
+            var stems = [];
+            st.runs.forEach(function (v) {
+              var s = Math.floor(v / 10);
+              if (stems.indexOf(s) < 0) stems.push(s);
+            });
+            stems.sort(function (p, q) {
+              return p - q;
+            });
+            var all = stems.length ? range(stems[0], stems[stems.length - 1], 1) : [];
+            h =
+              text(180, 34, 'What are my exact times?', { size: 15 }) +
+              stemLeaf(
+                100,
+                82,
+                all,
+                all.map(function (s) {
+                  return st.runs
+                    .filter(function (v) {
+                      return Math.floor(v / 10) === s;
+                    })
+                    .map(function (v) {
+                      return v % 10;
+                    })
+                    .sort(function (p, q) {
+                      return p - q;
+                    });
+                }),
+                Math.min(38, 190 / Math.max(1, all.length)),
+              );
+            if (n)
+              h += text(180, 284, 'Key: 2 | 7 means 27 hundredths of a second', {
+                fam: 'Inter',
+                size: 13,
+              });
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            n >= F.tries
+              ? { cls: 'rel-ok', t: 'Eight tries. Pick a question!' }
+              : 'Try ' + (n + 1) + ' of ' + F.tries,
+          );
+          $('hintline').textContent = {
+            time: 'Time series graph',
+            freq: 'Frequency diagram',
+            stem: 'Stem-and-leaf diagram',
+          }[st.view];
+          Kit.work(n ? [{ row: 'Your times: ' + st.runs.join(', ') }] : [], '');
+        }
+        function freeAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (st.runs.length < F.tries) {
+            var b = button('Start', 'primary wide light', function () {
+              if (st.mode === 'wait') {
+                clearTimeout(timer);
+                st.mode = 'off';
+                b.textContent = 'Start';
+                feedback('Too early! Wait for the green light.', 'bad');
+              } else if (st.mode === 'go') {
+                st.mode = 'off';
+                st.runs.push(Math.min(99, Math.max(1, Math.round((Date.now() - st.t0) / 10))));
+                var v = st.runs[st.runs.length - 1];
+                feedback(
+                  v + ' hundredths of a second' + (v < 30 ? '. Wow, that is fast!' : '.'),
+                  'good',
+                );
+                if (st.runs.length >= F.tries)
+                  say('omar', 'happy', 'Same data, three questions. Try all three tools!');
+                freeAct();
+                drawFree();
+              } else {
+                st.mode = 'wait';
+                b.textContent = 'Wait for green...';
+                feedback('', '');
+                timer = setTimeout(
+                  function () {
+                    st.mode = 'go';
+                    st.t0 = Date.now();
+                    b.textContent = 'TAP!';
+                    b.classList.add('go');
+                  },
+                  1000 + Math.random() * 2000,
+                );
+              }
+            });
+            act.appendChild(b);
+          } else act.appendChild(button('Eight new tries', 'primary wide', again));
+          act.appendChild(
+            chips('Pick a question', VIEW, function (v) {
+              st.view = v;
+              drawFree();
+            }),
+          );
+        }
+
+        /* ================= Steps ================= */
+        var GOALS = {
+          grow: 'Put the five heights on the graph, then find the fastest week.',
+          dots: 'Give each student one dot: go across to the height, then up to the jump.',
+          leaves: 'Hang every score on its stem. Do not lose one!',
+          free: 'Tap when the light turns green. Eight tries, then ask three questions.',
+        };
+        var HELLO = {
+          grow: [
+            'rehab',
+            'think',
+            'My pie chart cannot show how our bean plant grew. Help me draw it again!',
+          ],
+          dots: ['omar', 'happy', 'Every student has two numbers. So every student gets one dot.'],
+          leaves: ['hussein', 'calm', 'The teacher wants to see every score, in order.'],
+          free: ['omar', 'wow', 'How fast is your finger? Wait for the green light!'],
+        };
+        var FRESH = {
+          grow: function () {
+            return { v: [0, 0, 0, 0, 0], right: false, finished: false };
+          },
+          dots: function () {
+            return { i: 0, p: { h: 155, j: 145 }, finished: false };
+          },
+          leaves: function () {
+            return { i: 0, sorted: false, key: false, finished: false };
+          },
+          practice: function () {
+            return { q: 0, lines: [], finished: false };
+          },
+          free: function () {
+            return { runs: [], mode: 'off', t0: 0, view: 'time' };
+          },
+        };
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          clearTimeout(timer);
+          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
+          say(hello[0], hello[1], hello[2]);
+          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
+          showReward();
+          drawPick();
+          if (S.tab === 'grow') {
+            drawGrow();
+            if (S.cur.finished) nextStep('dots');
+          } else if (S.tab === 'dots') {
+            drawDots();
+            dotsAct();
+          } else if (S.tab === 'leaves') {
+            drawLeaves();
+            leavesAct();
+          } else if (S.tab === 'practice') {
+            drawPractice();
+            practiceAct();
+          } else {
+            S.cur.mode = 'off';
+            freeAct();
+            drawFree();
+          }
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          say(
+            'omar',
+            'think',
+            S.tab === 'practice'
+              ? CHALLENGE[S.pi].hint
+              : {
+                  grow: S.cur.right
+                    ? 'Steep means a lot of change. Which line goes up the most?'
+                    : 'Week 1 is ' + B.cm[0] + ' cm, week 2 is ' + B.cm[1] + ' cm, and so on.',
+                  dots: 'The height is on the line across. The jump is on the line up.',
+                  leaves: '35 is 3 tens and 5 units: stem 3, leaf 5.',
+                  free: 'Look at the button, not at your finger.',
+                }[S.tab],
+          );
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'bean', {
+          tap: function (id) {
+            var i = Number(id);
+            setBean(i, S.cur.v[i] >= B.max ? 0 : S.cur.v[i] + 1, true);
+          },
+          move: function (p, id) {
+            setBean(Number(id), ((G.y - p.y) / G.h) * B.max, false);
+          },
+          drop: function (p, id) {
+            setBean(Number(id), ((G.y - p.y) / G.h) * B.max, true);
+          },
+          cancel: function () {
+            drawGrow();
+          },
+        });
+        Kit.pieces(svg, 'piece', {
+          tap: function (id) {
+            steepest(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'dot', {
+          tap: function () {
+            feedback('Drag the dot. The dashed lines show where it is.', '');
+          },
+          move: function (p) {
+            S.cur.p = near(p);
+            drawDots();
+          },
+          drop: function (p) {
+            S.cur.p = near(p);
+            drawDots();
+          },
+        });
+        Kit.pieces(svg, 'row', {
+          tap: function (id) {
+            hang(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'card', {
+          tap: function () {
+            feedback('Drag the card to its stem, or tap a stem.', '');
+          },
+          move: function (p) {
+            if (DATA.scores[S.cur.i] !== undefined) drawLeaves([p.x, p.y]);
+          },
+          drop: function (p) {
+            var r = Math.floor((p.y - 70) / 51);
+            if (r >= 0 && r < 4) hang(r);
+            else drawLeaves();
+          },
+          cancel: function () {
+            drawLeaves();
+          },
+        });
+        Kit.pieces(svg, 'zone', {
+          tap: function (id) {
+            putKid(id);
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'kid', {
+          tap: function () {
+            feedback('Drag the name to its place, or tap a place.', '');
+          },
+          move: function (p) {
+            if (P.venn[S.cur.q]) drawVenn([p.x, p.y]);
+          },
+          drop: function (p) {
+            if (p.y > 40) putKid(vennAt(p));
+            else drawVenn();
+          },
+          cancel: function () {
+            drawVenn();
+          },
+        });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open('grow');
+        });
+        open('grow');
+      })();
+    </script>
+  </body>
+</html>

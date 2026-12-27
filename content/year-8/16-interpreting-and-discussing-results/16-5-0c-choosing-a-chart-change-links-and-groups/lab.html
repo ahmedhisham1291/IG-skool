@@ -1,0 +1,2661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Choosing a chart: change, links and groups lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      /* A long lab title wraps; the button beside it keeps its one line. */
+      .bar .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* The story part of the lab kit (docs/adr/0133): the goal with its reward, bigger faces, the number
+         pad. Added after kit.css for a lab with a story marker. */
+      .quest {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 12px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .quest svg {
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px;
+      }
+      .quest p {
+        margin: 0;
+      }
+      .quest .goal {
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 24px;
+      }
+      .quest .count {
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .arc {
+        transition: stroke-dashoffset 600ms ease-out;
+      }
+      .dot {
+        transition: transform 600ms ease-out;
+        transform-box: view-box;
+      }
+      .say svg {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #e9eef4;
+      }
+      .say .bubble {
+        min-height: 62px;
+      }
+      .quest ~ .chips {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(44px, 1fr);
+        gap: 6px;
+      }
+      .quest ~ .chips .btn {
+        padding: 8px 0;
+        font-size: 14px;
+        text-align: center;
+      }
+      /* A finished choice keeps its size: the tick sits in the corner. */
+      .quest ~ .chips .btn.done {
+        position: relative;
+        background: var(--success-soft);
+      }
+      .quest ~ .chips .btn.done::after {
+        content: '✓' / '';
+        position: absolute;
+        top: 0;
+        right: 6px;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--success);
+      }
+      .work {
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .pad {
+        display: grid;
+        gap: 8px;
+      }
+      .pad .screen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 6px;
+        margin: 0;
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .pad .screen output {
+        min-width: 64px;
+        padding: 2px 6px;
+        border-bottom: 2px solid var(--brass);
+        font-size: 26px;
+        line-height: 32px;
+        text-align: center;
+      }
+      .pad .unit {
+        padding: 8px 10px;
+      }
+      .pad .keys {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 6px;
+      }
+      .pad .keys .btn {
+        padding: 8px 0;
+        font-size: 20px;
+        text-align: center;
+      }
+      .moves {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .moves .btn {
+        text-align: center;
+      }
+      /* Only the pieces take a finger: a grid line or a label drawn over one never stops it. */
+      .scene * {
+        pointer-events: none;
+      }
+      .scene .drag,
+      .scene .drag * {
+        pointer-events: all;
+      }
+    </style>
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+      .act .light {
+        min-height: 120px;
+        font-size: 28px;
+        text-align: center;
+      }
+      .act .light.go {
+        background: var(--success);
+        border-color: var(--success);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Change, links and groups<small>Learner 8, Chapter 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Fix the slides</h1>
+      <p class="intro">
+        Assembly is tomorrow, and the slides need better charts. Start with the question, then pick
+        the tool that answers it.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="grow" aria-selected="true">
+          <span class="n">Slide 1</span>Bean
+        </button>
+        <button class="tab" role="tab" data-tab="dots" aria-selected="false">
+          <span class="n">Slide 2</span>Jump
+        </button>
+        <button class="tab" role="tab" data-tab="leaves" aria-selected="false">
+          <span class="n">Slide 3</span>Scores
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Be fast
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The chart on the slide"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="grow"><h2>When did it grow the fastest?</h2></div>
+          <div data-panel="dots" hidden><h2>Do taller students jump further?</h2></div>
+          <div data-panel="leaves" hidden><h2>Show every single score</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Your own data, three tools</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Time series graph</b><span class="f">How something changes over time</span></li>
+          <li><b>Scatter graph</b><span class="f">Do two measurements go together?</span></li>
+          <li>
+            <b>Frequency diagram</b><span class="f">Continuous data in groups; the bars touch</span>
+          </li>
+          <li>
+            <b>Stem-and-leaf diagram</b><span class="f">Every value, in order, with a key</span>
+          </li>
+          <li><b>Venn diagram</b><span class="f">Who belongs where, sorted with circles</span></li>
+          <li><b>Justify</b><span class="f">Give a reason for your choice</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+
+      var LabCast = {
+        hussein: {
+          name: 'Hussein',
+          box: '-60 -248 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -11.6 -88.1 L -14.4 -48.6 L -14.4 -7.3" fill="none" stroke="#0A1A30" stroke-width="21.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.6 -88.1 L -14.4 -48.6 L -14.4 -7.3" fill="none" stroke="#cf9468" stroke-width="16.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.4 -92.1 L -13.6 -59.7" fill="none" stroke="#0A1A30" stroke-width="30.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.4 -92.1 L -13.6 -59.7" fill="none" stroke="#0f2542" stroke-width="25.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14.4 -13.1 L -14.4 -7.3" fill="none" stroke="#0A1A30" stroke-width="20.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14.4 -13.1 L -14.4 -7.3" fill="none" stroke="#ffffff" stroke-width="15.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-17.3" cy="-4.8" rx="11.6" ry="6.8" fill="#c9a35b" stroke="#0A1A30" stroke-width="3"/><path d="M -28.2 -1.9 h 21.7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><path d="M 11.6 -88.1 L 14.4 -48.6 L 14.4 -7.3" fill="none" stroke="#0A1A30" stroke-width="21.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.6 -88.1 L 14.4 -48.6 L 14.4 -7.3" fill="none" stroke="#cf9468" stroke-width="16.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.4 -92.1 L 13.6 -59.7" fill="none" stroke="#0A1A30" stroke-width="30.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.4 -92.1 L 13.6 -59.7" fill="none" stroke="#0f2542" stroke-width="25.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14.4 -13.1 L 14.4 -7.3" fill="none" stroke="#0A1A30" stroke-width="20.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14.4 -13.1 L 14.4 -7.3" fill="none" stroke="#ffffff" stroke-width="15.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.3" cy="-4.8" rx="11.6" ry="6.8" fill="#c9a35b" stroke="#0A1A30" stroke-width="3"/><path d="M 6.5 -1.9 h 21.7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -88.1)"><rect x="-8.2" y="-163" width="16.4" height="20" fill="#ba855e" stroke="#0A1A30" stroke-width="3"/><path d="M -33.7 -139 Q -33.7 -151 -19.7 -151 L 19.7 -151 Q 33.7 -151 33.7 -139 L 26.4 -80.1 L -26.4 -80.1 Z" fill="#4B5563" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -28.4 -82.1 L 28.4 -82.1 L 28.4 -66.1 L -28.4 -66.1 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="3"/><path d="M -30.7 -125.5 L 30.7 -125.5" stroke="#C9A35B" stroke-width="7.1"/><path d="M -10.2 -150 q 10.2 16 20.3 0" fill="#ba855e" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -154)"><ellipse cx="-40" cy="-190.6" rx="6" ry="8" fill="#be8860" stroke="#0A1A30" stroke-width="3"/><ellipse cx="40" cy="-190.6" rx="6" ry="8" fill="#be8860" stroke="#0A1A30" stroke-width="3"/><clipPath id="hd',
+          moods: {
+            calm: '0"><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z"/><\/clipPath><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="#CF9468"/><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl1"><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z"/><\/clipPath>\n      <path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl1)"><circle cx="-17.9" cy="-193.2" r="7" fill="#3A2416"/><circle cx="-17.9" cy="-193.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-15.5" cy="-196" r="2" fill="#fff"/><\/g><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.8 -211.5 Q -17.9 -214.5 -7.1 -211.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><clipPath id="cl2"><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z"/><\/clipPath>\n      <path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl2)"><circle cx="17.9" cy="-193.2" r="7" fill="#3A2416"/><circle cx="17.9" cy="-193.2" r="3.5" fill="#120C0A"/>\n      <circle cx="20.4" cy="-196" r="2" fill="#fff"/><\/g><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 7.1 -211.5 Q 17.9 -214.5 28.8 -211.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><path d="M 0 -195.7 L 2 -182.1 Q 0 -177.1 0 -178.1 M -4.5 -179.1 Q -1.8 -176.1 0 -177.1" fill="none" stroke="#876044" stroke-width="3" stroke-linecap="round"/><ellipse cx="-27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -5.3 -170.7 Q 0 -166.7 5.3 -170.7" fill="none',
+            happy:
+              '3"><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z"/><\/clipPath><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="#CF9468"/><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl4"><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z"/><\/clipPath>\n      <path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl4)"><circle cx="-17.9" cy="-193.2" r="7" fill="#3A2416"/><circle cx="-17.9" cy="-193.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-15.5" cy="-196" r="2" fill="#fff"/><\/g><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.8 -210.5 Q -17.9 -213.5 -7.1 -210.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><clipPath id="cl5"><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z"/><\/clipPath>\n      <path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl5)"><circle cx="17.9" cy="-193.2" r="7" fill="#3A2416"/><circle cx="17.9" cy="-193.2" r="3.5" fill="#120C0A"/>\n      <circle cx="20.4" cy="-196" r="2" fill="#fff"/><\/g><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 7.1 -210.5 Q 17.9 -213.5 28.8 -210.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><path d="M 0 -195.7 L 2 -182.1 Q 0 -177.1 0 -178.1 M -4.5 -179.1 Q -1.8 -176.1 0 -177.1" fill="none" stroke="#876044" stroke-width="3" stroke-linecap="round"/><ellipse cx="-27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -9.6 -173.7 Q 0 -163.7 9.6 -173.7" fill="none',
+            think:
+              '6"><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z"/><\/clipPath><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="#CF9468"/><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl7"><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z"/><\/clipPath>\n      <path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl7)"><circle cx="-15.8" cy="-196.1" r="7" fill="#3A2416"/><circle cx="-15.8" cy="-196.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-13.4" cy="-198.9" r="2" fill="#fff"/><\/g><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.8 -206.5 Q -17.9 -209.5 -7.1 -206.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><clipPath id="cl8"><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z"/><\/clipPath>\n      <path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl8)"><circle cx="20.1" cy="-196.1" r="7" fill="#3A2416"/><circle cx="20.1" cy="-196.1" r="3.5" fill="#120C0A"/>\n      <circle cx="22.5" cy="-198.9" r="2" fill="#fff"/><\/g><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 7.2 -215.4 Q 17.9 -219.5 28.7 -217.7" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><path d="M 0 -195.7 L 2 -182.1 Q 0 -177.1 0 -178.1 M -4.5 -179.1 Q -1.8 -176.1 0 -177.1" fill="none" stroke="#876044" stroke-width="3" stroke-linecap="round"/><ellipse cx="-27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -6.7 -168.7 Q 1.9 -165.7 7.7 -176.7" fill="none',
+            wow: '9"><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z"/><\/clipPath><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="#CF9468"/><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl10"><path d="M -10.1 -191.9 C -13.6 -211.9 -22.3 -213.5 -25.8 -197 C -22.7 -177.1 -13.6 -177.1 -10.1 -191.9 Z"/><\/clipPath>\n      <path d="M -10.1 -191.9 C -13.6 -211.9 -22.3 -213.5 -25.8 -197 C -22.7 -177.1 -13.6 -177.1 -10.1 -191.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl10)"><circle cx="-17.9" cy="-193.2" r="6" fill="#3A2416"/><circle cx="-17.9" cy="-193.2" r="3" fill="#120C0A"/>\n      <circle cx="-15.9" cy="-195.5" r="1.7" fill="#fff"/><\/g><path d="M -10.1 -191.9 C -13.6 -211.9 -22.3 -213.5 -25.8 -197 C -22.7 -177.1 -13.6 -177.1 -10.1 -191.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.8 -219.5 Q -17.9 -222.5 -7.1 -219.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><clipPath id="cl11"><path d="M 10.1 -191.9 C 13.6 -211.9 22.3 -213.5 25.8 -197 C 22.7 -177.1 13.6 -177.1 10.1 -191.9 Z"/><\/clipPath>\n      <path d="M 10.1 -191.9 C 13.6 -211.9 22.3 -213.5 25.8 -197 C 22.7 -177.1 13.6 -177.1 10.1 -191.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl11)"><circle cx="17.9" cy="-193.2" r="6" fill="#3A2416"/><circle cx="17.9" cy="-193.2" r="3" fill="#120C0A"/>\n      <circle cx="20" cy="-195.5" r="1.7" fill="#fff"/><\/g><path d="M 10.1 -191.9 C 13.6 -211.9 22.3 -213.5 25.8 -197 C 22.7 -177.1 13.6 -177.1 10.1 -191.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 7.1 -219.5 Q 17.9 -222.5 28.8 -219.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><path d="M 0 -195.7 L 2 -182.1 Q 0 -177.1 0 -178.1 M -4.5 -179.1 Q -1.8 -176.1 0 -177.1" fill="none" stroke="#876044" stroke-width="3" stroke-linecap="round"/><ellipse cx="-27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-168.7" rx="3.7" ry="3.8" fill="#5A1E2A',
+          },
+          end: '" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -43 -194 L -39.9 -216.6 L -36.9 -223.9 L -33.8 -229.4 L -30.7 -234 L -27.6 -238.1 L -24.6 -241.8 L -21.5 -245.2 L -18.4 -248.2 L -15.4 -250.8 L -12.3 -253 L -9.2 -254.8 L -6.1 -256.1 L -3.1 -256.9 L 0 -257.1 L 3.1 -256.9 L 6.1 -256.1 L 9.2 -254.8 L 12.3 -253 L 15.4 -250.8 L 18.4 -248.2 L 21.5 -245.2 L 24.6 -241.8 L 27.6 -238.1 L 30.7 -234 L 33.8 -229.4 L 36.9 -223.9 L 39.9 -216.6 L 43 -194 L 38 -194 L 35.3 -209.9 L 32.6 -211.5 L 29.9 -212.4 L 27.1 -212.9 L 24.4 -213.3 L 21.7 -213.6 L 19 -213.9 L 16.3 -214.2 L 13.6 -214.5 L 10.9 -214.7 L 8.1 -214.8 L 5.4 -214.9 L 2.7 -215 L 0 -215 L -2.7 -215 L -5.4 -214.9 L -8.1 -214.8 L -10.9 -214.7 L -13.6 -214.5 L -16.3 -214.2 L -19 -213.9 L -21.7 -213.6 L -24.4 -213.3 L -27.1 -212.9 L -29.9 -212.4 L -32.6 -211.5 L -35.3 -209.9 L -38 -194 Z" fill="#2A1C14" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -19.5 -231.2 Q 0 -250.1 12.3 -242" fill="none" stroke="#6a605b" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><path d="M -16.3 -216.2 Q -14.3 -231.2 -20.3 -242.2" fill="none" stroke="#6e655f" stroke-width="2.5" stroke-linecap="round"/><\/g><path d="M -27.2 -141 L -35 -104.1 L -38.6 -70.1" fill="none" stroke="#0A1A30" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -27.2 -141 L -35 -104.1 L -38.6 -70.1" fill="none" stroke="#cf9468" stroke-width="14.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -27.2 -141 L -35 -104.1 L -38.1 -74.9" fill="none" stroke="#0A1A30" stroke-width="24.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -27.2 -141 L -35 -104.1 L -38.1 -74.9" fill="none" stroke="#4b5563" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -37.7 -79 L -38.1 -74.9" fill="none" stroke="#424b57" stroke-width="17.6" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="-39.3" cy="-63.8" r="9.1" fill="#cf9468" stroke="#0A1A30" stroke-width="2.5"/><path d="M 27.2 -141 L 35 -104.1 L 38.6 -70.1" fill="none" stroke="#0A1A30" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 27.2 -141 L 35 -104.1 L 38.6 -70.1" fill="none" stroke="#cf9468" stroke-width="14.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 27.2 -141 L 35 -104.1 L 38.1 -74.9" fill="none" stroke="#0A1A30" stroke-width="24.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 27.2 -141 L 35 -104.1 L 38.1 -74.9" fill="none" stroke="#4b5563" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 37.7 -79 L 38.1 -74.9" fill="none" stroke="#424b57" stroke-width="17.6" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="39.3" cy="-63.8" r="9.1" fill="#cf9468" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+        rehab: {
+          name: 'Rehab',
+          box: '-60 -262 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -12.1 -96.3 L -15.2 -53.2 L -15.2 -8" fill="none" stroke="#0A1A30" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.1 -96.3 L -15.2 -53.2 L -15.2 -8" fill="none" stroke="#0f2542" stroke-width="17.1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-18.4" cy="-5.2" rx="12.7" ry="7.5" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M -30.2 -2.1 h 23.7" stroke="#9B2D4A" stroke-width="3.5" stroke-linecap="round"/><path d="M 12.1 -96.3 L 15.2 -53.2 L 15.2 -8" fill="none" stroke="#0A1A30" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.1 -96.3 L 15.2 -53.2 L 15.2 -8" fill="none" stroke="#0f2542" stroke-width="17.1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18.4" cy="-5.2" rx="12.7" ry="7.5" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M 6.5 -2.1 h 23.7" stroke="#9B2D4A" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -96.3)"><path d="M -28.6 -91.3 L 28.6 -91.3 L 45.6 -20.8 Q 0 -13.8 -45.6 -20.8 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><rect x="-8.6" y="-177" width="17.1" height="20" fill="#a16a48" stroke="#0A1A30" stroke-width="3"/><path d="M -35.2 -153 Q -35.2 -165 -21.2 -165 L 21.2 -165 Q 35.2 -165 35.2 -153 L 27.6 -88.3 L -27.6 -88.3 Z" fill="#F2E6D0" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -29.6 -90.3 L 29.6 -90.3 L 29.6 -74.3 L -29.6 -74.3 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="3"/><path d="M -10.6 -164 q 10.6 16 21.2 0" fill="#a16a48" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -168)"><path d="M -48 -216.4 C -51 -178.6 -55.4 -166 -55.4 -151.3 Q -33.2 -134.5 0 -131.1 Q 33.2 -134.5 55.4 -151.3 C 55.4 -166 51 -178.6 48 -216.4 Z" fill="#9B2D4A" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -30.5 -157.6 Q -11.1 -142.9 13.8 -140" fill="none" stroke="#7f253d" stroke-width="3" stroke-linecap="round"/><clipPath id="hd',
+          moods: {
+            calm: '12"><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z"/><\/clipPath><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="#B37650"/><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl13"><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z"/><\/clipPath>\n      <path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl13)"><circle cx="-20.1" cy="-207.2" r="7" fill="#2A1A10"/><circle cx="-20.1" cy="-207.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.6" cy="-210" r="2" fill="#fff"/><\/g><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -214.6 l -5 -5 M -29.4 -210.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.9 -224.5 Q -20.1 -227.5 -10.2 -224.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><clipPath id="cl14"><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z"/><\/clipPath>\n      <path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl14)"><circle cx="20.1" cy="-207.2" r="7" fill="#2A1A10"/><circle cx="20.1" cy="-207.2" r="3.5" fill="#120C0A"/>\n      <circle cx="22.5" cy="-210" r="2" fill="#fff"/><\/g><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -214.6 l 5 -5 M 29.4 -210.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.2 -224.5 Q 20.1 -227.5 29.9 -224.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><path d="M 0 -200.4 Q 2 -195.1 0 -192.1 M -5 -193.1 Q 0 -190.1 5 -193.1" fill="none" stroke="#7d5338" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -7.1 -184.7 Q 0 -180.7 7.1 -184.7" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -5.1 -178 Q 0 -174.9 5.1 -178" fill="none" stroke="#A84458" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            happy:
+              '15"><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z"/><\/clipPath><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="#B37650"/><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl16"><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z"/><\/clipPath>\n      <path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl16)"><circle cx="-20.1" cy="-207.2" r="7" fill="#2A1A10"/><circle cx="-20.1" cy="-207.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.6" cy="-210" r="2" fill="#fff"/><\/g><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -214.6 l -5 -5 M -29.4 -210.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.9 -223.5 Q -20.1 -226.5 -10.2 -223.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><clipPath id="cl17"><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z"/><\/clipPath>\n      <path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl17)"><circle cx="20.1" cy="-207.2" r="7" fill="#2A1A10"/><circle cx="20.1" cy="-207.2" r="3.5" fill="#120C0A"/>\n      <circle cx="22.5" cy="-210" r="2" fill="#fff"/><\/g><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -214.6 l 5 -5 M 29.4 -210.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.2 -223.5 Q 20.1 -226.5 29.9 -223.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><path d="M 0 -200.4 Q 2 -195.1 0 -192.1 M -5 -193.1 Q 0 -190.1 5 -193.1" fill="none" stroke="#7d5338" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -12.9 -187.7 Q 0 -174.9 12.9 -187.7" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -5.1 -178 Q 0 -174.9 5.1 -178" fill="none" stroke="#A84458" stroke-width="3" stroke-linecap="round" opacity="0.7',
+            think:
+              '18"><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z"/><\/clipPath><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="#B37650"/><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl19"><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z"/><\/clipPath>\n      <path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl19)"><circle cx="-18" cy="-210.1" r="7" fill="#2A1A10"/><circle cx="-18" cy="-210.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-15.5" cy="-212.9" r="2" fill="#fff"/><\/g><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -214.6 l -5 -5 M -29.4 -210.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.9 -219.5 Q -20.1 -222.5 -10.2 -219.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><clipPath id="cl20"><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z"/><\/clipPath>\n      <path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl20)"><circle cx="22.2" cy="-210.1" r="7" fill="#2A1A10"/><circle cx="22.2" cy="-210.1" r="3.5" fill="#120C0A"/>\n      <circle cx="24.7" cy="-212.9" r="2" fill="#fff"/><\/g><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -214.6 l 5 -5 M 29.4 -210.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.3 -228.5 Q 20.1 -232.5 29.9 -230.6" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><path d="M 0 -200.4 Q 2 -195.1 0 -192.1 M -5 -193.1 Q 0 -190.1 5 -193.1" fill="none" stroke="#7d5338" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -9 -182.7 Q 2.6 -179.7 10.3 -190.7" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+            wow: '21"><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z"/><\/clipPath><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="#B37650"/><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl22"><path d="M -12.2 -205.9 C -15.7 -225.2 -24.4 -225.8 -28 -208.7 C -24.8 -191.1 -15.7 -191.1 -12.2 -205.9 Z"/><\/clipPath>\n      <path d="M -12.2 -205.9 C -15.7 -225.2 -24.4 -225.8 -28 -208.7 C -24.8 -191.1 -15.7 -191.1 -12.2 -205.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl22)"><circle cx="-20.1" cy="-207.2" r="6" fill="#2A1A10"/><circle cx="-20.1" cy="-207.2" r="3" fill="#120C0A"/>\n      <circle cx="-18" cy="-209.5" r="1.7" fill="#fff"/><\/g><path d="M -12.2 -205.9 C -15.7 -225.2 -24.4 -225.8 -28 -208.7 C -24.8 -191.1 -15.7 -191.1 -12.2 -205.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -216.2 l -5 -5 M -29.4 -211.7 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.9 -232.5 Q -20.1 -235.5 -10.2 -232.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><clipPath id="cl23"><path d="M 12.2 -205.9 C 15.7 -225.2 24.4 -225.8 28 -208.7 C 24.8 -191.1 15.7 -191.1 12.2 -205.9 Z"/><\/clipPath>\n      <path d="M 12.2 -205.9 C 15.7 -225.2 24.4 -225.8 28 -208.7 C 24.8 -191.1 15.7 -191.1 12.2 -205.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl23)"><circle cx="20.1" cy="-207.2" r="6" fill="#2A1A10"/><circle cx="20.1" cy="-207.2" r="3" fill="#120C0A"/>\n      <circle cx="22.2" cy="-209.5" r="1.7" fill="#fff"/><\/g><path d="M 12.2 -205.9 C 15.7 -225.2 24.4 -225.8 28 -208.7 C 24.8 -191.1 15.7 -191.1 12.2 -205.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -216.2 l 5 -5 M 29.4 -211.7 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.2 -232.5 Q 20.1 -235.5 29.9 -232.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><path d="M 0 -200.4 Q 2 -195.1 0 -192.1 M -5 -193.1 Q 0 -190.1 5 -193.1" fill="none" stroke="#7d5338" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-182.7" rx="4.9" ry="5.1" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
+          },
+          end: '"/><path d="M -49 -211 a 49 53 0 1 0 98 0 a 49 53 0 1 0 -98 0 Z M -33.5 -202.5 a 33.5 39.1 0 1 0 67.1 0 a 33.5 39.1 0 1 0 -67.1 0 Z" fill="#9B2D4A" fill-rule="evenodd" stroke="#0A1A30" stroke-width="3.5"/><ellipse cx="0" cy="-202.5" rx="37" ry="42.6" fill="none" stroke="#7c243b" stroke-width="4"/><path d="M -19.5 -249.2 Q 0 -255 21.5 -245.8" fill="none" stroke="#b15b72" stroke-width="3" stroke-linecap="round"/><\/g><path d="M -28.4 -155 L -36.9 -114.7 L -40.8 -77.6" fill="none" stroke="#0A1A30" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.4 -155 L -36.9 -114.7 L -40.8 -77.6" fill="none" stroke="#b37650" stroke-width="15.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.4 -155 L -36.9 -114.7 L -40.3 -82.8" fill="none" stroke="#0A1A30" stroke-width="25.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.4 -155 L -36.9 -114.7 L -40.3 -82.8" fill="none" stroke="#f2e6d0" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -39.8 -87.2 L -40.3 -82.8" fill="none" stroke="#d5cab7" stroke-width="18.2" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="-41.5" cy="-70.9" r="9.5" fill="#b37650" stroke="#0A1A30" stroke-width="2.5"/><path d="M 28.4 -155 L 36.9 -114.7 L 40.8 -77.6" fill="none" stroke="#0A1A30" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.4 -155 L 36.9 -114.7 L 40.8 -77.6" fill="none" stroke="#b37650" stroke-width="15.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.4 -155 L 36.9 -114.7 L 40.3 -82.8" fill="none" stroke="#0A1A30" stroke-width="25.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.4 -155 L 36.9 -114.7 L 40.3 -82.8" fill="none" stroke="#f2e6d0" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 39.8 -87.2 L 40.3 -82.8" fill="none" stroke="#d5cab7" stroke-width="18.2" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="41.5" cy="-70.9" r="9.5" fill="#b37650" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+        omar: {
+          name: 'Omar',
+          box: '-60 -262 120 120',
+          start:
+            '<g transform="scale(1,1)"><path d="M -12.8 -98 L -15.8 -54.1 L -15.8 -8.1" fill="none" stroke="#0A1A30" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.8 -98 L -15.8 -54.1 L -15.8 -8.1" fill="none" stroke="#a8683f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.5 -102 L -15 -66.4" fill="none" stroke="#0A1A30" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.5 -102 L -15 -66.4" fill="none" stroke="#0f2542" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><path d="M -15.8 -14.5 L -15.8 -8.1" fill="none" stroke="#0A1A30" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M -15.8 -14.5 L -15.8 -8.1" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-19.1" cy="-5.3" rx="12.9" ry="7.6" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M -31.2 -2.1 h 24.1" stroke="#C9A35B" stroke-width="3.5" stroke-linecap="round"/><path d="M 12.8 -98 L 15.8 -54.1 L 15.8 -8.1" fill="none" stroke="#0A1A30" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.8 -98 L 15.8 -54.1 L 15.8 -8.1" fill="none" stroke="#a8683f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.5 -102 L 15 -66.4" fill="none" stroke="#0A1A30" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.5 -102 L 15 -66.4" fill="none" stroke="#0f2542" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><path d="M 15.8 -14.5 L 15.8 -8.1" fill="none" stroke="#0A1A30" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M 15.8 -14.5 L 15.8 -8.1" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="19.1" cy="-5.3" rx="12.9" ry="7.6" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M 7 -2.1 h 24.1" stroke="#C9A35B" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -98)"><rect x="-9" y="-180" width="18" height="20" fill="#975e39" stroke="#0A1A30" stroke-width="3"/><path d="M -37 -156 Q -37 -168 -23 -168 L 23 -168 Q 37 -168 37 -156 L 29 -90 L -29 -90 Z" fill="#3498DB" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -31 -92 L 31 -92 L 31 -76 L -31 -76 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="3"/><text x="0" y="-119.6" text-anchor="middle" font-family="Jost" font-weight="700" font-size="35.9" fill="#FFFFFF">7<\/text><g transform="rotate(0 0 -171)"><ellipse cx="-43" cy="-206.8" rx="6.8" ry="8.2" fill="#9b603a" stroke="#0A1A30" stroke-width="3"/><ellipse cx="43" cy="-206.8" rx="6.8" ry="8.2" fill="#9b603a" stroke="#0A1A30" stroke-width="3"/><clipPath id="hd',
+          moods: {
+            calm: '24"><ellipse cx="0" cy="-210.1" rx="40" ry="41"/><\/clipPath><ellipse cx="0" cy="-210.1" rx="40" ry="41" fill="#A8683F"/><ellipse cx="0" cy="-210.1" rx="40" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl25"><ellipse cx="-20" cy="-209.3" rx="8.2" ry="11.5"/><\/clipPath>\n      <ellipse cx="-20" cy="-209.3" rx="8.2" ry="11.5" fill="#fff"/>\n      <g clip-path="url(#cl25)"><circle cx="-20" cy="-209.3" r="7.2" fill="#3A2416"/><circle cx="-20" cy="-209.3" r="3.6" fill="#120C0A"/>\n      <circle cx="-17.5" cy="-212.1" r="2" fill="#fff"/><\/g><ellipse cx="-20" cy="-209.3" rx="8.2" ry="11.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -30.3 -228.9 Q -20 -232.9 -9.7 -228.9" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><clipPath id="cl26"><ellipse cx="20" cy="-209.3" rx="8.2" ry="11.5"/><\/clipPath>\n      <ellipse cx="20" cy="-209.3" rx="8.2" ry="11.5" fill="#fff"/>\n      <g clip-path="url(#cl26)"><circle cx="20" cy="-209.3" r="7.2" fill="#3A2416"/><circle cx="20" cy="-209.3" r="3.6" fill="#120C0A"/>\n      <circle cx="22.5" cy="-212.1" r="2" fill="#fff"/><\/g><ellipse cx="20" cy="-209.3" rx="8.2" ry="11.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 9.7 -228.9 Q 20 -232.9 30.3 -228.9" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><path d="M 0 -206.8 Q 0 -199.4 0 -194.4 M -6 -196.4 Q 0 -191.4 6 -196.4" fill="none" stroke="#6d4429" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-195.3" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-195.3" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -6.8 -188.6 Q 0 -184.6 6.8 -188.6" fill="none',
+            happy:
+              '27"><ellipse cx="0" cy="-210.1" rx="40" ry="41"/><\/clipPath><ellipse cx="0" cy="-210.1" rx="40" ry="41" fill="#A8683F"/><ellipse cx="0" cy="-210.1" rx="40" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl28"><ellipse cx="-20" cy="-209.3" rx="8.2" ry="11.5"/><\/clipPath>\n      <ellipse cx="-20" cy="-209.3" rx="8.2" ry="11.5" fill="#fff"/>\n      <g clip-path="url(#cl28)"><circle cx="-20" cy="-209.3" r="7.2" fill="#3A2416"/><circle cx="-20" cy="-209.3" r="3.6" fill="#120C0A"/>\n      <circle cx="-17.5" cy="-212.1" r="2" fill="#fff"/><\/g><ellipse cx="-20" cy="-209.3" rx="8.2" ry="11.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -30.3 -227.9 Q -20 -231.9 -9.7 -227.9" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><clipPath id="cl29"><ellipse cx="20" cy="-209.3" rx="8.2" ry="11.5"/><\/clipPath>\n      <ellipse cx="20" cy="-209.3" rx="8.2" ry="11.5" fill="#fff"/>\n      <g clip-path="url(#cl29)"><circle cx="20" cy="-209.3" r="7.2" fill="#3A2416"/><circle cx="20" cy="-209.3" r="3.6" fill="#120C0A"/>\n      <circle cx="22.5" cy="-212.1" r="2" fill="#fff"/><\/g><ellipse cx="20" cy="-209.3" rx="8.2" ry="11.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 9.7 -227.9 Q 20 -231.9 30.3 -227.9" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><path d="M 0 -206.8 Q 0 -199.4 0 -194.4 M -6 -196.4 Q 0 -191.4 6 -196.4" fill="none" stroke="#6d4429" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-195.3" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-195.3" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -12.4 -191.6 Q 0 -179.2 12.4 -191.6" fill="none',
+            think:
+              '30"><ellipse cx="0" cy="-210.1" rx="40" ry="41"/><\/clipPath><ellipse cx="0" cy="-210.1" rx="40" ry="41" fill="#A8683F"/><ellipse cx="0" cy="-210.1" rx="40" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl31"><ellipse cx="-20" cy="-209.3" rx="8.2" ry="11.5"/><\/clipPath>\n      <ellipse cx="-20" cy="-209.3" rx="8.2" ry="11.5" fill="#fff"/>\n      <g clip-path="url(#cl31)"><circle cx="-17.8" cy="-212.5" r="7.2" fill="#3A2416"/><circle cx="-17.8" cy="-212.5" r="3.6" fill="#120C0A"/>\n      <circle cx="-15.3" cy="-215.4" r="2" fill="#fff"/><\/g><ellipse cx="-20" cy="-209.3" rx="8.2" ry="11.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -30.3 -223.9 Q -20 -227.9 -9.7 -223.9" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><clipPath id="cl32"><ellipse cx="20" cy="-209.3" rx="8.2" ry="11.5"/><\/clipPath>\n      <ellipse cx="20" cy="-209.3" rx="8.2" ry="11.5" fill="#fff"/>\n      <g clip-path="url(#cl32)"><circle cx="22.2" cy="-212.5" r="7.2" fill="#3A2416"/><circle cx="22.2" cy="-212.5" r="3.6" fill="#120C0A"/>\n      <circle cx="24.7" cy="-215.4" r="2" fill="#fff"/><\/g><ellipse cx="20" cy="-209.3" rx="8.2" ry="11.5" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 9.8 -232.9 Q 20 -237.9 30.2 -235" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><path d="M 0 -206.8 Q 0 -199.4 0 -194.4 M -6 -196.4 Q 0 -191.4 6 -196.4" fill="none" stroke="#6d4429" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-195.3" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-195.3" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -8.7 -186.6 Q 2.5 -183.6 9.9 -194.6" fill="none',
+            wow: '33"><ellipse cx="0" cy="-210.1" rx="40" ry="41"/><\/clipPath><ellipse cx="0" cy="-210.1" rx="40" ry="41" fill="#A8683F"/><ellipse cx="0" cy="-210.1" rx="40" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl34"><ellipse cx="-20" cy="-209.3" rx="8.2" ry="14"/><\/clipPath>\n      <ellipse cx="-20" cy="-209.3" rx="8.2" ry="14" fill="#fff"/>\n      <g clip-path="url(#cl34)"><circle cx="-20" cy="-209.3" r="6.1" fill="#3A2416"/><circle cx="-20" cy="-209.3" r="3.1" fill="#120C0A"/>\n      <circle cx="-17.9" cy="-211.7" r="1.7" fill="#fff"/><\/g><ellipse cx="-20" cy="-209.3" rx="8.2" ry="14" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -30.3 -236.9 Q -20 -240.9 -9.7 -236.9" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><clipPath id="cl35"><ellipse cx="20" cy="-209.3" rx="8.2" ry="14"/><\/clipPath>\n      <ellipse cx="20" cy="-209.3" rx="8.2" ry="14" fill="#fff"/>\n      <g clip-path="url(#cl35)"><circle cx="20" cy="-209.3" r="6.1" fill="#3A2416"/><circle cx="20" cy="-209.3" r="3.1" fill="#120C0A"/>\n      <circle cx="22.1" cy="-211.7" r="1.7" fill="#fff"/><\/g><ellipse cx="20" cy="-209.3" rx="8.2" ry="14" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 9.7 -236.9 Q 20 -240.9 30.3 -236.9" fill="none" stroke="#15121A" stroke-width="6" stroke-linecap="round"/><path d="M 0 -206.8 Q 0 -199.4 0 -194.4 M -6 -196.4 Q 0 -191.4 6 -196.4" fill="none" stroke="#6d4429" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-195.3" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-195.3" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-186.6" rx="4.7" ry="5" fill="#5A1E2A',
+          },
+          end: '" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -48 -210.1 L -44.6 -230.6 L -41.1 -236.8 L -37.7 -241.3 L -34.3 -244.7 L -30.9 -247.6 L -27.4 -250.1 L -24 -252.1 L -20.6 -253.9 L -17.1 -255.4 L -13.7 -256.6 L -10.3 -257.5 L -6.9 -258.2 L -3.4 -258.6 L 0 -258.7 L 3.4 -258.6 L 6.9 -258.2 L 10.3 -257.5 L 13.7 -256.6 L 17.1 -255.4 L 20.6 -253.9 L 24 -252.1 L 27.4 -250.1 L 30.9 -247.6 L 34.3 -244.7 L 37.7 -241.3 L 41.1 -236.8 L 44.6 -230.6 L 48 -210.1 L 41 -210.1 L 38.1 -224.3 L 35.1 -225.6 L 32.2 -226.4 L 29.3 -226.8 L 26.4 -227.2 L 23.4 -227.6 L 20.5 -227.9 L 17.6 -228.2 L 14.6 -228.4 L 11.7 -228.6 L 8.8 -228.8 L 5.9 -228.9 L 2.9 -228.9 L 0 -228.9 L -2.9 -228.9 L -5.9 -228.9 L -8.8 -228.8 L -11.7 -228.6 L -14.6 -228.4 L -17.6 -228.2 L -20.5 -227.9 L -23.4 -227.6 L -26.4 -227.2 L -29.3 -226.8 L -32.2 -226.4 L -35.1 -225.6 L -38.1 -224.3 L -41 -210.1 Z" fill="#15121A" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><circle cx="-44.6" cy="-227.6" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-37.7" cy="-238.3" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-30.9" cy="-244.6" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-24" cy="-249.1" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-17.1" cy="-252.4" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-10.3" cy="-254.5" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-3.4" cy="-255.6" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="3.4" cy="-255.6" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="10.3" cy="-254.5" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="17.1" cy="-252.4" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="24" cy="-249.1" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="30.9" cy="-244.6" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="37.7" cy="-238.3" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="44.6" cy="-227.6" r="8" fill="#15121A" stroke="#0A1A30" stroke-width="3"/><circle cx="-44.6" cy="-226.6" r="5" fill="#15121A"/><circle cx="-37.7" cy="-237.3" r="5" fill="#15121A"/><circle cx="-30.9" cy="-243.6" r="5" fill="#15121A"/><circle cx="-24" cy="-248.1" r="5" fill="#15121A"/><circle cx="-17.1" cy="-251.4" r="5" fill="#15121A"/><circle cx="-10.3" cy="-253.5" r="5" fill="#15121A"/><circle cx="-3.4" cy="-254.6" r="5" fill="#15121A"/><circle cx="3.4" cy="-254.6" r="5" fill="#15121A"/><circle cx="10.3" cy="-253.5" r="5" fill="#15121A"/><circle cx="17.1" cy="-251.4" r="5" fill="#15121A"/><circle cx="24" cy="-248.1" r="5" fill="#15121A"/><circle cx="30.9" cy="-243.6" r="5" fill="#15121A"/><circle cx="37.7" cy="-237.3" r="5" fill="#15121A"/><circle cx="44.6" cy="-226.6" r="5" fill="#15121A"/><\/g><path d="M -29.8 -158 L -38.5 -116.9 L -42.5 -79.1" fill="none" stroke="#0A1A30" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><path d="M -29.8 -158 L -38.5 -116.9 L -42.5 -79.1" fill="none" stroke="#a8683f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M -30.6 -154.1 L -33.8 -139.1" fill="none" stroke="#0A1A30" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M -30.6 -154.1 L -33.8 -139.1" fill="none" stroke="#3498db" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-43.2" cy="-72.2" r="10" fill="#a8683f" stroke="#0A1A30" stroke-width="2.5"/><path d="M 29.8 -158 L 38.5 -116.9 L 42.5 -79.1" fill="none" stroke="#0A1A30" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><path d="M 29.8 -158 L 38.5 -116.9 L 42.5 -79.1" fill="none" stroke="#a8683f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M 30.6 -154.1 L 33.8 -139.1" fill="none" stroke="#0A1A30" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M 30.6 -154.1 L 33.8 -139.1" fill="none" stroke="#3498db" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.2" cy="-72.2" r="10" fill="#a8683f" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
+        },
+      };
+      /* The story part of the lab kit (docs/adr/0133): the kids of the lesson's video in the speech
+         bubble, the reward arc, a number pad, a short tween and a Reset that asks once. Added after
+         kit.js for a lab with a story marker; LabCast holds the portraits. */
+      var Story = (function () {
+        'use strict';
+
+        /** One line from a kid of the video. mood: calm, happy, think or wow. */
+        function say(who, mood, text) {
+          var kid = LabCast[who];
+          var box = Kit.$('say');
+          var bubble = Kit.make('p', { cls: 'bubble' }, [Kit.make('b', {}, [kid.name + ':']), ' ']);
+          var words = Kit.make('span');
+          Kit.show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The portrait is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML(
+            'afterbegin',
+            '<svg viewBox="' +
+              kid.box +
+              '" aria-hidden="true">' +
+              kid.start +
+              kid.moods[mood] +
+              kid.end +
+              '</svg>',
+          );
+          box.appendChild(bubble);
+        }
+
+        /** The reward: a thin brass arc from 12 o'clock with a dot at its end, round the lab's picture. */
+        function reward(svg, picture) {
+          var R = 46;
+          var round = 2 * Math.PI * R;
+          svg.setAttribute('viewBox', '0 0 100 100');
+          svg.appendChild(
+            Kit.el('circle', { cx: 50, cy: 50, r: R, fill: 'none', stroke: '#dce2ea' }, ''),
+          );
+          var arc = Kit.el('circle', {
+            class: 'arc',
+            cx: 50,
+            cy: 50,
+            r: R,
+            fill: 'none',
+            stroke: '#c9a35b',
+            'stroke-width': 4,
+            'stroke-dasharray': round,
+            transform: 'rotate(-90 50 50)',
+          });
+          var dot = Kit.el('circle', { class: 'dot', cx: 50, cy: 4, r: 4, fill: '#c9a35b' });
+          dot.style.transformOrigin = '50px 50px';
+          var art = Kit.el('g', {});
+          [art, arc, dot].forEach(function (e) {
+            svg.appendChild(e);
+          });
+          return function (done, total) {
+            arc.style.strokeDashoffset = round * (1 - done / total);
+            dot.style.transform = 'rotate(' + (360 * done) / total + 'deg)';
+            dot.style.display = done ? '' : 'none';
+            art.innerHTML = picture(done, total);
+            svg.setAttribute('aria-label', done + ' of ' + total + ' done');
+          };
+        }
+
+        /**
+         * A number pad inside the page, so the phone's keyboard never covers the picture. o.before and
+         * o.after are the words round the number, o.go the button, o.label what the number is, o.enter(n)
+         * gets it. With o.units (a list) the kid also chooses the unit, and o.enter(n, unit) gets both. The
+         * next digit after an answer starts a new number.
+         */
+        function pad(o) {
+          var text = '';
+          var fresh = false;
+          var out = Kit.make('output', { 'aria-label': o.label, 'aria-live': 'polite' }, ['?']);
+          var go = Kit.button(o.go, 'primary wide', function () {
+            fresh = true;
+            o.enter(Number(text), unit);
+          });
+          var unit = null;
+          function ready() {
+            go.disabled = !/\d/.test(text) || !!(o.units && !unit);
+          }
+          function put(value) {
+            text = value;
+            out.textContent = text || '?';
+            ready();
+          }
+          var units = (o.units || []).map(function (u) {
+            var b = Kit.button(u, 'unit', function () {
+              unit = u;
+              units.forEach(function (other) {
+                other.classList.toggle('chosen', other === b);
+                other.setAttribute('aria-pressed', String(other === b));
+              });
+              ready();
+            });
+            b.setAttribute('aria-pressed', 'false');
+            return b;
+          });
+          function key(k) {
+            if (k === 'del') return put(fresh ? '' : text.slice(0, -1));
+            var base = fresh ? '' : text;
+            fresh = false;
+            if (k === '.' && base.indexOf('.') >= 0) return undefined;
+            if (base.replace('.', '').length >= 4) return undefined;
+            return put((base === '0' && k !== '.' ? '' : base) + (k === '.' && !base ? '0.' : k));
+          }
+          var keys = Kit.make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
+          '1234567890'.split('').forEach(function (d) {
+            keys.appendChild(Kit.button(d, '', key.bind(null, d)));
+          });
+          keys.appendChild(Kit.button('.', '', key.bind(null, '.'), 'Decimal point'));
+          keys.appendChild(Kit.button('⌫', '', key.bind(null, 'del'), 'Delete the last digit'));
+          var box = Kit.make('div', { cls: 'pad' }, [
+            Kit.make('div', { cls: 'screen' }, [o.before + ' ', out, ' ' + o.after].concat(units)),
+            keys,
+            go,
+          ]);
+          box.addEventListener('keydown', function (e) {
+            if (/^[0-9.]$/.test(e.key)) key(e.key);
+            else if (e.key === 'Backspace') key('del');
+          });
+          put('');
+          return box;
+        }
+
+        var running = 0;
+        /** Moves a number from one value to another in ms and draws each step; a new tween ends the old. */
+        function tween(from, to, ms, draw, done) {
+          running += 1;
+          var me = running;
+          if (Kit.reduced || from === to) {
+            draw(to);
+            if (done) done();
+            return;
+          }
+          var t0 = null;
+          requestAnimationFrame(function step(now) {
+            if (me !== running) return;
+            if (t0 === null) t0 = now;
+            var k = Math.min(1, (now - t0) / ms);
+            draw(k === 1 ? to : from + (to - from) * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+            else if (done) done();
+          });
+        }
+        function stop() {
+          running += 1;
+        }
+
+        /** Reset clears the whole lab, so it asks once; any other tap takes the question back. */
+        function askReset(button, clear) {
+          var asked = false;
+          function set(on) {
+            asked = on;
+            button.textContent = on ? 'Clear all?' : 'Reset';
+            button.setAttribute(
+              'aria-label',
+              on ? 'Clear the whole lab? Tap again to clear it' : 'Reset the lab',
+            );
+          }
+          document.addEventListener('click', function (e) {
+            if (e.target !== button) set(false);
+            else if (asked) {
+              set(false);
+              clear();
+            } else set(true);
+          });
+          set(false);
+        }
+
+        /** A whole number from lo to hi, both included. */
+        function between(lo, hi) {
+          return lo + Math.floor(Math.random() * (hi - lo + 1));
+        }
+
+        return {
+          say: say,
+          reward: reward,
+          pad: pad,
+          tween: tween,
+          stop: stop,
+          askReset: askReset,
+          between: between,
+        };
+      })();
+    </script>
+
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          bean: { cm: [1, 4, 6, 12, 15], max: 16, fastest: 2 },
+          jumps: [
+            { n: 'Omar', h: 140, j: 150 },
+            { n: 'Rehab', h: 150, j: 170 },
+            { n: 'Hussein', h: 155, j: 165 },
+            { n: 'Aya', h: 160, j: 190 },
+            { n: 'Ziad', h: 170, j: 200 },
+          ],
+          scores: [23, 8, 31, 27, 15, 35, 23, 12],
+          practice: {
+            tools: [
+              { q: 'How did the number of visitors change over ten weeks?', ans: 'time' },
+              { q: 'Do longer films cost more to make?', ans: 'scatter' },
+              { q: 'The masses of 50 fish, in equal classes: how are they spread?', ans: 'freq' },
+              { q: 'Show the 15 scores so that we can read every one.', ans: 'stem' },
+            ],
+            shop: { sold: [12, 20, 26, 15, 18], fall: 11 },
+            hidden: { freq: [2, 5, 4], pick: 1 },
+            venn: [
+              { n: 'Hussein', f: 1, p: 0 },
+              { n: 'Rehab', f: 0, p: 1 },
+              { n: 'Omar', f: 1, p: 1 },
+              { n: 'Aya', f: 0, p: 0 },
+            ],
+          },
+          free: { tries: 8 },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        function steps(list) {
+          return list.slice(1).map(function (v, i) {
+            return v - list[i];
+          });
+        }
+        function top(list) {
+          return list.indexOf(Math.max.apply(null, list));
+        }
+        var B = DATA.bean;
+        var P = DATA.practice;
+        var STEMS = [0, 1, 2, 3];
+        var ok = [
+          top(steps(B.cm)) === B.fastest,
+          -Math.min.apply(null, steps(P.shop.sold)) === P.shop.fall,
+          DATA.scores.every(function (v) {
+            return STEMS.indexOf(Math.floor(v / 10)) >= 0;
+          }),
+          DATA.jumps.every(function (d) {
+            return d.h % 5 === 0 && d.j % 5 === 0;
+          }),
+          P.venn.length === 4,
+        ];
+        if (!Kit.check('Change, links and groups lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['grow', 'dots', 'leaves'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'grow', pi: 0, done: {}, kept: {}, cur: null };
+        var timer = 0;
+        var svg = $('scene');
+        /* The reward: the bean plant gets one more pair of leaves for every finished task. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h =
+            '<path d="M36 70 l5 18 h18 l5 -18 Z" fill="#c8703a" stroke="#0f2542" stroke-width="1.5"/>';
+          if (done)
+            h += '<path d="M50 70 V' + (68 - done * 7) + '" stroke="#3e8e41" stroke-width="3"/>';
+          for (var i = 1; i <= done; i += 1) {
+            var y = 71 - i * 7;
+            h +=
+              '<path d="M50 ' +
+              y +
+              ' q8 -9 17 -3 q-7 8 -17 3 Z M50 ' +
+              y +
+              ' q-8 -9 -17 -3 q7 8 17 3 Z" fill="#5dae5b" stroke="#0f2542" stroke-width="1"/>';
+          }
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The slides are perfect!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        /** Axes with even steps: o.x, y, w, h, the ends x0, x1, y0, y1, the numbers xt, yt, the names. */
+        function axes(o) {
+          function X(v) {
+            return o.x + ((v - o.x0) / (o.x1 - o.x0)) * o.w;
+          }
+          function Y(v) {
+            return o.y - ((v - o.y0) / (o.y1 - o.y0)) * o.h;
+          }
+          var h = '';
+          o.yt.forEach(function (v) {
+            h +=
+              path('M' + o.x + ' ' + Y(v) + ' h' + o.w, '#dce2ea', 1) +
+              text(o.x - 6, Y(v) + 4.5, v, {
+                anchor: 'end',
+                fam: 'Inter',
+                size: 12,
+                fill: '#51607a',
+              });
+          });
+          o.xt.forEach(function (v) {
+            h +=
+              path('M' + X(v) + ' ' + o.y + ' v5', INK, 1.5) +
+              text(X(v), o.y + 19, v, { size: 13 });
+          });
+          h += path('M' + o.x + ' ' + (o.y - o.h - 6) + ' V' + o.y + ' h' + (o.w + 6), INK, 1.8);
+          h += text(o.x + o.w / 2, o.y + 37, o.across, { fam: 'Inter', size: 13 });
+          h +=
+            '<g transform="translate(' +
+            (o.x - 34) +
+            ' ' +
+            (o.y - o.h / 2) +
+            ') rotate(-90)">' +
+            text(0, 0, o.up, { fam: 'Inter', size: 13 }) +
+            '</g>';
+          if (o.title) h += text(o.x + o.w / 2, o.y - o.h - 14, o.title, { size: 15 });
+          return { X: X, Y: Y, html: h };
+        }
+        /** An axis that does not start at zero carries the zigzag break. */
+        function zigzag(x, y) {
+          return (
+            path('M' + (x + 4) + ' ' + y + ' l3 -6 l4 12 l3 -6', INK, 1.6) +
+            path('M' + x + ' ' + (y - 4) + ' l-6 -3 l12 -4 l-6 -3', INK, 1.6)
+          );
+        }
+        function range(a, b, step) {
+          var out = [];
+          for (var v = a; v <= b; v += step) out.push(v);
+          return out;
+        }
+        /** A stem-and-leaf diagram from its rows of leaves; rh is the height of a row. */
+        function stemLeaf(x, y, stems, rows, rh) {
+          var step = rh || 38;
+          var size = Math.min(21, step * 0.8);
+          var h = '';
+          stems.forEach(function (st, r) {
+            var yy = y + r * step;
+            h += text(x, yy, st, { size: size });
+            rows[r].forEach(function (l, c) {
+              h += text(x + 34 + c * 25, yy, l, { size: size, fill: '#1c6fb7' });
+            });
+          });
+          return (
+            h +
+            path(
+              'M' + (x + 15) + ' ' + (y - 20) + ' V' + (y + (stems.length - 1) * step + 8),
+              INK,
+              2,
+            )
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /* ================= Slide 1: the bean plant ================= */
+        var G = { x: 48, y: 236, w: 296, h: 190, x0: 0.5, x1: 5.5, y0: 0, y1: B.max };
+        G.xt = range(1, 5, 1);
+        G.yt = range(0, B.max, 2);
+        G.across = 'Week';
+        G.up = 'Height (cm)';
+        G.title = 'Our bean plant';
+        function drawGrow() {
+          var st = S.cur;
+          var a = axes(G);
+          var h = a.html;
+          var grew = steps(B.cm);
+          for (var i = 0; i < 4 && st.right; i += 1) {
+            var gold = st.finished && i === B.fastest;
+            h += path(
+              'M' + a.X(i + 1) + ' ' + a.Y(st.v[i]) + ' L' + a.X(i + 2) + ' ' + a.Y(st.v[i + 1]),
+              gold ? '#c9a35b' : '#1c6fb7',
+              gold ? 7 : 3.5,
+            );
+            if (st.finished)
+              h += text(
+                a.X(i + 1.5) - 13,
+                (a.Y(st.v[i]) + a.Y(st.v[i + 1])) / 2 - 8,
+                '+' + grew[i],
+                {
+                  size: gold ? 20 : 15,
+                  fill: gold ? '#8a6a24' : '#51607a',
+                },
+              );
+            else
+              h +=
+                '<g' +
+                Kit.piece('piece', i, 'The line from week ' + (i + 1) + ' to week ' + (i + 2)) +
+                '><rect x="' +
+                (a.X(i + 1) + 3) +
+                '" y="' +
+                (a.Y(Math.max(st.v[i], st.v[i + 1])) - 20) +
+                '" width="' +
+                (a.X(2) - a.X(1) - 6) +
+                '" height="' +
+                (Math.abs(a.Y(st.v[i]) - a.Y(st.v[i + 1])) + 40) +
+                '" rx="8" class="ring" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
+          }
+          st.v.forEach(function (v, i) {
+            if (st.right) h += dot(a.X(i + 1), a.Y(v), 6, '#1c6fb7');
+            else
+              h +=
+                '<g' +
+                Kit.piece(
+                  'bean',
+                  i,
+                  'Week ' + (i + 1) + ': ' + v + ' cm. Drag it, or tap to add 1 cm.',
+                ) +
+                '><rect x="' +
+                (a.X(i + 1) - 26) +
+                '" y="' +
+                (a.Y(v) - 26) +
+                '" width="52" height="52" fill="transparent"/>' +
+                dot(a.X(i + 1), a.Y(v), 10, v === B.cm[i] ? '#9bd0a0' : '#f0d48f') +
+                '</g>';
+          });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Week 3 to week 4: +' + grew[B.fastest] + ' cm' }
+              : st.right
+                ? 'Tap the steepest line'
+                : 'Heights: ' + B.cm.join(', ') + ' cm',
+          );
+          $('hintline').textContent = st.right
+            ? 'The points are joined, because the plant grows in between too.'
+            : 'Weeks 1 to 5. Drag each dot up to its height.';
+        }
+        function setBean(i, v, drop) {
+          var st = S.cur;
+          if (st.right) return;
+          st.v[i] = Math.max(0, Math.min(B.max, Math.round(v)));
+          if (drop) {
+            if (String(st.v) === String(B.cm)) {
+              st.right = true;
+              feedback(
+                'All five points are right. Now they are joined, in the order of the weeks.',
+                'good',
+              );
+              say('rehab', 'happy', 'Now we can see it grow! Which line is the steepest?');
+            } else if (st.v[i] === B.cm[i])
+              feedback('Week ' + (i + 1) + ': ' + B.cm[i] + ' cm. Right.', 'good');
+            else
+              feedback(
+                'Week ' +
+                  (i + 1) +
+                  ' should be at ' +
+                  B.cm[i] +
+                  ' cm. Now it is at ' +
+                  st.v[i] +
+                  ' cm.',
+                '',
+              );
+          }
+          drawGrow();
+        }
+        function steepest(i) {
+          var st = S.cur;
+          var g = steps(B.cm);
+          if (st.finished) return;
+          if (i !== B.fastest) {
+            feedback(
+              'There it grew ' + g[i] + ' cm. Another line is steeper, so it grew more there.',
+              'bad',
+            );
+            return;
+          }
+          st.finished = true;
+          markDone();
+          feedback(
+            'Yes: ' +
+              B.cm[3] +
+              ' − ' +
+              B.cm[2] +
+              ' = ' +
+              g[i] +
+              ' cm. The steepest line is the biggest change.',
+            'good',
+          );
+          say('rehab', 'happy', 'A time series graph! My pie chart could not show that.');
+          nextStep('dots');
+          drawGrow();
+        }
+
+        /* ================= Slide 2: one dot for each student ================= */
+        var J = { x: 56, y: 236, w: 286, h: 186, x0: 135, x1: 175, y0: 140, y1: 205 };
+        J.xt = range(140, 170, 10);
+        J.yt = range(150, 200, 10);
+        J.across = 'Height (cm)';
+        J.up = 'Long jump (cm)';
+        function drawDots(at) {
+          var st = S.cur;
+          var a = axes(J);
+          var h = a.html + zigzag(J.x, J.y);
+          DATA.jumps.slice(0, st.i).forEach(function (d) {
+            h +=
+              dot(a.X(d.h), a.Y(d.j), 7, '#3e86bd') +
+              text(a.X(d.h), a.Y(d.j) - 12, d.n, { size: 13 });
+          });
+          var d = DATA.jumps[st.i];
+          if (d) {
+            var p = at || st.p;
+            h +=
+              path(
+                'M' + J.x + ' ' + a.Y(p.j) + ' H' + a.X(p.h) + ' V' + J.y,
+                '#c9a35b',
+                2,
+                ' stroke-dasharray="5 4"',
+              ) +
+              '<g' +
+              Kit.piece(
+                'dot',
+                'dot',
+                'The dot for ' + d.n + ' at ' + p.h + ' and ' + p.j + '. Drag it.',
+              ) +
+              '><rect x="' +
+              (a.X(p.h) - 27) +
+              '" y="' +
+              (a.Y(p.j) - 27) +
+              '" width="54" height="54" fill="transparent"/>' +
+              dot(a.X(p.h), a.Y(p.j), 11, '#f0d48f') +
+              '</g>';
+          } else if (st.finished)
+            h += path(
+              'M' +
+                a.X(150) +
+                ' ' +
+                a.Y(150) +
+                ' L' +
+                a.X(174) +
+                ' ' +
+                a.Y(186) +
+                ' m-13 1 l13 -1 l-3 13',
+              '#0e7a5b',
+              4,
+            );
+          paint(h);
+          Kit.show(
+            $('eq'),
+            d
+              ? d.n + ': ' + d.h + ' tall, jump ' + d.j
+              : { cls: 'rel-ok', t: '5 students, 5 dots' },
+          );
+          $('hintline').textContent = d
+            ? 'Now the dot is at ' + (at || st.p).h + ' and ' + (at || st.p).j + '.'
+            : 'The dots are not joined: each one is a different student.';
+        }
+        function near(p) {
+          return {
+            h: Math.max(140, Math.min(170, Math.round((135 + ((p.x - J.x) / J.w) * 40) / 5) * 5)),
+            j: Math.max(145, Math.min(200, Math.round((140 + ((J.y - p.y) / J.h) * 65) / 5) * 5)),
+          };
+        }
+        function putDot() {
+          var st = S.cur;
+          var d = DATA.jumps[st.i];
+          if (!d) return;
+          if (st.p.h !== d.h || st.p.j !== d.j) {
+            feedback(
+              st.p.h !== d.h
+                ? 'Height first: go across to ' + d.h + '. Then go up to ' + d.j + '.'
+                : 'The height is right. Now go up to ' + d.j + ' on the long jump line.',
+              'bad',
+            );
+            return;
+          }
+          st.i += 1;
+          st.p = { h: 155, j: 145 };
+          feedback(d.n + ' has a dot: across ' + d.h + ', up ' + d.j + '.', 'good');
+          drawDots();
+          dotsAct();
+        }
+        function dotsAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (st.finished) return nextStep('leaves');
+          if (DATA.jumps[st.i]) {
+            act.appendChild(button('Put the dot here', 'primary wide', putDot));
+            return undefined;
+          }
+          say('omar', 'think', 'Look from left to right. What do the dots do?');
+          act.appendChild(Kit.make('p', {}, ['Which comment is right?']));
+          act.appendChild(
+            chips(
+              'Your comment',
+              [
+                ['always', 'Taller students always jump further'],
+                ['mostly', 'Taller students mostly jump further'],
+                ['no', 'Height and jump do not go together'],
+              ],
+              comment,
+            ),
+          );
+          return undefined;
+        }
+        function comment(c) {
+          if (c !== 'mostly')
+            return feedback(
+              c === 'always'
+                ? 'Not always! Hussein is taller than Rehab, but he jumps 165 and she jumps 170.'
+                : 'Look again from left to right. Most of the dots go up.',
+              'bad',
+            );
+          S.cur.finished = true;
+          markDone();
+          feedback(
+            'Yes. The dots mostly go up. A scatter graph shows if two measurements go together.',
+            'good',
+          );
+          say('omar', 'happy', 'One dot for each student, and no lines between them.');
+          drawDots();
+          return nextStep('leaves');
+        }
+
+        /* ================= Slide 3: every score ================= */
+        function leavesOf(list, sorted) {
+          return STEMS.map(function (s) {
+            var l = list
+              .filter(function (v) {
+                return Math.floor(v / 10) === s;
+              })
+              .map(function (v) {
+                return v % 10;
+              });
+            return sorted
+              ? l.sort(function (p, q) {
+                  return p - q;
+                })
+              : l;
+          });
+        }
+        function drawLeaves(at) {
+          var st = S.cur;
+          var v = DATA.scores[st.i];
+          var h = stemLeaf(96, 103, STEMS, leavesOf(DATA.scores.slice(0, st.i), st.sorted), 51);
+          h += text(50, 103, 'stem', { fam: 'Inter', size: 13, fill: '#51607a' });
+          h += text(320, 103, 'leaf', { fam: 'Inter', size: 13, fill: '#1c6fb7' });
+          if (v !== undefined) {
+            STEMS.forEach(function (s, r) {
+              h +=
+                '<g' +
+                Kit.piece('row', r, 'Stem ' + s + '. Tap to hang the leaf here.') +
+                '><rect class="ring" x="74" y="' +
+                (70 + r * 51) +
+                '" width="220" height="51" rx="8" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
+            });
+            var p = at || [180, 36];
+            h +=
+              '<g' +
+              Kit.piece('card', 'card', 'The score ' + v + '. Drag it to its stem.') +
+              '><rect x="' +
+              (p[0] - 34) +
+              '" y="' +
+              (p[1] - 29) +
+              '" width="68" height="54" fill="transparent"/><rect class="ring" x="' +
+              (p[0] - 27) +
+              '" y="' +
+              (p[1] - 21) +
+              '" width="54" height="38" rx="6" fill="#f0d48f" stroke="#0f2542" stroke-width="1.5"/>' +
+              text(p[0], p[1] + 5, v, { size: 20 }) +
+              '</g>';
+          } else if (st.key)
+            h +=
+              '<rect x="80" y="268" width="200" height="28" rx="8" fill="#fbf4e6" stroke="#8a6a24"/>' +
+              text(180, 287, 'Key: 2 | 7 means 27 marks', { size: 15 });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            v !== undefined
+              ? 'Score ' + (st.i + 1) + ' of ' + DATA.scores.length + ': ' + v
+              : {
+                  cls: 'rel-ok',
+                  t: st.sorted ? 'In order, smallest leaf first' : 'All 8 scores are in',
+                },
+          );
+          $('hintline').textContent =
+            v !== undefined
+              ? 'The tens are the stem, the units are the leaf. Drag the card, or tap a stem.'
+              : 'We can still read every score.';
+        }
+        function hang(r) {
+          var st = S.cur;
+          var v = DATA.scores[st.i];
+          if (v === undefined) return;
+          var s = Math.floor(v / 10);
+          if (r !== s) {
+            feedback(
+              v < 10
+                ? v + ' has no tens, so its stem is 0.'
+                : v + ' is ' + s + ' tens and ' + (v % 10) + ' units. The stem is the tens.',
+              'bad',
+            );
+            drawLeaves();
+            return;
+          }
+          st.i += 1;
+          feedback(v + ': stem ' + s + ', leaf ' + (v % 10) + '.', 'good');
+          drawLeaves();
+          if (DATA.scores[st.i] === undefined) leavesAct();
+        }
+        function leavesAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (st.finished) return nextStep('practice');
+          if (DATA.scores[st.i] !== undefined) return undefined;
+          if (!st.sorted) {
+            say('hussein', 'think', 'The leaves are not in order yet. Look at stem 2: 3, 7, 3.');
+            act.appendChild(
+              button('Put the leaves in order', 'primary wide', function () {
+                st.sorted = true;
+                feedback('Smallest first: 3, 3, 7.', 'good');
+                drawLeaves();
+                leavesAct();
+              }),
+            );
+            return undefined;
+          }
+          say('hussein', 'think', 'Something is still missing. What does 2 | 7 mean?');
+          act.appendChild(
+            chips(
+              'The key',
+              [
+                ['9', '2 | 7 means 9 marks'],
+                ['27', '2 | 7 means 27 marks'],
+                ['72', '2 | 7 means 72 marks'],
+              ],
+              function (k) {
+                if (k !== '27')
+                  return feedback('The stem 2 is two tens, and the leaf 7 is seven units.', 'bad');
+                st.key = true;
+                st.finished = true;
+                markDone();
+                feedback('Yes. Now everybody can read the diagram. It always needs a key.', 'good');
+                say('hussein', 'happy', 'Every score is there, and we can see the shape too.');
+                drawLeaves();
+                return nextStep('practice');
+              },
+            ),
+          );
+          return undefined;
+        }
+
+        /* ================= Practice ================= */
+        var TOOLS = [
+          ['time', 'Time series graph'],
+          ['scatter', 'Scatter graph'],
+          ['freq', 'Frequency diagram'],
+          ['stem', 'Stem-and-leaf diagram'],
+        ];
+        var JOB = {
+          time: 'change over time',
+          scatter: 'two measurements together',
+          freq: 'continuous data in groups',
+          stem: 'every single value',
+        };
+        var ICON = {
+          time: path('M0 0 V60 H90 M8 50 L30 40 L54 16 L82 8', '#1c6fb7', 3),
+          scatter:
+            path('M0 0 V60 H90', INK, 2) +
+            dot(16, 48, 5, '#c8504f') +
+            dot(34, 34, 5, '#c8504f') +
+            dot(50, 38, 5, '#c8504f') +
+            dot(70, 14, 5, '#c8504f'),
+          freq:
+            path('M0 0 V60 H90', INK, 2) +
+            '<path d="M4 60 V38 H24 V12 H44 V24 H64 V46 H84 V60 M24 60 V38 M44 60 V24 M64 60 V46" fill="#bbd9f0" stroke="#0f2542" stroke-width="1.5"/>',
+          stem:
+            path('M24 0 V60', INK, 2) +
+            text(12, 22, '1', {}) +
+            text(12, 48, '2', {}) +
+            text(40, 22, '4 8', {}) +
+            text(47, 48, '1 5 9', {}),
+        };
+        var W5 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'];
+        var CIRC = { f: [135, 150, 88], p: [225, 150, 88] };
+        var SPOT = { 10: [92, 150], '01': [268, 150], 11: [180, 150], '00': [58, 262] };
+        function vennAt(p) {
+          function inside(c) {
+            return Math.pow(p.x - c[0], 2) + Math.pow(p.y - c[1], 2) < c[2] * c[2] ? '1' : '0';
+          }
+          return inside(CIRC.f) + inside(CIRC.p);
+        }
+        function label(x, y, name, w, col) {
+          return (
+            '<rect class="ring" x="' +
+            (x - w / 2) +
+            '" y="' +
+            (y - 16) +
+            '" width="' +
+            w +
+            '" height="32" rx="16" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>' +
+            text(x, y + 5, name, { size: 15 })
+          );
+        }
+        function drawVenn(at) {
+          var st = S.cur;
+          var h =
+            '<rect x="10" y="34" width="340" height="256" rx="12" fill="#f5f7fa" stroke="#0f2542"/>' +
+            '<circle cx="135" cy="150" r="88" fill="#7fb3dc" fill-opacity="0.35" stroke="#0f2542" stroke-width="1.5"/><circle cx="225" cy="150" r="88" fill="#f0c96a" fill-opacity="0.35" stroke="#0f2542" stroke-width="1.5"/>' +
+            text(86, 56, 'football', { size: 15, fill: '#1c6fb7' }) +
+            text(276, 56, 'padel', { size: 15, fill: '#8a6a24' });
+          P.venn.slice(0, st.q).forEach(function (k) {
+            var s = SPOT[String(k.f) + k.p];
+            h += label(s[0], s[1], k.n, 72, '#ffffff');
+          });
+          var k = P.venn[st.q];
+          if (k) {
+            var p = at || [180, 18];
+            Object.keys(SPOT).forEach(function (z) {
+              h +=
+                '<g' +
+                Kit.piece('zone', z, ZONE[z] + '. Tap to choose it.') +
+                '><circle class="ring" cx="' +
+                SPOT[z][0] +
+                '" cy="' +
+                SPOT[z][1] +
+                '" r="27" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
+            });
+            h +=
+              '<g' +
+              Kit.piece('kid', 'kid', k.n + '. Drag the name.') +
+              '>' +
+              '<rect x="' +
+              (p[0] - 44) +
+              '" y="' +
+              (p[1] - 27) +
+              '" width="88" height="54" fill="transparent"/>' +
+              label(p[0], p[1], k.n, 78, '#f0d48f') +
+              '</g>';
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            k
+              ? k.n + ': ' + ZONE[String(k.f) + k.p].toLowerCase()
+              : { cls: 'rel-ok', t: 'Everybody has a place' },
+          );
+          $('hintline').textContent = k ? 'Drag the name to its place, or tap a place.' : '';
+        }
+        var ZONE = {
+          10: 'Only football',
+          '01': 'Only padel',
+          11: 'Football and padel',
+          '00': 'Not football, not padel',
+        };
+        function putKid(z) {
+          var st = S.cur;
+          var k = P.venn[st.q];
+          if (!k) return;
+          if (z !== String(k.f) + k.p) {
+            feedback(
+              (z === '11'
+                ? 'The middle is for students who play both.'
+                : z === '00'
+                  ? 'Outside the circles is for students who play neither.'
+                  : 'That place says: ' + ZONE[z].toLowerCase() + '.') +
+                ' Read the line above again.',
+              'bad',
+            );
+            drawVenn();
+            return;
+          }
+          st.q += 1;
+          feedback(k.n + ' is in the right place.', 'good');
+          drawVenn();
+          if (st.q === P.venn.length) finishPractice();
+        }
+        var CHALLENGE = [
+          {
+            goal: 'Four questions. Pick the tool that answers each one.',
+            hello: ['rehab', 'think', 'Start with the question. Which tool answers it?'],
+            draw: function (st) {
+              var h = '';
+              TOOLS.forEach(function (t, i) {
+                var x = 20 + (i % 2) * 165;
+                var y = 30 + Math.floor(i / 2) * 128;
+                var used = P.tools.slice(0, st.q).some(function (q) {
+                  return q.ans === t[0];
+                });
+                h +=
+                  '<rect x="' +
+                  x +
+                  '" y="' +
+                  y +
+                  '" width="155" height="112" rx="12" fill="' +
+                  (used ? '#e3f6ef' : '#f5f7fa') +
+                  '" stroke="#dce2ea"/><g transform="translate(' +
+                  (x + 34) +
+                  ' ' +
+                  (y + 14) +
+                  ')">' +
+                  ICON[t[0]] +
+                  '</g>' +
+                  text(x + 77, y + 100, used ? JOB[t[0]] : t[1], { size: 13 });
+              });
+              return h;
+            },
+            hint: 'Time? Two measurements? Groups? Or every value?',
+          },
+          {
+            goal: 'Find the biggest change, up or down.',
+            hello: [
+              'omar',
+              'calm',
+              'A shop counts its ice creams each day. What was the greatest FALL from one day to the next?',
+            ],
+            draw: function (st) {
+              var a = axes({
+                x: 48,
+                y: 236,
+                w: 296,
+                h: 186,
+                x0: -0.4,
+                x1: 4.4,
+                y0: 0,
+                y1: 28,
+                xt: [],
+                yt: range(0, 28, 4),
+                across: 'Day',
+                up: 'Ice creams sold',
+              });
+              var h = a.html;
+              P.shop.sold.forEach(function (v, i) {
+                h += text(a.X(i), 255, W5[i], { size: 13 });
+                if (i)
+                  h += path(
+                    'M' + a.X(i - 1) + ' ' + a.Y(P.shop.sold[i - 1]) + ' L' + a.X(i) + ' ' + a.Y(v),
+                    st.finished && i === 3 ? '#c9a35b' : '#1c6fb7',
+                    st.finished && i === 3 ? 7 : 3.5,
+                  );
+              });
+              P.shop.sold.forEach(function (v, i) {
+                h +=
+                  dot(a.X(i), a.Y(v), 5.5, '#1c6fb7') + text(a.X(i), a.Y(v) - 11, v, { size: 14 });
+              });
+              return h;
+            },
+            pad: { before: 'It fell by', label: 'The greatest fall', ans: P.shop.fall },
+            wrong: function (n) {
+              return n === 8
+                ? 'From 12 to 20 is a rise of 8. We need a fall: a line that goes down.'
+                : n === 26 || n === 15
+                  ? 'That is how many it sold. How much did it go down?'
+                  : 'Only one line goes down. Read both of its ends, then take away.';
+            },
+            right:
+              P.shop.sold[2] +
+              ' − ' +
+              P.shop.sold[3] +
+              ' = ' +
+              P.shop.fall +
+              ', from Tuesday to Wednesday',
+            hint: 'Which line goes down? Read both ends.',
+          },
+          {
+            goal: 'One diagram hides the exact scores. Which one shows them?',
+            hello: [
+              'hussein',
+              'think',
+              'How many people scored exactly 15? Which slide can tell me?',
+            ],
+            draw: function () {
+              var a = axes({
+                x: 36,
+                y: 214,
+                w: 126,
+                h: 140,
+                x0: 0,
+                x1: 30,
+                y0: 0,
+                y1: 6,
+                xt: [0, 10, 20, 30],
+                yt: range(0, 6, 1),
+                across: 'Score',
+                up: '',
+              });
+              var h = a.html;
+              P.hidden.freq.forEach(function (f, i) {
+                h +=
+                  '<rect x="' +
+                  a.X(i * 10) +
+                  '" y="' +
+                  a.Y(f) +
+                  '" width="42" height="' +
+                  (214 - a.Y(f)) +
+                  '" fill="#bbd9f0" stroke="#0f2542" stroke-width="1.5"/>';
+              });
+              h +=
+                text(99, 46, 'A', { size: 22, fill: '#8a6a24' }) +
+                text(270, 46, 'B', { size: 22, fill: '#8a6a24' });
+              h += stemLeaf(
+                216,
+                110,
+                [0, 1, 2],
+                [
+                  [4, 9],
+                  [2, 5, 5, 5, 8],
+                  [0, 3, 3, 7],
+                ],
+              );
+              return h + text(270, 250, 'Key: 1 | 5 means 15', { fam: 'Inter', size: 13 });
+            },
+            hint: 'Try to read one single score in A. Can you?',
+          },
+          {
+            goal: 'Who belongs where? Sort them with circles.',
+            hello: ['omar', 'happy', 'Who plays football, who plays padel, and who plays both?'],
+            draw: null,
+            hint: 'The middle is in both circles. Outside is in no circle.',
+          },
+        ];
+        function drawPractice() {
+          var c = CHALLENGE[S.pi];
+          if (!c.draw) return drawVenn();
+          paint(c.draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          return Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          S.cur.finished = true;
+          markDone();
+          say(
+            ['rehab', 'omar', 'hussein', 'omar'][S.pi],
+            'happy',
+            S.pi === 3 ? 'The slides are ready. Now, how fast are you?' : 'Correct! Next one?',
+          );
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            S.pi < 3
+              ? button('Next challenge', 'primary wide', function () {
+                  S.pi += 1;
+                  load();
+                })
+              : button('Now be fast', 'primary wide', function () {
+                  open('free');
+                }),
+          );
+          drawPractice();
+        }
+        function practiceAct() {
+          var st = S.cur;
+          var c = CHALLENGE[S.pi];
+          var act = $('act');
+          act.textContent = '';
+          if (st.finished) return finishPractice();
+          if (c.pad)
+            act.appendChild(
+              Story.pad({
+                before: c.pad.before,
+                after: '',
+                label: c.pad.label,
+                go: 'Check',
+                enter: function (n) {
+                  if (n !== c.pad.ans) return feedback(c.wrong(n), 'bad');
+                  st.lines = [{ row: c.right }];
+                  feedback('Yes: ' + c.right + '.', 'good');
+                  return finishPractice();
+                },
+              }),
+            );
+          else if (S.pi === 0) {
+            act.appendChild(Kit.make('p', {}, ['“' + P.tools[st.q].q + '”']));
+            act.appendChild(chips('The tool', TOOLS, tool));
+          } else if (S.pi === 2) {
+            act.appendChild(
+              chips(
+                'Which diagram?',
+                [
+                  ['a', 'A: the frequency diagram'],
+                  ['b', 'B: the stem-and-leaf diagram'],
+                ],
+                function (v) {
+                  if (v === 'a')
+                    return feedback(
+                      'A says that 5 people scored from 10 to 19. The bar hides the exact scores.',
+                      'bad',
+                    );
+                  st.lines = [{ row: 'Stem 1: leaf 5 comes three times ✓' }];
+                  feedback(
+                    'Yes. In B, stem 1 has the leaf 5 three times: 3 people scored 15.',
+                    'good',
+                  );
+                  return finishPractice();
+                },
+              ),
+            );
+          }
+          return undefined;
+        }
+        function tool(t) {
+          var st = S.cur;
+          var q = P.tools[st.q];
+          if (t !== q.ans)
+            return feedback('That tool is for ' + JOB[t] + '. Is that the question here?', 'bad');
+          st.lines.push({
+            row:
+              TOOLS.filter(function (x) {
+                return x[0] === t;
+              })[0][1] +
+              ': ' +
+              JOB[t],
+          });
+          st.q += 1;
+          feedback('Yes: ' + JOB[t] + '.', 'good');
+          if (st.q === P.tools.length) return finishPractice();
+          drawPractice();
+          return practiceAct();
+        }
+
+        /* ================= Your turn: reaction times, one set of data and three tools ================= */
+        var F = DATA.free;
+        var VIEW = [
+          ['time', 'Did I get faster?'],
+          ['freq', 'Where are most of them?'],
+          ['stem', 'What are my exact times?'],
+        ];
+        function drawFree() {
+          var st = S.cur;
+          var n = st.runs.length;
+          var h = '';
+          if (st.view === 'time') {
+            var a = axes({
+              x: 48,
+              y: 232,
+              w: 296,
+              h: 176,
+              x0: 0.5,
+              x1: F.tries + 0.5,
+              y0: 0,
+              y1: 100,
+              xt: range(1, F.tries, 1),
+              yt: range(0, 100, 20),
+              across: 'Try',
+              up: 'Hundredths of a second',
+              title: 'Did I get faster?',
+            });
+            h = a.html;
+            st.runs.forEach(function (v, i) {
+              if (i)
+                h += path(
+                  'M' + a.X(i) + ' ' + a.Y(st.runs[i - 1]) + ' L' + a.X(i + 1) + ' ' + a.Y(v),
+                  '#1c6fb7',
+                  3.5,
+                );
+            });
+            st.runs.forEach(function (v, i) {
+              h += dot(a.X(i + 1), a.Y(v), 5.5, '#1c6fb7');
+            });
+          } else if (st.view === 'freq') {
+            var b = axes({
+              x: 48,
+              y: 232,
+              w: 296,
+              h: 176,
+              x0: 0,
+              x1: 100,
+              y0: 0,
+              y1: F.tries,
+              xt: range(0, 100, 20),
+              yt: range(0, F.tries, 1),
+              across: 'Hundredths of a second',
+              up: 'Frequency (tries)',
+              title: 'Where are most of them?',
+            });
+            h = b.html;
+            range(0, 80, 20).forEach(function (lo) {
+              var f = st.runs.filter(function (v) {
+                return v >= lo && v < lo + 20;
+              }).length;
+              if (f)
+                h +=
+                  '<rect x="' +
+                  b.X(lo) +
+                  '" y="' +
+                  b.Y(f) +
+                  '" width="' +
+                  (b.X(20) - b.X(0)) +
+                  '" height="' +
+                  (232 - b.Y(f)) +
+                  '" fill="#bbd9f0" stroke="#0f2542" stroke-width="1.5"/>';
+            });
+          } else {
+            var stems = [];
+            st.runs.forEach(function (v) {
+              var s = Math.floor(v / 10);
+              if (stems.indexOf(s) < 0) stems.push(s);
+            });
+            stems.sort(function (p, q) {
+              return p - q;
+            });
+            var all = stems.length ? range(stems[0], stems[stems.length - 1], 1) : [];
+            h =
+              text(180, 34, 'What are my exact times?', { size: 15 }) +
+              stemLeaf(
+                100,
+                82,
+                all,
+                all.map(function (s) {
+                  return st.runs
+                    .filter(function (v) {
+                      return Math.floor(v / 10) === s;
+                    })
+                    .map(function (v) {
+                      return v % 10;
+                    })
+                    .sort(function (p, q) {
+                      return p - q;
+                    });
+                }),
+                Math.min(38, 190 / Math.max(1, all.length)),
+              );
+            if (n)
+              h += text(180, 284, 'Key: 2 | 7 means 27 hundredths of a second', {
+                fam: 'Inter',
+                size: 13,
+              });
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            n >= F.tries
+              ? { cls: 'rel-ok', t: 'Eight tries. Pick a question!' }
+              : 'Try ' + (n + 1) + ' of ' + F.tries,
+          );
+          $('hintline').textContent = {
+            time: 'Time series graph',
+            freq: 'Frequency diagram',
+            stem: 'Stem-and-leaf diagram',
+          }[st.view];
+          Kit.work(n ? [{ row: 'Your times: ' + st.runs.join(', ') }] : [], '');
+        }
+        function freeAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          if (st.runs.length < F.tries) {
+            var b = button('Start', 'primary wide light', function () {
+              if (st.mode === 'wait') {
+                clearTimeout(timer);
+                st.mode = 'off';
+                b.textContent = 'Start';
+                feedback('Too early! Wait for the green light.', 'bad');
+              } else if (st.mode === 'go') {
+                st.mode = 'off';
+                st.runs.push(Math.min(99, Math.max(1, Math.round((Date.now() - st.t0) / 10))));
+                var v = st.runs[st.runs.length - 1];
+                feedback(
+                  v + ' hundredths of a second' + (v < 30 ? '. Wow, that is fast!' : '.'),
+                  'good',
+                );
+                if (st.runs.length >= F.tries)
+                  say('omar', 'happy', 'Same data, three questions. Try all three tools!');
+                freeAct();
+                drawFree();
+              } else {
+                st.mode = 'wait';
+                b.textContent = 'Wait for green...';
+                feedback('', '');
+                timer = setTimeout(
+                  function () {
+                    st.mode = 'go';
+                    st.t0 = Date.now();
+                    b.textContent = 'TAP!';
+                    b.classList.add('go');
+                  },
+                  1000 + Math.random() * 2000,
+                );
+              }
+            });
+            act.appendChild(b);
+          } else act.appendChild(button('Eight new tries', 'primary wide', again));
+          act.appendChild(
+            chips('Pick a question', VIEW, function (v) {
+              st.view = v;
+              drawFree();
+            }),
+          );
+        }
+
+        /* ================= Steps ================= */
+        var GOALS = {
+          grow: 'Put the five heights on the graph, then find the fastest week.',
+          dots: 'Give each student one dot: go across to the height, then up to the jump.',
+          leaves: 'Hang every score on its stem. Do not lose one!',
+          free: 'Tap when the light turns green. Eight tries, then ask three questions.',
+        };
+        var HELLO = {
+          grow: [
+            'rehab',
+            'think',
+            'My pie chart cannot show how our bean plant grew. Help me draw it again!',
+          ],
+          dots: ['omar', 'happy', 'Every student has two numbers. So every student gets one dot.'],
+          leaves: ['hussein', 'calm', 'The teacher wants to see every score, in order.'],
+          free: ['omar', 'wow', 'How fast is your finger? Wait for the green light!'],
+        };
+        var FRESH = {
+          grow: function () {
+            return { v: [0, 0, 0, 0, 0], right: false, finished: false };
+          },
+          dots: function () {
+            return { i: 0, p: { h: 155, j: 145 }, finished: false };
+          },
+          leaves: function () {
+            return { i: 0, sorted: false, key: false, finished: false };
+          },
+          practice: function () {
+            return { q: 0, lines: [], finished: false };
+          },
+          free: function () {
+            return { runs: [], mode: 'off', t0: 0, view: 'time' };
+          },
+        };
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          clearTimeout(timer);
+          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
+          say(hello[0], hello[1], hello[2]);
+          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
+          showReward();
+          drawPick();
+          if (S.tab === 'grow') {
+            drawGrow();
+            if (S.cur.finished) nextStep('dots');
+          } else if (S.tab === 'dots') {
+            drawDots();
+            dotsAct();
+          } else if (S.tab === 'leaves') {
+            drawLeaves();
+            leavesAct();
+          } else if (S.tab === 'practice') {
+            drawPractice();
+            practiceAct();
+          } else {
+            S.cur.mode = 'off';
+            freeAct();
+            drawFree();
+          }
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          say(
+            'omar',
+            'think',
+            S.tab === 'practice'
+              ? CHALLENGE[S.pi].hint
+              : {
+                  grow: S.cur.right
+                    ? 'Steep means a lot of change. Which line goes up the most?'
+                    : 'Week 1 is ' + B.cm[0] + ' cm, week 2 is ' + B.cm[1] + ' cm, and so on.',
+                  dots: 'The height is on the line across. The jump is on the line up.',
+                  leaves: '35 is 3 tens and 5 units: stem 3, leaf 5.',
+                  free: 'Look at the button, not at your finger.',
+                }[S.tab],
+          );
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'bean', {
+          tap: function (id) {
+            var i = Number(id);
+            setBean(i, S.cur.v[i] >= B.max ? 0 : S.cur.v[i] + 1, true);
+          },
+          move: function (p, id) {
+            setBean(Number(id), ((G.y - p.y) / G.h) * B.max, false);
+          },
+          drop: function (p, id) {
+            setBean(Number(id), ((G.y - p.y) / G.h) * B.max, true);
+          },
+          cancel: function () {
+            drawGrow();
+          },
+        });
+        Kit.pieces(svg, 'piece', {
+          tap: function (id) {
+            steepest(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'dot', {
+          tap: function () {
+            feedback('Drag the dot. The dashed lines show where it is.', '');
+          },
+          move: function (p) {
+            S.cur.p = near(p);
+            drawDots();
+          },
+          drop: function (p) {
+            S.cur.p = near(p);
+            drawDots();
+          },
+        });
+        Kit.pieces(svg, 'row', {
+          tap: function (id) {
+            hang(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'card', {
+          tap: function () {
+            feedback('Drag the card to its stem, or tap a stem.', '');
+          },
+          move: function (p) {
+            if (DATA.scores[S.cur.i] !== undefined) drawLeaves([p.x, p.y]);
+          },
+          drop: function (p) {
+            var r = Math.floor((p.y - 70) / 51);
+            if (r >= 0 && r < 4) hang(r);
+            else drawLeaves();
+          },
+          cancel: function () {
+            drawLeaves();
+          },
+        });
+        Kit.pieces(svg, 'zone', {
+          tap: function (id) {
+            putKid(id);
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'kid', {
+          tap: function () {
+            feedback('Drag the name to its place, or tap a place.', '');
+          },
+          move: function (p) {
+            if (P.venn[S.cur.q]) drawVenn([p.x, p.y]);
+          },
+          drop: function (p) {
+            if (p.y > 40) putKid(vennAt(p));
+            else drawVenn();
+          },
+          cancel: function () {
+            drawVenn();
+          },
+        });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open('grow');
+        });
+        open('grow');
+      })();
+    </script>
+  </body>
+</html>
