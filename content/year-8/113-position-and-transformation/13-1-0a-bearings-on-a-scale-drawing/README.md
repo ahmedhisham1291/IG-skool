@@ -10,6 +10,17 @@ One-topic lesson L9-13.1a (docs/adr/0112): Use bearings and a scale to draw a jo
   - `fg01-sketch`: Sketch: points Omar (left) and Hana (right) joined by a horizontal line marked 5 km; north arrow at Hana; line from Hana up and to the right, 30 degrees from north, marked 4 km.
   - `fg02-map-a`: Map to scale: start at (0, 0); A is 8 cm away on 070 degrees; B is 6 cm from A on 200 degrees; north arrow at each point; route drawn with direction arrows.
   - `fg03-map-b`: Map to scale: start at (0, 0); A is 8 cm away on 070 degrees; B is 6 cm from A on 200 degrees; north arrow at each point; route drawn with direction arrows.
-- No video or lab yet: they come in a later work item.
+- Lab: `lab.src.html` (built to `lab.html` with the lab kit, docs/adr/0113), "Find the water tank". Every tab
+  practises the lesson's one topic, a bearing and a length on a scale drawing:
+
+  | Tab | What the kid does |
+  | --- | --- |
+  | One line | Clips the compass on and draws one line to the note |
+  | New north | Repairs a second line that was turned from the first line |
+  | Ratio | Reads a ratio scale, then draws a bearing over 180 degrees |
+  | Practice | Four notes of one, two and three parts |
+  | Hide it | Hides the tank and gives a friend the note |
+
+- No video yet: it comes in a later work item.
 
 All questions, solutions and texts are our own work.
