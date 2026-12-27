@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { logger } from '@/lib/logger';
 import { strings } from '@/strings';
 import { CaptchaView } from '../components/CaptchaView';
-import { useCaptcha } from '../hooks/useCaptcha';
+import { PASS_TIMEOUT_MS, useCaptcha } from '../hooks/useCaptcha';
 import { captchaConfig } from '../model/captcha';
 
 const config = captchaConfig('https://panel.example.com', '1x00000000000000000000AA');
@@ -78,7 +79,7 @@ describe('CaptchaView', () => {
       act(async () => {
         await jest.advanceTimersByTimeAsync(ms);
       });
-    const fail = () => act(async () => web()!.props.onError());
+    const fail = () => act(async () => web()!.props.onError({ nativeEvent: {} }));
     const pass = () =>
       act(() => {
         const data = '{"source":"igs-captcha","type":"token","token":"a pass"}';
@@ -142,10 +143,48 @@ describe('CaptchaView', () => {
       await act(async () => web()!.props.onHttpError({ nativeEvent: { url } }));
       await wait(15_000);
       expect(state!.round).toBe(1);
+      await act(() => state!.renew());
       const data = '{"source":"igs-captcha","type":"expired"}';
       await act(() => web()!.props.onMessage({ nativeEvent: { url: config!.pageUrl, data } }));
       await wait(15_000);
-      expect(state!.round).toBe(2);
+      expect(state!.round).toBe(3);
+    });
+
+    it('offers Retry with a code when the widget never answers, and lets the button go', async () => {
+      await act(() => state!.withPass(jest.fn()));
+      await wait(PASS_TIMEOUT_MS - 1);
+      expect(web()).toBeTruthy();
+      await wait(1);
+      expect(web()).toBeNull();
+      expect(state!.waiting).toBe(false);
+      expect(screen.getByText(strings.auth.captcha.stuck)).toBeTruthy();
+      expect(screen.getByText(/RC-201-/)).toBeTruthy();
+      await fireEvent.press(screen.getByRole('button', { name: strings.auth.captcha.retry }));
+      expect(web()).toBeTruthy();
+      await wait(PASS_TIMEOUT_MS);
+      expect(web()).toBeNull();
+    });
+
+    it('sends every address to our own check, and names a refused frame without its path', async () => {
+      const log = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+      const { originWhitelist, onShouldStartLoadWithRequest: ask, ...props } = web()!.props;
+      expect(originWhitelist).toEqual(['*']);
+      expect(props.incognito).toBeUndefined();
+      expect(ask({ url: 'about:srcdoc', isTopFrame: false })).toBe(true);
+      expect(log).not.toHaveBeenCalled();
+      expect(ask({ url: 'https://x.example.com/a?token=b', isTopFrame: false })).toBe(false);
+      expect(log.mock.calls).toEqual([
+        ['captcha.frame_blocked', { where: 'https://x.example.com' }],
+      ]);
+      await wait(PASS_TIMEOUT_MS);
+      expect(screen.getByText('Blocked: https://x.example.com')).toBeTruthy();
+      log.mockRestore();
+    });
+
+    it('never gives up on a pass that has arrived', async () => {
+      await pass();
+      await wait(PASS_TIMEOUT_MS * 2);
+      expect(state!.ready).toBe(true);
     });
 
     it('keeps the page when a pass arrives before the next try', async () => {

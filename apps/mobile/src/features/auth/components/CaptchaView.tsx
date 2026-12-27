@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { strings } from '@/strings';
 import { Text, space } from '@/ui';
-import { allowNavigation, readCaptchaMessage, TURNSTILE_ORIGIN } from '../model/captcha';
+import { addressForLog, allowNavigation, readCaptchaMessage } from '../model/captcha';
 import type { Captcha } from '../hooks/useCaptcha';
 import { CaptchaRetry } from './CaptchaRetry';
 
@@ -14,27 +14,32 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
     const message = readCaptchaMessage(config, event.nativeEvent);
     if (!message) return;
     if (message.type === 'token') captcha.setToken(message.token);
-    else captcha.fail();
+    else captcha.fail('captcha_failed');
   };
-  if (captcha.failed) return <CaptchaRetry onRetry={captcha.renew} />;
+  const mayOpen = (url: string, isTopFrame: boolean) => {
+    const allowed = allowNavigation(config, url, isTopFrame);
+    if (!allowed && !isTopFrame) captcha.blocked(addressForLog(url));
+    return allowed;
+  };
+  if (captcha.failure) return <CaptchaRetry error={captcha.failure} onRetry={captcha.renew} />;
   return (
     <View style={styles.box}>
       <WebView
         key={captcha.round}
         source={{ uri: config.pageUrl }}
-        originWhitelist={[config.origin, TURNSTILE_ORIGIN]}
-        onShouldStartLoadWithRequest={(req) =>
-          allowNavigation(config, req.url, req.isTopFrame ?? true)
-        }
+        // Every address goes to our own check: the library refuses one outside its list before
+        // that and hands it to the system, about:srcdoc of Cloudflare's challenge included.
+        originWhitelist={['*']}
+        onShouldStartLoadWithRequest={(req) => mayOpen(req.url, req.isTopFrame ?? true)}
         onMessage={onMessage}
-        onError={captcha.fail}
+        onError={() => captcha.fail('network')}
         onHttpError={({ nativeEvent }) => {
           // The page itself, not a frame of the challenge inside it.
-          if (allowNavigation(config, nativeEvent.url, true)) captcha.fail();
+          if (allowNavigation(config, nativeEvent.url, true)) captcha.fail('unavailable');
         }}
         renderError={() => <View style={StyleSheet.absoluteFill} />}
-        incognito
-        cacheEnabled={false}
+        domStorageEnabled
+        // Not incognito: Turnstile needs its cookies and storage to last (docs/adr/0021).
         setSupportMultipleWindows={false}
         allowsLinkPreview={false}
         allowFileAccess={false}
@@ -53,5 +58,6 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
 
 const styles = StyleSheet.create({
   box: { gap: space(2) },
-  web: { height: 72, backgroundColor: 'transparent' },
+  // The widget (65) and the page's padding (8 above and below).
+  web: { height: 81, backgroundColor: 'transparent' },
 });
