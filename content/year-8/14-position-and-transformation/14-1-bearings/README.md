@@ -1,5 +1,7 @@
 # Year 8, lesson 14.1: Bearings
 
+Withdrawn on 27 December 2026 (docs/adr/0129): The video and lab also teach compass points as bearings and the name "back bearing", which neither learner's book has (Learner 8 section 14.1, pages 292-297; Learner 9 section 13.1, pages 272-277). To be remade; nothing is deleted, and the lab and the video stay here.
+
 This folder holds the complete lesson 14.1 "Bearings" of Year 8, Unit 14 Position and
 transformation, with the matching Year 9 section (bearings in scale drawings) taught in the same
 lesson. `pack.json` is the lesson pack: notes with 10 worked examples, 48 questions with worked
