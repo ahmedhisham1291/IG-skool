@@ -92,7 +92,7 @@
           [tSum, `${F[2]} + ${F[3]}`],
           [tIs6, `= ${F[2] + F[3]}`, W.GREEN_D],
         ],
-        { size: 110, out: tNorm - 0.25 },
+        { size: 110, out: tIs6 + 2.8 },
       );
       s += q(tNorm, null, 210, 'Is 17 normal?', { size: 72 });
       s += HUD.timedPill(t, 1530, 340, 'only 2 students in this bar', tOnly, {

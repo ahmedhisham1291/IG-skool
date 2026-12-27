@@ -33,7 +33,7 @@
         Draw.pot(960, 850, 1.5) +
           FLY.map(([x, y, r, c], i) => {
             const u = K.prog(t, tWhere + i * 0.25, 1.6);
-            return g(1 - u, Draw.pencil(x + (x < 960 ? 40 : 60) * u, y - 380 * u, 1.15, r, c));
+            return g(1 - u, Draw.pencil(x + (x < 960 ? 40 : 60) * u, y - 190 * u, 1.15, r, c));
           }).join('') +
           HUD.timedPill(t, 960, 150, 'Where do all the pencils go?', tWhere, {
             tone: 'dark',
